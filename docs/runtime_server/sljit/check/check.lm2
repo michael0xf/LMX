@@ -48,6 +48,10 @@ RuntimeCheck:
                 output@ := (cast: (int) result\magnitude)
                 if: result\negative != 0
                     output@ := 0 - output@
+            else:
+                # a refusal is no value: it is said in its own words, so that no caller takes what stands in output for an answer
+                if: rule != 0
+                    c.printf("the interpreter: %s\n" rule)
             Memory\address\free(result)
             return: flow = Interpreter\flows\returned
     start:

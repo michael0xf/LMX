@@ -23,13 +23,14 @@
 | --- | --- | --- |
 | `catalog_index.json.gz` | `build_c_catalog.py:735`, `mtime=0` | кандидат |
 | `reading/reference_context.json.gz` | `build_reading_pages.py:616`, `mtime=0` | кандидат |
-| `bindings/help/index.json.gz` | `method_help.py:1474` | неясно: записи берутся из исходников или из прежнего индекса — не проверено |
-| `bindings/help/implementations.json.gz` | `method_help.py:1470`, `build_method_help.py:176` | неясно, зависит от предыдущего |
+| `bindings/help/index.json.gz` | `method_help.py:1474` (полный путь `build_adapter_drafts.py`) | возможный кандидат: полный путь строит из исходников, но читает прежний `bindings/index`, если он есть (:955) |
+| `bindings/help/implementations.json.gz` | `method_help.py:1470`, `build_method_help.py:176` | возможный кандидат, так же |
 | `bindings/index.json.gz` | не меньше четырёх писателей, дописывают поверх прежнего | исходник |
 | `bindings/argument_help_sources.json.gz` | `build_argument_help.py:156` из файлов `--proposal` | исходник: файлов предложений в git по имени не видно |
 | `bindings/external_reference_indexes.json.gz` | в репозитории не найден | исходник |
 
-Два кандидата пересобирает на копии и сравнивает по байтам mac-haiku. **Вариант сейчас касается только `html/search-index`.**
+Кандидатов пересобирает на копии и сравнивает по байтам mac-haiku (для двух `help/*` — ещё и без прежних файлов). Полная сборка
+привязана к коммиту `source_revision` (сейчас b3779d61): новая чистка истории его уберёт. **Вариант сейчас касается только `html/search-index`.**
 
 **3. Правило.** `AGENTS.md#site-index-history` велит публиковать `.gz` обычными коммитами; новые слова автора это отменяют, переписать при
 принятии варианта.

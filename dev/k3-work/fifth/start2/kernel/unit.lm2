@@ -801,7 +801,13 @@ immutable:
                     return: 1
                 # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
                 # that it may put methods on the work list, which are written before the next entry
-                while: done < state\reach_count || entry_at < state\entry_count || piece_at < state\piece_count
+                while: 1 = 1
+                    # all is written: the methods whose address is taken and which read the graph get their entries now, which may put more on the work list
+                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count
+                        if: state\by_address_count != 0U && Unit\state_sinks_to_int\addressed(state gnodes entry_kind groups gbound) != 0
+                            return: 1
+                        if: entry_at >= state\entry_count
+                            break
                     # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
                     if: groups >= group_room
                         wider_room :size_t group_room * 2U
@@ -1267,6 +1273,31 @@ immutable:
             groups :size_t
             gbound :@@
             return: int
+            # an entry for each method whose address is taken and which, by the closure over what is written, takes the pointer to the graph; 0, or 1 where memory is short
+            addressed:
+                # the records of the readers stay as they are: the closure is made on their copy
+                held :@char state\reads_graph
+                held_room :size_t state\reads_graph_room
+                copied :@char (cast: (@char) Memory\count_size\allocate(held_room + 1U 1U))
+                if: copied = 0
+                    return: 1
+                if: held_room != 0U
+                    Memory\destination_source_count\copy(copied held held_room)
+                state\reads_graph := copied
+                failed :int needs()
+                each :size_t 0U
+                while: failed = 0 && each < state\by_address_count
+                    method :@KernelLmx (cast: (@KernelLmx) state\by_address[each])
+                    each := each + 1U
+                    at :size_t 1U
+                    while: at < state\reads_graph_room && (cast: (@byte) state\reach[at - 1U]) != (cast: (@byte) method)
+                        at := at + 1U
+                    if: at < state\reads_graph_room && state\reads_graph[at] != 0
+                        failed := Walk\state_entry_to_int\keep(state method)
+                Memory\address\free(state\reads_graph)
+                state\reads_graph := held
+                state\reads_graph_room := held_room
+                return: failed
             needs:
                 count :size_t state\reach_count + 1U
                 group_of :@size_t (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
@@ -1333,6 +1364,13 @@ immutable:
                         at := after + 2U
                         copied := at
                         continue
+                    # the mark of an address whose method reads no graph: its own name stands, the mark goes
+                    if: after < text\used && text\bytes[after] = 'A'
+                        while: after < text\used && text\bytes[after] != '\001'
+                            after := after + 1U
+                        at := after + 1U
+                        copied := at
+                        continue
                     # the hole of a call of a method taken as written, which takes the pointer
                     if: after + 1U < text\used && text\bytes[after] = 'T' && text\bytes[after + 1U] = '\002'
                         # the owner of the word taken, as the caller reaches it, stands between the two bytes
@@ -1370,6 +1408,25 @@ immutable:
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "a mark of the graph pointer that does not end" state\wanted)
                         return: 1
                     after := owner_end + 1U
+                    # an address: the entry's name is put in the place of the method's, which is written already
+                    if: state\reads_graph[number] != 0 && after + 1U < text\used && text\bytes[after] = '\001' && text\bytes[after + 1U] = 'A'
+                        after := after + 2U
+                        name_length :size_t 0U
+                        while: after < text\used && text\bytes[after] >= '0' && text\bytes[after] <= '9'
+                            name_length := name_length * 10U + (cast: (size_t) (text\bytes[after] - '0'))
+                            after := after + 1U
+                        entry_from :size_t after + 1U
+                        entry_end :size_t entry_from
+                        while: entry_end < text\used && text\bytes[entry_end] != '\001'
+                            entry_end := entry_end + 1U
+                        if: name_length > made\used || entry_end >= text\used
+                            return: 1
+                        made\used := made\used - name_length
+                        if: LowerOut\text_bytes_count_to_int\add(made text\bytes + entry_from entry_end - entry_from) != 0
+                            return: 1
+                        at := entry_end + 1U
+                        copied := at
+                        continue
                     if: state\reads_graph[number] != 0
                         if: after >= text\used || text\bytes[after] != '('
                             Unit\state_number_node_to_int\note(state number (cast: (@KernelLmx) state\reach[number - 1U]))
@@ -1787,7 +1844,7 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))
-                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method) != 0
+                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U) != 0
                         asked[n] := 1
                     n := n + 1U
                 changed :int 1
@@ -1801,7 +1858,7 @@ immutable:
                             changed := 1
                         e := e + 1U
                 own :int (cast: (int) (state\r0 != 0 && arena\kernel_end != 0U && arena\system_end >= arena\kernel_end && state\root_asks = 0))
-                if: own != 0 && Walk\state_node_member_to_int\reads_graph(state state\code_root) != 0
+                if: own != 0 && Walk\state_node_member_to_int\reads_graph(state state\code_root arena\system_end) != 0
                     own := 0
                 n := 1U
                 while: n < count

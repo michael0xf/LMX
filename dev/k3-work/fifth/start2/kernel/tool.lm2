@@ -820,9 +820,9 @@ immutable:
                         result := 13
                     # a product that starts by its own text keeps none of the kernel's items: the text from the item kernel_end on
                     text_from :size_t 0U
-                    if: result = 0 && arena\own_product != 0
+                    if: result = 0 && answer != 0 && answer\own != 0
                         item :size_t 0U
-                        while: item < arena\kernel_end && text_from < length(text)
+                        while: item < home\kernel_end && text_from < length(text)
                             text_from := Splice\text_count_start_to_size_t_item\item((cast: (@char) text\storage) length(text) text_from)
                             item := item + 1U
                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder named (cast: (@char) text\storage) + text_from length(text) - text_from) != 0

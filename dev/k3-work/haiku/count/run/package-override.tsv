@@ -7,3 +7,4 @@ decimal_case_array	numbers
 decimal_from_int	numbers
 decimal_int_sign	numbers
 decimal_bare_operands	numbers
+type_of_value	numbers

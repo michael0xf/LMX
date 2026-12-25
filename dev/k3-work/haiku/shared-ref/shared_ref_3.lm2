@@ -7,7 +7,8 @@ include: "<stddef.h>"
 # sys.fromLmx, and checks that the owner place of the read graph reaches the read Parent, the one that holds the read Child.
 # Was asked before (the old file read its graph from a base string in a fresh arena): the printed text equal to the old markup
 # `Root: Parent(Child(owner :@Parent @Parent))`, the second print equal to the first, and the identity after the restore.
-# Asked now: the printed text is exactly the Writer's form for this place (4 spaces a level, the place's own TYPE, the target's path),
+# Asked now: the printed text is exactly the Writer's short form for a nested Structure (coder's ruling, 25 December: the same brief form as the old
+# `Root: Parent(Child(` markup): `SharedRef3Parent: SharedRef3Child(` / `    owner :@SharedRef3Parent @SharedRef3Parent` / `)`,
 # it is read back, the second print equals the first, and the owner reaches its Parent. A lost target gives 13, a target that is not the
 # read Parent gives 15.
 SharedRef3Root:
@@ -24,7 +25,7 @@ SharedRef3:
         text :@KernelLmx sys.toLmx(arena @SharedRef3Root)
         if: text = 0
             return: 4
-        expected :@char "SharedRef3Parent:\n    SharedRef3Child:\n        owner :@SharedRef3Parent @SharedRef3Parent"
+        expected :@char "SharedRef3Parent: SharedRef3Child(\n    owner :@SharedRef3Parent @SharedRef3Parent\n)"
         if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
             return: 5
         again :@KernelLmx sys.fromLmx(arena text)

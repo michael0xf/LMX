@@ -1,0 +1,11 @@
+Contract :: (n :int)
+Actual:
+    x :int
+    return: int
+    read:
+        return: x
+Probe:
+    return: int
+    run:
+        p :@Contract @(Actual\read)
+        return: p(6)

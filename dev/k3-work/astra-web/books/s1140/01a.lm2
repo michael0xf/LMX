@@ -1,0 +1,11 @@
+Contract :: (int: a b; return: int)
+Method:
+    int: x y
+    return: int
+    join:
+        return: 10 * x + y
+Probe:
+    return: int
+    run:
+        fn :@Contract @(Method\join)
+        return: fn(4 2)

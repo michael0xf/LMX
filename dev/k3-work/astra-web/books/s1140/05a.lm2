@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        a :lmx (int -> int)
+        b :lmx `->`(tokens := (int int))
+        return: a = b

@@ -1,0 +1,18 @@
+Counter:
+    calls :int 0
+    return: int
+    next:
+        \calls += 1
+        return: 7
+Contract :: (x :int Counter\next(); return: int)
+Actual:
+    m :int
+    return: int
+    read:
+        return: m
+Probe:
+    return: int
+    run:
+        p :@Contract @(Actual\read)
+        n :int p(7)
+        return: 10 * Counter\calls + n

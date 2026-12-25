@@ -1,0 +1,11 @@
+Contract :: (x :int 1; return: int)
+Method:
+    n :int 2
+    return: int
+    read:
+        return: n
+Probe:
+    return: int
+    run:
+        p :@Contract @(Method\read)
+        return: p()

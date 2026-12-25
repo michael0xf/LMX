@@ -1,0 +1,10 @@
+Receive:
+    items :@
+    tail :int
+    return: int
+    count:
+        return: 10 * length(items) + tail
+Probe:
+    return: int
+    run:
+        return: Receive\count(() 4)

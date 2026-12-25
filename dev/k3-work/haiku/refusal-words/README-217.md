@@ -66,3 +66,13 @@ The two `square [` asks (refused_rows_b:54, refused_rows_c:70) quote the TYPE se
 Not changed (reviewed): declaration, depth, group_of_many, sign, and the other two `array` places (`An operator applied to a whole Array is not written yet.`, x3: their own operator positions; their condition was not re-read in this update, so they keep the sentence they had).
 
 Build: the v5 tree is built in WSL (`/tmp/k3-haiku-217`, generations and then the 125 cases in the background, logs in scratchpad as `gen-217b.log` and `acc-217b.log`). Result to be appended here when the run ends; NOT yet run at the time of this update.
+
+## Result of the v5 run (haiku, 25 December 2026, about 16:09)
+
+Tree: kernel 215 (`fd4d6a9c3`) with apply v5 (main `2d67d29e7`), built in WSL as `/tmp/k3-haiku-217`: the changed kernel files (walk, unit, layout), the refused-rows tests a..g and the table copied from the scratch build of apply v5. Product 2: `/tmp/k3-haiku-217-gen/b/3/lmx`.
+
+- Generations: `GENERATIONS EQUAL` (products 2 and 3 byte-equal). Product 1 (the 215 tool) differs in 2 C lines, as before.
+- Acceptance: `125 of 125 PASS`, 0 ran with another exit, 0 known red, 0 refused by the tool. This covers the 105 refused rows (including the 16 table rows set by the script), `refused_rows_a..g` (the 25 ask lines, including the two `square [` lines set to the TYPE sentence), the 13 `context_*` cases, and `walk_check`.
+- Logs (scratchpad, WSL run folder `/tmp/k3-coder-haiku-217b`): `gen-217b.log`, `acc-217b.log`, `run-217b.log`.
+
+This closes the 217 item of 25 December for the parted form with the particular sentences. The result is for lay-over over 216 (Opus lays 217 last): the 216 base still has to take apply v5 (and the table, tests and kernel files it writes).

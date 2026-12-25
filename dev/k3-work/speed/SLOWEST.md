@@ -4,13 +4,12 @@ Ordered by what I think is lost in a day. «—» is not measured yet; a figure 
 
 | # | thing | time | paid how often, by whom | count of work | state |
 | --- | --- | --- | --- | --- | --- |
-| 1 | the acceptance of a tool (796 rows) | about an hour (lead's figure, not mine) | each new kernel, the lead; parts of it each share, everybody | rows: translate + TinyCC + run each | split not measured yet |
-| 2 | one translation of the kernel | about 23 s quiet (tool 208) | 4 in every generations check; every agent, many times | 38 M entries of the walk over 450 k cells | searches being mended, see below |
-| 3 | the interpreter on the lexer and the big parser rows | over 10 min, no answer (5 rows) | the second count | — | to measure |
-| 4 | the site's search index and other tools everybody waits for | about 15 min (lead's figure) | at each publication | — | to measure |
-| 5 | translation of an ordinary small program | — | every user's build | — | goal under 1.5 s; to measure |
+| 1 | translation of an ordinary small program | **12.3-17.8 s user** (quiet, tool 213, ten rows by lot); TinyCC 0.03-0.1 s | every user's build; every row of the acceptance, about 90 % of the row | not split yet | to measure: why half a kernel's translation |
+| 2 | one translation of the kernel | 22.2 s user quiet (213; 212 23.2, 208 28.3; least of three), peak 379 MB | 4 in every generations check; every agent | 38 M entries of the walk over 450 k cells (211) | searches being mended |
+| 3 | the start of any program today (208 to 213): it reads the kernel's text | 1.2-1.7 s user with the run, 142 MB (quiet window, 25 Dec, tool 213, ten rows) | every run of anybody, every row of the acceptance | Reader and Builder over the kernel's text | fifth's slice 2; with its own text about 2.3 ms |
+| 4 | the acceptance of a tool (898 rows) | about an hour (lead's figure) | each new kernel | rows 1 and 3 are its cost | falls with them |
+| 5 | the interpreter on the lexer and the big parser rows | over 10 min, no answer (5 rows) | the second count | — | to measure |
 | 6 | the collector at endturn | — | every turn of every Thread | — | to measure |
-| 0 | **the start of any program today** (208 to 212): it reads the kernel's text | 3.7 s and about 130 MB (helper, 24 December); quiet figure to come | every run of anybody, every one of the 796 rows of the acceptance | Reader and Builder over the kernel's text | fifth's slice 2; with its own text it will be about 2.3 ms (mine) |
 
 ## Inside one translation (inclusive shares of samples, tool 211, in204c)
 

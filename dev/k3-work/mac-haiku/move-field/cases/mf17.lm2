@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# moveField, case 17: two calls in one method (mac-opus's case, 25 December 2026): Item goes into Box cell 0 and then Other into cell 1; the word
+# is written twice and each call is the kernel's move. 0 where both parents are Box; 1 or 2 where one is not.
+MF17:
+    import: @layout
+    Item:
+        value :int 1
+    Other:
+        value :int 2
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        other :lmx @Other
+        box :lmx @Box
+        moveField(item box 0)
+        moveField(other box 1)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        otherp :@KernelLmx (cast: (@KernelLmx) @Other)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        if: itemp\parent != boxp
+            return: 1
+        if: otherp\parent != boxp
+            return: 2
+        return: 0

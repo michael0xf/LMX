@@ -51,18 +51,19 @@ def main():
     run_at = head.index("    run:")
     header = [line.replace("InterpreterForest", "InterpreterMoveField") for line in head[: run_at + 1]]
     out = header
-    out.append("        # the ten cases of moveField and its five additions (the texts are the cases' own programs, made by make_interpreter_test.py)")
-    number = 0
+    out.append("        # every case through the interpreter: each prints its own name, a wrong answer counts once, and the exit is the number of wrong answers")
+    out.append("        bad :int 0")
     for path in sorted(CASES.glob("mf*.lm2"), key=lambda p: int(re.search(r"\d+", p.stem).group())):
         case = path.stem.upper()
-        number += 1
         words = WORDS.get(case)
-        expected = "0" if words is None else "0"
         argument = literal(words) if words is not None else "0"
         out.append(f"        # {case}: {'refused: ' + words if words else 'the value 0'}")
         out.append(f"        if: InterpreterMoveField\\text_expected\\gives({literal(text_of(path))}, 0ULL, {argument}) = 0")
-        out.append(f"            return: {number}")
-    out.append("        return: 0")
+        out.append(f'            c.printf("case {case} as expected\\n")')
+        out.append("        else:")
+        out.append(f'            c.printf("case {case} DIFFERENT\\n")')
+        out.append("            bad := bad + 1")
+    out.append("        return: bad")
     out.append("end: InterpreterMoveField")
     print("\n".join(out))
 

@@ -16,3 +16,5 @@ MF14	mf14.lm2	MF14\run	11	refused by the translator: moveField takes three argum
 MF15	mf15.lm2	MF15\run	0	within one parent into an occupied cell: the occupant is put out, keeps its parent
 INTERP	interpreter_movefield.lm2	InterpreterMoveField\run	0	the fifteen cases through the interpreter, one answer each: the value 0, or the words of the refusal (make_interpreter_test.py)
 MF01-TWIN	mf01.lm2	MF01\run	1	the twin of MF01 with a wrong expected number: it must FAIL (exit 0 is not 1)
+MF16	mf16.lm2	MF16\run	0	the call stands inside an if: (true): Item into Box cell 1, its parent is Box (mac-opus, 25 December 2026)
+MF17	mf17.lm2	MF17\run	0	two calls in one method: Item into cell 0, Other into cell 1, both parents are Box

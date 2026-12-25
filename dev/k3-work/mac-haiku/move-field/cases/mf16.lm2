@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# moveField, case 16: the call stands inside an `if:` (mac-opus's case, 25 December 2026). The condition is true, so Item moves into Box
+# cell 1 as in MF01; the parent of Item is then Box. 0 where right; 1 where the parent is not Box.
+MF16:
+    import: @layout
+    Item:
+        value :int 1
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        if: 1 = 1
+            moveField(item box 1)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        if: itemp\parent != boxp
+            return: 1
+        return: 0

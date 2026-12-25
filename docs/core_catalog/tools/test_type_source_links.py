@@ -273,7 +273,8 @@ class TypeSourceLinksTests(unittest.TestCase):
             (bindings / 'index.json.gz').write_bytes(gzip.compress(json.dumps(index).encode()))
             (bindings / 'fixture.lm2').write_text('Fixture:\n    consume:\n        return: c.consume()\n')
             (root / page).parent.mkdir(parents=True)
-            (root / page).write_text(content)
+            # bytes: write_text turns LF into CRLF on Windows, and the tool compares bytes with an LF block
+            (root / page).write_bytes(content.encode('utf-8'))
             with patch.object(site, 'ROOT', root), patch.object(site, 'reader_bindings', return_value=index), \
                     patch.object(render, 'expected_catalogue_sections', return_value={page: block}):
                 report = site.adapter_source_links('https://example.org/LMX/')
@@ -283,7 +284,7 @@ class TypeSourceLinksTests(unittest.TestCase):
                 self.assertEqual((root / page).read_text(), content)
                 # The same filename label outside the verified block must not
                 # gain an exemption from ordinary method identity checks.
-                (root / page).write_text(content.replace(ordinary, friendly))
+                (root / page).write_bytes(content.replace(ordinary, friendly).encode('utf-8'))
                 with self.assertRaisesRegex(ValueError, 'cannot identify adapter link'):
                     site.adapter_source_links('https://example.org/LMX/')
 

@@ -13,6 +13,8 @@ include: "<errno.h>"
 NcConsole:
     import: @layout
     Screen:
+        light :int 0
+        large :int 0
         rows :int 24
         cols :int 80
         px :int 0
@@ -98,7 +100,7 @@ NcConsole:
             return: Screen\keys
     frame:
         begin:
-            c.fputs("\033[?25l\033[37;44m\033[H\033[2J" c.stdout)
+            c.printf("\033[?25l\033[%sm\033[H\033[2J" NcConsole\style\code(40))
     cursor:
         row :int
         col :int
@@ -145,6 +147,28 @@ NcConsole:
         color :int
         return: @char
         code:
+            # List roles mirror the RGB values in the graphical viewer.
+            # Preserve the source lexer roles below in both panel palettes.
+            if: color >= 40
+                if: Screen\light
+                    if: color = 41
+                        return: "48;2;146;223;235;38;2;2;20;59"
+                    if: color = 48
+                        return: "48;2;146;223;235;38;2;8;29;71"
+                    if: color = 44
+                        return: "48;2;220;248;255;38;2;117;51;0"
+                    if: color = 46
+                        return: "48;2;220;248;255;38;2;10;65;97"
+                    return: "48;2;220;248;255;38;2;8;29;71"
+                if: color = 41
+                    return: "48;2;71;209;221;38;2;2;20;59"
+                if: color = 48
+                    return: "48;2;22;72;134;38;2;210;251;255"
+                if: color = 44
+                    return: "48;2;6;36;92;38;2;255;226;108"
+                if: color = 46
+                    return: "48;2;6;36;92;38;2;118;219;250"
+                return: "48;2;6;36;92;38;2;210;251;255"
             # Source roles follow html/viewer.css in the terminal RGB palette.
             if: color = 10
                 return: "38;2;85;255;255;44"
@@ -195,6 +219,9 @@ NcConsole:
             if: width > Screen\cols - col
                 width := Screen\cols - col
             c.printf("\033[%d;%dH\033[%sm" row + 1 col + 1 NcConsole\style\code(color))
+            if: Screen\large && color = 41 && width >= 2
+                c.fputs("▶ " c.stdout)
+                width -= 2
             n :int NcConsole\glyphs\cells(text width 1)
             while: n < width
                 c.putchar(' ')

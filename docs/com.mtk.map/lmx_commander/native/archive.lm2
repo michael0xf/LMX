@@ -1,0 +1,99 @@
+include: "<miniz.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<port_operations.h>"
+
+# Only the central directory is read. A row is inert display text, never
+# a filesystem path or a command. Neither FILE nor miniz survives open().
+NcArchive:
+    rows:
+        names :@@char
+        close:
+            if: names != 0
+                i :int 0
+                while: names[i] != 0
+                    c.free(names[i])
+                    i += 1
+                c.free(names)
+    directory:
+        zip :@c.mz_zip_archive
+        count :@int
+        return: @@char
+        list:
+            n :size_t c.mz_zip_reader_get_num_files(zip)
+            if: n > 10000U
+                return: 0
+            names :@@char (cast: (@@char) c.calloc((n + 1U) sizeof(@)))
+            if: names = 0
+                return: 0
+            # miniz includes the terminating zero in its returned lengths.
+            total :size_t 0U
+            i :size_t 0U
+            while: i < n
+                need :size_t c.mz_zip_reader_get_filename(zip i 0 0U)
+                if: need < 2U || need > 1025U || total + need > 1048576U
+                    rows\close(names)
+                    return: 0
+                name :@char (cast: (@char) c.malloc(need))
+                names[i] := name
+                if: name = 0 || c.mz_zip_reader_get_filename(zip i name need) != need
+                    rows\close(names)
+                    return: 0
+                if: c.strlen(name) + 1U != need || NcDirectory\check\safe(name) = 0
+                    rows\close(names)
+                    return: 0
+                total += need
+                i += 1U
+            count[0] := (cast: (int) n)
+            return: names
+    descriptor:
+        fd :int
+        count :@int
+        return: @@char
+        read:
+            file :@c.FILE c.fdopen(fd "rb")
+            if: file = 0
+                c.close(fd)
+                return: 0
+            old :c.CmdFsStat
+            now :c.CmdFsStat
+            names :@@char 0
+            # Bound even miniz's initial allocation before it knows the
+            # number of entries. Supplying a size avoids a second seek.
+            if: c.fstat(fd @old) = 0 && old\st_size >= 22 && old\st_size <= 33554432
+                zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+                if: c.mz_zip_reader_init_cfile(@zip file old\st_size c.MZ_ZIP_FLAG_DO_NOT_SORT_CENTRAL_DIRECTORY)
+                    names := directory\list(@zip count)
+                    if: c.mz_zip_reader_end(@zip) = 0 || c.fstat(fd @now) != 0
+                        rows\close(names)
+                        names := 0
+                    else:
+                        before :c.timespec old\st_ctim
+                        after :c.timespec now\st_ctim
+                        if: old\st_size != now\st_size || before\tv_sec != after\tv_sec || before\tv_nsec != after\tv_nsec
+                            rows\close(names)
+                            names := 0
+            if: c.fclose(file) != 0
+                rows\close(names)
+                return: 0
+            return: names
+    path:
+        path :@char
+        count :@int
+        return: @@char
+        open:
+            if: count = 0 || NcDirectory\check\safe(path) = 0
+                return: 0
+            count[0] := 0
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            if: p = 0
+                return: 0
+            fd :int -1
+            if: CmdFiles\resolve\pin(p 0 path) = 0
+                fd := CommanderTools\launcher\open(p\src p\source)
+            CmdFiles\frame\close(p)
+            if: fd < 0
+                return: 0
+            return: descriptor\read(fd count)

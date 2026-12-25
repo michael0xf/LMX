@@ -1,0 +1,261 @@
+# old binaries that go beside the .gz of the search index and the catalogue; none of them is in the main of today. They stay in the archives
+path	kind	gone from
+bin/l1trans.exe	PE	GitHub main, GitLab main, GitLab history/*
+dev/mixa_sandbox/tools/legacy/l1trans.exe	PE	GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_fence4/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_fence4/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_lead/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_lead/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_lead_sq/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_lead_sq/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_long/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_long/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_runs/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_runs/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_seven/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_seven/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_seven_sq/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_seven_sq/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_single/forced/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/pointer_forms/helper/p2911/battery-str11/item5/logs/entry_puts_triple_single/native/p-prod.exe	ELF	GitLab main, GitLab history/*
+dev/script_ports/haiku/p01/cases/dup_inventory/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+dev/script_ports/haiku/p01/cases/dup_storage/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+dev/script_ports/haiku/p01/cases/extra/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+dev/script_ports/haiku/p01/cases/missing/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+dev/script_ports/haiku/p01/cases/overlap/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+dev/script_ports/haiku/p01/cases/success/new/docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main
+docs/com.mtk.map/mixamanager/mixamanager-vertical.png	PNG	GitHub main, GitLab history/*
+docs/com.mtk.map/mixamanager/mixamanager.png	PNG	GitHub main, GitLab history/*
+docs/com.mtk.map/validation/check_coverage.exe	PE	GitLab main, GitLab history/*
+docs/com.mtk.map/validation/p0_host_oracle.exe	PE	GitLab main, GitLab history/*
+docs/com.mtk.map/validation/static_check.exe	PE	GitLab main, GitLab history/*
+docs/core_catalog/catalog_index.json.gz	gzip	GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-frog.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-owl.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-panda.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-penguin.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-rabbit.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/animal-sloth.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-1-jump.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-1-stand.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-1-walk1.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-2-jump.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-2-stand.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/bunny-2-walk1.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-blue-round.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-dark-bean.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-green-pear.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-red-oval.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-white-fuzzy.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/creatures/monster-yellow-square.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/frog.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/owl.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/panda.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/penguin.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/rabbit.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/animal-pack-redux/sloth.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny1_jump.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny1_stand.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny1_walk1.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny2_jump.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny2_stand.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/jumper-pack/bunny2_walk1.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/reading/art/sources/monster-builder/detail_red_ear.png	PNG	GitHub main, GitLab main, GitLab history/*
+docs/core_catalog/tools/check_lmx_sources.exe	PE	GitLab main, GitLab history/*
+docs/drafts/runtime-server-patch/docs/runtime_server/fixtures/catalogue/sample.sqlite3	SQLite	GitLab main, GitLab history/*
+docs/spec/patterns/examples/SBCL_comparison/tools/verify_manifest.exe	PE	GitLab main, GitLab history/*
+docs/spec/tools/register_expression_slices_examples.exe	PE	GitLab main, GitLab history/*
+docs/tasks/23-Nov-2026-2/fable_merge/base-files.tar.gz	gzip	GitLab history/*
+docs/tasks/23-Nov-2026/fable_merge/base-files.tar.gz	gzip	GitLab history/*
+docs/tasks/25-Nov-2026-2/docs/core_catalog/catalog_index.json.gz	gzip	GitLab history/*
+docs/tasks/26-Nov-2026/docs/core_catalog/catalog_index.json.gz	gzip	GitLab history/*
+third_party/LMX_C99_collection_2026-11-25.tar.gz	gzip	GitLab history/*
+third_party/decNumber.zip	ZIP	GitLab main, GitLab history/*
+third_party/gmp.zip	ZIP	GitLab main, GitLab history/*
+third_party/libsodium.zip	ZIP	GitLab main, GitLab history/*
+third_party/lmx_c99_bundle/source_archives/STC-v5.0.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/cephes-60f27df395b8322c2da22c83751a2366b82d50d1.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/civetweb-1.16.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/cmpfit-1.5.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/cquadpack-1.1.1.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/curl-8.23.0.tar.xz	XZ	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/decNumber-icu-368.zip	ZIP	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/kissfft-131.1.0.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/klib-97a0fcb790b43b9e5da8994f4671021fec036f19.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/libsodium-1.0.22-stable.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/libtommath-1.3.0.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/linmath-3eef82841046507e16a0f6194a61cee2eadd34b3.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/mpdecimal-4.0.1.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/sljit-23d64b71.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/sqlite-amalgamation-3540100.zip	ZIP	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/stb-6b5799bae8a1fe3792691ef4b72ae26434c3e799.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/tinyspline-v0.6.0.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/wavelib-7f61bf592f3c470b2a7d8199431fde821d7253ac.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/source_archives/zlib-1.4.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/vendor/cephes/qfloat/bc45.zip	ZIP	GitLab history/*
+third_party/lmx_c99_bundle/vendor/cephes/qfloat/bcb5.zip	ZIP	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_16x16.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_16x16@2.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_22x22.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_22x22@2.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_32x32.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_32x32@2.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_64x64.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/civetweb_64x64@2.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/duktape-logo.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/lua-logo.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/luafilesystem-logo.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/luasqlite-logo.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/luaxml-logo.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/resources/sqlite3-logo.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/duktape-1.5.2/config/genconfig_metadata.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/duktape-1.8.0/config/genconfig_metadata.tar.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.1.5/doc/cover.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.1.5/doc/logo.gif	GIF	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.2.4/doc/logo.gif	GIF	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.2.4/doc/osi-certified-72x60.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.3.6/doc/logo.gif	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.3.6/doc/osi-certified-72x60.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.4.3/doc/logo.gif	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/src/third_party/lua-5.4.3/doc/osi-certified-72x60.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/Image_2kB.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/Image_2kB.png.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/hello_gz.txt.gz	gzip	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/00.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/01.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/02.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/03.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/04.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/05.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/06.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/07.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/08.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/09.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/10.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/11.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/12.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/13.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/14.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/15.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/16.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/17.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/18.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/19.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/20.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/21.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/22.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/23.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/24.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/25.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/26.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/27.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/28.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/29.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/30.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/31.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/32.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/33.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/34.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/35.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/36.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/37.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/38.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/39.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/40.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/41.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/42.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/43.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/44.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/45.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/46.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/47.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/48.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/49.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/50.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/51.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/52.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/53.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/54.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/55.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/56.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/57.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/58.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/59.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/60.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/61.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/62.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/63.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/64.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/65.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/66.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/67.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/68.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/69.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/70.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/71.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/72.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/73.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/74.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/75.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/76.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/77.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/78.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/79.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/80.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/81.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/82.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/83.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/84.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/85.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/86.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/87.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/88.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/89.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/90.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/91.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/92.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/93.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/94.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/95.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/96.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/97.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/98.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/civetweb/test/imagetest/99.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/libsodium/logo.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/libtommath/logs/addsub.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/libtommath/logs/expt.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/libtommath/logs/invmod.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/libtommath/logs/mult.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/mbedtls/docs/architecture/psa-thread-safety/key-slot-state-transitions.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/Figure_1.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/array.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/bitset.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/containers.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/coroutine.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/deque.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/list.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/map.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/queue.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/random.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/set.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/smap.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/sset.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/stack.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/string.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/stc/docs/pics/vector.jpg	JPEG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/docs/mkdocs/docs/img/logo.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/getting_started.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_B.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_B@2x.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_B@3x.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_B@4x.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_W.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_W@2x.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_W@3x.png	PNG	GitLab history/*
+third_party/lmx_c99_bundle/vendor/tinyspline/res/logo/TinySpline_W@4x.png	PNG	GitLab history/*
+third_party/mongoose.tar.gz	gzip	GitLab main, GitLab history/*
+third_party/mpfr.zip	ZIP	GitLab main, GitLab history/*
+third_party/sljit.zip	ZIP	GitLab main, GitLab history/*
+third_party/zlib.zip	ZIP	GitLab main, GitLab history/*

@@ -33,12 +33,16 @@ The sites above all («и сайты особенно»), and if one of these is
 
 The Bitbucket repository holds more than LMX: the author's own pages, books and pictures lie at its root. When it becomes one commit, every file of its last tree stays byte for byte; only the 7 commits before go. It and GitLab's mirror are archived whole before, as GitHub is.
 
+**What goes beside the .gz**, each by its path in `OTHER-BINARIES.tsv`. From GitHub's main 37 blobs of 34 names: `bin/l1trans.exe`, 31 pictures of docs/core_catalog/reading/art (animals, jumpers), 2 of docs/com.mtk.map/mixamanager. None is in today's main. All stay in the two archives.
+
+**refs/pull/1 to 3 stay on GitHub** and keep October to December reachable there: they cannot be pushed away.
+
 ## The order of the evening
 
 1. Opus's letter: all share and stop; the mirrors' pass has ended. `public_check.sh`.
 2. S = main of GitHub. The archives fetch it (Mac, Windows), `git fsck --full`, one checkout of S from each, the tree equal. GitLab's mirror and the Bitbucket repository are archived whole too.
 3. GitLab: history/main moved to the rewritten S; a fresh full clone of history/*: fsck, the count of commits, three trees of old dates against GitHub's.
-4. GitHub: `fast.py` with the cut; opus accepts (the tree, the map, fsck, a fresh clone); `git push --atomic --force-with-lease=refs/heads/main:<S> <N>:refs/heads/main`.
+4. GitHub: `fast.py` with the cut; the candidate goes to GitLab as the branch candidate/github-main, which I delete afterwards; opus accepts from there, with the map and the word on trial.py against fast.py (the tree, the map, fsck, a fresh clone); `git push --atomic --force-with-lease=refs/heads/main:<S> <N>:refs/heads/main`.
 5. The map of old to new is published beside; `relink.py`; the index of the site; ordinary commits.
 6. GitLab's main, with a lease; the Bitbucket site as one commit, with a lease.
 7. `public_check.sh`; fresh clones; sizes. The checkouts move to N with their uncommitted work kept; opus calls the end of the stop.

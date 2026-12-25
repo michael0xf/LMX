@@ -25,7 +25,8 @@ own not PASS 0, the classes asked by rows right; both services own (first line 5
 Changed side by the declarations rule: callback_foreign, callback_graph, left_out_by_address — each alike with the whole one of 216 (exit, output).
 The whole ones by cause: ../start3/why-whole.tsv.
 
-19:00, the graph rule (fable_pc), over 217 (join217 / 9685b27632), VERIFYING: a `…\graph(…)` call reads nothing; a read of a field `graph` is doubt unless the
+19:00, the graph rule (fable_pc), over 217 (9685b27632), VERIFIED 19:36 — READY: a `…\graph(…)` call reads nothing; a read of a field `graph` is doubt unless the
 walk knows the record holds no running root (a program's Structure, or MessageFields by its TYPE); `program_graph` and `own_top` reads are doubt; a record
 the walk does not know stays doubt. 15 road rows right (../start3). tools/lmx_dev/acceptance_by_tool_wsl.sh: LMX_KEEP=0 keeps of a green case only its
-verdict, outputs and class line. The whole table runs.
+verdict, outputs and class line. The whole table: 965 of 965 (with main's table), own 627, whole 245, own not PASS 0, asked classes 26 of 26;
+of the 280 whole in 217, 29 own now, each alike.

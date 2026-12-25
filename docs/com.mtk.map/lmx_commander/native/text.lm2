@@ -1,4 +1,6 @@
 include: "<port_operations.h>"
+include: "<wchar.h>"
+include: "<wctype.h>"
 
 # Byte ranges refer to an immutable source descriptor or to an append-only
 # edit buffer. The line index grows on demand. The cursor is a Unicode scalar
@@ -32,6 +34,8 @@ CmdText:
         scanned :longlong 0
         offset :longlong 0
         last :longlong 0
+        caseless :int 0
+        other :int -1
         row :int 0
         column :int 0
     ---
@@ -720,12 +724,71 @@ CmdText:
                     return: CmdText\edit\insert("\r\n")
                 return: CmdText\edit\insert("\n")
             return: -1
+    # One folded scalar per input scalar. Preserve byte offsets in the source
+    # and keep ordinary CmdText searches case-sensitive unless requested.
+    fold:
+        needle :@char
+        return: int
+        first:
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            width :size_t c.mbrtowc(@letter needle 4U @state)
+            if: width = 0U || width > 4U
+                return: -1
+            lower :c.wchar_t (cast: (c.wchar_t) c.towlower(letter))
+            if: lower = letter
+                lower := (cast: (c.wchar_t) c.towupper(letter))
+            out :[32]char
+            if: c.wcrtomb(@out[0] lower @state) != width || out[0] = needle[0]
+                return: -1
+            return: out[0] & 255
+    folded:
+        pos :longlong
+        needle :@char
+        n :int
+        return: int
+        same:
+            if: n > 4096
+                return: 0
+            local :[4096]char
+            buf :@char CmdText\span\get(pos)
+            if: buf = 0
+                return: 0
+            if: CmdText\State\available < n
+                start :int 0
+                while: start < n
+                    chunk :@char CmdText\span\get(pos + start)
+                    if: chunk = 0
+                        return: 0
+                    amount :int CmdText\State\available
+                    if: amount > n - start
+                        amount := n - start
+                    c.memcpy(@local[start] chunk (cast: (size_t) amount))
+                    start += amount
+                buf := @local[0]
+            i :int 0
+            a :c.mbstate_t sys.c\zero(c.mbstate_t)
+            b :c.mbstate_t sys.c\zero(c.mbstate_t)
+            left :c.wchar_t sys.c\zero(c.wchar_t)
+            right :c.wchar_t sys.c\zero(c.wchar_t)
+            while: i < n
+                rest :size_t (cast: (size_t) (n - i))
+                leftSize :size_t c.mbrtowc(@left buf + i rest @a)
+                rightSize :size_t c.mbrtowc(@right needle + i rest @b)
+                if: leftSize = 0U || leftSize > rest || leftSize != rightSize
+                    return: 0
+                if: c.towlower(left) != c.towlower(right)
+                    return: 0
+                i += (cast: (int) leftSize)
+            return: 1
     match:
         pos :longlong
         text :@char
         n :int
         return: int
         same:
+            if: CmdText\State\caseless
+                return: CmdText\folded\same(pos text n)
             i :int 0
             while: i < n
                 buf :@char CmdText\span\get(pos + i)
@@ -753,7 +816,13 @@ CmdText:
                 if: buf = 0
                     return: -2
                 amount :int CmdText\State\available
+                if: CmdText\State\other >= 0 && amount > 512
+                    amount := 512
                 found :@char (cast: (@char) c.memchr(buf needle[0] (cast: (size_t) amount)))
+                if: CmdText\State\other >= 0
+                    extra :@char (cast: (@char) c.memchr(buf CmdText\State\other (cast: (size_t) amount)))
+                    if: extra != 0 && (found = 0 || extra < found)
+                        found := extra
                 if: found = 0
                     pos += amount
                 else:
@@ -768,6 +837,15 @@ CmdText:
         needle :@char
         direction :int
         return: int
+        ignoreCase:
+            if: needle = 0 || needle[0] = 0
+                return: -1
+            CmdText\State\caseless := 1
+            CmdText\State\other := CmdText\fold\first(needle)
+            rc :int CmdText\search\find(needle direction)
+            CmdText\State\caseless := 0
+            CmdText\State\other := -1
+            return: rc
         find:
             if: CmdText\State\source = 0 || needle = 0 || needle[0] = 0
                 return: -1

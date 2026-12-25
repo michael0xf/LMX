@@ -1,0 +1,23 @@
+# a C record with a tag, stated by its layout entry: `struct tm` declared, zeroed, a field written and read, its address handed to C
+include: "<stddef.h>"
+include: "<time.h>"
+
+layout:
+    tm:
+        foreign: "<time.h>" "struct tm"
+        tm_sec :int, tm_min :int, tm_hour :int, tm_mday :int, tm_mon :int, tm_year :int
+---
+CTagTm:
+    import: @layout
+    return: int
+    run:
+        t :c.tm sys.c\zero(c.tm)
+        t\tm_year := 126
+        t\tm_mon := 11
+        t\tm_mday := 25
+        t\tm_hour := 12
+        if: c.mktime(@t) = -1
+            return: 1
+        year :int t\tm_year
+        return: year - 126
+end: CTagTm

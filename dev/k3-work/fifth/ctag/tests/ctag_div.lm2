@@ -1,0 +1,15 @@
+# a C record with no tag: no name given, the entry's own name is the C name (`div_t`)
+include: "<stdlib.h>"
+
+layout:
+    div_t:
+        foreign: "<stdlib.h>"
+        quot :int, rem :int
+---
+CTagDiv:
+    import: @layout
+    return: int
+    run:
+        d :c.div_t c.div(7 2)
+        return: d\quot * 10 + d\rem
+end: CTagDiv

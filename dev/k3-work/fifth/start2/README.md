@@ -24,3 +24,8 @@ walked and asking; a method's declarations ask for the method (`declarations_of`
 own not PASS 0, the classes asked by rows right; both services own (first line 55 and 56 ms). The whole table translated: own 594 of 864 products.
 Changed side by the declarations rule: callback_foreign, callback_graph, left_out_by_address — each alike with the whole one of 216 (exit, output).
 The whole ones by cause: ../start3/why-whole.tsv.
+
+19:00, the graph rule (fable_pc), over 217 (join217 / 9685b27632), VERIFYING: a `…\graph(…)` call reads nothing; a read of a field `graph` is doubt unless the
+walk knows the record holds no running root (a program's Structure, or MessageFields by its TYPE); `program_graph` and `own_top` reads are doubt; a record
+the walk does not know stays doubt. 15 road rows right (../start3). tools/lmx_dev/acceptance_by_tool_wsl.sh: LMX_KEEP=0 keeps of a green case only its
+verdict, outputs and class line. The whole table runs.

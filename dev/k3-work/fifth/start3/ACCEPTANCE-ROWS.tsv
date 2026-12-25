@@ -7,3 +7,11 @@ root_running	root_running.lm2	RootRunning\run	0	whole: the program takes its gra
 door_road	door_road.lm2	DoorRoad\run	abort	own: says=fault of the classification; a door set through the address of the member stops by words
 callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
 callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	own: (a row already in the table: this note) a foreign thread calls the handler: words
+named_graph	named_graph.lm2	NamedGraph\run	0	own: a method named graph is called
+letter_graph	letter_graph.lm2	LetterGraph\run	0	own: the field graph of a message record
+built_graph	built_graph.lm2	BuiltGraph\run	0	own: a graph built from a document and used (Builder\arena_root\graph)
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+getter_call	getter_call.lm2	GetterCall\run	0	whole: the program calls the getter of the Thread graph
+getter_through	getter_through.lm2	GetterThrough\run	0	whole: the getter through a method of the program
+getter_handed	getter_handed.lm2	GetterHanded\run	0	whole: the address of the getter is handed on
+named_graph_struct	named_graph_struct.lm2	NamedGraphStruct\run	0	own: a method named graph returns a Structure of the program

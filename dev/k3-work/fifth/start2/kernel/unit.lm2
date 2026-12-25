@@ -631,14 +631,6 @@ immutable:
                 refused@ := longer
                 return: 0
         ---
-        state_root_to_int:
-            state :@WalkState
-            root :@KernelLmx
-            key :@LowerText
-            return: int
-            # the unit by reach (opus, 19 December: the executor of sys\compile starts at S and writes what the calls reach, each method once): the methods named by LMX_FLAT_START go on the work list of the
-            # state, each method that is written puts the callees of its calls on it (Walk reached), and the loop ends where the list is written. Each group has a sink of its own, with its header and DATA, and the
-            # sinks are put together by module at the end, the modules and the groups in the order they were first reached. 0, or 1 where
         # memory is short or a start names no method. The operator's route reads no environment (U4,
         # dev/k3-actors/fable/SILENT-LOSSES-20261220.md: the product depends on its arguments alone): the seam calls the method below with
         # no start; `reach` is the shadow's test's (tests/walk_shadow.lm2), which names its starts by LMX_FLAT_START
@@ -723,6 +715,7 @@ immutable:
                         LowerOut\text_word_to_int\add(r0made "(thread)\n")
                     state\callee := 0
                     state\form := 0
+                    state\form_sentence := 0
                     state\ruled := 0
                     state\top := 0U
                     r0body :@LowerText LowerOut\to_ref_text\new()
@@ -1582,7 +1575,7 @@ immutable:
                         if: own_answer != 0
                             why :@char "an input of the group has no TYPE text for the header of its functions"
                             # a refusal of the context input, and of a check that would have to be executed, is told by its note (CONTEXT-INPUT-20261221.md, section 5; CORE 0.7)
-                            if: state\form != 0 && (Memory\left_right_count\compare(state\form "context" 7U) = 0 || Memory\left_right_count\compare(state\form "test (" 6U) = 0)
+                            if: state\form != 0 && (Memory\left_right_count\compare(state\form "context" 7U) = 0 || Memory\left_right_count\compare(state\form "test (" 6U) = 0 || Memory\left_right_count\compare(state\form "a Structure declares" 20U) = 0)
                                 why := state\form
                             Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                             return: 1
@@ -1894,9 +1887,10 @@ immutable:
                 rule :@LowerText LowerOut\to_ref_text\new()
                 if: rule = 0
                     return: 1
-                if: state\ruled = 0
-                    LowerOut\text_word_to_int\add(rule "a form is not written yet: ")
-                LowerOut\text_word_to_int\add(rule state\form)
+                if: state\form_sentence = 0
+                    LowerOut\text_word_to_int\add(rule state\form)
+                if: state\form_sentence != 0
+                    LowerOut\text_word_to_int\add(rule state\form_sentence)
                 if: state\form_name != 0
                     LowerOut\text_char_to_int\put(rule ' ')
                     LowerOut\text_lmx_to_int\add(rule state\form_name)
@@ -2053,6 +2047,7 @@ immutable:
                     state\rows\used := 0U
                     state\rows\bytes[0] := 0
                 state\form := 0
+                state\form_sentence := 0
                 state\ruled := 0
                 state\top := 0U
                 cell :@WalkType Walk\state_to_ref_type\cell(state)
@@ -2074,6 +2069,7 @@ immutable:
                     if: text = 0
                         return: 1
                     state\form := 0
+                    state\form_sentence := 0
                     state\ruled := 0
                     # the cell of the root stays at the bottom of the stack: the writer checks the TYPE of a node by walking it into a cell above
                     state\top := 1U
@@ -2145,6 +2141,7 @@ immutable:
                 Walk\state_node_text_to_int\written(state (cast: (@KernelLmx) slot@) made)
                 LowerOut\text_word_to_int\add(made ":\n")
                 state\form := 0
+                state\form_sentence := 0
                 state\ruled := 0
                 state\top := 0U
                 # the body is written first, since its calls decide which locals stand at the head of the method (the places of other modules that they give by address)

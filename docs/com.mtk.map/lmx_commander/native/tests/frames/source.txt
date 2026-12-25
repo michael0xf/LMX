@@ -4,7 +4,7 @@ Left         Files         Commands      Terminals    Tools         Options     
   1 /..                                             1 Глава:
   2  view.lm2                                       2     ёж :int 42 # comment
   3  view.lm3                                       3     note: "😀 " # text
-  4  view.lmx                                       4
+  4  view.lmx
   5  view.txt
   6  x.lm2
   7  y.LM3

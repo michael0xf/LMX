@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-Terminals   Alt+B Bookmark   Del Remove         /demo/Right
+Left > Terminals   Alt+B Bookmark   Del Remove  /demo/Right
   1  Left                                         1 /..
   2  Right                                        2  old.lmx
   3  PTY #1 cat -n                                3  заказ.lmx

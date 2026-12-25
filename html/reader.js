@@ -535,6 +535,38 @@
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
   }
 
+  // THE PUBLISHED COPY. A copy of this site may not serve a file that the published site has (a host that refuses the file, a mirror that lags behind): the
+  // same path is then taken from the published GitHub site, and the page says so. A file missing there too gives the answer of this site, as before.
+  const publishedSite = new URL("https://michael0xf.github.io/LMX/");
+  const takenFromPublished = new Map();
+  async function siteFetch(address, options) {
+    const response = await fetch(address, options);
+    const wanted = new URL(address, site).href;
+    if ((response.status !== 403 && response.status !== 404) || !wanted.startsWith(site.href) || site.href === publishedSite.href) return response;
+    const copy = new URL(wanted.slice(site.href.length), publishedSite);
+    let published;
+    try {
+      published = await fetch(copy.href, options);
+    } catch {
+      return response;
+    }
+    if (!published.ok) return response;
+    takenFromPublished.set(wanted.split("#")[0], copy.href);
+    return new Response(await published.arrayBuffer(), {status: published.status, headers: published.headers});
+  }
+  function tellPublished(url) {
+    const copy = takenFromPublished.get(new URL(url, site).href.split("#")[0]);
+    if (!copy) return;
+    const note = document.createElement("p");
+    note.className = "published-copy";
+    note.append(t("This site does not serve the file; it is shown from the published GitHub site: ", "Этот сайт не отдаёт файл; он показан с опубликованного сайта GitHub: "));
+    const link = document.createElement("a");
+    link.href = copy;
+    link.textContent = copy;
+    note.append(link);
+    section.before(note);
+  }
+
   let sourceLinks, sourceLinksRequest;
   function loadSourceLinks() {
     if (!sourceLinksRequest) {
@@ -962,7 +994,7 @@
     const reference = !known && links?.parseRepositorySource?.(source, { siteUrl: site, revision: pinned });
     if (pinned && !reference) throw new Error("Invalid repository source or revision");
     if (links && reference && (pinned || reference.origin === "github" || !/\.md$/i.test(reference.path))) {
-      const loaded = await links.loadRepositorySource({ ...reference, hash: address.hash || reference.hash }, { siteUrl: site });
+      const loaded = await links.loadRepositorySource({ ...reference, hash: address.hash || reference.hash }, { siteUrl: site, fetch: siteFetch });
       document.title = reference.path.split("/").pop() + " · LMX";
       if (loaded.reference.hash && loaded.reference.hash !== address.hash) {
         const normalized = new URL(location.href);
@@ -972,10 +1004,11 @@
       const github = links.sourceGitHubUrl(loaded.reference);
       section.dataset.navigationArrivalHash = loaded.reference.hash || address.hash;
       await show(loaded.text, loaded.url, loaded.modified, /\.md$/i.test(reference.path), null, null, reference.path, github?.href);
+      tellPublished(loaded.url);
       return;
     }
     if (key === "patterns" || (/\.md$/i.test(source.pathname) && source.href.startsWith(patternsDir.href))) {
-      const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
+      const manifest = await siteFetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
       if (!manifest.ok) throw new Error("HTTP " + manifest.status + " " + manifest.url);
       patternDocuments = new Set(await manifest.json());
     }
@@ -998,7 +1031,7 @@
     if (!known && !projectText(source)) throw new Error("Document outside the published project or unsupported file type");
     let response;
     try {
-      response = await fetch(source, {cache: "no-cache"});
+      response = await siteFetch(source, {cache: "no-cache"});
     } catch (error) {
       error.message = (error.message || "NetworkError") + " · " + source.href;
       throw error;
@@ -1006,6 +1039,7 @@
     if (!response.ok) throw new Error("HTTP " + response.status + " · " + source.href);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
     await show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
+    tellPublished(source);
   }
   load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + (lang === "ru" && error.messageRu || error.message) + ")"));
 })();

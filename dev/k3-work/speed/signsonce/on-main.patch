@@ -1,0 +1,89 @@
+diff --git a/kernel-3/kernel/layout.lm2 b/kernel-3/kernel/layout.lm2
+index 7445e16..f428c34 100644
+--- a/kernel-3/kernel/layout.lm2
++++ b/kernel-3/kernel/layout.lm2
+@@ -94,6 +94,9 @@ immutable:
+             type_index :@@
+             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
+             root_marks :@@
++            # the derived table of the signs, the cell of its rows (the count before them), 0 until Operations arena_to_ref_sign makes it from the language's rows and
++            # this arena's spellings; it never answers what making it anew would not; made again after a revert, a collection or a join dropped it (Names forget)
++            signs_cache :@@
+             # the numeric class of the system TYPE `decimal`: a number that no sign of C computes and that a conversion reaches only by a row of the table
+             decimal_class :@KernelLmx
+             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
+diff --git a/kernel-3/kernel/types.lm2 b/kernel-3/kernel/types.lm2
+index 9a11e1b..995775b 100644
+--- a/kernel-3/kernel/types.lm2
++++ b/kernel-3/kernel/types.lm2
+@@ -116,6 +116,9 @@ immutable:
+                     roots\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                     if: roots\root_marks = 0
+                         return: 0
++                    roots\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
++                    if: roots\signs_cache = 0
++                        return: 0
+                     roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                     if: roots\native = 0
+                         return: 0
+@@ -1405,6 +1408,9 @@ immutable:
+                 into\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+                 if: into\root_marks = 0
+                     return: 1
++                into\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
++                if: into\signs_cache = 0
++                    return: 1
+                 into\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+                 if: into\native = 0
+                     return: 1
+diff --git a/kernel-3/kernel/names.lm2 b/kernel-3/kernel/names.lm2
+index 400470f..4890952 100644
+--- a/kernel-3/kernel/names.lm2
++++ b/kernel-3/kernel/names.lm2
+@@ -742,6 +742,7 @@ immutable:
+                 (roots\spellings_index)@ := 0
+                 (roots\native_index)@ := 0
+                 (roots\root_marks)@ := 0
++                (roots\signs_cache)@ := 0
+                 arena\binds := arena\binds + 1U
+                 # the remembered answers (kernel/printer.lm2 field) are emptied too: after this an address can be given out again
+                 if: arena\memo != 0
+diff --git a/kernel-3/kernel/operations.lm2 b/kernel-3/kernel/operations.lm2
+index dffb7fa..0c421ea 100644
+--- a/kernel-3/kernel/operations.lm2
++++ b/kernel-3/kernel/operations.lm2
+@@ -123,6 +123,20 @@ immutable:
+             table:
+                 # the rows are counted first (with no table), then written into a table of exactly that number
+                 count@ := 0U
++                # the rows made before in this arena, copied: the caller owns what it gets and frees it
++                cache :@@ 0
++                if: arena != 0 && arena\root != 0
++                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
++                    cache := roots\signs_cache
++                if: cache != 0 && cache@ != 0
++                    held :@byte (cast: (@byte) cache@)
++                    rows :size_t ((cast: (@size_t) held)@)
++                    copy :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(rows sizeof(ExpressionSign)))
++                    if: copy = 0
++                        return: 0
++                    Memory\destination_source_count\copy((cast: (@byte) copy) held + sizeof(@) rows * sizeof(ExpressionSign))
++                    count@ := rows
++                    return: copy
+                 if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
+                     return: 0
+                 signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
+@@ -132,6 +146,13 @@ immutable:
+                 if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
+                     Memory\address\free(signs)
+                     return: 0
++                # keeping them is only a saving: where there is no room the next ask makes them again
++                if: cache != 0
++                    made :@byte Arena\arena_count_alignment\allocate(arena sizeof(@) + count@ * sizeof(ExpressionSign) sys.alignof(@))
++                    if: made != 0
++                        (cast: (@size_t) made)@ := count@
++                        Memory\destination_source_count\copy(made + sizeof(@) (cast: (@byte) signs) count@ * sizeof(ExpressionSign))
++                        cache@ := (cast: (@) made)
+                 return: signs
+         ---
+         arena_signs_count_to_int:

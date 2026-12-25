@@ -3,7 +3,7 @@ include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
 
-# THE TYPE ALONE (opus, 24 December; haiku's tc_02): []decimal as an input, an element returned, a copy with its own elements; the program names the package (packages: numbers) and nothing of its C
+# THE TYPE ALONE (opus, 24 December; haiku's tc_02): []decimal as an input, an element returned, a copy with its own elements; the program names the package (packages: number) and nothing of its C
 
 DecimalTypeArray:
     import: @layout

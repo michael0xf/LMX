@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# `op=`, `++`, `--` of a decimal place by the library's methods over the place's address (packages: numbers): the place is computed once (the index's own `++` moves once)
+# `op=`, `++`, `--` of a decimal place by the library's methods over the place's address (packages: number): the place is computed once (the index's own `++` moves once)
 DecimalPlaces:
     return: int
     is:

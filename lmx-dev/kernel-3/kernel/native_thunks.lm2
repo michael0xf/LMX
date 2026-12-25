@@ -248,8 +248,12 @@ immutable:
             fnptr:
                 i :size_t 0U
                 while: i + 7U + size + 2U <= text\used
-                    # the first byte is asked before the comparison: `f` begins the keyword, so a position with any other byte costs no call of compare (the same answer)
-                    if: text\bytes[i] = 'f' && Memory\left_right_count\compare(text\bytes + i "fnptr: " 7U) = 0 && Memory\left_right_count\compare(text\bytes + i + 7U word size) = 0 && text\bytes[i + 7U + size] = ' '
+                    # asked for every word of every signature: the next `f`, which begins the keyword, is found by the library, not byte by byte
+                    met :@char c.memchr(text\bytes + i 'f' text\used - i - 7U - size - 1U)
+                    if: met = 0
+                        return: 0
+                    i := (cast: (size_t) (met - text\bytes))
+                    if: Memory\left_right_count\compare(met "fnptr: " 7U) = 0 && Memory\left_right_count\compare(met + 7U word size) = 0 && met[7U + size] = ' '
                         return: 1
                     i := i + 1U
                 return: 0
@@ -263,11 +267,13 @@ immutable:
             line:
                 at :size_t 0U
                 while: at < lines\used
-                    if: at + size < lines\used && lines\bytes[at + size] = ' ' && Memory\left_right_count\compare(lines\bytes + at name size) = 0
+                    if: at + size < lines\used && lines\bytes[at + size] = ' ' && lines\bytes[at] = name[0] && Memory\left_right_count\compare(lines\bytes + at name size) = 0
                         return: at
-                    while: at < lines\used && lines\bytes[at] != '\n'
-                        at := at + 1U
-                    at := at + 1U
+                    # a line is asked for every name: its end is found by the library
+                    met :@char c.memchr(lines\bytes + at '\n' lines\used - at)
+                    if: met = 0
+                        return: lines\used
+                    at := (cast: (size_t) (met - lines\bytes)) + 1U
                 return: lines\used
         ---
         text_count_to_int:

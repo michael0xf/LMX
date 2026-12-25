@@ -1,4 +1,4 @@
-# A MACHINE INTEGER OF ANY TYPE GOES INTO `bigint` EXACTLY (packages: numbers): into a place, beside a sign, in a comparison, by op=; the edges: the least long long, the greatest unsigned long long, and an unsigned value
+# A MACHINE INTEGER OF ANY TYPE GOES INTO `bigint` EXACTLY (packages: number): into a place, beside a sign, in a comparison, by op=; the edges: the least long long, the greatest unsigned long long, and an unsigned value
 # past the signed range, which must not come out negative. Every number computed by Python. The exit is the number of the first check that fails.
 BigintIntegers:
     return: int

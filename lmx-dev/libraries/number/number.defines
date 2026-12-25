@@ -1,6 +1,6 @@
-# numbers: the decNumber library, third_party/lmx_c99_compact/vendor/decnumber (its headers decContext.h and decQuad.h, and the wrapper
+# number: the decNumber library, third_party/lmx_c99_compact/vendor/decnumber (its headers decContext.h and decQuad.h, and the wrapper
 # lmx_decquad.c that the module includes). It was the -I of every case until packages.sh took over (read by packages.sh: the rows of
 # default for every machine; the include folder is from the folder of the libraries).
 default.include=decnumber
-# bigint: LibBF, third_party/lmx_c99_compact/vendor/libbf, and the wrapper lmx_bigint.c that the module BigInt includes
+# bigint: LibBF, third_party/lmx_c99_compact/vendor/libbf, and the wrapper lmx_bigint.c that the module number\bigint includes
 default.include=libbf

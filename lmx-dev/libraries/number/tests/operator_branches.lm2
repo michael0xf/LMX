@@ -12,7 +12,7 @@ Add:
             right :decimal
             return: decimal
             add:
-                return: Decimal\left_right_to_decimal\add(left right)
+                return: number.decimal\left_right_to_decimal\add(left right)
 
 Less:
     case:
@@ -21,7 +21,7 @@ Less:
             right :decimal
             return: int
             less:
-                return: Decimal\left_right_to_int\less(left right)
+                return: number.decimal\left_right_to_int\less(left right)
 
 NumbersOperatorBranches:
     return: int

@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# `+ - * /` of two decimals is the library's method; with `packages: numbers` the values are known beforehand: 0.10 + 0.20 is 0.30, 1 / 3 is 34 threes
+# `+ - * /` of two decimals is the library's method; with `packages: number` the values are known beforehand: 0.10 + 0.20 is 0.30, 1 / 3 is 34 threes
 DecimalSigns:
     return: int
     run:

@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# a decimal beside an int: the int goes to decimal by the library (exactly), the result is a decimal; packages: numbers
+# a decimal beside an int: the int goes to decimal by the library (exactly), the result is a decimal; packages: number
 DecimalBesideInt:
     return: int
     run:

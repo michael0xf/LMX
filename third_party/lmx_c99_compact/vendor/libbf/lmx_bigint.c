@@ -74,7 +74,7 @@ static size_t lmx_bigint_apply(int op, const uint32_t *a, size_t a_count, const 
     return count;
 }
 
-/* a ** n with an int n, by the rule of `int ** int` (libraries/numbers/power.lm2): a negative n is 1 / a ** -n */
+/* a ** n with an int n, by the rule of `int ** int` (libraries/number/number.lm2, `number.power`): a negative n is 1 / a ** -n */
 static size_t lmx_bigint_power(const uint32_t *a, size_t a_count, int n, uint32_t **out)
 {
     bf_context_t context;

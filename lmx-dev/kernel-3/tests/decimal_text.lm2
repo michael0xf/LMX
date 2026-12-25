@@ -1,22 +1,22 @@
 include: "<stddef.h>"
 include: "<string.h>"
 
-# a decimal's text and back by the library (packages: numbers): the other direction of text_to_decimal
+# a decimal's text and back by the library (packages: number): the other direction of text_to_decimal
 DecimalText:
     return: int
     run:
         text :[43]char
         d :decimal 0.10
-        Decimal\decimal_to_text\write(d @text[0])
+        number.decimal\decimal_to_text\write(d @text[0])
         if: c.strcmp(@text[0] "0.10") != 0
             return: 1
         big :decimal -12345678901234567890.5
-        Decimal\decimal_to_text\write(big @text[0])
+        number.decimal\decimal_to_text\write(big @text[0])
         if: c.strcmp(@text[0] "-12345678901234567890.5") != 0
             return: 2
         third :decimal 1
         third := third / 3
-        Decimal\decimal_to_text\write(third @text[0])
+        number.decimal\decimal_to_text\write(third @text[0])
         if: c.strcmp(@text[0] "0.3333333333333333333333333333333333") != 0
             return: 3
         return: 0

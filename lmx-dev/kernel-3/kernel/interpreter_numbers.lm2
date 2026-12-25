@@ -16,9 +16,9 @@ immutable:
                 if: type = 0
                     return: 0
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
-                    return: "Decimal"
+                    return: "number\\decimal"
                 if: Types\arena_type_to_int\bigint_cell(arena type) != 0
-                    return: "BigInt"
+                    return: "number\\bigint"
                 return: 0
         ---
         state_rule_to_int:
@@ -64,14 +64,14 @@ immutable:
             # failures is not called by its row (row_thunks: bits of `takes`), so nothing is ever written to the place of a failure and none is given
             called:
                 path :[128]char
-                c.snprintf(@path[0] 128U "%s\\%s\\%s" module group method)
+                c.snprintf(@path[0] 128U "%s_%s\\%s" module group method)
                 row :@KernelNativeRow InterpreterNumbers\path_to_ref_row\ready(@path[0])
                 if: row = 0
-                    if: module@ = 'P'
-                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Power")
-                    if: module@ = 'B'
-                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): BigInt")
-                    return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                    if: (module + 7)@ = 'p'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.power")
+                    if: (module + 7)@ = 'b'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.bigint")
+                    return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: number): number.decimal")
                 thunks :@@ (cast: (@@) c.lm_native_thunks)
                 thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
                 own :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_program_rows)
@@ -142,7 +142,7 @@ immutable:
                     exponent :@int (cast: (@int) (room + 3U * sizeof(ldouble)))
                     exponent@ := n
                     actuals[1] := (cast: (@) exponent)
-                flow :int InterpreterNumbers\state_module_group_method\called(state "Power" group method actuals made)
+                flow :int InterpreterNumbers\state_module_group_method\called(state "number\\power" group method actuals made)
                 if: flow != Interpreter\flows\next
                     Memory\address\free(room)
                     return: flow
@@ -198,7 +198,7 @@ immutable:
                 if: made = 0
                     Memory\address\free(copied)
                     return: Interpreter\flows\memory
-                flow :int InterpreterNumbers\state_module_group_method\called(state "BigInt" "text_to_bigint" "from" @actuals[0] (cast: (@) made))
+                flow :int InterpreterNumbers\state_module_group_method\called(state "number\\bigint" "text_to_bigint" "from" @actuals[0] (cast: (@) made))
                 Memory\address\free(copied)
                 if: flow = Interpreter\flows\next
                     flow := InterpreterNumbers\type_cell_value_to_int\held(whole_type made value)
@@ -341,7 +341,7 @@ immutable:
                         group := "left_int_to_bigint"
                         method := "power"
                     if: big = 0 && Printer\arena_name_word\equals(arena word "**") != 0
-                        module := "Power"
+                        module := "number\\power"
                         group := "case_decimal"
                         method := "by"
                     if: method = 0
@@ -424,11 +424,11 @@ immutable:
                     written := written | 2
                 if: (written & 1) != 0
                     pairs :[]@char ["left_right_to_decimal" "add" "left_right_to_decimal" "subtract" "left_right_to_decimal" "multiply" "left_right_to_decimal" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_decimal" "from" "text_to_decimal" "from" "value_to_decimal" "negate"]
-                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "Decimal" (cast: (@@) @pairs[0]) 26U) != 0
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\decimal" (cast: (@@) @pairs[0]) 26U) != 0
                         return: 1
                 if: (written & 2) != 0
                     wholes :[]@char ["left_right_to_bigint" "add" "left_right_to_bigint" "subtract" "left_right_to_bigint" "multiply" "left_right_to_bigint" "divide" "left_right_to_bigint" "remainder" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_bigint" "from" "value_to_bigint" "negate"]
-                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "BigInt" (cast: (@@) @wholes[0]) 26U) != 0
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\bigint" (cast: (@@) @wholes[0]) 26U) != 0
                         return: 1
                 return: 0
         ---

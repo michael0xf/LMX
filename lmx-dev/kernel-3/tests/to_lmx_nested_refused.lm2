@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+Root:
+    A:
+        next :@B 0
+    B:
+        v :int 7
+ToLmxNested:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        Root\A\next := @(Root\B)
+        text :@KernelLmx sys.toLmx(arena @Root)
+        if: text != 0
+            return: 4
+        return: 0

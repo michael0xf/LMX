@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+DotPackageMethod:
+    import: @layout
+    return: int
+    run:
+        if: toy.nothing\of(10) != 5
+            return: 2
+        return: 0

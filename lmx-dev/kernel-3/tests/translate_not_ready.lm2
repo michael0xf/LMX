@@ -1,0 +1,47 @@
+# A PLACE THAT HAS NO VALUE AND THAT EVERY RUN READS (25 December 2026): refused by words, where 0 was read in silence. A read under a condition is no reason to refuse (LMX_semantics 17.3.4, «a missing source
+# fails when its use is reached»): not_ready. Each text is sent to sys.translate; the number of the one that failed, 0 where all are right
+TranslateNotReady:
+    import: @layout
+    source_words:
+        source :@char
+        # the words of the refusal that is expected, 0 where none is
+        words :@char
+        return: int
+        # 1 where the translation answers as expected
+        answers:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: words = 0
+                return: (cast: (int) (length(answer\errors) = 0U))
+            if: length(answer\errors) = 0U
+                return: 0
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            count :size_t Memory\text\measure(words)
+            if: first\rule = 0 || length(first\rule) < count
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare(first\rule\storage words count) = 0))
+    ---
+    return: int
+    run:
+        # a method of a group inside reads the place whose value it gives
+        if: TranslateNotReady\source_words\answers("Main:\n    r :int P\\read()\n    P:\n        return: int\n        read:\n            return: r\n        other:\n            return: 5\n    return: int\n    go:\n        return: r\nMain\\go()\n" "the declared value of a place needs that place before it has a value") = 0
+            return: 1
+        # a method of the group itself does
+        if: TranslateNotReady\source_words\answers("Main:\n    r :int calc()\n    return: int\n    calc:\n        return: r + 1\n    go:\n        return: r\nMain\\go()\n" "the declared value of a place needs that place before it has a value") = 0
+            return: 2
+        # an input with no value, read by a method called by a path
+        if: TranslateNotReady\source_words\answers("R:\n    int: unit holder\n    return: int\n    line:\n        return: int\n        write:\n            return: holder\n    check:\n        int: name holder\n        return: int\n        write:\n            return: name + holder\n    include_text:\n        return: line\\write()\n    scalar_text:\n        return: check\\write(2 3)\n    direct:\n        return: holder\nR\\include_text()\n" "the call leaves out an input that the method reads and that has no value") = 0
+            return: 3
+        # the same, read by the method called itself
+        if: TranslateNotReady\source_words\answers("R:\n    int: unit holder\n    return: int\n    line:\n        return: int\n        write:\n            return: holder\n    check:\n        int: name holder\n        return: int\n        write:\n            return: name + holder\n    include_text:\n        return: line\\write()\n    scalar_text:\n        return: check\\write(2 3)\n    direct:\n        return: holder\nR\\direct()\n" "the call leaves out an input that the method reads and that has no value") = 0
+            return: 4
+        return: 0
+end: TranslateNotReady

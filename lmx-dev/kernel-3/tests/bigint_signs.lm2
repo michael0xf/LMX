@@ -1,4 +1,4 @@
-# The signs of `bigint` (packages: numbers): each is a method of the library BigInt. Every expected number computed by Python. The exit is the number of the first check that fails.
+# The signs of `bigint` (packages: number): each is a method of the library BigInt. Every expected number computed by Python. The exit is the number of the first check that fails.
 BigintSigns:
     fact:
         n :int

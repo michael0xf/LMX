@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 include: "<string.h>"
 
-# THE TYPE `real`, slice 1 (packages: numbers): a written number goes into a place by its spelling, the nearest of 113 bits; a copy, an assignment, an input, a result, a local field, an element of an Array;
+# THE TYPE `real`, slice 1 (packages: number): a written number goes into a place by its spelling, the nearest of 113 bits; a copy, an assignment, an input, a result, a local field, an element of an Array;
 # the text of a value is the fewest digits that read back. The exit is the number of the first check that fails.
 RealPlaces:
     return: int
@@ -15,46 +15,46 @@ RealPlaces:
         x :real 0.1
         y :real x
         x := -2.5
-        Real\real_to_text\write(x @out[0])
+        number.real\real_to_text\write(x @out[0])
         if: c.strcmp(@out[0] "-2.5") != 0
             return: 1
-        Real\real_to_text\write(y @out[0])
+        number.real\real_to_text\write(y @out[0])
         if: c.strcmp(@out[0] "0.1") != 0
             return: 2
         big :real 1e30
-        Real\real_to_text\write(big @out[0])
+        number.real\real_to_text\write(big @out[0])
         if: c.strcmp(@out[0] "1000000000000000000000000000000") != 0
             return: 3
         many :real 123456789012345678901234567890123456789
-        Real\real_to_text\write(many @out[0])
+        number.real\real_to_text\write(many @out[0])
         if: c.strcmp(@out[0] "123456789012345678901234567890123460000") != 0
             return: 4
         hex :real 0x1.8p+2
-        Real\real_to_text\write(hex @out[0])
+        number.real\real_to_text\write(hex @out[0])
         if: c.strcmp(@out[0] "6") != 0
             return: 5
         octal :real 0123
-        Real\real_to_text\write(octal @out[0])
+        number.real\real_to_text\write(octal @out[0])
         if: c.strcmp(@out[0] "83") != 0
             return: 6
         nought :real -0.0
-        Real\real_to_text\write(nought @out[0])
+        number.real\real_to_text\write(nought @out[0])
         if: c.strcmp(@out[0] "-0") != 0
             return: 7
         past :real 1e99999
-        Real\real_to_text\write(past @out[0])
+        number.real\real_to_text\write(past @out[0])
         if: c.strcmp(@out[0] "inf") != 0
             return: 8
         z :real RealPlaces\take\same(y)
-        Real\real_to_text\write(z @out[0])
+        number.real\real_to_text\write(z @out[0])
         if: c.strcmp(@out[0] "0.1") != 0
             return: 9
         w :real RealPlaces\take\same(.5)
-        Real\real_to_text\write(w @out[0])
+        number.real\real_to_text\write(w @out[0])
         if: c.strcmp(@out[0] "0.5") != 0
             return: 10
         u :real RealPlaces\take\same(RealPlaces\take\same(-7))
-        Real\real_to_text\write(u @out[0])
+        number.real\real_to_text\write(u @out[0])
         if: c.strcmp(@out[0] "-7") != 0
             return: 11
         list :[3]real
@@ -62,10 +62,10 @@ RealPlaces:
         list[1] := y
         list[2] := list[0]
         list[0] := 3
-        Real\real_to_text\write(list[2] @out[0])
+        number.real\real_to_text\write(list[2] @out[0])
         if: c.strcmp(@out[0] "1.25") != 0
             return: 12
-        Real\real_to_text\write(list[1] @out[0])
+        number.real\real_to_text\write(list[1] @out[0])
         if: c.strcmp(@out[0] "0.1") != 0
             return: 13
         return: 0

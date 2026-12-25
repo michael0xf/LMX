@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+DotPackage:
+    import: @layout
+    return: int
+    run:
+        x :int toy.base
+        if: x != 40 || toy.base + 2 != 42
+            return: 1
+        if: toy.decimal\half\of(10) != 5
+            return: 2
+        return: 0

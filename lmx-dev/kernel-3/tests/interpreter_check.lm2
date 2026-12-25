@@ -421,6 +421,10 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    a :@[]int\n    return: int\n    of:\n        a[0] := 7\n        return: a[1]\nmain:\n    return: int\n    run:\n        v :[]int [4 5]\n        got :int take\\of(@v)\n        return: got * 10 + v[0]\n" 57 0)
         # a group returned, `return: (x y z)`: one Structure made where the value is taken (LMX_semantics :1270)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("give:\n    return: @\n    of:\n        return: (1 2 3)\nmain:\n    return: int\n    run:\n        give\\of()\n        return: 5\n" 5 0)
+        # a group on the left of what a call gives, and of a group, by paths; another number of values is refused (LMX_semantics, group assignment)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("P:\n    two:\n        return: @\n        of:\n            return: (3 4)\nS:\n    b :int 0\nmain:\n    return: int\n    run:\n        p :int 0\n        (p S\\b) := P\\two\\of()\n        return: p * 10 + S\\b\n" 34 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("S:\n    a :int 1\n    b :int 2\nmain:\n    return: int\n    run:\n        (S\\a S\\b) := (S\\b S\\a)\n        return: S\\a * 10 + S\\b\n" 21 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("P:\n    two:\n        return: @\n        of:\n            return: (3 4)\nmain:\n    return: int\n    run:\n        a :int 1\n        b :int 2\n        c :int 3\n        (a b c) := P\\two\\of()\n        return: a\n" 0 "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
         # the entry takes arguments that bear names, by the rule of a call: by, times with its default 2, plus with 0; the method answers by * 100 + times * 10 + plus
         failed := failed + InterpreterCheck\text_named_rule_to_int\given("plus" 5 "by" 3 325 0)
         failed := failed + InterpreterCheck\text_named_rule_to_int\given("by" 3 "plus" 7 327 0)

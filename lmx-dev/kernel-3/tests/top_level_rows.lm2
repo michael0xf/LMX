@@ -1,0 +1,65 @@
+# THE ROW OF A METHOD THAT STANDS IN A STRUCTURE OF THE TOP LEVEL ITSELF (25 December 2026): bound to the method at a start, as the row of one in a group below is; a group of the same name inside, whose
+# method bears the same name, keeps its own. The number of the case that failed, 0 where all are right
+Done:
+    return: int
+    go:
+        return: 7
+Outer:
+    return: int
+    top:
+        return: 1
+    Under:
+        return: int
+        low:
+            return: 2
+TopLevelRows:
+    import: @layout
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        # the Structure that the names lead to, 0 where one is not there; third may be 0
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        # a call of each, so that the program holds them
+        if: Done\go() + Outer\top() + Outer\Under\low() != 10
+            return: 1
+        @KernelLmx:
+            go := TopLevelRows\graph_first_second_third\node(graph "Done" "go" 0)
+            top := TopLevelRows\graph_first_second_third\node(graph "Outer" "top" 0)
+            low := TopLevelRows\graph_first_second_third\node(graph "Outer" "Under" "low")
+        if: go = 0 || top = 0 || low = 0
+            return: 2
+        # a program translated together with the kernel has no table of its own
+        if: ((cast: (@size_t) c.lm_program_row_count))@ = 0U
+            return: 0
+        if: Tables\arena_key\native(arena low) = 0
+            return: 3
+        if: Tables\arena_key\native(arena go) = 0
+            return: 4
+        if: Tables\arena_key\native(arena top) = 0
+            return: 5
+        return: 0
+end: TopLevelRows

@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# A STEP OF A PATH CHOSEN BY THE TYPE OF AN ELEMENT, `half\(choose(type(row[2])))\of(row[2])`, IN THE INTERPRETER (25 December 2026): the TYPE is told and nothing is computed, so an index outside, `p[9]`, reads
+# nothing. The number of the case that failed, 0 where all are right
+InterpreterElementType:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # row :[3]int [4 6 8]; return: H\half\(choose(type(row[2])))\of(row[2])
+        if: InterpreterElementType\text_expected\gives("H:\n    half:\n        case:\n            double:\n                x :double\n                return: double\n                of:\n                    return: x / 2.0\n            ---\n            int:\n                x :int\n                return: int\n                of:\n                    return: x / 2\n            ---\n        ---\n    ---\nmain:\n    return: int\n    run:\n        row :[3]int [4 6 8]\n        return: H\\half\\(choose(type(row[2])))\\of(row[2])\n" 4ULL) = 0
+            return: 1
+        # row :[3]int [4 6 8]; k :int H\half\(choose(type(row[0])))\of(row[1]); return: k
+        if: InterpreterElementType\text_expected\gives("H:\n    half:\n        case:\n            double:\n                x :double\n                return: double\n                of:\n                    return: x / 2.0\n            ---\n            int:\n                x :int\n                return: int\n                of:\n                    return: x / 2\n            ---\n        ---\n    ---\nmain:\n    return: int\n    run:\n        row :[3]int [4 6 8]\n        k :int H\\half\\(choose(type(row[0])))\\of(row[1])\n        return: k\n" 3ULL) = 0
+            return: 2
+        # row :[2][2]double [1 2 3 9]; b :double H\half\(choose(type(row[1][1])))\of(row[1][1]); return: (cast: (int) (b * 10.0))
+        if: InterpreterElementType\text_expected\gives("H:\n    half:\n        case:\n            double:\n                x :double\n                return: double\n                of:\n                    return: x / 2.0\n            ---\n            int:\n                x :int\n                return: int\n                of:\n                    return: x / 2\n            ---\n        ---\n    ---\nmain:\n    return: int\n    run:\n        row :[2][2]double [1 2 3 9]\n        b :double H\\half\\(choose(type(row[1][1])))\\of(row[1][1])\n        return: (cast: (int) (b * 10.0))\n" 45ULL) = 0
+            return: 3
+        # row :[3]int [4 6 8]; p :@int @row[0]; return: H\half\(choose(type(p[9])))\of(p[1])
+        if: InterpreterElementType\text_expected\gives("H:\n    half:\n        case:\n            double:\n                x :double\n                return: double\n                of:\n                    return: x / 2.0\n            ---\n            int:\n                x :int\n                return: int\n                of:\n                    return: x / 2\n            ---\n        ---\n    ---\nmain:\n    return: int\n    run:\n        row :[3]int [4 6 8]\n        p :@int @row[0]\n        return: H\\half\\(choose(type(p[9])))\\of(p[1])\n" 3ULL) = 0
+            return: 4
+        # a :double 9.0; b :double H\half\(choose(type(a)))\of(a); return: (cast: (int) (b * 10.0))
+        if: InterpreterElementType\text_expected\gives("H:\n    half:\n        case:\n            double:\n                x :double\n                return: double\n                of:\n                    return: x / 2.0\n            ---\n            int:\n                x :int\n                return: int\n                of:\n                    return: x / 2\n            ---\n        ---\n    ---\nmain:\n    return: int\n    run:\n        a :double 9.0\n        b :double H\\half\\(choose(type(a)))\\of(a)\n        return: (cast: (int) (b * 10.0))\n" 45ULL) = 0
+            return: 5
+        return: 0
+end: InterpreterElementType

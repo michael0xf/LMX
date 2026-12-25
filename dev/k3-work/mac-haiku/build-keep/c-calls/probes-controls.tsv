@@ -1,0 +1,14 @@
+case	expected	got	note
+probe_strstr	1	1	C value of CCallStrstrForm (the expected value of the committed test)
+probe_printf_int	0	0	C value of CCallPrintfIntForm (the expected value of the committed test)
+probe_printf_char	0	0	C value of CCallPrintfCharForm (the expected value of the committed test)
+probe_snprintf	0	0	C value of CCallSnprintfForm (the expected value of the committed test)
+probe_fflush	0	0	C value of CCallFflushForm (the expected value of the committed test)
+probe_atomic_store_4	0	0	C value of CCallAtomicStore4Form (the expected value of the committed test)
+probe_atomic_load_4	1	1	C value of CCallAtomicLoad4Form (the expected value of the committed test)
+probe_compare_strcmp	1	1	C value of CCallCompareStrcmpForm (the expected value of the committed test)
+probe_compare_strstr	1	1	C value of CCallCompareStrstrForm (the expected value of the committed test)
+ctrl_green	0	0	a method of the program that returns 1 and a harness that expects 1: green (exit 0)
+ctrl_wrong	1	1	the same method and a harness that expects 0: red (exit 1), with no words printed
+ctrl_missing	1	1	a group the program does not have: red (exit 1), with the line about the group
+ctrl_ended	1	1	a method that ends its turn in the interpreter: red (exit 1), with the word ended

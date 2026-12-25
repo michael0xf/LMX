@@ -1,0 +1,7 @@
+case	expected	got	note
+bis_b0_arena	0	refused:11 RED	packages: sljit; bisect of the control case
+bis_b1_nodigits	0	refused:15 RED	packages: sljit; bisect of the control case
+bis_b2_nocall	0	refused:15 RED	packages: sljit; bisect of the control case
+bis_b3_nonav	0	refused:15 RED	packages: sljit; bisect of the control case
+bis_b4_shortsrc	0	refused:15 RED	packages: sljit; bisect of the control case
+bis_b5_noanswer	0	refused:15 RED	packages: sljit; bisect of the control case

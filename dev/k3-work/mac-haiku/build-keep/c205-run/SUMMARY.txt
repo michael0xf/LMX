@@ -1,0 +1,36 @@
+c_call rows of mac-haiku's acceptance file, on the tool of commit b7561ab83 (kernel 205)
+written 25 December 2026 by mac-haiku
+
+commit:       b7561ab837b2f3a5eea61e49d2b2b519a4f64d8e
+tool:         build/mac-haiku/tool-c205/b (lmx, lmx.lmx, sources/kernel, sources/tests); ID at build/mac-haiku/tool-c205/ID.txt
+tool sha256:  a3f7ef8ac4632f7a803e6479a6392d5eadd58ffab85574fa8c2fa3ff9432ee09  (lmx; checked again at the end)
+build:        dev/k3-work/mac-haiku/tools/build_commit_tool.sh b7561ab83 c205 (the commit's own tool_from_seed_mac.sh, no walk, no overlay);
+              its heavy step ran through window.py (--jobs 1 --minutes 25 --mib 600): window starts after 484 s, peak 274 MiB, exit 0
+checkout:     tools/lmx_dev/prepare_case.sh and tools/lmx_dev/packages.sh are identical at b7561ab83 and at HEAD 50bf6699d
+
+test files:   the nine c_call_*.lm2 of dev/k3-work/mac-haiku/c-calls-cases/ are in the tool's sources/tests, except one name clash:
+              c_call_printf_double.lm2 is also a test of the commit (lmx-dev/kernel-3/tests/c_call_printf_double.lm2, sha e3cb914569c69184).
+              The commit's file is restored in the tool's tests (copied from the export of the commit, same sha as git show),
+              and my file runs there as c205_c_call_printf_double.lm2 (sha 357084ea9125b0a0, equal to the cases copy).
+              The row C205-c_call_printf_double therefore names c205_c_call_printf_double.lm2. Nothing in git was changed.
+
+method:       each row ALONE: window.py run --jobs 1 --minutes 10 --mib 250, then acceptance/rows_tool.sh on the tool;
+              got = exit code of the program (0 = passed; the program's own failure numbers are 1 to 9)
+              rows file: scratchpad c205-rows/rows-c205.tsv, one-row files c205-rows/row-C205-*.tsv
+              logs: scratchpad rows-tool-logs-tool-c205/<row>/ (prepare.out, translate.out, translate.err, compile.out, run.out, run.err)
+
+results (expected 0 each):
+  C205-c_call_printf_int_count    expected 0  got 0  green   run.out: value 42
+  C205-c_call_printf_double       expected 0  got 0  green   run.out: 2.5
+  C205-c_call_printf_string       expected 0  got 0  green   run.out: abc
+  C205-c_call_printf_plain        expected 0  got 0  green   run.out: plain
+  C205-c_call_snprintf_buffer     expected 0  got 0  green   run.out: (empty)
+  C205-c_call_strcmp_ne           expected 0  got 0  green   run.out: (empty)
+  C205-c_call_strcmp_eq           expected 0  got 0  green   run.out: (empty)
+  C205-c_call_puts                expected 0  got 0  green   run.out: hello
+  C205-c_call_strlen_unused       expected 0  got 0  green   run.out: (empty)
+
+reds: none. No prepare, translate, compile or run failure; so no words to report.
+
+files:        build/mac-haiku/c205-run/out-C205-<row>.tsv (nine, one per row)
+              dev/k3-work/mac-haiku/c-calls-cases/results-b7561ab83/out-C205-<row>.tsv (the same nine, copied)

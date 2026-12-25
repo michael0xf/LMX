@@ -1,0 +1,38 @@
+tool genG: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/routes-tool/genG lmx sha256 df9afaf1cc08116b112c5325ab0f633d7d3436c7030da0518d52dc6deac2a3c2
+S_route_int_int_decl: RAN 0
+S_control_int_double_call: RAN 0
+S_control_int_double_assign: RAN 0
+CHK: RAN 0
+check route_int_int_decl: alone 0 (single), in the batch 0
+check control_int_double_call: alone 0 (single), in the batch 0
+check control_int_double_assign: alone 0 (single), in the batch 0
+check passed: the three programs agree alone and in the batch
+B0A1: REFUSED 11
+B0A1: lines naming no program of the batch: the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast
+B0A2: RAN 0
+B1A1: REFUSED 11
+B1A1: lines naming no program of the batch: the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast
+B1A2: RAN 0
+B2A1: REFUSED 11
+B2A1: lines naming no program of the batch: the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast
+B2A2: RAN 0
+B3A1: REFUSED 11
+B3A1: lines naming no program of the batch: the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast
+B3A2: RAN 0
+B4A1: REFUSED 11
+B4A1: lines naming no program of the batch: the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast
+B4A2: RAN 134
+S_route_text_arr_return: RAN 134
+S_control_int_double_decl: RAN 0
+S_control_int_double_assign: RAN 0
+S_control_int_double_call: RAN 0
+S_control_int_double_return: RAN 0
+S_control_arr_arr_decl: RAN 0
+S_control_arr_arr_assign: RAN 0
+S_control_arr_arr_call: RAN 0
+S_control_arr_arr_return: RAN 0
+S_control_ptr_ptr_decl: RAN 0
+S_control_ptr_ptr_assign: RAN 0
+S_control_ptr_ptr_call: RAN 0
+S_control_ptr_ptr_return: RAN 0
+done: 92 programs in /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/routes-results/genG/observed.tsv

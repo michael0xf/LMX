@@ -1,0 +1,12 @@
+cases 37: same 26, differ 11, no line yet 0
+DIFFER in_07_2d_same: expected 0; the run gave: in_07_2d_same REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: array_element 0 
+DIFFER in_08_2d_flat_six: expected 0; the run gave: in_08_2d_flat_six REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: square 1 
+DIFFER in_15_open_2d_from_six: expected 0; the run gave: in_15_open_2d_from_six REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: square 1 
+DIFFER dl_07_dyn_longer: expected 0; the run gave: dl_07_dyn_longer REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: an Array of an open extent declared from another Array 0 
+DIFFER dl_08_dyn_shorter: expected 0; the run gave: dl_08_dyn_shorter REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: an Array of an open extent declared from another Array 0 
+DIFFER dl_09_dyn_empty: expected 0; the run gave: dl_09_dyn_empty REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: an Array of an open extent declared from another Array 0 
+DIFFER dl_10_2d_open_six: expected 0; the run gave: dl_10_2d_open_six REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: an Array of an open extent declared from another Array 0 
+DIFFER dl_12_2d_same: expected 0; the run gave: dl_12_2d_same REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: array_element 0 
+DIFFER dl_13_2d_flat_six: expected 0; the run gave: dl_13_2d_flat_six REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: square 1 
+DIFFER dl_17_dyn_assign_two: expected 0; the run gave: dl_17_dyn_assign_two REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: square [ 
+DIFFER dl_18_dyn_assign_five: expected 0; the run gave: dl_18_dyn_assign_five REFUSED 15: every method is walked, for: the program has no C and text of its own beside it a form is not written yet: square [ 

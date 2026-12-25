@@ -1,0 +1,18 @@
+# Form: y :[2 + 2]int. Book: html/LMX_semantics.en.md:189 (anchor finished-primitive-values-throughout-the-tree, line 177), row «`y :[2 + 2]int` | Source head `[2 + 2]int`, computed extent 4 | Apply the ordinary Array declaration contract».
+# Checks: the declared Array has extent 4 (length 4), and its element 3 takes a value.
+include: "<stddef.h>"
+
+FORMYARRAYEXTENT:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        y :[2 + 2]int
+        if: length(y) != 4
+            Platform\text_code\line("y :[2 + 2]int length, book 4" (cast: (int) (length(y))))
+            differs := 1
+        y[3] := 9
+        if: y[3] != 9
+            Platform\text_code\line("y :[2 + 2]int element 3, written 9" (cast: (int) (y[3])))
+            differs := 1
+        return: differs

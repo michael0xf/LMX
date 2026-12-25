@@ -1,0 +1,93 @@
+program	observed	how
+route_int_int_decl	0	batch
+route_int_int_assign	0	batch
+route_int_int_call	0	batch
+route_int_int_return	0	batch
+route_int_double_decl	0	batch
+route_int_double_assign	0	batch
+route_int_double_call	0	batch
+route_int_double_return	0	batch
+route_int_ptr_decl	refused: every method is walked, for: the program has no C and text of its own beside it the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteIntPtrDecl\run	batch
+route_int_ptr_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteIntPtrAssign\run	batch
+route_int_ptr_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteIntPtrCall\run	batch
+route_int_ptr_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteIntPtrGive\give	batch
+route_int_arr_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteIntArrDecl\run	batch
+route_int_arr_assign	0	batch
+route_int_arr_call	refused: a form is not written yet: an Array actual that is no named Array arg in RouteIntArrCall\run	batch
+route_int_arr_return	refused: a form is not written yet: an Array result from a value that is no Array x in RouteIntArrGive\give	batch
+route_double_int_decl	0	batch
+route_double_int_assign	0	batch
+route_double_int_call	0	batch
+route_double_int_return	0	batch
+route_double_double_decl	0	batch
+route_double_double_assign	0	batch
+route_double_double_call	0	batch
+route_double_double_return	0	batch
+route_double_ptr_decl	refused: every method is walked, for: the program has no C and text of its own beside it the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteDoublePtrDecl\run	batch
+route_double_ptr_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteDoublePtrAssign\run	batch
+route_double_ptr_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteDoublePtrCall\run	batch
+route_double_ptr_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteDoublePtrGive\give	batch
+route_double_arr_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteDoubleArrDecl\run	batch
+route_double_arr_assign	0	batch
+route_double_arr_call	refused: a form is not written yet: an Array actual that is no named Array arg in RouteDoubleArrCall\run	batch
+route_double_arr_return	refused: a form is not written yet: an Array result from a value that is no Array x in RouteDoubleArrGive\give	batch
+route_ptr_int_decl	0	batch
+route_ptr_int_assign	0	batch
+route_ptr_int_call	0	batch
+route_ptr_int_return	0	batch
+route_ptr_double_decl	refused: every method is walked, for: the program has no C and text of its own beside it the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RoutePtrDoubleDecl\run	batch
+route_ptr_double_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place v in RoutePtrDoubleAssign\run	batch
+route_ptr_double_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RoutePtrDoubleCall\run	batch
+route_ptr_double_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RoutePtrDoubleGive\give	batch
+route_ptr_ptr_decl	0	batch
+route_ptr_ptr_assign	0	batch
+route_ptr_ptr_call	0	batch
+route_ptr_ptr_return	0	batch
+route_ptr_arr_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RoutePtrArrDecl\run	batch
+route_ptr_arr_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place v in RoutePtrArrAssign\run	batch
+route_ptr_arr_call	refused: a form is not written yet: an Array actual that is no named Array arg in RoutePtrArrCall\run	batch
+route_ptr_arr_return	refused: a form is not written yet: an Array result from a value that is no Array x in RoutePtrArrGive\give	batch
+route_arr_int_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteArrIntDecl\run	batch
+route_arr_int_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteArrIntAssign\run	batch
+route_arr_int_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteArrIntCall\run	batch
+route_arr_int_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteArrIntGive\give	batch
+route_arr_double_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteArrDoubleDecl\run	batch
+route_arr_double_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteArrDoubleAssign\run	batch
+route_arr_double_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteArrDoubleCall\run	batch
+route_arr_double_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteArrDoubleGive\give	batch
+route_arr_ptr_decl	refused: every method is walked, for: the program has no C and text of its own beside it an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteArrPtrDecl\run	batch
+route_arr_ptr_assign	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteArrPtrAssign\run	batch
+route_arr_ptr_call	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteArrPtrCall\run	batch
+route_arr_ptr_return	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteArrPtrGive\give	batch
+route_arr_arr_decl	0	batch
+route_arr_arr_assign	0	batch
+route_arr_arr_call	0	batch
+route_arr_arr_return	0	batch
+route_text_int_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteTextIntDecl\run	batch
+route_text_int_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteTextIntAssign\run	batch
+route_text_int_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteTextIntCall\run	batch
+route_text_int_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteTextIntGive\give	batch
+route_text_double_decl	refused: the conversion table has no route from the TYPE of the initial value to the declared TYPE y in RouteTextDoubleDecl\run	batch
+route_text_double_assign	refused: the conversion table has no route from the TYPE of the value to the TYPE of the place 0 in RouteTextDoubleAssign\run	batch
+route_text_double_call	refused: the conversion table has no route from the TYPE of the actual to the TYPE of the input arg in RouteTextDoubleCall\run	batch
+route_text_double_return	refused: the conversion table has no route from the TYPE of the value to the TYPE of the result x in RouteTextDoubleGive\give	batch
+route_text_ptr_decl	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteTextPtrDecl\run	batch
+route_text_ptr_assign	refused: every method is walked, for: the program has no C and text of its own beside it an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteTextPtrAssign\run	batch
+route_text_ptr_call	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteTextPtrCall\run	batch
+route_text_ptr_return	refused: an Array is no pointer to its element: the address of the element is written, @x[0] x in RouteTextPtrGive\give	batch
+route_text_arr_decl	refused: a form is not written yet: an Array source of other written axes or of another element TYPE y in RouteTextArrDecl\run	batch
+route_text_arr_assign	refused: the Array does not take that shape: its written extents and the source's differ 0 in RouteTextArrAssign\run	batch
+route_text_arr_call	refused: a form is not written yet: an Array source of other written axes or of another element TYPE arg in RouteTextArrCall\run	batch
+route_text_arr_return	134	single
+control_int_double_decl	0	single
+control_int_double_assign	0	single
+control_int_double_call	0	single
+control_int_double_return	0	single
+control_arr_arr_decl	0	single
+control_arr_arr_assign	0	single
+control_arr_arr_call	0	single
+control_arr_arr_return	0	single
+control_ptr_ptr_decl	0	single
+control_ptr_ptr_assign	0	single
+control_ptr_ptr_call	0	single
+control_ptr_ptr_return	0	single

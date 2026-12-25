@@ -1,0 +1,91 @@
+include: "<stddef.h>"
+
+# RouteDriverB2A2 (mac-haiku, 23 December 2026): batch B2A2 of the route matrix, its programs one after another. Each prints its name
+# and the number its run returns (0 holds); the driver returns how many of them differ.
+
+# ---- route_ptr_ptr_decl
+# Pair @int -> @int. Place: declaration with an initial value, y :@int x. Expected the pointee, read with p@, is 5.
+RoutePtrPtrDecl:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :@int x
+        if: y@ != 5
+            return: 1
+        return: 0
+
+# ---- route_ptr_ptr_assign
+# Pair @int -> @int. Place: assignment after a declaration, y :@int then y := x. Expected the pointee, read with p@, is 5.
+RoutePtrPtrAssign:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :@int
+        y := x
+        if: y@ != 5
+            return: 1
+        return: 0
+
+# ---- route_ptr_ptr_call
+# Pair @int -> @int. Place: actual of a call to method take, whose input has type @int. Expected the pointee, read with p@, is 5.
+RoutePtrPtrTake:
+    arg :@int
+    return: int
+    take:
+        if: arg@ != 5
+            return: 1
+        return: 0
+RoutePtrPtrCall:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        code :int RoutePtrPtrTake\take(x)
+        return: code
+
+# ---- route_ptr_ptr_return
+# Pair @int -> @int. Place: return from method give, declared return: @int, body return: x. Expected the pointee, read with p@, is 5.
+RoutePtrPtrGive:
+    x :@int
+    return: @int
+    give:
+        return: x
+RoutePtrPtrReturn:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        got :@int RoutePtrPtrGive\give(x)
+        if: got@ != 5
+            return: 1
+        return: 0
+
+RouteDriverB2A2:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := RoutePtrPtrDecl\run()
+        Platform\text_code\line("route_ptr_ptr_decl " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RoutePtrPtrAssign\run()
+        Platform\text_code\line("route_ptr_ptr_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RoutePtrPtrCall\run()
+        Platform\text_code\line("route_ptr_ptr_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RoutePtrPtrReturn\run()
+        Platform\text_code\line("route_ptr_ptr_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

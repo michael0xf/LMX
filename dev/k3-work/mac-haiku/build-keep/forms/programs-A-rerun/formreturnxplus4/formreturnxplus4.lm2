@@ -1,0 +1,25 @@
+# Form: return: x + (2 + 2). Book: html/LMX_semantics.en.md:188 (anchor finished-primitive-values-throughout-the-tree, line 177), row «`return: x + (2 + 2)` | A return adding `x` and `4` | Read `x`, add and return the result».
+# Checks: the method returns x + 4, that is 5 for x 1 and 14 for x 10.
+include: "<stddef.h>"
+
+Plus4:
+    x :int 1
+    return: int
+    plus:
+        return: x + (2 + 2)
+
+FORMRETURNXPLUS4:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Plus4\plus()
+        if: got != 5
+            Platform\text_code\line("return x + (2 + 2), x 1, book 5" (cast: (int) (got)))
+            differs := 1
+        Plus4\x := 10
+        got := Plus4\plus()
+        if: got != 14
+            Platform\text_code\line("return x + (2 + 2), x 10, book 14" (cast: (int) (got)))
+            differs := 1
+        return: differs

@@ -1,0 +1,369 @@
+include: "<stddef.h>"
+
+# RouteDriverB4A1 (mac-haiku, 23 December 2026): batch B4A1 of the route matrix, its programs one after another. Each prints its name
+# and the number its run returns (0 holds); the driver returns how many of them differ.
+
+# ---- route_text_ptr_assign
+# Pair text -> @int. Place: assignment after a declaration, y :@int then y := x. No value is defined for this pair: transfer, then return 0.
+RouteTextPtrAssign:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :@int
+        y := x
+        return: 0
+
+# ---- route_text_ptr_call
+# Pair text -> @int. Place: actual of a call to method take, whose input has type @int. No value is defined for this pair: transfer, then return 0.
+RouteTextPtrTake:
+    arg :@int
+    return: int
+    take:
+        return: 0
+RouteTextPtrCall:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        code :int RouteTextPtrTake\take(x)
+        return: 0
+
+# ---- route_text_ptr_return
+# Pair text -> @int. Place: return from method give, declared return: @int, body return: x. No value is defined for this pair: transfer, then return 0.
+RouteTextPtrGive:
+    x :[8]char
+    return: @int
+    give:
+        return: x
+RouteTextPtrReturn:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        got :@int RouteTextPtrGive\give(x)
+        return: 0
+
+# ---- route_text_arr_decl
+# Pair text -> [2]int. Place: declaration with an initial value, y :[2]int x. No value is defined for this pair: transfer, then return 0.
+RouteTextArrDecl:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :[2]int x
+        return: 0
+
+# ---- route_text_arr_assign
+# Pair text -> [2]int. Place: assignment after a declaration, y :[2]int then y := x. No value is defined for this pair: transfer, then return 0.
+RouteTextArrAssign:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        y :[2]int
+        y := x
+        return: 0
+
+# ---- route_text_arr_call
+# Pair text -> [2]int. Place: actual of a call to method take, whose input has type [2]int. No value is defined for this pair: transfer, then return 0.
+RouteTextArrTake:
+    arg :[2]int
+    return: int
+    take:
+        return: 0
+RouteTextArrCall:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        code :int RouteTextArrTake\take(x)
+        return: 0
+
+# ---- route_text_arr_return
+# Pair text -> [2]int. Place: return from method give, declared return: [2]int, body return: x. No value is defined for this pair: transfer, then return 0.
+RouteTextArrGive:
+    x :[8]char
+    return: [2]int
+    give:
+        return: x
+RouteTextArrReturn:
+    import: @layout
+    return: int
+    run:
+        x :[8]char "abc"
+        got :[2]int RouteTextArrGive\give(x)
+        return: 0
+
+# ---- control_int_double_decl
+# Pair int -> double. Place: declaration with an initial value, y :double x. Expected 300.0.
+RouteControlIntDoubleDecl:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :double x
+        if: y != 300.0
+            return: 1
+        return: 0
+
+# ---- control_int_double_assign
+# Pair int -> double. Place: assignment after a declaration, y :double then y := x. Expected 300.0.
+RouteControlIntDoubleAssign:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        y :double
+        y := x
+        if: y != 300.0
+            return: 1
+        return: 0
+
+# ---- control_int_double_call
+# Pair int -> double. Place: actual of a call to method take, whose input has type double. Expected 300.0.
+RouteControlIntDoubleTake:
+    arg :double
+    return: int
+    take:
+        if: arg != 300.0
+            return: 1
+        return: 0
+RouteControlIntDoubleCall:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        code :int RouteControlIntDoubleTake\take(x)
+        return: code
+
+# ---- control_int_double_return
+# Pair int -> double. Place: return from method give, declared return: double, body return: x. Expected 300.0.
+RouteControlIntDoubleGive:
+    x :int
+    return: double
+    give:
+        return: x
+RouteControlIntDoubleReturn:
+    import: @layout
+    return: int
+    run:
+        x :int 300
+        got :double RouteControlIntDoubleGive\give(x)
+        if: got != 300.0
+            return: 1
+        return: 0
+
+# ---- control_arr_arr_decl
+# Pair [2]int -> [2]int. Place: declaration with an initial value, y :[2]int x. Expected element 0 is 1, element 1 is 2.
+RouteControlArrArrDecl:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :[2]int x
+        if: y[0] != 1
+            return: 1
+        if: y[1] != 2
+            return: 2
+        return: 0
+
+# ---- control_arr_arr_assign
+# Pair [2]int -> [2]int. Place: assignment after a declaration, y :[2]int then y := x. Expected element 0 is 1, element 1 is 2.
+RouteControlArrArrAssign:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        y :[2]int
+        y := x
+        if: y[0] != 1
+            return: 1
+        if: y[1] != 2
+            return: 2
+        return: 0
+
+# ---- control_arr_arr_call
+# Pair [2]int -> [2]int. Place: actual of a call to method take, whose input has type [2]int. Expected element 0 is 1, element 1 is 2.
+RouteControlArrArrTake:
+    arg :[2]int
+    return: int
+    take:
+        if: arg[0] != 1
+            return: 1
+        if: arg[1] != 2
+            return: 2
+        return: 0
+RouteControlArrArrCall:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        code :int RouteControlArrArrTake\take(x)
+        return: code
+
+# ---- control_arr_arr_return
+# Pair [2]int -> [2]int. Place: return from method give, declared return: [2]int, body return: x. Expected element 0 is 1, element 1 is 2.
+RouteControlArrArrGive:
+    x :[2]int
+    return: [2]int
+    give:
+        return: x
+RouteControlArrArrReturn:
+    import: @layout
+    return: int
+    run:
+        x :[2]int [1 2]
+        got :[2]int RouteControlArrArrGive\give(x)
+        if: got[0] != 1
+            return: 1
+        if: got[1] != 2
+            return: 2
+        return: 0
+
+# ---- control_ptr_ptr_decl
+# Pair @int -> @int. Place: declaration with an initial value, y :@int x. Expected the pointee, read with p@, is 5.
+RouteControlPtrPtrDecl:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :@int x
+        if: y@ != 5
+            return: 1
+        return: 0
+
+# ---- control_ptr_ptr_assign
+# Pair @int -> @int. Place: assignment after a declaration, y :@int then y := x. Expected the pointee, read with p@, is 5.
+RouteControlPtrPtrAssign:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        y :@int
+        y := x
+        if: y@ != 5
+            return: 1
+        return: 0
+
+# ---- control_ptr_ptr_call
+# Pair @int -> @int. Place: actual of a call to method take, whose input has type @int. Expected the pointee, read with p@, is 5.
+RouteControlPtrPtrTake:
+    arg :@int
+    return: int
+    take:
+        if: arg@ != 5
+            return: 1
+        return: 0
+RouteControlPtrPtrCall:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        code :int RouteControlPtrPtrTake\take(x)
+        return: code
+
+# ---- control_ptr_ptr_return
+# Pair @int -> @int. Place: return from method give, declared return: @int, body return: x. Expected the pointee, read with p@, is 5.
+RouteControlPtrPtrGive:
+    x :@int
+    return: @int
+    give:
+        return: x
+RouteControlPtrPtrReturn:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        x :@int @v
+        got :@int RouteControlPtrPtrGive\give(x)
+        if: got@ != 5
+            return: 1
+        return: 0
+
+RouteDriverB4A1:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        code :int 0
+        code := RouteTextPtrAssign\run()
+        Platform\text_code\line("route_text_ptr_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextPtrCall\run()
+        Platform\text_code\line("route_text_ptr_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextPtrReturn\run()
+        Platform\text_code\line("route_text_ptr_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextArrDecl\run()
+        Platform\text_code\line("route_text_arr_decl " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextArrAssign\run()
+        Platform\text_code\line("route_text_arr_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextArrCall\run()
+        Platform\text_code\line("route_text_arr_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteTextArrReturn\run()
+        Platform\text_code\line("route_text_arr_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlIntDoubleDecl\run()
+        Platform\text_code\line("control_int_double_decl " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlIntDoubleAssign\run()
+        Platform\text_code\line("control_int_double_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlIntDoubleCall\run()
+        Platform\text_code\line("control_int_double_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlIntDoubleReturn\run()
+        Platform\text_code\line("control_int_double_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlArrArrDecl\run()
+        Platform\text_code\line("control_arr_arr_decl " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlArrArrAssign\run()
+        Platform\text_code\line("control_arr_arr_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlArrArrCall\run()
+        Platform\text_code\line("control_arr_arr_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlArrArrReturn\run()
+        Platform\text_code\line("control_arr_arr_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlPtrPtrDecl\run()
+        Platform\text_code\line("control_ptr_ptr_decl " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlPtrPtrAssign\run()
+        Platform\text_code\line("control_ptr_ptr_assign " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlPtrPtrCall\run()
+        Platform\text_code\line("control_ptr_ptr_call " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        code := RouteControlPtrPtrReturn\run()
+        Platform\text_code\line("control_ptr_ptr_return " (cast: (int) (code)))
+        if: code != 0
+            differs := differs + 1
+        return: differs

@@ -1,0 +1,18 @@
+case	expected	got	note
+c_call_strcmp	0	0	mac-haiku: the form strcmp of the c.* calls, a foreign text: the words of its refusal given (it stays)
+c_call_strstr	0	1 RED	mac-haiku: the form strstr of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_printf_int	0	1 RED	mac-haiku: the form printf_int of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_printf_char	0	1 RED	mac-haiku: the form printf_char of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_snprintf	0	1 RED	mac-haiku: the form snprintf of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_fflush	0	1 RED	mac-haiku: the form fflush of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_atomic_store_4	0	1 RED	mac-haiku: the form atomic_store_4 of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_atomic_load_4	0	1 RED	mac-haiku: the form atomic_load_4 of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_compare_strcmp	0	1 RED	mac-haiku: the form compare_strcmp of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+c_call_compare_strstr	0	1 RED	mac-haiku: the form compare_strstr of the c.* calls in the method of the program, run through the interpreter (own_expected); red: the words of the refusal, until the interpreter gives its value
+ctrl_green	0	0	control: a method that returns 1, expected 1: green
+ctrl_wrong	1	1	control: a method that returns 1, expected 0: red, with the values printed
+ctrl_missing	1	1	control: a group the program does not have: red, with the line about the group
+ctrl_missing_method	1	1	control: the group exists, the method does not: red, with the line about the method
+ctrl_ended	1	1	control: a turn ended by sys.endturn: red, with ended
+ctrl_zero_endturn	1	1	control: a turn ended by sys.endturn, expected 0: red, with ended (the old false pass)
+ctrl_minus_one	1	1	control: a value of -1 against expected 1: red, with the line about the sign (the old false pass)

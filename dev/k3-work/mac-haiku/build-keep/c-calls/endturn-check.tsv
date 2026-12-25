@@ -1,0 +1,3 @@
+case	expected	got	note
+ctrl_zero_endturn	0	0	current harness: sys.endturn then return 0 (predicted green: the false pass)
+ctrl_zero_endturn_patched	1	1	patched harness: the arena's turn_ended read after the run (predicted red, with ended)

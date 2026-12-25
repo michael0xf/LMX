@@ -1,0 +1,490 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<strings.h>"
+include: "<dyad.h>"
+include: "<llhttp.h>"
+
+# One dyad loop, one synchronous handler, one request per connection.
+# llhttp owns framing. A connection owns its parser and the bytes after it.
+# The application borrows the request ONLY until its handler returns.
+http:
+    import: @layout
+    Shape:
+        raw :@
+        return: int
+    Handler :: @Shape
+    Request:
+        stream :@ 0
+        settings :@ 0
+        handler :@ 0
+        busy :int 0
+        method :int 0
+        path :@char 0
+        query :@char 0
+        headers :@char 0
+        body :@char 0
+        size :size_t 0U
+        extra :@char 0
+        sent :int 0
+        verbs :int 0
+        stopping :int 0
+        listener :@ 0
+        userData :@ 0
+    ---
+    server:
+        port :int
+        serve :@Handler
+        return: int
+        listen:
+            req :@Request @(http\Request)
+            if: req\settings != 0 || port < 0 || port > 65535 || serve = 0
+                return: 0
+            cfg :@c.llhttp_settings_t (cast: (@c.llhttp_settings_t) c.calloc(1U sizeof(c.llhttp_settings_t)))
+            if: cfg = 0
+                return: 0
+            c.llhttp_settings_init(cfg)
+            cfg\on_headers_complete := @(http\frame\head)
+            cfg\on_message_complete := @(http\frame\complete)
+            c.dyad_init()
+            stream :@c.dyad_Stream c.dyad_newStream()
+            if: stream = 0 || c.dyad_listenEx(stream "127.0.0.1" port 32) != 0
+                c.dyad_shutdown()
+                c.free(cfg)
+                return: 0
+            req\stopping := 0
+            req\listener := (cast: (@) stream)
+            req\settings := (cast: (@) cfg)
+            req\handler := (cast: (@) serve)
+            c.dyad_addListener(stream c.DYAD_EVENT_ACCEPT @(http\event\accept) req)
+            return: c.dyad_getPort(stream)
+    # Borrow application state for the lifetime of this listener. Its owner
+    # keeps it alive until close. A callback needs no hidden graph reference.
+    application:
+        port :int
+        serve :@Handler
+        data :@
+        return: int
+        listen:
+            opened :int http.server\listen(port serve)
+            if: opened != 0
+                http\Request\userData := data
+            return: opened
+    loop:
+        return: int
+        poll:
+            if: http\Request\settings = 0 || http\Request\busy != 0
+                return: 0
+            c.dyad_update()
+            if: http\Request\stopping && http\Request\listener != 0
+                c.dyad_close((cast: (@c.dyad_Stream) http\Request\listener))
+                http\Request\listener := 0
+            return: c.dyad_getStreamCount()
+        close:
+            if: http\Request\settings = 0 || http\Request\busy != 0
+                return: 0
+            c.dyad_shutdown()
+            c.free(http\Request\settings)
+            http\Request\settings := 0
+            http\Request\handler := 0
+            http\Request\listener := 0
+            http\Request\userData := 0
+            return: 1
+    request:
+        raw :@
+        return: @Request
+        read:
+            return: (cast: (@Request) raw)
+    control:
+        req :@Request
+        drain:
+            req\stopping := 1
+    route:
+        req :@Request
+        path :@char
+        return: @char
+        matches:
+            if: c.strcmp(req\path path) = 0
+                return: req\path
+            return: 0
+        get:
+            if: http.route\matches(req path) = 0
+                return: 0
+            req\verbs := req\verbs | 1
+            if: (req\method = c.HTTP_GET || req\method = c.HTTP_HEAD)
+                return: req\path
+            return: 0
+        # Require a trailing slash on the prefix and a nonempty next segment.
+        getUnder:
+            if: path = 0 || path[0] != '/'
+                return: 0
+            n :size_t c.strlen(path)
+            if: path[n - 1U] != '/' || c.strncmp(req\path path n) != 0
+                return: 0
+            tail :@char req\path + n
+            if: tail[0] = 0 || tail[0] = '/'
+                return: 0
+            req\verbs := req\verbs | 1
+            if: req\method = c.HTTP_GET || req\method = c.HTTP_HEAD
+                return: tail
+            return: 0
+        post:
+            if: http.route\matches(req path) = 0
+                return: 0
+            req\verbs := req\verbs | 2
+            if: req\method = c.HTTP_POST
+                return: req\path
+            return: 0
+        put:
+            if: http.route\matches(req path) = 0
+                return: 0
+            req\verbs := req\verbs | 4
+            if: req\method = c.HTTP_PUT
+                return: req\path
+            return: 0
+        patch:
+            if: http.route\matches(req path) = 0
+                return: 0
+            req\verbs := req\verbs | 8
+            if: req\method = c.HTTP_PATCH
+                return: req\path
+            return: 0
+        delete:
+            if: http.route\matches(req path) = 0
+                return: 0
+            req\verbs := req\verbs | 16
+            if: req\method = c.HTTP_DELETE
+                return: req\path
+            return: 0
+    header:
+        req :@Request
+        key :@char
+        return: @char
+        get:
+            p :@char req\headers
+            while: p[0] != 0
+                value :@char p + c.strlen(p) + 1U
+                if: c.strcasecmp(p key) = 0
+                    return: value
+                p := value + c.strlen(value) + 1U
+            return: 0
+    nibble:
+        ch :int
+        return: int
+        hex:
+            if: ch >= '0' && ch <= '9'
+                return: ch - '0'
+            if: ch >= 'A' && ch <= 'F'
+                return: ch - 'A' + 10
+            if: ch >= 'a' && ch <= 'f'
+                return: ch - 'a' + 10
+            return: -1
+    query:
+        req :@Request
+        key :@char
+        out :@char
+        room :size_t
+        return: int
+        get:
+            if: req\query = 0
+                return: http.fields\find(0 0U key out room)
+            return: http.fields\find(req\query, c.strlen(req\query), key, out, room)
+    form:
+        req :@Request
+        key :@char
+        out :@char
+        room :size_t
+        return: int
+        get:
+            if: out = 0 || room = 0U
+                return: -2
+            out[0] := 0
+            media :@char http.header\get(req "Content-Type")
+            expected :@char "application/x-www-form-urlencoded"
+            n :size_t c.strlen(expected)
+            if: media = 0 || c.strncasecmp(media expected n) != 0
+                return: -3
+            while: media[n] = ' ' || media[n] = 9
+                n := n + 1U
+            if: media[n] != 0 && media[n] != ';'
+                return: -3
+            return: http.fields\find(req\body req\size key out room)
+    fields:
+        p :@char
+        size :size_t
+        key :@char
+        out :@char
+        room :size_t
+        return: int
+        # Query and form bodies use the same bounded decoder. Literal keys,
+        # first occurrence wins. Validate the entire byte span before returning.
+        find:
+            if: out = 0 || room = 0U
+                return: -2
+            out[0] := 0
+            if: size = 0U
+                return: 0
+            if: p = 0 || key = 0 || size > 65536U || c.memchr(p 0 size) != 0
+                return: -1
+            at :size_t 0U
+            start :size_t size
+            stop :size_t size
+            keySize :size_t c.strlen(key)
+            found :int 0
+            while: at < size
+                first :size_t at
+                sep :size_t size
+                while: at < size && p[at] != '&'
+                    if: p[at] = '=' && sep = size
+                        sep := at
+                    if: p[at] = '%'
+                        if: at + 2U >= size
+                            return: -1
+                        high :int http.nibble\hex(p[at + 1U])
+                        low :int http.nibble\hex(p[at + 2U])
+                        if: high < 0 || low < 0 || high + low = 0
+                            return: -1
+                        at := at + 2U
+                    at := at + 1U
+                if: found = 0 && sep != size && sep - first = keySize && c.memcmp(p + first, key, keySize) = 0
+                    start := sep + 1U
+                    stop := at
+                    found := 1
+                at := at + 1U
+            used :size_t 0U
+            at := start
+            while: at < stop
+                if: used + 1U >= room
+                    out[0] := 0
+                    return: -2
+                if: p[at] = '%'
+                    a :int http.nibble\hex(p[at + 1U])
+                    b :int http.nibble\hex(p[at + 2U])
+                    out[used] := (cast: (char) (a * 16 + b))
+                    at := at + 2U
+                else:
+                    out[used] := p[at]
+                    if: p[at] = '+'
+                        out[used] := ' '
+                at := at + 1U
+                used := used + 1U
+            out[used] := 0
+            return: found
+    response:
+        req :@Request
+        key :@char
+        value :@char
+        return: int
+        header:
+            if: req\sent || key = 0 || value = 0 || key[0] = 0
+                return: 0
+            if: c.strspn(key "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-") != c.strlen(key)
+                return: 0
+            if: c.strcasecmp(key "Content-Length") = 0 || c.strcasecmp(key "Transfer-Encoding") = 0 || c.strcasecmp(key "Connection") = 0 || c.strcasecmp(key "Content-Type") = 0
+                return: 0
+            if: c.strpbrk(value "\r\n") != 0
+                return: 0
+            if: c.strlen(req\extra) + c.strlen(key) + c.strlen(value) + 4U >= 4096U
+                return: 0
+            c.strcat(req\extra key)
+            c.strcat(req\extra ": ")
+            c.strcat(req\extra value)
+            c.strcat(req\extra "\r\n")
+            return: 1
+    bytes:
+        req :@Request
+        status :int
+        media :@char
+        data :@char
+        size :size_t
+        return: int
+        send:
+            if: req\sent || status < 200 || status > 599 || media = 0 || c.strpbrk(media "\r\n") != 0
+                return: 0
+            if: size > 16777216U || (size != 0U && data = 0)
+                return: 0
+            if: (status = 204 || status = 304 || status = 205) && size != 0U
+                return: 0
+            stream :@c.dyad_Stream (cast: (@c.dyad_Stream) req\stream)
+            req\sent := 1
+            c.dyad_writef(stream "HTTP/1.1 %d \r\nConnection: close\r\n%s" status req\extra)
+            if: media[0] != 0
+                c.dyad_writef(stream "Content-Type: %s\r\n" media)
+            if: status != 204 && status != 304
+                c.dyad_writef(stream "Content-Length: %d\r\n" (cast: (int) size))
+            c.dyad_writef(stream "\r\n")
+            if: req\method != c.HTTP_HEAD && size > 0U
+                c.dyad_write(stream data (cast: (int) size))
+            c.dyad_end(stream)
+            return: 1
+    reply:
+        req :@Request
+        status :int
+        value :@char
+        return: int
+        text:
+            return: http.bytes\send(req status "text/plain; charset=utf-8" value c.strlen(value))
+        document:
+            return: http.bytes\send(req status "application/lmx" value c.strlen(value))
+        json:
+            return: http.bytes\send(req status "application/json" value c.strlen(value))
+    # Split the validated HTTP/1.x message in its own contiguous buffer.
+    # Preserve raw path spelling, especially %2F. Only query.get decodes.
+    message:
+        req :@Request
+        packet :@char
+        lengthBytes :size_t
+        return: int
+        split:
+            line :@char c.strstr(packet "\r\n")
+            if: line = 0
+                return: 0
+            line[0] := 0
+            url :@char c.strchr(packet ' ')
+            if: url = 0 || url[1] != '/'
+                return: 0
+            url := url + 1U
+            version :@char c.strchr(url ' ')
+            if: version = 0
+                return: 0
+            version[0] := 0
+            if: c.strchr(url '#') != 0
+                return: 0
+            req\path := url
+            q :@char c.strchr(url '?')
+            req\query := 0
+            if: q != 0
+                q[0] := 0
+                req\query := q + 1U
+            p :@char line + 2U
+            req\headers := p
+            write :@char p
+            hosts :int 0
+            while: p[0] != 13
+                line := c.strstr(p "\r\n")
+                if: line = 0
+                    return: 0
+                line[0] := 0
+                colon :@char c.strchr(p ':')
+                if: colon = 0 || colon = p
+                    return: 0
+                colon[0] := 0
+                value :@char colon + 1U
+                while: value[0] = ' ' || value[0] = 9
+                    value := value + 1U
+                n :size_t c.strlen(value)
+                while: n > 0U && (value[n - 1U] = ' ' || value[n - 1U] = 9)
+                    n := n - 1U
+                if: c.strcasecmp(p "Host") = 0
+                    if: n = 0U || hosts != 0
+                        return: 0
+                    hosts := 1
+                count :size_t c.strlen(p) + 1U
+                c.memmove(write p count)
+                write := write + count
+                c.memmove(write value n)
+                write[n] := 0
+                write := write + n + 1U
+                p := line + 2U
+            if: p[1] != 10 || hosts != 1
+                return: 0
+            write[0] := 0
+            req\body := p + 2U
+            req\size := lengthBytes - (cast: (size_t) (req\body - packet))
+            return: 1
+    frame:
+        parser :@c.llhttp_t
+        return: int
+        head:
+            if: c.llhttp_get_http_major(parser) != 1 || c.llhttp_get_http_minor(parser) != 1
+                return: -1
+            if: (parser\flags & c.F_TRANSFER_ENCODING) != 0 || c.llhttp_get_upgrade(parser) != 0
+                return: -1
+            return: 0
+        complete:
+            return: c.HPE_PAUSED
+    method:
+        req :@Request
+        refused:
+            names :[64]char
+            p :@char @names[0]
+            p[0] := 0
+            if: (req\verbs & 1) != 0
+                c.strcat(p ", GET, HEAD")
+            if: (req\verbs & 2) != 0
+                c.strcat(p ", POST")
+            if: (req\verbs & 4) != 0
+                c.strcat(p ", PUT")
+            if: (req\verbs & 8) != 0
+                c.strcat(p ", PATCH")
+            if: (req\verbs & 16) != 0
+                c.strcat(p ", DELETE")
+            extra :@char req\extra
+            extra[0] := 0
+            http.response\header(req, "Allow", p + 2U)
+            http.bytes\send(req 405 "" 0 0U)
+    failure:
+        stream :@c.dyad_Stream
+        status :int
+        send:
+            c.dyad_writef(stream "HTTP/1.1 %d \r\nConnection: close\r\nContent-Length: 0\r\n\r\n" status)
+            c.dyad_end(stream)
+    event:
+        e :@c.dyad_Event
+        accept:
+            req :@Request (cast: (@Request) e\udata)
+            parser :@c.llhttp_t (cast: (@c.llhttp_t) c.malloc(sizeof(c.llhttp_t) + 65537U))
+            if: parser = 0
+                http.failure\send(e\remote 503)
+                return
+            c.llhttp_init(parser c.HTTP_REQUEST (cast: (@c.llhttp_settings_t) req\settings))
+            parser\data := (cast: (@) req)
+            c.dyad_setTimeout(e\remote 10.0)
+            c.dyad_addListener(e\remote c.DYAD_EVENT_DESTROY @(http\event\release) parser)
+            c.dyad_addListener(e\remote c.DYAD_EVENT_DATA @(http\event\data) parser)
+        release:
+            c.free(e\udata)
+        data:
+            parser :@c.llhttp_t (cast: (@c.llhttp_t) e\udata)
+            req :@Request (cast: (@Request) parser\data)
+            received :int c.dyad_getBytesReceived(e\stream)
+            if: received > 65536
+                http.failure\send(e\stream 413)
+                return
+            packet :@char (cast: (@char) (parser + 1U))
+            n :size_t (cast: (size_t) e\size)
+            c.memcpy(packet + (received - e\size), e\data, n)
+            result :int c.llhttp_execute(parser e\data n)
+            if: result = c.HPE_OK
+                return
+            if: result != c.HPE_PAUSED || c.llhttp_get_error_pos(parser) != e\data + n
+                http.failure\send(e\stream 400)
+                return
+            packet[received] := 0
+            if: http.message\split(req packet (cast: (size_t) received)) = 0
+                http.failure\send(e\stream 400)
+                return
+            extra :[4096]char
+            extra[0] := 0
+            req\extra := @extra[0]
+            req\method := c.llhttp_get_method(parser)
+            req\stream := (cast: (@) e\stream)
+            req\sent := 0
+            req\verbs := 0
+            req\busy := 1
+            callback :@Handler req\handler
+            handled :int callback((cast: (@) req))
+            if: req\sent = 0
+                if: handled != 0
+                    http.failure\send(e\stream 500)
+                else:
+                    if: req\verbs != 0
+                        http.method\refused(req)
+                    else:
+                        http.failure\send(e\stream 404)
+            req\busy := 0
+            req\extra := 0
+            req\stream := 0
+            req\body := 0
+            req\path := 0
+            req\headers := 0
+            req\query := 0

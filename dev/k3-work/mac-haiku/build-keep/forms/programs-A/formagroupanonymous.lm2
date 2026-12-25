@@ -1,0 +1,18 @@
+# Form: A: (x :int 1). Book: html/LMX_semantics.en.md:472 (anchor structures-and-variables, line 450), row «`A: (x :int 1)` | One anonymous group containing leaf `x`» under «Group boundaries remain intact:» (line 465).
+# Checks: A has one immediate element, the anonymous group; that group is an LMX Array (html/LMX_semantics.en.md:616, every group is an LMX Array) whose element 0 is the leaf x, 1.
+include: "<stddef.h>"
+
+A: (x :int 1)
+
+FORMAGROUPANONYMOUS:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        if: length(A) != 1
+            Platform\text_code\line("A: (x :int 1) elements, book 1" (cast: (int) (length(A))))
+            differs := 1
+        if: A[0][0] != 1
+            Platform\text_code\line("A: (x :int 1) leaf x in the group, book 1" (cast: (int) (A[0][0])))
+            differs := 1
+        return: differs

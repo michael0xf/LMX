@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# FORM_GROUP_ANONYMOUS_FIELDS: LMX_grammar.en.md:360, row of 2.2 for f(a (1 2 3) b): "Three fields; the middle one is a Structure"
+# length(S) is the immediate field or element count (LMX_semantics.en.md:2205); f[1] is the middle field, the group (1 2 3).
+FORM_GROUP_ANONYMOUS_FIELDS:
+    import: @layout
+    f(a (1 2 3) b)
+    return: int
+    run:
+        differs :int 0
+        if: length(f) != 3
+            Platform\text_code\line("group_anonymous_fields f has three fields, book 3" (cast: (int) (length(f))))
+            differs := 1
+        if: length(f[1]) != 3
+            Platform\text_code\line("group_anonymous_fields middle group has three elements, book 3" (cast: (int) (length(f[1]))))
+            differs := 1
+        return: differs

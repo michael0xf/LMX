@@ -1,0 +1,16 @@
+case	expected	got	note
+limit_layers32	0	refused:11 RED	packages: sljit; for: with the advance in 32 parentheses: the control (old limit 32, the 33rd layer is refused)
+limit_layers33	0	refused:11 RED	packages: sljit; for: with the advance in 33 parentheses: one layer more than the old limit 32
+limit_layers100	0	refused:11 RED	packages: sljit; for: with the advance in 100 parentheses: far past the old limit
+limit_formals4	0	refused:11 RED	packages: sljit; a method of four int formals: the control (the old limit of formals is four)
+limit_formals5	0	refused:11 RED	packages: sljit; a method of five int formals: one formal more than the old limit four
+limit_formals9	0	refused:11 RED	packages: sljit; a method of nine int formals: far past the old limit
+limit_arr63	0	refused:11 RED	packages: sljit; a local Array of 63 axes: the control (old limit of axes is 63)
+limit_arr64	0	refused:11 RED	packages: sljit; a local Array of 64 axes: one axis more than the old limit 63
+limit_arr65	0	refused:11 RED	packages: sljit; a local Array of 65 axes: 65 extents make 66 head cells, past the old limit 65
+limit_deep0	0	refused:11 RED	packages: sljit; a local Array of a Structure at the Probe level: the control of the model find
+limit_deep61	0	refused:11 RED	packages: sljit; a local Array of a Structure 61 levels below Probe: under the old 64-level walk
+limit_deep62	0	refused:11 RED	packages: sljit; a local Array of a Structure 62 levels below Probe: under the old 64-level walk
+limit_deep63	0	refused:11 RED	packages: sljit; a local Array of a Structure 63 levels below Probe: the walk reaches Probe at the 65th owner
+limit_deep64	0	refused:11 RED	packages: sljit; a local Array of a Structure 64 levels below Probe: past the old 64-level walk
+catch_break	0	0	packages: sljit; throws, throw and catch without values

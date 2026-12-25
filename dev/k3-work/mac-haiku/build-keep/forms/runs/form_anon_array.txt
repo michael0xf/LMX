@@ -1,0 +1,4 @@
+window: waits, 8 of 8 jobs are taken: examples: acceptance, lmx places and the pointer-record crash; texts: the whole acceptance, TC4; texts: the tests of throws, TC4
+window: starts after 20 s
+form_anon_array REFUSED 15: a form is not written yet: a counted step that is called values in FORM_ANON_ARRAY\run 
+window: over, exit 0, peak 171 MiB

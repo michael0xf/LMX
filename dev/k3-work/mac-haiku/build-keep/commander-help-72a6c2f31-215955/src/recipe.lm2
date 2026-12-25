@@ -1,0 +1,5 @@
+recipe:
+    packages: modules
+    product: "lmx.c"
+    catalogue: "lmx.rows"
+    checks:

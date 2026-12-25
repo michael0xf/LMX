@@ -1,6 +1,6 @@
 # Проверка LMX Commander на Linux
 
-Соберите [Tool из seed](README.md) и оставьте рядом его файлы `lmx.lmx` и `lmx.build`. Запускайте из корня той же выгрузки LMX. Нужны TinyCC, POSIX PTY, обычные утилиты Linux, `less` и Python 3 с включёнными проверками `assert`. Драйвер сравнивает цвета с [html/viewer.css](../../../../html/viewer.css). Он работает вне процесса Commander.
+Соберите [Tool из seed](README.md) и оставьте рядом его файлы `lmx.lmx` и `lmx.build`. Запускайте из корня той же выгрузки LMX. Нужны TinyCC, POSIX PTY, обычные утилиты Linux, `less` и Python 3 с включёнными проверками `assert`. При выборочной выгрузке включите [html/reader.js](../../../../html/reader.js), [html/viewer.css](../../../../html/viewer.css) и [docs/core_catalog/examples/miniz_export.h](../../../core_catalog/examples/miniz_export.h). Драйвер работает вне процесса Commander.
 
 ```sh
 N=docs/com.mtk.map/lmx_commander/native

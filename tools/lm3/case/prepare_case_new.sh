@@ -1,20 +1,15 @@
 #!/bin/sh
-# The folder the tool translates for one file: the kernel of <kernel-3>, the file with the files of its folder whose modules it
-# names, the recipe and the program file. The one preparation of the acceptance table and of the service's static and translate.
-#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
-# A library's test (its folder is libraries/<name>/tests) takes the modules of the library's own folder too, the one above.
-# A case that needs C files of libraries names them in one place, `<the source file without .lm2>.sources` beside it: one name a
-# line, from the folder of the libraries (`decnumber/decQuad.c`; a line starting with # is a comment). The recipe then holds the
-# target rows of the kernel's recipe, each with `sources:`; without that file the recipe names no target.
-# THE SHORT WAY, LMX_CASE_WAY=short: the recipe names no `components`, only `program:` with the case's own folder where it has one, and the tool takes the program
-# into its own graph; no kernel file is copied. It asks for a tool made of these very kernel sources (the generations' product), and a file of the kernel folder
-# itself is always translated the long way. Without the word the preparation is the long way: the tool built from the seed has no short one until the seed is new.
-# PACKAGES: a case of the table whose note begins `packages: NAME;` names them in LMX_CASE_PACKAGES; each is a folder of LMX_PACKAGES (else
-# <kernel-3>/../libraries). Its modules (*.lm2, not its tests/) are copied beside the components, and the recipe says `packages:` for those that have
-# modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder of sources>.packages,
-# and the acceptance compiles them. A second name is a second folder.
-# With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
-# of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
+# tools/lm3/case/prepare_case_new.sh (helper, 26 December 2026): the preparation of one case through the prepare program. It is prepare_case.sh
+# (tools/lmx_dev) with ONE call of the program (LMX_PREPARE) in place of case_closure.py and of packages_write: the program takes the closure of
+# the case and writes the rows of its packages in one start. The arguments and the environment are those of prepare_case.sh:
+#   sh prepare_case_new.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+#   LMX_DEV_TOOLS: the folder of packages.sh (tools/lmx_dev); LMX_PREPARE: the prepare program; LMX_CASE_PACKAGES, LMX_PACKAGES,
+#   LMX_LIBRARIES, LMX_CASE_WAY as prepare_case.sh has them.
+# THE REFUSALS ARE THE OLD ONES. This script words no refusal of the packages or of the closure itself: a case that the program refuses, a
+# package whose folder is not there, and a kernel folder that names packages are prepared by prepare_case.sh, the old way, and the words and
+# the code it gives are the answer. If the old way prepares what the program refused, that is a divergence: it is told on standard error with
+# the program's first line, and the exit is 2.
+# Exit: as prepare_case.sh: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
 set -u
 KERNEL3=${1:?}
 SOURCES=${2:?}
@@ -23,25 +18,40 @@ ENTRY=${4:-}
 # `-` in the table's entry column: the file is the program itself, with its own root lines (the table is read by tabs, and an empty column would vanish)
 [ "$ENTRY" = - ] && ENTRY=
 here=${LMX_DEV_TOOLS:-$(dirname "$0")}
+[ -f "$here/prepare_case.sh" ] && [ -f "$here/packages.sh" ] || { echo "prepare_case_new.sh: no prepare_case.sh or packages.sh in $here (LMX_DEV_TOOLS)" >&2; exit 2; }
 . "$here/packages.sh" || exit 2
+# the old way, with the same arguments: its words and its code are the answer to a refusal
+old_way() { sh "$here/prepare_case.sh" "$KERNEL3" "$SOURCES" "$FILE" "$ENTRY"; }
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
 if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_.\\]*(' "$FILE"; then
     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
     exit 20
 fi
 folder=$(cd "$(dirname "$FILE")" && pwd) || exit 2
+kernel_folder=$(cd "$KERNEL3/kernel" && pwd) || exit 2
 way=long
-[ "${LMX_CASE_WAY:-long}" = short ] && [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ] && way=short
+[ "${LMX_CASE_WAY:-long}" = short ] && [ "$folder" != "$kernel_folder" ] && way=short
 mkdir -p "$SOURCES" || exit 2
 packages=${LMX_CASE_PACKAGES:-}
+# a kernel folder that names packages has no closure: the old way writes their rows, as it always did
+if [ -n "$packages" ] && [ "$folder" = "$kernel_folder" ]; then
+    old_way
+    exit $?
+fi
 : > "$SOURCES.packages" || exit 2
-# the packages: their modules are copied here, as before; their rows are written by the program in the one call below, which takes the
-# folder and the name of each package on its standard input (so packages_write is not called here)
+# the packages: their modules are copied beside the components, as before; their rows are written by the program in the one call below,
+# which takes the folder and the name of each package on its standard input
 npkg=0
 pkgpairs=
 for package in $packages; do
     from=${LMX_PACKAGES:-$KERNEL3/../libraries}/$package
-    [ -d "$from" ] || { echo "the case names the package $package and there is no folder $from" >&2; exit 2; }
+    if [ ! -d "$from" ]; then
+        # a missing package folder: the old way gives the words and the code (the packages before it are its business)
+        old_way
+        rc=$?
+        [ "$rc" = 0 ] && rc=2
+        exit "$rc"
+    fi
     if ls "$from"/*.lm2 > /dev/null 2>&1; then
         mkdir -p "$SOURCES/$package" && cp "$from"/*.lm2 "$SOURCES/$package/" || exit 2
     fi
@@ -50,19 +60,14 @@ $package
 "
     npkg=$((npkg + 1))
 done
-# the program writes the rows together with the closure, and a folder of the kernel takes no closure: such a case with packages is refused
-if [ "$npkg" -gt 0 ] && [ "$folder" = "$(cd "$KERNEL3/kernel" && pwd)" ]; then
-    echo "the case is a file of the kernel folder and names packages: the program writes their rows with the closure, which a kernel folder does not take" >&2
-    exit 2
-fi
 name=$(basename "$FILE")
 program=
-if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
+if [ "$folder" != "$kernel_folder" ]; then
     library=
     case $folder in */libraries/*/tests) library=${folder%/tests} ;; esac
     # a package of the recipe brings the modules of the library itself
     case " $packages " in *" ${library##*/} "*) library= ;; esac
-    # the closure: the binary of LMX_CASE_CLOSURE for a case without packages, as before; otherwise the one call of the program
+    # the closure: the binary of LMX_CASE_CLOSURE for a case without packages, as prepare_case.sh has it; otherwise the one call of the program
     if [ -n "${LMX_CASE_CLOSURE:-}" ] && [ "$npkg" -eq 0 ]; then
         needed=$("$LMX_CASE_CLOSURE" --case-closure "$folder" "$name" ${library:+"$library"}) || exit 2
     else
@@ -72,7 +77,19 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
         [ -n "${LMX_PREPARE:-}" ] && [ -x "$LMX_PREPARE" ] || { echo "LMX_PREPARE is not set to the prepare program" >&2; exit 2; }
         rows=-
         if [ "$npkg" -gt 0 ]; then rows="$SOURCES.packages"; fi
-        needed=$({ printf '%s\n' "$folder" "$name" "${library:--}" "$rows" "$(packages_machine)" "${LMX_LIBRARIES:--}" "$npkg"; printf '%s' "$pkgpairs"; } | "$LMX_PREPARE") || exit 2
+        perr="$SOURCES.program.err"
+        if needed=$({ printf '%s\n' "$folder" "$name" "${library:--}" "$rows" "$(packages_machine)" "${LMX_LIBRARIES:--}" "$npkg"; printf '%s' "$pkgpairs"; } | "$LMX_PREPARE" 2> "$perr"); then
+            rm -f "$perr"
+        else
+            # the program refused: the old way gives the refusal, its words and its code; if it prepares the case all the same, that is a divergence
+            first=$(head -n 1 "$perr" 2> /dev/null)
+            rm -f "$perr"
+            old_way
+            rc=$?
+            [ "$rc" = 0 ] || exit "$rc"
+            echo "prepare: the program refused the case (${first:-no words}) and the old way prepared it: a divergence" >&2
+            exit 2
+        fi
     fi
     for need in $needed; do
         # the program file itself is not also a file of the test component

@@ -6,8 +6,8 @@
 # (tools/lm3/case/prepare_case_new.sh: one call of the program LMX_PREPARE) run with the arguments and the environment that the acceptance
 # gives its preparation (acceptance_by_tool_wsl.sh, lines 88-113 and 140-150). Each run has its own fresh folder for its row.
 # A row is IDENTICAL when the two exit codes are equal, `diff -r` of the two sources folders is empty, and the two rows files
-# (<sources>.packages, which lies beside the sources folder, not inside it) are equal by cmp. The messages (stdout, stderr) are compared
-# too, but counted apart: they are not part of the verdict. The times are the wall-clock of each run (date +%s%N).
+# (<sources>.packages, which lies beside the sources folder, not inside it) are equal by cmp, and the messages (stdout and stderr, byte for
+# byte) are equal too: a refusal must give the same words and the same exit code. The times are the wall-clock of each run (date +%s%N).
 #
 # Usage, inside WSL Ubuntu, through the room queue:
 #   LMX_PREPARE=/tmp/lm3-tools/own/prepare-pk bash judge_prepare.sh <run tag> [all|nopkg]
@@ -112,11 +112,12 @@ ROW
         cmp -s "$od/sources.packages" "$nd/sources.packages"
         pstat=$?
     fi
-    same=0
-    if [ "$rc_old" = "$rc_new" ] && [ "$dstat" = 0 ] && [ "$pstat" = 0 ]; then same=1; fi
+    # the messages (stdout and stderr, byte for byte) are part of the verdict now: a refusal must give the same words and the same code
     msg=1
     cmp -s "$od/prepare.err" "$nd/prepare.err" || msg=0
     cmp -s "$od/prepare.out" "$nd/prepare.out" || msg=0
+    same=0
+    if [ "$rc_old" = "$rc_new" ] && [ "$dstat" = 0 ] && [ "$pstat" = 0 ] && [ "$msg" = 1 ]; then same=1; fi
     printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$idx" "$name" "$file" "${pkgs:--}" "$rc_old" "$rc_new" \
         "$dstat" "$pstat" "$same" "$msg" "$ms_old" "$ms_new" >> "$ROWS"
     sum_old=$((sum_old + ms_old))
@@ -161,7 +162,7 @@ done < "$LIST"
         END {
             printf "identical: %d\n", same + 0
             printf "different: %d\n", n - (same + 0)
-            printf "messages differ (counted apart, not in the verdict): %d\n", msgdiff + 0
+            printf "messages differ (in the verdict since 26 December): %d\n", msgdiff + 0
             printf "exit codes differ: %d; sources differ (diff -r): %d; rows file differs (cmp): %d\n", rcdiff + 0, srcdiff + 0, pdiff + 0
             printf "oldSeconds: %.3f\n", so / 1000
             printf "newSeconds: %.3f\n", sn / 1000

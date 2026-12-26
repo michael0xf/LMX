@@ -24,6 +24,8 @@
 #        kernel_end — a whole start — or nothing, a start by its own text); its product, sources and built files go as soon as it is judged. A red case
 #        keeps everything. For a table whose folder is only read for its sum (a whole table kept in full is some 8 GB).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
+# PREPARE (26 December, Opus): the cases are prepared by the prepare program of tools/lm3/case, built once per table by this tool (TinyCC).
+#        LMX_CASE_PREPARE=old keeps prepare_case.sh, and so does a table whose build fails. The first line of results.tsv says which way it was.
 # the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 set -u
@@ -91,6 +93,33 @@ export PREPARE
 export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+# THE PREPARE PROGRAM OF THE TABLE (26 December, Opus): tools/lm3/case is built ONCE per table by this tool (the tool translates the program's
+# text; TinyCC compiles it: build.sh in program mode with CC=tcc), and every case is prepared by it through prepare_case_new.sh. The old way,
+# prepare_case.sh with case_closure.py, stays for a table whose build fails and for LMX_CASE_PREPARE=old. A refusal of a case is the old way's
+# words and code in both. The head of results.tsv says which way prepared the table.
+PREP=old
+PREP_NEW=${LMX_PREPARE_SRC:-$HERE/../lm3/case}/prepare_case_new.sh
+PREP_PROG=$OUT/prepare/prepare-program
+PREP_NOTE="old prepare_case.sh (LMX_CASE_PREPARE=old)"
+if [ "${LMX_CASE_PREPARE:-}" != old ]; then
+    PREP_NOTE="old prepare_case.sh (no prepare program beside tools/lmx_dev: $PREP_NEW)"
+    if [ -f "$PREP_NEW" ] && [ -f "${PREP_NEW%/*}/prepare.lm2" ] && [ -f "${PREP_NEW%/*}/../build.sh" ]; then
+        mkdir -p "$OUT/prepare" || exit 2
+        pb0=$(date +%s)
+        LM3_SOURCES="$CHECKOUT" LM3_PROGRAM="${PREP_NEW%/*}/prepare.lm2" LM3_ENTRY='Prepare\run' CC=tcc TCC="$TCC" TCC_LIBDIR="$TCC_LIBDIR" \
+            sh "${PREP_NEW%/*}/../build.sh" "$TOOL" "$PREP_PROG" > "$OUT/prepare/build.log" 2>&1
+        pbrc=$?
+        pb1=$(date +%s)
+        if [ "$pbrc" = 0 ] && [ -x "$PREP_PROG" ]; then
+            PREP=program
+            PREP_NOTE="program $(sha256sum "$PREP_PROG" | cut -c1-16) (TinyCC; built from tools/lm3/case by the tool $(sha256sum "$TOOL" | cut -c1-16) in $((pb1 - pb0)) s; the refusals are the old way's)"
+        else
+            PREP_NOTE="old prepare_case.sh (the prepare program did not build, exit $pbrc: $(grep -m1 . "$OUT/prepare/build.log" | cut -c1-120))"
+        fi
+    fi
+fi
+export PREP PREP_NEW PREP_PROG PREP_NOTE
+echo "=== prepare: $PREP_NOTE"
 # the switches and libraries: the lmx.build beside the tool, of the product that built it
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
@@ -108,6 +137,14 @@ name="$1"; file="$2"; entry="$3"; expected="$4"
 LMX_CASE_PACKAGES=
 case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
 export LMX_CASE_PACKAGES
+# the preparation of a case: through the prepare program (prepare_case_new.sh, LMX_PREPARE) or the old way (prepare_case.sh), as the table decided
+prep() {
+    if [ "$PREP" = program ]; then
+        env -u LMX_CASE_CLOSURE LMX_PREPARE="$PREP_PROG" LMX_DEV_TOOLS="$HERE" sh "$PREP_NEW" "$@"
+    else
+        sh "$PREPARE" "$@"
+    fi
+}
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
@@ -142,7 +179,7 @@ if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in 
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
 # a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
 not_prepared() { cat "$folder/prepare.err" >&2; result "REFUSED not prepared: $(grep -m1 . "$folder/prepare.err" | cut -c1-200)"; }
-sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
+prep "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else
@@ -230,7 +267,7 @@ case "$expected" in
         # the second source was printed by the first program: of a case of tests/ it is kernel code, built as the first one is
         kernel_case=
         case "$file" in */*) ;; *) kernel_case=1 ;; esac
-        LMX_CASE_KERNEL=$kernel_case sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
+        LMX_CASE_KERNEL=$kernel_case prep "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
         ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
@@ -308,8 +345,8 @@ ROW
     "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
 done < "$LIST"
 wait
-cat "$OUT"/*/result.tsv 2> /dev/null | sort > "$OUT/results.tsv"
-awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }' "$OUT/results.tsv"
+{ printf '# prepare: %s\n' "$PREP_NOTE"; cat "$OUT"/*/result.tsv 2> /dev/null | sort; } > "$OUT/results.tsv"
+grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
 refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)

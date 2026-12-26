@@ -1560,7 +1560,9 @@ Here `op` is associated with the checking Structure `checkIncrement`. After chec
 
 `test` belongs to Consumer, or to `requirement` when Consumer is omitted. Multiple tests run in order. The first 0 stops the check; success requires every test to return 1. Expected failures use `catch`; an uncaught failure does not become a successful check. The checking method must also have access to the fields it uses.
 
-A stored `test:` form remains data. It runs for the corresponding `satisfies` check or in the build-test phase. A nested Consumer owns its own tests; reading the graph does not run them. The association and test body remain in the graph for copying, serialization and editing.
+A stored `test:` form remains data. It runs for the corresponding `satisfies` check, in the build-test phase, or by a separate call. A nested Consumer owns its own tests; reading the graph does not run them. The association and test body remain in the graph for copying, serialization and editing.
+
+A `test` is a check stored in the graph beside what it checks. It can be run whenever a check is wanted: during `satisfies`, in the build-test phase, or by a separate call, from native code as well. So the operations themselves contain no checks. The checking Structure is an ordinary method, and a separate call is a call of it.
 
 <a id="admission-recipes"></a>
 ### 9.2. Using the checks

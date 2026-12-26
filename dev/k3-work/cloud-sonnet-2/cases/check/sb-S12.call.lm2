@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_width :int 4
+        a_height :int 3
+        got :@ Example\run(width := a_width, height := a_height)
+        return: 0

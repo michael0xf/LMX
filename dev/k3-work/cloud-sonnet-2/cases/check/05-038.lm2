@@ -1,0 +1,24 @@
+Provider:
+    calls :int 0
+    return: int
+    request:
+        \calls += 1
+        if: \calls < 3
+            return: 0
+        return: 1
+ZProbe:
+    return: int
+    run:
+        if: BreakerMessage\invoke(now := 0, request := @(Provider\request)) != 0
+            return: 1
+        if: BreakerMessage\invoke(now := 1, request := @(Provider\request)) != 0
+            return: 2
+        if: BreakerMessage\invoke(now := 2, request := @(Provider\request)) != -1
+            return: 3
+        if: BreakerMessage\invoke(now := 6, request := @(Provider\request)) != 1
+            return: 4
+        if: Provider\calls != 3
+            return: 5
+        if: BreakerMessage\failures != 0
+            return: 6
+        return: 0

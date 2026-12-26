@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_n :int 17
+        a_capacity :int 5
+        got :@ Example\run(n := a_n, capacity := a_capacity)
+        return: 0

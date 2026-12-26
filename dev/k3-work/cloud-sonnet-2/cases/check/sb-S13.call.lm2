@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_value :int 3
+        a_factor :int 5
+        got :@ Example\run(value := a_value, factor := a_factor)
+        return: 0

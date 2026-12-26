@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Core\demo() != 44
+            return: 1
+        return: 0

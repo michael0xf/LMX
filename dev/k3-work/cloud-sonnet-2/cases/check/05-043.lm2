@@ -1,0 +1,14 @@
+Backend:
+    return: int
+    price:
+        return: 12
+    shipping:
+        return: 3
+ZProbe:
+    return: int
+    run:
+        if: MobileBffMessage\show(backend := @Backend) != 12
+            return: 1
+        if: WebBffMessage\checkout(backend := @Backend) != 15
+            return: 2
+        return: 0

@@ -1,0 +1,16 @@
+Db:
+    up :int 0
+    return: int
+    probe:
+        return: \up
+ZProbe:
+    return: int
+    run:
+        if: HealthMessage\live() != 200
+            return: 1
+        if: HealthMessage\ready(database := @Db) != 503
+            return: 2
+        Db\up := 1
+        if: HealthMessage\ready(database := @Db) != 200
+            return: 3
+        return: 0

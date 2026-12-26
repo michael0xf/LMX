@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_value :int 3
+        if: Example\run(value := a_value) != 8
+            return: 1
+        return: 0

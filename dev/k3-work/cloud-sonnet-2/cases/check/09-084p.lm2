@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: Trace\Example\run(mode := 0) != 42123
+            return: 1
+        if: Trace\Example\run(mode := 1) != -123
+            return: 2
+        if: Trace\Example\run(mode := 2) != -1
+            return: 3
+        return: 0

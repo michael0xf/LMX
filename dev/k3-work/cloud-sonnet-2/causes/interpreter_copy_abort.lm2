@@ -1,0 +1,7 @@
+# road: interpreter
+ZProbe:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        owned :[]int [copy(values)]
+        return: length(owned)

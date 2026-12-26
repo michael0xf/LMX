@@ -1,0 +1,9 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [4 5 6 7]
+        a_start :int 1
+        a_end :int 3
+        a_replacement :[]int [5 9]
+        got :@ Example\run(items := a_items, start := a_start, end := a_end, replacement := a_replacement)
+        return: 0

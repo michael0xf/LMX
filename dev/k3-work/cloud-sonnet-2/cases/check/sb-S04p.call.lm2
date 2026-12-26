@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_quantities :[]int [2 3 4]
+        a_prices :[]int [10 5]
+        got :@ Example\run(quantities := a_quantities, prices := a_prices)
+        return: 0

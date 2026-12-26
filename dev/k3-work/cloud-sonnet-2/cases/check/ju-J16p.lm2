@@ -1,0 +1,9 @@
+ZProbe:
+    return: int
+    run:
+        a_xs :[]int [9 10 11 12 20]
+        a_lo :int 10
+        a_hi :int 12
+        if: Example\run(xs := a_xs, lo := a_lo, hi := a_hi) != 600
+            return: 1
+        return: 0

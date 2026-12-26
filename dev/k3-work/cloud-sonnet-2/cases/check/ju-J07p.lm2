@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        a_xs :[]int [13 -5 3]
+        a_seed :int 10
+        if: Example\run(xs := a_xs, seed := a_seed) != 2
+            return: 1
+        return: 0

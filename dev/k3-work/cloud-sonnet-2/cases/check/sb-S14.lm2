@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_n :int 5
+        if: Example\run(n := a_n) != 120
+            return: 1
+        return: 0

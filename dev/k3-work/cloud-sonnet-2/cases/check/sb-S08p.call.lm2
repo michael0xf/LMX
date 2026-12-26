@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [3 1 3 2 1 4]
+        a_completed :[]int [2 2 9]
+        got :@ Example\run(items := a_items, completed := a_completed)
+        return: 0

@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        a_opening :int 100
+        a_charges :[]int [20 5]
+        a_credits :[]int [10 7]
+        got :@ Example\run(opening := a_opening, charges := a_charges, credits := a_credits)
+        return: 0

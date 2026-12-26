@@ -1,0 +1,9 @@
+Account:
+    id :int 7
+    cents :int 1250
+    token :int 9
+ZProbe:
+    return: int
+    run:
+        got :@ Export\dto(account := @Account)
+        return: 0

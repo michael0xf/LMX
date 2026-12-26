@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [-2 0 3 1 8 3]
+        a_limit :int 3
+        got :@ Example\run(items := a_items, limit := a_limit)
+        return: 0

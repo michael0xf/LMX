@@ -1,0 +1,16 @@
+ZProbe:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        cache :@CachedMaximum CacheMake\make(values)
+        if: CacheRead\get(cache) != 5
+            return: 1
+        if: CacheRead\get(cache) != 5
+            return: 2
+        CacheWrite\set(state := cache, index := 0, value := 9)
+        CacheWrite\set(state := cache, index := 2, value := 2)
+        if: CacheRead\get(cache) != 9
+            return: 3
+        if: CacheRead\get(cache) != 9
+            return: 4
+        return: 0

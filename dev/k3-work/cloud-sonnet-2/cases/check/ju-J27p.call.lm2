@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_values :[]int [3 3 8 8]
+        a_next :int 5
+        got :@ Example\run(values := @a_values, next := a_next)
+        return: 0

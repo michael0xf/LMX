@@ -1,0 +1,16 @@
+Factory:
+    calls :int 0
+    return: int
+    build:
+        \calls += 1
+        return: 42
+ZProbe:
+    return: int
+    run:
+        if: LazyMessage\get(build := @(Factory\build)) != 42
+            return: 1
+        if: LazyMessage\get(build := @(Factory\build)) != 42
+            return: 2
+        if: Factory\calls != 1
+            return: 3
+        return: 0

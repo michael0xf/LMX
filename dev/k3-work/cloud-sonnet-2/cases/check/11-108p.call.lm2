@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        deltas :[]int [6 4 25 0 5]
+        frames :@ Frames\run(10 deltas)
+        return: 0

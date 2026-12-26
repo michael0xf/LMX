@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        a_mode :int 0
+        got :@ Example\run(mode := a_mode)
+        return: 0

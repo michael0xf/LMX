@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        a_text :[]char "Port=0080"
+        got :@ Example\run(text := a_text)
+        return: 0

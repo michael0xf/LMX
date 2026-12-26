@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: Steps\Example\run(n := 0) != 1
+            return: 1
+        if: Steps\Example\run(n := 1) != 0
+            return: 2
+        if: Steps\Example\run(n := 100001) != 0
+            return: 3
+        return: 0

@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [-2 0 3]
+        a_gain :int 3
+        a_offset :int 2
+        got :@ Example\run(items := a_items, gain := a_gain, offset := a_offset)
+        return: 0

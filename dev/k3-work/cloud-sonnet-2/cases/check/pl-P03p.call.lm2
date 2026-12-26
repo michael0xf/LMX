@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [7 -2 0 4]
+        a_initial :int 10
+        got :@ Example\run(items := a_items, initial := a_initial)
+        return: 0

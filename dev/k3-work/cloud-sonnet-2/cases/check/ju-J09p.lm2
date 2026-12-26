@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        a_left :[]int [5 2 7]
+        a_right :[]int [3 4]
+        if: Example\run(left := a_left, right := a_right) != 2
+            return: 1
+        return: 0

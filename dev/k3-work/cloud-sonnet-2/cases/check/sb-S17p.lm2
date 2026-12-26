@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [1 2 3 4]
+        if: Example\run(items := a_items) != 10
+            return: 1
+        return: 0

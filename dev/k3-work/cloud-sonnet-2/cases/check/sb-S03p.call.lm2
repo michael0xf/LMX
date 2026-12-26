@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a_initial :int 20
+        a_costs :[]int [2 30 3 15 0]
+        got :@ Example\run(initial := a_initial, costs := a_costs)
+        return: 0

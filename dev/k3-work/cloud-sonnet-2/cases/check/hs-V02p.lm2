@@ -1,6 +1,7 @@
 ZProbe:
     return: int
     run:
+        fixture :[]char [65 66 0 48 57]
         if: TicketCode\accepts("AB-09") != 1
             return: 1
         if: TicketCode\accepts("QZ-70") != 1

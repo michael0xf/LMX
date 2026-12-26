@@ -1,0 +1,11 @@
+F:
+    return: int
+    make:
+        values :[]int [3 1 5]
+        owned :[]int [copy(values)]
+        return: length(owned) * 100 + owned[0]
+Probe:
+    return: int
+    run:
+        return: F\make()
+Probe\run()

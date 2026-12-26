@@ -1,10 +1,13 @@
 ZProbe:
     return: int
     run:
-        if: Commissioning\check(candidate := device) != 1
+        device0 :@ (merge(@Indicator, (int: fault := 0)))
+        if: Commissioning\check(candidate := device0) != 1
             return: 1
-        if: Commissioning\check(candidate := device) != 0
+        device1 :@ (merge(@Indicator, (int: fault := 1)))
+        if: Commissioning\check(candidate := device1) != 0
             return: 2
-        if: Commissioning\check(candidate := device) != 0
+        device2 :@ (merge(@Indicator, (int: fault := 2)))
+        if: Commissioning\check(candidate := device2) != 0
             return: 3
         return: 0

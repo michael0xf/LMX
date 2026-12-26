@@ -64,6 +64,7 @@ SljitTime:
         fault :int 0
         code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
         if: code = 0 || fault != 0
+            c.printf("SLJIT-NOCODE %%d\n" fault)
             return: 6
         f :@Entry code
         got :int f((cast: (@) Thread\ref_lmx\current()), (cast: (@) graph))

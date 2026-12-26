@@ -1,0 +1,10 @@
+# return_group_refused.lm2 (coder, 26 December 2026): a group returned where the result is a number is refused by words (cloud-sonnet-2)
+G:
+    return: int
+    give:
+        return: (1 2)
+Probe:
+    return: int
+    run:
+        v :int G\give()
+        return: v

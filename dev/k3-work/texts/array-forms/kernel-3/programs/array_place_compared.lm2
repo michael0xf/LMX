@@ -1,0 +1,39 @@
+# the same of a local pointer place
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Writer:
+    b :@Box
+    return: int
+    list:
+        b\xs := [4 5 6 7 8]
+        b\fixed := [7 8 9]
+        return: b\xs[4] * 10 + b\fixed[2]
+Sum:
+    a :@[]int
+    return: int
+    of:
+        a[0] := 50
+        return: a[0] + a[1] + (cast: (int) length(a))
+ArrayPlaceCompared:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        u :@[]int 0
+        n :int 0
+        if: u = 0
+            n := 1
+        u := @a
+        if: u = @a && u != 0
+            n += 2
+        return: n
+end: ArrayPlaceCompared

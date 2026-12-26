@@ -1,0 +1,6 @@
+entered_same_input	../programs/entered_same_input.lm2	EnteredSameInput\run	50	two calls below one call that entered the owner share its place, though the method between has an input of that name (17.2): 45 till then, both ways
+entered_input_single	../programs/entered_input_single.lm2	EnteredInputSingle\run	87	the input itself is not touched
+entered_input_chain	../programs/entered_input_chain.lm2	EnteredInputChain\run	101	through two such methods: 50, then 51
+entered_input_twice	../programs/entered_input_twice.lm2	EnteredInputTwice\run	95	two calls from outside do not share: 50 and 45
+interpreter_entered_input	interpreter_entered_input.lm2	InterpreterEnteredInput\run	0	the same four, in the interpreter
+entered_helper	entered_helper.lm2	EnteredHelper\run	refused:15 a call from outside a group whose place is needed, from a method that the group itself can have called	a helper of another group between the owner and its method: 46 for 12 till then, in silence

@@ -8,13 +8,16 @@ include: "<process.h>"
 # The result is a Model (fable_pc, 26 December; tests/pointer_model.lm2): the fields below, in this order, with these TYPEs. The caller passes the
 # address of its own Structure of the same layout (same names, TYPEs and order), and the Model takes it by name. Not yet written in the kernel:
 # a caller's Structure with more fields after these (coder's item 29), and a Model with a method group in it (refused today): so this Model
-# has no methods. NOT YET: the texts out, err, reason are not in this Model: a pointer field of a Model is a declaration to the walk (kernel
+# has no methods.
+# ROOT (26 December): Result is declared at the root of this file; a caller in another program writes process.Result. On kernel 221 a call into
+# this package accepts a caller of another order or another TYPE (check rows pkg_order and pkg_type), while the root refuses them inside its own
+# program; so callers keep the Model's order and TYPEs until the mend. NOT YET: the texts out, err, reason are not in this Model: a pointer field of a Model is a declaration to the walk (kernel
 # walk.lm2:23461-23462) and is refused when written through `result\out`. Until that form is known the result carries status and code only.
+Result:
+    status :int 0
+    code :int 0
 command:
     import: @layout
-    Result:
-        status :int 0
-        code :int 0
     args :@KernelLmx
     environment :@KernelLmx
     unset :@KernelLmx

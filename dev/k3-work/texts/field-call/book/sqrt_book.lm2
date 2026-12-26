@@ -1,0 +1,38 @@
+# the example of html/operators/math.en.md:33-60 word for word, and a main that asks it for 9 and for -9 (needs field-call and block-l2)
+L2:
+    include: "<math.h>"
+
+mathExample:
+    sqrtContext:
+        value :double
+        return: double
+        sqrt:
+            throws: NumericDomain
+            if: value < 0
+                throw: NumericDomain()
+            L2:
+                return: c.sqrt(value)
+    ---
+    sqrt :@ @(sqrtContext\sqrt)
+
+SqrtExampleClient:
+    return: double
+    run:
+        return: mathExample\sqrt(9.0)
+        catch:
+            NumericDomain:
+                return: -1.0
+
+SqrtBook:
+    import: @layout
+    negative:
+        return: double
+        run:
+            return: mathExample\sqrt(-9.0)
+            catch:
+                NumericDomain:
+                    return: -1.0
+    return: int
+    run:
+        return: (cast: (int) SqrtExampleClient\run()) * 10 + (cast: (int) (negative\run() + 2.0))
+end: SqrtBook

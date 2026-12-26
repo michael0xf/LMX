@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        s :[]char "abc"
+        w :[8]char "ab"
+        i :int 1
+        return: s[i] + length(s) + length(w) * 10 + w[5]

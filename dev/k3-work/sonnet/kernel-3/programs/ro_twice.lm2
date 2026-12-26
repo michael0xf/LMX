@@ -1,0 +1,15 @@
+One:
+    return: int
+    run:
+        t :[3]int [1 2 3]
+        u :[3]int [1 2 3]
+        return: t[0] + u[2]
+Two:
+    return: int
+    run:
+        t :[3]int [1 2 3]
+        return: t[1]
+Probe:
+    return: int
+    run:
+        return: One\run() + Two\run() * 10

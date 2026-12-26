@@ -2,3 +2,9 @@ ro_read	../programs/ro_read.lm2	Probe\run	33	a local Array only read: a constant
 ro_written	../programs/ro_written.lm2	Probe\run	53	an element written: an Array of the arena
 ro_passed	../programs/ro_passed.lm2	Probe\run	1	handed to a method: an Array of the arena
 ro_index_of_written	../programs/ro_index_of_written.lm2	Probe\run	73	read inside the index of a written element
+ro_types	../programs/ro_types.lm2	Probe\run	222	int of two axes, double, size_t, char with a zero byte inside: constants
+ro_twice	../programs/ro_twice.lm2	Probe\run	24	the same list twice in one method and in another
+ro_string	../programs/ro_string.lm2	Probe\run	181	a char Array written as a string, a longer extent filled with zeros
+ro_megabyte	../programs/ro_megabyte.lm2	Probe\run	100	an Array of a megabyte of zeros in a method called 500 times: a constant, the arena does not grow
+ro_frame	../programs/ro_frame.lm2	Probe\run	38	a value from the frame and a computed extent: Arrays of the arena
+ro_writes	../programs/ro_writes.lm2	Probe\run	111	elements written in other ways (two axes, +=, ++, an address handed over): Arrays of the arena

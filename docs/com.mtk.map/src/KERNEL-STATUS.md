@@ -14,34 +14,41 @@ Linux x86-64, seed `c668f0e54`. Все 18 исходников прочитан�
 который нужен storage. Считаю тела на втором уровне, включая четыре тела
 MapWorldLocal. Поля со ссылками на CODE и сигнатуры в счёт не входят.
 
-В колонке C указан минимум подтверждённых определений в сгенерированном C
-при отдельных вызовах без io. Ноль означает отсутствие подтверждения.
-Для io проверен полный граф. Диагностика относится к первому телу или
-следующей показательной пробе. Это проверка перевода, без запуска вызовов
-с фиктивными аргументами. Качество аргументов и типы самого черновика влияют
-на результат. Прогон всех точек входа в полном графе ведётся отдельно.
+**Полный граф, 392 отдельных вызова, 0 продуктов C.** Код 11 получен
+25 раз, 14 — 10 раз, 15 — 357 раз. В 197 пробах первая диагностика
+сообщает об отсутствии вызова через путь, включая merge и copy.
+MapFactoryAdd с параллельной нагрузкой завершился сигналом 9, отдельно
+повторён с кодом 15. Колонки 11/14/15 показывают число отказов Tool.
+Нулевые аргументы и пустые строки нужны только для достижимости тела.
+Это не проверка исполнения и не классификация всех отказов как ошибок ядра.
 
-| Файл | Тел | C | Первая проверенная граница |
-|---|---:|---:|---|
-| contracts | 1 | 1 | make возвращает адрес, срок жизни надо проверить отдельно |
-| collections | 90 | 2 | sum с обработчиком []char и offset проходят. create останавливается на copy. В hash не распознан i64 |
-| bytes | 49 | 0 | view, операция var@ |
-| placement | 4 | 0 | register, повторное объявление scope в общей группе |
-| storage | 42 | 0 | allocateId, доступ к полю. Обе shift останавливаются на anchors[i] |
-| cursor | 39 | 0 | create, вызов через поле locate |
-| values | 17 | 0 | equal, сравнение != |
-| dictionary | 15 | 0 | same, MapNil распознан как шаг цикла |
-| tags | 17 | 0 | create, вызов через поле length |
-| scope | 13 | 0 | context, position не разрешён как метод |
-| anchors | 9 | 0 | create, merge |
-| persistence_marks | 4 | 0 | add, вызов через поле size |
-| api | 26 | 1 | starts проходит отдельно, в полном графе проверить fnptr |
-| io | 14 | 0 | save, доступ к полю. На простом корне отказ в MapFileReadAPI |
-| factory | 26 | 0 | run, вызов через поле terminal |
-| bunch_metadata | 3 | 0 | capture, position не разрешён как метод |
-| concurrency | 16 | 0 | build, merge |
-| transfer | 7 | 0 | start, операция \|\| |
-| **Всего** | **392** | **4** | |
+В колонке «C без io» указано число подтверждённых определений после
+повторения **только десяти** проб с кодом 14 без io. Для clear, reserve
+и capacity следующий отказ относится к sys (раздел 7l). Остальные семь
+дали определения в C. Диагностика ниже относится к первому телу или
+следующей показательной пробе.
+
+| Файл | Тел | 11/14/15 | C без io | Первая проверенная граница |
+|---|---:|---:|---:|---|
+| contracts | 1 | 0/1/0 | 1 | make возвращает адрес, срок жизни надо проверить отдельно |
+| collections | 90 | 3/6/81 | 3 | sum с обработчиком []char и offset проходят. create останавливается на copy. В hash не распознан i64 |
+| bytes | 49 | 1/1/47 | 1 | view, операция var@ |
+| placement | 4 | 4/0/0 | 0 | register, повторное объявление scope в общей группе |
+| storage | 42 | 1/0/41 | 0 | allocateId, доступ к полю. Обе shift останавливаются на anchors[i] |
+| cursor | 39 | 0/0/39 | 0 | create, вызов через поле locate |
+| values | 17 | 0/1/16 | 1 | equal, сравнение != |
+| dictionary | 15 | 0/0/15 | 0 | same, MapNil распознан как шаг цикла |
+| tags | 17 | 2/0/15 | 0 | create, вызов через поле length |
+| scope | 13 | 10/0/3 | 0 | context, position не разрешён как метод |
+| anchors | 9 | 0/0/9 | 0 | create, merge |
+| persistence_marks | 4 | 0/0/4 | 0 | add, вызов через поле size |
+| api | 26 | 0/1/25 | 1 | starts проходит отдельно, в полном графе проверить fnptr |
+| io | 14 | 0/0/14 | — | save, доступ к полю. На простом корне отказ в MapFileReadAPI |
+| factory | 26 | 0/0/26 | 0 | run, вызов через поле terminal |
+| bunch_metadata | 3 | 3/0/0 | 0 | capture, position не разрешён как метод |
+| concurrency | 16 | 1/0/15 | 0 | build, merge |
+| transfer | 7 | 0/0/7 | 0 | start, операция \|\| |
+| **Всего** | **392** | **25/10/357** | **7** | |
 
 [Скрипт](../validation/kernel_status.py) собирает один граф из исходных
 текстов, по очереди делает достижимым каждое тело, перехватывает MapFailure.
@@ -50,7 +57,7 @@ MapWorldLocal. Поля со ссылками на CODE и сигнатуры в
 
 ```sh
 python3 docs/com.mtk.map/validation/kernel_status.py /path/to/lmx --jobs 2
-python3 docs/com.mtk.map/validation/kernel_status.py /path/to/lmx --without-io --match 'MapIntegerRecord|MapVectorOffset|MapSizeSum|MapTextPrefix'
+python3 docs/com.mtk.map/validation/kernel_status.py /path/to/lmx --without-io --match 'MapIntegerRecord|MapVectorOffset|MapSizeSum|MapTextPrefix|MapVectorSize|MapVectorClear|MapVectorReserve|MapVectorCapacity|MapLinkPrefix|MapBytesFoldAscii'
 ```
 
 ## Что передать разработчикам ядра

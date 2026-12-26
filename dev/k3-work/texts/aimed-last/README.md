@@ -11,3 +11,7 @@ Beside it: a refusal of the walk that has no words gets some («a form that is n
 Not written: a warning of the build that names the methods left out. For 222.
 
 Rows, six, by a kernel of one step: field_unwritten 0 (the old tool refuses it), _called refused, _beside 34, _reaches 47, _address 34, interpreter_field_unwritten 0.
+
+## Proof RP41 (26 December, 05:00), macOS, the draft of 8b3d2dcbf3 with this part
+
+Generations equal; 219 of 220: these six rows, field-call's 24, the neighbours, every row of the interpreter. The one red was the expectation of field_unwritten_called: the refusal is the rule's, 11, and the row said 15; with 11 and its words it passes (asked alone). Not run: the whole table, Linux, Mix.

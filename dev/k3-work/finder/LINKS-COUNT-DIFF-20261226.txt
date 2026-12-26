@@ -1,0 +1,28 @@
+Сверка 7993/913 против 7971/910 (LINKS-COUNT-20261226)
+Разница — 22 вхождения в 3 файлах, это выходные файлы самого подсчёта, созданные ПОСЛЕ счёта (счёт шёл до их появления):
+
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:8:LMX_blog/2026-11-22.md	13	5	q/integer-arithmetic-contract-answered-20261122.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:9:LMX_blog/2026-11-23.md	75	5	q/native-l2-write-protection-answered-20261123.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:10:LMX_blog/2026-11-23.md	126	5	2026-11-23.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:11:LMX_blog/2026-11-23.md	126	5	2026-11-23.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:12:LMX_blog/2026-11-30-data-and-assignment.md	41	5	2026-11-17.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:13:LMX_blog/2026-12-02-arrays-lmx-link.md	25	3	2026-12-01-lmx-revision.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:14:LMX_blog/2026-12-23-sljit-beside-mcp.md	11	5	2026-11-23.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:15:LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md	3	5	2026-12-17-waiting-endturn-short-sleep-no-wake.md	0
+dev/k3-work/finder/LINKS-COUNT-20261226.tsv:16:LMX_blog/q/README.md	54	5	q/answered-A3-root-own-reference-20261123.md	0
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:2:blog	LMX_blog/2026-11-22.md	1
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:3:blog	LMX_blog/2026-11-23.md	3
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:4:blog	LMX_blog/2026-11-30-data-and-assignment.md	1
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:5:blog	LMX_blog/2026-12-02-arrays-lmx-link.md	1
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:6:blog	LMX_blog/2026-12-23-sljit-beside-mcp.md	1
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:7:blog	LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md	1
+dev/k3-work/finder/LINKS-COUNT-SEPARATED-20261226.tsv:8:blog	LMX_blog/q/README.md	1
+dev/k3-work/finder/links_count_20261226.py:12:TOKEN = re.compile(r"LMX_blog/[^\s`'\"<>()\[\]{}|,]*")
+dev/k3-work/finder/links_count_20261226.py:28:    t = t[len('LMX_blog/'):] if t.startswith('LMX_blog/') else t
+dev/k3-work/finder/links_count_20261226.py:34:    if path.startswith('LMX_blog/'):
+dev/k3-work/finder/links_count_20261226.py:107:        if b'LMX_blog/' not in data:
+dev/k3-work/finder/links_count_20261226.py:128:            if 'LMX_blog/' not in line:
+
+Всего: 9 + 7 + 6 = 22 вхождения (LINKS-MISSING-20261226.tsv — 0).
+Без этих 3 файлов: 7971 вхождение в 910 файлах (сверено сырым подсчётом по дереву).
+Учтено в git grep -n строками: строк 7223 (одна строка может содержать несколько вхождений), поэтому сверка идёт по вхождениям.

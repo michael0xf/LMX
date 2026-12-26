@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# -m32 and x86-64 (opus, 26 December): one extent of 2^31 fits size_t on i386 (4 bytes), and the product is zero: the declaration is taken,
+# with zero elements. Expect exit 0.
+ZeroFits:
+    import: @layout
+    return: int
+    run:
+        a :[2147483648][0]int
+        return: 0
+end: ZeroFits

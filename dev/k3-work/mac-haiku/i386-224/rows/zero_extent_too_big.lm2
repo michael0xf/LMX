@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# -m32 only (opus, 26 December): one extent of 2^40 does not fit size_t on i386, and a zero axis does not take it back: each extent is kept
+# in the descriptor and read back as a length, so the declaration is refused by the words of the product overflow, zero or no zero.
+# On x86-64 the same declaration is taken (zero elements): expect refused:11 on -m32, 0 on x86-64.
+ZeroTooBig:
+    import: @layout
+    return: int
+    run:
+        a :[1099511627776][0]int
+        return: 0
+end: ZeroTooBig

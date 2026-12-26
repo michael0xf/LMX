@@ -1,0 +1,866 @@
+include: "<stddef.h>"
+
+# The interpreter, slice 1: each case is the statements of `small: return: int / run: …`, read from a text into a graph of its own, run by the interpreter and compared:
+# the value where it returns one, the words of the rule where it refuses. A source the reader or the builder refuses is a failure of the case. Exit 0, or 1 with the cases said
+InterpreterCheck:
+    import: @layout
+    return: int
+    run:
+        failed :int 0
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        y :int x + 3\n        if: y < 6\n            return: 1\n        return: 0" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        y :int x + 3\n        if: y < 4\n            return: 1\n        return: 0" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 7\n        return: (x * x - 1) % 5" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2147483647\n        y :int x + 1\n        return: y < 0" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        return: x && (1 / x)" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 3\n        return: x || (1 / 0)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("a :int 1\n        b :int 2\n        c :int 3\n        d :int 4\n        e :int 5\n        f :int a + b + c + d + e\n        return: -f" -15 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        return: 1 / x" 0 "an operation with no value" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: q" 0 "a name that no place of the method has is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        return: x" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "" 0 0)
+        # one name in different blocks: each block has its own place; a nested block shadows the outer name until it is left (LMX_semantics, :2124)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :int 0\n        ---\n            t :int 1\n            s += t\n        ---\n        ---\n            t :int 10\n            s += t\n        ---\n        return: s" 11 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        if: x = 1\n            t :int 5\n            x := t\n        if: x = 5\n            t :int 7\n            x := x + t\n        return: x" 12 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        y :int 0\n        if: 1\n            x :int 10\n            y := x\n        return: y * 100 + x" 1001 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        if: 1\n            x :int 10\n            x += 1\n        x += 2\n        return: x" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        i :int 0\n        s :int 0\n        while: i < 3\n            x :int i * 10\n            s += x\n            i++\n        return: s * 10 + x" 302 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("p :@int 0\n        i :int 0\n        s :int 0\n        while: i < 3\n            t :int i * 10 + 3\n            if: i = 0\n                p := @t\n            s := p@\n            i++\n        return: s" 23 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x * 100 + 1" 701 0 "    x :int\n" 1 7)
+        # the method's own list and the DATA of its group are one level: an input and a local of the list with one name are two places there; a nested block shadows the input
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2\n        return: x" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "    x :int\n" 1 7)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :int 0\n        if: 1\n            x :int 2\n            s := x\n        return: s * 10 + x" 27 0 "    x :int\n" 1 7)
+        # two places at one level: both declarations are allowed, the bare name is refused where it is selected after the second
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        y :int 5\n        return: y" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        y :int x\n        x :int 2\n        return: y" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        x := 3\n        return: 0" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("if: 1\n            t :int 1\n            t :int 2\n            return: t\n        return: 0" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)" "" 0 0)
+        # a place of a block is not seen after it
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("if: 1\n            t :int 1\n        return: t" 0 "a name that no place of the method has is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        return: (20 + ((18 + ((16 + ((14 + ((12 + ((10 + ((8 + ((6 + ((4 + ((2 + (x + 1 * 1)) + 3 * 1)) + 5 * 1)) + 7 * 1)) + 9 * 1)) + 11 * 1)) + 13 * 1)) + 15 * 1)) + 17 * 1)) + 19 * 1))" 211 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x > 0" 1 0 "    x :int\n" 1 3)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x > 0" 0 0 "    x :int\n" 1 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x" 5 0 "    x :int 5\n" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x" 7 0 "    x :int 5\n" 1 7)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x - y" 6 0 "    x :int\n    y :int 1\n" 1 7)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: x" 0 "a read of a place that holds no value" "    x :int\n" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: 1" 0 "more arguments than the method has inputs" "" 1 3)
+        failed := failed + InterpreterCheck\argument_expected_to_int\threaded(3 0)
+        failed := failed + InterpreterCheck\argument_expected_to_int\threaded(0 16)
+        failed := failed + InterpreterCheck\argument_expected_to_int\idled(3 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        while: x < 5\n            x := x + 1\n        return: x" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        sum :int 0\n        while: x < 10\n            x++\n            if: x = 3\n                continue\n            if: x = 6\n                break\n            sum += x\n        return: sum" 12 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 3\n        if: x < 2\n            return: 1\n        else:\n            x := 7\n        return: x" 7 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        if: x < 2\n            x := 4\n        else:\n            x := 7\n        return: x" 4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 0\n        while: i < 3\n            t :int i * 10\n            i := t / 10 + 1\n        return: i" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 2147483647\n        x++\n        return: x < 0" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 10\n        x -= 3\n        x *= 4\n        x >>= 1\n        x--\n        return: x" 13 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x <<= 3\n        x |= 1\n        return: x" 9 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        y := 2\n        return: x" 0 "a write to what is no place of an activation is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x /= 0\n        return: x" 0 "an operation with no value" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("else:\n            return: 1\n        return: 0" 0 "an else: with no if: before it is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("add:\n    a :int\n    b :int 1\n    return: int\n    sum:\n        return: a + b\nrec:\n    n :int\n    return: int\n    fact:\n        if: n < 2\n            return: 1\n        return: n * fact(n - 1)\n    twice:\n        return: add\\sum(n n) + add\\sum(n)\nmain:\n    return: int\n    run:\n        x :int rec\\fact(5)\n        y :int rec\\twice(3)\n        return: x * 100 + y\n" 12010 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    g :int 40\n    return: int\n    two:\n        return: g + 2\n    run:\n        g := 5\n        return: two() * 10 + g\n" 75 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("g:\n    a :int 1\n    return: int\n    f:\n        return: a\nmain:\n    return: int\n    run:\n        return: g\\f(1 2)\n" 0 "more arguments than the method has inputs")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(b := 2, a := 7)\n" 72 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(a := 4, 3)\n" 43 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(b := 1)\n" 51 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(b := 2, 3)\n" 0 "an unnamed actual follows a named one of another position")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(a := 1, a := 2)\n" 0 "the call gives one input twice")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(c := 1)\n" 0 "the call names an input the method does not have")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int 5\n    b :int\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(1, 2, 3)\n" 0 "more arguments than the method has inputs")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 36 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(3, 1)\n" 31 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a / 0\n    return: int\n    sub:\n        return: a\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 3 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a / 0\n    return: int\n    sub:\n        b := 5\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 35 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a / 0\n    return: int\n    sub:\n        return: b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 0 "an operation with no value")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        b += 1\n        return: b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 7 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    c :int b + 1\n    return: int\n    sub:\n        return: c * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 76 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        p :@int @b\n        a := 0\n        return: p@\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 6 0)
+        # throws and catch: lazy
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("u:\n    return: int\n    fail:\n        throws: NotChosen\n        throw: NotChosen()\nlazy:\n    return: int\n    run:\n        throws: copy(@(u\\fail\\throws))\n        if: 1\n            return: 42\n        return: u\\fail()\nmain:\n    return: int\n    run:\n        times :int 0\n        got :int 0\n        ---\n            got := lazy\\run()\n            catch:\n                NotChosen:\n                    times := times + 1\n        return: got * 10 + times\n" 420 0)
+        # throws and catch: chosen
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("u:\n    return: int\n    fail:\n        throws: NotChosen\n        throw: NotChosen()\nlazy:\n    return: int\n    run:\n        throws: copy(@(u\\fail\\throws))\n        if: 0\n            return: 42\n        return: u\\fail()\nmain:\n    return: int\n    run:\n        times :int 0\n        got :int 5\n        ---\n            got := lazy\\run()\n            catch:\n                NotChosen:\n                    times := times + 1\n        return: got * 10 + times\n" 51 0)
+        # throws and catch: again
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("a:\n    value :int\n    return: int\n    ask:\n        throws: Retry\n        if: value = 0\n            throw: Retry()\n        return: value * 10\nmain:\n    return: int\n    run:\n        input :int 0\n        calls :int 0\n        catch:\n            Retry:\n                input := 1\n        calls := calls + 1\n        got :int a\\ask(input)\n        return: got * 10 + calls\n" 102 0)
+        # throws and catch: loop break
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("a:\n    value :int\n    return: int\n    ask:\n        throws: Halt\n        if: value = 3\n            throw: Halt()\n        return: value\nmain:\n    return: int\n    run:\n        i :int 0\n        sum :int 0\n        while: i < 10\n            i := i + 1\n            catch:\n                Halt:\n                    break\n            sum := sum + a\\ask(i)\n        return: sum * 10 + i\n" 33 0)
+        # throws and catch: nobody
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("u:\n    return: int\n    fail:\n        throws: Lost\n        throw: Lost()\nmain:\n    return: int\n    run:\n        throws: Lost\n        return: u\\fail()\n" 0 "a failure that no caller handles left the method that was started")
+        # throws and catch: values
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("low:\n    value :int\n    return: int\n    ask:\n        throws: Skip\n        if: value < 0\n            value := value - 1\n            throw: Skip(value * 2 value)\n        return: value\nmain:\n    return: int\n    run:\n        seen :int 0\n        got :int 5\n        ---\n            got := low\\ask(-3)\n            catch:\n                first :int\n                second :int\n                Skip:\n                    seen := first * 10 + second\n        return: 100 - seen + got\n" 189 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("low:\n    value :int\n    return: int\n    ask:\n        throws: Skip\n        if: value < 0\n            value := value - 1\n            throw: Skip(value * 2 value)\n        return: value\nmiddle:\n    value :int\n    return: int\n    pass:\n        throws: copy(@(low\\ask\\throws))\n        return: low\\ask(value)\nmain:\n    return: int\n    run:\n        seen :int 0\n        middle\\pass(-1)\n        catch:\n            first :int\n            second :int\n            Skip:\n                seen := first * 10 + second\n        return: 100 - seen\n" 142 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("low:\n    value :int\n    return: int\n    ask:\n        throws: Skip\n        if: value < 0\n            value := value - 1\n            throw: Skip(value * 2 value)\n        return: value\nmain:\n    return: int\n    run:\n        seen :int 0\n        low\\ask(-1)\n        catch:\n            first :int\n            Skip:\n                seen := first\n        return: seen\n" 0 "a failure carries more values than its catch has places")
+        # throws and catch: values, the programs of mac-haiku
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value.lm2: the book's S 10.3.3 example (block 98: Block98GreetingFailures, Block98Greeting, Block98Hello), with Block98Hello giving first * 10 + second (texts' page 4, section A, row 1).\n# Expected from the rule: 12. Each call made with 0 reaches its block's RetryGreeting handler, which sets the local; the call then starts again with the new actual. So each handler runs once and each call is made twice.\n# run returns 0 when Block98Hello gives 12, else 1.\n\nBlock98GreetingFailures:\n    RetryGreeting\n    SkipGreeting\n\nBlock98Greeting:\n    value :int\n    return: int\n    checkedGreeting:\n        throws: copy(@Block98GreetingFailures)\n        if: value = 0\n            throw: RetryGreeting()\n        if: value < 0\n            throw: SkipGreeting(value)\n        return: value\n\nBlock98Hello:\n    return: int\n    run:\n        int: first := 0, second := 0\n        ---\n            catch:\n                RetryGreeting:\n                    first := 1\n            ---\n            Block98Greeting\\checkedGreeting(first)\n        ---\n            catch:\n                RetryGreeting:\n                    second := 2\n            ---\n            Block98Greeting\\checkedGreeting(second)\n        catch:\n            badValue :int\n            SkipGreeting:\n                observed :int badValue\n        return: first * 10 + second\n\nmain:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        got := Block98Hello\\run()\n        if: got != 12\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_taken.lm2: throws_value.lm2 with first := -3 (texts' page 4, section A, row 2). The first call fails with SkipGreeting(-3); the outer handler stores the payload in TakenSeen, and the second block is not reached.\n# The places read from outside, observed and reached, are in TakenSeen, a Structure of its own without methods: a place in the DATA beside a method is that method's input, with places of its own at each call (mac-opus, 23 December 2026).\n# Expected from the rule: observed is -3 and reached is 0.\n# run returns 0 when both hold; 1 if observed is not -3, 2 if reached is not 0.\nTakenGreetingFailures:\n    RetryGreeting\n    SkipGreeting\n\nTakenGreeting:\n    value :int\n    return: int\n    checkedGreeting:\n        throws: copy(@TakenGreetingFailures)\n        if: value = 0\n            throw: RetryGreeting()\n        if: value < 0\n            throw: SkipGreeting(value)\n        return: value\n\nTakenSeen:\n    observed :int 0\n    reached :int 0\n\nTakenHello:\n    return: int\n    run:\n        int: first := -3, second := 0\n        ---\n            catch:\n                RetryGreeting:\n                    first := 1\n            ---\n            TakenGreeting\\checkedGreeting(first)\n        ---\n            catch:\n                RetryGreeting:\n                    second := 2\n            ---\n            TakenSeen\\reached := 1\n            TakenGreeting\\checkedGreeting(second)\n        catch:\n            badValue :int\n            SkipGreeting:\n                TakenSeen\\observed := badValue\n        return: first * 10 + second\n\nmain:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        got := TakenHello\\run()\n        if: TakenSeen\\observed != -3\n            return: 1\n        if: TakenSeen\\reached != 0\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_two.lm2: a failure with two values of different TYPEs, int and size_t, given as expressions (texts' page 4, section A, row 3).\n# The page writes the payload as `value * 2 count + 1U`; it is read here as two arguments, (value * 2) and (count + 1U), in the call form of f((1), (2)) (mac-opus confirmed this reading).\n# Expected from the rule: each value goes to its own place, in the order of the declarations: 10 (value 5 times 2) and 4U (count 3U plus 1U).\n# The caller's catch stands after its call, in the same block: a handler before a call that always fails would be reached again (S 10.3.2; mac-opus, 23 December 2026).\n# run returns 0 when both hold; 1 if the int place is not 10, 2 if the size_t place is not 4U.\n\nTwoValuesSource:\n    value :int 5\n    count :size_t 3U\n    return: int\n    fail:\n        throws: Bad\n        throw: Bad((value * 2), (count + 1U))\n\nmain:\n    import: @layout\n    return: int\n    run:\n        gotFirst :int 0\n        gotSecond :size_t 0U\n        ---\n            TwoValuesSource\\fail()\n            catch:\n                first :int\n                second :size_t\n                Bad:\n                    gotFirst := first\n                    gotSecond := second\n        ---\n        if: gotFirst != 10\n            return: 1\n        if: gotSecond != 4U\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_before_exit.lm2: the payload is computed from a local that the method changed just before the throw (texts' page 4, section A, row 4).\n# Expected from the rule (S 10.3.2: the arguments of throw are evaluated before the current activation is exited): 7, the value of k at the throw.\n# The caller's catch stands after its call, in the same block: a handler before a call that always fails continues into the following region, so the call would be reached again (S 10.3.2; mac-opus, 23 December 2026).\n# run returns 0 when the handler gets 7, else 1.\n\nBeforeExit:\n    return: int\n    fail:\n        throws: Bad\n        k :int 1\n        k := 7\n        throw: Bad(k)\n\nmain:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        ---\n            BeforeExit\\fail()\n            catch:\n                value :int\n                Bad:\n                    got := value\n        ---\n        if: got != 7\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_depth.lm2: the value goes through a method that only declares the name, throws: copy(@(Below\\below\\throws)) (texts' page 4, section A, row 5).\n# Expected from the rule: the outermost catch gets the value of the lowest throw, 9.\n# The caller's catch stands after its call, in the same block: a handler before a call that always fails would be reached again (S 10.3.2; mac-opus, 23 December 2026).\n# run returns 0 when the outer handler gets 9, else 1.\n\nBelow:\n    value :int 9\n    return: int\n    below:\n        throws: Bad\n        throw: Bad(value)\n\nMiddle:\n    return: int\n    middle:\n        throws: copy(@(Below\\below\\throws))\n        Below\\below()\n\nmain:\n    import: @layout\n    return: int\n    run:\n        got :int 0\n        ---\n            Middle\\middle()\n            catch:\n                value :int\n                Bad:\n                    got := value\n        ---\n        if: got != 9\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_rethrow.lm2: a handler that writes throw: of its own name with a value, throw: Bad(badValue + 1); its method declares the name; the caller catches it (texts' page 4, section A, row 6; S 10.3.2, line 1705).\n# Expected from the rule: the caller's place holds 6 (the 5 of the first throw plus 1), and the inner handler runs once (innerHandled is 1), since throwing the same name again proceeds to the enclosing calling context.\n# The count, innerHandled, is in RethrowSeen, a Structure of its own without methods, read by run from outside forward (mac-opus, 23 December 2026).\n# RethrowRelay stands at the root of the file. Nested in ThrowsValueRethrow, beside its run, the call is refused with 15 (call_method run): forms/throws_value_rethrow_nested.lm2 is that form, as a find for mac-opus.\n# The caller's catch stands after its call, in the same block: a handler before a call that always fails would be reached again (S 10.3.2; mac-opus, 23 December 2026).\n# run returns 0 when both hold; 1 if innerHandled is not 1, 2 if got is not 6.\n\nRethrowSource:\n    return: int\n    step:\n        throws: Bad\n        throw: Bad(5)\n\nRethrowSeen:\n    innerHandled :int 0\n\nRethrowRelay:\n    return: int\n    forward:\n        throws: Bad\n        ---\n            RethrowSource\\step()\n            catch:\n                badValue :int\n                Bad:\n                    RethrowSeen\\innerHandled := RethrowSeen\\innerHandled + 1\n                    throw: Bad(badValue + 1)\n        ---\n\nmain:\n    return: int\n    run:\n        got :int 0\n        ---\n            RethrowRelay\\forward()\n            catch:\n                value :int\n                Bad:\n                    got := value\n        ---\n        if: RethrowSeen\\innerHandled != 1\n            return: 1\n        if: got != 6\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_shared.lm2: one catch container with one place and three handlers: First and Second take values, Third takes none; Third does not read the place (texts' page 4, section A, row 7).\n# Each call stands in its own block with its catch after it, so that a failure continues to the next block (S 10.3.2: a handler after a call continues beyond itself).\n# Expected from the rule: the handler that was thrown to sees its value: First gets 5, Second gets 7; Third runs (gotThird 1).\n# run returns 0 when all three hold; 1, 2 or 3 for the first that does not.\n\nSharedThrowers:\n    return: int\n    first:\n        throws: First\n        throw: First(5)\n    second:\n        throws: Second\n        throw: Second(7)\n    third:\n        throws: Third\n        throw: Third()\n\nmain:\n    import: @layout\n    return: int\n    run:\n        gotFirst :int 0\n        gotSecond :int 0\n        gotThird :int 0\n        ---\n            SharedThrowers\\first()\n            catch:\n                value :int\n                First:\n                    gotFirst := value\n                Second:\n                    gotSecond := value\n                Third:\n                    gotThird := 1\n        ---\n        ---\n            SharedThrowers\\second()\n            catch:\n                value :int\n                First:\n                    gotFirst := value\n                Second:\n                    gotSecond := value\n                Third:\n                    gotThird := 1\n        ---\n        ---\n            SharedThrowers\\third()\n            catch:\n                value :int\n                First:\n                    gotFirst := value\n                Second:\n                    gotSecond := value\n                Third:\n                    gotThird := 1\n        ---\n        if: gotFirst != 5\n            return: 1\n        if: gotSecond != 7\n            return: 2\n        if: gotThird != 1\n            return: 3\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_shared.lm2: one catch container with one place and three handlers: First and Second take values, Third takes none; Third does not read the place (texts' page 4, section A, row 7).\n# Each call stands in its own block with its catch after it, so that a failure continues to the next block (S 10.3.2: a handler after a call continues beyond itself).\n# Expected from the rule: the handler that was thrown to sees its value: First gets 5, Second gets 7; Third runs (gotThird 1).\n# run returns 0 when all three hold; 1, 2 or 3 for the first that does not.\n\nSharedThrowers:\n    return: int\n    first:\n        throws: First\n        throw: First(5)\n    second:\n        throws: Second\n        throw: Second(7)\n    third:\n        throws: Third\n        throw: Third()\n\nmain:\n    import: @layout\n    return: int\n    run:\n        gotFirst :int 0\n        gotSecond :int 0\n        gotThird :int 0\n        ---\n            SharedThrowers\\first()\n            catch:\n                value1 :int\n                First:\n                    gotFirst := value1\n                Second:\n                    gotSecond := value1\n                Third:\n                    gotThird := 1\n        ---\n        ---\n            SharedThrowers\\second()\n            catch:\n                value2 :int\n                First:\n                    gotFirst := value2\n                Second:\n                    gotSecond := value2\n                Third:\n                    gotThird := 1\n        ---\n        ---\n            SharedThrowers\\third()\n            catch:\n                value3 :int\n                First:\n                    gotFirst := value3\n                Second:\n                    gotSecond := value3\n                Third:\n                    gotThird := 1\n        ---\n        if: gotFirst != 5\n            return: 1\n        if: gotSecond != 7\n            return: 2\n        if: gotThird != 1\n            return: 3\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# throws_in_sum (texts' page 4, section B, row throws_in_sum): a failing call inside an expression, x := read() + 1, under a catch.\n# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694); a delivered failure selects only its handler, and normal completion continues after the whole catch container (:1696).\n# The state, mode, is in ThrowsInSumState, a Structure of its own without methods, read and written by path (mac-opus, 23 December 2026: a place beside a method is that method's input, with places of its own at each call).\n# Expected: with mode 1, read gives 41, x = 42 and the handler does not run; with mode 0, read fails, the handler runs once and x keeps -7.\n# run returns 0 when every check holds; 1 to 4 name the first check that does not.\nThrowsInSumState:\n    mode :int 1\n\nmain:\n    return: int\n    Source:\n        return: int\n        read:\n            throws: Unavailable\n            if: ThrowsInSumState\\mode = 0\n                throw: Unavailable()\n            return: 41\n    run:\n        int: x := -7, handled := 0\n        ---\n            ThrowsInSumState\\mode := 1\n            x := Source\\read() + 1\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: x != 42\n            return: 1\n        if: handled != 0\n            return: 2\n        x := -7\n        ---\n            ThrowsInSumState\\mode := 0\n            x := Source\\read() + 1\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: handled != 1\n            return: 3\n        if: x != -7\n            return: 4\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# throws_in_argument (texts' page 4, section B, row throws_in_argument): a failing call as the argument of another call, x := twice(read()), under a catch.\n# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694), and a failure enters the selected handler point without adding an ordinary call activation (:1723), so twice is not called.\n# The state, mode, and the count, calls, are in ThrowsInArgumentState, a Structure of its own without methods (mac-opus, 23 December 2026).\n# Expected: with mode 1, read gives 21, twice gives 42, x = 42 and twice has been called once; with mode 0, read fails, twice is not called (calls stays 1), the handler runs once and x keeps -7.\n# run returns 0 when every check holds; 1 to 6 name the first check that does not.\nThrowsInArgumentState:\n    mode :int 1\n    calls :int 0\n\nmain:\n    return: int\n    Source:\n        return: int\n        read:\n            throws: Unavailable\n            if: ThrowsInArgumentState\\mode = 0\n                throw: Unavailable()\n            return: 21\n    Doubler:\n        value :int\n        return: int\n        twice:\n            ThrowsInArgumentState\\calls := ThrowsInArgumentState\\calls + 1\n            return: value * 2\n    run:\n        int: x := -7, handled := 0\n        ---\n            ThrowsInArgumentState\\mode := 1\n            ThrowsInArgumentState\\calls := 0\n            x := Doubler\\twice(Source\\read())\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: x != 42\n            return: 1\n        if: ThrowsInArgumentState\\calls != 1\n            return: 2\n        if: handled != 0\n            return: 3\n        x := -7\n        ---\n            ThrowsInArgumentState\\mode := 0\n            x := Doubler\\twice(Source\\read())\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: ThrowsInArgumentState\\calls != 1\n            return: 4\n        if: handled != 1\n            return: 5\n        if: x != -7\n            return: 6\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# throws_in_two (texts' page 4, section B, row throws_in_two): two calls that can fail, with different names, in one expression, x := first() + second(), under one catch with two handlers.\n# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694), and a delivered failure selects only the corresponding handler body (:1696).\n# The states, firstMode and secondMode, are in ThrowsInTwoState, a Structure of its own without methods (mac-opus, 23 December 2026).\n# Expected: with nothing failing, x = 42 and no handler runs; with first failing, FirstFailed's handler runs once and x keeps -7; with second failing, SecondFailed's handler runs once and x keeps -7. Only one of the two calls fails in each run, so the order of the operands does not change the result.\n# run returns 0 when every check holds; 1 to 9 name the first check that does not.\nThrowsInTwoState:\n    firstMode :int 1\n    secondMode :int 1\n\nmain:\n    return: int\n    Source:\n        return: int\n        first:\n            throws: FirstFailed\n            if: ThrowsInTwoState\\firstMode = 0\n                throw: FirstFailed()\n            return: 20\n        second:\n            throws: SecondFailed\n            if: ThrowsInTwoState\\secondMode = 0\n                throw: SecondFailed()\n            return: 22\n    run:\n        int: x := -7, firstHandled := 0, secondHandled := 0\n        ---\n            ThrowsInTwoState\\firstMode := 1\n            ThrowsInTwoState\\secondMode := 1\n            x := Source\\first() + Source\\second()\n            catch:\n                FirstFailed:\n                    firstHandled := firstHandled + 1\n                SecondFailed:\n                    secondHandled := secondHandled + 1\n        ---\n        if: x != 42\n            return: 1\n        if: firstHandled != 0\n            return: 2\n        if: secondHandled != 0\n            return: 3\n        x := -7\n        ---\n            ThrowsInTwoState\\firstMode := 0\n            ThrowsInTwoState\\secondMode := 1\n            x := Source\\first() + Source\\second()\n            catch:\n                FirstFailed:\n                    firstHandled := firstHandled + 1\n                SecondFailed:\n                    secondHandled := secondHandled + 1\n        ---\n        if: firstHandled != 1\n            return: 4\n        if: secondHandled != 0\n            return: 5\n        if: x != -7\n            return: 6\n        x := -7\n        ---\n            ThrowsInTwoState\\firstMode := 1\n            ThrowsInTwoState\\secondMode := 0\n            x := Source\\first() + Source\\second()\n            catch:\n                FirstFailed:\n                    firstHandled := firstHandled + 1\n                SecondFailed:\n                    secondHandled := secondHandled + 1\n        ---\n        if: firstHandled != 1\n            return: 7\n        if: secondHandled != 1\n            return: 8\n        if: x != -7\n            return: 9\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# throws_in_condition (texts' page 4, section B, row throws_in_condition): a failing call in the condition of if:, if: read() > 2, with an else:, under a catch.\n# Rule: a failing call does not return its ordinary result (html/LMX_semantics.en.md:1694), so the if: has no condition value and a delivered failure selects only its handler (:1696); else: runs only when its if: condition was false (:1611).\n# The states, mode and level, are in ThrowsInConditionState, a Structure of its own without methods (mac-opus, 23 December 2026).\n# Expected: read gives 3, the then-branch runs once; read gives 1, the else-branch runs once; read fails, neither branch runs and the handler runs once.\n# run returns 0 when every check holds; 1 to 9 name the first check that does not.\nThrowsInConditionState:\n    mode :int 1\n    level :int 3\n\nmain:\n    return: int\n    Source:\n        return: int\n        read:\n            throws: Unavailable\n            if: ThrowsInConditionState\\mode = 0\n                throw: Unavailable()\n            return: ThrowsInConditionState\\level\n    run:\n        int: taken := 0, other := 0, handled := 0\n        ---\n            ThrowsInConditionState\\mode := 1\n            ThrowsInConditionState\\level := 3\n            if: Source\\read() > 2\n                taken := taken + 1\n            else:\n                other := other + 1\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: taken != 1\n            return: 1\n        if: other != 0\n            return: 2\n        if: handled != 0\n            return: 3\n        ---\n            ThrowsInConditionState\\level := 1\n            if: Source\\read() > 2\n                taken := taken + 1\n            else:\n                other := other + 1\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: taken != 1\n            return: 4\n        if: other != 1\n            return: 5\n        if: handled != 0\n            return: 6\n        ---\n            ThrowsInConditionState\\mode := 0\n            if: Source\\read() > 2\n                taken := taken + 1\n            else:\n                other := other + 1\n            catch:\n                Unavailable:\n                    handled := handled + 1\n        ---\n        if: taken != 1\n            return: 7\n        if: other != 1\n            return: 8\n        if: handled != 1\n            return: 9\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("# tests/throws_value_rethrow_nested.lm2: the form of tests/throws_value_rethrow.lm2 with NestedRethrowRelay nested in NestedThrowsValueRethrow, beside its run, as a pair of its own (mac-opus, 23 December 2026: a group beside run is worth a test). The Structures have names of their own, so that the two files lie in one folder without refusing each other.\n# Expected from the rule: the caller's place holds 6 (the 5 of the first throw plus 1), and the inner handler runs once (innerHandled is 1), as in throws_value_rethrow.lm2.\n# The caller's catch stands after its call, in the same block (S 10.3.2: a handler before a call that always fails would be reached again).\n# run returns 0 when both hold; 1 if innerHandled is not 1, 2 if got is not 6.\n\nNestedRethrowSource:\n    return: int\n    step:\n        throws: Bad\n        throw: Bad(5)\n\nNestedRethrowSeen:\n    innerHandled :int 0\n\nmain:\n    NestedRethrowRelay:\n        return: int\n        forward:\n            throws: Bad\n            ---\n                NestedRethrowSource\\step()\n                catch:\n                    badValue :int\n                    Bad:\n                        NestedRethrowSeen\\innerHandled := NestedRethrowSeen\\innerHandled + 1\n                        throw: Bad(badValue + 1)\n            ---\n    return: int\n    run:\n        got :int 0\n        ---\n            NestedRethrowRelay\\forward()\n            catch:\n                value :int\n                Bad:\n                    got := value\n        ---\n        if: NestedRethrowSeen\\innerHandled != 1\n            return: 1\n        if: got != 6\n            return: 2\n        return: 0\n" 0 0)
+        # a TYPE named by an import is found as the translator finds it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("types:\n    Model:\n        n :int 3\nmain:\n    import: @types\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    run:\n        p :@Model @Model\n        return: p\\n\n" 3 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("types:\n    Model:\n        n :int 3\nmain:\n    import: @types\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    run:\n        return: get\\go(@Model) + 1\n" 4 0)
+        # a Structure is its own TYPE: its address is a pointer to it, a path reads and writes through the pointer, and the pointer is passed to a method
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        p :@Model @Model\n        return: p\\n\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 3 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        p :@Model @Model\n        p\\n := 8\n        return: Model\\n\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 8 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        p :@Model @Model\n        return: get\\go(p) + 1\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 4 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        p :@Model @Model\n        if: p = @Model\n            return: 1\n        return: 2\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 1 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        p :@Model 0\n        return: p\\n\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 0 "a dereference of a null pointer")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        x :int 1\n        return: x\\n\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 0 "a path through a place that holds no pointer is not interpreted yet")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    Model:\n        n :int 3\n    get:\n        p :@Model\n        return: int\n        go:\n            return: p\\n\n    return: int\n    sub:\n        return: get\\go()\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 0 "a read of a place that holds no value")
+        # a field of a Structure reached by a path: read, written, stepped; from inside the method and from outside it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        return: box\\x + 1\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 5 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        return: box\\deep\\y\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 6 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        box\\x := 7\n        return: box\\x\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 7 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        box\\x += 2\n        box\\x++\n        return: box\\x\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 7 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        return: box\\x * 10 + box\\deep\\y\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 46 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        return: 0\nmain:\n    return: int\n    run:\n        return: r\\box\\x\n" 4 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n        deep:\n            y :int 6\n    return: int\n    sub:\n        return: box\\z\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 0 "a path that names no one value is not interpreted yet")
+        # computed once at the call though nothing reads it, and not at all where the call supplies the value; a value named before it is computed is refused
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        return: p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 11 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        return: p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x 5) * 10 + x\n" 11 0)
+        # computed at the call where the method reads it, once: read twice; a write alone is no read; what a necessary value names is necessary, the rest is not
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        y :int b\n        z :int b\n        return: y * 100 + z * 10 + p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 2222 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        b := 5\n        return: p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 11 0)
+        # a straight write before any branch or loop: the value is never used, and its call is not made; after a branch the rule does not look
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        b := 5\n        return: b * 10 + p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 511 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        if: 0\n            p@ := 0\n        b := 5\n        return: b * 10 + p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 522 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    b :int count\\go(p)\n    return: int\n    sub:\n        b += 1\n        return: p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 22 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("count:\n    p :@int\n    return: int\n    go:\n        p@ := p@ + 1\n        return: p@\nr:\n    p :@int\n    a :int count\\go(p)\n    b :int a * 2\n    c :int count\\go(p) * 100\n    return: int\n    sub:\n        return: b * 10 + p@\nmain:\n    return: int\n    run:\n        x :int 1\n        return: r\\sub(@x) * 10 + x\n" 422 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    z :int\n    a :int b + 1\n    b :int z + 1\n    return: int\n    sub:\n        return: a\nmain:\n    return: int\n    run:\n        return: r\\sub(1)\n" 0 "a declared value is named before it is computed at the call")
+        # a declared value left out of the call is computed in the frame at the call (html/LMX_semantics :865, :1167): b is what a was then, whatever the body does to a
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        a := 5\n        return: b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 6 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        x :int b\n        a := 5\n        return: x * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sub(3)\n" 66 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        return: nothing(1)\n" 0 "a call of what is not one method of the program is not interpreted yet")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & (-1)" -7 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & 0" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) & 12" 8 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: 12 | (-7)" -3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) ^ 5" -4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) ^ (-5)" 2 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: ~(-7)" 6 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) >> 1" -4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (-7) << 2" -28 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int -7\n        return: x & (-1)" -7 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    n :int\n    return: int\n    sum:\n        if: n = 0\n            return: 0\n        return: n + sum(n - 1)\nmain:\n    return: int\n    run:\n        return: r\\sum(1000)\n" 500500 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    n :int\n    return: int\n    down:\n        return: down(n + 1)\nmain:\n    return: int\n    run:\n        return: r\\down(0)\n" 0 "the stack of the interpreter's Thread is at its end")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        p@ := 7\n        return: x" 7 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        p@ += 2\n        p@++\n        return: p@" 8 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@@int @p\n        q@@ := 9\n        return: x + q@@" 18 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        y :int 6\n        p :@int @x\n        if: p = @x\n            p := @y\n        if: p != @x\n            p@ := 1\n        return: x * 10 + y" 51 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("z :@int 0\n        if: z = 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("z :@int 0\n        return: z@" 0 "a dereference of a null pointer" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("z :@int 0\n        z@ := 1\n        return: 0" 0 "a dereference of a null pointer" "" 0 0)
+        # formals declared in a block, in their order, by position and by name
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(2, 3, @x)\n" 123 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(b := 3, a := 2, p := @x)\n" 123 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a b\n    @int: p\n    return: int\n    sum:\n        return: a * 10 + b + p@\nmain:\n    return: int\n    run:\n        x :int 100\n        return: r\\sum(2, 3)\n" 0 "a read of a place that holds no value")
+        # floating values and bool as the native product gives them (haiku, FIFTH-FLOAT-1): a free literal takes the TYPE of the floating operand beside it
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 2.75\n        return: (cast: (int) (x * 100.0))" 275 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1\n        return: (cast: (int) (x * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 0.1\n        return: (cast: (int) (x * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :ldouble 0.1\n        return: (cast: (int) (x * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1\n        y :double x\n        return: (cast: (int) (y * 1000000000.0))" 100000001 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 0.1\n        y :float x\n        return: (cast: (int) (y * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 7\n        y :double i\n        return: (cast: (int) (y * 10.0))" 70 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 7\n        y :float i\n        return: (cast: (int) (y * 10.0))" 70 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 16777217\n        y :float i\n        return: (cast: (int) y)" 16777216 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :longlong 9007199254740993\n        y :double i\n        return: (cast: (int) (y - 9007199254740992.0))" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 1.5 + 2.25\n        return: (cast: (int) (x * 100.0))" 375 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 7.0 / 2.0\n        return: (cast: (int) (x * 10.0))" 35 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1 + 0.2\n        return: (cast: (int) (x * 1000000000.0))" 300000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 0.1 + 0.2\n        return: (cast: (int) (x * 1000000000.0))" 300000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double -2.5\n        return: (cast: (int) (x * 10.0))" -25 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 2.5\n        y :double -x\n        return: (cast: (int) (y * 10.0))" -25 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 3\n        d :double i + 0.5\n        return: (cast: (int) (d * 10.0))" 35 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 7 / 2\n        return: i" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("f :float 1.5\n        g :double f * 4\n        return: (cast: (int) g)" 6 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) 2.75)" 2 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (-2.75))" -2 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) ((cast: (double) 7) * 10.0))" 70 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 0.1\n        y :float (cast: (float) x)\n        return: (cast: (int) (y * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (cast: (float) 16777217))" 16777216 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 2.5 > 1.5\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 0.1 < 0.2\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 1.0 = 1.0\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("f :float 0.1\n        d :double 0.1\n        b :bool f = d\n        return: (cast: (int) b)" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("i :int 2\n        b :bool i < 2.5\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool !(1.5 > 2.5)\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool (1.5 > 2.5) || (3.0 > 2.0)\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool (1.5 > 2.5) && (3.0 > 2.0)\n        return: (cast: (int) b)" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 1\n        c :bool !b\n        return: (cast: (int) c)" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 1.5 > 0.5\n        i :int b\n        return: i" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 1 = 1\n        i :int b + 1\n        return: i" 2 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :bool 0.0\n        return: (cast: (int) b)" 0 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (cast: (bool) 2.5))" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 0.1\n        y :double x\n        y := 0.5\n        z :double y\n        return: (cast: (int) (z * 10.0))" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1\n        y :float 0.0\n        y := x\n        return: (cast: (int) (y * 1000000000.0))" 100000000 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 5.5 - 2.25\n        return: (cast: (int) (x * 100.0))" 325 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 1.5 * 4.0\n        return: (cast: (int) (x * 10.0))" 60 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :ldouble 1.5 + 2.25\n        return: (cast: (int) (x * 100.0))" 375 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :ldouble 0.5\n        b :bool x > 0.25\n        return: (cast: (int) b)" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1\n        return: (cast: (int) ((cast: (double) x) * 1000000000.0))" 100000001 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :float 0.1\n        d :double 1000000000.0\n        return: (cast: (int) (x * d))" 100000001 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :double 1.0 * 3.0 * 3.0\n        return: (cast: (int) (x * 1000000.0))" 9000000 0 "" 0 0)
+        # sizeof of a system TYPE and of a pointer is what C says; of anything else it is told as not written
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof(int) + sizeof(@) * 100 + sizeof(size_t) * 10000 + sizeof(@@int) * 1000000))" 8080804 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        return: (cast: (int) sizeof(x))" 4 0 "" 0 0)
+        # sizeof of an Array is the size of its elements: a value, an Array of two axes, a written Array TYPE
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("text :[64]char\n        return: (cast: (int) sizeof(text))" 64 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        return: (cast: (int) sizeof(b))" 12 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("m :[2][3]int\n        return: (cast: (int) sizeof(m))" 24 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: (cast: (int) (sizeof([64]char) * 100 + sizeof([2][3]int)))" 6424 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("b :[3]int\n        u :[]int b\n        return: (cast: (int) sizeof(u))" 12 0 "" 0 0)
+        # a cast is no call; a method under a modifier's block is found as the walk finds it
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 300\n        y :int (cast: (uint) x)\n        return: (cast: (int) y) + 1" 301 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@uint (cast: (@uint) p)\n        if: (cast: (@int) q) = p\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("immutable:\n    Lib:\n        f:\n            x :int\n            return: int\n            get:\n                return: x + 1\nmain:\n    return: int\n    run:\n        return: Lib\\f\\get(1) * 10\n" 20 0)
+        # a method whose group describes no result: a value returned is refused as the translator refuses it, its call gives no value, and a universal pointer is assigned
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("silent:\n    give:\n        return: 5\nmain:\n    return: int\n    run:\n        silent\\give()\n        return: 0\n" 0 "a return: with a value where the group describes no result is not interpreted yet")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("set:\n    p :@int\n    go:\n        p@ := 8\n        return\nmain:\n    return: int\n    run:\n        x :int 1\n        return: set\\go(@x)\n" 0 "a call that gives no value is used as a value")
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@ 0\n        q := p\n        if: q = p\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        # a default in a block is made when needed; `@` over a path; the universal pointer takes any pointer; a procedure
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a, b := 7\n    return: int\n    sum:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        return: r\\sum(2) * 100 + r\\sum(2, 3)\n" 2723 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    box:\n        x :int 4\n    return: int\n    sub:\n        p :@int @(box\\x)\n        p@ := 9\n        return: box\\x\nmain:\n    return: int\n    run:\n        return: r\\sub()\n" 9 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@ p\n        r :@int q\n        return: r@" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("set:\n    p :@int\n    go:\n        p@ := 8\n        return\nmain:\n    return: int\n    run:\n        x :int 1\n        set\\go(@x)\n        return: x\n" 8 0)
+        # a head of marks alone, the universal pointer, and pointers to pointers are TYPEs as the translator reads them
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@ (cast: (@) @x)\n        if: p != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("q :@@ 0\n        if: q = 0\n            return: 3\n        return: 4" 3 0 "" 0 0)
+        # a string is a pointer to its characters
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("s :@char \"abc\"\n        t :@char s\n        if: t = s && s != 0\n            return: 1\n        return: 2" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    s :@char\n    return: int\n    has:\n        if: s != 0\n            return: 4\n        return: 5\nmain:\n    return: int\n    run:\n        return: r\\has(\"x\")\n" 4 0)
+        # an input left out takes the value of the group's active input, not the place of a block that shadows its name
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("OmittedUnderShadow:\n    x :int\n    deep :int\n    return: int\n    ask:\n        if: deep = 0\n            return: x\n        if: deep = 1\n            x :int 3\n            return: ask(deep := 0) * 10 + x\n        return: 0\nmain:\n    return: int\n    run:\n        return: OmittedUnderShadow\\ask(7 1)\n" 73 0)
+        # a comment in CODE is no statement; a local with no value; a block headed by a TYPE
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        # a note\n        return: x" 1 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int\n        n := 4\n        return: n" 4 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int\n        return: n" 0 "a read of a place that holds no value" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("int: a := 2, b := 3\n        return: a * 10 + b" 23 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("int: a, b\n        a := 1\n        b := 2\n        return: a + b" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        @int: p := @x\n        return: p@" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        q :@int (p + 3)\n        return: (cast: (int) (q - p))" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        p :@int @x\n        p++\n        p -= 1\n        return: p@" 5 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 5\n        u :uint 1U\n        p :@int @x\n        p := @u\n        return: 0" 0 "a pointer place takes a pointer of its TYPE or 0" "" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("set:\n    p :@int\n    return: int\n    go:\n        p@ := 7\n        return: p@ + 1\nmain:\n    return: int\n    run:\n        x :int 5\n        y :int set\\go(@x)\n        return: x * 10 + y\n" 78 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("mk:\n    return: @int\n    f:\n        y :int 3\n        return: @y\nmain:\n    return: int\n    run:\n        p :@int mk\\f()\n        q :@int mk\\f()\n        p@ := 4\n        return: p@ * 10 + q@\n" 43 0)
+        # a computed step: the first branch of the TYPE of the place, the same question as the walk asks (LMX_grammar :1114)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("light:\n    case:\n        int:\n            return: int\n            white:\n                return: 255\n        char:\n            return: int\n            white:\n                return: 65\n        int:\n            return: int\n            white:\n                return: 7\nmain:\n    return: int\n    run:\n        pixel :int 0\n        letter :char 1\n        return: light\\(choose(type(pixel)))\\white() * 100 + light\\(choose(type(letter)))\\white()\n" 25565 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("light:\n    case:\n        int:\n            return: int\n            white:\n                return: 255\n        char:\n            return: int\n            white:\n                return: 65\n        int:\n            return: int\n            white:\n                return: 7\nmain:\n    return: int\n    run:\n        pixel :longlong 0\n        return: light\\(choose(type(pixel)))\\white()\n" 0 "a call of what is not one method of the program is not interpreted yet")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("light:\n    case:\n        int:\n            return: int\n            white:\n                return: 255\n        char:\n            return: int\n            white:\n                return: 65\n        int:\n            return: int\n            white:\n                return: 7\nmain:\n    return: int\n    run:\n        return: light\\case\\char\\white()\n" 65 0)
+        # cases 1 to 5 of mac-sonnet's list (23 December 2026); the expectation of each is written before its case, from the rules, never from a run
+        # a declaration with a value in a block, seen by the look for reads of an input left out: it holds no names (no shadowing here)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        return: a * 10 + b\n    outer:\n        s :int 0\n        if: 1\n            t :int 4\n            s := t + sub(3)\n        return: s * 100 + b\nmain:\n    return: int\n    run:\n        return: r\\outer(3)\n" 4006 0)
+        # case 1: a missing input with a default, `b :int a * 2`, declared in the DATA of group r. outer leaves b out in sub(3) while a nested block of outer declares a local b = 4.
+        # Expected from the rule: the omitted input takes the value of its own place in the active frame of the group (outer's input b = 3 * 2 = 6), not the nested local.
+        # sub returns 3 * 10 + 6 = 36, so s = 36; after the block b is the input again: 36 * 100 + 6 = 3606.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    a :int\n    b :int a * 2\n    return: int\n    sub:\n        return: a * 10 + b\n    outer:\n        s :int 0\n        if: 1\n            b :int 4\n            s := sub(3)\n        return: s * 100 + b\nmain:\n    return: int\n    run:\n        return: r\\outer(3)\n" 3606 0)
+        # case 2: the same missing input with a default, declared in the DATA block of group r: `int: a, b := a * 2`, with the same calls and the same nested local.
+        # Expected from the rule: 3606, as case 1 (the input's own place of b is taken; the nested local shadows it only inside its block).
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("r:\n    int: a, b := a * 2\n    return: int\n    sub:\n        return: a * 10 + b\n    outer:\n        s :int 0\n        if: 1\n            b :int 4\n            s := sub(3)\n        return: s * 100 + b\nmain:\n    return: int\n    run:\n        return: r\\outer(3)\n" 3606 0)
+        # case 3: three levels of shadowing of x: the method's x = 1, a block's x = 10, and a block inside that one with x = 100; the outer names return when the inner blocks end.
+        # Expected from the rule: s = 10 + 100 + 10 = 120 (after the inner block x is the middle x, 10); after the blocks x is the method's x = 1: 120 * 10 + 1 = 1201.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        x :int 1\n        s :int 0\n        if: 1\n            x :int 10\n            s += x\n            if: 1\n                x :int 100\n                s += x\n            s += x\n        return: s * 10 + x\n" 1201 0)
+        # case 4: shadowing inside the else: branch (x = 5 declared there) and inside the catch handler (x = 50 declared there), then the outer x after both.
+        # Expected from the rule: y = 5 (the else's x), got = 50 + 7 = 57 (the handler's x plus the payload 7), the outer x is still 1: 5 * 1000 + 57 * 10 + 1 = 5571.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Source:\n    return: int\n    fail:\n        throws: Bad\n        throw: Bad(7)\nmain:\n    return: int\n    run:\n        x :int 1\n        y :int 0\n        if: y = 1\n            y := 3\n        else:\n            x :int 5\n            y := x\n        got :int 0\n        ---\n            Source\\fail()\n            catch:\n                value :int\n                Bad:\n                    x :int 50\n                    got := x + value\n        ---\n        return: y * 1000 + got * 10 + x\n" 5571 0)
+        # case 5a: an assignment to x, which is declared twice at one level of the method: refused by rule B5 at the assignment, so the return is not reached.
+        # Expected from the rule: refused with the words of B5 (flow refused).
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        x :int 1\n        x :int 2\n        x := 3\n        return: 0\n" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)")
+        # case 5b: the same two declarations of x, and an @name of x (p :@int @x): refused by rule B5 at the @name.
+        # Expected from the rule: refused with the words of B5 (flow refused).
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        x :int 1\n        x :int 2\n        p :@int @x\n        return: 0\n" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)")
+        # array 1: b :[3]int, b[0] := 6, b[1] := 4, returns b[0] * 10 + b[1] = 64.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[3]int\n        b[0] := 6\n        b[1] := 4\n        return: b[0] * 10 + b[1]\n" 64 0)
+        # array 2: u :[]int [6 4], u[0] * 10 + u[1] = 64.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        u :[]int [6 4]\n        return: u[0] * 10 + u[1]\n" 64 0)
+        # array 3: u :[2]int b copies b by value; b[0] := 1 afterwards does not change u; u[0] * 10 + b[0] = 61.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [6 4]\n        u :[2]int b\n        b[0] := 1\n        return: u[0] * 10 + b[0]\n" 61 0)
+        # array 4: length(b) of a [3]int is 3.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[3]int\n        return: length(b)\n" 3 0)
+        # array 5: p :@int @b[1]; p@ := 7 writes b[1]; returns b[1] = 7.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[3]int\n        p :@int @b[1]\n        p@ := 7\n        return: b[1]\n" 7 0)
+        # array 6: u := b between two [2]int copies the elements; b[0] := 9 afterwards; u[0] * 10 + u[1] = 12.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[2]int\n        u := b\n        b[0] := 9\n        return: u[0] * 10 + u[1]\n" 12 0)
+        # array 7 (1): [3]int := [2]int with no catch: the length mismatch is the implicit failure interpreter (LMX_semantics :1707, :1710); nothing catches it, so the run stops with the words of an uncaught failure
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[3]int\n        u := b\n        return: 0\n" 0 "a failure that no caller handles left the method that was started")
+        # array 7 (2): the same assignment under a catch: with a handler named interpreter: that returns 7; the handler's return is the result (LMX_semantics :1696, :1703; catch_break.lm2 lines 30-32: a handler written before the call)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[3]int\n        catch:\n            interpreter:\n                return: 7\n        u := b\n        return: 0\n" 7 0)
+        # array 7 (3): u :[]int [9] takes u := b from two: its length becomes 2, and u[1] is 2
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[]int [9]\n        u := b\n        if: length(u) != 2\n            return: 1\n        if: u[1] != 2\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("TakeTwo:\n    m :[2][3]int\n    return: int\n    calc:\n        m[0][0] := 9\n        return: m[0][0]\nmain:\n    return: int\n    run:\n        g :[2][3]int [[1 2 3] [4 5 6]]\n        if: TakeTwo\\calc(m := g) != 9 || g[0][0] != 1\n            return: 1\n        return: 0\n" 0 0)
+        # array 7 (4): a declaration of [3]int with a shorter list (2 of 3) is invalid: when every extent is written, a flat list holds exactly as many elements as the extents give (LMX_semantics :2066); refused where it is resolved, flow refused, with the words of the Array's shape
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        u :[3]int [1 2]\n        return: 0\n" 0 "the Array does not take that shape: its written extents and the source's differ")
+        # array 7 (5): [2][3]int := six flat elements is taken, the length is 6; five flat elements is invalid for [2][3]int, and an assigned flat Array follows the same rule (LMX_semantics :2066): refused where the assignment is resolved, flow refused; m[i][j] is not read by the interpreter yet and is not checked
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[2][3]int\n        m := [1 2 3 4 5 6]\n        if: length(m) != 6\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[2][3]int\n        m := [1 2 3 4 5]\n        return: 0\n" 0 "the Array does not take that shape: its written extents and the source's differ")
+        # array 7 (6): [][3]int := six flat elements is taken, the length is 6; five flat elements cannot be repaired by padding or truncation (LMX_semantics :2064: `[][3]int: [1 2 3 4 5]`): refused where the assignment is resolved, flow refused
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[][3]int\n        m := [1 2 3 4 5 6]\n        if: length(m) != 6\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[][3]int\n        m := [1 2 3 4 5]\n        return: 0\n" 0 "the Array does not take that shape: its written extents and the source's differ")
+        # array 7 (7): u :[]int b takes the length of b: 2
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[]int b\n        if: length(u) != 2\n            return: 1\n        return: 0\n" 0 0)
+        # array 8: an index outside the Array is the implicit failure `interpreter`, which a `catch:` takes; one that nothing takes leaves the method
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        return: b[2]\n" 0 "a failure that no caller handles left the method that was started")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        catch:\n            interpreter:\n                return: 5\n        return: b[2]\n" 5 0)
+        # array 9: four elements written in a while as i * i, then summed: 0 + 1 + 4 + 9 = 14.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[4]int\n        i :int 0\n        s :int 0\n        while: i < 4\n            b[i] := i * i\n            i := i + 1\n        i := 0\n        while: i < 4\n            s := s + b[i]\n            i := i + 1\n        return: s\n" 14 0)
+        # array 10: b :[2]int inside a while body is written and read on every pass; the passes give 1 + 12 + 23 = 36.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        k :int 0\n        total :int 0\n        while: k < 3\n            b :[2]int\n            b[0] := k\n            b[1] := k + 1\n            total := total + b[0] * 10 + b[1]\n            k := k + 1\n        return: total\n" 36 0)
+        # array 11: a double element and a char element are written and read back; 0 where both hold.
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        d :[2]double\n        d[1] := 2.5\n        c :[2]char\n        c[0] := 65\n        if: d[1] != 2.5\n            return: 1\n        if: c[0] != 65\n            return: 2\n        return: 0\n" 0 0)
+        # occurrence 1: three fields of one Structure, named by (0), (1), (2) in the order written; each reads its own value
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    D:\n        field :int 10\n        field :int 20\n        field :int 30\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        if: D\\(0)field != 10\n            return: 11\n        if: D\\(1)field != 20\n            return: 12\n        if: D\\(2)field != 30\n            return: 13\n        return: 0\n" 0 0)
+        # occurrence 2: a write through (1) changes that one field only; (0) and (2) keep their values
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    D:\n        field :int 10\n        field :int 20\n        field :int 30\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        D\\(1)field := 77\n        if: D\\(0)field != 10\n            return: 11\n        if: D\\(1)field != 77\n            return: 12\n        if: D\\(2)field != 30\n            return: 13\n        return: 0\n" 0 0)
+        # occurrence 3: a pointer to (1) is written through; (1) reads 5, and its neighbours keep 10 and 30
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    D:\n        field :int 10\n        field :int 20\n        field :int 30\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        p :@int @(D\\(1)field)\n        p@ := 5\n        if: D\\(1)field != 5\n            return: 11\n        if: D\\(0)field != 10 || D\\(2)field != 30\n            return: 12\n        return: 0\n" 0 0)
+        # occurrence 4: two declarations of x in one method are two places, (0)x and (1)x; a write to (1)x leaves (0)x
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        if: (0)x != 1\n            return: 1\n        if: (1)x != 2\n            return: 2\n        (1)x := 7\n        if: (0)x != 1\n            return: 3\n        if: (1)x != 7\n            return: 4\n        return: 0" 0 0 "" 0 0)
+        # occurrence 5: the number of an occurrence is an expression: (i)x with i = 1 is the second x, with i = 0 the first
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        i :int 1\n        if: (i)x != 2\n            return: 1\n        i := 0\n        if: (i)x != 1\n            return: 2\n        return: 0" 0 0 "" 0 0)
+        # occurrence 6a: an occurrence the activation does not have is refused: (2)x of two declarations
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 1\n        x :int 2\n        return: (2)x" 0 "an occurrence that the activation does not have is not interpreted yet" "" 0 0)
+        # occurrence 6b: a path that names no one value is refused: (3)field of a Structure with three
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    D:\n        field :int 10\n        field :int 20\n        field :int 30\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        return: D\\(3)field\n" 0 "a path that names no one value is not interpreted yet")
+        # sys.endturn (html/LMX_semantics 17.7): the turn ends through every call, catch does not take it, the call does not return; the run tells no value but that the turn ended; a method that does not reach it answers its own value
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("three:\n    return: int\n    run:\n        sys.endturn()\n        return: 3\ntwo:\n    return: int\n    run:\n        three\\run()\n        return: 4\none:\n    return: int\n    run:\n        two\\run()\n        return: 5\nmain:\n    return: int\n    run:\n        one\\run()\n        return: 6\n" 0 "the turn ended")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("broken:\n    n :int\n    return: int\n    run:\n        throws: Broken\n        if: n = 1\n            throw: Broken()\n        sys.endturn()\n        return: 3\nmain:\n    return: int\n    run:\n        broken\\run(0)\n        catch:\n            Broken:\n                return: 7\n        return: 8\n" 0 "the turn ended")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("maybe:\n    n :int\n    return: int\n    run:\n        if: n = 0\n            sys.endturn()\n        return: n + 1\nmain:\n    return: int\n    run:\n        return: maybe\\run(41) - 42 + 9\n" 9 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        i :int 0\n        while: i < 5\n            if: i = 2\n                sys.endturn()\n            i++\n        return: 9\n" 0 "the turn ended")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("give:\n    return: int\n    run:\n        sys.endturn()\n        return: 5\ntake:\n    x :int\n    return: int\n    run:\n        return: x + 1\nmain:\n    return: int\n    run:\n        return: take\\run(give\\run())\n" 0 "the turn ended")
+        # one value at the right of an Array fills every element; the length stays
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("a :[3]int [1 2 3]\n        a := 7\n        return: a[0] * 100 + a[2] * 10 + length(a)" 773 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("a :[2]int\n        n :int 5\n        a := n + 1\n        return: a[0] * 10 + a[1]" 66 0 "" 0 0)
+        # a number into a pointer place is an address candidate, an address into an integer place its number (LMX_semantics 11.3)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 3\n        a :size_t (cast: (size_t) @x)\n        p :@int a\n        if: p@ != 3\n            return: 1\n        p := a\n        s :size_t p\n        if: s != a\n            return: 2\n        return: p@" 3 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("p :@int 7\n        return: 1" 1 0 "" 0 0)
+        # an input left out that has no value: allowed while nothing reads it, and a read of it is refused
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("k:\n    n :int\n    near :int 7\n    return: int\n    beside:\n        return: near\nmain:\n    return: int\n    run:\n        return: k\\beside()\n" 7 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("k:\n    n :int\n    return: int\n    read:\n        return: n\nmain:\n    return: int\n    run:\n        return: k\\read()\n" 0 "a read of a place that holds no value")
+        # a floating result: from an exact literal, a place and an integer, rounded to the described TYPE, and used in an expression of the caller
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("half:\n    return: double\n    written:\n        return: 0.5\n    placed:\n        x :double 2.25\n        return: x\n    counted:\n        n :int 7\n        return: n\nnarrow:\n    return: float\n    tenth:\n        return: 0.1\n    whole:\n        return: 3\nwide:\n    return: ldouble\n    two:\n        return: 2\nmain:\n    return: int\n    run:\n        if: half\\written() != 0.5\n            return: 1\n        if: half\\placed() != 2.25\n            return: 2\n        if: half\\counted() != 7.0\n            return: 3\n        tenth_of :double 0.1\n        if: narrow\\tenth() = tenth_of\n            return: 4\n        if: narrow\\whole() + half\\written() != 3.5\n            return: 5\n        a :double half\\counted() / 2.0\n        if: a != 3.5\n            return: 6\n        if: wide\\two() != 2.0\n            return: 7\n        return: 9\n" 9 0)
+        # a result that is a Structure: `lmx`, or the Structure named as its TYPE; an address of another TYPE is refused as into a pointer place
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("S:\n    a :int 3\nh:\n    return: lmx\n    given:\n        return: @S\n    none:\n        return: 0\nmain:\n    return: int\n    run:\n        if: h\\given() != @S\n            return: 1\n        if: h\\none() != 0\n            return: 2\n        p :lmx h\\given()\n        if: p != @S\n            return: 3\n        return: 9\n" 9 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("S:\n    a :int 3\nh:\n    return: @S\n    given:\n        return: @S\n    none:\n        return: 0\nmain:\n    return: int\n    run:\n        if: h\\given() != @S\n            return: 1\n        if: h\\none() != 0\n            return: 2\n        return: 9\n" 9 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("h:\n    return: lmx\n    given:\n        x :int 1\n        return: @x\nmain:\n    return: int\n    run:\n        if: h\\given() = 0\n            return: 1\n        return: 2\n" 0 "a pointer place takes a pointer of its TYPE or 0")
+        # a bare write to a name of an outer level whose owner is not active changes the activation's own working place; the graph keeps its value, and only `\x` writes it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("k :int 5\nstep:\n    return: int\n    put:\n        k := 9\n        return: k\n    look:\n        return: k\n    loop:\n        i :int 0\n        while: i < 3\n            k := k + 1\n            i++\n        return: k\n    set:\n        \\k := 9\n        return: 0\nmain:\n    return: int\n    run:\n        if: step\\put() != 9\n            return: 1\n        if: step\\look() != 5\n            return: 2\n        if: step\\loop() != 8\n            return: 3\n        if: step\\look() != 5\n            return: 4\n        step\\set()\n        if: step\\look() != 9\n            return: 5\n        return: 7\n" 7 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("outer:\n    count :int 10\n    inner:\n        by :int 1\n        return: int\n        bump:\n            count++\n            count += by\n            return: count\nmain:\n    return: int\n    run:\n        outer\\inner\\bump()\n        return: outer\\inner\\bump()\n" 12 0)
+        # `@a\b` reads through the address of `a`; `@(a\b)` takes the address of what the path reaches (html/LMX_grammar, prefix `@` before `\`)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("plain:\n    fa :int 6\nmain:\n    return: int\n    run:\n        v :int @plain\\fa\n        if: v != 6\n            return: 1\n        p :@int @(plain\\fa)\n        if: p@ != 6\n            return: 2\n        return: 0\n" 0 0)
+        # tests/prefix_address_path.lm2, its four lines: from a name beside, from the module, and a group that has a method beside its field
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("P:\n    plain:\n        fa :int 6\n    mixed:\n        fa :int 6\n        tag:\n            return: int\n            value:\n                return: 1\n    return: int\n    run:\n        v :int @plain\\fa\n        if: v != 6\n            return: 1\n        if: @P\\plain\\fa != 6\n            return: 2\n        w :int @mixed\\fa\n        if: w != 6\n            return: 3\n        if: @P\\mixed\\fa != 6\n            return: 4\n        return: 0\nmain:\n    return: int\n    run:\n        return: P\\run()\n" 0 0)
+        # `\x`, a path of one step, reads and writes the source graph slot (the root of the graph the activation runs over)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Counter:\n    count :int 0\n    by :int 2\n    return: int\n    add:\n        \\count := \\count + by\n        return: \\count\nmain:\n    return: int\n    run:\n        Counter\\add()\n        return: Counter\\add()\n" 4 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("sum:\n    total :double 0.5\n    return: int\n    add:\n        \\total := \\total + 1.25\n        if: \\total != 1.75\n            return: 1\n        return: 0\nmain:\n    return: int\n    run:\n        return: sum\\add()\n" 0 0)
+        # what an activation starts from it has at its entry; an address of a root name is its working place (opus, coder)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("k :int 5\nstep:\n    return: int\n    both:\n        first :int k\n        \\k := 9\n        second :int k\n        return: first * 10 + second\n    look:\n        return: k\n    pointed:\n        p :@int @k\n        p@ := 7\n        return: k\n    nearer:\n        k :int 1\n        k := 7\n        return: k\nmain:\n    return: int\n    run:\n        if: step\\both() != 55\n            return: 1\n        if: step\\look() != 9\n            return: 2\n        if: step\\pointed() != 7\n            return: 3\n        if: step\\look() != 9\n            return: 4\n        if: step\\nearer() != 7\n            return: 5\n        if: step\\look() != 9\n            return: 6\n        return: 0\n" 0 0)
+        # a disabled argument is no argument, wherever it stands
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("add:\n    a :int\n    b :int\n    return: int\n    go:\n        return: a * 10 + b\nmain:\n    return: int\n    run:\n        v :int add\\go(1, 2, #skipped: 7)\n        w :int add\\go(1, 2, #(4 5))\n        u :int add\\go(1, 2, #f(9))\n        t :int add\\go(1, #(7), 2)\n        if: v != 12 || w != 12 || u != 12 || t != 12\n            return: 1\n        return: 0\n" 0 0)
+        # an input that is an Array holds a copy of the elements, as translated; a `lmx` input holds the pointer handed to it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    xs :[]int\n    more :int\n    return: int\n    run:\n        return: xs[0] + xs[2] + more + length(xs)\nmain:\n    return: int\n    run:\n        u :[3]int [1 2 3]\n        if: take\\run(u, 5) != 12\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    xs :[]int\n    more :int\n    return: int\n    run:\n        xs[1] := 7\n        return: xs[1] + more\nmain:\n    return: int\n    run:\n        u :[3]int [1 2 3]\n        if: take\\run(u, 5) != 12 || u[1] != 2\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    xs :[]int\n    more :int\n    return: int\n    run:\n        return: xs[0] + more\ngive:\n    ys :[]int\n    return: int\n    run:\n        return: take\\run(ys, 100)\nmain:\n    return: int\n    run:\n        u :[3]int [1 2 3]\n        if: give\\run(u) != 101\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Pair:\n    a :int 4\n    b :int 5\ntake:\n    p :lmx\n    return: int\n    run:\n        return: p\\a\nother:\n    q :@Pair\n    return: int\n    run:\n        return: q\\b\nmain:\n    return: int\n    run:\n        r :@Pair @Pair\n        if: take\\run(r) != 4 || other\\run(r) != 5\n            return: 1\n        return: 0\n" 0 0)
+        # `linear(x)` is x, its operators grouped left to right (tests/linear_grouping.lm2)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("LinearGrouping:\n    return: int\n    run:\n        a :int 2\n        b :int 3\n        c :int 4\n        int: normal := a + b * c, sequential := linear(a + b * c)\n        if: normal != 14 || sequential != 20\n            return: 1\n        if: linear(2 + -b * c) != -4\n            return: 2\n        if: linear(a + (b * c + 1) * a) != 30\n            return: 3\n        if: linear(20 - a - b) != 15\n            return: 4\n        if: linear(a + b * c) + a * b != 26\n            return: 5\n        return: 0\nmain:\n    return: int\n    run:\n        return: LinearGrouping\\run()\n" 0 0)
+        # a method of the program's own named `linear` is stronger than the word
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    x :int\n    return: int\n    linear:\n        return: x + 100\n    run:\n        return: linear(1)\nmain:\n    return: int\n    run:\n        return: take\\run(1)\n" 101 0)
+        # an Array and a text as the value a method answers
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Keep:\n    kept :[]int [4 5 6]\nlit:\n    return: []int\n    run:\n        return: [1 2 3]\nloc:\n    first :int\n    return: []int\n    run:\n        xs :[]int [1 2 3]\n        xs[0] := first\n        return: xs\nfld:\n    return: []int\n    run:\n        return: Keep\\kept\ntxt:\n    return: []char\n    run:\n        return: \"abc\"\nmain:\n    return: int\n    run:\n        a :[]int lit\\run()\n        if: a[0] + a[2] != 4 || length(a) != 3\n            return: 1\n        b :[]int loc\\run(7)\n        if: b[0] != 7\n            return: 2\n        c :[]int fld\\run()\n        if: c[1] != 5\n            return: 3\n        t :[]char txt\\run()\n        if: length(t) != 3\n            return: 4\n        d :[3]int [0 0 0]\n        d := lit\\run()\n        if: d[2] != 3\n            return: 5\n        return: 0\n" 0 0)
+        # an input whose TYPE comes with its value (`T :lmx`, `value :T`): examples' cases, dev/k3-work/examples/generic-cases
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Any:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        return: Any\\tell(-0.5)\n" 0 "a written number with a fraction is decimal, which the interpreter does not hold yet")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Any:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(5000000000) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("pick:\n    first :int\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: first\nmain:\n    return: int\n    run:\n        c :char (cast: (char) 97)\n        if: pick\\tell(7, c) != 7\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(5) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(0.5) != 1\n            return: 1\n        return: 0\n" 0 "a written number with a fraction is decimal, which the interpreter does not hold yet")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        letter :char 'a'\n        if: Any\\tell(letter) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(\"abc\") != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        xs :[]int [1 2 3]\n        if: Any\\tell(xs) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(@Model) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        x :double 2.5\n        if: Any\\tell(5) != 1 || Any\\tell(x) != 1\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 3\nKeep:\n    n :int 7\nAny:\n    T :lmx\n    value :T\n    return: int\n    tell:\n        return: 1\nmain:\n    return: int\n    run:\n        if: Any\\tell(Keep\\n) != 1\n            return: 1\n        return: 0\n" 0 0)
+        # a step inside an expression, and `c ? a : b`
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("pick:\n    a :int\n    b :int\n    return: int\n    larger:\n        return: a > b ? a : b\n    mixed:\n        k :int 1\n        n :double 2.5\n        m :double a < b ? n : k\n        h :double (a < b ? k : n) / 2\n        x :int (a > b) ? k : 0\n        if: m * 2 != 5 || h * 2 != 1 || x != 0\n            return: 1\n        return: 0\nmain:\n    return: int\n    run:\n        i :int 5\n        j :int i++\n        if: i != 6 || j != 5\n            return: 1\n        if: ++i != 7 || i != 7\n            return: 2\n        j := i--\n        if: i != 6 || j != 7 || --i != 5\n            return: 3\n        u :uint 0U\n        v :uint u--\n        if: v != 0U || u != 4294967295U\n            return: 4\n        a :[]int [1 2 3]\n        w :int a[1]++\n        if: w != 2 || a[1] != 3\n            return: 5\n        d :double 1.5\n        e :double d++\n        if: e * 2 != 3 || d * 2 != 5\n            return: 6\n        if: pick\\larger(3, 8) != 8 || pick\\mixed(1, 2) != 0\n            return: 7\n        return: 0\n" 0 0)
+        # `type(value)`, a bare `T` and `T := type(a)` of an input whose TYPE comes with its value (examples' case, kernel-3/tests/type_of_value.lm2)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Is:\n    T :lmx\n    value :T\n    wanted :lmx\n    return: int\n    same:\n        if: type(value) = wanted\n            return: 1\n        return: 0\nBare:\n    T :lmx\n    value :T\n    wanted :lmx\n    return: int\n    same:\n        if: T = wanted\n            return: 1\n        return: 0\nmain:\n    return: int\n    run:\n        a :int 3\n        b :int 4\n        c :double 1.5\n        word :[]char \"abc\"\n        d :decimal 1.5\n        e :decimal 2.5\n        xs :[]int [1 2 3]\n        if: Is\\same(5 type(a)) != 1\n            return: 1\n        if: Is\\same(a type(b)) != 1\n            return: 2\n        if: Is\\same(c type(a)) != 0\n            return: 3\n        if: Is\\same(\"abc\" type(word)) != 1\n            return: 4\n        if: Is\\same(T := type(a), a, type(a)) != 1\n            return: 5\n        if: Bare\\same(a type(b)) != 1\n            return: 6\n        if: Is\\same(xs type(xs)) != 1\n            return: 7\n        if: Is\\same(d type(e)) != 1\n            return: 8\n        return: 0\n" 0 0)
+        # a step of a pointer inside an expression: the old value of the form written after it, the new one of the form before it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        a :[3]int [10 20 30]\n        p :@int @a[0]\n        q :@int p++\n        if: q@ != 10 || p@ != 20\n            return: 1\n        r :@int ++p\n        if: r@ != 30 || p@ != 30\n            return: 2\n        s :@int p--\n        if: s@ != 30 || p@ != 20\n            return: 3\n        return: 0\n" 0 0)
+        # an Array of Structures by value (mac-haiku's programs, each confirmed by the translator)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        xs :[2]Model\n        if: length(xs) != 2\n            return: 1\n        if: xs[0]\\n != 7 || xs[1]\\n != 7\n            return: 2\n        xs[0]\\m := 5\n        if: xs[1]\\m != 1\n            return: 3\n        if: xs[0]\\m != 5\n            return: 4\n        if: Model\\m != 1\n            return: 5\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        xs :[2]Model\n        xs[1]\\n := 9\n        if: xs[1]\\n != 9\n            return: 1\n        if: xs[0]\\n != 7\n            return: 2\n        if: xs[1]\\m != 1\n            return: 3\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        xs :[2]Model\n        p :@Model @xs[1]\n        p\\n := 11\n        if: xs[1]\\n != 11\n            return: 1\n        if: xs[0]\\n != 7\n            return: 2\n        xs[1]\\m := 4\n        if: p\\m != 4\n            return: 3\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        xs :[2]Model\n        xs[1]\\n := 9\n        xs[0] := xs[1]\n        if: xs[0]\\n != 9\n            return: 1\n        if: xs[0]\\m != 1\n            return: 2\n        xs[1]\\m := 5\n        if: xs[0]\\m != 1\n            return: 3\n        if: xs[1]\\m != 5\n            return: 4\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        xs :[2]Model\n        xs[0]\\n := 9\n        p :@Model @xs[0]\n        xs[0] := Model\n        if: xs[0]\\n != 7\n            return: 1\n        if: p\\n != 7\n            return: 2\n        if: xs[1]\\n != 7\n            return: 3\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Point:\n    x :int 0\n    y :int 0\nmain:\n    return: int\n    run:\n        xs :[2]Point\n        xs[0]\\x := 1\n        xs[0]\\y := 2\n        xs[1]\\x := 3\n        xs[1]\\y := 4\n        (xs[0] xs[1]) := (xs[1] xs[0])\n        if: xs[0]\\x != 3 || xs[0]\\y != 4\n            return: 1\n        if: xs[1]\\x != 1 || xs[1]\\y != 2\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Point:\n    x :int 0\n    y :int 0\nmain:\n    return: int\n    run:\n        xs :[]Point\n        if: length(xs) != 0\n            return: 1\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Point:\n    x :int 0\n    y :int 0\nmain:\n    return: int\n    run:\n        xs :[]Point\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: length(xs) != 3\n            return: 1\n        if: xs[0]\\x != 1 || xs[2]\\y != 9\n            return: 2\n        ys[2]\\y := 4\n        if: xs[2]\\y != 9\n            return: 3\n        return: 0\n" 0 0)
+        # the TYPE of a cast is its first field as grouping leaves it
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        x :double 7.0\n        a :int cast: int x\n        b :int cast: (int) x\n        c :int cast: ((int)) x\n        if: a != 7 || b != 7 || c != 7\n            return: 1\n        return: 0\n" 0 0)
+        # `each:`, its fields grouped and each on a line of its own (kernel-3/tests/each_forms.lm2)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Total:\n    return: int\n    run:\n        numbers :[]int [3 5 7]\n        total :int 0\n        each: (item :int) numbers\n            total := total + item\n        return: total\nLines:\n    return: int\n    run:\n        numbers :[]int [3 5 7 9]\n        total :int 0\n        each:\n            item :int\n            numbers\n            if: item = 5\n                continue\n            if: item = 9\n                break\n            total := total + item\n        return: total\nmain:\n    return: int\n    run:\n        if: Total\\run() != 15\n            return: 1\n        if: Lines\\run() != 10\n            return: 2\n        wide :long 0L\n        ys :[]int [1 2]\n        each: (y :long) ys\n            wide := wide + y\n        if: wide != 3L\n            return: 3\n        return: 0\n" 0 0)
+        # an Array of no written length takes an Array of Structures: its elements are instances of its own (array_grown)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Point:\n    x :int 0\n    y :int 0\nmain:\n    return: int\n    run:\n        xs :[]Point\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: length(xs) != 3 || xs[0]\\x != 1 || xs[2]\\y != 9\n            return: 1\n        ys[2]\\y := 4\n        if: xs[2]\\y != 9\n            return: 2\n        return: 0\n" 0 0)
+        # root programs: a bare return ends the program with 0; the last evaluated expression of the root is the exit value
+        failed := failed + InterpreterCheck\text_expected_to_int\root("Box:\n    a :int 0\nGive:\n    x :int\n    return: int\n    of:\n        return: x\nif: Box\\a = 0\n    return\nGive\\of(9)\n" 0)
+        failed := failed + InterpreterCheck\text_expected_to_int\root("Box:\n    a :int 1\nGive:\n    x :int\n    return: int\n    of:\n        return: x\nxs :[]int [1 2 3]\neach: (x :int) xs\n    Box\\a := Box\\a + x\nGive\\of(Box\\a)\n" 7)
+        # a written list of Structures, `until:`, converting Arrays, coordinates past a row, a computed extent
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Model:\n    n :int 7\n    m :int 1\nmain:\n    return: int\n    run:\n        mixed :[]Model [@Model Model]\n        mixed[0]\\n := 4\n        if: Model\\n != 4 || mixed[1]\\n != 7\n            return: 1\n        mixed[1]\\n := 9\n        if: Model\\n != 4\n            return: 2\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        n :int 0\n        ---\n            n += 1\n            if: n = 2\n                continue\n        ---\n        until: n >= 4\n        return: n\n" 4 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        a :[2]int [0 0]\n        b :[2]double [1.0 2.5]\n        a := b\n        c :[2]double [0.0 0.0]\n        d :[2]int [7 8]\n        n :int 0\n        (c n) := (d 5)\n        if: c[0] != 7.0 || c[1] != 8.0 || n != 5\n            return: 9\n        return: a[0] * 10 + a[1]\n" 12 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[2][3]int\n        m[1][0] := 5\n        return: m[0][3]\n" 5 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("made:\n    n :size_t\n    return: int\n    of:\n        out :[n]int\n        out[n - 1U] := 6\n        return: (cast: (int) length(out)) * 10 + out[n - 1U]\nmain:\n    return: int\n    run:\n        return: made\\of(4U)\n" 46 0)
+        # a pointer place to an Array `@[]T`: it is rebound by a pointer, takes an Array by copy, shares through an input, and is measured as a pointer
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        u :[]int [1 2 3]\n        b :[3]int\n        p :@[]int @b\n        p := @u\n        if: p[0] != 1\n            return: 1\n        p[0] := 9\n        if: u[0] != 9 || b[0] != 0\n            return: 2\n        later :@[]int\n        later := @b\n        later := u\n        if: b[0] != 9 || b[2] != 3\n            return: 3\n        if: length(p) != 3 || sizeof(p) != sizeof(@) || sizeof(b) != 3 * sizeof(int)\n            return: 4\n        return: 0\n" 0 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("take:\n    a :@[]int\n    return: int\n    of:\n        a[0] := 7\n        return: a[1]\nmain:\n    return: int\n    run:\n        v :[]int [4 5]\n        got :int take\\of(@v)\n        return: got * 10 + v[0]\n" 57 0)
+        # a group returned, `return: (x y z)`: one Structure made where the value is taken (LMX_semantics :1270)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("give:\n    return: @\n    of:\n        return: (1 2 3)\nmain:\n    return: int\n    run:\n        give\\of()\n        return: 5\n" 5 0)
+        # a group on the left of what a call gives, and of a group, by paths; another number of values is refused (LMX_semantics, group assignment)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("P:\n    two:\n        return: @\n        of:\n            return: (3 4)\nS:\n    b :int 0\nmain:\n    return: int\n    run:\n        p :int 0\n        (p S\\b) := P\\two\\of()\n        return: p * 10 + S\\b\n" 34 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("S:\n    a :int 1\n    b :int 2\nmain:\n    return: int\n    run:\n        (S\\a S\\b) := (S\\b S\\a)\n        return: S\\a * 10 + S\\b\n" 21 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("P:\n    two:\n        return: @\n        of:\n            return: (3 4)\nmain:\n    return: int\n    run:\n        a :int 1\n        b :int 2\n        c :int 3\n        (a b c) := P\\two\\of()\n        return: a\n" 0 "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
+        # a piece handed to an input ends as the block it is (the author, 24 December): a return leaves the method it is written in, break and continue take the
+        # loop of the receiver
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nmain:\n    return: int\n    run:\n        k :int 0\n        m :int 0\n        R\\thrice\\run: @k\n            m += 1\n            return: 5\n        return: m * 10 + k\n" 5 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nS:\n    out :@int\n    run:\n        out@ := 1\n        k :int 0\n        R\\thrice\\run: @k\n            return\n        out@ := 2\n---\nmain:\n    return: int\n    run:\n        seen :int 0\n        S\\run(@seen)\n        return: seen\n" 1 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nmain:\n    return: int\n    run:\n        got :int 0\n        m :int 0\n        R\\thrice\\run: @got\n            m += 1\n            if: m = 2\n                break\n        return: m * 100 + got\n" 212 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nmain:\n    return: int\n    run:\n        got :int 0\n        m :int 0\n        R\\thrice\\run: @got\n            m += 1\n            if: m = 2\n                continue\n        return: m * 100 + got\n" 323 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nmain:\n    return: int\n    run:\n        k :int 0\n        m :int 0\n        R\\thrice\\run: @k\n            R\\twice\\run((m += 1, if: m = 3 (return: 100 + m)))\n        return: m\n" 103 0)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("R:\n    thrice:\n        out :@int\n        @: body\n        run:\n            k :int 0\n            ticks :int 0\n            while: k < 3\n                k += 1\n                body()\n                ticks += 1\n            out@ := ticks * 10 + k\n    ---\n    twice:\n        @: piece\n        run:\n            piece()\n            piece()\n---\nF:\n    go:\n        run:\n            throws: Other\n            n :int 0\n            R\\thrice\\run: @n\n                throw: Other()\n            catch:\n                Other:\n                    return\n---\nmain:\n    return: int\n    run:\n        F\\go\\run()\n        catch:\n            Other:\n                return: 1\n        ---\n        return: 0\n" 1 0)
+        # the entry takes arguments that bear names, by the rule of a call: by, times with its default 2, plus with 0; the method answers by * 100 + times * 10 + plus
+        failed := failed + InterpreterCheck\text_named_rule_to_int\given("plus" 5 "by" 3 325 0)
+        failed := failed + InterpreterCheck\text_named_rule_to_int\given("by" 3 "plus" 7 327 0)
+        failed := failed + InterpreterCheck\text_named_rule_to_int\given("by" 1 "zz" 2 0 "the call names an input the method does not have")
+        failed := failed + InterpreterCheck\text_named_rule_to_int\given("by" 1 "by" 2 0 "the call gives one input twice")
+        failed := failed + InterpreterCheck\text_named_rule_to_int\given("times" 4 "" 9 0 "an unnamed actual follows a named one of another position")
+        # a method called, its text edited two levels down so that it names another name of an outer level, and called again by another run: the new name answers
+        failed := failed + InterpreterCheck\text_edited_to_int\twice()
+        # the values of a failure that left the started method, for the caller that asks for them
+        failed := failed + InterpreterCheck\text_thrown_to_int\values()
+        Platform\text_code\line("interpreter check: failed " failed)
+        if: failed != 0
+            return: 1
+        return: 0
+    ---
+    # the entry with two arguments, each with the name it bears ("" for none); the method `run` of the group `small`
+    text_named_rule_to_int:
+        first :@char
+        one :int
+        second :@char
+        two :int
+        expected :int
+        rule :@char
+        return: int
+        given:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            text :@char "small:\n    by :int\n    times :int 2\n    plus :int 0\n    return: int\n    run:\n        return: by * 100 + times * 10 + plus\n"
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "small")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(own 0 2U)
+            if: method = 0 || result = 0 || arguments = 0
+                return: 1
+            slots :@@ (cast: (@@) arguments\storage)
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(own Literal\arena_spelled\system(own "int") 0 (cast: (ulonglong) one))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(own Literal\arena_spelled\system(own "int") 0 (cast: (ulonglong) two))
+            if: Memory\text\measure(first) != 0U && Names\arena_slot_record\rename(own slots Names\arena_bytes_count\intern(own first Memory\text\measure(first))) != 0
+                return: 1
+            if: Memory\text\measure(second) != 0U
+                last :@@ slots + 1U
+                if: Names\arena_slot_record\rename(own last Names\arena_bytes_count\intern(own second Memory\text\measure(second))) != 0
+                    return: 1
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method arguments result @said 1)
+            good :int 0
+            if: rule = 0
+                if: flow = Interpreter\flows\returned && result\negative = 0 && result\magnitude = (cast: (ulonglong) expected)
+                    good := 1
+            else:
+                if: flow = Interpreter\flows\refused && said != 0
+                    size :size_t Memory\text\measure(rule)
+                    if: Memory\text\measure(said) = size && Memory\left_right_count\compare(said rule size) = 0
+                        good := 1
+            if: good = 0
+                Platform\text\line("failed named case:")
+                Platform\text\line(first)
+                Platform\text\line(second)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    # two runs of the entry over one graph, the text of a method edited between them two levels down: the atom `a` of its return takes the cell of `b`
+    text_edited_to_int:
+        return: int
+        twice:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            text :@char "a :int 1\nb :int 2\nstep:\n    return: int\n    get:\n        if: 1 = 1\n            return: a\n        return: 0\n    other:\n        return: b\nmain:\n    return: int\n    run:\n        return: step\\get()\n"
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "main")
+            step :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "step")
+            method :@KernelLmx 0
+            get :@KernelLmx 0
+            other :@KernelLmx 0
+            if: group != 0 && step != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+                get := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own step "get")
+                other := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own step "other")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || get = 0 || other = 0 || result = 0
+                return: 1
+            # get: the first cell is the `if:`, whose second cell is the block, whose first cell is the `return:`, whose cell names `a`
+            top :@@ (cast: (@@) get\storage)
+            branch :@KernelLmx (cast: (@KernelLmx) top[0])
+            parts :@@ (cast: (@@) branch\storage)
+            block :@KernelLmx (cast: (@KernelLmx) parts[1])
+            lines :@@ (cast: (@@) block\storage)
+            answer_a :@KernelLmx (cast: (@KernelLmx) lines[0])
+            named_a :@@ (cast: (@@) answer_a\storage)
+            theirs :@@ (cast: (@@) other\storage)
+            answer_b :@KernelLmx (cast: (@KernelLmx) theirs[0])
+            named_b :@@ (cast: (@@) answer_b\storage)
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said)
+            if: flow != Interpreter\flows\returned || result\magnitude != 1ULL
+                Platform\text\line("edited case: the first run does not answer 1")
+                return: 1
+            named_a[0] := named_b[0]
+            flow := Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said)
+            if: flow != Interpreter\flows\returned || result\magnitude != 2ULL
+                Platform\text\line("edited case: the second run does not answer 2")
+                return: 1
+            return: 0
+    ---
+    text_record_to_int:
+        arena :@KernelArena
+        record :@
+        return: int
+        # 0 where the record holds the exact decimal 2.5
+        fraction:
+            below :int 0
+            magnitude :ulonglong 0ULL
+            tens :int 0
+            if: Numbers\arena_record_to_int\exact(arena (cast: (@byte) record) @below @magnitude @tens) = 0 || below != 0 || magnitude != 25ULL || tens != -1
+                return: 1
+            return: 0
+    ---
+    text_thrown_to_int:
+        return: int
+        values:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            text :@char "main:\n    return: int\n    run:\n        throws: Full\n        a :int 3\n        throw: Full(a, 4, 2.5)\n"
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "main")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                return: 1
+            said :@char 0
+            thrown :@KernelLmx 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said 0 @thrown)
+            if: flow != Interpreter\flows\uncaught || thrown = 0 || result\rule = 0 || Memory\left_right_count\compare(result\rule "Full" 5U) != 0
+                Platform\text\line("thrown case: the failure does not leave with its name and values")
+                Platform\text_code\line("flow" flow)
+                return: 1
+            cells :@@ (cast: (@@) thrown\storage)
+            if: length(thrown) != 3U || ((cast: (@int) cells[0]))@ != 3 || ((cast: (@int) cells[1]))@ != 4 || InterpreterCheck\text_record_to_int\fraction(own cells[2]) != 0
+                Platform\text\line("thrown case: the values are not 3 and 4")
+                return: 1
+            return: 0
+    ---
+    text_value_rule_to_int:
+        statements :@char
+        expected :int
+        rule :@char
+        inputs :@char
+        count :int
+        argument :int
+        return: int
+        # 0 where the case gives what is expected, 1 where it does not (said)
+        one:
+            head :@char "small:\n"
+            middle :@char "    return: int\n    run:\n        "
+            start_bytes :size_t Memory\text\measure(head)
+            inputs_bytes :size_t Memory\text\measure(inputs)
+            middle_bytes :size_t Memory\text\measure(middle)
+            head_bytes :size_t start_bytes + inputs_bytes + middle_bytes
+            tail_bytes :size_t Memory\text\measure(statements)
+            text :@char (cast: (@char) Memory\count_size\allocate(head_bytes + tail_bytes + 2U, 1U))
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: text = 0 || own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            Memory\destination_source_count\copy(text head start_bytes)
+            Memory\destination_source_count\copy(text + start_bytes inputs inputs_bytes)
+            Memory\destination_source_count\copy(text + start_bytes + inputs_bytes middle middle_bytes)
+            Memory\destination_source_count\copy(text + head_bytes statements tail_bytes)
+            text[head_bytes + tail_bytes] := '\n'
+            document :@P0Document Reader\arena_source_count\read(own text head_bytes + tail_bytes + 1U)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("the source of a case is refused:")
+                Platform\text\line(statements)
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "small")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                Platform\text\line("no small and run in the graph")
+                return: 1
+            arguments :@KernelLmx 0
+            if: count != 0
+                arguments := Graph\arena_parent_count\create(own 0 1U)
+                if: arguments = 0
+                    return: 1
+                slots :@@ (cast: (@@) arguments\storage)
+                slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(own Literal\arena_spelled\system(own "int") 0 (cast: (ulonglong) argument))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method arguments result @said)
+            good :int 0
+            if: rule = 0
+                if: flow = Interpreter\flows\returned
+                    value :longlong (cast: (longlong) result\magnitude)
+                    if: result\negative != 0
+                        value := 0 - value
+                    good := (cast: (int) (value = (cast: (longlong) expected)))
+                    if: good = 0
+                        Platform\text_code\line("another value:" (cast: (int) value))
+                ---
+            else:
+                if: flow = Interpreter\flows\refused && said != 0
+                    size :size_t Memory\text\measure(rule)
+                    if: Memory\text\measure(said) = size && Memory\left_right_count\compare(said rule size) = 0
+                        good := 1
+            if: good = 0
+                Platform\text\line("failed case:")
+                Platform\text\line(statements)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Memory\address\free(text)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    # a whole program: the method `run` of the group `main`
+    text_expected_rule_to_int:
+        text :@char
+        expected :int
+        rule :@char
+        return: int
+        program:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("a program of the check is refused:")
+                Platform\text\line(text)
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "main")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                return: 1
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said)
+            good :int 0
+            if: rule = 0
+                if: flow = Interpreter\flows\returned && result\negative = 0 && result\magnitude = (cast: (ulonglong) expected)
+                    good := 1
+            else:
+                if: flow = Interpreter\flows\ended && result\state != Static\states\known
+                    said := "the turn ended"
+                if: (flow = Interpreter\flows\refused || flow = Interpreter\flows\ended) && said != 0
+                    size :size_t Memory\text\measure(rule)
+                    if: Memory\text\measure(said) = size && Memory\left_right_count\compare(said rule size) = 0
+                        good := 1
+            if: good = 0
+                Platform\text\line("failed program:")
+                Platform\text\line(text)
+                if: said != 0
+                    Platform\text\line(said)
+                if: flow = Interpreter\flows\returned
+                    Platform\text_code\line("another value:" (cast: (int) result\magnitude))
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    # a program's ROOT run as its code: R0 takes nothing, and the last evaluated expression gives the exit value (html/LMX_semantics 17.1)
+    text_expected_to_int:
+        text :@char
+        expected :int
+        return: int
+        root:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("a root program of the check is refused:")
+                Platform\text\line(text)
+                return: 1
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: result = 0
+                return: 1
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own document\root document\root 0 result @said)
+            good :int (cast: (int) (flow = Interpreter\flows\returned && result\magnitude = (cast: (ulonglong) expected)))
+            if: good = 0
+                Platform\text\line("failed program:")
+                Platform\text\line(text)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("another value:" (cast: (int) result\magnitude))
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    # the graph of one check and the request for it, both in arena: {the root of the graph, the list of the tests}; 0 where they could not be made
+    arena_argument_to_ref_lmx:
+        arena :@KernelArena
+        argument :int
+        return: @KernelLmx
+        prepared:
+            text :@char "positive:\n    x :int\n    return: int\n    run:\n        return: x > 0\n"
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Platform\text\line("the source of the check is refused")
+                return: 0
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(arena document\root "positive")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(arena group "run")
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            item :@KernelLmx Graph\arena_parent_count\create(arena 0 4U)
+            tests :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: method = 0 || arguments = 0 || item = 0 || tests = 0 || made = 0
+                return: 0
+            given :@@ (cast: (@@) arguments\storage)
+            given[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena "int") 0 (cast: (ulonglong) argument))
+            parts :@@ (cast: (@@) item\storage)
+            parts[0] := method
+            parts[1] := group
+            parts[2] := method
+            parts[3] := arguments
+            list :@@ (cast: (@@) tests\storage)
+            list[0] := item
+            pair :@@ (cast: (@@) made\storage)
+            pair[0] := document\root
+            pair[1] := tests
+            return: made
+    ---
+    # the road of the build tool: a check of a graph in an arena of its own, given to the interpreter's Thread, and its verdict
+    argument_expected_to_int:
+        argument :int
+        expected :int
+        return: int
+        threaded:
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            if: own = 0
+                return: 1
+            made :@KernelLmx InterpreterCheck\arena_argument_to_ref_lmx\prepared(own argument)
+            if: made = 0
+                return: 1
+            pair :@@ (cast: (@@) made\storage)
+            code :int Interpreter\arena_root_tests_to_int\checked(own (cast: (@KernelLmx) pair[0]) (cast: (@KernelLmx) pair[1]))
+            if: code != expected
+                Platform\text_code\line("another verdict" code)
+                return: 1
+            return: 0
+        # THE SAME CHECK ASKED TWICE OF ONE THREAD, each time behind a collection of the arena by that Thread, so no clock decides what is read: the first request is
+        # sent when the lane has ended an empty turn, the second when it has ended the turn that answered. What the Thread does not hold is swept by then, and a
+        # program that is not its root is read with no names (the lane runs before the first letter: kernel/interpreter.lm2, started)
+        idled:
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            asking :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            if: own = 0 || asking = 0
+                return: 1
+            made :@KernelLmx InterpreterCheck\arena_argument_to_ref_lmx\prepared(own argument)
+            asker :@KernelLmx Thread\arena_graph_limit\create(asking, Graph\arena_parent_count\create(asking 0 0U), (cast: (ulong) -1))
+            if: made = 0 || asker = 0
+                return: 1
+            pair :@@ (cast: (@@) made\storage)
+            service :@KernelLmx Interpreter\arena_root_tests_asker_to_ref_lmx\started(own (cast: (@KernelLmx) pair[0]) (cast: (@KernelLmx) pair[1]) asker)
+            if: service = 0
+                return: 1
+            previous :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(asker)
+            failed :int 0
+            waited :uint 0U
+            while: own\collected = 0U && waited < 10000U
+                Platform\ms\milliseconds(1U)
+                waited += 1U
+            first :int Interpreter\arena_asker_service_tests_to_int\asked(asking asker service (cast: (@KernelLmx) pair[1]))
+            while: own\collected != own\allocated + 1U && waited < 10000U
+                Platform\ms\milliseconds(1U)
+                waited += 1U
+            second :int Interpreter\arena_asker_service_tests_to_int\asked(asking asker service (cast: (@KernelLmx) pair[1]))
+            if: waited >= 10000U
+                Platform\text\line("the lane's turn did not end in a collection")
+                failed := 1
+            if: first != expected || second != expected
+                Platform\text_code\line("another verdict of the first request" first)
+                Platform\text_code\line("another verdict of the second request" second)
+                failed := 1
+            if: Interpreter\service_to_int\ended(service) != 0
+                failed := 1
+            Thread\item\make_current(previous)
+            return: failed
+    ---
+    arena_structure_word_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the Frame of structure whose head is word, 0 where there is none
+        named:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+end: InterpreterCheck

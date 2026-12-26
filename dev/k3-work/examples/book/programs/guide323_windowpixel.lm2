@@ -1,0 +1,12 @@
+# book_guide323_windowpixel: html/LMX_semantics_guide.en.md:323, the answer of the text is 1
+WindowPixel:
+    return: int
+    run:
+        halfWidth :int (8 * 24)
+        halfHeight :int (4 * 24)
+        return: halfWidth * halfWidth + halfHeight * halfHeight <= 256 * 256
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: WindowPixel\run()

@@ -1,0 +1,12 @@
+# merge_same: a name in both: the later replaces the field of the model, at its place: 17
+A:
+    x :int 1
+    y :int 2
+B:
+    y :int 7
+Probe:
+    import: @layout
+    return: int
+    run:
+        value :@A (merge(@A @B))
+        return: value\x * 10 + value\y

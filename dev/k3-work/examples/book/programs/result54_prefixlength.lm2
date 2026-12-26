@@ -1,0 +1,14 @@
+# book_result54_prefixlength: html/operators/result.en.md:54, the answer of the text is 1
+PrefixLength:
+    return: int
+    run:
+        text :[]char "7x"
+        i :int 0
+        while: i < length(text) && text[i] >= 48 && text[i] <= 57
+            i += 1
+        return: i
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: PrefixLength\run()

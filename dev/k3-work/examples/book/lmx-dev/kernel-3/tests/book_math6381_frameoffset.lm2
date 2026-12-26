@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# book_math6381_frameoffset: html/operators/math.en.md:6381, the answer of the text is 5
+FrameOffset:
+    return: int
+    run:
+        period :int 20
+        elapsed :int 125
+        return: elapsed % period
+BOOK_MATH6381_FRAMEOFFSET:
+    import: @layout
+    return: int
+    run:
+        return: FrameOffset\run()

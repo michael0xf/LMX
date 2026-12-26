@@ -1,0 +1,14 @@
+# book_image24_dispatchsize: html/operators/image-gpu--drawing-01.en.md:24, the answer of the text is 16
+DispatchSize:
+    size_t: count := 1000, groupSize := 64
+    return: size_t
+    groups:
+        full :size_t (count / groupSize)
+        if: count % groupSize != 0
+            return: full + 1
+        return: full
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: DispatchSize\groups()

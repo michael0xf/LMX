@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# book_basic162_price: html/operators/basic.en.md:162, the answer of the text is 2
+Price:
+    return: int
+    run:
+        member :int 1
+        return: (member = 1) ? 2 : 10
+BOOK_BASIC162_PRICE:
+    import: @layout
+    return: int
+    run:
+        return: Price\run()

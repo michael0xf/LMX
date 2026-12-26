@@ -1,0 +1,27 @@
+# book_guide1561_demo: html/LMX_semantics_guide.en.md:1561, the answer of the text is 30
+Product:
+    payload :int 0
+    return: int
+    read:
+        return: payload
+
+Factory:
+    return: Product
+    small:
+        return: (merge(@Product (payload :int 10)))
+    large:
+        return: (merge(@Product (payload :int 20)))
+
+Demo:
+    return: int
+    run:
+        @Product:
+            first := Factory\small()
+            second := Factory\large()
+        Product\payload := 99
+        return: first\read() + second\read()
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: Demo\run()

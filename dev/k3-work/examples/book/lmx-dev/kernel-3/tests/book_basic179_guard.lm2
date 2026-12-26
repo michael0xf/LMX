@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# book_basic179_guard: html/operators/basic.en.md:179, the answer of the text is 0
+Guard:
+    d :int
+    return: int
+    accepts:
+        return: d != 0 && 12 / d > 2
+BOOK_BASIC179_GUARD:
+    import: @layout
+    return: int
+    run:
+        return: Guard\accepts(0)

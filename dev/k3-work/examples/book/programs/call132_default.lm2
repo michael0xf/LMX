@@ -1,0 +1,17 @@
+# book_call132_default: html/operators/call.en.md:132, the answer of the text is 14
+Default:
+    value :int
+    factor :int 2
+    return: int
+    multiply:
+        return: value * factor
+
+ScaleBy:
+    return: int
+    run:
+        return: Default\multiply(7) + Default\multiply(factor := 0, value := 7)
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: ScaleBy\run()

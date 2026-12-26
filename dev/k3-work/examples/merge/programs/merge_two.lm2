@@ -1,0 +1,11 @@
+# merge_two: two sources, the probe of com.mtk.map: the length of the result is 2
+Item:
+    id :int 0
+Mark:
+    role :int 1
+Probe:
+    import: @layout
+    return: int
+    run:
+        value :@ (merge(@Item @Mark))
+        return: (cast: (int) length(value))

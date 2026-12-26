@@ -1,0 +1,11 @@
+# merge_other_type: a later source gives a name another TYPE: refused
+A:
+    x :int 1
+B:
+    x :char 'a'
+Probe:
+    import: @layout
+    return: int
+    run:
+        value :@ (merge(@A @B))
+        return: (cast: (int) length(value))

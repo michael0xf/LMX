@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# book_basic64_write: html/operators/basic.en.md:64, the answer of the text is 7
+Write:
+    return: int
+    run:
+        x :int 5
+        p :@int @x
+        p@ := 7
+        return: x
+BOOK_BASIC64_WRITE:
+    import: @layout
+    return: int
+    run:
+        return: Write\run()

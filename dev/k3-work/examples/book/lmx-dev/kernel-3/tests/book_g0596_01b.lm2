@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# book_g0596_01b: astra g0596/01b; a comment line is an element of the Structure and length counts it (the author, 26 December, «все клетки»)
+Doc:
+    first: 1
+    # продолжение
+    second: 2
+BOOK_G0596_01B:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

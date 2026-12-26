@@ -123,14 +123,22 @@ immutable:
             return: int
             # the decimal digits of a number
             write:
-                scale :size_t 1U
-                while: value / scale >= 10U
-                    scale := scale * 10U
-                while: scale != 0U
-                    digit :char (cast: (char) ('0' + (cast: (int) (value / scale % 10U))))
+                return: LowerOut\text_decimal_to_int\write(text (cast: (ulonglong) value))
+        ---
+        text_decimal_to_int:
+            text :@LowerText
+            value :ulonglong
+            return: int
+            # the decimal digits of a 64-bit number: the one writer of numbers; text_number_to_int writes its size_t through it
+            write:
+                scale :ulonglong 1ULL
+                while: value / scale >= 10ULL
+                    scale := scale * 10ULL
+                while: scale != 0ULL
+                    digit :char (cast: (char) ('0' + (cast: (int) (value / scale % 10ULL))))
                     if: LowerOut\text_char_to_int\put(text digit) != 0
                         return: 1
-                    scale := scale / 10U
+                    scale := scale / 10ULL
                 return: 0
         ---
         text_lmx_to_int:

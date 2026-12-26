@@ -45,11 +45,13 @@ immutable:
                 arena\rows_older := 0
                 arena\natives_sealed := 0
                 arena\aimed_methods := 0
+                arena\aimed_addresses := 0
                 arena\aimed_left := 0
                 arena\aimed_again := 0
                 arena\aimed_none := 0
                 arena\code_from := 0U
                 arena\code_to := 0U
+                arena\code_hidden := 0
                 arena\lent := 0
                 arena\natives_older := 0
                 arena\kernel_names := 0

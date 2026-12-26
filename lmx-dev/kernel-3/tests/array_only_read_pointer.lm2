@@ -1,0 +1,15 @@
+# the same behind a pointer
+ArrayOnlyReadPointer:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2] + (cast: (int) length(xs))
+        ---
+    return: int
+    run:
+        p :@Box @Box
+        return: p\sum\all()
+end: ArrayOnlyReadPointer

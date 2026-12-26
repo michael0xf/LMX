@@ -1,0 +1,27 @@
+# the input left out is the one of the method that calls
+observer:
+    int: last := 0, total := 0
+    return: int
+    events:
+        value :int
+        @:
+            first := @remember
+            second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            first()
+            second()
+    demo:
+        events\notify(3)
+        events\notify(8)
+        return: total
+
+ObserverOmitted:
+    import: @layout
+    return: int
+    run:
+        return: observer\demo()
+end: ObserverOmitted

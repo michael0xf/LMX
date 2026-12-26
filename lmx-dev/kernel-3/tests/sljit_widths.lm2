@@ -520,32 +520,40 @@ SljitWidths:
         method_widened :@KernelLmx SljitWidths\node_word\named(live_widened "widened")
         fault := 0
         code_widened :@ SljitEmit\method\compile(group_widened, SljitWidths\node_word\named(group_widened "widened"), @fault)
-        if: code_widened = 0 || fault != 0 || method_widened = 0
-            c.printf("widened: not written, %d\n" fault)
-            wrong += 1
+        # where the machine's word is 32 bits SLJIT has no operations of 64: a method with a value of 8 bytes is not built there, and is said so
+        if: sizeof(@) != 8U
+            if: code_widened != 0 || fault != 15
+                c.printf("widened: built where the machine's word is 32 bits, %d\n" fault)
+                wrong += 1
+            else:
+                c.printf("widened: not built, a value of 64 bits where the machine's word is 32\n")
         else:
-            f_widened :@S0 code_widened
-            i_widened :int 0
-            seen_widened :int 0
-            while: i_widened < edges && seen_widened = 0
-                x :int SljitWidths\edge\at(i_widened)
-                j :int 0
-                while: j < edges && seen_widened = 0
-                    y :int SljitWidths\edge\at(j)
-                    expected :int Probe\g_widened\widened(x y)
-                    got :int f_widened(x y)
-                    other :longlong 0LL
-                    if: SljitWidths\walked\asked(live_widened method_widened x y @other) = 0
-                        c.printf("widened(%d %d): not answered by the interpreter\n" x y)
-                        seen_widened := 1
-                    else:
-                        if: got != expected || other != (cast: (longlong) expected)
-                            c.printf("widened(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+            if: code_widened = 0 || fault != 0 || method_widened = 0
+                c.printf("widened: not written, %d\n" fault)
+                wrong += 1
+            else:
+                f_widened :@S0 code_widened
+                i_widened :int 0
+                seen_widened :int 0
+                while: i_widened < edges && seen_widened = 0
+                    x :int SljitWidths\edge\at(i_widened)
+                    j :int 0
+                    while: j < edges && seen_widened = 0
+                        y :int SljitWidths\edge\at(j)
+                        expected :int Probe\g_widened\widened(x y)
+                        got :int f_widened(x y)
+                        other :longlong 0LL
+                        if: SljitWidths\walked\asked(live_widened method_widened x y @other) = 0
+                            c.printf("widened(%d %d): not answered by the interpreter\n" x y)
                             seen_widened := 1
-                    j += 1
-                i_widened += 1
-            wrong += seen_widened
-            c.sljit_free_code(code_widened, 0)
+                        else:
+                            if: got != expected || other != (cast: (longlong) expected)
+                                c.printf("widened(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                                seen_widened := 1
+                        j += 1
+                    i_widened += 1
+                wrong += seen_widened
+                c.sljit_free_code(code_widened, 0)
         group_sized :@KernelLmx SljitWidths\node_word\named(probe "g_sized")
         live_sized :@KernelLmx SljitWidths\node_word\named(own_probe "g_sized")
         if: group_sized = 0 || live_sized = 0
@@ -586,32 +594,40 @@ SljitWidths:
         method_long_long :@KernelLmx SljitWidths\node_word\named(live_long_long "long_long")
         fault := 0
         code_long_long :@ SljitEmit\method\compile(group_long_long, SljitWidths\node_word\named(group_long_long "long_long"), @fault)
-        if: code_long_long = 0 || fault != 0 || method_long_long = 0
-            c.printf("long_long: not written, %d\n" fault)
-            wrong += 1
+        # where the machine's word is 32 bits SLJIT has no operations of 64: a method with a value of 8 bytes is not built there, and is said so
+        if: sizeof(@) != 8U
+            if: code_long_long != 0 || fault != 15
+                c.printf("long_long: built where the machine's word is 32 bits, %d\n" fault)
+                wrong += 1
+            else:
+                c.printf("long_long: not built, a value of 64 bits where the machine's word is 32\n")
         else:
-            f_long_long :@S0 code_long_long
-            i_long_long :int 0
-            seen_long_long :int 0
-            while: i_long_long < edges && seen_long_long = 0
-                x :int SljitWidths\edge\at(i_long_long)
-                j :int 0
-                while: j < edges && seen_long_long = 0
-                    y :int SljitWidths\edge\at(j)
-                    expected :int Probe\g_long_long\long_long(x y)
-                    got :int f_long_long(x y)
-                    other :longlong 0LL
-                    if: SljitWidths\walked\asked(live_long_long method_long_long x y @other) = 0
-                        c.printf("long_long(%d %d): not answered by the interpreter\n" x y)
-                        seen_long_long := 1
-                    else:
-                        if: got != expected || other != (cast: (longlong) expected)
-                            c.printf("long_long(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+            if: code_long_long = 0 || fault != 0 || method_long_long = 0
+                c.printf("long_long: not written, %d\n" fault)
+                wrong += 1
+            else:
+                f_long_long :@S0 code_long_long
+                i_long_long :int 0
+                seen_long_long :int 0
+                while: i_long_long < edges && seen_long_long = 0
+                    x :int SljitWidths\edge\at(i_long_long)
+                    j :int 0
+                    while: j < edges && seen_long_long = 0
+                        y :int SljitWidths\edge\at(j)
+                        expected :int Probe\g_long_long\long_long(x y)
+                        got :int f_long_long(x y)
+                        other :longlong 0LL
+                        if: SljitWidths\walked\asked(live_long_long method_long_long x y @other) = 0
+                            c.printf("long_long(%d %d): not answered by the interpreter\n" x y)
                             seen_long_long := 1
-                    j += 1
-                i_long_long += 1
-            wrong += seen_long_long
-            c.sljit_free_code(code_long_long, 0)
+                        else:
+                            if: got != expected || other != (cast: (longlong) expected)
+                                c.printf("long_long(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                                seen_long_long := 1
+                        j += 1
+                    i_long_long += 1
+                wrong += seen_long_long
+                c.sljit_free_code(code_long_long, 0)
         group_casted :@KernelLmx SljitWidths\node_word\named(probe "g_casted")
         live_casted :@KernelLmx SljitWidths\node_word\named(own_probe "g_casted")
         if: group_casted = 0 || live_casted = 0
@@ -685,32 +701,40 @@ SljitWidths:
         method_initial :@KernelLmx SljitWidths\node_word\named(live_initial "initial")
         fault := 0
         code_initial :@ SljitEmit\method\compile(group_initial, SljitWidths\node_word\named(group_initial "initial"), @fault)
-        if: code_initial = 0 || fault != 0 || method_initial = 0
-            c.printf("initial: not written, %d\n" fault)
-            wrong += 1
+        # where the machine's word is 32 bits SLJIT has no operations of 64: a method with a value of 8 bytes is not built there, and is said so
+        if: sizeof(@) != 8U
+            if: code_initial != 0 || fault != 15
+                c.printf("initial: built where the machine's word is 32 bits, %d\n" fault)
+                wrong += 1
+            else:
+                c.printf("initial: not built, a value of 64 bits where the machine's word is 32\n")
         else:
-            f_initial :@S0 code_initial
-            i_initial :int 0
-            seen_initial :int 0
-            while: i_initial < edges && seen_initial = 0
-                x :int SljitWidths\edge\at(i_initial)
-                j :int 0
-                while: j < edges && seen_initial = 0
-                    y :int SljitWidths\edge\at(j)
-                    expected :int Probe\g_initial\initial(x y)
-                    got :int f_initial(x y)
-                    other :longlong 0LL
-                    if: SljitWidths\walked\asked(live_initial method_initial x y @other) = 0
-                        c.printf("initial(%d %d): not answered by the interpreter\n" x y)
-                        seen_initial := 1
-                    else:
-                        if: got != expected || other != (cast: (longlong) expected)
-                            c.printf("initial(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+            if: code_initial = 0 || fault != 0 || method_initial = 0
+                c.printf("initial: not written, %d\n" fault)
+                wrong += 1
+            else:
+                f_initial :@S0 code_initial
+                i_initial :int 0
+                seen_initial :int 0
+                while: i_initial < edges && seen_initial = 0
+                    x :int SljitWidths\edge\at(i_initial)
+                    j :int 0
+                    while: j < edges && seen_initial = 0
+                        y :int SljitWidths\edge\at(j)
+                        expected :int Probe\g_initial\initial(x y)
+                        got :int f_initial(x y)
+                        other :longlong 0LL
+                        if: SljitWidths\walked\asked(live_initial method_initial x y @other) = 0
+                            c.printf("initial(%d %d): not answered by the interpreter\n" x y)
                             seen_initial := 1
-                    j += 1
-                i_initial += 1
-            wrong += seen_initial
-            c.sljit_free_code(code_initial, 0)
+                        else:
+                            if: got != expected || other != (cast: (longlong) expected)
+                                c.printf("initial(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                                seen_initial := 1
+                        j += 1
+                    i_initial += 1
+                wrong += seen_initial
+                c.sljit_free_code(code_initial, 0)
         group_counted :@KernelLmx SljitWidths\node_word\named(probe "g_counted")
         live_counted :@KernelLmx SljitWidths\node_word\named(own_probe "g_counted")
         if: group_counted = 0 || live_counted = 0

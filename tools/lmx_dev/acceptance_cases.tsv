@@ -386,8 +386,8 @@ const_table_call	const_table_call.lm2	ConstTableCallCheck\run	0	file-scope const
 const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only
 const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const table of three numbers read in a loop by the L1 run, which returns 0 when the sum is right; L1 text, syntax check only (the form is not written yet)
 refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	13 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
-refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
-refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	6 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	14 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	9 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
@@ -1194,7 +1194,7 @@ field_call_number	field_call_number.lm2	FieldCallNumber\run	refused:11 the name 
 field_call_text	field_call_text.lm2	FieldCallText\run	0	sys.toLmx prints the field by the path of the method it holds, before and after a store
 field_call_empty	field_call_empty.lm2	FieldCallEmpty\run	abort	a field that holds no method when it is called: the program stops by words
 field_call_omitted	field_call_omitted.lm2	FieldCallOmitted\run	37	an input left out: the value of the own group of the method, not of the holder of the field
-field_call_owner	field_call_owner.lm2	FieldCallOwner\run	refused:15 a call through a field of a method that takes a place of an owner above it	a place that no address carries
+field_call_owner	field_call_owner.lm2	FieldCallOwner\run	36	a method that takes a place of an owner above it, called through a field: where the field still holds it, the call is the direct call of it (refused before front-observer)
 field_call_reads	field_call_reads.lm2	FieldCallReads\run	38	the method reads the graph
 field_call_stores	field_call_stores.lm2	FieldCallStores\run	98	a method of one store, with no result
 field_signed_direct	field_signed_direct.lm2	FieldSignedDirect\run	34	a field of a named signature, `f :@S`, is called by its path
@@ -1239,8 +1239,8 @@ field_name_of_target	field_name_of_target.lm2	FieldNameOfTarget\run	7	a field be
 deferred_recursion	deferred_recursion.lm2	DEFERRED_RECURSION\run	12	examples: 7.7 form 3, a place in each activation of the receiver
 deferred_read_held	deferred_read_held.lm2	DEFERRED_READ_HELD\run	2	examples: 7.7, 05a without parent(step)
 deferred_read_once_held	deferred_read_once_held.lm2	DEFERRED_READ_ONCE_HELD\run	1	examples: 7.7, 05b without parent(step)
-deferred_read	deferred_read.lm2	DEFERRED_READ\run	refused:15 The parent of what an input holds in Keep\read	examples: 7.7, 05a: parent(step) is not written yet
-deferred_read_once	deferred_read_once.lm2	DEFERRED_READ_ONCE\run	refused:15 The parent of what an input holds in Keep\read	examples: 7.7, 05b: parent(step) is not written yet
+deferred_read	deferred_read.lm2	DEFERRED_READ\run	2	examples: 7.7, 05a, parent(step) of the held declaration
+deferred_read_once	deferred_read_once.lm2	DEFERRED_READ_ONCE\run	1	examples: 7.7, 05b, parent(step) of the held declaration
 deferred_other_name	deferred_other_name.lm2	DEFERRED_OTHER_NAME\run	refused:11 The call of read hands a declaration of other	examples: 7.7 form 3, the receiver reads item, the call declares other; the refusal names the call
 sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	sys.resize, sys.reserve and sys.capacity on a dynamic Array
 sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuses sys.resize with words
@@ -1361,3 +1361,120 @@ book_seq5369_find	../programs/book_seq5369_find.lm2	BOOK_SEQ5369_FIND\run	9	exam
 book_seq5383_sumrange	../programs/book_seq5383_sumrange.lm2	BOOK_SEQ5383_SUMRANGE\run	50	examples: the block of the book, the answer its text tells
 book_sys98_countervalue	../programs/book_sys98_countervalue.lm2	BOOK_SYS98_COUNTERVALUE\run	1	examples: the block of the book, the answer its text tells
 admit_untyped_address	admit_untyped_address.lm2	AdmitUntyped\run	0	an untyped address is taken where the input asks a Model
+root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the root and one level down, target above and below
+root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
+interpreter_root_bare	interpreter_root_bare.lm2	InterpreterRootBare\run	0	the same declarations read by the interpreter from the text
+book_front_observer	book_front_observer.lm2	BookFrontObserver\run	11	the first program of the book (html/language.en.md), word for word: observer\demo() is 11
+book_front_last	book_front_last.lm2	BookFrontLast\run	8	the same, and what `remember` keeps
+observer_declared	observer_declared.lm2	ObserverDeclared\run	11	the two methods in single declarations
+observer_one_line	observer_one_line.lm2	ObserverOneLine\run	11	a block of one line under `@:`
+observer_omitted	observer_omitted.lm2	ObserverOmitted\run	11	the input left out is the one of the method that calls
+observer_result	observer_result.lm2	ObserverResult\run	11	a method with a result, called by the bare name of its place
+observer_changed	observer_changed.lm2	ObserverChanged\run	24	another method stored into the place before the call
+interpreter_front_observer	interpreter_front_observer.lm2	InterpreterFrontObserver\run	0	five programs of the same, in the interpreter
+signature_field	signature_field.lm2	SignatureField\run	23	a field whose TYPE is a signature written under its alias, `S :: (int: a b; return: int)`: called with the labels of the signature
+signature_field_changed	signature_field_changed.lm2	SignatureFieldChanged\run	34	another method of the same signature stored into it; by the name of the Structure and behind a pointer; labels and positions
+interpreter_signature_field	interpreter_signature_field.lm2	InterpreterSignatureField\run	0	three programs of the same, in the interpreter
+array_owner_read	array_owner_read.lm2	ArrayOwnerRead\run	123	a method of an inner group reads the Array of its owner, called from outside
+array_owner_store	array_owner_store.lm2	ArrayOwnerStore\run	123	a store of the method into it is seen in the call only (LMX_semantics 17.2)
+array_owner_active	array_owner_active.lm2	ArrayOwnerActive\run	146	a method hands the Array on to a neighbour, which sees its store; the graph stays
+array_owner_local	array_owner_local.lm2	ArrayOwnerLocal\run	89	a local Array of the same name
+array_view_read	array_view_read.lm2	ArrayViewRead\run	123	the same behind a pointer
+array_view_store	array_view_store.lm2	ArrayViewStore\run	123	a store behind a pointer is seen in the call only
+array_view_merged	array_view_merged.lm2	ArrayViewMerged\run	100	an object made by merge and its prototype: each method call takes the Array of its own
+interpreter_array_places	interpreter_array_places.lm2	InterpreterArrayPlaces\run	0	twelve programs with an Array that is a field, in the interpreter: methods that take it, places by a path, behind a pointer, stores by a leading backslash
+array_path_read	array_path_read.lm2	ArrayPathRead\run	2	`S\xs[i]` is read
+array_path_group	array_path_group.lm2	ArrayPathGroup\run	3	`(S\xs)[i]` is read
+array_pointer_read	array_pointer_read.lm2	ArrayPointerRead\run	2	`p\xs[i]` is read
+array_pointer_group	array_pointer_group.lm2	ArrayPointerGroup\run	3	`(p\xs)[i]` is read
+array_path_store	array_path_store.lm2	ArrayPathStore\run	128	stores by a path and behind a pointer, an index counted at run, `+=`: 384, its last byte
+array_scope_store	array_scope_store.lm2	ArrayScopeStore\run	7	`(\xs)[1] := 7` in a method changes the graph
+array_path_deep	array_path_deep.lm2	ArrayPathDeep\run	5	an Array of double in a Structure inside another
+array_path_address	array_path_address.lm2	ArrayPathAddress\run	6	the address of an element, and a store through it
+array_only_read	array_only_read.lm2	ArrayOnlyRead\run	126	an Array that the program only reads is handed as it stands in the graph; `length(xs)` in the method
+array_only_read_pointer	array_only_read_pointer.lm2	ArrayOnlyReadPointer\run	126	the same behind a pointer
+array_changed_by_address	array_changed_by_address.lm2	ArrayChangedByAddress\run	106	a store through the address of an element before the call is seen
+array_changed_in_call	array_changed_in_call.lm2	ArrayChangedInCall\run	27	the method changes the graph by a path: its own Array is that of the entry of the call, the next call sees the change
+pointer_field_line	pointer_field_line.lm2	PointerFieldLine\run	0	`State\line[0] := 0`, a store through a field that points to characters (the probe of Astra-2, b67ecc33af)
+pointer_field_store	pointer_field_store.lm2	PointerFieldStore\run	38	stores and reads by an index through such a field, `+=` among them
+pointer_field_address	pointer_field_address.lm2	PointerFieldAddress\run	6	the address of an element
+pointer_field_behind	pointer_field_behind.lm2	PointerFieldBehind\run	9	the field behind a pointer, `p\nums[1] := 9`
+pointer_field_method	pointer_field_method.lm2	PointerFieldMethod\run	8	a method fills the field and stores through it
+interpreter_pointer_field	interpreter_pointer_field.lm2	InterpreterPointerField\run	0	the same five programs, in the interpreter
+array_length_path	array_length_path.lm2	ArrayLengthPath\run	35	`length(S\xs)`: of a dynamic Array and of a fixed one; it was the number of the fields of S, in silence (books s2922)
+array_length_pointer	array_length_pointer.lm2	ArrayLengthPointer\run	35	the same behind a pointer
+array_length_deep	array_length_deep.lm2	ArrayLengthDeep\run	4	an Array in a Structure inside another
+array_length_method	array_length_method.lm2	ArrayLengthMethod\run	33	`length(xs)` and `length(S\xs)` in a method of S
+array_length_loop	array_length_loop.lm2	ArrayLengthLoop\run	10	a loop to that length
+array_length_number	array_length_number.lm2	ArrayLengthNumber\run	refused:15 a length of what is no Array and no pointer to a Structure n in ArrayLengthNumber\run	the length of a field that is a number: refused by words
+interpreter_array_length	interpreter_array_length.lm2	InterpreterArrayLength\run	0	the first five of them, in the interpreter
+translate_numbers	translate_numbers.lm2	TranslateNumbers\run	0	packages: number sljit; `**` and `decimal + decimal` are translated while running: the library above the translated Structure is reached from the root
+admit_bare_address	admit_bare_address.lm2	BareAddress\run	0	a bare `@` address handed to `@Path`: local, field, element of `@@`; read and write through it
+bare_path_value	bare_path_value.lm2	BarePathValue\run	refused:11 a named block that has no value stands where a value is due; for the address of a Structure write @(path)	a path to a Structure of data is no value
+book_basic162_price	../programs/book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	2	examples: the block of the book, the answer its text tells
+book_basic179_guard	../programs/book_basic179_guard.lm2	BOOK_BASIC179_GUARD\run	0	examples: the block of the book, the answer its text tells
+book_basic64_write	../programs/book_basic64_write.lm2	BOOK_BASIC64_WRITE\run	7	examples: the block of the book, the answer its text tells
+interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter
+translate_spelled	translate_spelled.lm2	TranslateSpelled\run	0	packages: sljit; sys.translate while running: a record that only the header of a reached method spells is declared in the unit
+sljit_said	sljit_said.lm2	SljitSaid\run	0	packages: sljit; SLJIT: a form that is not written is refused by its name and the method, one row for each method
+const_read_int	../programs/const_read_int.lm2	ConstReadInt\run	0	a constant of the root read by a method
+const_read_pointer	../programs/const_read_pointer.lm2	ConstReadPointer\run	0	a constant pointer of the root: compared, first value of a local
+const_read_member	../programs/const_read_member.lm2	ConstReadMember\run	0	a field through a constant pointer of the root
+root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	`:@ @X` at the root read by a method of a program, the target above and below
+adm_var_warn	adm_var_warn.lm2	Probe\run	0	admission: a variable number (value unknown here) into a pointer place: admitted; W2 words by check_words.sh
+adm_size_t	adm_size_t.lm2	Probe\run	0	admission: a size_t variable into a pointer place: admitted; W2 words by check_words.sh
+adm_assign	adm_assign.lm2	Probe\run	0	admission: a variable assigned into a pointer place: admitted; W2 words by check_words.sh
+adm_slip	adm_slip.lm2	Probe\run	0	admission: a field value through a record into a pointer place: admitted; W2 words by check_words.sh
+adm_literal_refused	adm_literal_refused.lm2	Probe\run	0	probe: a literal 16384 into a pointer place (admitted, quiet: no W2 words)
+sljit_unit_ops	sljit_unit_ops.lm2	SljitUnitOps\run	0	packages: sljit; sys.translate: reals, conversions, division, shifts by a value and pointer sums, C and machine code bit for bit over every pair of edges
+deferred_parent_length	deferred_parent_length.lm2	DEFERRED_PARENT_LENGTH\run	1	examples: 7.7, parent(step) is the call where the declaration is written: length 1
+deferred_parent_labelled	deferred_parent_labelled.lm2	DEFERRED_PARENT_LABELLED\run	2	examples: 7.7, with a label, parent(step) is the pair label := declaration: length 2
+deferred_parent_code	deferred_parent_code.lm2	DEFERRED_PARENT_CODE\run	1	examples: 7.7, parent(step) of a piece of code, not a declaration
+deferred_sibling	deferred_sibling.lm2	DEFERRED_SIBLING\run	1	examples: 7.7, a held declaration handed to a method of the same group called by its bare name
+lit_address	lit_address.lm2	LitAddress\run	0	a number in a `@` place is the address: method, data field, `:@int`, `:@ 0`
+lit_address_root	../programs/lit_address_root.lm2	LitAddressRoot\run	0	the same at the root, read by a method
+lit_address_model	lit_address_model.lm2	LitAddressModel\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a number is no Structure of the Model
+interpreter_lit_address	interpreter_lit_address.lm2	InterpreterLitAddress\run	0	interpreted from the text
+restart_redo_loops	../programs/restart_redo_loops.lm2	RestartRedoLoops\run	0	redo in while, for, each and a block closed by until: the body again; the step, the element and the condition stay outside it
+restart_redo_loops_interpreted	../programs/restart_redo_loops_interpreted.lm2	-	0	the same in the interpreter
+restart_nested	../programs/restart_nested.lm2	RestartNested\run	0	retry takes the nearest retryable block and redo the nearest loop: a loop does not take retry, a block does not take the transfers of a loop
+restart_nested_interpreted	../programs/restart_nested_interpreted.lm2	-	0	the same in the interpreter
+restart_values	../programs/restart_values.lm2	RestartValues\run	0	retry and redo keep the working values of the call; a declaration reached again is done again; the four transfers of the book in one loop
+restart_values_interpreted	../programs/restart_values_interpreted.lm2	-	0	the same in the interpreter
+restart_catch	../programs/restart_catch.lm2	RestartCatch\run	0	retry and redo in a handler of a catch take the block and the loop around the catch, with the values of the failure
+restart_catch_interpreted	../programs/restart_catch_interpreted.lm2	-	0	the same in the interpreter
+restart_redo_refused	../programs/restart_redo_refused.lm2	RestartRedoRefused\run	refused:11 redo requires a loop around it in RestartRedoRefused\run	redo with no loop around it is refused: a retryable block is no loop
+restart_retry_refused	../programs/restart_retry_refused.lm2	RestartRetryRefused\run	refused:11 retry requires a retryable block around it in RestartRetryRefused\run	retry with no retryable block around it is refused: a loop is no such block
+restart_refused_interpreted	../programs/restart_refused_interpreted.lm2	-	0	the two refusals in the interpreter, each a letter refused in words; the letter after them is served
+cname_if_local	../programs/cname_if_local.lm2	Probe\run	1	a local declared again inside if: is its own place
+cname_loop_local	../programs/cname_loop_local.lm2	Probe\run	1	a local declared again inside while:
+cname_hidden_owner	../programs/cname_hidden_owner.lm2	Probe\run	4	a DATA value read by \\value under a local of the same name in an inner method
+cname_data_own	../programs/cname_data_own.lm2	Probe\run	4	a local beside a DATA value of the same name; \\value reads the DATA (s2311)
+cname_data_first	../programs/cname_data_first.lm2	Probe\run	44	(0)name is the DATA value, not the local
+cname_data_before	../programs/cname_data_before.lm2	Probe\run	49	before the local the bare name is the DATA value; (1)name the local
+cname_data_sibling	../programs/cname_data_sibling.lm2	Probe\run	4	a call of a method of the group passes the DATA value, not the local
+cname_block_hides	../programs/cname_block_hides.lm2	Probe\run	0	a block declares a name again: the inner place hides the outer one (s0387)
+tolmx_text	../programs/tolmx_text.lm2	ToLmxText\run	0	the text of a Structure held in a []char and read
+fromlmx_typed	../programs/fromlmx_typed.lm2	FromLmxTyped\run	0	the result of sys.fromLmx taken into a typed place and read
+fromlmx_step_refused	../programs/fromlmx_step_refused.lm2	FromLmxStep\run	refused:15 the sys operations are not written in this slice text in FromLmxStep\run	a step by name into an unknown Structure, under length
+interpreted_twice	../programs/interpreted_twice.lm2	BookDriver\start	126	a doubled name of a call by a path: the posted method is refused and no answer comes
+interpreted_priority	../programs/interpreted_priority.lm2	BookDriver\start	1	sys.priority in a posted method: the arena of the Thread is given
+array_local_assigned	../programs/array_local_assigned.lm2	ArrayLocalAssigned\run	88	a local Array takes a longer one and its length
+array_field_assigned	../programs/array_field_assigned.lm2	ArrayFieldAssigned\run	158	`S\xs := x`: the elements and the length; the fields beside it stay (222 wrote the address of x over the header, in silence)
+array_field_behind	../programs/array_field_behind.lm2	ArrayFieldBehind\run	158	`p\xs := x` of a longer Array: 222 wrote past the end and kept the length
+array_field_fixed	../programs/array_field_fixed.lm2	ArrayFieldFixed\run	98	a fixed Array field takes a dynamic one of its length, by both ways
+array_field_of_field	../programs/array_field_of_field.lm2	ArrayFieldOfField\run	13	a field into a field, and a field into a local
+array_pointer_field	../programs/array_pointer_field.lm2	ArrayPointerField\run	56	`units :@[]int`: `S\units := @a`, an element, a store through it, its length
+array_pointer_stored	../programs/array_pointer_stored.lm2	ArrayPointerStored\run	56	`p\units := with`: the ADDRESS is stored (222 copied the elements over the pointer)
+array_pointer_copied	../programs/array_pointer_copied.lm2	ArrayPointerCopied\run	89	an Array value into such a field: its elements go into the Array it points to
+array_pointer_view	../programs/array_pointer_view.lm2	ArrayPointerView\run	65	`u :@[]int S\units`, `u := S\units`, and the field as an actual
+array_text_field	../programs/array_text_field.lm2	ArrayTextField\run	37	`text :[]char ""` takes a text (Mix, values.lmx)
+array_elements_declared	../programs/array_elements_declared.lm2	ArrayElementsDeclared\run	refused:11 a pointer to an Array takes the address of an Array with elements of its own TYPE u: elements double, given int	`u :@[]double @a` of an Array of int: refused, both TYPEs told (222 read foreign bytes)
+array_elements_assigned	../programs/array_elements_assigned.lm2	ArrayElementsAssigned\run	refused:11 a pointer to an Array takes the address of an Array with elements of its own TYPE u: elements double, given int	the same by an assignment
+array_elements_actual	../programs/array_elements_actual.lm2	ArrayElementsActual\run	refused:11 a pointer to an Array takes the address of an Array with elements of its own TYPE with: elements double, given int	the same as an actual
+array_field_value	../programs/array_field_value.lm2	ArrayFieldValue\run	131	the value of an Array field: declared from it, given as an actual, answered by a method; behind a pointer too (222 read the first word of its header as an address)
+interpreter_array_pointers	interpreter_array_pointers.lm2	InterpreterArrayPointers\run	0	those that run, in the interpreter
+width_wide_33	width_wide_33.lm2	Wide\run	0	the 33 names of astra-1's wide program (machines/wide): Outer's n0 to n32, Inner\take reads n32; the table words of NeedTable are 64 bits (apply_width.py); on i386 it was 2 UBSan shift messages
+width_wide_32	width_wide_32.lm2	Wide\run	0	the 32 names of astra-1's wide program (the case of its width note, 32 names): Outer's n0 to n31, Inner\take reads n31; expects 0 on 64 bits and on i386
+lit_address_default	lit_address_default.lm2	LitAddressDefault\run	0	an input whose default is the address 4
+thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	a Thread of a branch of a graph read from a text while running, and a post to it

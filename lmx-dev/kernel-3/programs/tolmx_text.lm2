@@ -1,0 +1,21 @@
+# the text that sys.toLmx writes of a Structure, held in a `[]char` and read (LMX_semantics, Writing the current graph)
+Document:
+    Row:
+        first :int 1
+        second :int 2
+ToLmxText:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@Document)
+        if: length(text) = 0
+            return: 1
+        i :int 0
+        rows :int 0
+        while: i + 2 < length(text)
+            if: text[i] = 82 && text[i + 1] = 111 && text[i + 2] = 119
+                rows += 1
+            i += 1
+        if: rows != 1
+            return: 2
+        return: 0

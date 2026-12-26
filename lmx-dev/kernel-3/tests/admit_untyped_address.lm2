@@ -13,11 +13,11 @@ AdmitUntyped:
             n :int 4
     return: int
     run:
-        x :@ @AdmitUntyped\Ops\Path
+        x :@ @(AdmitUntyped\Ops\Path)
         if: AdmitUntyped\Ops\frame\seen(x) != 0
             return: 1
         all :@@ (cast: (@@) c.calloc(1U sizeof(@)))
-        all[0] := @AdmitUntyped\Ops\Path
+        all[0] := @(AdmitUntyped\Ops\Path)
         v :int AdmitUntyped\Ops\frame\seen(all[0])
         c.free(all)
         if: v != 0

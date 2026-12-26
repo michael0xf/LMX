@@ -1,0 +1,19 @@
+# `length(S\xs)`: of a dynamic Array and of a fixed one; it was the number of the fields of S, in silence (books s2922)
+Grid:
+    columns :[]int [10 20 30]
+    cells :[5]int [1 3 4 2 0]
+    line :@char "abcd"
+    inner:
+        deep :[4]int [1 2 3 4]
+    size:
+        return: int
+        own:
+            return: (cast: (int) length(columns))
+        path:
+            return: (cast: (int) length(Grid\columns))
+ArrayLengthPath:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) (length(Grid\columns) * 10U + length(Grid\cells)))
+end: ArrayLengthPath

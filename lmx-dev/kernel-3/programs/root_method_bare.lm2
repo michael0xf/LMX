@@ -1,0 +1,16 @@
+# root_method_bare.lm2 (coder, 26 December 2026): `A :@ @X` written at the root and read by a method, the target above and below; a store through it is seen in X
+X:
+    n :int 5
+A :@ @X
+B :@ @Z
+RootMethodBare:
+    return: int
+    run:
+        if: A\n != 5 || B\n != 9
+            return: 1
+        A\n := 6
+        if: X\n != 6
+            return: 2
+        return: 0
+Z:
+    n :int 9

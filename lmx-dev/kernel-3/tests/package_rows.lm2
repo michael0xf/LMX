@@ -61,7 +61,7 @@ PackageRows:
         # a file of a folder with several is read as it stands
         if: Catalogue\number_path_text\told(3U "lmx-dev/libraries/wwm/wwm.lm2" sink 0) != 0 || LowerOut\text_char_to_int\put(sink '\0') != 0
             return: 9
-        if: PackageRows\found\row(sink\bytes 0U "start") = 0U || PackageRows\found\row(sink\bytes 0U "MapDocumentMessage") = 0U
+        if: PackageRows\found\row(sink\bytes 0U "wwm") = 0U || PackageRows\found\row(sink\bytes 0U "MapDocumentMessage") = 0U
             return: 10
         LowerOut\text_to_int\release(sink)
         return: 0

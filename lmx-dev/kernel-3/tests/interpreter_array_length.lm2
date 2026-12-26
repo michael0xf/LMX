@@ -1,0 +1,61 @@
+include: "<stddef.h>"
+
+# THE LENGTH OF AN ARRAY THAT A PATH REACHES, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterArrayLength:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: array_length_path
+        if: InterpreterArrayLength\text_expected\gives("Grid:\n    columns :[]int [10 20 30]\n    cells :[5]int [1 3 4 2 0]\n    line :@char \"abcd\"\n    inner:\n        deep :[4]int [1 2 3 4]\n    size:\n        return: int\n        own:\n            return: (cast: (int) length(columns))\n        path:\n            return: (cast: (int) length(Grid\\columns))\nZm1:\n    return: int\n    run:\n        return: (cast: (int) (length(Grid\\columns) * 10U + length(Grid\\cells)))\n" 35U) = 0
+            wrong := wrong + 1
+            c.printf("0 WRONG\n")
+        # 1: array_length_pointer
+        if: InterpreterArrayLength\text_expected\gives("Grid:\n    columns :[]int [10 20 30]\n    cells :[5]int [1 3 4 2 0]\n    line :@char \"abcd\"\n    inner:\n        deep :[4]int [1 2 3 4]\n    size:\n        return: int\n        own:\n            return: (cast: (int) length(columns))\n        path:\n            return: (cast: (int) length(Grid\\columns))\nZm2:\n    return: int\n    run:\n        p :@Grid @Grid\n        return: (cast: (int) (length(p\\columns) * 10U + length(p\\cells)))\n" 35U) = 0
+            wrong := wrong + 2
+            c.printf("1 WRONG\n")
+        # 2: array_length_deep
+        if: InterpreterArrayLength\text_expected\gives("Grid:\n    columns :[]int [10 20 30]\n    cells :[5]int [1 3 4 2 0]\n    line :@char \"abcd\"\n    inner:\n        deep :[4]int [1 2 3 4]\n    size:\n        return: int\n        own:\n            return: (cast: (int) length(columns))\n        path:\n            return: (cast: (int) length(Grid\\columns))\nZm3:\n    return: int\n    run:\n        return: (cast: (int) length(Grid\\inner\\deep))\n" 4U) = 0
+            wrong := wrong + 4
+            c.printf("2 WRONG\n")
+        # 3: array_length_method
+        if: InterpreterArrayLength\text_expected\gives("Grid:\n    columns :[]int [10 20 30]\n    cells :[5]int [1 3 4 2 0]\n    line :@char \"abcd\"\n    inner:\n        deep :[4]int [1 2 3 4]\n    size:\n        return: int\n        own:\n            return: (cast: (int) length(columns))\n        path:\n            return: (cast: (int) length(Grid\\columns))\nZm4:\n    return: int\n    run:\n        return: Grid\\size\\own() * 10 + Grid\\size\\path()\n" 33U) = 0
+            wrong := wrong + 8
+            c.printf("3 WRONG\n")
+        # 4: array_length_loop
+        if: InterpreterArrayLength\text_expected\gives("Grid:\n    columns :[]int [10 20 30]\n    cells :[5]int [1 3 4 2 0]\n    line :@char \"abcd\"\n    n :int 3\n    int: k := 4, m := 5\n    link :@Grid 0\n    inner:\n        deep :[4]int [1 2 3 4]\n    size:\n        return: int\n        own:\n            return: (cast: (int) length(columns))\n        path:\n            return: (cast: (int) length(Grid\\columns))\nZm13:\n    return: int\n    run:\n        n :int 0\n        i :int 0\n        while: i < (cast: (int) length(Grid\\cells))\n            n += Grid\\cells[i]\n            i += 1\n        return: n\n" 10U) = 0
+            wrong := wrong + 16
+            c.printf("4 WRONG\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterArrayLength

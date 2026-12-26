@@ -323,6 +323,13 @@ immutable:
                     # a TYPE that is a Structure of the graph (the record `{@Model 0}`) is written by its name, as its declaration was (LMX_semantics :179, :2830: the text reconstructs the graph)
                     if: fields\family = Types\arena_to_ref_lmx\structure(arena) && fields\target != 0
                         described_by :@KernelLmx Names\arena_address\lookup(arena (cast: (@) (cast: (@KernelLmx) (fields\target)@)))
+                        # … or by the alias it stands under, `S :: (int: a b; return: int)`
+                        if: described_by = 0
+                            aliased_in :@KernelLmx (cast: (@KernelLmx) (fields\target)@)\parent
+                            if: aliased_in != 0 && length(aliased_in) = 2U
+                                alias_word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) aliased_in))
+                                if: alias_word != 0 && Printer\arena_name_word\equals(arena alias_word "::") != 0
+                                    described_by := Names\arena_slot\lookup(arena (cast: (@@) aliased_in\storage))
                         if: described_by != 0
                             Printer\state_bytes_count\write(state (cast: (@char) described_by\storage) length(described_by))
                             return

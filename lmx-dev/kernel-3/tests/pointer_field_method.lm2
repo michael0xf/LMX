@@ -1,0 +1,21 @@
+# a method fills the field and stores through it
+PointerFieldMethod:
+    import: @layout
+    State:
+        line :@char 0
+        nums :@int 0
+    ---
+    fill:
+        to :@int
+        return: int
+        it:
+            State\nums := to
+            State\nums[1] := 8
+            return: 0
+    ---
+    return: int
+    run:
+        nums :[4]int
+        fill\it(@nums[0])
+        return: nums[1]
+end: PointerFieldMethod

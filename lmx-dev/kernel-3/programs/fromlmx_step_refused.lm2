@@ -1,0 +1,8 @@
+# a step by name into a graph whose Structure the translator does not know is refused, in `length` too (LMX_semantics :1540)
+FromLmxStep:
+    import: @layout
+    return: int
+    run:
+        text :[]char "Row:\n    a :int 1\n    b :int 2"
+        doc :@ sys.fromLmx(text)
+        return: length(doc\Row)

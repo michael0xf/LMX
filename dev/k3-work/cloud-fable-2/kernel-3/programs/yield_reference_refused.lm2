@@ -1,0 +1,10 @@
+# the first slice of `yield` refuses, by its words, a `yield` where a place that holds a reference is seen: the reference would have to be kept from the collector
+YieldReferenceRefused:
+    return: int
+    next:
+        n :int 5
+        p :@int @n
+        yield: p@
+        return: 9
+    run:
+        return: YieldReferenceRefused\next()

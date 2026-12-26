@@ -1,0 +1,16 @@
+# the first slice of `yield` refuses, by its words, a `yield` in a method that holds a `catch:`
+YieldSend:
+    run:
+        throws: Lost
+        throw: Lost()
+YieldCatchRefused:
+    return: int
+    next:
+        yield: 1
+        YieldSend\run()
+        catch:
+            Lost:
+                return: 2
+        return: 9
+    run:
+        return: YieldCatchRefused\next()

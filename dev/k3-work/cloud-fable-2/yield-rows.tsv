@@ -1,0 +1,5 @@
+yield_resumed	../programs/yield_resumed.lm2	YieldResumed\run	0	yield suspends its activation and the next call goes on in it with the inputs and the locals it had; an exit ends it and the call after begins anew; two producers in turn
+yield_turns	../programs/yield_turns.lm2	-	0	a suspended activation lives over three ends of a turn: 1, 3, 6 and its end
+yield_loop_refused	../programs/yield_loop_refused.lm2	YieldLoopRefused\run	refused:15 or `until:` is not written yet. yield in YieldLoopRefused\next	the first slice: a yield in the body of for: is refused by its words
+yield_reference_refused	../programs/yield_reference_refused.lm2	YieldReferenceRefused\run	refused:15 that is no scalar of a system TYPE is seen is not written yet. p in YieldReferenceRefused\next	the first slice: a yield where a place holds a reference is refused by its words
+yield_catch_refused	../programs/yield_catch_refused.lm2	YieldCatchRefused\run	refused:15 that holds a `catch:` is not written yet. yield in YieldCatchRefused\next	the first slice: a yield in a method that holds a catch: is refused by its words

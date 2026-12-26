@@ -1,0 +1,8 @@
+S:
+    return: int
+    once:
+        return: 4
+Probe:
+    return: int
+    run:
+        return: S\once()

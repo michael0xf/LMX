@@ -1,0 +1,14 @@
+S:
+    return: int
+    func:
+        return: int
+        go:
+            return: 4
+    func:
+        return: int
+        go:
+            return: 9
+Probe:
+    return: int
+    run:
+        return: S\func\go()

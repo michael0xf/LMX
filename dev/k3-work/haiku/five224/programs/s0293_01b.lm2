@@ -1,0 +1,5 @@
+# LMX_semantics.en.md:293: a key with no zero byte keeps its own length and bytes; "+" is ordinary addition, priority 1 (LMX_semantics :730-732)
+Probe:
+    return: int
+    run:
+        return: sys.priority("+")

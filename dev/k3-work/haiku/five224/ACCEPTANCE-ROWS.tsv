@@ -1,0 +1,13 @@
+len_sys_name	../programs/len_sys_name.lm2	Probe\run	0	sys.name passed to a []char field: its length (3) is used; 0 on both roads
+sys_name_byte	../programs/sys_name_byte.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet. byte in Probe\run	translator refuses this form by its words; the interpreter gives 99 (an interpreter-road row)
+same_name	../programs/same_name.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	one name declared twice at one level: refused by words on both roads
+same_name_occurrence	../programs/same_name_occurrence.lm2	Probe\run	9	an occurrence prefix chooses one of two same names: 9
+same_name_occurrence0	../programs/same_name_occurrence0.lm2	Probe\run	4	occurrence 0 of a name declared twice: 4
+same_name_step	../programs/same_name_step.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	a step through a path to a name declared twice: refused by words
+same_name_bare	../programs/same_name_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in S\run L1Unit prints the unit as the walk left it, without the methods the walk refused	a bare call of a name declared twice in one group: refused by words
+same_name_single	../programs/same_name_single.lm2	Probe\run	4	one name, a bare call inside its group: 4
+root_bare	../programs/root_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the methods the walk refused	two root methods of one name, bare call: refused by words (the root counts as any level)
+root_shadow	../programs/root_shadow.lm2	Probe\run	9	a group method shadows the root method of the same name: 9
+text_int	../programs/text_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	no route in the conversion table from the value's TYPE to the result's TYPE: refused by words
+s0293_01a	../programs/s0293_01a.lm2	Probe\run	abort	sys.priority of a name that is no operation: the translator aborts (signal 6); the interpreter refuses by the same words
+s0293_01b	../programs/s0293_01b.lm2	Probe\run	100	sys.priority of + is 100 (the table of operators)

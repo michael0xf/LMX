@@ -1,0 +1,9 @@
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        return: F\len(sys.name(foo)) - 3

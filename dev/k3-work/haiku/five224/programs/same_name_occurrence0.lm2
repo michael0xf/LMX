@@ -1,0 +1,10 @@
+S:
+    return: int
+    func:
+        return: 4
+    func:
+        return: 9
+Probe:
+    return: int
+    run:
+        return: S\(0)func()

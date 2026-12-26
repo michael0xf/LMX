@@ -1,0 +1,380 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE SPOILING OF A TEXT BY A NUMBER (cloud-opus-3, 26 December 2026; the task: dev/k3-work/cloud-opus-3/START.md). One number gives one text: the number picks
+# the file of the corpus, the piece of it, how many spoilings and which. Every door takes its texts from here. Nothing stands outside the arguments: the state of
+# the random numbers is one ulonglong of the caller.
+Spoil:
+    import: @layout
+    # splitmix64 (public domain, Sebastiano Vigna), all of it in ulonglong, where every operation wraps
+    random:
+        seed :@ulonglong
+        return: ulonglong
+        next:
+            seed@ := seed@ + 0x9E3779B97F4A7C15ULL
+            z :ulonglong seed@
+            z := (z ^ (z >> 30U)) * 0xBF58476D1CE4E5B9ULL
+            z := (z ^ (z >> 27U)) * 0x94D049BB133111EBULL
+            return: z ^ (z >> 31U)
+    ---
+    pick:
+        seed :@ulonglong
+        bound :size_t
+        return: size_t
+        # a number 0 .. bound - 1; 0 where bound is 0
+        below:
+            if: bound < 2U
+                return: 0U
+            return: (cast: (size_t) (Spoil\random\next(seed) % (cast: (ulonglong) bound)))
+        # a length up to bound, the short ones as often as the long ones: the number of bits is picked first
+        length:
+            bits :size_t 1U
+            while: bits < 40U && ((cast: (size_t) 1U) << bits) < bound
+                bits := bits + 1U
+            top :size_t (cast: (size_t) 1U) << (1U + Spoil\pick\below(seed bits))
+            if: top > bound
+                top := bound
+            return: 1U + Spoil\pick\below(seed top)
+    ---
+    # a new text: `from` without its bytes [at, at + cut) and with `count` bytes of `put` in their place, those repeated `times` times; `from` is given back
+    from_at_cut_put_count_times:
+        from :@LowerText
+        at :size_t
+        cut :size_t
+        const: put :@char
+        count :size_t
+        times :size_t
+        return: @LowerText
+        spliced:
+            made :@LowerText LowerOut\to_ref_text\new()
+            if: made = 0
+                return: from
+            if: at > from\used
+                at := from\used
+            if: cut > from\used - at
+                cut := from\used - at
+            if: at != 0U
+                LowerOut\text_bytes_count_to_int\add(made from\bytes at)
+            k :size_t 0U
+            while: k < times && count != 0U
+                LowerOut\text_bytes_count_to_int\add(made put count)
+                k := k + 1U
+            if: at + cut < from\used
+                LowerOut\text_bytes_count_to_int\add(made from\bytes + at + cut, from\used - at - cut)
+            LowerOut\text_to_int\release(from)
+            return: made
+    ---
+    # the words that the grammar gives a meaning to, one of them by a number
+    word:
+        number :size_t
+        return: @char
+        count:
+            return: "88"
+        spelled:
+            words :@char "(\n)\n[\n]\n{\n}\n\"\n'\n`\n:\n;\n,\n\\\n#\n@\n.\n?\n!\n~\n|\n&\n=\n<\n>\n+\n-\n*\n/\n%\n^\n:=\n::\n:@\n :int \n :[]char \n:[3]int \n:@@\n---\n====\n****\n===\n***\n..\n...\n .(2) \n[*]\n [+] \n#(\n#[\n#{\n#:\n{b}\n{/b}\n{/}\n{a:\n{'\n\\u{\n\\x\n\\u12\n\"\"\"\n''\nL\"\nL'\nU'\n0x\n0b\n1e\n1e+\n.5\n1.\n0x1p\n1.f\nreturn:\nif:\nelse:\nimport: @\ninclude: \nlinear:\nend:\nconst:\nsizeof(\n(cast: (\n++\n--\n&&\n||\n<<\n>>\n**\n#\n"
+            at :size_t 0U
+            k :size_t 0U
+            while: words[at] != 0
+                stop :size_t at
+                while: words[stop] != '\n'
+                    stop := stop + 1U
+                if: k = number
+                    made :@char (cast: (@char) c.malloc(stop - at + 1U))
+                    if: made = 0
+                        return: 0
+                    c.memcpy(made words + at, stop - at)
+                    made[stop - at] := 0
+                    return: made
+                k := k + 1U
+                at := stop + 1U
+            return: 0
+    ---
+    # bytes that are no text, one group of them by a number: broken UTF-8, a byte order mark, the control bytes
+    broken:
+        number :size_t
+        size :@size_t
+        return: @char
+        bytes:
+            if: number = 0U
+                size@ := 1U
+                return: "\0"
+            if: number = 1U
+                size@ := 1U
+                return: "\x80"
+            if: number = 2U
+                size@ := 2U
+                return: "\xC0\x80"
+            if: number = 3U
+                size@ := 3U
+                return: "\xED\xA0\x80"
+            if: number = 4U
+                size@ := 3U
+                return: "\xF0\x9F\x98"
+            if: number = 5U
+                size@ := 4U
+                return: "\xF4\x90\x80\x80"
+            if: number = 6U
+                size@ := 1U
+                return: "\xFF"
+            if: number = 7U
+                size@ := 3U
+                return: "\xEF\xBB\xBF"
+            if: number = 8U
+                size@ := 1U
+                return: "\r"
+            if: number = 9U
+                size@ := 1U
+                return: "\t"
+            if: number = 10U
+                size@ := 1U
+                return: "\x0B"
+            if: number = 11U
+                size@ := 1U
+                return: "\x7F"
+            if: number = 12U
+                size@ := 1U
+                return: "\xE2"
+            size@ := 3U
+            return: "\xE2\x80\xA8"
+    ---
+    line:
+        text :@LowerText
+        at :size_t
+        return: size_t
+        # where the line that holds the byte `at` begins, and where it ends: at its line break or at the end of the text
+        start:
+            while: at > 0U && text\bytes[at - 1U] != '\n'
+                at := at - 1U
+            return: at
+        stop:
+            while: at < text\used && text\bytes[at] != '\n'
+                at := at + 1U
+            return: at
+    ---
+    mark:
+        text :@LowerText
+        seed :@ulonglong
+        return: size_t
+        # the place of a bracket, a quote or a separator, the first one from a random place on; the end of the text where there is none
+        place:
+            at :size_t Spoil\pick\below(seed text\used)
+            tried :size_t 0U
+            while: tried < text\used
+                letter :char text\bytes[at]
+                if: letter = '(' || letter = ')' || letter = '[' || letter = ']' || letter = '{' || letter = '}' || letter = '"' || letter = '\'' || letter = '`' || letter = ':' || letter = ';' || letter = ',' || letter = '\\' || letter = '#'
+                    return: at
+                at := at + 1U
+                if: at = text\used
+                    at := 0U
+                tried := tried + 1U
+            return: text\used
+    ---
+    # one spoiling of the text, picked by the random numbers
+    once:
+        text :@LowerText
+        seed :@ulonglong
+        # the greatest length of a name, a number, a nesting
+        limit :size_t
+        return: @LowerText
+        run:
+            kind :size_t Spoil\pick\below(seed 20U)
+            at :size_t Spoil\pick\below(seed text\used + 1U)
+            size :size_t 0U
+            word :@char 0
+            # cut off after a byte
+            if: kind = 0U
+                return: Spoil\from_at_cut_put_count_times\spliced(text at text\used "" 0U 0U)
+            # a mark taken away, or written twice
+            if: kind = 1U || kind = 2U
+                at := Spoil\mark\place(text seed)
+                if: at = text\used
+                    return: text
+                if: kind = 1U
+                    return: Spoil\from_at_cut_put_count_times\spliced(text at 1U "" 0U 0U)
+                letter :[1]char
+                letter[0] := text\bytes[at]
+                return: Spoil\from_at_cut_put_count_times\spliced(text at 0U @letter[0] 1U 1U)
+            # a word of the grammar put in, or put in the place of a mark
+            if: kind = 3U || kind = 4U || kind = 5U
+                word := Spoil\word\spelled(Spoil\pick\below(seed 90U))
+                if: word = 0
+                    return: text
+                if: kind = 5U
+                    at := Spoil\mark\place(text seed)
+                    size := 1U
+                made :@LowerText Spoil\from_at_cut_put_count_times\spliced(text at size word c.strlen(word) 1U)
+                c.free(word)
+                return: made
+            # the indent of a line: more of it, or less
+            if: kind = 6U || kind = 7U
+                at := Spoil\line\start(text at)
+                if: kind = 6U
+                    if: Spoil\pick\below(seed 4U) = 0U
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "\t" 1U 1U + Spoil\pick\below(seed 3U))
+                    return: Spoil\from_at_cut_put_count_times\spliced(text at 0U " " 1U 1U + Spoil\pick\below(seed 9U))
+                size := 0U
+                while: at + size < text\used && text\bytes[at + size] = ' '
+                    size := size + 1U
+                return: Spoil\from_at_cut_put_count_times\spliced(text at Spoil\pick\below(seed size + 1U) "" 0U 0U)
+            # a piece moved, copied or taken away
+            if: kind = 8U || kind = 9U || kind = 10U
+                size := Spoil\pick\length(seed text\used)
+                if: at + size > text\used
+                    size := text\used - at
+                piece :@char (cast: (@char) c.malloc(size + 1U))
+                if: piece = 0
+                    return: text
+                if: size != 0U
+                    c.memcpy(piece text\bytes + at, size)
+                if: kind != 9U
+                    text := Spoil\from_at_cut_put_count_times\spliced(text at size "" 0U 0U)
+                if: kind != 10U
+                    text := Spoil\from_at_cut_put_count_times\spliced(text Spoil\pick\below(seed text\used + 1U) 0U piece size 1U)
+                c.free(piece)
+                return: text
+            # bytes that are no text
+            if: kind = 11U
+                word := Spoil\broken\bytes(Spoil\pick\below(seed 14U) @size)
+                return: Spoil\from_at_cut_put_count_times\spliced(text at 0U word size 1U)
+            # a byte of the text changed
+            if: kind = 12U
+                changed :[1]char
+                changed[0] := (cast: (char) Spoil\pick\below(seed 256U))
+                return: Spoil\from_at_cut_put_count_times\spliced(text at 1U @changed[0] 1U 1U)
+            # a very long name, number, or run of one mark
+            if: kind = 13U || kind = 14U || kind = 15U
+                shape :size_t Spoil\pick\below(seed 6U)
+                size := Spoil\pick\length(seed limit)
+                if: kind = 13U
+                    return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "name" 4U size / 4U + 1U)
+                if: kind = 14U
+                    if: shape = 0U
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "9" 1U size)
+                    if: shape = 1U
+                        text := Spoil\from_at_cut_put_count_times\spliced(text at 0U "f" 1U size)
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "0x" 2U 1U)
+                    if: shape = 2U
+                        text := Spoil\from_at_cut_put_count_times\spliced(text at 0U "9" 1U size)
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "1e" 2U 1U)
+                    if: shape = 3U
+                        text := Spoil\from_at_cut_put_count_times\spliced(text at 0U "0" 1U size)
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "0." 2U 1U)
+                    if: shape = 4U
+                        text := Spoil\from_at_cut_put_count_times\spliced(text at 0U "p-99999" 7U 1U)
+                        return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "0x1" 3U 1U)
+                    return: Spoil\from_at_cut_put_count_times\spliced(text at 0U " 7" 2U size)
+                word := Spoil\word\spelled(Spoil\pick\below(seed 90U))
+                if: word = 0
+                    return: text
+                text := Spoil\from_at_cut_put_count_times\spliced(text at 0U word c.strlen(word) size)
+                c.free(word)
+                return: text
+            # a nesting: what opens, what stands inside, what closes, the closers left out at times
+            if: kind = 16U || kind = 17U
+                size := Spoil\pick\length(seed limit / 4U + 1U)
+                text := Spoil\nest\opened(text seed at size)
+                return: text
+            # two lines change places
+            if: kind = 18U
+                from :size_t Spoil\line\start(text at)
+                stop :size_t Spoil\line\stop(text from)
+                line_size :size_t stop - from
+                if: stop < text\used
+                    line_size := line_size + 1U
+                moved :@char (cast: (@char) c.malloc(line_size + 1U))
+                if: moved = 0
+                    return: text
+                if: line_size != 0U
+                    c.memcpy(moved text\bytes + from, line_size)
+                text := Spoil\from_at_cut_put_count_times\spliced(text from line_size "" 0U 0U)
+                text := Spoil\from_at_cut_put_count_times\spliced(text Spoil\line\start(text Spoil\pick\below(seed text\used + 1U)) 0U moved line_size 1U)
+                c.free(moved)
+                return: text
+            # a line break put in, or a blank line
+            return: Spoil\from_at_cut_put_count_times\spliced(text at 0U "\n" 1U 1U + Spoil\pick\below(seed 2U))
+    ---
+    nest:
+        text :@LowerText
+        seed :@ulonglong
+        at :size_t
+        times :size_t
+        return: @LowerText
+        opened:
+            shape :size_t Spoil\pick\below(seed 12U)
+            opener :@char "("
+            closer :@char ")"
+            if: shape = 1U
+                opener := "["
+                closer := "]"
+            if: shape = 2U
+                opener := "{b "
+                closer := "}"
+            if: shape = 3U
+                opener := "f("
+            if: shape = 4U
+                opener := "a["
+                closer := "]"
+            if: shape = 5U
+                opener := "(1 + "
+            if: shape = 6U
+                opener := "a:("
+            if: shape = 7U
+                opener := "#("
+            if: shape = 8U
+                opener := "x: "
+                closer := ""
+            if: shape = 9U
+                opener := "[(2 "
+                closer := ")]"
+            if: shape = 10U
+                opener := "a ? "
+                closer := " : b"
+            if: shape = 11U
+                opener := "@("
+            if: c.strlen(closer) != 0U && Spoil\pick\below(seed 4U) != 0U
+                text := Spoil\from_at_cut_put_count_times\spliced(text at 0U closer c.strlen(closer) times)
+            if: Spoil\pick\below(seed 2U) != 0U
+                text := Spoil\from_at_cut_put_count_times\spliced(text at 0U "7" 1U 1U)
+            return: Spoil\from_at_cut_put_count_times\spliced(text at 0U opener c.strlen(opener) times)
+    ---
+    # the text of a number: a piece of a file of the corpus, spoiled one to four times. The number 2^32 * k + n with k above 0 leaves the file whole
+    paths_count_number_limit:
+        paths :@@char
+        count :size_t
+        number :ulonglong
+        limit :size_t
+        return: @LowerText
+        made:
+            seed :ulonglong number * 0xD1342543DE82EF95ULL + 11ULL
+            text :@LowerText LowerOut\to_ref_text\new()
+            if: text = 0
+                return: 0
+            pieces :size_t 1U
+            if: Spoil\pick\below(@seed 8U) = 0U
+                pieces := 2U
+            while: pieces != 0U
+                pieces := pieces - 1U
+                size :size_t 0U
+                file :@char Platform\path_out_count\read(paths[Spoil\pick\below(@seed count)] @size)
+                if: file = 0
+                    continue
+                size_t: from := 0U, stop := size
+                if: size > 1500U || Spoil\pick\below(@seed 3U) = 0U
+                    # from a line at column zero, so that the piece is a text of its own, to the end of a line
+                    from := Spoil\pick\below(@seed size + 1U)
+                    while: from > 0U && (from >= size || file[from - 1U] != '\n' || file[from] = ' ' || file[from] = '\n')
+                        from := from - 1U
+                    stop := from + Spoil\pick\length(@seed 3000U)
+                    if: stop > size
+                        stop := size
+                    while: stop < size && file[stop - 1U] != '\n'
+                        stop := stop + 1U
+                if: stop > from
+                    LowerOut\text_bytes_count_to_int\add(text file + from, stop - from)
+                c.free(file)
+            times :size_t 1U + Spoil\pick\below(@seed 4U)
+            while: times != 0U
+                text := Spoil\once\run(text @seed limit)
+                times := times - 1U
+            return: text

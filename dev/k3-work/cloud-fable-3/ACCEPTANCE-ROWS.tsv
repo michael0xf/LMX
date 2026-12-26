@@ -138,6 +138,68 @@ rule_s0680_01a	../programs/rules/s0680_01a.lm2	Probe\run	0	LMX_semantics.en.md:6
 rule_s0680_01a_interpreted	../programs/rules/s0680_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0704_01a	../programs/rules/s0704_01a.lm2	Probe\run	0	LMX_semantics.en.md:704: An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values.
 rule_s0704_01a_interpreted	../programs/rules/s0704_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0900_01a	../programs/rules/s0900_01a.lm2	Probe\run	0	LMX_semantics.en.md:900: It remains available in its scope and to a lexically nested call while the owning frame is active. A nested call’s own same-named declaration shadow…
+rule_s0900_01a_interpreted	../programs/rules/s0900_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0902_01a	../programs/rules/s0902_01a.lm2	Probe\run	0	LMX_semantics.en.md:902: Executing one original declaration again is ordinary repeated execution.
+rule_s0902_01a_interpreted	../programs/rules/s0902_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0906_01a	../programs/rules/s0906_01a.lm2	Probe\run	0	LMX_semantics.en.md:906: A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.
+rule_s0906_01a_interpreted	../programs/rules/s0906_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0909_01a	../programs/rules/s0909_01a.lm2	Probe\run	0	LMX_semantics.en.md:909: A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors.
+rule_s0909_01a_interpreted	../programs/rules/s0909_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0914_01a	../programs/rules/s0914_01a.lm2	Probe\run	0	LMX_semantics.en.md:914: A bare name and an explicit path to the same C use the same DATA
+rule_s0914_01a_interpreted	../programs/rules/s0914_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0920_01a	../programs/rules/s0920_01a.lm2	Probe\run	0	LMX_semantics.en.md:920: A free name may select an already reached place in an active lexical DATA or CODE owner; no hidden snapshot of locals is created.
+rule_s0920_01a_interpreted	../programs/rules/s0920_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0940_01a	../programs/rules/s0940_01a.lm2	Probe\run	0	LMX_semantics.en.md:942: `Model\read((0)x := 5, (1)x := 8)` — Supply both values to explicitly selected named positions.
+rule_s0940_01a_interpreted	../programs/rules/s0940_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_02a	../programs/rules/s0981_02a.lm2	Probe\run	0	LMX_semantics.en.md:981: A whole-value read of a callable invokes nothing.
+rule_s0981_02a_interpreted	../programs/rules/s0981_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_01a	../programs/rules/s0981_01a.lm2	Probe\run	0	LMX_semantics.en.md:981: A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same…
+rule_s0981_01a_interpreted	../programs/rules/s0981_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_01b	../programs/rules/s0981_01b.lm2	Probe\run	0	LMX_semantics.en.md:981: A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same…
+rule_s0981_01b_interpreted	../programs/rules/s0981_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1008_01a	../programs/rules/s1008_01a.lm2	Probe\run	0	LMX_semantics.en.md:1008: Without const, Inner is a direct child of D. Its DATA then contains `return: int`, so `D\Call()` can obtain 7 from `Inner()`.
+rule_s1008_01a_interpreted	../programs/rules/s1008_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1016_01a	../programs/rules/s1016_01a.lm2	Probe\run	0	LMX_semantics.en.md:1016: An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.
+rule_s1016_01a_interpreted	../programs/rules/s1016_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1212_01a	../programs/rules/s1212_01a.lm2	Probe\run	0	LMX_semantics.en.md:1018: A nonprimitive formal uses a reference requirement such as `p :@Model` and ordinary admission; transport itself performs neither an implicit merge nor…
+rule_s1212_01a_interpreted	../programs/rules/s1212_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1041_01a	../programs/rules/s1041_01a.lm2	Probe\run	0	LMX_semantics.en.md:1041: WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this s…
+rule_s1041_01a_interpreted	../programs/rules/s1041_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1050_01a	../programs/rules/s1050_01a.lm2	Probe\run	0	LMX_semantics.en.md:1053: Here `@SumData` passes a reference to the whole Structure containing the description: two int inputs and an int result.
+rule_s1050_01a_interpreted	../programs/rules/s1050_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1084_01a	../programs/rules/s1084_01a.lm2	Probe\run	0	LMX_semantics.en.md:1084: It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupie…
+rule_s1084_01a_interpreted	../programs/rules/s1084_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1134_01a	../programs/rules/s1134_01a.lm2	Probe\run	0	LMX_semantics.en.md:1086: Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names.
+rule_s1134_01a_interpreted	../programs/rules/s1134_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1128_01a	../programs/rules/s1128_01a.lm2	Probe\run	0	LMX_semantics.en.md:1128: Each expression runs once.
+rule_s1128_01a_interpreted	../programs/rules/s1128_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1184_01a	../programs/rules/s1184_01a.lm2	Probe\run	0	LMX_semantics.en.md:1184: An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.
+rule_s1184_01a_interpreted	../programs/rules/s1184_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1186_01a	../programs/rules/s1186_01a.lm2	Probe\run	0	LMX_semantics.en.md:1186: Variable declarations in the target DATA order its own inputs. Nested Structure definitions add no inputs.
+rule_s1186_01a_interpreted	../programs/rules/s1186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1190_01a	../programs/rules/s1190_01a.lm2	Probe\run	0	LMX_semantics.en.md:1190: The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input.
+rule_s1190_01a_interpreted	../programs/rules/s1190_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1207_01a	../programs/rules/s1207_01a.lm2	Probe\run	0	LMX_semantics.en.md:1201: The grouper processes each actual expression within its own region and removes single-element wrappers.
+rule_s1207_01a_interpreted	../programs/rules/s1207_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1210_01a	../programs/rules/s1210_01a.lm2	Probe\run	0	LMX_semantics.en.md:1210: `f((v := e))` — The same as `f(v := e)`: input `v`, by name
+rule_s1210_01a_interpreted	../programs/rules/s1210_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1228_01a	../programs/rules/s1228_01a.lm2	Probe\run	0	LMX_semantics.en.md:1228: A failed argument stops the call and prevents body entry.
+rule_s1228_01a_interpreted	../programs/rules/s1228_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1230_01a	../programs/rules/s1230_01a.lm2	Probe\run	0	LMX_semantics.en.md:1230: An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.
+rule_s1230_01a_interpreted	../programs/rules/s1230_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1232_01a	../programs/rules/s1232_01a.lm2	Probe\run	0	LMX_semantics.en.md:1232: A value from an active lexical frame is available even if the source declaration lacks an initializer.
+rule_s1232_01a_interpreted	../programs/rules/s1232_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1234_01a	../programs/rules/s1234_01a.lm2	Probe\run	0	LMX_semantics.en.md:1234: For example, `i :int (2 * 3)` already holds `6` by the time of the call.
+rule_s1234_01a_interpreted	../programs/rules/s1234_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1236_01a	../programs/rules/s1236_01a.lm2	Probe\run	0	LMX_semantics.en.md:1236: The caller’s locals do not override this source.
+rule_s1236_01a_interpreted	../programs/rules/s1236_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1238_01b	../programs/rules/s1238_01b.lm2	Probe\run	0	LMX_semantics.en.md:1238: For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included
+rule_s1238_01b_interpreted	../programs/rules/s1238_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1240_01a	../programs/rules/s1240_01a.lm2	Probe\run	0	LMX_semantics.en.md:1240: In CODE, it checks that same fact for the current call when execution reaches the statement.
+rule_s1240_01a_interpreted	../programs/rules/s1240_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1316_01a	../programs/rules/s1316_01a.lm2	Probe\run	0	LMX_semantics.en.md:1314: The named equivalent supplies the same two arguments
+rule_s1316_01a_interpreted	../programs/rules/s1316_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

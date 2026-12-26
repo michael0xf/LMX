@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:944: «In Model\read(x := 5), the receiving name is ambiguous.»
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+Probe:
+    return: int
+    run:
+        return: Model\read(x := 5)

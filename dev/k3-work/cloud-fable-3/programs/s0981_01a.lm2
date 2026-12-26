@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:981: «A bare input x in an active call reads the selected logical place; D\x addresses the original graph.»
+D:
+    x :int 5
+    return: int
+    read:
+        if: x != 2
+            return: 1
+        if: D\x != 5
+            return: 2
+        x := 9
+        if: D\x != 5
+            return: 3
+        if: x != 9
+            return: 4
+        return: 0
+Probe:
+    return: int
+    run:
+        return: D\read(x := 2)

@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:1232: «A value from an active lexical frame is available even if the source declaration lacks an initializer.»
+Example:
+    x :int
+    return: int
+    change:
+        x := x + 10
+        return: x
+    outer:
+        x := 5
+        if: change() != 15
+            return: 1
+        if: x != 5
+            return: 2
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Example\outer(1)

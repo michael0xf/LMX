@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1084: «It then compares input count and order … An optional or defaulted input still occupies its position.» Сосед: сигнатура с одним входом, у метода два, второй с умолчанием.
+One :: (a :int; return: int)
+M:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        p :@One @(M\join)
+        return: p(3)

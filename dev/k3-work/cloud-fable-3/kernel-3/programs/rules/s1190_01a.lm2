@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1190: «The call f(b := 2, a := 1, c := 3) starts with the second input.»
+F:
+    int: a b c
+    return: int
+    f:
+        return: a * 100 + b * 10 + c
+Probe:
+    return: int
+    run:
+        if: F\f(b := 2, a := 1, c := 3) != 123
+            return: 1
+        if: F\f(a := 1, 2, 3) != 123
+            return: 2
+        if: F\f(1, b := 2, 3) != 123
+            return: 3
+        return: 0

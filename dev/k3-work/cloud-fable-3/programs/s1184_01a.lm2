@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:1184: «An ambiguous target name needs an occurrence prefix, as in S\(1)func().»
+S:
+    return: int
+    func:
+        return: 4
+    func:
+        return: 9
+Probe:
+    return: int
+    run:
+        if: S\(1)func() != 9
+            return: 1
+        if: S\(0)func() != 4
+            return: 2
+        return: 0

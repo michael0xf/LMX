@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:922: «Collecting a method pointer into another container does not itself reparent the method.»
+Sig :: (n :int; return: int)
+A:
+    n :int 5
+    return: int
+    get:
+        return: n + 100
+B:
+    n :int 7
+    return: int
+    get:
+        return: n + 200
+Probe:
+    return: int
+    run:
+        ps :[2]@Sig [@(A\get) @(B\get)]
+        if: ps[0]() != 105
+            return: 1
+        if: ps[1]() != 207
+            return: 2
+        return: 0

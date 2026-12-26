@@ -49,17 +49,20 @@ DRIVER
     printf 'rule_%s_interpreted\t../programs/rules/%s_interpreted.lm2\t-\t0\tthe same in the interpreter\n' "$name" "$name" >> "$HERE/ACCEPTANCE-ROWS.tsv"
 done < "$HERE/rows.tmp"
 rm -f "$HERE/rows.tmp"
-# the programs that expect a refusal: where the translator refuses with 11, a row `refused:11 <its words> in Probe\run`; where the built
-# program stops itself by abort with the words of the failure, a row `abort`. One row each, called from the root.
+# the programs that expect a refusal: where the translator refuses with 11, a row `refused:11 <its words> in <the method>`; where the built
+# program stops itself with the words of the failure, a row `abort` or the number of its own exit. One row each, called from the root.
 : > "$HERE/ACCEPTANCE-ROWS-refused.tsv"
 awk -F'\t' 'NR > 1 && $6 == "отказ" && $5 ~ /^programs\// && !seen[$5]++ {
     name = $5; sub(/^programs\//, "", name); sub(/\.lm2$/, "", name)
     book = $2; sub(/^html\//, "", book)
     phrase = $4; gsub(/[[:cntrl:]]/, " ", phrase); if (length(phrase) > 150) phrase = substr(phrase, 1, 150) "…"
     c = $7
-    if (c ~ /^Tool 11 / && index(c, " in Probe\\run") > 0) {
-        words = substr(c, 9, index(c, " in Probe\\run") + length(" in Probe\\run") - 9)
-        print name "\trefused:11 " words "\t" book ":" $3 ": " phrase
+    words = c; sub(/ \| Tool: .*$/, "", words); sub(/ L1Unit prints the unit as the walk left it.*$/, "", words); sub(/ the unit as the walk left it is refused.*$/, "", words)
+    if (c ~ /^Tool 11 / && words ~ / in [A-Za-z_][A-Za-z0-9_\\]*$/) {
+        print name "\trefused:11 " substr(words, 9) "\t" book ":" $3 ": " phrase
+    } else if (c ~ /^[1-9][0-9]* [a-z]/ && $8 == c) {
+        code = c; sub(/ .*$/, "", code); said = c; sub(/^[0-9]+ /, "", said)
+        print name "\t" code "\t" book ":" $3 ": " phrase "; it stops with the words: " substr(said, 1, 120)
     } else if (c ~ /^134 \(the exit, or the signal 6\) [a-z]/) {
         said = c; sub(/^134 \(the exit, or the signal 6\) /, "", said); sub(/ \| Tool: .*$/, "", said)
         print name "\tabort\t" book ":" $3 ": " phrase "; it stops with the words: " substr(said, 1, 120)

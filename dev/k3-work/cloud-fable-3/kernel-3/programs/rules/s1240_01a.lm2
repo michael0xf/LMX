@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:1240: «In CODE, it checks that same fact for the current call when execution reaches the statement.»
+F:
+    a :int 5
+    return: int
+    f:
+        if: a > 100
+            required: a
+        return: a
+    g:
+        required: a
+        return: a
+Probe:
+    return: int
+    run:
+        if: F\f() != 5
+            return: 1
+        if: F\g(7) != 7
+            return: 2
+        return: 0

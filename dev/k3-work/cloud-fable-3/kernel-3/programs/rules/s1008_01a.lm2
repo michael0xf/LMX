@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:1008: «Without const, Inner is a direct child of D. Its DATA then contains return: int, so D\Call() can obtain 7 from Inner().»
+D:
+    return: int
+    Inner(return: 7)
+    Call(return: Inner())
+Probe:
+    return: int
+    run:
+        return: D\Call() - 7

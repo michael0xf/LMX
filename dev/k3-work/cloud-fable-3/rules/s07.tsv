@@ -1,0 +1,119 @@
+rule	line	phrase	program	expected	note
+s0893_1	893	The selected Structure is CODE; its actual parent supplies DATA. … Neither a name, a pointer nor an alternate route through the graph substitutes a different parent.	s0893_01a	0	интерпретатор верно; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s0900_1	900	During execution, a CODE local becomes visible when its declaring method is reached, including a const local.	books:s0896/01	-	
+s0900_2	900	It remains available in its scope and to a lexically nested call while the owning frame is active. A nested call’s own same-named declaration shadows it.	s0900_01a	0	вложенный вызов — тело-аргумент `[total += n]`
+s0900_3	900	Preparation does not expose a future CODE local or run its initializer early.	s0906_01c	отказ	отказ словами «не написано»: «Tool 15 A name that is not declared here is not written yet»
+s0902_1	902	Distinct same-name declarations retain separate places in DATA and CODE. A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable.	books:s0924/02	-	
+s0902_2	902	Executing one original declaration again is ordinary repeated execution.	s0902_01a	0	
+s0904_1	904	With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous.	s0904_01a	0	интерпретатор верно; C переводчика не собирается: «redeclaration of 'x'». Письмо от 14:16
+s0904_1	904	With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous.	s0904_01b	отказ	сосед: голое x; отказ на всех дорогах
+s0904_2	904	Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.	kernel:programs/book/e079_path.lm2	-	в STATEMENTS.tsv: неоднозначно; блок автора читает `Model\(1)int\x`
+s0906_1	906	A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.	s0906_01a	0	
+s0906_2	906	This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.	s0906_01b	отказ	`a :int b` при `b :int 4` ниже: принято, ответ 4 на всех дорогах. Письмо от 14:16
+s0906_2	906	This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.	s0906_01c	отказ	сосед: локальная CODE, объявленная строкой ниже; отказ словами «не написано»
+s0909_1	909	A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors.	s0909_01a	0	
+s0909_2	909	An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available.	books:s0896/03	-	
+s0909_3	909	An unresolved word does not retroactively become a reference because a matching declaration later appears.	s0906_01b	отказ	та же программа, что у :906
+s0914_1	914	A bare name and an explicit path to the same C use the same DATA	s0914_01a	0	
+s0916_1	916	A named positional signature is a separate requirement. It describes the contract a callable reference must meet; it creates no implementation and cannot replace the selected callable's actual DATA.	books:s0911/01	-	
+s0918_1	918	If the graph holds an expression with a variable, a call or a user-defined operator, the method evaluates it only when the initial value is needed.	books:s0911/02	-	
+s0920_1	920	Each call has its own CODE locals.	books:s1011/01	-	
+s0920_2	920	A free name may select an already reached place in an active lexical DATA or CODE owner; no hidden snapshot of locals is created.	s0920_01a	0	
+s0922_1	922	A pointer variable calls its stored target. Two pointers holding the same C address use the same parent, however their values were obtained. Copy retains that original target and parent.	s0922_01a	0	интерпретатор верно; переводчик останавливается: «Tool 14 the translator stopped without a reason and wrote no unit». Письмо от 14:16
+s0922_1	922	A pointer variable calls its stored target. Two pointers holding the same C address use the same parent, however their values were obtained. Copy retains that original target and parent.	s0922_02a	0	сосед: адрес приходит присваиванием `q := p`; та же остановка
+s0922_2	922	Collecting a method pointer into another container does not itself reparent the method.	s0922_01b	0	`ps :[2]@Sig [...]`: «Tool 15 A square that is not an index, here the extent [2] before a TYPE … is not written in this position yet»
+s0940_1	940	`Model\(1)int\x` — Read 8 from `x` in the second occurrence of `int`.	kernel:programs/book/e079_path.lm2	-	блок автора
+s0941_1	941	`Model\read(5,8)` — Supply two values by position and return 8.	books:s0924/01	-	
+s0942_1	942	`Model\read((0)x := 5, (1)x := 8)` — Supply both values to explicitly selected named positions.	s0940_01a	0	
+s0944_1	944	In the body, `return: x` would be ambiguous.	s0944_01a	отказ	
+s0944_2	944	In `Model\read(x := 5)`, the receiving name is ambiguous.	s0944_01b	отказ	
+s0944_3	944	Using `(0)x := …` twice is duplicate supply to one position.	s0944_01c	отказ	
+s0944_4	944	Likewise, `a :int 1` and `a :int 2` declare distinct places, and a later `(1)a := 9` writes to the selected place.	books:s0924/02	-	
+s0959_1	959	Input declarations still come from C's actual parent; args supplies only the material used to fill them.	books:s0947/01	-	
+s0979_1	979	These three independent calls leave Counter's steps equal to 12: they use 5, 2 and 5.	s0952_01a	0	`call(@(Step\add))`: «Tool 15 This word of the language is not written yet. call». Два первых вызова проверяет блок автора p_e080_nocall
+s0979_2	979	`Step()` would execute Step itself. It would not select add automatically.	s0979_01a	0	«Tool 15 A call of a method reached through a path is not written yet. Step»
+s0981_1	981	A whole-value read of a callable invokes nothing.	s0981_02a	0	
+s0981_2	981	An explicit path reads the selected field, including the record of a computed declaration, without executing it.	-	-	отложено: чтение записи вычисляемого объявления по пути, как у :302
+s0981_3	981	A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same place.	s0981_01a	0	
+s0981_3	981	A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same place.	s0981_01b	0	сосед: аргумент не подан, значения равны
+s0986_1	986	A modifier such as `const`, `context`, `required`, `immutable` or `independent` preserves the root declaration meaning of the item it modifies, while its own written node remains in the graph.	books:s0983/01	-	
+s1006_1	1006	A pointer call to that Inner and `call(@(D\const\Inner))` use the same actual parent and cannot supply a result either.	books:s0983/02	-	
+s1008_1	1008	Without const, Inner is a direct child of D. Its DATA then contains `return: int`, so `D\Call()` can obtain 7 from `Inner()`.	s1008_01a	0	
+s1010_1	1010	Preparing declarations does not run all stored operations. `import`, `copy` and `merge` use their source-argument contracts when reached by the consuming operation.	-	-	отложено: глава о композиции
+s1014_1	1014	Each keeps its local variables in its own call frame.	books:s1011/01	-	
+s1016_1	1016	An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.	s1016_01a	0	
+s1018_1	1018	`x :int compute()` contributes the int requirement, with a retained default, but reading the signature does not run compute.	books:s1023/02	-	
+s1018_2	1018	A nonprimitive formal uses a reference requirement such as `p :@Model` and ordinary admission; transport itself performs neither an implicit merge nor C aggregate copying.	s1212_01a	0	
+s1026_1	1026	The `return` field specifies the result requirement; without it, the signature describes a procedure—a call with no returned value.	books:s1023/01	-	
+s1039_1	1039	SumSignature and SameSignature have the same signature type: two int inputs and an int result. The names a, b and first, second may differ, as may the written defaults.	books:s1140/02	-	
+s1041_1	1041	For example, `x :int computeDefault()` describes one int input, while the computeDefault call remains unexecuted in the source description.	books:s1023/02	-	
+s1041_2	1041	WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this signature.	s1041_01a	0	
+s1053_1	1053	Here `@SumData` passes a reference to the whole Structure containing the description: two int inputs and an int result.	s1050_01a	0	
+s1053_2	1053	If the right operand is already a signature, its input and result contract is used.	s1053_01a	0	`Again :: SumSignature`: «Tool 15 a local that points to a Structure of the source»; интерпретатор «a place of this TYPE is not interpreted yet: @Again»
+s1055_1	1055	If A and B denote ordinary data, `Name :: A B` contains two expressions: `Name :: A` and a separate B.	-	-	не проверено: разбор без числа, пойдёт с книгой грамматики
+s1065_1	1065	Both f and g have two int inputs and an int result … The arrow has addition priority, which is higher than the assignment priority of `::`.	books:s1140/04,s1140/05	-	знак `->` не написан
+s1079_1	1079	`sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5.	books:s1023/03	-	
+s1079_2	1079	Defaults, argument requiredness, `context` permissions and declared failures also belong to that method.	s1136_01a	0	интерпретатор верно; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s1084_1	1084	To check a callable Structure C against a signature, `satisfies` reads its input and result declarations from the actual `parent(C)`.	books:s1081/02	-	satisfies не написано
+s1084_2	1084	It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupies its position.	s1084_01a	0	
+s1084_2	1084	It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupies its position.	s1084_01b	отказ	сосед: сигнатура с одним входом, у метода два. Переводчик принимает и отвечает 30. Письмо от 14:16
+s1084_3	1084	The comparison includes complete LMX requirements, such as reference targets, Array elements and result structure, rather than only machine-value size or a type tag.	books:s1081/01	-	
+s1086_1	1086	Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names.	s1134_01a	0	
+s1088_1	1088	After `T :lmx`, `context: x :T` occupies an ordinary input position in DATA.	-	-	отложено: `context` с типом-переменной, глава 17
+s1108_1	1108	The structural template requires no lookup field.	books:s1081/02	-	
+s1128_1	1128	In `chosen(text := "x", count := 3)` the caller supplies `text` first. Its position in the signature is second, so `s` receives the string. … The method returns `3`.	books:s1110/01	-	
+s1128_2	1128	Each expression runs once.	s1128_01a	0	
+s1132_1	1132	A direct call uses the names in `First`. Thus `First\select(s := "x", n := 3)` gives the same result.	kernel:programs/book/e087.lm2	-	блок автора
+s1134_1	1134	Swapping the types in `First` would break the match. The signature requires `int` first, then `[]char`.	books:s1110/02	-	
+s1134_2	1134	For two inputs of type `int`, swapping the names preserves compatibility. The first position still maps to the first, the second to the second.	s1134_01a	0	
+s1136_1	1136	For example, if a template specifies a default of `1` and the method specifies `2`, the method keeps its `2`.	s1136_01a	0	интерпретатор верно; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s1136_2	1136	An omitted required input can still cause the call to fail.	s1238_02a	отказ	интерпретатор отказывает; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s1143_1	1143	A DATA description and a type-token description produce the same kind of signature value.	books:s1140/01	-	
+s1147_1	1147	A target with different labels can match positionally; synthetic p0-style labels are presentation only.	books:s1140/02	-	
+s1147_2	1147	A signature match supplies no template defaults to the actual candidate.	s1147_01a	отказ	интерпретатор отказывает: «a read of a place that holds no value»; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s1150_1	1150	`A0 -> (A1 R)` reads the left type followed by that group's types: inputs A0, A1, then result R. (и таблица :1167-1174)	books:s1140/04	-	знак `->` не написан
+s1154_1	1154	`signature(@C)` obtains a description of callable Structure C, passed whole by reference.	s1154_01a	0	«Tool 15 a local that points to a Structure of the source»; интерпретатор «a place of this TYPE is not interpreted yet: @Same»
+s1154_2	1154	`type(x)` returns the `lmx` value in the `type` field of variable `x`.	books:s1140/03	-	
+s1165_1	1165	These independent declarations describe two int inputs for f and fFlat, three for f3, one input and a callable result for fNested, and no input for f0.	s1165_01a	0	`f0 :: (return: int)`: переводчик верно; интерпретатор «a place of this TYPE is not interpreted yet: @f0»
+s1178_1	1178	Construction returns the canonical signature TypeRef: a reference to the complete signature description.	books:s1140/05	-	
+s1184_1	1184	An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.	s1184_01a	0	
+s1184_1	1184	An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.	s1184_01b	отказ	сосед: `S\func()` без номера. Переводчик отказывает, интерпретатор зовёт первый и отвечает 4. Письмо от 14:16
+s1186_1	1186	Variable declarations in the target DATA order its own inputs. Nested Structure definitions add no inputs.	s1186_01a	0	
+s1188_1	1188	Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.	books:s1180/01	-	
+s1190_1	1190	The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input.	s1190_01a	0	
+s1190_2	1190	Even though only one input is left at the end, the last argument still needs `c :=`.	books:s1180/02	-	
+s1192_1	1192	With repeated names, `(i)a := value` specifies the occurrence.	s0940_01a	0	
+s1194_1	1194	If the first input of `f` is `a`, the call `f(1, a := 2)` fails.	s1194_01a	отказ	
+s1194_2	1194	An unknown label or an extra argument also causes an error.	s1194_01b	отказ	неизвестная метка
+s1194_2	1194	An unknown label or an extra argument also causes an error.	s1194_01c	отказ	лишний аргумент
+s1196_1	1196	In `f(a := a(5))` the inner call `a(5)` runs once and supplies its result to input `a`. Matching names alone have no effect.	-	-	не проверено: нужна вызываемая Structure, одноимённая входу
+s1201_1	1201	The grouper processes each actual expression within its own region and removes single-element wrappers.	s1207_01a	0	
+s1206_1	1206	`f(())` — One empty group; `f((a b))` — One group	books:s1198/01	-	
+s1207_1	1207	`f(a b)` — Two written occurrences; `f((1), (2))` — Two arguments: 1 and 2	s1207_01a	0	
+s1210_1	1210	`f((v := e))` — The same as `f(v := e)`: input `v`, by name	s1210_01a	0	
+s1211_1	1211	`f([v := e])` for an input `@:` — One Structure holding the expression, by position	s0704_01a	0	
+s1212_1	1212	`f(@S)` — One pointer to the whole Structure S; `f(arg := @S)` — S supplied whole to the selected named input	s1212_01a	0	
+s1213_1	1213	`f(S)` for nonoperator lmx S — S's contents grouped within their own region and passed to one input under its contract	-	-	отложено: lmx как значение-аргумент
+s1216_1	1216	An empty or multi-field group remains one argument; the receiving method reads its contents.	books:s1198/01	-	
+s1219_1	1219	The composition operations take different numbers of explicit sources. `copy` takes one, `merge` at least two and `import` at least one.	-	-	отложено: глава о композиции
+s1226_1	1226	Checks that need no argument evaluation run first. For example, an unknown name x in `f(x := touch())` is diagnosed without calling touch.	s1194_01b	отказ	
+s1228_1	1228	Demanded actual expressions run once.	s1128_01a	0	
+s1228_2	1228	The order in which the arguments of one call are evaluated is not defined, as in C.	-	-	непроверяемо: порядок не определён; TinyCC и gcc исполняют аргументы в разном порядке
+s1228_3	1228	A failed argument stops the call and prevents body entry.	s1228_01a	0	
+s1230_1	1230	An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.	s1230_01a	0	
+s1230_2	1230	An incompatible argument fails.	s1230_01b	отказ	
+s1232_1	1232	A value from an active lexical frame is available even if the source declaration lacks an initializer.	s1232_01a	0	
+s1234_1	1234	For example, `i :int (2 * 3)` already holds `6` by the time of the call.	s1234_01a	0	
+s1234_2	1234	In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed.	books:s0911/02	-	
+s1236_1	1236	The caller’s locals do not override this source.	s1236_01a	0	
+s1236_2	1236	Without an admissible source the place remains uninitialized.	books:s1223/01	-	
+s1238_1	1238	For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included	s1238_01a	отказ	
+s1238_1	1238	For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included	s1238_01b	0	сосед: аргумент подан, в том числе ноль
+s1238_2	1238	Through a reference, compiled L3 and the interpreter check it before CODE; native L2 does not.	s1238_02a	отказ	интерпретатор отказывает; переводчик: «Tool 15 an input left out of a call through a pointer to a signature»
+s1240_1	1240	In CODE, it checks that same fact for the current call when execution reaches the statement.	s1240_01a	0	
+s1240_1	1240	In CODE, it checks that same fact for the current call when execution reaches the statement.	s1240_01b	отказ	сосед: программа останавливается с выходом 16 и словами «required: no actual supplied the input a»
+s1245_1	1245	Neither `item :int expression` nor `int(item := expression)` runs the initializer during argument passing.	books:s1242/01,s1242/02,s1242/03,s1242/04	-	
+s1259_1	1259	For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer.	s1259_01a	отказ	
+s1261_1	1261	The method can later execute the retained declaration explicitly. Each reached execution repeats the initializer and establishes or updates the corresponding place.	books:s1242/05,s1242/06	-	
+s1312_1	1312	Consequently demo returns 12, with four next calls, three body executions and final position 3.	books:s1268/01	-	
+s1314_1	1314	The named equivalent supplies the same two arguments	s1316_01a	0	

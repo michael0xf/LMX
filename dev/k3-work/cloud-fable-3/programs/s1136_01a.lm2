@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1136: «if a template specifies a default of 1 and the method specifies 2, the method keeps its 2.»
+Sig :: (n :int 1; return: int)
+M:
+    n :int 2
+    return: int
+    get:
+        return: n
+Probe:
+    return: int
+    run:
+        p :@Sig @(M\get)
+        return: p() - 2

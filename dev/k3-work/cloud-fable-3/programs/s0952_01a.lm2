@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:979: «These three independent calls leave Counter's steps equal to 12: they use 5, 2 and 5.»
+Counter:
+    steps :int 0
+Step:
+    x :int 5
+    add:
+        Counter\steps := Counter\steps + x
+Probe:
+    return: int
+    run:
+        Step\add()
+        Step\add(x := 2)
+        call(@(Step\add))
+        return: Counter\steps - 12

@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1053: «If the right operand is already a signature, its input and result contract is used.»
+SumSignature :: (int: a b; return: int)
+Again :: SumSignature
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        p :@Again @(SumContext\sum)
+        return: p(2 3) - 23

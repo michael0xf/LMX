@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1259: «For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer.»
+Count:
+    return: int
+    next:
+        return: 4
+None:
+    return: int
+    get:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: None\get(item :int Count\next())

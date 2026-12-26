@@ -1,0 +1,26 @@
+# LMX_semantics.en.md:922: «A pointer variable calls its stored target. Two pointers holding the same C address use the same parent, however their values were obtained. Copy retains that original target and parent.»
+Sig :: (n :int; return: int)
+A:
+    n :int 5
+    return: int
+    get:
+        return: n + 100
+B:
+    n :int 7
+    return: int
+    get:
+        return: n + 200
+Probe:
+    return: int
+    run:
+        p :@Sig @(A\get)
+        q :@Sig p
+        r :@Sig @(B\get)
+        if: q() != 105
+            return: 1
+        r := p
+        if: r() != 105
+            return: 2
+        if: r(1) != 101
+            return: 3
+        return: 0

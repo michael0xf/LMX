@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1194: «An unknown label or an extra argument also causes an error.» Неизвестная метка; :1226: «an unknown name x in f(x := touch()) is diagnosed without calling touch».
+Count:
+    return: int
+    touch:
+        return: 4
+F:
+    int: a b
+    return: int
+    f:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        return: F\f(1, 2, x := Count\touch())

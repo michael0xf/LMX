@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:904: «(0)x and (1)x then select different places, while bare x is ambiguous.» Сосед: голое x после второго объявления.
+Model:
+    x :int 3
+    return: int
+    read:
+        x :int 41
+        return: x
+Probe:
+    return: int
+    run:
+        return: Model\read()

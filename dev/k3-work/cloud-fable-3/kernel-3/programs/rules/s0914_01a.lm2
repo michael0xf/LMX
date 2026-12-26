@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:914: «A bare name and an explicit path to the same C use the same DATA»
+Step:
+    x :int 5
+    return: int
+    add:
+        return: x + 1
+    both:
+        if: add() != 6
+            return: 1
+        if: Step\add() != 6
+            return: 2
+        if: add(x := 2) != 3
+            return: 3
+        if: Step\add(x := 2) != 3
+            return: 4
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Step\both()

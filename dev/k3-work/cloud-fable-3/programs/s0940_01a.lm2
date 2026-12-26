@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:942: «Model\read((0)x := 5, (1)x := 8) — Supply both values to explicitly selected named positions.»
+Model:
+    x :int 1
+    x :int 2
+    return: int
+    read:
+        return: (0)x * 10 + (1)x
+Probe:
+    return: int
+    run:
+        if: Model\read((0)x := 5, (1)x := 8) != 58
+            return: 1
+        if: Model\read((1)x := 8, (0)x := 5) != 58
+            return: 2
+        if: Model\read((1)x := 8) != 18
+            return: 3
+        return: 0

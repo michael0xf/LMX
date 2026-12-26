@@ -14,10 +14,14 @@ A=${1:-$HERE/../../../build/cloud-fable-3/run/answers.tsv}
 awk -F'\t' -v OFS='\t' -v answers="$A" -v rulings="$HERE/rulings.tsv" '
 function kind(a) {
     sub(/ \| Tool: .*$/, "", a)
+    # what the tool adds after its refusal about the unit it could not print is no part of the refusal
+    sub(/ the unit as the walk left it is refused by L1Unit: .*$/, "", a); sub(/ L1Unit prints the unit as the walk left it.*$/, "", a)
     if (a == "0") return 0
     if (a ~ /^(TinyCC|gcc) refused/) return 4
     # the program stops itself with words (abort): the failure of the book told by the running program
     if (a ~ /^134 \(the exit, or the signal 6\) [a-z]/) return 2
+    # the same by an exit of its own: `16 required: no actual supplied the input a`
+    if (a ~ /^[1-9][0-9]* [a-z]/) return 2
     if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet|holds no machine code of a method whose address is taken|the arena of the Thread has no TYPE in this graph/) return 1
     if (a ~ /^Tool / || a ~ /^no answer/ || a ~ /a Thread stops/ || a ~ /^0 [a-z]/) return 2
     return 3

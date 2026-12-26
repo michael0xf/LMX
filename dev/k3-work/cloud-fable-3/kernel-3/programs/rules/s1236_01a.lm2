@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:1236: «The caller’s locals do not override this source.»
+F:
+    i :int 6
+    return: int
+    get:
+        return: i
+Probe:
+    return: int
+    run:
+        i :int 100
+        if: F\get() != 6
+            return: 1
+        if: i != 100
+            return: 2
+        return: 0

@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:922: «Two pointers holding the same C address use the same parent, however their values were obtained.» Сосед: второй указатель получает адрес присваиванием.
+Sig :: (n :int; return: int)
+A:
+    n :int 5
+    return: int
+    get:
+        return: n + 100
+Probe:
+    return: int
+    run:
+        p :@Sig @(A\get)
+        q :@Sig @(A\get)
+        q := p
+        return: q(1) - 101

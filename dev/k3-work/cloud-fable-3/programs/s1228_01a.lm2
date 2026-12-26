@@ -1,0 +1,28 @@
+# LMX_semantics.en.md:1228: «A failed argument stops the call and prevents body entry.»
+Tally:
+    n :int 0
+Bad:
+    return: int
+    boom:
+        throws: Stop
+        throw: Stop()
+F:
+    a :int
+    return: int
+    body:
+        Tally\n += 1
+        return: a
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := F\body(Bad\boom())
+        catch:
+            Stop:
+                r := 50
+        ---
+        if: Tally\n != 0
+            return: 1
+        if: r != 50
+            return: 2
+        return: 0

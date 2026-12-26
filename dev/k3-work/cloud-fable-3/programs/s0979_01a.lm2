@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:979: «Step() would execute Step itself. It would not select add automatically.»
+Counter:
+    steps :int 0
+Step:
+    x :int 5
+    add:
+        Counter\steps := Counter\steps + x
+Probe:
+    return: int
+    run:
+        Step()
+        return: Counter\steps

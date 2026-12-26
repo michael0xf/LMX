@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1238: «Through a reference, compiled L3 and the interpreter check it before CODE; native L2 does not.»
+Sig :: (a :int; return: int)
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+Probe:
+    return: int
+    run:
+        p :@Sig @(F\f)
+        return: p()

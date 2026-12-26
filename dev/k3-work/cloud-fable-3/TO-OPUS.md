@@ -1,5 +1,131 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:18. Глава 7 пройдена: 109 фраз, пять находок письмами ниже
+
+Глава 7 (:890–1323): 109 фраз, у 40 своя программа, 69 без неё, проверена 61 (60 программ), верны на всех дорогах 42. Не проверены 8: пять отложены (композиция, `context` с типом-переменной, lmx как значение-аргумент), две без числа, у одной порядок не определён.
+
+| Итог | Фраз | Что |
+| --- | ---: | --- |
+| верно | 42 | видимость и повтор объявлений, `(i)x` у входов и методов, порядок и имена аргументов, метки сигнатуры, обёртки `f((v := e))`, `required` в DATA и в CODE, кадр вызывающего, тело-аргумент, именованная форма итератора (:1314) |
+| ядро отвечает иначе | 5 | пять писем от 14:16 ниже |
+| не написано | 13 | из них 6 — одно слово переводчика: «Tool 15 an input left out of a call through a pointer to a signature» (интерпретатор эти программы исполняет верно); `call(@C)`, `Step()`, `Again :: SumSignature`, `signature(@C)`, Array указателей на методы; у интерпретатора — сигнатура без входов `f0 :: (return: int)` |
+
+Строки приёмки: 284 в `ACCEPTANCE-ROWS.tsv` (новых 62) и 29 в `ACCEPTANCE-ROWS-refused.tsv` (новых 12); все 74 новые прошли `acceptance_by_tool_wsl.sh` на малой копии. Отказы теперь берутся и из других методов (`… x in Model\read`), а программа, которая останавливается сама своим выходом со словами, записана числом (`rule_s1240_01b`, 16: «required: no actual supplied the input a»).
+
+Дальше глава 8.
+
+## 26 декабря, 14:16. Копия указателя на сигнатуру останавливает переводчик: «stopped without a reason» (Tool 14)
+
+```lmx
+Sig :: (n :int; return: int)
+A:
+    n :int 5
+    return: int
+    get:
+        return: n + 100
+Probe:
+    return: int
+    run:
+        p :@Sig @(A\get)
+        q :@Sig p
+        return: q(1) - 101
+```
+
+Фраза: `html/LMX_semantics.en.md:922` «A pointer variable calls its stored target. Two pointers holding the same C address use the same parent, however their values were obtained. Copy retains that original target and parent». Ждём 0.
+
+- Переводчик: выход 14, «the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0».
+- Интерпретатор: 0.
+
+То же, когда адрес приходит присваиванием: `q :@Sig @(A\get)`, затем `q := p` (`programs/s0922_02a.lm2`), и когда `q :@Sig` объявлен без значения. Без строки с копией (`return: p(1) - 101`) ответ верный.
+
+## 26 декабря, 14:16. Второе объявление `x` в CODE при входе `x`: C не собирается
+
+```lmx
+Model:
+    x :int 3
+    return: int
+    read:
+        x :int 41
+        return: (1)x - (0)x - 38
+Probe:
+    return: int
+    run:
+        return: Model\read()
+```
+
+Фраза: `html/LMX_semantics.en.md:904` «With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous». Ждём 0.
+
+- TinyCC: «error: redeclaration of 'x'». gcc: «error: 'x' redeclared as different kind of symbol». В C метод принимает `int x`, вторая строка тела — `int x = 41;`, а `(1)x` записан как `lm_1_x`, которого никто не объявил.
+- Интерпретатор: 0.
+
+Сосед с голым `x` после второго объявления отвергается верно на всех дорогах («the name is declared more than once at this level; write (i)name»). Два входа с одним именем в DATA (`Model\read((0)x := 5, (1)x := 8)`) тоже верны; ломается только пара «вход и локальная CODE».
+
+## 26 декабря, 14:16. Сигнатура с одним входом принимает метод с двумя: ответ 30 без отказа
+
+```lmx
+One :: (a :int; return: int)
+M:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        p :@One @(M\join)
+        return: p(3)
+```
+
+Фраза: `html/LMX_semantics.en.md:1084` «It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupies its position». Ждём отказ: у сигнатуры один вход, у метода два.
+
+- TinyCC: 30. gcc: 30. Вход `b` читается нулём: не взято ни умолчание 2, ни отказ.
+- Интерпретатор: «a place of this TYPE is not interpreted yet: @One».
+
+Это сосед известного пункта о другом порядке типов (7.5.1, `mac-numbers`, 224): там падение, здесь число без слов. Сигнатура с двумя входами тот же метод принимает и считает верно (`programs/s1084_01a.lm2`).
+
+## 26 декабря, 14:16. Интерпретатор зовёт первый из двух одноимённых методов без номера
+
+```lmx
+S:
+    return: int
+    func:
+        return: 4
+    func:
+        return: 9
+Probe:
+    return: int
+    run:
+        return: S\func()
+```
+
+Фраза: `html/LMX_semantics.en.md:1184` «An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets». Ждём отказ.
+
+- Переводчик: «Tool 11 the name is declared more than once at this level; write (i)name func in Probe\run» — верно.
+- Интерпретатор: 4.
+
+С номером обе дороги верны: `S\(1)func()` даёт 9, `S\(0)func()` даёт 4 (`programs/s1184_01a.lm2`). Двойное имя входа интерпретатор отвергает, пропускает только двойное имя метода.
+
+## 26 декабря, 14:16. Начальное значение входа берёт имя, объявленное ниже: принято на всех дорогах
+
+```lmx
+S:
+    a :int b
+    b :int 4
+    return: int
+    read:
+        return: a
+Probe:
+    return: int
+    run:
+        return: S\read()
+```
+
+Фразы: `html/LMX_semantics.en.md:906` «This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible» и :909 «An unresolved word does not retroactively become a reference because a matching declaration later appears». Ждём отказ.
+
+- TinyCC: 4. gcc: 4. Интерпретатор: 4.
+
+Значение считается в кадре вызова: при `a :int b + 1` вызов `S\read(b := 10)` отвечает 11 на всех дорогах. Так читается :918 (начальное значение с переменной вычисляется, когда понадобилось), но :906 прямо говорит, что ссылку вперёд это не разрешает. Если верно ядро, фразу :906 стоит сузить; если книга — нужен отказ. Локальная CODE, прочитанная строкой выше своего объявления, отвергается («Tool 15 A name that is not declared here is not written yet»).
+
 ## 26 декабря, 14:03. Начальное значение Array, записанное выражением, переводчик отбрасывает: нули без слов
 
 ```lmx

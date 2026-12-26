@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1041: «WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this signature.»
+WithHelper :: (x :int; Helper(internal :int 3), return: int)
+One:
+    v :int
+    return: int
+    twice:
+        return: v * 2
+Probe:
+    return: int
+    run:
+        p :@WithHelper @(One\twice)
+        return: p(4) - 8

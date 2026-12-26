@@ -1,0 +1,29 @@
+# LMX_semantics.en.md:1128: «The label count sends 3 to the first input, n. Each expression runs once.»
+Sig :: (count :int; shift :int; return: int)
+Cnt:
+    a :int 0
+    b :int 0
+    return: int
+    one:
+        Cnt\a += 1
+        return: 3
+    two:
+        Cnt\b += 1
+        return: 4
+First:
+    n :int
+    s :int
+    return: int
+    select:
+        return: n * 10 + s
+Probe:
+    return: int
+    run:
+        chosen :@Sig @(First\select)
+        if: chosen(shift := Cnt\two(), count := Cnt\one()) != 34
+            return: 1
+        if: Cnt\a != 1
+            return: 2
+        if: Cnt\b != 1
+            return: 3
+        return: 0

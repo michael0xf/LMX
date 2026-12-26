@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:1154: «signature(@C) obtains a description of callable Structure C, passed whole by reference.»
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a * 10 + b
+Other:
+    int: x y
+    return: int
+    join:
+        return: x + y
+Same :: signature(@(SumContext\sum))
+Probe:
+    return: int
+    run:
+        p :@Same @(Other\join)
+        return: p(2 3) - 5

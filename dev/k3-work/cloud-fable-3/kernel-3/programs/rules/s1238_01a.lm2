@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1238: «For a direct call the translator refuses a call that does not supply a required input, at every level, native L2 included»
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+Probe:
+    return: int
+    run:
+        return: F\f()

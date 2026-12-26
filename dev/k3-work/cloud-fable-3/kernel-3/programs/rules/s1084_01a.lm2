@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1084: «An optional or defaulted input still occupies its position.»
+Sig :: (int: a b; return: int)
+M:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        p :@Sig @(M\join)
+        return: p(3 4) - 34

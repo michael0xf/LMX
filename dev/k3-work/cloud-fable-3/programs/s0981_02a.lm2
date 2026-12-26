@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:981: «A whole-value read of a callable invokes nothing.»
+Sig :: (n :int; return: int)
+Tally:
+    calls :int 0
+Src:
+    n :int
+    return: int
+    next:
+        Tally\calls += 1
+        return: n + 4
+Probe:
+    return: int
+    run:
+        p :@Sig @(Src\next)
+        if: Tally\calls != 0
+            return: 1
+        if: p(1) != 5
+            return: 2
+        if: Tally\calls != 1
+            return: 3
+        return: 0

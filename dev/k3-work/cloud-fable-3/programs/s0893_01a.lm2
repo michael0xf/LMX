@@ -1,0 +1,24 @@
+# LMX_semantics.en.md:893: «The selected Structure is CODE; its actual parent supplies DATA. … Neither a name, a pointer nor an alternate route through the graph substitutes a different parent.»
+Sig :: (n :int; return: int)
+A:
+    n :int 5
+    return: int
+    get:
+        return: n + 100
+B:
+    n :int 7
+    return: int
+    get:
+        return: n + 200
+Probe:
+    return: int
+    run:
+        p :@Sig @(A\get)
+        q :@Sig @(B\get)
+        if: p() != 105
+            return: 1
+        if: q() != 207
+            return: 2
+        if: A\get() != 105
+            return: 3
+        return: 0

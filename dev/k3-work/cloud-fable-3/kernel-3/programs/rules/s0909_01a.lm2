@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:909: «A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors.»
+Outer:
+    k :int 6
+    Inner:
+        m :int 2
+        return: int
+        read:
+            return: k * 10 + m
+Probe:
+    return: int
+    run:
+        return: Outer\Inner\read() - 62

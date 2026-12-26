@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:906: «nor make a future CODE local available before its declaration is reached». Сосед: локальная later читается строкой выше своего объявления.
+S:
+    return: int
+    read:
+        r :int later
+        later :int 4
+        return: r
+Probe:
+    return: int
+    run:
+        return: S\read()

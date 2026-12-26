@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1186: «Variable declarations in the target DATA order its own inputs. Nested Structure definitions add no inputs.»
+F:
+    a :int
+    Helper:
+        h :int 50
+    b :int
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        return: F\join(1, 2) - 12

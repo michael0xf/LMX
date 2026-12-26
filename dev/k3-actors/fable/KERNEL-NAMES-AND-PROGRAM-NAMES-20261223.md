@@ -276,3 +276,53 @@ row, a collection, the append at a join, the seal, a transfer), and no path repl
 the block is freed when the row is dead and the collector never frees the other two alone; the kernel's C differs
 only there and the counts of rows, `pair` and the collector's cases are the same, with the allocations and the
 Reader's share measured before and after.
+
+## One row for the cells of many instances (26 Dec; speed, by Opus's word; D, mine; nothing run)
+
+speed: each cell of each instance of `[n]Model` has its own row of «address → name», 80 bytes, the values 16-24;
+for `Node {value next}` 160 of 256 bytes an instance are rows that repeat the Model's names. He reorders now
+(records first, rows after: list 16.0 → 8.9 s, tree 18.3 → 8.3; his runs). The question: may one row stand for
+the Model's cell and serve every instance?
+
+**Read:** semantics 13.7 (html/LMX_semantics.en.md :2405-2413) «A system method can obtain a name from a known
+value address through the value-address-to-name table of the arena that holds the value»; «If two slots hold the
+same address, the name table returns the same name for both»; «the write registers no separate slot name»; :2451;
+docs/DECISIONS.md #names-in-the-address-table (7 Dec: names are not in the nodes of the graph) and
+#name-goes-with-the-record (25 Dec); names.lm2 :1-12 («The key is the value address … never the address or index
+of a storage slot»); arrays.lm2 :484-517 (`instance_owner_to_ref_lmx\made`: every record of the Model copied, a
+row bound for each with the Model's spelling); interpreter.lm2 :3295 (a second maker of the same instance).
+
+**Ruled: yes, and it changes no rule.** The book and the two decisions fix the RELATION: which name the table
+answers for a value address. How many rows hold the relation is the kernel's own matter. The spelling is shared
+already; a row that answers for many addresses is still a row of the one table.
+
+**What the rule does forbid.** His formula «cell → its instance → the Model → the same position» is right only
+when «cell» is the value record's address and «position» is where that record was MADE. A lookup that goes by
+the slot — instance, index in its storage, the Model's name at that index — is the model the author refused on
+25 December: after `slots[0] := @other` the slot answers `other`'s name, and the record that left keeps its own.
+And of his two ways («the cell, or the table, must lead to instance and position») only the table: a mark in the
+record that leads to its name is a name kept in the node (#names-in-the-address-table; WALK-NOTES, place 3).
+
+**The answers that must stay, each a row of the check:**
+1. `sys.toLmx` of an Array of instances, byte for byte.
+2. A raw store into an instance's slot (`slots[k] := @other`): the slot answers `other`'s name; a record moved
+   to another slot or another instance keeps its name.
+3. A new name for one instance's field: that record only; the exact row, being newer, outranks the shared one.
+4. A new name for the Model's field after instances are made: the instances keep theirs (they are copies «with
+   their values and their names»). So the shared row holds the names as they were at the making, not a link to
+   the Model's cells.
+5. The step by name at run through a place of unknown Structure, the occurrence number of a repeated name,
+   `graph.names`: all through the one lookup, none by position.
+6. A collection: the shared row goes when none of its records is reached and holds none alive («A name's
+   presence in the index alone does not retain the value»); an address given out again never falls under an old
+   shared row. A revert cuts it by its age as any row.
+7. A copy into another arena (graph_transfer.lm2 :606, exchange, a Message): the copy is named there.
+8. Every walker of the rows knows the new form: checkpoint.lm2, collection.lm2 :373-389, ownership.lm2 :234,
+   stub.lm2 :209-225, the tables of names.lm2 and its `verify`.
+9. Both makers of an instance go the same way, or the interpreter's copy (:3295) goes.
+
+**Order (his to measure).** After the reorder: what share of the time and of the bytes the rows still take.
+Then two roads: a shorter row (a row need not be an 80-byte Structure; no lookup changes, no case above arises),
+or the shared row. The second only if the first does not give it. The author's measure is time, not bytes
+(26 Dec, on the Arrays: «это мелочи, потому что нативный код должен работать быстро»).
+**Not ruled:** the form of the shared row (a range of addresses made in one piece, or another): his.

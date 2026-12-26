@@ -39,7 +39,7 @@ L3 поддерживает изменение графа, структурны�
 Проверка, которую пишет сама программа (`satisfies`, `required`, `test`), — её собственный код и сохраняет свои правила.
 
 <a id="native-l2-addresses"></a>
-**Нативный L2.** Транслятор разрешает имена, учитывает модификаторы объявлений и проверяет известные ему требования до выпуска кода. После компиляции L2 работает с адресами, смещениями и готовыми значениями. Во время исполнения нет поиска по именам, обработки модификаторов или автоматических проверок. Для `const: a :int 5` значение `5` можно подставить прямо в вычисление. Обращаться к графу за `a` или за `const` не требуется.
+**Нативный L2.** Транслятор разрешает имена, учитывает модификаторы объявлений и проверяет известные ему требования до выпуска кода. После компиляции L2 работает с адресами, смещениями и готовыми значениями. Там, где Structure известна транслятору, поиска по именам во время исполнения нет. Шаг по имени через место, Structure которого становится известна только при исполнении, находит поле один раз, сравнивая адреса имён, и дальше использует найденный адрес. Обработки модификаторов и автоматических проверок нет. Для `const: a :int 5` значение `5` можно подставить прямо в вычисление. Обращаться к графу за `a` или за `const` не требуется.
 
 Если программа явно читает или изменяет граф, нативный L2 выполняет соответствующую операцию с памятью. Чтение и запись не отслеживаются. Имена полей остаются данными графа. Новая реализация начинает действовать после [явной компиляции](#explicit-compilation) и `endturn`.
 
@@ -140,7 +140,7 @@ L3 supports graph mutation, structural calls, arrays, pointers, tables, messages
 A check that the program itself writes (`satisfies`, `required`, `test`) is its own code and keeps its rules.
 
 <a id="native-l2-addresses"></a>
-**Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
+**Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. It performs no modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
 
 An explicit graph read or write in the program becomes the corresponding memory operation. Native L2 tracks neither reads nor writes. Field names remain graph data. An updated implementation takes effect after [explicit compilation](#explicit-compilation) and `endturn`.
 

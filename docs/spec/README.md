@@ -64,8 +64,11 @@ operand sides. A compatible ordinary method needs no duplicate implementation
 merely to register it.
 
 Modifier membership is stored in arena address sets with true entries only.
-`const` and `case` apply to immediate children. Native L2 performs no runtime
-name lookup, modifier reading or graph-access tracking.
+`const` and `case` apply to immediate children. Where the translator
+knows the Structure, native L2 performs no runtime name lookup; a step by name
+through a place whose Structure becomes known only at runtime finds the field
+once, by comparing the addresses of the names, and then uses the address it
+found. Native L2 does no modifier reading or graph-access tracking.
 
 ## Types, calls and storage
 

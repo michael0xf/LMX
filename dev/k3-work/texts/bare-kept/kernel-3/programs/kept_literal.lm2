@@ -1,0 +1,18 @@
+# a comparison with a literal at one place over two Structures: 7 > 5, 30 > 5
+KeptLiteral:
+    return: int
+    run:
+        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
+        a :@ sys.fromLmx(a_text)
+        b_text :[]char "Row:\n    m :int 2\n    n :int 30\n"
+        b :@ sys.fromLmx(b_text)
+        item :@ a
+        sum :int 0
+        i :int 0
+        while: i < 2
+            if: item\Row\n > 5
+                sum := sum + 1
+            item := b
+            i := i + 1
+        return: sum
+end: KeptLiteral

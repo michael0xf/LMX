@@ -1,0 +1,22 @@
+# the record of the field is replaced between two turns by one of the same name: the kept find fails its proof, 7 + 30
+KeptReplaced:
+    import: @layout
+    return: int
+    run:
+        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
+        a :@ sys.fromLmx(a_text)
+        b_text :[]char "Row:\n    m :int 2\n    n :int 30\n"
+        b :@ sys.fromLmx(b_text)
+        row :@KernelLmx (cast: (@KernelLmx) @(a\Row))
+        other :@KernelLmx (cast: (@KernelLmx) @(b\Row))
+        sum :int 0
+        i :int 0
+        while: i < 2
+            x :int a\Row\n
+            sum := sum + x
+            cells :@@ (cast: (@@) row\storage)
+            others :@@ (cast: (@@) other\storage)
+            cells[0] := others[1]
+            i := i + 1
+        return: sum
+end: KeptReplaced

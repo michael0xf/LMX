@@ -1,0 +1,22 @@
+# two records change places between two turns: the number holds another record, so the search is made anew and finds the same field, 7, and then 1 by its own name
+KeptMoved:
+    import: @layout
+    return: int
+    run:
+        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
+        a :@ sys.fromLmx(a_text)
+        row :@KernelLmx (cast: (@KernelLmx) @(a\Row))
+        sum :int 0
+        i :int 0
+        while: i < 2
+            x :int a\Row\n
+            if: i = 1
+                sum := sum + x
+            cells :@@ (cast: (@@) row\storage)
+            one :@ cells[0]
+            cells[0] := cells[1]
+            cells[1] := one
+            i := i + 1
+        y :int a\Row\m
+        return: sum + y
+end: KeptMoved

@@ -1,0 +1,125 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The pipe owns exactly one serialized request. While its outcome is
+# unknown leave those bytes untouched, including the id. Further typing
+# lives in the editor, never in a transport buffer.
+NcRecovery:
+    State:
+        due :uint64_t 0U
+        delay :uint64_t 0U
+        idle :uint64_t 0U
+        changed :int 0
+        queued :int 0
+        automatic :int 0
+    ---
+    tick:
+        return: int
+        begin:
+            State\changed := 0
+            State\queued := 0
+            State\automatic := 0
+            State\delay := 350U
+            State\due := 0U
+            State\idle := 0U
+            return: 1
+        mode:
+            if: NcLive\State\mask = 9
+                return: 20
+            if: (NcLive\State\mask & 2) != 0
+                return: 8
+            return: 0
+        schedule:
+            if: CmdText\view\dirty() && NcTreeDraft\State\latest = 0 && NcLive\State\submitted = 0 && State\queued = 0
+                State\queued := tick\mode()
+            return: 1
+        edited:
+            State\changed := 1
+            State\idle := sys.platform\uint64_t\read() + 450U
+            if: NcLive\State\offline || State\automatic || NcShared\State\retry
+                tick\schedule()
+            return: 1
+        missed:
+            NcLive\State\offline := 1
+            if: State\changed
+                tick\schedule()
+            return: 1
+        lost:
+            tick\missed()
+            State\due := sys.platform\uint64_t\read() + State\delay
+            if: State\delay < 2500U
+                State\delay += 350U
+            if: NcShared\State\retry = 8 || NcShared\State\retry = 20
+                State\automatic := NcShared\State\retry
+            NcTree\State\result := "Offline   Retrying same request"
+            return: 1
+        online:
+            State\changed := 0
+            State\delay := 350U
+            if: State\queued && State\queued != tick\mode()
+                State\queued := 0
+                NcTree\State\result := "Role changed   Draft kept"
+            return: 1
+        refused:
+            State\queued := 0
+            State\automatic := 0
+            State\changed := 0
+            NcLive\State\next := 0U
+            return: 1
+        # After an idle interval and a successful heartbeat, compare against
+        # the latest owner text. Only disjoint changes are merged unattended.
+        resume:
+            op :int State\queued
+            State\queued := 0
+            State\changed := 0
+            if: CmdText\view\dirty() = 0 || op != tick\mode() || NcLive\State\submitted
+                return: 1
+            if: NcTreeDraft\State\baseRevision != NcTree\State\revision
+                other :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
+                if: other = 0
+                    NcTree\State\result := "Cannot compare   Draft kept"
+                    return: 1
+                c.free(NcTreeDraft\State\latest)
+                NcTreeDraft\State\latest := other
+                NcTreeDraft\State\latestRevision := NcTree\State\revision
+                NcTreeDraft\mergeDraft\apply()
+            if: NcTreeDraft\State\latest != 0
+                return: 1
+            State\automatic := op
+            return: NcTree\query\send(op)
+        pump:
+            if: NcShared\State\phase || NcTree\State\cursor = 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: NcShared\State\retry
+                if: now < State\due
+                    return: 0
+                return: NcShared\query\send(NcShared\State\retry)
+            if: State\queued && NcLive\State\offline = 0 && now >= State\idle && NcTreeDraft\State\discard = 0 && NcTreeDraft\State\compare = 0
+                return: tick\resume()
+            return: 0
+        # The save receipt describes only the submitted text. Do not clear
+        # the dirty flag on a newer draft, even if typing finished first.
+        saved:
+            mine :[32769]char
+            follow :int State\automatic || State\queued
+            State\automatic := 0
+            State\queued := 0
+            State\changed := 0
+            if: NcTreeDraft\local\read(@mine[0]) && c.strcmp(@mine[0] NcTreeDraft\State\base) = 0
+                CmdText\State\dirty := 0
+                NcTree\State\result := "Saved"
+            else:
+                CmdText\State\dirty := 1
+                NcTree\State\result := "Saved   Newer draft kept   F2 Save"
+                if: follow
+                    tick\schedule()
+                    NcTree\State\result := "Saved   Newer draft queued"
+            return: 1
+        compare:
+            if: State\automatic
+                State\queued := State\automatic
+                State\automatic := 0
+                NcLive\State\next := 0U
+            return: 1

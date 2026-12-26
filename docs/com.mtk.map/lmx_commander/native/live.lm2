@@ -33,6 +33,7 @@ NcLive:
     tick:
         return: int
         begin:
+            NcRecovery\tick\begin()
             State\next := 0U
             State\mask := -1
             State\submitted := 0
@@ -126,7 +127,7 @@ NcLive:
             NcTreeDraft\State\baseRevision := revision
             return: 1
     # A dirty draft keeps both its original bytes and its original
-    # baseRevision. Only F2 may publish it, even after a background read.
+    # baseRevision. Only F2 or a queued offline edit may publish it.
     snapshot:
         doc :@c.cJSON
         rev :int
@@ -175,21 +176,23 @@ NcLive:
                 why :@char NcTree\field\text(doc "error")
                 if: why != 0 && c.strcmp(why "denied") = 0
                     rights\apply(0)
+                    NcRecovery\tick\refused()
                     tick\clear()
                     c.cJSON_Delete(doc)
                     return: tick\finish()
                 c.cJSON_Delete(doc)
-                State\offline := 1
+                NcRecovery\tick\missed()
                 return: tick\finish()
             rev :int NcShared\number\get(doc "revision" 2147483647)
             if: rev < NcTree\State\revision || (rev > NcTree\State\revision && snapshot\update(doc rev) = 0)
                 c.cJSON_Delete(doc)
-                State\offline := 1
+                NcRecovery\tick\missed()
                 return: tick\finish()
             same :int c.cJSON_Compare(doc (cast: (@c.cJSON) State\data) 1)
             tick\clear()
             State\data := (cast: (@) doc)
             rights\apply(NcShared\number\get(doc "mask" 15))
+            NcRecovery\tick\online()
             if: State\submitted && queue\waiting() = 0
                 State\submitted := 0
                 NcTree\State\result := "Proposal closed   Draft kept"
@@ -238,6 +241,8 @@ NcLive:
             out[0] := 0
             if: State\offline
                 c.strcpy(out "Offline   Retrying")
+                if: NcRecovery\State\queued || NcShared\State\retry = 8 || NcShared\State\retry = 20
+                    c.strcpy(out "Offline   Retrying   Draft queued")
                 return: 0
             list :@c.cJSON people\list()
             if: list = 0
@@ -360,6 +365,10 @@ NcLive:
                 if: op >= 17 && op <= 19
                     return: NcRevisions\outcome\receive(doc op)
                 if: c.strcmp(why "overlap") = 0 && rev = State\expected
+                    if: CmdText\view\dirty()
+                        c.cJSON_Delete(doc)
+                        NcTree\State\result := "Undo conflict   Draft kept"
+                        return: 1
                     tick\dismiss()
                     State\overlap := (cast: (@) doc)
                     State\target := op
@@ -378,11 +387,14 @@ NcLive:
                     NcTree\State\result := "Access denied   Refreshing role"
                 if: c.strcmp(why "staleProposal") = 0 || c.strcmp(why "unknownProposal") = 0
                     NcTree\State\result := "Proposal expired"
+                if: op = 20
+                    NcRecovery\tick\refused()
                 c.cJSON_Delete(doc)
                 return: 1
             if: op = 16 || op = 20
                 NcTree\State\result := "Role updated"
                 if: op = 20
+                    NcRecovery\tick\refused()
                     State\submitted := NcShared\number\get(doc "proposalId" 2147483647)
                     NcTree\State\result := "Proposed   Draft kept"
                 NcShared\State\phase := 0
@@ -399,6 +411,15 @@ NcLive:
             if: op = 17 || op = 18
                 NcShared\State\phase := 0
                 return: NcRevisions\outcome\receive(doc op)
+            if: CmdText\view\dirty()
+                # The user typed before an undo or acceptance arrived.
+                # Treat it as a remote revision and preserve the local bytes.
+                if: rev < NcTree\State\revision || snapshot\update(doc rev) = 0
+                    c.cJSON_Delete(doc)
+                    return: NcTree\reply\lost()
+                c.cJSON_Delete(doc)
+                NcShared\State\phase := 0
+                return: 1
             text :@char NcTreeDraft\source\read(doc)
             if: rev < NcTree\State\revision || text = 0
                 c.free(text)
@@ -620,6 +641,8 @@ NcLive:
                 return
             if: State\mask = 0
                 NcTree\State\result := "Access restored"
+            if: State\mask = 1 && mask > 1
+                NcTree\State\result := "Role updated"
             State\mask := mask
             NcTree\State\mask := mask
             if: (mask & 2) = 0

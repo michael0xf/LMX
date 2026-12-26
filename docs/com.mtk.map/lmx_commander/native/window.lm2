@@ -3348,7 +3348,10 @@ NcWindow:
                         State\popup := 0
                     dirty := 1
                 if: State\popup = 4 && NcTreeDraft\State\base != 0
-                    NcLive\tick\pump()
+                    if: NcRecovery\tick\pump()
+                        dirty := 1
+                    else:
+                        NcLive\tick\pump()
                 if: k = 0 && NcApi\tick\pump()
                     dirty := 1
                 if: NcSessions\tick\pump()

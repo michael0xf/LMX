@@ -475,7 +475,7 @@ A computed description preserves its source expressions and lexical bindings. Ea
 <a id="colon-declares"></a>
 #### 5.5.1. Structures and variables
 
-In DATA `Name: tail` creates an ordinary Structure with its written content. `timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level. The operator `i :int 5` declares a variable; an ordinary `Model:` does not impose its type on every unknown atom inside. In CODE `i := 5` writes an existing place, while call syntax requires a callable target.
+In DATA `Name: tail` creates an ordinary Structure with its written content. `timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level. The operator `i :int 5` declares a variable; an ordinary `Model:` does not impose its type on every unknown atom inside. In CODE `i := 5` writes an existing place, while call syntax requires a callable target. A head that names nothing and holds only a loop or a `retryable` block is a [label](#transfer-labels).
 
 ```lmx
 Model:
@@ -1712,7 +1712,7 @@ Calls execute within a Message. A **turn** is one scheduled unit of its executio
 | `for` | Initialize once; then repeat condition, body, and step in that order. |
 | `each` | Consume container elements or an explicitly selected iterator. |
 
-Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules.
+Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules. A [label](#transfer-labels) names a loop that states its own condition at the head, and does not apply to a body closed by `until`.
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 
@@ -1746,6 +1746,22 @@ With `redo`, execution returns to the start of the same body. The step, element 
 Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
+
+<a id="transfer-labels"></a>
+In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it.
+
+```lmx
+outer: while: i < 3
+    i += 1
+    j :int 0
+    while: j < 3
+        j += 1
+        if: j = 2
+            continue: outer
+        n += 1
+```
+
+Here `continue: outer` ends the pass of the outer loop from inside the inner one. The label is visible from the text inside its region. The loop can also stand on the next line, one level deeper than `outer:`; the graph is the same. A declared name keeps its meaning: where `outer` is a method, the form is its call.
 
 <a id="lazy-conditional-example"></a>
 #### Example. Evaluating the selected branch

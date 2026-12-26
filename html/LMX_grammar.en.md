@@ -340,7 +340,7 @@ f:
     c
 ```
 
-In all three examples, the Frame headed by `f` contains the same three ordered fields. Commas can separate them explicitly: `f(a, b, c)`. The colon creates a head-and-body form. `if:`, `int:`, `[]:` and `outerLoop:` use the same structural rule regardless of the head spelling.
+In all three examples, the Frame headed by `f` contains the same three ordered fields. Commas can separate them explicitly: `f(a, b, c)`. The colon creates a head-and-body form. `if:`, `int:`, `[]:` and `outerLoop:` use the same structural rule regardless of the head spelling. In CODE such a head can name a loop, as in `outer: while: i < 3`; [transfers](LMX_semantics.en.md#transfer-labels) such as `continue: outer` then select it.
 
 The complete head is preserved. In `i :int 5` the head is `int` and in `ptr :@Model @myModel` it is `@Model`. The part after the colon is the **tail**. The first tail contains `i := 5`, the second `ptr := @myModel`. The token `:=` is indivisible. Its colon opens no further body.
 

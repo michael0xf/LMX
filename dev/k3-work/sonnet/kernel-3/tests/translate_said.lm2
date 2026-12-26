@@ -1,0 +1,89 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# sys.translate while running says whatever stops it, in `errors`, and translates the smallest method in a product with any packages. Before this a product with
+# `packages: number` got 0 and no words: the number library was marked for an interpreter that only a product has, and naming its methods stopped the walk.
+# The case is built twice: with the number package and without it.
+Probe:
+    import: @layout
+    g_plain:
+        int: a b
+        return: int
+        plain:
+            return: a * 2 + b
+    ---
+
+TranslateSaid:
+    import: @layout
+    ShapePlain:
+        int: a b
+        return: int
+    Plain :: @ShapePlain
+    # the answer of sys.translate for a text; 0 where the text is not read or nothing is answered
+    asked:
+        source :@char
+        return: @SysTranslateFields
+        of:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            return: (cast: (@SysTranslateFields) made\storage)
+    ---
+    # the words of the first diagnostic of an answer, "" where it has none
+    words:
+        answer :@SysTranslateFields
+        return: @char
+        first:
+            if: length(answer\errors) = 0U
+                return: ""
+            items :@@ (cast: (@@) answer\errors\storage)
+            row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+            return: Tool\word\text(row\rule)
+    ---
+    return: int
+    run:
+        # the smallest method: translated while running, built by SLJIT, run
+        answer :@SysTranslateFields asked\of("Probe:\n    import: @layout\n    g_plain:\n        int: a b\n        return: int\n        plain:\n            return: a * 2 + b\n    ---\nProbe\\g_plain\\plain(1, 2)\n")
+        if: answer = 0
+            return: 10
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            c.printf("refused: %s\n" words\first(answer))
+            return: 11
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 12
+        probe :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        group :@KernelLmx SljitEmit\node_word\named(probe "g_plain")
+        fault :int 0
+        code :@ SljitEmit\method\compile(group, SljitEmit\node_word\named(group "plain"), @fault)
+        if: code = 0 || fault != 0
+            return: 13
+        made :@Plain code
+        if: made(3, 4) != Probe\g_plain\plain(3, 4)
+            return: 14
+        # a method that must be refused: the words stand in `errors`, and there is no unit
+        wrong :@SysTranslateFields asked\of("Probe:\n    import: @layout\n    g_wrong:\n        int: a b\n        return: int\n        wrong:\n            return: a + nothing_here\n    ---\nProbe\\g_wrong\\wrong(1, 2)\n")
+        if: wrong = 0
+            return: 20
+        if: length(wrong\errors) = 0U || wrong\l1 != 0
+            return: 21
+        if: c.strstr(words\first(wrong) "declared") = 0
+            c.printf("other words: %s\n" words\first(wrong))
+            return: 22
+        # `**` while running: translated, or refused by words; never silence
+        powered :@SysTranslateFields asked\of("Probe:\n    import: @layout\n    g_powered:\n        int: a b\n        return: int\n        powered:\n            return: a ** 2 + b\n    ---\nProbe\\g_powered\\powered(1, 2)\n")
+        if: powered = 0
+            return: 30
+        if: length(powered\errors) != 0U
+            c.printf("** refused while running: %s\n" words\first(powered))
+        else:
+            c.printf("** translated while running\n")
+        c.printf("translate said: the smallest method runs as in C; the wrong one is refused: %s\n" words\first(wrong))
+        return: 0

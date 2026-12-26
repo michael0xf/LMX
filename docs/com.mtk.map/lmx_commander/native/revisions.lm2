@@ -100,6 +100,9 @@ NcRevisions:
             NcTree\State\result := "Revision unavailable"
             if: (op = 17 && rev != State\base) || (why != 0 && c.strcmp(why "staleRevision") = 0)
                 NcTree\State\result := "Revision changed   F6 Reload history"
+            message :@char NcTree\diagnostic\owner(why)
+            if: message != 0
+                NcTree\State\result := message
             if: why != 0 && c.strcmp(why "denied") = 0
                 NcTree\State\result := "Access denied"
             c.cJSON_Delete(doc)

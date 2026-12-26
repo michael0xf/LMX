@@ -331,16 +331,44 @@ MixRoute:
             operation :@char MixWire.string\read(args "op")
             if: operation != 0 && (c.strcmp(operation "members") = 0 || c.strcmp(operation "imageGet") = 0 || c.strcmp(operation "version") = 0 || c.strcmp(operation "revisions") = 0 || MixWire.readQuery\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
                 return: MixRoute.action\run(s job peer route base)
-            old :@char MixReceipts.request\lookup(s peer job\id job\input)
+            target :int 0
+            approval :@char 0
+            if: operation != 0 && (c.strcmp(operation "reserveReceipts") = 0 || c.strcmp(operation "receiptStatus") = 0)
+                if: s\name != s\peer || via != 0 || MixWire.field\get(args "path") != 0 || MixWire.field\get(args "cursor") != 0
+                    return: MixWire.failure\reply(job\id "denied")
+                if: c.strcmp(operation "receiptStatus") = 0
+                    return: MixWire.local\reply(job\id MixReceipts.status\describe(s 0))
+                target := MixWire.number\read(args "slots" -1)
+                if: target = 0
+                    target := -1
+                # Prepare an answer before allocating the indexes. It is
+                # replayable regardless of how many volatile reads were cached.
+                answer :@c.cJSON c.cJSON_CreateObject()
+                if: answer != 0 && c.cJSON_AddBoolToObject(answer "ok" 1) != 0 && c.cJSON_AddNumberToObject(answer "slots" target) != 0
+                    approval := MixWire.packet\render(job\id answer 0)
+                c.cJSON_Delete(answer)
+                if: approval = 0
+                    return: MixWire.local\reply(job\id MixReceipts.status\describe(s "receiptMemory"))
+            old :@char MixReceipts.admission\lookup(s peer job\id job\input target)
             if: old != 0
+                c.free(approval)
                 if: c.strncmp(old "message:" 8U) = 0
                     return: old
-                refusal :@char MixWire.failure\reply(job\id old)
+                refusal :@char 0
+                if: c.strcmp(old "receiptLimit") = 0 || c.strcmp(old "receiptBudget") = 0 || c.strcmp(old "receiptMemory") = 0 || c.strcmp(old "badReceiptCapacity") = 0
+                    refusal := MixWire.local\reply(job\id MixReceipts.status\describe(s old))
+                else:
+                    refusal := MixWire.failure\reply(job\id old)
                 c.free(old)
                 return: refusal
             if: MixReceipts.storage\pending(s) = 0
-                return: MixWire.failure\reply(job\id "receiptLimit")
-            result :@char MixRoute.action\run(s job peer route base)
+                c.free(approval)
+                return: MixWire.local\reply(job\id MixReceipts.status\describe(s "receiptMemory"))
+            result :@char approval
+            if: target = 0
+                result := MixRoute.action\run(s job peer route base)
+            else:
+                job\recorded := MixJournal\State\writer != 0
             if: job\forwarded
                 MixReceipts.result\save(s 0)
                 return: result

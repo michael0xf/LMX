@@ -385,7 +385,10 @@ NcLive:
                     return: NcTree\reply\lost()
                 NcShared\State\phase := 0
                 if: op = 41 || op = 42
+                    NcTree\State\result := NcTree\diagnostic\owner(why)
                     c.cJSON_Delete(doc)
+                    if: NcTree\State\result != 0
+                        return: NcImages\view\close()
                     return: NcImages\view\fail()
                 if: op >= 17 && op <= 19
                     return: NcRevisions\outcome\receive(doc op)
@@ -398,7 +401,9 @@ NcLive:
                     State\overlap := (cast: (@) doc)
                     State\target := op
                     return: 1
-                NcTree\State\result := "Refused by owner"
+                NcTree\State\result := NcTree\diagnostic\owner(why)
+                if: NcTree\State\result = 0
+                    NcTree\State\result := "Refused by owner"
                 if: c.strcmp(why "nothingToUndo") = 0
                     NcTree\State\result := "Nothing to undo"
                 if: c.strcmp(why "nothingToRedo") = 0

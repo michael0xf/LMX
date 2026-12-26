@@ -125,7 +125,9 @@ NcDocuments:
                 if: why = 0 || c.strcmp(why "offline") = 0 || c.strcmp(why "outcomeUnknown") = 0
                     c.cJSON_Delete(doc)
                     return: NcTree\reply\lost()
-                NcTree\State\result := "Refused by owner"
+                NcTree\State\result := NcTree\diagnostic\owner(why)
+                if: NcTree\State\result = 0
+                    NcTree\State\result := "Refused by owner"
                 if: c.strcmp(why "denied") = 0
                     NcTree\State\result := "Access denied"
                 if: c.strcmp(why "badTitle") = 0

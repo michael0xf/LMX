@@ -1,5 +1,6 @@
 include: "<stdlib.h>"
 include: "<string.h>"
+include: "<cJSON.h>"
 
 # One ledger per owner. Only the owner writes it during its turn. Each
 # pair of slots holds (peer NUL id NUL input NUL) and a separate reply.
@@ -14,6 +15,7 @@ MixReceipts:
         end :size_t 0U
         used :size_t 0U
         held :size_t 0U
+        capacity :int 4096
     ---
     storage:
         s :@Service
@@ -25,6 +27,7 @@ MixReceipts:
             state :@Ledger (cast: (@Ledger) Arrays.duplicate_fields_to_ref_lmx\made(model))
             if: state = 0
                 return: 0
+            state\capacity := 4096
             state\slots := (cast: (@@char) c.calloc(8192U sizeof(@)))
             state\scopes := (cast: (@@) c.calloc(4096U sizeof(@)))
             if: state\slots = 0 || state\scopes = 0
@@ -112,11 +115,61 @@ MixReceipts:
                 else:
                     i += 2U
             return: removed
+    # One increment adds 4096 receipt pairs and 32 MiB of headroom. Only
+    # index storage is allocated up front. Keep room for the doc/handle
+    # rows of an int-sized checkpoint, even at the largest valid multiple.
+    space:
+        s :@Service
+        return: int
+        following:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state\capacity >= 2147479552
+                return: 0
+            return: state\capacity + 4096
+    status:
+        s :@Service
+        issue :@char
+        return: @c.cJSON
+        describe:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            limit :size_t (cast: (size_t) state\capacity)
+            result :@c.cJSON 0
+            if: issue = 0
+                result := c.cJSON_CreateObject()
+                if: result != 0
+                    c.cJSON_AddBoolToObject(result "ok" 1)
+                    c.cJSON_AddNumberToObject(result "used" (state\end / 2U))
+                    c.cJSON_AddNumberToObject(result "bytes" state\used)
+            else:
+                result := MixWire.error\make(issue 0)
+                message :@char "No free receipts. Ask the owner to add space in Mix, then retry the original request."
+                if: c.strcmp(issue "receiptBudget") = 0
+                    message := "Receipt byte budget exhausted. Ask the owner to add space in Mix, then retry the original request."
+                if: c.strcmp(issue "receiptMemory") = 0
+                    message := "Not enough memory for receipts. Free memory on the owner and retry the original request."
+                if: c.strcmp(issue "badReceiptCapacity") = 0
+                    message := "Check receiptStatus. Use nextSlots as the target for reserveReceipts."
+                if: result != 0
+                    c.cJSON_AddStringToObject(result "message" message)
+            if: result != 0
+                c.cJSON_AddNumberToObject(result "slots" state\capacity)
+                c.cJSON_AddNumberToObject(result "nextSlots" space\following(s))
+                c.cJSON_AddNumberToObject(result "byteLimit" (limit * 8192U))
+            return: result
     request:
         s :@Service
         peer :@char
         id :@char
         input :@char
+        return: @char
+        lookup:
+            return: MixReceipts.admission\lookup(s peer id input 0)
+    admission:
+        s :@Service
+        peer :@char
+        id :@char
+        input :@char
+        target :int
         return: @char
         lookup:
             state :@Ledger (cast: (@Ledger) s\ledger)
@@ -148,16 +201,33 @@ MixReceipts:
                 if: slots[hit + 1U] = 0
                     return: c.strdup("receiptLimit")
                 return: c.strdup(slots[hit + 1U])
-            # Before admission keep room for a maximum HTTP reply (4 MiB
-            # plus NUL) within the 32 MiB budget. Only actual bytes count
-            # after save. The duplicate check above works even when full.
+            # Check the original id before a resize. The owner's reserve
+            # command takes its own receipt in the new space. Neither a
+            # stale target nor an allocation failure changes the table.
             n :size_t c.strlen(input) + 1U
             bytes :size_t a + b + n
-            if: i >= 8192U || state\used + bytes + 4194305U > 33554432U
-                return: c.strdup("receiptLimit")
+            if: target = 0
+                limit :size_t (cast: (size_t) state\capacity)
+                if: i >= limit * 2U
+                    return: c.strdup("receiptLimit")
+                # Reserve the largest reply (4 MiB plus a trailing zero).
+                if: state\used + bytes + 4194305U > limit * 8192U
+                    if: s\job = 0
+                        return: c.strdup("receiptLimit")
+                    return: c.strdup("receiptBudget")
+            else:
+                if: target != space\following(s)
+                    return: c.strdup("badReceiptCapacity")
             copy :@char (cast: (@char) c.malloc(bytes))
             if: copy = 0
-                return: c.strdup("receiptLimit")
+                if: s\job = 0
+                    return: c.strdup("receiptLimit")
+                return: c.strdup("receiptMemory")
+            if: target != 0
+                if: MixCheckpoint.capacity\grow(s target) = 0
+                    c.free(copy)
+                    return: c.strdup("receiptMemory")
+                slots := state\slots
             c.memcpy(copy peer a)
             c.memcpy(copy + a, id, b)
             c.memcpy(copy + a + b, input, n)

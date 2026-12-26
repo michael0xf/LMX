@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2970: «A const primitive or reference … are also eligible.»; :2987: «Use exposes limit, Settings, and Tool … Access to width and value still goes through their Structures.»
+Library:
+    const: limit :int 10
+    counter :int 0
+    Settings:
+        width :int 2
+Other:
+    Tool:
+        value :int 3
+Use:
+    import: @Library @Other
+    return: int
+    run:
+        return: limit + Settings\width + Tool\value
+Probe:
+    return: int
+    run:
+        return: Use\run() - 15

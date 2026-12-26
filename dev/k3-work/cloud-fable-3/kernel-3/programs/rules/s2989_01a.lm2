@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:2989: «Import keeps each declaration's identity, contents, and physical parent. An imported method therefore uses its original DATA and lexical context.»
+Library:
+    Calc:
+        k :int 5
+        return: int
+        get:
+            return: k
+Use:
+    import: @Library
+    return: int
+    run:
+        if: Calc\get() != 5
+            return: 1
+        Library\Calc\k := 9
+        if: Calc\k != 9
+            return: 3
+        if: Calc\get(4) != 4
+            return: 4
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Use\run()

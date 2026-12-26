@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2697: «a call may name it: identity(T := type(x), x)»
+Probe:
+    return: int
+    run:
+        x :int 7
+        return: identity(T := type(x), x) - 7

@@ -1,0 +1,31 @@
+# LMX_semantics.en.md:3210: «A no-result callable produces no synthetic reply or application ACK.»
+Box:
+    turns :int 0
+    calls :int 0
+    replies :int 0
+Proc:
+    v :int
+    bump:
+        Box\calls := Box\calls + v
+Take:
+    value :int
+    note:
+        Box\replies := Box\replies + 1
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Proc\bump(3)
+                answer:
+                    Take\note
+        if: Box\turns < 12
+            sys.endturn()
+        if: Box\calls != 3
+            return: 1
+        if: Box\replies != 0
+            return: 2
+        return: 0

@@ -1,0 +1,63 @@
+rule	line	phrase	program	expected	note
+s2634_1	2634	Application code calls `map`, `partial`, `bracket`, and the other public names directly.	s2697_01a	0	функциональной библиотеки в ядре 222 нет: пробы `identity`, `record`, `some`, `replaceRange` дают «не написано»
+s2646_1	2646	The ordinary library call `record(x)` retains the prepared record of x under the contract of `FxRecordOperands\record`.	s2646_01a	0	«Tool 15 A call of a method reached through a path is not written yet. record»
+s2650_1	2650	A **callable factory** is a method that constructs and returns another callable Structure.	books:s2607/02,s2607/03	-	
+s2662_1	2662	Maybe stores a presence flag, present, and a reference to the value record. … Zero, null, empty string, and empty Array are present values.	s2662_01a	0	«Tool 11 the TYPE of the place names nothing FxMaybe»
+s2676_1	2676	Method catalog by purpose (таблицы :2680–2802: около девяноста методов)	-	-	не проверено: библиотека не написана, а записи вызова большинства методов книга не показывает
+s2691_1	2691	`partial` — Capture a prefix of length 0..N and retain the exact residual signature; a full prefix yields a thunk.	books:s2643/01	-	
+s2697_1	2697	`identity(T arg)` — Return `arg` with declared type `T`. `T` is supplied automatically from `arg`, as in `identity(x)`; a call may name it: `identity(T := type(x), x)`.	s2697_01a	0	«Tool 15 A call of a method reached through a path is not written yet. identity»
+s2697_1	2697	`identity(T arg)` — Return `arg` with declared type `T`. `T` is supplied automatically from `arg`, as in `identity(x)`; a call may name it: `identity(T := type(x), x)`.	s2697_01b	0	то же с названным `T`
+s2788_1	2788	`then`, `|`, `times`, `atLeast` and `atMost` each have one left and one right argument; suffix optional has only a left argument.	books:s2643/02	-	
+s2807_1	2807	`replaceRange(target, begin, end, values)` replaces `[begin,end)` and returns the same target.	s2807_01a	0	«Tool 15 This word of the language is not written yet. replaceRange»
+s2807_2	2807	`splice` changes the same range but returns the removed elements.	books:s2772/01,s2772/02,s2772/03	-	
+s2816_1	2816	`hasPrefix` accepts a Pattern or literal text and returns 1 exactly when a permitted candidate starts at 0. `hasSuffix` returns 1 when a permitted candidate at any valid start ends at source end.	books:s2781/01,s2781/02	-	
+s2827_1	2827	Captured states stay independent where the operation requires it.	books:s2790/01	-	
+s2843_1	2843	For element-wise assignment, `(a b c) := producer()` lets the selected operation consume the returned Array’s corresponding elements without an extra `copy`.	s2843_01a	0	переводчик: «Tool 11 the two sides of a group assignment have different numbers of places»; интерпретатор: «an assignment of this form is not interpreted yet». Письмо от 14:49
+s2843_1	2843	For element-wise assignment, `(a b c) := producer()` lets the selected operation consume the returned Array’s corresponding elements without an extra `copy`.	s2843_01b	0	сосед: справа локальный Array; тот же отказ
+s2846_1	2846	Names distinguish the operations: `replaceRange` returns the mutated target, `splice` returns removed elements, and text `replace` returns new text.	books:s2790/03	-	
+s2856_1	2856	Preserving behavior requires more than the signature's types: it also needs F's actual input declarations (раздел 15.2 до :2950)	books:s2823/01,s2823/02,s2823/03,s2823/04,s2823/06,s2889/01,s2889/03,s2898/01	-	адаптеры не написаны
+s2957_1	2957	Dense data must contain complete rows: the total cell count is divisible by the column count.	books:s2922/01	-	
+s2961_1	2961	Reusing a check's result requires its stated dependencies to remain valid.	books:s2922/02	-	
+s2968_1	2968	An `import` record may be stored in DATA, but it acts only when reached by the consumer.	books:s2933/01	-	
+s2970_1	2970	A `const` primitive or reference and a root name created by `name :: signature` are also eligible.	s2970_02a	0	постоянная и две Structure из двух источников: переводчик верно; интерпретатор «a name that no place of the method has is not interpreted yet»
+s2970_1	2970	A `const` primitive or reference and a root name created by `name :: signature` are also eligible.	s2970_01a	0	импортировано имя сигнатуры: «Tool 11 the TYPE of the place names nothing Sig in Use\run». Письмо от 14:49
+s2970_2	2970	Ordinary mutable primitive/reference places are excluded, and nested names are not lifted out of an imported Structure.	s2970_01b	отказ	отказ словами «не написано»: «Tool 15 A name that is not declared here is not written yet. width»
+s2987_1	2987	Use exposes `limit`, `Settings`, and `Tool`, while `counter` remains outside that imported namespace.	books:s2933/02	-	
+s2989_1	2989	Import keeps each declaration's identity, contents, and physical parent. An imported method therefore uses its original DATA and lexical context.	s2989_01a	0	
+s3012_1	3012	The three imported root names are `PrioritiesTemplate`, `PrioritySignature`, and `Priorities`. The mutable reference `selected` is not imported.	s2970_01a	0	имя сигнатуры после импорта не принято как тип
+s3016_1	3016	Sources are consumed in their explicit order. `import(@A @B)` supplies two whole sources.	s3016_01b	0	переводчик верно; интерпретатор «a name that no place of the method has is not interpreted yet»
+s3016_2	3016	Repeated named fields remain distinct occurrences. An ambiguous reference needs a prefix. Import has no merge-overlay rule.	s3016_01a	отказ	
+s3021_1	3021	`sys.toLmx(@S)` receives a reference to the named Structure S and writes its current clean graph.	-	-	не проверено: книга не называет тип результата `sys.toLmx`
+s3025_1	3025	Blank lines appear only at intended complete document-root boundaries.	books:s2986/01	-	
+s3038_1	3038	The interpreter checks the operations it reaches; branches, deferred defaults and tests are processed as the executing operation requires them.	books:s3001/01	-	
+s3050_1	3050	An ordinary method call runs inside the current Message; it does not create a separate Thread.	-	-	непроверяемо
+s3055_1	3055	A Thread is admitted wherever a Message is required; accessing its additional execution fields requires the Thread type.	books:s3020/01	-	
+s3066_1	3066	An executing Message has FIFO mail and at most one active turn.	s3159_01a	0	
+s3070_1	3070	Native code never enters the interpreter.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s3091_1	3091	Three relationships must be kept separate: lexical parent, storage owner, reachability	books:s3054/01,s3054/02	-	
+s3114_1	3114	An **eternal branch** is a sealed branch qualified by both `independent` and `immutable`.	books:s3085/01,s3085/02	-	
+s3132_1	3132	Before a Message moves to a new supervising parent, every eternal-branch owner used by that Message or its descendants must remain the using Message itself or an ancestor in its new Message chain.	books:s3097/01,s3097/02	-	
+s3155_1	3155	To mutate one value safely, send its owner the complete operation. From zero, requests `add(2)` and `add(5)` produce 7 in either admitted order.	s3155_01a	0	
+s3159_1	3159	Outgoing letters remain staged during a turn. A successful boundary publishes them in staging order	s3159_01a	0	
+s3164_1	3164	For an executing Message, only user code sets `success`.	books:s3129/01	-	
+s3168_1	3168	Each parent services only the physical addressees in its own `Thread.children`; each child repeats that cascade for its descendants. (раздел 15.9 до :3175)	books:s3129/02,s3129/03,s3129/04,s3129/05	-	
+s3182_1	3182	The execution-mode rules determine whether checking is automatic or requires an explicit call.	books:s3145/01	-	
+s3198_1	3198	`answer` — Prepared destinations for the calls' results.	s3198_01b	0	
+s3198_1	3198	`answer` — Prepared destinations for the calls' results.	s3198_01a	0	адресат — метод, всё тело которого `Box\n += value`: «Tool 11 answer: leads to what is no method add». Письмо от 14:49
+s3208_1	3208	Each ask executes its selected callable once. Its one source result is sent to every explicitly prepared answer destination; each recipient then performs its own ordinary call.	s3208_01a	0	
+s3208_2	3208	Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap.	s3208_01b	0	
+s3210_1	3210	A no-result callable produces no synthetic reply or application ACK.	s3210_01a	0	
+s3214_1	3214	Before sending, arguments, signatures, result routes to answer and declared exits are checked.	-	-	не проверено
+s3220_1	3220	Original request cannot be delivered — `undelivered` gets its original recipient and already formed arguments. Wait expires — `unanswered` receives the original request's data, timing, and state.	-	-	не проверено: письмо своему Thread всегда доставляется
+s3222_1	3222	Declared throw — The associated ordinary catch receives its name and payload.	s3222_01a	0	
+s3228_1	3228	In DATA, `timeout: ms: time :int 500` gives the path `timeout\ms\time`. In CODE the same headed form calls `timeout`.	-	-	не проверено
+s3232_1	3232	`post`, `send`, and `receive` share one inbox and one publication/ownership mechanism.	-	-	не проверено: книга не показывает записи `send` и `receive`
+s3239_1	3239	One getPixel request with three answer destinations means one source execution, one original reply, and three result deliveries.	s3208_01a	0	
+s3245_1	3245	A final send followed by user `success := 1` still uses successful-turn publication.	-	-	не проверено
+s3248_1	3248	Mix marks and overlapping intervals (раздел 15.12)	books:s3215/01	-	
+s3271_1	3271	WorldWideMix placement and navigation (раздел 15.13)	books:s3261/01,s3261/02	-	
+s3294_1	3294	Coordinating prefixes and maintaining mirrors (раздел 15.14)	books:s3283/01	-	
+s3309_1	3309	A live application interface for agents (раздел 15.15)	books:s3320/01,s3320/02,s3320/03	-	
+s3420_1	3420	HTTP and external services (раздел 15.16)	books:s3371/01,s3387/01	-	
+s3468_1	3468	Authentication, authority, and protected values (раздел 15.17)	-	-	непроверяемо: в STATEMENTS.tsv так же
+s3505_1	3505	Cryptographic values and providers; cryptographic operations (разделы 15.18–15.19)	books:s3527/01	-	остальное в STATEMENTS.tsv «непроверяемо»

@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:2970: «Ordinary mutable primitive/reference places are excluded, and nested names are not lifted out of an imported Structure.» Сосед: вложенное имя width без пути.
+Library:
+    const: limit :int 10
+    Settings:
+        width :int 2
+Use:
+    import: @Library
+    return: int
+    run:
+        return: width
+Probe:
+    return: int
+    run:
+        return: Use\run()

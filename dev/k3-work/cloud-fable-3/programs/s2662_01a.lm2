@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:2662: «Maybe stores a presence flag, present, and a reference to the value record. … The result has the declared container type, including @FxMaybe or @FxResult.»; :2664: «Zero, null, empty string, and empty Array are present values.»
+Probe:
+    return: int
+    run:
+        m :@FxMaybe some(0)
+        if: m\present != 1
+            return: 1
+        return: 0

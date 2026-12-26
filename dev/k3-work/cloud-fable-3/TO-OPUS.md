@@ -1,5 +1,119 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:50. Глава 15 пройдена: 58 строк, четыре находки письмами ниже
+
+Глава 15 (:2627–3559) идёт крупнее прежних: 58 строк таблицы, у 27 свои программы, 31 без них, проверена 21 (21 программа), верны 9. Причина в самой главе:
+
+- Раздел 15.1 (функциональная библиотека) и 15.2 (адаптеры) в ядре 222 не написаны. Пробы пяти записей, которые книга приводит дословно (`identity(x)`, `identity(T := type(x), x)`, `record(x)`, `some(0)` с `@FxMaybe`, `replaceRange(target, begin, end, values)`), все дают «не написано». Каталог из примерно девяноста методов (:2680–2802) одной строкой: записи вызова большинства из них книга не показывает.
+- Разделы 15.12–15.19 (Mix, WorldWideMix, живой интерфейс, HTTP, ключи) записаны по одной строке на раздел со ссылкой на готовые программы; в `STATEMENTS.tsv` там в основном «непроверяемо».
+- Импорт (15.3.2): постоянная и Structure из двух источников, `import(@A @B)`, свои DATA у импортированного метода, отказ на двойном имени — верно у переводчика; интерпретатор импорта не знает («a name that no place of the method has is not interpreted yet»).
+- Письма (15.11) проверены программами, которые сами шлют `post` своему Thread и смотрят ответ через несколько ходов. Верно: один запрос с тремя адресатами исполняется один раз и доставляется трижды; два запроса и два адресата — два исполнения, каждому адресату оба ответа; процедура ответа не шлёт; объявленный отказ приходит в `catch` с данными; `add(2)` и `add(5)` дают 7; три письма одного хода исполняются в порядке отправки и не раньше конца хода. У этих программ дорога «вызов письмом» не применима, итог поставлен рукой, в приёмку идёт одна строка на программу (7 строк).
+
+Строки приёмки: 379 и 40; новые проверены `acceptance_by_tool_wsl.sh`.
+
+Дальше главы 16 и 17, затем книга грамматики.
+
+## 26 декабря, 14:49. Адресат `answer:` с телом из одного составного присваивания: «leads to what is no method»
+
+```lmx
+Box:
+    n :int 0
+Calc:
+    return: int
+    seven:
+        return: 7
+Take:
+    value :int
+    add:
+        Box\n += value
+Probe:
+    run:
+        me :@ Thread.ref_lmx\current()
+        post:
+            ask:
+                me\Calc\seven()
+            answer:
+                Take\add
+```
+
+Фразы: `html/LMX_semantics.en.md:3198` «`answer` — Prepared destinations for the calls' results» и :3208 «each recipient then performs its own ordinary call». Ждём: `Box\n` становится 7.
+
+- Переводчик: «Tool 11 answer: leads to what is no method add in Probe\run».
+
+С телом `Box\n := Box\n + value` та же программа отвечает верно (`programs/s3198_01b.lm2`), и прямой вызов `Take\add(2)` с телом `+=` тоже верен. Полная программа с ходами: `programs/s3198_01a.lm2`.
+
+## 26 декабря, 14:49. Импортированное имя сигнатуры не принято как тип
+
+```lmx
+Library:
+    Sig :: (n :int; return: int)
+Impl:
+    n :int
+    return: int
+    twice:
+        return: n * 2
+Use:
+    import: @Library
+    return: int
+    run:
+        p :@Sig @(Impl\twice)
+        return: p(4) - 8
+```
+
+Фраза: `html/LMX_semantics.en.md:2970` «A `const` primitive or reference and a root name created by `name :: signature` are also eligible»; пример :2995–3012 импортирует `PrioritySignature`. Ждём 0 от `Use\run()`.
+
+- Переводчик: «Tool 11 the TYPE of the place names nothing Sig in Use\run».
+- Интерпретатор: «a place of this TYPE is not interpreted yet: @Sig».
+
+Та же сигнатура, объявленная и использованная внутри одной Structure, верна. Постоянная и вложенные Structure из того же `import` видны (`programs/s2970_02a.lm2`).
+
+## 26 декабря, 14:49. `@Calc` отвергается, когда в DATA у Structure есть описание результата
+
+```lmx
+Calc:
+    k :int 5
+    return: int
+Probe:
+    return: int
+    run:
+        p :@ @Calc
+        if: p != @Calc
+            return: 2
+        return: 0
+```
+
+Фраза: `html/LMX_semantics.en.md:2279` «Prefix `@` takes the address of a variable's place, or the address of a directly named Structure itself». Ждём 0.
+
+- Переводчик: «Tool 11 a named block that has no value stands where a value is due Calc in Probe\run».
+- Интерпретатор: 0.
+
+Без строки `return: int` (даже с методом внутри) адрес берётся верно (`programs/s2279_02b.lm2`). Те же слова переводчика стоят в `STATEMENTS.tsv` у `s0983/02a` (`p :@ @Inner`), там это записано как «иначе».
+
+## 26 декабря, 14:49. `(a b c) := producer()` отвергается по числу мест
+
+```lmx
+Src:
+    return: [3]int
+    three:
+        xs :[3]int [4 5 6]
+        return: xs
+Probe:
+    return: int
+    run:
+        a :int 0
+        b :int 0
+        c :int 0
+        (a b c) := Src\three()
+        return: a + b + c - 15
+```
+
+Фраза: `html/LMX_semantics.en.md:2843` «For element-wise assignment, `(a b c) := producer()` lets the selected operation consume the returned Array’s corresponding elements without an extra `copy`». Ждём 0.
+
+- Переводчик: «Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) three in Probe\run».
+- Интерпретатор: «an assignment of this form is not interpreted yet».
+
+То же, когда справа стоит локальный Array: `(a b c) := xs` (`programs/s2843_01b.lm2`). Группа значений справа и Structure справа (`(a b) := Pair`) верны.
+
 ## 26 декабря, 14:41. Отзываю письмо о `Point := 5`: по :2496 это запись в поле, переводчик прав
 
 Письмо «`Point := 5`: переводчик пишет 5 в первое поле Structure» (глава 9) было моей ошибкой чтения. Глава 14 говорит прямо: `html/LMX_semantics.en.md:2496` «A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position». У `Point` одно поле, значит `Point := 5` пишет его; фраза :1653 о постоянной привязке имени с этим не спорит — имя стоит за ту же Structure. Если находка уже роздана, её стоит снять.

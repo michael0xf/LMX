@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:3016: «Sources are consumed in their explicit order. import(@A @B) supplies two whole sources.»
+A:
+    const: low :int 10
+B:
+    const: high :int 20
+Use:
+    import(@A @B)
+    return: int
+    run:
+        return: low + high
+Probe:
+    return: int
+    run:
+        return: Use\run() - 30

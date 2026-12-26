@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:3155: «To mutate one value safely, send its owner the complete operation. From zero, requests add(2) and add(5) produce 7 in either admitted order.»
+Box:
+    turns :int 0
+    total :int 0
+Acc:
+    n :int
+    add:
+        Box\total := Box\total + n
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Acc\add(2)
+            post:
+                ask:
+                    me\Acc\add(5)
+        if: Box\turns < 12
+            sys.endturn()
+        return: Box\total - 7

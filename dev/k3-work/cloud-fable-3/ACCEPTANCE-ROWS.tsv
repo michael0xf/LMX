@@ -350,6 +350,8 @@ rule_s2422_01a	../programs/rules/s2422_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2422_01a_interpreted	../programs/rules/s2422_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2426_01b	../programs/rules/s2426_01b.lm2	Probe\run	0	LMX_semantics.en.md:2426: The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.
 rule_s2426_01b_interpreted	../programs/rules/s2426_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2279_02b	../programs/rules/s2279_02b.lm2	Probe\run	0	LMX_semantics.en.md:2279: Prefix `@` takes the address of a variable's place, or the address of a directly named Structure itself.
+rule_s2279_02b_interpreted	../programs/rules/s2279_02b_interpreted.lm2	-	0	the same in the interpreter
 rule_s2458_01a	../programs/rules/s2458_01a.lm2	Probe\run	0	LMX_semantics.en.md:2448: Initialized named graph field `S\x` — Change the value in that existing typed source record
 rule_s2458_01a_interpreted	../programs/rules/s2458_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2451_01a	../programs/rules/s2451_01a.lm2	Probe\run	0	LMX_semantics.en.md:2451: For example, with `slots :@[]@ @S`, `slots[n] := replacementAddress` changes the held address.
@@ -366,3 +368,12 @@ rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2496_01a	../programs/rules/s2496_01a.lm2	Probe\run	0	LMX_semantics.en.md:2496: A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. … T…
 rule_s2496_01a_interpreted	../programs/rules/s2496_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2989_01a	../programs/rules/s2989_01a.lm2	Probe\run	0	LMX_semantics.en.md:2989: Import keeps each declaration's identity, contents, and physical parent. An imported method therefore uses its original DATA and lexical context.
+rule_s2989_01a_interpreted	../programs/rules/s2989_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3159_01a	../programs/rules/s3159_01a.lm2	Probe\run	0	LMX_semantics.en.md:3066: An executing Message has FIFO mail and at most one active turn.
+rule_s3155_01a	../programs/rules/s3155_01a.lm2	Probe\run	0	LMX_semantics.en.md:3155: To mutate one value safely, send its owner the complete operation. From zero, requests `add(2)` and `add(5)` produce 7 in either admitted order.
+rule_s3198_01b	../programs/rules/s3198_01b.lm2	Probe\run	0	LMX_semantics.en.md:3198: `answer` — Prepared destinations for the calls' results.
+rule_s3208_01a	../programs/rules/s3208_01a.lm2	Probe\run	0	LMX_semantics.en.md:3208: Each ask executes its selected callable once. Its one source result is sent to every explicitly prepared answer destination; each recipient then perfo…
+rule_s3208_01b	../programs/rules/s3208_01b.lm2	Probe\run	0	LMX_semantics.en.md:3208: Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap.
+rule_s3210_01a	../programs/rules/s3210_01a.lm2	Probe\run	0	LMX_semantics.en.md:3210: A no-result callable produces no synthetic reply or application ACK.
+rule_s3222_01a	../programs/rules/s3222_01a.lm2	Probe\run	0	LMX_semantics.en.md:3222: Declared throw — The associated ordinary catch receives its name and payload.

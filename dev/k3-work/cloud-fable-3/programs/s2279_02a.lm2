@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:2279: «Prefix @ takes the address of a variable's place, or the address of a directly named Structure itself.» У Structure в DATA есть описание результата.
+Calc:
+    k :int 5
+    return: int
+Probe:
+    return: int
+    run:
+        p :@ @Calc
+        if: p != @Calc
+            return: 2
+        return: 0

@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:3016: «Repeated named fields remain distinct occurrences. An ambiguous reference needs a prefix. Import has no merge-overlay rule.» Два источника с одним именем постоянной, имя без номера.
+A:
+    const: limit :int 10
+B:
+    const: limit :int 20
+Use:
+    import: @A @B
+    return: int
+    run:
+        return: limit
+Probe:
+    return: int
+    run:
+        return: Use\run()

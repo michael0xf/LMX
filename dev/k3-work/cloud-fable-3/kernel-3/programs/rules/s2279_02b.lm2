@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2279: «Prefix @ takes … the address of a directly named Structure itself.» Сосед: у Structure есть метод, описания результата нет.
+Calc:
+    k :int 5
+    get:
+        k := 1
+Probe:
+    return: int
+    run:
+        p :@ @Calc
+        if: p != @Calc
+            return: 2
+        return: 0

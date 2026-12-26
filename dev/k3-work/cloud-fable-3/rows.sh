@@ -9,15 +9,18 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 D=$HERE/kernel-3/programs/rules
 rm -rf "$D"; mkdir -p "$D" || exit 2
-awk -F'\t' 'NR > 1 && $6 == "0" && $10 == "верно" && $5 ~ /^programs\// && !seen[$5]++ {
+# a program that posts letters to its own Thread has the direct row alone (its verdict is given by hand in rulings.tsv)
+awk -F'\t' 'NR > 1 && $6 == "0" && ($10 == "верно" || $10 ~ /^верно: программа сама шлёт письма/) && $5 ~ /^programs\// && !seen[$5]++ {
     name = $5; sub(/^programs\//, "", name); sub(/\.lm2$/, "", name)
     book = $2; sub(/^html\//, "", book)
     phrase = $4; gsub(/[[:cntrl:]]/, " ", phrase); if (length(phrase) > 150) phrase = substr(phrase, 1, 150) "…"
-    print name "\t" book ":" $3 ": " phrase
+    print name "\t" book ":" $3 ": " phrase "\t" ($10 == "верно" ? "both" : "direct")
 }' "$HERE/RULES.tsv" > "$HERE/rows.tmp"
 : > "$HERE/ACCEPTANCE-ROWS.tsv"
-while IFS="$(printf '\t')" read -r name note; do
+while IFS="$(printf '\t')" read -r name note roads; do
     cp "$HERE/programs/$name.lm2" "$D/$name.lm2" || exit 2
+    printf 'rule_%s\t../programs/rules/%s.lm2\tProbe\\run\t0\t%s\n' "$name" "$name" "$note" >> "$HERE/ACCEPTANCE-ROWS.tsv"
+    [ "$roads" = both ] || continue
     { cat "$HERE/programs/$name.lm2"
       cat <<'DRIVER'
 # the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
@@ -45,7 +48,6 @@ RuleDriver:
 RuleDriver\start()
 DRIVER
     } > "$D/${name}_interpreted.lm2"
-    printf 'rule_%s\t../programs/rules/%s.lm2\tProbe\\run\t0\t%s\n' "$name" "$name" "$note" >> "$HERE/ACCEPTANCE-ROWS.tsv"
     printf 'rule_%s_interpreted\t../programs/rules/%s_interpreted.lm2\t-\t0\tthe same in the interpreter\n' "$name" "$name" >> "$HERE/ACCEPTANCE-ROWS.tsv"
 done < "$HERE/rows.tmp"
 rm -f "$HERE/rows.tmp"

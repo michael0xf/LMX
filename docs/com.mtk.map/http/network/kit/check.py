@@ -64,7 +64,7 @@ def invite(app, home, *args):
 
 @contextmanager
 def serve(app, work, root, env):
-    args = [app, 'node', IP, root, '0']
+    args = [app, 'documents', IP, '0'] if root is None else [app, 'node', IP, root, '0']
     if WINDOWS:
         # mix.exe starts the owner with its console, not our Python pipe.
         with Console(args, cwd=work, env=env, launcher=True) as console:
@@ -108,13 +108,10 @@ def panel(app, work, guest, port):
     print('PASS launcher, Alt+F2 paired owner, F3 contents and F10')
 
 
-def verify(folder, work):
-    app = folder / ('mix.exe' if WINDOWS else 'mix')
-    tree = folder / 'tree' / ('lmx.exe' if WINDOWS else 'lmx')
-    a, b, public = work/'owner profile', work/'guest profile', work/'Shared files'
-    with invite(app, a, 'offer', IP, '0') as owner:
+def pair_profiles(app, a, b, suffix=''):
+    with invite(app, a, 'offer'+suffix, IP, '0') as owner:
         port = owner.expect(rb'Listening \S+ (\d+)').group(1)
-        with invite(app, b, 'join', IP, port.decode('ascii')) as guest:
+        with invite(app, b, 'join'+suffix, IP, port.decode('ascii')) as guest:
             code = owner.expect(rb'Pair code ([0-9a-f]{12})').group(1)
             guest.expect(b'Enter the code')
             guest.answer(code)
@@ -124,6 +121,13 @@ def verify(folder, work):
             owner.answer(b'YES')
             owner.exited(0)
             guest.exited(0)
+
+
+def verify(folder, work):
+    app = folder / ('mix.exe' if WINDOWS else 'mix')
+    tree = folder / 'tree' / ('lmx.exe' if WINDOWS else 'lmx')
+    a, b, public = work/'owner profile', work/'guest profile', work/'Shared files'
+    pair_profiles(app, a, b)
     print('PASS two isolated profiles paired by kit launchers')
     settings = dict(system_env(), LMX_KIT_HOME=str(a), LMX_WWM_LOCAL='1', LMX_TREE_ROLES='owwww')
     with serve(app, work, public, settings) as port:

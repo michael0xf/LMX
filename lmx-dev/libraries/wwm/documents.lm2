@@ -7,6 +7,39 @@ MixDocuments:
     import: @MapTypes
     import: @MixData
     import: @MixDirectory
+    # Show paired machines to the owner before the first grant. A slot
+    # can change, so all grants still refer to a full key fingerprint.
+    Contacts:
+        names :@char 0
+        roles :@char 0
+    ---
+    contacts:
+        people :@c.cJSON
+        append:
+            roles :@char Contacts\roles
+            if: roles = 0 || Contacts\names = 0
+                return
+            i :int 1
+            while: i < 5
+                if: roles[i] = 'd' || roles[i] = 'a'
+                    name :@char Contacts\names + i * 33
+                    row :@c.cJSON people\child
+                    while: row != 0 && c.strcmp(name MixWire.string\read(row "name")) != 0
+                        row := row\next
+                    if: row = 0
+                        row := c.cJSON_CreateObject()
+                        c.cJSON_AddStringToObject(row "name" name)
+                        c.cJSON_AddNumberToObject(row "mask" 0)
+                        c.cJSON_AddBoolToObject(row "online" 0)
+                        c.cJSON_AddItemToArray(people row)
+                    if: roles[i] = 'a'
+                        if: i = 3
+                            c.cJSON_AddStringToObject(row "contact" "agent2")
+                        else:
+                            c.cJSON_AddStringToObject(row "contact" "agent")
+                    else:
+                        c.cJSON_AddStringToObject(row "contact" "guest")
+                i += 1
     title:
         value :@char
         return: int
@@ -113,6 +146,8 @@ MixDocuments:
                     if: MixWire.number\read(r "seen" 0) > since
                         member\add(doc people r\string since)
                     r := r\next
+            if: mask = 15
+                contacts\append(people)
             return: out
     change:
         doc :@Doc

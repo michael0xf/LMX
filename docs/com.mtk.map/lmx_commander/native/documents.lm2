@@ -227,7 +227,12 @@ NcDocuments:
                     mask :int NcShared\number\get(row "mask" 15)
                     NcConsole\line\put(i - start + 1 0 10 color at)
                     NcConsole\line\put(i - start + 1 10 10 color NcLive\level\name(mask))
-                    NcConsole\line\put(i - start + 1 20 width - 20 color member\label(i))
+                    who :@char NcTree\field\text(row "contact")
+                    left :int 20
+                    if: who != 0
+                        NcConsole\line\put(i - start + 1 20 7 color who)
+                        left := 27
+                    NcConsole\line\put(i - start + 1 left width - left color member\label(i))
                     i += 1
             if: State\mode = 8
                 title := "Change role"

@@ -139,6 +139,8 @@ MachinePair:
             if: identity\load() = 0
                 c.fputs("Use a new key directory or a valid private Mix key pair.\n" c.stderr)
                 return: 0
+            if: c.pair_local
+                return: identity\prepare()
             if: c.pair_connect() = 0 || exchange\run() = 0
                 return: 0
             if: proof\send('K' 15000) = 0 || proof\receive('K' 15000) = 0 || operator\approve() = 0

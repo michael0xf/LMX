@@ -14,6 +14,7 @@
 #define CAP (4*MAX_PATH)
 #else
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -255,8 +256,54 @@ static void owner_paths(const char *folder,const char *home,const char *app) {
     } else set("LMX_SHARE_PROGRAM",NULL);
     fprintf(stderr,"Shared directory: %s\nOwner policy: %s\n",root,policy);
 }
+/* Keep the local private material in the usual pairing tool. */
+static void local_identity(const char *app,char *keys) {
+    char exe[CAP];
+    join(exe,app,"pair" SEP "mix-pair" EXE);
+    char *cmd[]={exe,"local",keys,NULL};
+#ifdef _WIN32
+    if (launch(cmd)) stop("Cannot prepare the owner's identity.");
+#else
+    pid_t pid=fork();
+    if (pid<0) stop("Cannot start pairing utility.");
+    if (!pid) _exit(launch(cmd));
+    int status;
+    pid_t done;
+    do { done=waitpid(pid,&status,0); } while (done<0 && errno==EINTR);
+    if (done!=pid || !WIFEXITED(status) || WEXITSTATUS(status))
+        stop("Cannot prepare the owner's identity.");
+#endif
+}
+static int provisioned(const char *keys,const char *name) {
+    char path[CAP];
+    join(path,keys,name);
+#ifdef _WIN32
+    WCHAR file[MAX_PATH];
+    wide(path,file);
+    return GetFileAttributesW(file)!=INVALID_FILE_ATTRIBUTES;
+#else
+    struct stat info;
+    return !lstat(path,&info);
+#endif
+}
+static void journal(const char *home,int init) {
+    char keys[CAP],data[CAP];
+    join(keys,home,"journal-keys");
+    join(data,home,"journal-data");
+#ifndef _WIN32
+    if (init) { ensure_directory(keys); ensure_directory(data); }
+#else
+    (void)init; /* The Windows vault creates both with private ACLs. */
+#endif
+    set("LMX_TREE_JOURNAL_KEYS",keys);
+    set("LMX_TREE_JOURNAL_DATA",data);
+}
 static int usage(void) {
     fputs("LMX Commander\n"
+          "    mix init                      mix documents IP [PORT]\n"
+          "    mix host-panel IP [PORT]       mix host-window IP [PORT]\n"
+          "    mix offer-agent IP [PAIR_PORT] mix join-agent IP [PAIR_PORT]\n"
+          "    mix offer-agent2 IP [PAIR_PORT] mix join-agent2 IP [PAIR_PORT]\n"
           "    mix offer IP [PAIR_PORT]       mix join IP [PAIR_PORT]\n"
           "    mix node IP DIRECTORY [PORT]  (default policy denies all)\n"
           "    mix panel IP [PORT]           mix window IP [PORT]\n"
@@ -264,14 +311,22 @@ static int usage(void) {
     return 2;
 }
 static int run(int argc,char **argv) {
-    if (argc<3 || argc>5) return usage();
-    int offer=!strcmp(argv[1],"offer"), invite=offer || !strcmp(argv[1],"join");
-    int node=!strcmp(argv[1],"node"), window=!strcmp(argv[1],"window");
-    if ((!invite && !node && !window && strcmp(argv[1],"panel")) ||
-        (node?argc<4:argc>4) || lmx_wwm_host(argv[2],NULL)<4) return usage();
+    if (argc<2 || argc>5) return usage();
+    const char *action=argv[1];
+    int init=!strcmp(action,"init"), docs=!strcmp(action,"documents");
+    int second=!strcmp(action,"offer-agent2") || !strcmp(action,"join-agent2");
+    int agent=second || !strcmp(action,"offer-agent") || !strcmp(action,"join-agent");
+    int offer=!strcmp(action,"offer") || !strcmp(action,"offer-agent") || !strcmp(action,"offer-agent2");
+    int invite=offer || agent || !strcmp(action,"join");
+    int host=!strcmp(action,"host-panel") || !strcmp(action,"host-window");
+    int node=!strcmp(action,"node"), window=!strcmp(action,"window") || !strcmp(action,"host-window");
+    if (init) {
+        if (argc!=2) return usage();
+    } else if (argc<3 || (!invite && !node && !docs && !host && !window && strcmp(action,"panel")) ||
+               (node?argc<4:argc>4) || lmx_wwm_host(argv[2],NULL)<4) return usage();
     char *port=argc==4+node?argv[3+node]:(invite?"4480":"4481");
     if (!*port || strlen(port)>5 || strspn(port,"0123456789")!=strlen(port) ||
-        atoi(port)>65535 || (!offer && !node && !atoi(port))) return usage();
+        atoi(port)>65535 || (!offer && !node && !docs && !atoi(port))) return usage();
     char here[CAP],app[CAP],home[CAP],keys[CAP],tmp[CAP],exe[CAP],client[CAP];
     binary(tmp);
     resolve(tmp,here,0);
@@ -280,22 +335,39 @@ static int run(int argc,char **argv) {
     *end=0;
     resolve(here,app,1);
     profile(home);
-    join(keys,home,node || offer?"owner":"guest");
+    join(keys,home,init || docs || host || node || offer?"owner":second?"agent2":agent?"agent":"guest");
     if (invite) {
         join(exe,app,"pair" SEP "mix-pair" EXE);
-        char *cmd[]={exe,argv[1],keys,argv[2],port,NULL};
+        char *cmd[]={exe,offer?"offer":"join",keys,argv[2],port,offer && agent?(second?"4":"3"):NULL,NULL};
         return launch(cmd);
     }
+    if (init) local_identity(app,keys);
     resolve(keys,tmp,1);
     const char *clear[]={"LMX_WWM_SEALED","LMX_TREE_COMPACT","LMX_MIX_IP",
         "LMX_WWM_LOCAL","LMX_WWM_PARENT","LMX_WWM_LINKS","LMX_WWM_PEERS",
         "LMX_WWM_TOKEN","LMX_TREE_TOKEN","LMX_TREE_JOURNAL_KEYS","LMX_TREE_JOURNAL_DATA",
         "LMX_MIX_KEYS","LMX_MIX_PORT","LMX_MIX_MODE","LMX_MIX_CLIENT","LMX_COMMANDER_API",
-        "LMX_COMMANDER_PIPE","LMX_COMMANDER_SOCKET","LMX_TREE_AGENT_CHANNEL",NULL};
+        "LMX_COMMANDER_PIPE","LMX_COMMANDER_SOCKET","LMX_TREE_AGENT_CHANNEL","LMX_WWM_ROLES",NULL};
     for (int i=0;clear[i];++i) set(clear[i],NULL);
     set("LMX_TREE_CHANNEL",tmp);
     set("LMX_WWM_TREE","1");
-    if (node) {
+    if (init || docs) {
+        set("LMX_SHARE_ROOT",NULL); set("LMX_SHARE_POLICY",NULL); set("LMX_SHARE_PROGRAM",NULL);
+        journal(home,init);
+        set("LMX_TREE_MODE",init?"journal-init":"node");
+        set("LMX_WWM_SERVICE","owner");
+        if (!init) {
+            char roles[]="o----";
+            if (provisioned(keys,"2.pub")) roles[1]='d';
+            if (provisioned(keys,"3.pub")) roles[2]='a';
+            if (provisioned(keys,"4.pub")) roles[3]='a';
+            set("LMX_TREE_ROLES",roles);
+            set("LMX_WWM_ROLES","*=none");
+            set("LMX_WWM_BIND",argv[2]);
+            set("LMX_WWM_PORT",port);
+        }
+        join(exe,app,"tree" SEP "lmx" EXE);
+    } else if (node) {
         owner_paths(argv[3],home,app);
         set("LMX_TREE_MODE","node");
         set("LMX_WWM_SERVICE","owner");

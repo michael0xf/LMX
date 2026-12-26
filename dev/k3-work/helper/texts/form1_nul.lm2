@@ -1,0 +1,32 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+Mine:
+    out :[]char ""
+    code :int 0
+Probe:
+    import: @layout
+    return: int
+    fill:
+        result :@Mine
+        return: int
+        run:
+            n :size_t 3U
+            block :@char (cast: (@char) c.malloc(n))
+            src :[]char "abc"
+            c.memcpy(block @src[0] n)
+            block[1] := 0
+            text :[]char ""
+            sys.resize(text n)
+            c.memcpy(@text[0] block n)
+            result\out := text
+            c.free(block)
+            return: 0
+    run:
+        n :int fill\run(result := @Mine)
+        if: n != 0
+            return: 2
+        if: length(Mine\out) != 3U
+            return: 3
+        if: (cast: (int) Mine\out[1]) != 0
+            return: 4
+        return: 0

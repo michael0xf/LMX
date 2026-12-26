@@ -1,0 +1,26 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+Mine:
+    out :[]char ""
+    code :int 0
+Probe:
+    import: @layout
+    return: int
+    fill:
+        result :@Mine
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            n :size_t 0U
+            block :@char (cast: (@char) c.malloc(1U))
+            made :@[]char (cast: (@[]char) Literal\arena_bytes_count\text(arena block n))
+            result\out := made@
+            c.free(block)
+            return: 0
+    run:
+        n :int fill\run(result := @Mine)
+        if: n != 0
+            return: 2
+        if: length(Mine\out) != 0U
+            return: 3
+        return: 0

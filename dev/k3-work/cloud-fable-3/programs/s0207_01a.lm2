@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:207: «A numeric constant under const with a finished record is also known to the builder»: it counts an extent
+K:
+    const: n :int 3
+Probe:
+    return: int
+    run:
+        a :[K\const\n + 1]int [1 2 3 4]
+        if: length(a) != 4
+            return: 1
+        if: a[3] != 4
+            return: 2
+        return: 0

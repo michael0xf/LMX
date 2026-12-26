@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:217, the neighbour: «they can also be selected by Numbers[0] and Numbers[1]»
+Numbers: 7 9
+Probe:
+    return: int
+    run:
+        a :int Numbers[0]
+        b :int Numbers[1]
+        if: a != 7
+            return: 1
+        if: b != 9
+            return: 2
+        return: 0

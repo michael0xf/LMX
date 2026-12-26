@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:219, the neighbour: the computed number is reached by its name, the canonical spelling 4
+Sum: 2 + 2
+Probe:
+    return: int
+    run:
+        a :int Sum\4
+        if: a != 4
+            return: 1
+        return: 0

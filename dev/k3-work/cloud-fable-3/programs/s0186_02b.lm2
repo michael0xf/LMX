@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:186, the neighbour: where one operand is a double the computed value is a double
+Probe:
+    return: int
+    run:
+        n :int 7
+        a :[2]double [n / 2.0, 7 / 2.0]
+        if: a[0] != 3.5
+            return: 1
+        if: a[1] != 3.5
+            return: 2
+        return: 0

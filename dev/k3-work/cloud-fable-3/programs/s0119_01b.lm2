@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:119-124, the neighbour: the groups inside: the one of f(()) is empty, the one of f((a b)) holds two occurrences
+F1(())
+F3((a b))
+Probe:
+    return: int
+    run:
+        if: length(@(F1[0])) != 0
+            return: 1
+        if: length(@(F3[0])) != 2
+            return: 2
+        return: 0

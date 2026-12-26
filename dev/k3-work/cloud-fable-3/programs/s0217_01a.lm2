@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:217: «A free numeric atom has its own name: the full spelling ... 7 and 0x7 remain different names»
+Numbers: 7 0x7
+Probe:
+    return: int
+    run:
+        a :int Numbers\7
+        b :int Numbers\0x7
+        if: a != 7
+            return: 1
+        if: b != 7
+            return: 2
+        return: 0

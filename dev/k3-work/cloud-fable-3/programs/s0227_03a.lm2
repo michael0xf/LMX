@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:227: an int that a float holds exactly is taken (no loss of precision)
+Probe:
+    return: int
+    run:
+        whole :int 16777216
+        f :float whole
+        back :int f
+        return: back - 16777216

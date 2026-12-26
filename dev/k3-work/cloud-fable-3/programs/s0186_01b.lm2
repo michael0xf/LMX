@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:186, the neighbour: one axis, a literal with a point beside whole ones, and an Array of float
+Probe:
+    return: int
+    run:
+        a :[3]double [1 2.5 3]
+        f :[2]float [16777216 3]
+        if: a[0] / 2 != 0.5
+            return: 1
+        if: a[1] != 2.5
+            return: 2
+        if: f[1] / 2 != 1.5
+            return: 3
+        if: f[0] != 16777216.0f
+            return: 4
+        return: 0

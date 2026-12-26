@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:219: «2 + 2 gives the name 4» (one standalone number); «For x :int (2 + 2) in S the path S\x selects the record {int 4}»
+Sum: 2 + 2
+S:
+    x :int (2 + 2)
+Probe:
+    return: int
+    run:
+        if: length(@Sum) != 1
+            return: 1
+        if: S\x != 4
+            return: 2
+        return: 0

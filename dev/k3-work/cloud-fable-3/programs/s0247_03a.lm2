@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:247: «the result is converted separately to the receiving place's type»
+Wide:
+    return: int
+    big:
+        return: 511
+Probe:
+    return: int
+    run:
+        x :uint8_t Wide\big()
+        y :uint8_t 0
+        y := Wide\big()
+        if: x != 255
+            return: 1
+        if: y != 255
+            return: 2
+        return: 0

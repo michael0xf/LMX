@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:142-147 and :109: the TypeRef cell stands immediately before the payload of an initialized record; two int records
+# share one canonical description, a double record has another
+S:
+    x :int 5
+    y :int 6
+    d :double 1.5
+Probe:
+    return: int
+    run:
+        px :@@ (cast: (@@) @(S\x))
+        py :@@ (cast: (@@) @(S\y))
+        pd :@@ (cast: (@@) @(S\d))
+        tx :@ (px - 1)@
+        ty :@ (py - 1)@
+        td :@ (pd - 1)@
+        if: tx = 0
+            return: 1
+        if: tx != ty
+            return: 2
+        if: tx = td
+            return: 3
+        return: 0

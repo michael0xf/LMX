@@ -1,0 +1,94 @@
+rule	line	phrase	program	expected	note
+s0101_1	101	A rectangular Array keeps its elements together	s0101_01a	0	
+s0101_1	101	A rectangular Array keeps its elements together	s0101_01b	0	сосед: три оси
+s0105_1	105	A reference keeps the identity of its target. … `@Struct` is the address of the Structure.	s0105_01b	0	
+s0105_2	105	A variable of type `lmx` is a typed pointer to any Structure, `ptr :lmx @Struct`, and not a link: it has a place of its own, and `@ptr` is the address of that place.	s0105_01a	0	
+s0105_3	105	A link is a mention of a Structure by its name … it has no cell of its own.	-	-	отложено: глава 11 (11.1), там правила ссылок целиком
+s0109_1	109	For primitives, pointers and Arrays this description is canonical. Equivalent requirements in one context share an immutable descriptor.	s0142_01a	0	два int делят один TypeRef, у double другой; для Array см. s0239_3
+s0109_2	109	A user Structure serves as its own type description.	-	-	отложено: глава 12 (12.2) и 13
+s0111_1	111	In a Structure field, the address of an initialized record points to the start of `value`, with the TypeRef immediately before `value`.	s0142_01a	0	
+s0113_1	113	An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.	s0113_01a	0	
+s0113_1	113	An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.	s0113_01b	0	сосед: double, int16_t, указатели
+s0113_2	113	Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise.	s0113_02a	0	то же обещает :2125 «An Array TYPE may omit its element type»; переводчик отказывает словами, будто форма неверна
+s0113_2	113	Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise.	s0113_02b	0	сосед: `raw :[4]` без значения
+s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01a	0	строки таблицы :119-124
+s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01b	0	сосед: длины самих групп, `length(@(F1[0]))`. Переводчик молча отвечает мусором: в C берётся адрес клетки storage, а не Structure. Письмо 1
+s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01c	0	сосед: `length(F1[0])`. Переводчик пишет C, который не собирается (`void *` без приведения), слов нет. Письмо 1
+s0126_1	126	During expression evaluation, the grouper removes single-element wrappers until it reaches an atom, an empty group or a group with several fields.	books:s0115/01	-	
+s0126_2	126	Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.	s0126_02a	0	
+s0126_2	126	Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.	s0126_02b	0	сосед: типизированный Array
+s0128_1	128	If a method expects a type description (TYPE), data (DATA) or a whole object (WHOLE), it reads the argument in that role. Only the occurrences it needs are evaluated.	books:s0115/02	-	
+s0128_2	128	Reusing a value does not repeat its side effects.	s0128_03a	0	
+s0128_2	128	Reusing a value does not repeat its side effects.	s0128_03b	0	сосед: чтение в цикле и передача дальше
+s0130_1	130	`None` is defined by the receiving type. A type without a definition of `None` does not admit it.	-	-	непроверяемо: книга не даёт написания None (пишется только `nil`, :648 и :1230)
+s0130_2	130	There is no universal missing-value encoding, and `0` remains numeric zero and logical false.	books:s0115/03	-	
+s0133_1	133	In `x :int` the `int` requirement remains. The graph record contains only a TypeRef to the canonical description of an absent `int` and zero value bytes.	books:s0115/04,s0115/05	-	
+s0142_1	142	For an initialized tagged record whose payload begins at byte address `p`, its TypeRef cell is immediately before the payload	s0142_01a	0	
+s0151_1	151	An explicit ready field address such as `@(S\x)` can identify that payload address. Bare `S\x` normally supplies a value.	s0151_01a	0	
+s0151_2	151	An absence record has no payload address from which to step backward.	s0151_01b	отказ	сосед: адрес поля без значения
+s0151_3	151	Dense Array elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.	s0113_01a	0	соседние элементы стоят через sizeof(T)
+s0153_1	153	Restoration in another context finds or creates shared canonical type descriptions and relocates the references to them.	-	-	отложено: 15.3.4 (`sys.fromLmx`; на 222 не записано, известно)
+s0158_1	158	One primitive can be checked against several models. Its TypeRef continues to identify the canonical primitive description.	-	-	отложено: глава 9
+s0160_1	160	Equal storage does not imply equal contracts: Boolean and int8 can use the same representation while allowing different values.	s0160_01a	0	двоякое чтение: 256 в `bool` это 1 по operators/types.en.md (`bool` есть представление `_Bool`, у `_Bool` «0/1 conversion rules») и 0 по :227 («keeps the low bits»). Программа ждёт 1; переводчик даёт 1. Вопрос в письме 3
+s0162_1	162	The conditions in `test` run during `satisfies`; the presence of `range` or `width` alone performs no check.	-	-	отложено: глава 9 (9.1.5)
+s0164_1	164	`unit` is an empty Structure	s0164_01a	0	имя `unit` ядру неизвестно; переводчик пропускает необъявленное имя под `@` в C, и C не собирается (то же с любым необъявленным именем: `length(@nosuchname)`). Письмо 2
+s0164_2	164	`void` means no cell content.	-	-	непроверяемо: наблюдаемого ответа фраза не обещает
+s0171_1	171	The binary expansion of decimal `0.1` repeats indefinitely, so a binary floating-point format can store only an approximation.	books:s0169/01	-	
+s0173_1	173	Its representation and machine arithmetic are those of C99 `double` on the target platform.	s0173_01a	0	
+s0173_1	173	Its representation and machine arithmetic are those of C99 `double` on the target platform.	s0173_01b	0	сосед: те же суммы из одних литералов. Построитель считает `0.1 + 0.2` точно и кладёт в граф `0.3`: по :195 верно, по :193 («as C99») нет. Письмо 3
+s0175_1	182	The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`.	books:s0169/02,e064	-	
+s0184_1	184	In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.	s0184_01a	0	
+s0184_1	184	In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.	s0184_01b	0	сосед: число, точное в double
+s0184_2	184	A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.	s0184_02a	0	
+s0184_2	184	A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.	s0184_02b	отказ	сосед: `d :double 0.1L` теряет точность (:227 требует явного правила). Принято молча; причина та же, что у books:s0221/01b (известна, mac-numbers), письма нет
+s0186_1	186	In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly.	s0186_01a	0	
+s0186_1	186	In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly.	s0186_01b	0	сосед: одна ось, float
+s0186_2	186	This rule applies to the written initializer; an already computed numeric value retains its own type.	s0186_02a	0	
+s0186_2	186	This rule applies to the written initializer; an already computed numeric value retains its own type.	s0186_02b	0	сосед: операнд double
+s0191_1	191	For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … including nested expressions, type counters, Array elements and return values.	s0191_01a	0	пять строк таблицы :199-205
+s0191_1	191	For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … including nested expressions, type counters, Array elements and return values.	s0191_01b	0	сосед: вложенные выражения, счётчик типа, элементы
+s0193_1	193	The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.	s0193_01a	0	одни литералы, только там, где C99 определяет ответ
+s0193_1	193	The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.	s0193_01b	0	сосед: те же выражения над местами
+s0195_1	195	For an unsuffixed number the numeric type table selects a type that can represent its value exactly.	s0195_01a	0	
+s0195_1	195	For an unsuffixed number the numeric type table selects a type that can represent its value exactly.	s0195_01b	0	сосед: числа с дробью; ждёт 0.3 (чтение :195). По :193 та же сумма 0.30000000000000004: s0173_01b
+s0195_2	195	Candidates include machine types, large integers (`bigint`), `decimal` and `real`.	-	-	не моя область: числа, которых нет в C, ведёт mac-numbers
+s0197_1	197	The inferred type is converted to the required type where necessary.	s0197_01a	0	
+s0197_1	197	The inferred type is converted to the required type where necessary.	s0197_01b	0	сосед: выражение сначала получает свой тип
+s0207_1	207	A numeric constant under `const` with a finished record is also known to the builder.	s0207_01a	0	константа в счётчике типа: переводчик «not written in this position yet», интерпретатор отвечает верно
+s0207_2	207	For example, `f() + (2 + 2)` retains the call and addition of `4`.	s0207_02a	0	
+s0209_1	209	Grouping alone executes no user code and makes no write to a destination.	s0209_01a	0	
+s0209_2	209	Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined result cannot be assigned an invented value.	s0209_02a	0	`1 / 0` в невыбранной ветви
+s0209_2	209	Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined result cannot be assigned an invented value.	s0209_02b	0	сосед: `||` и `&&`
+s0209_3	209	Effect order … and argument group boundaries are preserved.	-	-	отложено: главы 6 и 7 (порядок эффектов и границы групп там)
+s0213_1	213	While an expression awaits selection of a numeric representation, its numeral remains a typed spelling in the graph.	books:s0211/01	-	
+s0215_1	215	When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination's value record.	s0215_01a	0	число под серединой двух float: прямое чтение и чтение через double дают разные float
+s0215_1	215	When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination's value record.	s0215_01b	0	сосед: элемент Array и суффикс f
+s0215_2	215	A ready machine value keeps its actual type. In particular, consuming a ready C99 `double` uses the applicable admission or explicit conversion.	books:s0221/01	-	
+s0217_1	217	A free numeric atom has its own name: the full spelling, including radix and suffix. `7` and `0x7` remain different names even when their numeric values coincide	s0217_01a	0	
+s0217_2	217	In `Numbers: 7 7` the two occurrences share the name `7` and use the ordinary `(i)name` selector	s0217_02a	0	читатель текста отвергает `Numbers\(1)7`: missing separator
+s0217_3	217	they can also be selected by `Numbers[0]` and `Numbers[1]`	s0217_02b	0	выбор есть, значения нет: «no route from the TYPE of the initial value» (запись числа не идёт в int)
+s0219_1	219	Thus `2 + 2` gives the name `4`. … For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`.	s0219_01a	0	
+s0219_1	219	Thus `2 + 2` gives the name `4`. … For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`.	s0219_01b	0	сосед: шаг пути по имени `4`
+s0219_2	219	Accessing a literal by name declares no frame variable.	-	-	непроверяемо: наблюдаемого ответа фраза не обещает
+s0225_1	225	Checking its availability does not run the conversion. Calling it performs the conversion and checks the specified range, representation, precision and other conditions.	-	-	отложено: 9.2.13
+s0227_1	227	The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0.	s0227_01a	0	объявление с начальным значением
+s0227_1	227	The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0.	s0227_01b	0	сосед: присваивание и элемент Array
+s0227_1	227	The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0.	s0227_02a	0	сосед: знаковый приёмник и более широкий беззнаковый
+s0227_1	227	The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0.	s0227_02b	0	сосед: результат метода
+s0227_2	227	A converter that the program supplies can check the range and refuse.	-	-	отложено: 9.2.13
+s0227_3	227	Converting `1.5 → i32` … requires an explicit numeric-profile rule.	books:s0221/01	-	
+s0227_4	227	… or accepting an in-range loss of precision, requires an explicit numeric-profile rule.	s0227_03a	0	целое, точное во float
+s0227_4	227	… or accepting an in-range loss of precision, requires an explicit numeric-profile rule.	s0227_03b	отказ	сосед: 16777217 во float. Принято молча; причина та же, что у books:s0221/01b (известна, mac-numbers), письма нет
+s0229_1	229	A compatible later model field replaces the corresponding earlier slot; a new field is appended.	-	-	отложено: 14.3.2
+s0231_1	231	Each executing L3 Thread has its own graph and conversion permissions. All threads in a process share the descriptions of primitives, pointers and Arrays.	-	-	отложено: глава 15
+s0239_1	239	Before a graph enters compilation, the descriptions referenced by its finished records must be available.	books:s0237_1	-	в STATEMENTS.tsv: непроверяемо
+s0239_2	239	When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.	s0239_01a	0	
+s0239_2	239	When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.	s0239_01b	0	сосед: протяжение 0 и n, изменённое после объявления
+s0239_3	239	Instances of `[]int` share a type. Each instance has its own `storage` and length.	s0239_02a	0	
+s0239_3	239	Instances of `[]int` share a type. Each instance has its own `storage` and length.	s0239_02b	0	сосед: другой элемент или другое протяжение дают другой тип
+s0241_1	241	Two independently constructed Structures may supply all the same fields required by a consumer. For admission, `satisfies` checks their contents against that consumer's requirements.	-	-	отложено: 9.2.1
+s0243_1	243	Each actor has its own conversion policy. A child inherits it. A message uses the recipient’s policy.	-	-	отложено: глава 15
+s0245_1	245	`T :lmx` declares an ordinary call input. Several inputs and the result may use its value as a type. Each call supplies its own `T`.	s0245_01a	0	
+s0247_1	247	To convert a primitive, a method uses a permitted route from its actor’s conversion table. Without such a route, the conversion is rejected. An argument is converted to the input type before the body executes	books:s0237/02	-	
+s0247_2	247	the result is converted separately to the receiving place’s type	s0247_03a	0	
+s0247_2	247	the result is converted separately to the receiving place’s type	s0247_03b	0	сосед: тело работает с уже преобразованным входом

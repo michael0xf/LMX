@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:184: a suffix f gives the precision of the literal itself: 0.1f in a double place is the float 0.1 made wider
+Probe:
+    return: int
+    run:
+        d :double 0.1f
+        f :float 0.1
+        plain :double 0.1
+        if: d = plain
+            return: 1
+        if: d != f
+            return: 2
+        return: 0

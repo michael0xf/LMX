@@ -22,3 +22,12 @@
 - `prove_group4.sh` — the runs of v4: generations, the two probes on both roads, the 31 catch rows with copied tests. Output
   `build/mac-haiku/proof-group4`; queued.
 - `results-group2-SUMMARY.tsv` — the v2 run that hit SameFileError on the 31 rows (kept as evidence).
+
+## Landing on the join 224 base (34ffc4039), 26 December 2026
+- `apply_raise4.py` — item 7 v3 with the number of null-dereference refusals as an argument: 21 on the join 224, 20 on base 223. The one new
+  refusal is in the join's merge of sources (`merged_anew`, interpreter.lm2 join224 4525–4574, the refusal at 4551): a null read of a source
+  is the same kind of implicit failure (LMX_semantics :1849, :1852).
+- Group v4 (`apply_group4.py`) lands on the join 224 base without change (anchors and syntax).
+- Both (item 7 v4, then group v4) land on the join 224 base; syntax of layout, walk and interpreter passes.
+- `join224/check_join224.sh` — the generations of the unpatched join 224 base and of the base with both patches, by the seed tool of base 223.
+- Results of the runs on base 223: `results/item7-v3-vs-base223.tsv`, `results/group-v4-vs-base223.tsv`.

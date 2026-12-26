@@ -1,0 +1,37 @@
+# group v4 against base 223 (two probes on both roads, 31 catch rows)
+run	base exit	base failures	base words	patched exit	patched failures	patched words	same
+array_callee_refused	0	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 	0	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 	SAME
+array_dynamic_refused	42	0		42	0		SAME
+catch_after_call	0	0		0	0		SAME
+catch_after_call_control	0	0		0	0		SAME
+catch_before_call	0	0		0	0		SAME
+catch_before_call_control	0	0		0	0		SAME
+catch_break	0	0		0	0		SAME
+catch_break_control	0	0		0	0		SAME
+catch_nested_blocks	0	0		0	0		SAME
+catch_nested_blocks_control	0	0		0	0		SAME
+catch_rethrow	0	0		0	0		SAME
+catch_rethrow_control	0	0		0	0		SAME
+catch_returns	0	0		0	0		SAME
+endturn_past_catch	0	0		0	0		SAME
+in-s1834_01a	0	0		0	0		SAME
+in-s1834_02a	126	0	a call of a post was not made: a failure carries more values than its catch has places 	0	0		DIFF
+iterate_book	0	0		0	0		SAME
+leap_nested	22	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 	22	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 	SAME
+leap_required	42	0		42	0		SAME
+leap_uncaught	-6	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 lmx: the failure interp	-6	0	lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 lmx: the failure interp	SAME
+post_actual_fails	0	0		0	0		SAME
+post_catch	0	0	a Thread stops: broken\read, called by a letter, failed, and nobody catches it: interpreter a call of a post was begun a	0	0	a Thread stops: broken\read, called by a letter, failed, and nobody catches it: interpreter a call of a post was begun a	SAME
+post_catch_values	0	0		0	0		SAME
+required_caught	42	0		42	0		SAME
+restart_catch	0	0		0	0		SAME
+restart_catch_interpreted	0	0		0	0		SAME
+throws_depth	0	0		0	0		SAME
+throws_depth_control	0	0		0	0		SAME
+throws_in_sum	0	0		0	0		SAME
+throws_propagate	0	0		0	0		SAME
+throws_propagate_control	0	0		0	0		SAME
+throws_value_control	0	0		0	0		SAME
+throws_value_depth	0	0		0	0		SAME
+tr-s1834_01a	0	0		0	0		SAME
+tr-s1834_02a	-	-		0	0		DIFF

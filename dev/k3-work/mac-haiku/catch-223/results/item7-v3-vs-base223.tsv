@@ -1,0 +1,25 @@
+# item 7 v3 against base 223 (interpreter road, post, eight rows and seven test rows copied outside tests)
+run	base exit	base failures	base words	patched exit	patched failures	patched words	same
+array_pointer_null	16	0	interpreter: an Array copied through a null pointer 	16	0	interpreter: an Array copied through a null pointer 	SAME
+decl_zero_method	-6	0	a dereference of a null pointer	-6	0	a dereference of a null pointer	SAME
+interpreter_check	0	0	tool: the check of the build positive returned 0: the build stops interpreter check: failed  0 	0	0	tool: the check of the build positive returned 0: the build stops interpreter check: failed  0 	SAME
+interpreter_computed_step	0	0		0	0		SAME
+interpreter_path	0	0		0	0		SAME
+interpreter_pointers	0	0		0	0		SAME
+interpreter_records	0	0		0	0		SAME
+move_field_12	16	0	a dereference of a null pointer 	16	0	a dereference of a null pointer 	SAME
+n1a_null_read_interpreted	126	0	a call of a post was not made: a dereference of a null pointer 	126	0	a call of a post was not made: a dereference of a null pointer 	SAME
+n1c_division_interpreted	126	0	a call of a post was not made: an operation with no value 	126	0	a call of a post was not made: an operation with no value 	SAME
+n2_caller_catch_interpreted	126	0	a call of a post was not made: a dereference of a null pointer 	0	0		DIFF
+n3_post_null	7	0	a call of a post was not made: a dereference of a null pointer 	7	0	a call of a post was not made: a dereference of a null pointer 	SAME
+s1834_01a_interpreted	0	0		0	0		SAME
+s1834_02a_interpreted	126	0	a call of a post was not made: a failure carries more values than its catch has places 	126	0	a call of a post was not made: a failure carries more values than its catch has places 	SAME
+s1852_01a_interpreted	126	0	a call of a post was not made: a dereference of a null pointer 	0	0		DIFF
+s1852_01b_interpreted	0	0		0	0		SAME
+s1852_01c_interpreted	126	0	a call of a post was not made: an operation with no value 	0	0		DIFF
+t1_division_interpreted	126	0	a call of a post was not made: an operation with no value 	0	0		DIFF
+t2_remainder_interpreted	126	0	a call of a post was not made: an operation with no value 	0	0		DIFF
+t3_index_literal_interpreted	0	0		0	0		SAME
+t4_index_variable_interpreted	0	0		0	0		SAME
+t5_null_read_interpreted	126	0	a call of a post was not made: a dereference of a null pointer 	0	0		DIFF
+t6_null_write_interpreted	126	0	a call of a post was not made: a dereference of a null pointer 	0	0		DIFF

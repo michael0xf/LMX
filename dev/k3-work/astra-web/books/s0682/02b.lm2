@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        n :int 3
+        return: linear(1 + (linear(2 + n * 4)) * 2)

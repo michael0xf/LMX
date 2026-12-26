@@ -1,0 +1,12 @@
+Digits:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        if: (0)x = 3
+            return: (0)x * 10 + (1)x
+        return: read((0)x := 3)
+Probe:
+    return: int
+    run:
+        return: Digits\read((0)x := 4, (1)x := 7)

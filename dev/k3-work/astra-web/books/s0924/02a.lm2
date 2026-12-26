@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        a :int 1
+        a :int 2
+        (1)a := 9
+        return: (0)a * 10 + (1)a

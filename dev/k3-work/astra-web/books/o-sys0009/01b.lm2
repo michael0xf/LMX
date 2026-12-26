@@ -1,0 +1,15 @@
+Kind:
+    case:
+        char:
+            return: int
+            tag:
+                return: 6
+        int:
+            return: int
+            tag:
+                return: 9
+Probe:
+    return: int
+    run:
+        sample :int 7
+        return: Kind\(choose(type(sample)))\tag()

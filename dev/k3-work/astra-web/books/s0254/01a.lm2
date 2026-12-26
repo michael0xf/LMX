@@ -1,0 +1,8 @@
+A:
+    x :int 7
+B:
+    x :int 7
+Probe:
+    return: int
+    run:
+        return: (cast: (int) (@A = @A))

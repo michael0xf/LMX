@@ -1,0 +1,10 @@
+Default:
+    value :int
+    factor :int 2
+    return: int
+    multiply:
+        return: value * factor
+Probe:
+    return: int
+    run:
+        return: Default\multiply(7)

@@ -1,0 +1,17 @@
+Kind:
+    case:
+        int:
+            return: int
+            tag:
+                return: 2
+        uint:
+            return: int
+            tag:
+                return: 5
+Probe:
+    return: int
+    run:
+        if: sizeof(int) != sizeof(uint)
+            return: 0
+        sample :int 7
+        return: Kind\(choose(type(sample)))\tag()

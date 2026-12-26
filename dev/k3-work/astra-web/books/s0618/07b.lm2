@@ -1,0 +1,14 @@
+Shift:
+    T :lmx
+    x :T
+    step :T
+    return: double
+    shift:
+        return: x / 2 + step
+Probe:
+    return: int
+    run:
+        x :int 9
+        offset :double 1.0
+        answer :double Shift\shift(x, offset)
+        return: (cast: (int) (2 * answer))

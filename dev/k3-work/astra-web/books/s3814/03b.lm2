@@ -1,0 +1,14 @@
+Digits:
+    x :int 5
+    x :int 8
+    return: int
+    lower:
+        return: int
+        read:
+            return: (1)x
+    outer:
+        return: lower\read()
+Probe:
+    return: int
+    run:
+        return: Digits\outer(3, 7)

@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        return: m[0][2]

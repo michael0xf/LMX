@@ -1,0 +1,13 @@
+Sum:
+    n :int
+    return: int
+    down:
+        saved :int n
+        if: n = 1
+            return: saved
+        rest :int Sum\down(n - 1)
+        return: rest + saved
+Probe:
+    return: int
+    run:
+        return: Sum\down(3)

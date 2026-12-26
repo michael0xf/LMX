@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        word :[]char sys.name(xyz)
+        if: length(word) != 3
+            return: 0
+        return: (cast: (int) word[0]) + (cast: (int) word[2])

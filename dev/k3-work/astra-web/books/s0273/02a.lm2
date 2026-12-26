@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        x :int 11
+        `x` :int 19
+        return: x

@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        x :int 1
+        #if: x = 1
+            x := 6
+        x += 2
+        return: x

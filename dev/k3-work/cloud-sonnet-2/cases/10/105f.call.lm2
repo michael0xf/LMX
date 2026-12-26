@@ -1,0 +1,12 @@
+Check:
+    return: int
+    run:
+        e1 :[]int [1 4]
+        e2 :[]int [2 1]
+        a :[]@ [e1 e2]
+        e3 :[]int [1 1]
+        b :[]@ [e3]
+        c :[]@ []
+        graph :[]@ [a b c]
+        Dijkstra\run(graph 0 DijkstraFunctional\run)
+        return: 0

@@ -1,0 +1,10 @@
+Alloc:
+    t :lmx
+    return: int
+    make:
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Alloc\make([]int)
+Probe\run()

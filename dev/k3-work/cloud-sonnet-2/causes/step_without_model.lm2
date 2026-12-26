@@ -1,0 +1,9 @@
+State:
+    n :int 3
+Probe:
+    return: int
+    run:
+        state :@ 0
+        state := @State
+        return: state\n
+Probe\run()

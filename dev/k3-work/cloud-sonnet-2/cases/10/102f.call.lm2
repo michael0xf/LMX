@@ -1,0 +1,11 @@
+Check:
+    return: int
+    run:
+        a :[]int [2 1]
+        b :[]int [3]
+        c :[]int [3]
+        d :[]int []
+        e :[]int []
+        graph :[]@ [a b c d e]
+        Topological\run(graph TopoFunctional\run)
+        return: 0

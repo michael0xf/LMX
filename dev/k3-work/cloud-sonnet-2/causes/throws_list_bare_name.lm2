@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@(range\throws))
+        return: 0
+Probe\run()

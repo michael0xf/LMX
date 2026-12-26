@@ -1,0 +1,12 @@
+Same:
+    int: a b
+    return: int
+    run:
+        return: a = b
+Check:
+    return: int
+    run:
+        left :[]int [1 2 3]
+        right :[]int [1 3]
+        EditDistance\run(left right @(Same\run))
+        return: 0

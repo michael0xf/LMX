@@ -1,0 +1,11 @@
+Count:
+    items :@
+    return: int
+    run:
+        return: length(items)
+Probe:
+    return: int
+    run:
+        items :[]int [1 2 3]
+        return: Count\run(items)
+Probe\run()

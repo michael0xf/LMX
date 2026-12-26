@@ -25,6 +25,26 @@
 Каждый probe возвращает int 1 как индикатор теста. Это не тип результата
 проверяемых функций. Собранный файл сам ни одного probe не запускает.
 
+### Отдельные программы числовых случаев
+
+[numeric_cases.py](../tools/numeric_cases.py) читает ожидаемые значения из
+[standard_text_numeric_cases.json](standard_text_numeric_cases.json).
+Первые 13 программ охватывают `clamp`, `sign`, `gcd`, `lcm` и `divMod`.
+В каждой программе 0 означает совпадение с ответом или именованным исходом
+из JSON. Вариант для Tool содержит свой вызов в R0. Вариант для
+интерпретатора заканчивается проверяемым методом для LM3 runner.
+
+```sh
+python3 -B tools/numeric_cases.py
+python3 -B tools/numeric_cases.py TN_GCD_SIGN > case.lm2
+python3 -B tools/numeric_cases.py --interpreter TN_GCD_SIGN > case.lm3
+```
+
+Команды выполняются из папки `LMX_Fn_Receivers`. Для Tool используется
+рецепт с `packages: number` и `product: "lmx.c"`. Для интерпретации
+чисел нужен runner с пакетом `number` и сохранёнными входами в его числовые
+операции. Исходные тела берутся из текущего `src/` по явному пути.
+
 ## Обязательная семантическая матрица
 
 | Область | Действие | Требуемое наблюдение |

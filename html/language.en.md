@@ -10,7 +10,7 @@
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
 
-**Lingvamyxa (LMX)** supports **Live Programming**. A running program can change its own code, for instance by adding another event handler. LMX itself is written in LMX (**self-hosting**).
+**Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
 
 ```lmx
 observer:
@@ -34,21 +34,17 @@ observer:
         return: total
 ```
 
-The [Observer](../docs/spec/patterns/05_observer_comparison.en.md) pattern. Two methods receive the same event. `remember` keeps the last number and `accumulate` adds each number to a running total. After `3` and `8`, `last` is `8` and `total` is `11`. The call `observer\demo()` returns `11`.
+The [Observer](../docs/spec/patterns/05_observer_comparison.en.md) pattern. One handler remembers the last number, the other adds up all the numbers received. After events `3` and `8` the first holds `8` and the second `11`. The call `observer\demo()` returns `11`.
 
-The **runtime** can write the program's current state back into its source code (**serialization**). The next time you start the program, it can pick up where you left off (**persistence**).
+**Cross-platform support and bootstrapping.** LMX is implemented entirely in LMX. Porting it to a new platform requires only a compact, automatically generated [C99 snapshot of the kernel](https://github.com/michael0xf/LMX/tree/main/seed). Once compiled on the target system, the kernel bootstraps the rest of the environment.
 
-**Porting LMX (bootstrapping).** Compile the [C99 snapshot of the kernel](https://github.com/michael0xf/LMX/tree/main/seed) on the new machine. The kernel sets up the rest of the environment.
+**AI integration.** The LMX runtime provides a [text API](agents.en.md) for LLM agents and doubles as an MCP server. It indexes its own current state in a database so that agents can navigate the running program.
 
-**Working with agents.** LMX provides a [text API](agents.en.md) for agents based on large language models (**LLMs**) and a built-in **MCP** (Model Context Protocol) server. An index of the running program lets an agent find a method, its data and the places that call it.
+**Architecture and data model.** Code and data in LMX are isomorphic. Both use the same universal arrays. A stream of atoms forms LMX storage, with expressions represented as structures of operators and operands. Structurally, a program is a lexical forest of these arrays linked into a dynamic graph.
 
-## How data is represented
+**The actor model.** Independently executing parts of an LMX program (actors) communicate by exchanging [messages](operators/message.en.md#base-message-operations). This architecture scales uniformly from local actors addressed directly in memory to distributed actors addressed over a network.
 
-LMX stores code and data in the same universal arrays (**homoiconicity**). A name, number or operator is an atom. Atoms form expressions. Nested structures form trees (a **lexical forest**), and references link the trees into a dynamic graph.
-
-Independent parts of an LMX program exchange [messages](operators/message.en.md#base-message-operations) (**actor model**). Each actor handles its mail in order, whether the sender is in the same address space or on another computer.
-
-[**World Wide Mix**](operators/basic.en.md#wwm-api) (**WWM**) links Mix documents on different machines into a shared tree. Each editor has a separate cursor. While you edit chapter three, your coauthor inserts a chapter ahead of it. You're now in chapter four, with [your cursor in the same place](commander.en.md#wwm).
+**Addressing in [World Wide Mix](operators/basic.en.md#wwm-api).** A sequence of array indices specifies the path to a nested Mix document. Inserting a single element can change the paths of all documents in a branch. During [collaborative editing](commander.en.md#wwm), each author needs the path only to open the document. Subsequent operations use the author’s cursor, which retains its position in the document even if the path changes.
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 

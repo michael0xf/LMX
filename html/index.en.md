@@ -1,20 +1,20 @@
 # Project documents LMX
 
-**Lingvamyxa (LMX)** is a [data storage format](read.html?doc=grammar&lang=en#structure), a [programming language](read.html?doc=language&lang=en) and an environment for developing and running applications. You can write a script, run it in the interpreter and [compile](read.html?doc=semantics&lang=en#explicit-compilation) selected parts of the program to machine code.
+**Lingvamyxa (LMX)** is a [data storage format](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks), a [programming language](read.html?doc=language&lang=en) and an environment for developing and running applications. A table, its column definitions and the program that processes it all share the same notation and can form part of a single document.
 
-Browsing a folder of drawings? You might like to see the price of each part alongside its drawing. Add a column in [LMX Commander](read.html?doc=commander&lang=en) that reads prices from your database. You can change the program [while it runs](read.html?doc=semantics&lang=en#edit-api-runtime-server) (**Live Programming**).
+**Programs as data.** An LMX program can use the language itself to modify both the contents of the table and its own code as it runs (Live Programming). The same code can run in the interpreter or be compiled to machine code.
 
-You can ask an [agent](read.html?doc=agents&lang=en) to do the job. With your permission, it can inspect the entire application, including the source code, the data and the connections between them. It can find the method, change it and try it out on the same data. Encrypted user data stays private without the key.
+**Applications within documents.** The workspace of the two-pane file manager [LMX Commander](read.html?doc=commander&lang=en) is itself a Mix document. Either pane can therefore display a document containing [another Commander workspace](read.html?doc=commander&lang=en#document) between two paragraphs of text, complete with both panes and its own terminal.
 
-Any part of the application can run as a [microservice](read.html?doc=microservice&lang=en) with its own address and database.
+**AI integration.** With the owner's permission, an [LLM agent](read.html?doc=agents&lang=en) has access to the entire running application except for encrypted user data. The agent can follow links between program elements to locate a method, modify it and test the result on the same data.
 
-[**World Wide Mix**](read.html?doc=commander&lang=en#wwm) (**WWM**) joins documents on different computers into a single tree. People and programs can edit the same branch together.
+**Distributed applications.** Since parts of a program communicate by exchanging messages, they can also run as independent [microservices](read.html?doc=microservice&lang=en), each with its own address and database.
 
-You change the title of a book. Your coauthor then fixes a typo in the first chapter. Now you've changed your mind. Press **Ctrl+Z**. The old title comes back. The typo doesn't.
+**World Wide Mix (WWM).** Mix documents form a common tree whose branches can reside on different computers. People and programs can work on the same branch simultaneously. A document has a shared revision history, yet each author has a different [“last edit”](read.html?doc=commander&lang=en#wwm). An author can undo that edit while preserving subsequent changes by others.
 
-[WWM](operators/basic.en.md#wwm-api) works independently of how messages travel. Send them over a network, carry them on a flash drive or, if you prefer, entrust the flash drive to a carrier pigeon.
+[WWM](operators/basic.en.md#wwm-api) is independent of the transport. In principle, even a carrier pigeon with a flash drive could deliver the messages.
 
-You can embed the LMX kernel in any program that can call C functions in a shared library. LMX itself can call [C99](read.html?doc=semantics&lang=en#c-boundary) and [Python](read.html?doc=semantics&lang=en#python-gateway). To port LMX to another platform, take a C99 compiler and the [bootstrap kit](https://github.com/michael0xf/LMX/tree/main/seed).
+**Embedding LMX.** The compact LMX kernel can be embedded in any program capable of calling C functions in a shared library. LMX itself provides gateways to [C99](read.html?doc=semantics&lang=en#c-boundary) and [Python](read.html?doc=semantics&lang=en#python-gateway).
 
 <a id="project-documents"></a>**Contents**
 

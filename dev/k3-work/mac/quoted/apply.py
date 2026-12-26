@@ -97,6 +97,10 @@ for f in ('l1_emit_decl', 'l1_emit_expr', 'l1_emit_stmt'):
     assert n == 1 or 'rule\\quoted' not in s, (f, n)
     assert 'rule\\quoted' not in s, f
     files[f] = s
+# a text in a constant table (the path of a method in its row): a byte of UTF-8 is no control byte, though `char` is signed
+sub('l1_unit', '''                                        if: letters[j] < 32
+''', '''                                        if: (cast: (uchar) letters[j]) < 32
+''')
 for f, s in files.items():
     open(os.path.join(folder, f + '.lm2'), 'w', encoding='utf-8', newline='').write(s)
 print('places', done, 'files', sorted(files))

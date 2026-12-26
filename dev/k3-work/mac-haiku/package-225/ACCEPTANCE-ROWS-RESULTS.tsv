@@ -1,0 +1,11 @@
+case	test file	entry	expected exit	prepare	tool	clang	program exit	verdict	note
+c225_n2_caller_catch	c225_n2_caller_catch.lm2	C225N2\check	0	0	0	0	0	PASS	the catch of an implicit failure in the caller (item 7 v5 and group v4); interpreter
+c225_s1852_01a	c225_s1852_01a.lm2	C225S1852A\check	0	0	0	0	0	PASS	s1852/01a: the catch of an implicit failure; interpreter
+c225_s1852_01c	c225_s1852_01c.lm2	C225S1852C\check	0	0	0	0	0	PASS	s1852/01c: the catch of an implicit failure; interpreter
+c225_t1_division	c225_t1_division.lm2	C225T1DIV\check	0	0	0	0	0	PASS	t1: division by zero caught by the interpreter's catch; translator does not catch it (LMX_semantics :3632)
+c225_t2_remainder	c225_t2_remainder.lm2	C225T2REM\check	0	0	0	0	0	PASS	t2: remainder by zero caught by the interpreter's catch; translator does not catch it (:3632)
+c225_t5_null_read	c225_t5_null_read.lm2	C225T5NULLRD\check	0	0	0	0	0	PASS	t5: a null read caught by the interpreter's catch; translator does not catch it (:3632)
+c225_t6_null_write	c225_t6_null_write.lm2	C225T6NULLWR\check	0	0	0	0	0	PASS	t6: a null write caught by the interpreter's catch; translator does not catch it (:3632)
+c225_s1834_02a_interp	c225_s1834_02a_interp.lm2	C225S1834I\check	0	0	0	0	0	PASS	s1834/02a group catch with its interpreter road (group v4)
+c225_merge_null_catch	c225_merge_null_catch.lm2	C225MERGE\check	0	0	0	0	0	PASS	a merge with a null source inside a catch; interpreter
+c225_s1834_02a_tr	c225_s1834_02a_tr.lm2	Probe\run	0	0	0	0	0	PASS	s1834/02a: a group catch that the translator now accepts (group v4): the translator row, exit 0

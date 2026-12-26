@@ -12,6 +12,6 @@ mkdir -p $O
 tail -n +2 $P/ACCEPTANCE-ROWS.tsv | while IFS="$(printf '\t')" read -r CASE FILE ENTRY EXPECTED NOTE; do
   python3 -B "$RUN" "$K" "$T" "$P/tests/$FILE" "$ENTRY" "$O/$CASE" < /dev/null > "$O/$CASE.log" 2>&1
   GOT=$(grep -o 'program exit: [0-9-]*' "$O/$CASE.log" | tail -n 1 | sed 's/program exit: //')
-  echo "$CASE	$ENTRY	$EXPECTED	${GOT:-none}"
+  printf '%s\t%s\t%s\t%s\n' "$CASE" "$ENTRY" "$EXPECTED" "${GOT:-none}"
 done > $O/results.tsv
 echo "done: $O/results.tsv"

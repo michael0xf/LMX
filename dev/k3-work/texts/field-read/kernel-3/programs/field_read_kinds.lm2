@@ -1,0 +1,17 @@
+# fields of three TYPEs behind a pointer: read, stored, `+=`, `++`, an element of a text: 30 + 8 + 98
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldReadKinds:
+    import: @layout
+    return: int
+    run:
+        b :@Body @Body
+        b\x := b\x * 2.0
+        b\n += 3
+        b\n++
+        return: (cast: (int) b\x) * 10 + b\n + (cast: (int) b\s[1])
+end: FieldReadKinds

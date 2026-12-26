@@ -1,0 +1,14 @@
+# a field behind a null pointer ends in the words of the interpreter
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldReadNull:
+    import: @layout
+    return: int
+    run:
+        b :@Body 0
+        return: b\n
+end: FieldReadNull

@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Run one test file of the kernel's tests the acceptance way (short case, the tool's product, clang, the program) and print the
+tool's words, the program's output and its exit code. Usage (from the repository root):
+    python3 -B run_case.py KERNEL TOOL SOURCE_FILE ENTRY OUT_DIR
+KERNEL is a kernel-3 folder (kernel/, tests/); SOURCE_FILE is copied into KERNEL/tests; OUT_DIR is a new folder under build/mac-haiku/."""
+import os
+import shutil
+import subprocess as sp
+import sys
+from pathlib import Path
+
+ROOT = Path(".").resolve()
+kernel, tool, source, entry, out = sys.argv[1:6]
+kernel, tool, source, out = Path(kernel).resolve(), Path(tool).resolve(), Path(source).resolve(), Path(out).resolve()
+name = source.name
+shutil.copy(source, kernel / "tests" / name)
+if out.exists():
+    shutil.rmtree(out)                      # a folder of this runner only (OUT_DIR is one of mine, under build/mac-haiku/)
+(out / "o").mkdir(parents=True)
+prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(kernel), str(out / "s"), str(kernel / "tests" / name), entry],
+              cwd=ROOT, env={**os.environ, "LMX_CASE_WAY": "short"}, stdout=sp.PIPE, stderr=sp.STDOUT)
+print("prepare:", prep.returncode, prep.stdout.decode(errors="replace")[-200:].replace("\n", " | "))
+t = sp.run([str(tool), "../s/recipe.lm2", "../s", "../s/program.lm2", "."], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT)
+print("tool:", t.returncode, t.stdout.decode(errors="replace").replace("\n", " | ")[:600])
+if t.returncode:
+    sys.exit(0)
+c = sp.run(["clang", "-std=gnu99", "-O0", "-w", "-o", "lmx", "lmx.c", "-lpthread", "-lm"], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT)
+print("clang:", c.returncode)
+r = sp.run(["./lmx"], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT, stdin=sp.DEVNULL, timeout=600)
+print("program output:", r.stdout.decode(errors="replace").replace("\n", " | ")[:800])
+print("program exit:", r.returncode)

@@ -1,5 +1,6 @@
 include: "<share/port_policy.h>"
 include: "<cJSON.h>"
+include: "<share/port_share.h>"
 include: "<string.h>"
 
 # No client parameter selects a local path, a role or the key slot.
@@ -108,4 +109,6 @@ TreeShare:
                 if: need = 4
                     return: MixWire.error\make("Writing files not allowed" 0)
                 return: MixWire.error\make("Starting programs not allowed" 0)
-            return: MixWire.error\make("Operation unavailable" 0)
+            if: need = 8
+                return: MixWire.error\make("Operation unavailable" 0)
+            return: c.nc_share_files(c.nc_export_path() TreeChannel\State\actor op args)

@@ -1,0 +1,18 @@
+# satisfies test satisfies_s2922_02_a: the book program s2922/02a (dev/k3-work/astra-web/books/s2922/02a.lm2) with its root named after the test; run returns the answer as it is (mac-haiku, 26 December 2026).
+Sample:
+    n :int 8
+Check:
+    item :@
+    return: int
+    valid:
+        return: item\n > 0
+Use:
+    op :@
+    test: op @(Check\valid)
+Satisfies_s2922_02_a:
+    return: int
+    run:
+        first :int satisfies(@Sample @Sample @Use)
+        Sample\n := 0
+        second :int satisfies(@Sample @Sample @Use)
+        return: 10 * first + second

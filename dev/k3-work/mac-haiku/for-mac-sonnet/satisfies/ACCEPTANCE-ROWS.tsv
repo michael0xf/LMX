@@ -1,0 +1,9 @@
+case	test file	entry	expected exit	note
+satisfies_s1548_01_a	satisfies_s1548_01_a.lm2	Satisfies_s1548_01_a\run	0	book s1548/01a: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_01_b	satisfies_s1548_01_b.lm2	Satisfies_s1548_01_b\run	11	book s1548/01b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_02_a	satisfies_s1548_02_a.lm2	Satisfies_s1548_02_a\run	1	book s1548/02a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_02_b	satisfies_s1548_02_b.lm2	Satisfies_s1548_02_b\run	0	book s1548/02b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s2922_02_a	satisfies_s2922_02_a.lm2	Satisfies_s2922_02_a\run	10	book s2922/02a: expected 10 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s2922_02_b	satisfies_s2922_02_b.lm2	Satisfies_s2922_02_b\run	11	book s2922/02b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s3145_01_a	satisfies_s3145_01_a.lm2	Satisfies_s3145_01_a\run	1	book s3145/01a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s3145_01_b	satisfies_s3145_01_b.lm2	Satisfies_s3145_01_b\run	0	book s3145/01b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 

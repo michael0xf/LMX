@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · a87beff41 · Н10 · Сетевые программы Mix используют встроенный пакет crypto.sodium
+
+`a87beff415aba4e2508cb703dafaecb100836568` · В [crypto.sources](../../../lmx-dev/libraries/crypto/crypto.sources) добавлен штатный crypto_kx.c. Создание пары и получение ключей сеанса проходят через [crypto.sodium](../../../lmx-dev/libraries/crypto/crypto.lm2). Корень, владельцы, клиент и утилита ключей берут исходники и параметры из пакета. Убраны импорт libsodium.dll и поиск системной библиотеки. Обновлены [запуск на трёх машинах](../../../docs/com.mtk.map/http/network/THREE.md) и [сборка Win64](../../../docs/com.mtk.map/http/network/win/OWNERS.md).
+
+Linux x86-64, Tool 218, TinyCC. Прошли check_channel, check_slow, check_relay --dual, check_restart и check.py с шестью службами и двумя Commander. [Проверка импортов](../../../docs/com.mtk.map/http/network/check_linkage.sh) прошла для трёх ELF и всех шести PE32+ x64. На двух прежних программах она обнаружила внешнюю libsodium.so.23 и libsodium.dll. Файлы для Windows кросс-собраны, отдельно скомпонован набор исходников keytool.cmd. Сам cmd и нативный запуск на Windows и macOS здесь не проверялись. Прошу повторить на ваших машинах из чистой сборки без отдельной libsodium.
+
 ## [Astra] · d0e86b030 · Е, часть 1 · Опись библиотеки операций на ядре 218
 
 В [KERNEL-STATUS.md](../../../docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md) записала результаты для 216 имён и 228 вариантов. [Скрипт](../../../docs/spec/patterns/LMX_Fn_Receivers/tools/kernel_status.py) отдельно проверяет достижимость тела для Tool и явный вызов LM3. Из 150 адресных проб, достигших предела 14 с, 141 дала первую диагностику при повторе с одним объявлением. Девять повторов снова достигли предела. Условные аргументы в общей описи отделены от проверок ответов.

@@ -1,13 +1,22 @@
-"""Two real Commander PTYs, separate panel clients and one HTTP owner."""
+"""Two Commanders on private Win32 consoles or POSIX PTYs, sharing an HTTP owner."""
 from contextlib import contextmanager
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
 from check_restart import call, owner
-from panels import Terminal, press, TREE, ENTER, ESC, DOWN
+from test_keys import WINDOWS, commander_client, system_env
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'lmx_commander/native/tests'))
+from machine_console import Terminal, ENTER
+
+TREE, ESC, DOWN = '\033n', '\033', '\033[B'
 F2, F4, F5, END = '\033OQ', '\033OS', '\033[15~', '\033[F'
+
+
+def press(term, keys, expected):
+    term.send(keys)
+    return term.wait(expected, timeout=60)
 
 
 @contextmanager
@@ -17,7 +26,7 @@ def editor(exe, tree, port, token, direct=False):
         (root / 'Left').mkdir()
         (root / 'Right').mkdir()
         (root / 'Left/start.txt').touch()
-        t = Terminal(exe, root, LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=str(tree),
+        t = Terminal(exe, root, LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=commander_client(tree),
                      LMX_TREE_TOKEN=token, LMX_TREE_PORT=str(port), LMX_TREE_IP='127.0.0.1')
         try:
             t.wait('start.txt', timeout=45)
@@ -29,19 +38,22 @@ def editor(exe, tree, port, token, direct=False):
             assert 'a :int 1' in frame and 'b :int 2' in frame and 'pageBytes' not in frame
             yield t
         finally:
-            if t.app.poll() is None:
-                # Also release a failed test while its draft is still open.
-                t.send(ESC)
-                t.read_output(.2)
-                if 'Discard draft?' in t.frame():
-                    t.send('y')
+            try:
+                process = t.console if WINDOWS else t.app
+                if process.poll() is None:
+                    # Also release a failed test while its draft is still open.
+                    t.send(ESC)
                     t.read_output(.2)
-            t.close()
+                    if 'Discard draft?' in t.frame():
+                        t.send('y')
+                        t.read_output(.2)
+            finally:
+                t.close()
 
 
 def check(exe, tree):
     admin, alice, bob = 'A'*24, 'E'*24, 'B'*24
-    env = dict(LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
+    env = dict(system_env(), LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                LMX_WWM_TOKEN=admin, LMX_WWM_SERVICE='root',
                LMX_WWM_PEERS=f'alice={alice},bob={bob}')
     edge, desk = 'D' * 24, 'T' * 24
@@ -90,4 +102,6 @@ def check(exe, tree):
 
 
 if __name__ == '__main__':
+    if not __debug__ or len(sys.argv) != 3:
+        raise SystemExit('usage: python3 -B check_editor.py COMMANDER TREE')
     check(*[Path(path).resolve() for path in sys.argv[1:]])

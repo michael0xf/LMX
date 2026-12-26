@@ -1,0 +1,23 @@
+# The same for a TYPE: `OuterShape` comes through the inner import of a source that the outer level imports; the root has another Structure of the name, which it hides
+ImportOuterLib:
+    return: int
+    Part:
+        return: int
+        which:
+            return: 3
+        OuterShape:
+            y :int 7
+OuterShape:
+    x :int 1
+ImportAtOuterType:
+    import: @ImportOuterLib
+    return: int
+    user:
+        import: @Part
+        return: int
+        run:
+            p :@OuterShape 0
+            p := @OuterShape
+            return: p\y - 7
+    run:
+        return: user\run()

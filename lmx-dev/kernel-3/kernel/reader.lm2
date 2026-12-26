@@ -838,6 +838,7 @@ immutable:
                 made\kind := kind
                 made\head := head
                 made\level := level
+                made\depth := level
                 made\line := state\line
                 made\ops := Operations\list_to_ref_list\fresh(state\template)
                 if: made\ops = 0
@@ -1318,8 +1319,22 @@ immutable:
             # A marker at the level K (a fence of dashes; grammar 16) closes the lists deeper than K and stands in the body of the level one above it, with no Structure around it:
             # the anonymous Structure it opens takes the lines at K + 1. One more than a level below the deepest open one is refused with code 8 (grammar 2.6.1; the refusal of LMX P0's pending delimiter, stream 66).
             marker:
-                if: reach() != 0
-                    return: 1
+                # a head that stands under a head of its line takes the lines of the next level, but a marker at that level completes it (`r: twice:` / `. ---`)
+                completed :int 0
+                while: state\open\depth > level
+                    if: state\open\level <= level
+                        completed := 1
+                    if: Reader\state_list_to_int\close(state state\open) != 0
+                        return: 1
+                if: completed != 0
+                    if: lower() != 0
+                        return: 1
+                    # and the anonymous Structure is the marker's own: the line takes no second one around it (LMX_grammar :472-479)
+                    if: state\open\kind = Reader\kind\body
+                        state\open\tail := 0
+                else:
+                    if: reach() != 0
+                        return: 1
                 top :@ReadList state\open
                 if: top\level < level && level != top\level + 1U
                     return: Reader\state_code_at_message\refuse(state 8 first "source level has no open parent structure")
@@ -1556,9 +1571,28 @@ immutable:
                     return: 1
                 # a bracket that the line leaves open goes on over the next lines; the short forms that this line opened above it tell whether they had fields
                 list :@ReadList state\open
+                size_t: heads := 0U
+                innermost :@ReadList 0
+                outermost :@ReadList 0
                 while: list\kind = Reader\kind\body && list\line = state\line
                     list\tail := list\ops\root_count != 0U
+                    # a declaration (`x :int 1`) is no open head: a block below stands beside it (`a: b`, LMX_grammar :310)
+                    if: list\declared != 0
+                        innermost := 0
+                        heads := 0U
+                    else:
+                        if: innermost = 0
+                            innermost := list
+                        outermost := list
+                        heads := heads + 1U
                     list := list\below
+                # the heads of this line that stay open: the body of the line stands one level deeper than the line, not one more for each head, so the later
+                # lines at that level are the innermost head's (LMX_grammar :310, :461-480); a marker still counts each head deeper than the one above (depth)
+                if: heads > 1U
+                    list := innermost
+                    while: list != outermost
+                        list\level := outermost\level
+                        list := list\below
                 # the item ends on the line where its last field is read: after `end` when a quoted text went over lines (LMX_grammar 1.4.2)
                 size_t: last := end
                 if: state\at > end

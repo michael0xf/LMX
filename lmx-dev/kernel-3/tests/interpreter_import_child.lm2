@@ -1,0 +1,49 @@
+include: "<stddef.h>"
+
+# The source of an `import` and a group of the module's own of the same name, asked of the interpreter by a text: declared below the line it is not the source, above it it is
+InterpreterImportChild:
+    import: @layout
+    Held:
+        place :@ 0
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterImportChild\text_expected\gives("main:\n    Lib:\n        return: int\n        which:\n            return: 3\n    user:\n        import: @Lib\n        Lib:\n            return: int\n            which:\n                return: 4\n        return: int\n        run:\n            return: which()\n    return: int\n    run:\n        return: user\\run()\n" 3ULL 0) = 0
+            return: 1
+        if: InterpreterImportChild\text_expected\gives("main:\n    Lib:\n        return: int\n        which:\n            return: 3\n    user:\n        Lib:\n            return: int\n            which:\n                return: 4\n        import: @Lib\n        return: int\n        run:\n            return: which()\n    return: int\n    run:\n        return: user\\run()\n" 4ULL 0) = 0
+            return: 2
+        return: 0

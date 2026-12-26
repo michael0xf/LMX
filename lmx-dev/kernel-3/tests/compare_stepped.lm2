@@ -1,0 +1,17 @@
+# the read stepped through before the comparison: a reach, the product is whole
+include: "<stddef.h>"
+
+CompareStepped:
+    import: @layout
+    return: int
+    run:
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        if: fields = 0
+            return: 2
+        root :@KernelLmx 0
+        if: (fields\graph)@ != root
+            root := (cast: (@KernelLmx) (fields\graph)@)
+        if: root\parent = 0
+            return: 0
+        return: 1
+end: CompareStepped

@@ -16,22 +16,21 @@ structure fields=3
     atom "e"
   atom "f"
   atom "g"
-== chain 12 156 0
+== chain 12 160 0
 a: b: x
   c
 structure fields=1
-  frame head="a" body=structure fields=2
-    frame head="b" body=structure fields=1
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=2
       atom "x"
-    structure fields=1
-      atom "c"
-== chain_empty 10 141 0
+      structure fields=1
+        atom "c"
+== chain_empty 10 118 0
 a: b:
   c
 structure fields=1
-  frame head="a" body=structure fields=2
-    frame head="b" body=structure fields=0
-    structure fields=1
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=1
       atom "c"
 == anonymous 16 88 0
 x
@@ -247,15 +246,15 @@ structure fields=2
         atom "c"
       atom "d"
   atom "e"
-== wrap_inner 14 156 0
+== wrap_inner 14 160 0
 a: b: x
     d
 structure fields=1
-  frame head="a" body=structure fields=2
-    frame head="b" body=structure fields=1
+  frame head="a" body=structure fields=1
+    frame head="b" body=structure fields=2
       atom "x"
-    structure fields=1
-      atom "d"
+      structure fields=1
+        atom "d"
 == wrap_declaration 15 126 0
 int: x 5
     y

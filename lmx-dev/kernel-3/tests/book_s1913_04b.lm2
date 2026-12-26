@@ -1,0 +1,8 @@
+# Astra's book check s1913/04b (LMX_semantics.en.md :1937): the same rule with the fields 3 and 4 not grouped: "() 3 4" has three
+# occurrences, so the answer is 3. Book program as it stands in dev/k3-work/astra-web/books/s1913/04b.lm2.
+Row:
+    () 3 4
+Probe:
+    return: int
+    run:
+        return: length(@Row)

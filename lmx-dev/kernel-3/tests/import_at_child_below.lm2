@@ -1,0 +1,14 @@
+# a group of the module's own declared BELOW the `import:` line is not its source (LMX_semantics :899, :908): the root's is
+ImportChildLib:
+    return: int
+    which:
+        return: 3
+ImportAtChildBelow:
+    import: @ImportChildLib
+    return: int
+    ImportChildLib:
+        return: int
+        which:
+            return: 4
+    run:
+        return: which() - 3

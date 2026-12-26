@@ -1,0 +1,18 @@
+Box:
+    outer: inner:
+        n :int 3
+HeadsCode:
+    return: int
+    run:
+        if: Box\outer\inner\n != 3
+            return: 1
+        n :int 0
+        x :int 1
+        if: x = 0
+            n := 1
+        else: if: x = 1
+            n := 2
+        if: n != 2
+            return: 2
+        return: 0
+HeadsCode\run()

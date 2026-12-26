@@ -9,3 +9,7 @@ field_call_handed	field_call_handed.lm2	FieldCallHanded\run	70	the pointer is an
 field_call_number	field_call_number.lm2	FieldCallNumber\run	refused:11	a field of a number holds no method
 field_call_text	field_call_text.lm2	FieldCallText\run	0	sys.toLmx prints the field by the path of the method it holds, before and after a store
 field_call_empty	field_call_empty.lm2	FieldCallEmpty\run	abort	a field that holds no method when it is called: the program stops by words
+field_call_omitted	field_call_omitted.lm2	FieldCallOmitted\run	37	an input left out: the value of the own group of the method, not of the holder of the field
+field_call_owner	field_call_owner.lm2	FieldCallOwner\run	refused:15 a call through a field of a method that takes a place of an owner above it	a place that no address carries
+field_call_reads	field_call_reads.lm2	FieldCallReads\run	38	the method reads the graph
+field_call_stores	field_call_stores.lm2	FieldCallStores\run	98	a method of one store, with no result

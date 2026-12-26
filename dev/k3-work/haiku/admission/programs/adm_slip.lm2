@@ -1,0 +1,7 @@
+Rec:
+    y :longlong 10
+Probe:
+    return: int
+    run:
+        pa :@longlong @Rec\y
+        return: 0

@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        s :size_t 0U
+        p :@int s
+        return: 0

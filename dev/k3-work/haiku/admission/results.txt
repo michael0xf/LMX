@@ -1,0 +1,14 @@
+=== prepare: old prepare_case.sh (the prepare program did not build, exit 2: fatal: not a git repository (or any of the parent directories): .git)
+=== the acceptance by the tool: /tmp/k3-haiku-adm3gen-085817/b/3/lmx (bf4cb44dea43eb4d…); the sources: /tmp/k3-haiku-adm3-085817/lmx-dev/kernel-3 (102 files of the kernel); 10 cases; 2 at once
+adm_assign                 | PASS
+adm_literal_refused        | PASS
+adm_size_t                 | PASS
+adm_slip                   | PASS
+adm_var_warn               | PASS
+bare_step                  | PASS
+f04_k1_s1406_01a           | PASS
+field_unwritten_called     | FAIL the tool's exit 15, expected a refusal 11
+va_w1                      | PASS
+va_y2                      | PASS
+=== prepare (old): 0 rows with packages 0.0 s; 10 other rows 12.3 s
+=== 9 of 10 PASS; 1 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0

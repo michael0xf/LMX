@@ -89,3 +89,48 @@ To my summary of this page — an Array whose address cannot outlive its call li
 inside a turn for compiled code; his rule of 20 December untouched; slice A by the method's own text, slice B by the
 fact «this input is not kept»; long jobs end their turns — he answered: «правильно». Sent to Opus, who looks for
 the hand; slice A first.
+
+## The graph, and an Array the method only reads (the author, 26 December, later; D below is mine; read, nothing run)
+
+His words, my chat and Opus's: «Ну одобрил-то я одобрил массивы в кадре, но в графе-то что лежит? Сложно положить, что
+написали? У нас правило было, что исходник уходит в граф, пусть и с предвычислениями»; «Они не связаны с кадром
+после компиляции, если в них не пишут, но отсутствовать массивы не могут в графе».
+
+**The graph is not touched by anything on this page.** A local Array stands in the graph as written, with the
+build's precomputations: the declaration cell with the head of its TYPE and, where it has a value, the square whose
+cells are the elements. The translator reads it there today (walk.lm2 :7519-7527 «a declaration cell: its value is
+the square among its children, whose cells are the elements»). Where the INSTANCE of a call lies — the arena, the C
+frame — is a matter of the frame alone; `sys.toLmx` prints the method as written, the interpreter reads it there,
+and the next compilation takes it from there.
+
+**A third kind, before slices A and B: an Array the method only reads is no place of the frame at all.** Conditions,
+read off the method's own text in the one walk:
+1. the initializer is finished at the build: every element a finished record of a scalar machine TYPE;
+2. the name is used only to be read: under an index as a value, under `length`, as a whole value copied FROM or
+   compared, as an argument of a `c.` function whose parameter is declared `const`;
+3. and never: an element or the whole assigned, under `@`, returned, handed to a method of LMX (until slice B's
+   fact has its twin «input k is not written»), offered under `context:`, named in a handed body.
+Then compiled code makes no instance: the elements are a constant of the compiled method, as a string literal
+already is and as the `5` of `x + 5` is. A constant index is folded by the C compiler. No frame, no arena, no cost
+at the call.
+
+**Why a constant of the code and not a read of the graph's record at run (D).**
+- The machine code is shared by Threads and each Thread has its own graph; the code has no address of «its»
+  record without a hidden input in the method and in every caller.
+- A string literal is the nearest thing the kernel already has, and it is written so.
+- A store into that record of the graph is an edit of the method's text. By the author's rule of 25 December
+  («изменения, которые касаются компилируемого кода, уходят в него только при явной компиляции на endturn») and the
+  book :1514 («It does not track graph changes») it reaches compiled code at the next compilation — exactly as an
+  edit of any other literal of the method does. With the constant in the code nothing can be seen earlier, in the
+  middle of a call or after it. So no analysis of «is there a store in the method's reach» is needed, and no copy
+  «to be safe».
+- The interpreter reads the graph at every declaration, as it reads every literal: a local takes its value when it
+  is declared. After such an edit the two roads differ until `sys.compile` and `endturn`: the difference the book
+  already states for every edit of a compiled method's text, not a new one.
+- The price: the elements stand twice, in the graph and in the constant data of the code; only for such Arrays.
+
+**Order.** This kind first (the smallest change, and it is the author's own point), then slice A, then B.
+Checks added: the method printed by `sys.toLmx` before and after is the same text; a program that reads a table of
+this kind in a loop of calls — the arena does not grow at all; an element written through an explicit path into the
+method's text: the interpreter shows the new value at the next declaration, compiled code after `sys.compile` and
+`endturn` (a row that states both, so that neither is taken for a fault).

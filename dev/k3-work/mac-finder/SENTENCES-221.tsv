@@ -1,0 +1,134 @@
+# Сводка: программы «не написано» в CHECKS-221 (263), фраза отказа по сравнению с 219/218
+# Прежний источник: CHECKS-219 для 54 программ, STATEMENTS для 209; OPERATORS-218 не содержит ни одной из них
+# Программ с изменённой фразой хотя бы на одном пути: 62; ячеек с изменением: 85
+# Только номер строки в TinyCC-сообщении (фраза та же): 1 программ, не считаю изменением
+# Без изменения фразы: 200 программ
+# Игнорируется: хвосты « L1Unit prints …», « every method is walked …», « · Tool …», обрезка на 210 знаках; номер строки в TinyCC
+# Пары фраз (путь, было → стало, число ячеек):
+#   translator: Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run → Tool 15 This form of satisfies is not written yet. satisfies in Probe\run  ×8
+#   interpreter: нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet → нет ответа a call of a post was not made: this form of satisfies is not interpreted yet  ×7
+#   translator: Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run → Tool 15 This word of the language is not written yet. retryable in Probe\run  ×7
+#   interpreter: нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet → нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet  ×6
+#   translator: Tool 15 an operation whose operands only a conversion joins var@ in Probe\run → Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run  ×4
+#   translator: Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run → Tool 15 a merge of two sources in code Holder in Probe\run  ×4
+#   translator: TinyCC 1 bin/lmx.c:101588: error: identifier expected → TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'  ×2
+#   translator: TinyCC 1 bin/lmx.c:101585: error: identifier expected → TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. dispatch in Probe\run → Tool 15 This word of the language is not written yet. dispatch in Probe\run  ×2
+#   interpreter: нет ответа a call of a post was not made: a group of several expressions has no one value → нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. call in Probe\run → Tool 15 This word of the language is not written yet. call in Probe\run  ×2
+#   translator: Tool 15 A form operand is not written yet in this position. item in Probe\run A call whose lexical parent is needed here is not written yet. step in K → Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. yield in Produce\next → Tool 15 This word of the language is not written yet. yield in Produce\next  ×2
+#   translator: Tool 15 an operation whose operands only a conversion joins >= in Probe\run → Tool 15 the sys operations are not written in this slice >= in Probe\run  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. types in Probe\run → Tool 15 This word of the language is not written yet. types in Probe\run  ×2
+#   translator: Tool 11 the sys operations are not written in this slice (section 7l) at the name \ → Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run → Tool 11 a named block that has no value stands where a value is due Source in Probe\run  ×2
+#   interpreter: нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way → нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint  ×2
+#   translator: Tool 15 A call of a method reached through a path is not written yet. copy in Example\sample → Tool 11 a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cas  ×2
+#   interpreter: нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet → нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @  ×2
+#   translator: Tool 15 an operation whose operands only a conversion joins @ in Probe\run → Tool 11 In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\r  ×1
+#   translator: 3 → Tool 11 a quoted name that is no C identifier is not written yet at the name `é`  ×1
+#   translator: 8 → Tool 11 a quoted name that is no C identifier is not written yet at the name `é`  ×1
+#   translator: Tool 15 A call of a method reached through a path is not written yet. x in Probe\run → Tool 11 the name is no method and no place that holds one x in Probe\run  ×1
+#   translator: Tool 15 A group of several parts used where one operand is expected is not written yet. count in Probe\run → Tool 15 A group of several parts used where one operand is expected is not written yet. count in Probe\run a length of what is no Array and no pointer  ×1
+#   translator: Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run → Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run a length of what is no Array and no pointer to   ×1
+#   translator: Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take → Tool 15 A declaration written as a value in this position is not written yet. a in Probe\run  ×1
+#   interpreter: нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet → 3  ×1
+#   translator: Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take → Tool 15 A name that is not declared here is not written yet. a in Probe\run  ×1
+#   interpreter: нет ответа a call of a post was not made: an expression of this form is not interpreted yet → 2  ×1
+#   interpreter: нет ответа a call of a post was not made: an expression of this form is not interpreted yet → 1  ×1
+#   translator: 1 → Tool 15 a length of what is no Array and no pointer to a Structure Text in Probe\run  ×1
+#   translator: 1 → Tool 15 The TYPE of a pointer to an Array, as a value, is not written yet. p in Probe\run  ×1
+#   interpreter: 1 → 0  ×1
+#   translator: Tool 11 the sys operations are not written in this slice (section 7l) at the name \ → Tool 15 a length of what is no Array and no pointer to a Structure a in Probe\run  ×1
+#   translator: Tool 11 the sys operations are not written in this slice (section 7l) at the name \ → Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` capacity in Probe\run  ×1
+#   translator: Tool 11 a method that the unit calls is not written in it: l_lm_program__D_const_tryWrite_4a8d4c9fab20eb5e → Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1U  ×1
+#   interpreter: 1 → нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)  ×1
+#   translator: Tool 15 A call of a method reached through a path is not written yet. copy in Probe\run → 2  ×1
+#   interpreter: нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet → нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet  ×1
+#   translator: TinyCC 1 bin/lmx.c:102102: error: struct or union expected → 2  ×1
+program	road	sentence_before	sentence_now
+g0771/01a.lm2	translator	TinyCC 1 bin/lmx.c:101588: error: identifier expected	TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'
+g0771/01b.lm2	translator	TinyCC 1 bin/lmx.c:101588: error: identifier expected	TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'
+g0834/02b.lm2	translator	Tool 15 an operation whose operands only a conversion joins @ in Probe\run	Tool 11 In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\run L1Unit prints the unit as the walk left it, without the m
+g1004/01a.lm2	translator	TinyCC 1 bin/lmx.c:101585: error: identifier expected	TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'
+g1004/01b.lm2	translator	TinyCC 1 bin/lmx.c:101585: error: identifier expected	TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'
+g1081/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. dispatch in Probe\run	Tool 15 This word of the language is not written yet. dispatch in Probe\run
+g1081/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. dispatch in Probe\run	Tool 15 This word of the language is not written yet. dispatch in Probe\run
+s0273/01a.lm2	translator	3	Tool 11 a quoted name that is no C identifier is not written yet at the name `é`
+s0273/01b.lm2	translator	8	Tool 11 a quoted name that is no C identifier is not written yet at the name `é`
+s0504/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. x in Probe\run	Tool 11 the name is no method and no place that holds one x in Probe\run
+s0652/01a.lm2	translator	Tool 15 A group of several parts used where one operand is expected is not written yet. count in Probe\run	Tool 15 A group of several parts used where one operand is expected is not written yet. count in Probe\run a length of what is no Array and no pointer to a Structure items in Group\count
+s0652/01a.lm2	interpreter	нет ответа a call of a post was not made: a group of several expressions has no one value	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s0947/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. call in Probe\run	Tool 15 This word of the language is not written yet. call in Probe\run
+s0947/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. call in Probe\run	Tool 15 This word of the language is not written yet. call in Probe\run
+s1198/01a.lm2	translator	Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run	Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run a length of what is no Array and no pointer to a Structure tail in Receive\count
+s1198/01a.lm2	interpreter	нет ответа a call of a post was not made: a group of several expressions has no one value	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s1242/04a.lm2	translator	Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take	Tool 15 A declaration written as a value in this position is not written yet. a in Probe\run
+s1242/04a.lm2	interpreter	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet	3
+s1242/04b.lm2	translator	Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take	Tool 15 A name that is not declared here is not written yet. a in Probe\run
+s1242/05a.lm2	translator	Tool 15 A form operand is not written yet in this position. item in Probe\run A call whose lexical parent is needed here is not written yet. step in Keep\read	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read
+s1242/05a.lm2	interpreter	нет ответа a call of a post was not made: an expression of this form is not interpreted yet	2
+s1242/05b.lm2	translator	Tool 15 A form operand is not written yet in this position. item in Probe\run A call whose lexical parent is needed here is not written yet. step in Keep\read	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read
+s1242/05b.lm2	interpreter	нет ответа a call of a post was not made: an expression of this form is not interpreted yet	1
+s1548/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s1548/01a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s1548/01b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s1548/02a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s1548/02b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1696/04a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/03a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/03b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. retryable in Probe\run	Tool 15 This word of the language is not written yet. retryable in Probe\run
+s1888/04a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. yield in Produce\next	Tool 15 This word of the language is not written yet. yield in Produce\next
+s1888/04b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. yield in Produce\next	Tool 15 This word of the language is not written yet. yield in Produce\next
+s1913/01a.lm2	translator	1	Tool 15 a length of what is no Array and no pointer to a Structure Text in Probe\run
+s2113/02a.lm2	translator	Tool 15 an operation whose operands only a conversion joins >= in Probe\run	Tool 15 the sys operations are not written in this slice >= in Probe\run
+s2113/02b.lm2	translator	Tool 15 an operation whose operands only a conversion joins >= in Probe\run	Tool 15 the sys operations are not written in this slice >= in Probe\run
+s2113/04a.lm2	translator	Tool 15 an operation whose operands only a conversion joins var@ in Probe\run	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2113/04b.lm2	translator	Tool 15 an operation whose operands only a conversion joins var@ in Probe\run	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2177/01b.lm2	translator	1	Tool 15 The TYPE of a pointer to an Array, as a value, is not written yet. p in Probe\run
+s2177/01b.lm2	interpreter	1	0
+s2177/04a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. types in Probe\run	Tool 15 This word of the language is not written yet. types in Probe\run
+s2177/04b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. types in Probe\run	Tool 15 This word of the language is not written yet. types in Probe\run
+s2207/01a.lm2	translator	Tool 15 an operation whose operands only a conversion joins var@ in Probe\run	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2207/01b.lm2	translator	Tool 15 an operation whose operands only a conversion joins var@ in Probe\run	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2344/01a.lm2	translator	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2344/01b.lm2	translator	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run
+s2344/02a.lm2	translator	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 15 a length of what is no Array and no pointer to a Structure a in Probe\run
+s2344/02b.lm2	translator	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` capacity in Probe\run
+s2408/02b.lm2	translator	Tool 11 a method that the unit calls is not written in it: l_lm_program__D_const_tryWrite_4a8d4c9fab20eb5e	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not wri
+s2408/02b.lm2	interpreter	1	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s2560/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 15 a merge of two sources in code Holder in Probe\run
+s2560/01a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s2560/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 15 a merge of two sources in code Holder in Probe\run
+s2560/01b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s2560/01c.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 15 a merge of two sources in code Holder in Probe\run
+s2560/01c.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s2560/01d.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 15 a merge of two sources in code Holder in Probe\run
+s2560/01d.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s2922/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s2922/02a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s2922/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s2922/02b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s3085/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 11 a named block that has no value stands where a value is due Source in Probe\run
+s3085/02a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s3085/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	Tool 11 a named block that has no value stands where a value is due Source in Probe\run
+s3085/02b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s3145/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s3145/01a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s3145/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. satisfies in Probe\run	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run
+s3320/03a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. copy in Probe\run	2
+s3320/03a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s3320/03b.lm2	translator	TinyCC 1 bin/lmx.c:102102: error: struct or union expected	2
+s3527/01a.lm2	interpreter	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3527/01b.lm2	interpreter	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3611/04a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. copy in Example\sample	Tool 11 a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in th
+s3611/04a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3611/04b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. copy in Example\sample	Tool 11 a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in th
+s3611/04b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @

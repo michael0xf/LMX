@@ -1,0 +1,13 @@
+# LMX_semantics :2446: `**=` of an int and of a double place
+BookPowerAssign:
+    return: int
+    run:
+        x :int 3
+        x **= 3
+        if: x != 27
+            return: 1
+        y :double 1.5
+        y **= 2
+        if: y != 2.25
+            return: 2
+        return: 0

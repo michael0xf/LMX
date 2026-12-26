@@ -1,0 +1,29 @@
+# the same in the interpreter: the method is called by a letter alone
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            r :real 3
+            n :int 2
+            p :real r ** n
+            q :real r ** -1
+            if: p = 9 && q * r = 1
+                r **= n
+                if: r = 9
+                    Held\good := 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("good", Held\good)
+        return: (cast: (int) (Held\good != 1))
+Counted\go()

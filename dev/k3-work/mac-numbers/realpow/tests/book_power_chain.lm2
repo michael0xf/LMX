@@ -1,0 +1,6 @@
+# operators/math.en.md: a chain of powers groups from right to left, 2 ** 3 ** 2 is 512
+BookPowerChain:
+    return: int
+    run:
+        got :int 2 ** 3 ** 2
+        return: got - 512

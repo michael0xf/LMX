@@ -1,0 +1,11 @@
+BookRealCompound:
+    return: int
+    run:
+        r :real 1.5
+        r *= 2
+        if: r != 3
+            return: 1
+        r **= 2
+        if: r != 9
+            return: 2
+        return: 0

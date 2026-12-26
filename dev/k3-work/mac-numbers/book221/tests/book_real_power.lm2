@@ -1,0 +1,17 @@
+# `**` of a `real`: the product of n factors by the TYPE's own `*` and `/`, a negative n one over it; `**=` of a place.
+BookRealPower:
+    return: int
+    run:
+        r :real 3
+        p :real r ** 2
+        if: p != 9
+            return: 1
+        q :real r ** -1
+        if: q * r != 1
+            return: 2
+        n :int 10
+        big :real 2
+        big **= n
+        if: big != 1024
+            return: 3
+        return: 0

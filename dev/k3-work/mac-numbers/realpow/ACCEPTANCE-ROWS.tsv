@@ -1,0 +1,6 @@
+real_power	real_power.lm2	RealPower\run	0	packages: number; ** and **= of a real with an int exponent
+real_power_interpreted	real_power_interpreted.lm2	-	0	packages: number; the same in the interpreter
+book_two_powers	book_two_powers.lm2	BookTwoPowers\run	0	packages: number; operators/math.en.md TwoPowers
+book_power_chain	book_power_chain.lm2	BookPowerChain\run	0	packages: number; a chain of powers groups from the right
+book_power_assign	book_power_assign.lm2	BookPowerAssign\run	0	packages: number; **= of int and double
+book_bigint_compound	book_bigint_compound.lm2	BookBigintCompound\run	0	packages: number; **= and %= of a bigint

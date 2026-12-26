@@ -2536,6 +2536,15 @@ immutable:
                     met :c.NameHit sys.c\zero(c.NameHit)
                     met\level := 2
                     Walk\state_container_limit_into_to_int\scan(state structure (cast: (size_t) -1) @met)
+                    # a member declared with a bare `@` and a written value: a pointer the record holds, its model that of the value (fable_pc)
+                    if: met\hits = 1
+                        bare_model :@KernelLmx Walk\state_bare_to_ref_lmx\model(state met\cell)
+                        if: bare_model != 0
+                            behind_bare :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state bare_model 0)
+                            if: behind_bare = 0
+                                return: -1
+                            through_bare :int Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U i - 1U structure structure 0 0 text)
+                            return: through_bare
                     if: met\hits = 1 && Printer\arena_place\field(arena met\cell) = Printer\field\declaration
                         aimed_at :@KernelLmx Walk\state_declared_to_ref_lmx\aimed(state structure met\cell)
                         if: aimed_at != 0
@@ -2633,6 +2642,9 @@ immutable:
             written:
                 arena :@KernelArena state\arena
                 operands :@@ (cast: (@@) holder\storage)
+                # the Structure itself, given by the writer of a path that starts at one: its address in the graph
+                if: at = from && cell = 0 && owner != 0
+                    return: Walk\state_owner_text_to_int\graph_node(state owner text)
                 if: at = from && cell = 0
                     # the pointer is the value of an expression of the path: it is computed once, for it stands once in what is written
                     state\structures := Walk\state_slot_to_int\base(state operands + from)
@@ -2662,8 +2674,8 @@ immutable:
                     Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
                     # through a local declared `:@`: a member declared with a written value is a pointer the RECORD holds (a copy points where its own cell
                     # says), read as any pointer field, its model that of the written value
-                    if: cell_type = Types\arena_to_ref_lmx\pointer(arena) && met\hits = 1 && met\unknown = 0 && Printer\arena_place\field(arena met\cell) = Printer\field\declaration
-                        behind_field :@KernelLmx Walk\state_written_to_ref_lmx\model(state met\cell)
+                    if: met\hits = 1 && met\unknown = 0
+                        behind_field :@KernelLmx Walk\state_bare_to_ref_lmx\model(state met\cell)
                         if: behind_field != 0
                             number := Records\arena_list_slot_to_size_t\index(arena model met\cell)
                             found_type := behind_field
@@ -2737,6 +2749,8 @@ immutable:
                         k := k + 1U
                     if: member = 0
                         return: 0
+                    if: Walk\state_bare_to_ref_lmx\model(state member) != 0
+                        return: 1
                     if: Printer\arena_place\field(arena member) = Printer\field\declaration
                         typed :@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state member 1U)
                         return: (cast: (int) (typed != 0 && length(typed) > 1U && ((cast: (@char) typed\storage))[0] = '@'))
@@ -22043,6 +22057,14 @@ immutable:
                 # yet; said by name, for the path written as C names (`Holder->model->a`) names nothing
                 if: state\flat != 0 && length(holder) >= 2U
                     behind :@KernelLmx Walk\state_local_to_ref_lmx\pointed(state operands)
+                    if: behind = 0 && length(holder) > 2U && Printer\arena_place\field(arena operands) = Printer\field\atom
+                        first_local :@KernelLmx Walk\state_path_to_ref_lmx\pointer_word(state operands)
+                        state\wanted := first_local
+                        state\found := 0
+                        if: first_local != 0 && Walk\state_to_int\find(state) = 1
+                            typed_first :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                            if: typed_first != 0 && Walk\state_crossed_to_int\bare(state holder typed_first) != 0
+                                behind := typed_first
                     if: behind != 0
                         return: Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U 0U behind 0 0 Types\arena_to_ref_lmx\pointer(arena) text)
                 if: state\flat != 0 && length(holder) > 2U && Walk\state_through_to_int\pointer(state holder) != 0
@@ -24167,6 +24189,52 @@ immutable:
                 state\wanted := kept_wanted
                 state\found := kept_found
                 return: model
+        ---
+        # the same for a place declared with a bare `@` alone (a member `left :@ @X`): the TYPE of the written value; 0 for any other declaration
+        state_bare_to_ref_lmx:
+            state :@WalkState
+            cell :@@
+            return: @KernelLmx
+            model:
+                arena :@KernelArena state\arena
+                if: cell = 0 || Printer\arena_place\field(arena cell) != Printer\field\declaration
+                    return: 0
+                typed :@KernelLmx Walk\state_slot_at_to_ref_lmx\written(state cell 1U)
+                if: typed = 0 || length(typed) != 1U || ((cast: (@char) typed\storage))[0] != '@'
+                    return: 0
+                return: Walk\state_written_to_ref_lmx\model(state cell)
+        ---
+        # 1 where the path of holder, its steps looked up from the model, meets a member declared with a bare `@` and a written value
+        state_crossed_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            pointed :@KernelLmx
+            return: int
+            bare:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) holder\storage)
+                kept_wanted :@KernelLmx state\wanted
+                kept_found :@KernelLmx state\found
+                model :@KernelLmx pointed
+                crossed :int 0
+                step :size_t 1U
+                while: model != 0 && crossed = 0 && step < length(holder) && Printer\arena_place\field(arena operands + step) = Printer\field\atom
+                    state\wanted := Names\arena_slot\lookup(arena operands + step)
+                    state\found := 0
+                    met :c.NameHit sys.c\zero(c.NameHit)
+                    met\level := 2
+                    Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
+                    model := 0
+                    if: met\hits = 1
+                        if: Walk\state_bare_to_ref_lmx\model(state met\cell) != 0
+                            crossed := 1
+                        else:
+                            if: met\type != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
+                                model := Walk\state_model_to_ref_lmx\of_type(state met\type 0)
+                    step := step + 1U
+                state\wanted := kept_wanted
+                state\found := kept_found
+                return: crossed
         ---
         state_written_value_to_ref_lmx:
             state :@WalkState

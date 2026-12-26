@@ -1,11 +1,12 @@
-copy_shared	copy_shared.lm2	SharingProbe\run	known:242	14.3.1: 0 is 2121; today the built `:@ @X` record points elsewhere (without copy too)
+copy_shared	copy_shared.lm2	SharingProbe\run	0	semantics 14.3.1 (0 is 2121); needs coder's apply221.py, without it the `:@ @X` record is not written
 merge_model	merge_model.lm2	Probe\run	56	`merge(@Model ())`: a copy, the model unchanged
 merge_twice	merge_twice.lm2	Probe\run	156	two copies are apart (412)
 copy_length	copy_length.lm2	Probe\run	2	copy of two fields
 copy_write	copy_write.lm2	Probe\run	6	a write through a copy reaches the shared record
-merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); proves less while the defect of copy_shared stands
+merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); green with and without apply221
 interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	five of the programs interpreted; merge of a Structure with `:@ @X` fields is not (a raw graph holds no record there)
 bare_step	bare_step.lm2	Probe\run	4	a step through `:@` goes by the written value
 bare_none	bare_none.lm2	Probe\run	refused:11 a step through a bare `@` with no written value of a known model	`p :@` with no value
 bare_other	bare_other.lm2	Probe\run	1	another model stored: native reads by the written one
 copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
+member_bare	member_bare.lm2	Probe\run	21	a path through a member `:@ @X` by the written value's model

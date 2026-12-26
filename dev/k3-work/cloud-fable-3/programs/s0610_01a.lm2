@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:610: in while ((c := getchar()) != EOF) «each condition check calls getchar once, stores its result in c and compares that
+# same result. With A, B, EOF there are three reads and two body executions»; without the group c takes the comparison's result
+Src:
+    i :int 0
+    return: int
+    get:
+        Src\i += 1
+        return: (Src\i < 3) ? 64 + Src\i : -1
+Probe:
+    return: int
+    run:
+        c :int 0
+        bodies :int 0
+        while: (c := Src\get()) != -1
+            bodies += 1
+        if: Src\i != 3 || bodies != 2 || c != -1
+            return: 1
+        b :int 7
+        Src\i := 0
+        b := Src\get() != -1
+        if: b != 1
+            return: 2
+        return: 0

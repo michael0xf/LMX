@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:590-597: 1 + (v := 2) + 3 is 6 and v becomes 2; v := 2 - 3 gives -1; «Neither 0 && (x := 1) nor 1 || (x := 1) writes x»
+Probe:
+    return: int
+    run:
+        v :int 0
+        r :int (1 + (v := 2) + 3)
+        if: r != 6 || v != 2
+            return: 1
+        w :int 0
+        s :int (w := 2 - 3)
+        if: s != -1 || w != -1
+            return: 2
+        x :int 5
+        y :int (0 && (x := 1))
+        z :int (1 || (x := 1))
+        if: x != 5 || y != 0 || z != 1
+            return: 3
+        return: 0

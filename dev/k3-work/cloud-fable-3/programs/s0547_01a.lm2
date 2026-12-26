@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:547: «== itself is not an LMX operation, and the translator refuses it», a refusal is due
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 1
+        if: a == b
+            return: 1
+        return: 0

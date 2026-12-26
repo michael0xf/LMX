@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:575-582, the table of power: -2 ** 2 is -4, (-2) ** 2 is 4, 2 ** 3 ** 2 is 512, 2 * 3 ** 2 is 18, 2 ** 3 * 4 is 32
+Probe:
+    return: int
+    run:
+        a :int (-2 ** 2)
+        b :int ((-2) ** 2)
+        c :int (2 ** 3 ** 2)
+        d :int (2 * 3 ** 2)
+        e :int (2 ** 3 * 4)
+        if: a != -4 || b != 4
+            return: 1
+        if: c != 512
+            return: 2
+        if: d != 18 || e != 32
+            return: 3
+        return: 0

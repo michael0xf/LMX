@@ -24,3 +24,5 @@ view_sibling_left	view_sibling_left.lm2	ViewSiblingLeft\run	19	the call inside l
 view_store_inside	view_store_inside.lm2	ViewStoreInside\run	85	a write of the method is seen by what it calls; the graph stays
 interpreter_view_call	interpreter_view_call.lm2	InterpreterViewCall\run	0	nine calls and reads behind a pointer in the interpreter, with the answers of the compiled road
 view_graph_store	view_graph_store.lm2	ViewGraphStore\run	0	a method writes its object for good by a leading backslash: a copy and the prototype apart; the number of the check that fails
+view_merged	view_merged.lm2	ViewMerged\run	0	an object made by merge and its prototype through the same methods, each with its own fields
+view_copied	view_copied.lm2	ViewCopied\run	0	an object made by copy shares the records and the methods of the original

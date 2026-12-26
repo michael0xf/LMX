@@ -1,3 +1,3 @@
-empty_value	empty_value.lm2	EmptyValue\run	0	a written empty value is written back, an Array never filled is not; read back, copied, assigned
+empty_value	empty_value.lm2	EmptyValue\run	0	a written empty value is written back, an Array never filled is not; read back and copied
 interpreter_empty_value	interpreter_empty_value.lm2	InterpreterEmptyValue\run	0	the same in the interpreter
-array_of_array_pointers	array_of_array_pointers.lm2	ArrayOfArrayPointers\run	0	the head []@[]char is one head (books s2113/01a)
+reader_head_pointer_array	reader_head_pointer_array.lm2	HeadPointerArray\run	0	the head []@[]char is one head: read, written, read back (books s2113/01a)

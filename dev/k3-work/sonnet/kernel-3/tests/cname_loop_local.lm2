@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        x :int 1
+        k :int 0
+        while: k < 3
+            x :int 7
+            k := k + 1
+        return: x

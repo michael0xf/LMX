@@ -1,0 +1,5 @@
+# name	file	entry	expected	note
+cname_formal_local	cname_formal_local.lm2	Probe\run	4	a group input x (formal) and a method local x; \x reads the formal (book :900, :902, :414)
+cname_if_local	cname_if_local.lm2	Probe\run	1	a local declared again inside if:; the branch declaration shadows only in the branch (book :2324)
+cname_loop_local	cname_loop_local.lm2	Probe\run	1	a local declared again inside a while: body, executed three times (book :902, :2324)
+cname_hidden_owner	cname_hidden_owner.lm2	Probe\run	4	DATA value of the group read by \value in an inner method whose local value hides it (book :2314, :900)

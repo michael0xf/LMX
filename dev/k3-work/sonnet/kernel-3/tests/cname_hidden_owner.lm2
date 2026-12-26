@@ -1,0 +1,8 @@
+Probe:
+    value :int 4
+    return: int
+    run:
+        return: Probe\inner()
+    inner:
+        value :int 9
+        return: \value

@@ -1,0 +1,9 @@
+# a pointer to a Structure of a quoted name: the attached `@` over a quoted name is a typed pointer as over a plain one (LMX_grammar :152, :730)
+Probe:
+    `Ü x`:
+        `ü` :int 4
+    return: int
+    run:
+        p :@`Ü x` @`Ü x`
+        `Ü x`\`ü` += 1
+        return: p\`ü` + `Ü x`\`ü`

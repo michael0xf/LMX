@@ -1,0 +1,37 @@
+include: "<stdio.h>"
+Probe:
+    import: @layout
+    dump:
+        arena :@KernelArena
+        node :@KernelLmx
+        depth :int
+        return: int
+        walk:
+            cells :@@ (cast: (@@) node\storage)
+            k :size_t 0U
+            while: k < length(node)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + k)
+                c.printf("%*s[%d] p%d" depth * 2 "" (cast: (int) k) Printer\arena_place\field(arena cells + k))
+                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena)
+                    c.printf(" '%s'" (cast: (@char) name\storage))
+                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                    c.printf(" HEAD{")
+                    c.printf("\n")
+                    Probe\dump\walk(arena := arena, node := name, depth := depth + 2)
+                    c.printf("%*s}" depth * 2 "")
+                c.printf("\n")
+                if: Records\value\type_of((cast: (@byte) cells[k])) = Types\arena_to_ref_lmx\structure(arena) && depth < 8
+                    Probe\dump\walk(arena := arena, node := (cast: (@KernelLmx) cells[k]), depth := depth + 1)
+                k := k + 1U
+            return: 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "p :@`Uu` @`Uu`\nq :@Uu @Uu\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        Probe\dump\walk(arena := arena, node := graph, depth := 0)
+        c.fflush(c.stdout)
+        return: 0

@@ -127,15 +127,16 @@ Scan:
             i := i + w
         return: limit
 
-# Fence\next: the next fence whose language is lmx (lang 1), lm2 (2) or lm3 (3), from cursor[0], where line[0] is the number of the line there.
-# 1: a fence: first[0] the number of the first line of its body, off[0] and blen[0] the body's bytes (a slice of the text), closed[0] 1 where a
-# closing line was found (0: the text ended inside it). Fences of other languages are passed over. 0: no more fences.
+# Fence\next: the next fence from cursor[0], where line[0] is the number of the line there; lang[0] 1 for lmx, 2 lm2, 3 lm3, 0 any other.
+# 1: a fence: open[0] where its opening line starts, first[0] the number of the first line of its body, off[0] and blen[0] the body's bytes (a slice
+# of the text), closed[0] 1 where a closing line was found (0: the text ended inside it); cursor[0] after the closing line. 0: no more fences.
 # The opening line is `^ {0,3}(```+|~~~+)\s*([^\s`]*)`; the closing line is `^ {0,3}` the same character, at least as many, then white space.
 Fence:
     buf :@byte
     length :size_t
     cursor :@size_t
     line :@size_t
+    open :@size_t
     first :@size_t
     off :@size_t
     blen :@size_t
@@ -160,15 +161,13 @@ Fence:
                 while: p + m < stop && (cast: (size_t) buf[p + m]) = tick
                     m := m + 1U
                 if: m >= run && Scan\blank(buf p + m stop) = stop
-                    inside := 0
-                    if: kind != 0
-                        first@ := start
-                        blen@ := at - off@
-                        lang@ := kind
-                        closed@ := 1
-                        cursor@ := stop
-                        line@ := number + 1U
-                        return: 1
+                    first@ := start
+                    blen@ := at - off@
+                    lang@ := kind
+                    closed@ := 1
+                    cursor@ := stop
+                    line@ := number + 1U
+                    return: 1
             else:
                 if: p < stop && ((cast: (size_t) buf[p]) = 96U || (cast: (size_t) buf[p]) = 126U)
                     tick := (cast: (size_t) buf[p])
@@ -201,12 +200,13 @@ Fence:
                                 if: z = 51U
                                     kind := 3
                         start := number + 1U
+                        open@ := at
                         off@ := stop
             at := stop
             number := number + 1U
         cursor@ := length
         line@ := number
-        if: inside = 1 && kind != 0
+        if: inside = 1
             first@ := start
             blen@ := length - off@
             lang@ := kind

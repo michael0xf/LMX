@@ -4,6 +4,8 @@ include: "<string.h>"
 # THE CHECK PROGRAM OF THE WRITER: standard input, one word a line: the indent (-1 none), ascii (1 or 0), the mode, then one file a line.
 # mode `files`: for each file the text json.dumps would give, then a zero byte; a file that is not JSON gives REFUSED and a zero byte.
 # mode `floats`: each line is a number; its repr, one a line.
+# No local Array stands in a loop: the kernel takes one from the arena at every call and gives it back only at the end of the turn (fable_pc decides);
+# buffers are taken once. Simplify when that is settled.
 Dumps:
     return: int
     run:

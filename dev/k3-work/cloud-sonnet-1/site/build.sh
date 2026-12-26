@@ -8,8 +8,11 @@ here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/../../../.." && pwd)
 tool=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 out=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
-pkg=$(mktemp -d /tmp/cloud-sonnet-1-pkg.XXXXXX)
-trap 'rm -rf "$pkg"' EXIT
-cp -R "$repo/lmx-dev/libraries/crypto" "$repo/lmx-dev/libraries/process" "$repo/tools/lm3/pkg/json" "$pkg/"
-LM3_PROGRAM="$here/site.lm2" LM3_ENTRY='Site\run' LM3_CASE_PACKAGES="crypto process json" LM3_PACKAGE_DIR="$pkg" \
+work=$(mktemp -d /tmp/cloud-sonnet-1-build.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/pkg" "$work/src"
+cp -R "$repo/lmx-dev/libraries/crypto" "$repo/lmx-dev/libraries/process" "$repo/tools/lm3/pkg/json" "$work/pkg/"
+# the program is one folder: the shared modules beside it
+cp "$here/site.lm2" "$here/../common/common.lm2" "$here/../common/fences.lm2" "$work/src/"
+LM3_PROGRAM="$work/src/site.lm2" LM3_ENTRY='Site\run' LM3_CASE_PACKAGES="crypto process json" LM3_PACKAGE_DIR="$work/pkg" \
     sh "$repo/tools/lm3/build.sh" "$tool" "$out"

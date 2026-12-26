@@ -1,0 +1,1183 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+include: "<time.h>"
+include: "<sodium.h>"
+include: "<cJSON.h>"
+include: "<process.h>"
+# THE LMX BLOCKS OF SOME PAGES THROUGH THE NATIVE SYNTAX CHECKER (cloud-sonnet-1, 26 December 2026): check() of tools/lmx_dev/doc_examples.py written in
+# LMX, with the text the CLI prints (check-doc-examples): the same JSON and the same exit code. The pin and the slot of the checker stay with the service
+# (native_syntax.py): the state it found is an input here. Standard input, one a line:
+#   1. the checkout          2. the checker's binary          3. a file with the state (JSON: state, reason, binarySha256, sourceCommit, builtAt)
+#   4. offset                5. limit                         6. N, the number of files      7. N lines, the files, relative to the checkout
+# The finder of blocks and the helpers are in ../common, the writer of JSON in ../json. No local Array stands in a loop: the kernel takes one from the
+# arena at every call and gives it back only at the end of the turn (fable_pc decides); simplify when that is settled.
+
+# Slurp\all: the bytes of a file with a zero after them, in new memory; size[0] how many. 0 where it cannot be read.
+Slurp:
+    path :@char
+    size :@size_t
+    return: @char
+    all:
+        n :size_t 0U
+        text :@char sys.platform\path_out_count\read(path @n)
+        if: text = 0
+            return: 0
+        out :@char c.malloc(n + 1U)
+        if: out = 0
+            c.exit(1)
+        c.memcpy(out text n)
+        out[n] := '\0'
+        sys.memory\address\free(text)
+        size@ := n
+        return: out
+
+# Up\collapse: an absolute path, already normal, without its `..` parts (os.path.abspath), in new memory.
+Up:
+    path :@char
+    return: @char
+    collapse:
+        n :size_t c.strlen(path)
+        out :@char c.malloc(n + 2U)
+        if: out = 0
+            c.exit(1)
+        o :size_t 0U
+        i :size_t 0U
+        while: i < n
+            while: i < n && path[i] = '/'
+                i := i + 1U
+            j :size_t i
+            while: j < n && path[j] != '/'
+                j := j + 1U
+            if: j > i
+                if: j - i = 2U && path[i] = '.' && path[i + 1U] = '.'
+                    while: o > 0U && out[o - 1U] != '/'
+                        o := o - 1U
+                    if: o > 0U
+                        o := o - 1U
+                else:
+                    out[o] := '/'
+                    o := o + 1U
+                    c.memcpy(out + o path + i j - i)
+                    o := o + (j - i)
+            i := j
+        if: o = 0U
+            out[0] := '/'
+            o := 1U
+        out[o] := '\0'
+        return: out
+
+# Under\root: 1 where path is root or lies under it (Path.is_relative_to).
+Under:
+    path :@char
+    root :@char
+    return: int
+    root_of:
+        r :size_t c.strlen(root)
+        if: c.strncmp(path root r) != 0
+            return: 0
+        if: path[r] = '\0' || path[r] = '/' || (r = 1U && root[0] = '/')
+            return: 1
+        return: 0
+
+# Say\value: a string of the answer, a path under the checkout made relative (server_state.relative_paths). Say\word: a C text.
+Say:
+    w :@byte
+    root :@char
+    text :@char
+    n :size_t
+    return: int
+    value:
+        r :size_t c.strlen(root)
+        if: n = r && c.memcmp(text root r) = 0
+            JsonString\value(w "." 1U)
+            return: 0
+        if: n > r && c.memcmp(text root r) = 0 && (text[r] = '/' || text[r] = '\\')
+            rest :size_t n - r - 1U
+            copy :@char c.malloc(rest + 1U)
+            if: copy = 0
+                c.exit(1)
+            i :size_t 0U
+            while: i < rest
+                copy[i] := text[r + 1U + i]
+                if: copy[i] = '\\'
+                    copy[i] := '/'
+                i := i + 1U
+            JsonString\value(w copy rest)
+            c.free(copy)
+            return: 0
+        JsonString\value(w text n)
+        return: 0
+
+Put:
+    w :@byte
+    name :@char
+    return: int
+    key:
+        JsonString\key(w name c.strlen(name))
+        return: 0
+
+# Count\put: a member of the open object, a number.
+Count:
+    w :@byte
+    name :@char
+    number :long
+    return: int
+    put:
+        Put\key(w name)
+        text :@char c.malloc(32U)
+        if: text = 0
+            c.exit(1)
+        len :int c.snprintf(text 32U "%ld" number)
+        JsonToken\put(w text (cast: (size_t) len))
+        c.free(text)
+        return: 0
+
+Text_of:
+    w :@byte
+    root :@char
+    name :@char
+    value :@char
+    return: int
+    put:
+        Put\key(w name)
+        Say\value(w root value c.strlen(value))
+        return: 0
+
+# Echo\value: a value that was read by cJSON, written again. A number with no fraction is written as an integer (the files read here hold strings).
+Echo:
+    w :@byte
+    root :@char
+    item :@c.cJSON
+    return: int
+    value:
+        if: c.cJSON_IsString(item) != 0
+            word :@char item\valuestring
+            Say\value(w root word c.strlen(word))
+            return: 0
+        if: c.cJSON_IsNumber(item) != 0
+            x :double item\valuedouble
+            text :@char c.malloc(192U)
+            if: text = 0
+                c.exit(1)
+            if: x > -9.0e15 && x < 9.0e15 && x = (cast: (double) (cast: (longlong) x))
+                len :int c.snprintf(text 64U "%lld" (cast: (longlong) x))
+                JsonToken\put(w text (cast: (size_t) len))
+            else:
+                m :size_t JsonRepr\digits_of(x text)
+                JsonToken\put(w text m)
+            c.free(text)
+            return: 0
+        if: c.cJSON_IsTrue(item) != 0
+            JsonToken\put(w "true" 4U)
+            return: 0
+        if: c.cJSON_IsFalse(item) != 0
+            JsonToken\put(w "false" 5U)
+            return: 0
+        if: c.cJSON_IsArray(item) != 0
+            JsonValue\array(w)
+            child :@c.cJSON item\child
+            while: child != 0
+                Echo\value(w root child)
+                child := child\next
+            JsonValue\close(w)
+            return: 0
+        if: c.cJSON_IsObject(item) != 0
+            JsonValue\object(w)
+            member :@c.cJSON item\child
+            while: member != 0
+                key :@char member\string
+                JsonString\key(w key c.strlen(key))
+                Echo\value(w root member)
+                member := member\next
+            JsonValue\close(w)
+            return: 0
+        JsonToken\put(w "null" 4U)
+        return: 0
+
+# Field\is: 1 where the member of an object is this string.
+Field:
+    item :@c.cJSON
+    name :@char
+    wanted :@char
+    return: int
+    is:
+        if: c.cJSON_IsObject(item) = 0
+            return: 0
+        got :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(item name)
+        if: got = 0 || c.cJSON_IsString(got) = 0
+            return: 0
+        if: c.strcmp(got\valuestring wanted) != 0
+            return: 0
+        return: 1
+
+# Stop\protocol: the answer of the CLI where the check raised: execution protocolError. The caller returns its 1.
+Stop:
+    root :@char
+    message :@char
+    return: int
+    protocol:
+        w :@byte JsonNew\state(2 0)
+        JsonValue\object(w)
+        Put\key(w "execution")
+        JsonString\value(w "protocolError" 13U)
+        Put\key(w "result")
+        JsonString\value(w "indeterminate" 13U)
+        Put\key(w "message")
+        Say\value(w root message c.strlen(message))
+        JsonValue\close(w)
+        size :size_t 0U
+        made :@char JsonTake\take(w @size)
+        c.fwrite(made 1U size c.stdout)
+        c.fputc(10 c.stdout)
+        JsonValue\drop(w)
+        return: 1
+
+# Decode\why: the message of Python's UnicodeDecodeError for the first place of b[0..n) that is no UTF-8, into message (200 bytes); 0 where all is UTF-8.
+Decode:
+    b :@byte
+    n :size_t
+    message :@char
+    return: int
+    why:
+        i :size_t 0U
+        while: i < n
+            w :size_t Utf8\width(b n i)
+            if: w = 0U
+                span :size_t Utf8\replaced(b n i)
+                lead :size_t (cast: (size_t) b[i])
+                reason :@char "invalid continuation byte"
+                if: lead < 194U || lead > 244U
+                    reason := "invalid start byte"
+                else:
+                    need :size_t 2U
+                    if: lead >= 224U
+                        need := 3U
+                    if: lead >= 240U
+                        need := 4U
+                    if: span < need && i + span = n
+                        reason := "unexpected end of data"
+                if: span = 1U
+                    c.snprintf(message 200U "'utf-8' codec can't decode byte 0x%02x in position %zu: %s" (cast: (uint) lead) i reason)
+                else:
+                    c.snprintf(message 200U "'utf-8' codec can't decode bytes in position %zu-%zu: %s" i i + span - 1U reason)
+                return: 1
+            i := i + w
+        return: 0
+
+# Heading\group: the group of `^#{1,6}\s+(.+?)\s*#*\s*$` on the line b[a..e): from[0], to[0]; 0 where the line is no heading.
+Heading:
+    b :@byte
+    a :size_t
+    e :size_t
+    from :@size_t
+    to :@size_t
+    return: int
+    group:
+        stop :size_t e
+        if: stop > a && (cast: (size_t) b[stop - 1U]) = 10U
+            stop := stop - 1U
+        h :size_t a
+        while: h < e && (cast: (size_t) b[h]) = 35U
+            h := h + 1U
+        if: h - a < 1U || h - a > 6U
+            return: 0
+        # \s+ may take the line feed too, but the group may not hold it
+        w :size_t Scan\blank(b h e)
+        if: w = h
+            return: 0
+        if: w >= stop
+            # nothing but space behind the sharps: the group is the last space character before the line feed, where \s+ keeps one before it
+            last :size_t stop
+            if: last <= h
+                return: 0
+            last := last - 1U
+            while: last > h && ((cast: (size_t) b[last]) & 192U) = 128U
+                last := last - 1U
+            if: last <= h
+                return: 0
+            from@ := last
+            to@ := stop
+            return: 1
+        # the shortest group: the line ends in space, sharps, space, taken from the right
+        t :size_t stop
+        more :int 1
+        while: more = 1 && t > w
+            p :size_t t - 1U
+            while: p > w && ((cast: (size_t) b[p]) & 192U) = 128U
+                p := p - 1U
+            if: Space\has(Utf8\code(b stop p)) = 1
+                t := p
+            else:
+                more := 0
+        while: t > w && (cast: (size_t) b[t - 1U]) = 35U
+            t := t - 1U
+        more := 1
+        while: more = 1 && t > w
+            q :size_t t - 1U
+            while: q > w && ((cast: (size_t) b[q]) & 192U) = 128U
+                q := q - 1U
+            if: Space\has(Utf8\code(b stop q)) = 1
+                t := q
+            else:
+                more := 0
+        least :size_t w + Utf8\width(b stop w)
+        if: t < least
+            t := least
+        from@ := w
+        to@ := t
+        return: 1
+
+# Anchor\find: the group of the first `<a\s+(?:id|name)=["']([^"']+)["']\s*>` of the line b[a..e); 0 where there is none.
+Anchor:
+    b :@byte
+    a :size_t
+    e :size_t
+    from :@size_t
+    to :@size_t
+    return: int
+    find:
+        i :size_t a
+        while: i + 1U < e
+            if: (cast: (size_t) b[i]) = 60U && (cast: (size_t) b[i + 1U]) = 97U
+                p :size_t Scan\blank(b i + 2U e)
+                if: p > i + 2U
+                    q :size_t 0U
+                    if: p + 3U <= e && (cast: (size_t) b[p]) = 105U && (cast: (size_t) b[p + 1U]) = 100U && (cast: (size_t) b[p + 2U]) = 61U
+                        q := p + 3U
+                    if: p + 5U <= e && c.memcmp((cast: (@char) b) + p "name=" 5U) = 0
+                        q := p + 5U
+                    if: q != 0U && q < e && ((cast: (size_t) b[q]) = 34U || (cast: (size_t) b[q]) = 39U)
+                        s :size_t q + 1U
+                        r :size_t s
+                        while: r < e && (cast: (size_t) b[r]) != 34U && (cast: (size_t) b[r]) != 39U
+                            r := r + 1U
+                        if: r > s && r < e
+                            t :size_t Scan\blank(b r + 1U e)
+                            if: t < e && (cast: (size_t) b[t]) = 62U
+                                from@ := s
+                                to@ := r
+                                return: 1
+            i := i + 1U
+        return: 0
+
+Doc:
+    return: int
+    run:
+        zero :size_t 0U
+        cap :size_t 8192U
+        root_word :@char c.malloc(cap)
+        binary :@char c.malloc(cap)
+        state_path :@char c.malloc(cap)
+        offset_word :@char c.malloc(cap)
+        limit_word :@char c.malloc(cap)
+        count_word :@char c.malloc(cap)
+        name :@char c.malloc(cap)
+        message :@char c.malloc(cap * 2U)
+        if: root_word = 0 || binary = 0 || state_path = 0 || offset_word = 0 || limit_word = 0 || count_word = 0 || name = 0 || message = 0
+            return: 2
+        if: Line\read(root_word cap) = 0 || Line\read(binary cap) = 0 || Line\read(state_path cap) = 0 || Line\read(offset_word cap) = 0 || Line\read(limit_word cap) = 0 || Line\read(count_word cap) = 0
+            c.fputs("doc_examples: standard input must hold six lines and the files (see the head of doc.lm2)\n" c.stderr)
+            return: 2
+        offset :long c.atol(offset_word)
+        limit :long c.atol(limit_word)
+        files :long c.atol(count_word)
+        root :@char c.realpath(root_word 0)
+        if: root = 0
+            root := Way\normal(root_word root_word)
+        if: offset < 0 || limit < 1 || limit > 1000
+            return: Stop\protocol(root "offset must be nonnegative and limit must be 1..1000")
+        wn :size_t zero
+        ln :size_t zero
+        words :@size_t UniLoad\table(0 @wn)
+        lowers :@size_t UniLoad\table(1 @ln)
+        # the blocks of every file, in order: texts of the file names, anchors and bodies stand one after another in one buffer each
+        ncap :size_t zero
+        names :@char 0
+        nlen :size_t zero
+        acap :size_t zero
+        anchors :@char 0
+        alen :size_t zero
+        bcap :size_t zero
+        bodies :@char 0
+        blen_all :size_t zero
+        room :size_t 256U
+        bfile :@size_t (cast: (@size_t) c.malloc(room * sizeof(size_t)))
+        bline :@size_t (cast: (@size_t) c.malloc(room * sizeof(size_t)))
+        banchor :@size_t (cast: (@size_t) c.malloc(room * sizeof(size_t)))
+        bbody :@size_t (cast: (@size_t) c.malloc(room * sizeof(size_t)))
+        bsize :@size_t (cast: (@size_t) c.malloc(room * sizeof(size_t)))
+        blang :@int (cast: (@int) c.malloc(room * sizeof(int)))
+        bclosed :@int (cast: (@int) c.malloc(room * sizeof(int)))
+        nblocks :size_t zero
+        k :long 0
+        while: k < files
+            if: Line\read(name cap) = 0
+                c.fputs("doc_examples: a file line is not there\n" c.stderr)
+                return: 2
+            k := k + 1
+            if: name[0] = '\0'
+                return: Stop\protocol(root "Expected a project-relative path")
+            joined :@char Way\join(root name)
+            lexical :@char Up\collapse(joined)
+            c.free(joined)
+            actual :@char c.realpath(lexical 0)
+            if: actual = 0
+                actual := lexical
+            if: Under\root_of(lexical root) = 0 || Under\root_of(actual root) = 0
+                return: Stop\protocol(root "Path escapes the project")
+            if: Kind\is_file(actual) = 0
+                c.snprintf(message cap * 2U "File not found: %s" name)
+                return: Stop\protocol(root message)
+            rel :@char actual + c.strlen(root)
+            if: rel[0] = '/'
+                rel := rel + 1U
+            tsize :size_t zero
+            text :@char Slurp\all(actual @tsize)
+            if: text = 0
+                c.snprintf(message cap * 2U "cannot read %s" name)
+                return: Stop\protocol(root message)
+            bytes :@byte (cast: (@byte) text)
+            from :size_t zero
+            if: tsize >= 3U && (cast: (size_t) bytes[0]) = 239U && (cast: (size_t) bytes[1U]) = 187U && (cast: (size_t) bytes[2U]) = 191U
+                from := 3U
+            data :@byte (cast: (@byte) (text + from))
+            dn :size_t tsize - from
+            if: Decode\why(data dn message) = 1
+                return: Stop\protocol(root message)
+            # text mode: CR LF and a lone CR are LF
+            r :size_t zero
+            o :size_t zero
+            while: r < dn
+                if: (cast: (size_t) data[r]) = 13U
+                    data[o] := (cast: (byte) 10)
+                    r := r + 1U
+                    if: r < dn && (cast: (size_t) data[r]) = 10U
+                        r := r + 1U
+                else:
+                    data[o] := data[r]
+                    r := r + 1U
+                o := o + 1U
+            rl :size_t c.strlen(rel)
+            here_name :size_t nlen
+            names := Text\grow(names @ncap nlen + rl + 1U)
+            c.memcpy(names + nlen rel rl + 1U)
+            nlen := nlen + rl + 1U
+            # the current anchor: an empty text till one is met
+            anchors := Text\grow(anchors @acap alen + 1U)
+            here_anchor :size_t alen
+            anchors[alen] := '\0'
+            alen := alen + 1U
+            pos :size_t zero
+            number :size_t 1U
+            above :int 0
+            open_scan :int 1
+            while: open_scan = 1
+                cursor :size_t pos
+                after :size_t number
+                opened :size_t zero
+                first :size_t zero
+                off :size_t zero
+                blen :size_t zero
+                lang :int 0
+                closed :int 0
+                found :int Fence\next(data o @cursor @after @opened @first @off @blen @lang @closed)
+                limit_at :size_t o
+                if: found = 1
+                    limit_at := Scan\end(data opened o)
+                # the lines before the next fence, its opening line among them: an explicit anchor, or a heading's slug
+                while: pos < limit_at
+                    stop :size_t Scan\end(data pos o)
+                    ga :size_t zero
+                    gb :size_t zero
+                    explicit :int Anchor\find(data pos stop @ga @gb)
+                    if: explicit = 1
+                        anchors := Text\grow(anchors @acap alen + (gb - ga) + 1U)
+                        c.memcpy(anchors + alen data + ga gb - ga)
+                        here_anchor := alen
+                        anchors[alen + (gb - ga)] := '\0'
+                        alen := alen + (gb - ga) + 1U
+                    ha :size_t zero
+                    hb :size_t zero
+                    if: explicit = 0 && Heading\group(data pos stop @ha @hb) = 1 && (number = 1U || above = 0)
+                        anchors := Text\grow(anchors @acap alen + 4U * (hb - ha) + 1U)
+                        here_anchor := alen
+                        i :size_t ha
+                        while: i < hb
+                            cp :size_t Utf8\code(data o i)
+                            small :size_t UniLower\of(lowers ln cp)
+                            if: small = 32U
+                                anchors[alen] := '-'
+                                alen := alen + 1U
+                            else:
+                                if: small = 45U || UniWord\has(words wn small) = 1
+                                    alen := alen + Utf8Put\code(anchors + alen small)
+                            i := i + Utf8\width(data o i)
+                        anchors[alen] := '\0'
+                        alen := alen + 1U
+                    above := explicit
+                    pos := stop
+                    number := number + 1U
+                if: found = 1
+                    if: lang != 0
+                        if: nblocks = room
+                            room := room * 2U
+                            bfile := (cast: (@size_t) c.realloc(bfile room * sizeof(size_t)))
+                            bline := (cast: (@size_t) c.realloc(bline room * sizeof(size_t)))
+                            banchor := (cast: (@size_t) c.realloc(banchor room * sizeof(size_t)))
+                            bbody := (cast: (@size_t) c.realloc(bbody room * sizeof(size_t)))
+                            bsize := (cast: (@size_t) c.realloc(bsize room * sizeof(size_t)))
+                            blang := (cast: (@int) c.realloc(blang room * sizeof(int)))
+                            bclosed := (cast: (@int) c.realloc(bclosed room * sizeof(int)))
+                        bfile[nblocks] := here_name
+                        bline[nblocks] := first
+                        banchor[nblocks] := here_anchor
+                        blang[nblocks] := lang
+                        bclosed[nblocks] := closed
+                        bodies := Text\grow(bodies @bcap blen_all + blen + 1U)
+                        c.memcpy(bodies + blen_all data + off blen)
+                        bodies[blen_all + blen] := '\0'
+                        bbody[nblocks] := blen_all
+                        bsize[nblocks] := blen
+                        blen_all := blen_all + blen + 1U
+                        nblocks := nblocks + 1U
+                    pos := cursor
+                    number := after
+                    above := 0
+                else:
+                    open_scan := 0
+            c.free(text)
+        # the closed blocks are the sources; the window of them from offset, at most limit
+        source :@size_t (cast: (@size_t) c.malloc((nblocks + 1U) * sizeof(size_t)))
+        total :size_t zero
+        j :size_t zero
+        while: j < nblocks
+            if: bclosed[j] = 1
+                source[total] := j
+                total := total + 1U
+            j := j + 1U
+        start :size_t (cast: (size_t) offset)
+        if: start > total
+            start := total
+        window :size_t total - start
+        if: window > (cast: (size_t) limit)
+            window := (cast: (size_t) limit)
+        # the state of the checker, as the service found it
+        ssize :size_t zero
+        stext :@char Slurp\all(state_path @ssize)
+        if: stext = 0
+            c.fputs("doc_examples: the state file cannot be read\n" c.stderr)
+            return: 2
+        state :@c.cJSON c.cJSON_ParseWithOpts(stext 0 1)
+        if: state = 0 || c.cJSON_IsObject(state) = 0
+            c.fputs("doc_examples: the state is no JSON object\n" c.stderr)
+            return: 2
+        fresh :int Field\is(state "state" "fresh")
+        execution :@char "unavailable"
+        result_word :@char "notRun"
+        reason :@char 0
+        notwritten :long 0
+        codes :@int (cast: (@int) c.calloc(window + 1U sizeof(int)))
+        prod_at :@size_t (cast: (@size_t) c.calloc(window + 1U sizeof(size_t)))
+        prod_n :@size_t (cast: (@size_t) c.calloc(window + 1U sizeof(size_t)))
+        diag_from :@size_t (cast: (@size_t) c.calloc(window + 2U sizeof(size_t)))
+        dcap :size_t 256U
+        ndiag :size_t zero
+        dline :@size_t (cast: (@size_t) c.malloc(dcap * sizeof(size_t)))
+        dcol :@size_t (cast: (@size_t) c.malloc(dcap * sizeof(size_t)))
+        dat :@size_t (cast: (@size_t) c.malloc(dcap * sizeof(size_t)))
+        dlen :@size_t (cast: (@size_t) c.malloc(dcap * sizeof(size_t)))
+        dplain :@int (cast: (@int) c.malloc(dcap * sizeof(int)))
+        outp :@char 0
+        outn :size_t zero
+        errp :@char 0
+        errn :size_t zero
+        items :size_t zero
+        if: fresh = 0
+            sv :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(state "state")
+            rv :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(state "reason")
+            word :@char "None"
+            why :@char "None"
+            if: sv != 0 && c.cJSON_IsString(sv) != 0
+                word := sv\valuestring
+            if: rv != 0 && c.cJSON_IsString(rv) != 0
+                why := rv\valuestring
+            c.snprintf(message cap * 2U "native route unavailable (%s): %s" word why)
+            reason := message
+        else:
+            execution := "completed"
+            if: window > 0U
+                # the folder of this call: build/lmx_dev/fence-checks/<time>-<random>
+                folder :@char c.malloc(cap)
+                if: folder = 0
+                    return: 2
+                c.snprintf(folder cap "%s/build" root)
+                c.mkdir(folder 511)
+                c.snprintf(folder cap "%s/build/lmx_dev" root)
+                c.mkdir(folder 511)
+                c.snprintf(folder cap "%s/build/lmx_dev/fence-checks" root)
+                c.mkdir(folder 511)
+                # the name as the old one gives it, `date-time-` and random letters; the answer of localtime is passed on, its TYPE is not named
+                stamp :c.time_t c.time(0)
+                parts :@ c.localtime(@stamp)
+                when :@char c.malloc(32U)
+                c.strftime(when 32U "%Y%m%d-%H%M%S" parts)
+                c.snprintf(folder cap "%s/build/lmx_dev/fence-checks/%s-XXXXXX" root when)
+                c.free(when)
+                if: c.mkdtemp(folder) = 0
+                    return: Stop\protocol(root "the folder of the check cannot be made")
+                lcap :size_t zero
+                listing :@char 0
+                llen :size_t zero
+                path :@char c.malloc(cap)
+                if: path = 0
+                    return: 2
+                u :size_t zero
+                while: u < window
+                    block :size_t source[start + u]
+                    c.snprintf(path cap "%s/f%06zu.lm2" folder u + 1U)
+                    out :@c.FILE c.fopen(path "wb")
+                    if: out = 0 || c.fwrite(bodies + bbody[block] 1U bsize[block] out) != bsize[block] || c.fclose(out) != 0
+                        return: Stop\protocol(root "a file of the check cannot be written")
+                    pl :size_t c.strlen(path)
+                    listing := Text\grow(listing @lcap llen + pl + 2U)
+                    c.memcpy(listing + llen path pl)
+                    listing[llen + pl] := '\n'
+                    llen := llen + pl + 1U
+                    u := u + 1U
+                list_path :@char c.malloc(cap)
+                if: list_path = 0
+                    return: 2
+                c.snprintf(list_path cap "%s/files.txt" folder)
+                lf :@c.FILE c.fopen(list_path "wb")
+                if: lf = 0 || c.fwrite(listing 1U llen lf) != llen || c.fclose(lf) != 0
+                    return: Stop\protocol(root "the list of the check cannot be written")
+                # sh syntax_many_wsl.sh <list> <sha> <binary>
+                sha_item :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(state "binarySha256")
+                want :@char ""
+                if: sha_item != 0 && c.cJSON_IsString(sha_item) != 0
+                    want := sha_item\valuestring
+                acap2 :size_t zero
+                argv :@char 0
+                alen2 :size_t zero
+                script :@char c.malloc(cap)
+                if: script = 0
+                    return: 2
+                c.snprintf(script cap "%s/tools/lmx_dev/syntax_many_wsl.sh" root)
+                argument :@char "sh"
+                a :int 0
+                while: a < 5
+                    if: a = 1
+                        argument := script
+                    if: a = 2
+                        argument := list_path
+                    if: a = 3
+                        argument := want
+                    if: a = 4
+                        argument := binary
+                    al :size_t c.strlen(argument)
+                    argv := Text\grow(argv @acap2 alen2 + al + 1U)
+                    c.memcpy(argv + alen2 argument al + 1U)
+                    alen2 := alen2 + al + 1U
+                    a := a + 1
+                status :int 0
+                code :int 0
+                cause :@char c.malloc(512U)
+                if: cause = 0
+                    return: 2
+                cause[0] := '\0'
+                called :int c.lmx_command_call(5U argv alen2 0U 0 0U 0U 0 0U 0 0 0U 0 600000U 0U @status @code @outp @outn @errp @errn cause 512U)
+                # the folder goes: its files were read already
+                g :size_t zero
+                while: g < window
+                    c.snprintf(path cap "%s/f%06zu.lm2" folder g + 1U)
+                    c.unlink(path)
+                    g := g + 1U
+                c.unlink(list_path)
+                c.rmdir(folder)
+                if: called != 0 || status = 5
+                    c.snprintf(message cap * 2U "the native check cannot be started: %s" cause)
+                    reason := message
+                    execution := "unavailable"
+                if: reason = 0 && status = 3
+                    c.snprintf(message cap * 2U "the native check of %zu files ran over 600 s" window)
+                    reason := message
+                    execution := "unavailable"
+                returned :int code
+                if: status = 2
+                    returned := -code
+                if: reason = 0
+                    # what the checker said: «### NUMBER CODE», then the lines of that file
+                    results :size_t zero
+                    ordered :int 1
+                    ls :size_t zero
+                    while: returned = 0 && ls <= outn
+                        le :size_t ls
+                        while: le < outn && outp[le] != '\n'
+                            le := le + 1U
+                        head :int 0
+                        if: le - ls >= 7U && c.strncmp(outp + ls "### " 4U) = 0
+                            p :size_t ls + 4U
+                            num :size_t zero
+                            nd :size_t zero
+                            while: p < le && outp[p] >= '0' && outp[p] <= '9'
+                                num := num * 10U + (cast: (size_t) (outp[p] - '0'))
+                                nd := nd + 1U
+                                p := p + 1U
+                            if: nd > 0U && p < le && outp[p] = ' '
+                                p := p + 1U
+                                sign :int 1
+                                if: p < le && outp[p] = '-'
+                                    sign := -1
+                                    p := p + 1U
+                                value :int 0
+                                cd :size_t zero
+                                while: p < le && outp[p] >= '0' && outp[p] <= '9'
+                                    value := value * 10 + (outp[p] - '0')
+                                    cd := cd + 1U
+                                    p := p + 1U
+                                if: cd > 0U && p = le
+                                    head := 1
+                                    if: results >= window || num != results + 1U
+                                        ordered := 0
+                                    if: results < window
+                                        codes[results] := sign * value
+                                        diag_from[results] := ndiag
+                                    results := results + 1U
+                        if: head = 0 && results > 0U && results <= window
+                            if: Scan\blank((cast: (@byte) outp) ls le) != le
+                                e :size_t le
+                                while: e > ls && outp[e - 1U] = '\r'
+                                    e := e - 1U
+                                slot :size_t results - 1U
+                                if: e - ls >= 10U && c.strncmp(outp + ls "producer: " 10U) = 0
+                                    if: prod_at[slot] = zero
+                                        prod_at[slot] := ls + 10U + 1U
+                                        prod_n[slot] := e - ls - 10U
+                                else:
+                                    if: ndiag = dcap
+                                        dcap := dcap * 2U
+                                        dline := (cast: (@size_t) c.realloc(dline dcap * sizeof(size_t)))
+                                        dcol := (cast: (@size_t) c.realloc(dcol dcap * sizeof(size_t)))
+                                        dat := (cast: (@size_t) c.realloc(dat dcap * sizeof(size_t)))
+                                        dlen := (cast: (@size_t) c.realloc(dlen dcap * sizeof(size_t)))
+                                        dplain := (cast: (@int) c.realloc(dplain dcap * sizeof(int)))
+                                    dplain[ndiag] := 1
+                                    dat[ndiag] := ls
+                                    dlen[ndiag] := e - ls
+                                    q :size_t ls
+                                    first_number :size_t zero
+                                    fd :size_t zero
+                                    while: q < e && outp[q] >= '0' && outp[q] <= '9'
+                                        first_number := first_number * 10U + (cast: (size_t) (outp[q] - '0'))
+                                        fd := fd + 1U
+                                        q := q + 1U
+                                    if: fd > 0U && q < e && outp[q] = ':'
+                                        q := q + 1U
+                                        second :size_t zero
+                                        sd :size_t zero
+                                        while: q < e && outp[q] >= '0' && outp[q] <= '9'
+                                            second := second * 10U + (cast: (size_t) (outp[q] - '0'))
+                                            sd := sd + 1U
+                                            q := q + 1U
+                                        if: sd > 0U && q + 1U < e && outp[q] = ':' && outp[q + 1U] = ' '
+                                            dplain[ndiag] := 0
+                                            dline[ndiag] := first_number
+                                            dcol[ndiag] := second
+                                            dat[ndiag] := q + 2U
+                                            dlen[ndiag] := e - (q + 2U)
+                                        else:
+                                            if: sd > 0U && q + 2U = e && outp[q] = ':' && outp[q + 1U] = ' '
+                                                dplain[ndiag] := 0
+                                                dline[ndiag] := first_number
+                                                dcol[ndiag] := second
+                                                dat[ndiag] := e
+                                                dlen[ndiag] := zero
+                                    ndiag := ndiag + 1U
+                        ls := le + 1U
+                    if: returned != 0 || results != window || ordered = 0
+                        # reason: (stderr.strip() or stdout.strip())[-400:] or "exit N"; for a wrong count: stdout.strip()[-300:]
+                        said :@char outp
+                        sn :size_t outn
+                        keep :size_t 300U
+                        if: returned != 0
+                            keep := 400U
+                            if: errn > 0U && Scan\blank((cast: (@byte) errp) zero errn) != errn
+                                said := errp
+                                sn := errn
+                        clean :@char c.malloc(3U * sn + 1U)
+                        if: clean = 0
+                            return: 2
+                        cn :size_t zero
+                        if: sn > 0U
+                            cn := Clean\utf8((cast: (@byte) said) sn clean)
+                        sa :size_t Scan\blank((cast: (@byte) clean) zero cn)
+                        sb :size_t sa
+                        q2 :size_t sa
+                        while: q2 < cn
+                            w2 :size_t Utf8\width((cast: (@byte) clean) cn q2)
+                            if: Space\has(Utf8\code((cast: (@byte) clean) cn q2)) = 0
+                                sb := q2 + w2
+                            q2 := q2 + w2
+                        chars :size_t zero
+                        q3 :size_t sb
+                        while: q3 > sa && chars < keep
+                            q3 := q3 - 1U
+                            while: q3 > sa && ((cast: (size_t) clean[q3]) & 192U) = 128U
+                                q3 := q3 - 1U
+                            chars := chars + 1U
+                        tl :size_t sb - q3
+                        message := Text\grow(message @cap tl + 160U)
+                        head_len :int 0
+                        if: returned = 0
+                            head_len := c.snprintf(message 120U "the native check answered for %zu of %zu files: " results window)
+                        else:
+                            if: tl = zero
+                                head_len := c.snprintf(message 120U "exit %d" returned)
+                        c.memcpy(message + head_len clean + q3 tl)
+                        message[(cast: (size_t) head_len) + tl] := '\0'
+                        reason := message
+                        execution := "unavailable"
+                    else:
+                        items := window
+            diag_from[items] := ndiag
+        # the declared invalid blocks
+        ex_path :@char c.malloc(cap)
+        if: ex_path = 0
+            return: 2
+        c.snprintf(ex_path cap "%s/tools/lmx_dev/doc_examples.json" root)
+        listed :@c.cJSON 0
+        if: Kind\is_file(ex_path) = 1
+            esize :size_t zero
+            etext :@char Slurp\all(ex_path @esize)
+            if: etext != 0
+                skip :size_t zero
+                if: esize >= 3U && c.memcmp(etext "\357\273\277" 3U) = 0
+                    skip := 3U
+                parsed :@c.cJSON c.cJSON_ParseWithOpts(etext + skip 0 1)
+                if: parsed = 0
+                    return: Stop\protocol(root "tools/lmx_dev/doc_examples.json is not valid JSON")
+                if: c.cJSON_IsObject(parsed) != 0
+                    listed := c.cJSON_GetObjectItemCaseSensitive(parsed "examples")
+                else:
+                    listed := parsed
+                if: listed != 0 && c.cJSON_IsArray(listed) = 0
+                    listed := 0
+        nlisted :size_t zero
+        if: listed != 0
+            nlisted := (cast: (size_t) c.cJSON_GetArraySize(listed))
+        used :@int (cast: (@int) c.calloc(nlisted + 1U sizeof(int)))
+        expect :@size_t (cast: (@size_t) c.calloc(items + 1U sizeof(size_t)))
+        status_of :@int (cast: (@int) c.calloc(items + 1U sizeof(int)))
+        match_of :@int (cast: (@int) c.calloc(items + 1U sizeof(int)))
+        sha :@char c.malloc(65U * (items + 1U))
+        digest :@byte c.malloc(32U)
+        if: used = 0 || expect = 0 || status_of = 0 || match_of = 0 || sha = 0 || digest = 0
+            return: 2
+        bad_item :int 0
+        unmatched :int 0
+        it :size_t zero
+        while: it < items
+            blk :size_t source[start + it]
+            c.crypto_hash_sha256(digest (cast: (@byte) (bodies + bbody[blk])) bsize[blk])
+            c.sodium_bin2hex(sha + 65U * it 65U digest 32U)
+            # 0 accepted, 1 refused, 2 unavailable, 3 not written yet
+            st :int 2
+            if: codes[it] = 0
+                st := 0
+            if: codes[it] = 2
+                st := 1
+            if: codes[it] = 3
+                st := 3
+                notwritten := notwritten + 1
+            status_of[it] := st
+            if: st = 2
+                bad_item := 1
+            language :@char "lmx"
+            if: blang[blk] = 2
+                language := "lm2"
+            if: blang[blk] = 3
+                language := "lm3"
+            found_at :size_t zero
+            x :size_t zero
+            while: x < nlisted && found_at = zero
+                entry :@c.cJSON c.cJSON_GetArrayItem(listed (cast: (int) x))
+                if: Field\is(entry "file" names + bfile[blk]) = 1 && Field\is(entry "anchor" anchors + banchor[blk]) = 1 && Field\is(entry "sha256" sha + 65U * it) = 1
+                    found_at := x + 1U
+                x := x + 1U
+            expect[it] := found_at
+            matched :int 0
+            if: found_at != zero
+                used[found_at - 1U] := 1
+                declared :@c.cJSON c.cJSON_GetArrayItem(listed (cast: (int) (found_at - 1U)))
+                wanted :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(declared "expected")
+                wanted_word :@char "refused"
+                wanted_ok :int 1
+                if: wanted != 0
+                    if: c.cJSON_IsString(wanted) != 0
+                        wanted_word := wanted\valuestring
+                    else:
+                        wanted_ok := 0
+                stood :@char "unavailable"
+                if: st = 0
+                    stood := "accepted"
+                if: st = 1
+                    stood := "refused"
+                if: wanted_ok = 1 && c.strcmp(stood wanted_word) = 0
+                    matched := 1
+                needle :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(declared "messageContains")
+                if: matched = 1 && needle != 0 && c.cJSON_IsString(needle) != 0 && needle\valuestring[0] != '\0'
+                    hit :int 0
+                    dk :size_t diag_from[it]
+                    while: dk < diag_from[it + 1U]
+                        if: dplain[dk] = 0
+                            said2 :@char c.malloc(3U * dlen[dk] + 1U)
+                            if: said2 = 0
+                                return: 2
+                            sl :size_t zero
+                            if: dlen[dk] > 0U
+                                sl := Clean\utf8((cast: (@byte) (outp + dat[dk])) dlen[dk] said2)
+                            said2[sl] := '\0'
+                            if: c.strstr(said2 needle\valuestring) != 0
+                                hit := 1
+                            c.free(said2)
+                        dk := dk + 1U
+                    matched := hit
+            else:
+                if: st = 0
+                    matched := 1
+            if: st = 3
+                matched := -1
+            match_of[it] := matched
+            if: matched = 0
+                unmatched := 1
+            it := it + 1U
+        # the exceptions that match no block of the asked files
+        nstale :size_t zero
+        stale :@size_t (cast: (@size_t) c.calloc(nlisted + 1U sizeof(size_t)))
+        x2 :size_t zero
+        while: x2 < nlisted
+            entry2 :@c.cJSON c.cJSON_GetArrayItem(listed (cast: (int) x2))
+            if: used[x2] = 0
+                asked :int 0
+                s2 :size_t zero
+                while: s2 < total && asked = 0
+                    if: Field\is(entry2 "file" names + bfile[source[s2]]) = 1
+                        asked := 1
+                    s2 := s2 + 1U
+                if: asked = 1
+                    stale[nstale] := x2
+                    nstale := nstale + 1U
+            x2 := x2 + 1U
+        unclosed_count :size_t zero
+        uc :size_t zero
+        while: uc < nblocks
+            if: bclosed[uc] = 0
+                unclosed_count := unclosed_count + 1U
+            uc := uc + 1U
+        if: fresh = 1 && reason = 0
+            if: bad_item = 1
+                result_word := "indeterminate"
+            else:
+                if: unclosed_count > 0U || nstale > 0U || unmatched = 1
+                    result_word := "rejected"
+                else:
+                    if: notwritten > 0
+                        result_word := "indeterminate"
+                    else:
+                        result_word := "passed"
+        # the answer, in the order of the keys of the old one
+        w :@byte JsonNew\state(2 0)
+        JsonValue\object(w)
+        Text_of\put(w root "execution" execution)
+        Text_of\put(w root "result" result_word)
+        Text_of\put(w root "producer" "kernel-3 parser (native)")
+        Put\key(w "items")
+        JsonValue\array(w)
+        e1 :size_t zero
+        while: e1 < items
+            bk :size_t source[start + e1]
+            JsonValue\object(w)
+            Text_of\put(w root "file" names + bfile[bk])
+            Count\put(w "line" (cast: (long) bline[bk]))
+            Text_of\put(w root "anchor" anchors + banchor[bk])
+            lw :@char "lmx"
+            if: blang[bk] = 2
+                lw := "lm2"
+            if: blang[bk] = 3
+                lw := "lm3"
+            Text_of\put(w root "language" lw)
+            Text_of\put(w root "sha256" sha + 65U * e1)
+            Put\key(w "producer")
+            if: prod_at[e1] != zero
+                pm :@char c.malloc(3U * prod_n[e1] + 1U)
+                if: pm = 0
+                    return: 2
+                pn :size_t zero
+                if: prod_n[e1] > 0U
+                    pn := Clean\utf8((cast: (@byte) (outp + prod_at[e1] - 1U)) prod_n[e1] pm)
+                Say\value(w root pm pn)
+                c.free(pm)
+            else:
+                JsonString\value(w "kernel-3 parser (native)" 24U)
+            Put\key(w "diagnostics")
+            JsonValue\array(w)
+            said_text :@char 0
+            said_len :size_t zero
+            dq :size_t diag_from[e1]
+            while: dq < diag_from[e1 + 1U]
+                mm :@char c.malloc(3U * dlen[dq] + 1U)
+                if: mm = 0
+                    return: 2
+                ml :size_t zero
+                if: dlen[dq] > 0U
+                    ml := Clean\utf8((cast: (@byte) (outp + dat[dq])) dlen[dq] mm)
+                mm[ml] := '\0'
+                JsonValue\object(w)
+                if: dplain[dq] = 0
+                    Count\put(w "line" (cast: (long) (bline[bk] + dline[dq])) - 1)
+                    Count\put(w "column" (cast: (long) dcol[dq]))
+                    Put\key(w "message")
+                    Say\value(w root mm ml)
+                else:
+                    Put\key(w "text")
+                    JsonString\value(w mm ml)
+                    if: said_text = 0
+                        said_text := mm
+                        said_len := ml
+                JsonValue\close(w)
+                if: mm != said_text
+                    c.free(mm)
+                dq := dq + 1U
+            JsonValue\close(w)
+            if: status_of[e1] = 0
+                Text_of\put(w root "status" "accepted")
+            if: status_of[e1] = 1
+                Text_of\put(w root "status" "refused")
+            if: status_of[e1] = 3
+                Text_of\put(w root "status" "unavailable")
+                Text_of\put(w root "reason" "the kernel's Reader does not write this form yet")
+                Put\key(w "notWritten")
+                JsonToken\put(w "true" 4U)
+            if: status_of[e1] = 2
+                Text_of\put(w root "status" "unavailable")
+                Put\key(w "reason")
+                if: said_text != 0
+                    Say\value(w root said_text said_len)
+                else:
+                    c.snprintf(message 120U "the checker exited with %d" codes[e1])
+                    Say\value(w root message c.strlen(message))
+            if: said_text != 0
+                c.free(said_text)
+            if: expect[e1] != zero
+                dd :@c.cJSON c.cJSON_GetArrayItem(listed (cast: (int) (expect[e1] - 1U)))
+                wv :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(dd "expected")
+                Put\key(w "expected")
+                if: wv != 0
+                    Echo\value(w root wv)
+                else:
+                    JsonString\value(w "refused" 7U)
+            Put\key(w "matchesExpectation")
+            if: match_of[e1] = 1
+                JsonToken\put(w "true" 4U)
+            if: match_of[e1] = 0
+                JsonToken\put(w "false" 5U)
+            if: match_of[e1] = -1
+                JsonToken\put(w "null" 4U)
+            JsonValue\close(w)
+            e1 := e1 + 1U
+        JsonValue\close(w)
+        Count\put(w "total" (cast: (long) total))
+        Count\put(w "offset" offset)
+        Count\put(w "limit" limit)
+        Put\key(w "truncated")
+        if: (cast: (size_t) offset) + window < total
+            JsonToken\put(w "true" 4U)
+        else:
+            JsonToken\put(w "false" 5U)
+        Put\key(w "nextOffset")
+        if: (cast: (size_t) offset) + window < total
+            text2 :@char c.malloc(32U)
+            n2 :int c.snprintf(text2 32U "%zu" (cast: (size_t) offset) + window)
+            JsonToken\put(w text2 (cast: (size_t) n2))
+            c.free(text2)
+        else:
+            JsonToken\put(w "null" 4U)
+        Put\key(w "unclosedFences")
+        JsonValue\array(w)
+        u2 :size_t zero
+        while: u2 < nblocks
+            if: bclosed[u2] = 0
+                JsonValue\object(w)
+                Text_of\put(w root "file" names + bfile[u2])
+                Count\put(w "line" (cast: (long) bline[u2]))
+                Text_of\put(w root "anchor" anchors + banchor[u2])
+                ul :@char "lmx"
+                if: blang[u2] = 2
+                    ul := "lm2"
+                if: blang[u2] = 3
+                    ul := "lm3"
+                Text_of\put(w root "language" ul)
+                JsonValue\close(w)
+            u2 := u2 + 1U
+        JsonValue\close(w)
+        Put\key(w "staleExceptions")
+        JsonValue\array(w)
+        s3 :size_t zero
+        while: s3 < nstale
+            old :@c.cJSON c.cJSON_GetArrayItem(listed (cast: (int) stale[s3]))
+            JsonValue\object(w)
+            member :@c.cJSON old\child
+            issued :int 0
+            while: member != 0
+                key :@char member\string
+                JsonString\key(w key c.strlen(key))
+                if: c.strcmp(key "issue") = 0
+                    JsonString\value(w "Exception does not match a current block hash" 45U)
+                    issued := 1
+                else:
+                    Echo\value(w root member)
+                member := member\next
+            if: issued = 0
+                Text_of\put(w root "issue" "Exception does not match a current block hash")
+            JsonValue\close(w)
+            s3 := s3 + 1U
+        JsonValue\close(w)
+        Count\put(w "notWritten" notwritten)
+        Put\key(w "executesProgram")
+        JsonToken\put(w "false" 5U)
+        Text_of\put(w root "coverage" "The syntax of the fenced lmx, lm2 and lm3 examples of the page by the native kernel-3 checker; text fences are ignored. No execution and no semantic admission.")
+        Put\key(w "nativeSyntax")
+        JsonValue\object(w)
+        keys_at :int 0
+        while: keys_at < 6
+            kn :@char "state"
+            if: keys_at = 1
+                kn := "producer"
+            if: keys_at = 2
+                kn := "reason"
+            if: keys_at = 3
+                kn := "binarySha256"
+            if: keys_at = 4
+                kn := "sourceCommit"
+            if: keys_at = 5
+                kn := "builtAt"
+            kv :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(state kn)
+            if: kv != 0
+                Put\key(w kn)
+                Echo\value(w root kv)
+            keys_at := keys_at + 1
+        JsonValue\close(w)
+        if: reason != 0
+            Text_of\put(w root "reason" reason)
+        JsonValue\close(w)
+        size :size_t zero
+        made :@char JsonTake\take(w @size)
+        c.fwrite(made 1U size c.stdout)
+        c.fputc(10 c.stdout)
+        JsonValue\drop(w)
+        if: c.strcmp(execution "unavailable") = 0 || c.strcmp(result_word "rejected") = 0 || c.strcmp(result_word "indeterminate") = 0
+            return: 1
+        return: 0

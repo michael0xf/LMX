@@ -5,6 +5,8 @@ include: "<string.h>"
 # BOM) as Python's json.loads does and gives it to the writer w (json_out.lm2): strings with their length (a zero byte is a character), an integer
 # as its digits of any length, a number with a point or an exponent as the repr of its double, NaN and Infinity as Python takes them. 0 read whole; 1 refused
 # (at[0] the byte). The keys of an object are given as they stand: a key written twice is given twice (Python keeps one).
+# No local Array stands in a loop: the kernel takes one from the arena at every call and gives it back only at the end of the turn (fable_pc decides);
+# buffers are taken once. Simplify when that is settled.
 # Json\hex: the value of four hex digits at p, or 65536 where they are not four.
 JsonHex:
     b :@byte

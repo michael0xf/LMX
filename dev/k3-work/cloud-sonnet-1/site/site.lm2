@@ -12,167 +12,8 @@ include: "<process.h>"
 #   1. the checkout (--clone)                          2. the checker (--binary), - for /opt/apps/lmx-syntax/syntax_check_kernel3
 #   3. the pin of the checker (--pin), or -            4. the SHA-256 the checker must have (--expect-sha256), or -
 #   5. N, the number of --pages (0: every page)        6. N lines, the pages, relative to the checkout
-
-# Line\read: one line of standard input without its end, into text (cap bytes). 0 where the input is over.
-Line:
-    text :@char
-    cap :size_t
-    return: int
-    read:
-        if: c.fgets(text (cast: (int) cap) c.stdin) = 0
-            text[0] := '\0'
-            return: 0
-        n :size_t c.strlen(text)
-        while: n > 0U && (text[n - 1U] = '\n' || text[n - 1U] = '\r')
-            n := n - 1U
-            text[n] := '\0'
-        return: 1
-
-# Way\normal: the text that str(pathlib.PurePosixPath(src)) gives, in new memory: repeated slashes and `.` parts go, the last slash goes,
-# the empty path is `.`. Way\join: PurePosixPath(base) / name, normal. Way\is_file and Way\is_dir: a folder is what opens as one.
-Way:
-    src :@char
-    name :@char
-    return: @char
-    normal:
-        n :size_t c.strlen(src)
-        out :@char c.malloc(n + 3U)
-        if: out = 0
-            c.exit(1)
-        o :size_t 0U
-        i :size_t 0U
-        if: n > 0U && src[0] = '/'
-            out[o] := '/'
-            o := o + 1U
-            if: n > 1U && src[1U] = '/' && !(n > 2U && src[2U] = '/')
-                out[o] := '/'
-                o := o + 1U
-        root :size_t o
-        while: i < n
-            while: i < n && src[i] = '/'
-                i := i + 1U
-            j :size_t i
-            while: j < n && src[j] != '/'
-                j := j + 1U
-            if: j > i && !(j - i = 1U && src[i] = '.')
-                if: o > root
-                    out[o] := '/'
-                    o := o + 1U
-                c.memcpy(out + o src + i j - i)
-                o := o + (j - i)
-            i := j
-        if: o = 0U
-            out[0] := '.'
-            o := 1U
-        out[o] := '\0'
-        return: out
-    join:
-        if: name[0] = '/'
-            return: Way\normal(name name)
-        a :size_t c.strlen(src)
-        b :size_t c.strlen(name)
-        both :@char c.malloc(a + b + 2U)
-        if: both = 0
-            c.exit(1)
-        c.memcpy(both src a)
-        both[a] := '/'
-        c.memcpy(both + a + 1U name b + 1U)
-        made :@char Way\normal(both both)
-        c.free(both)
-        return: made
-
-Kind:
-    place :@char
-    return: int
-    is_dir:
-        dir :@ sys.platform\path\open_directory(place)
-        if: dir = 0
-            return: 0
-        sys.platform\directory\close(dir)
-        return: 1
-    is_file:
-        if: Kind\is_dir(place) = 1
-            return: 0
-        if: c.access(place c.F_OK) != 0
-            return: 0
-        return: 1
-    is_link:
-        one :@char c.malloc(2U)
-        if: one = 0
-            c.exit(1)
-        got :long c.readlink(place one 1U)
-        c.free(one)
-        if: got < 0
-            return: 0
-        return: 1
-
-# Text\grow: the buffer block of cap[0] bytes, or a larger one, so that need bytes fit. The program ends where the memory is over.
-Text:
-    block :@char
-    cap :@size_t
-    need :size_t
-    return: @char
-    grow:
-        if: need <= cap@ && block != 0
-            return: block
-        size :size_t cap@
-        if: size < 256U
-            size := 256U
-        while: size < need
-            size := size * 2U
-        made :@char c.realloc(block size)
-        if: made = 0
-            c.fputs("examples of the site: no memory\n" c.stderr)
-            c.exit(1)
-        cap@ := size
-        return: made
-
-# Clean\utf8: the bytes src[0..n) with each invalid place replaced by U+FFFD, written to dst (3 * n bytes fit); the length written.
-# Clean\words: the same text with each run of white space one space and none at either end (" ".join(text.split())), in place; the new length.
-Clean:
-    src :@byte
-    n :size_t
-    dst :@char
-    return: size_t
-    utf8:
-        i :size_t 0U
-        o :size_t 0U
-        while: i < n
-            w :size_t Utf8\width(src n i)
-            if: w = 0U
-                dst[o] := (cast: (char) 239)
-                dst[o + 1U] := (cast: (char) 191)
-                dst[o + 2U] := (cast: (char) 189)
-                o := o + 3U
-                i := i + Utf8\replaced(src n i)
-            else:
-                c.memcpy(dst + o src + i w)
-                o := o + w
-                i := i + w
-        return: o
-    words:
-        i :size_t 0U
-        o :size_t 0U
-        gap :int 0
-        while: i < n
-            w :size_t Utf8\width(src n i)
-            if: w = 0U
-                w := 1U
-            space :int 0
-            if: Utf8\width(src n i) != 0U
-                space := Space\has(Utf8\code(src n i))
-            if: space = 1
-                if: o > 0U
-                    gap := 1
-            else:
-                if: gap = 1
-                    dst[o] := ' '
-                    o := o + 1U
-                    gap := 0
-                c.memmove(dst + o src + i w)
-                o := o + w
-            i := i + w
-        return: o
+# The finder of blocks and the helpers are in ../common. No local Array stands in a loop: the kernel takes one from the arena at every call and gives it
+# back only at the end of the turn (fable_pc decides); simplify when that is settled.
 
 # Not\run: «examples of the site: not run (REASON)», the reason's white space joined, and the code 2 of the caller.
 Not:
@@ -486,13 +327,14 @@ Site:
                         cursor :size_t zero
                         line :size_t 1U
                         first :size_t zero
+                        opened :size_t zero
                         off :size_t zero
                         blen :size_t zero
                         lang :int 0
                         closed :int 0
                         named :int 0
                         here_name :size_t zero
-                        while: fail = 0 && Fence\next(bytes o @cursor @line @first @off @blen @lang @closed) = 1
+                        while: fail = 0 && Fence\next(bytes o @cursor @line @opened @first @off @blen @lang @closed) = 1
                             if: lang = 1 && closed = 1
                                 if: named = 0
                                     named := 1

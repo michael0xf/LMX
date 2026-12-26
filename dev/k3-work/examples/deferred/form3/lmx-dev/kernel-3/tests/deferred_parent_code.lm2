@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# deferred_parent_code: parent(step) of a piece of code, not a declaration
+Keep:
+    import: @layout
+    step :@
+    return: int
+    read:
+        step()
+        return: (cast: (int) length(parent(step)))
+DEFERRED_PARENT_CODE:
+    import: @layout
+    return: int
+    run:
+        x :int 0
+        return: Keep\read(x += 1)

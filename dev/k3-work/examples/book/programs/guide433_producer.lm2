@@ -1,0 +1,13 @@
+# book_guide433_producer: html/LMX_semantics_guide.en.md:390 and html/LMX_semantics_guide.en.md:433, the answer of the text is 50
+S: 2 + 3
+S1: 3
+S2: 5
+Producer:
+    return: lmx
+    make:
+        return: @S
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: 10 * Producer\make()

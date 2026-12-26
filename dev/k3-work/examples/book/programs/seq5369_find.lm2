@@ -1,0 +1,11 @@
+# book_seq5369_find: html/operators/seq.en.md:5369, the answer of the text is 9
+Find:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        return: squares[2]
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: Find\run()

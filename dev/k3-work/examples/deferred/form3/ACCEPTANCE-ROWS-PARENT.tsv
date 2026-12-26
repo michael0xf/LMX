@@ -1,0 +1,6 @@
+deferred_read	deferred_read.lm2	DEFERRED_READ\run	2	examples: 7.7, 05a, parent(step) of the held declaration
+deferred_read_once	deferred_read_once.lm2	DEFERRED_READ_ONCE\run	1	examples: 7.7, 05b, parent(step) of the held declaration
+deferred_parent_length	deferred_parent_length.lm2	DEFERRED_PARENT_LENGTH\run	1	examples: 7.7, parent(step) is the call where the declaration is written: length 1
+deferred_parent_labelled	deferred_parent_labelled.lm2	DEFERRED_PARENT_LABELLED\run	2	examples: 7.7, with a label, parent(step) is the pair label := declaration: length 2
+deferred_parent_code	deferred_parent_code.lm2	DEFERRED_PARENT_CODE\run	1	examples: 7.7, parent(step) of a piece of code, not a declaration
+deferred_sibling	deferred_sibling.lm2	DEFERRED_SIBLING\run	1	examples: 7.7, a held declaration handed to a method of the same group called by its bare name

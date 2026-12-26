@@ -1,0 +1,7 @@
+# book_g0690_01a: astra g0690/01a; a Mix mark is an element of the Structure and length counts it (the author, 26 December, «все клетки»)
+Doc: "text{)}text{mix}"
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

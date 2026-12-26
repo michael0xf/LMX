@@ -1,0 +1,14 @@
+# book_guide657_shared: html/LMX_semantics_guide.en.md:657, the answer of the text is 1
+Shared:
+    x :int 1
+    return: int
+    read:
+        return: x
+    update:
+        read(8)
+        return: x
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: Shared\update()

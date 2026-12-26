@@ -1,0 +1,10 @@
+# book_math6410_twopowers: html/operators/math.en.md:6410, the answer of the text is 8
+TwoPowers:
+    return: int
+    run:
+        return: (-2) ** 2 - (-2 ** 2)
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: TwoPowers\run()

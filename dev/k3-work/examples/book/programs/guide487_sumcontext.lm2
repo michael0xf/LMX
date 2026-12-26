@@ -1,0 +1,11 @@
+# book_guide487_sumcontext: html/LMX_semantics_guide.en.md:487, the answer of the text is 5
+SumContext:
+    int: lhs rhs
+    return: int
+    sum:
+        return: lhs + rhs
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: SumContext\sum(2, 3)

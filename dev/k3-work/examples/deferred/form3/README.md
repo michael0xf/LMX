@@ -23,3 +23,7 @@ Not written: `parent(step)` of a held declaration (`05a`, `05b`); the call throu
 ### The refusal at the call (opus, 26 December), and over the join of 221
 
 A declaration of another name handed to a method that reads an undeclared one is refused as a rule (11): «The call of read hands a declaration of other, and the method reads a name that is declared nowhere: item in run». `apply_held.py` is laid the same over 220 and over `opus/join221/kernel.patch` with mac-sonnet's three parts (one anchor of the call step moved there). Over 220: 118 rows, generations equal. Over the join: `deferred_*`, `piece_call`, `interpreter_deferred`, `interpreter_throws` and the rows of the three parts, 16 of 16 (one row has no words and is right by its number), generations equal. The row `interpreter_throws` stands in `mac-sonnet/books-throws/`, not yet in the table. macOS; Linux not run.
+
+## `parent` of a held declaration, and of any piece: `apply_parent.py`, over 18faae8e54 and `apply_held.py`
+
+The record of a piece carries `home`, the Structure the piece is written in (the interpreter's: the call, or the pair `label := piece`), where the receiver names the input as a value; the words of the refusal at the call are cleared at each method. Rows `ACCEPTANCE-ROWS-PARENT.tsv` (05a → 2, 05b → 1, length 1, with a label 2, a piece of code 1, a sibling called by its bare name 1). Probes by both roads pass; the full check is queued. Not yet: `step` handed on to a method that reads its name.

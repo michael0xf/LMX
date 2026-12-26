@@ -1,0 +1,26 @@
+# book_sem1476_coordinateprobe: html/LMX_semantics.en.md:1446, the answer of the text is 4797
+CoordinateModel:
+    x :int
+    y :int
+
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+
+CoordinateProbe:
+    return: int
+    run:
+        # view refers to Scrambled under the CoordinateModel requirement.
+        view :@CoordinateModel @Scrambled
+        # x = 4, y = 7, so before = 47.
+        before :int (view\x * 10 + view\y)
+        # Change x in Scrambled.
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
+Probe:
+    import: @layout
+    return: int
+    run:
+        got :int CoordinateProbe\run()
+        return: (got = 4797 ? 1 : 0)

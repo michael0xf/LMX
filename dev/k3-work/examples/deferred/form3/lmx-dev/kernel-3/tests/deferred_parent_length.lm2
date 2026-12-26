@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# deferred_parent_length: parent(step) is the call where the declaration is written: length 1
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    import: @layout
+    step :@
+    return: int
+    read:
+        step()
+        return: (cast: (int) length(parent(step)))
+DEFERRED_PARENT_LENGTH:
+    import: @layout
+    return: int
+    run:
+        return: Keep\read(item :int Source\next())

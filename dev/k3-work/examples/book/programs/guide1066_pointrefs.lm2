@@ -1,0 +1,17 @@
+# book_guide1066_pointrefs: html/LMX_semantics_guide.en.md:1066, the answer of the text is 85
+PointRefs:
+    return: int
+    run:
+        x :int 3
+        y :int 3
+        p :@int @x
+        q :@int @x
+        p@ := 8
+        p := @y
+        p@ := 5
+        return: q@ * 10 + p@
+Probe:
+    import: @layout
+    return: int
+    run:
+        return: PointRefs\run()

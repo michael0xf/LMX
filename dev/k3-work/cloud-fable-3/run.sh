@@ -1,6 +1,6 @@
 #!/bin/sh
 # run.sh [<program.lm2> ...] : each program (all of programs/ where none is named) by the roads of the kernel; one line each on the
-# standard output and in <out>/answers.tsv:   <name> TAB <c> TAB <gc> TAB <i>
+# standard output; <out>/answers.tsv gathers the last answer of every program:   <name> TAB <c> TAB <gc> TAB <i>
 #   c   Probe\run() called from the root; the translator's C built by the pinned TinyCC
 #   gc  the same C built by gcc: GCC=full the whole file at -O1 (the C of the kernel is in it, some 14 s a program); else -O0 with
 #       `#pragma GCC optimize ("O1")` before the program's first method (the way of cloud-fable-1/fuzz/one.sh, some 5 s); GCC=0 no gcc
@@ -22,7 +22,9 @@ if [ "${1:-}" != --one ]; then
     mkdir -p "$OUT" || exit 2
     [ $# -gt 0 ] || set -- "$HERE"/programs/*.lm2
     export TOOL OUT LMX_TCC_ROOT=$R ATOMIC GCC=${GCC:-1}
-    printf '%s\n' "$@" | xargs -P "${JOBS:-4}" -I{} sh "$0" --one {} | sort | tee "$OUT/answers.tsv"
+    printf '%s\n' "$@" | xargs -P "${JOBS:-4}" -I{} sh "$0" --one {} | sort
+    # answers.tsv holds the last answer of every program that was ever run into this folder
+    cat "$OUT"/*/answer 2> /dev/null | sort > "$OUT/answers.tsv"
     exit 0
 fi
 F=$2; N=$(basename "$F" .lm2); W=$OUT/$N
@@ -93,4 +95,4 @@ if translate l; then
     if $TCC $CFLAGS -o "$W/l/bin/lmx" "$W/l/bin/lmx.c" $LIBS > "$W/l/tcc.out" 2>&1; then run l lmx letter; i=$answer
     else i="TinyCC refused $(words "$W/l/tcc.out" 160)$note"; fi
 else i=$answer; fi
-printf '%s\t%s\t%s\t%s\n' "$N" "$c" "$gc" "$i"
+printf '%s\t%s\t%s\t%s\n' "$N" "$c" "$gc" "$i" | tee "$W/answer"

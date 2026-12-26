@@ -1,0 +1,24 @@
+# LMX_semantics.en.md:2031: «p := @otherMethod changes its target ...; p := 0 sets null»; :2033: «A bare reference does not itself perform a call»
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+    again:
+        Count\n += 10
+        return: Count\n
+Probe:
+    return: int
+    run:
+        p :@ @(Count\next)
+        q :@ p
+        if: Count\n != 0 || q != @(Count\next)
+            return: 1
+        p := @(Count\again)
+        if: p = q || p != @(Count\again)
+            return: 2
+        p := 0
+        if: p != 0 || Count\n != 0
+            return: 3
+        return: 0

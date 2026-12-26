@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:2033: «A stored callable pointer b is called explicitly as b(args) or b: args. (b@)(args) dereferences first and then calls the obtained target»
+Double:
+    x :int
+    return: int
+    twice:
+        return: x + x
+Probe:
+    return: int
+    run:
+        b :@ @(Double\twice)
+        first :int b(3)
+        second :int (b: 4)
+        third :int (b@)(5)
+        if: first != 6
+            return: 1
+        if: second != 8
+            return: 2
+        if: third != 10
+            return: 3
+        return: 0

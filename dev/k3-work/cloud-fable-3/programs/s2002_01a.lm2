@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2002: «Declaring a pointer creates its place and required type descriptions, not a target Array instance»
+Probe:
+    return: int
+    run:
+        p :@[3]int 0
+        if: p != 0
+            return: 1
+        a :[3]int [1 2 3]
+        p := @a
+        if: p[2] != 3
+            return: 2
+        return: 0

@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1996: «Assignment to a typed Array ... saves the required source values before writing»: the Array is reversed into itself (LMX_grammar.en.md:1164)
+Probe:
+    return: int
+    run:
+        v :[5]int [1 2 3 4 5]
+        v[::-1] := v
+        if: v[0] != 5 || v[1] != 4 || v[2] != 3
+            return: 1
+        if: v[3] != 2 || v[4] != 1
+            return: 2
+        return: 0

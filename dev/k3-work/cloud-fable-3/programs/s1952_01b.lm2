@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1952, the neighbour: «x :lmx @S is a checked initialization of the pointer, not a general cast from any address»:
+# the address of an int is no address of a Structure, a refusal is due
+Probe:
+    return: int
+    run:
+        n :int 3
+        x :lmx @n
+        return: 0

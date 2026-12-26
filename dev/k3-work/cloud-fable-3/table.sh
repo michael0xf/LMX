@@ -16,7 +16,7 @@ function kind(a) {
     sub(/ \| Tool: .*$/, "", a)
     if (a == "0") return 0
     if (a ~ /^(TinyCC|gcc) refused/) return 4
-    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet/) return 1
+    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet|holds no machine code of a method whose address is taken/) return 1
     if (a ~ /^Tool / || a ~ /^no answer/ || a ~ /a Thread stops/) return 2
     return 3
 }
@@ -53,6 +53,7 @@ FNR == 1 { next }
     chapter = FILENAME; sub(/^.*\//, "", chapter); sub(/\.tsv$/, "", chapter)
     if ($4 == "-") { v = $6; sub(/:.*$/, "", v); c = g = i = "-"; program = "-"; class = "none" }
     else if ($4 ~ /^books:/) { v = "есть своя программа"; c = g = i = "-"; program = "dev/k3-work/astra-web/" $4; sub(/books:/, "books/", program); class = "own" }
+    else if ($4 ~ /^kernel:/) { v = "есть своя программа"; c = g = i = "-"; program = "lmx-dev/kernel-3/" $4; sub(/kernel:/, "", program); class = "own" }
     else {
         program = "programs/" $4 ".lm2"
         if (!($4 in ac)) { v = "не прогнано"; c = g = i = "?" } else { c = ac[$4]; g = ag[$4]; i = ai[$4]; v = verdict($5, c, g, i) }

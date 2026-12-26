@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1950, the neighbour: «@Point points only to a Point»: a refusal is due
+Point:
+    x :int 1
+Other:
+    y :double 1.5
+Probe:
+    return: int
+    run:
+        p :@Point @Other
+        return: 0

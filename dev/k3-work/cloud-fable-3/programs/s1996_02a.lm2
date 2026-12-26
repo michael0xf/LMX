@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1996: «An Array without a fixed length gets the length of the source»: a longer source, then a shorter one
+Probe:
+    return: int
+    run:
+        d :[]int [1 2 3]
+        s :[5]int [4 5 6 7 8]
+        t :[2]int [9 10]
+        d := s
+        if: length(d) != 5 || d[4] != 8
+            return: 1
+        d := t
+        if: length(d) != 2 || d[1] != 10
+            return: 2
+        return: 0

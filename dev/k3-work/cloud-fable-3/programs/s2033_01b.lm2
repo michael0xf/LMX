@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2033: «b(args)@ reads the call's result»: the pointer is a local of a named signature whose result is an address
+HalfSignature :: (@int: right; return: @int)
+Half:
+    right :@int
+    return: @int
+    half:
+        return: @(right@ / 2)
+Probe:
+    return: int
+    run:
+        n :int 8
+        b :@HalfSignature @(Half\half)
+        if: b(@n)@ != 4
+            return: 1
+        return: 0

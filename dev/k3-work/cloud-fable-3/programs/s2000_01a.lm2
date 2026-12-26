@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:2000: «A supplied actual replaces its own default; an unused default is not evaluated»: the default of an Array input holds a call
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Take:
+    xs :[2]int [Count\next() 2]
+    return: int
+    first:
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        if: Take\first([5 6]) != 5
+            return: 1
+        if: Count\n != 0
+            return: 2
+        return: 0

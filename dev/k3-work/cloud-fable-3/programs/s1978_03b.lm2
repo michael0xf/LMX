@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1978, the neighbour: the fifth level written by its count, @(5)int (LMX_grammar.en.md:937)
+Probe:
+    return: int
+    run:
+        n :int 9
+        p1 :@int @n
+        p2 :@@int @p1
+        p3 :@@@int @p2
+        p4 :@@@@int @p3
+        p5 :@(5)int @p4
+        if: p5@@@@@ != 9
+            return: 1
+        return: 0

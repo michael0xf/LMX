@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1942, the neighbour: the same with the group written, and the plain step through the pointer
+S:
+    x :int 7
+Probe:
+    return: int
+    run:
+        p :@S @S
+        if: (@p@)\x != 7
+            return: 1
+        if: p\x != 7
+            return: 2
+        return: 0

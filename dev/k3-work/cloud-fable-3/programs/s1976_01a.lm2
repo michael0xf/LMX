@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1976: «an Array pointer can be indexed»; «Access through the pointer preserves the target's type and ... Array boundaries»
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        pa :@[3]int @a
+        if: pa[1] != 2
+            return: 1
+        pa[2] := 30
+        if: a[2] != 30
+            return: 2
+        if: length(pa) != 3
+            return: 3
+        return: 0

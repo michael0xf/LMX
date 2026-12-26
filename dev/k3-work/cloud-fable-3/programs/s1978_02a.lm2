@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1978: «A graph path such as S[i]\[j]\[k] follows successive objects»: an index, then a step by name
+S:
+    A:
+        x :int 1
+    B:
+        x :int 2
+Probe:
+    return: int
+    run:
+        if: S[1]\x != 2
+            return: 1
+        if: S[0]\x != 1
+            return: 2
+        return: 0

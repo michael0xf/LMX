@@ -548,7 +548,7 @@ LMX precedence extends C: every operation with a C counterpart keeps that operat
 
 | Family | Operations | Association |
 | --- | --- | --- |
-| User operators | Explicitly registered `sys.operators` forms | Highest precedence class |
+| User operators | Explicitly registered `sys.operators` forms | Highest precedence class; two-sided forms: Left |
 | Place address | Prefix `@` | Before dereferencing |
 | Dereferencing | Postfix `@` | Before path `\` |
 | Postfix | Calls, indexing/slicing, field access, postfix updates | Left |

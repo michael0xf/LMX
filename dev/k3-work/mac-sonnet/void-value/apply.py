@@ -14,25 +14,39 @@ def lay(name, old, new, count=1):
 
 lay('layout.lm2', '''            method_ref_seen :int
 ''', '''            method_ref_seen :int
-            # 1 while the statement of a call is written: only there a call without a result has its place
-            statement_call :int
+            # the node of the statement now written: a call without a result has its place as this node alone, however often it is walked
+            statement_node :@@
 ''')
 lay('walk.lm2', '''                    state\\fault_value := slot
                     called :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
                     if: called != 0
                         return: called
 ''', '''                    state\\fault_value := slot
-                    state\\statement_call := 1
+                    state\\statement_node := slot
                     called :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
-                    state\\statement_call := 0
+                    state\\statement_node := 0
                     if: called != 0
                         return: called
+''')
+# the other two places that write a statement: a call of a door of C, and a statement taken out to its own lines
+lay('walk.lm2', '''                    LowerOut\\text_count_to_int\\spaces(text indent)
+                    called :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
+''', '''                    LowerOut\\text_count_to_int\\spaces(text indent)
+                    state\\statement_node := slot
+                    called :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
+                    state\\statement_node := 0
+''')
+lay('walk.lm2', '''                state\\fault_value := slot
+                written_call :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
+''', '''                state\\fault_value := slot
+                state\\statement_node := slot
+                written_call :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)
+                state\\statement_node := 0
 ''')
 lay('walk.lm2', '''                state\\method_ref_seen := 0
                 outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
 ''', '''                state\\method_ref_seen := 0
-                as_statement :int state\\statement_call
-                state\\statement_call := 0
+                as_statement :int (cast: (int) (slot = state\\statement_node))
                 outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
 ''')
 lay('walk.lm2', '''                        if: void_sign = 0 || Operations\\list_node_to_int\\usage(state\\ops void_holder) = 5
@@ -157,5 +171,13 @@ lay('walk.lm2', '''            holds_code:
                 return: 0
             holds_code:
                 cells :@@ (cast: (@@) holder\\storage)
+''')
+# the listing of the root writes every node by itself, a statement among them: it stands for itself there; a value is refused where the statement is written
+lay('unit.lm2', '''                    state\\top := 1U
+                    written :int Walk\\state_slot_text_to_int\\written(state slot text)
+''', '''                    state\\top := 1U
+                    state\\statement_node := slot
+                    written :int Walk\\state_slot_text_to_int\\written(state slot text)
+                    state\\statement_node := 0
 ''')
 print('void-value laid')

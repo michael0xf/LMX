@@ -21,3 +21,11 @@ called returns a value, so the refusal at that `return:` speaks first, as before
 The first version over 221 with type-pointer and one-line-body: generations equal, interpreter_check 0, 38/38, 148 of 150 rows (refused_rows_c by that
 version's words, refused_type_pointer_array 15 -> 0 by type-pointer), own count 161/31/20. This version: the translator's cases checked by a tool built
 from it (the author's row says the old words again); the three rows and the kernel's C compare were still waiting for a run window.
+
+## Over 222 (80b4601155): `fix2.py`
+
+222 holds the first mark, a flag: the first walk of a node takes it, so a call through a path, walked again, was refused and the translator went round
+the refusal (1461 times over the kernel), which moved the order of the methods in the C. `fix2.py` keeps the node of the statement instead, at all four
+places that write one. Checked over 222: no refusal while the kernel is translated, return_type_word, refused_no_result,
+interpreter_return_type_word and refused_rows_c all pass.
+

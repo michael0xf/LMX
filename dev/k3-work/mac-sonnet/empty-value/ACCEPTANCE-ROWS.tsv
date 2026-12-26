@@ -1,0 +1,2 @@
+empty_value	empty_value.lm2	EmptyValue\run	0	a written empty value is written back, an Array never filled is not; read back, copied, assigned
+interpreter_empty_value	interpreter_empty_value.lm2	InterpreterEmptyValue\run	0	the same in the interpreter

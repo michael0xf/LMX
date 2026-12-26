@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # slices (examples, 26 December 2026; opus): `part :[]int values[-1:4]` was read as a written list of three elements (-1, `:`, 4) and `values` was lost, so the C did not build. A square that bears a
-# name is the index or the slice of that word, not a list: until the copy is written, the translator says so. Usage: apply.py KERNELFOLDER
+# name is the index or the slice of that word, not a list: until the copy is written, the translator refuses it by words (the words that come out are those of the index, «A square suffix ...»). Usage: apply.py KERNELFOLDER
 import pathlib, sys
 
 folder = pathlib.Path(sys.argv[1])

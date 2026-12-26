@@ -1,2 +1,2 @@
-slice_declared	../programs/slice_declared.lm2	SLICE_DECLARED\run	refused:15 An index or a slice given as the value of an Array is not written yet	examples: a square with the name of a word is no written list
-slice_row	../programs/slice_row.lm2	SLICE_ROW\run	refused:15 An index or a slice given as the value of an Array is not written yet	examples: a square with the name of a word is no written list
+slice_declared	../programs/slice_declared.lm2	SLICE_DECLARED\run	refused:15 with this number of steps, is not written yet	examples: a slice or an index as the value of an Array is refused by words, no C
+slice_row	../programs/slice_row.lm2	SLICE_ROW\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	examples: a slice or an index as the value of an Array is refused by words, no C

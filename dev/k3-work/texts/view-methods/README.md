@@ -44,3 +44,12 @@ Allowed: the places of the occurrence go on from method to method as hidden form
 ## Proof RP38 (26 December, 03:59), macOS over 220 with nested-rows and field-call: apply.py of 64c0edd6c2
 
 Generations equal; 161 of 161: the 23 rows of this part, the 24 of field-call, 114 neighbours, with the left-out input and the calls of neighbours in. The kernel's own C differs from plain 220's in the same 26 lines. Not run: the whole table, Linux, the interpreter on these forms, `copy` and `merge` of the language (221).
+
+## A FAULT IN WHAT RP37 AND RP38 PROVED, mended (26 December): do not take 64c0edd6c2
+
+A method called behind a pointer wrote its owner's field straight into the graph: view_own_store expected 87 and view_own_copy 15, and both expectations were MINE and wrong. LMX_semantics 17.2: a name of the owner is a place of the call where no active frame holds it; a write updates that place, and the graph stays as it was. The direct call `Box\store\put(7)` and the interpreter both answered so. Now the record of the occurrence is copied into a local of the call, as `hidden` does for a direct call from outside: view_own_store 65, view_own_copy 75, view_store_inside 85. A store into the graph is `\n := a`, which behind a pointer is still refused by words.
+Found by asking the interpreter the same calls. From here each case is asked by three roads: direct, behind the pointer, interpreted.
+
+## The interpreter
+
+`begun`: a called path may start with a pointer to a Structure of the source; it goes on in the Structure that the place holds, by name. interpreter_view_call: nine cases, `\n` behind a pointer among them (the interpreter reads it in the right Structure; the compiled road refuses it).

@@ -189,6 +189,8 @@ edit('walk.lm2',[
             state :@WalkState
             above :@KernelLmx
             declared_context :int
+            # 1 where the call gets a place of its own, filled from the occurrence at the call; 0 for the address of the place itself
+            owned :int
             text :@LowerText
             return: int
             # one hidden actual of a call behind a pointer: the address of the place state want_name of the owner above, in the occurrence that the pointer holds
@@ -231,6 +233,25 @@ edit('walk.lm2',[
                 if: Walk\\state_text_to_int\\graph_names(state names) != 0
                     return: 2
                 state\\bind_callee := kept_bound
+                # A NAME OF THE OWNER THAT NO ACTIVE FRAME HOLDS is filled from the graph into a place of the call: a write is seen in the call, and the graph stays as it was (LMX_semantics 17.2). So the
+                # record of the occurrence is copied into a local of this call, at the call, as for a direct call from outside the owner (hidden)
+                if: owned != 0
+                    if: state\\heads = 0
+                        state\\heads := LowerOut\\to_ref_text\\new()
+                    copy_call :@KernelLmx Walk\\state_text_text_to_ref_lmx\\library(state "Records" "place_source_bytes_to_ref")
+                    if: state\\heads = 0 || copy_call = 0
+                        return: 2
+                    state\\heads_serial := state\\heads_serial + 1U
+                    serial :size_t state\\heads_serial
+                    if: LowerOut\\text_word_to_int\\add(state\\heads "    lm_h") != 0 || LowerOut\\text_number_to_int\\write(state\\heads serial) != 0 || LowerOut\\text_word_to_int\\add(state\\heads " :") != 0
+                        return: 2
+                    if: LowerOut\\text_bytes_count_to_int\\add(state\\heads typed\\bytes typed\\used) != 0 || LowerOut\\text_char_to_int\\put(state\\heads '\\n') != 0
+                        return: 2
+                    if: LowerOut\\text_word_to_int\\add(text "((cast: (@") != 0 || LowerOut\\text_bytes_count_to_int\\add(text typed\\bytes typed\\used) != 0 || LowerOut\\text_word_to_int\\add(text ") ") != 0
+                        return: 2
+                    state\\callee := copy_call
+                    if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_word_to_int\\add(text "(@lm_h") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text ", ") != 0
+                        return: 2
                 if: LowerOut\\text_word_to_int\\add(text "((cast: (@") != 0 || LowerOut\\text_bytes_count_to_int\\add(text typed\\bytes typed\\used) != 0 || LowerOut\\text_word_to_int\\add(text ") ") != 0
                     return: 2
                 state\\callee := read_call
@@ -284,6 +305,9 @@ edit('walk.lm2',[
                     return: 2
                 if: LowerOut\\text_bytes_count_to_int\\add(text names\\bytes names\\used) != 0 || LowerOut\\text_word_to_int\\add(text ")))") != 0
                     return: 2
+                if: owned != 0
+                    if: LowerOut\\text_word_to_int\\add(text ", sizeof(") != 0 || LowerOut\\text_bytes_count_to_int\\add(text typed\\bytes typed\\used) != 0 || LowerOut\\text_word_to_int\\add(text "))))") != 0
+                        return: 2
                 LowerOut\\text_to_int\\release(typed)
                 LowerOut\\text_to_int\\release(names)
                 state\\callee := callee
@@ -380,7 +404,7 @@ edit('walk.lm2',[('''                        if: passed != 0U && LowerOut\\text_
                         # A PLACE DECLARED WITH `context:` above the callee''','''                        if: passed != 0U && LowerOut\\text_word_to_int\\add(text ", ") != 0
                             return: 2
                         if: slot != 0 && slot = state\\view_frame
-                            sent_place :int Walk\\state_above_context_text_to_int\\occurrence_place(state above declared_context text)
+                            sent_place :int Walk\\state_above_context_text_to_int\\occurrence_place(state above declared_context 1 text)
                             if: sent_place != 0
                                 return: sent_place
                             state\\view_passed := state\\view_passed + 1U
@@ -410,7 +434,7 @@ edit('walk.lm2',[('''                            if: formal_array = 0
                                         state\\want_name := formal_name
                                         state\\want_cell := formal_cell
                                         state\\want_holder := group
-                                        graph_part := Walk\\state_above_context_text_to_int\\occurrence_place(state group 0 text)
+                                        graph_part := Walk\\state_above_context_text_to_int\\occurrence_place(state group 0 0 text)
                                         if: graph_part = 0 && LowerOut\\text_char_to_int\\put(text '@') != 0
                                             return: 2
 ''')])
@@ -435,4 +459,47 @@ edit('unit.lm2',[('''                if: Unit\\state_asks_to_int\\judged(state) 
                 if: Unit\\state_asks_to_int\\judged(state) != 0
                     return: 1
                 holed :size_t 0U
+''')])
+# THE INTERPRETER, by name: the first step of a called path may be a pointer to a Structure of the source. The path then goes on in the Structure that the place holds, so its own method is found, and that
+# method's owners are its own (html LMX_semantics :919): a copy answers with its data. A Structure that has no such method is refused by words, as any call of what is not one method
+edit('interpreter.lm2',[('''                if: walking\\named != 1
+                    return: 0
+                return: found
+        ---
+        state_cell_to_int_const:
+''','''                if: walking\\named != 1
+                    return: 0
+                return: found
+            # where a path that is called starts: the Structure that a place in sight points at, else the Structure of that name
+            begun:
+                placed :@@ Interpreter\\state_name_to_ref_ref\\visible(state name)
+                if: placed = 0 || placed@ = 0
+                    return: Interpreter\\state_name_to_ref_lmx\\modeled(state name)
+                kind :@KernelLmx Records\\value\\type_of((cast: (@byte) placed@))
+                if: Interpreter\\state_type_to_int\\pointered(state kind) = 0 || Interpreter\\state_type_to_ref_lmx_record\\registered(state kind) != 0 || Interpreter\\state_type_to_ref_lmx_record\\described(state kind) = 0
+                    return: Interpreter\\state_name_to_ref_lmx\\modeled(state name)
+                return: (cast: (@KernelLmx) ((cast: (@@) placed@))@)
+        ---
+        state_cell_to_int_const:
+'''),
+('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\modeled(state Names\\arena_slot\\lookup(arena steps))
+                    i :size_t 1U
+                    while: base != 0 && i < last
+''','''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state Names\\arena_slot\\lookup(arena steps))
+                    i :size_t 1U
+                    while: base != 0 && i < last
+'''),
+('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\modeled(state Names\\arena_slot\\lookup(arena steps))
+                    i :size_t 1U
+                    while: base != 0 && i + 1U < length(over)
+''','''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state Names\\arena_slot\\lookup(arena steps))
+                    i :size_t 1U
+                    while: base != 0 && i + 1U < length(over)
+'''),
+('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\modeled(state start)
+                    i :size_t 1U
+                    while: base != 0 && i + 1U < length(holder)
+''','''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state start)
+                    i :size_t 1U
+                    while: base != 0 && i + 1U < length(holder)
 ''')])

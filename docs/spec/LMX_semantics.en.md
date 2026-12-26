@@ -63,7 +63,7 @@ L2 code is placed under `L2:`. This record remains in the graph and tells the ex
 
 A file is also a Structure. Once its environment and graph are ready, the program executes this structure from the beginning as an ordinary L3 Thread. This root entry is called **R0**; there is no separate `main` function. The names `Main` and `start`, a service profile or a host-selected method do not designate another process entry. In `.lm2`, the root contains the implied `L2:` record.
 
-R0 accepts neither DATA nor user actual arguments. A parent stub can send an ordinary message when it has values to deliver. The root declares no result value, so its `return` has no argument. The file's exit value is the last evaluated expression of the root body. The [R0 description](#root-entry) gives the startup details.
+R0 accepts neither DATA nor user actual arguments. A parent stub can send an ordinary message when it has values to deliver. The root declares no result value, so its `return` has no argument. The file's exit value is the value of the last statement the root executed, where that statement is an expression whose value nobody took and the value has a route to `int`; otherwise it is 0. An assignment, a declaration, a condition and a transfer supply none; a call counts whoever is called. The [R0 description](#root-entry) gives the startup details.
 
 The simplest script-profile program is:
 

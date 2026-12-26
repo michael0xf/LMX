@@ -11,3 +11,7 @@ NOT done: opening it by hand in Terminal (panels, F3, F5, Ctrl+O, resize, Option
 ## Platform: TinyCC on macOS and vendor miniz
 
 `miniz_zip.c:142` includes `<sys/utime.h>` in its `__TINYC__` branch; macOS has `<utime.h>`. The vendor copy stays as it is. Compiled both ways here (miniz.c, miniz_tinfl.c, miniz_zip.c): `-DMINIZ_NO_TIME` compiles (archives then keep no modification times); or, to keep the times, a header `sys/utime.h` holding `#include <utime.h>` on an `-I` folder of the Darwin port.
+
+## terminal_edges and api after F10 (sample, later the same day)
+
+Both processes sat in `write` to the terminal: `NcWindow\loop\serve` → `surface\draw` → `NcConsole\cursor\finish` → `fflush` → `__write_nocancel`. Nothing hangs in the program: the harness does not read the PTY's master while it waits (`terminal.py` `close`: `app.wait(timeout=4)`; `terminal_edges.py` `until`: waiting for a file), and a PTY of macOS holds little, so the last redraw blocks. With both waits reading the master (in a scratch copy, with PENDIN masked) `api` and `terminal_edges` pass whole. `terminals` and `records` fail as before (the expected text is not on the screen).

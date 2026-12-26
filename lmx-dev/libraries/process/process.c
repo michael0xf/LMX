@@ -878,3 +878,47 @@ finish:
 }
 
 #endif /* _WIN32 */
+
+/* The flat form of lmx_command_run, for the LMX package process.lm2, which packs the texts (once) and passes plain values and addresses.
+   out and err come back as malloc'd blocks that the caller frees with free() (as c.free in LMX); reason is written into reason_cap bytes.
+   Return 0: the result is filled (status, code, blocks); -1: the call was refused (reason says why). */
+int lmx_command_call(size_t argc, const char *argv, size_t argv_len,
+                     size_t envc, const char *env, size_t env_len,
+                     size_t unsetc, const char *unset, size_t unset_len,
+                     const char *folder, const char *input, size_t input_len, int has_input,
+                     size_t timeout_ms, size_t limit,
+                     int *status, int *code, char **out, size_t *out_len, char **err, size_t *err_len,
+                     char *reason, size_t reason_cap) {
+    lmx_command_spec s;
+    lmx_command_result r;
+    int rc;
+    memset(&s, 0, sizeof s);
+    s.argc = argc;
+    s.argv = argv;
+    s.argv_len = argv_len;
+    s.envc = envc;
+    s.env = env;
+    s.env_len = env_len;
+    s.unsetc = unsetc;
+    s.unset = unset;
+    s.unset_len = unset_len;
+    s.folder = folder;
+    s.input = input;
+    s.input_len = input_len;
+    s.has_input = has_input;
+    s.timeout_ms = timeout_ms;
+    s.limit = limit;
+    rc = lmx_command_run(&s, &r);
+    if (reason && reason_cap) snprintf(reason, reason_cap, "%s", r.reason);
+    if (rc != 0) {
+        lmx_command_free(&r);
+        return -1;
+    }
+    *status = r.status;
+    *code = r.code;
+    *out = r.out;
+    *out_len = r.out_len;
+    *err = r.err;
+    *err_len = r.err_len;
+    return 0;
+}

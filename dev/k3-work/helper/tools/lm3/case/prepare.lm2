@@ -1,0 +1,438 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# THE PREPARE PROGRAM (helper, 26 December 2026; protocol 3: the steps of prepare_case.sh are the program's own; store.lm2 has the file steps).
+# Standard input, one word a line. The first word is the mode.
+#   closure: FOLDER FIRST LIBRARY-or-dash. Prints the names the case takes, sorted, one a line (case_closure.py's listing). The two names with one
+#            base name are both listed: the listing judges nothing; prepare refuses such a pair when it copies.
+#   prepare: FILE KERNEL3 SOURCES ENTRY-or-dash WAY KERNELFLAG MACHINE LIBDIR-or-dash PKGDIR-or-dash N, then N package names.
+#            FILE: the case's first file as given. KERNEL3: the kernel-3 folder. SOURCES: the folder to make. WAY: long or short (LMX_CASE_WAY).
+#            KERNELFLAG: 1 when LMX_CASE_KERNEL is set. MACHINE: linux, mac, win or default (packages.sh's packages_machine). LIBDIR: the C
+#            libraries' folder (LMX_LIBRARIES). PKGDIR: the packages' folder (LMX_PACKAGES; empty takes KERNEL3/../libraries).
+#            The rows file is SOURCES.packages. On success it prints nothing.
+# The words and codes are those of prepare_case.sh and packages.sh (NOTES.md in the helper's folder lists each row with its place): the words go
+# to standard error and the code is 2, except row 4 (standard output, code 20). A step the shell would fail silently stops with 2 and no words.
+# A refusal leaves no half tree where the program can avoid it: the recipe is written whole, after its awk has passed.
+# LMX_CASE_CLOSURE is not read: the closure is the program's own, with the same rules as case_closure.py.
+Prepare:
+    return: int
+    run:
+        mode :@char c.malloc(8193U)
+        if: mode = 0 || c.scanf("%8192s" mode) != 1
+            return: 2
+        if: c.strcmp(mode "closure") = 0
+            return: Prepare\listing()
+        if: c.strcmp(mode "prepare") = 0
+            return: Prepare\prepare_case()
+        return: 2
+    listing:
+        wcap :size_t 8193U
+        folder :@char c.malloc(wcap)
+        first :@char c.malloc(wcap)
+        library :@char c.malloc(wcap)
+        if: folder = 0 || first = 0 || library = 0
+            return: 2
+        if: c.scanf("%8192s" folder) != 1 || c.scanf("%8192s" first) != 1 || c.scanf("%8192s" library) != 1
+            return: 2
+        if: library[0] = '-' && library[1] = '\0'
+            library[0] := '\0'
+        names :@char c.malloc(1048576U)
+        if: names = 0
+            return: 2
+        names[0] := '\0'
+        rc :int Case\closure(folder first library names)
+        if: rc != 0
+            return: rc
+        c.printf("%s" names)
+        return: 0
+    prepare_case:
+        zero :size_t 0U
+        one :size_t 1U
+        two :size_t 2U
+        wcap :size_t 8193U
+        pathcap :size_t 16384U
+        file :@char c.malloc(wcap)
+        kernel3 :@char c.malloc(wcap)
+        sources :@char c.malloc(wcap)
+        entry :@char c.malloc(wcap)
+        way :@char c.malloc(wcap)
+        kflag :@char c.malloc(wcap)
+        mach :@char c.malloc(wcap)
+        libdir :@char c.malloc(wcap)
+        pkgdir :@char c.malloc(wcap)
+        npword :@char c.malloc(wcap)
+        if: file = 0 || kernel3 = 0 || sources = 0 || entry = 0 || way = 0 || kflag = 0 || mach = 0 || libdir = 0 || pkgdir = 0 || npword = 0
+            return: 2
+        if: c.scanf("%8192s" file) != 1 || c.scanf("%8192s" kernel3) != 1 || c.scanf("%8192s" sources) != 1 || c.scanf("%8192s" entry) != 1 || c.scanf("%8192s" way) != 1 || c.scanf("%8192s" kflag) != 1 || c.scanf("%8192s" mach) != 1 || c.scanf("%8192s" libdir) != 1 || c.scanf("%8192s" pkgdir) != 1 || c.scanf("%8192s" npword) != 1
+            return: 2
+        if: entry[0] = '-' && entry[1] = '\0'
+            entry[0] := '\0'
+        if: libdir[0] = '-' && libdir[1] = '\0'
+            libdir[0] := '\0'
+        if: pkgdir[0] = '-' && pkgdir[1] = '\0'
+            pkgdir[0] := '\0'
+        digits :size_t one
+        nk :size_t zero
+        if: npword[0] = '\0'
+            digits := zero
+        while: npword[nk] != '\0'
+            if: npword[nk] < '0' || npword[nk] > '9'
+                digits := zero
+            nk := nk + one
+        if: digits = zero
+            return: 2
+        npint :int c.atoi(npword)
+        npn :size_t (cast: (size_t) npint)
+        pkgs :@char c.malloc(wcap * (npn + one))
+        if: pkgs = 0
+            return: 2
+        pidx :size_t zero
+        while: pidx < npn
+            if: c.scanf("%8192s" pkgs + pidx * wcap) != 1
+                return: 2
+            pidx := pidx + one
+        # prepare_case.sh:27: FILE is a file, and the kernel folder is there
+        kdir :@char c.malloc(pathcap)
+        if: kdir = 0
+            return: 2
+        c.snprintf(kdir pathcap "%s/kernel" kernel3)
+        if: Files\is_file(file) = 0 || Files\is_dir(kdir) = 0
+            c.fprintf(c.stderr "no such file or no kernel folder\n")
+            return: 2
+        # prepare_case.sh:29: no entry and no root code: nothing to translate (standard output, code 20)
+        if: entry[0] = '\0'
+            text :@char FsText\slurp(file)
+            if: text = 0
+                return: 2
+            if: FsScan\rootcode(text) = 0
+                c.printf("no entry and no root code: there is nothing to translate (give entry, the method the root calls)\n")
+                return: 20
+        # prepare_case.sh:32: the folder of FILE (its dirname, entered) and the name (its basename)
+        fdir :@char c.malloc(pathcap)
+        name :@char c.malloc(wcap)
+        if: fdir = 0 || name = 0
+            return: 2
+        flen :size_t c.strlen(file)
+        slash :size_t flen
+        fi2 :size_t zero
+        while: fi2 < flen
+            if: file[fi2] = '/'
+                slash := fi2
+            fi2 := fi2 + one
+        if: slash = flen
+            c.snprintf(fdir pathcap "%s" ".")
+            c.snprintf(name wcap "%s" file)
+        else:
+            if: slash = zero
+                c.snprintf(fdir pathcap "%s" "/")
+            else:
+                c.memcpy(fdir file slash)
+                fdir[slash] := '\0'
+            c.snprintf(name wcap "%s" file + slash + one)
+        folder :@char Canon\canonical(fdir)
+        if: folder = 0 || Files\is_dir(folder) = 0
+            return: 2
+        kcanon :@char Canon\canonical(kdir)
+        if: kcanon = 0
+            return: 2
+        # the way: short only when the folder is not the kernel's own folder (LMX_CASE_WAY=short)
+        shortway :int 0
+        if: c.strcmp(way "short") = 0 && c.strcmp(folder kcanon) != 0
+            shortway := 1
+        kernelfolder :int 0
+        if: c.strcmp(folder kcanon) = 0
+            kernelfolder := 1
+        # prepare_case.sh:35 and :37: SOURCES, and its (empty) rows file
+        if: FsDirs\make(sources) = 0
+            return: 2
+        rows :@char c.malloc(pathcap)
+        if: rows = 0
+            return: 2
+        c.snprintf(rows pathcap "%s.packages" sources)
+        rf :@ c.fopen(rows "w")
+        if: rf = 0
+            return: 2
+        c.fclose(rf)
+        # prepare_case.sh:38 to :45: each package: its folder (else refused with 5), its modules copied, its rows written (packages.sh)
+        rpk :@char c.malloc(65536U)
+        if: rpk = 0
+            return: 2
+        rpk[0] := '\0'
+        pix :size_t zero
+        while: pix < npn
+            pname :@char pkgs + pix * wcap
+            from :@char c.malloc(pathcap)
+            dest :@char c.malloc(pathcap)
+            if: from = 0 || dest = 0
+                return: 2
+            if: pkgdir[0] = '\0'
+                c.snprintf(from pathcap "%s/../libraries/%s" kernel3 pname)
+            else:
+                c.snprintf(from pathcap "%s/%s" pkgdir pname)
+            if: Files\is_dir(from) = 0
+                c.fprintf(c.stderr "the case names the package %s and there is no folder %s\n" pname from)
+                return: 2
+            c.snprintf(dest pathcap "%s/%s" sources pname)
+            if: FsLm2\lm2(from dest) = 0
+                return: 2
+            pcanon :@char Canon\canonical(from)
+            if: pcanon = 0
+                return: 2
+            pwres :int Packages\write(pcanon pname rows mach libdir)
+            if: pwres != 0
+                return: pwres
+            pix := pix + one
+        # prepare_case.sh:46 to :66: the library of a test folder (*/libraries/*/tests), the closure, and the copies of its files
+        libpat :int 0
+        flen2 :size_t c.strlen(folder)
+        library :@char c.malloc(pathcap)
+        if: library = 0
+            return: 2
+        library[0] := '\0'
+        if: flen2 >= 6U && c.strcmp(folder + flen2 - 6U "/tests") = 0
+            li :size_t zero
+            while: li + 11U <= flen2 - 6U
+                if: c.memcmp(folder + li "/libraries/" 11U) = 0
+                    libpat := 1
+                    c.snprintf(library pathcap "%.*s" (cast: (int) (flen2 - 6U)) folder)
+                    li := flen2
+                li := li + one
+        # the library is no library of its own when a package of the case has its name (prepare_case.sh:52)
+        if: library[0] != '\0'
+            ll2 :size_t c.strlen(library)
+            lb :size_t zero
+            lj :size_t zero
+            while: lj < ll2
+                if: library[lj] = '/'
+                    lb := lj + one
+                lj := lj + one
+            pj :size_t zero
+            while: pj < npn
+                if: c.strcmp(pkgs + pj * wcap library + lb) = 0
+                    library[0] := '\0'
+                pj := pj + one
+        progtest :int 0
+        dotted :int 0
+        extratest :int 0
+        if: kernelfolder = 0
+            nbuf :@char c.malloc(1048576U)
+            if: nbuf = 0
+                return: 2
+            nbuf[0] := '\0'
+            if: Case\closure(folder name library nbuf) != 0
+                return: 2
+            pos :size_t zero
+            while: nbuf[pos] != '\0'
+                st :size_t pos
+                while: nbuf[pos] != '\0' && nbuf[pos] != '\n'
+                    pos := pos + one
+                if: nbuf[pos] = '\n'
+                    nbuf[pos] := '\0'
+                    pos := pos + one
+                need :@char nbuf + st
+                nl4 :size_t c.strlen(need)
+                skipneed :int 0
+                if: nl4 = 0U
+                    skipneed := 1
+                if: entry[0] = '\0' && c.strcmp(need name) = 0
+                    skipneed := 1
+                if: skipneed = 0
+                    bpos :size_t zero
+                    bi :size_t zero
+                    while: bi < nl4
+                        if: need[bi] = '/'
+                            bpos := bi + one
+                        bi := bi + one
+                    base :@char need + bpos
+                    target :@char c.malloc(pathcap)
+                    dtest :@char c.malloc(pathcap)
+                    srcneed :@char c.malloc(pathcap)
+                    incsrc :@char c.malloc(pathcap)
+                    incdst :@char c.malloc(pathcap)
+                    if: target = 0 || dtest = 0 || srcneed = 0 || incsrc = 0 || incdst = 0
+                        return: 2
+                    c.snprintf(dtest pathcap "%s/test" sources)
+                    c.snprintf(target pathcap "%s/%s" dtest base)
+                    c.snprintf(srcneed pathcap "%s/%s" folder need)
+                    if: FsExists\any(target) != 0
+                        c.fprintf(c.stderr "two files of the case are named %s\n" base)
+                        return: 2
+                    if: FsDirs\make(dtest) = 0
+                        return: 2
+                    if: FsFile\file(srcneed target) = 0
+                        return: 2
+                    # prepare_case.sh:64: `cp -R folder/NAME.inc test/` when that folder is there (NAME: the need without its .lm2)
+                    stem :size_t nl4
+                    if: nl4 >= 4U && c.strcmp(need + nl4 - 4U ".lm2") = 0
+                        stem := nl4 - 4U
+                    c.snprintf(incsrc pathcap "%s/%.*s.inc" folder (cast: (int) stem) need)
+                    if: Files\is_dir(incsrc) != 0
+                        c.snprintf(incdst pathcap "%s/%.*s.inc" dtest (cast: (int) (stem - bpos)) base)
+                        if: FsTree\tree(incsrc incdst) = 0
+                            return: 2
+                    progtest := 1
+        # prepare_case.sh:68 to :77: a kernel test with an entry is kernel code (dotted), built with the packages
+        dt :@char c.malloc(pathcap)
+        if: dt = 0
+            return: 2
+        c.snprintf(dt pathcap "%s/tests" kernel3)
+        dtc :@char Canon\canonical(dt)
+        dtests :int 0
+        if: dtc != 0 && Files\is_dir(dt) != 0 && c.strcmp(folder dtc) = 0
+            dtests := 1
+        if: entry[0] != '\0' && progtest != 0 && (c.strcmp(kflag "1") = 0 || libpat != 0 || dtests != 0)
+            progtest := 0
+            dotted := 1
+            extratest := 1
+        # prepare_case.sh:78 to :81: the long way copies the kernel's modules
+        if: shortway = 0
+            kd :@char c.malloc(pathcap)
+            kk :@char c.malloc(pathcap)
+            if: kd = 0 || kk = 0
+                return: 2
+            c.snprintf(kd pathcap "%s/kernel" kernel3)
+            c.snprintf(kk pathcap "%s/kernel" sources)
+            if: FsLm2\lm2(kd kk) != 1
+                return: 2
+        # prepare_case.sh:82 to :88: the case's C sources, beside FILE as NAME.sources; the kernel recipe supplies the target rows
+        flen3 :size_t c.strlen(file)
+        stemlen :size_t flen3
+        if: flen3 >= 4U && c.strcmp(file + flen3 - 4U ".lm2") = 0
+            stemlen := flen3 - 4U
+        sfile :@char c.malloc(pathcap)
+        krec :@char c.malloc(pathcap)
+        csources :@char c.malloc(65536U)
+        if: sfile = 0 || krec = 0 || csources = 0
+            return: 2
+        csources[0] := '\0'
+        c.snprintf(sfile pathcap "%.*s.sources" (cast: (int) stemlen) file)
+        c.snprintf(krec pathcap "%s/recipe.lm2" kernel3)
+        if: Files\is_file(sfile) != 0
+            if: Files\is_file(krec) = 0
+                c.fprintf(c.stderr "the case names sources and there is no %s/recipe.lm2 to take the target rows from\n" kernel3)
+                return: 2
+            stext :@char FsText\slurp(sfile)
+            if: stext = 0
+                return: 2
+            # the lines that are not comments (the first non-blank is #), CR removed, one name per blank-separated word; each name
+            # becomes ` "name"` in csources
+            tok :[8192]char
+            tl :size_t zero
+            sp :size_t zero
+            atstart :int 1
+            skipline :int 0
+            while: stext[sp] != '\0'
+                if: stext[sp] = '\n'
+                    if: skipline = 0 && tl > zero
+                        tok[tl] := '\0'
+                        c.snprintf(csources + c.strlen(csources) 65536U - c.strlen(csources) " \"%s\"" @tok[0])
+                    tl := zero
+                    atstart := 1
+                    skipline := 0
+                else:
+                    if: stext[sp] != '\r'
+                        if: atstart != 0 && (stext[sp] = ' ' || stext[sp] = '\t')
+                            # leading blanks of a line: nothing
+                            tl := tl
+                        else:
+                            if: atstart != 0 && stext[sp] = '#'
+                                skipline := 1
+                            atstart := 0
+                            if: skipline = 0
+                                if: stext[sp] = ' ' || stext[sp] = '\t'
+                                    if: tl > zero
+                                        tok[tl] := '\0'
+                                        c.snprintf(csources + c.strlen(csources) 65536U - c.strlen(csources) " \"%s\"" @tok[0])
+                                        tl := zero
+                                else:
+                                    if: tl < 8191U
+                                        tok[tl] := stext[sp]
+                                        tl := tl + one
+                sp := sp + one
+            if: skipline = 0 && tl > zero
+                tok[tl] := '\0'
+                c.snprintf(csources + c.strlen(csources) 65536U - c.strlen(csources) " \"%s\"" @tok[0])
+        # the recipe's packages: the case's packages whose folders are in SOURCES, then the test folder when it was made
+        pj2 :size_t zero
+        while: pj2 < npn
+            rp :@char c.malloc(pathcap)
+            if: rp = 0
+                return: 2
+            c.snprintf(rp pathcap "%s/%s" sources pkgs + pj2 * wcap)
+            if: Files\is_dir(rp) != 0
+                if: rpk[0] != '\0'
+                    FsAppend\add(rpk " ")
+                FsAppend\add(rpk pkgs + pj2 * wcap)
+            pj2 := pj2 + one
+        if: extratest != 0
+            tp :@char c.malloc(pathcap)
+            if: tp = 0
+                return: 2
+            c.snprintf(tp pathcap "%s/test" sources)
+            if: Files\is_dir(tp) != 0
+                if: rpk[0] != '\0'
+                    FsAppend\add(rpk " ")
+                FsAppend\add(rpk "test")
+        # prepare_case.sh:95 to :117: recipe.lm2, written whole after its awk has passed
+        rtxt :@char c.malloc(33554432U)
+        rpath :@char c.malloc(pathcap)
+        if: rtxt = 0 || rpath = 0
+            return: 2
+        rtxt[0] := '\0'
+        FsAppend\add(rtxt "recipe:\n")
+        if: shortway = 0
+            FsAppend\add(rtxt "    components: kernel\n")
+        if: rpk[0] != '\0'
+            FsAppend\add(rtxt "    packages: ")
+            FsAppend\add(rtxt rpk)
+            FsAppend\add(rtxt "\n")
+        if: progtest != 0
+            FsAppend\add(rtxt "    program: test\n")
+        FsAppend\add(rtxt "    product: \"lmx.c\"\n")
+        if: csources[0] != '\0'
+            krtext :@char FsText\slurp(krec)
+            if: krtext = 0
+                return: 2
+            awk :@char FsRecipe\targets(krtext csources)
+            if: awk = 0
+                return: 2
+            FsAppend\add(rtxt awk)
+        FsAppend\add(rtxt "    checks:\n")
+        c.snprintf(rpath pathcap "%s/recipe.lm2" sources)
+        if: FsWrite\spew(rpath rtxt) = 0
+            return: 2
+        # prepare_case.sh:118 to :126: program.lm2, the entry's root line, or FILE itself
+        ppath :@char c.malloc(pathcap)
+        called :@char c.malloc(wcap)
+        ptext :@char c.malloc(pathcap)
+        if: ppath = 0 || called = 0 || ptext = 0
+            return: 2
+        c.snprintf(ppath pathcap "%s/program.lm2" sources)
+        if: entry[0] != '\0'
+            c.snprintf(called wcap "%s" entry)
+            if: dotted != 0
+                ce :size_t c.strlen(called)
+                ci :size_t zero
+                dotdone :int 0
+                while: ci < ce && dotdone = 0
+                    if: called[ci] = '\\'
+                        called[ci] := '.'
+                        dotdone := 1
+                    ci := ci + one
+            c.snprintf(ptext pathcap "%s()\n" called)
+            if: FsWrite\spew(ppath ptext) = 0
+                return: 2
+        else:
+            if: FsFile\file(file ppath) = 0
+                return: 2
+        return: 0
+# a text added to the end of a buffer (the buffers are made big enough for every use)
+FsAppend:
+    buf :@char
+    piece :@char
+    return: int
+    add:
+        n :size_t c.strlen(buf)
+        m :size_t c.strlen(piece)
+        c.memcpy(buf + n piece m + 1U)
+        return: 1

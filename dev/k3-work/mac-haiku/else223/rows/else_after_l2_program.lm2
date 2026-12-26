@@ -1,0 +1,10 @@
+# DEBUG (else after an L2 block, translator road): the else has no if before it, the walk refuses it; the flow returns before the else.
+Probe:
+    return: int
+    run:
+        return: 7
+        L2:
+            return: 1
+        else:
+            return: 2
+end: Probe

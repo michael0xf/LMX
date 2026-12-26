@@ -1,0 +1,1 @@
+sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	0	sizeof of a pointer to an Array is the size of the pointer the place holds: the test returns sizeof(pointed) - sizeof(@), 0 on every machine (i386 note, astra-1)

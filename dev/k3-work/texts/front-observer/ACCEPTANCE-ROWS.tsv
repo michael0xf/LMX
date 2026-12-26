@@ -6,3 +6,4 @@ observer_omitted	observer_omitted.lm2	ObserverOmitted\run	11	the input left out 
 observer_result	observer_result.lm2	ObserverResult\run	11	a method with a result, called by the bare name of its place
 observer_changed	observer_changed.lm2	ObserverChanged\run	24	another method stored into the place before the call
 interpreter_front_observer	interpreter_front_observer.lm2	InterpreterFrontObserver\run	0	five programs of the same, in the interpreter
+field_call_owner	field_call_owner.lm2	FieldCallOwner\run	36	a method that takes a place of an owner above it, called through a field: where the field still holds it, the call is the direct call of it (refused before front-observer)

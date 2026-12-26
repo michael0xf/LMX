@@ -24,3 +24,10 @@ pointer_field_address	pointer_field_address.lm2	PointerFieldAddress\run	6	the ad
 pointer_field_behind	pointer_field_behind.lm2	PointerFieldBehind\run	9	the field behind a pointer, `p\nums[1] := 9`
 pointer_field_method	pointer_field_method.lm2	PointerFieldMethod\run	8	a method fills the field and stores through it
 interpreter_pointer_field	interpreter_pointer_field.lm2	InterpreterPointerField\run	0	the same five programs, in the interpreter
+array_length_path	array_length_path.lm2	ArrayLengthPath\run	35	`length(S\xs)`: of a dynamic Array and of a fixed one; it was the number of the fields of S, in silence (books s2922)
+array_length_pointer	array_length_pointer.lm2	ArrayLengthPointer\run	35	the same behind a pointer
+array_length_deep	array_length_deep.lm2	ArrayLengthDeep\run	4	an Array in a Structure inside another
+array_length_method	array_length_method.lm2	ArrayLengthMethod\run	33	`length(xs)` and `length(S\xs)` in a method of S
+array_length_loop	array_length_loop.lm2	ArrayLengthLoop\run	10	a loop to that length
+array_length_number	array_length_number.lm2	ArrayLengthNumber\run	refused:15	the length of a field that is a number: refused by words
+interpreter_array_length	interpreter_array_length.lm2	InterpreterArrayLength\run	0	the first five of them, in the interpreter

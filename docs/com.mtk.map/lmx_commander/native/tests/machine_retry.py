@@ -77,8 +77,55 @@ def verify(commander, tree, base):
             term.close()
 
 
+def restart(commander, tree, base):
+    """Leave the original Commander running across a hard stop of the owner."""
+    from check_machine import provision, owner
+    left = base/'Left'
+    left.mkdir()
+    (base/'Right').mkdir()
+    upload = left/'data.bin'
+    upload.write_bytes(bytes(range(256))*1600)
+    files, doc, settings, client = provision(tree, base)
+    policy(doc, 'see read write')
+    term = None
+    try:
+        with owner(tree, settings) as port:
+            term = Terminal(commander, base, LMX_TREE_PORT=str(port), **client)
+            term.wait('data.bin')
+            term.send(ALT_F2)
+            term.wait('desk', timeout=30)
+            term.send('\033[B'+ENTER)
+            term.wait('desk:/', timeout=30)
+            term.send('\t'+FIRST+F5)
+            term.wait('Y Confirm', timeout=30)
+            term.raw = b''
+            term.send('y')
+            end = time.monotonic()+30
+            while b'16384 bytes' not in term.raw:
+                assert time.monotonic() < end, term.frame()
+                term.read_output(.01)
+        term.wait('R Retry', timeout=30)
+        destination = files/upload.name
+        assert not destination.exists()
+        part, = files.glob('.lmx-part-*')
+        assert 16384 <= part.stat().st_size < upload.stat().st_size
+        with owner(tree, dict(settings, LMX_WWM_PORT=str(port))) as again:
+            assert again == port
+            term.send('r')
+            term.wait('Done', timeout=60)
+            assert destination.read_bytes() == upload.read_bytes()
+            assert not part.exists()
+            print('PASS one running Commander, hard owner restart, R and 409600 identical bytes')
+    finally:
+        if term:
+            term.close()
+
+
 if __name__ == '__main__':
     if not __debug__ or len(sys.argv) != 3:
         raise SystemExit('usage: machine_retry.py COMMANDER TREE_OWNER')
     with TemporaryDirectory() as tmp:
         verify(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(tmp).resolve())
+
+    with TemporaryDirectory() as tmp:
+        restart(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), Path(tmp).resolve())

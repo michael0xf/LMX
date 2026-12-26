@@ -9,11 +9,12 @@
 #include <sodium/randombytes.h>
 #include <sodium/utils.h>
 #include "pty.h"
+#include "programs.h"
 
 enum { NT_ACTORS=5, NT_SLOTS=2, NT_LOG=256*1024, NT_OUT=8192, NT_IN=4096 };
 #define NT_LIMIT 9007199254740991ULL
 typedef struct {
-    char name[49], instance[33];
+    char name[49], key[33], instance[33];
     char *root, *program;
     NtPty pty;
     int rows, cols, alive;
@@ -33,6 +34,17 @@ static void nt_drop(NtSession *p) {
 static void nc_share_term_revoke(int actor) {
     if (actor >= 1 && actor <= NT_ACTORS)
         for (int i=0; i<NT_SLOTS; ++i) nt_drop(&nt_book[actor-1][i]);
+}
+/* A request for any file or program also checks detached sessions.
+   Removing one listing leaves the participant's other programs alone. */
+static void nc_share_term_refresh(const char *root, int actor, const NtPrograms *rules) {
+    if (actor < 1 || actor > NT_ACTORS) return;
+    for (int i=0; i<NT_SLOTS; ++i) {
+        NtSession *p=&nt_book[actor-1][i];
+        if (!p->log) continue;
+        const char *program=nt_lookup(rules,actor,p->key);
+        if (!program || !root || strcmp(p->root,root) || strcmp(p->program,program)) nt_drop(p);
+    }
 }
 static void nc_share_term_shutdown(void) {
     for (int i=1; i<=NT_ACTORS; ++i) nc_share_term_revoke(i);
@@ -124,7 +136,8 @@ static cJSON *nt_output(NtSession *p, uint64_t offset) {
     cJSON_Delete(out);
     return NULL;
 }
-static cJSON *nc_share_term(const char *root, int actor, const char *op, cJSON *args) {
+static cJSON *nc_share_term(const char *root, int actor, const char *op, cJSON *args,
+                            const NtPrograms *rules) {
     if (!root || !*root || actor < 1 || actor > NT_ACTORS || !op || !cJSON_IsObject(args))
         return nt_error("Terminal unavailable");
     int opening = !strcmp(op, "termOpen");
@@ -135,17 +148,20 @@ static cJSON *nc_share_term(const char *root, int actor, const char *op, cJSON *
     if (!name || !*name || strlen(name) > 48 ||
         name[strspn(name, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")])
         return nt_error("Use 1 to 48 letters, digits, dots, underscores or hyphens");
-    const char *program = nt_program();
-    if (!program || !*program) {
-        nc_share_term_revoke(actor);
-        return nt_error("Owner has not enabled an interactive program");
-    }
+    cJSON *requested=nt_field(args,"program");
+    const char *key=requested ? cJSON_GetStringValue(requested) : "";
+    if (!key || (requested && !*key) || nt_field(args,"command") || nt_field(args,"args") ||
+        nt_field(args,"argv") || nt_field(args,"path"))
+        return nt_error("Choose a program by name only");
+    const char *program=nt_lookup(rules,actor,key);
+    if (!program || !*program)
+        return nt_error(rules->listed || requested ? "Program not allowed" :
+                        "Owner has not enabled an interactive program");
     NtSession *found = NULL, *empty = NULL;
     for (int i=0; i<NT_SLOTS; ++i) {
         NtSession *p = &nt_book[actor-1][i];
-        if (p->log && (strcmp(p->root, root) || strcmp(p->program, program))) nt_drop(p);
         if (!p->log) empty = p;
-        else if (!strcmp(p->name, name)) found = p;
+        else if (!strcmp(p->name, name) && !strcmp(p->key,key)) found = p;
     }
     cJSON *id = nt_field(args, "instance");
     if (id && !cJSON_IsString(id)) return nt_error("Invalid terminal instance");
@@ -170,6 +186,7 @@ static cJSON *nc_share_term(const char *root, int actor, const char *op, cJSON *
         if (!empty) return nt_error("Close one of your two named terminals first");
         if (!nt_start(empty, name, root, program, (int)rows, (int)cols))
             return nt_error("Cannot start the program configured by the owner");
+        strcpy(empty->key,key);
         found = empty;
     }
     unsigned char bytes[NT_IN];

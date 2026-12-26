@@ -11,6 +11,8 @@ NcRemoteTerm:
         vt :@ 0
         machine :@char 0
         name :@char 0
+        program :@char 0
+        choices :@ 0
         instance :@char 0
         pending :@char 0
         used :int 0
@@ -26,6 +28,65 @@ NcRemoteTerm:
         gap :int 0
         reason :@char 0
     ---
+    # fsPlaces only contains aliases authorised for this participant.
+    # Absence of the list denotes the original single-program dialog.
+    options:
+        msg :@c.cJSON
+        return: int
+        read:
+            c.cJSON_Delete((cast: (@c.cJSON) State\choices))
+            list :@c.cJSON c.cJSON_DetachItemFromObjectCaseSensitive(msg "programs")
+            State\choices := (cast: (@) list)
+            if: list = 0
+                return: 1
+            size :int c.cJSON_GetArraySize(list)
+            if: c.cJSON_IsArray(list) = 0 || size < 1 || size > 16
+                return: 0
+            i :int 0
+            while: i < size
+                label :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(list i))
+                if: label = 0 || label[0] = 0 || c.strlen(label) > 32U || c.strspn(label "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != c.strlen(label)
+                    return: 0
+                i += 1
+            return: 1
+    selection:
+        program :@char
+        return: int
+        allowed:
+            list :@c.cJSON (cast: (@c.cJSON) State\choices)
+            i :int 0
+            while: i < c.cJSON_GetArraySize(list)
+                if: c.strcmp(program c.cJSON_GetStringValue(c.cJSON_GetArrayItem(list i))) = 0
+                    return: 1
+                i += 1
+            return: 0
+    menu:
+        y :int
+        w :int
+        h :int
+        paint:
+            list :@c.cJSON (cast: (@c.cJSON) State\choices)
+            if: list = 0
+                NcConsole.line\put(y 0 w 4 "Terminal name   Enter Open (main)   Esc Cancel")
+                return
+            NcConsole.line\put(y 0 w 4 "Program/session   Enter Open   Esc Cancel")
+            buf :[544]char
+            line :@char @buf[0]
+            line[0] := 0
+            i :int 0
+            y += 1
+            while: i < c.cJSON_GetArraySize(list) && y < h - 1
+                label :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(list i))
+                if: line[0] != 0 && c.strlen(line) + c.strlen(label) + 2U > (cast: (size_t) w)
+                    NcConsole.line\put(y 0 w 4 line)
+                    y += 1
+                    line[0] := 0
+                if: line[0] != 0
+                    c.strcat(line "  ")
+                c.strcat(line label)
+                i += 1
+            if: y < h - 1
+                NcConsole.line\put(y 0 w 4 line)
     fit:
         rows :int
         cols :int
@@ -62,14 +123,19 @@ NcRemoteTerm:
             if: host[0] = 0
                 host := "Root"
             role :int 1 - focused
-            c.snprintf(@caption[0] 320U "%s / %s   Alt+D Detach   Alt+Q Close   Alt+P Focus" State\name host)
+            full :[82]char
+            label :@char State\name
+            if: State\program != 0
+                c.snprintf(@full[0] 82U "%s/%s" State\program State\name)
+                label := @full[0]
+            c.snprintf(@caption[0] 320U "%s / %s   Alt+D Detach   Alt+Q Close   Alt+P Focus" label host)
             if: State\gap
-                c.snprintf(@caption[0] 320U "%s / %s   Earlier output omitted" State\name host)
+                c.snprintf(@caption[0] 320U "%s / %s   Earlier output omitted" label host)
             if: State\mode = 2
-                c.snprintf(@caption[0] 320U "Offline  Enter Retry  Esc Detach  %s" State\name)
+                c.snprintf(@caption[0] 320U "Offline  Enter Retry  Esc Detach  %s" label)
                 role := 5
             if: State\mode = 3
-                c.snprintf(@caption[0] 320U "Exited  Alt+Q Close  %s" State\name)
+                c.snprintf(@caption[0] 320U "Exited  Alt+Q Close  %s" label)
             if: State\mode = 4
                 reason :@char State\reason
                 if: reason = 0
@@ -100,6 +166,10 @@ NcRemoteTerm:
         close:
             MixaVTerm.release\close((cast: (@c.VTerm) State\vt))
             c.free(State\name)
+            c.free(State\program)
+            c.cJSON_Delete((cast: (@c.cJSON) State\choices))
+            State\program := 0
+            State\choices := 0
             c.free(State\machine)
             c.free(State\instance)
             c.free(State\pending)
@@ -176,6 +246,8 @@ NcRemoteTerm:
                 State\mode := 2
                 return: 1
             ok :int c.cJSON_AddStringToObject(row "name" State\name) != 0
+            if: State\program != 0
+                ok := ok && c.cJSON_AddStringToObject(row "program" State\program) != 0
             if: State\instance != 0
                 ok := ok && c.cJSON_AddStringToObject(row "instance" State\instance) != 0
             ok := ok && c.cJSON_AddNumberToObject(row "rows" State\rows) != 0 && c.cJSON_AddNumberToObject(row "cols" State\cols) != 0 && c.cJSON_AddNumberToObject(row "offset" (cast: (double) State\offset)) != 0
@@ -214,14 +286,19 @@ NcRemoteTerm:
             return: redraw
     start:
         machine :@char
+        program :@char
         name :@char
         rows :int
         cols :int
         return: int
         open:
             view\close()
-            if: machine = 0 || name = 0
+            if: machine = 0 || name = 0 || name[0] = 0 || c.strlen(name) > 48U || c.strspn(name "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-") != c.strlen(name)
                 return: 0
+            if: program != 0
+                State\program := c.strdup(program)
+                if: State\program = 0
+                    return: 0
             State\machine := c.strdup(machine)
             State\name := c.strdup(name)
             State\pending := (cast: (@char) c.malloc(65536U))

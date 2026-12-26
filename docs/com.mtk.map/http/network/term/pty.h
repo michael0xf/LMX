@@ -29,12 +29,32 @@ static int nt_drive_path(const char *path, WCHAR *dst) {
     for (; *dst; ++dst) if (*dst == '/') *dst = '\\';
     return 1;
 }
+/* Resolve parent junctions through a real handle. Refuse a final
+   reparse point or a second name for the same executable. */
+static int nt_resolve(const char *path, WCHAR *result, int folder) {
+    WCHAR name[MAX_PATH], final[MAX_PATH+4];
+    typedef DWORD (WINAPI *FinalPath)(HANDLE,LPWSTR,DWORD,DWORD);
+    FinalPath fn=(FinalPath)GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"GetFinalPathNameByHandleW");
+    if (!fn || !nt_drive_path(path,name)) return 0;
+    HANDLE h=CreateFileW(name,FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE,
+                         NULL,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    if (h==INVALID_HANDLE_VALUE) return 0;
+    BY_HANDLE_FILE_INFORMATION info;
+    DWORD n=0;
+    if (GetFileType(h)==FILE_TYPE_DISK && GetFileInformationByHandle(h,&info) &&
+        !(info.dwFileAttributes&FILE_ATTRIBUTE_REPARSE_POINT) &&
+        !!(info.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)==folder &&
+        (folder || info.nNumberOfLinks==1)) n=fn(h,final,MAX_PATH+4,0);
+    CloseHandle(h);
+    if (n<7 || n>=MAX_PATH+4 || wcsncmp(final,L"\\\\?\\",4) || final[5]!=':') return 0;
+    wcscpy(result,final+4);
+    return 1;
+}
 static int nt_spawn(NtPty *pty, const char *dir, const char *program, int rows, int cols) {
     WCHAR root[MAX_PATH], exe[MAX_PATH], line[MAX_PATH + 2];
-    if (!nt_drive_path(dir, root) || !nt_drive_path(program, exe)) return 0;
-    DWORD attrs = GetFileAttributesW(root);
-    if (attrs == INVALID_FILE_ATTRIBUTES || !(attrs & FILE_ATTRIBUTE_DIRECTORY) ||
-        (attrs & FILE_ATTRIBUTE_REPARSE_POINT)) return 0;
+    if (!nt_resolve(dir,root,1) || !nt_resolve(program,exe,0)) return 0;
+    size_t n=wcslen(root);
+    if (!_wcsnicmp(root,exe,n) && (!exe[n] || exe[n]=='\\' || root[n-1]=='\\')) return 0;
     wcscpy(line, L"\"");
     wcscat(line, exe);
     wcscat(line, L"\"");
@@ -58,6 +78,7 @@ static int nt_resize(NtPty *p, int rows, int cols) {
     return nc_win_size(p->slot, rows, cols) == 0;
 }
 #else
+#include <limits.h>
 #include <signal.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
@@ -105,9 +126,15 @@ static int nt_spawn(NtPty *pty, const char *dir, const char *program, int rows, 
     struct stat st;
     int master = -1, slave = -1, cwd = -1, ready[2] = {-1, -1};
     long maxfd = sysconf(_SC_OPEN_MAX);
-    if (*dir != '/' || *program != '/' || maxfd < 4 || stat(program, &st) ||
-        !S_ISREG(st.st_mode) || (st.st_mode & (S_ISUID | S_ISGID))) return 0;
-    if ((cwd = open(dir, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)) < 3 ||
+    char root[PATH_MAX], exe[PATH_MAX];
+    if (*dir != '/' || *program != '/' || maxfd < 4 ||
+        lstat(dir,&st) || !S_ISDIR(st.st_mode) || !realpath(dir,root) ||
+        lstat(program,&st) || !S_ISREG(st.st_mode) || st.st_nlink != 1 ||
+        (st.st_mode & (S_ISUID | S_ISGID)) || !realpath(program,exe)) return 0;
+    size_t length=strlen(root);
+    if (!strncmp(root,exe,length) && (!exe[length] || exe[length]=='/' || length==1)) return 0;
+    program=exe;
+    if ((cwd = open(root, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)) < 3 ||
         pipe(ready) || ready[0] < 3 ||
         (master = posix_openpt(O_RDWR | O_NOCTTY | O_NONBLOCK)) < 3 ||
         fcntl(master, F_SETFD, FD_CLOEXEC) || grantpt(master) || unlockpt(master))

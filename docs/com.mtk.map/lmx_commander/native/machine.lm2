@@ -172,6 +172,10 @@ NcMachine:
                 c.cJSON_Delete(reply)
                 return: 0
             d\mask := NcShared\number\get(reply "mask" 15)
+            if: need = 8 && (d\mask & 8) && NcRemoteTerm.options\read(reply) = 0
+                c.cJSON_Delete(reply)
+                State\note := "No programs available"
+                return: 0
             c.cJSON_Delete(reply)
             if: (d\mask & need) = need
                 return: 1
@@ -394,22 +398,34 @@ NcMachine:
         return: int
         prompt:
             d :@c.NmDir pane\current(p)
-            if: d = 0 || rights\allow(d 8) = 0
-                return: 1
             if: NcRemoteTerm\State\mode
                 State\note := "Detach the current terminal with Alt+D first"
+                return: 1
+            if: d = 0 || rights\allow(d 8) = 0
                 return: 1
             State\inputMode := 13
             c.strcpy(State\line "")
             return: 1
         attach:
             d :@c.NmDir pane\current(p)
-            if: c.strlen(State\line) = 0U
-                c.strcpy(State\line "main")
-            if: d != 0 && c.nm_peer(State\line) && NcRemoteTerm.start\open(d\route State\line (p\h - 1) p\w)
+            session :@char State\line
+            program :@char 0
+            if: NcRemoteTerm\State\choices != 0
+                program := session
+                session := c.strchr(program '/')
+                if: session != 0
+                    session[0] := 0
+                    session += 1U
+                if: c.nm_peer(program) = 0 || NcRemoteTerm.selection\allowed(program) = 0
+                    c.strcpy(State\line "")
+                    State\note := "Choose a listed program with Alt+V"
+                    return: 1
+            if: session = 0 || session[0] = 0
+                session := "main"
+            if: d != 0 && NcRemoteTerm.start\open(d\route program session (p\h - 1) p\w)
                 p\mode := 13
             else:
-                State\note := "Cannot open named terminal"
+                State\note := "Use a terminal name of 1 to 48 letters, digits, dots, underscores or hyphens"
             c.strcpy(State\line "")
             return: 1
         detach:

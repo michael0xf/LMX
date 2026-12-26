@@ -1,6 +1,6 @@
 # The address of an Array's elements is read once (mac-opus, 26 December 2026)
 
-For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Read and approved by `opus`, 26 December; `speed` has it for the place where the two works meet. Nothing is written in the kernel yet.
+For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Read and approved by `opus`, 26 December; `speed` has it for the place where the two works meet. `apply.py` is the first form of it.
 
 **What is slow.** `a[i]` is written `((T *)(a->storage))[i]`. A compiler of C reads `a->storage` again at each turn, because a call in the loop, or a store of a byte, may have changed it, and it does not vectorize. By the figures of `cloud-sonnet-3` (222, clang): the sieve 1.62 of C, 1.31 with the address read once, 0.99 with the count for `running` taken away too; the merge sort 1.81, 1.09, 0.94.
 
@@ -21,3 +21,5 @@ The question of case 2 is asked of the outermost loop first, so nested loops tak
 **Rows.** The sieve and the merge sort as programs with their answers; one Array given under two names; a loop with `sys.resize` inside, whose text must stay as before; an Array assigned a longer one between two loops; a place `a :@[]T` given another Array inside the loop; nested loops.
 
 **Measure.** The six pairs of `cloud-sonnet-3`, before and after, on one machine.
+
+**State, 26 December, 17:15.** Case 2 is written; case 1 is not. Two generations build. One run on a busy Mac, clang -O2, before and after, the answers the same: the merge sort 2.58 s and 1.53, the sieve 2.55 and 2.28. In the sieve the outermost loop is not taken, for the TYPE of a local declared in the loop (`m :size_t p * p`) is not found from before it. The matrix is not measured yet. Not proved: generations by the usual script, the rows named above.

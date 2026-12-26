@@ -2,7 +2,8 @@ include: "<stddef.h>"
 include: "<string.h>"
 
 # A form that the machine code generator does not write is refused by its name and the method's (fault 15), and every method of the unit that holds one is told: `both`
-# holds such a form after its call, `second` holds another, `third` holds none.
+# holds such a form after its call, `second` holds another, `third` holds none. `quiet`, which stands before them, ends by a `return` alone: the look for a method
+# passes over it.
 SljitSaid:
     import: @layout
     return: int
@@ -14,7 +15,7 @@ SljitSaid:
             return: 1
         second :@char L1CName\name(0, 0U, 0U, "Probe\\g\\second", 14U)
         third :@char L1CName\name(0, 0U, 0U, "Probe\\g\\third", 13U)
-        LowerOut\text_word_to_int\add(source "Probe:\n    g:\n        a :int\n        return: int\n        both:\n            b :int ")
+        LowerOut\text_word_to_int\add(source "Probe:\n    g:\n        a :int\n        return: int\n        quiet:\n            return\n        both:\n            b :int ")
         LowerOut\text_word_to_int\add(source second)
         LowerOut\text_word_to_int\add(source "(a) + ")
         LowerOut\text_word_to_int\add(source third)

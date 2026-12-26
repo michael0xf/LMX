@@ -81,3 +81,25 @@ Rows, both roads: s1888/04a 7, 04b 42; two calls in a row `Produce\next(7)`, `Pr
 second goes on with `n` 7); a third `Produce\next(0)`: 42, a new activation; P23's `Squares` in a `while:` with
 `catch: Stop`; `each: (v :int) source\Next\next`; two results of merge taken in turn, each its own count (after
 merge is written); a producer suspended over `sys.endturn()` and resumed in the next turn.
+
+## cloud-fable-2's build of `yield` in the translator, judged (26 Dec, later; asked by Opus; D, mine; read, nothing run)
+
+His letter: dev/k3-work/cloud-fable-2/TO-OPUS.md (26 Dec 12:25). He builds point 4 otherwise: inputs and locals stay
+locals of C; at `yield` the values of the places visible there are copied into a record of the Thread's arena, and
+back after the label of resumption; the record hangs in a list `suspended` of ThreadFields, keyed by the method's
+node. ACCEPTED: point 4 fixed what is observed (:1903, :1935, :3977), not where the places lie; the body stays
+fast and every other method keeps its C. Conditions:
+1. a place of such a method whose address is taken (`@x`, handed by reference, offered under `context:`) is
+   refused by words in this slice, wherever it stands: the place lies elsewhere after the resumption;
+2. the bindings — the lexical reference and hidden formals — are saved and restored with the inputs; the new
+   caller's do not replace them (:3977). A producer that takes a place of an active CODE owner stays refused;
+3. the link holds the method's node alive: accepted for the slice (no wrong answer); owed — the record goes with
+   its occurrence;
+4. two suspended activations of one occurrence: a stop by words while running (an ambiguity; not ruled by me before);
+5. `suspended` is frame: not in `sys.toLmx` of the Thread, not seen by `length` or comparison; a row for it;
+6. both roads give the same; the price measured by speed.
+His list of what the first slice refuses is right.
+
+The same hour, for «the place of a free name»: a place of the ROOT changed by the root's code and read by a method
+is 5 9, as inside a group — :2346 «a name not declared there may refer to a lexically bound place in an outer
+frame»; R0 differs in nothing. The kernel's 5 5 in silence (222, 223) is a fault, with plan item 33.

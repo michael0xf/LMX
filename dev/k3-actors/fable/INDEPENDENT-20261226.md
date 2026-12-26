@@ -25,8 +25,9 @@ mac's facts (his run): kernel 219 writes `parent := 0` nowhere; a method inside 
 
 1. **Parent 0 goes to the constructed root only**, the declared Structure. The node `independent` keeps its parent
    and its cell; `D\independent\Part` is walked from outside through cells as before; from outside `Part` is still a
-   declaration of D's level. `independent: Existing` cuts nothing. One place: where the declared Structure is built.
-   In CODE the same act at that construction, a later step.
+   declaration of D's level. `independent: Existing` cuts nothing. One place: where the declared Structure is built
+   (the builder writes the header; see «Where the cut is made» below). In CODE the same act at that construction, a
+   later step.
 2. **A package by the dot stays reachable inside.** It is not «reached only through the removed parent link»: the
    dot asks the package, not the levels above (the author, 25 December: «пакет пишется всегда с точкой и
    следовательно ничего затенять не может!»; 16 December: a dotted kernel path with no include must work). In the
@@ -47,3 +48,33 @@ Rows, both roads: the outer name refused, 11; own fields and own method inside; 
 input inside; `D\independent\Part\x` read and stored from outside; `independent: Existing` keeps its parent;
 `sys.toLmx` prints Part nested under `independent:` and the graph built again is equal; a pointer field of D aimed
 into Part printed and built back. The kernel writes the word nowhere: its ready C byte for byte.
+
+## Where the cut is made: (a), in two steps (the same day; mac's finding, Opus's lean; D, mine)
+
+mac found that parent 0 written by the builder breaks translation: the translator climbs by `parent` not only to the
+root but to the MODULE where a Structure is written (unit.lm2 :970 and others; the names of C, the keys of groups).
+Two ways: (a) parent 0 and a record «where written», helpers at the climbs that ask the module; (b) a mark, the
+header as written, the outer look-up stopping at the mark in about nine places, parent 0 written when the graph is
+given out.
+**I first answered (b) and withdrew it within the hour; Opus leaned to (a) and is right.** My grounds for (b) were
+:260 «When executed» and :1648 «the translator consumes the marks». What outweighs them:
+1. One graph: the author, 25 December, «Не может быть такой ситуации что работающий граф чем-то отличается от
+   чистого графа». Under (b) one Structure has one header before the start and another after, and the translator
+   reads another graph than the interpreter.
+2. The look-up of a name does not learn the word: under (a) it stops by the general rule, as at R0 (:3595). A test
+   of the mark inside the one resolver would be a rule for one kind.
+3. The true fault is the translator's climbs for the module: they ask «where is this written» and read the lexical
+   link, which the book keeps apart from containment. A helper mends the reader. Any translation of a running graph
+   needs the same helper.
+4. «The builder executes no operators» does not apply: the author spoke of results of composition; here the builder
+   constructs a declaration, and :1677 says «constructs a root with parent = 0».
+**Step 1, no change of behaviour:** two helpers in place of the climbs, «root» and «module of writing»; the arena's
+list of marked addresses (:1648) holds for each independent root the node it is written in; the module helper goes
+by `parent` and, at a Structure without a parent that is no root, takes the place of writing from the list. The list
+is empty until the cut exists. Proof: equal generations, the whole table, the C of every translated program byte for
+byte (the kernel's own C differs only at the helpers and their call sites).
+**Step 2, the cut:** the builder writes parent 0 to the declared Structure and lists it. It touches only programs
+that write the word.
+What (a) carries that (b) did not: the tests DOWNWARD of point 5; under an `independent` node the own child is known
+by the list or by the kind of the cell. A row more: two modules, each with `independent: Part:` holding a method of
+one name, both translated (the names of C by the module of writing).

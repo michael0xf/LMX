@@ -29,6 +29,11 @@ edit('arena.lm2',[(r'''                arena\aimed_methods := 0
 edit('walk.lm2',[(r'''                Memory\address\free(state\call_from)
 ''',r'''                Memory\address\free(state\call_from)
                 Memory\address\free(state\aimed_failed)
+                Memory\address\free(state\ctx_info_group)
+                Memory\address\free(state\ctx_info_flag)
+                Memory\address\free(state\ctx_info_from)
+                Memory\address\free(state\ctx_info_to)
+                Memory\address\free(state\ctx_info_slots)
 ''')])
 edit('unit.lm2',[
 (r'''                state\no_letters := letterless
@@ -214,4 +219,258 @@ edit('unit.lm2',[
                 return: 0
         ---
         # the Array the diagnostic of the walk's form goes to: `errors` for a rule's refusal, `unwritten` for a form not written yet
+''')])
+# A TARGET THAT STANDS LATER THAN THE CELL. The Builder finds a name of DATA by the lexical levels, back and forward alike (builder.lm2 lexical, aimed), so the text may name a later target as the program
+# did, `held :@ @Later`: where the Builder, asked from this very cell, answers the same Structure, the reading back gives the same record. The refusal stays where it answers another one or none
+edit('writer.lm2',[(r'''                            if: below != 0U
+                                # said with its cell and its target''',r'''                            by_name :int 0
+                            if: below != 0U && mention = 0 && slot != 0
+                                by_name := Writer\state_holder_slot_child_to_int\told(state holder slot first)
+                            if: below != 0U && by_name = 0
+                                # said with its cell and its target'''),
+(r'''                            start := 0U
+                            ahead := 1
+''',r'''                            start := 0U
+                            ahead := (cast: (int) (by_name = 0))
+'''),
+(r'''        state_holder_slot_target_mention_to_int:
+''',r'''        state_holder_slot_child_to_int:
+            state :@WriterState
+            holder :@KernelLmx
+            slot :@@
+            child :@KernelLmx
+            return: int
+            # 1 where the name of child, a field of the Structure that is printed, leads the Builder to child from the cell at slot of holder
+            told:
+                arena :@KernelArena state\page\arena
+                root :@KernelLmx (state\forms + 0U)\node
+                word :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state root (cast: (@) child))
+                if: word = 0 || child\parent != root
+                    return: 0
+                answered :int 0
+                found :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 word @answered)
+                return: (cast: (int) (answered = 1 && found = child))
+        ---
+        state_holder_slot_target_mention_to_int:
+''')])
+# the groups of the calls are asked by their address: the table was looked through from its beginning for each question, which with the methods of a whole library (Mix) took most of the time
+edit('layout.lm2',[(r'''            ctx_info_room :size_t
+''',r'''            ctx_info_room :size_t
+            # the numbers of the groups by their addresses: a table of ctx_info_slots_room places, a power of two at least twice the count; 0 is empty
+            ctx_info_slots :@size_t, ctx_info_slots_room :size_t
+''')])
+edit('walk.lm2',[(r'''            index:
+                at :size_t 0U
+                while: at < state\ctx_info_count
+                    if: (cast: (@byte) state\ctx_info_group[at]) = (cast: (@byte) node)
+                        return: at + 1U
+                    at := at + 1U
+''',r'''            index:
+                if: (state\ctx_info_count + 1U) * 2U > state\ctx_info_slots_room
+                    slots_room :size_t state\ctx_info_slots_room * 2U
+                    if: slots_room = 0U
+                        slots_room := 256U
+                    slots :@size_t (cast: (@size_t) Memory\count_size\allocate(slots_room sizeof(size_t)))
+                    if: slots = 0
+                        return: 0U
+                    Memory\destination_value_count\fill(slots 0 slots_room * sizeof(size_t))
+                    Memory\address\free(state\ctx_info_slots)
+                    state\ctx_info_slots := slots
+                    state\ctx_info_slots_room := slots_room
+                    laid :size_t 0U
+                    while: laid < state\ctx_info_count
+                        place :size_t Walk\state_node_to_size_t_slot\place(state (cast: (@KernelLmx) state\ctx_info_group[laid]))
+                        slots[place] := laid + 1U
+                        laid := laid + 1U
+                here :size_t Walk\state_node_to_size_t_slot\place(state node)
+                if: state\ctx_info_slots[here] != 0U
+                    return: state\ctx_info_slots[here]
+'''),
+(r'''                state\ctx_info_group[state\ctx_info_count] := (cast: (@) node)
+''',r'''                state\ctx_info_slots[here] := state\ctx_info_count + 1U
+                state\ctx_info_group[state\ctx_info_count] := (cast: (@) node)
+'''),
+(r'''        state_node_to_int_info:
+''',r'''        # the place of node in ctx_info_slots: where it stands, or the empty one it is due to
+        state_node_to_size_t_slot:
+            state :@WalkState
+            node :@KernelLmx
+            return: size_t
+            place:
+                mask :size_t state\ctx_info_slots_room - 1U
+                bits :size_t (cast: (size_t) (cast: (uintptr_t) node))
+                at :size_t ((bits >> 4) ^ (bits >> 13)) & mask
+                while: state\ctx_info_slots[at] != 0U && (cast: (@byte) state\ctx_info_group[state\ctx_info_slots[at] - 1U]) != (cast: (@byte) node)
+                    at := (at + 1U) & mask
+                return: at
+        ---
+        state_node_to_int_info:
+''')])
+# an expression refused with no words
+edit('unit.lm2',[(r'''                outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+''',r'''                outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 1
+                if: outcome != 0 && state\form = 0
+                    state\form := "a form that is not written, and the walk names no rule of it"
+'''),
+(r'''                    if: written = 0
+                        LowerOut\text_word_to_int\add(line text\bytes)
+                    else:
+                        LowerOut\text_word_to_int\add(line state\form)
+''',r'''                    if: written = 0
+                        LowerOut\text_word_to_int\add(line text\bytes)
+                    else:
+                        if: state\form = 0
+                            state\form := "a form that is not written, and the walk names no rule of it"
+                        LowerOut\text_word_to_int\add(line state\form)
+''')])
+# one name of a value and of a method in one group (`text :[]char` and the method `text:`), and a field that bears the name of its target: the Builder's question is «name -> Structure», so a value is no answer
+# to it, and the text may use the name where the Builder is led to the same Structure
+edit('writer.lm2',[(r'''                    if: Names\arena_slot\lookup(arena cells + at) = label
+                        seen := seen + 1U
+                    at := at + 1U
+                if: seen != 1U
+                    return: 0
+                return: label
+''',r'''                    if: Names\arena_slot\lookup(arena cells + at) = label
+                        seen := seen + 1U
+                    at := at + 1U
+                if: seen != 1U && (cast: (@) Builder\arena_level_name_to_ref_lmx\only(arena structure label)) != child
+                    return: 0
+                return: label
+'''),
+(r'''                        if: Names\arena_slot\lookup(arena held + each) = head && held[each] != (cast: (@) up[index])
+                            return: 1
+''',r'''                        if: Names\arena_slot\lookup(arena held + each) = head && held[each] != (cast: (@) up[index])
+                            told_here :int 0
+                            if: slot = 0 || mention != 0 || Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 head @told_here) != up[index] || told_here != 1
+                                return: 1
+''')])
+# the values that the failures of a group carry are the same at each call of it; they were gathered anew each time, over all that its methods call. With the methods of a library that all declare failures (Mix)
+# that was most of the time: kept for each group while the unit is walked
+edit('layout.lm2',[(r'''            fault_serial :size_t, fault_visits :@FailureVisit
+''',r'''            fault_serial :size_t, fault_visits :@FailureVisit
+            # the values of the failures of a group, once gathered: the group, the target it was walked for, and its values (kernel/walk.lm2 state_group_values_to_int)
+            values_groups :@@, values_targets :@@, values_kept :@FailureValues, values_count :size_t, values_room :size_t
+''')])
+edit('walk.lm2',[(r'''                Memory\address\free(state\ctx_info_to)
+                Memory\address\free(state\ctx_info_slots)
+''',r'''                Memory\address\free(state\ctx_info_to)
+                Memory\address\free(state\ctx_info_slots)
+                kept_values :size_t 0U
+                while: kept_values < state\values_count
+                    Walk\state_values_to_int\release(state state\values_kept + kept_values)
+                    kept_values := kept_values + 1U
+                Memory\address\free(state\values_groups)
+                Memory\address\free(state\values_targets)
+                Memory\address\free(state\values_kept)
+'''),
+(r'''            # the values of all the failures that the methods of the group declare, in the order of the methods and of their lists. 0; the note of the refusal, or 2 where memory is short
+            gathered:
+''',r'''            # the values of all the failures that the methods of the group declare, in the order of the methods and of their lists. 0; the note of the refusal, or 2 where memory is short
+            gathered:
+                # inside a chain of failures, for a generic group bound to a TYPE and into a list begun, the answer is of that place alone
+                if: group = 0 || state\fault_visits != 0 || state\auto_type != 0 || values\count != 0U
+                    return: Walk\state_group_values_to_int\collected(state group values)
+                at :size_t 0U
+                while: at < state\values_count
+                    if: (cast: (@byte) state\values_groups[at]) = (cast: (@byte) group) && (cast: (@byte) state\values_targets[at]) = (cast: (@byte) (cast: (@) state\target))
+                        return: Walk\state_values_values_to_int\copied(state state\values_kept + at values)
+                    at := at + 1U
+                outcome :int Walk\state_group_values_to_int\collected(state group values)
+                if: outcome != 0
+                    return: outcome
+                if: state\values_count >= state\values_room
+                    room :size_t state\values_room * 2U + 32U
+                    used :size_t state\values_count
+                    groups_made :@ Walk\address_size_to_ref\wider((cast: (@) state\values_groups) used * sizeof(@) room * sizeof(@))
+                    if: groups_made = 0
+                        return: 2
+                    state\values_groups := (cast: (@@) groups_made)
+                    targets_made :@ Walk\address_size_to_ref\wider((cast: (@) state\values_targets) used * sizeof(@) room * sizeof(@))
+                    if: targets_made = 0
+                        return: 2
+                    state\values_targets := (cast: (@@) targets_made)
+                    kept_made :@ Walk\address_size_to_ref\wider((cast: (@) state\values_kept) used * sizeof(FailureValues) room * sizeof(FailureValues))
+                    if: kept_made = 0
+                        return: 2
+                    state\values_kept := (cast: (@FailureValues) kept_made)
+                    state\values_room := room
+                Memory\destination_value_count\fill(state\values_kept + state\values_count 0 sizeof(FailureValues))
+                if: Walk\state_values_values_to_int\copied(state values state\values_kept + state\values_count) != 0
+                    return: 2
+                state\values_groups[state\values_count] := (cast: (@) group)
+                state\values_targets[state\values_count] := (cast: (@) state\target)
+                state\values_count := state\values_count + 1U
+                return: 0
+            collected:
+'''),
+(r'''        state_group_values_to_int:
+''',r'''        state_values_values_to_int:
+            state :@WalkState
+            source :@FailureValues
+            values :@FailureValues
+            return: int
+            # the values of source after those of values; 0, or 2 where memory is short
+            copied:
+                at :size_t 0U
+                while: at < source\count
+                    if: Walk\state_values_to_int\roomy(state values) != 0
+                        return: 2
+                    values\names[values\count] := source\names[at]
+                    values\types[values\count] := source\types[at]
+                    values\numbers[values\count] := source\numbers[at]
+                    values\count := values\count + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        state_group_values_to_int:
+''')])
+# whether a word is declared anywhere in the graph is asked by a walk over the whole of it, for each place that uses a word the search does not find: the graph is the same while the unit is walked, so each
+# word is looked for once
+edit('layout.lm2',[(r'''            values_groups :@@, values_targets :@@,''',r'''            # the words that were looked for in the whole graph, and the answers: 1 found, plus 2 where a TYPE was asked for (kernel/walk.lm2 declared_anywhere)
+            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
+            values_groups :@@, values_targets :@@,''')])
+edit('walk.lm2',[(r'''                Memory\address\free(state\values_groups)
+''',r'''                Memory\address\free(state\sought_words)
+                Memory\address\free(state\sought_answers)
+                Memory\address\free(state\values_groups)
+'''),
+(r'''            declared_anywhere:
+''',r'''            declared_anywhere:
+                asked :char (cast: (char) 0)
+                if: state\type_asked != 0
+                    asked := (cast: (char) 2)
+                # a source that sys.translate looks at is another graph for each code_root: asked anew
+                if: state\code_root != 0 && state\code_root\parent != 0
+                    return: Walk\state_word_to_int\looked_for(state word)
+                at :size_t 0U
+                while: at < state\sought_count
+                    if: (cast: (@byte) state\sought_words[at]) = (cast: (@byte) word) && (state\sought_answers[at] & 2) = asked
+                        return: state\sought_answers[at] & 1
+                    at := at + 1U
+                answer :int Walk\state_word_to_int\looked_for(state word)
+                if: state\sought_count >= state\sought_room
+                    room :size_t state\sought_room * 2U + 32U
+                    words_made :@ Walk\address_size_to_ref\wider((cast: (@) state\sought_words) state\sought_count * sizeof(@) room * sizeof(@))
+                    if: words_made = 0
+                        return: answer
+                    state\sought_words := (cast: (@@) words_made)
+                    answers_made :@ Walk\address_size_to_ref\wider((cast: (@) state\sought_answers) state\sought_count room)
+                    if: answers_made = 0
+                        return: answer
+                    state\sought_answers := (cast: (@char) answers_made)
+                    state\sought_room := room
+                state\sought_words[state\sought_count] := (cast: (@) word)
+                state\sought_answers[state\sought_count] := asked
+                if: answer != 0
+                    state\sought_answers[state\sought_count] := (cast: (char) (asked + 1))
+                state\sought_count := state\sought_count + 1U
+                return: answer
+            looked_for:
 ''')])

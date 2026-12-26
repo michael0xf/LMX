@@ -4,3 +4,10 @@ field_unwritten_beside	field_unwritten_beside.lm2	FieldUnwrittenBeside\run	34	a 
 field_unwritten_reaches	field_unwritten_reaches.lm2	FieldUnwrittenReaches\run	47	a method of a field that cannot be written calls a good one, which a third field needs; another calls the bad one and goes with it
 field_unwritten_address	field_unwritten_address.lm2	FieldUnwrittenAddress\run	34	a method of a field takes the address of one that cannot be written, and code calls a third as usual
 interpreter_field_unwritten	interpreter_field_unwritten.lm2	InterpreterFieldUnwritten\run	0	the interpreter calls through the field of a compiled program a method that has no machine code, and the one beside it
+field_later_method	field_later_method.lm2	FieldLaterMethod\run	7	a field names a method of a Structure that stands later, and is called
+field_later_data	field_later_data.lm2	FieldLaterData\run	0	a bare pointer field names data that stands later; nothing reads it
+field_later_typed	field_later_typed.lm2	FieldLaterTyped\run	7	a typed pointer field names data that stands later
+field_later_signed	field_later_signed.lm2	FieldLaterSigned\run	10	a field of a signature: the method and the signature both stand later
+field_later_own_name	field_later_own_name.lm2	FieldLaterOwnName\run	7	the field bears the name of its method, which stands later
+field_name_twice	field_name_twice.lm2	FieldNameTwice\run	12	an input and the method of one group bear one name, `text`: the path names the method
+field_name_of_target	field_name_of_target.lm2	FieldNameOfTarget\run	7	a field bears the name of the Structure it points at

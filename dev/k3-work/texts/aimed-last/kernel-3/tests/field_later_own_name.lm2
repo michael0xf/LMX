@@ -1,0 +1,12 @@
+# the field bears the name of its method, which stands later
+Api:
+    removeAt :@ @(Later\removeAt)
+Later:
+    return: int
+    removeAt:
+        return: 7
+FieldLaterOwnName:
+    return: int
+    run:
+        return: Api\removeAt()
+end: FieldLaterOwnName

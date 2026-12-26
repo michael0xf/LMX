@@ -6,6 +6,7 @@ include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<unistd.h>"
+include: "<miniz.h>"
 include: "<wchar.h>"
 
 # Use the same pinned directories and staged publication as the file editor.
@@ -25,7 +26,17 @@ NcFiles:
         issue :@char 0
         bound :@char 0
         local :@char 0
-        before :@char 0
+        before :@ 0
+        file :@ 0
+        io :@ 0
+        upload :@char 0
+        size :int 0
+        offset :int 0
+        crc :uint 0U
+        expected :uint 0U
+        first :int 0
+        cancel :int 0
+        paint :uint64_t 0U
     ---
     panel:
         return: @
@@ -35,16 +46,14 @@ NcFiles:
     view:
         return: int
         close:
+            stream\release()
+            State\cancel := 0
             c.free(State\name)
             c.free(State\path)
             c.free(State\document)
-            c.free(State\content)
-            c.free(State\disk)
             State\name := 0
             State\path := 0
             State\document := 0
-            State\content := 0
-            State\disk := 0
             State\issue := 0
             State\index := -1
             State\mode := 0
@@ -52,7 +61,8 @@ NcFiles:
         forget:
             c.free(State\bound)
             c.free(State\local)
-            c.free(State\before)
+            if: State\before != 0
+                CmdFiles\frame\close((cast: (@CmdFiles.Path) State\before))
             State\bound := 0
             State\local := 0
             State\before := 0
@@ -64,10 +74,12 @@ NcFiles:
             view\forget()
             State\bound := State\document
             State\local := State\path
-            State\before := State\content
+            State\before := State\file
+            CmdFiles\io\release((cast: (@CmdFiles.Path) State\file) (cast: (@CmdFiles.Stream) State\io))
+            State\file := 0
+            State\io := 0
             State\document := 0
             State\path := 0
-            State\content := 0
             return: view\close()
         open:
             view\close()
@@ -102,210 +114,366 @@ NcFiles:
                 c.strcpy(State\name State\local)
             State\mode := 2
             return: 1
-    # File text stays verbatim, including BOM, CRLF, tabs and final newlines.
-    utf:
-        text :@char
+    # The snapshot tie keeps one pinned directory and a file identity.
+    # No pointer into a file body survives a transfer.
+    stream:
         return: int
-        valid:
-            state :c.mbstate_t sys.c\zero(c.mbstate_t)
-            letter :c.wchar_t sys.c\zero(c.wchar_t)
-            while: text[0] != 0
-                n :size_t c.mbrtowc(@letter text 4U @state)
-                if: n = 0U || n > 4U
-                    return: 0
-                text += n
+        release:
+            p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\file)
+            if: p != 0
+                if: State\io != 0
+                    CmdFiles\io\release(p (cast: (@CmdFiles.Stream) State\io))
+                CmdFiles\frame\close(p)
+            State\file := 0
+            State\io := 0
+            c.free(State\content)
+            c.free(State\disk)
+            c.free(State\upload)
+            State\content := 0
+            State\disk := 0
+            State\upload := 0
             return: 1
-    bytes:
-        p :@CmdFiles.Path
-        f :@CmdFiles.Stream
-        out :@char
-        return: int
-        read:
-            if: CmdFiles\io\input(p f) < 0
-                return: 0
-            size :int 0
-            while: size <= 32768
-                n :int CmdFiles\slice\read(f out + size 32769 - size)
-                if: n < 0
-                    return: 0
-                if: n = 0
-                    out[size] := 0
-                    if: c.strlen(out) != (cast: (size_t) size) || utf\valid(out) = 0
-                        State\issue := "Expected UTF-8 text without NUL"
-                        return: 0
-                    return: CmdFiles\entry\same(p 1) = 0
-                size += n
-            State\issue := "File exceeds 32768 bytes"
-            return: 0
-    storage:
-        p :@CmdFiles.Path
-        f :@CmdFiles.Stream
-        return: int
-        inspect:
+        open:
+            stream\release()
             State\issue := "Cannot read regular file"
-            if: CmdFiles\resolve\pin(p 0 State\path) < 0
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            State\file := p
+            if: p = 0 || CmdFiles\resolve\pin(p 0 State\path) < 0
                 return: 0
             kind :int CmdFiles\path\stat(p)
-            if: kind = -c.ENOENT && State\mode != 1
-                return: 2
-            if: kind != 1
+            if: kind != 1 && (kind != -c.ENOENT || State\mode = 1)
                 return: 0
-            return: 1
-        publish:
-            p\dst := c.fcntl(p\src c.F_DUPFD_CLOEXEC 0)
-            c.strcpy(p\target p\source)
-            if: p\dst < 0 || CmdFiles\io\temp(p f) < 0
+            State\exists := kind = 1
+            f :@CmdFiles.Stream CmdFiles\streams\make()
+            State\io := f
+            if: f = 0 || (State\exists && CmdFiles\io\input(p f) < 0)
                 return: 0
-            text :@char State\content
-            size :int (cast: (int) c.strlen(text))
-            offset :int 0
-            while: offset < size
-                n :int CmdFiles\slice\write(f text + offset size - offset)
-                if: n <= 0
+            State\offset := 0
+            State\crc := 0U
+            State\cancel := 0
+            if: State\mode = 1
+                info :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+                if: info\st_size < 0 || info\st_size > 67108864
+                    State\issue := "Maximum file size is 64 MiB"
                     return: 0
-                offset += n
+                State\size := (cast: (int) info\st_size)
+                State\upload := (cast: (@char) c.calloc(33U 1U))
+                if: State\upload = 0 || NcShared\identifier\make(State\upload) = 0
+                    return: 0
+            else:
+                State\issue := "Cannot stage local file"
+                p\dst := c.fcntl(p\src c.F_DUPFD_CLOEXEC 0)
+                c.strcpy(p\target p\source)
+                if: p\dst < 0 || CmdFiles\io\temp(p f) < 0
+                    return: 0
+            State\issue := 0
+            return: 1
+        size:
+            n :int State\size - State\offset
+            if: n > 12288
+                return: 12288
+            return: n
+        unchanged:
+            p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\file)
+            if: State\exists
+                return: CmdFiles\entry\same(p 1) = 0
+            return: CmdFiles\path\stat(p) = -c.ENOENT
+        known:
+            if: State\bound = 0 || c.strcmp(State\document State\bound) != 0 || c.strcmp(State\path State\local) != 0
+                return: State\exists = 0
+            old :@CmdFiles.Path (cast: (@CmdFiles.Path) State\before)
+            p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\file)
+            return: State\exists && CmdFiles\identity\same(p\entry old\entry) && CmdFiles\entry\same(old 1) = 0
+        publish:
+            p :@CmdFiles.Path (cast: (@CmdFiles.Path) State\file)
+            f :@CmdFiles.Stream (cast: (@CmdFiles.Stream) State\io)
             if: c.fsync(f\output) != 0 || CmdFiles\io\ours(p f) = 0
                 return: 0
             if: State\exists
                 if: CmdFiles\io\finish(p f) < 0 || CmdFiles\entry\same(p 1) < 0
                     return: 0
-                return: c.renameat(p\dst f\work p\dst p\target) = 0
-            fd :int f\output
-            f\output := -1
-            if: c.close(fd) < 0
-                return: 0
-            return: CmdFiles\rename\exclusive(p\dst f\work p\dst p\target 1) >= 0
-    file:
-        p :@CmdFiles.Path
-        f :@CmdFiles.Stream
-        confirmed :int
-        return: int
-        exchange:
-            kind :int storage\inspect(p f)
-            if: kind = 0
-                return: 0
-            current :[32769]char
-            current[0] := 0
-            if: kind = 1 && bytes\read(p f @current[0]) = 0
-                return: 0
-            State\issue := 0
-            if: State\mode = 1
-                c.free(State\content)
-                State\content := c.strdup(@current[0])
-                return: State\content != 0
-            if: kind = 1 && c.strcmp(@current[0] State\content) = 0
-                return: 1
-            # A decision is valid only for the two versions actually shown.
-            exists :int kind = 1
-            known :int State\bound != 0 && c.strcmp(State\document State\bound) = 0 && c.strcmp(State\path State\local) = 0
-            conflict :int exists
-            if: known
-                conflict := exists = 0 || c.strcmp(@current[0] State\before) != 0
-            if: confirmed && State\exists = exists && c.strcmp(@current[0] State\disk) = 0
-                conflict := 0
-            State\exists := exists
-            if: conflict
-                c.free(State\disk)
-                State\disk := c.strdup(@current[0])
-                if: State\disk = 0
+                if: c.renameat(p\dst f\work p\dst p\target) < 0
                     return: 0
-                State\pan := -1
+            else:
+                fd :int f\output
+                f\output := -1
+                if: c.close(fd) < 0 || CmdFiles\rename\exclusive(p\dst f\work p\dst p\target 1) < 0
+                    return: 0
+            return: CmdFiles\path\stat(p) = 1 && CmdFiles\identity\same(p\entry f\entry)
+        finish:
+            if: stream\unchanged() = 0
+                return: error\show("File changed during transfer   Try again")
+            if: State\mode != 3 && (State\disk != 0 || State\exists = 0) && stream\known() = 0
                 State\mode := 3
-                return: 2
-            return: storage\publish(p f)
-    disk:
-        confirmed :int
+                State\pan := -1
+                return: 1
+            if: (State\disk != 0 || State\exists = 0) && stream\publish() = 0
+                return: error\show("File operation failed")
+            NcTree\State\result := "Saved to file"
+            return: view\remember()
+    error:
+        message :@char
         return: int
-        act:
-            p :@CmdFiles.Path CmdFiles\frames\make()
-            if: p = 0
+        show:
+            State\issue := message
+            if: State\mode = 3
+                State\mode := 2
+            return: stream\release()
+    block:
+        data :@char
+        n :int
+        return: int
+        read:
+            f :@CmdFiles.Stream (cast: (@CmdFiles.Stream) State\io)
+            used :int 0
+            while: used < n
+                got :int CmdFiles\slice\read(f data + used n - used)
+                if: got < 0
+                    return: -1
+                if: got = 0
+                    break
+                used += got
+            data[used] := 0
+            return: used
+        compare:
+            if: State\disk != 0
+                return: 1
+            # Compare disk and owner incrementally. Keep just the first
+            # differing block, including an extra disk tail at EOF.
+            current :[12289]char
+            count :int n
+            if: count = 0
+                count := 12288
+            current[0] := 0
+            got :int 0
+            if: State\exists
+                got := block\read(@current[0] count)
+            if: got < 0
                 return: 0
-            f :@CmdFiles.Stream CmdFiles\streams\make()
-            result :int 0
-            if: f != 0
-                result := file\exchange(p f confirmed)
-                CmdFiles\io\release(p f)
-            CmdFiles\frame\close(p)
-            if: result = 0 && State\issue = 0
-                State\issue := "File operation failed"
-            return: result
+            if: State\exists && got = n && c.memcmp(@current[0] data (cast: (size_t) n)) = 0
+                return: 1
+            State\disk := c.strdup(@current[0])
+            State\content := c.strdup(data)
+            State\first := State\offset
+            return: State\disk != 0 && State\content != 0
+        write:
+            if: block\compare(data n) = 0
+                return: 0
+            f :@CmdFiles.Stream (cast: (@CmdFiles.Stream) State\io)
+            pos :int 0
+            while: pos < n
+                sent :int CmdFiles\slice\write(f data + pos n - pos)
+                if: sent <= 0
+                    return: 0
+                pos += sent
+            State\crc := (cast: (uint) c.mz_crc32(State\crc (cast: (@byte) data) (cast: (size_t) n)))
+            State\offset += n
+            return: 1
+    # A small document still fits one create, even under JSON escaping.
+    # This keeps the normal page editor and all of its history actions.
+    small:
+        req :@c.cJSON
+        return: int
+        add:
+            data :[4097]char
+            if: block\read(@data[0] State\size) != State\size || stream\unchanged() = 0
+                return: 0
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            at :int 0
+            while: at < State\size
+                n :size_t c.mbrtowc(@letter @data[at] (cast: (size_t) (State\size - at)) @state)
+                if: n = 0U || n > 4U
+                    State\issue := "Expected UTF-8 text without NUL"
+                    return: 0
+                at += (cast: (int) n)
+            leaf :@char c.strrchr(State\path 47)
+            c.cJSON_AddStringToObject(req "op" "create")
+            c.cJSON_AddStringToObject(req "profile" "text")
+            c.cJSON_AddStringToObject(req "path" NcTree\State\path)
+            c.cJSON_AddStringToObject(req "title" leaf + 1U)
+            return: c.cJSON_AddStringToObject(req "text" @data[0]) != 0
+    upload:
+        req :@c.cJSON
+        op :int
+        return: int
+        add:
+            if: op = 37
+                return: small\add(req)
+            c.cJSON_AddStringToObject(req "upload" State\upload)
+            c.cJSON_AddStringToObject(req "path" NcTree\State\path)
+            if: op = 31
+                leaf :@char c.strrchr(State\path 47)
+                c.cJSON_AddStringToObject(req "op" "importBegin")
+                c.cJSON_AddStringToObject(req "title" leaf + 1U)
+                c.cJSON_AddNumberToObject(req "bytes" State\size)
+                return: 1
+            if: op = 35
+                if: stream\unchanged() = 0
+                    return: 0
+                crc :[9]char
+                c.snprintf(@crc[0] 9U "%08x" State\crc)
+                c.cJSON_AddStringToObject(req "op" "importFinish")
+                c.cJSON_AddStringToObject(req "crc32" @crc[0])
+                return: 1
+            raw :[12289]char
+            hex :[24577]char
+            n :int stream\size()
+            if: block\read(@raw[0] n) != n
+                return: 0
+            if: c.strlen(@raw[0]) != (cast: (size_t) n)
+                State\issue := "Expected UTF-8 text without NUL"
+                return: 0
+            digits :@char "0123456789abcdef"
+            i :int 0
+            while: i < n
+                val :int raw[i] & 255
+                hex[2 * i] := digits[val / 16]
+                hex[2 * i + 1] := digits[val & 15]
+                i += 1
+            hex[2 * n] := 0
+            State\crc := (cast: (uint) c.mz_crc32(State\crc (cast: (@byte) @raw[0]) (cast: (size_t) n)))
+            c.cJSON_AddStringToObject(req "op" "importChunk")
+            c.cJSON_AddNumberToObject(req "offset" State\offset)
+            return: c.cJSON_AddStringToObject(req "data" @hex[0]) != 0
+    # Retrying an exact serialized frame must neither read nor checksum
+    # the same block twice. Only a response advances the transfer.
     request:
         op :int
         return: int
         send:
             id :[33]char
             if: NcShared\identifier\next(@id[0]) = 0
-                return: 1
+                return: error\show("Cannot prepare request")
             req :@c.cJSON c.cJSON_CreateObject()
             if: req = 0
-                return: 1
+                return: error\show("Cannot prepare request")
             c.cJSON_AddStringToObject(req "id" @id[0])
-            if: op = 31
-                c.cJSON_AddStringToObject(req "op" "create")
-                c.cJSON_AddStringToObject(req "profile" "text")
-                c.cJSON_AddStringToObject(req "path" NcTree\State\path)
-                c.cJSON_AddStringToObject(req "text" State\content)
-                leaf :@char c.strrchr(State\path 47)
-                c.cJSON_AddStringToObject(req "title" leaf + 1U)
+            if: op = 31 || op = 34 || op = 35 || op = 37
+                State\issue := "Cannot read stable file"
+                if: upload\add(req op) = 0
+                    c.cJSON_Delete(req)
+                    return: error\show(State\issue)
             else:
-                c.cJSON_AddStringToObject(req "op" "snapshot")
                 c.cJSON_AddStringToObject(req "path" State\document)
+                if: op = 36
+                    c.cJSON_AddStringToObject(req "op" "exportChunk")
+                    c.cJSON_AddNumberToObject(req "baseRevision" State\revision)
+                    c.cJSON_AddNumberToObject(req "offset" State\offset)
+                    c.cJSON_AddNumberToObject(req "limit" stream\size())
+                else:
+                    c.cJSON_AddStringToObject(req "op" "exportBegin")
             data :@char c.cJSON_PrintUnformatted(req)
             c.cJSON_Delete(req)
             if: data = 0 || c.strlen(data) > 32766U
-                State\issue := "Request exceeds 32766 bytes after JSON encoding"
                 c.cJSON_free(data)
-                return: 1
+                return: error\show("Cannot prepare request")
             c.snprintf(NcShared\State\request 32768U "%s\n" data)
             c.cJSON_free(data)
             State\issue := 0
             return: NcShared\query\send(op)
+    download:
+        doc :@c.cJSON
+        op :int
+        return: int
+        save:
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            size :int NcShared\number\get(doc "bytes" 67108864)
+            if: rev < 0 || size < 0
+                return: 0
+            if: op = 36
+                data :@char NcTree\field\text(doc "data")
+                n :int stream\size()
+                if: size != State\size || rev != State\revision || NcShared\number\get(doc "offset" size) != State\offset
+                    return: 0
+                if: data = 0 || c.strlen(data) != (cast: (size_t) (n * 2))
+                    return: 0
+                raw :[12289]char
+                digits :@char "0123456789abcdef"
+                i :int 0
+                while: i < n
+                    a :@char c.strchr(digits data[2 * i])
+                    b :@char c.strchr(digits data[2 * i + 1])
+                    if: a = 0 || b = 0
+                        return: 0
+                    raw[i] := (cast: (char) ((a - digits) * 16 + (b - digits)))
+                    i += 1
+                raw[n] := 0
+                return: block\write(@raw[0] n)
+            sum :@char NcTree\field\text(doc "crc32")
+            if: sum = 0 || c.strlen(sum) != 8U || c.strspn(sum "0123456789abcdef") != 8U
+                return: 0
+            crc :uint (cast: (uint) c.strtoul(sum 0 16))
+            if: op = 33 && rev = State\revision && size = State\size && crc = State\expected && stream\unchanged()
+                return: 1
+            State\mode := 2
+            State\size := size
+            State\revision := rev
+            State\expected := crc
+            return: stream\open()
     outcome:
         doc :@c.cJSON
         phase :int
         return: int
         receive:
+            if: State\cancel
+                c.cJSON_Delete(doc)
+                NcShared\State\phase := 0
+                return: view\close()
             if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
                 issue :@char NcTree\field\text(doc "error")
                 if: issue = 0 || c.strcmp(issue "offline") = 0 || c.strcmp(issue "outcomeUnknown") = 0
                     c.cJSON_Delete(doc)
                     return: NcTree\reply\lost()
                 NcShared\State\phase := 0
-                State\issue := "Owner refused   Check access and file size"
+                message :@char "Owner refused   Check access and file size"
+                if: c.strcmp(issue "badText") = 0
+                    message := "Expected UTF-8 text without NUL"
+                if: c.strcmp(issue "staleRevision") = 0
+                    message := "Document changed during transfer   Try again"
                 c.cJSON_Delete(doc)
-                return: 1
+                return: error\show(message)
             NcShared\State\phase := 0
-            if: phase = 31
+            if: phase = 31 || phase = 34
+                got :int NcShared\number\get(doc "received" State\size)
+                c.cJSON_Delete(doc)
+                if: phase = 34
+                    State\offset += stream\size()
+                if: got != State\offset
+                    return: error\show("Unexpected upload position")
+                if: State\offset < State\size
+                    return: request\send(34)
+                return: request\send(35)
+            if: phase = 35 || phase = 37
+                if: phase = 35
+                    sum :@char NcTree\field\text(doc "crc32")
+                    expected :[9]char
+                    c.snprintf(@expected[0] 9U "%08x" State\crc)
+                    if: NcShared\number\get(doc "bytes" State\size) != State\size || sum = 0 || c.strcmp(sum @expected[0]) != 0
+                        c.cJSON_Delete(doc)
+                        return: error\show("Unexpected upload confirmation")
                 path :@char NcTree\field\text(doc "path")
                 if: path != 0 && path[0] != 0 && c.strlen(path) <= 8192U && c.strspn(path "0123456789.") = c.strlen(path)
                     State\document := c.strdup(path)
                 c.cJSON_Delete(doc)
                 if: State\document = 0
-                    State\issue := "Missing document address"
-                    return: 1
+                    return: error\show("Missing document address")
                 c.strcpy(NcTree\State\nextPath State\document)
                 NcTree\State\nextFocus := 0
                 NcTree\State\editOnOpen := 1
                 view\remember()
                 return: NcTree\route\change()
-            text :@char NcTreeDraft\source\read(doc)
-            rev :int NcShared\number\get(doc "revision" 2147483647)
+            ok :int download\save(doc phase)
             c.cJSON_Delete(doc)
-            if: text = 0 || rev < 0
-                c.free(text)
-                State\issue := "Expected a shared text document"
-                return: 1
-            confirmed :int phase = 33 && State\revision = rev && c.strcmp(State\content text) = 0
-            State\revision := rev
-            c.free(State\content)
-            State\content := text
-            rc :int disk\act(confirmed)
-            if: rc = 1
-                NcTree\State\result := "Saved to file"
-                return: view\remember()
-            if: rc = 0
-                State\mode := 2
-            return: 1
+            if: ok = 0
+                if: State\issue != 0
+                    return: error\show(State\issue)
+                return: error\show("Invalid export or local file error")
+            if: State\offset < State\size
+                return: request\send(36)
+            if: State\expected != State\crc || block\compare("" 0) = 0
+                return: error\show("Export verification failed")
+            return: stream\finish()
     quote:
         text :@char
         return: @char
@@ -342,7 +510,9 @@ NcFiles:
             label :@char "On disk"
             if: State\exists = 0
                 label := "Removed from disk"
-            NcConsole\line\put(0 0 width 41 "File changed or already exists")
+            labelText :[128]char
+            c.snprintf(@labelText[0] 128U "File changed or already exists   Block at byte %d" State\first)
+            NcConsole\line\put(0 0 width 41 @labelText[0])
             NcConsole\path\show(1 width State\path -1 0)
             NcConsole\line\put(2 0 width 46 label)
             NcConsole\path\show(3 width a State\pan 0)
@@ -377,6 +547,10 @@ NcFiles:
                 NcConsole\line\put(height - 2 0 width 5 State\issue)
             if: NcShared\State\phase
                 help := "Waiting for owner"
+                if: NcShared\State\phase = 34 || NcShared\State\phase = 36
+                    status :[128]char
+                    c.snprintf(@status[0] 128U "Transfer %d / %d bytes   Esc Cancel" State\offset State\size)
+                    NcConsole\line\put(height - 2 0 width 3 @status[0])
             if: NcShared\State\retry
                 help := "No reply   R Retry   Esc Cancel"
             NcConsole\line\put(height - 1 0 width 46 help)
@@ -406,6 +580,8 @@ NcFiles:
         return: int
         press:
             if: NcShared\State\phase
+                if: k = 27 && (NcShared\State\phase = 34 || NcShared\State\phase = 36)
+                    State\cancel := 1
                 return: 1
             if: k = 27
                 view\close()
@@ -432,6 +608,7 @@ NcFiles:
                 if: letter = 'm'
                     return: request\send(33)
                 if: letter = 'a'
+                    stream\release()
                     State\mode := 2
                     c.strcpy(State\name "")
                 if: k = 1107 && State\pan > 0
@@ -464,7 +641,9 @@ NcFiles:
             if: State\path = 0
                 return: view\close()
             if: State\mode = 1
-                if: disk\act(0) = 1
+                if: stream\open()
+                    if: State\size <= 4096 && c.strlen(NcTree\State\path) <= 4096U
+                        return: request\send(37)
                     return: request\send(31)
-                return: 1
+                return: stream\release()
             return: request\send(32)

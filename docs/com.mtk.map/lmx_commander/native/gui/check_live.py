@@ -1,6 +1,6 @@
 """Run the same live editor scenario with two real SDL3 event loops.
 
-python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx [--daily]
+python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx [--daily|--large]
 Use the test build produced by gui/check.sh, including its runtime libraries.
 """
 from pathlib import Path
@@ -18,6 +18,7 @@ from machine_console import win_env
 # Send physical modifier combinations through SDL_KEY_DOWN. Ordinary input
 # goes through SDL_TEXT_INPUT so it can include more than one UTF-8 scalar.
 _KEYS = {
+    '\033[1;5H': 'Ctrl+Home', '\033[1;5F': 'Ctrl+End', '\x06': 'Ctrl+F', '\t': 'Tab',
     '\033n': 'Alt+N', '\x1a': 'Ctrl+Z', '\x19': 'Ctrl+Y', '\x15': 'Ctrl+U',
     '\033[A': 'Up', '\033[B': 'Down', '\033[C': 'Right', '\033[D': 'Left',
     '\033[H': 'Home', '\033[F': 'End', '\033[3~': 'Delete', '\x7f': 'Backspace',
@@ -112,10 +113,13 @@ class Sdl:
 
 
 if __name__ == '__main__':
-    if not __debug__ or len(sys.argv) < 3 or sys.argv[3:] not in ([], ['--daily']):
+    if not __debug__ or len(sys.argv) < 3 or sys.argv[3:] not in ([], ['--daily'], ['--large']):
         raise SystemExit(__doc__)
     exe, tree = (Path(p).resolve() for p in sys.argv[1:3])
-    if sys.argv[3:]:
+    if sys.argv[3:] == ['--large']:
+        import live_large
+        live_large.check(exe, tree, terminal=Sdl)
+    elif sys.argv[3:]:
         import live_documents, live_files, live_images, live_offline
         for scenario in (live_documents, live_files, live_images, live_offline):
             scenario.check(exe, tree, terminal=Sdl)

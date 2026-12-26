@@ -17,6 +17,7 @@ NcRevisions:
         top :int 0
         pan :int 0
         more :int 0
+        at :int 0
     ---
     view:
         return: int
@@ -55,6 +56,8 @@ NcRevisions:
             if: c.cJSON_AddNumberToObject(req "revision" State\selected) = 0
                 return: 0
             if: op = 18
+                if: NcSearch\State\large
+                    c.cJSON_AddNumberToObject(req "atByte" State\at)
                 return: "version"
             if: op = 19 && c.cJSON_AddNumberToObject(req "baseRevision" State\base) != 0
                 return: "restore"
@@ -73,9 +76,24 @@ NcRevisions:
                         State\page := (cast: (@) doc)
                         return: 1
                 if: op = 18 && rev = State\selected && NcTree\field\text(doc "text") != 0
+                    c.cJSON_Delete((cast: (@c.cJSON) State\version))
                     State\version := (cast: (@) doc)
                     State\top := 0
                     State\pan := 0
+                    if: NcSearch\State\large
+                        # Start the preview on the edited line. The first
+                        # and last windows also support explicit jumps.
+                        text :@char NcTree\field\text(doc "text")
+                        pos :int State\at - NcShared\number\get(doc "beginByte" 67108864)
+                        i :int 0
+                        while: i < pos && text[i] != 0
+                            if: text[i] = 10
+                                State\top += 1
+                            i += 1
+                        if: State\top >= NcConsole\device\height() - 4
+                            State\top -= NcConsole\device\height() - 5
+                        else:
+                            State\top := 0
                     State\mode := 2
                     return: 1
             why :@char NcTree\field\text(doc "error")
@@ -105,9 +123,9 @@ NcRevisions:
                 return
             if: author = 0
                 author := "-"
-            at :int NcShared\number\get(row "beginByte" 32768)
-            before :int NcShared\number\get(row "removed" 32768)
-            after :int NcShared\number\get(row "added" 32768)
+            at :int NcShared\number\get(row "beginByte" 67108864)
+            before :int NcShared\number\get(row "removed" 67108864)
+            after :int NcShared\number\get(row "added" 67108864)
             stamp :c.time_t when
             date :[32]char
             c.strcpy(@date[0] "-")
@@ -172,9 +190,9 @@ NcRevisions:
                     author :@char NcTree\field\text(data\row() "author")
                     if: author != 0 && author[0] != 0
                         row :@c.cJSON data\row()
-                        at :int NcShared\number\get(row "beginByte" 32768)
-                        before :int NcShared\number\get(row "removed" 32768)
-                        after :int NcShared\number\get(row "added" 32768)
+                        at :int NcShared\number\get(row "beginByte" 67108864)
+                        before :int NcShared\number\get(row "removed" 67108864)
+                        after :int NcShared\number\get(row "added" 67108864)
                         c.snprintf(@message[0] 256U "%s   @%d -%d +%d" author at before after)
                         info := @message[0]
             else:
@@ -184,6 +202,13 @@ NcRevisions:
                 if: State\selected = State\base || view\writable() = 0
                     help := "Arrows Scroll   Read only   Esc History"
                     State\mode := 2
+                if: NcSearch\State\large
+                    version :@c.cJSON (cast: (@c.cJSON) State\version)
+                    begin :int NcShared\number\get(version "beginByte" 67108864)
+                    end :int NcShared\number\get(version "endByte" 67108864)
+                    total :int NcShared\number\get(version "bytes" 67108864)
+                    c.snprintf(@message[0] 256U "Bytes %d-%d/%d   PgUp/PgDn   Ctrl+Home/End" begin end total)
+                    info := @message[0]
                 if: State\mode = 3
                     c.snprintf(@message[0] 256U "Restore revision %d as revision %d?" State\selected (State\base + 1))
                     info := @message[0]
@@ -208,6 +233,9 @@ NcRevisions:
             if: k = 13 && State\focus < count
                 State\selected := NcShared\number\get(data\row() "revision" State\base)
                 if: State\selected >= 0
+                    State\at := NcShared\number\get(data\row() "beginByte" 67108864)
+                    if: State\at < 0
+                        State\at := 0
                     return: NcTree\query\send(18)
             if: k = 1101 && State\focus > 0
                 State\focus -= 1
@@ -250,6 +278,22 @@ NcRevisions:
                         State\mode := 2
                     if: (answer[0] = 'y' || answer[0] = 'Y') && view\writable()
                         return: NcTree\query\send(19)
+                return: 1
+            if: NcSearch\State\large && (k = 1103 || k = 1104 || k = 1112 || k = 1113)
+                version :@c.cJSON (cast: (@c.cJSON) State\version)
+                total :int NcShared\number\get(version "bytes" 67108864)
+                if: total < 0
+                    return: 1
+                if: k = 1103
+                    State\at := NcShared\number\get(version "beginByte" total)
+                if: k = 1104
+                    State\at := NcShared\number\get(version "endByte" total)
+                if: k = 1112
+                    State\at := 0
+                if: k = 1113
+                    State\at := total
+                if: State\at >= 0
+                    return: NcTree\query\send(18)
                 return: 1
             if: k = 1002 && State\selected != State\base && view\writable()
                 State\mode := 3

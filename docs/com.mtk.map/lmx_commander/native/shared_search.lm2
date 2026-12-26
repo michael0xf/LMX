@@ -1,0 +1,356 @@
+include: "<cJSON.h>"
+include: "<port_frame.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# CmdText owns only the displayed window. The protocol, including every
+# cursor and skipped match, uses byte positions in the complete document.
+NcSearch:
+    State:
+        large :int 0
+        origin :int 0
+        size :int 0
+        at :int 0
+        backward :int 0
+        active :int 0
+        query :@char 0
+        replace :@char 0
+        message :@char 0
+        found :int 0
+        begin :int 0
+        end :int 0
+        revision :int 0
+        all :int 0
+        report :@ 0
+        index :int 0
+        sent :@char 0
+        stop :int 0
+    ---
+    view:
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\report))
+            State\report := 0
+            State\index := 0
+            State\found := 0
+            if: State\message != 0
+                c.strcpy(State\message "")
+        close:
+            view\clear()
+            c.free(State\query)
+            c.free(State\sent)
+            State\query := 0
+            State\sent := 0
+            State\replace := 0
+            State\message := 0
+            State\active := 0
+            State\origin := 0
+            State\size := 0
+            State\large := 0
+    window:
+        doc :@c.cJSON
+        text :@char
+        return: int
+        load:
+            bytes :int (cast: (int) c.strlen(text))
+            large :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "large"))
+            start :int 0
+            if: large
+                start := NcShared\number\get(doc "beginByte" 67108864)
+                end :int NcShared\number\get(doc "endByte" 67108864)
+                size :int NcShared\number\get(doc "bytes" 67108864)
+                if: start < 0 || size < end || end - start != bytes
+                    return: 0
+                bytes := size
+            State\origin := start
+            State\size := bytes
+            State\large := large
+            return: 1
+    draft:
+        return: int
+        pos:
+            return: State\origin + (cast: (int) CmdText\State\offset)
+        clean:
+            if: CmdText\view\dirty() || NcTreeDraft\State\latest != 0
+                NcTree\State\result := "Save or discard draft before moving to another window"
+                return: 0
+            return: 1
+        open:
+            if: draft\clean() = 0
+                return: 1
+            if: State\query = 0
+                State\query := (cast: (@char) c.calloc(1280U 1U))
+                if: State\query = 0
+                    NcTree\State\result := "Cannot open search"
+                    return: 1
+                State\replace := State\query + 512
+                State\message := State\query + 1024
+            view\clear()
+            State\active := 1
+            NcTree\State\result := 0
+            return: 1
+        # Reload an interior edge before trying to navigate beyond it.
+        # A dirty window stays put until the draft is explicitly saved.
+        center:
+            if: State\large = 0 || CmdText\view\dirty() || NcLive\tick\busy() || NcShared\State\retry
+                return: 1
+            pos :int draft\pos()
+            end :int State\origin + (cast: (int) CmdText\progress\size())
+            if: (State\origin && pos - State\origin < 256) || (end < State\size && end - pos < 256)
+                State\at := pos
+                return: NcTree\query\send(51)
+            return: 1
+    jump:
+        at :int
+        return: int
+        go:
+            if: draft\clean() = 0
+                return: 1
+            State\at := at
+            return: NcTree\query\send(51)
+    # A save can come back with a different slice, or with a peer's
+    # disjoint edit already applied. Treat additional local typing as a
+    # delta against the exact submitted bytes, never the returned slice.
+    receipt:
+        doc :@c.cJSON
+        text :@char
+        rev :int
+        return: int
+        save:
+            at :int NcShared\number\get(doc "caret" 67108864)
+            if: State\sent = 0 || at < 0
+                return: 0
+            mine :[32769]char
+            if: NcTreeDraft\local\read(@mine[0]) = 0
+                return: 0
+            if: c.strcmp(@mine[0] State\sent) = 0
+                if: window\load(doc text) = 0
+                    return: 0
+                pos :int at - State\origin + (cast: (int) CmdText\State\offset) - State\stop
+                if: pos < 0 || pos > (cast: (int) c.strlen(text))
+                    pos := at - State\origin
+                NcLive\change\install(text pos rev)
+                c.free(State\sent)
+            else:
+                c.free(NcTreeDraft\State\base)
+                NcTreeDraft\State\base := State\sent
+                NcTreeDraft\State\baseRevision := rev
+                State\size := NcShared\number\get(doc "bytes" 67108864)
+                State\origin := at - State\stop
+                c.free(text)
+            State\sent := 0
+            NcRecovery\tick\saved()
+            NcLive\State\next := 0U
+            return: 1
+    action:
+        req :@c.cJSON
+        op :int
+        return: @char
+        request:
+            if: op = 51
+                c.cJSON_AddNumberToObject(req "atByte" State\at)
+                return: "snapshot"
+            if: c.cJSON_AddStringToObject(req "query" State\query) = 0
+                return: 0
+            if: op = 52
+                c.cJSON_AddNumberToObject(req "fromByte" State\at)
+                c.cJSON_AddBoolToObject(req "backward" State\backward)
+                return: "find"
+            if: c.cJSON_AddStringToObject(req "text" State\replace) = 0
+                return: 0
+            c.cJSON_AddNumberToObject(req "baseRevision" State\revision)
+            c.cJSON_AddBoolToObject(req "all" State\all)
+            if: State\all = 0
+                c.cJSON_AddNumberToObject(req "beginByte" State\begin)
+            return: "replace"
+    report:
+        return: @c.cJSON
+        list:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\report) "skipped")
+    skipped:
+        return: int
+        old:
+            node :@c.cJSON c.cJSON_GetArrayItem(report\list() State\index)
+            if: c.cJSON_IsNumber(node)
+                return: node\valueint
+            return: 0
+        current:
+            nodes :@c.cJSON c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\report) "skippedAt")
+            node :@c.cJSON c.cJSON_GetArrayItem(nodes State\index)
+            if: c.cJSON_IsNumber(node)
+                return: node\valueint
+            return: skipped\old()
+    outcome:
+        doc :@c.cJSON
+        op :int
+        rev :int
+        return: int
+        receive:
+            NcShared\State\phase := 0
+            if: op = 51
+                text :@char NcTreeDraft\source\read(doc)
+                if: text = 0 || rev < NcTree\State\revision || CmdText\view\dirty() || window\load(doc text) = 0
+                    c.free(text)
+                    c.cJSON_Delete(doc)
+                    NcTree\State\result := "Cannot move   Refresh and try again"
+                    return: 1
+                at :int State\at
+                if: at > State\size
+                    at := State\size
+                NcLive\change\install(text at - State\origin rev)
+                c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
+                NcTree\State\doc := (cast: (@) doc)
+                NcTree\State\revision := rev
+                NcTreeDraft\State\top := 0
+                return: 1
+            view\clear()
+            if: op = 52
+                State\found := c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "found"))
+                State\begin := NcShared\number\get(doc "beginByte" 67108864)
+                State\end := NcShared\number\get(doc "endByte" 67108864)
+                State\revision := rev
+                count :int NcShared\number\get(doc "count" 67108864)
+                c.cJSON_Delete(doc)
+                if: State\found = 0 || State\begin < 0 || State\end <= State\begin || rev < 0
+                    State\found := 0
+                    c.strcpy(State\message "No matches")
+                    return: 1
+                c.snprintf(State\message 256U "Matches %d   Byte %d   Rev %d" count State\begin rev)
+                return: jump\go(State\begin)
+            State\report := (cast: (@) doc)
+            skippedCount :int c.cJSON_GetArraySize(report\list())
+            changed :int NcShared\number\get(doc "changed" 67108864)
+            c.snprintf(State\message 256U "Replaced %d   Skipped %d" changed skippedCount)
+            at :int State\begin
+            if: skippedCount
+                at := skipped\current()
+            size :int NcShared\number\get(doc "bytes" 67108864)
+            if: size >= 0 && at > size
+                at := size
+            return: jump\go(at)
+    field:
+        y :int
+        width :int
+        name :@char
+        value :@char
+        active :int
+        return: int
+        draw:
+            color :int 3
+            if: active
+                color := 46
+            NcConsole\line\put(y 0 6 color name)
+            tail :@char value
+            n :int NcConsole\measure\length(value)
+            if: n + 7 > width
+                cut :int n + 7 - width
+                if: NcConsole\span\cells(@tail value cut 0) < cut
+                    NcConsole\span\cells(@tail value (cut + 1) 0)
+            NcConsole\line\put(y 6 width - 6 color tail)
+            return: 6 + NcConsole\measure\length(tail)
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            name :@char ">Find"
+            other :@char " With"
+            if: State\active = 2
+                name := " Find"
+                other := ">With"
+            x :int field\draw(height - 4 width name State\query (State\active = 1))
+            y :int height - 4
+            last :int field\draw(height - 3 width other State\replace (State\active = 2))
+            if: State\active = 2
+                x := last
+                y += 1
+            line :[512]char
+            c.strcpy(@line[0] State\message)
+            count :int c.cJSON_GetArraySize(report\list())
+            if: count > 0
+                n :size_t c.strlen(@line[0])
+                c.snprintf(@line[0] + n 512U - n "   Byte %d   Rev %d   PgUp/PgDn %d/%d" skipped\old() State\revision (State\index + 1) count)
+                if: width < 48
+                    c.snprintf(@line[0] 512U "Skip %d/%d @%d Rev %d" (State\index + 1) count skipped\old() State\revision)
+            if: NcTree\State\result != 0 && (State\report = 0 || NcLive\State\offline)
+                c.snprintf(@line[0] 512U "%s" NcTree\State\result)
+            NcConsole\line\put(height - 2 0 width 5 @line[0])
+            help :@char "Enter Next   F3 Prev   Tab Field   F4 Replace   F7 All   Esc Back"
+            if: width < 65
+                help := "Enter/F3  Tab  F4 One  F7 All  Esc"
+            if: (NcLive\State\mask & 2) = 0
+                help := "Enter Next   F3 Prev   Esc Back"
+            if: NcLive\tick\busy()
+                help := "Waiting for owner"
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(y x)
+            return: 1
+    hit:
+        y :int
+        x :int
+        width :int
+        paint:
+            if: State\found && State\revision = NcTree\State\revision && State\begin = draft\pos()
+                end :int x + NcConsole\measure\length(State\query)
+                while: x < end && x < width
+                    c.nc_frame_caret(y x 4)
+                    x += 1
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                view\clear()
+                State\active := 0
+                NcTree\State\result := 0
+                return: 1
+            if: k = 1103 || k = 1104
+                list :@c.cJSON report\list()
+                n :int c.cJSON_GetArraySize(list)
+                if: n > 0
+                    State\index := (State\index + n + (k - 1103) * 2 - 1) % n
+                    at :int skipped\current()
+                    if: at > State\size
+                        at := State\size
+                    return: jump\go(at)
+                return: 1
+            if: k = 9 || k = 1111
+                State\active := 3 - State\active
+                return: 1
+            if: k = 2000 || k = 8 || k = 21
+                NcTree\State\result := 0
+                text :@char State\replace
+                if: State\active = 1
+                    view\clear()
+                    text := State\query
+                n :int (cast: (int) c.strlen(text))
+                if: k = 21
+                    text[0] := 0
+                if: k = 8 && n > 0
+                    n -= 1
+                    while: n > 0 && (text[n] & 192) = 128
+                        n -= 1
+                    text[n] := 0
+                if: k = 2000 && c.strlen(text) + c.strlen(NcConsole\text\key()) < 512U
+                    c.strcat(text NcConsole\text\key())
+                return: 1
+            if: k = 13 || k = 1003 || k = 1101 || k = 1102
+                if: c.strlen(State\query) = 0
+                    return: 1
+                State\backward := k = 1003 || k = 1101
+                State\at := draft\pos()
+                if: State\found && State\revision = NcTree\State\revision
+                    State\at := State\end
+                    if: State\backward
+                        State\at := State\begin
+                return: NcTree\query\send(52)
+            if: k = 1004 || k = 1007
+                if: (NcLive\State\mask & 2) = 0
+                    NcTree\State\result := "Edit permission required"
+                    return: 1
+                if: State\found = 0
+                    NcTree\State\result := "Press Enter to find a match first"
+                    return: 1
+                State\all := k = 1007
+                return: NcTree\query\send(53)
+            return: 1

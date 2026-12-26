@@ -99,13 +99,13 @@ NcLive:
                     return: 0
                 start :int NcTreeDraft\delta\find(@mine[0])
                 pos := shift\map(pos start NcTreeDraft\State\stop NcTreeDraft\State\end)
-                if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+                if: NcSearch\State\large = 0 && NcTree\State\revision != NcTreeDraft\State\baseRevision
                     remote :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
                     if: remote != 0
                         start := NcTreeDraft\delta\find(remote)
                         pos := shift\map(pos start NcTreeDraft\State\end NcTreeDraft\State\stop)
                         c.free(remote)
-            return: pos
+            return: NcSearch\State\origin + pos
     change:
         text :@char
         pos :int
@@ -154,13 +154,21 @@ NcLive:
                 at :int (cast: (int) CmdText\State\offset)
                 start :int NcTreeDraft\delta\find(text)
                 pos :int shift\map(at start NcTreeDraft\State\end NcTreeDraft\State\stop)
-                if: State\sent = at && State\data != 0
+                large :int NcSearch\State\large
+                if: NcSearch\window\load(doc text) = 0
+                    c.cJSON_Delete(copyDoc)
+                    c.free(text)
+                    return: 0
+                if: large || NcSearch\State\large
+                    pos := NcShared\number\get(doc "caret" 67108864) - NcSearch\State\origin
+                if: large = 0 && NcSearch\State\large = 0 && State\sent = at && State\data != 0
                     previous :int NcShared\number\get((cast: (@c.cJSON) State\data) "caret" 32768)
                     current :int NcShared\number\get(doc "caret" 32768)
                     if: previous = at && current >= 0
                         pos := current
                 change\install(text pos rev)
-                NcTree\State\result := "Updated"
+                if: NcSearch\State\active = 0
+                    NcTree\State\result := "Updated"
             c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
             NcTree\State\doc := (cast: (@) copyDoc)
             NcTree\State\revision := rev
@@ -218,7 +226,7 @@ NcLive:
             start :int NcTreeDraft\delta\find(text)
             peer :@c.cJSON list\child
             while: peer != 0
-                at :int NcShared\number\get(peer "caret" 32768)
+                at :int NcShared\number\get(peer "caret" 67108864)
                 if: at >= 0
                     pos :int shift\map(at start NcTreeDraft\State\end NcTreeDraft\State\stop)
                     c.cJSON_SetNumberValue(c.cJSON_GetObjectItemCaseSensitive(peer "caret") pos)
@@ -232,6 +240,9 @@ NcLive:
             last :@char NcTree\field\text((cast: (@c.cJSON) State\data) "lastAuthor")
             if: last = 0 || last[0] = 0
                 last := "-"
+            if: NcSearch\State\large
+                c.snprintf(out 32769U "Edit Mix %s %s Byte %d/%d   Rev %d   People %d   Last %s   Role %s" NcTree\State\path star NcSearch\draft\pos() NcSearch\State\size NcTree\State\revision c.cJSON_GetArraySize(people\list()) last level\name(State\mask))
+                return
             c.snprintf(out 32769U "Edit Mix %s  %s  %d:%d   People %d   Last %s   Rev %d   Role %s" NcTree\State\path star (row + 1) (col + 1) c.cJSON_GetArraySize(people\list()) last NcTree\State\revision level\name(State\mask))
     roster:
         out :@char
@@ -256,7 +267,7 @@ NcLive:
             end :int NcTreeDraft\State\end
             stop :int NcTreeDraft\State\stop
             other :int 0
-            if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+            if: NcSearch\State\large = 0 && NcTree\State\revision != NcTreeDraft\State\baseRevision
                 remote :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
                 if: remote != 0
                     other := NcTreeDraft\delta\find(remote)
@@ -265,9 +276,13 @@ NcLive:
             count :int 0
             while: peer != 0 && count < 128
                 name :@char NcTree\field\text(peer "name")
-                at :int NcShared\number\get(peer "caret" 32768)
+                at :int NcShared\number\get(peer "caret" 67108864)
                 if: name != 0 && at >= 0 && c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(peer "self")) = 0
-                    if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+                    if: NcSearch\State\large
+                        used :size_t c.strlen(out)
+                        c.snprintf(out + used 32769U - used "%s @%d   " name at)
+                        at -= NcSearch\State\origin
+                    if: NcSearch\State\large = 0 && NcTree\State\revision != NcTreeDraft\State\baseRevision
                         at := shift\map(at other NcTreeDraft\State\stop NcTreeDraft\State\end)
                     at := shift\map(at start end stop)
                     if: at >= 0 && at <= size && (text[at] & 192) != 128
@@ -285,7 +300,8 @@ NcLive:
                                     x += 1
                             i += 1
                         n :size_t c.strlen(out)
-                        c.snprintf(out + n 32769U - n "%s %d:%d   " name y x)
+                        if: NcSearch\State\large = 0
+                            c.snprintf(out + n 32769U - n "%s %d:%d   " name y x)
                 peer := peer\next
             return: count
     mark:
@@ -322,6 +338,8 @@ NcLive:
         op :int
         return: @char
         request:
+            if: op >= 51 && op <= 53
+                return: NcSearch\action\request(packet op)
             if: op = 41 || op = 42
                 return: NcImages\action\request(packet op)
             if: op = 16
@@ -396,6 +414,8 @@ NcLive:
                     NcRecovery\tick\refused()
                 c.cJSON_Delete(doc)
                 return: 1
+            if: op >= 51 && op <= 53
+                return: NcSearch\outcome\receive(doc op rev)
             if: op = 41 || op = 42
                 return: NcImages\reply\receive(doc)
             if: op = 16 || op = 20
@@ -432,8 +452,13 @@ NcLive:
                 c.free(text)
                 c.cJSON_Delete(doc)
                 return: NcTree\reply\lost()
-            at :int NcShared\number\get(doc "caret" 32768)
-            saved\advance(text)
+            if: NcSearch\State\large = 0
+                saved\advance(text)
+            if: NcSearch\window\load(doc text) = 0
+                c.free(text)
+                c.cJSON_Delete(doc)
+                return: NcTree\reply\lost()
+            at :int NcShared\number\get(doc "caret" 67108864) - NcSearch\State\origin
             change\install(text at rev)
             c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
             NcTree\State\doc := (cast: (@) doc)
@@ -483,7 +508,7 @@ NcLive:
             action :@char "Undo"
             if: State\target = 13
                 action := "Redo"
-            at :int NcShared\number\get(doc "beginByte" 32768)
+            at :int NcShared\number\get(doc "beginByte" 67108864)
             c.snprintf(@title[0] 256U "%s conflict   Byte %d   Rev %d" action at State\expected)
             NcConsole\line\put(0 0 width 41 @title[0])
             State\ready := 1
@@ -493,6 +518,9 @@ NcLive:
             help :@char "Y Replace   N Keep current"
             if: State\ready = 0
                 help := "Left/Right Read all   Esc Cancel"
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "compound"))
+                State\ready := 0
+                help := "Multiple replacements   No changes made   Esc Back"
             if: State\expected != NcTree\State\revision
                 help := "Revision changed   Esc Cancel"
             NcConsole\line\put(height - 1 0 width 46 help)
@@ -538,8 +566,8 @@ NcLive:
         draw:
             p :@c.cJSON offer\current()
             State\shown := NcShared\number\get(p "proposalId" 2147483647)
-            first :int NcShared\number\get(p "beginByte" 32768)
-            end :int NcShared\number\get(p "endByte" 32768)
+            first :int NcShared\number\get(p "beginByte" 67108864)
+            end :int NcShared\number\get(p "endByte" 67108864)
             who :@char NcTree\field\text(p "author")
             if: who = 0 || State\shown <= 0 || first < 0 || end < first
                 State\ready := 0

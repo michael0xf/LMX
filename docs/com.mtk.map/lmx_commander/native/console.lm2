@@ -253,6 +253,11 @@ NcConsole:
                 if: k >= 64 && k <= 126 && (n != 2 || k != '[')
                     break
             seq[n] := 0
+            if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '5'
+                if: k = 'H'
+                    return: 1112
+                if: k = 'F'
+                    return: 1113
             if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '3' && (k = 'P' || k = 'Q')
                 return: 1501 + k - 'P'
             if: n = 6 && seq[1] = '1' && (seq[2] = '1' || seq[2] = '2') && seq[3] = ';' && seq[4] = '3' && k = '~'

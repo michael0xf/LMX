@@ -293,8 +293,8 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     case SDLK_DOWN: return 1102;
     case SDLK_PAGEUP: return 1103;
     case SDLK_PAGEDOWN: return 1104;
-    case SDLK_HOME: return 1105;
-    case SDLK_END: return 1106;
+    case SDLK_HOME: return ctrl ? 1112 : 1105;
+    case SDLK_END: return ctrl ? 1113 : 1106;
     case SDLK_LEFT: return 1107;
     case SDLK_RIGHT: return 1108;
     case SDLK_INSERT: return 1109;

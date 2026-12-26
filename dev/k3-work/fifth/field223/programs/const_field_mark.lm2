@@ -1,15 +1,13 @@
-# the author's way (docs/com.mtk.map): one `const MapNil` of its own Model, taken into fields of any pointer TYPE, of fields `@` too, and equal everywhere
+# the author's way (docs/com.mtk.map): a constant pointer as the first value of fields `@`, and of a typed field of its own Model (fifth, 26 December)
 MapAbsent:
     absent :int 1
 const: MapNil :@ @MapAbsent
-Node:
-    id :int 0
-Scope:
-    id :int 0
+Cursor:
+    slot :int 4
+const: NoCursor :@ @Cursor
 Holder:
     root :@ MapNil
-    first :@Node MapNil
-    scope :@Scope MapNil
+    cursor :@Cursor NoCursor
 ConstFieldMark:
     import: @layout
     return: int
@@ -17,12 +15,9 @@ ConstFieldMark:
         h :@Holder @Holder
         if: h\root != MapNil
             return: 1
-        if: h\first != MapNil
+        if: h\cursor != NoCursor
             return: 2
-        if: h\scope != MapNil
+        p :@ MapNil
+        if: p != MapNil || p != h\root
             return: 3
-        p :@Node MapNil
-        q :@Scope MapNil
-        if: p != MapNil || q != MapNil
-            return: 4
         return: 0

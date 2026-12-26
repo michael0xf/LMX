@@ -1,7 +1,8 @@
-    privateBranch:
-        args :@c.cJSON
-        id :@char
-        mount :@c.cJSON
-        return: @c.cJSON
-        invoke:
-            return: MixWire.error\make("denied" 0)
+    # Key generation and pinning use the separate interactive keytool.
+    file:
+        dir :@
+        name :@char
+        data :@byte
+        return: int
+        read:
+            return: c.lmx_pins_read(dir name data)

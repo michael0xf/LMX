@@ -23,6 +23,20 @@ PutU:
         c.snprintf(@buf[0] 32U "%llu" v)
         Put\text(@buf[0])
 
+PutHex:
+    v :ulonglong
+    of:
+        buf :[32]char
+        c.snprintf(@buf[0] 32U "0x%llX" v)
+        Put\text(@buf[0])
+
+PutOct:
+    v :ulonglong
+    of:
+        buf :[32]char
+        c.snprintf(@buf[0] 32U "0%llo" v)
+        Put\text(@buf[0])
+
 PutI:
     v :longlong
     of:
@@ -49,6 +63,30 @@ PutInd:
 TyName:
     t :int
     put:
+        if: G\spelled = 1 && t < 8
+            if: t = 0
+                Put\text("int8_t")
+            if: t = 1
+                Put\text("uint8_t")
+            if: t = 2
+                Put\text("int16_t")
+            if: t = 3
+                Put\text("uint16_t")
+            if: t = 4
+                Put\text("int32_t")
+            if: t = 5
+                Put\text("uint32_t")
+            if: t = 6
+                Put\text("int64_t")
+            if: t = 7
+                Put\text("uint64_t")
+            return
+        if: G\spelled = 2 && (t = 6 || t = 7)
+            if: t = 6
+                Put\text("ptrdiff_t")
+            if: t = 7
+                Put\text("size_t")
+            return
         if: t = 0
             Put\text("schar")
         if: t = 1
@@ -69,6 +107,8 @@ TyName:
             Put\text("longlong")
         if: t = 9
             Put\text("ulonglong")
+        if: t = 10
+            Put\text("bool")
 
 # the suffix that says the TYPE of a literal; int has none
 Suffix:
@@ -365,7 +405,15 @@ EmE:
         forms :int ((G\style / 9) % 4)
         k :int nk[n]
         if: k = 1
-            PutU\of(nv[n])
+            # a literal of the generator is an int that fits int or carries a suffix, so its TYPE is the same in the three spellings
+            # (html/LMX_grammar.en.md:197: the ANSI C/C99 model: decimal, octal and hexadecimal integers)
+            if: G\spelled = 1
+                PutHex\of(nv[n])
+            else:
+                if: G\spelled = 2 && nv[n] != 0ULL
+                    PutOct\of(nv[n])
+                else:
+                    PutU\of(nv[n])
             Suffix\put(nt[n])
             return
         if: k = 2

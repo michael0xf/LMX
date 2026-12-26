@@ -24,12 +24,13 @@ Gen:
         prefix :[4096]char
         if: c.scanf("%llu %d %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @avoid @prefix[0]) != 8
             return: 2
-        if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 36
+        if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 108
             return: 2
         if: GInit\all() != 0
             return: 2
         G\stage := stage
-        G\style := style
+        G\style := style % 36
+        G\spelled := style / 36
         G\avoid := avoid
         attempt :int Build\of(seed stage methods calls)
         if: attempt < 0

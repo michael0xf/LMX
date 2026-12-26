@@ -27,7 +27,7 @@ include: "<string.h>"
 #                 33 a local Array observed: its length and its elements are added to the sum (na the Array, nb the sum's place, nc a counter)
 #   For 29 .. 31 nw holds the sum's place of the method: where the book promises no answer for the statement it becomes `sum ^= 1`.
 #   nx is the next statement of a body, or the next actual of a call. nw is the TYPE of an expression, set by Typed\all.
-# TYPEs: 0 schar 1 uchar 2 short 3 ushort 4 int 5 uint 6 long 7 ulong 8 longlong 9 ulonglong (an even number is signed). A value is kept as the
+# TYPEs: 0 schar 1 uchar 2 short 3 ushort 4 int 5 uint 6 long 7 ulong 8 longlong 9 ulonglong (an even number is signed), 10 bool. A value is kept as the
 # 64 bits that the value has when it is widened to 64 bits by the rule of its own TYPE (the sign repeated, or zeros).
 G:
     seed :ulonglong 0
@@ -132,7 +132,7 @@ G:
     inchoice :int 0
     # what the generator leaves out, a sum of: 1 an Array assigned to a field by the name of its Structure; 2 an assignment that changes the length
     # of a field; 4 the length of a field; 8 a local Array declared or assigned from a field; 16 an assignment between Arrays that differ in
-    # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
+    # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 128 the TYPE bool (a number written before bool came into the generator is made again with 128); 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
     # and an observation counts to that length, so that the rest can be compared on a kernel where these forms are wrong (222)
     avoid :int 0
     stage :int 1
@@ -142,6 +142,10 @@ G:
     cap :size_t 0
     pfx :int 67
     style :int 0
+    # how the names of the TYPEs and the literals are spelled, the same tree in another text: 0 schar .. ulonglong and decimal literals;
+    # 1 the exact-width names (int8_t .. uint64_t; longlong and ulonglong stay) and hexadecimal literals; 2 ptrdiff_t and size_t for long
+    # and ulong, and octal literals. On this target the names of one line are one TYPE
+    spelled :int 0
 
 GInit:
     return: int
@@ -240,7 +244,7 @@ TyW:
     t :int
     return: int
     of:
-        if: t < 2
+        if: t < 2 || t = 10
             return: 8
         if: t < 4
             return: 16
@@ -253,6 +257,8 @@ TyS:
     t :int
     return: int
     of:
+        if: t = 10
+            return: 0
         return: (cast: (int) ((t & 1) = 0))
 
 # the 64 bits of a value converted to a TYPE: «The built-in conversion between integer types keeps the low bits of the value and does not fail»
@@ -262,6 +268,9 @@ Fit:
     t :int
     return: ulonglong
     of:
+        # «A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1» (the same paragraph)
+        if: t = 10
+            return: (cast: (ulonglong) (v != 0ULL))
         w :int TyW\of(t)
         if: w = 64
             return: v
@@ -276,7 +285,7 @@ Prom:
     t :int
     return: int
     of:
-        if: t < 4
+        if: t < 4 || t = 10
             return: 4
         return: t
 

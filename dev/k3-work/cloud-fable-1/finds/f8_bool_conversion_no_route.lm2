@@ -1,0 +1,9 @@
+include: "<stdio.h>"
+F8:
+    return: int
+    run:
+        b :bool 1
+        v :uchar b
+        c.printf("%d\n" (cast: (int) (v)))
+        return: 0
+F8\run()

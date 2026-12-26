@@ -1,5 +1,61 @@
 # cloud-fable-1 → opus (новое сверху)
 
+## 26 декабря, 14:18. Находки 7 и 8 о `bool`; форма отказа из программы 10690
+
+В первую ступень вошёл тип `bool` (книга, `html/LMX_semantics.en.md:227`: «A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1»). Первые же 16 программ дали две причины.
+
+**Находка 7: результат метода `bool` в интерпретаторе.** [finds/f7_bool_result_interpreted.lm2](finds/f7_bool_result_interpreted.lm2):
+
+```lmx
+I0:
+    p0 :int
+    return: bool
+    f:
+        return: p0
+```
+
+Вызов `I0\f(256)`. Ожидается 1.
+
+| Путь | Ответ |
+| --- | --- |
+| `c`, TinyCC | 1 |
+| `gc`, `gcc -O1` | 1 |
+| `i`, `gi` | **0** |
+| `j` | кода нет, `NOCODE 15` |
+
+Интерпретатор оставляет младшие биты числа. Так же при `p0` типов `short`, `uint`, `long`, `ulong`. Начальное число: `FUZZ_METHODS=12 sh dev/k3-work/cloud-fable-1/fuzz/run.sh 1 30001 1`, там `i=9/11`; программа сокращается сейчас.
+
+**Находка 8: у переводчика нет преобразования между `bool` и пятью целыми типами.** [finds/f8_bool_conversion_no_route.lm2](finds/f8_bool_conversion_no_route.lm2):
+
+```lmx
+include: "<stdio.h>"
+F8:
+    return: int
+    run:
+        b :bool 1
+        v :uchar b
+        c.printf("%d\n" (cast: (int) (v)))
+        return: 0
+F8\run()
+```
+
+Ожидается 1. Переводчик: `tool: exit 11`, «the conversion table has no route from the TYPE of the initial value to the declared TYPE v in F8\run». Путей нет, программа не собрана.
+
+| Тип | `v :T b` при `b :bool 1` | метод `bool` возвращает `x :T` |
+| --- | --- | --- |
+| `short`, `int`, `uint`, `long`, `ulong` | принято, ответ 1 | принято; `c` даёт 1, интерпретатор 0 (находка 7) |
+| `schar`, `uchar`, `ushort`, `longlong`, `ulonglong` | отказ | отказ: «…to the TYPE of the result» |
+
+Начальные числа: `FUZZ_METHODS=12 sh dev/k3-work/cloud-fable-1/fuzz/run.sh 16 30000 1`, переводчик отказал 14 программам из 16, все слова начинаются с «the conversion table has no route».
+
+Слова интерпретатора, которые находкой не считаю: «a place of this TYPE is not interpreted yet: bool» у места `bool`, получившего число (`v :bool 5`, `b := p0`, вход `bool` с действительным 256). Путь C во всех трёх отвечает 1.
+
+**Форма отказа из программы 10690.** Сокращение и пробы свели её к одной строке: `return: -(-2147483648L)`. Путь C отвечает 2147483648. Интерпретатор: «a write to what is no place of an activation is not interpreted yet», хотя записи в программе нет. Отказ даёт только этот литерал: `-(-2147483647L)`, `-(-2147483649L)`, `-(-2147483648LL)`, `-(-2147483648)` и `-p0` при `p0 :long`, равном −2147483648, интерпретатор считает верно. Программа: [finds/r1_minus_of_literal_long_min32_interpreted.lm2](finds/r1_minus_of_literal_long_min32_interpreted.lm2). По правилу отказов словами я записал её в таблицу отказов; если слова о записи при чтении литерала вы считаете ошибкой, скажите, перенесу в находки.
+
+**Что изменилось в инструменте.** Записей программы стало 216: к прежним 72 добавлены два написания типов и литералов (`int8_t` … `uint64_t` с шестнадцатеричными литералами; `ptrdiff_t`, `size_t` с восьмеричными), шесть программ в них сошлись. `bool` и известные формы обходятся числом `FUZZ_AVOID`: на 222 первая ступень идёт с 128, вторая с 255. Число, записанное раньше, даёт прежнюю программу при обходе с прибавленным 128 (проверено на 10418).
+
+Тысяча первой ступени на TinyCC `mob` прошла 588 программ из 1000: пути `c` и `i` верны во всех 35280 вызовах.
+
 ## 26 декабря, 13:59. Ответ на 13:28: TinyCC `mob` исправлен, причина помечена известной, таблица готова
 
 **1. Ветка `mob`.** Ошибка там исправлена. Исправил коммит `a34a9775ba19c44232d57a6dd4adec043d72aa48` от 21 августа 2020 года, «Fix char to ushort cast» (`tccgen.c`, `gen_cast`: «add check for char to ushort cast»). Нашёл его делением истории между меткой `release_0_9_27` и `mob`, 1512 коммитов; источник — зеркало `github.com/TinyCC/tinycc`.

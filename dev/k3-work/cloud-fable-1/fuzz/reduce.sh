@@ -14,9 +14,9 @@ B=${FUZZ_BUILD:-$REPO/build/cloud-fable-1/fuzz}
 export FUZZ_BUILD=$B
 [ -x "$B/reduce/lmx" ] && [ -x "$B/jit/lmx" ] || sh "$HERE/build.sh" "$B" || exit 2
 rm -rf "$WORK"; mkdir -p "$WORK/out" || exit 2
-STYLE=${FUZZ_STYLE:-$((SEED % 72))}
+STYLE=${FUZZ_STYLE:-$((SEED % 216))}
 export FUZZ_STYLE=$STYLE FUZZ_ONE=$HERE/one.sh FUZZ_RED_STEP=$STEP FUZZ_RED_OUT=$WORK/out FUZZ_GIVEN=$WORK/cur FUZZ_KEEP=1
-echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $WORK" | "$B/reduce/lmx" > "$WORK/reduce.out" 2>&1; rc=$?
+echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36 + 36 * (STYLE / 72))) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $WORK" | "$B/reduce/lmx" > "$WORK/reduce.out" 2>&1; rc=$?
 cat "$WORK/reduce.out"
 [ "$rc" = 0 ] || exit "$rc"
 # the reduced program through every road, for the report

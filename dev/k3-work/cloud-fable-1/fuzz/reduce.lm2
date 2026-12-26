@@ -534,13 +534,14 @@ Reduce:
         avoid :int 0
         if: c.scanf("%llu %d %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @avoid @work[0]) != 8
             return: 2
-        if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 36
+        if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 108
             return: 2
         if: GInit\all() != 0 || RInit\all() != 0
             return: 2
         R\work := @work[0]
         G\stage := stage
-        G\style := style
+        G\style := style % 36
+        G\spelled := style / 36
         G\avoid := avoid
         if: Build\of(seed stage methods calls) < 0
             return: 2

@@ -6,8 +6,9 @@
 # The verdict: `<seed> SAME ...` every answer that a road gave is the expected one; `<seed> DIFF ...` some answer is another one, or a road
 # stopped; `<seed> REFUSED <words>` the translator refused the program with words (exit 15, a form not written yet; exit 11, a refusal of the
 # program); `<seed> NOGEN` the generator gave no program. The numbers after SAME or DIFF: calls, then for each road how many answers agree.
-# The writing of a program is its seed modulo 72 (FUZZ_STYLE names another): 0 .. 35 are the writings of g_emit.lm2, and 36 .. 71 are the
-# same 36 with the program's file under a folder whose name is 160 letters long (the answer must not depend on the length of the path).
+# The writing of a program is its seed modulo 216 (FUZZ_STYLE names another): 0 .. 35 are the writings of g_emit.lm2, 36 .. 71 are the
+# same 36 with the program's file under a folder whose name is 160 letters long (the answer must not depend on the length of the path),
+# and 72 .. 143, 144 .. 215 are those 72 with the names of the TYPEs and the literals spelled in the second and the third way.
 # FUZZ_FAULT=<n> is the control of the tool itself: the n-th + of the program is written as - in the copy C alone, so the roads c and gc must
 # differ. FUZZ_GIVEN=<path without ending> takes a program that is written already (the reduction of a find), FUZZ_ROADS names the roads to go.
 # Beside the verdict the folder gets `shape` (which roads are ok and which bad, without numbers) and `diffcalls` (the calls that differ).
@@ -27,16 +28,16 @@ R=${LMX_TCC_ROOT:-/home/mtk/.local/opt/lmx-tcc-jammy/root}
 TCC=${FUZZ_TCC:-"$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"}
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1}
 D=$OUT/$SEED
-STYLE=${FUZZ_STYLE:-$((SEED % 72))}
+STYLE=${FUZZ_STYLE:-$((SEED % 216))}
 W=$D
-[ "$STYLE" -lt 36 ] || W=$D/a_folder_whose_name_is_one_hundred_and_sixty_letters_long_so_that_the_path_of_the_program_is_much_longer_than_the_path_of_any_other_program_of_this_run_xxxxxxxxxxxx
+[ "$(((STYLE / 36) % 2))" = 0 ] || W=$D/a_folder_whose_name_is_one_hundred_and_sixty_letters_long_so_that_the_path_of_the_program_is_much_longer_than_the_path_of_any_other_program_of_this_run_xxxxxxxxxxxx
 rm -rf "$D"; mkdir -p "$W/sources/test" "$W/product" || exit 2
 verdict() { printf '%s %s\n' "$SEED" "$1" > "$D/verdict"; }
 if [ -n "${FUZZ_GIVEN:-}" ]; then
     # the program is given (the reduction of a find): <FUZZ_GIVEN>.lm2, .unit, .expect
     cp "$FUZZ_GIVEN.lm2" "$D/p.lm2" && cp "$FUZZ_GIVEN.unit" "$D/p.unit" && cp "$FUZZ_GIVEN.expect" "$D/p.expect" || { verdict "NOGEN the given program is not there"; exit 0; }
 else
-    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
+    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36 + 36 * (STYLE / 72))) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
 fi
 ROADS=${FUZZ_ROADS:-c i gc gi j}
 wants() { case " $ROADS " in *" $1 "*) return 0 ;; esac; return 1; }

@@ -59,7 +59,15 @@ SomeType:
     of:
         if: Pick\of(100) < 30
             return: 4
-        return: Pick\of(10)
+        return: AnyType\of()
+
+# any TYPE with the same weight: the ten integer TYPEs and bool (left out by G\avoid 128)
+AnyType:
+    return: int
+    of:
+        if: (G\avoid & 128) != 0
+            return: Pick\of(10)
+        return: Pick\of(11)
 
 # a literal. Without a suffix it is at most 2147483647 and its TYPE is int in C99 and in any reading of the book's table of numeric TYPEs;
 # a greater one always says its TYPE by a suffix (U, L, UL, LL, ULL: html/LMX_grammar.en.md, 1.3)
@@ -175,7 +183,7 @@ Expr:
         if: r < 88
             value :int Expr\make(depth - 1)
             conv :int Node\make(6 value 0 0)
-            nt[conv] := Pick\of(10)
+            nt[conv] := AnyType\of()
             return: conv
         if: r < 94
             cond :int Expr\make(depth - 1)
@@ -219,6 +227,7 @@ Stmt:
     return: int
     make:
         nd :@int G\nd
+        vt :@int G\vt
         mvar :@int G\mvar
         mnin :@int G\mnin
         mnloc :@int G\mnloc
@@ -247,7 +256,11 @@ Stmt:
             return: Node\make(21 update_of value op)
         if: r < 60
             step_of :int Target\of()
-            return: Node\make(22 step_of 0 (1 + Pick\of(4)))
+            way :int 1 + Pick\of(4)
+            # a bool place takes no ++ and no --: the book says «Change the place by one» and does not say what one more than true is
+            if: vt[step_of] = 10
+                return: Node\make(21 step_of Expr\make(2) 0)
+            return: Node\make(22 step_of 0 way)
         if: r < 78 && depth > 0
             cond :int Expr\make(2)
             body :int Block\make(depth - 1 (1 + Pick\of(3)))

@@ -1,0 +1,136 @@
+include: "<stddef.h>"
+
+# The owner supplies byte positions projected onto this exact spelling.
+# Each insertion is one complete mark, optionally padded with whitespace.
+# The Reader, not this pass, decides what is legal at the insertion site.
+MixText:
+    import: @layout
+    padding:
+        ch :char
+        return: int
+        space:
+            return: ch = ' ' || ch = '\t' || ch = '\r' || ch = '\n'
+    spelling:
+        arena :@KernelArena
+        part :@KernelLmx
+        return: int
+        valid:
+            if: part = 0 || Records\value\type_of((cast: (@byte) part)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            bytes :@char (cast: (@char) part\storage)
+            i :size_t 0U
+            while: i < length(part) && MixText\padding\space(bytes[i]) != 0
+                i += 1U
+            if: i = length(part) || bytes[i] != '{'
+                return: 0
+            i := Scan\text_end_index_start_to_size_t\mark_end(bytes length(part) i)
+            if: i = 0U
+                return: 0
+            while: i < length(part)
+                if: MixText\padding\space(bytes[i]) = 0
+                    return: 0
+                i += 1U
+            return: 1
+    ---
+    weave:
+        arena :@KernelArena
+        plain :@KernelLmx
+        positions :@size_t
+        parts :@@
+        count :size_t
+        return: @KernelLmx
+        insert:
+            if: arena = 0 || plain = 0 || Records\value\type_of((cast: (@byte) plain)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: count = 0U
+                return: plain
+            if: positions = 0 || parts = 0
+                return: 0
+            source :@char (cast: (@char) plain\storage)
+            size_t: i := 0U, previous := 0U, total := length(plain)
+            while: i < count
+                pos :size_t positions[i]
+                if: pos < previous || pos > length(plain)
+                    return: 0
+                if: pos > 0U && pos < length(plain)
+                    if: (source[pos] & 192) = 128 || (source[pos - 1U] = '\r' && source[pos] = '\n')
+                        return: 0
+                piece :@KernelLmx (cast: (@KernelLmx) parts[i])
+                if: MixText\spelling\valid(arena piece) = 0 || length(piece) >= (cast: (size_t) -1) - total
+                    return: 0
+                total := total + length(piece)
+                previous := pos
+                i += 1U
+            result :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) 0 total)
+            if: result = 0
+                return: 0
+            dest :@char (cast: (@char) result\storage)
+            used :size_t 0U
+            previous := 0U
+            i := 0U
+            while: i < count
+                amount :size_t positions[i] - previous
+                if: amount != 0U
+                    Memory\destination_source_count\copy(dest + used source + previous amount)
+                    used := used + amount
+                fragment :@KernelLmx (cast: (@KernelLmx) parts[i])
+                Memory\destination_source_count\copy(dest + used fragment\storage length(fragment))
+                used := used + length(fragment)
+                previous := positions[i]
+                i += 1U
+            if: previous < length(plain)
+                Memory\destination_source_count\copy(dest + used source + previous length(plain) - previous)
+            return: result
+    ---
+    # Return slots in the very graph that fromLmx built. A string mark's
+    # name carries its token coordinate. A slot also distinguishes equal
+    # spellings in separate scopes. The addresses never go on the wire.
+    bindings:
+        arena :@KernelArena
+        graph :@KernelLmx
+        slots :@@
+        capacity :size_t
+        return: size_t
+        collect:
+            failure :size_t (cast: (size_t) -1)
+            if: capacity != 0U && slots = 0
+                return: failure
+            walk :@GraphWalkState GraphWalk\arena_structure\open(arena graph)
+            if: walk = 0
+                return: failure
+            count :size_t 0U
+            step :int GraphWalk\walk_to_int\step(walk)
+            while: step > 0
+                if: step = GraphWalk\step\begin && (walk\kind = Printer\field\mark || walk\kind = Printer\field\string_mark)
+                    if: count < capacity
+                        slots[count] := walk\slot
+                    count += 1U
+                step := GraphWalk\walk_to_int\step(walk)
+            GraphWalk\walk\close(walk)
+            if: step = GraphWalk\step\short
+                return: failure
+            return: count
+    ---
+    read:
+        arena :@KernelArena
+        marked :@KernelLmx
+        slots :@@
+        expected :size_t
+        return: @KernelLmx
+        parse:
+            if: arena = 0 || marked = 0 || (expected > 0U && slots = 0)
+                return: 0
+            if: Records\value\type_of((cast: (@byte) marked)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            graph :@KernelLmx sys.fromLmx(arena marked)
+            if: graph = 0
+                return: 0
+            found :size_t MixText\bindings\collect(arena graph slots expected)
+            if: found != expected || found = (cast: (size_t) -1)
+                # Do not expose even a prefix of a rejected binding table.
+                i :size_t 0U
+                while: i < expected
+                    slots[i] := 0
+                    i += 1U
+                return: 0
+            return: graph

@@ -1,0 +1,265 @@
+include: "<stddef.h>"
+MixCodecCheck:
+    import: @layout
+    literal:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        text:
+            return: (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            input :@KernelLmx MixCodecCheck\literal\text(arena "x :int 7\ny :int 8")
+            root :@KernelLmx sys.fromLmx(arena input)
+            if: root = 0
+                return: 1
+            plain :@KernelLmx sys.toLmx(arena root)
+            if: plain = 0 || length(plain) != 17U
+                return: 2
+            offsets :[4]size_t
+            offsets[0] := 0U
+            offsets[1] := 0U
+            offsets[2] := 9U
+            offsets[3] := 17U
+            marks :[4]@
+            marks[0] := MixCodecCheck\literal\text(arena "{color:red}\n")
+            marks[1] := MixCodecCheck\literal\text(arena "{color:green}\n")
+            marks[2] := MixCodecCheck\literal\text(arena "{end:red}\n")
+            marks[3] := MixCodecCheck\literal\text(arena "\n{end}")
+            marked :@KernelLmx MixText\weave\insert(arena plain @offsets[0] @marks[0] 4U)
+            if: marked = 0
+                return: 3
+            slots :[4]@
+            parsed :@KernelLmx MixText\read\parse(arena marked @slots[0] 4U)
+            if: parsed = 0 || length(parsed) != 6U
+                return: 4
+            cells :@@ (cast: (@@) parsed\storage)
+            if: slots[0] != cells || slots[1] != cells + 1U || slots[2] != cells + 3U || slots[3] != cells + 5U
+                return: 5
+            if: MixText\bindings\collect(arena parsed 0 0U) != 4U
+                return: 6
+            if: MixText\read\parse(arena marked @slots[0] 3U) != 0
+                return: 7
+            if: MixText\weave\insert(arena plain 0 0 0U) != plain
+                return: 8
+            canonical :@KernelLmx sys.toLmx(arena parsed)
+            wanted :@char "{color: red}\n{color: green}\nx :int 7\n{end: red}\ny :int 8\n{end}"
+            if: canonical = 0 || length(canonical) != Memory\text\measure(wanted) || Memory\left_right_count\compare(canonical\storage wanted length(canonical)) != 0
+                return: 9
+            status :int MixCodecCheck\shared\check(arena)
+            if: status != 0
+                return: status
+            status := MixCodecCheck\string\check(arena)
+            if: status != 0
+                return: status
+            status := MixLiveText\start\check(arena)
+            MapPages.storage\close()
+            if: status != 0
+                return: status
+            return: MixCodecCheck\negative\check(arena)
+    ---
+    shared:
+        arena :@KernelArena
+        return: int
+        check:
+            MixSample\red := @(MixSample\Item)
+            MixSample\green := @(MixSample\Item)
+            saved :@KernelLmx sys.toLmx(arena @MixSample)
+            if: saved = 0
+                return: 11
+            offsets :[2]size_t
+            offsets[0] := 0U
+            offsets[1] := length(saved)
+            marks :[2]@
+            marks[0] := MixCodecCheck\literal\text(arena "{style:red}\n")
+            marks[1] := MixCodecCheck\literal\text(arena "\n{end:red}")
+            marked :@KernelLmx MixText\weave\insert(arena saved @offsets[0] @marks[0] 2U)
+            slots :[2]@
+            back :@KernelLmx MixText\read\parse(arena marked @slots[0] 2U)
+            if: back = 0 || length(back) != 5U
+                return: 12
+            cells :@@ (cast: (@@) back\storage)
+            if: slots[0] != cells || slots[1] != cells + 4U
+                return: 13
+            if: Printer\arena_place\field(arena cells + 2U) != Printer\field\record || Printer\arena_place\field(arena cells + 3U) != Printer\field\record
+                return: 14
+            # Both pointers refer to the NEW Item, not to either old address.
+            if: cells[1] = @(MixSample\Item) || (cast: (@@) cells[2])@ != cells[1] || (cast: (@@) cells[3])@ != cells[1]
+                return: 15
+            return: 0
+    ---
+    string:
+        arena :@KernelArena
+        return: int
+        check:
+            input :@KernelLmx MixCodecCheck\literal\text(arena "label :[]char \"л🙂ево\"")
+            root :@KernelLmx MixText\read\parse(arena input 0 0U)
+            if: root = 0
+                return: 21
+            plain :@KernelLmx sys.toLmx(arena root)
+            if: plain = 0 || length(plain) != 28U
+                return: 22
+            offsets :[2]size_t
+            offsets[0] := 17U
+            offsets[1] := 21U
+            marks :[2]@
+            marks[0] := MixCodecCheck\literal\text(arena "{color:red}")
+            marks[1] := MixCodecCheck\literal\text(arena "{end}")
+            marked :@KernelLmx MixText\weave\insert(arena plain @offsets[0] @marks[0] 2U)
+            slots :[2]@
+            graph :@KernelLmx MixText\read\parse(arena marked @slots[0] 2U)
+            if: graph = 0 || slots[0] = slots[1]
+                return: 23
+            if: Printer\arena_place\field(arena (cast: (@@) slots[0])) != Printer\field\string_mark || Printer\arena_place\field(arena (cast: (@@) slots[1])) != Printer\field\string_mark
+                return: 24
+            # Coordinates in the decoded string count characters, including
+            # the first mark. Neither is an offset in the whole source.
+            left :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) slots[0]))
+            right :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) slots[1]))
+            if: Printer\arena_name_word\equals(arena left "{1") = 0 || Printer\arena_name_word\equals(arena right "{13") = 0
+                return: 27
+            again :@KernelLmx sys.toLmx(arena graph)
+            wanted :@char "label :[]char \"л{color:red}🙂{end}ево\""
+            if: again = 0 || length(again) != Memory\text\measure(wanted) || Memory\left_right_count\compare(again\storage wanted length(again)) != 0
+                return: 25
+            i :size_t 0U
+            while: i <= length(plain)
+                offsets[0] := i
+                part :@KernelLmx MixText\weave\insert(arena plain @offsets[0] @marks[0] 1U)
+                split :int i = 16U || (i >= 18U && i <= 20U) || i = 22U || i = 24U || i = 26U
+                if: (part = 0) != split
+                    return: 26
+                i += 1U
+            return: 0
+    ---
+    negative:
+        arena :@KernelArena
+        return: int
+        check:
+            plain :@KernelLmx MixCodecCheck\literal\text(arena "a\r\nb")
+            offsets :[2]size_t
+            marks :[2]@
+            marks[0] := MixCodecCheck\literal\text(arena "{end}")
+            marks[1] := marks[0]
+            offsets[0] := 3U
+            offsets[1] := 1U
+            if: MixText\weave\insert(arena plain @offsets[0] @marks[0] 2U) != 0
+                return: 31
+            offsets[0] := 2U
+            if: MixText\weave\insert(arena plain @offsets[0] @marks[0] 1U) != 0
+                return: 32
+            offsets[0] := 5U
+            if: MixText\weave\insert(arena plain @offsets[0] @marks[0] 1U) != 0
+                return: 33
+            offsets[0] := 0U
+            marks[0] := MixCodecCheck\literal\text(arena "{end}{extra}")
+            if: MixText\weave\insert(arena plain @offsets[0] @marks[0] 1U) != 0
+                return: 34
+            marks[0] := MixCodecCheck\literal\text(arena "{unfinished")
+            if: MixText\weave\insert(arena plain @offsets[0] @marks[0] 1U) != 0
+                return: 35
+            nested :@KernelLmx MixCodecCheck\literal\text(arena "{outer: {inside} text}\n")
+            if: MixText\spelling\valid(arena nested) = 0
+                return: 36
+            slots :[2]@
+            if: MixText\read\parse(arena nested @slots[0] 2U) = 0 || slots[0] = slots[1]
+                return: 37
+            ignored :@KernelLmx MixCodecCheck\literal\text(arena "x: \"text{)}text{mix}\"")
+            if: MixText\read\parse(arena ignored @slots[0] 2U) != 0
+                return: 38
+            if: MixText\read\parse(arena ignored @slots[0] 1U) = 0
+                return: 39
+            return: 0
+
+MixSample:
+    Item:
+        v :int 7
+    red :@Item 0
+    green :@Item 0
+
+MixLiveText:
+    import: @layout
+    import: @MapTypes
+    start:
+        arena :@KernelArena
+        return: int
+        check:
+            doc :@Doc MapPages.book\create()
+            if: doc = 0
+                return: 40
+            request :@Edit @(MapTypes\Edit)
+            request\values := request
+            source :@char "x :int 7\ny :int 8"
+            cells :[17]@
+            i :int 0
+            while: i < 17
+                cells[i] := (cast: (@) @source[i])
+                i += 1
+            request\items := @cells[9]
+            request\n := 8
+            MapOwnerApply\apply(doc request)
+            if: MapPages.prepare\cursor(doc) = 0
+                return: 41
+            start :@Anchor MapCursorCreate\create(doc 0 1)
+            if: MapPages.prepare\cursor(doc) = 0
+                return: 42
+            finish :@Anchor MapCursorCreate\create(doc 8 1)
+            request\baseRevision := 1
+            request\items := @cells[0]
+            request\n := 9
+            MapOwnerApply\apply(doc request)
+            anchors :[2]@
+            anchors[0] := start
+            anchors[1] := finish
+            marks :[2]@
+            marks[0] := MixCodecCheck\literal\text(arena "{color:red}\n")
+            marks[1] := MixCodecCheck\literal\text(arena "\n{end}")
+            positions :[2]size_t
+            text :@KernelLmx MixCodecCheck\literal\text(arena source)
+            graph :@KernelLmx sys.fromLmx(arena text)
+            marked :@KernelLmx MixTextSource\write\marked(arena graph doc @anchors[0] @marks[0] @positions[0] 2U)
+            if: marked = 0 || positions[0] != 9U || positions[1] != 17U
+                return: 43
+            wanted :@char "x :int 7\n{color:red}\ny :int 8\n{end}"
+            if: length(marked) != Memory\text\measure(wanted) || Memory\left_right_count\compare(marked\storage wanted length(marked)) != 0
+                return: 44
+            slots :[2]@
+            back :@KernelLmx MixText\read\parse(arena marked @slots[0] 2U)
+            if: back = 0
+                return: 45
+            places :@@ (cast: (@@) back\storage)
+            if: slots[0] != places + 1U || slots[1] != places + 3U
+                return: 46
+            stale :@KernelLmx MixCodecCheck\literal\text(arena "x :int 7\ny :int 9")
+            wrong :@KernelLmx sys.fromLmx(arena stale)
+            if: MixTextSource\write\marked(arena wrong doc @anchors[0] @marks[0] @positions[0] 2U) != 0
+                return: 47
+            # Force a page split. Neither the cursor objects nor the
+            # spelling of the old suffix change.
+            longer :@char "a :int 1\nb :int 2\nc :int 3\nd :int 4\nx :int 7\ny :int 8"
+            prefix :[36]@
+            i := 0
+            while: i < 36
+                prefix[i] := (cast: (@) @longer[i])
+                i += 1
+            request\baseRevision := 2
+            request\items := @prefix[0]
+            request\n := 36
+            MapOwnerApply\apply(doc request)
+            nextText :@KernelLmx MixCodecCheck\literal\text(arena longer)
+            nextGraph :@KernelLmx sys.fromLmx(arena nextText)
+            shifted :@KernelLmx MixTextSource\write\marked(arena nextGraph doc @anchors[0] @marks[0] @positions[0] 2U)
+            if: shifted = 0 || positions[0] != 45U || positions[1] != 53U || doc\first = doc\last
+                return: 50
+            if: MixText\read\parse(arena shifted @slots[0] 2U) = 0
+                return: 51
+            MapCursorRelease\release(start)
+            if: MixTextSource\write\marked(arena nextGraph doc @anchors[0] @marks[0] @positions[0] 2U) != 0
+                return: 48
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 49

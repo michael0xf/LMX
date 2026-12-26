@@ -61,10 +61,11 @@
 | `2026-12-08-depth-modifier-named-argument.md` | `docs/DECISIONS.md#depth-modifier-passes-depth` |
 | `2026-12-08-fromlmx-and-compile.md` | `docs/DECISIONS.md#fromlmx-builds-compile-is-separate` |
 | `2026-12-08-percent-disables-structure.md` | `docs/DECISIONS.md#hash-disables-a-structure` |
-| `2026-12-08-record-when-it-compiles.md` | `html/LMX_semantics.ru.md#primitive-graph-values` |
+| `2026-12-08-record-when-it-compiles.md` | `docs/DECISIONS.md#record-where-it-would-compile` |
 | `2026-12-08-square-brackets-general-parser.md` | `docs/DECISIONS.md#one-parser-everywhere`; `docs/DECISIONS.md#square-meaning-at-compile` |
 | `2026-12-08-square-meaning-at-compile.md` | `docs/DECISIONS.md#square-meaning-at-compile` |
-| `2026-12-09-no-g-subparser-receivers.md` | `docs/DECISIONS.md#one-parser-everywhere` |
+| `2026-12-09-no-g-subparser-receivers.md` | `docs/DECISIONS.md#control-words-read-the-graph` |
+| `2026-12-01-type-prefix-forms.md` | `docs/DECISIONS.md#count-is-not-a-length`; `docs/DECISIONS.md#ambiguity-is-refused` |
 | `2026-12-12-type-counts-template-structure.md` | `docs/DECISIONS.md#pointer-depth-is-always-known` |
 | `2026-12-14-numeric-spellings.md` | `docs/DECISIONS.md#number-keeps-its-typed-spelling`; `docs/DECISIONS.md#unsuffixed-number-is-exact` |
 | `2026-12-16-elementary-structures-one-pass-reader.md` | `docs/DECISIONS.md#one-pass-parser-sees-back-and-up` |

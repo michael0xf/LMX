@@ -67,3 +67,15 @@ for a, where in (("imprint-is-the-same-generated-c", C + ":236"), ("no-limit-of-
 x = items["builder-computes-static-addresses"]
 items["builder-computes-static-addresses"] = x.replace("цели, объявленные позже, доделываются в конце постройки;", "цели, объявленные позже, доделываются в конце постройки, и если цель не нашлась, это отказ словами;")
 assert "отказ словами" in items["builder-computes-static-addresses"]
+# fable_pc's three additions from finder's «nowhere» remarks in the entries due for removal
+new("ambiguity-is-refused", "Неоднозначность отвергается", "Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят. Слова автора: «Все неоднозначности отвергаются».", "1 декабря 2026 года; повторено 23 декабря", "Нет.\n**В договоре.** нет.")
+order[1].append("ambiguity-is-refused")
+new("record-where-it-would-compile", "Объявление становится готовой записью там, где компилятор принял бы его как написано", "Если компилятор дал бы ошибку, в графе остаётся дерево, как написано. `[2]char: t \"ab\"` — запись, `[3]char: t \"ab\"` — дерево; `@char: s \"abc\"` — запись: типа достаточно, значение — массив неизменяемой длины 3.", "8 декабря 2026 года", "Нет.\n**В договоре.** нет.")
+order[2].append("record-where-it-would-compile")
+items["assignment-changes-length"] = items["assignment-changes-length"].rstrip() + "\nО неоднозначности — [отдельный пункт](#ambiguity-is-refused).\n"
+x = items["control-words-read-the-graph"]
+rule = "**Правило.** Подпарсера для ресиверов нет: любая голова, слово ядра или Structure программы, получает одни и те же поля чистого графа (9 декабря). Что с ними делать, решает сам ресивер: управляющие слова читают поля прямо, без поиска именованных аргументов (24 декабря)."
+x = re.sub(r"(?m)^\*\*Правило\.\*\*.*\n", "", x)
+x = re.sub(r"(?m)^\*\*С какого дня\.\*\*.*$", lambda m: rule + "\n**С какого дня.** 9 и 24 декабря 2026 года.", x)
+assert rule in x
+items["control-words-read-the-graph"] = x

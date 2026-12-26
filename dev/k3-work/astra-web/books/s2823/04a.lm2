@@ -9,6 +9,6 @@ Probe:
     run:
         throws: copy(@(partial\throws))
         v :int 5
-        fn :@ partial(@(F\calc), prefix := (@v))
+        fn :@ partial(@(F\calc), prefix := [@v])
         v := 8
         return: fn(2)

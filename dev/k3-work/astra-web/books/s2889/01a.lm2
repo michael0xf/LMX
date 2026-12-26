@@ -8,5 +8,5 @@ Probe:
     return: int
     run:
         throws: copy(@(partial\throws))
-        f :@ partial(@(Calculator\value), prefix := (5))
+        f :@ partial(@(Calculator\value), prefix := [5])
         return: (cast: (int) (parent(f) != 0))

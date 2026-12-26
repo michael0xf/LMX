@@ -1,0 +1,5 @@
+interpreter_const	interpreter_const.lm2	InterpreterConst\run	0	const protects a binding in the interpreter as in the translator
+const_binding	const_binding.lm2	ConstBinding\run	0	what const allows, and a method inside const: written like any other
+refused_const_inside	refused_const_inside.lm2	ConstInside\run	refused:11	a bare write in a method inside `const:`
+refused_const_outside	refused_const_outside.lm2	ConstOutside\run	refused:11	a bare write in a method outside the `const:` block
+refused_const_pointer	refused_const_pointer.lm2	ConstPointer\run	refused:11	another address into a const pointer

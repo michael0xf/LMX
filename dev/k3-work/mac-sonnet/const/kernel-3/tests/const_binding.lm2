@@ -1,0 +1,39 @@
+# `const` PROTECTS A BINDING (25 December 2026; LMX_semantics :1640, :1648, :2420): what stays allowed, and a method inside `const:` is written like
+# any other. The number of the case that failed, 0 where all are right
+D:
+    const:
+        value :int 1
+        return: int
+        get:
+            return: value
+        Inner:
+            v :int 1
+            return: int
+            set:
+                v := 8
+                return: v
+G:
+    y :int 5
+    const:
+        p :@int @y
+    return: int
+    poke:
+        p@ := 7
+        return: y
+ConstBinding:
+    return: int
+    run:
+        # a method inside `const:` reads
+        if: D\const\get() != 1
+            return: 1
+        # a nested group: its own members are not const
+        if: D\const\Inner\set() != 8
+            return: 2
+        # a write by the path
+        D\const\value := 8
+        if: D\const\value != 8
+            return: 3
+        # the target of a const pointer
+        if: G\poke() != 7
+            return: 4
+        return: 0

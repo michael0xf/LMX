@@ -32,9 +32,8 @@ MapTypes:
         prev :@Page 0
         next :@Page 0
         used :int 0
-        held :int 0
         slots :@@ 0
-        anchors :@@ 0
+        anchors :@ 0
         older :@Page 0
     Place:
         leaf :@Page 0
@@ -76,7 +75,7 @@ MapTypes:
 MapPages:
     import: @MapTypes
     import: @layout
-    # All backing vectors are allocated before entering MapOwnerApply.
+    # Page slots are allocated before entering MapOwnerApply.
     reserve:
         required :int
         return: int
@@ -89,8 +88,7 @@ MapPages:
                 page\older := pool\pages
                 pool\pages := page
                 page\slots := (cast: (@@) c.calloc(32U sizeof(@)))
-                page\anchors := (cast: (@@) c.calloc(256U sizeof(@)))
-                if: page\slots = 0 || page\anchors = 0
+                if: page\slots = 0
                     return: 0
                 page\next := pool\spare
                 pool\spare := page
@@ -128,7 +126,6 @@ MapPages:
             leaf\prev := 0
             leaf\next := 0
             leaf\used := 0
-            leaf\held := 0
             return: leaf
     prepare:
         doc :@Doc
@@ -183,9 +180,37 @@ MapPages:
             page :@Page MapTypes\Pool\pages
             while: page != 0
                 c.free(page\slots)
-                c.free(page\anchors)
                 page := page\older
+# An anchor vector belongs to its page. Only the descriptor survives a
+# resize. Fetch its storage again for each read. No vector on unused pages.
+MapLinks:
+    import: @layout
+    import: @MapTypes
+    table:
+        leaf :@Page
+        return: @KernelLmx
+        get:
+            return: (cast: (@KernelLmx) leaf\anchors)
+    init:
+        leaf :@Page
+        create:
+            refs :[]@ []
+            leaf\anchors := (cast: (@KernelLmx) @refs)
+    lengthOf:
+        leaf :@Page
+        return: int
+        count:
+            if: leaf\anchors = 0
+                return: 0
+            return: (cast: (int) length(table\get(leaf)))
+    buffer:
+        leaf :@Page
+        return: @@
+        slots:
+            vector :@KernelLmx table\get(leaf)
+            return: (cast: (@@) vector\storage)
 MapReserve:
+    import: @layout
     import: @MapTypes
     leaf :@Page
     n :int
@@ -193,29 +218,40 @@ MapReserve:
         throws: copy(@MapThrows)
         if: n > 256
             throw: MapFailure((cast: (@char) "anchor capacity"))
+        if: leaf\anchors = 0
+            MapLinks.init\create(leaf)
+        vector :@KernelLmx MapLinks.table\get(leaf)
+        if: sys.capacity(vector) < (cast: (size_t) n)
+            sys.reserve(vector (cast: (size_t) n))
 MapPush:
+    import: @layout
     import: @MapTypes
     leaf :@Page
     cursor :@Anchor
     push:
-        links :@@ leaf\anchors
-        links[leaf\held] := (cast: (@) cursor)
-        leaf\held += 1
+        vector :@KernelLmx MapLinks.table\get(leaf)
+        at :size_t length(vector)
+        sys.resize(vector (at + 1U))
+        links :@@ (cast: (@@) vector\storage)
+        links[at] := (cast: (@) cursor)
 MapRemove:
+    import: @layout
     import: @MapTypes
     leaf :@Page
     cursor :@Anchor
     removeValue:
         throws: copy(@MapThrows)
-        links :@@ leaf\anchors
-        i :int 0
-        while: i < leaf\held
+        vector :@KernelLmx MapLinks.table\get(leaf)
+        links :@@ (cast: (@@) vector\storage)
+        i :size_t 0U
+        while: i < length(vector)
             if: links[i] = (cast: (@) cursor)
-                leaf\held -= 1
-                links[i] := links[leaf\held]
-                links[leaf\held] := 0
+                last :size_t length(vector) - 1U
+                links[i] := links[last]
+                links[last] := 0
+                sys.resize(vector last)
                 return
-            i += 1
+            i += 1U
         throw: MapFailure((cast: (@char) "unregistered anchor"))
 MapVectorCreate:
     return: @

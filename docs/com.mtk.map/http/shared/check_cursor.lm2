@@ -11,6 +11,15 @@ MapProbe:
         if: MapPages.prepare\cursor(d) = 0
             return: 2
         right :@Anchor MapCursorCreate\create(d 0 1)
+        # Grow one page's dynamic anchor vector to the service limit.
+        # Every odd cursor must follow the text through successive splits.
+        extra :[254]@
+        n :int 0
+        while: n < 254
+            if: MapPages.prepare\cursor(d) = 0
+                return: 7
+            extra[n] := (cast: (@) MapCursorCreate\create(d 0 (n % 2)))
+            n += 1
         request :@Edit @(MapTypes\Edit)
         request\values := request
         cells :[96]@
@@ -36,6 +45,20 @@ MapProbe:
         y := MapCursorPosition\position(right)
         if: answer\revision != 2 || d\count != 43 || x != 24 || y != 27
             return: 4
+        n := 0
+        while: n < 254
+            watch :@Anchor (cast: (@Anchor) extra[n])
+            if: MapCursorPosition\position(watch) != (n % 2) * 43
+                return: 8
+            MapCursorMove\move(watch 24)
+            n += 1
+        n := 0
+        while: n < 254
+            watch :@Anchor (cast: (@Anchor) extra[n])
+            if: MapCursorPosition\position(watch) != 24
+                return: 9
+            MapCursorRelease\release(watch)
+            n += 1
         MapCursorRelease\release(right)
         if: MapCursorAddress\address(right) != -1
             return: 5

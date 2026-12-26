@@ -44,6 +44,7 @@ set +e
 packages_write "$app" http "$out/rows" || exit 2
 packages_write "$lib/door" door "$out/rows" || exit 2
 packages_write "$lib/wwm" wwm "$out/rows" || exit 2
+packages_write "$app/../network" network "$out/rows" || exit 2
 packages_apply "$out/rows" || exit 2
 set -e
 CC=${CC:-tcc}

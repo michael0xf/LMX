@@ -23,6 +23,6 @@ for kind in orders stock; do
         "$app/address.lm2" lmx-dev/libraries/door/json/values.lm2 "$src/"
     APPLICATION_ROOT="$src" PROGRAM=program.lm2 \
         MODULES="$kind.lm2 owner.lm2 port.lm2 generated.lm2 address.lm2 values.lm2" \
-        EXTRA_PACKAGES="door db service wwm" APP_PACKAGE= \
+        EXTRA_PACKAGES="door db service wwm" APP_PACKAGE="$app/network" \
         sh "$app/app/check/build.sh" "$tool" "$out/$kind"
 done

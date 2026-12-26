@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# rows: the folder and file methods of Platform, run in the run folder (the current folder of the run: the names are relative).
+# Order: remove the leftovers of an earlier run (their results are not checked), make the folder, write the file into it, kind_of of both,
+# full_path of both, remove the file, remove the folder, kind_of of both again. Exit 0 when every check passes. Otherwise the exit is the
+# sum of the bits of the failed checks, each bit added at most once:
+#      1  make_folder of the folder is not 0
+#      2  the file is not written: fopen gives 0, fwrite does not write 4 bytes, or fclose is not 0
+#      4  kind_of of the folder is not 2 (a folder)
+#      8  kind_of of the file is not 1 (a regular file)
+#     16  full_path of the folder or of the file gives 0 (no string)
+#     32  remove_file is not 0
+#     64  remove_folder is not 0
+#    128  kind_of of the folder or of the file is not 0 after both are removed
+# The calls are the wrappers of sys.lm2: sys.platform\GROUP\METHOD(args), the group's input first in the wrapper (see README.txt).
+Rows:
+    import: @layout
+    return: int
+    run:
+        folder :@char "папка-проба"
+        file :@char "папка-проба/файл-проба.txt"
+        code :int 0
+        sys.platform\path_to_int\remove_file(file)
+        sys.platform\path_to_int\remove_folder(folder)
+        made :int sys.platform\path_to_int\make_folder(folder)
+        if: made != 0
+            code := code + 1
+        stream :@ c.fopen(file "wb")
+        if: stream = 0
+            code := code + 2
+        else:
+            written :size_t c.fwrite("rows" 1U 4U stream)
+            closed :int c.fclose(stream)
+            if: written != 4U || closed != 0
+                code := code + 2
+        folder_kind :int sys.platform\path_to_int\kind_of(folder)
+        if: folder_kind != 2
+            code := code + 4
+        file_kind :int sys.platform\path_to_int\kind_of(file)
+        if: file_kind != 1
+            code := code + 8
+        folder_full :@ sys.platform\path_to_char\full_path(folder)
+        file_full :@ sys.platform\path_to_char\full_path(file)
+        if: folder_full = 0 || file_full = 0
+            code := code + 16
+        sys.memory\address\free(folder_full)
+        sys.memory\address\free(file_full)
+        file_removed :int sys.platform\path_to_int\remove_file(file)
+        if: file_removed != 0
+            code := code + 32
+        folder_removed :int sys.platform\path_to_int\remove_folder(folder)
+        if: folder_removed != 0
+            code := code + 64
+        folder_gone :int sys.platform\path_to_int\kind_of(folder)
+        file_gone :int sys.platform\path_to_int\kind_of(file)
+        if: folder_gone != 0 || file_gone != 0
+            code := code + 128
+        return: code

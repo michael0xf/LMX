@@ -1,0 +1,76 @@
+include: "<stddef.h>"
+
+# `const` PROTECTS A BINDING, IN THE INTERPRETER (25 December 2026; LMX_semantics :1640, :1648): each case is a text of its own; the number of the case that failed
+InterpreterConst:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: a bare write in a method inside const
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        value :int 1\n        return: int\n        tryWrite:\n            value := 8\n            return: value\nProbe:\n    return: int\n    run:\n        D\\const\\tryWrite()\n        return: D\\const\\value\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: and outside it
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        value :int 1\n    return: int\n    tryWrite:\n        value := 8\n        return: value\nProbe:\n    return: int\n    run:\n        return: D\\tryWrite()\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: a write by the path
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        value :int 1\nProbe:\n    return: int\n    run:\n        D\\const\\value := 8\n        return: D\\const\\value\n" 8) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: another address into a const pointer
+        if: InterpreterConst\text_expected\gives("G:\n    y :int 5\n    z :int 6\n    const:\n        p :@int @y\n    return: int\n    move:\n        p := @z\n        return: p@\nProbe:\n    return: int\n    run:\n        return: G\\move()\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: a write to the target of a const pointer
+        if: InterpreterConst\text_expected\gives("G:\n    y :int 5\n    const:\n        p :@int @y\n    return: int\n    poke:\n        p@ := 7\n        return: y\nProbe:\n    return: int\n    run:\n        return: G\\poke()\n" 7) = 0
+            c.printf("case 5\n")
+            failed := 5
+        # 6: a read in a method inside const
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        value :int 1\n        return: int\n        get:\n            return: value\nProbe:\n    return: int\n    run:\n        return: D\\const\\get()\n" 1) = 0
+            c.printf("case 6\n")
+            failed := 6
+        # 7: a nested group: its own members are not const
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        Inner:\n            v :int 1\n            return: int\n            set:\n                v := 8\n                return: v\nProbe:\n    return: int\n    run:\n        return: D\\const\\Inner\\set()\n" 8) = 0
+            c.printf("case 7\n")
+            failed := 7
+        # 8: a step of a const place
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        value :int 1\n    return: int\n    tryStep:\n        value++\n        return: value\nProbe:\n    return: int\n    run:\n        return: D\\tryStep()\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 8\n")
+            failed := 8
+        # 9: one of a group assignment
+        if: InterpreterConst\text_expected\gives("D:\n    const:\n        k :int 3\n    return: int\n    two:\n        m :int 1\n        (m k) := (4 5)\n        return: k\nProbe:\n    return: int\n    run:\n        return: D\\two()\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 9\n")
+            failed := 9
+        return: failed

@@ -17,8 +17,9 @@ for e in json.loads(t)["files"]:
     if h != e["sha256"] or len(b) != e[key]:
         stale.append(e["path"])
         if sys.argv[2:] == ["fix"]:
-            assert t.count(e["sha256"]) == 1, e["path"]
-            i = t.index(e["sha256"]); a = t.rfind("{", 0, i); z = t.index("}", i)
+            # by its path: two entries may name equal files, whose sums are one
+            i = t.index('"path": ' + json.dumps(e["path"], ensure_ascii=False)); a = t.rfind("{", 0, i); z = t.index("}", i)
+            assert t[a:z].count(e["sha256"]) == 1, e["path"]
             row = t[a:z].replace(e["sha256"], h).replace('"%s": %d' % (key, e[key]), '"%s": %d' % (key, len(b)))
             t = t[:a] + row + t[z:]
 if sys.argv[2:] == ["fix"] and stale: m.write_bytes(t.encode("utf-8"))

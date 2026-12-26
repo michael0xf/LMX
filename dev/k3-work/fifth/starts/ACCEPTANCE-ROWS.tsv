@@ -4,3 +4,5 @@ getter_length	getter_length.lm2	Probe\run	0	packages: door; whole: a length of t
 getter_kept	getter_kept.lm2	Probe\run	0	packages: door; whole: the root kept
 getter_kernel_name	getter_kernel_name.lm2	Probe\run	0	packages: door; whole: a name of the kernel
 getter_computed_name	getter_computed_name.lm2	Probe\run	0	packages: door; whole: a computed name
+getter_field_name	getter_field_name.lm2	Probe\run	0	packages: door; whole: a name that only a field has
+getter_alias_name	getter_alias_name.lm2	Probe\run	0	packages: door; whole: the name of an alias record

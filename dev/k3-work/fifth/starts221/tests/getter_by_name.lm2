@@ -1,0 +1,17 @@
+include: "<string.h>"
+import: @layout
+# the running root held by a program (fable_pc, 26 December): read by the name of a root Structure of the program: own
+Held:
+    value :int 5
+Probe:
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        source :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+        if: live = 0
+            return: 2
+        module :@KernelLmx door.field\read(source live "Held")
+        if: module = 0
+            return: 1
+        return: 0

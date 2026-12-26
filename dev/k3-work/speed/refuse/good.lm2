@@ -1,0 +1,9 @@
+Reader1:
+    document :@
+    return: int
+    read:
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Reader1\read(0)

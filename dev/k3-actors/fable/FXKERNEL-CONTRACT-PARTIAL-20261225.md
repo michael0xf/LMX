@@ -117,3 +117,71 @@ before him, so Opus and I withdraw «a consequence, drawn by us»: ONE question 
 (b) a round group of one is kept as a Structure where the receiving place takes a Structure — a rule of the place
 `@:` for every method, not of `partial`, and :603 changes with it.
 My recommendation: (a). Until he answers nothing is changed anywhere; mac-opus's patch of the four places is held.
+
+## ANSWERED by the author (26 December, my chat, word for word): «1- да поменяй  2 -- все клетки»
+
+To my two questions as they stood before him: «1. Менять ли `partial(F, (5))` на `[5]` в 221 месте ваших книг,
+включая учебник (рекомендую да), или оставить `(5)` списком из одного — тогда это исключение для любого входа `@:`.
+2. Считает ли `length(@Doc)` комментарии и метки Mix (рекомендую все клетки) или только поля.»
+**So for point 1:** `partial(F, (5))` becomes `partial(F, [5])` in all 221 places of 72 files, the textbook
+included. Rule :603 holds with no exception: a round group of one is its content; a list of one is written in
+square brackets. Only the round group of ONE changes: `(2 3)` (21 places) and `()` (16) stay as written. mac-opus's
+held patch (dd3ef4990d) is released and grows to the whole list, html and its source in one patch; the library and
+Astra's programs go to Astra-1 through Opus. `prefix := (4)` remains what the corrected point 1 says: the number 4
+taken as an address, caught by `satisfies` in the interpreter and L3, unchecked in native L2.
+Relayed to Opus (for LMX_blog) and to mac-opus the same hour.
+
+## mac-opus's patch for the two answers: what I said yes to, and what I corrected (26 December)
+
+D, mine. Read: origin/main (semantics en :599-603, :2323, :2339, :2831-2833, :3217-3221; textbook.ru.md :1158-1176,
+:1245, :1303-1323, :1796; html/operators/sys.en.md) and his held patch dd3ef4990d. I ran nothing.
+
+- **The brackets: yes.** 96 files, 270 places in html, docs and tests (my 221 with every copy of the same example);
+  only the pair of brackets differs; `one` 0 after it, `(2 3)` 21 and `()` 16 unchanged.
+- **My error, withdrawn.** I had written that «the English half sentence ends without its full stop». It has the full
+  stop in his patch; I had read the line cut at a column. Semantics en :2831 also ends with its full stop on main.
+- **What stands of that remark.** The sentence his held patch added after «Local factory fields of the same name do
+  not affect the calculation.» goes in with the brackets: the books now show `[5]` beside `(2 3)`, and it is the one
+  sentence saying why. The book never refers to a section by a bare `(6.1.3)`; it ends a paragraph with a named
+  link (:2323). 6.1.3 has no anchor in either edition; the id `assignment-in-actual` is free. So an anchor above the
+  heading, through the source, and «… do not change it. [Assignment within an actual expression](#assignment-in-actual).»
+- **The textbook.** :1173 «В квадратных скобках после `prefix :=` лежит число 90» plus one clause of reason, wording
+  his: `prefix` takes the prepared values as a list; `(90)` is just 90; a list of one is in square brackets. Needed
+  because the textbook shows `[90]`, `[figure\turn]`, `[selfAddress]` beside `(sine cosine)`, `(distance 0)`.
+- **`length`: the count only.** «`length(S)` counts everything retained immediately in S: a comment and a Mix mark
+  each count as one, as a field does.» His draft said «cell» and «walker» and «tells them apart by the kind of each
+  cell». In the book «cell» is the content of a value, an Array's cell or a table's cell, never a position of a
+  Structure; «walker» is not in it; and no public page names a query of a node's kind (sys.en.md has none; :3221 says
+  only that a method «may ignore Mix-marked nodes»). The kernel's walkers see the kind; what a program's method
+  writes to skip a comment is NOT ruled. finder counts how the author's libraries do it
+  (dev/k3-work/finder/LENGTH-WALKS-20261226.tsv, asked 26 Dec); I rule after the count.
+
+**Open, mine:** how a program's method tells a comment or a Mix mark from a field when it walks by `length`.
+
+**finder's count is in (LENGTH-WALKS-20261226.tsv, a46c72c168), and what I ruled by it.** D, mine. Read: the table,
+docs/com.mtk.map/http/network/share/policy.lm2 :1-40, lmx-dev/libraries/door/door.lm2 :48-62,
+docs/com.mtk.map/src/storage.lmx :88-104, kernel printer.lm2 :12-24. I ran nothing.
+- 195 loops to `length(...)`. All that tell a comment from a field (18: 15 in lmx-dev/libraries, 3 in docs/com.mtk.map
+  written by Astra-2 on 26 Dec) do it by the kernel's own record: `Graph\cell_asked\fill(arena slots + i @cell)` and
+  `cell\kind` against `Printer\field\comment / frame / mark / string_mark / skip` (printer.lm2 :12 literal 1, :13 skip
+  2, :14 comment 3, :17 square 6, :18 mark 7, :19 string_mark 8, :24 frame 13). The interpreter skips the same kinds
+  itself (interpreter.lm2 :985, :1006, :4616, :5585, :5686). finder's fourth «Mix» place, storage.lmx :96, is the map
+  page's own field `kind`: not a distinction of comments.
+- The author's own LMX code never tells them apart: 0 of 104 loops in LMX_Fn_Receivers, none in the books' examples;
+  no walked Structure found that really holds a comment or a Mix mark (finder could not confirm one by reading).
+- The loops confirm «все клетки» from the other side: they run to `length(node)` over `slots + i` and skip a comment
+  by `continue`, which is right only when `length` counts it. An index and `length` go over the same storage.
+- **Ruled:** the book gets the count sentence alone. No public page speaks of «the kind» until a program can write
+  such a query. **Open, mine, asked of nobody:** a public query of a node's kind for a program in LMX; no program
+  needs it today. If one does, I bring the author the two answers with that program.
+
+**My wording «a query of a node's kind» corrected (26 Dec, after the author asked «а какие виды узлов, о чем ты?»).**
+There are no «kinds of node» in the language and none stored in the graph. The 16 values of `Printer\field`
+(printer.lm2 :10-26: atom, literal, skip, comment, record, group, square, mark, string_mark, disabled_group,
+disabled_square, disabled_mark, depth, frame, declaration, composite) are COMPUTED by `Graph\cell_asked` from
+ordinary facts of the cell, its name, TYPE and family (graph.lm2 :103-140): a comment is a record of characters
+named `#`; a Mix mark a Structure named `{`; a square one whose name ends with `[`; a group an unnamed Structure; a
+frame a named one. So nothing new is owed by the language: what tells a comment or a mark from a field is its name,
+and the book already says the lookup of a name by a slot's address is an ordinary kernel method reached by a graph
+path (semantics :2383). The open point is therefore NOT «a missing query»; it is only that no row shows a program
+asking the name of `S[i]` where `S[i]` is a comment. Read, not run.

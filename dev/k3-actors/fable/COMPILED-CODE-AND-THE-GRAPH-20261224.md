@@ -1513,3 +1513,43 @@ address.
 
 Ordered of finder: how many steps by name through such places his libraries write, and how many of them read a
 primitive value (point 3 is «limited» only if that number is small).
+
+**ANSWERED by the author (26 Dec, my chat, word for word):** «Да, подходит, пишите
+
+«Там, где Structure известна транслятору, поиска по именам во время исполнения нет. Шаг по имени через место,
+Structure которого становится известна только при исполнении, находит поле один раз, сравнивая адреса имён, и
+дальше использует найденный адрес. Обработки модификаторов и автоматических проверок нет.»
+вносите в план, комитьте и пушайте всё»
+So the proposal above is the rule. My point 1 of the morning («native L2 refuses, the rule») is WITHDRAWN; points
+2-6 stand, with point 5 now true of native L2 as well (a missing field fails at the access, with the name).
+
+The sentence of the book, 9.1.4, the paragraph «Native L2», in place of «It performs no runtime name lookup,
+modifier handling or automatic checks» / «Во время исполнения нет поиска по именам, обработки модификаторов или
+автоматических проверок»:
+- ru: his words above, exactly.
+- en: «Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a
+  place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the
+  names, and then uses the address it found. It performs no modifier handling or automatic checks.»
+The same idea stands in: html/LMX_semantics.{en,ru}.md :1541; docs/spec/LMX_semantics.{en,ru}.md :93;
+provenance/semantics-book.md :42 and :143; docs/spec/CORE.md :359; implementation-notes.en.md :59;
+kernel-implementation.en.md :145 and :847 («Native L2 performs no name lookup»); L1_spec_en.md :24;
+L2_spec_en.md :18 — all to be brought to the new sentence from the canonical source.
+
+**For the plan, as slices (a suggestion to Opus; the order is his):**
+0. A fact to settle first (fifth): where «address → name» of a graph that `sys.fromLmx` builds lies in a product
+   that starts by its own text, and that `sys.fromLmx` is called there at all (walk :14755, K2 «the sys operations
+   are not written in this slice»). No native row of the five programs can run before it.
+1. The find: one kernel method over «address → name» only — the Structure, the wanted name as constant bytes with
+   their length, the place that remembers the name's address once a slot's name had those bytes; from
+   `Names\arena_structure_name_index\field`. The reader's table of texts is not read.
+2. The walk and the printing of C: a step by name through a place whose Structure the translator does not know
+   (K1, an input; a call returning `@` or `lmx`) is written with its two hidden places of the frame — the Structure
+   last found in, the address found. Uses written: a further step, `length`, a call, `@(…)`, a store or comparison
+   of the address. A primitive value read: refused by words that name the typed pointer and the Model.
+3. A missing field: the failure at the access, by the interpreter's words (interpreter.lm2 :953), with the name.
+4. Rows, both roads equal: s2986/01a-01b, s3320/02a-02b (`length`), s3001/01a (a call of a method with no machine
+   code: 7); s3387/01a as written reads a primitive (`message\units > 0`) — natively the refusal by words, and a
+   twin with `u :@int @(message\units)`. A row for a missing field. Proof of every slice: the kernel's ready C
+   byte-equal. The price measured by speed: one access to the same Structure, and one find.
+Not in these slices: a place WITH a Model whose candidate comes at run in another order (it keeps the Model's
+layout, as today); a primitive read with its TYPE checked while running.

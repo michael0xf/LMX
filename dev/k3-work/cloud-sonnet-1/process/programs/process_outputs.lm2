@@ -1,0 +1,90 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# What process.command\run gives back of the child's two streams (cloud-sonnet-1, 26 December 2026): both, together with the status and the code; megabytes on
+# both at once; what had come when the time limit ended the child; nothing; bytes with a zero among them; a limit; a program that is not there; and the texts
+# of an earlier run that stand after a later one. POSIX: the children are /bin/sh. 0 where every step gave what it should, else the number of the step
+Both:
+    "/bin/sh"
+    "-c"
+    "echo to-out; echo to-err >&2; exit 3"
+Big:
+    "/bin/sh"
+    "-c"
+    "yes abc | head -c 3000000; yes xy | head -c 2000000 >&2; yes abc | head -c 1000000"
+Slow:
+    "/bin/sh"
+    "-c"
+    "echo before; echo early >&2; sleep 20"
+Silent:
+    "/bin/sh"
+    "-c"
+    "exit 0"
+Zero:
+    "/bin/sh"
+    "-c"
+    "printf 'a\\0b'"
+Missing:
+    "/no/such/program"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :@char 0
+    out_len :size_t 0U
+    err :@char 0
+    err_len :size_t 0U
+Steps:
+    import: @layout
+    return: int
+    run:
+        if: process.command\run(args := @Both environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 1
+        if: Result\status != 1 || Result\code != 3
+            return: 2
+        if: Result\out_len != 7U || c.strcmp(Result\out "to-out\n") != 0
+            return: 3
+        if: Result\err_len != 7U || c.strcmp(Result\err "to-err\n") != 0
+            return: 4
+        first :@char Result\out
+        # megabytes on both streams, the second one in the middle: a reader of one stream only would stand at a full pipe
+        if: process.command\run(args := @Big environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 60000U limit := 0U result := @Result) != 0
+            return: 5
+        if: Result\status != 1 || Result\code != 0
+            return: 6
+        if: Result\out_len != 4000000U || Result\err_len != 2000000U
+            return: 7
+        if: c.strlen(Result\out) != 4000000U || c.memcmp(Result\out "abc\nabc\n" 8U) != 0 || c.memcmp(Result\out + 3999996U "abc\n" 4U) != 0
+            return: 8
+        if: c.strlen(Result\err) != 2000000U || c.memcmp(Result\err + 1999998U "xy" 2U) != 0
+            return: 9
+        if: c.strcmp(first "to-out\n") != 0
+            return: 10
+        # the time limit: what had come before it
+        if: process.command\run(args := @Slow environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 1500U limit := 0U result := @Result) != 0
+            return: 11
+        if: Result\status != 3
+            return: 12
+        if: Result\out_len != 7U || c.strcmp(Result\out "before\n") != 0 || Result\err_len != 6U || c.strcmp(Result\err "early\n") != 0
+            return: 13
+        if: process.command\run(args := @Silent environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 14
+        if: Result\status != 1 || Result\out = 0 || Result\err = 0 || Result\out_len != 0U || Result\err_len != 0U || c.strlen(Result\out) != 0U
+            return: 15
+        if: process.command\run(args := @Zero environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 16
+        if: Result\out_len != 3U || c.memcmp(Result\out "a\0b" 4U) != 0
+            return: 17
+        if: process.command\run(args := @Big environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 60000U limit := 100U result := @Result) != 0
+            return: 18
+        if: Result\status != 4 || Result\out_len > 100U || Result\err_len > 100U
+            return: 19
+        if: process.command\run(args := @Missing environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 20
+        if: Result\status != 5 || Result\out_len != 0U || Result\err_len != 0U || Result\out = 0 || c.strlen(Result\out) != 0U
+            return: 21
+        if: c.strcmp(first "to-out\n") != 0
+            return: 22
+        return: 0
+Steps\run()

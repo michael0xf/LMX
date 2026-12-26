@@ -79,6 +79,8 @@ edit('layout.lm2',[('            piece_calls :int\n','''            piece_calls 
             # with a group `lm_field_N` of the unit, and the typedefs of their signatures
             called_field :@@
             called_owner :@KernelLmx
+            # the Model of the pointer that the path of the call begins with, `p\\f(args)`; 0 where the path names the field's Structure itself
+            called_model :@KernelLmx
             field_methods :@@
             field_count :size_t, field_room :size_t
             field_shapes :@LowerText
@@ -86,6 +88,7 @@ edit('layout.lm2',[('            piece_calls :int\n','''            piece_calls 
 edit('unit.lm2',[('                state\\piece_calls := 0\n','''                state\\piece_calls := 0
                 state\\called_field := 0
                 state\\called_owner := 0
+                state\\called_model := 0
                 state\\field_methods := 0
                 state\\field_count := 0U
                 state\\field_room := 0U
@@ -127,6 +130,7 @@ edit('walk.lm2',[
                 state\\called_field := 0
                 field_cell :@@ 0
                 field_owner :@KernelLmx 0
+                field_model :@KernelLmx 0
                 asked :c.CellAsked sys.c\\zero(c.CellAsked)
 '''),
 ('''                through :int 0
@@ -142,6 +146,16 @@ edit('walk.lm2',[
                         chosen := aimed
                         group := Walk\\method_group_to_ref_lmx\\of(state aimed)
                         state\\named := 1
+                    else:
+                        # «call syntax requires a callable target» (html/LMX_semantics :452): a field of a number holds no method
+                        met_field :c.NameHit sys.c\\zero(c.NameHit)
+                        met_field\\level := 2
+                        state\\wanted := name
+                        state\\found := 0
+                        Walk\\state_container_limit_into_to_int\\scan(state group (cast: (size_t) -1) @met_field)
+                        state\\wanted := name
+                        if: met_field\\hits = 1 && met_field\\unknown = 0 && met_field\\type != 0 && Walk\\arena_type_to_int\\number(arena met_field\\type) != 0
+                            return: Walk\\state_rule_to_int\\refuse(state "the name is no method and no place that holds one")
                 if: state\\named != 1
 '''),
 ('''                state\\callee := callee
@@ -150,6 +164,7 @@ edit('walk.lm2',[
 ''','''                state\\callee := callee
                 state\\called_field := field_cell
                 state\\called_owner := field_owner
+                state\\called_model := field_model
                 state\\call_bound := bound
                 if: through != 0
 '''),
@@ -344,6 +359,7 @@ edit('walk.lm2',[
                 if: state\\called_field != 0
                     field_cell :@@ state\\called_field
                     field_owner :@KernelLmx state\\called_owner
+                    field_model :@KernelLmx state\\called_model
                     written :@KernelLmx state\\callee
                     state\\called_field := 0
                     # an operand that is a pointer takes a cast of its TYPE in front, and a step goes on from the result: neither is written here
@@ -376,7 +392,14 @@ edit('walk.lm2',[
                     if: named_so != 0
                         return: 2
                     state\\graph_type := Types\\arena_to_ref_lmx\\pointer(arena)
-                    placed :int Walk\\state_owner_leaf_text_to_int\\graph_place(state field_owner field_cell text)
+                    placed :int 0
+                    if: field_model != 0
+                        # the place is that of the Structure the pointer points at now
+                        if: length(holder) != 2U
+                            return: Walk\\state_form_to_int\\note(state "a call through a field behind a pointer that stands deeper in a path" 0)
+                        placed := Walk\\state_slot_owner_text_to_int\\pointed_field(state slot field_model text)
+                    else:
+                        placed := Walk\\state_owner_leaf_text_to_int\\graph_place(state field_owner field_cell text)
                     if: placed != 0
                         return: placed
                     if: given\\used > 2U && LowerOut\\text_word_to_int\\add(text ", ") != 0
@@ -546,12 +569,20 @@ edit('interpreter.lm2',[('''                    if: base != 0 && counted_call = 
                         callee := Interpreter\\state_base_name_to_ref_lmx\\stepped(state base Names\\arena_slot\\lookup(arena steps + length(holder) - 1U))
                     # A FIELD THAT HOLDS THE ADDRESS OF A METHOD, `Model\\f(args)`: what it holds now is called, the labels are those of the method written in its declaration
                     # (CALL-THROUGH-A-FIELD-20261225.md). The address is the machine code of the method, or its node where the program has none
-                    if: callee = 0 && base != 0 && counted_call = 0
+                    field_base :@KernelLmx base
+                    # `p\\f(args)`: the field of the Structure that p points at now
+                    if: base = 0 && counted_call = 0 && length(holder) = 2U
+                        pointer_at :@@ Interpreter\\state_name_to_ref_ref\\visible(state start)
+                        if: pointer_at != 0 && pointer_at@ != 0 && Interpreter\\state_type_to_int\\pointered(state Records\\value\\type_of((cast: (@byte) pointer_at@))) != 0
+                            aimed_at :@byte (cast: (@byte) ((cast: (@@) pointer_at@))[0])
+                            if: aimed_at != 0 && Arena\\arena_address\\held_value(arena aimed_at) != 0 && Records\\value\\type_of(aimed_at) = Types\\arena_to_ref_lmx\\structure(arena)
+                                field_base := (cast: (@KernelLmx) aimed_at)
+                    if: callee = 0 && field_base != 0 && counted_call = 0
                         field_name :@KernelLmx Names\\arena_slot\\lookup(arena steps + length(holder) - 1U)
-                        field_cells :@@ (cast: (@@) base\\storage)
+                        field_cells :@@ (cast: (@@) field_base\\storage)
                         field_at :size_t 0U
                         place :@@ 0
-                        while: field_at < length(base) && place = 0
+                        while: field_at < length(field_base) && place = 0
                             if: Names\\arena_slot\\lookup(arena field_cells + field_at) = field_name && Printer\\arena_place\\field(arena field_cells + field_at) = Printer\\field\\record
                                 place := field_cells + field_at
                             field_at := field_at + 1U
@@ -593,4 +624,29 @@ edit('interpreter.lm2',[('''                    address :uintptr_t (cast: (uintp
                     lost :longlong Interpreter\\state_type_value_to_longlong\\bare(state type value)
                     if: lost = -1LL
                         return: Interpreter\\state_rule_to_int\\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+''')])
+# STEP 4: THE FIELD OF THE STRUCTURE THAT A POINTER POINTS AT, `p\f(args)`: the name and the signature are those of the Model, the place is that of the target
+edit('walk.lm2',[('''                if: field != Printer\\field\\frame || out\\container = 0
+                    return: Walk\\state_form_to_int\\note(state "path_other" "This kind of path step is not written yet.")
+''','''                if: field = Printer\\field\\frame && out\\container = 0 && chosen = 0 && state\\flat != 0 && state\\pathtype != 0
+                    pointed :@KernelLmx Walk\\state_model_to_ref_lmx\\of_type(state state\\pathtype 0)
+                    if: pointed != 0 && Walk\\state_holder_name_cell_to_ref_lmx\\aimed(state pointed name @field_cell) != 0
+                        field_model := pointed
+                        out\\container := pointed
+                if: field != Printer\\field\\frame || out\\container = 0
+                    return: Walk\\state_form_to_int\\note(state "path_other" "This kind of path step is not written yet.")
+''')])
+# STEP 6: THE TEXT: a field that holds the machine address of a method is printed by the path of the method, as it was written
+edit('writer.lm2',[('''                root :@KernelLmx (state\\forms + 0U)\\node
+                if: Arena\\arena_address\\held_value(arena target) = 0
+                    return: 2
+''','''                root :@KernelLmx (state\\forms + 0U)\\node
+                # the machine address of a method in a field declared with one: the text names the method (kernel/native_rows.lm2)
+                if: Arena\\arena_address\\held_value(arena target) = 0 && target != 0 && mention = 0
+                    if: slot != 0 && NativeRows\\arena_address_to_ref_lmx\\declared(arena slot@) != 0
+                        coded_method :@KernelLmx NativeRows\\arena_address_to_ref_lmx\\coded(arena (cast: (@) target))
+                        if: coded_method != 0
+                            target := (cast: (@) coded_method)
+                if: Arena\\arena_address\\held_value(arena target) = 0
+                    return: 2
 ''')])

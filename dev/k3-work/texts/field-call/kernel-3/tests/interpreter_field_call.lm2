@@ -48,5 +48,11 @@ InterpreterFieldCall:
         # Box\handler := @(Box\taking\take); return: Box\handler(b := 3 a := 9)
         if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        Box\\handler := @(Box\\taking\\take)\n        return: Box\\handler(b := 3 a := 9)\n" 6U 0) = 0
             return: 4
+        # through a pointer
+        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\handler(3 4)\n" 34U 0) = 0
+            return: 5
+        # through a pointer
+        if: InterpreterFieldCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int\n        return: int\n        add:\n            return: a * 10 + b\n    taking:\n        c :int\n        d :int\n        return: int\n        take:\n            return: c - d\n    ---\n    handler :@ @(addition\\add)\nM:\n    return: int\n    run:\n        p :@Box @Box\n        p\\handler := @(Box\\taking\\take)\n        return: p\\handler(9 4) * 10 + Box\\handler(8 7)\n" 51U 0) = 0
+            return: 6
         return: 0
 end: InterpreterFieldCall

@@ -1,1 +1,2 @@
 default.include=cjson
+default.include=./

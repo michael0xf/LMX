@@ -1,14 +1,16 @@
 """End-to-end H/A/Q/R through a root with relay-only keys at each destination."""
+import argparse
 from contextlib import ExitStack
 from pathlib import Path
 import os
 import shutil
+import socket
 import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
 import json
-from check import Secure, line as posix_line, free_ports
+from check import Secure, line as posix_line
 
 WINDOWS = os.name == 'nt'
 
@@ -28,13 +30,15 @@ def line(proc):
         timeout.cancel()
 
 
-def run(build, tmp):
+def run(build, tmp, dual=False):
     exe = build / ('tree/product/lmx.exe' if WINDOWS else 'tree/product/lmx')
     client = build / 'client/lmx.exe' if WINDOWS else exe
     service = build if WINDOWS else build / 'business'
     system = {'SystemRoot': os.environ['SystemRoot']} if WINDOWS else {}
     # Plain WWM must be explicit and confined to exactly 127.0.0.1.
     for settings in [{}, dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='127.0.0.2'),
+                     dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='::1'),
+                     dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='localhost'),
                      dict(LMX_WWM_LOCAL='1', LMX_WWM_LINKS='other=127.0.0.2:12345/'+'x'*24)]:
         config = dict(LMX_TREE_MODE='node', LMX_WWM_SERVICE='local', LMX_WWM_TOKEN='x'*24)
         proc = sp.run([exe], env=dict(system, **config, **settings), capture_output=True, timeout=45)
@@ -79,18 +83,26 @@ def run(build, tmp):
 
         links = []
         for number, name in enumerate(branches, 2):
-            ip = '127.0.0.1' if WINDOWS else '127.0.0.' + str(number)
+            ip = '127.0.0.' + str(number) if sys.platform.startswith('linux') else '127.0.0.1'
+            if dual and name in ('desk', 'orders'):
+                ip = '::1' if name == 'desk' else '127.0.0.1'
             _, port = node(name, ip, 'ofwwr')
-            links.append(f'{name}={ip}:{port}')
-        reserved = str(free_ports(('root',))['root'])
-        root, port = node('root', '127.0.0.1', 'owwww', LMX_WWM_LINKS=','.join(links),
+            host = '[::1]' if ip == '::1' else ip
+            if dual and name == 'orders':
+                host = 'localhost'
+            links.append(f'{name}={host}:{port}')
+        address = '::1' if dual else '127.0.0.1'
+        with socket.socket(socket.AF_INET6 if dual else socket.AF_INET) as reservation:
+            reservation.bind((address, 0))
+            reserved = str(reservation.getsockname()[1])
+        root, port = node('root', address, 'owwww', LMX_WWM_LINKS=','.join(links),
                           LMX_WWM_PORT=reserved, LMX_TREE_AGENT=str(client),
-                          LMX_TREE_IP='127.0.0.1', LMX_TREE_PORT=reserved,
+                          LMX_TREE_IP=address, LMX_TREE_PORT=reserved,
                           LMX_TREE_AGENT_CHANNEL=str(keys['reader']))
         clients = {'agent': root}
         for who in user:
             clients[who] = start(client, who, LMX_TREE_MODE='admin' if who == 'root' else 'panel',
-                                 LMX_TREE_CHANNEL=str(keys[who]), LMX_TREE_PORT=str(port))
+                                 LMX_TREE_IP=address, LMX_TREE_CHANNEL=str(keys[who]), LMX_TREE_PORT=str(port))
 
         def call(who, ident, op, *, ok=True, **params):
             p = clients[who]
@@ -154,5 +166,9 @@ def run(build, tmp):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Assertions required')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('build', type=Path)
+    parser.add_argument('--dual', action='store_true', help='IPv6 root and desk, orders by host name')
+    options = parser.parse_args()
     with TemporaryDirectory() as root:
-        run(Path(sys.argv[1]).resolve(), Path(root))
+        run(options.build.resolve(), Path(root), options.dual)

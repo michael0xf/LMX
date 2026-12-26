@@ -33,9 +33,6 @@ for kind in tree orders stock; do
     for part in keys link sodium values; do cp "$out/client/src/modules/$part.lm2" "$src/"; done
     cp "$network/port.lm2" "$network/../address.lm2" "$src/"
     cp "$here/transport.lm2" "$src/peer.lm2"
-    sed -e 's|<arpa/inet.h>|<port_tree_client.h>|' \
-        -e 's/return: c\.inet_pton.*/return: c.lmx_tree_ipv4(text)/' \
-        "$lib/wwm/directory.lm2" >"$src/directory.lm2"
     sed '/<unistd.h>/d' "$lib/wwm/exchange.lm2" >"$src/exchange.lm2"
     sed 's/c.getenv("LMX_TREE_CHANNEL")/c.lmx_tree_key_path(0)/g' "$network/channel.lm2" >"$src/channel.lm2"
     extra=door

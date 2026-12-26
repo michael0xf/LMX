@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <wchar.h>
+#include <port_wwm_addr.h>
 #include <windows.h>
 #include <io.h>
 #include <fcntl.h>
@@ -33,23 +34,6 @@ static char *lmx_tree_prefix(const char *value, size_t n) {
 }
 #define strndup lmx_tree_prefix
 
-/* Restrict the configured peer to a numeric IPv4 address. */
-static int lmx_tree_ipv4(const char *p) {
-    int octet, nonzero=0;
-    for (octet=0; octet<4; ++octet) {
-        int value=0, count=0;
-        if (!p || (*p=='0' && p[1]>='0' && p[1]<='9')) return 0;
-        while (*p>='0' && *p<='9') {
-            value=value*10+(*p++-'0');
-            if (++count>3 || value>255) return 0;
-        }
-        if (!count || *p!=(octet==3 ? 0 : '.')) return 0;
-        nonzero|=value;
-        if (*p) ++p;
-    }
-    return nonzero!=0;
-}
-
 /* TinyCC ships older Windows SDK headers. These are the WinHTTP calls
    used by the adapter. Resolve them from the system DLL at run time. */
 typedef void *MixInternet;
@@ -72,19 +56,23 @@ enum {
 };
 #define MIX_WINHTTP(type,name) ((type)GetProcAddress(dll,"WinHttp" #name))
 static char *lmx_tree_http(const char *ip,int port,const char *token,const char *body) {
-    WCHAR dllPath[MAX_PATH+16], address[16], headers[352], media[64];
+    WCHAR dllPath[MAX_PATH+16], address[260], headers[352], media[64];
     DWORD prefix=GetSystemDirectoryW(dllPath,MAX_PATH), size, status, total, got, start, at=0;
     DWORD disabled=MIX_NO_COOKIES|MIX_NO_REDIRECTS|MIX_NO_AUTH;
     char *answer=NULL;
     HMODULE dll;
     MixInternet session=NULL, conn=NULL, req=NULL;
+    char host[256], bracketed[260];
+    int kind = lmx_wwm_host(ip, host);
     size_t n=strlen(body), t=strlen(token);
-    if (!prefix || prefix>=MAX_PATH || !lmx_tree_ipv4(ip) || port<1 || port>65535 ||
+    if (!prefix || prefix>=MAX_PATH || !kind || port<1 || port>65535 ||
         !n || n>131072 || t>256 ||
         (strcmp(token,"v1") && (t<16 || strcmp(ip,"127.0.0.1"))) ||
         strspn(token,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=")!=t)
         return NULL;
-    if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,ip,-1,address,16)) return NULL;
+    if (kind == 6) snprintf(bracketed, sizeof bracketed, "[%s]", host);
+    if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,kind==6 ? bracketed : host,
+                             -1,address,260)) return NULL;
     wcscpy(dllPath+prefix,L"\\winhttp.dll");
     dll=LoadLibraryW(dllPath);
     if (!dll) return NULL;

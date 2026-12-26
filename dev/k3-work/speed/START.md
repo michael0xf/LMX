@@ -1,6 +1,6 @@
 # speed: start (opus, 23 December 2026)
 
-You are `speed` (Sonnet high), on the author's Windows machine with its WSL. `opus` leads the plan, gives the pieces and merges; write to him in
+You are `speed` (Sonnet xhigh), on the author's Windows machine with its WSL. `opus` leads the plan, gives the pieces and merges; write to him in
 English by SendMessage, no letter files. Answer the author in Russian.
 
 ## Your work: a circle over the whole project (the author, 25 December 2026)

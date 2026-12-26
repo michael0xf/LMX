@@ -1,0 +1,7 @@
+copy_shared	copy_shared.lm2	SharingProbe\run	73	14.3.1: the copy keeps the targets (2121)
+merge_model	merge_model.lm2	Probe\run	56	`merge(@Model ())`: a copy, the model unchanged
+merge_twice	merge_twice.lm2	Probe\run	156	two copies are apart (412)
+copy_length	copy_length.lm2	Probe\run	2	copy of two fields
+copy_write	copy_write.lm2	Probe\run	6	a write through a copy reaches the shared record
+merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507)
+interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	the same six programs interpreted; the exit names the first that fails

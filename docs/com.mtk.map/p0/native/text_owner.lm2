@@ -144,3 +144,65 @@ MixTextOwner:
                         return: 0
                 pass += 1U
             return: result
+    ---
+    # Fill an empty document in one edit. The page handles are returned
+    # to the caller exactly as in the manual loading profile.
+    load:
+        doc :@Doc
+        bytes :@char
+        size :size_t
+        target :size_t
+        pages :@@
+        capacity :int
+        return: int
+        open:
+            if: doc = 0 || doc\count != 0 || doc\revision != 0 || pages = 0 || capacity < 1 || capacity > 1024
+                return: 0
+            starts :[1024]size_t
+            scratch :@KernelArena Arena\chunk_size\create(4096U)
+            if: scratch = 0
+                return: 0
+            n :int 0
+            if: Types\arena_to_int\start(scratch) = 0
+                n := MixTextPlan\layout\split(scratch bytes size target @starts[0] capacity)
+            if: Arena\arena\release(scratch) != 0 || n = 0
+                return: 0
+            i :int 0
+            while: i < n
+                begin :size_t starts[i]
+                end :size_t size
+                if: i + 1 < n
+                    end := starts[i + 1] - 1U
+                page :@Block (cast: (@Block) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixTextPage\Block))))
+                if: page = 0 || MixTextPage\edit\replace(page 0U bytes + begin end - begin) = 0
+                    break
+                page\isolated := n > 1
+                pages[i] := (cast: (@) page)
+                i += 1
+            if: i = n && MixTextOwner\initial\publish(doc pages n) != 0
+                return: n
+            while: i > 0
+                i -= 1
+                MixTextPage\block\close((cast: (@Block) pages[i]))
+                pages[i] := 0
+            return: 0
+    ---
+    initial:
+        doc :@Doc
+        pages :@@
+        count :int
+        return: int
+        publish:
+            request :@Edit @(MapTypes\Edit)
+            request\baseRevision := 0
+            request\begin := 0
+            request\end := 0
+            request\values := request
+            request\items := pages
+            request\n := count
+            MapOwnerApply\apply(doc request)
+            return: 1
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0

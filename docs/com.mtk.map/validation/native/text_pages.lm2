@@ -77,18 +77,9 @@ MixPageCheck:
             lines[1] := (cast: (@) "middle :[]char \"!{color:blue}строка{end}\"")
             lines[2] := (cast: (@) "last :[]char \"c{note}d\"")
             i :int 0
-            while: i < 3
-                page :@Block (cast: (@Block) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixTextPage\Block))))
-                bytes :@char (cast: (@char) lines[i])
-                if: page = 0 || MixTextPage\edit\replace(page 0U bytes Memory\text\measure(bytes)) = 0
-                    return: 2
-                pages[i] := page
-                i += 1
-            request :@Edit @(MapTypes\Edit)
-            request\values := request
-            request\items := @pages[0]
-            request\n := 3
-            MapOwnerApply\apply(doc request)
+            source :@char "first :[]char \"a{color:red}b{end}\"\nmiddle :[]char \"!{color:blue}строка{end}\"\nlast :[]char \"c{note}d\""
+            if: MixTextOwner\load\open(doc source Memory\text\measure(source) 1U @pages[0] 3) != 3
+                return: 2
             if: doc\count != 3 || MapPages.prepare\cursor(doc) = 0
                 return: 3
             cursor :@Anchor MapCursorCreate\create(doc 1 0)
@@ -167,9 +158,95 @@ MixPageCheck:
                 if: MixTextPage\block\close((cast: (@Block) pages[i])) = 0
                     return: 25
                 i += 1
+            randomResult :int MixPageCheck\random\check()
+            if: randomResult != 0
+                return: randomResult
             MapPages.storage\close()
             return: 0
             catch:
                 reason :@char
                 MapFailure:
                     return: 26
+    ---
+    random:
+        return: int
+        check:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            starts :[4]size_t
+            link :@char "value :int 7\nother :@int @value"
+            if: MixTextPlan\layout\split(arena link Memory\text\measure(link) 1U @starts[0] 4) != 1
+                return: 31
+            expr :@char "x :int 4\ny :int x"
+            if: MixTextPlan\layout\split(arena expr Memory\text\measure(expr) 1U @starts[0] 4) != 1
+                return: 32
+            group :@char "parent:\n    inner :int 7\nnext :int 3"
+            if: MixTextPlan\layout\split(arena group Memory\text\measure(group) 1U @starts[0] 4) != 1
+                return: 33
+            small :@char "a :int 1\nb :int 2\nc :int 3"
+            if: MixTextPlan\layout\split(arena small Memory\text\measure(small) 10U @starts[0] 4) != 2 || starts[1] != 18U
+                return: 34
+            seed :uint 751U
+            run :int 0
+            while: run < 16
+                doc :@Doc MapPages.book\create()
+                pages :[3]@
+                lines :[3]@
+                next :[160]char
+                i :int 0
+                while: i < 19
+                    seed := seed * 1664525U + 1013904223U
+                    k :int (cast: (int) ((seed >> 8U) % 3U))
+                    if: i < 3
+                        k := i
+                    form :@char "line%d :[]char \"строка%u{note}\""
+                    if: seed % 3U = 0U
+                        form := "line%d :[]char \"{style:red}α%u{end}\""
+                    if: seed % 3U = 1U
+                        form := "line%d :[]char \"текст%u\""
+                    n :int c.snprintf(@next[0] 160U form k seed)
+                    if: n <= 0 || n >= 160
+                        return: 35
+                    if: i >= 3
+                        if: MapPages.prepare\cursor(doc) = 0
+                            return: 36
+                        anchor :@Anchor MapCursorCreate\create(doc k 0)
+                        if: MixTextOwner\edit\replace(doc anchor doc\revision @next[0] (cast: (size_t) n)) = 0
+                            return: 37
+                        if: i = 3
+                            alias :@char "changed :int 2"
+                            if: MixTextOwner\edit\replace(doc anchor doc\revision alias Memory\text\measure(alias)) != 0
+                                return: 38
+                            if: MixTextOwner\edit\replace(doc anchor doc\revision expr Memory\text\measure(expr)) != 0
+                                return: 39
+                        MapCursorRelease\release(anchor)
+                        c.free(lines[k])
+                    lines[k] := (cast: (@) c.strdup(@next[0]))
+                    if: lines[k] = 0
+                        return: 40
+                    if: i = 2
+                        combined :[512]char
+                        size :int c.snprintf(@combined[0] 512U "%s\n%s\n%s" (cast: (@char) lines[0]) (cast: (@char) lines[1]) (cast: (@char) lines[2]))
+                        if: MixTextOwner\load\open(doc @combined[0] (cast: (size_t) size) 1U @pages[0] 3) != 3
+                            return: 41
+                    if: i >= 2
+                        full :@KernelArena Arena\chunk_size\create(4096U)
+                        if: full = 0 || Types\arena_to_int\start(full) != 0
+                            return: 42
+                        result :int MixPageCheck\compare\full(doc @pages[0] @lines[0] full)
+                        if: Arena\arena\release(full) != 0
+                            return: 43
+                        if: result != 0
+                            return: result
+                    i += 1
+                i := 0
+                while: i < 3
+                    c.free(lines[i])
+                    if: MixTextPage\block\close((cast: (@Block) pages[i])) = 0
+                        return: 44
+                    i += 1
+                run += 1
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 45

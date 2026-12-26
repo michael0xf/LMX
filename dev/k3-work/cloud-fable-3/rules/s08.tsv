@@ -1,6 +1,6 @@
 rule	line	phrase	program	expected	note
 s1348_1	1348	A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.	s1348_01a	0	
-s1348_1	1348	A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.	s1348_01b	отказ	сосед: строка в результат int. Переводчик отказывает; интерпретатор отвечает 185. Письмо от 14:23
+s1348_1	1348	A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.	s1348_01b	отказ	сосед: строка в результат int. Переводчик отказывает; интерпретатор отвечает числом (185 на 222, 233 на 223). Письмо от 14:23
 s1352_1	1352	Each activation obtains its own result when `return: value` executes in CODE.	s1352_01a	0	
 s1352_2	1352	Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return value.	s1352_01b	0	
 s1354_1	1354	To use a call's result, the receiving operation first reads its description in the callable's actual DATA.	s0370_01b	отказ	

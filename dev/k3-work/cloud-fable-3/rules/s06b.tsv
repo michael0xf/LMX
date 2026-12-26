@@ -24,7 +24,7 @@ s0713_1	713	**Depth belongs to one operation or call.** In `1 + .(2) myFunc(a b)
 s0723_1	723	An absent modifier retains the selected method’s default.	books:s0710/01	-	
 s0725_1	725	The traversed axis extents of Arrays must match; the receiving method checks the remaining cell shapes.	books:s0710/02	-	
 s0730_1	730	`sys.priority(name)` accepts one LMX string and returns the ready priority of the available built-in or structurally discovered user operation.	books:s0726/01	-	
-s0732_1	732	Two equal strings give the same answer even when stored at different addresses.	s0732_01a	0	интерпретатор: «the arena of the Thread has no TYPE in this graph»
+s0732_1	732	Two equal strings give the same answer even when stored at different addresses.	s0732_01a	0	на 222 интерпретатор отвечал «the arena of the Thread has no TYPE in this graph»; на 223 верно на всех дорогах
 s0734_1	734	`sys.priority(sys.name(foo))` reads the priority of the accessible operation foo without calling it, evaluating operands or changing definitions.	-	-	отложено: запись пользовательских операций ядро ещё не умеет
 s0742_1	742	Ordinary expressions on arrays (Array) apply scalar operations element by element. The array contracts for `a * b + e`, comparison `=` and assignment `:=` each apply.	s0742_01a	0	начальное значение-выражение переводчик отбрасывает, Array остаётся из нулей. Письмо от 14:03
 s0742_1	742	Ordinary expressions on arrays (Array) apply scalar operations element by element. The array contracts for `a * b + e`, comparison `=` and assignment `:=` each apply.	s0742_01b	0	сосед: начальное значение — сам Array в одних скобках, `(a)`. Та же причина; `d :[]int (a)` при чтении роняет программу. Письмо от 14:03

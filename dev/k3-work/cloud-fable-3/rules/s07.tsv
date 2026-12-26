@@ -5,7 +5,7 @@ s0900_2	900	It remains available in its scope and to a lexically nested call whi
 s0900_3	900	Preparation does not expose a future CODE local or run its initializer early.	s0906_01c	отказ	отказ словами «не написано»: «Tool 15 A name that is not declared here is not written yet»
 s0902_1	902	Distinct same-name declarations retain separate places in DATA and CODE. A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable.	books:s0924/02	-	
 s0902_2	902	Executing one original declaration again is ordinary repeated execution.	s0902_01a	0	
-s0904_1	904	With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous.	s0904_01a	0	интерпретатор верно; C переводчика не собирается: «redeclaration of 'x'». Письмо от 14:16
+s0904_1	904	With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous.	s0904_01a	0	на 222 C не собирался («redeclaration of 'x'»), письмо от 14:16; на 223 верно на всех дорогах
 s0904_1	904	With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous.	s0904_01b	отказ	сосед: голое x; отказ на всех дорогах
 s0904_2	904	Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.	kernel:programs/book/e079_path.lm2	-	в STATEMENTS.tsv: неоднозначно; блок автора читает `Model\(1)int\x`
 s0906_1	906	A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.	s0906_01a	0	
@@ -77,7 +77,7 @@ s1154_2	1154	`type(x)` returns the `lmx` value in the `type` field of variable `
 s1165_1	1165	These independent declarations describe two int inputs for f and fFlat, three for f3, one input and a callable result for fNested, and no input for f0.	s1165_01a	0	`f0 :: (return: int)`: переводчик верно; интерпретатор «a place of this TYPE is not interpreted yet: @f0»
 s1178_1	1178	Construction returns the canonical signature TypeRef: a reference to the complete signature description.	books:s1140/05	-	
 s1184_1	1184	An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.	s1184_01a	0	
-s1184_1	1184	An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.	s1184_01b	отказ	сосед: `S\func()` без номера. Переводчик отказывает, интерпретатор зовёт первый и отвечает 4. Письмо от 14:16
+s1184_1	1184	An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.	s1184_01b	отказ	сосед: `S\func()` без номера. На 222 интерпретатор звал первый метод и отвечал 4 (письмо от 14:16); на 223 отказывают обе дороги
 s1186_1	1186	Variable declarations in the target DATA order its own inputs. Nested Structure definitions add no inputs.	s1186_01a	0	
 s1188_1	1188	Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.	books:s1180/01	-	
 s1190_1	1190	The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input.	s1190_01a	0	

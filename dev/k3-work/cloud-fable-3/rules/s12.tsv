@@ -1,5 +1,5 @@
 rule	line	phrase	program	expected	note
-s2052_1	2052	A dynamic Array may allocate extra storage: its capacity is at least its length.	s2171_01a	0	интерпретатор: «the arena of the Thread has no TYPE in this graph» (sys в интерпретаторе, известно)
+s2052_1	2052	A dynamic Array may allocate extra storage: its capacity is at least its length.	s2171_01a	0	интерпретатор: «the arena of the Thread has no TYPE in this graph» (sys в интерпретаторе, известно). На 223 верно на всех дорогах
 s2056_1	2056	Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row.	s0101_01b	0	
 s2056_2	2056	For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.	books:s2023/01	-	
 s2058_1	2058	`[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records.	s1974_01a	0	
@@ -57,10 +57,10 @@ s2162_1	2162	An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rej
 s2162_1	2162	An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.	s2162_01b	отказ	сосед: n = 6; программа останавливается словами «the failure interpreter»
 s2164_1	2164	A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes.	s2164_01a	0	интерпретатор: «a place of this TYPE is not interpreted yet»
 s2164_2	2164	A flat Array of six elements has no shape of its own, but it fills a `[2][3]int` destination. One of five or seven elements does not.	s2097_01b	0	пять элементов: s2097_01c
-s2168_1	2168	When all extents are specified … The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.	s2168_01a	отказ	программа останавливается словами «sys.capacity: a fixed Array, or no Array, has no capacity»
+s2168_1	2168	When all extents are specified … The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.	s2168_01a	отказ	программа останавливается словами «sys.capacity: a fixed Array, or no Array, has no capacity». На 223 верно на всех дорогах
 s2169_1	2169	Capacity is at least length; `sys.capacity` returns its current value.	books:s2113/02	-	мой повтор на 222: s2171_01a
-s2171_1	2171	`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents.	s2171_01a	0	переводчик верно; интерпретатор: «the arena of the Thread has no TYPE in this graph»
-s2171_2	2171	It does not turn fixed storage into dynamic storage.	s2168_01b	отказ	слова: «sys.resize: a fixed Array cannot be resized, or memory is short»
+s2171_1	2171	`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents.	s2171_01a	0	переводчик верно; интерпретатор: «the arena of the Thread has no TYPE in this graph». На 223 верно на всех дорогах
+s2171_2	2171	It does not turn fixed storage into dynamic storage.	s2168_01b	отказ	слова: «sys.resize: a fixed Array cannot be resized, or memory is short». На 223 верно на всех дорогах
 s2173_1	2173	Known or uniquely derivable dimensions come from TYPE and current length; capacity is never an access bound.	books:s2113/03,s2113/04	-	
 s2175_1	2175	A restored fixed Array still has no capacity, while a dynamic Array may use capacity equal to length or a permitted larger reserve.	-	-	отложено: 15.3.4 (`sys.fromLmx`)
 s2181_1	2181	An L3 pointer to an Array element stores the descriptor reference and an explicit index, rather than a storage address.	-	-	не проверено: нужен профиль L3 (`.lm3`), мой прогон ведёт только `.lm2`

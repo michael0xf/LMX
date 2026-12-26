@@ -1,14 +1,14 @@
-g0030_01a	TinyCC refused bin/lmx.c:108171: error: 'Holder' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0030_01a/d/bin/lmxg.c:108172:27: error: 'Holder' undeclared (first use in this function)	0	222 80b4601155
+g0030_01a	TinyCC refused bin/lmx.c:148608: error: 'Holder' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0030_01a/d/bin/lmxg.c:148609:27: error: 'Holder' undeclared (first use in this function)	0	223 b194e23879
 g0030_01b	0	0	0	222 80b4601155
-g0070_01a	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	0	222 80b4601155
+g0070_01a	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	0	223 b194e23879
 g0128_01a	0	0	0	222 80b4601155
 g0130_01a	0	0	0	222 80b4601155
 g0146_01a	0	0	0	222 80b4601155
 g0152_01a	0	0	0	222 80b4601155
 g0156_01a	0	0	0	222 80b4601155
-g0156_01b	5	5	5	222 80b4601155
-g0166_01a	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	0	222 80b4601155
-g0175_01a	0	0	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	222 80b4601155
+g0156_01b	5	5	5	223 b194e23879
+g0166_01a	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	0	223 b194e23879
+g0175_01a	0	0	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	223 b194e23879
 g0186_01a	0	0	0	222 80b4601155
 g0200_01a	0	0	0	222 80b4601155
 g0201_01a	0	0	0	222 80b4601155
@@ -18,28 +18,28 @@ g0236_01a	0	0	0	222 80b4601155
 g0240_01a	0	0	0	222 80b4601155
 g0273_01a	0	0	0	222 80b4601155
 g0299_01a	0	0	0	222 80b4601155
-g0335_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	0	222 80b4601155
-g0347_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f	Tool 15 A statement that is a bare word is not written yet. a in H\f	0	222 80b4601155
-g0356_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	0	222 80b4601155
-g0363_01a	TinyCC refused bin/lmx.c:108177: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01a/d/bin/lmxg.c:108178:27: error: 'H' undeclared (first use in this function)	0	222 80b4601155
-g0363_01b	TinyCC refused bin/lmx.c:108171: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01b/d/bin/lmxg.c:108172:38: error: 'H' undeclared (first use in this function)	0	222 80b4601155
-g0381_01a	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	0	222 80b4601155
-g0391_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	0	222 80b4601155
+g0335_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	0	223 b194e23879
+g0347_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f	Tool 15 A statement that is a bare word is not written yet. a in H\f	0	223 b194e23879
+g0356_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	0	223 b194e23879
+g0363_01a	TinyCC refused bin/lmx.c:148618: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01a/d/bin/lmxg.c:148619:27: error: 'H' undeclared (first use in this function)	0	223 b194e23879
+g0363_01b	TinyCC refused bin/lmx.c:148608: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01b/d/bin/lmxg.c:148609:38: error: 'H' undeclared (first use in this function)	0	223 b194e23879
+g0381_01a	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	0	223 b194e23879
+g0391_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	0	223 b194e23879
 g0408_01a	0	0	0	222 80b4601155
-g0410_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	0	222 80b4601155
+g0410_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	0	223 b194e23879
 g0414_01a	0	0	0	222 80b4601155
 g0436_01a	0	0	0	222 80b4601155
 g0455_01a	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	222 80b4601155
 g0459_01a	0	0	0	222 80b4601155
 g0464_01a	0	0	0	222 80b4601155
-g0487_01a	TinyCC refused bin/lmx.c:108171: error: 'D' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0487_01a/d/bin/lmxg.c:108172:27: error: 'D' undeclared (first use in this function)	0	222 80b4601155
-g0503_01a	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	222 80b4601155
-g0545_01a	TinyCC refused bin/lmx.c:108171: error: 'pick' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0545_01a/d/bin/lmxg.c:108172:27: error: 'pick' undeclared (first use in this function)	0	222 80b4601155
+g0487_01a	TinyCC refused bin/lmx.c:148608: error: 'D' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0487_01a/d/bin/lmxg.c:148609:27: error: 'D' undeclared (first use in this function)	0	223 b194e23879
+g0503_01a	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	223 b194e23879
+g0545_01a	TinyCC refused bin/lmx.c:148608: error: 'pick' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0545_01a/d/bin/lmxg.c:148609:27: error: 'pick' undeclared (first use in this function)	0	223 b194e23879
 g0565_01a	0	0	0	222 80b4601155
 g0598_01a	0	0	0	222 80b4601155
 g0616_01a	0	0	0	222 80b4601155
 g0631_01a	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	222 80b4601155
-g0715_01a	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	0	222 80b4601155
+g0715_01a	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	0	223 b194e23879
 g0741_01a	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	222 80b4601155
 g0741_01b	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	222 80b4601155
 g0741_01c	0	0	0	222 80b4601155
@@ -47,15 +47,15 @@ g0745_01a	0	0	0	222 80b4601155
 g0779_01a	0	0	0	222 80b4601155
 g0781_01a	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	222 80b4601155
 g0848_01a	0	0	0	222 80b4601155
-g0913_01a	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	222 80b4601155
+g0913_01a	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	223 b194e23879
 g0913_01b	0	0	0	222 80b4601155
 g0945_01a	0	0	0	222 80b4601155
 g0960_01a	0	0	0	222 80b4601155
 g0969_01a	0	0	0	222 80b4601155
 g1085_01a	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	222 80b4601155
-g1097_01a	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
-g1115_01a	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	222 80b4601155
-g1136_01a	Tool 15 the field is a declaration that is not one record p in Probe\run	Tool 15 the field is a declaration that is not one record p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @@int	222 80b4601155
+g1097_01a	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
+g1115_01a	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	223 b194e23879
+g1136_01a	Tool 15 the field is a declaration that is not one record p in Probe\run	Tool 15 the field is a declaration that is not one record p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @@int	223 b194e23879
 g1176_01a	0	0	0	222 80b4601155
 g1229_01a	0	0	0	222 80b4601155
 g1239_01a	0	0	0	222 80b4601155
@@ -65,25 +65,25 @@ s0105_01a	0	0	0	222 80b4601155
 s0105_01b	0	0	0	222 80b4601155
 s0113_01a	0	0	0	222 80b4601155
 s0113_01b	0	0	0	222 80b4601155
-s0113_02a	Tool 11 an Array TYPE names its element; a space after the square splits the head raw in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array TYPE names its element; a space after the square splits the head raw in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s0113_02b	Tool 15 A name whose TYPE is not known here is not written yet. raw in Probe\run	Tool 15 A name whose TYPE is not known here is not written yet. raw in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
+s0113_02a	Tool 11 an Array TYPE names its element; a space after the square splits the head raw in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array TYPE names its element; a space after the square splits the head raw in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s0113_02b	Tool 15 A name whose TYPE is not known here is not written yet. raw in Probe\run	Tool 15 A name whose TYPE is not known here is not written yet. raw in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
 s0119_01a	0	0	0	222 80b4601155
-s0119_01b	1	1	no answer a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet	222 80b4601155
-s0119_01c	TinyCC refused bin/lmx.c:108171: error: struct or union expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0119_01c/d/bin/lmxg.c:108172:192: error: request for member 'length' in something not a structure or union	no answer a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet	222 80b4601155
+s0119_01b	1	1	no answer a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet	223 b194e23879
+s0119_01c	TinyCC refused bin/lmx.c:148608: error: struct or union expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0119_01c/d/bin/lmxg.c:148609:192: error: request for member 'length' in something not a structure or union	no answer a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet	223 b194e23879
 s0126_02a	0	0	0	222 80b4601155
 s0126_02b	0	0	0	222 80b4601155
 s0128_03a	0	0	0	222 80b4601155
 s0128_03b	0	0	0	222 80b4601155
 s0142_01a	0	0	0	222 80b4601155
 s0151_01a	0	0	0	222 80b4601155
-s0151_01b	Tool 11 the place has no value to be read: it is declared without one (LMX_semantics :3522) y in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the place has no value to be read: it is declared without one (LMX_semantics :3522) y in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @int	222 80b4601155
-s0160_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: bool	222 80b4601155
-s0164_01a	TinyCC refused bin/lmx.c:108171: error: 'unit' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0164_01a/d/bin/lmxg.c:108172:27: error: 'unit' undeclared (first use in this function); did you mean 'uint'?	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	222 80b4601155
+s0151_01b	Tool 11 the place has no value to be read: it is declared without one (LMX_semantics :3522) y in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the place has no value to be read: it is declared without one (LMX_semantics :3522) y in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @int	223 b194e23879
+s0160_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: bool	223 b194e23879
+s0164_01a	TinyCC refused bin/lmx.c:148608: error: 'unit' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0164_01a/d/bin/lmxg.c:148609:27: error: 'unit' undeclared (first use in this function); did you mean 'uint'?	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	223 b194e23879
 s0173_01a	0	0	0	222 80b4601155
 s0184_01a	0	0	0	222 80b4601155
 s0184_01b	0	0	0	222 80b4601155
 s0184_02a	0	0	0	222 80b4601155
-s0184_02b	0	0	0	222 80b4601155
+s0184_02b	0	0	0	223 b194e23879
 s0186_01a	0	0	0	222 80b4601155
 s0186_01b	0	0	0	222 80b4601155
 s0186_02a	0	0	0	222 80b4601155
@@ -96,24 +96,24 @@ s0195_01a	0	0	0	222 80b4601155
 s0195_01b	0	0	0	222 80b4601155
 s0197_01a	0	0	0	222 80b4601155
 s0197_01b	0	0	0	222 80b4601155
-s0207_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	0	222 80b4601155
+s0207_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	0	223 b194e23879
 s0207_02a	0	0	0	222 80b4601155
 s0209_01a	0	0	0	222 80b4601155
 s0209_02a	0	0	0	222 80b4601155
 s0209_02b	0	0	0	222 80b4601155
 s0215_01a	0	0	0	222 80b4601155
 s0215_01b	0	0	0	222 80b4601155
-s0217_01a	Tool 15 This kind of path step is not written yet. 7 in Probe\run	Tool 15 This kind of path step is not written yet. 7 in Probe\run	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	222 80b4601155
-s0217_02a	Tool 9 ./examples/probe.lm2:6: missing separator	Tool 9 ./examples/probe.lm2:6: missing separator	Tool 9 ./examples/probe.lm2:6: missing separator	222 80b4601155
-s0217_02b	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
+s0217_01a	Tool 15 This kind of path step is not written yet. 7 in Probe\run	Tool 15 This kind of path step is not written yet. 7 in Probe\run	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	223 b194e23879
+s0217_02a	Tool 9 ./examples/probe.lm2:6: missing separator	Tool 9 ./examples/probe.lm2:6: missing separator	Tool 9 ./examples/probe.lm2:6: missing separator	223 b194e23879
+s0217_02b	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
 s0219_01a	0	0	0	222 80b4601155
-s0219_01b	Tool 15 This kind of path step is not written yet. 4 in Probe\run	Tool 15 This kind of path step is not written yet. 4 in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	222 80b4601155
+s0219_01b	Tool 15 This kind of path step is not written yet. 4 in Probe\run	Tool 15 This kind of path step is not written yet. 4 in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	223 b194e23879
 s0227_01a	0	0	0	222 80b4601155
 s0227_01b	0	0	0	222 80b4601155
 s0227_02a	0	0	0	222 80b4601155
 s0227_02b	0	0	0	222 80b4601155
 s0227_03a	0	0	0	222 80b4601155
-s0227_03b	0	0	0	222 80b4601155
+s0227_03b	0	0	0	223 b194e23879
 s0239_01a	0	0	0	222 80b4601155
 s0239_01b	0	0	0	222 80b4601155
 s0239_02a	0	0	0	222 80b4601155
@@ -124,70 +124,70 @@ s0247_03b	0	0	0	222 80b4601155
 s0256_02a	0	0	0	222 80b4601155
 s0265_01a	0	0	0	222 80b4601155
 s0275_03a	0	0	0	222 80b4601155
-s0291_01a	Tool 15 an Array actual that is no named Array operand in Probe\run	Tool 15 an Array actual that is no named Array operand in Probe\run	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
-s0293_01a	134 (the exit, or the signal 6) sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)	134 (the exit, or the signal 6) sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
+s0291_01a	Tool 15 an Array actual that is no named Array operand in Probe\run	Tool 15 an Array actual that is no named Array operand in Probe\run	0	223 b194e23879
+s0293_01a	134 (the exit, or the signal 6) sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)	134 (the exit, or the signal 6) sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)	1	223 b194e23879
 s0298_01a	0	0	0	222 80b4601155
-s0298_01b	10	10	10	222 80b4601155
-s0300_02a	2	2	2	222 80b4601155
+s0298_01b	10	10	10	223 b194e23879
+s0300_02a	2	2	2	223 b194e23879
 s0300_02b	0	0	0	222 80b4601155
 s0304_01a	0	0	0	222 80b4601155
-s0304_01b	Tool 11 the occurrence selects no field of that name const in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the occurrence selects no field of that name const in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	222 80b4601155
-s0311_01a	Tool 15 A group that holds several values here is not written yet. count in Probe\run	Tool 15 A group that holds several values here is not written yet. count in Probe\run	no answer a call of a post was not made: a group of several expressions has no one value	222 80b4601155
+s0304_01b	Tool 11 the occurrence selects no field of that name const in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the occurrence selects no field of that name const in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	223 b194e23879
+s0311_01a	Tool 15 A group that holds several values here is not written yet. count in Probe\run	Tool 15 A group that holds several values here is not written yet. count in Probe\run	no answer a call of a post was not made: a group of several expressions has no one value	223 b194e23879
 s0313_01a	0	0	0	222 80b4601155
 s0320_01a	0	0	0	222 80b4601155
 s0322_01a	0	0	0	222 80b4601155
 s0342_01a	0	0	0	222 80b4601155
 s0358_01a	0	0	0	222 80b4601155
-s0370_01a	0	0	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	222 80b4601155
+s0370_01a	0	0	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	223 b194e23879
 s0370_01b	Tool 11 a call that gives no value is used as a value run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a call that gives no value is used as a value run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a read of a place that holds no value	222 80b4601155
 s0402_01a	0	0	0	222 80b4601155
 s0407_01a	0	0	0	222 80b4601155
 s0432_01a	0	0	0	222 80b4601155
-s0448_01a	Tool 15 call_result several T in Probe\run	Tool 15 call_result several T in Probe\run	0	222 80b4601155
+s0448_01a	Tool 15 call_result several T in Probe\run	Tool 15 call_result several T in Probe\run	0	223 b194e23879
 s0478_01a	0	0	0	222 80b4601155
 s0493_01a	0	0	0	222 80b4601155
 s0506_01a	0	0	0	222 80b4601155
-s0524_01a	TinyCC refused bin/lmx.c:108187: error: 'Def' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0524_01a/d/bin/lmxg.c:108188:38: error: 'Def' undeclared (first use in this function)	0	222 80b4601155
+s0524_01a	TinyCC refused bin/lmx.c:148624: error: 'Def' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0524_01a/d/bin/lmxg.c:148625:38: error: 'Def' undeclared (first use in this function)	0	223 b194e23879
 s0547_01a	Tool 9 ./examples/probe.lm2:7: `==` is no operator of LMX	Tool 9 ./examples/probe.lm2:7: `==` is no operator of LMX	Tool 9 ./examples/probe.lm2:7: `==` is no operator of LMX	222 80b4601155
-s0547_02a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	222 80b4601155
+s0547_02a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	223 b194e23879
 s0566_01a	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a group of several expressions has no one value	222 80b4601155
 s0575_01a	0	0	0	222 80b4601155
-s0592_01a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	222 80b4601155
+s0592_01a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	223 b194e23879
 s0602_01a	0	0	0	222 80b4601155
 s0602_01b	Tool 11 the call names an input the method does not have v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call names an input the method does not have v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the call names an input the method does not have	222 80b4601155
-s0606_01a	1	1	no answer a call of a post was not made: an operation of this sign is not interpreted yet	222 80b4601155
-s0610_01a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	222 80b4601155
-s0642_01a	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. first in Probe\run	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. first in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s0644_01a	Tool 15 call_result named T in Probe\run	Tool 15 call_result named T in Probe\run	0	222 80b4601155
+s0606_01a	1	1	no answer a call of a post was not made: an operation of this sign is not interpreted yet	223 b194e23879
+s0610_01a	0	0	no answer a call of a post was not made: an operation of this sign is not interpreted yet	223 b194e23879
+s0642_01a	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. first in Probe\run	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. first in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s0644_01a	Tool 15 call_result named T in Probe\run	Tool 15 call_result named T in Probe\run	0	223 b194e23879
 s0680_01a	0	0	0	222 80b4601155
 s0704_01a	0	0	0	222 80b4601155
-s0732_01a	0	0	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
-s0742_01a	1	1	no answer a call of a post was not made: arithmetic on a pointer is not interpreted yet	222 80b4601155
-s0742_01b	1	1	no answer a call of a post was not made: a value that is no Array where an Array is wanted is not interpreted yet	222 80b4601155
-s0750_01a	TinyCC refused bin/lmx.c:108199: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0750_01a/d/bin/lmxg.c:108200:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
-s0750_01b	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
-s0750_01c	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
-s0756_01a	TinyCC refused bin/lmx.c:108199: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0756_01a/d/bin/lmxg.c:108200:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
-s0893_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	0	222 80b4601155
+s0732_01a	0	0	0	223 b194e23879
+s0742_01a	1	1	no answer a call of a post was not made: arithmetic on a pointer is not interpreted yet	223 b194e23879
+s0742_01b	1	1	no answer a call of a post was not made: a value that is no Array where an Array is wanted is not interpreted yet	223 b194e23879
+s0750_01a	TinyCC refused bin/lmx.c:148636: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0750_01a/d/bin/lmxg.c:148637:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
+s0750_01b	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
+s0750_01c	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice at the name l_lm_program__Probe_Probe_run_5b4f6a636c0765a8	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
+s0756_01a	TinyCC refused bin/lmx.c:148636: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0756_01a/d/bin/lmxg.c:148637:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
+s0893_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	0	223 b194e23879
 s0900_01a	0	0	0	222 80b4601155
 s0902_01a	0	0	0	222 80b4601155
-s0904_01a	TinyCC refused bin/lmx.c:108195: error: redeclaration of 'x'	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0904_01a/d/bin/lmxg.c:108196:9: error: 'x' redeclared as different kind of symbol	0	222 80b4601155
+s0904_01a	0	0	0	223 b194e23879
 s0904_01b	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name ca	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name ca	no answer a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	222 80b4601155
 s0906_01a	0	0	0	222 80b4601155
 s0906_01b	0	0	0	222 80b4601155
-s0906_01c	Tool 15 A name that is not declared here is not written yet. later in S\read	Tool 15 A name that is not declared here is not written yet. later in S\read	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
+s0906_01c	Tool 15 A name that is not declared here is not written yet. later in S\read	Tool 15 A name that is not declared here is not written yet. later in S\read	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
 s0909_01a	0	0	0	222 80b4601155
 s0914_01a	0	0	0	222 80b4601155
 s0920_01a	0	0	0	222 80b4601155
-s0922_01a	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	0	222 80b4601155
-s0922_01b	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an if: of this form is not interpreted yet	222 80b4601155
-s0922_02a	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	0	222 80b4601155
+s0922_01a	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	0	223 b194e23879
+s0922_01b	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an if: of this form is not interpreted yet	223 b194e23879
+s0922_02a	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	Tool 14 the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) in the root of the file: the code of the root, R0	0	223 b194e23879
 s0940_01a	0	0	0	222 80b4601155
 s0944_01a	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	222 80b4601155
 s0944_01b	Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the name is declared more than once at this level; write (i)name	222 80b4601155
 s0944_01c	Tool 11 the call gives one input twice in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call gives one input twice in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the call gives one input twice	222 80b4601155
-s0952_01a	Tool 15 This word of the language is not written yet. call in Probe\run	Tool 15 This word of the language is not written yet. call in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s0979_01a	Tool 15 A call of a method reached through a path is not written yet. Step in Probe\run	Tool 15 A call of a method reached through a path is not written yet. Step in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s0952_01a	Tool 15 This word of the language is not written yet. call in Probe\run	Tool 15 This word of the language is not written yet. call in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s0979_01a	Tool 15 A call of a method reached through a path is not written yet. Step in Probe\run	Tool 15 A call of a method reached through a path is not written yet. Step in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s0981_01a	0	0	0	222 80b4601155
 s0981_01b	0	0	0	222 80b4601155
 s0981_02a	0	0	0	222 80b4601155
@@ -195,17 +195,17 @@ s1008_01a	0	0	0	222 80b4601155
 s1016_01a	0	0	0	222 80b4601155
 s1041_01a	0	0	0	222 80b4601155
 s1050_01a	0	0	0	222 80b4601155
-s1053_01a	Tool 15 a local that points to a Structure of the source p in Probe\run	Tool 15 a local that points to a Structure of the source p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Again	222 80b4601155
+s1053_01a	Tool 15 a local that points to a Structure of the source p in Probe\run	Tool 15 a local that points to a Structure of the source p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Again	223 b194e23879
 s1084_01a	0	0	0	222 80b4601155
-s1084_01b	30	30	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @One	222 80b4601155
+s1084_01b	30	30	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @One	223 b194e23879
 s1128_01a	0	0	0	222 80b4601155
 s1134_01a	0	0	0	222 80b4601155
-s1136_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	0	222 80b4601155
-s1147_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	no answer a call of a post was not made: a read of a place that holds no value	222 80b4601155
-s1154_01a	Tool 15 a local that points to a Structure of the source p in Probe\run	Tool 15 a local that points to a Structure of the source p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Same	222 80b4601155
-s1165_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @f0	222 80b4601155
+s1136_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	0	223 b194e23879
+s1147_01a	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	Tool 15 an input left out of a call through a pointer to a signature n in Probe\run	no answer a call of a post was not made: a read of a place that holds no value	223 b194e23879
+s1154_01a	Tool 15 a local that points to a Structure of the source p in Probe\run	Tool 15 a local that points to a Structure of the source p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Same	223 b194e23879
+s1165_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @f0	223 b194e23879
 s1184_01a	0	0	0	222 80b4601155
-s1184_01b	Tool 11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	4	222 80b4601155
+s1184_01b	Tool 11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the name is declared more than once at this level; write (i)name	223 b194e23879
 s1186_01a	0	0	0	222 80b4601155
 s1190_01a	0	0	0	222 80b4601155
 s1194_01a	Tool 11 the call gives one input twice in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call gives one input twice in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the call gives one input twice	222 80b4601155
@@ -217,21 +217,21 @@ s1212_01a	0	0	0	222 80b4601155
 s1228_01a	0	0	0	222 80b4601155
 s1230_01a	0	0	0	222 80b4601155
 s1230_01b	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the conversion table has no route from the TYPE of the actual to the TYPE of the input	222 80b4601155
-s1230_02a	Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	222 80b4601155
+s1230_02a	Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	223 b194e23879
 s1230_02b	0	0	0	222 80b4601155
 s1232_01a	0	0	0	222 80b4601155
 s1234_01a	0	0	0	222 80b4601155
 s1236_01a	0	0	0	222 80b4601155
 s1238_01a	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the call does not supply a required input	222 80b4601155
 s1238_01b	0	0	0	222 80b4601155
-s1238_02a	Tool 15 an input left out of a call through a pointer to a signature a in Probe\run	Tool 15 an input left out of a call through a pointer to a signature a in Probe\run	no answer a call of a post was not made: the call does not supply a required input	222 80b4601155
+s1238_02a	Tool 15 an input left out of a call through a pointer to a signature a in Probe\run	Tool 15 an input left out of a call through a pointer to a signature a in Probe\run	no answer a call of a post was not made: the call does not supply a required input	223 b194e23879
 s1240_01a	0	0	0	222 80b4601155
 s1240_01b	16 required: no actual supplied the input a	16 required: no actual supplied the input a	no answer a call of a post was not made: required: no actual of this call supplied the input	222 80b4601155
 s1259_01a	Tool 11 the call gives more actuals than the method has inputs get in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the call gives more actuals than the method has inputs get in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
 s1316_01a	0	0	0	222 80b4601155
 s1338_01a	0	0	0	222 80b4601155
 s1348_01a	0	0	0	222 80b4601155
-s1348_01b	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	185	222 80b4601155
+s1348_01b	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	233	223 b194e23879
 s1352_01a	0	0	0	222 80b4601155
 s1352_01b	0	0	0	222 80b4601155
 s1364_01a	0	0	0	222 80b4601155
@@ -247,199 +247,199 @@ s1653_01b	0	0	0	222 80b4601155
 s1653_02a	0	0	0	222 80b4601155
 s1655_01a	0	0	0	222 80b4601155
 s1655_01b	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	222 80b4601155
-s1659_01a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
-s1659_01b	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
-s1659_02a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
+s1659_01a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	223 b194e23879
+s1659_01b	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	223 b194e23879
+s1659_02a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	223 b194e23879
 s1690_01a	0	0	0	222 80b4601155
 s1690_01b	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) b in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) b in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	222 80b4601155
 s1707_01a	0	0	0	222 80b4601155
 s1708_01a	0	0	0	222 80b4601155
-s1708_01b	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	no answer a call of a post was not made: an else: with no if: before it is not interpreted yet	222 80b4601155
+s1708_01b	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	no answer a call of a post was not made: an else: with no if: before it is not interpreted yet	223 b194e23879
 s1710_01a	0	0	0	222 80b4601155
 s1711_01a	0	0	0	222 80b4601155
 s1712_01a	0	0	0	222 80b4601155
 s1738_01a	0	0	0	222 80b4601155
 s1742_01a	0	0	0	222 80b4601155
 s1742_01b	0	0	0	222 80b4601155
-s1748_01a	TinyCC refused bin/lmx.c:108173: error: cannot break	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01a/d/bin/lmxg.c:108174:5: error: break statement not within loop or switch	no answer a call of a post was not made: a break or a continue that stands in no loop	222 80b4601155
-s1748_01b	TinyCC refused bin/lmx.c:108173: error: cannot continue	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01b/d/bin/lmxg.c:108174:5: error: continue statement not within a loop	no answer a call of a post was not made: a break or a continue that stands in no loop	222 80b4601155
-s1754_01a	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1754_01b	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1769_01a	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	230	222 80b4601155
-s1769_01b	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	250	222 80b4601155
-s1769_01c	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	0	222 80b4601155
-s1802_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1802_01b	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1806_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1748_01a	TinyCC refused bin/lmx.c:148611: error: cannot break	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01a/d/bin/lmxg.c:148612:5: error: break statement not within loop or switch	no answer a call of a post was not made: a break or a continue that stands in no loop	223 b194e23879
+s1748_01b	TinyCC refused bin/lmx.c:148611: error: cannot continue	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01b/d/bin/lmxg.c:148612:5: error: continue statement not within a loop	no answer a call of a post was not made: a break or a continue that stands in no loop	223 b194e23879
+s1754_01a	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1754_01b	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1769_01a	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	230	223 b194e23879
+s1769_01b	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	250	223 b194e23879
+s1769_01c	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	0	223 b194e23879
+s1802_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1802_01b	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1806_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s1834_01a	0	0	0	222 80b4601155
 s1834_01b	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a failure carries more values than its catch has places	222 80b4601155
-s1834_02a	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a failure carries more values than its catch has places	222 80b4601155
+s1834_02a	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a failure carries more values than its catch has places	223 b194e23879
 s1840_01a	0	0	0	222 80b4601155
 s1843_01a	0	0	0	222 80b4601155
 s1847_01a	0	0	0	222 80b4601155
-s1852_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	no answer a call of a post was not made: a dereference of a null pointer	222 80b4601155
+s1852_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	no answer a call of a post was not made: a dereference of a null pointer	223 b194e23879
 s1852_01b	249	249	0	222 80b4601155
-s1852_01c	136 (the exit, or the signal 8)	136 (the exit, or the signal 8)	no answer a call of a post was not made: an operation with no value	222 80b4601155
+s1852_01c	136 (the exit, or the signal 8)	136 (the exit, or the signal 8)	no answer a call of a post was not made: an operation with no value	223 b194e23879
 s1863_01a	0	0	0	222 80b4601155
-s1912_01a	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1912_01b	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1912_01a	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1912_01b	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s1940_01a	0	0	0	222 80b4601155
 s1942_01a	0	0	0	222 80b4601155
-s1942_02a	TinyCC refused bin/lmx.c:108172: error: field not found: x	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1942_02a/d/bin/lmxg.c:108173:19: error: 'KernelLmx' has no member named 'x'	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s1942_02b	0	0	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	222 80b4601155
+s1942_02a	TinyCC refused bin/lmx.c:148609: error: field not found: x	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1942_02a/d/bin/lmxg.c:148610:19: error: 'KernelLmx' has no member named 'x'	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s1942_02b	0	0	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	223 b194e23879
 s1950_01a	0	0	0	222 80b4601155
-s1950_01b	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Point	222 80b4601155
+s1950_01b	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Point	223 b194e23879
 s1952_01a	0	0	0	222 80b4601155
-s1952_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: lmx	222 80b4601155
+s1952_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: lmx	223 b194e23879
 s1962_01a	0	0	0	222 80b4601155
 s1962_01b	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place q in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place q in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a pointer place takes a pointer of its TYPE or 0	222 80b4601155
-s1964_01a	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. Other in Probe\run	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. Other in Probe\run	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	222 80b4601155
+s1964_01a	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. Other in Probe\run	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. Other in Probe\run	no answer a call of a post was not made: a path whose Structure is not found is not interpreted yet	223 b194e23879
 s1968_01a	0	0	0	222 80b4601155
 s1970_01a	0	0	0	222 80b4601155
 s1974_01a	0	0	0	222 80b4601155
-s1974_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: lmx	222 80b4601155
+s1974_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: lmx	223 b194e23879
 s1976_01a	0	0	0	222 80b4601155
-s1976_02a	Tool 15 an operation whose operands only a conversion joins != in Probe\run	Tool 15 an operation whose operands only a conversion joins != in Probe\run	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	222 80b4601155
+s1976_02a	Tool 15 an operation whose operands only a conversion joins != in Probe\run	Tool 15 an operation whose operands only a conversion joins != in Probe\run	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	223 b194e23879
 s1976_02b	0	0	0	222 80b4601155
 s1978_01a	0	0	0	222 80b4601155
-s1978_01b	Tool 11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	222 80b4601155
-s1978_02a	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	222 80b4601155
+s1978_01b	Tool 11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	223 b194e23879
+s1978_02a	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0	223 b194e23879
 s1978_03a	0	0	0	222 80b4601155
-s1978_03b	Tool 15 An Array of Structures is not written in this declaration form. p5 in Probe\run	Tool 15 An Array of Structures is not written in this declaration form. p5 in Probe\run	0	222 80b4601155
+s1978_03b	Tool 15 An Array of Structures is not written in this declaration form. p5 in Probe\run	Tool 15 An Array of Structures is not written in this declaration form. p5 in Probe\run	0	223 b194e23879
 s1983_01a	0	0	0	222 80b4601155
 s1983_01b	0	0	0	222 80b4601155
-s1989_01a	Tool 15 An operator applied to a whole Array is not written yet. a in Probe\run	Tool 15 An operator applied to a whole Array is not written yet. a in Probe\run	0	222 80b4601155
+s1989_01a	Tool 15 An operator applied to a whole Array is not written yet. a in Probe\run	Tool 15 An operator applied to a whole Array is not written yet. a in Probe\run	0	223 b194e23879
 s1990_01a	0	0	0	222 80b4601155
 s1990_01b	0	0	0	222 80b4601155
-s1992_01a	0	0	no answer a call of a post was not made: a Structure assigned whole by a path	222 80b4601155
+s1992_01a	0	0	no answer a call of a post was not made: a Structure assigned whole by a path	223 b194e23879
 s1994_01a	0	0	0	222 80b4601155
 s1994_01b	0	0	0	222 80b4601155
 s1994_02a	0	0	0	222 80b4601155
-s1994_02b	Tool 11 a type has no C header spelling at the name y	Tool 11 a type has no C header spelling at the name y	0	222 80b4601155
-s1996_01a	Tool 15 A square suffix `[..]` on a path step, with this number of steps, is not written yet. v[ in Probe\run	Tool 15 A square suffix `[..]` on a path step, with this number of steps, is not written yet. v[ in Probe\run	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
+s1994_02b	Tool 11 a type has no C header spelling at the name y	Tool 11 a type has no C header spelling at the name y	0	223 b194e23879
+s1996_01a	Tool 15 A square suffix `[..]` on a path step, with this number of steps, is not written yet. v[ in Probe\run	Tool 15 A square suffix `[..]` on a path step, with this number of steps, is not written yet. v[ in Probe\run	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
 s1996_02a	0	0	0	222 80b4601155
 s1996_03a	0	0	0	222 80b4601155
-s1998_01a	0	0	no answer a call of a post was not made: a group of several expressions has no one value	222 80b4601155
+s1998_01a	0	0	no answer a call of a post was not made: a group of several expressions has no one value	223 b194e23879
 s1998_02a	0	0	0	222 80b4601155
-s2000_01a	2	2	0	222 80b4601155
-s2000_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s2000_02a	Tool 11 the call leaves out an input that the method reads and that has no value xs in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the	Tool 11 the call leaves out an input that the method reads and that has no value xs in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the	0	222 80b4601155
+s2000_01a	2	2	0	223 b194e23879
+s2000_01b	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s2000_02a	Tool 11 the call leaves out an input that the method reads and that has no value xs in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the	Tool 11 the call leaves out an input that the method reads and that has no value xs in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the	0	223 b194e23879
 s2000_03a	0	0	0	222 80b4601155
-s2002_01a	Tool 15 An operator applied to a whole Array is not written yet. 0 in Probe\run	Tool 15 An operator applied to a whole Array is not written yet. 0 in Probe\run	0	222 80b4601155
+s2002_01a	Tool 15 An operator applied to a whole Array is not written yet. 0 in Probe\run	Tool 15 An operator applied to a whole Array is not written yet. 0 in Probe\run	0	223 b194e23879
 s2026_01a	0	0	0	222 80b4601155
-s2031_01a	0	0	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	222 80b4601155
-s2033_01a	Tool 15 an operation whose operands only a conversion joins b in Probe\run	Tool 15 an operation whose operands only a conversion joins b in Probe\run	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: twice	222 80b4601155
+s2031_01a	0	0	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: next	223 b194e23879
+s2033_01a	Tool 15 an operation whose operands only a conversion joins b in Probe\run	Tool 15 an operation whose operands only a conversion joins b in Probe\run	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: twice	223 b194e23879
 s2033_01b	0	0	0	222 80b4601155
-s2033_02a	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
+s2033_02a	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
 s2035_01a	0	0	0	222 80b4601155
 s2037_01a	0	0	0	222 80b4601155
 s2037_01b	0	0	0	222 80b4601155
 s2066_01a	0	0	0	222 80b4601155
-s2066_01b	Tool 11 the Array does not take that shape: its written extents and the source's differ lm_v1 in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this sl	Tool 11 the Array does not take that shape: its written extents and the source's differ lm_v1 in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this sl	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s2072_01a	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	no answer a call of a post was not made: a named block of several expressions in an operation is not interpreted yet	222 80b4601155
+s2066_01b	Tool 11 the Array does not take that shape: its written extents and the source's differ lm_v1 in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this sl	Tool 11 the Array does not take that shape: its written extents and the source's differ lm_v1 in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this sl	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s2072_01a	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	no answer a call of a post was not made: a named block of several expressions in an operation is not interpreted yet	223 b194e23879
 s2089_01a	0	0	0	222 80b4601155
 s2089_01b	0	0	0	222 80b4601155
 s2089_02a	0	0	0	222 80b4601155
 s2093_01a	0	0	0	222 80b4601155
 s2095_01a	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	222 80b4601155
 s2095_01b	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	222 80b4601155
-s2095_01c	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: a group of several expressions has no one value	222 80b4601155
+s2095_01c	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: a group of several expressions has no one value	223 b194e23879
 s2095_01d	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	222 80b4601155
 s2095_01e	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	Tool 9 ./examples/probe.lm2:0: out of memory while building the graph	222 80b4601155
 s2097_01a	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the Array does not take that shape: its written extents and the source's differ a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the Array does not take that shape: its written extents and the source's differ	222 80b4601155
 s2097_01b	0 | Tool: warning: an Array whose length is known only when the program runs goes into a place of 6 elements: the lengths are compared when it runs, in run	0 | Tool: warning: an Array whose length is known only when the program runs goes into a place of 6 elements: the lengths are compared when it runs, in run	0	222 80b4601155
 s2097_01c	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 5 elements, the receiver's written extents make 6 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 6 elements: the lengths are compared when it runs, in run	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 5 elements, the receiver's written extents make 6 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 6 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	222 80b4601155
 s2099_01a	0	0	0	222 80b4601155
-s2101_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet	222 80b4601155
-s2103_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet	222 80b4601155
-s2120_01a	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	222 80b4601155
-s2120_01b	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	0 the boundary of the turn of the program refused: the program ends	222 80b4601155
+s2101_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet	223 b194e23879
+s2103_01a	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	no answer a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet	223 b194e23879
+s2120_01a	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	223 b194e23879
+s2120_01b	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	Tool 15 A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ in Probe\run	0 the boundary of the turn of the program refused: the program ends	223 b194e23879
 s2139_01a	0	0	0	222 80b4601155
 s2141_01a	0	0	0	222 80b4601155
 s2152_01a	0	0	0	222 80b4601155
 s2162_01a	0 | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs, in run warning: an Ar	0 | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs, in run warning: an Ar	0	222 80b4601155
-s2162_01b	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs, in run warning: an Ar	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs, in run warning: an Ar	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s2164_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	222 80b4601155
-s2168_01a	134 (the exit, or the signal 6) sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	134 (the exit, or the signal 6) sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
-s2168_01b	134 (the exit, or the signal 6) sys.resize: a fixed Array cannot be resized, or memory is short	134 (the exit, or the signal 6) sys.resize: a fixed Array cannot be resized, or memory is short	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
-s2171_01a	0	0	no answer a call of a post was not made: the arena of the Thread has no TYPE in this graph	222 80b4601155
+s2162_01b	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs: xs in run warning: an	134 (the exit, or the signal 6) lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit | Tool: warning: an Array whose length is known only when the program runs goes into a place of 5 elements: the lengths are compared when it runs: xs in run warning: an	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s2164_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet	223 b194e23879
+s2168_01a	134 (the exit, or the signal 6) sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	134 (the exit, or the signal 6) sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	no answer sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays) a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abort:	223 b194e23879
+s2168_01b	134 (the exit, or the signal 6) sys.resize: a fixed Array cannot be resized, or memory is short	134 (the exit, or the signal 6) sys.resize: a fixed Array cannot be resized, or memory is short	no answer sys.resize: a fixed Array cannot be resized, or memory is short a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abort: void	223 b194e23879
+s2171_01a	0	0	0	223 b194e23879
 s2183_01a	0	0	0	222 80b4601155
-s2189_01a	Tool 9 ./examples/probe.lm2:7: missing separator	Tool 9 ./examples/probe.lm2:7: missing separator	Tool 9 ./examples/probe.lm2:7: missing separator	222 80b4601155
-s2191_01a	TinyCC refused bin/lmx.c:108198: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s2191_01a/d/bin/lmxg.c:108199:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	222 80b4601155
+s2189_01a	Tool 9 ./examples/probe.lm2:7: missing separator	Tool 9 ./examples/probe.lm2:7: missing separator	Tool 9 ./examples/probe.lm2:7: missing separator	223 b194e23879
+s2191_01a	TinyCC refused bin/lmx.c:148635: error: identifier expected	gcc refused /home/user/lmx/build/cloud-fable-3/run/s2191_01a/d/bin/lmxg.c:148636:16: error: expected expression before ':' token	no answer a call of a post was not made: an index of this form is not interpreted yet	223 b194e23879
 s2191_01b	253	253	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	222 80b4601155
-s2193_01a	0	0	no answer a call of a post was not made: an address of this form is not interpreted yet	222 80b4601155
-s2198_01a	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. b in Probe\run	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. b in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s2193_01a	0	0	no answer a call of a post was not made: an address of this form is not interpreted yet	223 b194e23879
+s2198_01a	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. b in Probe\run	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. b in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s2204_01a	0	0	0	222 80b4601155
-s2204_01b	Tool 15 A call of a method reached through a path is not written yet. `[]` in Probe\run	Tool 15 A call of a method reached through a path is not written yet. `[]` in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2210_01a	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	0	222 80b4601155
-s2218_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Point	222 80b4601155
-s2218_01b	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	no answer a call of a post was not made: a value that is no integer is not interpreted yet	222 80b4601155
-s2218_01c	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	no answer a call of a post was not made: a value that is no integer is not interpreted yet	222 80b4601155
-s2231_01a	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	0	222 80b4601155
+s2204_01b	Tool 15 A call of a method reached through a path is not written yet. `[]` in Probe\run	Tool 15 A call of a method reached through a path is not written yet. `[]` in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2210_01a	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value x in Probe\run	0	223 b194e23879
+s2218_01a	0	0	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Point	223 b194e23879
+s2218_01b	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	no answer a call of a post was not made: a value that is no integer is not interpreted yet	223 b194e23879
+s2218_01c	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	no answer a call of a post was not made: a value that is no integer is not interpreted yet	223 b194e23879
+s2231_01a	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	0	223 b194e23879
 s2235_01a	0	0	0	222 80b4601155
 s2271_01a	0	0	0	222 80b4601155
 s2275_01a	0	0	0	222 80b4601155
-s2275_01b	77	231	no answer a call of a post was not made: the conversion table has no route from the TYPE of the initial value to the declared TYPE	222 80b4601155
+s2275_01b	36	100	no answer a call of a post was not made: the conversion table has no route from the TYPE of the initial value to the declared TYPE	223 b194e23879
 s2279_01a	0	0	0	222 80b4601155
-s2279_02a	Tool 11 a named block that has no value stands where a value is due Calc in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a named block that has no value stands where a value is due Calc in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Calc	222 80b4601155
+s2279_02a	Tool 11 a named block that has no value stands where a value is due Calc in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a named block that has no value stands where a value is due Calc in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Calc	223 b194e23879
 s2279_02b	0	0	0	222 80b4601155
-s2339_01a	TinyCC refused bin/lmx.c:108195: error: redeclaration of 'i'	gcc refused /home/user/lmx/build/cloud-fable-3/run/s2339_01a/d/bin/lmxg.c:108196:9: error: 'i' redeclared as different kind of symbol	0	222 80b4601155
+s2339_01a	0	0	0	223 b194e23879
 s2339_01b	Tool 11 the name is declared more than once at this level; write (i)name i in M\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	Tool 11 the name is declared more than once at this level; write (i)name i in M\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	no answer a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	222 80b4601155
 s2348_01a	0	0	0	222 80b4601155
-s2364_01a	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	no answer a call of a post was not made: a parent of what is no pointer to a Structure is not interpreted yet	222 80b4601155
-s2370_01a	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s2364_01a	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	no answer a call of a post was not made: a parent of what is no pointer to a Structure is not interpreted yet	223 b194e23879
+s2370_01a	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s2372_01a	0	0	0	222 80b4601155
 s2374_01a	0	0	0	222 80b4601155
 s2422_01a	0	0	0	222 80b4601155
-s2426_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	0	222 80b4601155
+s2426_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	0	223 b194e23879
 s2426_01b	0	0	0	222 80b4601155
 s2451_01a	0	0	0	222 80b4601155
 s2456_01a	0	0	0	222 80b4601155
-s2456_01b	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a write into a place of this TYPE is not interpreted yet	222 80b4601155
+s2456_01b	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a write into a place of this TYPE is not interpreted yet	223 b194e23879
 s2458_01a	0	0	0	222 80b4601155
-s2458_01b	Tool 15 the field is a declaration that is not one record i in Probe\run	Tool 15 the field is a declaration that is not one record i in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	222 80b4601155
+s2458_01b	Tool 15 the field is a declaration that is not one record i in Probe\run	Tool 15 the field is a declaration that is not one record i in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	223 b194e23879
 s2472_01a	0	0	0	222 80b4601155
-s2472_02a	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s2472_02a	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s2479_01a	0	0	0	222 80b4601155
 s2481_01a	0	0	0	222 80b4601155
 s2484_01a	0	0	0	222 80b4601155
 s2484_01b	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	222 80b4601155
 s2496_01a	0	0	0	222 80b4601155
-s2496_01b	0	0	no answer a call of a post was not made: a write to what is no place of an activation is not interpreted yet	222 80b4601155
+s2496_01b	0	0	no answer a call of a post was not made: a write to what is no place of an activation is not interpreted yet	223 b194e23879
 s2496_01c	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: the two Structures have different numbers of fields	222 80b4601155
-s2646_01a	Tool 15 A call of a method reached through a path is not written yet. record in Probe\run	Tool 15 A call of a method reached through a path is not written yet. record in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2662_01a	Tool 11 the TYPE of the place names nothing FxMaybe in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the TYPE of the place names nothing FxMaybe in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2697_01a	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2697_01b	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2807_01a	Tool 15 This word of the language is not written yet. replaceRange in Probe\run	Tool 15 This word of the language is not written yet. replaceRange in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
-s2843_01a	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) three in Probe\run L1Unit prints the unit as the walk left it, without the methods the wa	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) three in Probe\run L1Unit prints the unit as the walk left it, without the methods the wa	no answer a call of a post was not made: an assignment of this form is not interpreted yet	222 80b4601155
-s2843_01b	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: an assignment of this form is not interpreted yet	222 80b4601155
-s2970_01a	Tool 11 the TYPE of the place names nothing Sig in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the TYPE of the place names nothing Sig in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Sig	222 80b4601155
-s2970_01b	Tool 15 A name that is not declared here is not written yet. width in Use\run	Tool 15 A name that is not declared here is not written yet. width in Use\run	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
-s2970_02a	0	0	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
+s2646_01a	Tool 15 A call of a method reached through a path is not written yet. record in Probe\run	Tool 15 A call of a method reached through a path is not written yet. record in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2662_01a	Tool 11 the TYPE of the place names nothing FxMaybe in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the TYPE of the place names nothing FxMaybe in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2697_01a	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2697_01b	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	Tool 15 A call of a method reached through a path is not written yet. identity in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2807_01a	Tool 15 This word of the language is not written yet. replaceRange in Probe\run	Tool 15 This word of the language is not written yet. replaceRange in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
+s2843_01a	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) three in Probe\run L1Unit prints the unit as the walk left it, without the methods the wa	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) three in Probe\run L1Unit prints the unit as the walk left it, without the methods the wa	no answer a call of a post was not made: an assignment of this form is not interpreted yet	223 b194e23879
+s2843_01b	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: an assignment of this form is not interpreted yet	223 b194e23879
+s2970_01a	Tool 11 the TYPE of the place names nothing Sig in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the TYPE of the place names nothing Sig in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @Sig	223 b194e23879
+s2970_01b	Tool 15 A name that is not declared here is not written yet. width in Use\run	Tool 15 A name that is not declared here is not written yet. width in Use\run	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
+s2970_02a	0	0	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
 s2989_01a	0	0	0	222 80b4601155
-s3016_01a	Tool 11 the name is declared more than once at this level; write (i)name limit in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name limit in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
-s3016_01b	0	0	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
+s3016_01a	Tool 11 the name is declared more than once at this level; write (i)name limit in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the name is declared more than once at this level; write (i)name limit in Use\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
+s3016_01b	0	0	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	223 b194e23879
 s3155_01a	0	0	no answer	222 80b4601155
 s3159_01a	0	0	no answer	222 80b4601155
-s3198_01a	Tool 11 answer: leads to what is no method add in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	Tool 11 answer: leads to what is no method add in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	no answer	222 80b4601155
+s3198_01a	Tool 11 answer: leads to what is no method add in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	Tool 11 answer: leads to what is no method add in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	no answer	223 b194e23879
 s3198_01b	0	0	no answer	222 80b4601155
 s3208_01a	0	0	no answer	222 80b4601155
 s3208_01b	0	0	no answer	222 80b4601155
 s3210_01a	0	0	no answer	222 80b4601155
 s3222_01a	0	0	no answer	222 80b4601155
-s3585_01a	0	0	no answer a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abs: * int	222 80b4601155
-s3587_01a	0	0	no answer a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.sizeof: int int != 4	222 80b4601155
-s3589_01a	Tool 15 A call of a method reached through a path is not written yet. abs in Probe\run	Tool 15 A call of a method reached through a path is not written yet. abs in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s3585_01a	0	0	no answer a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abs: * int	223 b194e23879
+s3587_01a	0	0	no answer a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.sizeof: int int != 4	223 b194e23879
+s3589_01a	Tool 15 A call of a method reached through a path is not written yet. abs in Probe\run	Tool 15 A call of a method reached through a path is not written yet. abs in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	223 b194e23879
 s3672_01a	0	0	0	222 80b4601155
 s3672_01b	0	0	0	222 80b4601155
 s3755_01a	0	0	0	222 80b4601155
 s3785_01a	0	0	0	222 80b4601155
-s3795_01a	Tool 15 A chain of contexts (a name taken from an outer caller through several calls) is not written yet. x in B\mid	Tool 15 A chain of contexts (a name taken from an outer caller through several calls) is not written yet. x in B\mid	0	222 80b4601155
+s3795_01a	Tool 15 A chain of contexts (a name taken from an outer caller through several calls) is not written yet. x in B\mid	Tool 15 A chain of contexts (a name taken from an outer caller through several calls) is not written yet. x in B\mid	0	223 b194e23879
 s3863_01a	Tool 11 the local is read before anything gives it a value missing in Worker\work L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the local is read before anything gives it a value missing in Worker\work L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a read of a place that holds no value	222 80b4601155
 s3863_01b	0	0	0	222 80b4601155
 s3956_01a	0	0	0	222 80b4601155
-s3958_01a	9	9	9	222 80b4601155
-s3962_01a	1	1	1	222 80b4601155
-s4036_01a	Tool 15 the field is a declaration that is not one record p in Probe\run	Tool 15 the field is a declaration that is not one record p in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	222 80b4601155
+s3958_01a	9	9	9	223 b194e23879
+s3962_01a	1	1	1	223 b194e23879
+s4036_01a	Tool 15 the field is a declaration that is not one record p in Probe\run	Tool 15 the field is a declaration that is not one record p in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	223 b194e23879
 s4045_01a	0	0	no answer	222 80b4601155

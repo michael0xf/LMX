@@ -4,7 +4,7 @@ s2265_1	2265	If a slot contains a computation Structure, that Structure executes
 s2271_1	2271	An ordinary `object\choose` transition still selects the literal field named `choose`.	s2271_01a	0	
 s2275_1	2275	A same-name occurrence is selected by a parenthesized expression before the name: `struct\(index)field` or `(index)field`.	books:s2293/01	-	
 s2275_2	2275	The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.	s2275_01a	0	
-s2275_2	2275	The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.	s2275_01b	отказ	сосед: поле и метод с одним именем, путь без номера. Переводчик берёт метод и кладёт его адрес в int: 77 и 231. Письмо от 14:37
+s2275_2	2275	The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.	s2275_01b	отказ	сосед: поле и метод с одним именем, путь без номера. Переводчик берёт метод и кладёт его адрес в int (77 и 231 на 222, 36 на 223). Письмо от 14:37
 s2279_1	2279	Thus `@ptr@` returns the original pointer value, and `@int_value@` the original integer value. The base, index and each call are evaluated once.	s2279_01a	0	
 s2281_1	2281	In CODE, once another declaration appears at the same level, selecting that name requires `(i)`.	books:s2232/03	-	
 s2283_1	2283	An `if:` inside DATA Structure D is reached through `D\if`.	-	-	не проверено: чтение записи формы числа не даёт
@@ -14,7 +14,7 @@ s2313_1	2313	`choose` returns a pointer for the next transition. … The literal
 s2315_1	2315	`switch(name)` and `switch(names)` select by branch names; `choose` uses type admission.	-	-	не проверено: книга не показывает, как в `switch` пишется имя ветви
 s2321_1	2321	For repeated `case` groups with same-name method `code`, `dispatch` selects a variant using the supplied data, invokes it and returns the call result.	-	-	непроверяемо: в STATEMENTS.tsv так же
 s2326_1	2326	The index counts fields with the selected name. Two fields named `7` leave the numbering of the `int` fields unchanged.	books:s2293/01	-	
-s2339_1	2339	After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous.	s2339_01a	0	интерпретатор верно; C не собирается («redeclaration of 'i'»): та же причина, что в письме о :904
+s2339_1	2339	After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous.	s2339_01a	0	на 222 C не собирался («redeclaration of 'i'»); на 223 верно на всех дорогах
 s2339_1	2339	After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous.	s2339_01b	отказ	сосед: `b := i` без номера
 s2344_1	2344	A leading `\` selects the lexical scope above the running method: `\field`. It remains the same throughout the call, including nested control bodies.	books:s2311/01	-	
 s2346_1	2346	Writing a nested call's own argument does not rewrite the caller's argument merely because the methods share a header.	s1016_01a	0	

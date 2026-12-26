@@ -13,8 +13,8 @@ s0282_1	282	LMX name lookup distinguishes them by their original bytes.	books:s0
 s0286_1	286	a free literal `0x7` has the name `0x7`, while the field in `x :int 7` has the name `x`	s0217_01a	0	шаг пути по имени числового атома: не записано
 s0286_2	286	A graph transfer interns the spellings in the receiving context. Anonymous fields remain anonymous.	-	-	отложено: 15.3 (перенос графа)
 s0291_1	291	`sys.priority("+")` queries the priority of the operation named `+`.	books:s0726/01	-	
-s0291_2	291	A computed string is used in the same way, and its expression runs once.	s0291_01a	0	
-s0293_1	293	A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration.	s0293_01a	отказ	программа останавливается словами «sys.priority: no operation of two arguments is spelled so»: ключ не обрезан по NUL, но слова говорят о поиске, а не о недопустимом байте
+s0291_2	291	A computed string is used in the same way, and its expression runs once.	s0291_01a	0	На 223 интерпретатор верно
+s0293_1	293	A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration.	s0293_01a	отказ	переводчик: программа останавливается словами «sys.priority: no operation of two arguments is spelled so». Интерпретатор на 223 ключ обрезает по NUL и отвечает как для `+` (на 222 он отвечал «the arena of the Thread has no TYPE in this graph»). Письмо от 15:15
 s0293_2	293	A zero-length name, a name consisting of two backticks and absence of a name have distinct representations.	-	-	непроверяемо: наблюдаемого ответа фраза не обещает
 s0298_1	298	A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`.	s0298_01a	0	
 s0298_2	298	S's `storage` holds a pointer to the value; there is no intermediate `int` field.	s0298_01b	отказ	путь `S\int\x` принят на всех дорогах и даёт 10. Письмо от 13:52

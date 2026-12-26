@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Client\demo() != 42
+            return: 1
+        return: 0

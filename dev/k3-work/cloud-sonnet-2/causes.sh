@@ -15,7 +15,7 @@ ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1}
 for n in "$@"; do
     W=$OUT/$n; rm -rf "$W"; mkdir -p "$W/examples" "$W/bin"
     if head -1 "$HERE/causes/$n.lm2" | grep -q 'road: interpreter'; then
-        # the program declares `Check:` and the root asks its own Thread for Check\run() by a letter
+        # the program declares `ZProbe:` and the root asks its own Thread for ZProbe\run() by a letter
         sed 1d "$HERE/causes/$n.lm2" > "$W/examples/zcheck.lm2"
         sed -n '/^BookDriver:/,/^LETTER$/p' "$HERE/run.sh" | sed '/^LETTER$/d' > "$W/program.lm2"
     else

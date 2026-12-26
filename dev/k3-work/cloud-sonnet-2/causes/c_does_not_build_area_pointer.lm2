@@ -1,0 +1,11 @@
+R:
+Pool:
+    free :@ @R
+    return: int
+    take:
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Pool\take()
+Probe\run()

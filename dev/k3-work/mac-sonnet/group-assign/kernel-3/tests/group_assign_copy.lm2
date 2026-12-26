@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# `(a b) := (copy(@Pair))` (LMX_grammar :1162): the copied Structure gives its fields by their positions. 0 where all is so
+Pair:
+    x :int 4
+    y :int 5
+GroupAssignCopy:
+    return: int
+    run:
+        int: a b
+        (a b) := (copy(@Pair))
+        if: 10 * a + b != 45
+            return: 1
+        return: 0
+end: GroupAssignCopy

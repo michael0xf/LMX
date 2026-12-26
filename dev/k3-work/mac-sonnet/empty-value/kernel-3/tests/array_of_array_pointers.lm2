@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# THE HEAD `[]@[]char` (LMX_grammar :913; books s2113/01a): an empty Array of pointers to Arrays of char, and one of a count; length answers for both
+ArrayOfArrayPointers:
+    return: int
+    run:
+        fields :[]@[]char []
+        two :[2]@[]char
+        if: length(fields) != 0U
+            return: 1
+        if: length(two) != 2U
+            return: 2
+        return: 0
+end: ArrayOfArrayPointers

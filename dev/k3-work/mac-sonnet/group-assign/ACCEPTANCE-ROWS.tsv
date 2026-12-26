@@ -1,2 +1,4 @@
 group_assign_unset	group_assign_unset.lm2	GroupAssignUnset\run	0	a group assignment gives every place of its left its value, a place never written among them
 interpreter_group_assign_unset	interpreter_group_assign_unset.lm2	InterpreterGroupAssignUnset\run	0	the same in the interpreter; a right side that reads no value is refused
+group_assign_copy	group_assign_copy.lm2	GroupAssignCopy\run	0	(with copy.py) a copied Structure on the right gives its fields by position
+interpreter_group_assign_copy	interpreter_group_assign_copy.lm2	InterpreterGroupAssignCopy\run	0	(with copy.py) the same in the interpreter

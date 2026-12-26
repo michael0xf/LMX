@@ -1,0 +1,12 @@
+include: "<cJSON.h>"
+Reader:
+    item:
+        return: @c.cJSON
+        get:
+            return: c.cJSON_CreateObject()
+Probe:
+    return: int
+    run:
+        if: Reader\item\get() != 0
+            return: 1
+        return: 0

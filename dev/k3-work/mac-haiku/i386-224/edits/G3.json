@@ -1,0 +1,33 @@
+{
+  "group": "G3",
+  "edits": [
+    {
+      "id": "G3-1",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                found :@@ Interpreter\\state_name_index_to_ref_ref\\occurrence(state named (cast: (size_t) answer\\magnitude))",
+      "new": "                # the occurrence number is compared on its 64-bit value before it is narrowed to size_t: a number above the size_t range is no occurrence of the activation (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"an occurrence that the activation does not have is not interpreted yet\")\n                found :@@ Interpreter\\state_name_index_to_ref_ref\\occurrence(state named (cast: (size_t) answer\\magnitude))",
+      "why": "the occurrence number narrows to size_t before the lookup; a value above the size_t range is refused as the missing occurrence is (line 4129-4130)"
+    },
+    {
+      "id": "G3-2",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                index :size_t (cast: (size_t) answer\\magnitude)",
+      "new": "                # the index is compared on its 64-bit value before it is narrowed to size_t: an index above the size_t range is past the length of any Parent (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"a move of a field past the length of its new parent\")\n                index :size_t (cast: (size_t) answer\\magnitude)",
+      "why": "the moveField index narrows to size_t before the bound test and the Parent[index] write; a value above the size_t range is refused as the past-the-length case is (line 4217)"
+    },
+    {
+      "id": "G3-3",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                    return: Interpreter\\state_rule_to_int\\refuse(state \"arithmetic on a pointer is not interpreted yet\")\n                apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+      "new": "                    return: Interpreter\\state_rule_to_int\\refuse(state \"arithmetic on a pointer is not interpreted yet\")\n                # the index is compared on its 64-bit value before it is narrowed to size_t: an index above the size_t range would lose its high bits and step the pointer to another place (on i386 2^63 must not become 0)\n                if: state\\answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"arithmetic on a pointer is not interpreted yet\")\n                apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+      "why": "the pointer offset index narrows to size_t before index*width; a value above the size_t range is refused with this function's pointer-arithmetic words (line 4331)"
+    },
+    {
+      "id": "G3-4",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                                    LowerOut\\text_number_to_int\\write(verdict (cast: (size_t) value\\magnitude))",
+      "new": "                                    LowerOut\\text_decimal_to_int\\write(verdict value\\magnitude)",
+      "why": "the check's returned program number goes through the 64-bit writer (text_decimal_to_int\\write takes a ulonglong); the sign is put before it (9591-9592); x86-64 output unchanged"
+    }
+  ]
+}

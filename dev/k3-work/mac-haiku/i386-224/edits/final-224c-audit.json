@@ -1,0 +1,75 @@
+{
+ "group": "final",
+ "edits": [
+  {
+   "id": "G1-1",
+   "file": "interpreter.lm2",
+   "old": "                return: Names\\arena_structure_name_index\\field(arena base named (cast: (size_t) answer\\magnitude))",
+   "new": "                # the occurrence number is compared on its 64-bit value before it is narrowed to size_t: a number above the size_t range names no occurrence (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: 0\n                return: Names\\arena_structure_name_index\\field(arena base named (cast: (size_t) answer\\magnitude))",
+   "why": "i above size_t: 0 is the not-found answer arena_structure_name_index field gives for any number past the count, so the caller refuses as on x86-64; the check cannot fire on x86-64"
+  },
+  {
+   "id": "G1-2",
+   "file": "interpreter.lm2",
+   "old": "                        apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+   "new": "                        # the index is compared on its 64-bit value before it is narrowed to size_t: an offset above the size_t range is no address on i386 (2^63 must not become 0, and index times width must not wrap)\n                        if: state\\answer\\magnitude > (cast: (ulonglong) ((cast: (size_t) -1) / width))\n                            return: Interpreter\\state_failure_to_int\\raised(state)\n                        apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+   "why": "offset (index times width) checked on its 64-bit value before narrowing: above size_t it is no i386 address, so the failure of the Array index rule at 4500-4505 is raised; the product part fires on x86-64 only past 2^64"
+  },
+  {
+   "id": "G3-1",
+   "file": "interpreter.lm2",
+   "old": "                found :@@ Interpreter\\state_name_index_to_ref_ref\\occurrence(state named (cast: (size_t) answer\\magnitude))",
+   "new": "                # the occurrence number is compared on its 64-bit value before it is narrowed to size_t: a number above the size_t range is no occurrence of the activation (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"an occurrence that the activation does not have is not interpreted yet\")\n                found :@@ Interpreter\\state_name_index_to_ref_ref\\occurrence(state named (cast: (size_t) answer\\magnitude))",
+   "why": "the occurrence number narrows to size_t before the lookup; a value above the size_t range is refused as the missing occurrence is (line 4129-4130)"
+  },
+  {
+   "id": "G3-2",
+   "file": "interpreter.lm2",
+   "old": "                index :size_t (cast: (size_t) answer\\magnitude)",
+   "new": "                # the index is compared on its 64-bit value before it is narrowed to size_t: an index above the size_t range is past the length of any Parent (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"a move of a field past the length of its new parent\")\n                index :size_t (cast: (size_t) answer\\magnitude)",
+   "why": "the moveField index narrows to size_t before the bound test and the Parent[index] write; a value above the size_t range is refused as the past-the-length case is (line 4217)"
+  },
+  {
+   "id": "G3-3",
+   "file": "interpreter.lm2",
+   "old": "                    return: Interpreter\\state_rule_to_int\\refuse(state \"arithmetic on a pointer is not interpreted yet\")\n                apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+   "new": "                    return: Interpreter\\state_rule_to_int\\refuse(state \"arithmetic on a pointer is not interpreted yet\")\n                # the index is compared on its 64-bit value before it is narrowed to size_t, and index times width must not wrap: a step above that range reaches no address that the interpreter holds (on i386 2^63 must not become 0)\n                if: state\\answer\\magnitude > (cast: (ulonglong) ((cast: (size_t) -1) / width))\n                    return: Interpreter\\state_rule_to_int\\refuse(state \"a pointer to what the interpreter holds no record of\")\n                apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+   "why": "the pointer step: product form of the check (width is zero-checked above it at 4330), held-record words (nine uses in this file)"
+  },
+  {
+   "id": "G3-4",
+   "file": "interpreter.lm2",
+   "old": "                                    LowerOut\\text_number_to_int\\write(verdict (cast: (size_t) value\\magnitude))",
+   "new": "                                    LowerOut\\text_decimal_to_int\\write(verdict value\\magnitude)",
+   "why": "the check's returned program number goes through the 64-bit writer (text_decimal_to_int\\write takes a ulonglong); the sign is put before it (9591-9592); x86-64 output unchanged"
+  },
+  {
+   "id": "G5-1",
+   "file": "builder.lm2",
+   "old": "                        if: negative != 0 || magnitude = 0ULL\n                            return: 0\n                        k :size_t (cast: (size_t) magnitude)",
+   "new": "                        if: negative != 0 || magnitude = 0ULL\n                            return: 0\n                        # the count is compared on its 64-bit value before it is narrowed to size_t: a count above the size_t range is refused as the parent-count create refuses it (on i386 2^32 must not become 0)\n                        if: magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                            return: 0\n                        k :size_t (cast: (size_t) magnitude)",
+   "why": "on i386 a counted group of 2^32 or more became a small count (2^32 becomes 0: no axes, or no pointers); graph.lm2:12 and this walk's own lines 1976 and 1978 refuse with 0; x86-64 never fires"
+  },
+  {
+   "id": "G5-2",
+   "file": "platform.lm2",
+   "old": "                        got :ulong c.GetModuleFileNameA(0, buffer, (cast: (ulong) size))",
+   "new": "                        # the size is compared on its 64-bit value before it is narrowed to ulong: a size above the ulong range is one the call does not take (on Win64 2^32 + 5 must not become 5)\n                        if: (cast: (ulonglong) size) > (cast: (ulonglong) (cast: (ulong) -1))\n                            return: 0\n                        got :ulong c.GetModuleFileNameA(0, buffer, (cast: (ulong) size))",
+   "why": "Win64 only: a program's buffer size of 2^32 + 5 became 5 at the ulong cast and GetModuleFileNameA returned a silently truncated path; the return 0 is the refusal this method already gives a buffer it does not take (lines 395-396); x86 never fires"
+  },
+  {
+   "id": "G6-1",
+   "file": "walk.lm2",
+   "old": "                        LowerOut\\text_number_to_int\\write(text (cast: (size_t) coefficient))",
+   "new": "                        LowerOut\\text_decimal_to_int\\write(text coefficient)",
+   "why": "PRINT: a fraction literal's 64-bit magnitude (ulonglong from Numbers exact) is narrowed to size_t and written by the 32-bit writer; on i386 the high digits are lost."
+  },
+  {
+   "id": "G2-1",
+   "file": "interpreter.lm2",
+   "old": "                        many := many * (cast: (size_t) answer\\magnitude)",
+   "new": "                        # the extent is compared on its 64-bit value before it is narrowed to size_t, and the product of the extents must not wrap: a length above the size_t range cannot be made (on i386 2^32 must not become 0)\n                        if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                            return: Interpreter\\state_failure_to_int\\raised(state)\n                        if: many != 0U && answer\\magnitude > (cast: (ulonglong) ((cast: (size_t) -1) / many))\n                            return: Interpreter\\state_failure_to_int\\raised(state)\n                        many := many * (cast: (size_t) answer\\magnitude)",
+   "why": "COUNT: the extent and the running product are checked on the 64-bit value before the multiply and the narrowing (the failure of line 3451)"
+  }
+ ]
+}

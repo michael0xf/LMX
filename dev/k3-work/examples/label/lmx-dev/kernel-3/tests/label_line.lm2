@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# label_line: on a line of its own the declaration is one operand; an assignment of a declaration has no meaning yet: refused
+Source:
+    hits :int 0
+    return: int
+    next:
+        \hits += 1
+        return: 7
+Store:
+    @: a b
+    take:
+        a()
+LABEL_LINE:
+    import: @layout
+    return: int
+    run:
+        x :int 0
+        x := a :int 4
+        return: x

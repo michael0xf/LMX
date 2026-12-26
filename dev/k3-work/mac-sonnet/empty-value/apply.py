@@ -27,7 +27,7 @@ lay('arrays.lm2', '''        arena_destination_source:
                     return: 0
                 held :@byte (cast: (@byte) item)
                 kind :@KernelLmx Records\\value\\type_of(held)
-                target :@KernelLmx arena_description\\stored(kind)
+                target :@KernelLmx arena_description\\stored(arena kind)
                 if: target = 0
                     return: 1
                 width :size_t Types\\item\\bytes(target)

@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# A GROUP ASSIGNMENT GIVES EVERY PLACE OF ITS LEFT ITS VALUE (books g0710/01a; LMX_grammar :1161); the right values are read before any write.
+# 0 where all is so, the number of the check otherwise
+Plain:
+    return: int
+    run:
+        int: a b c
+        (a b c) := (((1 2 3)))
+        return: a + 2 * b + 3 * c
+Swap:
+    return: int
+    run:
+        int:
+            a := 1
+            b := 2
+        (a b) := (b a)
+        return: 10 * a + b
+GroupAssign:
+    return: int
+    run:
+        if: Plain\run() != 14
+            return: 1
+        if: Swap\run() != 21
+            return: 2
+        return: 0
+end: GroupAssign

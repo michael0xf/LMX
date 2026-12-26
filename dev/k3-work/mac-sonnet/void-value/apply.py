@@ -33,18 +33,12 @@ lay('walk.lm2', '''                state\\method_ref_seen := 0
 ''', '''                state\\method_ref_seen := 0
                 as_statement :int state\\statement_call
                 state\\statement_call := 0
-                # whether this walk itself finds a method: what an earlier walk found stays for the readers that stand after this one
-                callee_kept :@KernelLmx state\\callee
-                state\\callee := 0
                 outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
-                found_here :int (cast: (int) (state\\callee != 0))
-                if: found_here = 0
-                    state\\callee := callee_kept
 ''')
 lay('walk.lm2', '''                        if: void_sign = 0 || Operations\\list_node_to_int\\usage(state\\ops void_holder) = 5
                             return: 0
 ''', '''                        if: void_sign = 0 || Operations\\list_node_to_int\\usage(state\\ops void_holder) = 5
-                            if: as_statement != 0 || found_here = 0 || Walk\\state_slot_text_to_int\\door_inside(state slot text) != 0
+                            if: as_statement != 0 || Walk\\state_slot_to_int\\calls_callee(state slot) = 0 || Walk\\state_holder_to_int\\returns_value(state state\\callee) != 0
                                 return: 0
                             state\\wanted := Names\\arena_address\\lookup(state\\arena (cast: (@) state\\callee))
                             return: Walk\\state_rule_to_int\\refuse(state "a call that gives no value is used as a value")
@@ -117,12 +111,51 @@ lay('walk.lm2', '''                state\\top := state\\top - 1U
 ''', '''                state\\top := state\\top - 1U
                 if: outcome != 0
                     return: 1
-                if: as_statement = 0 && found_here != 0 && cell\\type != 0 && cell\\type = Literal\\arena_spelled\\system(state\\arena "void") && Printer\\arena_place\\field(state\\arena slot) = Printer\\field\\frame
-                    called_holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                    called_sign :@ExpressionSign Operations\\list_name_to_ref_sign\\row(state\\ops Names\\arena_slot\\lookup(state\\arena slot))
-                    if: called_sign = 0 || Operations\\list_node_to_int\\usage(state\\ops called_holder) = 5
-                        state\\wanted := Names\\arena_address\\lookup(state\\arena (cast: (@) state\\callee))
-                        return: Walk\\state_rule_to_int\\refuse(state "a call that gives no value is used as a value")
+                if: as_statement = 0 && cell\\type != 0 && cell\\type = Literal\\arena_spelled\\system(state\\arena "void") && Walk\\state_slot_to_int\\calls_callee(state slot) != 0
+                    state\\wanted := Names\\arena_address\\lookup(state\\arena (cast: (@) state\\callee))
+                    return: Walk\\state_rule_to_int\\refuse(state "a call that gives no value is used as a value")
                 if: none != 0
+''')
+# whether the node at slot is the call of the method the walk has in hand: its own head, or the last step of its path, bears the method's name
+lay('walk.lm2', '''            sys_inside:
+                arena :@KernelArena state\\arena
+''', '''            calls_callee:
+                arena :@KernelArena state\\arena
+                if: state\\callee = 0 || Printer\\arena_place\\field(arena slot) != Printer\\field\\frame
+                    return: 0
+                head :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                if: Operations\\list_name_to_ref_sign\\row(state\\ops head) != 0
+                    way :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: Operations\\list_node_to_int\\usage(state\\ops way) != 5 || length(way) < 2U
+                        return: 0
+                    head := Names\\arena_slot\\lookup(arena (cast: (@@) way\\storage) + length(way) - 1U)
+                return: (cast: (int) (head != 0 && (cast: (@) head) = (cast: (@) Names\\arena_address\\lookup(arena (cast: (@) state\\callee)))))
+            sys_inside:
+                arena :@KernelArena state\\arena
+''')
+# a method that returns a value where its group describes no result is refused at its own `return:` (the author's table, LMX_semantics :945): the call
+# says nothing of its own then
+lay('walk.lm2', '''            holds_code:
+                cells :@@ (cast: (@@) holder\\storage)
+''', '''            returns_value:
+                body :@@ (cast: (@@) holder\\storage)
+                step :size_t 0U
+                while: step < length(holder)
+                    kind :int Printer\\arena_place\\field(state\\arena body + step)
+                    if: kind = Printer\\field\\frame || kind = Printer\\field\\group
+                        inner :@KernelLmx (cast: (@KernelLmx) body[step])
+                        what :int Builder\\list_place_to_int\\cell(state\\ops body + step)
+                        if: what = Builder\\cells\\word_return
+                            if: inner != 0 && length(inner) = 1U
+                                said :@@ (cast: (@@) inner\\storage)
+                                if: Printer\\arena_place\\field(state\\arena said) != Printer\\field\\atom || Types\\arena_spelling\\system(state\\arena Names\\arena_slot\\lookup(state\\arena said)) = 0
+                                    return: 1
+                        else:
+                            if: what != Builder\\cells\\call && inner != 0 && inner\\parent = holder && Walk\\state_holder_to_int\\returns_value(state inner) != 0
+                                return: 1
+                    step := step + 1U
+                return: 0
+            holds_code:
+                cells :@@ (cast: (@@) holder\\storage)
 ''')
 print('void-value laid')

@@ -14,5 +14,10 @@ The rule (opus, by fable_pc): a called body is CODE; `return: TYPE` there return
 
 Rows: `ACCEPTANCE-ROWS.tsv` (three, exit 0).
 
-Checked over 221: the three rows pass, the patched tool translates the whole kernel. The full proof (equal generations, the table) was still
-waiting for a run window when this was shared.
+`fix.py KERNELFOLDER` goes from the first version (b30612f6f6) to this one; `apply.py` is the whole of this one. Two mends: the method of a call is told
+by its name instead of a cleared `state\callee` (that moved the order of the methods in the C), and a call says nothing of its own where the method
+called returns a value, so the refusal at that `return:` speaks first, as before (refused_rows_c).
+
+The first version over 221 with type-pointer and one-line-body: generations equal, interpreter_check 0, 38/38, 148 of 150 rows (refused_rows_c by that
+version's words, refused_type_pointer_array 15 -> 0 by type-pointer), own count 161/31/20. This version: the translator's cases checked by a tool built
+from it (the author's row says the old words again); the three rows and the kernel's C compare were still waiting for a run window.

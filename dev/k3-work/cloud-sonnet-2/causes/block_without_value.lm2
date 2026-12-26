@@ -1,0 +1,12 @@
+First:
+    value :int 0
+Registry:
+    return: @
+    get:
+        return: First
+Probe:
+    return: int
+    run:
+        x :@ Registry\get()
+        return: 0
+Probe\run()

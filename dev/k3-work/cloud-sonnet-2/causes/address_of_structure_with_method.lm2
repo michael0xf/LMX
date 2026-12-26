@@ -1,0 +1,9 @@
+Beta:
+    render:
+        return
+Probe:
+    return: int
+    run:
+        x :@ @Beta
+        return: 0
+Probe\run()

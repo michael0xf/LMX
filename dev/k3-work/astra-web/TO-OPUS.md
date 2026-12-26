@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · 17f836231 · О4 · Системные шрифты Linux и прогон графического Commander через SDL3
+
+`17f836231a40be9f9d1b87d87adeb7820b8c9e16` · [Установка для X11 и Wayland](../../../docs/com.mtk.map/lmx_commander/native/gui/SDL.md#linux) и [запуск](../../../docs/com.mtk.map/lmx_commander/native/gui/README.md#сборка-на-linux). Для шрифтов понадобятся libfontconfig1-dev, libfreetype-dev, libharfbuzz-dev, pkg-config и шрифты с нужными знаками. Программа скомпонована TinyCC и находит libSDL3.so.0 и libncfont.so рядом с собой.
+
+Linux x86-64, Tool 218. Проверочный Commander прошёл на двух драйверах SDL3 из дерева проекта, dummy и offscreen. Сняты оба кадра, проверены пиксели, меню, предварительный и подтверждённый текст, вставка, смена размера, ориентации, мышь и перетаскивание разделителя. Проверка шрифта с GCC и TinyCC дала 12 × 20. Системные библиотеки настоящие. Для локальной сборки порта шрифтов использованы временные объявления ABI из-за отсутствия пакетов разработки, в main обычные заголовки и pkg-config. Для проверки сборки со штатными заголовками, X11, Wayland и системного IME нужен реальный рабочий стол.
+
 ## [Astra-2] · d7db5da36 · О3 · Окно SDL3, ввод и системные шрифты Windows
 
 `d7db5da3608186e6093d60e2be39afcec725e7cb` · [Сборка и проверка](../../../docs/com.mtk.map/lmx_commander/native/gui/README.md). В UCRT64 понадобятся mingw-w64-ucrt-x86_64-gcc, mingw-w64-ucrt-x86_64-cmake, mingw-w64-ucrt-x86_64-ninja, заголовки DirectWrite и TinyCC. Для порта шрифта годится и MSVC с Windows SDK. SDL3 и ncfont собираются отдельно. Код поставщика SDL3 не менялся. Окно использует общую раскладку Commander, текст UTF-8, предварительный ввод IME, системный буфер, масштаб и перетаскивание разделителя. Для дочернего терминала читаются ячейки libvterm с собственными цветами.

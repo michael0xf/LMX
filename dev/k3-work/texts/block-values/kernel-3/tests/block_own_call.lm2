@@ -1,0 +1,18 @@
+# a store of the method itself stays in its call
+BlockOwnCall:
+    import: @layout
+    Box:
+        int: a := 5, b := 7
+        read:
+            return: int
+            it:
+                return: a * 10 + b
+        twice:
+            return: int
+            it:
+                b := 9
+                return: read\it()
+    return: int
+    run:
+        return: Box\twice\it() + Box\b
+end: BlockOwnCall

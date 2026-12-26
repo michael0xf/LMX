@@ -1,0 +1,14 @@
+# `@char: s := "ab"` and a store of another string
+BlockStrings:
+    import: @layout
+    Box:
+        @char: s := "ab", t := "cd"
+        read:
+            return: int
+            it:
+                return: (cast: (int) s[1]) + (cast: (int) t[0]) - 100
+    return: int
+    run:
+        Box\s := "xyz"
+        return: Box\read\it()
+end: BlockStrings

@@ -1,0 +1,13 @@
+# the same without a store
+BlockPlain:
+    import: @layout
+    Box:
+        int: a := 5, b := 7
+        read:
+            return: int
+            it:
+                return: a * 10 + b
+    return: int
+    run:
+        return: Box\read\it() + Box\b
+end: BlockPlain

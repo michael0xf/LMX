@@ -1,0 +1,16 @@
+# `double: d := 1, e := 2` and `size_t: n := 5` hold records of their TYPE: a store of 2.5 fits
+BlockWide:
+    import: @layout
+    Box:
+        double: d := 1, e := 2
+        size_t: n := 5
+        read:
+            return: int
+            it:
+                return: (cast: (int) (d * 100.0 + e * 10.0)) + (cast: (int) n)
+    return: int
+    run:
+        Box\e := 2.5
+        Box\n := 7
+        return: Box\read\it()
+end: BlockWide

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Router\demo() != 404
+            return: 1
+        return: 0

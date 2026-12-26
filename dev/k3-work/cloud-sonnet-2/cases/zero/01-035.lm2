@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Front\demo() != 200
+            return: 1
+        return: 0

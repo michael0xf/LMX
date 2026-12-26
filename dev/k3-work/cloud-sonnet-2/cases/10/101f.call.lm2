@@ -7,5 +7,5 @@ ZProbe:
         d :[]int []
         e :[]int []
         graph :[]@ [a b c d e]
-        BreadthFirst\run(graph 0 BfsFunctional\run)
+        BreadthFirst\run(@graph 0 BfsFunctional\run)
         return: 0

@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: AccountMessage\withdraw(amount := 7) != 1
+            return: 1
+        if: AccountMessage\withdraw(amount := 7) != 0
+            return: 2
+        if: AccountMessage\read() != 3
+            return: 3
+        return: 0

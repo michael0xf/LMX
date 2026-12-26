@@ -1,0 +1,11 @@
+RawOps:
+    @: left right
+    return: int
+    twice:
+        return: sys.eval(left) + sys.eval(left)
+Probe:
+    return: int
+    run:
+        m1 :@ @(RawOps\twice)
+        return: 0
+Probe\run()

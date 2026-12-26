@@ -1,0 +1,16 @@
+ZProbe:
+    return: int
+    run:
+        if: ProjectionMessage\apply(seq := 1, delta := 10) != 10
+            return: 1
+        if: ProjectionMessage\apply(seq := 2, delta := 5) != 15
+            return: 2
+        if: ProjectionMessage\apply(seq := 2, delta := 5) != 15
+            return: 3
+        ProjectionMessage\apply(seq := 4, delta := 9)
+        return: 4
+        catch:
+            Gap:
+                if: ProjectionMessage\total != 15 || ProjectionMessage\last != 2
+                    return: 5
+                return: 0

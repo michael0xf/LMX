@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Checkout\demo() != 2400
+            return: 1
+        return: 0

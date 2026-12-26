@@ -1,0 +1,12 @@
+# case	wrapper	files (from docs/spec)
+03-024	cases/check/03-024.lm2	patterns/03_domain_and_persistence/examples/lmx/024_domain_model.lm3
+04-050	cases/check/04-050.lm2	patterns/04_events_and_consistency/examples/lmx/050_materialized_view.lm3
+05-040	cases/check/05-040.lm2	patterns/05_cloud_and_resilience/examples/lmx/040_bulkhead.lm3
+05-052	cases/check/05-052.lm2	patterns/05_cloud_and_resilience/examples/lmx/052_throttling.lm3
+06-060	cases/check/06-060.lm2	patterns/06_async_and_messages/examples/lmx/060_actor_model.lm3
+07-065	cases/check/07-065.lm2	patterns/07_state_coordination/examples/lmx/065_read_write_lock.lm3
+07-068	cases/check/07-068.lm2	patterns/07_state_coordination/examples/lmx/068_balking.lm3
+07-069	cases/check/07-069.lm2	patterns/07_state_coordination/examples/lmx/069_thread_local_storage.lm3
+07-070	cases/check/07-070.lm2	patterns/07_state_coordination/examples/lmx/070_monitor_object.lm3
+hs-R07	cases/check/hs-R07.lm2	comparision/haskell_comparision/source/lmx/R07.lm3
+pl-P19p	cases/check/pl-P19p.lm2	comparision/perl_comparison/source/lmx/procedural/P19.lm3

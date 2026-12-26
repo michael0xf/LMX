@@ -1,0 +1,12 @@
+Op:
+    T :lmx
+    @: left
+    return: int
+    add:
+        return: 1
+Probe:
+    n :int 3
+    return: int
+    run:
+        return: Op\add(n)
+Probe\run()

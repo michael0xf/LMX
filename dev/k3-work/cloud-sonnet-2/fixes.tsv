@@ -1,0 +1,2 @@
+# file (from docs/spec)	line as written	line in the copy	: a call the book does not allow (an Array to a pointer input without @, semantics :2139), fixed in the copy only
+comparision/perl_comparison/source/lmx/procedural/P19.lm3	Mask\apply(out begin i)	Mask\apply(@out begin i)

@@ -8,5 +8,5 @@ ZProbe:
     run:
         left :[]int [1 2 3]
         right :[]int [1 3]
-        EditDistance\run(left right @(Same\run))
+        EditDistance\run(@left @right @(Same\run))
         return: 0

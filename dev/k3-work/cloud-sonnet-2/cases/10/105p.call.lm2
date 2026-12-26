@@ -8,5 +8,5 @@ ZProbe:
         b :[]@ [e3]
         c :[]@ []
         graph :[]@ [a b c]
-        DijkstraProcedural\run(graph 0)
+        DijkstraProcedural\run(@graph 0)
         return: 0

@@ -1,0 +1,10 @@
+Publisher:
+    @: audit stock sendEvent
+    publish:
+        sendEvent(destination := stock, quantity := quantity)
+Probe:
+    return: int
+    run:
+        m1 :@ @(Publisher\publish)
+        return: 0
+Probe\run()

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Operands\Example\demo() != 20
+            return: 1
+        return: 0

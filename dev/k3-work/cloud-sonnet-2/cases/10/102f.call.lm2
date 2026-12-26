@@ -7,5 +7,5 @@ ZProbe:
         d :[]int []
         e :[]int []
         graph :[]@ [a b c d e]
-        Topological\run(graph TopoFunctional\run)
+        Topological\run(@graph TopoFunctional\run)
         return: 0

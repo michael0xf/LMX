@@ -1,0 +1,12 @@
+ZProbe:
+    return: int
+    run:
+        if: Account\debit(amount := 30) != 70
+            return: 1
+        Account\debit(amount := 80)
+        return: 2
+        catch:
+            Funds:
+                if: Account\balance != 70
+                    return: 3
+                return: 0

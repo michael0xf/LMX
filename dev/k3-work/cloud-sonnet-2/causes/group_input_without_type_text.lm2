@@ -1,0 +1,10 @@
+Example:
+    []int: required available
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        m1 :@ @(Example\run)
+        return: 0
+Probe\run()

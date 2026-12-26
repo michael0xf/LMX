@@ -7,5 +7,5 @@ ZProbe:
         d :[]int []
         e :[]int []
         graph :[]@ [a b c d e]
-        BfsProcedural\run(graph 0)
+        BfsProcedural\run(@graph 0)
         return: 0

@@ -1,0 +1,12 @@
+ZProbe:
+    return: int
+    run:
+        if: SaveMessage\start() != 1
+            return: 1
+        if: SaveMessage\start() != 0
+            return: 2
+        if: SaveMessage\finish() != 1
+            return: 3
+        if: SaveMessage\start() != 1
+            return: 4
+        return: 0

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Numbers\demo() != 12
+            return: 1
+        return: 0

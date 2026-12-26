@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: CompositionProbe\run() != 910
+            return: 1
+        return: 0

@@ -1,0 +1,11 @@
+# road: interpreter
+F:
+    return: []char
+    run:
+        out :[]char "ab"
+        return: out
+ZProbe:
+    return: int
+    run:
+        out :[]char F\run()
+        return: length(out)

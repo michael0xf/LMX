@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        if: CounterMessage\next() != 1
+            return: 1
+        if: CounterMessage\next() != 2
+            return: 2
+        return: 0

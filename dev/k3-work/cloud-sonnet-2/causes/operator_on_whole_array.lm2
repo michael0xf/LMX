@@ -1,0 +1,13 @@
+Buffers:
+    current :@ 0
+BufferMake:
+    make:
+        []int: current := [copy(cells)], next := []
+        state :@ (merge(@Buffers, ()))
+        state\current := @current
+Probe:
+    return: int
+    run:
+        m1 :@ @(BufferMake\make)
+        return: 0
+Probe\run()

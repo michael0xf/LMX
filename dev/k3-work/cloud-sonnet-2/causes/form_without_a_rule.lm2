@@ -1,0 +1,11 @@
+Source:
+    methods:
+        return: int
+        contextual:
+            return: 1
+Probe:
+    return: int
+    run:
+        copied :@ (merge(@Source, ()))
+        return: copied\methods\contextual()
+Probe\run()

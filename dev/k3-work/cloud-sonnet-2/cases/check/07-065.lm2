@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: ValueMessage\read() != 10
+            return: 1
+        if: ValueMessage\write(newValue := 20) != 20
+            return: 2
+        if: ValueMessage\read() != 20
+            return: 3
+        return: 0

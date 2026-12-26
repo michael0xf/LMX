@@ -38,9 +38,21 @@ k=0; seeds=
 for f in $FILES; do
     k=$((k + 1))
     cp "$SPEC/$f" "$W/d/examples/zex$k.lm2" || exit 2
+    # fixes.tsv: the calls of a page that the book does not allow, rewritten in the copy, never in the page
+    if [ -f "$HERE/fixes.tsv" ]; then
+        awk -F '\t' -v f="$f" 'FILENAME == ARGV[1] { if ($1 == f) { old[++n] = $2; new[n] = $3 }; next }
+            { for (i = 1; i <= n; i++) { at = index($0, old[i]); if (at) $0 = substr($0, 1, at - 1) new[i] substr($0, at + length(old[i])) }; print }' \
+            "$HERE/fixes.tsv" "$SPEC/$f" > "$W/d/examples/zex$k.lm2" || exit 2
+    fi
     seeds="$seeds $W/d/examples/zex$k.lm2"
 done
-cp "$HERE/$WRAP" "$W/d/examples/zcheck.lm2" || exit 2
+# `walk:` is no file: the wrapper takes the address of every method of the case (walkwrap.awk); such a case is only translated and built
+if [ "$WRAP" = walk: ]; then
+    awk -f "$HERE/walkwrap.awk" $seeds > "$W/d/examples/zcheck.lm2" || exit 2
+    export GCC=0
+else
+    cp "$HERE/$WRAP" "$W/d/examples/zcheck.lm2" || exit 2
+fi
 # the library's own sources, without the files that only publish names
 libs=$(ls "$LIB"/*.lmx | grep -v -e '/public' -e '/operator_registration')
 awk -f "$HERE/libclose.awk" -v seeds="$seeds $W/d/examples/zcheck.lm2" $libs > "$W/zlib.lm2" || exit 2
@@ -138,7 +150,7 @@ else c=$answer; [ "$GCC" = 0 ] || g=$answer; fi
 refusals "$W/d/tool.out" > "$W/refusals.tsv"
 # the interpreter road asks with the same handlers the translator road was given
 cp "$W/d/examples/zcheck.lm2" "$W/l/examples/zcheck.lm2"
-if translate l; then
+if [ "$WRAP" = walk: ]; then i=-; elif translate l; then
     if $TCC $CFLAGS -o "$W/l/bin/lmx" "$W/l/bin/lmx.c" $LIBS > "$W/l/tcc.out" 2>&1; then run l lmx letter; i=$answer
     else i="TinyCC: $(words "$W/l/tcc.out" 200)$note"; fi
 else i=$answer; fi

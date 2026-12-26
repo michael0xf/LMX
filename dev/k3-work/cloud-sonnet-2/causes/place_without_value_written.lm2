@@ -1,0 +1,10 @@
+UninitializedGraph:
+    number :int
+    graphWrite:
+        UninitializedGraph\number := 5
+Probe:
+    return: int
+    run:
+        m1 :@ @(UninitializedGraph\graphWrite)
+        return: 0
+Probe\run()

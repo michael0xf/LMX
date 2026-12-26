@@ -1,0 +1,14 @@
+Page:
+    quantity :int
+    return: int
+    handle:
+        if: quantity < 1
+            return: 0
+        return: 5
+    demo:
+        return: handle(3)
+Probe:
+    return: int
+    run:
+        return: Page\demo()
+Probe\run()

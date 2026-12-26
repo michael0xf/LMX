@@ -1,0 +1,12 @@
+ZProbe:
+    return: int
+    run:
+        if: ThrottleMessage\allow(now := 0) != 1
+            return: 1
+        if: ThrottleMessage\allow(now := 1) != 1
+            return: 2
+        if: ThrottleMessage\allow(now := 2) != 0
+            return: 3
+        if: ThrottleMessage\allow(now := 10) != 1
+            return: 4
+        return: 0

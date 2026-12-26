@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        CounterMessage\add(delta := 2)
+        CounterMessage\add(delta := 5)
+        if: CounterMessage\read() != 7
+            return: 1
+        return: 0

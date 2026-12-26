@@ -1,0 +1,13 @@
+CachedMaximum:
+    values :@ 0
+CacheWrite:
+    state :@CachedMaximum
+    int: index value
+    set:
+        state\values[index] := value
+Probe:
+    return: int
+    run:
+        m1 :@ @(CacheWrite\set)
+        return: 0
+Probe\run()

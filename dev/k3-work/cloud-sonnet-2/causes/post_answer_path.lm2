@@ -1,0 +1,13 @@
+ClientMessage:
+    start:
+        post:
+            ask:
+                service\compute(value := 6)
+            answer:
+                sink\accept
+Probe:
+    return: int
+    run:
+        m1 :@ @(ClientMessage\start)
+        return: 0
+Probe\run()

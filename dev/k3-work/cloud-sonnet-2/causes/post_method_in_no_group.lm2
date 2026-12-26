@@ -1,0 +1,11 @@
+IngressMessage:
+    received:
+        post:
+            ask:
+                worker\process(frame := frame)
+Probe:
+    return: int
+    run:
+        m1 :@ @(IngressMessage\received)
+        return: 0
+Probe\run()

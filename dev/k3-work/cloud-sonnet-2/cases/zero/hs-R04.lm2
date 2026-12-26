@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: LocalProbe\run() != 4142
+            return: 1
+        return: 0

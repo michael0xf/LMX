@@ -1,0 +1,10 @@
+Export:
+    return: @
+    dto:
+        return: (id :int account\id; cents :int account\cents)
+Probe:
+    return: int
+    run:
+        m1 :@ @(Export\dto)
+        return: 0
+Probe\run()

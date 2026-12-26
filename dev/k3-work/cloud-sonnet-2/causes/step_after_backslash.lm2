@@ -1,0 +1,11 @@
+Holder:
+    load :@
+    value :int 0
+    get:
+        \value := \load()
+Probe:
+    return: int
+    run:
+        m1 :@ @(Holder\get)
+        return: 0
+Probe\run()

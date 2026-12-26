@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Navigation\demo() != 2
+            return: 1
+        return: 0

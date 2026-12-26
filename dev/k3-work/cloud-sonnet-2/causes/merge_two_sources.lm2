@@ -1,0 +1,11 @@
+Example:
+    @: base patch
+    run:
+        settings :@ (merge(base patch))
+        return: (settings; settings\width * settings\height)
+Probe:
+    return: int
+    run:
+        m1 :@ @(Example\run)
+        return: 0
+Probe\run()

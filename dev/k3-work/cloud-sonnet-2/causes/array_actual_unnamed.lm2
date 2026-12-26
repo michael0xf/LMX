@@ -1,0 +1,13 @@
+Max:
+    values :[]int
+    return: int
+    calculate:
+        return: length(values)
+Cached:
+    values :@ 0
+Probe:
+    state :@Cached @Cached
+    return: int
+    run:
+        return: Max\calculate(state\values)
+Probe\run()

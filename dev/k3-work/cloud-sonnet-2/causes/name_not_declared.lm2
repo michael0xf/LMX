@@ -1,0 +1,11 @@
+Box:
+    exchange :@
+    return: int
+    buy:
+        return: exchange(endpoint := 1)
+Probe:
+    return: int
+    run:
+        m1 :@ @(Box\buy)
+        return: 0
+Probe\run()

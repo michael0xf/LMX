@@ -1,0 +1,16 @@
+# case	wrapper	files (from docs/spec)
+01-004	cases/zero/01-004.lm2	patterns/01_ui_and_navigation/examples/lmx/004_flux_redux.lm3
+01-035	cases/zero/01-035.lm2	patterns/01_ui_and_navigation/examples/lmx/035_front_controller.lm3
+01-036	cases/zero/01-036.lm2	patterns/01_ui_and_navigation/examples/lmx/036_page_controller.lm3
+01-037	cases/zero/01-037.lm2	patterns/01_ui_and_navigation/examples/lmx/037_application_controller.lm3
+02-005	cases/zero/02-005.lm2	patterns/02_architecture_and_boundaries/examples/lmx/005_layered_architecture.lm3
+02-014	cases/zero/02-014.lm2	patterns/02_architecture_and_boundaries/examples/lmx/014_blackboard.lm3
+02-046	cases/zero/02-046.lm2	patterns/02_architecture_and_boundaries/examples/lmx/046_anti_corruption_layer.lm3
+02-047	cases/zero/02-047.lm2	patterns/02_architecture_and_boundaries/examples/lmx/047_strangler_fig.lm3
+hs-H02	cases/zero/hs-H02.lm2	comparision/haskell_comparision/source/lmx/H02.lm3
+hs-H02p	cases/zero/hs-H02p.lm2	comparision/haskell_comparision/source/lmx/procedural/H02.lm3
+hs-H06	cases/zero/hs-H06.lm2	comparision/haskell_comparision/source/lmx/H06.lm3
+hs-H06p	cases/zero/hs-H06p.lm2	comparision/haskell_comparision/source/lmx/procedural/H06.lm3
+hs-H09	cases/zero/hs-H09.lm2	comparision/haskell_comparision/source/lmx/H09.lm3
+hs-R04	cases/zero/hs-R04.lm2	comparision/haskell_comparision/source/lmx/R04.lm3
+hs-R06a	cases/zero/hs-R06a.lm2	comparision/haskell_comparision/source/lmx/R06a.lm3

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: SharingProbe\run() != 2107
+            return: 1
+        return: 0

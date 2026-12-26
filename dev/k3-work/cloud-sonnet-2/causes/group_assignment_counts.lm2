@@ -1,0 +1,10 @@
+Pair:
+    int: left 1, right 2
+Probe:
+    a :int 0
+    b :int 0
+    return: int
+    run:
+        (a b) := (copy(@Pair))
+        return: a
+Probe\run()

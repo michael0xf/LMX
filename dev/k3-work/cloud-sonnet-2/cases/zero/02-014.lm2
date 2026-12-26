@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Experts\demo() != 10
+            return: 1
+        return: 0

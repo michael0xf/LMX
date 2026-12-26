@@ -1,0 +1,12 @@
+ZProbe:
+    return: int
+    run:
+        if: BulkheadMessage\acquire() != 1
+            return: 1
+        if: BulkheadMessage\acquire() != 0
+            return: 2
+        if: BulkheadMessage\release() != 1
+            return: 3
+        if: BulkheadMessage\acquire() != 1
+            return: 4
+        return: 0

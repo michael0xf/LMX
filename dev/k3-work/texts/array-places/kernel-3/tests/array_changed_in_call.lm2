@@ -1,0 +1,17 @@
+# the method changes the graph by a path: its own Array is that of the entry of the call, the next call sees the change
+ArrayChangedInCall:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2] + (cast: (int) length(xs))
+            put:
+                Box\xs[0] := 0
+                return: xs[0]
+        ---
+    return: int
+    run:
+        return: Box\sum\put() + Box\sum\all()
+end: ArrayChangedInCall

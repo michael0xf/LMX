@@ -1,0 +1,16 @@
+# a store through the address of an element before the call is seen
+ArrayChangedByAddress:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2] + (cast: (int) length(xs))
+        ---
+    return: int
+    run:
+        q :@int @(Box\xs[1])
+        q@ := 0
+        return: Box\sum\all()
+end: ArrayChangedByAddress

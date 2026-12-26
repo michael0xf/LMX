@@ -1,0 +1,14 @@
+# an Array that the program only reads is handed as it stands in the graph; `length(xs)` in the method
+ArrayOnlyRead:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2] + (cast: (int) length(xs))
+        ---
+    return: int
+    run:
+        return: Box\sum\all()
+end: ArrayOnlyRead

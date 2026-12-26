@@ -10,5 +10,5 @@ By Opus's order: Array places behind a pointer. What was found before any code, 
 | ya5 | `Box\xs[1]` | refused by words, «this kind of path step is not written yet» |
 
 So it is not of view-methods: the direct call has the same gap, and it comes first.
-Cause of the first: the place of the owner is handed as the hidden formal `lm_xs :@[3]int`, a pointer to an Array, and the printer of a C signature (`L1EmitDecl\signature_text`) answers nothing for it; the thunks stop there.
+Cause of the first, as far as seen: the printer of a C signature (`L1EmitDecl\signature_text`) answers nothing for the group, and the thunks stop there (`arena_module_to_int\listed`). I take it to be the hidden formal of the Array, `lm_xs :@[3]int`; the text of the unit was not looked at yet.
 Order: (1) words instead of C that does not build; (2) the hidden formal of an Array and the call's own copy of it (LMX_semantics 17.2: the call owns the place, the graph is not written); (3) `S\xs[i]` and `(S\xs)[i]` as reads of the graph; (4) both behind a pointer.

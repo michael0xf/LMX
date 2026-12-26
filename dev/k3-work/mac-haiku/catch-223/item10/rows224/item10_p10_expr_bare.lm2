@@ -1,0 +1,16 @@
+# Row p10 (item 10, the expression road): a bare name under const written by ++ inside an expression, `t := value++`.
+# Expected: refused on both roads with the words of the bare name. Today's base: the expression road of a bare name may be open.
+Frame:
+    const:
+        value :int 10
+    return: int
+    bump:
+        t :int 0
+        t := value++
+        return: t
+Probe:
+    return: int
+    run:
+        if: Frame\bump() != 10
+            return: 1
+        return: 0

@@ -1,0 +1,95 @@
+--- base/kernel/walk.lm2
++++ patched/kernel/walk.lm2
+@@ -9903,6 +9903,9 @@
+                     while: each_named < named_count
+                         if: Printer\arena_place\field(arena written + each_named) = Printer\field\atom && Walk\state_name_to_int_const\bound(state Names\arena_slot\lookup(arena written + each_named)) != 0
+                             state\wanted := Names\arena_slot\lookup(arena written + each_named)
++                            return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
++                        # a composite occurrence written by name asks the binding it selects the same question (one method, state_met_to_int_const)
++                        if: Printer\arena_place\field(arena written + each_named) = Printer\field\composite && Walk\state_slot_to_int_const\bound(state written + each_named) != 0
+                             return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                         each_named := each_named + 1U
+                 # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+@@ -14499,11 +14502,36 @@
+                 met :c.NameHit sys.c\zero(c.NameHit)
+                 found :int Walk\state_into_to_int\find(state @met)
+                 state\wanted := kept
+-                if: (found != 1 && found != 2) || met\owner = 0
++                if: found != 1 && found != 2
+                     return: 0
++                return: Walk\state_met_to_int_const\bound(state @met)
++        ---
++        # the question of const asked by the binding that a name or an occurrence selects (met): 1 where it stands in a `const:` block (LMX_semantics :1648, :1653)
++        state_met_to_int_const:
++            state :@WalkState
++            met :@NameHit
++            return: int
++            bound:
++                if: met\owner = 0
++                    return: 0
++                arena :@KernelArena state\arena
+                 label :@KernelLmx Names\arena_address\lookup(arena (cast: (@) met\owner))
+                 return: (cast: (int) (label != 0 && Printer\arena_name_word\equals(arena label "const") != 0))
+         ---
++        # a composite occurrence `(i)name` written by name: 1 where the binding it selects stands in a `const:` block, the same question a bare name asks
++        state_slot_to_int_const:
++            state :@WalkState
++            slot :@@
++            return: int
++            bound:
++                kept :@KernelLmx state\wanted
++                chosen :c.NameHit sys.c\zero(c.NameHit)
++                asked :int Walk\state_slot_into_to_int\occurrence(state slot @chosen)
++                state\wanted := kept
++                if: asked != 1 && asked != 4 && asked != 5
++                    return: 0
++                return: Walk\state_met_to_int_const\bound(state @chosen)
++        ---
+         state_name_to_int:
+             state :@WalkState
+             holder :@KernelLmx
+@@ -15819,6 +15847,11 @@
+                     return: 1
+                 if: field = Printer\field\group
+                     return: 0
++                # a composite occurrence `(i)name` is a place where it selects a local, the question its reading asks (chosen_occurrence; LMX_semantics :2275)
++                if: field = Printer\field\composite
++                    chosen :c.NameHit sys.c\zero(c.NameHit)
++                    asked_here :int Walk\state_slot_into_to_int\occurrence(state unwrapped @chosen)
++                    return: (cast: (int) (asked_here = 1 || asked_here = 4 || asked_here = 5))
+                 if: field != Printer\field\frame && field != Printer\field\square
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena unwrapped)
+--- base/kernel/interpreter.lm2
++++ patched/kernel/interpreter.lm2
+@@ -2454,7 +2454,7 @@
+             return: int
+             # 1 where the bare name at cell writes a const binding, as the translator's walk tells it (LMX_semantics :1640, :1648)
+             bound:
+-                if: Printer\arena_place\field(state\arena cell) != Printer\field\atom
++                if: Printer\arena_place\field(state\arena cell) != Printer\field\atom && Printer\arena_place\field(state\arena cell) != Printer\field\composite
+                     return: 0
+                 if: state\bound_cells = 0
+                     state\bound_cells := (cast: (@@) Memory\count_size\allocate(2048U sizeof(@)))
+@@ -2465,7 +2465,7 @@
+                 if: state\bound_cells[at + at] = (cast: (@) cell)
+                     return: (cast: (int) (state\bound_cells[at + at + 1U] != 0))
+                 here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(state\arena cell))
+-                if: here != 0 && state\frame != 0 && state\running_block != 0
++                if: here != 0 && state\frame != 0 && state\running_block != 0 && Printer\arena_place\field(state\arena cell) = Printer\field\atom
+                     slots :@@ (cast: (@@) state\frame\places\storage)
+                     if: here >= slots && here < slots + state\frame\used
+                         declarer :@@ (cast: (@@) state\frame\declarers[(cast: (size_t) (here - slots))])
+@@ -2511,7 +2511,11 @@
+                 walking\index := 0U
+                 if: walking\list != 0
+                     walking\index := length(walking\list)
+-                answer :int Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
++                answer :int 0
++                if: Printer\arena_place\field(state\arena cell) = Printer\field\atom
++                    answer := Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
++                if: Printer\arena_place\field(state\arena cell) = Printer\field\composite
++                    answer := Walk\state_slot_to_int_const\bound(walking cell)
+                 walking\list := kept_list
+                 walking\index := kept_index
+                 state\bound_cells[at + at] := (cast: (@) cell)

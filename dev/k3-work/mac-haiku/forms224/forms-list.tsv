@@ -1,0 +1,76 @@
+form_id	form_text	the_road_in_the_list	program
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/01b.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/02a.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/02b.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/03a.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/03b.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/04a.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/04b.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/05a.lm2
+F1	a pointer place takes a target of its Model's own layout	trans	dev/k3-work/astra-web/books/s1430/05b.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/02a.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/02b.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/03a.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/03b.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/04a.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/04b.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/05a.lm2
+F1i	a place of this TYPE is not interpreted yet: @Model	interp	dev/k3-work/astra-web/books/s1430/05b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/g0653/01b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s0405/01a.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s0405/01b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s0476/02b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s0983/01b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s1913/03a.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s1913/03b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s2499/02a.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s2499/02b.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s2542/01a.lm2
+F2	a path that names no one value	interp	dev/k3-work/astra-web/books/s2542/01b.lm2
+F2b	a path whose Structure is not found	interp	dev/k3-work/astra-web/books/g1138/01b.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s1548/01a.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s1548/01b.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s1548/02a.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s1548/02b.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s2922/02a.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s2922/02b.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s3145/01a.lm2
+F3	This form of satisfies	trans	dev/k3-work/astra-web/books/s3145/01b.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s1548/01a.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s1548/01b.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s1548/02a.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s1548/02b.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s2922/02a.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s2922/02b.lm2
+F3i	this form of satisfies is not interpreted yet	interp	dev/k3-work/astra-web/books/s3145/01a.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/g0941/01a.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/g0941/01b.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/s2046/03a.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/s2046/03b.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/s2046/04b.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/s2092/01a.lm2
+F4	An Array of Structures is not written in this declaration form	trans	dev/k3-work/astra-web/books/s2092/01b.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s0115/02b.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s0710/01a.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s1140/04a.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s1140/04b.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s1140/05a.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s1140/05b.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s2402/02a.lm2
+F5	an operation of this sign is not interpreted yet	interp	dev/k3-work/astra-web/books/s2402/02b.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/g0653/01b.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s0476/02b.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s1913/03a.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s1913/03b.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s2499/02a.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s2499/02b.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s2542/01a.lm2
+F6	A step names no Structure	trans	dev/k3-work/astra-web/books/s2542/01b.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/g0728/03a.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/g0728/03b.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s0377/01a.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s0377/01b.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s0377/02a.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s0377/02b.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s2255/03b.lm2
+F6b	A call of a method reached through a path	trans	dev/k3-work/astra-web/books/s2933/01a.lm2

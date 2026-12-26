@@ -1,0 +1,16 @@
+# Row p9 (item 10, the expression road): an assignment inside an expression under const, with a composite occurrence `t := (0)field++`.
+# Expected: refused on both roads with the words of the bare name (the same rule on the expression road). Today's base: may be accepted.
+Pair:
+    const:
+        field :int 10
+    return: int
+    step:
+        t :int 0
+        t := (0)field++
+        return: t
+Probe:
+    return: int
+    run:
+        if: Pair\step() != 10
+            return: 1
+        return: 0

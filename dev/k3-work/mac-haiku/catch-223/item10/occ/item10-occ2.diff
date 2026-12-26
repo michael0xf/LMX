@@ -1,0 +1,138 @@
+--- build/mac-haiku/k224-from-mac-opus/kernel/walk.lm2	2026-12-26 18:28:10
++++ build/mac-haiku/item10-occ2-root/kernel/walk.lm2	2026-12-26 19:34:00
+@@ -9904,6 +9904,9 @@
+                         if: Printer\arena_place\field(arena written + each_named) = Printer\field\atom && Walk\state_name_to_int_const\bound(state Names\arena_slot\lookup(arena written + each_named)) != 0
+                             state\wanted := Names\arena_slot\lookup(arena written + each_named)
+                             return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
++                        # a composite occurrence, or a group that wraps one, written by name: the same question (state_slot_const_written)
++                        if: Walk\state_slot_const_written(state written + each_named) != 0
++                            return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                         each_named := each_named + 1U
+                 # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+                 if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+@@ -14499,10 +14502,49 @@
+                 met :c.NameHit sys.c\zero(c.NameHit)
+                 found :int Walk\state_into_to_int\find(state @met)
+                 state\wanted := kept
+-                if: (found != 1 && found != 2) || met\owner = 0
++                if: found != 1 && found != 2
+                     return: 0
++                return: Walk\state_met_to_int_const\bound(state @met)
++        ---
++        # the question of const asked by the binding that a name or an occurrence selects (met): 1 where it stands in a `const:` block (LMX_semantics :1648, :1653)
++        state_met_to_int_const:
++            state :@WalkState
++            met :@NameHit
++            return: int
++            bound:
++                if: met\owner = 0
++                    return: 0
++                arena :@KernelArena state\arena
+                 label :@KernelLmx Names\arena_address\lookup(arena (cast: (@) met\owner))
+                 return: (cast: (int) (label != 0 && Printer\arena_name_word\equals(arena label "const") != 0))
++        ---
++        # a composite occurrence `(i)name` written by name: 1 where the binding it selects stands in a `const:` block, the same question a bare name asks
++        state_slot_to_int_const:
++            state :@WalkState
++            slot :@@
++            return: int
++            bound:
++                kept :@KernelLmx state\wanted
++                chosen :c.NameHit sys.c\zero(c.NameHit)
++                asked :int Walk\state_slot_into_to_int\occurrence(state slot @chosen)
++                state\wanted := kept
++                if: asked != 1 && asked != 4 && asked != 5
++                    return: 0
++                return: Walk\state_met_to_int_const\bound(state @chosen)
++        ---
++        # whether a write at slot stands on a const binding: a bare name or a composite, or a group wrapping one (its leaf); the one question each road that writes asks
++        state_slot_const_written:
++            state :@WalkState
++            slot :@@
++            return: int
++            const_written:
++                arena :@KernelArena state\arena
++                leaf :@@ Walk\state_grouped_to_ref_ref\left(state slot)
++                if: Printer\arena_place\field(arena leaf) = Printer\field\atom
++                    return: Walk\state_name_to_int_const\bound(state Names\arena_slot\lookup(arena leaf))
++                if: Printer\arena_place\field(arena leaf) = Printer\field\composite
++                    return: Walk\state_slot_to_int_const\bound(state leaf)
++                return: 0
+         ---
+         state_name_to_int:
+             state :@WalkState
+@@ -15819,6 +15861,11 @@
+                     return: 1
+                 if: field = Printer\field\group
+                     return: 0
++                # a composite occurrence `(i)name` is a place where it selects a local, the question its reading asks (chosen_occurrence; LMX_semantics :2275)
++                if: field = Printer\field\composite
++                    chosen :c.NameHit sys.c\zero(c.NameHit)
++                    asked_here :int Walk\state_slot_into_to_int\occurrence(state unwrapped @chosen)
++                    return: (cast: (int) (asked_here = 1 || asked_here = 4 || asked_here = 5))
+                 if: field != Printer\field\frame && field != Printer\field\square
+                     return: 0
+                 name :@KernelLmx Names\arena_slot\lookup(arena unwrapped)
+@@ -17034,6 +17081,9 @@
+                     if: kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
+                         out\type := 0
+                         state\rule := "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C99 6.5.16)"
++                    # an assignment inside an expression under const: the same question as the statement road (state_slot_const_written)
++                    if: outcome = 0 && kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) != 0 && Walk\state_slot_const_written(state operands) != 0
++                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                     # a compound assignment `a op= b` has a TYPE where `a op b` has one and the place takes it (html #compound-assign: it computes with the old value and the right side, then stores
+                     # under the rules of :=; C99 6.5.16.2): the slice assignment, the power and the signature are forms not written yet, as ** is
+                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name ":=") = 0
+@@ -17109,6 +17159,9 @@
+                     if: (kind = Operations\kinds\address || kind = Operations\kinds\increment) && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
+                         out\type := 0
+                         state\rule := "the operand of @ before it and of ++ and -- is a place (CORE 5: an operation consumes each occurrence as a value or a place by its contract; C99 6.5.2.4, 6.5.3.1, 6.5.3.2)"
++                    # the prefix operand under const: the same question as the statement road (state_slot_const_written)
++                    if: kind = Operations\kinds\increment && outcome = 0 && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0 && Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
++                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                 state\top := state\top - 1U
+                 return: outcome
+             # an operation of one operand after it: an increment, or the dereference `p@`; the operand is walked, then the TYPE is made of its TYPE
+@@ -17132,6 +17185,9 @@
+                     if: kind = Operations\kinds\increment && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) = 0
+                         out\type := 0
+                         state\rule := "the operand of ++ and -- after it is a place (CORE 5; C99 6.5.2.4)"
++                    # the suffix operand under const: the same question as the statement road (state_slot_const_written)
++                    if: kind = Operations\kinds\increment && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0 && Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
++                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                 state\top := state\top - 1U
+                 return: outcome
+             # the conditional of three positions, the condition and the two branches: the three are walked, an Array among them is a form that is not written yet, the branches take the TYPE the other gives a
+--- build/mac-haiku/k224-from-mac-opus/kernel/interpreter.lm2	2026-12-26 18:28:10
++++ build/mac-haiku/item10-occ2-root/kernel/interpreter.lm2	2026-12-26 19:34:00
+@@ -2454,7 +2454,7 @@
+             return: int
+             # 1 where the bare name at cell writes a const binding, as the translator's walk tells it (LMX_semantics :1640, :1648)
+             bound:
+-                if: Printer\arena_place\field(state\arena cell) != Printer\field\atom
++                if: Printer\arena_place\field(state\arena cell) != Printer\field\atom && Printer\arena_place\field(state\arena cell) != Printer\field\composite
+                     return: 0
+                 if: state\bound_cells = 0
+                     state\bound_cells := (cast: (@@) Memory\count_size\allocate(2048U sizeof(@)))
+@@ -2465,7 +2465,7 @@
+                 if: state\bound_cells[at + at] = (cast: (@) cell)
+                     return: (cast: (int) (state\bound_cells[at + at + 1U] != 0))
+                 here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(state\arena cell))
+-                if: here != 0 && state\frame != 0 && state\running_block != 0
++                if: here != 0 && state\frame != 0 && state\running_block != 0 && Printer\arena_place\field(state\arena cell) = Printer\field\atom
+                     slots :@@ (cast: (@@) state\frame\places\storage)
+                     if: here >= slots && here < slots + state\frame\used
+                         declarer :@@ (cast: (@@) state\frame\declarers[(cast: (size_t) (here - slots))])
+@@ -2511,7 +2511,11 @@
+                 walking\index := 0U
+                 if: walking\list != 0
+                     walking\index := length(walking\list)
+-                answer :int Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
++                answer :int 0
++                if: Printer\arena_place\field(state\arena cell) = Printer\field\atom
++                    answer := Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
++                if: Printer\arena_place\field(state\arena cell) = Printer\field\composite
++                    answer := Walk\state_slot_to_int_const\bound(walking cell)
+                 walking\list := kept_list
+                 walking\index := kept_index
+                 state\bound_cells[at + at] := (cast: (@) cell)

@@ -17473,6 +17473,145 @@ immutable:
                             member := member + 1U
                 return: 0
         ---
+        # WHAT OF THE KERNEL THE TRANSLATOR WRITES CALLS INTO, listed here once: whole modules, and of `Thread` and `Types` the groups that are called (other methods of those two are not
+        # translated in a program's unit). `library` finds a method only in what stands here, so that a call into anything else is refused at once. A product that carries SLJIT carries
+        # every method of each entry (Unit), because a text translated while it runs may call any.
+        size_t_to_ref_char:
+            at :size_t
+            return: @char
+            carried:
+                if: at = 0U
+                    return: "Arrays"
+                if: at = 1U
+                    return: "Records"
+                if: at = 2U
+                    return: "RuntimeRecords"
+                if: at = 3U
+                    return: "Calls"
+                if: at = 4U
+                    return: "Turn"
+                if: at = 5U
+                    return: "Memory"
+                if: at = 6U
+                    return: "Exchange"
+                if: at = 7U
+                    return: "Platform"
+                if: at = 8U
+                    return: "number\\decimal"
+                if: at = 9U
+                    return: "number\\bigint"
+                if: at = 10U
+                    return: "number\\real"
+                if: at = 11U
+                    return: "number\\power"
+                if: at = 12U
+                    return: "number\\power\\case"
+                return: 0
+        ---
+        size_t_to_ref_char_group:
+            at :size_t
+            return: @char
+            carried:
+                if: at = 0U
+                    return: "Thread\\item_to_ref_KernelArena"
+                if: at = 1U
+                    return: "Thread\\ref_lmx"
+                if: at = 2U
+                    return: "Thread\\item_to_ref_lmx"
+                if: at = 3U
+                    return: "Thread\\work_to_int"
+                if: at = 4U
+                    return: "Types\\arena_to_ref_lmx"
+                return: 0
+        ---
+        # 1 where the module at the path word, or its group, is listed
+        text_text_to_int:
+            word :@char
+            group :@char
+            return: int
+            listed:
+                at :size_t 0U
+                while: Walk\size_t_to_ref_char\carried(at) != 0
+                    if: c.strcmp(word Walk\size_t_to_ref_char\carried(at)) = 0
+                        return: 1
+                    at := at + 1U
+                size :size_t Memory\text\measure(word)
+                at := 0U
+                while: Walk\size_t_to_ref_char_group\carried(at) != 0
+                    held :@char Walk\size_t_to_ref_char_group\carried(at)
+                    if: c.strncmp(word held size) = 0 && held[size] = '\\' && c.strcmp(group held + size + 1U) = 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        # every method of every group of node, as `library` and the native rows take them (a method is a member of a group with CODE), is put on the work list of the unit; node
+        # is a module (depth 1) or one group (depth 0); 0, 1 where memory is short
+        state_holder_depth_to_int:
+            state :@WalkState
+            node :@KernelLmx
+            depth :int
+            return: int
+            marked:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                        continue
+                    if: depth > 0
+                        if: Walk\state_holder_depth_to_int\marked(state (cast: (@KernelLmx) slot@) (depth - 1)) != 0
+                            return: 1
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "return") != 0 || Unit\state_slot_to_int\method(state slot) = 0
+                        continue
+                    state\callee := (cast: (@KernelLmx) slot@)
+                    if: Walk\state_to_int\reached(state) != 0
+                        return: 1
+                    state\callee := 0
+                return: 0
+        ---
+        # the module at the path word below top: the words are parted by `\`, the first is a group of top, each next one a member of the last; 0 where there is none
+        arena_holder_text_to_ref_lmx:
+            arena :@KernelArena
+            top :@KernelLmx
+            word :@char
+            return: @KernelLmx
+            module:
+                found :@KernelLmx 0
+                start :@char word
+                more :int 1
+                while: more != 0
+                    size :size_t 0U
+                    while: start[size] != '\0' && start[size] != '\\'
+                        size := size + 1U
+                    piece :@KernelLmx Names\arena_bytes_count\intern(arena start size)
+                    next :@KernelLmx 0
+                    if: found = 0
+                        slot_here :@@ Walk\arena_named_to_ref_ref\found(arena top piece)
+                        if: slot_here != 0
+                            if: Printer\arena_place\field(arena slot_here) = Printer\field\frame && Names\arena_slot\lookup(arena slot_here) = piece
+                                next := (cast: (@KernelLmx) slot_here@)
+                            ---
+                        ---
+                    else:
+                        above :@@ (cast: (@@) found\storage)
+                        at :size_t 0U
+                        while: at < length(found) && next = 0
+                            if: Printer\arena_place\field(arena above + at) = Printer\field\frame && Names\arena_slot\lookup(arena above + at) = piece
+                                next := (cast: (@KernelLmx) (above + at)@)
+                            at := at + 1U
+                        ---
+                    if: next = 0
+                        return: 0
+                    found := next
+                    if: start[size] = '\0'
+                        more := 0
+                    else:
+                        start := start + size + 1U
+                return: found
+        ---
         state_text_text_to_ref_lmx:
             state :@WalkState
             module_word :@char
@@ -17482,7 +17621,7 @@ immutable:
             library:
                 arena :@KernelArena state\arena
                 top :@KernelLmx state\method
-                if: top = 0
+                if: top = 0 || Walk\text_text_to_int\listed(module_word group_word) = 0
                     return: 0
                 while: top\parent != 0
                     top := top\parent
@@ -17509,42 +17648,13 @@ immutable:
             library:
                 arena :@KernelArena state\arena
                 top :@KernelLmx state\method
-                if: top = 0
+                if: top = 0 || Walk\text_text_to_int\listed(module_word group_word) = 0
                     return: 0
                 while: top\parent != 0
                     top := top\parent
-                # the words of the path of the module, parted by `\`: the first is a group of the root, each next one a member of the last
-                module :@KernelLmx 0
-                start :@char module_word
-                more :int 1
-                while: more != 0
-                    size :size_t 0U
-                    while: start[size] != '\0' && start[size] != '\\'
-                        size := size + 1U
-                    piece :@KernelLmx Names\arena_bytes_count\intern(arena start size)
-                    next :@KernelLmx 0
-                    if: module = 0
-                        slot_here :@@ Walk\arena_named_to_ref_ref\found(arena top piece)
-                        if: slot_here != 0
-                            if: Printer\arena_place\field(arena slot_here) = Printer\field\frame && Names\arena_slot\lookup(arena slot_here) = piece
-                                next := (cast: (@KernelLmx) slot_here@)
-                            ---
-                        ---
-                    else:
-                        above :@@ (cast: (@@) module\storage)
-                        at :size_t 0U
-                        while: at < length(module) && next = 0
-                            if: Printer\arena_place\field(arena above + at) = Printer\field\frame && Names\arena_slot\lookup(arena above + at) = piece
-                                next := (cast: (@KernelLmx) (above + at)@)
-                            at := at + 1U
-                        ---
-                    if: next = 0
-                        return: 0
-                    module := next
-                    if: start[size] = '\0'
-                        more := 0
-                    else:
-                        start := start + size + 1U
+                module :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena top module_word)
+                if: module = 0
+                    return: 0
                 members :@@ (cast: (@@) module\storage)
                 member :size_t 0U
                 while: member < length(module)

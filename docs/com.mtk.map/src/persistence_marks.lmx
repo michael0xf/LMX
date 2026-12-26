@@ -27,6 +27,25 @@ MapSavedAnchor:
     partnerId :int 0
     spanId :int 0
 
+# Called on both ends before rebuilding the two backlinks of a Tag.
+MapSavedPair:
+    mark :@MapSavedAnchor
+    otherId :int
+    partner :int
+    scope :int
+    span :int
+    role :int
+    position :int
+    return: int
+    matches:
+        if: mark\id = otherId || mark\partnerId != otherId || partner != mark\id
+            return: 0
+        if: mark\scopeId != scope || mark\spanId = 0 || mark\spanId != span
+            return: 0
+        if: mark\role = 1
+            return: role = 2 && mark\position <= position
+        return: mark\role = 2 && role = 1 && position <= mark\position
+
 MapSaveScope:
     snapshot :@
     scope :@

@@ -1,0 +1,106 @@
+MixMissingIdentity:
+    ids :@[]@int
+    objects :@[]@
+    target :int
+    return: int
+    check:
+        unexpected :@ MapSnapshotResolve\resolve(ids objects target)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+
+MixStorageForms:
+    return: int
+    check:
+        # An imported table has new local addresses, indexed by saved IDs.
+        one :int 31
+        two :int 74
+        ids :[]@int [@two @one]
+        objects :[]@ [@MapItemModel @MapTagModel]
+        first :@ MapSnapshotResolve\resolve(@ids @objects 74)
+        second :@ MapSnapshotResolve\resolve(@ids @objects 74)
+        item :@ @MapItemModel
+        if: first != item || second != first
+            return: 70
+        if: MapSnapshotResolve\resolve(@ids @objects 31) = first
+            return: 71
+        if: MixMissingIdentity\check(@ids @objects 41) != 1
+            return: 72
+        if: MixMissingIdentity\check(@ids @objects 0) != 1
+            return: 73
+        short :[]@ [@MapItemModel]
+        if: MixMissingIdentity\check(@ids @short 74) != 1
+            return: 74
+        begin :int 0
+        checked :int 0
+        while: begin <= 12
+            end :int begin
+            while: end <= 12
+                cut :int 0
+                while: cut <= 12
+                    left :int 0
+                    right :int 0
+                    i :int begin
+                    while: i < end
+                        if: i < cut
+                            left += 1
+                        else:
+                            right += 1
+                        i += 1
+                    expected :int (begin >= cut)
+                    if: left > 0 && right > 0
+                        expected := -1
+                    if: MapCutSide\side(begin end cut) != expected
+                        return: 75
+                    # A paired closing Var is itself a point. It cannot
+                    # follow a nonempty Tag left if cut equals end.
+                    if: expected >= 0
+                        together :int (end < cut || begin >= cut)
+                        if: MapCutLink\stays(expected end cut) != together
+                            return: 85
+                    checked += 1
+                    cut += 1
+                end += 1
+            begin += 1
+        if: checked != 1183 || MapCutSide\side(4 3 1) != -1
+            return: 76
+        return: MixPairRows\check()
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 77
+
+MixPairRows:
+    return: int
+    check:
+        a :@MapSavedAnchor @MapSavedAnchor
+        a\id := 12
+        a\partnerId := 14
+        a\spanId := 19
+        a\position := 3
+        a\role := 1
+        while: a\role <= 3
+            role :int 1
+            while: role <= 3
+                expected :int (a\role + role = 3)
+                if: MapSavedPair\matches(a 14 12 0 19 role 3) != expected
+                    return: 78
+                role += 1
+            a\role += 1
+        a\role := 2
+        if: MapSavedPair\matches(a 14 12 0 19 1 2) != 1
+            return: 79
+        a\role := 1
+        if: MapSavedPair\matches(a 14 12 0 19 2 2) != 0
+            return: 80
+        if: MapSavedPair\matches(a 14 12 9 19 2 7) != 0
+            return: 81
+        if: MapSavedPair\matches(a 14 14 0 19 2 7) != 0
+            return: 82
+        if: MapSavedPair\matches(a 14 12 0 20 2 7) != 0
+            return: 83
+        if: MapSavedPair\matches(a 14 12 0 19 2 7) != 1
+            return: 84
+        return: 0

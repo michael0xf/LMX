@@ -14,6 +14,9 @@ MixForms:
         status := MixTagForms\check()
         if: status != 0
             return: status
+        status := MixStorageForms\check()
+        if: status != 0
+            return: status
         hi :int 2147483647
         lo :int (-2147483647 - 1)
         n :int -1

@@ -1,0 +1,2 @@
+numeral_octal	numeral_octal.lm2	NumeralOctal\run	refused:11 no number: C99 reads an octal numeral of the digits 0 to 7 and `0x` with hex digits (LMX_grammar :197, :210) 08	a malformed numeral is said so
+numeral_good	numeral_good.lm2	NumeralOctalGood\run	0	octal and hex numerals

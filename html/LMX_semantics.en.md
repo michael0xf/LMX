@@ -530,7 +530,7 @@ An atom stream is LMX storage, an Array of pointers, and is not itself an expres
 
 Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
 
-The parser identifies occurrences and nested groups. At runtime the receiving method determines which selected inputs it needs and in what role. Unused inputs remain unevaluated. The following rules explain how evaluation of an Expression leaves the source graph intact.
+The parser identifies occurrences and nested groups. At runtime the receiving method determines which selected inputs it needs and in what role. Unused inputs remain unevaluated. This concerns arguments a method takes in a role and may leave aside: a retained body, a branch, a declared input's own default. An input declared with a value type needs its actual by the declaration: the actual is evaluated and admitted before the body runs, whether or not the body reads it. The following rules explain how evaluation of an Expression leaves the source graph intact.
 
 <a id="grouping-and-evaluation"></a>
 ### 6.1. Expression grouping and demand

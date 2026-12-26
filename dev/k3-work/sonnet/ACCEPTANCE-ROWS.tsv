@@ -3,3 +3,4 @@ signature_array_result	signature_array_result.lm2	Probe\run	0	two signatures wit
 signature_array_result_plain	signature_array_result_plain.lm2	Probe\run	0	the same without throws
 signature_array_result_wrapped	signature_array_result_wrapped.lm2	Lib\Probe\run	0	the same inside a module
 signature_array_result_call	signature_array_result_call.lm2	Lib\Probe\run	0	a call through a signature whose result is an Array
+type_of_places	type_of_places.lm2	Probe\run	0	type(x) as a value of Arrays and scalars in a program with no import of the kernel's layout

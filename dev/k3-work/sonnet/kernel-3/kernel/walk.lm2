@@ -13016,8 +13016,9 @@ immutable:
                 declaration :@@ 0
                 if: Printer\arena_place\field(arena asked_slot) = Printer\field\atom && Walk\state_name_cell_to_ref_lmx\primitive(state Names\arena_slot\lookup(arena asked_slot) @declaration) != 0
                     described_held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
+                    # a program that imports no layout of the kernel names no `@KernelLmx`: the reference is of the TYPE of an lmx pointer all the same, as for an input of the automatic TYPE above
                     if: described_held = 0
-                        return: Walk\state_form_to_int\note(state "call_type" "The TYPE of this call's result is not written yet in this position.")
+                        described_held := Types\arena_to_ref_lmx\lmx_pointer(arena)
                     out\sort := Operations\sorts\value
                     out\type := described_held
                     state\rule := "type(x) is of the TYPE of the header of a description (layout.lm2: @KernelLmx)"
@@ -13036,7 +13037,7 @@ immutable:
                     return: Walk\state_form_to_int\note(state "the TYPE of a value that is no Array, as a value" 0)
                 held :@KernelLmx Walk\state_head_to_ref_lmx\pointed(state Names\arena_bytes_count\intern(arena "@KernelLmx" 10U))
                 if: held = 0
-                    return: Walk\state_form_to_int\note(state "call_type" "The TYPE of this call's result is not written yet in this position.")
+                    held := Types\arena_to_ref_lmx\lmx_pointer(arena)
                 out\sort := Operations\sorts\value
                 out\type := held
                 state\rule := "type(x) is of the TYPE of the header of a description (layout.lm2: @KernelLmx)"

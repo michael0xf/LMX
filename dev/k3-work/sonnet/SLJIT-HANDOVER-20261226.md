@@ -38,7 +38,12 @@ if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_c
 `named_path` answered not 0, and the caller turns **any** outcome, a note with words or a "not reached", into 2 = "no memory or fault",
 which `translator.lm2` then reports as "stopped without a reason". The same `if: … named_path … != 0 || …: return: 2` shape stands at many
 call sites. I had not yet found which exit of `named_path` it takes (a second build with prints inside `named_path` and `reached` was
-running when the work moved to you); if it finishes I will add its line below.
+running when the work moved to you).
+
+The second build finished. The exit inside `named_path` is line 22984 of 222's `walk.lm2` (`path_name`, "THE HOLE after the name"):
+`marked_outcome := Walk\state_owner_mark_to_int\written(…)` of the callee's owner answered not 0 and `named_path` returned it; 24426
+then made 2 of it. So the thing to read is why the owner of `number\decimal\value_to_decimal\negate` cannot be marked while
+`sys.translate` runs.
 
 ## The 10 that read a place above the translated Structure
 

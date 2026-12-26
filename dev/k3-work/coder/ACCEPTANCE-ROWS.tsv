@@ -73,7 +73,7 @@ record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whos
 bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
 interpreter_bare_store	interpreter_bare_store.lm2	InterpreterBareStore\run	0	bare_at_store interpreted from its text
 sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	sys.resize, sys.reserve and sys.capacity on a dynamic Array
-sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuses sys.resize with words
+sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	a fixed Array refuses sys.resize with words at translation
 interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
 interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
 sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	a resize that moves the storage keeps the descriptor address and the elements
@@ -114,3 +114,7 @@ lit_address_default	lit_address_default.lm2	LitAddressDefault\run	0	an input who
 admit_array_model	admit_array_model.lm2	AdmitArrayModel\run	0	`@[]Model` given `@xs`: read, write and length through it
 admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	`xs` without `@` to `@[]Model`
 interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements
+sys_fixed_capacity	sys_fixed_capacity.lm2	SysFixedCapacity\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.capacity` of an Array of written extents is refused
+sys_fixed_reserve	sys_fixed_reserve.lm2	SysFixedReserve\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.reserve` of an Array of written extents is refused
+sys_fixed_resize	sys_fixed_resize.lm2	SysFixedResize\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.resize` of an Array of written extents is refused
+sys_fixed_dynamic	sys_fixed_dynamic.lm2	SysFixedDynamic\run	0	a dynamic Array still resizes, reserves and has a capacity

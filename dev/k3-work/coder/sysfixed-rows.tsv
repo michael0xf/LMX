@@ -1,0 +1,4 @@
+sys_fixed_capacity	sys_fixed_capacity.lm2	SysFixedCapacity\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.capacity` of an Array of written extents is refused
+sys_fixed_reserve	sys_fixed_reserve.lm2	SysFixedReserve\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.reserve` of an Array of written extents is refused
+sys_fixed_resize	sys_fixed_resize.lm2	SysFixedResize\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.resize` of an Array of written extents is refused
+sys_fixed_dynamic	sys_fixed_dynamic.lm2	SysFixedDynamic\run	0	a dynamic Array still resizes, reserves and has a capacity

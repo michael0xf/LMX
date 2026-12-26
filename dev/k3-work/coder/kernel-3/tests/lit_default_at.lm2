@@ -1,0 +1,16 @@
+# lit_default_at.lm2 (coder, 26 December 2026): an input whose default is the address of a Structure takes it when nothing is passed
+X:
+    n :int 5
+LitDefaultAt:
+    import: @layout
+    frame:
+        p :@ @X
+        return: int
+        seen:
+            if: p != @X
+                return: 1
+            return: 0
+    return: int
+    run:
+        return: LitDefaultAt\frame\seen()
+end: LitDefaultAt

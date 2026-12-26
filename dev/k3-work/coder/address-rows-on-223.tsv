@@ -1,0 +1,2 @@
+lit_field_address	lit_field_address.lm2	LitFieldAddress\run	0	a group field holding `@R`, read by a method
+lit_default_at	lit_default_at.lm2	LitDefaultAt\run	0	an input whose default is `@X`

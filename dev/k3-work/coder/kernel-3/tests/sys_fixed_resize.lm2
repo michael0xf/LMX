@@ -1,0 +1,9 @@
+# sys_fixed_resize.lm2 (coder, 26 December 2026): sys.resize of an Array of written extents is refused
+SysFixedResize:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        sys.resize(a, 5)
+        return: 0
+end: SysFixedResize

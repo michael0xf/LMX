@@ -30,3 +30,19 @@ new=old+'''                if: of_sys != 0 && callee_word != 0 && (Printer\\aren
 '''
 p.write_bytes(s.replace(old,new).replace('\n',nl).encode('utf-8'))
 print('applied sysfixed')
+# the programs and the rows
+HERE=pathlib.Path(__file__).resolve().parent
+TESTS=TREE/'lmx-dev/kernel-3/tests'
+rows=[r for r in (HERE/'sysfixed-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
+for r in rows:
+    f=r.split('\t')[1]
+    (TESTS/f).write_bytes((HERE/'kernel-3/tests'/f).read_bytes().replace(b'\r\n',b'\n'))
+q=TREE/'tools/lmx_dev/acceptance_cases.tsv'
+b=q.read_bytes(); nl='\r\n' if b'\r\n' in b else '\n'
+lines=b.decode('utf-8').replace('\r\n','\n').rstrip('\n').split('\n')
+# the old row waited for a stop at run: the same program is refused at translation now
+lines=['sys_array_fixed\tsys_array_fixed.lm2\tSysArrayFixed\\run\trefused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)\ta fixed Array refuses sys.resize with words at translation' if l.split('\t')[0]=='sys_array_fixed' else l for l in lines]
+have={l.split('\t')[0] for l in lines}
+lines+=[r for r in rows if r.split('\t')[0] not in have]
+q.write_bytes((nl.join(lines)+nl).encode('utf-8'))
+print('sysfixed rows written')

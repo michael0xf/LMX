@@ -80,7 +80,10 @@ MixPresence:
                 authorName := ""
             c.cJSON_AddStringToObject(out "lastAuthor" authorName)
             c.cJSON_AddNumberToObject(out "caret" h\caret)
-            c.cJSON_AddNumberToObject(out "mask" 3)
+            mask :int MixAccess.ticket\mask(doc h\peer)
+            c.cJSON_AddNumberToObject(out "mask" mask)
+            if: (mask & 2) != 0
+                MixOffers.preview\show(doc out)
             people :@c.cJSON c.cJSON_AddArrayToObject(out "people")
             since :int now - clock\ttl()
             p :@Handle MixData\State\handles
@@ -90,7 +93,7 @@ MixPresence:
                     c.cJSON_AddStringToObject(row "name" display\name(p\peer))
                     c.cJSON_AddNumberToObject(row "caret" p\caret)
                     c.cJSON_AddBoolToObject(row "self" p = h)
-                    c.cJSON_AddNumberToObject(row "mask" 3)
+                    c.cJSON_AddNumberToObject(row "mask" MixAccess.ticket\mask(doc p\peer))
                     c.cJSON_AddItemToArray(people row)
                 p := p\older
             return: out

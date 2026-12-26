@@ -82,6 +82,13 @@ MixCursor:
         args :@c.cJSON
         return: @c.cJSON
         apply:
+            if: doc\textPages
+                if: MixAccess.gate\allowed(doc peer op) = 0
+                    return: MixWire.error\make("denied" 0)
+                if: c.strcmp(op "propose") = 0
+                    return: MixOffers.propose\submit(doc peer args)
+                if: h != 0 && (c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0)
+                    return: MixOffers.decide\run(doc peer op args)
             if: doc\textPages && h != 0 && (c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0)
                 return: MixEdits.inverse\run(doc peer op args)
             if: c.strcmp(op "watch") = 0 || c.strcmp(op "fragment") = 0

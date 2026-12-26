@@ -1,0 +1,70 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Identity is the authenticated peer (including its route), never a request
+# field. Bit 8 adds proposal-only access without reusing delegation bit 4.
+MixAccess:
+    import: @MapTypes
+    level:
+        role :@char
+        return: int
+        mask:
+            if: role != 0
+                if: c.strcmp(role "none") = 0
+                    return: 0
+                if: c.strcmp(role "read") = 0
+                    return: 1
+                if: c.strcmp(role "edit") = 0
+                    return: 3
+                if: c.strcmp(role "suggest") = 0
+                    return: 9
+            return: -1
+    initial:
+        peer :@char
+        return: int
+        mask:
+            owner :@char c.getenv("LMX_WWM_SERVICE")
+            if: owner != 0 && c.strcmp(owner peer) = 0
+                return: 15
+            roles :@char c.getenv("LMX_WWM_ROLES")
+            if: roles = 0
+                if: c.strcmp(MixPresence.display\name(peer) "agent") = 0
+                    return: 1
+                return: 3
+            n :size_t c.strlen(peer)
+            while: roles[0] != 0
+                size :size_t c.strcspn(roles ",")
+                if: size > n && roles[n] = '=' && c.strncmp(roles peer n) = 0
+                    part :@char c.strndup(roles + n + 1U size - n - 1U)
+                    mask :int level\mask(part)
+                    c.free(part)
+                    if: mask > 0
+                        return: mask
+                    return: 0
+                roles := roles + size
+                if: roles[0] = ','
+                    roles := roles + 1U
+            return: 0
+    ticket:
+        doc :@Doc
+        peer :@char
+        return: int
+        mask:
+            return: initial\mask(peer)
+    gate:
+        doc :@Doc
+        peer :@char
+        op :@char
+        return: int
+        allowed:
+            if: MixJournal\State\replay
+                return: 1
+            mask :int ticket\mask(doc peer)
+            if: (mask & 1) = 0
+                return: 0
+            if: c.strcmp(op "propose") = 0
+                return: (mask & 10) != 0
+            if: c.strcmp(op "edit") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0
+                return: (mask & 2) != 0
+            return: 1

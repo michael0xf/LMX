@@ -1,0 +1,13 @@
+# WHOLE-ARRAY-TO-FIELD-20261226 (finder, для opus): присваивание целого массива полю структуры. Области: lmx-dev/kernel-3/kernel, lmx-dev/libraries, docs/com.mtk.map, tools/lm3, dev/k3-work/astra-web/books. Вид 1 — поле-массив (Structure по имени), 2 — за указателем (не найдено), 3 — поле-указатель на массив. Строки выше — счёт; ниже (#исключённые) — что проверено и не считается.
+file	line	line_text	field_declaration	source_of_right_side	kind	verified_by	note
+docs/com.mtk.map/validation/native/tag_forms.lm2	69	MapKeyModel\text := name	docs/com.mtk.map/src/values.lmx:32 `text :[]char ""` (kind 1: Array field of the Structure MapKeyModel)	tag_forms.lm2:65 `name :[]char "end:red"` (an Array, whole)	1	read (both declarations, the line)	the whole Array name is copied into the field; the field has no written extent of its own (`[]`): needs a check of what the kernel does with it
+lmx-dev/kernel-3/tests/bug1_exact.lm2	13	Box\units := @a	lmx-dev/kernel-3/tests/bug1_exact.lm2:2 `units :@[]@int 0` (kind 3: pointer to Array)	@a — address of the Array a (`a :[]@int [@n]`)	3	read (declaration, the line)	an address is written into a pointer field: the normal form, not an Array copy; this is the case that 222 loses (opus, mac-opus)
+lmx-dev/kernel-3/tests/bug1_exact_size.lm2	14	Box\units := @a	bug1_exact_size.lm2 (its Box declaration not read)	@a	3	line only	same form as bug1_exact; the declaration not read
+lmx-dev/kernel-3/tests/bug1_local_pointer.lm2	12	Box\units := @arr	bug1_local_pointer.lm2 (declaration not read)	@arr	3	line only	same form; declaration not read
+lmx-dev/kernel-3/tests/va_w1.lm2	16	Box\units := @a	va_w1.lm2 (declaration not read)	@a	3	line only	same form; declaration not read
+lmx-dev/kernel-3/tests/va_y1.lm2	14	Box\units := @a	va_y1.lm2 (declaration not read)	@a	3	line only	same form; declaration not read
+lmx-dev/kernel-3/tests/va_y2.lm2	14	Box\units := @a	va_y2.lm2 (declaration not read)	@a	3	line only	same form; declaration not read
+docs/com.mtk.map/src/bytes.lmx	28	result\units := units	docs/com.mtk.map/src/bytes.lmx:10 `units :@[]@int` (kind 3)	the parameter `units :@[]@int` of the same method (a pointer, not an Array)	3	read (the line and both declarations)	a pointer copied into a pointer field: whole pointer, not an Array element; listed because the rule names a field that is a pointer to an Array
+# excluded below
+docs/com.mtk.map/http/network/business/stock.lm2	36	item\units := n	not read as Array	n :int (scalar, stock.lm2:26)	none	read	not an Array: excluded
+docs/com.mtk.map/src/bytes.lmx	133	bytes\units := MapVector\create()	bytes.lmx:10 (kind 3)	a call, not a name or a path: excluded by the rule	none	read	a call result: excluded, not counted

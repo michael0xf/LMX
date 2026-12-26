@@ -1,0 +1,411 @@
+# tools/check_docs.py: check_links. The caller supplies the list of authored
+# documents (NUL-separated relative paths) in work/links.lst.
+DocLinkHex:
+    ch :int
+    return: int
+    value:
+        if: ch >= 48 && ch <= 57
+            return: ch - 48
+        if: ch >= 65 && ch <= 70
+            return: ch - 55
+        if: ch >= 97 && ch <= 102
+            return: ch - 87
+        return: -1
+
+DocLinkDecode:
+    p :@char
+    form :int
+    return: int
+    # Decode %xx in place. Only form fields turn + into a space.
+    # Report embedded NUL separately, so doc= cannot be truncated.
+    unquote:
+        if: form = 1
+            plus :@char c.strchr(p 43)
+            while: plus != 0
+                plus[0] := 32
+                plus := c.strchr(plus 43)
+        escape :@char c.strchr(p 37)
+        while: escape != 0
+            if: escape[1] = 0 || escape[2] = 0
+                return: 0
+            hi :int DocLinkHex\value(escape[1])
+            lo :int DocLinkHex\value(escape[2])
+            if: hi >= 0 && lo >= 0
+                octet :int hi * 16 + lo
+                if: octet = 0
+                    return: 1
+                escape[0] := octet
+                tail :@char escape + 3U
+                n :size_t c.strlen(tail)
+                c.memmove(escape + 1U tail n + 1U)
+            escape := c.strchr(escape + 1U 37)
+        return: 0
+
+DocLinkAnchor:
+    path :@char
+    target :@char
+    dest :@char
+    anchor :@char
+    viewer :int
+    return: int
+    check:
+        if: anchor[0] = 0
+            return: 0
+        size :size_t 0U
+        data :@char DocText\read(dest @size)
+        if: data = 0
+            c.printf("Missing anchor %s\n" target)
+            return: 1
+        digits :@char 0
+        if: viewer = 1
+            if: anchor[0] = 76
+                digits := anchor + 1U
+            else:
+                if: c.strstr(anchor "line-") = anchor
+                    digits := anchor + 5U
+        if: digits != 0 && digits[0] != 0
+            span :size_t c.strspn(digits "0123456789")
+            if: digits[span] = 0
+                # bytes.splitlines() counts CR, LF and CRLF only.
+                count :int 0
+                pos :size_t 0U
+                while: pos < size
+                    count := count + 1
+                    pos := pos + c.strcspn(data + pos "\r\n") + 1U
+                    # An embedded zero ends the C span, not the source line.
+                    while: pos < size && data[pos - 1U] = 0
+                        pos := pos + c.strcspn(data + pos "\r\n") + 1U
+                    if: pos < size && data[pos - 1U] = 13 && data[pos] = 10
+                        pos := pos + 1U
+                Memory\address\free(data)
+                # Bound the conversion by the actual line count. In particular,
+                # an oversized fragment must not wrap to a valid line number.
+                number :size_t 0U
+                i :size_t 0U
+                while: i < span && number <= count
+                    number := number * 10U + digits[i] - 48U
+                    i := i + 1U
+                if: number < 1 || number > count
+                    c.printf("Source line outside 1..%d in %s: %s\n" count path target)
+                    return: 1
+                return: 0
+        n :size_t c.strlen(anchor)
+        pattern :@char c.malloc(n + 6U)
+        c.snprintf(pattern n + 6U "id=\"%s\"" anchor)
+        found :@char c.strstr(data pattern)
+        c.free(pattern)
+        Memory\address\free(data)
+        if: found = 0
+            c.printf("Missing anchor %s\n" target)
+            return: 1
+        return: 0
+
+DocLinkResolve:
+    name :@char
+    dest :@char
+    return: int
+    # Path.resolve(strict=False) also resolves paths with a missing component.
+    # Keep that component until .. cancels it, resolving existing prefixes
+    # through symlinks. Keep the resolved name even on a final miss, because
+    # the viewer checks repository containment before file existence.
+    resolve:
+        actual :@char c.realpath(name dest)
+        if: actual != 0
+            return: 1
+        dest[0] := 47
+        dest[1] := 0
+        p :@char name
+        buf :[8192]char
+        while: p[0] != 0
+            n :size_t c.strcspn(p "/")
+            if: n = 2U && p[0] = 46 && p[1] = 46
+                slash :@char c.strrchr(dest 47)
+                if: slash = dest
+                    dest[1] := 0
+                else:
+                    slash[0] := 0
+            else:
+                if: n != 0U && (n != 1U || p[0] != 46)
+                    k :size_t c.strlen(dest)
+                    if: k + n + 1U >= 8192U
+                        return: 0
+                    if: k > 1U
+                        dest[k] := 47
+                        k := k + 1U
+                    c.memcpy(dest + k p n)
+                    dest[k + n] := 0
+                    actual := c.realpath(dest @buf[0])
+                    if: actual != 0
+                        length1 :size_t c.strlen(actual)
+                        c.memcpy(dest actual length1 + 1U)
+            p := p + n
+            if: p[0] != 0
+                p := p + 1U
+        result :int c.access(dest 0)
+        if: result != 0
+            return: 0
+        return: 1
+
+DocLinkFile:
+    path :@char
+    return: int
+    # Viewer links require a file, while ordinary links can name directories.
+    exists:
+        test :int c.access(path 0)
+        if: test != 0
+            return: 0
+        dir :@ c.opendir(path)
+        if: dir != 0
+            c.closedir(dir)
+            return: 0
+        return: 1
+
+DocLinkViewer:
+    root :@char
+    path :@char
+    target :@char
+    dest :@char
+    query :@char
+    anchor :@char
+    return: int
+    check:
+        # parse_qs(keep_blank_values=True), including bare and repeated keys.
+        doc :@char 0
+        invalid :int 0
+        duplicate :int 0
+        key :@char query
+        while: key != 0
+            rest :@char c.strchr(key 38)
+            if: rest != 0
+                rest[0] := 0
+                rest := rest + 1U
+            value :@char c.strchr(key 61)
+            if: value != 0
+                value[0] := 0
+                value := value + 1U
+            else:
+                value := key + c.strlen(key)
+            bad :int DocLinkDecode\unquote(key 1)
+            same :int c.strcmp(key "doc")
+            if: bad = 0 && same = 0
+                if: doc != 0
+                    duplicate := 1
+                doc := value
+                invalid := DocLinkDecode\unquote(doc 1)
+            key := rest
+        if: doc = 0
+            return: DocLinkAnchor\check(path target dest anchor 0)
+        if: DocLinkFile\exists(dest) = 0
+            c.printf("Broken viewer link in %s: %s\n" path target)
+            return: 1
+        if: duplicate = 1 || doc[0] = 0
+            c.printf("Ambiguous or empty viewer document in %s: %s\n" path target)
+            return: 1
+        back :@char c.strchr(doc 92)
+        if: invalid = 1 || back != 0
+            c.printf("Invalid viewer document in %s: %s\n" path target)
+            return: 1
+        if: doc[0] = 47
+            c.printf("Viewer document must be repository-relative in %s: %s\n" path target)
+            return: 1
+        file :[8192]char
+        c.snprintf(@file[0] 8192U "%s/%s" root doc)
+        found :int DocLinkResolve\resolve(@file[0] dest)
+        tree :[8192]char
+        base :@char c.realpath(root @tree[0])
+        n :size_t c.strlen(base)
+        prefix :int c.strncmp(dest base n)
+        if: prefix != 0 || dest[n] != 47 && dest[n] != 0
+            c.printf("Viewer document escapes repository in %s: %s\n" path target)
+            return: 1
+        if: found = 0 || DocLinkFile\exists(dest) = 0
+            c.printf("Broken viewer document in %s: %s\n" path target)
+            return: 1
+        return: DocLinkAnchor\check(path target dest anchor 1)
+
+DocLinkTarget:
+    root :@char
+    path :@char
+    viewer :@char
+    target :@char
+    uri :@char
+    return: int
+    check:
+        # urlsplit strips leading controls and ignores tabs, LF and CR.
+        while: uri[0] > 0 && uri[0] <= 32
+            uri := uri + 1U
+        p :@char uri
+        drop :size_t c.strcspn(p "\t\r\n")
+        while: p[drop] != 0
+            p := p + drop
+            tail :@char p + 1U
+            size :size_t c.strlen(tail)
+            c.memmove(p tail size + 1U)
+            drop := c.strcspn(p "\t\r\n")
+        if: uri[0] >= 65 && uri[0] <= 90 || uri[0] >= 97 && uri[0] <= 122
+            span :size_t c.strspn(uri "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+.-")
+            if: uri[span] = 58
+                return: 0
+        anchor :@char c.strchr(uri 35)
+        if: anchor = 0
+            anchor := uri + c.strlen(uri)
+        else:
+            anchor[0] := 0
+            anchor := anchor + 1U
+        query :@char c.strchr(uri 63)
+        if: query != 0
+            query[0] := 0
+            query := query + 1U
+        if: uri[0] = 47 && uri[1] = 47
+            if: uri[2] != 47 && uri[2] != 0
+                return: 0
+            uri := uri + 2U
+        missing :int DocLinkDecode\unquote(uri 0)
+        dest :[8192]char
+        name :@char path
+        if: uri[0] != 0
+            name := uri
+            if: uri[0] != 47
+                slash :@char c.strrchr(path 47)
+                slash[0] := 0
+                file :[8192]char
+                c.snprintf(@file[0] 8192U "%s/%s" path uri)
+                slash[0] := 47
+                name := @file[0]
+        actual :@char @dest[0]
+        found :int DocLinkResolve\resolve(name actual)
+        if: missing = 1 || found = 0
+            c.printf("Broken link in %s: %s\n" path target)
+            return: 1
+        if: DocLinkDecode\unquote(anchor 0) != 0
+            c.printf("Missing anchor %s\n" target)
+            return: 1
+        same :int c.strcmp(actual viewer)
+        if: query != 0 && same = 0
+            return: DocLinkViewer\check(root path target actual query anchor)
+        return: DocLinkAnchor\check(path target actual anchor 0)
+
+DocLinkFences:
+    text :@char
+    return: int
+    strip:
+        DocLines\normalize(text 0)
+        # Match ^(`{3,}).*?^\1\s*$ across lines. A longer opener may
+        # backtrack to a shorter width only if its own width never closes.
+        first :@char text
+        width :size_t c.strspn(first "`")
+        if: width < 3U
+            first := c.strstr(text "\n```")
+            if: first != 0
+                first := first + 1U
+        while: first != 0
+            width := c.strspn(first "`")
+            best :size_t 0U
+            end :@char 0
+            at :@char c.strstr(first "\n```")
+            while: at != 0 && best < width
+                at := at + 1U
+                runlen :size_t c.strspn(at "`")
+                after :@char at + runlen
+                spaces :size_t c.strspn(after " \t\v\f")
+                if: runlen > best && runlen <= width
+                    if: after[spaces] = 10 || after[spaces] = 0
+                        best := runlen
+                        end := after + spaces
+                at := c.strstr(at "\n```")
+            if: end != 0
+                # Greedy whitespace up to the last end-of-line.
+                more :int 1
+                while: end[0] = 10 && more = 1
+                    next :@char end + 1U
+                    skip :size_t c.strspn(next " \t\v\f")
+                    if: next[skip] = 10 || next[skip] = 0
+                        end := next + skip
+                    else:
+                        # Retain this newline for the paragraph scan.
+                        more := 0
+                length1 :size_t c.strlen(end)
+                c.memmove(first end length1 + 1U)
+            first := c.strstr(first "\n```")
+            if: first != 0
+                first := first + 1U
+        return: 0
+
+DocLinkText:
+    root :@char
+    path :@char
+    viewer :@char
+    text :@char
+    return: int
+    check:
+        DocLinkFences\strip(text)
+        scan :@char text
+        mark :@char text
+        odd :int 0
+        hit :@char c.strstr(scan "](")
+        while: hit != 0
+            # Count backticks since the last blank line. Keep the parity
+            # between hits, including any backticks inside a previous URL.
+            hit[0] := 0
+            blank :@char c.strstr(mark "\n\n")
+            while: blank != 0
+                odd := 0
+                mark := blank + 2U
+                blank := c.strstr(mark "\n\n")
+            tick :@char c.strchr(mark 96)
+            while: tick != 0
+                odd := 1 - odd
+                tick := c.strchr(tick + 1U 96)
+            hit[0] := 93
+            mark := hit + 2U
+            scan := mark
+            if: odd = 0
+                end :@char c.strchr(scan 41)
+                if: end = 0
+                    return: 0
+                if: end > scan
+                    end[0] := 0
+                    uri :@char c.strdup(scan)
+                    failed :int DocLinkTarget\check(root path viewer scan uri)
+                    c.free(uri)
+                    end[0] := 41
+                    if: failed != 0
+                        return: 1
+                scan := end + 1U
+            hit := c.strstr(scan "](")
+        return: 0
+
+DocLinks:
+    root :@char
+    work :@char
+    return: int
+    run:
+        list :[8192]char
+        c.snprintf(@list[0] 8192U "%s/links.lst" work)
+        count :size_t 0U
+        names :@char DocText\read(@list[0] @count)
+        if: names = 0
+            c.printf("Cannot read %s\n" @list[0])
+            return: 1
+        path :[8192]char
+        viewer :[8192]char
+        c.snprintf(@path[0] 8192U "%s/html/read.html" root)
+        actual :@char c.realpath(@path[0] @viewer[0])
+        if: actual = 0
+            viewer[0] := 0
+        failed :int 0
+        name :@char names
+        while: name < names + count && name[0] != 0 && failed = 0
+            n :size_t c.strlen(name)
+            c.snprintf(@path[0] 8192U "%s/%s" root name)
+            size :size_t 0U
+            text :@char DocText\read(@path[0] @size)
+            if: text = 0
+                c.printf("Cannot read %s\n" @path[0])
+                failed := 1
+            else:
+                failed := DocLinkText\check(root @path[0] @viewer[0] text)
+                Memory\address\free(text)
+            name := name + n + 1U
+        Memory\address\free(names)
+        return: failed

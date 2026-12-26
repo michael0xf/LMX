@@ -1,0 +1,12 @@
+Buffer:
+    return: @char
+    make:
+        return: (cast: (@char) c.malloc(16U))
+Door:
+    return: int
+    run:
+        text :@char Buffer\make()
+        c.snprintf(text 16U "%s" "ok")
+        c.puts(text)
+        c.free(text)
+        return: 0

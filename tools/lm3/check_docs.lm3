@@ -1,0 +1,39 @@
+# Entry after the groups in docs/. The shared book builders are called
+# once by run_docs.py, which supplies the work directory and chapter count.
+CheckDocs:
+    return: int
+    run:
+        work :[8193]char
+        number :[8193]char
+        root :[8192]char
+        if: c.scanf("%8192s" @work[0]) != 1
+            return: 2
+        if: c.scanf("%8192s" @number[0]) != 1
+            return: 2
+        tree :@char c.realpath("." @root[0])
+        if: tree = 0
+            return: 2
+        chapters :int c.atoi(@number[0])
+        counts :[2]int
+        if: DocGrammar\run(tree @work[0] @counts[0]) != 0
+            return: 1
+        if: DocSemantics\run(tree) != 0
+            return: 1
+        imports :int DocImports\run(tree @work[0])
+        if: imports < 0
+            return: 1
+        if: DocLinks\run(tree @work[0]) != 0
+            return: 1
+        listing :[8192]char
+        c.snprintf(@listing[0] 8192U "%s/eol.bin" @work[0])
+        tracked :int DocEol\run(@listing[0])
+        if: tracked < 0
+            return: 0 - tracked
+        sections :int counts[0]
+        excerpts :int counts[1]
+        c.printf("OK: %d paired semantic chapters, 14 satisfies cases, both source snapshots; " chapters)
+        c.printf("%d paired grammar sections, " sections)
+        c.printf("%d verbatim source excerpts, " excerpts)
+        c.printf("%d imported files, links, exact semantic opening; " imports)
+        c.printf("line endings LF in the index for all %d tracked files (verbatim imports exempt)\n" tracked)
+        return: 0

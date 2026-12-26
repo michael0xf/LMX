@@ -1,0 +1,445 @@
+# Paired grammar and its quoted source, in the order of check_docs.py.
+DocGrammarPage:
+    root :@char
+    work :@char
+    lang :@char
+    return: int
+    check:
+        path :[8192]char
+        expected :[8192]char
+        c.snprintf(@path[0] 8192U "%s/docs/spec/LMX_grammar.%s.md" root lang)
+        c.snprintf(@expected[0] 8192U "%s/grammar.%s.md" work lang)
+        if: c.access(@path[0] 0) != 0
+            c.printf("FileNotFoundError: [Errno 2] No such file or directory: '%s'\n" @path[0])
+            return: 1
+        directory :@ c.opendir(@path[0])
+        if: directory != 0
+            c.closedir(directory)
+            c.printf("IsADirectoryError: [Errno 21] Is a directory: '%s'\n" @path[0])
+            return: 1
+        size :size_t 0U
+        need :size_t 0U
+        actual :@char DocText\read(@path[0] @size)
+        rendered :@char Platform\path_out_count\read(@expected[0] @need)
+        status :int 1
+        if: actual != 0 && rendered != 0
+            len :size_t c.strlen(actual)
+            if: len = size
+                DocLines\normalize(actual 0)
+                len := c.strlen(actual)
+                if: len = need
+                    status := 0
+                    if: c.memcmp(actual rendered need) != 0
+                        status := 1
+        c.free(actual)
+        Memory\address\free(rendered)
+        if: status != 0
+            c.printf("Out of sync: %s\n" @path[0])
+            return: 1
+        return: 0
+
+# Non-ASCII whitespace in a UTF-8 string. The interpreter reads char as
+# signed. U+0085 and U+00A0 use two bytes, U+1680 through U+3000 use three.
+DocGrammarSpace:
+    p :@char
+    return: int
+    unicode:
+        first :int p[0]
+        if: first = -62
+            pair :int p[1] + 256
+            if: pair = 133 || pair = 160
+                return: pair
+        if: first >= -31 && first <= -29
+            point :int (first + 32) * 4096 + (p[1] + 128) * 64 + p[2] + 128
+            if: point = 5760 || (point >= 8192 && point <= 8202)
+                return: point
+            if: point = 8232 || point = 8233 || point = 8239 || point = 8287 || point = 12288
+                return: point
+        return: 0
+
+# Test for at least one non-whitespace character as for Python str.strip().
+DocGrammarString:
+    node :@
+    return: int
+    present:
+        valid :int c.cJSON_IsString(node)
+        if: valid = 0
+            return: 0
+        text :@char c.cJSON_GetStringValue(node)
+        at :size_t 0U
+        size :size_t c.strlen(text)
+        while: at < size
+            at := at + c.strspn(text + at " \t\n\r\v\f\x1c\x1d\x1e\x1f")
+            if: at = size
+                return: 0
+            code :int DocGrammarSpace\unicode(text + at)
+            if: code = 0
+                return: 1
+            if: code < 256
+                at := at + 2U
+            else:
+                at := at + 3U
+        return: 0
+
+DocGrammarMetadata:
+    data :@
+    sections :@
+    total :int
+    return: int
+    check:
+        ids :@ c.cJSON_CreateObject()
+        i :int 0
+        while: i < total
+            section :@ c.cJSON_GetArrayItem(sections i)
+            identifier :@ c.cJSON_GetObjectItemCaseSensitive(section "id")
+            key :@char c.cJSON_GetStringValue(identifier)
+            if: key = 0
+                c.cJSON_Delete(ids)
+                return: 1
+            found :@ c.cJSON_GetObjectItemCaseSensitive(ids key)
+            if: found != 0
+                c.cJSON_Delete(ids)
+                return: 1
+            inserted :@ c.cJSON_AddTrueToObject(ids key)
+            i := i + 1
+        c.cJSON_Delete(ids)
+        preface :@ c.cJSON_GetObjectItemCaseSensitive(data "preface")
+        if: preface != 0
+            obj :int c.cJSON_IsObject(preface)
+            ru :@ c.cJSON_GetObjectItemCaseSensitive(preface "ru")
+            en :@ c.cJSON_GetObjectItemCaseSensitive(preface "en")
+            if: obj = 0 || DocGrammarString\present(ru) = 0 || DocGrammarString\present(en) = 0
+                c.printf("%s\n" "Preface needs both languages")
+                return: 1
+        return: 0
+
+# The recorded ranges have one-based inclusive endpoints. As in a Python
+# slice, an endpoint past either edge is clipped, a negative index is relative.
+DocGrammarBound:
+    index :int
+    total :int
+    return: int
+    clip:
+        k :int index
+        if: k < 0
+            k := k + total
+        if: k < 0
+            return: 0
+        if: k > total
+            return: total
+        return: k
+
+DocGrammarExcerpt:
+    example :@
+    text :@char
+    offsets :@size_t
+    lines :int
+    counts :@int
+    return: int
+    check:
+        node :@ c.cJSON_GetObjectItemCaseSensitive(example "text")
+        if: DocGrammarString\present(node) = 0
+            return: DocGrammarEmpty\report(example)
+        value :@char c.cJSON_GetStringValue(node)
+        fence :@char c.strstr(value "````")
+        if: fence != 0
+            c.printf("%s\n" "Fence collision")
+            return: 1
+        first :@ c.cJSON_GetObjectItemCaseSensitive(example "start")
+        if: first = 0
+            return: 0
+        counts[1] := counts[1] + 1
+        if: text = 0
+            return: 0
+        last :@ c.cJSON_GetObjectItemCaseSensitive(example "end")
+        if: last = 0
+            c.printf("%s\n" "KeyError: 'end'")
+            return: 1
+        a :@char c.cJSON_PrintUnformatted(first)
+        b :@char c.cJSON_PrintUnformatted(last)
+        start :int c.atoi(a)
+        end :int c.atoi(b)
+        c.free(a)
+        c.free(b)
+        i :int DocGrammarBound\clip(start - 1 lines)
+        j :int DocGrammarBound\clip(end lines)
+        matches :int 0
+        if: j > i
+            begin :size_t offsets[i]
+            size :size_t offsets[j] - begin - 1U
+            len :size_t c.strlen(value)
+            if: len = size
+                matches := 1
+                if: c.memcmp(text + begin value size) != 0
+                    matches := 0
+        if: matches = 0
+            c.printf("Altered source excerpt %d\n" start)
+            return: 1
+        return: 0
+
+DocGrammarSection:
+    section :@
+    lang :@char
+    return: int
+    valid:
+        version :@ c.cJSON_GetObjectItemCaseSensitive(section lang)
+        title :@ c.cJSON_GetObjectItemCaseSensitive(version "title")
+        body :@ c.cJSON_GetObjectItemCaseSensitive(version "text")
+        if: DocGrammarString\present(title) = 0
+            return: 0
+        return: DocGrammarString\present(body)
+
+DocGrammarSections:
+    sections :@
+    text :@char
+    offsets :@size_t
+    lines :int
+    counts :@int
+    return: int
+    check:
+        i :int 0
+        while: i < counts[0]
+            section :@ c.cJSON_GetArrayItem(sections i)
+            number :@ c.cJSON_GetObjectItemCaseSensitive(section "number")
+            value :@char c.cJSON_PrintUnformatted(number)
+            ordinal :[16]char
+            i := i + 1
+            c.snprintf(@ordinal[0] 16U "%d" i)
+            diff :int c.strcmp(value @ordinal[0])
+            c.free(value)
+            if: diff != 0
+                return: 1
+            if: DocGrammarSection\valid(section "ru") = 0 || DocGrammarSection\valid(section "en") = 0
+                return: 1
+            examples :@ c.cJSON_GetObjectItemCaseSensitive(section "examples")
+            if: examples = 0
+                c.printf("%s\n" "KeyError: 'examples'")
+                return: 1
+            n :int c.cJSON_GetArraySize(examples)
+            j :int 0
+            while: j < n
+                example :@ c.cJSON_GetArrayItem(examples j)
+                if: DocGrammarExcerpt\check(example text offsets lines counts) != 0
+                    return: 1
+                j := j + 1
+        return: 0
+
+DocGrammarSource:
+    root :@char
+    source :@
+    sections :@
+    counts :@int
+    return: int
+    # Only a file resolving inside the repository is a checked source.
+    check:
+        node :@ c.cJSON_GetObjectItemCaseSensitive(source "path")
+        if: node = 0
+            c.printf("%s\n" "KeyError: 'path'")
+            return: 1
+        name :@char c.cJSON_GetStringValue(node)
+        if: name = 0
+            return: 1
+        path :[8192]char
+        resolved :[8192]char
+        if: name[0] = 47
+            c.snprintf(@path[0] 8192U "%s" name)
+        else:
+            c.snprintf(@path[0] 8192U "%s/%s" root name)
+        actual :@char c.realpath(@path[0] @resolved[0])
+        if: actual != 0
+            len :size_t c.strlen(root)
+            other :int c.strncmp(actual root len)
+            if: other = 0 && actual[len] = 47
+                dir :@ c.opendir(actual)
+                if: dir = 0
+                    return: DocGrammarFile\check(actual source sections counts)
+                c.closedir(dir)
+        blank :@char 0
+        none :@size_t 0
+        return: DocGrammarSections\check(sections blank none 0 counts)
+
+DocGrammarFile:
+    path :@char
+    source :@
+    sections :@
+    counts :@int
+    return: int
+    check:
+        size :size_t 0U
+        data :@char Platform\path_out_count\read(path @size)
+        if: data = 0
+            return: 1
+        node :@ c.cJSON_GetObjectItemCaseSensitive(source "sha256")
+        if: node = 0
+            Memory\address\free(data)
+            c.printf("%s\n" "KeyError: 'sha256'")
+            return: 1
+        expected :@char c.cJSON_GetStringValue(node)
+        digest :[32]char
+        hex :[65]char
+        c.crypto_hash_sha256(@digest[0] data size)
+        c.sodium_bin2hex(@hex[0] 65U @digest[0] 32U)
+        differs :int 1
+        if: expected != 0
+            differs := c.strcmp(@hex[0] expected)
+        if: differs != 0
+            Memory\address\free(data)
+            c.printf("%s\n" "Source changed since extraction")
+            return: 1
+        # Remove the UTF-8 BOM only after hashing the original bytes.
+        skip :size_t 0U
+        three :size_t 3U
+        if: size >= three
+            if: c.memcmp(data "\xef\xbb\xbf" three) != 0
+                skip := 0U
+            else:
+                skip := three
+        n :size_t size - skip
+        room :size_t n + 1U
+        text :@char c.malloc(room)
+        c.memcpy(text data + skip n)
+        text[n] := 0
+        Memory\address\free(data)
+        DocLines\normalize(text 1)
+        n := c.strlen(text)
+        # The last offset may be one byte beyond the terminating NUL.
+        # Subtracting one from the end removes the line break, real or implied.
+        room := (n + 1U) * sizeof(size_t)
+        storage :@char c.malloc(room)
+        offsets :@size_t (cast: (@size_t) storage)
+        lines :int 0
+        at :size_t 0U
+        offsets[0] := 0U
+        while: at < n
+            at := at + c.strcspn(text + at "\n") + 1U
+            lines := lines + 1
+            offsets[lines] := at
+        status :int DocGrammarSections\check(sections text offsets lines counts)
+        c.free(storage)
+        c.free(text)
+        return: status
+
+# Python prints the offending example as a dictionary, in its original key
+# order. Strings use single quotes unless double quotes avoid an escape.
+DocGrammarQuote:
+    p :@char
+    return: int
+    choose:
+        i :size_t 0U
+        quote :int 39
+        while: 1
+            i := i + c.strcspn(p + i "\"'\\")
+            if: p[i] = 34 || p[i] = 0
+                return: quote
+            if: p[i] = 39
+                quote := 34
+                i := i + 1U
+            else:
+                if: p[i + 1U] = 34
+                    return: 39
+                i := i + 2U
+        return: quote
+
+DocGrammarEmpty:
+    example :@
+    return: int
+    report:
+        raw :@char c.cJSON_PrintUnformatted(example)
+        size :size_t c.strlen(raw)
+        room :size_t size * 2U + 1U
+        repr :@char c.malloc(room)
+        i :size_t 0U
+        j :size_t 0U
+        quote :int 0
+        while: i < size
+            b :int raw[i]
+            i := i + 1U
+            if: quote = 0
+                if: b = 34
+                    quote := DocGrammarQuote\choose(raw + i)
+                    b := quote
+                if: b = 44 || b = 58
+                    repr[j] := b
+                    j := j + 1U
+                    b := 32
+            else:
+                if: b = 34
+                    b := quote
+                    quote := 0
+                else:
+                    if: b = 92
+                        b := raw[i]
+                        i := i + 1U
+                        if: b != 34
+                            repr[j] := 92
+                            j := j + 1U
+                            if: b = 117
+                                b := 120
+                                i := i + 2U
+                            if: b = 98 || b = 102
+                                repr[j] := 120
+                                repr[j + 1U] := 48
+                                j := j + 2U
+                                if: b = 98
+                                    b := 56
+                                else:
+                                    b := 99
+                    else:
+                        if: b = quote
+                            repr[j] := 92
+                            j := j + 1U
+            code :int 0
+            if: b < 0
+                code := DocGrammarSpace\unicode(raw + i - 1U)
+            if: code = 0
+                repr[j] := b
+                j := j + 1U
+            else:
+                if: code < 256
+                    c.snprintf(repr + j 16U "\\x%02x" code)
+                    i := i + 1U
+                    j := j + 4U
+                else:
+                    c.snprintf(repr + j 16U "\\u%04x" code)
+                    i := i + 2U
+                    j := j + 6U
+        repr[j] := 0
+        c.printf("Empty excerpt: %s\n" repr)
+        c.free(repr)
+        c.free(raw)
+        return: 1
+
+DocGrammar:
+    root :@char
+    work :@char
+    counts :@int
+    return: int
+    run:
+        path :[8192]char
+        c.snprintf(@path[0] 8192U "%s/provenance/grammar.json" root)
+        n :size_t 0U
+        text :@char Platform\path_out_count\read(@path[0] @n)
+        if: text = 0
+            return: 1
+        data :@ c.cJSON_ParseWithLength(text n)
+        Memory\address\free(text)
+        if: data = 0
+            return: 1
+        sections :@ c.cJSON_GetObjectItemCaseSensitive(data "sections")
+        total :int c.cJSON_GetArraySize(sections)
+        counts[0] := total
+        counts[1] := 0
+        status :int DocGrammarPage\check(root work "ru")
+        if: status = 0
+            status := DocGrammarPage\check(root work "en")
+        if: status = 0
+            status := DocGrammarMetadata\check(data sections total)
+        if: status = 0
+            source :@ c.cJSON_GetObjectItemCaseSensitive(data "source")
+            if: source = 0
+                c.cJSON_Delete(data)
+                c.printf("%s\n" "KeyError: 'source'")
+                return: 1
+            status := DocGrammarSource\check(root source sections counts)
+        c.cJSON_Delete(data)
+        return: status

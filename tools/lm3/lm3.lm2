@@ -1,4 +1,6 @@
 include: "<stdio.h>"
+include: "<dirent.h>"
+include: "<unistd.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<sodium.h>"
@@ -43,7 +45,13 @@ lm3:
             mhex :@char c.malloc(65U)
             msrc :@char (cast: (@char) "xyz")
             mcount :size_t 3U
+            mbuf :@char c.malloc(mcount)
+            mbuf := c.realloc(mbuf mcount)
+            c.memmove(mbuf msrc mcount)
+            c.free(mbuf)
             c.memcpy(mhex msrc mcount)
+            if: c.memcmp(mhex msrc mcount) = 0
+                return: 1
             if: c.memcmp(mhex msrc mcount) != 0
                 return: 1
             c.free(mhex)
@@ -57,7 +65,21 @@ lm3:
             tlen :size_t 0U
             tfound :@char c.strstr(tstr "ll")
             tlen := c.strlen(tstr)
+            if: c.strstr(tstr "a") != 0
+                return: 1
+            tfound := c.strchr(tstr 10)
+            tfound := c.strrchr(tstr 47)
+            tlen := c.strcspn(tstr " ")
+            tlen := c.strspn(tstr " ")
+            copy :@char c.strdup(tstr)
+            c.snprintf(copy tn "%s" tother)
+            c.free(copy)
+            # A predicate and an assignment give different rows.
+            order :int c.strcmp(tstr tother)
+            order := c.strncmp(tstr tother tn)
             if: c.strcmp(tstr tother) = 0 || c.strncmp(tstr tother tn) = 0
+                return: 1
+            if: c.strcmp(tstr tother) != 0
                 return: 1
             if: c.memcmp(tstr tother tn) != 0
                 return: 1
@@ -70,6 +92,10 @@ lm3:
             c.puts("")
             c.printf("%d\n" 5)
             c.printf("%s\n" tstr)
+            c.printf("%s%s\n" tstr tother)
+            c.printf("%s%s: %s\n" tstr tstr tother)
+            c.printf("%s:%d byte %d" tstr order order)
+            c.printf("Source line outside 1..%d in %s: %s\n" order tstr tother)
             tnum :int c.atoi(tstr)
             return: 0
         # hash: sha256 (crypto_hash_sha256 of the crypto package) and its hex (sodium_bin2hex)
@@ -94,6 +120,27 @@ lm3:
             jprinted :@char c.cJSON_PrintUnformatted(jpath)
             c.free(jprinted)
             c.cJSON_Delete(jroot)
+            size :size_t 3U
+            jroot := c.cJSON_ParseWithLength(jtext size)
+            flag :int c.cJSON_IsString(jroot)
+            flag := c.cJSON_IsObject(jroot)
+            c.cJSON_Delete(jroot)
+            obj :@ c.cJSON_CreateObject()
+            jitem := c.cJSON_AddTrueToObject(obj jtext)
+            c.cJSON_Delete(obj)
+            return: 0
+        # Directory and path operations, including canonicalization of an
+        # existing local link. The script supplies the destination buffer.
+        paths:
+            path :@char (cast: (@char) "file")
+            buf :@char c.malloc(8192U)
+            actual :@char c.realpath(path buf)
+            exists :int c.access(path 0)
+            if: c.access(path 0) != 0
+                return: 1
+            dir :@ c.opendir(path)
+            c.closedir(dir)
+            c.free(buf)
             return: 0
     named:
         owner :@KernelLmx
@@ -171,7 +218,7 @@ lm3:
             if: a = 0
                 return: 2
             # Keep each door body and its C rows by taking the method address.
-            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0
+            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0 || @(lm3\doors\paths) = 0
                 c.free(a)
                 return: 4
             if: c.scanf("%8192s" a) != 1

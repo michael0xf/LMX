@@ -9,12 +9,11 @@ may call. Written by helper, 25 December 2026; checked on kernel 218 (commit 05a
     sh tools/lm3/build.sh TOOL OUT
 
 `TOOL` is the kernel tool binary (WSL path, for example `/home/mtk/k3-tool/lmx`); the kernel sources are the commit written in `COMMIT` beside
-the tool. The build exports the pinned kernel tree and the linked JSON module into a
-temporary folder. The runner is translated as an application using the
-Tool's kernel snapshot, which gives the permitted C calls their dispatch
-rows. Run it in WSL through
+the tool. Keep `TOOL.c`, `TOOL.lmx` and the build record `lmx.build` beside the executable. The short recipe uses the kernel
+identified by the companion C file. On kernel 218 the long recipe produced an empty program call table, so even `puts` was refused.
+The build exports the matching kernel sources and JSON definitions to a temporary directory and removes it on exit. Run it in WSL through
 `tools/lmx_dev/room_wsl.sh` (it waits for free memory). The build writes two files: `OUT`, the product, and `OUT.lmx`, the text
-of its program, which the product reads beside itself: keep them together. Then `sh tools/lm3/check.sh OUT` runs the three checks.
+of its program, which the product reads beside itself: keep them together. Then `sh tools/lm3/check.sh OUT` checks a constant result, a refusal, a missing script and a C call.
 
 ## Start a script
 
@@ -36,8 +35,8 @@ when the run returns a known value, 1 otherwise. The script is the last method o
    classes, so a script's call must be written in the form of its door. Any other C call is refused with the sentence `a call of a function of C
    that the program's own text does not call this way`.
 
-The doors are in groups: `files` (fopen, fread, fwrite, fclose), `memory` (malloc, free, memcpy, memcmp), `text` (strstr, strlen, strcmp,
-strncmp, snprintf, puts, printf, atoi), `hash` (crypto_hash_sha256, sodium_bin2hex) and `json` (cJSON). The compiled program keeps the rows of each method whose address is taken by `start`.
+The door groups cover streams (`files`), byte buffers (`memory`), string operations and output (`text`), SHA-256 and conversion
+to hex (`hash`), cJSON (`json`), and POSIX file and directory operations (`paths`). Each group is a method. The entry takes the method addresses to keep their C rows.
 
 ## How a door is added
 
@@ -53,12 +52,51 @@ needs but the product does not have is refused, so a refusal names the door's mi
 - `:@` for a result whose C TYPE the script does not name: a cJSON function returns `cJSON *`, so `root :@ c.cJSON_Parse(text)`. The declared
   class `:@char` tells the compiler the result is `char *` (for example `cJSON_GetStringValue`); TinyCC refuses a `cJSON *` assigned to it.
 
-## Known refusals (gaps)
+## Call forms on kernel 218
 
-- a bare `return:` (the sentence `a return: of this form is not interpreted yet`);
-- a cast to a C TYPE, for example `(cast: (@c.cJSON) 0)`;
-- a method whose result is a pointer (`a method whose group describes no integer result is not interpreted yet`);
-- a C call inside a cast, `(cast: (@char) c.malloc(n))`: it has no row. Write `x :@char c.malloc(n)`.
+The result context can change the row. For instance `if: c.memcmp(p q n) = 0` and `if: c.memcmp(p q n) != 0` need separate
+rows even when `n` is the same `size_t`. A constant such as `32U` has a different class from a `size_t` variable. The product
+now includes both comparison forms and both lengths for `malloc`. [The door check](checks/door.lm3) also exercises a method
+returning `@char` and a call to `malloc` in a cast. [DocText](docs/text.lm3) uses the pointer result to return a file buffer.
+
+These small scripts still reproduce interpreter refusals. Pass the absolute script path as the first word on standard input.
+
+| Script | Diagnostic |
+| --- | --- |
+| [Bare return](checks/refusal.lm3) | `a return: of this form is not interpreted yet` |
+| [Cast to a C type](checks/ctype.lm3) | `a cast to this TYPE is not interpreted yet` |
+
+## Document checks
+
+    PRODUCT=/absolute/path/to/OUT python3 -B tools/lm3/run_docs.py
+    PRODUCT=/absolute/path/to/OUT python3 -B tools/lm3/judge_docs.py /tmp/lm3-docs-results
+
+The first command checks this checkout. Keep using [the reference](../check_docs.py) in the regular gate while the interpreted
+version is slower. Both commands require Python 3 and Git in Linux or WSL.
+
+[run_docs.py](run_docs.py) invokes the same two book builders as the reference. `build_semantics.build(check=True)` verifies
+the semantic chapters and snapshots. `build_docs.render` supplies the expected grammar pages. The launcher enumerates the
+authored Markdown files and any original parser input directories, and saves the raw output of `git ls-files --eol -z`.
+It concatenates the [groups](docs/) and [entry](check_docs.lm3) into one temporary script. The entry receives the scratch
+directory and chapter count, with the checkout as its working directory.
+
+- [Grammar](docs/grammar.lm3) compares both pages, checks the section sequence, IDs, preface and fields, hashes the recorded
+  source when it is local, and compares line ranges with the examples.
+- [Semantics](docs/semantics.lm3) checks the author's opening in each language and counts paragraphs.
+- [Imports](docs/imports.lm3) checks byte counts, hashes, revision records and any available originals. It matches original
+  parser inputs by stage and path.
+- [Links](docs/links.lm3) skips inline and fenced code, resolves targets and checks anchors, viewer documents and source lines.
+- [Line endings](check_docs_eol.lm3) checks the index and working copy first, then the control bytes in tracked text files.
+  Git records and the Markdown file list use NUL separators so that spaces and tabs in paths survive the handoff.
+
+The launcher converts the runner's last line into process status. Success prints the summary on stdout and returns 0.
+A failed check prints the diagnostic on stderr and returns 1. A runner refusal returns 2. The check targets the repository's
+UTF-8 text and regular files. Directory checks use `opendir` and assume the tree contains no special devices or FIFOs.
+
+[judge_docs.py](judge_docs.py) builds a small bilingual book in a disposable Git repository and makes a fresh copy for each
+case. It runs the original Python entry with `sys.tracebacklimit = 0` to suppress interpreter stack frames. It compares stdout
+and stderr byte for byte and checks both exit codes against the expected outcome. The results folder keeps both commands'
+`.out`, `.err`, `.code` and elapsed `.sec` for each case. A discrepancy makes the judge fail.
 
 ## Protection
 
@@ -74,7 +112,6 @@ NOT for texts from the network or from another agent: the interpreter gives a te
 
 `judge.sh` runs the tool and the script on the same trees (a clean tree and a stale one) and compares the line, the value and, after a fix,
 the manifest byte for byte. Its summary is in its output folder.
-
 
 ## Line endings and control bytes
 
@@ -94,5 +131,5 @@ The judge compares output bytes and exit status on five temporary trees.
 The cases cover index and working-tree endings, binary classification,
 allowed control bytes, the first offending byte per line, truncation at
 12 findings, UTF-8 paths and a removed working copy. It prints the time
-of each Python and LM3 check. The LM3 script covers the Git and byte checks
-at the end of `check_docs.py`. The full document checker still runs in Python.
+of each Python and LM3 check. The full [document check](#document-checks) uses the same
+[LM3 group](check_docs_eol.lm3) for the Git and byte checks.

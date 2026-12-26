@@ -1,0 +1,103 @@
+include: "<stddef.h>"
+
+# HeadsOnALine: the block below a line of several heads belongs to the innermost one (mac, 25 December 2026; LMX_grammar :310, :461-480; fable_pc). Each pair
+# is read as sys\fromLmx reads a source, written by the writer of sys\toLmx and compared as text; each written text reads back to itself
+HeadsOnALine:
+    import: @layout
+    text:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        of:
+            first :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: first = 0 || first\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena first\root) != 0
+                return: 0
+            written :@KernelLmx 0
+            failing :@KernelLmx 0
+            if: Writer\arena_structure_to_int\refusal(arena first\root @written @failing) != 0
+                return: 0
+            return: written
+    ---
+    same:
+        one :@KernelLmx
+        two :@KernelLmx
+        return: int
+        as:
+            if: one = 0 || two = 0 || length(one) != length(two)
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) one\storage) (cast: (@char) two\storage) length(one)) = 0))
+    ---
+    pair:
+        arena :@KernelArena
+        one :@char
+        two :@char
+        equal :int
+        return: int
+        gives:
+            first :@KernelLmx HeadsOnALine\text\of(arena one)
+            second :@KernelLmx HeadsOnALine\text\of(arena two)
+            if: first = 0 || second = 0
+                return: 0
+            if: HeadsOnALine\same\as(first second) != equal
+                Platform\text_count\line((cast: (@char) first\storage) length(first))
+                Platform\text_count\line((cast: (@char) second\storage) length(second))
+                return: 0
+            # the written text reads back to itself
+            back :@char (cast: (@char) Memory\count_size\allocate(length(first) + 1U 1U))
+            if: back = 0
+                return: 0
+            Memory\destination_source_count\copy(back first\storage length(first))
+            again :@KernelLmx HeadsOnALine\text\of(arena back)
+            kept :int HeadsOnALine\same\as(first again)
+            Memory\address\free(back)
+            return: kept
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        bad :int 0
+        if: HeadsOnALine\pair\gives(arena "a: b:\n    c :int 1\n" "a:\n    b:\n        c :int 1\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: two heads", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "a: b: c:\n    d :int 1\n    e :int 2\n" "a:\n    b:\n        c:\n            d :int 1\n            e :int 2\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: three heads", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "a: b\n    c :int 1\n" "a:\n    b\n        c :int 1\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a second colon missing: the block stands beside b", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "a: b: c\n    d :int 1\n" "a:\n    b:\n        c\n            d :int 1\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: two heads and a third word without a colon: beside it, inside b", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "x:\n    a: b:\n        c :int 1\n    e :int 2\nf :int 3\n" "x:\n    a:\n        b:\n            c :int 1\n    e :int 2\nf :int 3\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a decrease after the block", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "a: b:\n    c:\n        d :int 1\n    g :int 2\n" "a:\n    b:\n        c:\n            d :int 1\n        g :int 2\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a block under the block", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "run:\n    if: a\n        n := 1\n    else: if: b\n        n := 2\n" "run:\n    if: a\n        n := 1\n    else:\n        if: b\n            n := 2\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: else: if: in CODE", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "r: twice:\n. ---\n. . 3\n" "r:\n. twice:\n. ---\n. . 3\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a marker after two heads completes the inner one", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "r: twice:\n    ---\n        3\n" "r:\n    twice:\n    ---\n        3\n" 1) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a marker of dashes at the level of the body", 0)
+            bad := bad + 1
+        if: HeadsOnALine\pair\gives(arena "r: twice:\n. ---\n. . 3\n" "r: twice:\n. 3\n" 0) = 0
+            if: bad = 0
+                Platform\text_code\line("the first pair that differs: a marker is what makes the anonymous sibling", 0)
+            bad := bad + 1
+        return: bad
+end: HeadsOnALine
+HeadsOnALine\run()

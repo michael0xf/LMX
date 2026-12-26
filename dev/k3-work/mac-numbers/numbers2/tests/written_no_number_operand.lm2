@@ -1,0 +1,7 @@
+# the same for an operand
+WrittenNoNumberOperand:
+    return: int
+    run:
+        x :int 0
+        x := 12abc
+        return: x

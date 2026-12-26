@@ -1,0 +1,7 @@
+float_into_int	float_into_int.lm2	FloatIntoInt\run	refused:11 the conversion table has no route from double to int32_t	s0221/01b
+float_into_int_interpreted	float_into_int_interpreted.lm2	-	1	the same interpreted: the post is refused with the same words
+written_fraction	written_fraction.lm2	WrittenFraction\run	refused:11 the conversion table has no route from a written number with a fraction to int	x := 1.5
+written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\run	refused:9 1.5 has a fraction	x :int 1.5
+written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:9 08 is no number	s0056/01d
+written_no_number_operand	written_no_number_operand.lm2	WrittenNoNumberOperand\run	refused:11 a written number is no number	x := 12abc
+written_whole_numbers	written_whole_numbers.lm2	WrittenWholeNumbers\run	0	what stays: whole numbers, floating places, cast:, free numbers in data

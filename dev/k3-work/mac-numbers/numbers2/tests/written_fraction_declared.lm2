@@ -1,0 +1,6 @@
+# the same at a declaration
+WrittenFractionDeclared:
+    return: int
+    run:
+        x :int 1.5
+        return: x

@@ -1,0 +1,26 @@
+# whole numbers in any written form, floating places, cast: of a fraction, a bool of a fraction; a free number in data stays a name (g0193/03a)
+Doc: 08 0x 1e
+WrittenWholeNumbers:
+    return: int
+    run:
+        x :int 1.0
+        y :int 1e3
+        z :int -2.0
+        a :int 0
+        a := 3.0
+        b :int (1.5 + 1.5)
+        c :int 0
+        c := (2.5 + 1.5)
+        h :int 0x1F
+        o :int 010
+        l :ulonglong 18446744073709551615u
+        d :double 1e3
+        f :float .5
+        ld :ldouble 0.1
+        neg :double -1.5
+        e :char 300
+        q :int cast: (int) d
+        r :int 0
+        r := cast: (int) 2.5
+        t :bool 1.5
+        return: x + y - 1001 + z + 2 + a - 3 + b - 3 + c - 4 + h - 31 + o - 8 + q - 1000 + r - 2 + (cast: (int) t) - 1 + (cast: (int) length(@Doc)) - 3

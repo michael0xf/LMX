@@ -1,0 +1,7 @@
+# a written fraction has no way into an integer place
+WrittenFraction:
+    return: int
+    run:
+        x :int 0
+        x := 1.5
+        return: x

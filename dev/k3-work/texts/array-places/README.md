@@ -23,3 +23,7 @@ The Array of a field stands finished in the graph (a record of its own TYPE), so
 Seven rows, all right. By words: `context:`; an Array of the graph whose elements are not computed there.
 Not asked yet: the interpreter on the same programs; two axes; an Array of texts or of Structures; `\xs[1] := 7`.
 Next: `S\xs[i]`, `(S\xs)[i]` and `p\xs[i]` as places.
+
+## Step 2 (26 December): the interpreter
+
+Asked the same programs, it had one fault: a store into the owner's Array by a method called from outside went into the graph for good, where a number's does not. An Array was left out of the working places that a call takes at its entry (`started`), and of the list of names behind it, for its name in the text is `xs[`. Both mended: twelve programs, all right (interpreter_array_places). It reads and stores `Box\xs[i]`, `(Box\xs)[i]`, `p\xs[i]` and `(\xs)[i]` as it stands; the compiled road does not yet.

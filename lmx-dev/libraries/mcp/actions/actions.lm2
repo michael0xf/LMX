@@ -83,6 +83,7 @@ McpActions:
         read:
             if: McpActions\rows = 0
                 McpActions\rows := c.cJSON_CreateObject()
+                McpActions.add\tool("catalogue" "AgentIndex.topic.find" "Search this application's published actions and method signatures" "query:s?" 0)
                 AppActions.table\fill()
             if: McpActions\bad
                 return: 0
@@ -190,7 +191,20 @@ McpDelivery:
                 return: 0
             McpTurn\active := 0
             args :@c.cJSON (cast: (@c.cJSON) McpTurn\input)
-            McpTurn\output := AppActions.action\run(McpTurn\name args)
+            if: c.strcmp(McpTurn\name "catalogue") = 0
+                rows :@c.cJSON McpActions.store\read()
+                visible :@c.cJSON c.cJSON_CreateArray()
+                row :@c.cJSON rows\child
+                while: row != 0
+                    if: McpActions.right\allows(row AgentKeys.rights)
+                        item :@c.cJSON c.cJSON_Duplicate(row 1)
+                        c.cJSON_DeleteItemFromObjectCaseSensitive(item "inputSchema")
+                        c.cJSON_AddItemToArray(visible item)
+                    row := row\next
+                McpTurn\output := AgentIndex.topic\find(visible AgentTools.field\text(args "query"))
+                c.cJSON_Delete(visible)
+            else:
+                McpTurn\output := AppActions.action\run(McpTurn\name args)
             return: ticket
 
 AgentProfile:

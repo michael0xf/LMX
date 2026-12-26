@@ -1,0 +1,83 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The owner lends only actions admitted for this key. Their names and descriptions
+# form a per-request SQLite relation. The build catalogue can confirm an exact
+# method and its signature, but never grants permission or adds another action.
+AgentIndex:
+    import: @db.sqlite
+    topic:
+        actions :@c.cJSON
+        query :@char
+        return: @c.cJSON
+        find:
+            term :@char query
+            if: term = 0
+                term := ""
+            if: c.cJSON_IsArray(actions) = 0 || c.strlen(term) > 256U
+                return: AgentTools.issue\refuse("Invalid catalogue query")
+            path :@char c.getenv("LMX_MCP_CATALOGUE")
+            if: path = 0 || path[0] = 0
+                path := "build.sqlite"
+            db :@c.sqlite3 0
+            if: c.sqlite3_open_v2(path @db c.SQLITE_OPEN_READONLY 0) != db.sqlite\code\ok()
+                c.sqlite3_close(db)
+                return: AgentTools.issue\refuse("Build catalogue unavailable")
+            c.sqlite3_limit(db c.SQLITE_LIMIT_LENGTH 131072)
+            text :@char c.cJSON_PrintUnformatted(actions)
+            result :@c.cJSON 0
+            if: text != 0
+                result := AgentIndex\selection\read(db text term)
+                c.cJSON_free(text)
+            if: c.sqlite3_close(db) != db.sqlite\code\ok() || result = 0
+                c.cJSON_Delete(result)
+                return: AgentTools.issue\refuse("Build catalogue unavailable")
+            return: result
+    selection:
+        db :@c.sqlite3
+        manifest :@char
+        term :@char
+        return: @c.cJSON
+        read:
+            sql :@char (
+===
+WITH published(name,path,description) AS (
+    SELECT json_extract(value,'$.name'), json_extract(value,'$.path'),
+           json_extract(value,'$.description')
+    FROM json_each(?1)
+    WHERE type='object' AND json_type(value,'$.name')='text'
+      AND json_type(value,'$.path')='text' AND json_type(value,'$.description')='text'
+), hits AS (
+    SELECT * FROM published
+    WHERE instr(name,?2)>0 OR instr(path,?2)>0 OR instr(description,?2)>0
+), page AS (
+    SELECT h.*, (SELECT min(number) FROM method
+                 WHERE path=replace(h.path,'.',char(92)) HAVING count(*)=1) AS id
+    FROM hits h ORDER BY h.name,h.path LIMIT 32
+)
+SELECT json_object('count',(SELECT count(*) FROM hits),
+    'actions',json_group_array(json_object(
+        'name',p.name, 'path',p.path, 'description',p.description,
+        'compiled',json(CASE WHEN p.id IS NULL THEN 'false' ELSE 'true' END),
+        'signature',json((SELECT json_group_array(json_object(
+            'idx',s.idx,'name',s.name,'type',s.type) ORDER BY s.idx)
+            FROM signature s WHERE s.method=p.id))
+    ) ORDER BY p.name,p.path))
+FROM page p
+===
+            )
+            st :@c.sqlite3_stmt 0
+            if: c.sqlite3_prepare_v2(db sql -1 @st 0) != db.sqlite\code\ok()
+                return: 0
+            answer :@c.cJSON 0
+            if: c.sqlite3_bind_text(st 1 manifest -1 c.SQLITE_TRANSIENT) = c.SQLITE_OK && c.sqlite3_bind_text(st 2 term -1 c.SQLITE_TRANSIENT) = c.SQLITE_OK && c.sqlite3_step(st) = c.SQLITE_ROW
+                json :@char (cast: (@char) c.sqlite3_column_text(st 0))
+                answer := MessageValues.raw\object(json)
+                if: c.sqlite3_step(st) != c.SQLITE_DONE
+                    c.cJSON_Delete(answer)
+                    answer := 0
+            if: c.sqlite3_finalize(st) != c.SQLITE_OK
+                c.cJSON_Delete(answer)
+                return: 0
+            return: answer

@@ -26,7 +26,7 @@ if [ "${LMX_ACTIONS:-0}" = 1 ]; then
     sh lmx-dev/libraries/mcp/actions/stage.sh "$work"
     PROGRAM=entry.lm2
     APPLICATION_ROOT=$work
-    MODULES="$models actions.lm2 values.lm2 server.lm2 wire.lm2"
+    MODULES="$models actions.lm2 catalogue.lm2 values.lm2 server.lm2 wire.lm2"
     APP_PACKAGE=${APP_PACKAGE:-docs/runtime_server/native}
     export APPLICATION_ROOT APP_PACKAGE
 elif [ "${LMX_AGENT:-0}" = 1 ]; then

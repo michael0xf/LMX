@@ -83,13 +83,23 @@ def test():
     assert call('get')['value'] == 41
     assert '42' in text('set', write, False, fields)
     assert call('get')['value'] == 42
+    public = call('catalogue')
+    assert {r['name'] for r in public['actions']} == {'catalogue', 'get'}, public
+    assert not call('catalogue', query='set')['count']
+    rows = call('catalogue', write, query='Set the counter')['actions']
+    assert len(rows) == 1 and rows[0]['name'] == 'set' and rows[0]['compiled'], rows
+    assert rows[0]['path'] == 'AppActions.action.run' and rows[0]['signature'], rows
+    assert call('catalogue', write, query="' OR 1=1")['count'] == 0
+    assert 'AppActions.action.run' in text('catalogue')
+    print('PASS SQLite catalogue filtered by key, name, description and exact method')
     print('PASS MCP and LMX, shared owner, read/write keys, refusals and notifications')
 
 
 if __name__ == '__main__':
     directory = Path(sys.argv[1]).resolve()
     with subprocess.Popen([directory/'product/lmx'], cwd=directory, stdout=subprocess.PIPE,
-                          env=dict(os.environ, LMX_MCP_TOKEN=read, LMX_MCP_WRITE_TOKEN=write)) as app:
+                          env=dict(os.environ, LMX_MCP_TOKEN=read, LMX_MCP_WRITE_TOKEN=write,
+                                   LMX_MCP_CATALOGUE=str(directory/'build.sqlite'))) as app:
         try:
             url = urlsplit(app.stdout.readline().decode().strip())
             assert url.hostname == '127.0.0.1' and url.path == '/mcp' and url.port, url

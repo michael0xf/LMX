@@ -31,18 +31,25 @@ MixReader:
                     while: p != 0 && p != root
                         p := p\parent
                     if: p = root
+                        # Named shared documents remain discoverable after
+                        # the last editor has left. An anonymous page is
+                        # advertised only while it has a live editor.
+                        label :@char MixWire.string\read((cast: (@c.cJSON) d\collaboration) "title")
                         handle :@Handle MixData\State\handles
-                        while: handle != 0
+                        while: label = 0 && handle != 0
                             if: MixPresence.active\test(d handle since) && (MixAccess.ticket\mask(d handle\peer) & 1) != 0
-                                path :@char MixBranch.address\spell(d -1 base)
-                                if: path != 0
-                                    row :@c.cJSON c.cJSON_CreateObject()
-                                    c.cJSON_AddStringToObject(row "path" path)
-                                    c.cJSON_AddNumberToObject(row "revision" d\revision)
-                                    c.cJSON_AddItemToArray(docs row)
-                                    c.free(path)
                                 break
                             handle := handle\older
+                        if: label != 0 || handle != 0
+                            path :@char MixBranch.address\spell(d -1 base)
+                            if: path != 0
+                                row :@c.cJSON c.cJSON_CreateObject()
+                                c.cJSON_AddStringToObject(row "path" path)
+                                if: label != 0
+                                    c.cJSON_AddStringToObject(row "title" label)
+                                c.cJSON_AddNumberToObject(row "revision" d\revision)
+                                c.cJSON_AddItemToArray(docs row)
+                                c.free(path)
                 d := d\older
             return: out
     point:

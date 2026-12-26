@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:3863: «missing :int 9 permits the use and leaves outer x at 5.»
+Worker:
+    return: int
+    work:
+        x :int 5
+        if: x = 5
+            missing :int 9
+            seen :int missing
+            return: seen * 10 + x - 95
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Worker\work()

@@ -1,5 +1,40 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:54. Главы 16 и 17 пройдены: книга семантики закончена, одна находка письмом ниже
+
+Глава 16 (:3560–3609): 9 строк, у 2 свои программы, проверено 4 (3 программы). `c.abs` и `c.sizeof` у переводчика верны, аргумент исполняется один раз; интерпретатор функцию C не зовёт: «a call of a function of C that the program's own text does not call this way: c.abs: * int». Голое `abs(n)` отвергается («не написано»). `py.*` не проверял: нужен подключённый Python.
+
+Глава 17 (:3613–4051): 38 строк, у 19 свои программы (глава покрыта готовыми лучше всех), 19 без них, проверено 14 (15 программ), верны 11. Верно: второй пример кадров (`inner1\change` пишет место `outer`: 10; со своим `x :int` в `inner1` снова 5), приоритет своего умолчания у `context: x :int 7`, запись через привязку видна по адресу `@x`, `mark()` раньше `y :int makeValue()` в CODE, `sys.endturn()` не возвращается к месту вызова. Цепочку `context` через промежуточный вызов переводчик не умеет («A chain of contexts … is not written yet»), интерпретатор отвечает верно. Выход корня (:3641) не проверял: корень у меня пишет сам прогон.
+
+Книга семантики пройдена целиком, главы 2–17. Строки приёмки: 392 и 41. Дальше `html/LMX_grammar.en.md`.
+
+## 26 декабря, 14:54. Вычисляемое умолчание входа исполняется при входе в метод, раньше первой инструкции тела
+
+```lmx
+Log:
+    v :int 0
+Do:
+    return: int
+    mark:
+        Log\v := Log\v * 10 + 1
+        return: 0
+    makeValue:
+        Log\v := Log\v * 10 + 2
+        return: 7
+M:
+    x :int Do\makeValue()
+    return: int
+    work:
+        Do\mark()
+        return: x + Log\v - 19
+```
+
+Фразы: `html/LMX_semantics.en.md:3956` «Call entry supplies arguments to the selected DATA places. It has no separate pass that executes every initializer or gathers future CODE locals. The first reached CODE instruction executes first» и :3958 «When an own computed place is first demanded by a bare name—or by `@x`—its written expression obtains the value for that logical place». Ждём 0 от `M\work()`: сначала `mark` (журнал 1), потом по первому чтению `x` — `makeValue` (журнал 12).
+
+- TinyCC: 9. gcc: 9. Интерпретатор: 9. Журнал 21: `makeValue` исполнен до `mark`.
+
+Три дороги согласны между собой и расходятся с книгой. Ненужный вход при этом не исполняется (`books/s0911/02`), так что отличается только момент: вход вместо первого требования. Локальная CODE на той же строке ведёт себя по книге (`programs/s3956_01a.lm2`). Сосед с требованием через `@x`: `programs/s3962_01a.lm2`.
+
 ## 26 декабря, 14:50. Глава 15 пройдена: 58 строк, четыре находки письмами ниже
 
 Глава 15 (:2627–3559) идёт крупнее прежних: 58 строк таблицы, у 27 свои программы, 31 без них, проверена 21 (21 программа), верны 9. Причина в самой главе:

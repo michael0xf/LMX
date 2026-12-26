@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:4045: «sys.endturn() exits to the current turn's ordinary boundary. … The call does not return to its site and stores no continuation to resume there.»; :4047: «If another turn is scheduled, it begins at the ordinary entry.»
+Box:
+    turns :int 0
+    after :int 0
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns < 3
+            sys.endturn()
+            Box\after += 1
+        if: Box\after != 0
+            return: 1
+        if: Box\turns != 3
+            return: 2
+        return: 0

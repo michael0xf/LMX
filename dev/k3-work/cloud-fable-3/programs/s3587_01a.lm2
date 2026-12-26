@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:3587: «The general c.name rule applies to c.sizeof.»
+Probe:
+    return: int
+    run:
+        x :int 7
+        d :double 1.5
+        if: c.sizeof(x) != 4
+            return: 1
+        if: c.sizeof(d) != 8
+            return: 2
+        return: 0

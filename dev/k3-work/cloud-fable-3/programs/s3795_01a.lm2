@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:3795: «In a chain A → B → C, B needs no forwarding declaration for a name it does not consume. C can use the available caller context according to C's receiving declaration.»; :3791: «the nearest available current caller place has priority»
+C:
+    context: x :int
+    return: int
+    leaf:
+        return: x
+B:
+    return: int
+    mid:
+        return: C\leaf()
+    own:
+        x :int 8
+        return: C\leaf()
+Probe:
+    return: int
+    run:
+        x :int 5
+        if: B\mid() != 5
+            return: 1
+        if: B\own() != 8
+            return: 2
+        return: 0

@@ -1,0 +1,8 @@
+include: "<stdlib.h>"
+
+# LMX_semantics.en.md:3589: «A foreign symbol is requested explicitly; an unknown LMX name is not automatically sent to C.»
+Probe:
+    return: int
+    run:
+        n :int -5
+        return: abs(n) - 5

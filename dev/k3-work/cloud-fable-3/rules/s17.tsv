@@ -1,0 +1,40 @@
+rule	line	phrase	program	expected	note
+s3623_1	3623	Main remains an ordinary name. … `Example\run()` is an ordinary call that must be reached by running root code or a message handler	books:s3585/01,s3585/02	-	
+s3625_1	3625	The root still has CODE locals, normal declarations, calls, control bodies and failure handling.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s3641_1	3641	The root's last evaluated expression supplies the file's exit value. … an assignment, a declaration, a condition or a transfer supplies none, and the exit value is then 0.	-	-	не проверено: корень программы пишет мой прогон (в нём один вызов `Probe\run()`, его значение и есть выход)
+s3663_1	3663	In `change()` the value 5 from `outer` can fill the input belonging to `change`. … Method `outer` returns **5**. The graph holds **1**.	books:s3611/01,s3611/02	-	
+s3684_1	3684	Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `outer` is **10** and `Example\x` in the graph is still **1**.	s3672_01a	0	
+s3684_2	3684	Adding `x :int` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.	s3672_01b	0	
+s3686_1	3686	An unrelated caller’s CODE local of the same name does not suffice.	books:s3696/04	-	
+s3690_1	3690	In the first example … `@x` addresses the place owned by `change`. In the second example `@x` inside `inner1\change` addresses the place owned by `outer`.	s1364_01a	0	
+s3692_1	3692	Explicit partial, copy and merge retain only what their own contracts state.	books:s3611/04	-	
+s3702_1	3702	Writing an own place changes that place. Writing through a transparent binding changes the selected caller place immediately. Writing an explicit graph path changes the graph.	books:s3660/01	-	
+s3722_1	3722	For reading or filling, only the receiving declaration needs `context`. … Direct dynamic writing to a selected caller place additionally requires `context` on that source declaration	books:s3675/01,s3675/02	-	
+s3739_1	3739	A computed-type place must obtain its actual type through the ordinary declaration rules before typed use	books:s3696/01	-	
+s3741_1	3741	Assigning to an owned input affects only this call.	books:s3696/02	-	
+s3755_1	3755	Here `work` receives 5 in its own input place, then changes that place to 9. The caller's local remains 5.	books:s3696/03	-	
+s3755_2	3755	With plain `x :int`, the caller does not fill the input implicitly. With `context: x :int 7`, the own default takes priority; an explicit actual can replace it.	s3755_01a	0	
+s3757_1	3757	A value from another caller namespace requires `context` on the receiving declaration.	books:s3696/04	-	
+s3759_1	3759	the graph may still contain an uninitialized `value :int`, while the active frame already holds 7 after `value := 7`. An allowed binding reads that frame value.	s1232_01a	0	
+s3783_1	3783	If the caller declares plain `x :int 5`, the selected place can still be read, but a direct dynamic write is refused.	books:s3731/01	-	
+s3785_1	3785	`@x` addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately	s3785_01a	0	
+s3795_1	3795	In a chain `A → B → C`, B needs no forwarding declaration for a name it does not consume. C can use the available caller context according to C's receiving declaration.	s3795_01a	0	интерпретатор верно; переводчик: «Tool 15 A chain of contexts (a name taken from an outer caller through several calls) is not written yet»
+s3799_1	3799	The selected binding remains stable within its scope.	books:s3756/01	-	
+s3829_1	3829	The lexical read contributes 10; the local declared with `context` receives the caller's 21. The sum is 31.	books:s3772/01	-	
+s3837_1	3837	таблица прав чтения и записи (:3837–3841) и таблица итогов привязки (:3871–3883)	books:s3834/01,s3834/02,s3834/03,s3834/04	-	
+s3849_1	3849	An inner declaration creates an own place and shadows the outer one. After leaving the inner level, the outer place is visible again. A future declaration is not hoisted before its source position.	books:s3814/01,s3814/02,s3814/03	-	
+s3863_1	3863	The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption when initializing seen.	s3863_01a	отказ	
+s3863_2	3863	`missing :int 9` permits the use and leaves outer x at 5.	s3863_01b	0	
+s3902_1	3902	`Main` sets its own `x` to 9. In `C()` this value fills the input `x` of `C`. The explicit write to `\seen` stores 9 in the graph.	books:s3855/01	-	
+s3936_1	3936	таблица `required` (:3936–3944)	books:s3874/01,s3874/02,s3874/03,s3874/04,s3874/05,s3874/06,s3874/07,s3874/08,s3874/09,s3874/10	-	
+s3956_1	3956	The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` precedes `makeValue()`.	s3956_01a	0	
+s3958_1	3958	An unused computed input does not execute. When an own computed place is first demanded by a bare name—or by `@x`—its written expression obtains the value for that logical place.	s3958_01a	0	умолчание входа исполняется при входе в метод, раньше первой инструкции тела: 9 на всех дорогах. Письмо от 14:54
+s3958_1	3958	An unused computed input does not execute. When an own computed place is first demanded by a bare name—or by `@x`—its written expression obtains the value for that logical place.	s3962_01a	0	сосед: требование через `@x`; та же причина
+s3960_1	3960	Given `field :int 5`, `D\field` yields the stored int value. Given `field :int f()`, the graph retains the original computation at `D\field`: the path returns that record and does not call f.	books:s3921/02,s3921/03,s3921/04	-	
+s3964_1	3964	With `fptr :@ getFuncPtr()`, a reached `fptr("hello world")` first obtains the callable from `getFuncPtr()`, then invokes it.	-	-	отложено: вызов через `:@` без сигнатуры не написан
+s3988_1	3988	`sys.check(@S)`, `sys.checkL3(@S)`, `sys.translate(@S)`, `sys.compile(@S)` (таблица :3986–3993)	-	-	не моя область: `sys.translate` ведут cloud-opus и cloud-fable-1
+s4013_1	4013	Before the turn boundary, interpreted and existing native code need not observe an edit at the same time.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s4036_1	4036	Aliases of one runtime place see its sequential writes. … Two distinct graph slots that once contained the same pointer remain distinct writable slots: replacing one does not retarget the other.	s4036_01a	0	`H\p := @(S\b)`: «Tool 15 the field is a declaration that is not one record p»
+s4038_1	4038	Only explicit graph operations change the graph.	books:s4001/01	-	
+s4040_1	4040	Each recursive call owns its inputs and locals.	s1352_01a	0	
+s4045_1	4045	`sys.endturn()` exits to the current turn's ordinary boundary. … The call does not return to its site and stores no continuation to resume there. … If another turn is scheduled, it begins at the ordinary entry.	s4045_01a	0	

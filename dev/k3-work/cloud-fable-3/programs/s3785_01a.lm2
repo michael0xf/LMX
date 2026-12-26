@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:3785: «@x addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately»
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+Caller:
+    return: int
+    run:
+        context: x :int 5
+        p :@int @x
+        Context\Worker\work()
+        if: x != 9
+            return: 1
+        if: p@ != 9
+            return: 2
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Caller\run()

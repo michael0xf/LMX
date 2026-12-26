@@ -1,0 +1,18 @@
+include: "<stdlib.h>"
+
+# LMX_semantics.en.md:3585: «Function and macro calls through c.name receive already evaluated L2 values. Arguments are evaluated once»
+Count:
+    calls :int 0
+    return: int
+    next:
+        Count\calls += 1
+        return: Count\calls
+Probe:
+    return: int
+    run:
+        r :int c.abs(Count\next() - 5)
+        if: r != 4
+            return: 1
+        if: Count\calls != 1
+            return: 2
+        return: 0

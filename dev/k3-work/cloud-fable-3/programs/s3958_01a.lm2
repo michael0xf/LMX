@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:3956: «Call entry supplies arguments to the selected DATA places. It has no separate pass that executes every initializer … The first reached CODE instruction executes first.»; :3958: «When an own computed place is first demanded by a bare name—or by @x—its written expression obtains the value»
+Log:
+    v :int 0
+Do:
+    return: int
+    mark:
+        Log\v := Log\v * 10 + 1
+        return: 0
+    makeValue:
+        Log\v := Log\v * 10 + 2
+        return: 7
+M:
+    x :int Do\makeValue()
+    return: int
+    work:
+        Do\mark()
+        return: x + Log\v - 19
+Probe:
+    return: int
+    run:
+        return: M\work()

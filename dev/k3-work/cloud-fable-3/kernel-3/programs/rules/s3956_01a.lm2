@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:3956: «The first reached CODE instruction executes first. If mark() is followed on the next line at the same level by y :int makeValue(), mark() precedes makeValue().»
+Log:
+    v :int 0
+Do:
+    return: int
+    mark:
+        Log\v := Log\v * 10 + 1
+        return: 0
+    makeValue:
+        Log\v := Log\v * 10 + 2
+        return: 7
+Probe:
+    return: int
+    run:
+        Do\mark()
+        y :int Do\makeValue()
+        if: Log\v != 12
+            return: 1
+        if: y != 7
+            return: 2
+        return: 0

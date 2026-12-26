@@ -377,3 +377,16 @@ rule_s3208_01a	../programs/rules/s3208_01a.lm2	Probe\run	0	LMX_semantics.en.md:3
 rule_s3208_01b	../programs/rules/s3208_01b.lm2	Probe\run	0	LMX_semantics.en.md:3208: Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap.
 rule_s3210_01a	../programs/rules/s3210_01a.lm2	Probe\run	0	LMX_semantics.en.md:3210: A no-result callable produces no synthetic reply or application ACK.
 rule_s3222_01a	../programs/rules/s3222_01a.lm2	Probe\run	0	LMX_semantics.en.md:3222: Declared throw — The associated ordinary catch receives its name and payload.
+rule_s3672_01a	../programs/rules/s3672_01a.lm2	Probe\run	0	LMX_semantics.en.md:3684: Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `…
+rule_s3672_01a_interpreted	../programs/rules/s3672_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3672_01b	../programs/rules/s3672_01b.lm2	Probe\run	0	LMX_semantics.en.md:3684: Adding `x :int` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
+rule_s3672_01b_interpreted	../programs/rules/s3672_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s3755_01a	../programs/rules/s3755_01a.lm2	Probe\run	0	LMX_semantics.en.md:3755: With plain `x :int`, the caller does not fill the input implicitly. With `context: x :int 7`, the own default takes priority; an explicit actual can r…
+rule_s3755_01a_interpreted	../programs/rules/s3755_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3785_01a	../programs/rules/s3785_01a.lm2	Probe\run	0	LMX_semantics.en.md:3785: `@x` addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately
+rule_s3785_01a_interpreted	../programs/rules/s3785_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3863_01b	../programs/rules/s3863_01b.lm2	Probe\run	0	LMX_semantics.en.md:3863: `missing :int 9` permits the use and leaves outer x at 5.
+rule_s3863_01b_interpreted	../programs/rules/s3863_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s3956_01a	../programs/rules/s3956_01a.lm2	Probe\run	0	LMX_semantics.en.md:3956: The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` preced…
+rule_s3956_01a_interpreted	../programs/rules/s3956_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s4045_01a	../programs/rules/s4045_01a.lm2	Probe\run	0	LMX_semantics.en.md:4045: `sys.endturn()` exits to the current turn's ordinary boundary. … The call does not return to its site and stores no continuation to resume there. �…

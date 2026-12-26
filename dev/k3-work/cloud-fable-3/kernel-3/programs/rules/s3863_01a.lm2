@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:3863: «The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct uninit:int type; ordinary int admission rejects consumption when initializing seen.»
+Worker:
+    return: int
+    work:
+        x :int 5
+        if: x = 5
+            int: missing seen := missing
+            return: seen
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Worker\work()

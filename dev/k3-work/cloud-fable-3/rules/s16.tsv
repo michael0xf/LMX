@@ -1,0 +1,10 @@
+rule	line	phrase	program	expected	note
+s3566_1	3566	A C library needs the addresses, length in bytes and a period for which the addresses remain valid.	books:s3527/01	-	
+s3577_1	3577	L2 — Interpretation: The same wrappers for LMX operations; the interpreter also checks access through the C boundary.	s3585_01a	0	переводчик верно; интерпретатор отказывает: «a call of a function of C that the program's own text does not call this way: c.abs: * int»
+s3581_1	3581	A body consisting only of field fillings need not have a separate machine implementation when the common semantics can be preserved without one.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s3585_1	3585	Function and macro calls through `c.name` receive already evaluated L2 values. Arguments are evaluated once	s3585_01a	0	то же: интерпретатор `c.abs` не зовёт
+s3587_1	3587	The general `c.name` rule applies to `c.sizeof`.	s3587_01a	0	переводчик верно; интерпретатор: «a call of a function of C that the program's own text does not call this way: c.sizeof»
+s3589_1	3589	A foreign symbol is requested explicitly; an unknown LMX name is not automatically sent to C.	s3589_01a	отказ	отказ словами «не написано»: «Tool 15 A call of a method reached through a path is not written yet. abs»
+s3589_2	3589	The separate method `C:` accepts an explicitly supplied string containing C text.	-	-	не проверено: книга не показывает записи
+s3600_1	3600	`sys.native(@C)` receives a reference to the named Structure C and obtains its descriptor … without executing C.	books:s2327/01	-	
+s3607_1	3607	Both L2 and L3 can address a connected Python runtime through `py.*`. For example, `py.abs(-7)` calls Python's `abs`.	-	-	не проверено: нужен подключённый Python

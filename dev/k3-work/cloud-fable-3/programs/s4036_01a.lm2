@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:4036: «Aliases of one runtime place see its sequential writes. … Two distinct graph slots that once contained the same pointer remain distinct writable slots: replacing one does not retarget the other.»
+S:
+    a :int 1
+    b :int 2
+H:
+    p :@int @(S\a)
+    q :@int @(S\a)
+Probe:
+    return: int
+    run:
+        H\p := @(S\b)
+        if: (H\q)@ != 1
+            return: 1
+        if: (H\p)@ != 2
+            return: 2
+        S\a := 7
+        if: (H\q)@ != 7
+            return: 3
+        return: 0

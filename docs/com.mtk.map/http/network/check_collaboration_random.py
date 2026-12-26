@@ -1,13 +1,18 @@
 """Repeatable model check against a real Mix HTTP owner. No server files are read."""
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import random
+from subprocess import run
+from tempfile import TemporaryDirectory
 from zlib import crc32
 
 from check_collaboration import EDITORS, session, span
+from test_keys import system_env
 
 
 @dataclass(frozen=True)
@@ -181,7 +186,24 @@ class Scenario:
         else:
             assert not offer, offer
 
-    def run(self, steps):
+    def checkpoint(self, reconnect):
+        # Keep the clients, their local drafts, cursor ids and request sequence.
+        # Only the owner process changes. No extra edit affects the random trace.
+        saved = self.trace[-1]
+        print(f'Restarting owner at step={len(self.trace)} revision={self.revision} '
+              f'agent={self.role} revoked={self.revoked} pending={self.pending} draft={self.draft}',
+              flush=True)
+        self.s.port = reconnect().port
+        self.verify(self.text())
+        assert self.draft == saved[-1]
+        for who in EDITORS:
+            frame = self.s.editor(who, 'presence', baseRevision=self.revision, caret=0)
+            assert frame['mask'] == (1 if who == self.revoked else 3), frame
+            people = {row['name']: row['mask'] for row in frame['people']}
+            assert people['agent'] == {'read': 1, 'suggest': 9, 'edit': 3}[self.role], frame
+        print('PASS restarted owner, original cursor ids, roles, proposals and text', flush=True)
+
+    def run(self, steps, reconnect=None):
         self.s.create(self.text(), page_bytes=49)
         for number in range(1, steps + 1):
             try:
@@ -192,6 +214,10 @@ class Scenario:
                 self.counts[event] += 1
                 self.trace.append((actor, event, self.attempt, self.role, self.revoked, self.revision,
                                    expected, self.pending, bool(self.pending and self.stale), self.draft))
+                if number % 100 == 0:
+                    print(f'step={number}/{steps} revision={self.revision}', flush=True)
+                if reconnect and number == steps // 2:
+                    self.checkpoint(reconnect)
             except Exception as problem:
                 raise AssertionError(f'step={number} revision={self.revision} role={self.role} '
                                      f'pending={self.pending} draft={self.draft}') from problem
@@ -210,14 +236,35 @@ def main():
     cli.add_argument('--seed', type=int, default=751)
     cli.add_argument('--steps', type=int, default=360)
     cli.add_argument('--replay', action='store_true', help='repeat on a fresh owner and compare traces')
+    cli.add_argument('--restart', action='store_true', help='restart the journaled owner halfway through')
     args = cli.parse_args()
-    if not 1 <= args.steps <= 800:
-        cli.error('use 1 to 800 steps to stay within one owner receipt ledger')
-    print(f'R5 seed={args.seed} steps={args.steps}', flush=True)
+    # Two snapshots and at most one operation receipt per step, plus setup.
+    if not 1 <= args.steps <= 1200:
+        cli.error('use 1 to 1200 steps to stay within one owner receipt ledger')
+    if args.restart and args.steps < 2:
+        cli.error('--restart needs at least two steps')
+    print(f'R5 seed={args.seed} steps={args.steps} restart={args.restart}', flush=True)
 
     def once():
-        with session(args.tree.resolve(), LMX_WWM_ROLES='agent=suggest,alice=edit,bob=edit') as s:
-            return Scenario(s, args.seed).run(args.steps)
+        tree = args.tree.resolve()
+        roles = 'agent=suggest,alice=edit,bob=edit'
+        if not args.restart:
+            with session(tree, LMX_WWM_ROLES=roles) as s:
+                return Scenario(s, args.seed).run(args.steps)
+        with TemporaryDirectory() as temp, ExitStack() as owner:
+            keys, data = Path(temp) / 'keys', Path(temp) / 'data'
+            if os.name != 'nt':
+                for directory in (keys, data):
+                    directory.mkdir(mode=0o700)
+            journal = dict(LMX_TREE_JOURNAL_KEYS=str(keys), LMX_TREE_JOURNAL_DATA=str(data))
+            run([tree], env=dict(system_env(), LMX_TREE_MODE='journal-init', **journal),
+                check=True, timeout=30)
+
+            def connect():
+                owner.close()
+                return owner.enter_context(session(tree, LMX_WWM_ROLES=roles, **journal))
+
+            return Scenario(connect(), args.seed).run(args.steps, connect)
 
     trace = once()
     if args.replay:

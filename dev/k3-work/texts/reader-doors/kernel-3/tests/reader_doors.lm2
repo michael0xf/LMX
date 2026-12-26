@@ -27,10 +27,10 @@ ReaderDoors:
     return: int
     run:
         wrong :int 0
-        # a square operation with a [ glued to it: refused, alone and after fields (it wrote to address 0, and it took the 10 away)
+        # a square operation with a [ glued to it: the prefix form, `[+]` before `[7]`, and the fields before it stay; with nothing to stand before it is refused (it wrote to address 0, and it took the 10 away)
         if: ReaderDoors\text_count\gives("[*][]" 0U) = 0
             wrong := wrong + 1
-        if: ReaderDoors\text_count\gives("price: 10 20 [+][7]" 0U) = 0
+        if: ReaderDoors\text_count\gives("price: 10 20 [+][7]" 3U) = 0
             wrong := wrong + 2
         if: ReaderDoors\text_count\gives("[*](5)" 0U) = 0
             wrong := wrong + 4

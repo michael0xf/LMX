@@ -1,2 +1,4 @@
 reader_doors	reader_doors.lm2	ReaderDoors\run	0	broken texts through the reader: refused by words or read whole; a path of 7 to 40 steps
 array_copy_no_memory	array_copy_no_memory.lm2	ArrayCopyNoMemory\run	abort	the copy of an Array that finds no place in the arena ends by words
+hostile_texts	hostile_texts.lm2	HostileTexts\run	0	broken texts: the code of the refusal of each, its place and words; the number of the first one that answers otherwise
+hostile_texts_mended	hostile_texts_mended.lm2	HostileTextsMended\run	0	finds 1 and 4 of cloud-opus-3: [*][] is refused, [+][7] loses no value, heads glued forty levels deep are read; on 222 it falls

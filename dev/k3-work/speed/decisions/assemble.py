@@ -96,8 +96,12 @@ amap = ["# Карта ссылок", "", "## Строки о правилах р
 left = []
 for f, rule, doc, where in work:
     to = doc or ("пункт `mix-anchor-is-a-character-number`" if "mix-anchors" in f else "пункты `only-the-stub-is-special`, `mail-is-the-only-synchronisation`" if "review-principles" in f else "без цели: поручение или план своего дня")
+    if f in ("2026-12-19-structure-assignment-is-group-assignment.md", "q/coder-self-answers-20261205.md") and doc: continue
     amap.append("| `%s` | %s |" % (f, to))
     if not doc: left.append((f, rule, where[:160]))
+exec((d / "journal_links.py").read_text(encoding="utf-8"))
+amap += ["", "## Записи журнала, на которые ссылаются живые документы", "", "| запись (`LMX_blog/…`) | куда |", "| --- | --- |"]
+amap += ["| `%s` | %s |" % (e, "; ".join("`%s`" % x if x.startswith(("docs/", "html/", "AGENT")) else x for x in to)) for e, to in J]
 amap += ["", "## Слитые записи и пункты", ""] + ["- `%s` → `%s`" % x for x in foot["merged"]]
 amap += ["", "## Переименованные якоря", ""] + ["- `%s` → `%s`" % x for x in foot["renamed"]]
 amap += ["", "## Строки finder, правило которых уже в пункте", ""] + ["- строка %d (`%s`) → `%s`" % (r, F[r - 1].split("\t")[0], a) for r, a in sorted(MAP.items())]

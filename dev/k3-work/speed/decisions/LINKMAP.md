@@ -21,8 +21,6 @@
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
-| `q/coder-self-answers-20261205.md` | AGENT_RULES.md |
-| `q/coder-self-answers-20261205.md` | AGENT_RULES.md |
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
 | `q/coder-self-answers-20261205.md` | без цели: поручение или план своего дня |
@@ -43,9 +41,63 @@
 | `2026-12-23-scripts-to-lm3-tests-to-test.md` | без цели: поручение или план своего дня |
 | `2026-12-23-scripts-to-lm3-tests-to-test.md` | AGENT_RULES.md |
 | `2026-12-24-questions-only-through-fable.md` | AGENT_RULES.md |
-| `2026-12-19-structure-assignment-is-group-assignment.md` | AGENTS.md |
 | `2026-12-12-types-primitives-arrays-pointers.md` | без цели: поручение или план своего дня |
 | `q/imprint-graph-and-squares-20261221.md` | AGENTS.md |
+
+## Записи журнала, на которые ссылаются живые документы
+
+| запись (`LMX_blog/…`) | куда |
+| --- | --- |
+| `2026-11-23.md#one-parser-everywhere` | `docs/DECISIONS.md#one-parser-everywhere` |
+| `2026-11-23.md#checks-by-level` | `docs/DECISIONS.md#no-more-automatic-checks-than-jvm` |
+| `2026-11-27-runtime-graph-api.md` | `docs/DECISIONS.md#agent-interface-to-a-running-graph` |
+| `2026-11-29-lexical-name-visibility.md` | `docs/DECISIONS.md#declaration-introduces-a-name` |
+| `2026-12-03-grammar-graph-methods.md` | `docs/DECISIONS.md#data-is-the-parent-of-code`; `docs/DECISIONS.md#retained-declaration-keeps-its-parent`; `docs/DECISIONS.md#repeated-name-by-number`; `docs/DECISIONS.md#movefield-moves-a-structure`; `docs/DECISIONS.md#each-field-place-is-an-occurrence` |
+| `2026-12-06-no-locks-in-arenas.md` | `docs/DECISIONS.md#no-global-lock-or-shared-registry` |
+| `2026-12-06-square-brackets-one-parse.md` | `docs/DECISIONS.md#one-parser-everywhere` |
+| `2026-12-07-executor-watches-only-r0.md` | `docs/DECISIONS.md#only-the-stub-is-special` |
+| `2026-12-07-one-analysis-every-operator.md` | `docs/DECISIONS.md#one-parser-everywhere` |
+| `2026-12-07-until-like-end.md` | `docs/DECISIONS.md#until-else-neighbours` |
+| `2026-12-08-depth-modifier-named-argument.md` | `docs/DECISIONS.md#depth-modifier-passes-depth` |
+| `2026-12-08-fromlmx-and-compile.md` | `docs/DECISIONS.md#fromlmx-builds-compile-is-separate` |
+| `2026-12-08-percent-disables-structure.md` | `docs/DECISIONS.md#hash-disables-a-structure` |
+| `2026-12-08-record-when-it-compiles.md` | `html/LMX_semantics.ru.md#primitive-graph-values` |
+| `2026-12-08-square-brackets-general-parser.md` | `docs/DECISIONS.md#one-parser-everywhere`; `docs/DECISIONS.md#square-meaning-at-compile` |
+| `2026-12-08-square-meaning-at-compile.md` | `docs/DECISIONS.md#square-meaning-at-compile` |
+| `2026-12-09-no-g-subparser-receivers.md` | `docs/DECISIONS.md#one-parser-everywhere` |
+| `2026-12-12-type-counts-template-structure.md` | `docs/DECISIONS.md#pointer-depth-is-always-known` |
+| `2026-12-14-numeric-spellings.md` | `docs/DECISIONS.md#number-keeps-its-typed-spelling`; `docs/DECISIONS.md#unsuffixed-number-is-exact` |
+| `2026-12-16-elementary-structures-one-pass-reader.md` | `docs/DECISIONS.md#one-pass-parser-sees-back-and-up` |
+| `2026-12-16-graph-is-data-not-code.md` | `docs/DECISIONS.md#graph-is-data-not-code` |
+| `2026-12-16-mail-only-synchronization.md` | `docs/DECISIONS.md#mail-is-the-only-synchronisation`; `docs/DECISIONS.md#arrays-are-shared-for-reading` |
+| `2026-12-17-graph-and-expressions-without-translation.md` | `docs/DECISIONS.md#graph-is-built-before-translation`; `docs/DECISIONS.md#user-operators-are-registered-first` |
+| `2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md` | `docs/DECISIONS.md#graph-is-built-before-translation` |
+| `2026-12-18-post-between-threads-two-kinds-of-system-operators.md` | `docs/DECISIONS.md#another-thread-is-reached-by-post` |
+| `2026-12-19-l1-grammar-is-lmx-semantics-is-ours.md` | `docs/DECISIONS.md#l1-grammar-is-lmx` |
+| `2026-12-20-base-and-superstructure.md` | `docs/DECISIONS.md#mix-attaches-to-nodes`; `docs/DECISIONS.md#static-copy-of-a-graph-is-text` |
+| `2026-12-20-kernel-graph-built-by-commands.md` | `docs/DECISIONS.md#graph-tool-repeats-a-graph-whole`; `docs/DECISIONS.md#graph-tool-serves-the-kernel-start` |
+| `2026-12-20-returned-local-storage.md` | `docs/DECISIONS.md#local-storage-is-collected` |
+| `2026-12-23-array-axes-and-size-limits.md` | `docs/DECISIONS.md#number-of-axes-is-bounded` |
+| `2026-12-23-array-lengths-of-receiver-and-source.md` | `docs/DECISIONS.md#assignment-changes-length`; `docs/DECISIONS.md#open-axes-accept-by-element-count` |
+| `2026-12-23-common-type-is-lmx-tables-are-ours.md` | `docs/DECISIONS.md#common-type-comes-from-a-table` |
+| `2026-12-23-lmx-variable-is-a-pointer.md` | `docs/DECISIONS.md#lmx-is-a-pointer-to-any-structure`; `docs/DECISIONS.md#link-is-a-mention-by-name` |
+| `2026-12-23-native-check-within-ten-percent.md` | `docs/DECISIONS.md#native-checks-are-cheap` |
+| `2026-12-23-operator-implementation-by-type.md` | `docs/DECISIONS.md#operator-implementation-by-expression-type` |
+| `2026-12-23-waiting-take-the-way-that-gains.md` | `docs/DECISIONS.md#waiting-wakes-where-it-pays` |
+| `2026-12-24-each-head-line.md` | `docs/DECISIONS.md#each-takes-its-fields-in-order`; `docs/DECISIONS.md#round-short-and-block-forms-are-interchangeable` |
+| `2026-12-24-graph-is-as-written-results-in-the-frame.md` | `docs/DECISIONS.md#graph-is-as-written`; `docs/DECISIONS.md#atom-references-are-static`; `docs/DECISIONS.md#builder-runs-no-operators` |
+| `2026-12-24-round-group-opens-square-is-one-argument.md` | `docs/DECISIONS.md#body-line-is-written-in-square-brackets`; `docs/DECISIONS.md#one-prefix-argument-in-square`; `docs/DECISIONS.md#unnamed-structure-is-an-array-of-pointers`; `docs/DECISIONS.md#control-words-read-the-graph` |
+| `2026-12-25-builder-computes-static-addresses.md` | `docs/DECISIONS.md#builder-computes-static-addresses` |
+| `2026-12-25-included-file-is-the-root.md` | `docs/DECISIONS.md#file-name-is-the-structure-name` |
+| `q/coder-self-answers-20261212.md` | без цели: протокол ответов ведущего; правила из него — строками ниже по частям |
+| `q/coder-self-answers-20261212.md#k50-occurrence-provider` | `docs/DECISIONS.md#repeated-name-by-number` |
+| `q/coder-self-answers-20261212.md#k51-template-type-slice` | `html/LMX_grammar.ru.md#dynamic-type-postfix`; шаблоны-имена отменены редизайном 14 декабря |
+| `q/coder-self-answers-20261212.md#k52-template-type-corrections` | `html/LMX_grammar.ru.md#dynamic-type-postfix`; отменены вместе с К51 |
+| `q/pointer-depth-expression-20261212.md` | `docs/DECISIONS.md#pointer-depth-is-always-known` |
+| `q/current/README.md` | без цели: живой список открытых вопросов, не запись журнала |
+| `2026-12-19-structure-assignment-is-group-assignment.md` | `docs/DECISIONS.md#structure-assignment-is-group-assignment`; `html/LMX_semantics.ru.md#group-assign` |
+| `q/coder-self-answers-20261205.md (К30)` | `AGENT_RULES.md#sync-main-only` |
+| `q/coder-self-answers-20261205.md (К31)` | `AGENT_RULES.md#write-l2-not-l1` |
 
 ## Слитые записи и пункты
 

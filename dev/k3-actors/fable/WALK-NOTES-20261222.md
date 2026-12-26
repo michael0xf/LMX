@@ -2169,3 +2169,43 @@ determines the input declarations and the result description»; :997 «it cannot
 Inner's actual parent is const, which has no result description»; :1001 the table's row; :1005 «The failure occurs
 before Inner's body runs». So the refusal where the result is consumed and the parent describes none is the book's,
 and it comes before the body runs. The mend is with mac-sonnet, one for both shapes (Opus).
+
+**Section 56 ANSWERED by the author (26 Dec, my chat, word for word): «2 -- все клетки»** — to «Считает ли
+`length(@Doc)` комментарии и метки Mix (рекомендую все клетки) или только поля». So `length` counts every cell: a
+comment line and a Mix mark are cells. g0596/01b is 3 (first, comment, second), g0690/01a is 2 (the string and its
+mark), as both roads answer already; Astra's expectations 2 and 1 change and the two rows enter the table. One
+sentence for the book at 13.x beside «`length(S)` | Immediate field or element count» (mac-opus). A walker that
+wants only fields tells them by the kind of the cell (the json package, values.lm2 :258-262). Relayed to Opus.
+
+## 62. Two user operations in one chain: `a P b Q c` (26 Dec; Opus, for examples; D, mine; read, nothing run)
+
+Asked: P and Q both registered in `sys.operators` as two-sided forms; which binds first.
+Ruled: from left to right, `(a P b) Q c`; the same for `a P b P c`. No refusal and no parentheses asked.
+
+What decides it (html/LMX_semantics.en.md on origin/main):
+- :551 and :621: all user operations are ONE precedence class («User operations occupy the highest
+  expression-precedence group»), so the chain is «a chain of operations at one precedence level», and :540 gives
+  it to associativity.
+- :623: a record holds `operation :@` and `template :lmx`; the template has `left` and `right`, each 0 or 1. A
+  registration has no place to say a direction, so there is one direction for every user operation.
+- Which one: the book names the operations that group from the right one by one — assignment and the conditional
+  (table :563-564), power (:571 «The equal power threshold on the right makes power right-associative»; the guide,
+  3.2: «Both assignment and exponentiation group from the right»). Every other two-operand row of the table says
+  «Left»; `linear` «processes this level from left to right». A user operation has no C counterpart to inherit
+  from and is not named among the right ones.
+- The kernel's own table says the same in its own field: operations.lm2 :166-191, each row has `rightward`, and it
+  is 1 only on the assignments, `::`, `?:`, `**`, `[**]`. A registered row takes 0: no new field, no new rule.
+- A refusal would be a ban on one spelling: :543 «`(1 + 2 + 3 + 4)` contains three consecutive binary additions».
+  And the author's library writes such a chain with no parentheses:
+  docs/spec/patterns/LMX_Fn_Receivers/tests/generic_operations.lmx :54 `start then literal(xs) then end` (`then` is
+  registered two-sided, src/public_registrations.lmx). It is the only such line I found in that library (a script
+  over its .lmx and .md: 1 code line; the two nested `->` are both written with their parentheses, API.md :264 and
+  tests/ACCEPTANCE.md :98). So the kernel's temporary refusal of the chain refuses his test line and goes.
+
+For the book, in the table's own style (the «Association» column says «Left» / «Влево» for every such row):
+en :551 `Highest precedence class; two-sided forms: Left`; ru :551 `Высшая группа приоритета; двусторонние формы —
+влево`. A consequence of sentences already there; told to the author as done, not asked.
+
+Not asked and not ruled here: a unary user form beside a two-sided one; and `->`, which is both a row of the
+kernel's table (operations.lm2 :178, priority 100) and the library's first registration (public_registrations.lmx
+:7) — API.md :195 gives it the priority of `+`, :225 and the book give a registered form the highest class.

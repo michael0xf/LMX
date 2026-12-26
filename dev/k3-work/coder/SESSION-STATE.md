@@ -129,3 +129,6 @@ Cause: no record was made for `name :@ @X` (aimed took a named TYPE only) and th
 ## 26 December, 01:48 — apply221 complete (for 221, after fifth's compose220)
 `python3 -I apply221.py KERNEL` (builder + walk): the record of `:@ @X` is a void pointer with X's address; the walk takes the model from such a record, and a path ENDING at a bare `@` keeps TYPE `@` (only a step through goes by the model). Over main 220 (= join220 for these files) + compose220: pair_addr 3, pair_p 73, pair_direct 73, copy_shared 0, interpreter_compose 0, bare_at_store 0, interpreter_bare_store 0 (rows in ACCEPTANCE-ROWS.tsv, tests in kernel-3/tests); kernel C byte-equal to tool 220's, generations equal. merge (deep copy) records: fifth checks.
 Daily cycle of the 26th started 01:42 from 85765c19f8 (220).
+
+## 26 December, 02:39 — form gate (opus): a number written in a TYPE can be judged
+kernel-3/tests/form_gate.lm2 (the row-6 finding of the form table prints «to be judged: a number written in a TYPE»; header comment) and form-gate-judged.tsv (+ `kept`, + the three exact `actuals`). Checked on origin/main with the probes: findings 36, wrong 4 (the true ceilings: numeral/path, the 8s, depth>200), all 32 samples still fire; interpreter.lm2 clean. haiku gets only the true ceilings.

@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        p :@int 16384
+        return: 0

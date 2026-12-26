@@ -1,0 +1,10 @@
+bare_step	bare_step.lm2	Probe\run	4	a step through `:@` goes by the written value
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	refused:11 a step through a bare `@` with no written value of a known model	the same with a compiled call through the field: the code needs the method
+f04_k1_s1406_01a	c1f04_s1406_01a.lm2	Probe\run	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet in Check\positive	F04 K1: the Structure comes from the call (exit 15)
+va_y2	va_y2.lm2	Probe\run	0	Opus va y2: field of an input record, through the declared TYPE of the field (exit 0 = right)
+va_w1	va_w1.lm2	Probe\run	0	Opus write row: bytes\units[0] := @m through a pointer to an Array (m reached through Box, Array length untouched)
+adm_var_warn	adm_var_warn.lm2	Probe\run	0	admission: a variable number (value unknown here) into a pointer place: admitted, warned (fable 58)
+adm_size_t	adm_size_t.lm2	Probe\run	0	admission: a size_t variable into a pointer place: admitted, warned
+adm_assign	adm_assign.lm2	Probe\run	0	admission: a variable assigned into a pointer place: admitted, warned
+adm_literal_refused	adm_literal_refused.lm2	Probe\run	0	probe: a literal 16384 into a pointer place (today: admitted, quiet)
+adm_slip	adm_slip.lm2	Probe\run	0	fable 58 slip: a field value (longlong 10) through @Rec\y into a pointer place: admitted, warned

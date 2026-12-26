@@ -1,0 +1,7 @@
+# a bound outside the Array ends the program by words
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[0:5]
+        return: part[0]

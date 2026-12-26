@@ -1,0 +1,8 @@
+# bounds are expressions, a start of its own: 8
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        at :int 2
+        part :[]int values[at + 1:at * 2]
+        return: part[0]

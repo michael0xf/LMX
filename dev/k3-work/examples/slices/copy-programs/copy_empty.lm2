@@ -1,0 +1,7 @@
+# values[:-1:-1] is empty (the stop is where traversal begins): 5
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[:-1:-1]
+        return: 5 + (cast: (int) length(part))

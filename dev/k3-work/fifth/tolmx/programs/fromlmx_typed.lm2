@@ -1,0 +1,11 @@
+# the graph that sys.fromLmx builds, given its Model at the place: read by the Model's fields (LMX_semantics :1540 and Building the graph)
+Document:
+    Row:
+        first :int 1
+FromLmxTyped:
+    import: @layout
+    return: int
+    run:
+        text :[]char "Row:\n    first :int 5"
+        doc :@Document sys.fromLmx(text)
+        return: doc\Row\first - 5

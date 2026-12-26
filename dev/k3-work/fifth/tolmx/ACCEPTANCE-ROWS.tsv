@@ -1,0 +1,3 @@
+tolmx_text	../programs/tolmx_text.lm2	ToLmxText\run	0	the text of a Structure held in a []char and read
+fromlmx_typed	../programs/fromlmx_typed.lm2	FromLmxTyped\run	0	the result of sys.fromLmx taken into a typed place and read
+fromlmx_step_refused	../programs/fromlmx_step_refused.lm2	FromLmxStep\run	refused:11 a step by name into a Structure that the translator does not know is not compiled: give the place its Model (`doc :@Document sys.fromLmx(text)`), or find the field by a call (LMX_semantics :1540) in FromLmxStep\run	a step by name into an unknown Structure, under length

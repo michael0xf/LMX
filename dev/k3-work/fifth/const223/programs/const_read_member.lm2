@@ -1,0 +1,11 @@
+# a field read through a constant pointer of the root
+Cursor:
+    slot :int 4
+const: Nil :@ @Cursor
+ConstReadMember:
+    import: @layout
+    return: int
+    run:
+        if: Nil\slot != 4
+            return: 1
+        return: 0

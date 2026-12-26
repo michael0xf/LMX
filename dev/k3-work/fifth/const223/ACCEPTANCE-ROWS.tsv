@@ -1,0 +1,3 @@
+const_read_int	../programs/const_read_int.lm2	ConstReadInt\run	0	a constant of the root read by a method
+const_read_pointer	../programs/const_read_pointer.lm2	ConstReadPointer\run	0	a constant pointer of the root: compared, first value of a local
+const_read_member	../programs/const_read_member.lm2	ConstReadMember\run	0	a field through a constant pointer of the root

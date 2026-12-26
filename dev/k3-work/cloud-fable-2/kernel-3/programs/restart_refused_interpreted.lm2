@@ -1,0 +1,43 @@
+# A RESTART WITH NO REGION OF ITS KIND AROUND IT, in the interpreter (html/LMX_semantics 10.1 :1744: «Both `continue` and `redo` require a loop, and `retry` requires a
+# `retryable` block … A transfer with no valid target is an error»): each is a letter of its own that is refused in words when the transfer finds no region, the statement
+# after it is not reached, and what is right after them is still served
+RestartStray:
+    good :int 0
+    one:
+        redone:
+            tries :int 0
+            retryable:
+                tries += 1
+                if: tries = 1
+                    redo
+            RestartStray\good := 100
+        retried:
+            tries :int 0
+            while: tries < 2
+                tries += 1
+                if: tries = 1
+                    retry
+            RestartStray\good := 100
+        right:
+            tries :int 0
+            retryable:
+                tries += 1
+                if: tries = 1
+                    retry
+            RestartStray\good := RestartStray\good + tries
+RestartCounted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        RestartCounted\n := RestartCounted\n + 1
+        if: RestartCounted\n = 1
+            post:
+                ask:
+                    me\RestartStray\one\redone()
+                    me\RestartStray\one\retried()
+                    me\RestartStray\one\right()
+        if: RestartCounted\n < 12
+            sys.endturn()
+        return: (cast: (int) (RestartStray\good != 2))
+RestartCounted\go()

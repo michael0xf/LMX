@@ -1,0 +1,11 @@
+# `redo` WITH NO LOOP AROUND IT (html/LMX_semantics 10.1 :1744): «Both `continue` and `redo` require a loop … A transfer with no valid target is an error.» A `retryable:`
+# block is no loop
+RestartRedoRefused:
+    return: int
+    run:
+        tries :int 0
+        retryable:
+            tries += 1
+            if: tries = 1
+                redo
+        return: tries

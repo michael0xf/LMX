@@ -1,0 +1,47 @@
+# THE WORKING VALUES STAY (html/LMX_semantics 10.4 :1899-1901): «Both `redo` and `retry` preserve the current working values in the same call … The transfer itself neither
+# publishes data nor restores an earlier environment.» A place of the method keeps what was written to it; a declaration that is reached again is done again, as in a body of
+# a loop that is reached again. 0, or the number of the first part that is wrong
+RestartValues:
+    return: int
+    run:
+        total :int 0
+        tries :int 0
+        retryable:
+            local :int 5
+            tries += 1
+            local += tries
+            total += local
+            if: tries < 3
+                retry
+        if: tries != 3 || total != 21
+            return: 1
+        kept :int 0
+        again :int 2
+        for: (i :int 0) (i < 2) i++
+            fresh :int 10
+            fresh += i
+            kept += fresh
+            if: again > 0
+                again -= 1
+                redo
+        if: kept != 41
+            return: 2
+        # the book's example with its four transfers (docs/spec/examples/control/finish_restart.lm3), without its cleanups: the condition is checked twice, the body is
+        # entered three times, four attempts start
+        checks :int 0
+        bodies :int 0
+        attempts :int 0
+        while: ++checks < 4
+            bodies += 1
+            retryable:
+                attempts += 1
+                if: attempts = 1
+                    retry
+                if: attempts = 2
+                    redo
+                if: attempts = 3
+                    continue
+                break
+        if: checks != 2 || bodies != 3 || attempts != 4
+            return: 3
+        return: 0

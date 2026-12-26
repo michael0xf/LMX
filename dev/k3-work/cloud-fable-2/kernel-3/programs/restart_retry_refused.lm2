@@ -1,0 +1,11 @@
+# `retry` WITH NO `retryable:` BLOCK AROUND IT (html/LMX_semantics 10.1 :1744): «`retry` requires a `retryable` block … A transfer with no valid target is an error.» A loop
+# is no such block (the book's pair s1696/04b)
+RestartRetryRefused:
+    return: int
+    run:
+        tries :int 0
+        while: tries < 2
+            tries += 1
+            if: tries = 1
+                retry
+        return: tries

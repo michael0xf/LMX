@@ -1,0 +1,23 @@
+# a method with a result, called by the bare name of its place
+observer:
+    int: total := 0
+    return: int
+    events:
+        value :int
+        second :@ @accumulate
+        return: int
+        accumulate:
+            total += value
+            return: total
+        notify:
+            return: second(value)
+    demo:
+        events\notify(3)
+        return: events\notify(8)
+
+ObserverResult:
+    import: @layout
+    return: int
+    run:
+        return: observer\demo()
+end: ObserverResult

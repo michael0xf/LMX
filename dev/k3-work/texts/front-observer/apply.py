@@ -442,3 +442,48 @@ edit('walk.lm2',[(r'''        state_name_cell_owner_to_ref_lmx:
         ---
         state_name_cell_owner_to_ref_lmx:
 ''')])
+# THE INTERPRETER: a method called by the bare name of a place that holds it, `first(value)`: what the place holds now is called, the labels are those of the method written in the declaration; and the finished
+# value of a line of a block in the data of the method's own group is its place's value, as of a single declaration
+edit('interpreter.lm2',[(r'''                    if: labels != 0
+                        standing :int Interpreter\state_from_found_to_int\needed(state state\frame held_at)
+''',r'''                    if: labels = 0 && held_at != 0 && held_at@ != 0 && Records\value\type_of((cast: (@byte) held_at@)) = Types\arena_to_ref_lmx\pointer(arena)
+                        bare_source :@@ Interpreter\state_name_to_ref_ref\declared_in_graph(state word)
+                        bare_declared :@KernelLmx 0
+                        if: bare_source != 0 && bare_source@ != 0
+                            bare_declared := NativeRows\arena_address_to_ref_lmx\declared(arena bare_source@)
+                        if: bare_declared != 0
+                            bare_ready :int Interpreter\state_from_found_to_int\needed(state state\frame held_at)
+                            if: bare_ready != Interpreter\flows\next
+                                return: bare_ready
+                            bare_address :@byte (cast: (@byte) ((cast: (@@) held_at@))[0])
+                            if: bare_address = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "a call through a field that holds no method")
+                            if: Arena\arena_address\held_value(arena bare_address) != 0
+                                if: Records\value\type_of(bare_address) = Types\arena_to_ref_lmx\structure(arena)
+                                    callee := (cast: (@KernelLmx) bare_address)
+                            else:
+                                if: Interpreter\arena_method_to_ref\fielded(arena bare_declared) = (cast: (@) bare_address)
+                                    callee := bare_declared
+                                else:
+                                    callee := NativeRows\arena_address_to_ref_lmx\coded(arena (cast: (@) bare_address))
+                            if: callee = 0 || callee\parent = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "a call through a field of machine code that is no method of this program is not interpreted yet")
+                            return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals bare_declared\parent)
+                    if: labels != 0
+                        standing :int Interpreter\state_from_found_to_int\needed(state state\frame held_at)
+'''),
+(r'''                        # `name := value` in the block: computed at the call, as the value of a declaration with an expression is
+                        if: kind = 0
+''',r'''                        line_of :@KernelLmx 0
+                        if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                            line_of := (cast: (@KernelLmx) slot@)
+                        if: kind != 0 && line_of != 0 && length(line_of) = 2U
+                            right_side :@byte (cast: (@byte) ((cast: (@@) line_of\storage))[1])
+                            if: right_side != 0 && Records\value\type_of(right_side) = kind
+                                finished :@byte Records\arena_description_source\write(arena kind (cast: (@) right_side))
+                                if: finished = 0
+                                    return: Interpreter\flows\memory
+                                return: Interpreter\state_slot_name_record_to_int\declare(state slot name finished)
+                        # `name := value` in the block: computed at the call, as the value of a declaration with an expression is
+                        if: kind = 0
+''')])

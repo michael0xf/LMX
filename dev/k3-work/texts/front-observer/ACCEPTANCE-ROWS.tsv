@@ -1,0 +1,8 @@
+book_front_observer	book_front_observer.lm2	BookFrontObserver\run	11	the first program of the book (html/language.en.md), word for word: observer\demo() is 11
+book_front_last	book_front_last.lm2	BookFrontLast\run	8	the same, and what `remember` keeps
+observer_declared	observer_declared.lm2	ObserverDeclared\run	11	the two methods in single declarations
+observer_one_line	observer_one_line.lm2	ObserverOneLine\run	11	a block of one line under `@:`
+observer_omitted	observer_omitted.lm2	ObserverOmitted\run	11	the input left out is the one of the method that calls
+observer_result	observer_result.lm2	ObserverResult\run	11	a method with a result, called by the bare name of its place
+observer_changed	observer_changed.lm2	ObserverChanged\run	24	another method stored into the place before the call
+interpreter_front_observer	interpreter_front_observer.lm2	InterpreterFrontObserver\run	0	five programs of the same, in the interpreter

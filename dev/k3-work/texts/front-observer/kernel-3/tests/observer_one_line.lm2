@@ -1,0 +1,24 @@
+# a block of one line under `@:`
+observer:
+    int: last := 0, total := 0
+    return: int
+    events:
+        value :int
+        @: second := @accumulate
+        remember:
+            last := value
+        accumulate:
+            total += value
+        notify:
+            second(value)
+    demo:
+        events\notify(3)
+        events\notify(8)
+        return: total
+
+ObserverOneLine:
+    import: @layout
+    return: int
+    run:
+        return: observer\demo()
+end: ObserverOneLine

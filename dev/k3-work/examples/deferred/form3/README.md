@@ -1,3 +1,9 @@
 # Section 7.7, form 3: rows written before the code (opus, 25 December)
 
 Astra s1242/05a, 05b, 06a, 06b, the iterator of 7.7.1 (demo 12, position 3 -> 123), the recursion of fable_pc condition 1 (12), the twin with the declaration written where step() stood, and the refusal of condition 3 (a declaration of another name than the receiver reads). Not to be laid in the acceptance until the form is written.
+
+## The interpreter (way B): `apply_b.py`, over 05ae3c39d2
+
+A held declaration that a method runs declares its place in that method's frame (its value computed where it is written); a second run writes the same place; the pieces the method runs see it (the body of 7.7.1); `parent` of the held declaration is the Structure where it is written; `step :@` takes a held declaration as `@: step` does. `interpreter_deferred.lm2` asks all seven programs of this folder: 2, 1, 4, 1, 123, 12, 1. Checked on macOS: generations 2 and 3 equal, the case and 72 rows of the interpreter and the pieces pass. Linux not run.
+
+The translator (way A) is not written yet; its rows are `ACCEPTANCE-ROWS.tsv`.

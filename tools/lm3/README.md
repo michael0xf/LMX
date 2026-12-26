@@ -9,7 +9,10 @@ may call. Written by helper, 25 December 2026; checked on kernel 218 (commit 05a
     sh tools/lm3/build.sh TOOL OUT
 
 `TOOL` is the kernel tool binary (WSL path, for example `/home/mtk/k3-tool/lmx`); the kernel sources are the commit written in `COMMIT` beside
-the tool. The sources are exported to a temporary folder that is removed when the build ends. Run it in WSL through
+the tool. The build exports the pinned kernel tree and the linked JSON module into a
+temporary folder. The runner is translated as an application using the
+Tool's kernel snapshot, which gives the permitted C calls their dispatch
+rows. Run it in WSL through
 `tools/lmx_dev/room_wsl.sh` (it waits for free memory). The build writes two files: `OUT`, the product, and `OUT.lmx`, the text
 of its program, which the product reads beside itself: keep them together. Then `sh tools/lm3/check.sh OUT` runs the three checks.
 
@@ -33,14 +36,14 @@ when the run returns a known value, 1 otherwise. The script is the last method o
    classes, so a script's call must be written in the form of its door. Any other C call is refused with the sentence `a call of a function of C
    that the program's own text does not call this way`.
 
-The doors are in groups: `files` (fopen, fread, fwrite, fclose), `memory` (malloc, free, memcpy, memcmp), `text` (strstr, strlen, snprintf,
-puts, printf, atoi), `hash` (crypto_hash_sha256, sodium_bin2hex) and `json` (cJSON). Each group is a method that `start` calls once in a guard
-that never passes, so that the compiled program holds its rows.
+The doors are in groups: `files` (fopen, fread, fwrite, fclose), `memory` (malloc, free, memcpy, memcmp), `text` (strstr, strlen, strcmp,
+strncmp, snprintf, puts, printf, atoi), `hash` (crypto_hash_sha256, sodium_bin2hex) and `json` (cJSON). The compiled program keeps the rows of each method whose address is taken by `start`.
 
 ## How a door is added
 
-Write the call in the group it belongs to, in the form the script will use, with the declared types the script will use (the row takes the
-classes of the declarations). If the group is new, add its call to the guard in `start`. Run `build.sh`, then `check.sh`. A door that a script
+Write the call in the group it belongs to, with the same argument and
+result classes as the script. If the group is new, take its method address
+in `start`. Run `build.sh`, then `check.sh`. A door that a script
 needs but the product does not have is refused, so a refusal names the door's missing form, not a wrong result.
 
 ## The two written forms
@@ -71,3 +74,25 @@ NOT for texts from the network or from another agent: the interpreter gives a te
 
 `judge.sh` runs the tool and the script on the same trees (a clean tree and a stale one) and compares the line, the value and, after a fix,
 the manifest byte for byte. Its summary is in its output folder.
+
+
+## Line endings and control bytes
+
+`check_docs_eol.sh` runs the LM3 port of `check_eol` and `check_ctrl` from
+[check_docs.py](../check_docs.py). Git supplies the NUL-terminated listing.
+On success the checker prints the number of tracked paths and exits 0.
+A rejected tree prints the Python diagnostic and exits 1.
+
+From the repository root:
+
+~~~sh
+sh tools/lm3/check_docs_eol.sh "$PRODUCT" .
+python3 -B tools/lm3/judge_check_docs_eol.py "$PRODUCT"
+~~~
+
+The judge compares output bytes and exit status on five temporary trees.
+The cases cover index and working-tree endings, binary classification,
+allowed control bytes, the first offending byte per line, truncation at
+12 findings, UTF-8 paths and a removed working copy. It prints the time
+of each Python and LM3 check. The LM3 script covers the Git and byte checks
+at the end of `check_docs.py`. The full document checker still runs in Python.

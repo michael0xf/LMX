@@ -1,0 +1,36 @@
+include: "<malloc.h>"
+
+Mail:
+    import: @layout
+    reply :int 0
+    arg:
+        n :int
+        return: int
+        same:
+            return: n
+    got:
+        n :int
+        receive:
+            Mail\reply := n
+    ---
+    start:
+        return: int
+        run:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            i :int 1
+            while: i <= 1000
+                post:
+                    ask:
+                        me\Mail\arg\same(i)
+                    answer:
+                        Mail\got\receive()
+                Exchange\item_end\turned(me 1)
+                while: Mail\reply != i && arena\waits != 0
+                    Exchange\item_end\turned(me 0)
+                if: Mail\reply != i || Collection\arena_thread\collect(arena me) != 0
+                    return: 1
+                if: i % 100 = 0
+                    c.malloc_stats()
+                i++
+            return: 0

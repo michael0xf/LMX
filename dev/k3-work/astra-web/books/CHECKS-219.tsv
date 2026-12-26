@@ -1,0 +1,174 @@
+program	table	feature	expected	verdict_218	verdict_219	side_219	silent_219	translator	interpreter
+s1242/02a.lm2	STATEMENTS.tsv	объявление	1	не написано	так	-	-	1	1
+s1242/02b.lm2	STATEMENTS.tsv	объявление	0	не написано	не написано	-	-	Tool 15 A name that is not declared here is not written yet. b in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s1242/03a.lm2	STATEMENTS.tsv	объявление	0	не написано	так	-	-	0	0
+s1242/03b.lm2	STATEMENTS.tsv	объявление	1	не написано	так	-	-	1	1
+s1242/04a.lm2	STATEMENTS.tsv	объявление	3	не написано	не написано	-	-	Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s1242/04b.lm2	STATEMENTS.tsv	объявление	отказ неизвестная публичная метка a	не написано	не написано	-	-	Tool 15 A name that is not declared here is not written yet. a in Probe\run an operation whose operands only a conversion joins a in Store\take	нет ответа a call of a post was not made: the call names an input the method does not have
+s1242/05a.lm2	STATEMENTS.tsv	объявление	2	не написано	не написано	-	-	Tool 15 A form operand is not written yet in this position. item in Probe\run A call whose lexical parent is needed here is not written yet. step in Keep\read	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s1242/05b.lm2	STATEMENTS.tsv	объявление	1	не написано	не написано	-	-	Tool 15 A form operand is not written yet in this position. item in Probe\run A call whose lexical parent is needed here is not written yet. step in Keep\read	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s1242/06a.lm2	STATEMENTS.tsv	объявление	4	не написано	не написано	-	-	Tool 15 A form operand is not written yet in this position. item in Probe\run an operation whose operands only a conversion joins step in Loop\cycle	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s1242/06b.lm2	STATEMENTS.tsv	объявление	1	не написано	не написано	-	-	Tool 15 A form operand is not written yet in this position. item in Probe\run an operation whose operands only a conversion joins step in Loop\cycle	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s2823/06a.lm2	STATEMENTS.tsv	required	отказ отсутствует обязательный аргумент x	иначе	так	-	-	Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0115/03a.lm2	STATEMENTS.tsv	required	2	так	так	-	-	2	2
+s0115/03b.lm2	STATEMENTS.tsv	required	отказ обязательный аргумент n пропущен	иначе	так	-	-	Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0115/04a.lm2	STATEMENTS.tsv	адрес в int	6	так	так	-	-	6	6
+s0115/04b.lm2	STATEMENTS.tsv	адрес в int	отказ адрес не отвечает требованию int	иначе	так	-	-	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place
+s1913/01a.lm2	STATEMENTS.tsv	length	1	не написано	не написано	-	-	1	нет ответа a call of a post was not made: the address of what is no place of an activation is not interpreted yet
+s1913/01b.lm2	STATEMENTS.tsv	length	2	так	так	-	-	2	2
+s1913/04a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+s1913/04b.lm2	STATEMENTS.tsv	length	3	иначе	так	-	-	3	3
+s3611/03a.lm2	STATEMENTS.tsv	required	5	так	так	-	-	5	5
+s3611/03b.lm2	STATEMENTS.tsv	required	отказ required, x заполнен из активного вызова без явного аргумента	так	так	-	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/01a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	иначе	так	-	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/01b.lm2	STATEMENTS.tsv	required	5	так	так	-	-	5	5
+s3874/02a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	иначе	так	-	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/02b.lm2	STATEMENTS.tsv	required	10	так	так	-	-	10	10
+s3874/03a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	так	так	-	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/03b.lm2	STATEMENTS.tsv	required	9	так	так	-	-	9	9
+s3874/04a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	иначе	так	-	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/04b.lm2	STATEMENTS.tsv	required	5	так	так	-	-	5	5
+s3874/05a.lm2	STATEMENTS.tsv	required	7	так	так	-	-	7	7
+s3874/05b.lm2	STATEMENTS.tsv	required	7	так	так	-	-	7	7
+s3874/06a.lm2	STATEMENTS.tsv	required	0	так	так	-	-	0	0
+s3874/06b.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	иначе	так	-	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/07a.lm2	STATEMENTS.tsv	required	7	так	так	-	-	7	7
+s3874/07b.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	так	так	-	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/08a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	иначе	так	-	-	Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/08b.lm2	STATEMENTS.tsv	required	7	так	так	-	-	7	7
+s3874/09a.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	так	так	-	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/09b.lm2	STATEMENTS.tsv	required	8	так	так	-	-	8	8
+s2029/01a.lm2	STATEMENTS.tsv	type	1	не написано	не написано	-	-	Tool 15 a counted step that is called a in Check\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2029/01b.lm2	STATEMENTS.tsv	type	0	не написано	не написано	-	-	Tool 15 a counted step that is called a in Check\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2092/02a.lm2	STATEMENTS.tsv	catch	2	так	так	-	-	2 · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs, in run	2
+s2092/02b.lm2	STATEMENTS.tsv	catch	отказ interpreter при разных длинах во время присваивания	так	так	-	-	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2092/02c.lm2	STATEMENTS.tsv	catch	7	так	так	-	-	7 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	7
+s2092/02d.lm2	STATEMENTS.tsv	catch	42	иначе	так	-	-	42 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	42
+s2177/01a.lm2	STATEMENTS.tsv	type	1	не написано	так	-	-	1	1
+s2177/01b.lm2	STATEMENTS.tsv	type	0	иначе	иначе	оба	оба	1	1
+s2177/02a.lm2	STATEMENTS.tsv	type	1	не написано	не написано	-	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/02b.lm2	STATEMENTS.tsv	type	0	не написано	не написано	-	-	Tool 15 the TYPE of a value that is no Array, as a value q in Probe\run	0
+s2177/03a.lm2	STATEMENTS.tsv	type@	1	не написано	не написано	-	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/03b.lm2	STATEMENTS.tsv	type@	0	не написано	не написано	-	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/04a.lm2	STATEMENTS.tsv	type	1	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. types in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/04b.lm2	STATEMENTS.tsv	type	0	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. types in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/05a.lm2	STATEMENTS.tsv	type	17	не написано	не написано	-	-	Tool 15 the TYPE of a value that is no Array, as a value value in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/05b.lm2	STATEMENTS.tsv	type	7	не написано	не написано	-	-	Tool 15 the TYPE of a value that is no Array, as a value value in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/06a.lm2	STATEMENTS.tsv	type	1	не написано	не написано	-	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/06b.lm2	STATEMENTS.tsv	type	0	не написано	не написано	-	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/02a.lm2	STATEMENTS.tsv	type	1	не написано	не написано	-	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/02b.lm2	STATEMENTS.tsv	type	0	не написано	не написано	-	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2402/01a.lm2	STATEMENTS.tsv	запись в число	3	так	так	-	-	3	3
+s2402/01b.lm2	STATEMENTS.tsv	запись в число	отказ слева от присваивания нет доступного для записи места	иначе	так	-	-	Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet
+s2560/01a.lm2	STATEMENTS.tsv	ссылка	1	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2560/01b.lm2	STATEMENTS.tsv	ссылка	0	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2560/01c.lm2	STATEMENTS.tsv	ссылка	1	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2560/01d.lm2	STATEMENTS.tsv	ссылка	0	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. merge in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2575/01a.lm2	STATEMENTS.tsv	пропуск у указателя	0	так	так	-	-	0	0
+s2575/01b.lm2	STATEMENTS.tsv	пропуск у указателя	9	иначе	не написано	-	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	9
+s1548/03a.lm2	STATEMENTS.tsv	length	0	не написано	не написано	-	-	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	0
+s1548/03b.lm2	STATEMENTS.tsv	length	1	не написано	не написано	-	-	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	1
+s1636/02a.lm2	STATEMENTS.tsv	два заголовка	8	не написано	так	-	-	8	8
+s1636/02b.lm2	STATEMENTS.tsv	два заголовка	отказ запись в постоянную привязку n	не написано	иначе	оба	оба	собран без запуска	8
+s1652/01a.lm2	STATEMENTS.tsv	length	0	не написано	не написано	-	-	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1652/01b.lm2	STATEMENTS.tsv	length	3	не написано	не написано	-	-	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1675/01a.lm2	STATEMENTS.tsv	два заголовка	3	не написано	так	-	-	3	3
+s1675/01b.lm2	STATEMENTS.tsv	два заголовка	отказ внешнее имя n недоступно без родительской связи	не написано	иначе	оба	оба	собран без запуска	9
+s0377/01a.lm2	STATEMENTS.tsv	import	17	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/01b.lm2	STATEMENTS.tsv	import	2	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02a.lm2	STATEMENTS.tsv	import	9	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02b.lm2	STATEMENTS.tsv	import	отказ неоднозначному импортированному имени read нужен номер вхождения	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0536/02a.lm2	STATEMENTS.tsv	required	1	не написано	не написано	-	-	Tool 15 A group that holds several values here is not written yet. present in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+s0536/02b.lm2	STATEMENTS.tsv	required	отказ отсутствует обязательный аргумент data	иначе	так	-	-	Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0599/01a.lm2	STATEMENTS.tsv	объявление	6	не написано	не написано	-	-	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0599/01b.lm2	STATEMENTS.tsv	объявление	9	не написано	не написано	-	-	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0618/02a.lm2	STATEMENTS.tsv	type	6	не написано	не написано	-	-	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet
+s0618/03a.lm2	STATEMENTS.tsv	type	0	не написано	так	-	-	0	0
+s0618/03b.lm2	STATEMENTS.tsv	type	1	не написано	так	-	-	1	1
+s0618/04a.lm2	STATEMENTS.tsv	required	7	иначе	иначе	переводчик	нет	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/04b.lm2	STATEMENTS.tsv	required	отказ required для пропущенного левого операнда	так	так	-	-	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05a.lm2	STATEMENTS.tsv	required	4	иначе	иначе	переводчик	нет	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05b.lm2	STATEMENTS.tsv	required	16	иначе	иначе	переводчик	нет	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s2933/01a.lm2	STATEMENTS.tsv	import	9	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2933/01b.lm2	STATEMENTS.tsv	import	отказ имя limit не введено в пространство вызывающего	не написано	не написано	-	-	Tool 15 The end of this path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02a.lm2	STATEMENTS.tsv	import	15	не написано	не написано	-	-	15	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02b.lm2	STATEMENTS.tsv	import	отказ изменяемое поле counter не импортировано	не написано	не написано	-	-	Tool 15 A name that is not declared here is not written yet. counter in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s3001/01a.lm2	STATEMENTS.tsv	required	7	иначе	иначе	переводчик	нет	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3001/01b.lm2	STATEMENTS.tsv	required	отказ required, в этом вызове не передан явный аргумент a	не написано	не написано	-	-	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3320/03a.lm2	STATEMENTS.tsv	length	2	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. copy in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s3320/03b.lm2	STATEMENTS.tsv	length	1	иначе	иначе	переводчик	нет	TinyCC 1 bin/lmx.c:102102: error: struct or union expected	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2232/01a.lm2	STATEMENTS.tsv	type	5	так	так	-	-	5	5
+s2232/01b.lm2	STATEMENTS.tsv	type	8	так	так	-	-	8	8
+s2232/02a.lm2	STATEMENTS.tsv	ссылка	11	так	так	-	-	11	11
+s2232/02b.lm2	STATEMENTS.tsv	ссылка	7	так	так	-	-	7	7
+s2255/02a.lm2	STATEMENTS.tsv	type	9	так	так	-	-	9	9
+s2255/02b.lm2	STATEMENTS.tsv	type	4	так	так	-	-	4	4
+s2255/03a.lm2	STATEMENTS.tsv	type	9	так	так	-	-	9	9
+s2255/03b.lm2	STATEMENTS.tsv	type	отказ у выбранной ветви нет метода black	не написано	не написано	-	-	Tool 15 A call of a method reached through a path is not written yet. black in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2255/04a.lm2	STATEMENTS.tsv	type	6	не написано	так	-	-	6	6
+s2255/04b.lm2	STATEMENTS.tsv	type	9	так	так	-	-	9	9
+s2360/01a.lm2	STATEMENTS.tsv	length	1	не написано	не написано	-	-	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	1
+s2360/01b.lm2	STATEMENTS.tsv	length	0	не написано	не написано	-	-	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	0
+s0911/01a.lm2	STATEMENTS.tsv	пропуск у указателя	2	иначе	не написано	-	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	2
+s0911/01b.lm2	STATEMENTS.tsv	пропуск у указателя	3	иначе	не написано	-	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	3
+s1140/03a.lm2	STATEMENTS.tsv	type	1	не написано	так	-	-	1	1
+s1140/03b.lm2	STATEMENTS.tsv	type	0	не написано	так	-	-	0	0
+s1140/04a.lm2	STATEMENTS.tsv	required	1	не написано	не написано	-	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s1140/04b.lm2	STATEMENTS.tsv	required	отказ нет обязательного аргумента y	не написано	не написано	-	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+g0193/03a.lm2	STATEMENTS.tsv	length	3	иначе	так	-	-	3	3
+g0193/03b.lm2	STATEMENTS.tsv	length	4	иначе	так	-	-	4	4
+g0217/01a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0217/01b.lm2	STATEMENTS.tsv	length	отказ после закрывающей кавычки требуется граница поля	так	так	-	-	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g0286/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0286/01b.lm2	STATEMENTS.tsv	length	отказ нет закрывающей границы блочного текста в нулевой колонке	так	так	-	-	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g0350/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0350/01b.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0350/02a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0350/02b.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0376/01a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0376/01b.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0482/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0482/01b.lm2	STATEMENTS.tsv	length	отказ продолжение внутри скобок должно быть глубже открывающей строки	так	так	-	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/02a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0482/02b.lm2	STATEMENTS.tsv	length	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	так	так	-	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/03a.lm2	STATEMENTS.tsv	length	4	иначе	так	-	-	4	4
+g0482/03b.lm2	STATEMENTS.tsv	length	3	иначе	так	-	-	3	3
+g0525/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0525/01b.lm2	STATEMENTS.tsv	length	отказ маркер уровня не может пропускать уровень	так	так	-	-	Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step
+g0560/02a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0560/02b.lm2	STATEMENTS.tsv	length	отказ требуется соответствующая закрывающая скобка )	так	так	-	-	Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket
+g0596/01a.lm2	STATEMENTS.tsv	length	1	не написано	не написано	-	-	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0
+g0596/01b.lm2	STATEMENTS.tsv	length	2	иначе	иначе	оба	оба	3	3
+g0653/02a.lm2	STATEMENTS.tsv	length	3	иначе	так	-	-	3	3
+g0653/02b.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g0653/03a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g0653/03b.lm2	STATEMENTS.tsv	length	отказ фигурная скобка } без пары	так	так	-	-	Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace
+g0690/01a.lm2	STATEMENTS.tsv	length	1	иначе	иначе	оба	оба	2	2
+g0690/01b.lm2	STATEMENTS.tsv	length	отказ скобка ) без пары внутри Mix	так	так	-	-	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark
+g1081/01a.lm2	STATEMENTS.tsv	type	7	так	так	-	-	7	7
+g1081/01b.lm2	STATEMENTS.tsv	type	9	так	так	-	-	9	9
+g1081/03a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g1081/03b.lm2	STATEMENTS.tsv	length	отказ сразу после закрывающей кавычки нужна граница поля	так	так	-	-	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g1138/01a.lm2	STATEMENTS.tsv	type	8	иначе	иначе	переводчик	нет	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written
+g1142/01a.lm2	STATEMENTS.tsv	type	7	так	так	-	-	7	7
+g1142/01b.lm2	STATEMENTS.tsv	type	8	так	так	-	-	8	8
+g1180/01a.lm2	STATEMENTS.tsv	length	2	иначе	так	-	-	2	2
+g1180/01b.lm2	STATEMENTS.tsv	length	1	не написано	не написано	-	-	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+g1180/02a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g1180/02b.lm2	STATEMENTS.tsv	length	отказ не закрыта круглая скобка	так	так	-	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g1225/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g1225/01b.lm2	STATEMENTS.tsv	length	отказ отсутствует граница исходной длины 4	так	так	-	-	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g1225/02a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+g1225/02b.lm2	STATEMENTS.tsv	length	0	не написано	не написано	-	-	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+s0056/03a.lm2	STATEMENTS.tsv	length	1	иначе	иначе	оба	оба	3	3
+s0056/03b.lm2	STATEMENTS.tsv	length	отказ 08 нельзя записать как готовое целое	иначе	иначе	оба	оба	собран без запуска	1
+s0056/01c.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
+s0056/01d.lm2	STATEMENTS.tsv	length	отказ 08 нельзя записать как готовое целое	иначе	иначе	оба	оба	собран без запуска	1
+s0254/01a.lm2	STATEMENTS.tsv	ссылка	1	так	так	-	-	1	1
+s0254/01b.lm2	STATEMENTS.tsv	ссылка	0	не написано	не написано	-	-	0	нет ответа a call of a post was not made: a comparison of unlike pointers is not interpreted yet
+o-sys0009/01a.lm2	OPERATORS-218.tsv	type	6	так	так	-	-	6	6
+o-sys0009/01b.lm2	OPERATORS-218.tsv	type	9	так	так	-	-	9	9
+o-types0010/02a.lm2	OPERATORS-218.tsv	type	2	так	так	-	-	2	2
+o-types0010/02b.lm2	OPERATORS-218.tsv	type	5	так	так	-	-	5	5
+o-types0229/01a.lm2	OPERATORS-218.tsv	адрес массива	99	иначе	иначе	переводчик	нет	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	99
+o-types0229/01b.lm2	OPERATORS-218.tsv	адрес массива	99	так	так	-	-	99	99

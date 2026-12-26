@@ -1,0 +1,49 @@
+--- a/docs/spec/L2_L3_CODING_INSTRUCTION.md
++++ b/docs/spec/L2_L3_CODING_INSTRUCTION.md
+@@ -312,7 +312,7 @@
+ operator, and other code calls that method. The size of a type is the operator `sizeof(T)` with an LMX type,
+ as in the former code; its core in L2 is C `sizeof`. C library calls, atomic builtins and platform types
+ live inside such methods. The reason is L3: it has no `c.*`, and it needs the same methods. The author,
+-7 December 2026: «а скажи какой смысл в бесконечных "@c.*" (к примеру "@c.DeliverServiceFields") если все они и в частности DeliverServiceFields объявлены как lmx структуры? "lmx" в языке это тип (структура lmx) и "@lmx" -- ссылка на него, уберите пожалуста все эти "@c.*" отовсюду где в них нет крайней необходимости» and «Вообще, "c.*" существует _только как ядро какого-то переиспользуемого метода или оператора lmx а не как оснвоная конструкция языка_. Посмотри старый код -- там уже были все эти sizeof в lmx-виде, используйте их также. Причина -- все этим методы нужны в L3 потому что в L3 нет c.*».
++7 December 2026: «а скажи какой смысл в бесконечных "@c.*" (к примеру "@c.DeliverServiceFields") если все они и в частности DeliverServiceFields объявлены как lmx структуры? "lmx" в языке это тип (структура lmx) и "@lmx" -- ссылка на него, уберите пожалуйста все эти "@c.*" отовсюду где в них нет крайней необходимости» and «Вообще, "c.*" существует _только как ядро какого-то переиспользуемого метода или оператора lmx а не как основная конструкция языка_. Посмотри старый код -- там уже были все эти sizeof в lmx-виде, используйте их также. Причина -- все этим[?] методы нужны в L3 потому что в L3 нет c.*».
+ 
+ **New operators live under `sys.*`.** The first separator after this service root is a dot; later path steps use `\`.
+ The first dot is syntactically accepted with any identifier root, such as `library.member\child` or
+@@ -323,7 +323,7 @@
+ the former code. The author, 7 December 2026: «Вы можете добавлять любые операторы, кладите их в sys\ и хоть миллион сколько вам надо».
+ The pass that adds an operator also uses it at every place of the sources that does the same operation by
+ other means. The runtime is assembled from the graph, so every operator of the kernel and of the build is
+-available in the language. The author, the same day: «так как язык не просто пишется на себе а рантайм собирается из графа, в языке будут доступны все егооператоры ядра и сборки тем или иным способом, поэтому одновременно с внесением операторов старайтесь их же и использовать в исходном коде везде».
++available in the language. The author, the same day: «так как язык не просто пишется на себе а рантайм собирается из графа, в языке будут доступны все его операторы ядра и сборки тем или иным способом, поэтому одновременно с внесением операторов старайтесь их же и использовать в исходном коде везде».
+ 
+ **Actuals follow the common Expression rules.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
+ anonymous Structures ([separators](../../html/LMX_grammar.en.md#separators)). That form is correct and works,
+@@ -331,7 +331,7 @@
+ It stays in the tests, and code does not use it. Code writes `f(a b c)`; a comma may set off a complex
+ actual, as in `f(a, 1 + 1, c)`. Without the commas that call is the same, because an operator takes only its
+ immediate neighbours; the comma is for reading and as a safeguard. A semicolon closes a genuine short form such as `x: 1` or separates anonymous Structures.
+-A named actual `x := 1` is an ordinary Expression and follows the same rules as other actuals. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
++A named actual `x := 1` is an ordinary Expression and follows the same rules as other actuals. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только потому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в коде пиши нормально через пробелы (разрешена запятая для читаемости и для страховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе -- не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны[?] соседей».
+ 
+ **Closing several levels: a rule of coding style and of the current second check, not of the grammar.** A
+ dedent closes any number of levels, and no marker is required; the kernel's own parser needs none. Where a line
+@@ -444,7 +444,7 @@
+ assignment included, goes through the same analysis by this one mechanism; nothing is a reason to exclude one. The result is computed
+ once, stored at the node, and every consumer reads it. A side converted for its use, such as a condition or an
+ index converted to `size_t`, is first analysed as any expression. A different refusal text is only a different
+-admission of that node, never a separate path. The author, 7 December 2026: «запиши это правило в инструкцию по коду, нетвообще никаких причин их исключать, там все решается приоритетами и left right аргументами шаблона оператора» and «Там описан eval() оператор которым можновычислять left или right в шаблоне оператора, группировщик сам ничего не вычисляет -- операторы этим занимаются и приоритеты -- подмножество Си, все эти штуки могут работать единообразно и присваивание тоже» and «Надо проследить чтобы даже присваивание в выражении корретно отдавало именованный аргумент при вызове функции -- никаких исключений и отдельных веток f(1 + (b:=2) + (a :=3) + 5) равнозначно потоку f(11, b:=2, a:=3)».
++admission of that node, never a separate path. The author, 7 December 2026: «запиши это правило в инструкцию по коду, нет вообще никаких причин их исключать, там все решается приоритетами и left right аргументами шаблона оператора» and «Там описан eval() оператор которым можно вычислять left или right в шаблоне оператора, группировщик сам ничего не вычисляет -- операторы этим занимаются и приоритеты -- подмножество Си, все эти штуки могут работать единообразно и присваивание тоже» and «Надо проследить чтобы даже присваивание в выражении корректно отдавало именованный аргумент при вызове функции -- никаких исключений и отдельных веток f(1 + (b:=2) + (a :=3) + 5) равнозначно потоку f(11, b:=2, a:=3)».
+ 
+ The existing canonical-name/address information identifies a written receiver.
+ Prepared native calls use the admitted addresses and machine contracts. Do not
+--- a/docs/spec/CORE.md
++++ b/docs/spec/CORE.md
+@@ -764,7 +764,7 @@
+ A Thread that waits for a letter waits with an upper limit: the wait ends at the letter or at the limit, whichever comes
+ first. The one that posts wakes the one that waits; the limit is there because a child marks its control cell at the
+ parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
+-does not sleep between its turns. The author's words of 23 December 2026, «Если есть ходв с ввигрышем -- делайте именно
++does not sleep between its turns. The author's words of 23 December 2026, «Если есть ход с выигрышем -- делайте именно
+ их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
+ [17 December](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
+ millisecond until the wait is built.

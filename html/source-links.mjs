@@ -6,7 +6,7 @@ const COMMIT = /^[0-9a-f]{40}$/i;
 const SHA256 = /^[0-9a-f]{64}$/i;
 const TEXT_EXTENSIONS = new Set([
   "md", "txt", "lmx", "lm1", "lm2", "lm3", "c", "h", "inc", "inl", "cc", "cpp", "cxx", "hh", "hpp", "hxx", "c++", "h++",
-  "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json", "jl", "lisp", "cl", "lsp",
+  "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json", "jsonl", "jl", "lisp", "cl", "lsp",
   "pl", "pm", "py", "py3", "rs", "scala", "sc", "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf",
   "css", "html", "htm", "xml", "yaml", "yml", "toml", "ini", "cfg", "csv", "tsv", "sql", "cmake", "proto",
   "log", "sha256", "list", "patch", "cabal", "build", "def", "defines", "sources",

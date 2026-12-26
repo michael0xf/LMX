@@ -1,0 +1,74 @@
+# RETURN-IN-OWN-BODY-20261226 (finder, для opus и fable_pc): группы с прямой строкой return: <TYPE> на своём уровне, с действующими операторами на том же уровне, которые в коде вызываются как Parent\name(.
+# Метод поиска эвристический: строка return: <TYPE> — только из списка int/double/float/void/char/size_t/uint64_t/longlong/ulonglong/bool/byte/int64_t/uintptr_t/lmx/@… (шире, чем нужно: @x и c.SLJIT_* тоже попали и отсеяны вручную). Действующие операторы: :=, if:, while:, until:, each:, for:, choose:, return: значение, вызов. Вызов — по всем .lm2/.lm/.lmx/.lm3/.md в деревьях из запроса.
+# Итог: из 70 структурных кандидатов 5 имеют прямой вызов Parent\name(; ни один не является формой из запроса (return: TYPE внутри вызываемой группы и вызов ее как G\nested()).
+book	file	nested_line	parent	nested	return_line_text	acts (first 3)	direct_calls_Parent_nested	first_call_file_line	verdict
+нет	lmx-dev/kernel-3/kernel/builder.lm2	1071	Builder	arena_above_cells_to_int	1080: return: int	1074: until :size_t	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/kernel/tool.lm2	353	Tool	arena_structure_include_to_int	367: return: int	358: until :size_t	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/tests/copy_merge_frame.lm2	13		Copied	15: return: int	14: copy(@Original)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/tests/copy_merge_frame.lm2	23		Combined	25: return: int	24: merge(@Original @Replacement)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/tests/fold_random_gen.lm2	43	FoldRandomGen	gen	45: return: int	137: if: canonical = 0; 140: if: arena = 0; 143: if: thread = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/tests/modified_row_direct.lm2	4	ModifiedRowDirect	D	5: return: int	6: Inner(return: 7); 7: Call(return: Inner())	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	lmx-dev/kernel-3/tests/returned_local.lm2	18	direct	make	21: return: @x	20: x := x + 1	2	lmx-dev/kernel-3/tests/returned_local.lm2:49	нет: return — значение (c.* или имя/адрес), не TYPE; есть вызов
+нет	lmx-dev/kernel-3/tests/sljit_emit.lm2	222	move	of	235: return: c.SLJIT_MOV	223: if: kind = 9; 225: if: kind = 10; 227: if: kind = 11	20	lmx-dev/kernel-3/tests/sljit_emit.lm2:109	нет: return — значение (c.* или имя/адрес), не TYPE; есть вызов
+нет	lmx-dev/kernel-3/tests/sljit_emit.lm2	366	extend	of	369: return: c.SLJIT_MOV_S32	367: if: SljitEmit\kind\without_sign(type) != 0	7	lmx-dev/kernel-3/tests/sljit_emit.lm2:357	нет: return — значение (c.* или имя/адрес), не TYPE; есть вызов
+нет	lmx-dev/kernel-3/tests/sljit_emit.lm2	2048	passed	code	2053: return: c.SLJIT_ARG_TYPE_W	2049: if: kind = 1 || kind = 4 || kind >= 9; 2051: if: kind = 3 || kind >= 6	4	lmx-dev/kernel-3/tests/sljit_emit.lm2:1973	нет: return — значение (c.* или имя/адрес), не TYPE; есть вызов
+нет	lmx-dev/kernel-3/tests/walk_random_gen.lm2	314	gen	picker	317: return: int	318: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	dev/k3-work/astra-web/books/s0983/02a.lm2	1		D	2: return: int	3: Inner(return: 7)	0		нет: нет прямого вызова Parent\name(; не та форма
+да	html/LMX_semantics.en.md	509		Context	511: return: int	514: Batch(put: 7)	0		нет: нет прямого вызова Parent\name(; не та форма
+да	html/LMX_semantics.en.md	990		D	991: return: int	994: Call(return: Inner())	0		нет: нет прямого вызова Parent\name(; не та форма
+да	html/LMX_semantics.ru.md	509		Context	511: return: int	514: Batch(put: 7)	0		нет: нет прямого вызова Parent\name(; не та форма
+да	html/LMX_semantics.ru.md	990		D	991: return: int	994: Call(return: Inner())	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/examples/lmx_expression_revision/002_computed_expansion.lm3	6	Producer	make	8: return: @Values	7: Producer\calls := Producer\calls + 1	20	dev/k3-work/astra-web/books/s0599/02a.lm2:15	нет: return — значение (c.* или имя/адрес), не TYPE; есть вызов
+нет	docs/spec/patterns/21_flyweight_comparison.en.md	20	glyphs	get	23: return: @thick	21: if: kind = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/21_flyweight_comparison.md	20	glyphs	get	23: return: @thick	21: if: kind = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Design_Patterns19-23.en.md	192	glyphs	get	195: return: @thick	193: if: kind = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Design_Patterns19-23.en.md	237	glyphs	drawing	240: return: int	247: return: render(first 3) + render(second 7) + render(third 1)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	192	glyphs	get	195: return: @thick	193: if: kind = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Design_Patterns19-23.ru.md	237	glyphs	drawing	240: return: int	247: return: render(first 3) + render(second 7) + render(third 1)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	454		Compatible	457: return: int	458: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	461		Reordered	464: return: int	465: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2313	Glyphs	get	2316: return: @thick	2314: if: kind = 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/05_cloud_and_resilience/038_circuit_breaker_comparision.en.md	19		BreakerMessage	24: return: int	23: until :int 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/05_cloud_and_resilience/038_circuit_breaker_comparision.md	19		BreakerMessage	24: return: int	23: until :int 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/05_cloud_and_resilience/examples/lmx/038_circuit_breaker.lm3	2		BreakerMessage	7: return: int	6: until :int 0	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.en.md	46	Trace	Acquire	47: return: @	51: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.en.md	52	Trace	Action	54: return: int	58: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.en.md	98	Trace	Acquire	99: return: @	103: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.en.md	104	Trace	Action	106: return: int	110: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.md	46	Trace	Acquire	47: return: @	51: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.md	52	Trace	Action	54: return: int	58: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.md	98	Trace	Acquire	99: return: @	103: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/084_execute_around_comparision.md	104	Trace	Action	106: return: int	110: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/examples/lmx/084_execute_around.lm3	17	Trace	Acquire	18: return: @	22: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/examples/lmx/084_execute_around.lm3	23	Trace	Action	25: return: int	29: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/examples/lmx/procedural/084_execute_around.lm3	27	Trace	Acquire	28: return: @	32: return: Resource	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/09_functional_computation/examples/lmx/procedural/084_execute_around.lm3	33	Trace	Action	35: return: int	39: return: resource\value	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7330		FxFindField	7332: return: @	7331: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7350		FxHasField	7352: return: int	7351: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7358		FxGetField	7360: return: @	7359: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	8089		FxNumericPair	8092: return: @	8093: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	9917		FxCallableResultTarget	9920: return: @	9921: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/examples/generic_callable_examples.lmx	59		FxCallableResultTarget	62: return: @	63: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx	98		FxNumericPair	101: return: @	102: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	172		FxFindField	174: return: @	173: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	192		FxHasField	194: return: int	193: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	200		FxGetField	202: return: @	201: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/controls.lmx	3		MixaPick	6: return: @	7: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/terminals.lmx	3		MixaSessions	12: return: @	66: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/viewer.lm2	4	MixaViewer	trail	10: return: int	13: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/native/text.lm2	58	CmdText	named	60: return: int	90: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/native/text.lm2	447	CmdText	destination	449: return: int	450: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/native/window.lm2	2159	NcWindow	tool	2162: return: int	2163: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/native/window.lm2	2769	NcWindow	shared	2771: return: int	2797: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/com.mtk.map/lmx_commander/native/window.lm2	2845	NcWindow	action	2848: return: int	2849: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7330		FxFindField	7332: return: @	7331: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7350		FxHasField	7352: return: int	7351: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	7358		FxGetField	7360: return: @	7359: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	8089		FxNumericPair	8092: return: @	8093: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	9917		FxCallableResultTarget	9920: return: @	9921: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/examples/generic_callable_examples.lmx	59		FxCallableResultTarget	62: return: @	63: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardNumeric.lmx	98		FxNumericPair	101: return: @	102: choose:	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	172		FxFindField	174: return: @	173: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	192		FxHasField	194: return: int	193: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx	200		FxGetField	202: return: @	201: copy(@FxFieldArguments)	0		нет: нет прямого вызова Parent\name(; не та форма
+нет	tools/lm3/docs/grammar.lm3	324		DocGrammarQuote	326: return: int	327: choose:	0		нет: нет прямого вызова Parent\name(; не та форма

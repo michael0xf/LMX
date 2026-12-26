@@ -1,0 +1,6 @@
+Doc:
+    head: a; b
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

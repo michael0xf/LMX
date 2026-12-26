@@ -202,6 +202,9 @@ immutable:
             outer_columns :@size_t, outer_count :size_t, outer_room :size_t
             # the anonymous Structure that a marker (a fence of dashes, a line of level dots) opened: a text after the marker belongs in it (LMX_grammar 1.4.3)
             of_marker :int
+            # the level a marker (a fence of dashes, a line of level dots) compares with: `level`, but a head that stands under a head on the same line counts
+            # one deeper than that head, while the lines take both at one level (LMX_grammar :310, the innermost open head)
+            depth :size_t
         # THE TEXT DOOR (kernel/door.lm2): a document that came whole, on the heap, and the queue of them between the lane that reads the input and the owner; `text` to `held` are the reading lane's alone: the
         # document that is gathered, and the length of its name (0: its first line begins no block)
         DoorDocument:
@@ -1005,8 +1008,6 @@ immutable:
             storage :@
             made_length :size_t
             names :@@, held :@@, matches :@size_t
-            # beside a name, the source of an import that the root holds more than once, once found (kernel/builder.lm2 arena_operand_owner_to_ref_lmx)
-            resolved :@@
             # not 0 where the level declares the name as a place: a search of a Structure of the name stops at the level
             places :@size_t
             included :int
@@ -1018,6 +1019,9 @@ immutable:
         BuilderLevels:
             rows :@@
             slots :size_t, used :size_t
+            # the source of each operand of an `import` once asked (kernel/builder.lm2 arena_operand_owner_to_ref_lmx): its slot, the Structure it addresses or 0, what was told of it
+            sources_slot :@@, sources_owner :@@, sources_told :@size_t
+            sources_room :size_t, sources_used :size_t
         ScopeIndex:
             container :@KernelLmx
             keys :@@, cells :@size_t, next :@size_t, heads :@size_t

@@ -1,0 +1,12 @@
+MapThrows:
+    MapFailure
+MapFileReadAPI :: (path :[]char; return: []char; throws: copy(@MapThrows))
+MapFileWriteAPI :: (path :[]char; text :[]char; throws: copy(@MapThrows))
+MapFilePort:
+    readText :@MapFileReadAPI
+    writeText :@MapFileWriteAPI
+Probe:
+    return: int
+    run:
+        return: 0
+Probe\run()

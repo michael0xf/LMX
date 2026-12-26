@@ -463,27 +463,27 @@ structure fields=1
     structure fields=1
       structure fields=1
         atom "c"
-== semi_line_skip_two_nested 16 172 0
+== semi_line_skip_two_nested 16 174 0
 g: f: a
     ; ;
 structure fields=1
-  frame head="g" body=structure fields=2
-    structure fields=1
-      frame head="f" body=structure fields=1
+  frame head="g" body=structure fields=1
+    frame head="f" body=structure fields=2
+      structure fields=1
         atom "a"
-    PositionalSkip atom ""
-== semi_line_skip_then_field_nested 17 237 0
+      PositionalSkip atom ""
+== semi_line_skip_then_field_nested 17 245 0
 g: f: a
     ;; c
 structure fields=1
-  frame head="g" body=structure fields=3
-    structure fields=1
-      frame head="f" body=structure fields=1
-        atom "a"
-    PositionalSkip atom ""
-    structure fields=1
+  frame head="g" body=structure fields=1
+    frame head="f" body=structure fields=3
       structure fields=1
-        atom "c"
+        atom "a"
+      PositionalSkip atom ""
+      structure fields=1
+        structure fields=1
+          atom "c"
 == semi_line_skip_two_value 13 125 0
 x: 5
     ; ;

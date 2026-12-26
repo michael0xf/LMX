@@ -531,6 +531,20 @@ immutable:
                     Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
                 return: 0
         ---
+        # the same question for a statement its method's `catch` covers (semantics :1818), asked without words: 2 where the count is not admitted, for the method's code to take
+        refused_destination_source_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            return: int
+            asked:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || destination = 0 || source = 0
+                    return: 1
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) destination))\storage)
+                if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) length(source)) = 0
+                    return: 2
+                return: 0
+        ---
         # an Array takes another: its extents are asked, and one with an open extent takes the source's length
         sized_destination_source_to_int:
             destination :@KernelLmx

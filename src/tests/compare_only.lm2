@@ -1,0 +1,22 @@
+# a holder read used in comparisons alone is no reach (fable_pc, 25 December): own. Read and handed back: compare_returned; stepped through: compare_stepped
+include: "<stddef.h>"
+
+CompareOnly:
+    import: @layout
+    seen:
+        given :@KernelLmx
+        fields :@ThreadFields
+        return: int
+        check:
+            if: (fields\graph)@ != given
+                return: 0
+            return: 1
+    return: int
+    run:
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        if: fields = 0
+            return: 2
+        if: fields\graph = 0 || 0 = (fields\graph)@
+            return: 3
+        return: seen\check(0 fields)
+end: CompareOnly

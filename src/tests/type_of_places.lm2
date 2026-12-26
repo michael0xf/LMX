@@ -1,0 +1,23 @@
+# `type(x)` as a value, of an Array and of a scalar, in a program that imports no layout of the kernel (semantics 12.1: both queried descriptions are the same `[]int` TYPE; a Matrix and an open Array are two)
+Probe:
+    return: int
+    run:
+        numbers :[]int [4 5]
+        other :[]int [8]
+        a :[2][3]int [1 2 3 4 5 6]
+        b :[2][3]int [1 2 3 4 5 6]
+        if: type(numbers) != type(other)
+            return: 1
+        if: type(a) != type(b)
+            return: 2
+        if: type(a) = type(numbers)
+            return: 3
+        i :int 6
+        d :double 6.0
+        if: type(i) = type(d)
+            return: 4
+        j :int 1
+        if: type(i) != type(j)
+            return: 5
+        return: 0
+Probe\run()

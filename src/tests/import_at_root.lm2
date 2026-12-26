@@ -1,0 +1,14 @@
+# The root's `Library` where no nearer one is declared: the same words as import_at_nearer without the nearer one
+ImportRootLib:
+    return: int
+    which:
+        return: 1
+ImportAtRoot:
+    return: int
+    user:
+        import: @ImportRootLib
+        return: int
+        run:
+            return: which() - 1
+    run:
+        return: user\run()

@@ -1712,7 +1712,7 @@ Calls execute within a Message. A **turn** is one scheduled unit of its executio
 | `for` | Initialize once; then repeat condition, body, and step in that order. |
 | `each` | Consume container elements or an explicitly selected iterator. |
 
-Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules. A [label](#transfer-labels) names a `while`, `for` or `each` loop or a `retryable` block; it does not apply to a body closed by `until`.
+Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules. A [label](#transfer-labels) names a `while`, `for` or `each` loop or a `retryable` block that stands under a head that names nothing. For a loop with a postcondition that head is the head of the body itself, which `until` attaches: `grow:` … `until: n > 100`.
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 
@@ -1748,7 +1748,7 @@ Without a label, `break`, `continue` and `redo` select the nearest active loop, 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
 <a id="transfer-labels"></a>
-In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it.
+In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it. For a loop with a postcondition the name is given by the head of the body that `until` attaches.
 
 ```lmx
 outer: while: i < 3

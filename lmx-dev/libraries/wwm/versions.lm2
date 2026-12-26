@@ -1,0 +1,132 @@
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Undo rows are immutable as text deltas. Reading an old version only
+# replays the inverse bytes into scratch storage. The live book, cursors,
+# receipts and both personal stacks are untouched.
+MixVersions:
+    import: @MapTypes
+    describe:
+        row :@c.cJSON
+        out :@c.cJSON
+        add:
+            if: row = 0
+                c.cJSON_AddNumberToObject(out "time" 0)
+                c.cJSON_AddStringToObject(out "author" "")
+                c.cJSON_AddStringToObject(out "op" "initial")
+                c.cJSON_AddNumberToObject(out "beginByte" 0)
+                c.cJSON_AddNumberToObject(out "removed" 0)
+                c.cJSON_AddNumberToObject(out "added" 0)
+            else:
+                c.cJSON_AddNumberToObject(out "time" MixWire.number\read(row "time" 0))
+                c.cJSON_AddStringToObject(out "author" MixWire.string\read(row "author"))
+                c.cJSON_AddStringToObject(out "editor" MixPresence.display\name(MixWire.string\read(row "peer")))
+                c.cJSON_AddStringToObject(out "op" MixWire.string\read(row "op"))
+                c.cJSON_AddNumberToObject(out "beginByte" MixWire.number\read(row "beginByte" 0))
+                c.cJSON_AddNumberToObject(out "removed" MixEdits.bytes\count(row "before"))
+                c.cJSON_AddNumberToObject(out "added" MixEdits.bytes\count(row "after"))
+    page:
+        doc :@Doc
+        args :@c.cJSON
+        return: @c.cJSON
+        get:
+            skip :int MixWire.number\read(args "skip" 0)
+            limit :int MixWire.number\read(args "limit" 10)
+            if: skip < 0 || limit < 1 || limit > 100
+                return: MixWire.error\make("badRange" doc\revision)
+            edits :@c.cJSON MixEdits.log\rows(doc)
+            n :int c.cJSON_GetArraySize(edits)
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddNumberToObject(out "oldest" doc\revision - n)
+            rows :@c.cJSON c.cJSON_AddArrayToObject(out "revisions")
+            i :int n - skip
+            while: i >= 0 && limit > 0
+                row :@c.cJSON 0
+                if: i > 0
+                    row := c.cJSON_GetArrayItem(edits i - 1)
+                entry :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddNumberToObject(entry "revision" doc\revision - (n - i))
+                describe\add(row entry)
+                c.cJSON_AddItemToArray(rows entry)
+                i -= 1
+                limit -= 1
+            return: out
+    rewind:
+        doc :@Doc
+        revision :int
+        text :@char
+        n :int
+        return: int
+        read:
+            edits :@c.cJSON MixEdits.log\rows(doc)
+            if: revision < 0 || revision > doc\revision || doc\revision - revision > c.cJSON_GetArraySize(edits)
+                return: -1
+            if: revision = doc\revision
+                return: n
+            first :@c.cJSON edits\child
+            row :@c.cJSON first\prev
+            rev :int doc\revision
+            while: rev > revision
+                a :int MixWire.number\read(row "beginByte" -1)
+                removed :int MixEdits.bytes\count(row "before")
+                added :int MixEdits.bytes\count(row "after")
+                if: a < 0 || a + added > n || n - added + removed > 32768 || rev != MixWire.number\read(row "revision" -1)
+                    return: -1
+                if: c.memcmp(text + a MixWire.string\read(row "after") (cast: (size_t) added)) != 0
+                    return: -1
+                c.memmove(text + a + removed text + a + added (cast: (size_t) (n - a - added + 1)))
+                c.memcpy(text + a MixWire.string\read(row "before") (cast: (size_t) removed))
+                n += removed - added
+                rev -= 1
+                row := row\prev
+            return: n
+    version:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        read:
+            rev :int MixWire.number\read(args "revision" -1)
+            source :[32769]char
+            starts :[4097]int
+            size :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: size < 0
+                return: MixWire.error\make("badText" doc\revision)
+            prior :[32769]char
+            c.memcpy(@prior[0] @source[0] (cast: (size_t) (size + 1)))
+            n :int rewind\read(doc rev @prior[0] size)
+            if: n < 0
+                return: MixWire.error\make("unknownRevision" doc\revision)
+            if: c.strcmp(op "version") = 0
+                edits :@c.cJSON MixEdits.log\rows(doc)
+                i :int c.cJSON_GetArraySize(edits) - (doc\revision - rev)
+                row :@c.cJSON 0
+                if: i > 0
+                    row := c.cJSON_GetArrayItem(edits i - 1)
+                out :@c.cJSON MixReader.reply\make(rev)
+                c.cJSON_AddStringToObject(out "text" @prior[0])
+                describe\add(row out)
+                return: out
+            if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            # Only replace the changed interval so cursors in the common
+            # prefix and suffix stay attached to the same text.
+            a :int 0
+            while: a < size && a < n && source[a] = prior[a]
+                a += 1
+            while: a > 0 && (MixTextFlow.boundary\valid(@source[0] a) = 0 || MixTextFlow.boundary\valid(@prior[0] a) = 0)
+                a -= 1
+            b :int size
+            end :int n
+            while: b > a && end > a && source[b - 1] = prior[end - 1]
+                b -= 1
+                end -= 1
+            while: b < size && (MixTextFlow.boundary\valid(@source[0] b) = 0 || MixTextFlow.boundary\valid(@prior[0] end) = 0)
+                b += 1
+                end += 1
+            prior[end] := 0
+            span :[2]int
+            span[0] := a
+            span[1] := b
+            return: MixEdits.change\apply(doc peer peer op @source[0] @starts[0] size @span[0] @prior[a] 0)

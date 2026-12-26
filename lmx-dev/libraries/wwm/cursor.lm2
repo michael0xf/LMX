@@ -85,6 +85,10 @@ MixCursor:
             if: doc\textPages
                 if: MixAccess.gate\allowed(doc peer op) = 0
                     return: MixWire.error\make("denied" 0)
+                if: c.strcmp(op "revisions") = 0
+                    return: MixVersions.page\get(doc args)
+                if: c.strcmp(op "version") = 0 || c.strcmp(op "restore") = 0
+                    return: MixVersions.version\read(doc peer op args)
                 if: c.strcmp(op "setRole") = 0
                     return: MixAccess.assign\set(doc args)
                 if: c.strcmp(op "patch") = 0

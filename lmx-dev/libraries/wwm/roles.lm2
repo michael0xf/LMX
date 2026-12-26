@@ -78,7 +78,7 @@ MixAccess:
                 # on an older owner where all panel keys could edit.
                 roles :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "roles")
                 return: (mask & 2) != 0 && (mask = 15 || c.getenv("LMX_WWM_ROLES") != 0 || MixWire.field\get(roles peer) != 0)
-            if: c.strcmp(op "edit") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0
+            if: c.strcmp(op "restore") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0
                 return: (mask & 2) != 0
             return: 1
     assign:

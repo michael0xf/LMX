@@ -34,12 +34,12 @@ run_lm3 "$T/stale" check lm3-stale
 run_py "$T/fixpy" fix py-fix
 run_lm3 "$T/fixlm3" fix lm3-fix
 {
-    echo "== check, clean tree"; echo "python: $(cat "$OUTDIR/py-clean.out") (exit $(cat "$OUTDIR/py-clean.code"), $(cat "$OUTDIR/py-clean.sec") s)"
-    echo "lm3:    $(sed '$d' "$OUTDIR/lm3-clean.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-clean.out"), exit $(cat "$OUTDIR/lm3-clean.code"), $(cat "$OUTDIR/lm3-clean.sec") s)"
-    echo "== check, stale tree"; echo "python: $(cat "$OUTDIR/py-stale.out") (exit $(cat "$OUTDIR/py-stale.code"), $(cat "$OUTDIR/py-stale.sec") s)"
-    echo "lm3:    $(sed '$d' "$OUTDIR/lm3-stale.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-stale.out"), exit $(cat "$OUTDIR/lm3-stale.code"), $(cat "$OUTDIR/lm3-stale.sec") s)"
-    echo "== fix, stale tree (manifest bytes)"; echo "python: $(cat "$OUTDIR/py-fix.out") (exit $(cat "$OUTDIR/py-fix.code"), $(cat "$OUTDIR/py-fix.sec") s)"
-    echo "lm3:    $(sed '$d' "$OUTDIR/lm3-fix.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-fix.out"), exit $(cat "$OUTDIR/lm3-fix.code"), $(cat "$OUTDIR/lm3-fix.sec") s)"
-    if cmp -s "$T/fixpy/docs/spec/ARCHIVE_MANIFEST.json" "$T/fixlm3/docs/spec/ARCHIVE_MANIFEST.json"; then echo "manifest after fix: IDENTICAL bytes"; else echo "manifest after fix: DIFFERENT"; cmp "$T/fixpy/docs/spec/ARCHIVE_MANIFEST.json" "$T/fixlm3/docs/spec/ARCHIVE_MANIFEST.json" 2>&1 | head -n 3; fi
+    printf "%s\n" "== check, clean tree"; printf "%s\n" "python: $(cat "$OUTDIR/py-clean.out") (exit $(cat "$OUTDIR/py-clean.code"), $(cat "$OUTDIR/py-clean.sec") s)"
+    printf "%s\n" "lm3:    $(sed '$d' "$OUTDIR/lm3-clean.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-clean.out"), exit $(cat "$OUTDIR/lm3-clean.code"), $(cat "$OUTDIR/lm3-clean.sec") s)"
+    printf "%s\n" "== check, stale tree"; printf "%s\n" "python: $(cat "$OUTDIR/py-stale.out") (exit $(cat "$OUTDIR/py-stale.code"), $(cat "$OUTDIR/py-stale.sec") s)"
+    printf "%s\n" "lm3:    $(sed '$d' "$OUTDIR/lm3-stale.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-stale.out"), exit $(cat "$OUTDIR/lm3-stale.code"), $(cat "$OUTDIR/lm3-stale.sec") s)"
+    printf "%s\n" "== fix, stale tree (manifest bytes)"; printf "%s\n" "python: $(cat "$OUTDIR/py-fix.out") (exit $(cat "$OUTDIR/py-fix.code"), $(cat "$OUTDIR/py-fix.sec") s)"
+    printf "%s\n" "lm3:    $(sed '$d' "$OUTDIR/lm3-fix.out" | tr '\n' '|') (last line: $(tail -n 1 "$OUTDIR/lm3-fix.out"), exit $(cat "$OUTDIR/lm3-fix.code"), $(cat "$OUTDIR/lm3-fix.sec") s)"
+    if cmp -s "$T/fixpy/docs/spec/ARCHIVE_MANIFEST.json" "$T/fixlm3/docs/spec/ARCHIVE_MANIFEST.json"; then printf "%s\n" "manifest after fix: IDENTICAL bytes"; else printf "%s\n" "manifest after fix: DIFFERENT"; cmp "$T/fixpy/docs/spec/ARCHIVE_MANIFEST.json" "$T/fixlm3/docs/spec/ARCHIVE_MANIFEST.json" 2>&1 | head -n 3; fi
 } > "$OUTDIR/summary.txt"
 cat "$OUTDIR/summary.txt"

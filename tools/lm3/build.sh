@@ -28,7 +28,7 @@ cp "$K3/../libraries/door/json/values.lm2" "$HERE/pkg/json/json.sources" "$HERE/
 cp "$HERE/lm3.lm2" "$K3/tests/lm3.lm2" || exit 2
 echo "== kernel commit $FULL, tool $TOOL"
 
-echo "== prepare_case.sh, entry lm3\\start\\run, packages crypto json"
+printf '%s\n' "== prepare_case.sh, entry lm3\\start\\run, packages crypto json"
 LMX_PACKAGES="$T/pkg" LMX_CASE_PACKAGES="crypto json" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
 
 echo "== tool, four arguments"

@@ -86,14 +86,19 @@ WALK = [
     (r'''                        state\rule := "the operand of ++ and -- after it is a place (CORE 5; C99 6.5.2.4)"
 ''', r'''                        state\rule := "the operand of ++ and -- after it is a place (CORE 5; C99 6.5.2.4)"
                     # the suffix operand under const: the same question as the statement road (state_slot_const_written)
-                    if: kind = Operations\kinds\increment && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0 && Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
-                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                    if: kind = Operations\kinds\increment
+                        if: Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0
+                            if: Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
+                                outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
     (r'''                        state\rule := "the operand of @ before it and of ++ and -- is a place (CORE 5: an operation consumes each occurrence as a value or a place by its contract; C99 6.5.2.4, 6.5.3.1, 6.5.3.2)"
 ''', r'''                        state\rule := "the operand of @ before it and of ++ and -- is a place (CORE 5: an operation consumes each occurrence as a value or a place by its contract; C99 6.5.2.4, 6.5.3.1, 6.5.3.2)"
                     # the prefix operand under const: the same question as the statement road (state_slot_const_written)
-                    if: kind = Operations\kinds\increment && outcome = 0 && Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0 && Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
-                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                    if: kind = Operations\kinds\increment
+                        if: outcome = 0
+                            if: Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0
+                                if: Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
+                                    outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
     (r'''                    if: kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
                         out\type := 0
@@ -102,8 +107,11 @@ WALK = [
                         out\type := 0
                         state\rule := "the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a place or an unevaluated expression by its contract; C99 6.5.16)"
                     # an assignment inside an expression under const: the same question as the statement road (state_slot_const_written)
-                    if: outcome = 0 && kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) != 0 && Walk\state_slot_const_written(state operands) != 0
-                        outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                    if: outcome = 0
+                        if: kind = Operations\kinds\assignment
+                            if: Walk\state_slot_to_int\place(state operands) != 0
+                                if: Walk\state_slot_const_written(state operands) != 0
+                                    outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
 ]
 

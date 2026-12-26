@@ -35,7 +35,7 @@ Sample:
 
 Assume `show` takes one `int`. `Sample\step` already holds `{int 4}`. Inside `run` the second four is ready too. The call to `show` and addition involving the variable `step` await execution. In `step := 2 + 2` the builder would prepare the right operand and the write to `step` would occur when execution reached the assignment.
 
-In `Numbers: 7 0x7` the numbers are equal but their names differ. The common name table associates `7` with the first slot and `0x7` with the second. This makes a number accessible by position and by name. In `Numbers: 7 7` an occurrence index distinguishes the two. The declared field `step` keeps its own name. [Graph leaves](LMX_semantics.en.md#primitive-graph-values).
+In `Numbers: 7 0x7` the numbers are equal but their names differ. The arena's name table associates `7` with the first slot and `0x7` with the second. This makes a number accessible by position and by name. In `Numbers: 7 7` an occurrence index distinguishes the two. The declared field `step` keeps its own name. [Graph leaves](LMX_semantics.en.md#primitive-graph-values).
 
 During a call, its local values and bindings form a **namespace**. Computations and result acceptance use these places. Explicit operations change the source graph; a new activation does not create a hidden copy of it. An explicit `copy` or `merge` result remains an ordinary program value.
 
@@ -137,7 +137,7 @@ x :int 5
 int: a := 1, b := 2
 ```
 
-The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the common `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
 
 ```lmx
 Counter:

@@ -103,7 +103,7 @@ The parser recognizes complete signs including `:=`, `**` and `<=`. Grouping ass
 
 ### Primitive values and declarations
 
-The single declaration `value :int 5` creates a directly named `{int 5}` record. The common `address → name` table holds `value`; the parent's `storage` contains a pointer to the value. For `S: value :int 5` the path is `S\value`.
+The single declaration `value :int 5` creates a directly named `{int 5}` record. The arena's `address → name` table holds `value`; the parent's `storage` contains a pointer to the value. For `S: value :int 5` the path is `S\value`.
 
 The grouped form `int: a := 1, b := 2` retains the field `int` and defines a dense `[2]int` with named elements. Their paths are `S\int\a` and `S\int\b`; values are contiguous. After resolving a type variable `T`, the same rules apply to `T: a := 1, b := 2`.
 
@@ -111,7 +111,7 @@ An ordinary user Structure `Struct: ...` does not declare variables of its own t
 
 The builder evaluates closed values using built-in operations: `value :int (2 + 2)` stores `{int 4}`. An expression involving a variable, call or user operator remains structural for its frame. An actual argument suppresses the corresponding default when the variable is bound. The same declaration forms are available in CODE.
 
-Numeric atoms also have names in the common `address → name` table. No separate literal-name table or positional substitute is introduced.
+Numeric atoms also have names in the arena's `address → name` table. No separate literal-name table or positional substitute is introduced.
 
 ### From a Structure to its use
 

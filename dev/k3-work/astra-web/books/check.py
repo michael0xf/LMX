@@ -45,7 +45,10 @@ BookDriver\start()
 
 # Both neighbours use the same build. Avoid matching ** in comments,
 # string literals or the distinct matrix operator [**].
-PACKAGES = {'s2433/01a.lm2': 'number', 's2433/01b.lm2': 'number'}
+PACKAGES = {
+    name: 'number'
+    for name in ('s2433/01a.lm2', 's2433/01b.lm2', 'm6394/01a.lm2', 'm6394/01b.lm2')
+}
 
 
 def prepare_packages(folder, packages):
@@ -126,9 +129,11 @@ def main():
         _, hard = resource.getrlimit(resource.RLIMIT_CORE)
         resource.setrlimit(resource.RLIMIT_CORE, (0, hard))
     here = Path(__file__).resolve().parent
-    with (here/'STATEMENTS.tsv').open() as fh:
-        rows = list(csv.DictReader(fh, delimiter='\t'))
     wanted = set(sys.argv[1:])
+    table = 'OPERATORS-218.tsv' if '--operators' in wanted else 'STATEMENTS.tsv'
+    wanted.discard('--operators')
+    with (here/table).open() as fh:
+        rows = list(csv.DictReader(fh, delimiter='\t'))
     files = [r['program'] for r in rows if r['program'] != '-' and
              (not wanted or r['program'].split('/')[0] in wanted or r['program'] in wanted)]
     if not files:

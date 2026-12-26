@@ -1,0 +1,13 @@
+Probe:
+    count :int 0
+    right:
+        return: int
+        call:
+            Probe\count += 1
+            return: 1
+    ---
+    return: int
+    run:
+        d :int 3
+        checked :int (d != 0 && Probe\right\call())
+        return: 10 * checked + Probe\count

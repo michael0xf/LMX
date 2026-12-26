@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        a :int 3
+        b :int 7
+        a := b
+        b := a
+        return: 10 * a + b

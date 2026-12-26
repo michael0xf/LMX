@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        keys :[]int [8 4 5]
+        if: keys[1] < keys[0]
+            (keys[0] keys[1]) := (keys[1] keys[0])
+        return: 10 * keys[0] + keys[1]

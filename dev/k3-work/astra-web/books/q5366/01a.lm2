@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        return: squares[2]

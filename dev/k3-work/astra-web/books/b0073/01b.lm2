@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        x :int 5
+        y :int 2
+        p :@int @y
+        p@ := 7
+        return: 10 * x + p@

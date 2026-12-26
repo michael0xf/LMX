@@ -50,13 +50,11 @@ MapLinkModel:
     steps :@ 0
 
 MapTextEqual:
-    left :@
-    right :@
+    left :@[]char
+    right :@[]char
     return: int
     equal:
         throws: copy(@MapThrows)
-        if: left = right
-            return: 1
         if: length(left) != length(right)
             return: 0
         i :int 0

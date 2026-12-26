@@ -3,11 +3,11 @@
 # Nested begin/commit is batching, not rollback on allocation/runtime failure.
 
 MapTreeAllocateId:
-    document :@
+    document :@MapDocumentModel
     return: int
     allocateId:
         throws: copy(@MapThrows)
-        scope :@ document\scope
+        scope :@MapScopeModel document\scope
         if: scope\nextId <= 0 || scope\nextId >= scope\limit
             throw: MapFailure("stable id exhausted")
         result :int scope\nextId
@@ -80,7 +80,7 @@ MapTreeCreate:
         return: document
 
 MapTreeLength:
-    document :@
+    document :@MapDocumentModel
     return: int
     length:
         throws: copy(@MapThrows)
@@ -275,26 +275,26 @@ MapTreePackedAddress:
         return: address
 
 MapStorageLocate:
-    document :@
+    document :@MapDocumentModel
     position :int
     allowEnd :int 0
-    return: @
+    return: @MapLocationModel
     locate:
         throws: copy(@MapThrows)
         if: position < 0 || position > document\count || (allowEnd = 0 && position = document\count)
             throw: MapFailure("document position")
         if: allowEnd != 0 && position = document\count
-            last :@ (merge(@MapLocationModel, ()))
-            tail :@ document\last
+            last :@MapLocationModel (merge(@MapLocationModel, ()))
+            tail :@MapNodeModel document\last
             last\leaf := tail
             last\slot := length(tail\slots)
             return: last
-        leaf :@ document\first
+        leaf :@MapNodeModel document\first
         remaining :int position
         while: leaf != MapNil
             size :int length(leaf\slots)
             if: remaining < size || (allowEnd != 0 && remaining = size)
-                location :@ (merge(@MapLocationModel, ()))
+                location :@MapLocationModel (merge(@MapLocationModel, ()))
                 location\leaf := leaf
                 location\slot := remaining
                 return: location
@@ -312,17 +312,17 @@ MapTreeItemAt:
         return: location\leaf\slots[location\slot]\value
 
 MapStorageMoveAnchor:
-    cursor :@
-    leaf :@
+    cursor :@MapCursorModel
+    leaf :@MapNodeModel
     slot :int
-    return: @
+    return: @MapCursorModel
     moveAnchor:
         throws: copy(@MapThrows)
         if: cursor\registered != 0 && cursor\leaf = leaf
             cursor\slot := slot
             return: cursor
         MapVector\reserve(leaf\anchors, MapSize\sum(length(leaf\anchors), 1))
-        previous :@ cursor\leaf
+        previous :@MapNodeModel cursor\leaf
         if: cursor\registered != 0 && previous != MapNil
             MapVector\removeValue(previous\anchors, cursor)
         cursor\leaf := leaf
@@ -344,7 +344,7 @@ MapAnchorAt:
 
 MapAnchorsSplit:
     leaf :@MapNodeModel
-    sibling :@
+    sibling :@MapNodeModel
     at :int
     move:
         throws: copy(@MapThrows)
@@ -382,9 +382,9 @@ MapStorageSplitLeaf:
         return: sibling
 
 MapStorageBoundary:
-    left :@
+    left :@MapNodeModel
     right :@MapNodeModel
-    return: @
+    return: @MapNodeModel
     boundary:
         throws: copy(@MapThrows)
         if: left = MapNil || right = MapNil || left\next != right
@@ -401,13 +401,13 @@ MapStorageBoundary:
 
 MapStorageDropEmpty:
     leaf :@MapNodeModel
-    return: @
+    return: @MapNodeModel
     dropEmpty:
         throws: copy(@MapThrows)
         if: length(leaf\slots) != 0
             return: leaf
-        document :@ leaf\document
-        destination :@ leaf\prev
+        document :@MapDocumentModel leaf\document
+        destination :@MapNodeModel leaf\prev
         slot :int 0
         if: destination != MapNil
             slot := length(destination\slots)
@@ -417,8 +417,8 @@ MapStorageDropEmpty:
             return: leaf
         while: length(leaf\anchors) > 0
             MapStorage\moveAnchor(MapAnchorAt\read(leaf 0), destination, slot)
-        previous :@ leaf\prev
-        next :@ leaf\next
+        previous :@MapNodeModel leaf\prev
+        next :@MapNodeModel leaf\next
         if: previous != MapNil
             previous\next := next
         else:
@@ -875,7 +875,7 @@ MapStorage:
 # values remain references; byte-source documents retain a fresh int record.
 # This is preflight: a rejected value never starts a mutation or a batch.
 MapStorageAdmitValue:
-    document :@
+    document :@MapDocumentModel
     value :@
     return: @
     admitValue:
@@ -891,12 +891,12 @@ MapStorageAdmitValue:
         return: MapIntegerRecord\make(octet)
 
 MapStorageAdmitValues:
-    document :@
-    values :@
-    return: @
+    document :@MapDocumentModel
+    values :@[]@
+    return: @[]@
     admitValues:
         throws: copy(@MapThrows)
-        admitted :@ MapVector\create()
+        admitted :@[]@ MapVector\create()
         MapVector\reserve(admitted, length(values))
         i :int 0
         while: i < length(values)

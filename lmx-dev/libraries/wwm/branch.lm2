@@ -108,6 +108,8 @@ MixBranch:
         base :@char
         return: @c.cJSON
         add:
+            if: parent\textPages
+                return: MixWire.error\make("textPageOnly" parent\revision)
             slot :int MixWire.number\read(args "slot" parent\count)
             if: slot < 0 || slot > parent\count || slot >= parent\limit
                 return: MixWire.error\make("badSlot" parent\revision)
@@ -126,12 +128,25 @@ MixBranch:
                     return: MixWire.error\make("noRoute" 0)
             else:
                 cells :@c.cJSON MixWire.field\get(args "cells")
-                if: c.cJSON_IsArray(cells) = 0 || c.cJSON_GetArraySize(cells) > 4096
-                    return: MixWire.error\make("badCells" 0)
+                profile :@c.cJSON MixWire.field\get(args "profile")
+                if: profile != 0
+                    if: cells != 0
+                        return: MixWire.error\make("badProfile" 0)
+                    cells := MixTextNetwork.initial\pages(args)
+                    if: cells = 0
+                        return: MixWire.error\make("badText" 0)
+                else:
+                    if: c.cJSON_IsArray(cells) = 0 || c.cJSON_GetArraySize(cells) > 4096
+                        return: MixWire.error\make("badCells" 0)
                 doc := MapPages.book\create()
                 if: doc = 0
+                    if: profile != 0
+                        c.cJSON_Delete(cells)
                     return: MixWire.error\make("limit" 0)
                 problem :@char MixStore.edit\replace(doc 0 0 0 cells)
+                if: profile != 0
+                    c.cJSON_Delete(cells)
+                    doc\textPages := 1
                 if: problem != 0
                     return: MixWire.error\make(problem 0)
                 doc\revision := 0

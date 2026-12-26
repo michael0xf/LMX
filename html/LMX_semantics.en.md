@@ -3640,7 +3640,7 @@ This gives the same startup behavior for interpretation and prepared native exec
 <a id="root-reference-boundary"></a>
 If an accessible child is an actual immediate child of the root, `parent(child)` supplies the root reference. This is conditional on that graph relationship; writing a CODE call does not manufacture the child. R0 has no enclosing lexical scope. `parent()` and `sys.descriptor()` default to DATA and are not implicit R0 self-references. The ordinary call parameter code is likewise not a reserved root reference. No universal root source name is required by these operations.
 
-The root's last evaluated expression supplies the file's exit value. It is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, a condition or a transfer supplies none, and the exit value is then 0. R0 itself declares no result, so return at that entry is bare. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
+The root's last evaluated expression supplies the file's exit value. It is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, a condition or a transfer supplies none, as does a value that has no route to `int`, and the exit value is then 0. R0 itself declares no result, so return at that entry is bare. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
 
 <a id="retained-data-frame"></a>
 ### 17.2. Common headers and call-owned places

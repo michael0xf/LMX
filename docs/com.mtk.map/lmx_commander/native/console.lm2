@@ -22,6 +22,7 @@ NcConsole:
         py :int 0
         mouseX :int 0
         mouseY :int 0
+        pendingEsc :int 0
         keys :@char 0
     ---
     asset:
@@ -308,7 +309,11 @@ NcConsole:
                 return: -1
             if: NcConsole\device\geometry() != 0
                 return: 1201
-            k :int NcConsole\poll\next(wait)
+            k :int 27
+            if: Screen\pendingEsc
+                Screen\pendingEsc := 0
+            else:
+                k := NcConsole\poll\next(wait)
             if: k = -2
                 return: -1
             if: k < 0
@@ -317,6 +322,11 @@ NcConsole:
             if: k = 27
                 k := NcConsole\poll\next(38)
                 if: k < 0
+                    return: 27
+                # Esc followed immediately by a function key has two
+                # escape bytes. The second starts the next key sequence.
+                if: k = 27
+                    Screen\pendingEsc := 1
                     return: 27
                 if: k = '[' || k = 'O'
                     return: NcConsole\escape\decode(k)

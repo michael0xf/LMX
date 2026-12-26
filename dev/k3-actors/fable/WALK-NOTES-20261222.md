@@ -2342,3 +2342,29 @@ fromLmx and toLmx», «no table of names in native runtime» as a ban. Sent: to 
 the journal entry of 18 December are deleted (his order of 25 December), an editorial line in their place, the
 title mended; to mac-opus — the sentence of docs/spec/CORE.md replaced and a sweep of docs/spec for its twins.
 My question page QUESTION-NAMES-RELATION-20261226.md is answered by this: way A (the rows with the graph).
+
+## 65. Two readings of the numbers paragraph, from cloud-fable-3's table (26 Dec; Opus; D, mine; read, nothing run)
+
+**`0.1 + 0.2`.** semantics :193 «The result agrees with translating the expression and compiling the generated code
+as C99» against :195 «For an unsuffixed number the numeric type table selects a type that can represent its value
+exactly». No contradiction: «translating … and compiling the generated code» is the author's own «после трансляции,
+а не просто скопированное» (17 December) — after translation the numbers have the TYPEs the table chose, and the
+generated C gives 0.3. The reading «as if the source were copied into C» (the `double` sum) he excluded. The kernel
+gives 0.3 on all roads. Two sentences sent to Opus for the book, saying what «the generated code» is.
+**256 into `bool`: 1.** :227 speaks of integer types; `bool` is a class of its own in the kernel's rule of arithmetic
+TYPEs (conversion_table.lm2 :128-146: 0 bool, 1 integer, 2 floating) and is C's `_Bool` with its 0/1 conversion
+(operators/types.en.md). One clause for :227 sent with it. My memory note said «integer/logical places keep low
+bits»: corrected.
+
+## 66. The order of the two sides of an assignment (26 Dec; Opus, from cloud-fable-3's row s1983_1; D, mine; read, nothing run)
+
+`a[Seq\next()] := Seq\next() * 10`: TinyCC and the interpreter give 20 (destination first), gcc 10. semantics :1983
+«An assignment first resolves its destination and obtains the required right-hand side once»; :1228 of the actuals
+of one call «not defined, as in C».
+Ruled: not defined, as in C; no temporary is owed. The author, 20 December: he never required an order that C does
+not know, and to require one is «жестокая архитектурная ошибка»; the reason covers the two sides of an assignment,
+the operands of one operation and an index beside them (my extension of that day). What C orders stays ordered:
+statements, `&&`, `||`, the conditional. «First» in :1983 lists what the assignment has in hand before admission,
+not a time between the two sides; the sentence is mended in both editions to «… once; the order of the two is not
+defined, as in C» (sent to Opus). The row: both 20 and 10 are right; what is promised is «once», tested by a
+program whose two sides do not share a counter.

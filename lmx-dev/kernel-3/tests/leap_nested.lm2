@@ -1,0 +1,27 @@
+# two catchers on the way: the inner one, nearer by the calls, takes it; then the outer method goes on
+include: "<stddef.h>"
+
+LeapNested:
+    import: @layout
+    low:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    mid:
+        return: int
+        keep:
+            return: low\poke()
+            catch:
+                interpreter:
+                    return: 20
+    return: int
+    run:
+        got :int mid\keep()
+        catch:
+            interpreter:
+                return: 99
+        return: got + 2
+end: LeapNested

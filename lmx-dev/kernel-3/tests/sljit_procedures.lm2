@@ -1,0 +1,291 @@
+include: "<stddef.h>"
+
+# SLJIT, a procedure (a group that says no result) called inside a unit, and a formal with a default, left out and given. Each method gives one number by the C of
+# the program, by the interpreter and by the code SLJIT made.
+Probe:
+    g_bump:
+        @int: p
+        int: v
+        bump:
+            if: v = 0
+                return
+            p[0] := p[0] + v
+    ---
+    g_def:
+        int: a
+        b :int a + 1
+        return: int
+        calc:
+            return: a * 10 + b
+    ---
+    g_bumped:
+        int: a b
+        return: int
+        bumped:
+            x :int 0
+            x := a
+            Probe\g_bump\bump(@x b)
+            return: x
+    ---
+    g_twice:
+        int: a b
+        return: int
+        twice:
+            x :int 0
+            x := a
+            Probe\g_bump\bump(@x b)
+            Probe\g_bump\bump(@x 1)
+            return: x * 3
+    ---
+    g_left_out:
+        int: a b
+        return: int
+        left_out:
+            return: Probe\g_def\calc(a) + b
+    ---
+    g_given:
+        int: a b
+        return: int
+        given:
+            return: Probe\g_def\calc(a b)
+    ---
+
+SljitProcedures:
+    import: @layout
+    ShapeS0:
+        int: a b
+        return: int
+    S0 :: @ShapeS0
+    node_word:
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            return: SljitEmit\node_word\named(structure word)
+    ---
+    # the value the interpreter gives for method of group with two actuals of TYPE int; 1 where it returned it
+    walked:
+        group :@KernelLmx
+        method :@KernelLmx
+        a :int
+        b :int
+        count :int
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 (cast: (size_t) count))
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            number :@KernelLmx Literal\arena_spelled\system(arena "int")
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0
+                negative_a := 1
+                magnitude_a := 0 - magnitude_a
+            negative_b :int 0
+            magnitude_b :longlong (cast: (longlong) b)
+            if: b < 0
+                negative_b := 1
+                magnitude_b := 0 - magnitude_b
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_a (cast: (ulonglong) magnitude_a))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_b (cast: (ulonglong) magnitude_b))
+            if: count = 4
+                slots[2] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_b (cast: (ulonglong) magnitude_b))
+                slots[3] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_a (cast: (ulonglong) magnitude_a))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                # a refusal is no value: it is said in its own words and the pair is not answered
+                if: said != 0
+                    c.printf("the interpreter: %s\n" said)
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0 - answer@
+            return: 1
+    ---
+    # the argument at place i of the table of edges
+    edge:
+        i :int
+        return: int
+        at:
+            if: i = 0
+                return: 0 - 7
+            if: i = 1
+                return: 0 - 1
+            if: i = 2
+                return: 0
+            if: i = 3
+                return: 1
+            if: i = 4
+                return: 2
+            if: i = 5
+                return: 3
+            return: 300
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_bump:\n        @int: p\n        int: v\n        bump:\n            if: v = 0\n                return\n            p[0] := p[0] + v\n    ---\n    g_def:\n        int: a\n        b :int a + 1\n        return: int\n        calc:\n            return: a * 10 + b\n    ---\n    g_bumped:\n        int: a b\n        return: int\n        bumped:\n            x :int 0\n            x := a\n            Probe\\g_bump\\bump(@x b)\n            return: x\n    ---\n    g_twice:\n        int: a b\n        return: int\n        twice:\n            x :int 0\n            x := a\n            Probe\\g_bump\\bump(@x b)\n            Probe\\g_bump\\bump(@x 1)\n            return: x * 3\n    ---\n    g_left_out:\n        int: a b\n        return: int\n        left_out:\n            return: Probe\\g_def\\calc(a) + b\n    ---\n    g_given:\n        int: a b\n        return: int\n        given:\n            return: Probe\\g_def\\calc(a b)\n    ---\nProbe\\g_bumped\\bumped(1, 2)\nProbe\\g_twice\\twice(1, 2)\nProbe\\g_left_out\\left_out(1, 2)\nProbe\\g_given\\given(1, 2)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitProcedures\node_word\named(lowered "Probe")
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        own_probe :@KernelLmx SljitProcedures\node_word\named(live "Probe")
+        if: probe = 0 || own_probe = 0
+            return: 6
+        fault :int 0
+        edges :int 7
+        wrong :int 0
+        group_bumped :@KernelLmx SljitProcedures\node_word\named(probe "g_bumped")
+        live_bumped :@KernelLmx SljitProcedures\node_word\named(own_probe "g_bumped")
+        if: group_bumped = 0 || live_bumped = 0
+            return: 100
+        method_bumped :@KernelLmx SljitProcedures\node_word\named(live_bumped "bumped")
+        fault := 0
+        code_bumped :@ SljitUnit\compile\made(lowered, "Probe\\g_bumped\\bumped", @fault)
+        if: code_bumped = 0 || fault != 0 || method_bumped = 0
+            c.printf("bumped: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_bumped :@S0 code_bumped
+            i_bumped :int 0
+            seen_bumped :int 0
+            while: i_bumped < edges && seen_bumped = 0
+                x :int SljitProcedures\edge\at(i_bumped)
+                j :int 0
+                while: j < edges && seen_bumped = 0
+                    y :int SljitProcedures\edge\at(j)
+                    expected :int Probe\g_bumped\bumped(x y)
+                    got :int f_bumped(x y)
+                    other :longlong 0LL
+                    if: SljitProcedures\walked\asked(live_bumped method_bumped x y 2 @other) = 0
+                        c.printf("bumped(%d %d): not answered by the interpreter\n" x y)
+                        seen_bumped := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("bumped(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_bumped := 1
+                    j += 1
+                i_bumped += 1
+            wrong += seen_bumped
+            c.sljit_free_code(code_bumped, 0)
+        group_twice :@KernelLmx SljitProcedures\node_word\named(probe "g_twice")
+        live_twice :@KernelLmx SljitProcedures\node_word\named(own_probe "g_twice")
+        if: group_twice = 0 || live_twice = 0
+            return: 101
+        method_twice :@KernelLmx SljitProcedures\node_word\named(live_twice "twice")
+        fault := 0
+        code_twice :@ SljitUnit\compile\made(lowered, "Probe\\g_twice\\twice", @fault)
+        if: code_twice = 0 || fault != 0 || method_twice = 0
+            c.printf("twice: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_twice :@S0 code_twice
+            i_twice :int 0
+            seen_twice :int 0
+            while: i_twice < edges && seen_twice = 0
+                x :int SljitProcedures\edge\at(i_twice)
+                j :int 0
+                while: j < edges && seen_twice = 0
+                    y :int SljitProcedures\edge\at(j)
+                    expected :int Probe\g_twice\twice(x y)
+                    got :int f_twice(x y)
+                    other :longlong 0LL
+                    if: SljitProcedures\walked\asked(live_twice method_twice x y 2 @other) = 0
+                        c.printf("twice(%d %d): not answered by the interpreter\n" x y)
+                        seen_twice := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("twice(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_twice := 1
+                    j += 1
+                i_twice += 1
+            wrong += seen_twice
+            c.sljit_free_code(code_twice, 0)
+        group_left_out :@KernelLmx SljitProcedures\node_word\named(probe "g_left_out")
+        live_left_out :@KernelLmx SljitProcedures\node_word\named(own_probe "g_left_out")
+        if: group_left_out = 0 || live_left_out = 0
+            return: 102
+        method_left_out :@KernelLmx SljitProcedures\node_word\named(live_left_out "left_out")
+        fault := 0
+        code_left_out :@ SljitUnit\compile\made(lowered, "Probe\\g_left_out\\left_out", @fault)
+        if: code_left_out = 0 || fault != 0 || method_left_out = 0
+            c.printf("left_out: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_left_out :@S0 code_left_out
+            i_left_out :int 0
+            seen_left_out :int 0
+            while: i_left_out < edges && seen_left_out = 0
+                x :int SljitProcedures\edge\at(i_left_out)
+                j :int 0
+                while: j < edges && seen_left_out = 0
+                    y :int SljitProcedures\edge\at(j)
+                    expected :int Probe\g_left_out\left_out(x y)
+                    got :int f_left_out(x y)
+                    other :longlong 0LL
+                    if: SljitProcedures\walked\asked(live_left_out method_left_out x y 2 @other) = 0
+                        c.printf("left_out(%d %d): not answered by the interpreter\n" x y)
+                        seen_left_out := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("left_out(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_left_out := 1
+                    j += 1
+                i_left_out += 1
+            wrong += seen_left_out
+            c.sljit_free_code(code_left_out, 0)
+        group_given :@KernelLmx SljitProcedures\node_word\named(probe "g_given")
+        live_given :@KernelLmx SljitProcedures\node_word\named(own_probe "g_given")
+        if: group_given = 0 || live_given = 0
+            return: 103
+        method_given :@KernelLmx SljitProcedures\node_word\named(live_given "given")
+        fault := 0
+        code_given :@ SljitUnit\compile\made(lowered, "Probe\\g_given\\given", @fault)
+        if: code_given = 0 || fault != 0 || method_given = 0
+            c.printf("given: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_given :@S0 code_given
+            i_given :int 0
+            seen_given :int 0
+            while: i_given < edges && seen_given = 0
+                x :int SljitProcedures\edge\at(i_given)
+                j :int 0
+                while: j < edges && seen_given = 0
+                    y :int SljitProcedures\edge\at(j)
+                    expected :int Probe\g_given\given(x y)
+                    got :int f_given(x y)
+                    other :longlong 0LL
+                    if: SljitProcedures\walked\asked(live_given method_given x y 2 @other) = 0
+                        c.printf("given(%d %d): not answered by the interpreter\n" x y)
+                        seen_given := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("given(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_given := 1
+                    j += 1
+                i_given += 1
+            wrong += seen_given
+            c.sljit_free_code(code_given, 0)
+        if: wrong != 0
+            c.printf("sljit procedures: %d methods wrong\n" wrong)
+            return: 1
+        c.printf("sljit procedures: 4 methods, C = interpreter = SLJIT over every pair of edges\n")
+        return: 0
+end: SljitProcedures

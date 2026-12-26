@@ -1,0 +1,14 @@
+# `const` PROTECTS A BINDING (LMX_semantics :1648): another address into a const pointer is refused
+G:
+    y :int 5
+    z :int 6
+    const:
+        p :@int @y
+    return: int
+    move:
+        p := @z
+        return: p@
+ConstPointer:
+    return: int
+    run:
+        return: G\move()

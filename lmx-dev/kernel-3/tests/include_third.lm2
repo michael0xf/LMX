@@ -1,0 +1,7 @@
+# two files include one third: it is laid once, and both see it
+include: "include_third.inc/left.lm2"
+include: "include_third.inc/right.lm2"
+IncludeThird:
+    return: int
+    run:
+        return: left.Left\get() + right.Right\get() - 22

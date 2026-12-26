@@ -1,0 +1,28 @@
+# a failure raised by the handler's own body goes outward, to the caller's catch (semantics :1816)
+include: "<stddef.h>"
+
+LeapOutward:
+    import: @layout
+    low:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    mid:
+        return: int
+        twice:
+            a :int low\poke()
+            catch:
+                interpreter:
+                    return: low\poke() + 30
+            return: a
+    return: int
+    run:
+        got :int mid\twice()
+        catch:
+            interpreter:
+                return: 43
+        return: got
+end: LeapOutward

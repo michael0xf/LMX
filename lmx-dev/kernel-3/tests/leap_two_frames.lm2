@@ -1,0 +1,27 @@
+# a failure two calls below the `catch: interpreter` reaches it (semantics :1818); a local changed before it is read in the handler
+include: "<stddef.h>"
+
+LeapTwoFrames:
+    import: @layout
+    low:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    mid:
+        return: int
+        pass:
+            return: low\poke() + 1
+    return: int
+    run:
+        kept :int 5
+        kept := 9
+        got :int 0
+        got := mid\pass()
+        catch:
+            interpreter:
+                return: kept * 10 + got
+        return: 1
+end: LeapTwoFrames

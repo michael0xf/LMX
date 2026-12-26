@@ -1,0 +1,20 @@
+# a covered call in the condition of a loop is not written yet
+include: "<stddef.h>"
+
+LeapLoopRefused:
+    import: @layout
+    give:
+        x :int
+        return: int
+        back:
+            return: x
+    return: int
+    run:
+        n :int 3
+        while: give\back(n) > 0
+            n := n - 1
+        catch:
+            interpreter:
+                return: 5
+        return: n
+end: LeapLoopRefused

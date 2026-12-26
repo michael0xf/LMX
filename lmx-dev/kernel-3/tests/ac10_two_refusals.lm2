@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        first :[2][3]int [1 2 3 4 5]
+        second :[2][3]int [1 2 3]
+        return: first[1][1]

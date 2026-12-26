@@ -1,0 +1,5 @@
+Tiny:
+    n :int
+    return: int
+    go:
+        return: n

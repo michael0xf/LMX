@@ -1,0 +1,4 @@
+Other:
+    return: int
+    one:
+        return: 1

@@ -41,8 +41,11 @@ L1TextCheck:
             ident :@char L1Text\sink\ident_job(data := "abc", count := 3U)
             if: ident = 0 || Memory\left_right_count\compare(ident "abc" 3U) != 0 || Memory\text\measure(ident) != 3U
                 return: 16
-            quoted :@char L1Text\sink\ident_job(data := "`a b`", count := 5U)
-            if: quoted = 0 || Memory\left_right_count\compare(quoted "a b" 3U) != 0 || Memory\text\measure(quoted) != 3U
+            # a quoted name is written by its trace, lmq_q and its text; one that is no C identifier has none and is refused
+            quoted :@char L1Text\sink\ident_job(data := "`ab`", count := 4U)
+            if: quoted = 0 || Memory\left_right_count\compare(quoted "lmq_qab" 7U) != 0 || Memory\text\measure(quoted) != 7U
+                return: 17
+            if: L1Text\sink\ident_job(data := "`a b`", count := 5U) != 0
                 return: 17
             if: L1Text\sink\ident_job(data := "int", count := 3U) != 0
                 return: 18

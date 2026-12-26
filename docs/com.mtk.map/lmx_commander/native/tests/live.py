@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from machine_console import ENTER, Terminal
-from check_editor import TREE, DOWN, END, ESC, F2, F4, press
+from check_editor import TREE, DOWN, END, ESC, F2, F4, press, visible
 from check_collaboration import KEYS, session
 from check_collaboration_agent import agent
 from live_history import history
@@ -42,32 +42,23 @@ def view(exe, tree, port, token, terminal):
                 term.close()
 
 
-def visible(term, text):
-    frame = term.frame()
-    return frame if text in frame else term.wait(text, timeout=30)
-
-
 def undo(a, b):
     press(b, LEFT + 't', 'ляt')
-    assert 'ляt' in press(b, UNDO, 'Save or discard draft')
+    press(b, UNDO, 'Save or discard draft', 'ляt')
     press(b, F2, 'Saved')
     visible(a, 'Last bob')
-    frame = press(a, UNDO, 'Undone')
-    assert 'a :int 1\n' in frame and 'ляt' in frame, frame
-    assert 'ляt' in visible(b, 'Rev 3')
-    frame = press(a, REDO, 'Redone')
-    assert 'a :int 17' in frame and 'ляt' in frame, frame
-    assert 'a :int 17' in visible(b, 'Rev 4')
+    press(a, UNDO, 'Undone', 'a :int 1\n', 'ляt')
+    visible(b, 'Rev 3', 'ляt')
+    press(a, REDO, 'Redone', 'a :int 17', 'ляt')
+    visible(b, 'Rev 4', 'a :int 17')
     press(b, UP + END + BACK + '9', 'a :int 19')
     press(b, F2, 'Saved')
     visible(a, 'Rev 5')
-    frame = press(a, UNDO, 'Undo conflict')
-    assert '"7"' in frame and '"9"' in frame and '""' in frame, frame
-    assert 'a :int 19' in press(a, 'n', 'Kept current text')
+    press(a, UNDO, 'Undo conflict', '"7"', '"9"', '""')
+    press(a, 'n', 'Kept current text', 'a :int 19')
     press(a, UNDO, 'Undo conflict')
-    frame = press(a, 'y', 'Undone')
-    assert 'a :int 1\n' in frame and 'ляt' in frame, frame
-    assert 'a :int 1\n' in visible(b, 'Rev 6')
+    press(a, 'y', 'Undone', 'a :int 1\n', 'ляt')
+    visible(b, 'Rev 6', 'a :int 1\n')
     print('PASS private draft, own undo/redo after a peer edit, explicit keep or replace on overlap')
 
 
@@ -75,12 +66,11 @@ def proposals(a, b, tree, s):
     with agent(tree, s) as ask:
         assert any(d['path'] == '0' for d in ask('documents')['documents'])
         assert ask('fragment', path='0', beginByte=7, endByte=8)['text'] == '1'
-        assert 'People 3' in visible(a, 'agent 1:8')
+        visible(a, 'agent 1:8', 'People 3')
         ask('propose', path='0', baseRevision=6, beginByte=7, endByte=8, text='5')
-        frame = visible(a, 'Proposal agent')
-        assert '"1"' in frame and '"5"' in frame and 'a :int 1\n' in frame, frame
-        assert 'a :int 5' in press(a, F7, 'Accepted')
-        assert 'a :int 5' in visible(b, 'Last agent')
+        visible(a, 'Proposal agent', '"1"', '"5"', 'a :int 1\n')
+        press(a, F7, 'Accepted', 'a :int 5')
+        visible(b, 'Last agent', 'a :int 5')
         assert ask('watch', path='0', since=6)['changed']
         ask('propose', path='0', baseRevision=7, beginByte=7, endByte=8, text='8')
         visible(a, 'Proposal agent')
@@ -88,39 +78,39 @@ def proposals(a, b, tree, s):
         press(b, F2, 'Saved')
         visible(a, 'Stale proposal')
         press(a, F7, 'Cannot accept')
-        assert 'a :int 9' in press(a, F8, 'Rejected')
+        press(a, F8, 'Rejected', 'a :int 9')
         print('PASS agent proposal preview, accept and reject after a conflicting peer edit')
 
 
 def roles(a, b, owner, tree, s):
     def grant(name, key):
         press(owner, F9, 'Document roles')
-        assert name in press(owner, name + ENTER, '2 Suggest')
+        press(owner, name + ENTER, '2 Suggest', name)
         press(owner, key, 'Role updated')
 
     visible(owner, 'Role owner')
     press(a, F9, 'Only the owner')
     press(b, END + BACK + '1', 'a :int 1')
     grant('bob', '1')
-    assert 'a :int 1' in visible(b, 'Role read')
-    assert 'a :int 1' in press(b, '2', 'Cannot edit')
+    visible(b, 'Role read', 'a :int 1')
+    press(b, '2', 'Cannot edit', 'a :int 1')
     grant('bob', '0')
-    assert 'a :int' not in visible(b, 'Access revoked')
+    visible(b, 'Access revoked', absent=('a :int',))
     grant('bob', '2')
-    assert 'a :int 1' in visible(b, 'Role suggest')
-    assert 'a :int 1' in press(b, F2, 'Proposed')
-    assert 'a :int 9' in visible(a, 'Proposal bob')
+    visible(b, 'Role suggest', 'a :int 1')
+    press(b, F2, 'Proposed', 'a :int 1')
+    visible(a, 'Proposal bob', 'a :int 9')
     press(b, F2, 'Already proposed')
-    assert 'a :int 1' in press(a, F7, 'Accepted')
-    assert 'a :int 1' in visible(b, 'Proposal published')
+    press(a, F7, 'Accepted', 'a :int 1')
+    visible(b, 'Proposal published', 'a :int 1')
     grant('bob', '3')
     visible(b, 'Role edit')
     grant('agent', '3')
     with agent(tree, s) as ask:
         reply = ask('patch', path='0', baseRevision=9, beginByte=7, endByte=8, text='2')
         assert reply['revision'] == 10, reply
-        assert 'a :int 2' in visible(a, 'Last agent')
-        assert 'a :int 2' in visible(b, 'Last agent')
+        visible(a, 'Last agent', 'a :int 2')
+        visible(b, 'Last agent', 'a :int 2')
         grant('agent', '0')
         ask('patch', path='0', baseRevision=10, beginByte=7, endByte=8, text='3', error='denied')
     press(owner, ESC, 'F4 Edit document')
@@ -139,10 +129,9 @@ def check(exe, tree, terminal=Terminal):
             if hasattr(a, 'check_marker'):
                 a.check_marker(2, 15)
             press(a, END + '7', 'a :int 17')
-            assert 'bob 2:15' in press(a, F2, 'Saved')
-            frame = visible(b, 'Last alice')
-            assert 'a :int 17' in frame and '2:15' in frame, frame
-            assert 'bob 2:15' in visible(a, 'Last alice')
+            press(a, F2, 'Saved', 'bob 2:15')
+            visible(b, 'Last alice', 'a :int 17', '2:15')
+            visible(a, 'Last alice', 'bob 2:15')
             if hasattr(a, 'check_marker'):
                 a.check_marker(2, 15)
             print('PASS two participants, UTF-8 caret follows an edit above it, clean view refresh and author')

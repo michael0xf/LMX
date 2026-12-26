@@ -64,7 +64,9 @@ lay("graph_transfer.lm2", """        source_destination_graph_eternal_roots:
                 slots :@@ (cast: (@@) Memory\\count_size\\allocate(room + 1U sizeof(@)))
                 owners :@@ (cast: (@@) Memory\\count_size\\allocate(room + 1U sizeof(@)))
                 names :@@ (cast: (@@) Memory\\count_size\\allocate(room + 1U sizeof(@)))
-                if: values = 0 || slots = 0 || owners = 0 || names = 0
+                # the source that replaced a model slot last, by its number plus one: a second field of one name in one source has no rule yet
+                taken_by :@size_t (cast: (@size_t) Memory\\count_size\\allocate(room + 1U sizeof(size_t)))
+                if: values = 0 || slots = 0 || owners = 0 || names = 0 || taken_by = 0
                     (fields\\error)@ := 1
                     return: 0
                 count :size_t 0U
@@ -90,6 +92,16 @@ lay("graph_transfer.lm2", """        source_destination_graph_eternal_roots:
                             while: j < of_model && taken = 0
                                 held :@KernelLmx (cast: (@KernelLmx) names[j])
                                 if: held != 0 && length(held) = length(name) && Memory\\left_right_count\\compare((cast: (@char) held\\storage) (cast: (@char) name\\storage) length(name)) = 0
+                                    # which of two same-named model slots a field replaces, or two fields of one source, is not said (14.3.2)
+                                    if: taken_by[j] = at + 1U
+                                        why@ := 4
+                                    other :size_t j + 1U
+                                    while: other < of_model
+                                        twin :@KernelLmx (cast: (@KernelLmx) names[other])
+                                        if: twin != 0 && length(twin) = length(name) && Memory\\left_right_count\\compare((cast: (@char) twin\\storage) (cast: (@char) name\\storage) length(name)) = 0
+                                            why@ := 4
+                                        other := other + 1U
+                                    taken_by[j] := at + 1U
                                     if: values[j] != 0 && cells[k] != 0 && Records\\value\\type_of((cast: (@byte) values[j])) != Records\\value\\type_of((cast: (@byte) cells[k]))
                                         why@ := 1
                                     values[j] := cells[k]
@@ -155,6 +167,7 @@ lay("graph_transfer.lm2", """        source_destination_graph_eternal_roots:
                     if: Tables\\arena_key_body\\read(model_owner model @body) != 0 || (body != 0 && GraphTransfer\\context_copied_body\\carry(context made body) != 0) || NativeRows\\source_destination_from_to_to_int\\carried(model_owner destination model made) != 0
                         (fields\\error)@ := 3
                         made := 0
+                Memory\\address\\free(taken_by)
                 Memory\\address\\free(names)
                 Memory\\address\\free(owners)
                 Memory\\address\\free(slots)
@@ -250,6 +263,8 @@ lay("arrays.lm2", """        duplicate_fields_owner_to_ref_lmx:
                         Platform\\text\\abort("lmx: merge: a later source gives a name another TYPE\\n")
                     if: why = 2
                         Platform\\text\\abort("lmx: merge: a later source that carries code is not written yet\\n")
+                    if: why = 4
+                        Platform\\text\\abort("lmx: merge: a name that two fields of the model or of one source bear is not written yet\\n")
                     Platform\\text\\abort("lmx: merge: the copy could not be made\\n")
                 return: made
         ---
@@ -395,6 +410,8 @@ lay("interpreter.lm2", """                made :@KernelLmx 0
                         return: Interpreter\\state_rule_to_int\\refuse(state "a later source of a merge gives a name another TYPE")
                     if: why = 2
                         return: Interpreter\\state_rule_to_int\\refuse(state "a merge of a later source that carries code is not interpreted yet")
+                    if: why = 4
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a merge of a name that two fields of the model or of one source bear is not interpreted yet")
                     return: Interpreter\\flows\\memory
                 state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) made))
                 return: Interpreter\\flows\\next

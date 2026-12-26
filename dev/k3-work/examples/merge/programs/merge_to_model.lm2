@@ -5,7 +5,6 @@ Model:
 Holder:
     me :@ @Model
 Probe:
-    import: @layout
     return: int
     run:
         value :@Model (merge(@Model @Holder))

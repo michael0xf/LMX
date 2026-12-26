@@ -10,7 +10,6 @@ DispatchSize:
             return: full + 1
         return: full
 BOOK_IMAGE24_DISPATCHSIZE:
-    import: @layout
     return: int
     run:
         return: DispatchSize\groups()

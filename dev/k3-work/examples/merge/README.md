@@ -10,6 +10,6 @@ So: the result is the copy of the first source, and every source is mapped to it
 
 `apply.py KERNELFOLDER` over 18faae8e54: `graph_transfer.lm2` (the copy of a list of sources by one map), `arrays.lm2` (the sources gathered), `walk.lm2` (the translator: `made(put(put(begin(2U), 0U, a), 1U, b))`), `interpreter.lm2`. Probe programs in `programs/`, one per case.
 
-Not yet: a later source that carries code (refused by words); the refusal of another TYPE is at run time in the translated program, not at translation.
+Not yet: a later source that carries code, and a later field of a name that two model fields or two fields of that source bear (the book does not say which replaces which): refused by words; the refusal of another TYPE is at run time in the translated program, not at translation.
 
 Not run yet (queued).

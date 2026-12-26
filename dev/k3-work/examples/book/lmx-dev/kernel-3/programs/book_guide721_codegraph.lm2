@@ -11,7 +11,6 @@ CodeGraph:
         sourceValue :int readSource()
         return: local * 10 + sourceValue
 BOOK_GUIDE721_CODEGRAPH:
-    import: @layout
     return: int
     run:
         return: CodeGraph\run()

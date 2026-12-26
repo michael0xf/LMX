@@ -8,7 +8,6 @@ HeaderProbe:
     count:
         return: length(@Data)
 Probe:
-    import: @layout
     return: int
     run:
         return: HeaderProbe\count()

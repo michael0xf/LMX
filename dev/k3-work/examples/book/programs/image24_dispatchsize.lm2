@@ -8,7 +8,6 @@ DispatchSize:
             return: full + 1
         return: full
 Probe:
-    import: @layout
     return: int
     run:
         return: DispatchSize\groups()

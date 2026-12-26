@@ -13,7 +13,6 @@ Positions:
     run:
         return: DecimalPair\encode(units := 4, tens := 7)
 BOOK_GUIDE610_DECIMALPAIR:
-    import: @layout
     return: int
     run:
         return: Positions\run()

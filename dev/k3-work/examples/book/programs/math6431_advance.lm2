@@ -7,7 +7,6 @@ Advance:
         after :int ++i
         return: 10 * before + after
 Probe:
-    import: @layout
     return: int
     run:
         return: Advance\run()

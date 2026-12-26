@@ -4,7 +4,6 @@ TwoPowers:
     run:
         return: (-2) ** 2 - (-2 ** 2)
 Probe:
-    import: @layout
     return: int
     run:
         return: TwoPowers\run()

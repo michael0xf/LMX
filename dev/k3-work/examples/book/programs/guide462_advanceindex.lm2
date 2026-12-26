@@ -7,7 +7,6 @@ AdvanceIndex:
         old :int values[i++]++
         return: 100 * i + 10 * old + values[0]
 Probe:
-    import: @layout
     return: int
     run:
         return: AdvanceIndex\run()

@@ -9,7 +9,6 @@ SumContext:
 
 sumPtr :@SumSignature @(SumContext\sum)
 Probe:
-    import: @layout
     return: int
     run:
         first :int sumPtr(b := 3, a := 2)

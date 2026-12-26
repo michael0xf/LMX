@@ -10,7 +10,6 @@ PrefixLength:
             i += 1
         return: i
 BOOK_RESULT54_PREFIXLENGTH:
-    import: @layout
     return: int
     run:
         return: PrefixLength\run()

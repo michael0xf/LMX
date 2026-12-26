@@ -7,7 +7,6 @@ Write:
         p@ := 7
         return: x
 Probe:
-    import: @layout
     return: int
     run:
         return: Write\run()

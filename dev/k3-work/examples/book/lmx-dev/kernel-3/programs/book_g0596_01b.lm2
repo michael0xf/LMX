@@ -6,7 +6,6 @@ Doc:
     # продолжение
     second: 2
 BOOK_G0596_01B:
-    import: @layout
     return: int
     run:
         return: (cast: (int) length(@Doc))

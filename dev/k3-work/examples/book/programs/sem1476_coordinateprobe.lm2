@@ -19,7 +19,6 @@ CoordinateProbe:
         view\x := 9
         return: before * 100 + view\x * 10 + view\y
 Probe:
-    import: @layout
     return: int
     run:
         got :int CoordinateProbe\run()

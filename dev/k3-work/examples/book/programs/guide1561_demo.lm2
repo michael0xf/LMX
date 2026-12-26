@@ -21,7 +21,6 @@ Demo:
         Product\payload := 99
         return: first\read() + second\read()
 Probe:
-    import: @layout
     return: int
     run:
         return: Demo\run()

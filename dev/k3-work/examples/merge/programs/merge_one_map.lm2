@@ -7,7 +7,6 @@ A:
 B:
     q :@S @S
 Probe:
-    import: @layout
     return: int
     run:
         value :@A (merge(@A @B))

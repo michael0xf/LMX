@@ -10,7 +10,6 @@ SumRange:
             i += 1
         return: total
 Probe:
-    import: @layout
     return: int
     run:
         return: SumRange\run()

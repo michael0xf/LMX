@@ -5,7 +5,6 @@ SumContext:
     sum:
         return: lhs + rhs
 Probe:
-    import: @layout
     return: int
     run:
         return: SumContext\sum(2, 3)

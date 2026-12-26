@@ -4,7 +4,6 @@ A:
 B:
     x :char 'a'
 Probe:
-    import: @layout
     return: int
     run:
         value :@ (merge(@A @B))

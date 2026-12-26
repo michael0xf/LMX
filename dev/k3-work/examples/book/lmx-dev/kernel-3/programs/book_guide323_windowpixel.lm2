@@ -8,7 +8,6 @@ WindowPixel:
         halfHeight :int (4 * 24)
         return: halfWidth * halfWidth + halfHeight * halfHeight <= 256 * 256
 BOOK_GUIDE323_WINDOWPIXEL:
-    import: @layout
     return: int
     run:
         return: WindowPixel\run()

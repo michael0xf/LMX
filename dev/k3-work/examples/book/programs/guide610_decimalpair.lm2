@@ -11,7 +11,6 @@ Positions:
     run:
         return: DecimalPair\encode(units := 4, tens := 7)
 Probe:
-    import: @layout
     return: int
     run:
         return: Positions\run()

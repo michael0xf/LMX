@@ -16,8 +16,7 @@ cp "$network/program.lm2" "$here/transport.lm2" "$lib/door/json/values.lm2" "$li
 mv "$modules/program.lm2" "$out/"
 {
     echo 'include: "<port_tree_client.h>"'
-    sed -n '/^MixDirectory:$/p; /^    valid:$/,/^    list:$/ { /^    list:$/!p; }' "$lib/wwm/directory.lm2" |
-        sed 's/return: c\.inet_pton.*/return: c.lmx_tree_ipv4(text)/'
+    sed -n '/^MixDirectory:$/p; /^    valid:$/,/^    list:$/ { /^    list:$/!p; }' "$lib/wwm/directory.lm2"
 } >"$modules/directory.lm2"
 {
     sed -n '1,/^    # Publish a copy/ { /^    # Publish a copy/!p; }' "$network/tree.lm2"
@@ -50,8 +49,8 @@ case $(uname -s) in
     *) compiler=${CC:-x86_64-win32-tcc} ;;
 esac
 "$compiler" -Wimplicit-function-declaration -Werror -std=c99 -Wl,-stack=8388608 \
-    -I"$here" -I"$vendor/cjson" -I"$vendor/libsodium/src/libsodium/include" \
-    "$here/pins_advapi32.def" "$here/sodium.def" "$out/lmx.c" "$vendor/cjson/cJSON.c" -o "$out/lmx.exe"
+    -I"$here" -I"$lib/wwm" -I"$vendor/cjson" -I"$vendor/libsodium/src/libsodium/include" \
+    "$here/pins_advapi32.def" "$here/sodium.def" "$out/lmx.c" "$vendor/cjson/cJSON.c" -lws2_32 -o "$out/lmx.exe"
 "$compiler" -municode -std=c99 -Werror -Wimplicit-function-declaration \
     -I"$vendor/libsodium/src/libsodium/include" "$here/keytool.c" \
     "$here/pins_advapi32.def" "$here/sodium.def" -o "$out/mix-keytool.exe"

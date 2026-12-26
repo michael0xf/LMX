@@ -1,0 +1,125 @@
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+LabelLoops:
+    return: int
+    run:
+        # `continue: outer` and `break: outer` from the inner loop
+        i :int 0
+        n :int 0
+        outer: while: i < 9
+            i += 1
+            j :int 0
+            while: j < 3
+                j += 1
+                if: j = 2
+                    continue: outer
+                if: i = 4
+                    break: outer
+                n += 1
+            n += 100
+        if: i != 4 || n != 3
+            return: 1
+        # a `for:` with a name: `continue: rows` runs its step
+        total :int 0
+        rows: for: (a :int 0) (a < 3) a++
+            for: (b :int 0) (b < 3) b++
+                if: b = 1
+                    continue: rows
+                total += 10
+            total += 1000
+        if: total != 30
+            return: 2
+        # `redo: again` from the inner loop: the body of the outer loop once more, its condition outside
+        once :int 1
+        bodies :int 0
+        checks :int 0
+        again: while: ++checks < 3
+            bodies += 1
+            k :int 0
+            while: k < 2
+                k += 1
+                if: once = 1
+                    once := 0
+                    redo: again
+        if: bodies != 3 || checks != 3
+            return: 3
+        # one name twice, one inside the other: the nearest region is taken
+        seen :int 0
+        turns :int 0
+        same: while: turns < 2
+            turns += 1
+            passes :int 0
+            same: while: passes < 5
+                passes += 1
+                if: passes = 2
+                    break: same
+            seen += passes
+        if: seen != 4 || turns != 2
+            return: 4
+        # the head on a line of its own and the loop one level deeper: the same graph, the same answer
+        d :int 0
+        m :int 0
+        deep:
+            while: d < 5
+                d += 1
+                e :int 0
+                while: e < 5
+                    e += 1
+                    if: e = 2
+                        continue: deep
+                    if: d = 3
+                        break: deep
+                    m += 1
+        if: m != 2 || d != 3
+            return: 5
+        # an `each:` with a name
+        numbers :[]int [3 5 7]
+        sum :int 0
+        items: each: (item :int) numbers
+            w :int 0
+            while: w < 2
+                w += 1
+                if: item = 5
+                    continue: items
+                sum += item
+        if: sum != 20
+            return: 6
+        # the same name over two loops that stand one after the other: each transfer selects the loop around it
+        first :int 0
+        second :int 0
+        pair: while: first < 3
+            first += 1
+            g :int 0
+            while: g < 3
+                g += 1
+                break: pair
+        pair: while: second < 30
+            second += 10
+            h :int 0
+            while: h < 3
+                h += 1
+                continue: pair
+        if: first != 1 || second != 30
+            return: 7
+        return: 0
+RestartDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RestartDriver\result := value
+    ---
+    return: int
+    start:
+        RestartDriver\turns += 1
+        if: RestartDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\LabelLoops\run()
+                answer:
+                    RestartDriver\receive\put
+        if: RestartDriver\turns < 20 && RestartDriver\result = 126
+            sys.endturn()
+        return: RestartDriver\result
+RestartDriver\start()

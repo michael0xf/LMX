@@ -1,0 +1,28 @@
+# `redo` AND `retry` IN A BODY HANDED TO A METHOD, where the loop or the `retryable:` block stands in that body: the transfer stays inside the body (html/LMX_semantics #branches:
+# «`redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block»). 0, or the number of the first part that is wrong
+RestartReceiver:
+    @: piece
+    once:
+        piece()
+RestartPiece:
+    return: int
+    run:
+        bodies :int 0
+        again :int 1
+        RestartReceiver\once:
+            for: (i :int 0) (i < 2) i++
+                bodies += 1
+                if: again = 1
+                    again := 0
+                    redo
+        if: bodies != 3
+            return: 1
+        tries :int 0
+        RestartReceiver\once:
+            retryable:
+                tries += 1
+                if: tries < 3
+                    retry
+        if: tries != 3
+            return: 2
+        return: 0

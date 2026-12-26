@@ -1,0 +1,12 @@
+# A DECLARED NAME KEEPS ITS MEANING (html/LMX_semantics #transfer-labels: «A declared name keeps its meaning: where `outer` is a method, the form is its call»): the record is
+# the call of the method, which takes no such actual, and is refused as that call
+LabelDeclaredRefused:
+    return: int
+    outer:
+        return: 5
+    run:
+        i :int 0
+        outer: while: i < 3
+            i += 1
+            break: outer
+        return: i

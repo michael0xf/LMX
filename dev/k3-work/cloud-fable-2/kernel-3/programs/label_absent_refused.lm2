@@ -1,0 +1,11 @@
+# A TRANSFER WITH A NAME THAT NO REGION AROUND IT BEARS (html/LMX_semantics #branches: «A transfer with no valid target is an error»): the refusal names the label
+LabelAbsentRefused:
+    return: int
+    run:
+        i :int 0
+        inner: while: i < 3
+            i += 1
+        while: i < 9
+            i += 1
+            break: inner
+        return: i

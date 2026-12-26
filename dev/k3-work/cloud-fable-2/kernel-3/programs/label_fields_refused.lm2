@@ -1,0 +1,11 @@
+# A HEAD THAT NAMES NOTHING AND HAS TWO FIELDS IS NO LABEL (html/LMX_semantics #transfer-labels: «whose only field is a loop or a `retryable` block»): the record is the call
+# it was, of a name that nothing declares, and is refused as one
+LabelFieldsRefused:
+    return: int
+    run:
+        i :int 0
+        outer:
+            while: i < 3
+                i += 1
+            i += 10
+        return: i

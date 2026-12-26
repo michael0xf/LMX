@@ -1,0 +1,13 @@
+# A DECLARED NAME KEEPS ITS MEANING, where the method of that name takes a body (html/LMX_semantics #transfer-labels: «A declared name keeps its meaning: where `outer` is a
+# method, the form is its call»): the loop is the body handed to the method, the name is no label, and the transfer with that name is refused as one that stands in a handed body
+LabelTakenRefused:
+    return: int
+    @: piece
+    outer:
+        piece()
+    run:
+        i :int 0
+        outer: while: i < 3
+            i += 1
+            break: outer
+        return: i

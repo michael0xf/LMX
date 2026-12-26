@@ -139,11 +139,16 @@ case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_
 export LMX_CASE_PACKAGES
 # the preparation of a case: through the prepare program (prepare_case_new.sh, LMX_PREPARE) or the old way (prepare_case.sh), as the table decided
 prep() {
+    # the wall time of each preparation goes to prepare.ms beside the case (26 December: the summary sums it by package and other rows)
+    p0=$(date +%s%N)
     if [ "$PREP" = program ]; then
         env -u LMX_CASE_CLOSURE LMX_PREPARE="$PREP_PROG" LMX_DEV_TOOLS="$HERE" sh "$PREP_NEW" "$@"
     else
         sh "$PREPARE" "$@"
     fi
+    p_rc=$?
+    echo "$(( ($(date +%s%N) - p0) / 1000000 ))" >> "$OUT/$name/prepare.ms"
+    return $p_rc
 }
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
@@ -360,6 +365,18 @@ awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/result
 sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/callback/product/lmx.c" "executor_mail=$OUT/executor_mail/product/lmx.c" \
     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
 win32=$?
+# the seconds of the preparation, summed by the table's rows: those whose note begins `packages: ` and the others (26 December, Opus: a slowdown must show)
+tot_p=0; tot_o=0; n_p=0; n_o=0
+while IFS= read -r prow; do
+    pname=$(printf '%s' "$prow" | cut -f1)
+    pnote=$(printf '%s' "$prow" | cut -f5 | tr -d '\r')
+    pms=$(awk '{ s += $1 } END { print s + 0 }' "$OUT/$pname/prepare.ms" 2> /dev/null)
+    case "$pnote" in
+        "packages: "*) tot_p=$((tot_p + pms)); n_p=$((n_p + 1)) ;;
+        *) tot_o=$((tot_o + pms)); n_o=$((n_o + 1)) ;;
+    esac
+done < "$LIST"
+echo "=== prepare ($PREP): $n_p rows with packages $(awk "BEGIN { printf \"%.1f\", $tot_p / 1000 }") s; $n_o other rows $(awk "BEGIN { printf \"%.1f\", $tot_o / 1000 }") s"
 echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
 # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
 numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')

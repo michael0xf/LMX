@@ -1,0 +1,163 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# JSON-RPC over stateless Streamable HTTP and one whole LMX document per
+# POST. Both return the same object, encoded once for the outer protocol.
+AgentWire:
+    import: @layout
+    import: @db.sqlite
+    import: http.*
+    json:
+        req :@Request
+        status :int
+        result :@c.cJSON
+        return: int
+        send:
+            text :@char c.cJSON_PrintUnformatted(result)
+            c.cJSON_Delete(result)
+            if: text = 0
+                return: http.reply\text(req 500 "Serialization failed")
+            done :int http.reply\json(req status text)
+            c.cJSON_free(text)
+            return: done
+    response:
+        req :@Request
+        id :@c.cJSON
+        code :int
+        reason :@char
+        result :@c.cJSON
+        return: int
+        send:
+            reply :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(reply "jsonrpc" "2.0")
+            if: id = 0
+                c.cJSON_AddNullToObject(reply "id")
+            else:
+                c.cJSON_AddItemToObject(reply "id" c.cJSON_Duplicate(id 1))
+            status :int 200
+            if: code = 0
+                c.cJSON_AddItemToObject(reply "result" result)
+            else:
+                error :@c.cJSON c.cJSON_AddObjectToObject(reply "error")
+                c.cJSON_AddNumberToObject(error "code" code)
+                c.cJSON_AddStringToObject(error "message" reason)
+                if: id = 0
+                    status := 400
+            return: AgentWire.json\send(req status reply)
+    init:
+        version :@char
+        return: @c.cJSON
+        result:
+            hello :@c.cJSON c.cJSON_CreateObject()
+            selected :@char "2025-11-25"
+            if: c.strcmp(version "2025-06-18") = 0 || c.strcmp(version "2025-03-26") = 0
+                selected := version
+            c.cJSON_AddStringToObject(hello "protocolVersion" selected)
+            caps :@c.cJSON c.cJSON_AddObjectToObject(hello "capabilities")
+            c.cJSON_AddObjectToObject(caps "tools")
+            server :@c.cJSON c.cJSON_AddObjectToObject(hello "serverInfo")
+            c.cJSON_AddStringToObject(server "name" "LMX")
+            c.cJSON_AddStringToObject(server "version" "1.0")
+            return: hello
+    binding:
+        answer :@c.cJSON
+        return: @c.cJSON
+        result:
+            text :@char c.cJSON_PrintUnformatted(answer)
+            if: text = 0
+                c.cJSON_Delete(answer)
+                return: 0
+            result :@c.cJSON c.cJSON_CreateObject()
+            content :@c.cJSON c.cJSON_AddArrayToObject(result "content")
+            item :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddItemToArray(content item)
+            c.cJSON_AddStringToObject(item "type" "text")
+            c.cJSON_AddStringToObject(item "text" text)
+            c.cJSON_free(text)
+            failed :int c.cJSON_GetObjectItemCaseSensitive(answer "error") != 0
+            c.cJSON_AddBoolToObject(result "isError" failed)
+            c.cJSON_AddItemToObject(result "structuredContent" answer)
+            return: result
+    rpc:
+        req :@Request
+        access :int
+        root :@c.cJSON
+        return: int
+        dispatch:
+            if: root = 0
+                return: AgentWire.response\send(req 0 -32700 "Invalid JSON object" 0)
+            version :@char AgentTools.field\text(root "jsonrpc")
+            method :@char AgentTools.field\text(root "method")
+            id :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(root "id")
+            params :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(root "params")
+            if: version = 0 || c.strcmp(version "2.0") != 0 || method = 0
+                return: AgentWire.response\send(req 0 -32600 "Invalid request" 0)
+            if: id = 0
+                # Notifications never invoke tools, even for a write key.
+                return: http.bytes\send(req 202 "" 0 0U)
+            if: c.cJSON_IsString(id) = 0 && c.cJSON_IsNumber(id) = 0
+                return: AgentWire.response\send(req 0 -32600 "Invalid id" 0)
+            if: params != 0 && c.cJSON_IsObject(params) = 0
+                return: AgentWire.response\send(req id -32602 "Expected an object" 0)
+            result :@c.cJSON 0
+            if: c.strcmp(method "initialize") = 0
+                protocol :@char AgentTools.field\text(params "protocolVersion")
+                if: protocol = 0
+                    return: AgentWire.response\send(req id -32602 "Missing protocol version" 0)
+                result := AgentWire.init\result(protocol)
+            else:
+                if: c.strcmp(method "ping") = 0
+                    result := c.cJSON_CreateObject()
+                else:
+                    if: c.strcmp(method "tools/list") = 0
+                        result := AgentTools.list\make(access)
+                    else:
+                        if: c.strcmp(method "tools/call") != 0
+                            return: AgentWire.response\send(req id -32601 "Unknown method" 0)
+                        result := AgentWire.binding\result(AgentTools.call\run(access params))
+            if: result = 0
+                return: AgentWire.response\send(req id -32603 "Internal error" 0)
+            return: AgentWire.response\send(req id 0 "" result)
+    document:
+        raw :@
+        arena :@KernelArena
+        expression :@KernelLmx
+        id :@char
+        return: int
+        dispatch:
+            req :@Request http.request\read(raw)
+            permit :@int (cast: (@int) req\userData)
+            access :int permit@
+            call :@KernelLmx door.field\read(arena expression "invoke")
+            params :@KernelLmx 0
+            method :@char MessageValues.string\copy(mcp.invocation\read(arena call @params))
+            if: method = 0
+                return: 0
+            answer :@c.cJSON 0
+            if: c.strcmp(method "tools/list") = 0 && params = 0
+                answer := AgentTools.list\make(access)
+            if: c.strcmp(method "tools/call") = 0 && params != 0
+                fields :@c.cJSON MessageValues.tree\object(arena params 0)
+                if: fields != 0
+                    answer := AgentTools.call\run(access fields)
+                    c.cJSON_Delete(fields)
+            c.free(method)
+            if: answer = 0
+                return: 0
+            tag :@char "result"
+            if: c.cJSON_GetObjectItemCaseSensitive(answer "error") != 0
+                tag := "failure"
+            text :@char c.cJSON_PrintUnformatted(answer)
+            c.cJSON_Delete(answer)
+            literal :@char MessageValues.literal\quote(text)
+            c.cJSON_free(text)
+            if: literal = 0
+                return: -1
+            body :@char c.sqlite3_mprintf("message:\n    correlation: \"%s\"\n    expression:\n        %s:\n            json: %s\n" id tag literal)
+            c.free(literal)
+            if: body = 0
+                return: -1
+            sent :int http.reply\document(req 200 body)
+            c.sqlite3_free(body)
+            return: sent

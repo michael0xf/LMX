@@ -1,0 +1,154 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<strings.h>"
+include: "<cJSON.h>"
+
+# A local listener only. Each request proves its rights again. The application
+# graph exported by AgentOwner excludes this private server state.
+AgentKeys:
+    readKey :@char 0
+    writeKey :@char 0
+    rights :int 0
+    opened :int 0
+
+AgentServer:
+    import: http.*
+    key:
+        secret :@char
+        return: int
+        valid:
+            if: secret = 0
+                return: 1
+            n :size_t c.strlen(secret)
+            return: n >= 32U && n <= 256U && c.strspn(secret "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._~-") = n
+    match:
+        secret :@char
+        presented :@char
+        return: int
+        equal:
+            if: secret = 0
+                return: 0
+            n :size_t c.strlen(secret)
+            if: n != c.strlen(presented)
+                return: 0
+            diff :int 0
+            i :size_t 0U
+            while: i < n
+                diff := diff | (secret[i] ^ presented[i])
+                i := i + 1U
+            return: diff = 0
+    headers:
+        req :@Request
+        return: int
+        access:
+            key :@char req\headers
+            media :int 0
+            token :@char 0
+            while: key[0] != 0
+                value :@char key + c.strlen(key) + 1U
+                if: c.strcasecmp(key "Origin") = 0 || c.strcasecmp(key "Sec-Fetch-Site") = 0
+                    return: 0
+                if: c.strcasecmp(key "Authorization") = 0
+                    if: token != 0 || c.strncmp(value "Bearer " 7U) != 0
+                        return: 0
+                    token := value + 7U
+                if: c.strcasecmp(key "Content-Type") = 0
+                    if: media != 0
+                        return: 0
+                    media := 1
+                key := value + c.strlen(value) + 1U
+            if: token = 0
+                return: 0
+            read :int AgentServer.match\equal(AgentKeys.readKey token)
+            write :int AgentServer.match\equal(AgentKeys.writeKey token)
+            return: read + 2 * write
+    listener:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            http.response\header(req "Cache-Control" "no-store")
+            if: http.route\matches(req "/mcp") = 0 || req\query != 0
+                return: http.reply\text(req 404 "Use /mcp")
+            AgentKeys.rights := AgentServer.headers\access(req)
+            if: AgentKeys.rights = 0
+                return: http.reply\text(req 403 "Access denied")
+            if: http.route\post(req "/mcp") = 0
+                return: 0
+            if: req\size = 0U || c.memchr(req\body 0 req\size) != 0
+                return: http.reply\text(req 400 "Expected a complete message")
+            if: req\size > 65536U
+                return: http.reply\text(req 413 "Expected at most 64 KiB")
+            media :@char http.header\get(req "Content-Type")
+            if: media != 0
+                if: c.strcasecmp(media "application/lmx") = 0
+                    ok :int door.message\send(req\body, req\size, raw, @(AgentWire.document\dispatch))
+                    if: req\sent
+                        return: 1
+                    if: ok = 0
+                        return: http.reply\text(req 400 "Invalid LMX message")
+                    return: http.reply\text(req 500 "No reply")
+                if: c.strcasecmp(media "application/json") = 0 || c.strcasecmp(media "application/json; charset=utf-8") = 0
+                    root :@c.cJSON MessageValues.raw\object(req\body)
+                    sent :int AgentWire.rpc\dispatch(req AgentKeys.rights root)
+                    c.cJSON_Delete(root)
+                    return: sent
+            return: http.reply\text(req 415 "Expected application/lmx or application/json")
+    start:
+        return: int
+        clear:
+            c.free(AgentKeys.readKey)
+            c.free(AgentKeys.writeKey)
+            AgentKeys.readKey := 0
+            AgentKeys.writeKey := 0
+            AgentKeys.rights := 0
+            AgentKeys.opened := 0
+            return: 0
+        open:
+            if: AgentKeys.opened
+                return: 0
+            if: http.Request\settings != 0
+                return: 6
+            read :@char c.getenv("LMX_MCP_TOKEN")
+            write :@char c.getenv("LMX_MCP_WRITE_TOKEN")
+            if: (read = 0 && write = 0) || AgentServer.key\valid(read) = 0 || AgentServer.key\valid(write) = 0
+                c.fputs("Set a read or write key of 32 to 256 characters\n" c.stderr)
+                return: 9
+            if: read != 0
+                AgentKeys.readKey := c.strdup(read)
+            if: write != 0
+                AgentKeys.writeKey := c.strdup(write)
+            if: (read != 0 && AgentKeys.readKey = 0) || (write != 0 && AgentKeys.writeKey = 0) || c.unsetenv("LMX_MCP_TOKEN") != 0 || c.unsetenv("LMX_MCP_WRITE_TOKEN") != 0
+                AgentServer.start\clear()
+                return: 9
+            http.Request\maximum := 73728
+            port :int http.application\listen(0, @(AgentServer.listener\handle), (cast: (@) @(AgentKeys.rights)))
+            if: port = 0
+                c.fputs("Cannot listen on loopback\n" c.stderr)
+                AgentServer.start\clear()
+                return: 6
+            AgentKeys.opened := 1
+            c.printf("http://127.0.0.1:%d/mcp\n" port)
+            c.fflush(c.stdout)
+            c.dyad_setUpdateTimeout(0.01)
+            return: 0
+        poll:
+            if: AgentKeys.opened = 0
+                status :int AgentServer.start\open()
+                if: status != 0
+                    return: -status
+            alive :int http.loop\poll()
+            AgentKeys.rights := 0
+            return: alive
+        close:
+            if: AgentKeys.opened && http.loop\close() = 0
+                return: 7
+            return: AgentServer.start\clear()
+        run:
+            status :int AgentServer.start\poll()
+            while: status > 0
+                status := AgentServer.start\poll()
+            if: status < 0
+                return: -status
+            return: AgentServer.start\close()

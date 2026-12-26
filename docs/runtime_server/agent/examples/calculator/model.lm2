@@ -1,0 +1,22 @@
+# A non-negative integer accumulator. Both operations check the next result
+# before replacing the displayed value. -1 is the owner's refusal.
+AgentApp:
+    value :int 0
+    action:
+        x :int
+        return: int
+        apply:
+            if: x < 0 || x > 2147483647 - AgentApp\value
+                return: -1
+            AgentApp\value := AgentApp\value + x
+            return: AgentApp\value
+        alternate:
+            if: x < 0
+                return: -1
+            if: x > 0
+                if: AgentApp\value > 2147483647 / x
+                    return: -1
+            AgentApp\value := AgentApp\value * x
+            return: AgentApp\value
+        check:
+            return: x >= 0

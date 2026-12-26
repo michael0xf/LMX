@@ -39,6 +39,10 @@ immutable:
                 state\lines := lines
                 state\letters := 0
                 state\no_letters := letterless
+                state\aimed_from := 0U
+                state\aimed_failed := 0
+                state\aimed_failed_room := 0U
+                state\aimed_walked := 0
                 state\flat := 1
                 state\holes := 1
                 state\own_start := arena\own_product
@@ -93,6 +97,18 @@ immutable:
                 # a selected Structure (sys.translate): a method of the running program it calls is compiled already and gets a prototype line, not a body
                 state\protos := 0
                 state\piece_calls := 0
+                state\called_field := 0
+                state\called_owner := 0
+                state\called_model := 0
+                state\called_shape := 0
+                state\called_method := 0
+                state\through_text := 0
+                state\left_slot := 0
+                state\field_methods := 0
+                state\field_inputs := 0
+                state\field_count := 0U
+                state\field_room := 0U
+                state\field_shapes := 0
                 state\piece_widest := 0U
                 state\decimal_met := 0
                 state\piece_count := 0U
@@ -190,6 +206,20 @@ immutable:
                     methods\used := methods_before
                     declarations\used := declarations_before
                     return: Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged key_out root_out main_out outcome letterless)
+                if: outcome@ = 1 && state\aimed_from != 0U
+                    # the walk was stopped among them, by what no method answers for: none of them is written
+                    if: state\aimed_walked = 0
+                        arena\aimed_none := 1
+                        arena\aimed_again := 1
+                    if: arena\aimed_again != 0
+                        arena\aimed_again := 0
+                        if: main_out@ != 0
+                            LowerOut\text_to_int\release(main_out@)
+                        LowerOut\text_to_int\release(key_out@)
+                        Walk\state_to_int\release(state)
+                        methods\used := methods_before
+                        declarations\used := declarations_before
+                        return: Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged key_out root_out main_out outcome letterless)
                 if: outcome@ != 1 || state\letters = 0 || letterless != 0
                     # the catalogue is told of the walk that stands, once
                     if: walked_answer >= 0 && arena\catalogue != 0
@@ -230,6 +260,9 @@ immutable:
                 outcome :int 0
                 arena\own_product := 0
                 arena\own_candidate := 0
+                arena\aimed_left := 0
+                arena\aimed_again := 0
+                arena\aimed_none := 0
                 arena\free_names := 0
                 state :@WalkState Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged @key @root @main_text @outcome 0)
                 if: state = 0
@@ -308,6 +341,27 @@ immutable:
                                         if: angle_at = length(spelled_line) && Builder\arena_include_to_ref_lmx\file(arena given @written @written_count) = 0
                                             outcome := 1
                                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an include of a file is not written yet" given)
+                            # the includes of a root `L2:` block (explicit, among the root fields) are written above, as the root's own
+                            if: outcome = 0 && Printer\arena_place\field(arena lines_of + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena lines_of + line_at) "L2") != 0
+                                block_cell :@KernelLmx (cast: (@KernelLmx) (lines_of + line_at)@)
+                                block_lines :@@ (cast: (@@) block_cell\storage)
+                                block_at :size_t 0U
+                                while: block_at < length(block_cell) && outcome = 0
+                                    if: Printer\arena_place\field(arena block_lines + block_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena block_lines + block_at) "include") != 0
+                                        block_given :@KernelLmx (cast: (@KernelLmx) (block_lines + block_at)@)
+                                        if: length(block_given) != 0U
+                                            block_spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) block_given\storage))
+                                            if: block_spelled != 0
+                                                block_bytes :@char (cast: (@char) block_spelled\storage)
+                                                block_angle :size_t 0U
+                                                while: block_angle < length(block_spelled) && block_bytes[block_angle] != '<'
+                                                    block_angle := block_angle + 1U
+                                                block_written :@char 0
+                                                block_written_count :size_t 0U
+                                                if: block_angle = length(block_spelled) && Builder\arena_include_to_ref_lmx\file(arena block_given @block_written @block_written_count) = 0
+                                                    outcome := 1
+                                                    Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an include of a file is not written yet" block_given)
+                                    block_at := block_at + 1U
                             line_at := line_at + 1U
                     # an include: written inside a module, on its own level, is that module's (LMX_grammar :1093: it inserts the file where the line stands, and is seen from there
                     # by the ordinary visibility): written only where a method of the module, or of a group in it, is in the unit; the line once. An include: at the root is everybody's
@@ -380,6 +434,8 @@ immutable:
                         if: LowerOut\text_word_to_int\add(declarations "    a") != 0 || LowerOut\text_number_to_int\write(declarations field_at) != 0 || LowerOut\text_word_to_int\add(declarations " :@ 0\n") != 0
                             outcome := 2
                         field_at := field_at + 1U
+                if: outcome = 0 && declarations != 0 && state\field_shapes != 0 && LowerOut\text_bytes_count_to_int\add(declarations state\field_shapes\bytes state\field_shapes\used) != 0
+                    outcome := 2
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
                         outcome := 2
@@ -842,6 +898,7 @@ immutable:
                 entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
                 if: entry_kind = 0
                     return: 1
+                aimed_listed :int 0
                 # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
                 # that it may put methods on the work list, which are written before the next entry
                 while: 1 = 1
@@ -850,7 +907,13 @@ immutable:
                         if: state\by_address_count != 0U && Unit\state_sinks_to_int\addressed(state gnodes entry_kind groups gbound) != 0
                             return: 1
                         if: entry_at >= state\entry_count && guard_at >= state\guarded_count
-                            break
+                            if: aimed_listed != 0
+                                break
+                            # all that the code needs is written: now the methods written in the fields of the program, `f :@ @(Other\go)`: no code need name them, and the field takes their machine code
+                            aimed_listed := 1
+                            if: Unit\state_to_int_fields\listed(state) != 0
+                                return: 1
+                            continue
                     # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
                     if: groups >= group_room
                         wider_room :size_t group_room * 2U
@@ -1023,14 +1086,23 @@ immutable:
                     state\declarations_of := 0U
                     if: outcome = 0
                         state\writing := number_now
+                        diagnosed :size_t length(state\refused) + length(state\unwritten)
                         outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
                         state\writing := 0U
+                        if: outcome = 0 && state\aimed_from != 0U && number_now >= state\aimed_from && length(state\refused) + length(state\unwritten) != diagnosed
+                            outcome := Unit\state_number_to_int_field\refused(state number_now)
                     LowerOut\text_to_int\release(made)
                     LowerOut\text_to_int\release(groupkey)
                     state\auto_name := 0
                     state\auto_type := 0
                     if: outcome != 0
                         return: outcome
+                # where a method that only a field names was refused, this text is not to be read: the next walk leaves it out
+                state\aimed_walked := 1
+                if: state\aimed_failed != 0
+                    if: Unit\state_to_int_fields\left(state) != 0
+                        return: 1
+                    return: 0
                 # the pointer to the graph is given to the methods that need it: the closure over the records, then the holes of each text are filled (the formal is the first one)
                 if: Unit\state_sinks_to_int\needs(state gnodes entry_kind groups gbound) != 0
                     return: 1
@@ -1860,7 +1932,7 @@ immutable:
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch L2") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                     return: 0
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 cells :@@ (cast: (@@) holder\storage)
@@ -1877,7 +1949,7 @@ immutable:
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
+                if: name = 0 || (Unit\state_name_to_int\declares(state name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0) || Walk\lmx_text_to_int\among(name "if else while until break continue os default throws throw catch L2") != 0 || CDoor\arena_name_to_int\door(arena name) != 0
                     return: 0
                 inner :@KernelLmx (cast: (@KernelLmx) slot@)
                 members :@@ (cast: (@@) inner\storage)
@@ -1888,7 +1960,7 @@ immutable:
                         return: 1
                     if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
                         return: 1
-                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch") != 0
+                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch L2") != 0
                         return: 1
                     j := j + 1U
                 return: 0
@@ -1976,6 +2048,103 @@ immutable:
                 noted :int Unit\arena_refused_text_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) rule state\method)
                 LowerOut\text_to_int\release(rule)
                 return: noted
+        ---
+        state_number_to_int_field:
+            state :@WalkState
+            number :size_t
+            return: int
+            # the method of that number, which only a field names, was refused by the walk: 0, or 1 where memory is short
+            refused:
+                if: number >= state\aimed_failed_room
+                    wide :size_t number * 2U + 64U
+                    made :@ Walk\address_size_to_ref\wider((cast: (@) state\aimed_failed) state\aimed_failed_room wide)
+                    if: made = 0
+                        return: 1
+                    state\aimed_failed := (cast: (@char) made)
+                    Memory\destination_value_count\fill(state\aimed_failed + state\aimed_failed_room 0 wide - state\aimed_failed_room)
+                    state\aimed_failed_room := wide
+                state\aimed_failed[number] := 1
+                return: 0
+        ---
+        # the methods written in the fields of the program (arena aimed_methods, made by the Builder)
+        state_to_int_fields:
+            state :@WalkState
+            return: int
+            # they go on the list, after all that the code reaches; those left out by an earlier walk of this unit do not. 0, or 1 where memory is short
+            listed:
+                arena :@KernelArena state\arena
+                if: state\protos != 0 || arena\aimed_none != 0
+                    return: 0
+                link :@@ (cast: (@@) arena\aimed_methods)
+                program_top :@KernelLmx state\code_root
+                while: program_top != 0 && program_top\parent != 0
+                    program_top := program_top\parent
+                first :size_t state\reach_count + 1U
+                kept :@KernelLmx state\callee
+                while: link != 0
+                    record :@@ (cast: (@@) link[0])
+                    one :@KernelLmx (cast: (@KernelLmx) record[0])
+                    top :@KernelLmx one
+                    while: top != 0 && top\parent != 0
+                        top := top\parent
+                    out :int 0
+                    left_link :@@ (cast: (@@) arena\aimed_left)
+                    while: left_link != 0 && out = 0
+                        if: (cast: (@byte) left_link[0]) = (cast: (@byte) one)
+                            out := 1
+                        left_link := (cast: (@@) left_link[1])
+                    if: top != 0 && top = program_top && out = 0
+                        state\callee := one
+                        if: Walk\state_to_int\reached(state) != 0 || Walk\state_entry_to_int\address(state one) != 0
+                            return: 1
+                    link := (cast: (@@) link[1])
+                state\callee := kept
+                if: state\reach_count >= first
+                    state\aimed_from := first
+                return: 0
+            # those that were refused, and those that reach a refused one by their calls, are noted for the next walk; where a refused one is reached from none of them by a call (its address is taken in one),
+            # the next walk writes no method of a field. 0, or 1 where memory is short
+            left:
+                arena :@KernelArena state\arena
+                changed :int 1
+                while: changed != 0
+                    changed := 0
+                    edge :size_t 0U
+                    while: edge < state\call_count
+                        size_t: from := state\call_from[edge], to := state\call_to[edge]
+                        edge := edge + 1U
+                        if: from < state\aimed_from || to >= state\aimed_failed_room
+                            continue
+                        if: state\aimed_failed[to] = 0 || (from < state\aimed_failed_room && state\aimed_failed[from] != 0)
+                            continue
+                        if: Unit\state_number_to_int_field\refused(state from) != 0
+                            return: 1
+                        changed := 1
+                link :@@ (cast: (@@) arena\aimed_methods)
+                more :int 0
+                while: link != 0
+                    record :@@ (cast: (@@) link[0])
+                    number :size_t state\aimed_from
+                    found :size_t 0U
+                    while: number <= state\reach_count && number < state\aimed_failed_room && found = 0U
+                        if: state\aimed_failed[number] != 0 && (cast: (@byte) state\reach[number - 1U]) = (cast: (@byte) record[0])
+                            found := number
+                        number := number + 1U
+                    if: found != 0U
+                        kept :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
+                        if: kept = 0
+                            return: 1
+                        kept[0] := record[0]
+                        kept[1] := arena\aimed_left
+                        arena\aimed_left := (cast: (@) kept)
+                        # two fields may name one method: it is noted once
+                        state\aimed_failed[found] := 0
+                        more := 1
+                    link := (cast: (@@) link[1])
+                if: more = 0
+                    arena\aimed_none := 1
+                arena\aimed_again := 1
+                return: 0
         ---
         # the Array the diagnostic of the walk's form goes to: `errors` for a rule's refusal, `unwritten` for a form not written yet
         state_to_ref_array:
@@ -2134,6 +2303,8 @@ immutable:
                 line :@LowerText LowerOut\to_ref_text\new()
                 if: line = 0
                     return: 1
+                if: outcome != 0 && state\form = 0
+                    state\form := "a form that is not written, and the walk names no rule of it"
                 if: outcome != 0
                     LowerOut\text_word_to_int\add(line "N|")
                     LowerOut\text_word_to_int\add(line key)
@@ -2167,6 +2338,8 @@ immutable:
                     if: written = 0
                         LowerOut\text_word_to_int\add(line text\bytes)
                     else:
+                        if: state\form = 0
+                            state\form := "a form that is not written, and the walk names no rule of it"
                         LowerOut\text_word_to_int\add(line state\form)
                         # an expression that has no TYPE is told by its source, as the Printer prints it, the breaks written ~ (the first 400 bytes)
                         if: cell\type = 0 && state\source != 0
@@ -2303,6 +2476,8 @@ immutable:
                 else:
                     if: outcome = 2
                         return: 1
+                    if: state\form = 0
+                        state\form := "a form that is not written, and the walk names no rule of it"
                     LowerOut\text_word_to_int\add(line "X|")
                     LowerOut\text_word_to_int\add(line key)
                     LowerOut\text_char_to_int\put(line '|')

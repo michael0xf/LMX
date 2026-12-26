@@ -1,0 +1,32 @@
+# a method of a field that cannot be written calls a good one, which a third field needs; another calls the bad one and goes with it
+Sums:
+    a :int
+    b :int
+    return: int
+    add:
+        return: a * 10 + b
+Bad:
+    document :@
+    return: int
+    read:
+        return: Sums\add(1 2) + document\revision
+Over:
+    document :@
+    return: int
+    read:
+        return: Bad\read(document) + 1
+Good:
+    a :int
+    return: int
+    twice:
+        return: Sums\add(a 7)
+Api:
+    over :@ @(Over\read)
+    read :@ @(Bad\read)
+    twice :@ @(Good\twice)
+FieldUnwrittenReaches:
+    import: @layout
+    return: int
+    run:
+        return: Api\twice(4)
+end: FieldUnwrittenReaches

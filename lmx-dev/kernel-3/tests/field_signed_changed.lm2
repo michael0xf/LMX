@@ -1,0 +1,30 @@
+# another method of the signature is stored while the program runs
+FieldSignedChanged:
+    import: @layout
+    Shape:
+        a :int
+        b :int
+        return: int
+    S :: @Shape
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@S @(addition\add)
+    return: int
+    run:
+        before :int Box\handler(9 4)
+        Box\handler := @(Box\taking\take)
+        return: before + Box\handler(9 4)
+end: FieldSignedChanged

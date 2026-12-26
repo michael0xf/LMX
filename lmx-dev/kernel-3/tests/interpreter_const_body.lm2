@@ -1,0 +1,60 @@
+include: "<stddef.h>"
+
+# A `const:` BLOCK IN A METHOD'S BODY, IN THE INTERPRETER (25 December 2026): each case is a text of its own; the number of the case that failed
+InterpreterConstBody:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: a write to a const declared in the body
+        if: InterpreterConstBody\text_expected\gives("Probe:\n    return: int\n    run:\n        const:\n            k :int 3\n        k := 4\n        return: k\n" 0 "the binding is const: nothing writes it by name (LMX_semantics :1648)") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: a read of it
+        if: InterpreterConstBody\text_expected\gives("Probe:\n    return: int\n    run:\n        const:\n            k :int 3\n        return: k\n" 3) = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: the lines after it see it and write their own
+        if: InterpreterConstBody\text_expected\gives("Probe:\n    return: int\n    run:\n        const:\n            k :int 3\n        m :int k\n        m := m + 1\n        return: m\n" 4) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: inside a nested block
+        if: InterpreterConstBody\text_expected\gives("Probe:\n    return: int\n    run:\n        if: 1\n            const:\n                j :int 2\n            return: j\n        return: 0\n" 2) = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: a local that is no const is written
+        if: InterpreterConstBody\text_expected\gives("Probe:\n    return: int\n    run:\n        k :int 1\n        k := 5\n        return: k\n" 5) = 0
+            c.printf("case 5\n")
+            failed := 5
+        return: failed

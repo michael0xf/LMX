@@ -1,0 +1,14 @@
+# the same over a path, and over the path of a method
+RootBareOut:
+    Held:
+        value :int 5
+    ---
+    return: int
+    go:
+        return: 7
+root_bare_path :@ @(RootBareOut\Held)
+root_bare_method :@ @(RootBareOut\go)
+RootBarePath:
+    return: int
+    run:
+        return: RootBareOut\go() - 7

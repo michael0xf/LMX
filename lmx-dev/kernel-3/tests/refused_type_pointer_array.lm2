@@ -1,0 +1,8 @@
+# `type` of a local pointer to an Array, as a value: no description of the pointer is written yet, and the Array's is not its TYPE (LMX_semantics :1920)
+TypePointerArray:
+    return: int
+    run:
+        numbers :[]int [4 5]
+        p :@[]int @numbers
+        other :[]int [8]
+        return: type(p) = type(other)

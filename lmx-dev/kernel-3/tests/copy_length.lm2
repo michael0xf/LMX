@@ -1,0 +1,8 @@
+Source:
+    x :int 4
+    y :int 8
+Probe:
+    return: int
+    run:
+        collected :@Source (copy(@Source))
+        return: length(collected)

@@ -56,6 +56,25 @@ immutable:
                                 return: 1
                     each := each + 1U
                 return: 0
+            # the same where the first word of bytes is the names of nested groups joined by `_`: a Structure whose name begins the word, `_` behind it, and the rest from there,
+            # plain or joined again. A name that has a `_` of its own can be cut in two ways: both are counted, and a path met twice is bound to nothing
+            joined:
+                cut :size_t 0U
+                while: cut < count && bytes[cut] != '\\'
+                    cut := cut + 1U
+                cells :@@ (cast: (@@) base\storage)
+                each :size_t from
+                while: each < to && each < length(base)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + each)
+                    if: name != 0 && length(name) != 0U && length(name) + 1U < cut && bytes[length(name)] = '_' && Records\value\type_of((cast: (@byte) cells[each])) = Types\arena_to_ref_lmx\structure(arena) && Memory\left_right_count\compare((cast: (@char) name\storage) bytes length(name)) = 0
+                        under :@KernelLmx (cast: (@KernelLmx) cells[each])
+                        past :size_t length(name) + 1U
+                        if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under bytes + past count - past 0U length(under) found met) != 0
+                            return: 1
+                        if: NativeRows\arena_base_bytes_count_from_to_found_met\joined(arena under bytes + past count - past 0U length(under) found met) != 0
+                            return: 1
+                    each := each + 1U
+                return: 0
         ---
         arena_base_from_to_word_names_modules_count_to_int:
             arena :@KernelArena
@@ -174,6 +193,13 @@ immutable:
                                     ---
                                 each := each + 1U
                             ---
+                        # a group inside a group is one word in the path of its row, `Box_go` (the C name is made so): asked only for a row that no plain path has reached
+                        if: failed = 0 && met = 0U && cut < count
+                            each := first_module
+                            while: failed = 0 && each < past_module
+                                if: names[each] = first
+                                    failed := NativeRows\arena_base_bytes_count_from_to_found_met\joined(arena modules[each] path + cut + 1U count - cut - 1U 0U length(modules[each]) @method @met)
+                                each := each + 1U
                         if: failed = 0 && met = 1U
                             failed := NativeRows\arena_method_number\kept(arena method at)
                         ---
@@ -181,6 +207,108 @@ immutable:
                 Memory\address\free(names)
                 Memory\address\free(modules)
                 return: failed
+        ---
+        arena_address_to_ref_lmx:
+            arena :@KernelArena
+            address :@
+            return: @KernelLmx
+            # the method written in the declaration of the field whose record stands at address; 0 where it is no such record
+            declared:
+                row :@KernelLmx Tables\arena_key\native(arena address)
+                if: row = 0 || Records\value\type_of((cast: (@byte) row)) != Types\arena_to_ref_lmx\structure(arena) || length(row) != 1U
+                    return: 0
+                cells :@@ (cast: (@@) row\storage)
+                label :@KernelLmx Names\arena_slot\lookup(arena cells)
+                if: label = 0 || Printer\arena_name_word\equals(arena label "field") = 0
+                    return: 0
+                return: (cast: (@KernelLmx) ((cast: (@@) cells[0]))[0])
+            # the method whose machine code stands at address: the row that holds it, and the method that this row is bound to; 0 where the program has no such row
+            coded:
+                kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+                total :size_t kernel_count + ((cast: (@size_t) c.lm_program_row_count))@
+                at :size_t 0U
+                found :size_t total
+                while: at < total && found = total
+                    row :@c.lm_native_row kernel + at
+                    if: at >= kernel_count
+                        row := program + (at - kernel_count)
+                    if: (cast: (@) row\entry) = address || (cast: (@) row\address) = address
+                        found := at
+                    at := at + 1U
+                if: found = total || arena = 0 || arena\root = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                bound :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                while: bound != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) bound\storage)
+                    held :@KernelLmx (cast: (@KernelLmx) fields\value)
+                    if: held != 0 && length(held) = 1U && held\storage != 0
+                        cells :@@ (cast: (@@) held\storage)
+                        label :@KernelLmx Names\arena_slot\lookup(arena cells)
+                        if: label != 0 && Printer\arena_name_word\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
+                            return: (cast: (@KernelLmx) (fields\key)@)
+                    bound := (cast: (@KernelLmx) (fields\next)@)
+                return: 0
+        ---
+        address_to_ref:
+            address :@
+            return: @
+            # the address that a field of a signature holds, read into a place that compiled code calls: 0, or code; a method without machine code stops the program by words here
+            sent:
+                if: address != 0
+                    NativeRows\address_to_int\standing(address)
+                return: address
+        ---
+        address_to_int:
+            address :@
+            return: int
+            # A CALL THROUGH A FIELD THAT HOLDS ANOTHER ADDRESS than the method written in its declaration (a store has changed it): a method that has no machine code is a node of the
+            # graph and is never jumped into. 0 where the address may be called as code; the program stops by words where it is none
+            standing:
+                if: address = 0
+                    Platform\text\abort("a call through a field that holds no method")
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                # inside the functions of the program: code, by two comparisons; anything else is asked of the arena
+                if: arena != 0 && arena\code_from != 0U && (cast: (size_t) (cast: (uintptr_t) address)) >= arena\code_from && (cast: (size_t) (cast: (uintptr_t) address)) <= arena\code_to
+                    return: 0
+                if: arena != 0 && Arena\arena_address\held_value(arena (cast: (@byte) address)) != 0
+                    Platform\text\abort("a call through a field of a method that has no machine code in this program is not written yet for compiled code")
+                return: 0
+        ---
+        arena:
+            arena :@KernelArena
+            return: int
+            # THE FIELDS THAT HOLD THE ADDRESS OF A METHOD: each record that the Builder listed takes the method's machine address where the program has its machine code, so that
+            # `@(Other\go)` is one value wherever it is written; a method without machine code keeps its node, which only the interpreter calls. Asked once, after the rows are bound
+            completed:
+                link :@@ (cast: (@@) arena\aimed_methods)
+                # where the functions of the program lie, for the test of an address (address_to_int standing)
+                if: link != 0
+                    kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+                    kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                    program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+                    total :size_t kernel_count + ((cast: (@size_t) c.lm_program_row_count))@
+                    at :size_t 0U
+                    while: at < total
+                        row :@c.lm_native_row kernel + at
+                        if: at >= kernel_count
+                            row := program + (at - kernel_count)
+                        entry :size_t (cast: (size_t) (cast: (uintptr_t) row\entry))
+                        if: entry != 0U && (arena\code_from = 0U || entry < arena\code_from)
+                            arena\code_from := entry
+                        if: entry > arena\code_to
+                            arena\code_to := entry
+                        at := at + 1U
+                while: link != 0
+                    place :@@ (cast: (@@) link[0])
+                    code :@ Interpreter\arena_method_to_ref\fielded(arena (cast: (@KernelLmx) place[0]))
+                    if: code != 0
+                        place[0] := code
+                    link := (cast: (@@) link[1])
+                arena\aimed_methods := 0
+                return: 0
         ---
         source_destination_from_to_to_int:
             source :@KernelArena

@@ -261,6 +261,12 @@ SljitWide:
         long: b
         return: long
     S_lefted :: @Shape_lefted
+    # a method of more than four formals is entered with three in registers and the address of the others, 8 bytes each
+    Shape_five:
+        int: a b c
+        rest :@
+        return: int
+    S_five :: @Shape_five
     Shape_backed:
         @int: p
         int: i
@@ -632,8 +638,16 @@ SljitWide:
         if: group_five = 0
             return: 206
         code_five :@ SljitEmit\method\compile(group_five, SljitEmit\node_word\named(group_five "five"), @fault)
-        if: code_five != 0 || fault != 15
+        # five formals are written now: the code gives what the C of the program gives, its last two read where the fourth input points
+        if: code_five = 0 || fault != 0
             return: 207
+        others :@int (cast: (@int) Memory\count_size\allocate(2U 8U))
+        others[0] := 4
+        others[2] := 5
+        f_five :@S_five code_five
+        if: f_five(1, 2, 3, (cast: (@) others)) != Probe\g_five\five(1, 2, 3, 4, 5)
+            return: 207
+        Memory\address\free(others)
         fault := 0
         group_notp :@KernelLmx SljitEmit\node_word\named(probe "g_notp")
         if: group_notp = 0

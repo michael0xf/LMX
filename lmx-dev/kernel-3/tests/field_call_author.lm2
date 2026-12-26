@@ -1,0 +1,28 @@
+# the author's example, html/operators/math.en.md:34-60: a field `@` of a module, the method throws
+include: "<math.h>"
+
+FieldCallMath:
+    sqrtContext:
+        value :double
+        return: double
+        sqrt:
+            throws: NumericDomain
+            if: value < 0
+                throw: NumericDomain()
+            return: c.sqrt(value)
+    ---
+    sqrt :@ @(sqrtContext\sqrt)
+FieldCallAuthor:
+    import: @layout
+    asked:
+        x :double
+        return: double
+        run:
+            return: FieldCallMath\sqrt(x)
+            catch:
+                NumericDomain:
+                    return: -1.0
+    return: int
+    run:
+        return: (cast: (int) asked\run(9.0)) * 10 + (cast: (int) (asked\run(-4.0) + 2.0))
+end: FieldCallAuthor

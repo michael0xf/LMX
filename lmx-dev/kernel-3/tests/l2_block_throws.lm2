@@ -1,0 +1,16 @@
+L2BlockBox:
+    value :int
+    return: int
+    get:
+        throws: Negative
+        L2:
+            if: value < 0
+                throw: Negative()
+            return: value * 2
+L2BlockProbe:
+    return: int
+    run:
+        catch:
+            Negative:
+                return: 7
+        return: L2BlockBox\get(-4)

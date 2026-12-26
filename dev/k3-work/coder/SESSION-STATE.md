@@ -119,3 +119,6 @@ v6: the builder asks F; on a level with an import it asks today's `imported`; la
 
 ## 26 December, 00:48 — item 26 green over main 219, shared
 kernel/builder.lm2, kernel/walk.lm2 (one line), tests/record_under_import.lm2, its row (last of ACCEPTANCE-ROWS.tsv). Proof: kernel C byte-equal over 219, generations equal, calls +0.8%; whole acceptance 1079/1080 PASS (the one red is the table's known array_callee_refused), 0 refused; records over 218's table owed 37, aimed 10, F differs from today 0 times. Behaviour unchanged (fable_pc). Then: daily cycle for the 26th from 219's seed; Opus's `sys` table; the divergence row (graph at own start vs translation).
+
+## 26 December, 01:02
+Item 26 laid by Opus into join220 (intact; only another share's `arena_laid_to_int` beside). Night cycle NOT started: cron removed, start it on Opus's word (after 220's whole table, about 55 min from 00:50). Queue: (1) cycle of the 26th; (2) fifth's defect for 221 — `left/right :@ @SharedValue` records do not point at the running graph's place (dev/k3-work/fifth/compose/tests/copy_shared.lm2; item 26 does not touch it; needs copy from fifth's share); (3) Opus's `sys` table (finder SYS-TABLE-20261225.md); (4) divergence row (graph at own start vs translation).

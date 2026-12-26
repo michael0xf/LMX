@@ -1,0 +1,87 @@
+LINKS-LIVING-20261226 — ссылки на LMX_blog/ в ЖИВЫХ файлах (only reading)
+
+Живых файлов с ссылками: 94 (всего в живом наборе: 14193 отслеживаемых путей, включая design/ по ссылкам)
+ЖИВЫХ вхождений всего: 553; quote=1: 0; quote=0: 553
+Формы: (1) 169; (2) 19; (3) 129; (4) 1; (5) 229; (6) 6
+
+По верхним папкам (вхождения/файлы): (root) 352/9; dev 85/39; design 52/22; docs 52/14; lmx-dev 9/7; tools 2/2; tests 1/1
+
+Имена, которые живые файлы называют, но которых нет в LMX_blog/ (имя — вхождений в живых), по убыванию:
+  q/fable-self-answers-20261110.md — 40
+  2026-11-11.md — 34
+  2026-11-18.md — 33
+  2026-11-17.md — 24
+  (not a file name): (empty) — 21
+  2026-11-16.md — 17
+  2026-11-10.md — 14
+  2026-11-15.md — 8
+  q/colon-declares-answered-20261111.md — 7
+  q/unit-root-roles-answered-20261121.md — 6
+  (not a file name): q/current/ — 5
+  2026-10-24.md — 4
+  2026-11-01.md — 3
+  2026-11-15-explicit-compilation.md — 3
+  2026-11-07.md — 3
+  2026-11-08.md — 2
+  q/current — 2
+  2026-12-17-waiting-endturn-short-sleep-no-wake.md — 2
+  q/integer-arithmetic-contract-answered-20261122.md — 2
+  q/declared-argument-and-for-answered-20261121.md — 2
+  2026-11-13.md — 2
+  (not a file name): q/ — 1
+  2026-10-22.md — 1
+  q/current/model-requirement-without-value-20261202.md — 1
+  q/current/sqlite-source-20261224.md — 1
+  2026-12-06-no-locks-in-arenas.md:35 — 1
+  2026-12-23-operator-implementation-by-type.md:8 — 1
+  2026-12-08-record-when-it-compiles.md:45 — 1
+  2026-12-20-kernel-graph-built-by-commands.md:40 — 1
+  2026-12-08-record-when-it-compiles.md:45-46 — 1
+  2026-11-29-lexical-name-visibility.md:9 — 1
+  2026-12-24- — 1
+  2026-10-23.md — 1
+  2026-11-29-double-type.md — 1
+  q/FABLE_CLARIFICATIONS.md — 1
+  q/edition-20261122-2-types-answered-20261123.md — 1
+  q/terminal-return-after-nested-block-answered-20261122.md — 1
+  q — 1
+  q/rework-questions-20261110.md — 1
+  2026-11-21.md — 1
+  q/parenthesis-closers-answered-20261111.md — 1
+  q/parser-forms-answered-20261111.md — 1
+  q/mix-coordinate-answered-20261115.md — 1
+  2026-11-13-get-descriptor.md — 1
+  q/typed-value-reference-encoding-answered-20261116.md — 1
+  2026-11-03.md — 1
+  q/ordinary_var_execution_20261103.md — 1
+
+Отдельно (не в живой итог): lmx-dev/kernel-3/ и src/ — 52 вхождений, файлы:
+  lmx-dev/kernel-3/kernel/builder.lm2 3
+  lmx-dev/kernel-3/kernel/collection.lm2 1
+  lmx-dev/kernel-3/kernel/common_table.lm2 1
+  lmx-dev/kernel-3/kernel/interpreter_numbers.lm2 1
+  lmx-dev/kernel-3/kernel/stub.lm2 1
+  lmx-dev/kernel-3/kernel/types.lm2 2
+  lmx-dev/kernel-3/kernel/walk.lm2 12
+  lmx-dev/kernel-3/tests/left_out_from_frame.lm2 1
+  lmx-dev/kernel-3/tests/lmx_places.lm2 1
+  lmx-dev/kernel-3/tests/losses_return_expression.lm2 1
+  lmx-dev/kernel-3/tests/losses_return_input.lm2 1
+  lmx-dev/kernel-3/tests/single/int_pow_L.lm2 1
+  src/kernel/graph/builder.lm2 3
+  src/kernel/interpreter/interpreter_numbers.lm2 1
+  src/kernel/thread/collection.lm2 1
+  src/kernel/thread/stub.lm2 1
+  src/kernel/translator/walk.lm2 12
+  src/kernel/types/common_table.lm2 1
+  src/kernel/types/types.lm2 2
+  src/tests/left_out_from_frame.lm2 1
+  src/tests/lmx_places.lm2 1
+  src/tests/losses_return_expression.lm2 1
+  src/tests/losses_return_input.lm2 1
+  src/tests/single/int_pow_L.lm2 1
+
+Записи (справка, вхождения/файлы по верхним папкам): dev 6059; steps 1066; (root) 125; lmx-dev 71; design 48; tests 47; provenance 27; seed 21; LMX_blog 9; docs 8
+
+Цитаты: quote=1 не найдено: в живых файлах нет ни строки «>» со ссылкой на LMX_blog/, ни блока ```text с ней (проверено скриптом и grep).
+Вхождения из 22 (выходные файлы счёта) в живые не входят: они в dev/k3-work/finder/, не в живом наборе.

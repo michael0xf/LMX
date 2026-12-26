@@ -318,13 +318,13 @@ merely to make a known direct call.
 
 <a id="names-in-tool-threads"></a>
 <a id="kernel-actors"></a>
-**One address-to-name table, in its own Thread; the kernel is divided into actors.** A running native method
+**The names of a graph lie with the graph; text is read and printed in the tools' own Threads; the kernel is divided into actors.** A running native method
 carries no name table for its own text. A graph that `sys.fromLmx` builds at runtime brings the names of its
 fields into the arena where it is built, and the step by name reads them there, creating nothing. Reading and
 printing text are done by `fromLmx` and `toLmx`, which the system tools do in their own L3
-Threads: the parser, the graph builder and the translator are standard L3 Thread modules. There is one single
-address-to-name table, kept in its own Thread, and nothing else. Parts of it that can be `independent: immutable`
-are made so; others are not, for now, and their names are given through Message. When an arena releases
+Threads: the parser, the graph builder and the translator are standard L3 Thread modules. Reading and
+printing text, and the table of the texts of names they use, belong to the system tools in their own L3
+Threads. The address-to-name relation of a graph lies in the arena that holds the graph. When an arena releases
 something or is recompiled, the name service learns it from the arena itself. The kernel itself is divided into
 actors, and no actor carries the whole kernel: each one holds only its own work. The kernel is written in the
 multithreaded paradigm of actors so that no standard task later needs manual work with threads, and so that no actor

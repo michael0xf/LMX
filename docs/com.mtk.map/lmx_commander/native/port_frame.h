@@ -83,6 +83,15 @@ static void nc_frame_glyph(const char *text,size_t n,int width) {
     memcpy(f->text+f->used,text,n);
     f->used+=n; p->len+=n;
 }
+/* Highlight a peer's caret without replacing a wide glyph or its accents. */
+static void nc_frame_caret(int y,int x,int role) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows) return;
+    NcCell *p=f->cells+y*f->cols+x;
+    if (!p->width && x>0) --p;
+    p->role=role;
+    if (p->width==2) p[1].role=role;
+}
 /* Palette indices 0..15 above the RGB range keep the terminal's own
    colours. Source roles match html/viewer.css. */
 #define NC_INDEX 0x1000000u

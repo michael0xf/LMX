@@ -121,11 +121,15 @@ NcTree:
             c.cJSON_AddNumberToObject(req "qty" c.atoi(qty))
             return: 1
     # 1 open, 2 snapshot, 3 edit, 4 history, 5 business method,
-    # 6 move and 7 close. NcShared retains the exact frame for an R retry.
+    # 6 move, 7 close, 8 save, 9 conflict, 10 presence, 11 leave.
+    # NcShared retains the exact frame for an R retry.
     query:
         op :int
         return: int
         send:
+            if: NcShared\State\phase = 10 && op != 10
+                NcLive\State\pending := op
+                return: 1
             id :[33]char
             req :@c.cJSON c.cJSON_CreateObject()
             if: req = 0 || NcShared\identifier\make(@id[0]) = 0
@@ -133,6 +137,13 @@ NcTree:
                 State\result := "Cannot prepare request"
                 return: 1
             name :@char "snapshot"
+            if: op = 10 || op = 11
+                name := "presence"
+                if: op = 11
+                    c.cJSON_AddBoolToObject(req "leave" 1)
+                else:
+                    c.cJSON_AddNumberToObject(req "baseRevision" State\revision)
+                    c.cJSON_AddNumberToObject(req "caret" NcLive\position\send())
             if: op = 1
                 name := "open"
             if: op = 8
@@ -178,7 +189,8 @@ NcTree:
                 return: 1
             c.snprintf(NcShared\State\request 32768U "%s\n" text)
             c.cJSON_free(text)
-            State\result := 0
+            if: op != 10 && op != 11
+                State\result := 0
             if: op < 8
                 view\clear()
             return: NcShared\query\send(op)
@@ -224,6 +236,9 @@ NcTree:
     reply:
         return: int
         lost:
+            if: NcShared\State\phase = 10 || NcShared\State\phase = 11
+                NcLive\State\offline := 1
+                return: NcLive\tick\finish()
             if: NcShared\State\phase = 7
                 NcShared\State\phase := 0
                 route\resume()
@@ -270,6 +285,8 @@ NcTree:
         return: int
         accept:
             phase :int NcShared\State\phase
+            if: phase = 10 || phase = 11
+                return: NcLive\answer\receive(doc)
             if: phase = 7
                 c.cJSON_Delete(doc)
                 NcShared\State\phase := 0
@@ -293,7 +310,7 @@ NcTree:
             rev :int NcShared\number\get(doc "revision" 2147483647)
             cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
             owner :@char field\text(doc "owner")
-            mask :int NcShared\number\get(doc "mask" 7)
+            mask :int NcShared\number\get(doc "mask" 15)
             rights :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "mask")
             sealed :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "sealed"))
             if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (phase != 4 && (owner = 0 || ((sealed || rights != 0) && mask < 0)))
@@ -571,6 +588,8 @@ NcTreeDraft:
     State:
         base :@char 0
         latest :@char 0
+        baseRevision :int 0
+        latestRevision :int 0
         top :int 0
         discard :int 0
         compare :int 0
@@ -621,6 +640,8 @@ NcTreeDraft:
                 NcTree\State\result := "Cannot open editor"
                 return: 1
             State\base := text
+            State\baseRevision := NcTree\State\revision
+            NcLive\tick\begin()
             State\compare := 0
             State\top := 0
             State\discard := 0
@@ -628,12 +649,17 @@ NcTreeDraft:
             return: 1
         close:
             if: State\base != 0
+                NcLive\tick\clear()
                 CmdText\view\close()
                 c.free(State\base)
                 c.free(State\latest)
                 State\base := 0
                 State\latest := 0
             return: 1
+        leave:
+            if: NcTree\State\cursor != 0
+                NcTree\query\send(11)
+            return: draft\close()
     local:
         out :@char
         return: int
@@ -681,7 +707,7 @@ NcTreeDraft:
                 return: 0
             begin :int delta\find(@mine[0])
             mine[State\stop] := 0
-            return: c.cJSON_AddNumberToObject(req "baseRevision" NcTree\State\revision) != 0 && c.cJSON_AddNumberToObject(req "beginByte" begin) != 0 && c.cJSON_AddNumberToObject(req "endByte" State\end) != 0 && c.cJSON_AddStringToObject(req "text" @mine[begin]) != 0
+            return: c.cJSON_AddNumberToObject(req "baseRevision" State\baseRevision) != 0 && c.cJSON_AddNumberToObject(req "beginByte" begin) != 0 && c.cJSON_AddNumberToObject(req "endByte" State\end) != 0 && c.cJSON_AddStringToObject(req "text" @mine[begin]) != 0
     reply:
         doc :@c.cJSON
         phase :int
@@ -691,13 +717,17 @@ NcTreeDraft:
             if: text = 0
                 return: 0
             if: phase = 8
+                NcLive\saved\advance(text)
                 c.free(State\base)
                 State\base := text
+                State\baseRevision := NcShared\number\get(doc "revision" 2147483647)
+                NcLive\State\next := 0U
                 CmdText\State\dirty := 0
                 NcTree\State\result := "Saved"
             else:
                 c.free(State\latest)
                 State\latest := text
+                State\latestRevision := NcShared\number\get(doc "revision" 2147483647)
                 NcTree\State\result := "Conflict   F5 Merge   Draft kept"
             return: 1
     # Merge only two disjoint replacements. In doubt leave both versions
@@ -731,6 +761,7 @@ NcTreeDraft:
             c.strcpy(@merged[a + n] other + b)
             c.free(State\base)
             State\base := other
+            State\baseRevision := State\latestRevision
             State\latest := 0
             caret :int (cast: (int) CmdText\State\offset)
             if: caret >= State\end
@@ -821,14 +852,17 @@ NcTreeDraft:
             star :@char ""
             if: CmdText\view\dirty()
                 star := "*"
-            c.snprintf(s 32769U "Edit Mix %s  %s  %d:%d" NcTree\State\path star (row + 1) (col + 1))
+            NcLive\heading\show(s star row col)
             NcConsole\line\put(0 0 width 41 s)
-            rows :int height - 3
+            rows :int height - 4
+            peers :[128]int
+            marks :int NcLive\roster\prepare(s @peers[0])
+            NcConsole\line\put(height - 3 0 width 46 s)
             if: State\latest != 0
                 rows -= 2
                 first :int delta\find(State\latest)
-                excerpt\show(height - 4 width "Before" State\base first)
-                excerpt\show(height - 3 width "Owner" State\latest first)
+                excerpt\show(height - 5 width "Before" State\base first)
+                excerpt\show(height - 4 width "Owner" State\latest first)
             if: row < State\top
                 State\top := row
             if: row >= State\top + rows
@@ -849,6 +883,7 @@ NcTreeDraft:
                         x := NcConsole\measure\length(s + start)
                     s[end] := saved
                 NcConsole\line\put(i + 1 0 width 0 s + start)
+                NcLive\mark\paint(i + 1 State\top + i s start @peers[0] marks)
                 i += 1
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
@@ -857,7 +892,7 @@ NcTreeDraft:
                 help := "F3 Compare   F5 Merge   Esc Back"
             if: State\discard
                 help := "Discard draft?   Y Yes   Esc No"
-            if: NcShared\State\phase
+            if: NcLive\tick\busy()
                 help := "Waiting for owner"
             NcConsole\line\put(height - 1 0 width 46 help)
             NcConsole\cursor\finish(row - State\top + 1 x)
@@ -866,7 +901,7 @@ NcTreeDraft:
         k :int
         return: int
         press:
-            if: NcShared\State\phase
+            if: NcLive\tick\busy()
                 return: 1
             if: State\discard
                 State\discard := 0
@@ -875,7 +910,7 @@ NcTreeDraft:
                     if: letter[0] = 'y' || letter[0] = 'Y'
                         NcTree\State\result := "Draft closed"
                         NcShared\State\retry := 0
-                        return: draft\close()
+                        return: draft\leave()
                 return: 1
             if: k = 1003 && State\latest != 0
                 if: State\compare = 0
@@ -906,7 +941,7 @@ NcTreeDraft:
                 if: CmdText\view\dirty()
                     State\discard := 1
                     return: 1
-                return: draft\close()
+                return: draft\leave()
             if: NcShared\State\retry
                 if: k = 2000
                     choice :@char NcConsole\text\key()

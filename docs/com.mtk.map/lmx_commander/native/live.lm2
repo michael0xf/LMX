@@ -1,0 +1,258 @@
+include: "<cJSON.h>"
+include: "<port_frame.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# One in-flight request on the panel pipe. A background presence request
+# never consumes a keystroke or the saved bytes of a foreground retry.
+NcLive:
+    State:
+        data :@ 0
+        next :uint64_t 0U
+        pending :int 0
+        offline :int 0
+        sent :int 0
+    ---
+    tick:
+        return: int
+        begin:
+            State\next := 0U
+            State\pending := 0
+            State\offline := 0
+            return: 1
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\data))
+            State\data := 0
+            return: 1
+        busy:
+            phase :int NcShared\State\phase
+            return: State\pending != 0 || (phase != 0 && phase != 10)
+        pump:
+            if: NcShared\State\phase || NcShared\State\retry || NcTree\State\cursor = 0
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now < State\next
+                return: 0
+            State\next := now + 750U
+            return: NcTree\query\send(10)
+        finish:
+            NcShared\State\phase := 0
+            op :int State\pending
+            State\pending := 0
+            if: op != 0
+                return: NcTree\query\send(op)
+            return: 1
+    # Translate positions through a single replacement. Equal endpoints
+    # follow the bytes on their right, including a line break above them.
+    shift:
+        pos :int
+        start :int
+        end :int
+        stop :int
+        return: int
+        map:
+            if: pos >= end
+                return: pos + stop - end
+            if: pos > start
+                return: start
+            return: pos
+    position:
+        return: int
+        send:
+            pos :int (cast: (int) CmdText\State\offset)
+            State\sent := pos
+            if: CmdText\view\dirty()
+                mine :[32769]char
+                if: NcTreeDraft\local\read(@mine[0]) = 0
+                    return: 0
+                start :int NcTreeDraft\delta\find(@mine[0])
+                pos := shift\map(pos start NcTreeDraft\State\stop NcTreeDraft\State\end)
+                if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+                    remote :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
+                    if: remote != 0
+                        start := NcTreeDraft\delta\find(remote)
+                        pos := shift\map(pos start NcTreeDraft\State\end NcTreeDraft\State\stop)
+                        c.free(remote)
+            return: pos
+    change:
+        text :@char
+        pos :int
+        revision :int
+        return: int
+        install:
+            if: pos < 0 || pos > (cast: (int) c.strlen(text)) || (text[pos] & 192) = 128
+                pos := 0
+            line :int 0
+            j :int 0
+            while: j < pos
+                if: text[j] = '\n'
+                    line += 1
+                j += 1
+            CmdText\memory\reset(text)
+            CmdText\caret\place(line 2147483647 pos)
+            c.free(NcTreeDraft\State\base)
+            NcTreeDraft\State\base := text
+            NcTreeDraft\State\baseRevision := revision
+            return: 1
+    # A dirty draft keeps both its original bytes and its original
+    # baseRevision. Only F2 may publish it, even after a background read.
+    snapshot:
+        doc :@c.cJSON
+        rev :int
+        return: int
+        update:
+            text :@char NcTreeDraft\source\read(doc)
+            if: text = 0
+                return: 0
+            copyDoc :@c.cJSON c.cJSON_Duplicate(doc 1)
+            if: copyDoc = 0
+                c.free(text)
+                return: 0
+            if: CmdText\view\dirty()
+                c.free(text)
+                if: NcTreeDraft\State\latest = 0
+                    NcTree\State\result := "Changed by another editor   F2 Compare"
+            else:
+                at :int (cast: (int) CmdText\State\offset)
+                start :int NcTreeDraft\delta\find(text)
+                pos :int shift\map(at start NcTreeDraft\State\end NcTreeDraft\State\stop)
+                if: State\sent = at && State\data != 0
+                    previous :int NcShared\number\get((cast: (@c.cJSON) State\data) "caret" 32768)
+                    current :int NcShared\number\get(doc "caret" 32768)
+                    if: previous = at && current >= 0
+                        pos := current
+                change\install(text pos rev)
+                NcTree\State\result := "Updated"
+            c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
+            NcTree\State\doc := (cast: (@) copyDoc)
+            NcTree\State\revision := rev
+            return: 1
+    answer:
+        doc :@c.cJSON
+        return: int
+        receive:
+            if: NcShared\State\phase = 11 || NcTreeDraft\State\base = 0
+                c.cJSON_Delete(doc)
+                return: tick\finish()
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
+                c.cJSON_Delete(doc)
+                State\offline := 1
+                return: tick\finish()
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            if: rev < NcTree\State\revision || (rev > NcTree\State\revision && snapshot\update(doc rev) = 0)
+                c.cJSON_Delete(doc)
+                State\offline := 1
+                return: tick\finish()
+            same :int c.cJSON_Compare(doc (cast: (@c.cJSON) State\data) 1)
+            tick\clear()
+            State\data := (cast: (@) doc)
+            refresh :int State\offline || State\pending || same = 0
+            State\offline := 0
+            tick\finish()
+            return: refresh
+    people:
+        return: @c.cJSON
+        list:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\data) "people")
+    # The save acknowledgement and the next heartbeat are separate packets.
+    # Keep a peer on the same character in the intervening frame as well.
+    saved:
+        text :@char
+        advance:
+            list :@c.cJSON people\list()
+            if: list = 0
+                return
+            start :int NcTreeDraft\delta\find(text)
+            peer :@c.cJSON list\child
+            while: peer != 0
+                at :int NcShared\number\get(peer "caret" 32768)
+                if: at >= 0
+                    pos :int shift\map(at start NcTreeDraft\State\end NcTreeDraft\State\stop)
+                    c.cJSON_SetNumberValue(c.cJSON_GetObjectItemCaseSensitive(peer "caret") pos)
+                peer := peer\next
+    heading:
+        out :@char
+        star :@char
+        row :int
+        col :int
+        show:
+            last :@char NcTree\field\text((cast: (@c.cJSON) State\data) "lastAuthor")
+            if: last = 0 || last[0] = 0
+                last := "-"
+            c.snprintf(out 32769U "Edit Mix %s  %s  %d:%d   People %d   Last %s   Rev %d" NcTree\State\path star (row + 1) (col + 1) c.cJSON_GetArraySize(people\list()) last NcTree\State\revision)
+    roster:
+        out :@char
+        offsets :@int
+        return: int
+        prepare:
+            out[0] := 0
+            if: State\offline
+                c.strcpy(out "Offline   Retrying")
+                return: 0
+            list :@c.cJSON people\list()
+            if: list = 0
+                c.strcpy(out "Connecting")
+                return: 0
+            text :[32769]char
+            if: NcTreeDraft\local\read(@text[0]) = 0
+                return: 0
+            size :int (cast: (int) c.strlen(@text[0]))
+            start :int NcTreeDraft\delta\find(@text[0])
+            end :int NcTreeDraft\State\end
+            stop :int NcTreeDraft\State\stop
+            other :int 0
+            if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+                remote :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
+                if: remote != 0
+                    other := NcTreeDraft\delta\find(remote)
+                    c.free(remote)
+            peer :@c.cJSON list\child
+            count :int 0
+            while: peer != 0 && count < 128
+                name :@char NcTree\field\text(peer "name")
+                at :int NcShared\number\get(peer "caret" 32768)
+                if: name != 0 && at >= 0 && c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(peer "self")) = 0
+                    if: NcTree\State\revision != NcTreeDraft\State\baseRevision
+                        at := shift\map(at other NcTreeDraft\State\stop NcTreeDraft\State\end)
+                    at := shift\map(at start end stop)
+                    if: at >= 0 && at <= size && (text[at] & 192) != 128
+                        offsets[count] := at
+                        count += 1
+                        y :int 1
+                        x :int 1
+                        i :int 0
+                        while: i < at
+                            if: text[i] = '\n'
+                                y += 1
+                                x := 1
+                            else:
+                                if: (text[i] & 192) != 128 && text[i] != '\r'
+                                    x += 1
+                            i += 1
+                        n :size_t c.strlen(out)
+                        c.snprintf(out + n 32769U - n "%s %d:%d   " name y x)
+                peer := peer\next
+            return: count
+    mark:
+        y :int
+        index :int
+        line :@char
+        first :int
+        positions :@int
+        count :int
+        paint:
+            if: count = 0
+                return
+            start :int (cast: (int) CmdText\line\start(index))
+            n :int (cast: (int) c.strlen(line))
+            i :int 0
+            while: i < count
+                at :int positions[i] - start
+                if: at >= first && at <= n
+                    saved :char line[at]
+                    line[at] := 0
+                    x :int NcConsole\measure\length(line + first)
+                    line[at] := saved
+                    c.nc_frame_caret(y x 4)
+                i += 1

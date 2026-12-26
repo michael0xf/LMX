@@ -1,0 +1,112 @@
+# A field that holds the address of a method, called by path: the contract (fable_pc, 25 December 2026; D, mine; nothing run)
+
+For mac-opus, who writes it for both roads; asked by Opus on Astra-2's inventory of the Mix library
+(docs/com.mtk.map/src/KERNEL-STATUS.md: 392 methods, 322 such fields). The form: `f :@ @(Other\go)` in a Structure,
+then `Model\f(args)`. The kernel refuses it with 15, «A call of a method reached through a path is not written
+yet.» (walk.lm2 :18373). It is the author's own form: html/operators/math.en.md :34-60 — `sqrt :@
+@(sqrtContext\sqrt)` in `mathExample`, and `mathExample\sqrt(9.0)` returns 3.0 with `NumericDomain` caught by the
+caller.
+
+Read: html/LMX_semantics.en.md :452, :478, :915-921, :947-958, :1104-1113, :1186-1191, :1540, :1919, :2981, :3539;
+the example above; docs/spec/GENERIC_OPERATIONS.md :340-400; walk.lm2 :18346-18376, :13326, :21389, :21523.
+Not read: the 322 fields themselves, the 60 places of `merge(@Model, ())`.
+
+## The rule in the book's words
+
+- «A pointer variable calls its stored target. Two pointers holding the same C address use the same parent,
+  however their values were obtained. Copy retains that original target and parent. Merge constructs copied graph
+  records with corresponding parent links through its common map. Collecting a method pointer into another
+  container does not itself reparent the method.» (:921)
+- «Each ordinary form uses C's actual parent … Input declarations still come from C's actual parent» (:951-956);
+  a named signature «cannot replace the selected callable's actual DATA» (:915).
+- «a single `@` is a void pointer» (:1919); `p :@ @Model` takes the address «without a named-signature match»
+  (:2981).
+- «A direct call uses a name from the method declaration, a call through a pointer uses a public label» (:1191).
+- Compiled L2 «performs no runtime name lookup … or automatic checks» (:1540).
+
+So `Model\f(args)` is one thing: READ the place `f` of the Structure the path reaches, and CALL the method whose
+address it holds. A field is a pointer variable that has a path.
+
+## 1. Whence the signature
+
+What is called is the STORED target, with its own inputs, `return` and `throws` (:921, :956). A bare `@` has no
+signature of its own.
+- The interpreter reads the place when the call is reached and prepares the call from the stored target's actual
+  parent. Exact, whatever was stored.
+- The translator must write the call when it translates. Its signature is that of the method whose address is
+  WRITTEN in the field's declaration — the field's own text, a static step. At run the place is read (one load)
+  and the call goes through what it holds; a method stored later is ASSUMED to have the written one's shape. A
+  method of another shape stored into a bare `@` and called is the program's error with C's behaviour in native
+  L2: no check is added (:1540). The interpreter and L3 find it at the reached call, as the automatic admission
+  does, with the implicit `interpreter` failure. (A check in native L2 would need the stored address looked up in
+  the table of rows at every call — over the author's ten per cent for a small method.)
+- A bare `@` field whose declaration writes no method (`f :@ 0`, a computed value): the translator has no
+  signature. Refused at translation by words that name the way out — a named signature, `f :@Sig`. The interpreter
+  calls what the place holds.
+- `f :@Sig` and `f :Sig`: as today, the labels and the check are the signature's.
+- Named actuals through a bare `@`: by :1191 a call through a pointer names its arguments by the public labels of
+  a signature, and a bare `@` has none — so positional. NOT ruled yet: if the author's library names arguments in
+  such calls, his text decides. A count first (finder): among the calls through these fields in the Mix library
+  and in LMX_Fn_Receivers, how many have a named actual.
+- Declared failures: the call site handles them by the written target's `throws`, as the author's example does
+  (`catch: NumericDomain`).
+
+## 2. Whose DATA the called method reads
+
+Its OWN group's — `sqrtContext` in the example — never the group that holds the field (:921 «Collecting a method
+pointer into another container does not itself reparent the method»; :956; :1104 «its inputs belong to its
+parent»). The actuals fill the inputs of the target's parent; an input left unfilled is found by the ordinary
+rules of THAT method, as in a direct call of it. The holder of the field gives nothing but the place.
+
+## 3. Through a pointer to the model: `x :@Model @Other2`, then `x\f()`
+
+The field of the Structure `x` points at, read when the call is reached (:921). The name `f` and the signature
+come from the declared Model (`Model\f`'s written target); the place comes from the candidate, by the rules
+already agreed for a pointer to a Structure (STRUCTURE-AND-MODEL-20261225.md: the name from the declared Model,
+the index from the candidate, admission by tiers). An instance whose `f` holds another method of that shape is
+called through it — this is the author's «экземпляры класса, только у нас "класс" это статический
+объект-прототип».
+
+## 4. `merge(@Model, ())`, then `made\f()`
+
+`made` is a new Structure of the frame (the author, 24 and 25 December), and `made\f` is ITS place. What it holds
+is decided by merge's one map (:921, 14.3):
+- the target lies OUTSIDE the merged sources: the copied place holds the same address — the original method with
+  its original parent. `made\f()` is case 1 through another place.
+- the target lies INSIDE the model: the map aims the copied place at the COPY of the method, whose parent is the
+  copy. `made\f()` then runs the method with the copy's DATA. The interpreter does this as written. For compiled
+  code it is the open design already named in THE-START (machine code that takes its places from the Structure it
+  is called for, instead of from fixed places of the program) — «not written yet» by words on the compiled road
+  until that design is written; not a second mechanism made here.
+A count decides how much of the 60 falls on each side (finder): for each such place, whether the field's written
+target stands inside the merged model.
+
+## 5. The start
+
+A program with such a call keeps its own start. The place is read in the program's own graph; the method is
+reached by its address as any method handed by address is, and what an entry by address takes of the graph is the
+taking the walk itself writes for an entry (fifth's rule: the place is excused, not a method by its name). No new
+doubt.
+
+## What stays refused on the compiled road, by words, and why
+
+- a target that needs a place of an owner above it — «the address of a method that needs a place of an owner above
+  is kept, called or given to C» (walk.lm2 :21523): the existing refusal, the same design as case 4's second half;
+- a bare `@` field with no written method (case 1);
+- a method of case 4 copied by merge.
+
+## Rows
+
+The author's example as it stands (3.0, and -1.0 for a negative input); the same field stored with another method
+of the same shape and called (the stored one answers); an unfilled input of the target taken from the target's own
+group while the holder has a field of the same name (the target's wins); `x\f()` through a pointer to the model
+with two instances holding different methods; `merge(@Model, ())` with the target outside (called) and inside
+(the interpreter answers by the copy's DATA, the translator's words); a bare `@` field with `0` (the translator's
+words, the interpreter calls after a store); `f :@Sig` beside it with a named actual. Each by both roads, the
+answers equal wherever both answer.
+
+One thing to look at while writing, not ruled here: the walk treats a pointer place whose declaration writes a
+method reference as «fixed by the program, a constant as a number is» (:21389). That is right for a place nothing
+stores into; a field is a place that may be stored into («Structure and method pointers can be assigned or
+nulled», :3539), so the call must read it. If the constant reading is kept anywhere, say where and by what it is
+known that no store reaches the place.

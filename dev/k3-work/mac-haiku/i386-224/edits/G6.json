@@ -1,0 +1,12 @@
+{
+  "group": "G6",
+  "edits": [
+    {
+      "id": "G6-1",
+      "file": "walk.lm2",
+      "old": "                        LowerOut\\text_number_to_int\\write(text (cast: (size_t) coefficient))",
+      "new": "                        LowerOut\\text_decimal_to_int\\write(text coefficient)",
+      "why": "PRINT: a fraction literal's 64-bit magnitude (ulonglong from Numbers exact) is narrowed to size_t and written by the 32-bit writer; on i386 the high digits are lost."
+    }
+  ]
+}

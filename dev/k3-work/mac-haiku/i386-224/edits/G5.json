@@ -1,0 +1,12 @@
+{
+  "group": "G5",
+  "edits": [
+    {
+      "id": "G5-1",
+      "file": "builder.lm2",
+      "old": "                        if: negative != 0 || magnitude = 0ULL\n                            return: 0\n                        k :size_t (cast: (size_t) magnitude)",
+      "new": "                        if: negative != 0 || magnitude = 0ULL\n                            return: 0\n                        # the count is compared on its 64-bit value before it is narrowed to size_t: a count above the size_t range is refused as the parent-count create refuses it (on i386 2^32 must not become 0)\n                        if: magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                            return: 0\n                        k :size_t (cast: (size_t) magnitude)",
+      "why": "on i386 a counted group of 2^32 or more became a small count; graph.lm2:12 already refuses an unholdable count with 0; x86-64 never fires"
+    }
+  ]
+}

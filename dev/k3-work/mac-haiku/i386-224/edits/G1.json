@@ -1,0 +1,19 @@
+{
+  "group": "G1",
+  "edits": [
+    {
+      "id": "G1-1",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                return: Names\\arena_structure_name_index\\field(arena base named (cast: (size_t) answer\\magnitude))",
+      "new": "                # the occurrence number is compared on its 64-bit value before it is narrowed to size_t: a number above the size_t range names no occurrence (on i386 2^63 must not become 0)\n                if: answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                    return: 0\n                return: Names\\arena_structure_name_index\\field(arena base named (cast: (size_t) answer\\magnitude))",
+      "why": "(i)name with i above size_t: returns 0, the neighbours' not-found return; x86-64 unchanged (the check cannot fire)"
+    },
+    {
+      "id": "G1-2",
+      "file": "/private/tmp/claude-501/s/431164140249/scratchpad/224a-copy/lmx-dev/kernel-3/kernel/interpreter.lm2",
+      "old": "                        apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+      "new": "                        # the index is compared on its 64-bit value before it is narrowed to size_t: an index above the size_t range is outside any Array (on i386 2^63 must not become 0)\n                        if: state\\answer\\magnitude > (cast: (ulonglong) (cast: (size_t) -1))\n                            return: Interpreter\\state_failure_to_int\\raised(state)\n                        apart :size_t (cast: (size_t) state\\answer\\magnitude) * width",
+      "why": "a\\items[n] with n above size_t: operation failure, as the neighbouring Array index check raises it; x86-64 unchanged"
+    }
+  ]
+}

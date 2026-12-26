@@ -1,0 +1,3 @@
+admit_bare_address	admit_bare_address.lm2	BareAddress\run	0	a bare `@` address handed to `@Path`: local, field, element of `@@`; read and write through it
+bare_path_value	bare_path_value.lm2	BarePathValue\run	refused:11 a named block that has no value stands where a value is due; for the address of a Structure write @(path)	a path to a Structure of data is no value
+admit_untyped_address	admit_untyped_address.lm2	AdmitUntyped\run	0	an untyped address is taken where the input asks a Model

@@ -1,0 +1,15 @@
+# the form the author approved, without `import:` (LMX_blog/2026-12-23-program-creates-thread.md): a Thread made of a Structure, declared and assigned
+Counter:
+    n :int 0
+
+Made:
+    return: int
+    one:
+        worker :@Thread sys.thread(@Counter)
+        if: worker = 0
+            return: 1
+        later :@Thread 0
+        later := sys.thread(@Counter)
+        if: later = 0
+            return: 2
+        return: 0

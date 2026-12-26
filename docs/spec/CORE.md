@@ -312,7 +312,7 @@ A node's name lives in the address-to-name relation of the arena that holds the 
 use it, with one exception: a step by name through a place whose Structure becomes known only at runtime
 finds the field once, by comparing the addresses of the names, in the relation of the arena that holds
 that Structure. Otherwise the relation serves printing the graph as text and the input boundaries. Equal
-names share one string of the common name table. The name table is not a permanent map of runtime
+names in an arena share one string of its name table. The name table is not a permanent map of runtime
 variable bindings. Prepared native dispatch does not repeat source-name lookup
 merely to make a known direct call.
 
@@ -325,7 +325,7 @@ printing text are done by `fromLmx` and `toLmx`, which the system tools do in th
 Threads: the parser, the graph builder and the translator are standard L3 Thread modules. Reading and
 printing text, and the table of the texts of names they use, belong to the system tools in their own L3
 Threads. The address-to-name relation of a graph lies in the arena that holds the graph. When an arena releases
-something or is recompiled, the name service learns it from the arena itself. The kernel itself is divided into
+a record, the row that names it goes with it. The kernel itself is divided into
 actors, and no actor carries the whole kernel: each one holds only its own work. The kernel is written in the
 multithreaded paradigm of actors so that no standard task later needs manual work with threads, and so that no actor
 becomes an independent application in which everything is its own: an actor uses what another actor owns through
@@ -833,7 +833,7 @@ repeated where one pass suffices, and that walk is found and removed
 elements already read) and up (the stack of open lists). It reads names, numbers, signs and groups and builds its
 own LMX graph, which is material for the clean graph; it may use any temporary tables of its own and may build as
 much of the graph in the same pass as it manages. Many parsers may run at once, each on its own memory. So a parser
-never writes what has another owner: neither the one address-to-name table nor another Thread's arena. Its names are
+never writes what has another owner: neither the names of another graph nor another Thread's arena. Its names are
 data of its own graph, not rows of address-to-name: their values have no address yet, and the rows arise when the
 records of the clean graph receive their addresses. Expressions are grouped in one pass: a value fills the empty operand of the
 last operation or is appended; a prefix sign appends an operation with an empty operand; a postfix sign wraps the

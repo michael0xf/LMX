@@ -1,5 +1,4 @@
-# the book's example (semantics 14.3.1): 0 where the answer is 2121. Known red: the `:@ @SharedValue` record of the built graph does not point at the
-# SharedValue the program reads (a defect of the graph, without copy too)
+# the book's example (semantics 14.3.1): 0 where the answer is 2121
 SharedValue:
     value :int 7
 SharedPair:

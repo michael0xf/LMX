@@ -2209,3 +2209,8 @@ en :551 `Highest precedence class; two-sided forms: Left`; ru :551 `Высшая
 Not asked and not ruled here: a unary user form beside a two-sided one; and `->`, which is both a row of the
 kernel's table (operations.lm2 :178, priority 100) and the library's first registration (public_registrations.lmx
 :7) — API.md :195 gives it the priority of `+`, :225 and the book give a registered form the highest class.
+
+**Section 62, corrected the same hour (26 Dec).** My line «told to the author as done, not asked» was wrong for the
+book: Opus does not pass the two cells of :551 to mac-opus until the author has said yes, because the table stands
+in his own text. The ruling itself stands and is in the kernel's work (the refusal taken back; the library's line
+:54 becomes a row). The two cells are put to the author by me as a proposal; his word goes to Opus.

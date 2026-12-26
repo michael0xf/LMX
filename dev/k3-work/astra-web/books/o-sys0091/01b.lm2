@@ -1,0 +1,10 @@
+CounterValue:
+    present :int
+    count :int
+    return: int
+    read:
+        return: present ? count : 42
+Probe:
+    return: int
+    run:
+        return: CounterValue\read(0 0)

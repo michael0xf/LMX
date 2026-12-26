@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        steps :int 0
+        count :int 0
+        while: steps > 0
+            count += 1
+            steps -= 1
+        return: count

@@ -1,0 +1,14 @@
+Probe:
+    return: int
+    run:
+        outer :int 0
+        count :int 0
+        while: outer < 2
+            outer += 1
+            inner :int 0
+            while: inner < 3
+                inner += 1
+                count += 1
+                if: inner = 4
+                    break
+        return: 10 * outer + count

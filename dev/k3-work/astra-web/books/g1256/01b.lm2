@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        x :int 7
+        return: x == 7

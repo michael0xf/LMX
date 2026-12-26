@@ -1,0 +1,9 @@
+Box:
+    x :int 3
+    run:
+        x := 8
+Probe:
+    return: int
+    run:
+        Box\run()
+        return: Box\x

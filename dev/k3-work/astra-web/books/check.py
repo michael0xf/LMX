@@ -45,10 +45,9 @@ BookDriver\start()
 
 # Both neighbours use the same build. Avoid matching ** in comments,
 # string literals or the distinct matrix operator [**].
-PACKAGES = {
-    name: 'number'
-    for name in ('s2433/01a.lm2', 's2433/01b.lm2', 'm6394/01a.lm2', 'm6394/01b.lm2')
-}
+PACKAGES = {f'{pair}{suffix}.lm2': 'number'
+            for pair in ('s0569/01', 's0569/02', 's2433/01', 'm6394/01')
+            for suffix in 'ab'}
 
 
 def prepare_packages(folder, packages):
@@ -97,20 +96,20 @@ def run_one(source, root, negative, packages=''):
                 p = sp.run(cmd, cwd=folder, stdout=sp.PIPE, stderr=sp.STDOUT,
                            stdin=sp.DEVNULL, timeout=65)
             except sp.TimeoutExpired:
-                return stage+' timeout'
+                return stage+' timeout' + ''.join(notes)
             lines = p.stdout.decode(errors='replace').replace(str(folder)+'/', '').splitlines()
             lines = [line.strip() for line in lines if line.strip()
                      and not line.startswith(('tool: text:', 'tool: exit'))]
             info = re.sub(r'\s+', ' ', ' '.join(lines))[:210].strip()
             if p.returncode < 0:
-                return f'{stage} signal {-p.returncode} {info}'.strip()
+                return f'{stage} signal {-p.returncode} {info}'.strip() + ''.join(notes)
             if stage == 'LMX':
                 if root == LETTER and p.returncode == 126:
-                    return ('нет ответа '+info).strip()
+                    return ('нет ответа '+info).strip() + ''.join(notes)
                 value = str(p.returncode) if not info else f'{p.returncode} {info}'
                 return value + ''.join(notes)
             if p.returncode:
-                return f'{stage} {p.returncode} {info}'.strip()
+                return f'{stage} {p.returncode} {info}'.strip() + ''.join(notes)
             if stage == 'Tool' and info:
                 notes.append(' · Tool ' + info)
 

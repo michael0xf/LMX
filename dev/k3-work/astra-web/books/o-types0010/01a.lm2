@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        value :char 65
+        first :@char @value
+        second :@@char @first
+        third :@@@char @second
+        value := 66
+        seen :@char third@@
+        return: (cast: (int) seen@)

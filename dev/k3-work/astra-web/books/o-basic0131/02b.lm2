@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        i :int 0
+        digits :int 0
+        while: i < 3
+            i += 1
+            if: i = 4
+                continue
+            digits := 10 * digits + i
+        return: digits

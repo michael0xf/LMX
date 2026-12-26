@@ -1,0 +1,17 @@
+Counter:
+    hits :int 0
+    return: int
+    get:
+        Counter\hits += 1
+        return: 2
+Default:
+    value :int
+    factor :int Counter\get()
+    return: int
+    multiply:
+        return: value * factor
+Probe:
+    return: int
+    run:
+        answer :int Default\multiply(7)
+        return: Counter\hits

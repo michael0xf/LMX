@@ -1,0 +1,11 @@
+Unary :: (n :int; return: int)
+Next:
+    n :int
+    return: int
+    step:
+        return: n + 1
+Probe:
+    return: int
+    run:
+        f :@Unary @(Next\step)
+        return: f(8)

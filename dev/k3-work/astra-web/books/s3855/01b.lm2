@@ -1,0 +1,13 @@
+Group:
+    seen :int 0
+    x :int 5
+    C:
+        \seen := x
+    Main:
+        x := 9
+        C(x := 12)
+Probe:
+    return: int
+    run:
+        Group\Main()
+        return: Group\seen

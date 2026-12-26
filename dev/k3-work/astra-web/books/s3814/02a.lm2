@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        x :int 5
+        if: 1
+            seen :int x
+            x :int 9
+            return: seen
+        return: 0

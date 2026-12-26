@@ -1,0 +1,13 @@
+Scale:
+    T :lmx
+    x :T
+    y :T
+    return: T
+    half:
+        return: x / 2 + y
+Probe:
+    return: int
+    run:
+        offset :int 1
+        n :double Scale\half(9, offset)
+        return: (cast: (int) (2 * n))

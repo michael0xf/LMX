@@ -1,0 +1,12 @@
+Pick:
+    flag :int
+    return: int
+    read:
+        if: flag
+            return: 3
+        return: 8
+Probe:
+    return: int
+    run:
+        x :int Pick\read(1)
+        return: x + 10

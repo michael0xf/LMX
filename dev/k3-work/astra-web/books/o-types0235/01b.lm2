@@ -1,0 +1,12 @@
+Copy:
+    data :[]int [0 0]
+    return: int
+    setFirst:
+        data[0] := 77
+        return: data[0]
+Probe:
+    return: int
+    run:
+        source :[]int [10 20]
+        copied :int Copy\setFirst(source)
+        return: source[0]

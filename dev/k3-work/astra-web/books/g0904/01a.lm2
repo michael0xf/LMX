@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        items :[2 + 1]int [4 7 9]
+        return: items[2]

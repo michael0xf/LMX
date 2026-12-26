@@ -1,0 +1,61 @@
+form	programs	alone	with others
+throws	68	64	4
+call of a non-method	56	7	49
+place of a given TYPE	22	0	22
+sys operations	19	0	19
+path that names no value	11	0	11
+length of a bare @	11	7	4
+name with no place or method	10	4	6
+pointer place of a Model's layout	9	0	9
+retry/redo	9	0	9
+path step with no Structure	8	0	8
+conversion route missing	8	0	8
+call through a path	8	0	8
+satisfies	8	8	0
+Array of Structures declaration	7	1	6
+statement of this form	7	0	7
+operator sign in an expression	7	7	0
+word: retryable	7	0	7
+group of several expressions	6	0	6
+merge of two sources in code	6	4	2
+arena of a Thread has no TYPE	6	0	6
+statement that is a bare word	5	2	3
+field behind a pointer with no value	5	4	1
+counted step	5	0	5
+value that is no number	4	0	4
+path whose Structure is not found	4	0	4
+statement that is a literal	4	2	2
+group of several parts as an operand	4	0	4
+group of several values	4	0	4
+named block without a value	4	0	4
+ambiguous group of arguments	3	3	0
+expression or address of this form	3	1	2
+kind of path step	3	1	2
+declaration written as a value	3	1	2
+call through a pointer, input left out	3	3	0
+call names an input the method does not have	3	2	1
+named block of several expressions	3	1	2
+operation without a right operand	2	0	2
+return: with a value	2	2	0
+address of what a path does not reach	2	0	2
+word: dispatch	2	0	2
+quoted name that is no C identifier	2	2	0
+conditional without a TYPE in the other branch	2	2	0
+result group without an integer	2	0	2
+step from a call result	2	0	2
+word: call	2	0	2
+unnamed actual after a named one	2	0	2
+parent of an input's value	2	2	0
+step by a name through a bare @	2	2	0
+name declared twice at one level	2	0	2
+word: yield	2	1	1
+place of an activation	2	0	2
+word: types	2	0	2
+TYPE of a non-Array value	2	0	2
+call whose lexical parent is needed	2	2	0
+operator on a whole Array	2	0	2
+context member at a name	1	1	0
+step to a physical field under a modifier	1	0	1
+local pointing to a Structure of the source	1	0	1
+index of an Array with open inner extent	1	1	0
+path through a C call	1	0	1

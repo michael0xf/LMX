@@ -1,0 +1,2 @@
+handed_if	handed_if.lm2	Probe\run	0	an input only handed to a neighbour that reads it inside if: (LMX_semantics :1230)
+written_then_called	written_then_called.lm2	Probe\run	6	a place written by a path and read through a neighbour of the method called by its path

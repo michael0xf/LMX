@@ -1,0 +1,545 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# THE GENERATOR OF RANDOM PROGRAMS, part 2: the answer of a generated program, computed here and not by the kernel (cloud-fable-1, 26 December 2026).
+# The rule of the book: «The result agrees with translating the expression and compiling the generated code as C99» (html/LMX_semantics.en.md, 2.5,
+# Finished primitive values throughout the tree). So the numbers follow C99 on a machine where int has 32 bits and long 64. Where C99 leaves the
+# answer open (an overflow of a signed TYPE, a division by zero, a shift by a count outside the width, a shift of a negative number), the book
+# promises nothing, and the node is changed until no such place is left (Mend\at): the program that is written never reaches one.
+# All arithmetic here is done in ulonglong, where C99 defines every result; the sign is read from the top bit.
+
+# the TYPE of every expression, children before parents (a child's number is less than its parent's)
+Typed:
+    all:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        nw :@int G\nw
+        vt :@int G\vt
+        mret :@int G\mret
+        n :int 1
+        while: n < G\nn
+            k :int nk[n]
+            if: k = 1 || k = 6
+                nw[n] := nt[n]
+            if: k = 2
+                nw[n] := vt[na[n]]
+            if: k = 3
+                if: nc[n] = 4
+                    nw[n] := 4
+                else:
+                    nw[n] := Prom\of(nw[na[n]])
+            if: k = 4
+                op :int nc[n]
+                lt :int Prom\of(nw[na[n]])
+                rt :int Prom\of(nw[nb[n]])
+                if: op >= 11
+                    nw[n] := 4
+                else:
+                    if: op = 9 || op = 10
+                        nw[n] := lt
+                    else:
+                        nw[n] := Com\of(lt rt)
+                    if: (nf[n] & 1) != 0 && TyS\of(nw[n]) != 0
+                        nw[n] := SignedOf\of(TyW\of(nw[n]))
+            if: k = 5
+                nw[n] := Com\of(Prom\of(nw[nb[n]]) Prom\of(nw[nd[n]]))
+            if: k = 7
+                nw[n] := mret[nc[n]]
+            n := n + 1
+
+# 1 where the 64 bits are a negative number
+Neg64:
+    v :ulonglong
+    return: int
+    of:
+        return: (cast: (int) ((v >> 63ULL) != 0ULL))
+
+# + - * / % & | ^ of two values already converted to their common TYPE ct. G\bad is set where C99 leaves the answer open; with wrap the
+# operation is the one of the unsigned TYPE of the same width, which is never open for + - *
+Bin:
+    op :int
+    l :ulonglong
+    r :ulonglong
+    ct :int
+    wrap :int
+    return: ulonglong
+    of:
+        w :int TyW\of(ct)
+        s :int TyS\of(ct)
+        if: wrap != 0
+            s := 0
+        x :ulonglong 0ULL
+        if: op = 1
+            x := (l + r)
+            if: s != 0
+                if: w = 64
+                    if: (((l ^ x) & (r ^ x)) >> 63ULL) != 0ULL
+                        G\bad := 1
+                else:
+                    if: Fit\of(x ct) != x
+                        G\bad := 1
+            return: Fit\of(x ct)
+        if: op = 2
+            x := (l - r)
+            if: s != 0
+                if: w = 64
+                    if: (((l ^ r) & (l ^ x)) >> 63ULL) != 0ULL
+                        G\bad := 1
+                else:
+                    if: Fit\of(x ct) != x
+                        G\bad := 1
+            return: Fit\of(x ct)
+        if: op = 3
+            x := (l * r)
+            if: s != 0
+                if: w = 64
+                    if: l != 0ULL && r != 0ULL
+                        ml :ulonglong l
+                        mr :ulonglong r
+                        if: Neg64\of(l) != 0
+                            ml := (0ULL - l)
+                        if: Neg64\of(r) != 0
+                            mr := (0ULL - r)
+                        if: ml > (18446744073709551615ULL / mr)
+                            G\bad := 1
+                        else:
+                            mp :ulonglong (ml * mr)
+                            if: Neg64\of(l) != Neg64\of(r)
+                                if: mp > 9223372036854775808ULL
+                                    G\bad := 1
+                            else:
+                                if: mp > 9223372036854775807ULL
+                                    G\bad := 1
+                else:
+                    if: Fit\of(x ct) != x
+                        G\bad := 1
+            return: Fit\of(x ct)
+        if: op = 4 || op = 5
+            if: r = 0ULL
+                G\bad := 1
+                return: 0ULL
+            if: s = 0
+                if: op = 4
+                    return: Fit\of((l / r) ct)
+                return: Fit\of((l % r) ct)
+            dl :ulonglong l
+            dr :ulonglong r
+            if: Neg64\of(l) != 0
+                dl := (0ULL - l)
+            if: Neg64\of(r) != 0
+                dr := (0ULL - r)
+            q :ulonglong (dl / dr)
+            m :ulonglong (dl % dr)
+            if: Neg64\of(l) != Neg64\of(r)
+                q := (0ULL - q)
+            else:
+                if: Neg64\of(q) != 0
+                    G\bad := 1
+            if: Fit\of(q ct) != q
+                G\bad := 1
+            if: Neg64\of(l) != 0
+                m := (0ULL - m)
+            if: op = 4
+                return: Fit\of(q ct)
+            return: Fit\of(m ct)
+        if: op = 6
+            return: Fit\of((l & r) ct)
+        if: op = 7
+            return: Fit\of((l | r) ct)
+        return: Fit\of((l ^ r) ct)
+
+# a shift. l has the promoted TYPE lt of the left side, which is the TYPE of the result; rv is the count, of the promoted TYPE rt.
+# flags: bit 1 the left side goes through the unsigned TYPE, bit 2 the count is masked to the width. G\bad 1: the count is open, 2: the left side is
+Shift:
+    op :int
+    l :ulonglong
+    lt :int
+    rv :ulonglong
+    rt :int
+    flags :int
+    return: ulonglong
+    of:
+        w :int TyW\of(lt)
+        n :ulonglong rv
+        if: (flags & 2) != 0
+            n := (rv & (cast: (ulonglong) (w - 1)))
+        else:
+            if: TyS\of(rt) != 0 && Neg64\of(rv) != 0
+                G\bad := 1
+                return: 0ULL
+            if: n >= (cast: (ulonglong) (w))
+                G\bad := 1
+                return: 0ULL
+        s :int TyS\of(lt)
+        if: (flags & 1) != 0
+            s := 0
+        bits :ulonglong l
+        if: w = 32
+            bits := (l & 4294967295ULL)
+        x :ulonglong 0ULL
+        if: op = 9
+            if: s != 0
+                if: Neg64\of(l) != 0
+                    G\bad := 2
+                    return: 0ULL
+                x := (l << n)
+                if: w = 64
+                    if: ((x >> n) != l) || Neg64\of(x) != 0
+                        G\bad := 2
+                        return: 0ULL
+                else:
+                    if: Fit\of(x lt) != x
+                        G\bad := 2
+                        return: 0ULL
+                return: x
+            return: Fit\of((bits << n) lt)
+        if: s != 0 && Neg64\of(l) != 0
+            G\bad := 2
+            return: 0ULL
+        return: Fit\of((bits >> n) lt)
+
+# < <= > >= = != of two values already converted to their common TYPE
+Cmp:
+    op :int
+    l :ulonglong
+    r :ulonglong
+    ct :int
+    return: ulonglong
+    of:
+        a :ulonglong l
+        b :ulonglong r
+        if: TyS\of(ct) != 0
+            a := (l ^ 9223372036854775808ULL)
+            b := (r ^ 9223372036854775808ULL)
+        if: op = 11
+            return: (cast: (ulonglong) (a < b))
+        if: op = 12
+            return: (cast: (ulonglong) (a <= b))
+        if: op = 13
+            return: (cast: (ulonglong) (a > b))
+        if: op = 14
+            return: (cast: (ulonglong) (a >= b))
+        if: op = 15
+            return: (cast: (ulonglong) (a = b))
+        return: (cast: (ulonglong) (a != b))
+
+# the value of an expression, as the 64 bits of its TYPE G\nw[n]
+Ev:
+    n :int
+    return: ulonglong
+    of:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nf :@int G\nf
+        nw :@int G\nw
+        nv :@ulonglong G\nv
+        vval :@ulonglong G\vval
+        G\steps := G\steps + 1
+        if: G\steps > 20000000
+            G\ub := -1
+        if: G\ub != 0
+            return: 0ULL
+        k :int nk[n]
+        if: k = 1
+            return: nv[n]
+        if: k = 2
+            return: vval[na[n]]
+        if: k = 3
+            x :ulonglong Ev\of(na[n])
+            pt :int Prom\of(nw[na[n]])
+            uop :int nc[n]
+            if: uop = 1
+                if: TyS\of(pt) != 0
+                    lowest :ulonglong 18446744071562067968ULL
+                    if: TyW\of(pt) = 64
+                        lowest := 9223372036854775808ULL
+                    if: x = lowest && G\ub = 0
+                        G\ub := n
+                        G\ubk := 0
+                        return: 0ULL
+                return: Fit\of((0ULL - x) pt)
+            if: uop = 2
+                return: x
+            if: uop = 3
+                return: Fit\of((~x) pt)
+            return: (cast: (ulonglong) (x = 0ULL))
+        if: k = 4
+            op :int nc[n]
+            if: op = 17
+                if: Ev\of(na[n]) = 0ULL
+                    return: 0ULL
+                return: (cast: (ulonglong) (Ev\of(nb[n]) != 0ULL))
+            if: op = 18
+                if: Ev\of(na[n]) != 0ULL
+                    return: 1ULL
+                return: (cast: (ulonglong) (Ev\of(nb[n]) != 0ULL))
+            l :ulonglong Ev\of(na[n])
+            r :ulonglong Ev\of(nb[n])
+            if: G\ub != 0
+                return: 0ULL
+            lt :int Prom\of(nw[na[n]])
+            rt :int Prom\of(nw[nb[n]])
+            G\bad := 0
+            res :ulonglong 0ULL
+            if: op = 9 || op = 10
+                res := Shift\of(op l lt r rt nf[n])
+                if: G\bad != 0
+                    G\ub := n
+                    G\ubk := G\bad
+                    return: 0ULL
+                return: Fit\of(res nw[n])
+            ct :int Com\of(lt rt)
+            l := Fit\of(l ct)
+            r := Fit\of(r ct)
+            if: op >= 11
+                return: Cmp\of(op l r ct)
+            res := Bin\of(op l r ct (nf[n] & 1))
+            if: G\bad != 0
+                G\ub := n
+                G\ubk := 0
+                return: 0ULL
+            return: Fit\of(res nw[n])
+        if: k = 5
+            chosen :int nd[n]
+            if: Ev\of(na[n]) != 0ULL
+                chosen := nb[n]
+            return: Fit\of(Ev\of(chosen) nw[n])
+        if: k = 6
+            return: Fit\of(Ev\of(na[n]) nw[n])
+        return: Callm\of(nc[n] na[n])
+
+# a call of a generated method: the actuals are computed and converted first, then written to the inputs, then the body runs.
+# «An argument is converted to the input type before the body executes; the result is converted separately to the receiving place's type»
+# (html/LMX_semantics.en.md, 2.7). No method calls itself, directly or through another, so the places of a method are free when it is entered
+Callm:
+    m :int
+    first :int
+    return: ulonglong
+    of:
+        nx :@int G\nx
+        vt :@int G\vt
+        vval :@ulonglong G\vval
+        astk :@ulonglong G\astk
+        mvar :@int G\mvar
+        mbody :@int G\mbody
+        base :int G\asp
+        a :int first
+        i :int 0
+        while: a != 0
+            v :ulonglong Ev\of(a)
+            astk[G\asp] := Fit\of(v vt[mvar[m] + i])
+            G\asp := G\asp + 1
+            a := nx[a]
+            i := i + 1
+        j :int 0
+        while: j < i
+            vval[mvar[m] + j] := astk[base + j]
+            j := j + 1
+        G\asp := base
+        if: G\ub != 0
+            return: 0ULL
+        saved :int G\em
+        G\em := m
+        G\retv := 0ULL
+        Ex\list(mbody[m])
+        G\em := saved
+        G\flow := 0
+        return: G\retv
+
+# the statements of a body, until one of them leaves it
+Ex:
+    head :int
+    list:
+        nx :@int G\nx
+        s :int head
+        while: s != 0 && G\flow = 0 && G\ub = 0
+            Ex1\one(s)
+            s := nx[s]
+
+Ex1:
+    s :int
+    one:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nw :@int G\nw
+        vt :@int G\vt
+        vval :@ulonglong G\vval
+        mret :@int G\mret
+        G\steps := G\steps + 1
+        k :int nk[s]
+        place :int na[s]
+        if: k = 20 || (k = 21 && nc[s] = 0)
+            v :ulonglong Ev\of(nb[s])
+            if: G\ub = 0
+                vval[place] := Fit\of(v vt[place])
+            return
+        if: k = 21
+            op :int nc[s]
+            r :ulonglong Ev\of(nb[s])
+            if: G\ub != 0
+                return
+            lt :int Prom\of(vt[place])
+            rt :int Prom\of(nw[nb[s]])
+            l :ulonglong vval[place]
+            G\bad := 0
+            res :ulonglong 0ULL
+            if: op = 9 || op = 10
+                res := Shift\of(op l lt r rt 0)
+            else:
+                ct :int Com\of(lt rt)
+                res := Bin\of(op Fit\of(l ct) Fit\of(r ct) ct 0)
+            if: G\bad != 0
+                G\ub := s
+                G\ubk := 0
+                return
+            vval[place] := Fit\of(res vt[place])
+            return
+        if: k = 22
+            pt :int Prom\of(vt[place])
+            x :ulonglong vval[place]
+            up :int (cast: (int) (nc[s] = 1 || nc[s] = 3))
+            if: TyS\of(pt) != 0
+                highest :ulonglong 2147483647ULL
+                lowest :ulonglong 18446744071562067968ULL
+                if: TyW\of(pt) = 64
+                    highest := 9223372036854775807ULL
+                    lowest := 9223372036854775808ULL
+                if: (up != 0 && x = highest) || (up = 0 && x = lowest)
+                    G\ub := s
+                    G\ubk := 0
+                    return
+            if: up != 0
+                vval[place] := Fit\of((x + 1ULL) vt[place])
+            else:
+                vval[place] := Fit\of((x - 1ULL) vt[place])
+            return
+        if: k = 23
+            if: Ev\of(na[s]) != 0ULL
+                Ex\list(nb[s])
+            else:
+                if: nd[s] != 0
+                    Ex\list(nd[s])
+            return
+        if: k = 24
+            vval[place] := 0ULL
+            going :int 1
+            while: going != 0 && G\flow = 0 && G\ub = 0
+                if: vval[place] >= (cast: (ulonglong) (nc[s]))
+                    going := 0
+                else:
+                    if: nd[s] != 0
+                        if: Ev\of(nd[s]) = 0ULL
+                            going := 0
+                if: going != 0 && G\ub = 0
+                    vval[place] := vval[place] + 1ULL
+                    Ex\list(nb[s])
+                    if: G\flow = 2
+                        G\flow := 0
+                        going := 0
+                    if: G\flow = 3
+                        G\flow := 0
+            return
+        if: k = 25
+            rv :ulonglong Ev\of(na[s])
+            if: G\ub = 0
+                G\retv := Fit\of(rv mret[G\em])
+                G\flow := 1
+            return
+        if: k = 26
+            G\flow := 2
+            return
+        G\flow := 3
+
+# the node where the book promises no answer is changed so that it promises one. Each change removes that place for good, so the changes end
+Mend:
+    n :int
+    at:
+        nk :@int G\nk
+        nb :@int G\nb
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        nv :@ulonglong G\nv
+        k :int nk[n]
+        if: k = 3
+            # the lowest number has no negation in its TYPE: the operation becomes ~
+            nc[n] := 3
+            return
+        if: k = 4
+            op :int nc[n]
+            if: op = 4 || op = 5
+                # a division by zero, or the lowest number divided by -1: the operation becomes ^
+                nc[n] := 8
+                return
+            if: op = 9 || op = 10
+                if: G\ubk = 1
+                    nf[n] := (nf[n] | 2)
+                else:
+                    nf[n] := (nf[n] | 1)
+                return
+            nf[n] := (nf[n] | 1)
+            return
+        if: k = 21
+            nc[n] := 8
+            return
+        if: k = 22
+            # a step over the edge of a signed TYPE: the statement becomes place ^= 1
+            one :int Node\make(1 0 0 0)
+            nt[one] := 4
+            nv[one] := 1ULL
+            nk[n] := 21
+            nb[n] := one
+            nc[n] := 8
+
+# the expected answer of every call of the root. 0: all computed; 1: the program is given up (too many steps or too many changes)
+Answers:
+    return: int
+    all:
+        vt :@int G\vt
+        vval :@ulonglong G\vval
+        tm :@int G\tm
+        targ :@int G\targ
+        texp :@ulonglong G\texp
+        av :@ulonglong G\av
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        mbody :@int G\mbody
+        mended :int 0
+        while: mended < 3000
+            Typed\all()
+            G\ub := 0
+            G\ubk := 0
+            G\steps := 0
+            t :int 0
+            while: t < G\tn && G\ub = 0
+                m :int tm[t]
+                i :int 0
+                while: i < mnin[m]
+                    vval[mvar[m] + i] := Fit\of(av[targ[t] + i] vt[mvar[m] + i])
+                    i := i + 1
+                G\em := m
+                G\flow := 0
+                G\asp := 0
+                G\retv := 0ULL
+                Ex\list(mbody[m])
+                G\flow := 0
+                texp[t] := G\retv
+                t := t + 1
+            if: G\ub = 0
+                return: 0
+            if: G\ub < 0
+                return: 1
+            Mend\at(G\ub)
+            mended := mended + 1
+        return: 1

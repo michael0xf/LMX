@@ -1,0 +1,714 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE GENERATOR OF RANDOM PROGRAMS, part 4: the tree written as LMX text (cloud-fable-1, 26 December 2026).
+# The plain writing: every operation of two stands in its own brackets, a prefix sign adjoins an atom or a bracket, the actuals of a call are divided
+# by commas. Nothing here relies on a priority of operations.
+
+Put:
+    s :@char
+    text:
+        out :@char G\out
+        k :size_t c.strlen(s)
+        if: G\len + k + 1U < G\cap
+            c.memcpy(out + G\len s k)
+            G\len := G\len + k
+            out[G\len] := '\0'
+
+PutU:
+    v :ulonglong
+    of:
+        buf :[32]char
+        c.snprintf(@buf[0] 32U "%llu" v)
+        Put\text(@buf[0])
+
+PutI:
+    v :longlong
+    of:
+        buf :[32]char
+        c.snprintf(@buf[0] 32U "%lld" v)
+        Put\text(@buf[0])
+
+PutN:
+    v :int
+    of:
+        buf :[32]char
+        c.snprintf(@buf[0] 32U "%d" v)
+        Put\text(@buf[0])
+
+# the indentation of a level
+PutInd:
+    level :int
+    of:
+        i :int 0
+        while: i < level
+            Put\text("    ")
+            i := i + 1
+
+TyName:
+    t :int
+    put:
+        if: t = 0
+            Put\text("schar")
+        if: t = 1
+            Put\text("uchar")
+        if: t = 2
+            Put\text("short")
+        if: t = 3
+            Put\text("ushort")
+        if: t = 4
+            Put\text("int")
+        if: t = 5
+            Put\text("uint")
+        if: t = 6
+            Put\text("long")
+        if: t = 7
+            Put\text("ulong")
+        if: t = 8
+            Put\text("longlong")
+        if: t = 9
+            Put\text("ulonglong")
+
+# the suffix that says the TYPE of a literal; int has none
+Suffix:
+    t :int
+    put:
+        if: t = 5
+            Put\text("U")
+        if: t = 6
+            Put\text("L")
+        if: t = 7
+            Put\text("UL")
+        if: t = 8
+            Put\text("LL")
+        if: t = 9
+            Put\text("ULL")
+
+# the name of a place: p an input, v a local, k a counter
+VName:
+    v :int
+    put:
+        vk :@int G\vk
+        vi :@int G\vi
+        if: vk[v] = 0
+            Put\text("p")
+        if: vk[v] = 1
+            Put\text("v")
+        if: vk[v] = 2
+            Put\text("k")
+        PutN\of(vi[v])
+
+OpText:
+    op :int
+    put:
+        if: op = 1
+            Put\text("+")
+        if: op = 2
+            Put\text("-")
+        if: op = 3
+            Put\text("*")
+        if: op = 4
+            Put\text("/")
+        if: op = 5
+            Put\text("%")
+        if: op = 6
+            Put\text("&")
+        if: op = 7
+            Put\text("|")
+        if: op = 8
+            Put\text("^")
+        if: op = 9
+            Put\text("<<")
+        if: op = 10
+            Put\text(">>")
+        if: op = 11
+            Put\text("<")
+        if: op = 12
+            Put\text("<=")
+        if: op = 13
+            Put\text(">")
+        if: op = 14
+            Put\text(">=")
+        if: op = 15
+            Put\text("=")
+        if: op = 16
+            Put\text("!=")
+        if: op = 17
+            Put\text("&&")
+        if: op = 18
+            Put\text("||")
+
+# the name of a method: the letter of the copy and the number
+MName:
+    m :int
+    put:
+        letter :[2]char
+        letter[0] := (cast: (char) (G\pfx))
+        letter[1] := '\0'
+        Put\text(@letter[0])
+        PutN\of(m)
+
+# THE WRITINGS THAT THE BOOK HOLDS EQUAL (step 3 of START.md). G\style is one number, brackets + 3 * actuals + 9 * forms:
+#   brackets  0 every operation in its own brackets    1 only the brackets that the priorities ask for («LMX precedence extends C: every
+#             operation with a C counterpart keeps that operation's relative precedence and associativity», html/LMX_semantics.en.md:547)
+#             2 one more pair around every operand («the grouper removes single-element wrappers: `(((1)))` yields `1`», :540)
+#   actuals   0 by position    1 by name, in the order of the inputs    2 by name, the order reversed («Argument names are optional as long as
+#             arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named», :1189)
+#   forms     0 the short form `return: e`, `(cast: (T) e)`    1 the compact form `return(e)`, `cast((T) e)`    2 the vertical form: the value of
+#             a return and of a declaration on a line of its own, one level deeper    3 a call in the short form `(M\f: a, b)`, and the inputs of
+#             one TYPE that stand side by side declared as a group `int: p0 p1`  («In all three examples, the Frame headed by `f` contains the same
+#             three ordered fields», html/LMX_grammar.en.md:343; «Within an expression, parentheses, short form and block form are fully equivalent»,
+#             html/LMX_semantics.en.md:531)
+
+# the priority of what a node writes when it stands without brackets of its own: 100 an atom, a call, a conversion
+Level:
+    n :int
+    return: int
+    of:
+        nk :@int G\nk
+        nc :@int G\nc
+        nf :@int G\nf
+        nw :@int G\nw
+        na :@int G\na
+        nb :@int G\nb
+        k :int nk[n]
+        if: k = 3
+            return: 90
+        if: k = 5
+            return: 10
+        if: k = 4
+            op :int nc[n]
+            if: (nf[n] & 1) != 0
+                if: op = 9 || op = 10
+                    if: TyS\of(Prom\of(nw[na[n]])) != 0
+                        return: 100
+                else:
+                    if: op <= 3 && TyS\of(Com\of(Prom\of(nw[na[n]]) Prom\of(nw[nb[n]]))) != 0
+                        return: 100
+            if: op <= 2
+                return: 70
+            if: op <= 5
+                return: 80
+            if: op = 6
+                return: 40
+            if: op = 7
+                return: 30
+            if: op = 8
+                return: 35
+            if: op <= 10
+                return: 60
+            if: op <= 14
+                return: 50
+            if: op <= 16
+                return: 45
+            if: op = 17
+                return: 25
+            return: 20
+        return: 100
+
+# an expression where the text around it asks for the priority ctx: 0 anything may stand here, 99 the value of a conversion
+EmX:
+    n :int
+    ctx :int
+    of:
+        nk :@int G\nk
+        brackets :int (G\style % 3)
+        k :int nk[n]
+        lvl :int Level\of(n)
+        need :int 0
+        more :int 0
+        if: brackets = 1
+            need := (cast: (int) (lvl < ctx))
+        else:
+            if: lvl < 100
+                need := 1
+            if: k = 7 && ctx >= 1
+                need := 1
+            if: ctx = 99 && (k = 1 || k = 2)
+                need := 1
+            if: brackets = 2 && ctx >= 1
+                more := 1
+        if: more != 0
+            Put\text("(")
+        if: need != 0
+            Put\text("(")
+        EmE\of(n)
+        if: need != 0
+            Put\text(")")
+        if: more != 0
+            Put\text(")")
+
+# the actuals of a call of the method m, the first of them the node a
+EmActuals:
+    m :int
+    first :int
+    of:
+        nx :@int G\nx
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        actuals :int ((G\style / 3) % 3)
+        count :int mnin[m]
+        i :int 0
+        while: i < count
+            at :int i
+            if: actuals = 2
+                at := count - 1 - i
+            a :int first
+            j :int 0
+            while: j < at
+                a := nx[a]
+                j := j + 1
+            if: i > 0
+                Put\text(", ")
+            if: actuals != 0
+                VName\put(mvar[m] + at)
+                Put\text(" := ")
+            EmX\of(a 11)
+            i := i + 1
+
+# a node without brackets of its own
+EmE:
+    n :int
+    of:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        nw :@int G\nw
+        nv :@ulonglong G\nv
+        mnin :@int G\mnin
+        forms :int ((G\style / 9) % 4)
+        k :int nk[n]
+        if: k = 1
+            PutU\of(nv[n])
+            Suffix\put(nt[n])
+            return
+        if: k = 2
+            VName\put(na[n])
+            return
+        if: k = 3
+            if: nc[n] = 1
+                Put\text("-")
+            if: nc[n] = 2
+                Put\text("+")
+            if: nc[n] = 3
+                Put\text("~")
+            if: nc[n] = 4
+                Put\text("!")
+            EmX\of(na[n] 91)
+            return
+        if: k = 4
+            op :int nc[n]
+            lvl :int Level\of(n)
+            lt :int Prom\of(nw[na[n]])
+            rt :int Prom\of(nw[nb[n]])
+            if: op = 9 || op = 10
+                through :int (cast: (int) ((nf[n] & 1) != 0 && TyS\of(lt) != 0))
+                if: through != 0
+                    Put\text("(cast: (")
+                    TyName\put(SignedOf\of(TyW\of(lt)))
+                    Put\text(") ((cast: (")
+                    TyName\put(UnsignedOf\of(TyW\of(lt)))
+                    Put\text(") ")
+                    EmX\of(na[n] 99)
+                    Put\text(") ")
+                else:
+                    EmX\of(na[n] 60)
+                    Put\text(" ")
+                OpText\put(op)
+                Put\text(" ")
+                if: (nf[n] & 2) != 0
+                    Put\text("(")
+                    EmX\of(nb[n] 40)
+                    Put\text(" & ")
+                    PutN\of(TyW\of(lt) - 1)
+                    Put\text(")")
+                else:
+                    EmX\of(nb[n] 61)
+                if: through != 0
+                    Put\text("))")
+                return
+            if: lvl = 100
+                ct :int Com\of(lt rt)
+                Put\text("(cast: (")
+                TyName\put(SignedOf\of(TyW\of(ct)))
+                Put\text(") ((cast: (")
+                TyName\put(UnsignedOf\of(TyW\of(ct)))
+                Put\text(") ")
+                EmX\of(na[n] 99)
+                Put\text(") ")
+                OpText\put(op)
+                Put\text(" (cast: (")
+                TyName\put(UnsignedOf\of(TyW\of(ct)))
+                Put\text(") ")
+                EmX\of(nb[n] 99)
+                Put\text(")))")
+                return
+            EmX\of(na[n] lvl)
+            Put\text(" ")
+            OpText\put(op)
+            Put\text(" ")
+            EmX\of(nb[n] (lvl + 1))
+            return
+        if: k = 5
+            EmX\of(na[n] 11)
+            Put\text(" ? ")
+            EmX\of(nb[n] 11)
+            Put\text(" : ")
+            EmX\of(nd[n] 11)
+            return
+        if: k = 6
+            if: forms = 1
+                Put\text("cast((")
+            else:
+                Put\text("(cast: (")
+            TyName\put(nt[n])
+            Put\text(") ")
+            EmX\of(na[n] 99)
+            Put\text(")")
+            return
+        if: forms = 3 && mnin[nc[n]] > 0
+            Put\text("(")
+            MName\put(nc[n])
+            Put\text("\\f: ")
+            EmActuals\of(nc[n] na[n])
+            Put\text(")")
+            return
+        MName\put(nc[n])
+        Put\text("\\f(")
+        EmActuals\of(nc[n] na[n])
+        Put\text(")")
+
+# the statements of a body at a level of indentation
+EmS:
+    head :int
+    level :int
+    list:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nx :@int G\nx
+        vt :@int G\vt
+        forms :int ((G\style / 9) % 4)
+        s :int head
+        while: s != 0
+            k :int nk[s]
+            if: k = 20
+                PutInd\of(level)
+                VName\put(na[s])
+                Put\text(" :")
+                TyName\put(vt[na[s]])
+                if: forms = 2
+                    Put\text("\n")
+                    PutInd\of(level + 1)
+                else:
+                    Put\text(" ")
+                EmX\of(nb[s] 0)
+                Put\text("\n")
+            if: k = 21
+                PutInd\of(level)
+                VName\put(na[s])
+                Put\text(" ")
+                if: nc[s] = 0
+                    Put\text(":=")
+                else:
+                    OpText\put(nc[s])
+                    Put\text("=")
+                Put\text(" ")
+                EmX\of(nb[s] 0)
+                Put\text("\n")
+            if: k = 22
+                PutInd\of(level)
+                if: nc[s] = 3
+                    Put\text("++")
+                if: nc[s] = 4
+                    Put\text("--")
+                VName\put(na[s])
+                if: nc[s] = 1
+                    Put\text("++")
+                if: nc[s] = 2
+                    Put\text("--")
+                Put\text("\n")
+            if: k = 23
+                PutInd\of(level)
+                Put\text("if: ")
+                EmX\of(na[s] 0)
+                Put\text("\n")
+                EmS\list(nb[s] (level + 1))
+                if: nd[s] != 0
+                    PutInd\of(level)
+                    Put\text("else:\n")
+                    EmS\list(nd[s] (level + 1))
+            if: k = 24
+                PutInd\of(level)
+                VName\put(na[s])
+                Put\text(" := 0\n")
+                PutInd\of(level)
+                Put\text("while: ")
+                if: (G\style % 3) = 1
+                    VName\put(na[s])
+                    Put\text(" < ")
+                    PutN\of(nc[s])
+                    if: nd[s] != 0
+                        Put\text(" && ")
+                        EmX\of(nd[s] 26)
+                else:
+                    if: nd[s] != 0
+                        Put\text("((")
+                    else:
+                        Put\text("(")
+                    VName\put(na[s])
+                    Put\text(" < ")
+                    PutN\of(nc[s])
+                    Put\text(")")
+                    if: nd[s] != 0
+                        Put\text(" && ")
+                        EmX\of(nd[s] 26)
+                        Put\text(")")
+                Put\text("\n")
+                PutInd\of(level + 1)
+                VName\put(na[s])
+                Put\text("++\n")
+                EmS\list(nb[s] (level + 1))
+            if: k = 25
+                PutInd\of(level)
+                if: forms = 1
+                    Put\text("return(")
+                    EmX\of(na[s] 0)
+                    Put\text(")\n")
+                else:
+                    if: forms = 2
+                        Put\text("return:\n")
+                        PutInd\of(level + 1)
+                    else:
+                        Put\text("return: ")
+                    EmX\of(na[s] 0)
+                    Put\text("\n")
+            if: k = 26
+                PutInd\of(level)
+                Put\text("break\n")
+            if: k = 27
+                PutInd\of(level)
+                Put\text("continue\n")
+            s := nx[s]
+
+# a method: its group with the inputs and the result, then its body under the name f
+EmM:
+    m :int
+    of:
+        vt :@int G\vt
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        mnloc :@int G\mnloc
+        mncnt :@int G\mncnt
+        mret :@int G\mret
+        mbody :@int G\mbody
+        MName\put(m)
+        Put\text(":\n")
+        i :int 0
+        if: ((G\style / 9) % 4) = 3
+            # the inputs of one TYPE that stand side by side are one group; the order of the inputs stays
+            while: i < mnin[m]
+                Put\text("    ")
+                TyName\put(vt[mvar[m] + i])
+                Put\text(":")
+                j :int i
+                while: j < mnin[m] && vt[mvar[m] + j] = vt[mvar[m] + i]
+                    Put\text(" ")
+                    VName\put(mvar[m] + j)
+                    j := j + 1
+                Put\text("\n")
+                i := j
+        else:
+            while: i < mnin[m]
+                Put\text("    ")
+                VName\put(mvar[m] + i)
+                Put\text(" :")
+                TyName\put(vt[mvar[m] + i])
+                Put\text("\n")
+                i := i + 1
+        Put\text("    return: ")
+        TyName\put(mret[m])
+        Put\text("\n    f:\n")
+        i := 0
+        while: i < mncnt[m]
+            Put\text("        ")
+            VName\put(mvar[m] + mnin[m] + mnloc[m] + i)
+            Put\text(" :int 0\n")
+            i := i + 1
+        EmS\list(mbody[m] 2)
+
+# an actual of a call of the root, as a literal of the input's TYPE: a negative number is the negation of a literal, the lowest longlong is
+# written as a difference, a number above 2147483647 says its TYPE by a suffix
+EmArg:
+    v :ulonglong
+    t :int
+    of:
+        if: TyS\of(t) != 0 && Neg64\of(v) != 0
+            if: v = 9223372036854775808ULL
+                Put\text("(-9223372036854775807LL - 1LL)")
+                return
+            mag :ulonglong (0ULL - v)
+            Put\text("-")
+            PutU\of(mag)
+            if: mag > 2147483647ULL
+                Put\text("LL")
+            return
+        PutU\of(v)
+        if: v > 2147483647ULL
+            if: TyS\of(t) != 0
+                Put\text("LL")
+            else:
+                if: v > 4294967295ULL
+                    Put\text("ULL")
+                else:
+                    Put\text("U")
+
+# the call number t of the root, as written in the copy whose letter is set
+EmCall:
+    t :int
+    of:
+        vt :@int G\vt
+        tm :@int G\tm
+        targ :@int G\targ
+        av :@ulonglong G\av
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        m :int tm[t]
+        actuals :int ((G\style / 3) % 3)
+        MName\put(m)
+        Put\text("\\f(")
+        i :int 0
+        while: i < mnin[m]
+            at :int i
+            if: actuals = 2
+                at := mnin[m] - 1 - i
+            if: i > 0
+                Put\text(", ")
+            if: actuals != 0
+                VName\put(mvar[m] + at)
+                Put\text(" := ")
+            EmArg\of(av[targ[t] + at] vt[mvar[m] + at])
+            i := i + 1
+        Put\text(")")
+
+# THE PROGRAM OF THE C ROAD AND OF THE INTERPRETER ROAD, one file. The methods stand in it twice. The copy C is called from compiled code, so the
+# translator writes its C. The copy I is called only by a letter (post), so it has no native and the interpreter runs it from the graph:
+# «In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists»
+# (html/LMX_semantics.en.md, 15.5.1). The program reads one number: -1 prints the answers of the copy C (lines `c <call> <answer>`), -2 those of the
+# copy I by one letter (lines `i <call> <answer>`), a call's number that one answer of the copy I alone.
+EmProgram:
+    of:
+        t :int 0
+        m :int 0
+        Put\text("include: \"<stdio.h>\"\n")
+        Put\text("Out:\n    done :int 0\n    sel :int 0\n")
+        t := 0
+        while: t < G\tn
+            Put\text("    r")
+            PutN\of(t)
+            Put\text(" :longlong 0\n")
+            t := t + 1
+        G\pfx := 67
+        m := 0
+        while: m < G\mn
+            EmM\of(m)
+            m := m + 1
+        G\pfx := 73
+        m := 0
+        while: m < G\mn
+            EmM\of(m)
+            m := m + 1
+        Put\text("Ask:\n    sel :int\n    take:\n")
+        t := 0
+        while: t < G\tn
+            Put\text("        if: ((sel < 0) || (sel = ")
+            PutN\of(t)
+            Put\text("))\n            Out\\r")
+            PutN\of(t)
+            Put\text(" := (cast: (longlong) (")
+            EmCall\of(t)
+            Put\text("))\n")
+            t := t + 1
+        Put\text("        Out\\done := 1\n")
+        Put\text("Main:\n    turns :int 0\n    return: int\n    go:\n")
+        Put\text("        me :@ Thread.ref_lmx\\current()\n")
+        Put\text("        Main\\turns := Main\\turns + 1\n")
+        Put\text("        if: Main\\turns = 1\n")
+        Put\text("            sel :int 0\n")
+        Put\text("            if: c.scanf(\"%d\" @sel) != 1\n")
+        Put\text("                return: 2\n")
+        Put\text("            Out\\sel := sel\n")
+        Put\text("            if: sel = -1\n")
+        G\pfx := 67
+        t := 0
+        while: t < G\tn
+            Put\text("                c.printf(\"c %d %lld\\n\" ")
+            PutN\of(t)
+            Put\text(" (cast: (longlong) (")
+            EmCall\of(t)
+            Put\text(")))\n")
+            t := t + 1
+        Put\text("                return: 0\n")
+        Put\text("            post:\n                ask:\n                    me\\Ask\\take(Out\\sel)\n")
+        Put\text("        if: Main\\turns < 400 && Out\\done = 0\n            sys.endturn()\n")
+        Put\text("        if: Out\\done = 0\n            return: 3\n")
+        t := 0
+        while: t < G\tn
+            Put\text("        if: Out\\sel < 0 || Out\\sel = ")
+            PutN\of(t)
+            Put\text("\n            c.printf(\"i %d %lld\\n\" ")
+            PutN\of(t)
+            Put\text(" Out\\r")
+            PutN\of(t)
+            Put\text(")\n")
+            t := t + 1
+        Put\text("        return: 0\nMain\\go()\n")
+
+# THE UNIT OF THE sys.translate ROAD: the copy C alone, an entry Pk for every call of the root, and a root that calls every entry so that the
+# translator, which follows calls, takes them all. It is read by fuzz/jit.lm2
+EmUnit:
+    of:
+        t :int 0
+        m :int 0
+        G\pfx := 67
+        while: m < G\mn
+            EmM\of(m)
+            m := m + 1
+        while: t < G\tn
+            Put\text("P")
+            PutN\of(t)
+            Put\text(":\n    return: longlong\n    run:\n        return: (cast: (longlong) (")
+            EmCall\of(t)
+            Put\text("))\n")
+            t := t + 1
+        Put\text("Pall:\n    return: int\n    run:\n")
+        t := 0
+        while: t < G\tn
+            Put\text("        P")
+            PutN\of(t)
+            Put\text("\\run()\n")
+            t := t + 1
+        Put\text("        return: 0\nPall\\run()\n")
+
+# the text gathered so far goes to a file; with a head, the line `<unit> <bytes> <entries>` goes before it (the form jit.lm2 reads)
+Save:
+    path :@char
+    unit :int
+    return: int
+    file:
+        f :@ c.fopen(path "wb")
+        if: f = 0
+            return: 2
+        if: unit >= 0
+            c.fprintf(f "%d %llu %d\n" unit (cast: (ulonglong) (G\len)) G\tn)
+        c.fwrite(G\out 1U G\len f)
+        c.fclose(f)
+        G\len := 0U
+        return: 0

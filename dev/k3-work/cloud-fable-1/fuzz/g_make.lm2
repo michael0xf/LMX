@@ -1,0 +1,393 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# THE GENERATOR OF RANDOM PROGRAMS, part 3: the making of the tree (cloud-fable-1, 26 December 2026).
+# Step 1 of START.md: integers of every size, operations and comparisons, conversions, if, while, local places, methods with inputs.
+
+# a number worth trying: the edges of the TYPEs and small numbers
+Edge:
+    return: ulonglong
+    of:
+        k :int Pick\of(22)
+        if: k = 0
+            return: 127ULL
+        if: k = 1
+            return: 128ULL
+        if: k = 2
+            return: 255ULL
+        if: k = 3
+            return: 256ULL
+        if: k = 4
+            return: 32767ULL
+        if: k = 5
+            return: 32768ULL
+        if: k = 6
+            return: 65535ULL
+        if: k = 7
+            return: 65536ULL
+        if: k = 8
+            return: 2147483647ULL
+        if: k = 9
+            return: 2147483648ULL
+        if: k = 10
+            return: 4294967295ULL
+        if: k = 11
+            return: 4294967296ULL
+        if: k = 12
+            return: 9223372036854775807ULL
+        if: k = 13
+            return: 9223372036854775808ULL
+        if: k = 14
+            return: 18446744073709551615ULL
+        if: k = 15
+            return: 31ULL
+        if: k = 16
+            return: 32ULL
+        if: k = 17
+            return: 63ULL
+        if: k = 18
+            return: 64ULL
+        if: k = 19
+            return: 1000ULL
+        if: k = 20
+            return: (Rng\next() >> 33ULL)
+        return: Rng\next()
+
+# a TYPE for a place: every size comes, int most often
+SomeType:
+    return: int
+    of:
+        if: Pick\of(100) < 30
+            return: 4
+        return: Pick\of(10)
+
+# a literal. Without a suffix it is at most 2147483647 and its TYPE is int in C99 and in any reading of the book's table of numeric TYPEs;
+# a greater one always says its TYPE by a suffix (U, L, UL, LL, ULL: html/LMX_grammar.en.md, 1.3)
+Lit:
+    return: int
+    make:
+        nt :@int G\nt
+        nv :@ulonglong G\nv
+        me :int Node\make(1 0 0 0)
+        r :int Pick\of(100)
+        v :ulonglong 0ULL
+        t :int 4
+        if: r < 45
+            v := (cast: (ulonglong) (Pick\of(17)))
+        else:
+            if: r < 75
+                v := (Edge\of() & 2147483647ULL)
+            else:
+                t := 5 + Pick\of(5)
+                v := Edge\of()
+                if: t = 5
+                    v := (v & 4294967295ULL)
+                if: t = 6 || t = 8
+                    v := (v & 9223372036854775807ULL)
+        nt[me] := t
+        nv[me] := v
+        return: me
+
+LitOf:
+    v :ulonglong
+    return: int
+    make:
+        nt :@int G\nt
+        nv :@ulonglong G\nv
+        me :int Node\make(1 0 0 0)
+        nt[me] := 4
+        nv[me] := v
+        return: me
+
+# a leaf: a place that can be read, or a literal, sometimes negated
+Leaf:
+    return: int
+    make:
+        mvar :@int G\mvar
+        if: G\avail > 0 && Pick\of(100) < 62
+            return: Node\make(2 (mvar[G\cur] + Pick\of(G\avail)) 0 0)
+        lit :int Lit\make()
+        if: Pick\of(100) < 18
+            return: Node\make(3 lit 0 1)
+        return: lit
+
+# an expression of at most the given depth
+Expr:
+    depth :int
+    return: int
+    make:
+        mnin :@int G\mnin
+        mlev :@int G\mlev
+        mplain :@int G\mplain
+        mvar :@int G\mvar
+        nx :@int G\nx
+        nt :@int G\nt
+        nd :@int G\nd
+        if: depth <= 0
+            return: Leaf\make()
+        r :int Pick\of(100)
+        if: r < 16
+            return: Leaf\make()
+        if: r < 70
+            k :int Pick\of(100)
+            op :int 1
+            if: k < 34
+                op := 1 + Pick\of(5)
+            else:
+                if: k < 54
+                    op := 6 + Pick\of(3)
+                else:
+                    if: k < 66
+                        op := 9 + Pick\of(2)
+                    else:
+                        if: k < 88
+                            op := 11 + Pick\of(6)
+                        else:
+                            op := 17 + Pick\of(2)
+            if: G\plain != 0 && (op = 4 || op = 5)
+                op := 6 + Pick\of(3)
+            left :int Expr\make(depth - 1)
+            right :int 0
+            if: op = 4 || op = 5
+                # a divisor that is seldom zero: a literal 1 .. 9, or anything with its lowest bit set
+                if: Pick\of(100) < 60
+                    right := LitOf\make((cast: (ulonglong) (1 + Pick\of(9))))
+                else:
+                    inner :int Expr\make(depth - 1)
+                    right := Node\make(4 inner LitOf\make(1ULL) 7)
+            else:
+                if: op = 9 || op = 10
+                    # a count that is seldom outside the width
+                    if: G\plain != 0 || Pick\of(100) < 75
+                        right := LitOf\make((cast: (ulonglong) (Pick\of(34))))
+                    else:
+                        right := Expr\make(depth - 1)
+                else:
+                    right := Expr\make(depth - 1)
+            return: Node\make(4 left right op)
+        if: r < 78
+            operand :int Expr\make(depth - 1)
+            return: Node\make(3 operand 0 (1 + Pick\of(4)))
+        if: r < 88
+            value :int Expr\make(depth - 1)
+            conv :int Node\make(6 value 0 0)
+            nt[conv] := Pick\of(10)
+            return: conv
+        if: r < 94
+            cond :int Expr\make(depth - 1)
+            yes :int Expr\make(depth - 1)
+            no :int Expr\make(depth - 1)
+            choice :int Node\make(5 cond yes 0)
+            nd[choice] := no
+            return: choice
+        if: G\cur > 0 && G\calls < 2
+            callee :int Pick\of(G\cur)
+            if: mlev[callee] <= 2 && (G\plain = 0 || mplain[callee] != 0)
+                G\calls := G\calls + 1
+                if: mlev[G\cur] < mlev[callee] + 1
+                    mlev[G\cur] := mlev[callee] + 1
+                first :int 0
+                last :int 0
+                i :int 0
+                while: i < mnin[callee]
+                    actual :int Expr\make(1)
+                    if: first = 0
+                        first := actual
+                    else:
+                        nx[last] := actual
+                    last := actual
+                    i := i + 1
+                return: Node\make(7 first 0 callee)
+        return: Leaf\make()
+
+# a place of the method being made that may be written: an input or a declared local
+Target:
+    return: int
+    of:
+        mvar :@int G\mvar
+        return: mvar[G\cur] + Pick\of(G\avail)
+
+# one statement; depth is how many bodies may still be nested in it
+Stmt:
+    depth :int
+    return: int
+    make:
+        nd :@int G\nd
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        mnloc :@int G\mnloc
+        r :int Pick\of(100)
+        # the order of the random numbers is written out: the place first, then the value
+        if: r < 36
+            plain_to :int Target\of()
+            return: Node\make(21 plain_to Expr\make(3) 0)
+        if: r < 50
+            op :int 1 + Pick\of(10)
+            if: G\plain != 0 && (op = 4 || op = 5)
+                op := 1 + Pick\of(3)
+            value :int 0
+            if: op = 4 || op = 5
+                value := LitOf\make((cast: (ulonglong) (1 + Pick\of(9))))
+            else:
+                if: op = 9 || op = 10
+                    value := LitOf\make((cast: (ulonglong) (Pick\of(20))))
+                else:
+                    value := Expr\make(2)
+            update_of :int Target\of()
+            return: Node\make(21 update_of value op)
+        if: r < 60
+            step_of :int Target\of()
+            return: Node\make(22 step_of 0 (1 + Pick\of(4)))
+        if: r < 78 && depth > 0
+            cond :int Expr\make(2)
+            body :int Block\make(depth - 1 (1 + Pick\of(3)))
+            branch :int Node\make(23 cond body 0)
+            if: Pick\of(100) < 40
+                nd[branch] := Block\make(depth - 1 (1 + Pick\of(2)))
+            return: branch
+        if: r < 90 && depth > 0 && G\loops < 3
+            counter :int Place\make(4 2 G\loops)
+            G\loops := G\loops + 1
+            more :int 0
+            if: Pick\of(100) < 30
+                more := Expr\make(2)
+            G\inloop := G\inloop + 1
+            loop_body :int Block\make(depth - 1 (1 + Pick\of(3)))
+            G\inloop := G\inloop - 1
+            loop :int Node\make(24 counter loop_body (1 + Pick\of(5)))
+            nd[loop] := more
+            return: loop
+        if: r < 95 && G\inloop > 0
+            leave :int Node\make(26 + Pick\of(2) 0 0 0)
+            return: Node\make(23 Expr\make(2) leave 0)
+        if: depth < 2
+            early :int Node\make(25 Expr\make(2) 0 0)
+            return: Node\make(23 Expr\make(2) early 0)
+        last_to :int Target\of()
+        return: Node\make(21 last_to Expr\make(3) 0)
+
+# a body of count statements; the first of them is returned
+Block:
+    depth :int
+    count :int
+    return: int
+    make:
+        nx :@int G\nx
+        first :int 0
+        last :int 0
+        i :int 0
+        while: i < count
+            s :int Stmt\make(depth)
+            if: first = 0
+                first := s
+            else:
+                nx[last] := s
+            last := s
+            i := i + 1
+        return: first
+
+# one method: inputs, locals with their first values, a body, a last return
+Method:
+    make:
+        nx :@int G\nx
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        mnloc :@int G\mnloc
+        mncnt :@int G\mncnt
+        mret :@int G\mret
+        mbody :@int G\mbody
+        mlev :@int G\mlev
+        mplain :@int G\mplain
+        m :int G\mn
+        G\cur := m
+        G\plain := (cast: (int) (Pick\of(100) < 50))
+        mplain[m] := G\plain
+        G\loops := 0
+        G\inloop := 0
+        G\calls := 0
+        mvar[m] := G\vn
+        mlev[m] := 1
+        nin :int Pick\of(4)
+        nloc :int 1 + Pick\of(4)
+        mnin[m] := nin
+        mnloc[m] := nloc
+        mret[m] := SomeType\of()
+        i :int 0
+        while: i < nin
+            Place\make(SomeType\of() 0 i)
+            i := i + 1
+        i := 0
+        while: i < nloc
+            Place\make(SomeType\of() 1 i)
+            i := i + 1
+        G\avail := nin
+        first :int 0
+        last :int 0
+        i := 0
+        while: i < nloc
+            decl :int Node\make(20 (mvar[m] + nin + i) Expr\make(3) 0)
+            if: first = 0
+                first := decl
+            else:
+                nx[last] := decl
+            last := decl
+            G\avail := G\avail + 1
+            i := i + 1
+        body :int Block\make(2 (2 + Pick\of(5)))
+        nx[last] := body
+        while: nx[last] != 0
+            last := nx[last]
+        final :int Node\make(25 Expr\make(3) 0 0)
+        nx[last] := final
+        mbody[m] := first
+        mncnt[m] := G\loops
+        G\mn := G\mn + 1
+
+# an actual of a call of the root: an edge of the input's TYPE or a small number, positive or negative
+Actual:
+    t :int
+    return: ulonglong
+    of:
+        r :int Pick\of(100)
+        v :ulonglong 0ULL
+        if: r < 35
+            v := (cast: (ulonglong) (Pick\of(10)))
+        else:
+            if: r < 55
+                v := (0ULL - (cast: (ulonglong) (1 + Pick\of(9))))
+            else:
+                v := Edge\of()
+                if: Pick\of(100) < 30
+                    v := (0ULL - v)
+        return: Fit\of(v t)
+
+# the whole program: methods, and the calls of the root with their actuals
+Program:
+    methods :int
+    calls :int
+    make:
+        vt :@int G\vt
+        tm :@int G\tm
+        targ :@int G\targ
+        av :@ulonglong G\av
+        mvar :@int G\mvar
+        mnin :@int G\mnin
+        i :int 0
+        while: i < methods
+            Method\make()
+            i := i + 1
+        m :int 0
+        while: m < methods
+            k :int 0
+            while: k < calls
+                t :int G\tn
+                tm[t] := m
+                targ[t] := G\avn
+                j :int 0
+                while: j < mnin[m]
+                    av[G\avn] := Actual\of(vt[mvar[m] + j])
+                    G\avn := G\avn + 1
+                    j := j + 1
+                G\tn := G\tn + 1
+                k := k + 1
+            m := m + 1

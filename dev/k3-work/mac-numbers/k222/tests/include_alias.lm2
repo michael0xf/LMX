@@ -3,4 +3,6 @@ include: "include_alias.inc/shapes.lm2"
 IncludeAlias:
     return: int
     run:
-        return: shapes.Alias\use\run()
+        kept :int shapes.Alias\use\keep()
+        got :int shapes.Alias\use\run()
+        return: kept + got - 42

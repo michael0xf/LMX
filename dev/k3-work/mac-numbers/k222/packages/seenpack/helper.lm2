@@ -1,5 +1,6 @@
-# what a package includes stands on the system's side as the package does: the kernel's names are seen bare here
+# what a package includes stands on the system's side as the package does: a root of the kernel is named bare here (`Arrays\…`)
 Copies:
+    import: @layout
     Pair:
         a :int 7
         b :int 0
@@ -7,8 +8,8 @@ Copies:
     made:
         return: int
         one:
-            model :@KernelLmx (cast: (@KernelLmx) @Pair)
-            state :@Pair (cast: (@Pair) Arrays.duplicate_fields_to_ref_lmx\made(model))
-            if: state = 0
+            item :@Pair 0
+            item := (cast: (@Pair) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(Copies\Pair))))
+            if: item = 0
                 return: 0
-            return: state\a
+            return: item\a

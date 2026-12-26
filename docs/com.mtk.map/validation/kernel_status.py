@@ -48,7 +48,11 @@ def check(tool, graph, case):
             prefix = '/*@ definition l_lm_program__' + name.split('\\')[0][:18]
             result = 'C' if prefix in (root/'bin/lmx.c').read_text() else 'check C'
         else:
-            result = str(run.returncode) + ' ' + ' '.join(log[:2])
+            # The walk may fall back to the whole graph before reporting
+            # the actual method and source of the refusal.
+            while len(log) > 2 and log[0].strip() == 'every method is walked, for:':
+                log = log[2:]
+            result = ' '.join([str(run.returncode), *log[:2]])
         return '\t'.join([module, name, result])
 
 

@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        a :@[]@ (copy(()))
+        return: length(a) != 0

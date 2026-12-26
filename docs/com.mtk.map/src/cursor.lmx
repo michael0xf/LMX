@@ -323,23 +323,23 @@ MapCursorAnnotationsAt:
         return: result
 
 MapSpanCreate:
-    document :@
+    document :@MapDocumentModel
     begin :int
     end :int
-    return: @
+    return: @MapSpanModel
     create:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > document\count
             throw: MapFailure("child document range")
-        start :@ MapStorage\locate(document, begin, 1)
-        finish :@ MapStorage\locate(document, end, 1)
-        head :@ MapCursor\prepare(document, start\leaf, start\slot, 0)
-        tail :@ MapCursor\prepare(document, finish\leaf, finish\slot, 1)
+        start :@MapLocationModel MapStorage\locate(document, begin, 1)
+        finish :@MapLocationModel MapStorage\locate(document, end, 1)
+        head :@MapCursorModel MapCursor\prepare(document, start\leaf, start\slot, 0)
+        tail :@MapCursorModel MapCursor\prepare(document, finish\leaf, finish\slot, 1)
         return: MapSpan\publish(document, head, tail)
 
 MapSpanBounds:
-    span :@
-    return: @
+    span :@MapSpanModel
+    return: @MapSpanModel
     bounds:
         throws: copy(@MapThrows)
         MapCursor\check(span\head)
@@ -351,7 +351,7 @@ MapSpanBounds:
         return: span
 
 MapSpanLength:
-    span :@
+    span :@MapSpanModel
     return: int
     length:
         throws: copy(@MapThrows)
@@ -359,7 +359,7 @@ MapSpanLength:
         return: MapCursor\position(span\tail) - MapCursor\position(span\head)
 
 MapSpanParentPosition:
-    span :@
+    span :@MapSpanModel
     position :int
     allowEnd :int 0
     return: int
@@ -371,7 +371,7 @@ MapSpanParentPosition:
         return: MapSize\sum(MapCursor\position(span\head), position, span\document\scope\limit)
 
 MapSpanItemAt:
-    span :@
+    span :@MapSpanModel
     position :int
     return: @
     itemAt:
@@ -379,20 +379,20 @@ MapSpanItemAt:
         return: MapTree\itemAt(span\document, MapSpan\parentPosition(span, position))
 
 MapSpanCursor:
-    span :@
+    span :@MapSpanModel
     position :int
     bias :int 1
-    return: @
+    return: @MapCursorModel
     cursor:
         throws: copy(@MapThrows)
         at :int MapSpan\parentPosition(span, position, 1)
-        cursor :@ MapCursor\create(span\document, at, bias)
+        cursor :@MapCursorModel MapCursor\create(span\document, at, bias)
         cursor\scope := span
         return: cursor
 
 MapSpanLocalPosition:
-    span :@
-    cursor :@
+    span :@MapSpanModel
+    cursor :@MapCursorModel
     return: int
     localPosition:
         throws: copy(@MapThrows)
@@ -407,7 +407,7 @@ MapSpanLocalPosition:
         return: at - begin
 
 MapSpanInsert:
-    span :@
+    span :@MapSpanModel
     position :int
     value :@
     return: @
@@ -417,7 +417,7 @@ MapSpanInsert:
         return: MapTree\insert(span\document, at, value)
 
 MapSpanErase:
-    span :@
+    span :@MapSpanModel
     begin :int
     end :int
     return: int
@@ -430,7 +430,7 @@ MapSpanErase:
         return: MapTree\erase(span\document, first, last)
 
 MapSpanSnapshot:
-    span :@
+    span :@MapSpanModel
     return: @
     snapshot:
         throws: copy(@MapThrows)
@@ -545,17 +545,17 @@ MapCursor:
 # The caller already proved the pair's order while consuming one source stream.
 # Full bounds queries remain available; construction itself never rescans prefix.
 MapSpanCreateAt:
-    headCursor :@
-    tailCursor :@
-    return: @
+    headCursor :@MapCursorModel
+    tailCursor :@MapCursorModel
+    return: @MapSpanModel
     createAt:
         throws: copy(@MapThrows)
         MapCursor\check(headCursor)
         MapCursor\check(tailCursor)
         if: headCursor\document != tailCursor\document
             throw: MapFailure("child boundaries belong to different documents")
-        head :@ MapCursor\prepareAt(headCursor, 0)
-        tail :@ MapCursor\prepareAt(tailCursor, 1)
+        head :@MapCursorModel MapCursor\prepareAt(headCursor, 0)
+        tail :@MapCursorModel MapCursor\prepareAt(tailCursor, 1)
         return: MapSpan\publish(headCursor\document, head, tail)
 
 MapSpan:
@@ -611,15 +611,15 @@ MapCursorPrepareAt:
         return: result
 
 MapSpanPublish:
-    document :@
-    head :@
-    tail :@
-    return: @
+    document :@MapDocumentModel
+    head :@MapCursorModel
+    tail :@MapCursorModel
+    return: @MapSpanModel
     publish:
         throws: copy(@MapThrows)
         if: head\registered != 0 || tail\registered != 0 || head\document != document || tail\document != document
             throw: MapFailure("child publication requires prepared anchors")
-        span :@ (merge(@MapSpanModel, ()))
+        span :@MapSpanModel (merge(@MapSpanModel, ()))
         span\id := MapTree\allocateId(document)
         span\document := document
         span\head := head

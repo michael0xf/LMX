@@ -1,6 +1,59 @@
-# Mix на Tool 220 · 26 декабря
+# Mix на Tool 221 · 26 декабря
 
-## Что работает без подстановок
+## Снимки, разрез и метки
+
+Использован Linux seed из `aaf9b20df`, ядро `18faae8e54`. В корне
+репозитория задайте в `TOOL` путь к исполняемому файлу `lmx` этого ядра.
+
+```sh
+N=docs/com.mtk.map/validation/native
+sh "$N/check_storage.sh" "$TOOL"
+sh "$N/check_marks.sh" "$TOOL"
+```
+
+[Проверка снимка](../validation/native/storage_codec.lm2) передаёт в новую
+арену записи формата 2 через стандартный текст. В 100 воспроизводимых
+случаях слева и справа от разреза передаются тег и две его метки.
+Проверяются местные координаты, обе обратные ссылки по номерам и
+побайтовое совпадение повторной записи. Точка разреза принадлежит
+только правой стороне. Последняя точка документа допустима.
+
+[Проверка открытых меток](../validation/native/mark_index.lm2) вызывает
+`MapMarkOpen`, `MapMarkFindOpen` и `MapMarkUnlink` из [anchors.lmx](anchors.lmx).
+Для 100 одновременно открытых меток проверены приоритет явного номера,
+выбор последней метки по ключу и по общему порядку, удаление из середины
+обеих цепочек. Отсутствующий ключ при поиске не создаёт новую запись.
+Проверка прошла с TinyCC и GCC.
+
+Остаются два сквозных сценария. Первый начинается с живого документа,
+вызывает `MapSnapshotExport` или `MapCutExport` и восстанавливает граф
+через `MapSnapshotImport` и `MapRestoreAnchors`. Второй проходит весь
+документ через `MapMarkScan` и создаёт теги при закрытии пар в `MapMarkClose`.
+Проверки отдельных записей и индекса охватывают только части этих сценариев.
+
+### Отдельные пробы для ядра
+
+Вызов `sh "$N/probe_vectors.sh" "$TOOL"` проверяет каждую форму отдельно.
+При отказе скрипт продолжает остальные пробы и возвращает ненулевой код.
+Каждый файл ниже служит отдельной программой с вызовом `Probe\run()`.
+
+| Проба | Где нужна | Код и сообщение Tool 221 |
+| --- | --- | --- |
+| [copy(())](../validation/native/probes/empty.lm2) | Создание пустого вектора | 15 · `A group that holds several values here is not written yet. a` |
+| [sys.resize](../validation/native/probes/resize.lm2) | Вставка в вектор, сохранение имени | 11 · `the sys operations are not written in this slice (section 7l)` |
+| [merge двух моделей](../validation/native/probes/merge.lm2) | Объединение Item с Tag или Var | 15 · `a merge of two sources in code Item` |
+
+[Опись методов](../validation/kernel_status.py) теперь пропускает повторяющиеся
+пары строк о полном обходе графа перед сообщением об ошибке. Для проверки
+перевода каждого метода без запуска искусственного вызова используйте
+
+```sh
+python3 -B docs/com.mtk.map/validation/kernel_status.py "$TOOL" --match 'Map(SnapshotExport|RestoreAnchors|CutCapture|CutExport|MarkOpen|MarkClose|MarkScan)'
+```
+
+## Результаты на Tool 220 · 26 декабря
+
+### Что работает без подстановок
 
 [Проверка](../validation/native/check_forms.sh) читает все 18 исходников в порядке
 загрузки библиотеки, собирает и запускает [тест](../validation/native/mix_forms.lm2).

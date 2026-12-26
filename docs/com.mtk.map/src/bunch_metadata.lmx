@@ -63,7 +63,8 @@ MapCutCoordinates:
 
 MapCutCapture:
     plan :@MapCutAdmission
-    item :@
+    # The shared Item part of tags, attributes and marks owns both cursors.
+    item :@MapItemModel
     position :int
     isMark :int 0
     capture:
@@ -82,7 +83,9 @@ MapTagCutPrepare:
     return: @
     prepare:
         throws: copy(@MapThrows)
-        if: position < 0 || position > MapTree\length(document) || document\txDepth != 0
+        if: position < 0
+            throw: MapFailure("metadata cut position")
+        if: position > MapTree\length(document) || document\txDepth != 0
             throw: MapFailure("metadata cut position")
         current :@ document\first
         while: current != MapNil
@@ -122,7 +125,7 @@ MapTagCutPrepare:
             i += 1
         i := 0
         while: i < MapVector\size(plan\scopes)
-            scope :@ MapVector\get(plan\scopes, i)
+            scope :@MapSpanModel MapVector\get(plan\scopes, i)
             if: scope\document != document
                 throw: MapFailure("cut contains a foreign document scope")
             a :int MapCursor\position(scope\head)
@@ -135,7 +138,7 @@ MapTagCutPrepare:
         # the new local document boundary. A broader profile needs a handle.
         i := 0
         while: i < MapVector\size(plan\rows)
-            row :@ MapVector\get(plan\rows, i)
+            row :@MapCutRow MapVector\get(plan\rows, i)
             isMark :int row\isMark
             if: isMark != 0
                 mark :@ row\item
@@ -168,12 +171,12 @@ MapTagCutApply:
     return: @
     split:
         throws: copy(@MapThrows)
-        plan :@ MapTagCutPrepare\prepare(document, position)
+        plan :@MapCutAdmission MapTagCutPrepare\prepare(document, position)
         # Capture scope coordinates before the raw cut changes the local bases.
         scopes :@ MapVector\create()
         i :int 0
         while: i < MapVector\size(plan\scopes)
-            scope :@ MapVector\get(plan\scopes, i)
+            scope :@MapSpanModel MapVector\get(plan\scopes, i)
             row :@MapCutRow (merge(@MapCutRow, ()))
             row\item := scope
             row\begin := MapCursor\position(scope\head)
@@ -184,8 +187,8 @@ MapTagCutApply:
         target :@ MapTree\splitBunch(document, position, plan)
         i := 0
         while: i < MapVector\size(scopes)
-            row :@ MapVector\get(scopes, i)
-            scope :@ row\item
+            row :@MapCutRow MapVector\get(scopes, i)
+            scope :@MapSpanModel row\item
             owner :@ document
             offset :int 0
             if: row\right != 0
@@ -198,7 +201,7 @@ MapTagCutApply:
             i += 1
         i := 0
         while: i < MapVector\size(plan\rows)
-            row :@ MapVector\get(plan\rows, i)
+            row :@MapCutRow MapVector\get(plan\rows, i)
             item :@ row\item
             owner :@ document
             offset :int 0

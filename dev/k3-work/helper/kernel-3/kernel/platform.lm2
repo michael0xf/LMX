@@ -70,11 +70,252 @@ immutable:
             exit:
                 c.exit(code)
             ---
+        # TEXT FROM THE SYSTEM, BY HAND, THE SAME ON EVERY SYSTEM. Windows gives the command line and the environment as UTF-16 (two bytes to
+        # a unit, low byte first); the kernel keeps every text as UTF-8. These groups are NOT under `os:`: a Linux run tests them (rows_args), and
+        # only the calls of the system itself are in the branches. A pair of surrogates is one code point of four bytes; an unpaired surrogate
+        # becomes U+FFFD (EF BF BD). A zero unit ends a text. Names are compared without regard to case for ASCII letters only (A to Z)
+        utf16_unit:
+            wide :@char
+            at :size_t
+            return: int
+            value:
+                low :size_t at * 2U
+                high :size_t low + 1U
+                first :int (cast: (int) wide[low])
+                second :int (cast: (int) wide[high])
+                if: first < 0
+                    first := first + 256
+                if: second < 0
+                    second := second + 256
+                return: first + 256 * second
+            ---
+        wide_put:
+            buffer :@char
+            at :size_t
+            unit :int
+            put:
+                low :size_t at * 2U
+                high :size_t low + 1U
+                buffer[low] := (cast: (char) (unit % 256))
+                buffer[high] := (cast: (char) (unit / 256))
+            ---
+        utf16:
+            wide :@char
+            start :size_t
+            return: @char
+            to_utf8:
+                stop :size_t start
+                while: Platform\utf16_unit\value(wide stop) != 0
+                    stop := stop + 1U
+                out :@char (cast: (@char) Memory\count_size\allocate((stop - start) * 3U + 1U, 1U))
+                if: out = 0
+                    return: 0
+                at :size_t start
+                put :size_t 0U
+                while: at < stop
+                    code :int Platform\utf16_unit\value(wide at)
+                    at := at + 1U
+                    if: code >= 55296 && code <= 56319 && at < stop
+                        second :int Platform\utf16_unit\value(wide at)
+                        if: second >= 56320 && second <= 57343
+                            code := 65536 + (code - 55296) * 1024 + (second - 56320)
+                            at := at + 1U
+                        else:
+                            code := 65533
+                    else:
+                        if: code >= 55296 && code <= 57343
+                            code := 65533
+                    if: code < 128
+                        out[put] := (cast: (char) code)
+                        put := put + 1U
+                    else:
+                        if: code < 2048
+                            out[put] := (cast: (char) (192 + code / 64))
+                            out[put + 1U] := (cast: (char) (128 + code % 64))
+                            put := put + 2U
+                        else:
+                            if: code < 65536
+                                out[put] := (cast: (char) (224 + code / 4096))
+                                out[put + 1U] := (cast: (char) (128 + (code / 64) % 64))
+                                out[put + 2U] := (cast: (char) (128 + code % 64))
+                                put := put + 3U
+                            else:
+                                out[put] := (cast: (char) (240 + code / 262144))
+                                out[put + 1U] := (cast: (char) (128 + (code / 4096) % 64))
+                                out[put + 2U] := (cast: (char) (128 + (code / 64) % 64))
+                                out[put + 3U] := (cast: (char) (128 + code % 64))
+                                put := put + 4U
+                out[put] := (cast: (char) 0)
+                return: out
+            ---
+        wide_words:
+            wide :@char
+            return: @@char
+            split:
+                # the command line by the rules of the MS C runtime, as documented for parsing C command lines: a word ends at a space or a tab
+                # outside quotes. A quote toggles the quoted state; two quotes inside quotes give one quote and stay quoted. 2n backslashes before
+                # a quote give n backslashes, and the quote toggles; 2n+1 backslashes give n backslashes and a quote taken as it is; a backslash not
+                # before a quote is taken as it is. The words come back as UTF-8 in a zero-ended vector, as argv does
+                stop :size_t 0U
+                while: Platform\utf16_unit\value(wide stop) != 0
+                    stop := stop + 1U
+                words :@@char (cast: (@@char) Memory\count_size\allocate(stop + 2U, sizeof(@)))
+                if: words = 0
+                    return: 0
+                buffer :@char (cast: (@char) Memory\count_size\allocate((stop + 1U) * 2U, 1U))
+                if: buffer = 0
+                    Memory\address\free(words)
+                    return: 0
+                at :size_t 0U
+                count :size_t 0U
+                more :int 1
+                while: more != 0
+                    while: Platform\utf16_unit\value(wide at) = 32 || Platform\utf16_unit\value(wide at) = 9
+                        at := at + 1U
+                    if: Platform\utf16_unit\value(wide at) = 0
+                        more := 0
+                    else:
+                        k :size_t 0U
+                        inside :int 0
+                        scanning :int 1
+                        while: scanning != 0
+                            unit :int Platform\utf16_unit\value(wide at)
+                            if: unit = 0 || (inside = 0 && (unit = 32 || unit = 9))
+                                scanning := 0
+                            else:
+                                if: unit = 92
+                                    slashes :size_t 0U
+                                    while: Platform\utf16_unit\value(wide at) = 92
+                                        slashes := slashes + 1U
+                                        at := at + 1U
+                                    if: Platform\utf16_unit\value(wide at) = 34
+                                        emitted :size_t 0U
+                                        while: emitted < slashes / 2U
+                                            Platform\wide_put\put(buffer k 92)
+                                            k := k + 1U
+                                            emitted := emitted + 1U
+                                        if: slashes % 2U = 1U
+                                            Platform\wide_put\put(buffer k 34)
+                                            k := k + 1U
+                                            at := at + 1U
+                                    else:
+                                        emitted :size_t 0U
+                                        while: emitted < slashes
+                                            Platform\wide_put\put(buffer k 92)
+                                            k := k + 1U
+                                            emitted := emitted + 1U
+                                else:
+                                    if: unit = 34
+                                        if: inside != 0 && Platform\utf16_unit\value(wide (at + 1U)) = 34
+                                            Platform\wide_put\put(buffer k 34)
+                                            k := k + 1U
+                                            at := at + 2U
+                                        else:
+                                            inside := 1 - inside
+                                            at := at + 1U
+                                    else:
+                                        Platform\wide_put\put(buffer k unit)
+                                        k := k + 1U
+                                        at := at + 1U
+                        Platform\wide_put\put(buffer k 0)
+                        word :@char Platform\utf16\to_utf8(buffer 0U)
+                        if: word = 0
+                            Memory\address\free(words)
+                            Memory\address\free(buffer)
+                            return: 0
+                        words[count] := word
+                        count := count + 1U
+                words[count] := (cast: (@char) 0)
+                Memory\address\free(buffer)
+                return: words
+            block:
+                # an environment block: a text is a run of units up to a zero unit, and an empty text (two zero units in a row) ends the block
+                more :int 1
+                at :size_t 0U
+                texts :size_t 0U
+                while: more != 0
+                    if: Platform\utf16_unit\value(wide at) = 0
+                        more := 0
+                    else:
+                        texts := texts + 1U
+                        while: Platform\utf16_unit\value(wide at) != 0
+                            at := at + 1U
+                        at := at + 1U
+                table :@@char (cast: (@@char) Memory\count_size\allocate(texts + 1U, sizeof(@)))
+                if: table = 0
+                    return: 0
+                at := 0U
+                more := 1
+                k :size_t 0U
+                while: more != 0
+                    if: Platform\utf16_unit\value(wide at) = 0
+                        more := 0
+                    else:
+                        text :@char Platform\utf16\to_utf8(wide at)
+                        if: text = 0
+                            Memory\address\free(table)
+                            return: 0
+                        table[k] := text
+                        k := k + 1U
+                        while: Platform\utf16_unit\value(wide at) != 0
+                            at := at + 1U
+                        at := at + 1U
+                table[k] := (cast: (@char) 0)
+                return: table
+            ---
+        argv_count:
+            argv :@@char
+            return: int
+            count:
+                total :int 0
+                if: argv = 0
+                    return: 0
+                while: argv[total] != 0
+                    total := total + 1
+                return: total
+            ---
+        env_name:
+            entry :@char
+            name :@char
+            count :size_t
+            return: int
+            same:
+                at :size_t 0U
+                while: at < count
+                    first :int (cast: (int) entry[at])
+                    second :int (cast: (int) name[at])
+                    if: first >= 65 && first <= 90
+                        first := first + 32
+                    if: second >= 65 && second <= 90
+                        second := second + 32
+                    if: first != second
+                        return: 0
+                    at := at + 1U
+                return: 1
+            ---
+        env_text:
+            table :@@char
+            name :@char
+            return: @char
+            lookup:
+                if: table = 0 || name = 0
+                    return: 0
+                length_of :size_t Memory\text\measure(name)
+                if: length_of = 0U
+                    return: 0
+                index :size_t 0U
+                while: table[index] != 0
+                    entry :@char table[index]
+                    if: Platform\env_name\same(entry name length_of) != 0 && entry[length_of] = 61
+                        return: entry + length_of + 1U
+                    index := index + 1U
+                return: 0
+            ---
         name:
             name :@char
             return: @char
             environment:
-                return: c.getenv(name)
+                return: Platform\env_table\value(name)
             ---
         path_mode:
             path :@char
@@ -429,6 +670,38 @@ immutable:
                     # 0 written, 1 not
                     write:
                         return: (cast: (int) (c.TlsSetValue(c.lm_tls_key block) = 0))
+                    ---
+                # the command line and the environment of Windows: read once, as UTF-16, and turned into UTF-8 by the common groups above
+                arguments:
+                    argc :int
+                    argv :@@char
+                    return: @@char
+                    vector:
+                        line :@char (cast: (@char) c.GetCommandLineW())
+                        if: line = 0
+                            return: 0
+                        return: Platform\wide_words\split(line)
+                    ---
+                env_fill:
+                    return: int
+                    fill:
+                        env_block :@c.WCHAR (cast: (@c.WCHAR) c.GetEnvironmentStringsW())
+                        if: env_block = 0
+                            c.lm_env_vector := 0
+                            return: 0
+                        table :@@char Platform\wide_words\block((cast: (@char) env_block))
+                        c.FreeEnvironmentStringsW(env_block)
+                        if: table = 0
+                            return: 1
+                        c.lm_env_vector := table
+                        return: 0
+                    ---
+                env_table:
+                    name :@char
+                    return: @char
+                    value:
+                        table :@@char (cast: (@@char) c.lm_env_vector)
+                        return: Platform\env_text\lookup(table name)
                     ---
                 # the names reach the system as UTF-16 (the W functions); the program and the kernel keep them as UTF-8: text_wide turns UTF-8
                 # into UTF-16 and wide_text back, each result is a new allocation that the caller frees
@@ -948,6 +1221,24 @@ immutable:
                     return: @
                     open_directory:
                         return: c.opendir(path)
+                    ---
+                arguments:
+                    argc :int
+                    argv :@@char
+                    return: @@char
+                    vector:
+                        return: argv
+                    ---
+                env_fill:
+                    return: int
+                    fill:
+                        return: 0
+                    ---
+                env_table:
+                    name :@char
+                    return: @char
+                    value:
+                        return: c.getenv(name)
                     ---
                 # the full path of a name: a new string, which the caller frees with Memory\address\free. The links are followed (realpath
                 # is the system's own answer); 0 where the path does not exist

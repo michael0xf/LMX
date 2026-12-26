@@ -1,0 +1,248 @@
+# rows_args: the text the kernel takes from Windows, by hand, the same on every system (platform.lm2: wide_words, utf16, env_text, the
+# name of the environment). The inputs are written as Windows gives them: UTF-16, two bytes to a unit, low byte first. In the
+# command-line checks a space is _, a tab is #, a quote is ~ and a backslash is ^; every other character is itself. In an environment
+# block an entry ends at |, and the block ends with an empty entry. The expected words are separated by |, and their number is given.
+# The run sets LMX_ROWS_NAME to "папка проба" (UTF-8) before the check. Exit 0 when every check passes; otherwise the exit is the sum of
+# the bits of the failed checks, each bit at most once:
+#      1  a command line does not split into the words it should (their number, or the bytes of a word)
+#      2  an environment block does not give its entries, or a name is not found, or a found name gives another value
+#      4  a text of UTF-16 does not become the UTF-8 it should (Cyrillic, a pair of surrogates, a lone surrogate, ASCII)
+#      8  the environment read through sys.platform\name\environment is not the value the run sets in LMX_ROWS_NAME
+Rows:
+    import: @layout
+    return: int
+    run:
+        code :int 0
+        words_ok :int 1
+        if: Rows\words_check\run("" "" 0) = 0
+            words_ok := 0
+        if: Rows\words_check\run("a_b__c" "a|b|c" 3) = 0
+            words_ok := 0
+        if: Rows\words_check\run("_a#b_" "a|b" 2) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~a b~ c" "a b|c" 2) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~~" "" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("a^^~b_c" "a^b c" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~a^^~ b" "a^|b" 2) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~he said ~~yes~~~" "he said ~yes~" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~C:^dir^^~ x" "C:^dir^|x" 2) = 0
+            words_ok := 0
+        if: Rows\words_check\run("a^~b" "a~b" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("~a b" "a b" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("^a" "^a" 1) = 0
+            words_ok := 0
+        if: Rows\words_check\run("a#b" "a|b" 2) = 0
+            words_ok := 0
+        if: Rows\words_check\run("a~" "a" 1) = 0
+            words_ok := 0
+        if: words_ok = 0
+            code := code + 1
+        blocks_ok :int 1
+        if: Rows\block_check\run("FOO=bar|LMX_ROWS_NAME=x" 2) = 0
+            blocks_ok := 0
+        if: blocks_ok = 0
+            code := code + 2
+        utf16_ok :int 1
+        if: Rows\utf16_check\run() = 0
+            utf16_ok := 0
+        if: utf16_ok = 0
+            code := code + 4
+        env_ok :int 1
+        if: Rows\env_check\run() = 0
+            env_ok := 0
+        if: env_ok = 0
+            code := code + 8
+        return: code
+    units:
+        text :@char
+        return: @char
+        of:
+            # the mini text as UTF-16 units, low byte first, and the zero unit at its end
+            length_of :size_t sys.memory\text\measure(text)
+            buffer :@char (cast: (@char) sys.memory\count_size\allocate((length_of + 1U) * 2U, 1U))
+            if: buffer = 0
+                return: 0
+            at :size_t 0U
+            while: at < length_of
+                code :int Rows\mini\of_code((cast: (int) text[at]))
+                sys.platform\wide_put\put(buffer at code)
+                at := at + 1U
+            sys.platform\wide_put\put(buffer length_of 0)
+            return: buffer
+        bytes:
+            # the mini text as UTF-8 bytes (the same letters, ASCII); | is kept, it separates the expected words
+            length_of :size_t sys.memory\text\measure(text)
+            out :@char (cast: (@char) sys.memory\count_size\allocate(length_of + 1U, 1U))
+            if: out = 0
+                return: 0
+            at :size_t 0U
+            while: at < length_of
+                code :int Rows\mini\of_code((cast: (int) text[at]))
+                out[at] := (cast: (char) code)
+                at := at + 1U
+            out[length_of] := (cast: (char) 0)
+            return: out
+    mini:
+        code :int
+        return: int
+        of_code:
+            # a space is _, a tab is #, a quote is ~, a backslash is ^
+            if: code = 95
+                return: 32
+            if: code = 35
+                return: 9
+            if: code = 126
+                return: 34
+            if: code = 94
+                return: 92
+            return: code
+    same_words:
+        words :@@char
+        expected :@char
+        count :int
+        return: int
+        check:
+            total :int 0
+            while: words[total] != 0
+                total := total + 1
+            if: total != count
+                return: 0
+            start :size_t 0U
+            index :int 0
+            while: index < count
+                stop :size_t start
+                while: expected[stop] != 0 && expected[stop] != 124
+                    stop := stop + 1U
+                length_of :size_t stop - start
+                if: sys.memory\text\measure(words[index]) != length_of
+                    return: 0
+                if: sys.memory\left_right_count\compare(words[index] (expected + start) length_of) != 0
+                    return: 0
+                index := index + 1
+                if: expected[stop] = 124
+                    start := stop + 1U
+                else:
+                    start := stop
+            return: 1
+    words_check:
+        line :@char
+        expected :@char
+        count :int
+        return: int
+        run:
+            units :@char Rows\units\of(line)
+            if: units = 0
+                return: 0
+            words :@@char sys.platform\wide_words\split(units)
+            if: words = 0
+                return: 0
+            bytes :@char Rows\units\bytes(expected)
+            if: bytes = 0
+                return: 0
+            return: Rows\same_words\check(words bytes count)
+    block_check:
+        text :@char
+        count :int
+        return: int
+        run:
+            # the environment block of the mini text: an entry ends at |, the zero unit of the end of the last entry and the empty entry follow
+            length_of :size_t sys.memory\text\measure(text)
+            buffer :@char (cast: (@char) sys.memory\count_size\allocate((length_of + 3U) * 2U, 1U))
+            if: buffer = 0
+                return: 0
+            at :size_t 0U
+            while: at < length_of
+                code :int 0
+                if: text[at] = 124
+                    code := 0
+                else:
+                    code := Rows\mini\of_code((cast: (int) text[at]))
+                sys.platform\wide_put\put(buffer at code)
+                at := at + 1U
+            sys.platform\wide_put\put(buffer length_of 0)
+            end_at :size_t length_of + 1U
+            sys.platform\wide_put\put(buffer end_at 0)
+            table :@@char sys.platform\wide_words\block(buffer)
+            if: table = 0
+                return: 0
+            entries :int 0
+            while: table[entries] != 0
+                entries := entries + 1
+            if: entries != count
+                return: 0
+            found :@char sys.platform\env_text\lookup(table "foo")
+            if: Rows\same_text\run(found "bar") = 0
+                return: 0
+            found := sys.platform\env_text\lookup(table "LMX_ROWS_NAME")
+            if: Rows\same_text\run(found "x") = 0
+                return: 0
+            if: sys.platform\env_text\lookup(table "FO") != 0
+                return: 0
+            if: sys.platform\env_text\lookup(table "NOPE") != 0
+                return: 0
+            return: 1
+    utf16_check:
+        return: int
+        run:
+            # the units of Windows for "папка проба", for a pair of surrogates (U+1F600), for a lone surrogate, and for ASCII
+            cyr :@char (cast: (@char) sys.memory\count_size\allocate(32U, 1U))
+            if: cyr = 0
+                return: 0
+            sys.platform\wide_put\put(cyr 0U 1087)
+            sys.platform\wide_put\put(cyr 1U 1072)
+            sys.platform\wide_put\put(cyr 2U 1087)
+            sys.platform\wide_put\put(cyr 3U 1082)
+            sys.platform\wide_put\put(cyr 4U 1072)
+            sys.platform\wide_put\put(cyr 5U 32)
+            sys.platform\wide_put\put(cyr 6U 1087)
+            sys.platform\wide_put\put(cyr 7U 1088)
+            sys.platform\wide_put\put(cyr 8U 1086)
+            sys.platform\wide_put\put(cyr 9U 1073)
+            sys.platform\wide_put\put(cyr 10U 1072)
+            sys.platform\wide_put\put(cyr 11U 0)
+            if: Rows\same_text\run(sys.platform\utf16\to_utf8(cyr 0U) "папка проба") = 0
+                return: 0
+            pair :@char (cast: (@char) sys.memory\count_size\allocate(16U, 1U))
+            if: pair = 0
+                return: 0
+            sys.platform\wide_put\put(pair 0U 55357)
+            sys.platform\wide_put\put(pair 1U 56832)
+            sys.platform\wide_put\put(pair 2U 0)
+            if: Rows\same_text\run(sys.platform\utf16\to_utf8(pair 0U) "😀") = 0
+                return: 0
+            lone :@char (cast: (@char) sys.memory\count_size\allocate(16U, 1U))
+            if: lone = 0
+                return: 0
+            sys.platform\wide_put\put(lone 0U 55357)
+            sys.platform\wide_put\put(lone 1U 0)
+            if: Rows\same_text\run(sys.platform\utf16\to_utf8(lone 0U) "�") = 0
+                return: 0
+            ascii :@char (cast: (@char) sys.memory\count_size\allocate(8U, 1U))
+            if: ascii = 0
+                return: 0
+            sys.platform\wide_put\put(ascii 0U 65)
+            sys.platform\wide_put\put(ascii 1U 0)
+            return: Rows\same_text\run(sys.platform\utf16\to_utf8(ascii 0U) "A")
+    env_check:
+        return: int
+        run:
+            value :@char sys.platform\name\environment("LMX_ROWS_NAME")
+            return: Rows\same_text\run(value "папка проба")
+    same_text:
+        got :@char
+        expected :@char
+        return: int
+        run:
+            if: got = 0 || expected = 0
+                return: 0
+            length_of :size_t sys.memory\text\measure(got)
+            if: length_of != sys.memory\text\measure(expected)
+                return: 0
+            return: sys.memory\left_right_count\compare(got expected length_of) = 0

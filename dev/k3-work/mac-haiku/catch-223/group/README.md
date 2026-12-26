@@ -12,3 +12,13 @@
   layout.lm2:1090 (PlaceName), interpreter.lm2:5898–5912 (the group reader's kind). The 31 catch rows of the acceptance table have only
   plain declarations in their catch DATA (no group, no default), so they check that the list changes nothing for them.
 - Not proven yet: nothing has run for v2.
+
+## v3 and v4 (26 December 2026)
+- `apply_group3.py` (v3): a member's TYPE by classify (the pointer `@status`; for `int` it is the system TYPE), with the head's own
+  TYPE as a fallback. Not the cause of the translator's refusal.
+- `apply_group4.py` (v4): v3 plus the faults check (walk.lm2 `state_slot_indent_text_to_int_faults`, the loop over the catch's bodies):
+  the cell `int: code extra` was read as a handler named `int` and refused by `system(name)`. v4 skips a Frame whose gate of the places
+  view is open (`state_places_view_gate\gate(state name 0U)`), as the call takes it; other cells keep the old test.
+- `prove_group4.sh` — the runs of v4: generations, the two probes on both roads, the 31 catch rows with copied tests. Output
+  `build/mac-haiku/proof-group4`; queued.
+- `results-group2-SUMMARY.tsv` — the v2 run that hit SameFileError on the 31 rows (kept as evidence).

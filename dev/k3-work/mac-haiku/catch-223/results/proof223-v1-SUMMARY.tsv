@@ -1,0 +1,47 @@
+product	run	exit	failures	programs	words
+base	array_pointer_null	16	0	0	interpreter: an Array copied through a null pointer 
+base	decl_zero_method	-	-	-	
+base	interpreter_check	-	-	-	
+base	interpreter_computed_step	-	-	-	
+base	interpreter_path	-	-	-	
+base	interpreter_pointers	-	-	-	
+base	interpreter_records	-	-	-	
+base	move_field_12	-	-	-	
+base	n1a_null_read_interpreted	126	0	0	a call of a post was not made: a dereference of a null pointer 
+base	n1c_division_interpreted	126	0	0	a call of a post was not made: an operation with no value 
+base	n2_caller_catch_interpreted	126	0	0	a call of a post was not made: a dereference of a null pointer 
+base	n3_post_null	7	0	0	a call of a post was not made: a dereference of a null pointer 
+base	s1834_01a_interpreted	0	0	0	
+base	s1834_02a_interpreted	126	0	0	a call of a post was not made: a failure carries more values than its catch has places 
+base	s1852_01a_interpreted	126	0	0	a call of a post was not made: a dereference of a null pointer 
+base	s1852_01b_interpreted	0	0	0	
+base	s1852_01c_interpreted	126	0	0	a call of a post was not made: an operation with no value 
+base	t1_division_interpreted	126	0	0	a call of a post was not made: an operation with no value 
+base	t2_remainder_interpreted	126	0	0	a call of a post was not made: an operation with no value 
+base	t3_index_literal_interpreted	0	0	0	
+base	t4_index_variable_interpreted	0	0	0	
+base	t5_null_read_interpreted	126	0	0	a call of a post was not made: a dereference of a null pointer 
+base	t6_null_write_interpreted	126	0	0	a call of a post was not made: a dereference of a null pointer 
+patched	array_pointer_null	16	0	0	interpreter: an Array copied through a null pointer 
+patched	decl_zero_method	-	-	-	
+patched	interpreter_check	-	-	-	
+patched	interpreter_computed_step	-	-	-	
+patched	interpreter_path	-	-	-	
+patched	interpreter_pointers	-	-	-	
+patched	interpreter_records	-	-	-	
+patched	move_field_12	-	-	-	
+patched	n1a_null_read_interpreted	0	0	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter 
+patched	n1c_division_interpreted	0	0	0	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter 
+patched	n2_caller_catch_interpreted	0	0	0	
+patched	n3_post_null	0	0	0	a Thread stops: AskedNull\read\to, called by a letter, failed, and nobody catches it: interpreter 
+patched	s1834_01a_interpreted	0	0	0	
+patched	s1834_02a_interpreted	126	0	0	a call of a post was not made: a failure carries more values than its catch has places 
+patched	s1852_01a_interpreted	0	0	0	
+patched	s1852_01b_interpreted	0	0	0	
+patched	s1852_01c_interpreted	0	0	0	
+patched	t1_division_interpreted	0	0	0	
+patched	t2_remainder_interpreted	0	0	0	
+patched	t3_index_literal_interpreted	0	0	0	
+patched	t4_index_variable_interpreted	0	0	0	
+patched	t5_null_read_interpreted	0	0	0	
+patched	t6_null_write_interpreted	0	0	0	

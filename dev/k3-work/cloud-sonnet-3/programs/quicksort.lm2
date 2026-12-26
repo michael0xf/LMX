@@ -1,0 +1,63 @@
+include: "<stdint.h>"
+
+# quicksort.lm2 (cloud-sonnet-3): Hoare partition, recursion, 100000 ints, 150 rounds; the pair of quicksort.c
+Fill:
+    a :@[]int
+    n :size_t
+    seed :uint32_t
+    return: uint32_t
+    run:
+        i :size_t 0U
+        while: i < n
+            seed := seed * 1103515245U + 12345U
+            a[i] := cast: (int) (seed >> 8U)
+            i := i + 1U
+        return: seed
+
+Sort:
+    a :@[]int
+    lo :long
+    hi :long
+    return: int
+    run:
+        if: lo >= hi
+            return: 0
+        pivot :int a[lo + (hi - lo) / 2L]
+        i :long lo
+        j :long hi
+        while: i <= j
+            while: a[i] < pivot
+                i := i + 1L
+            while: a[j] > pivot
+                j := j - 1L
+            if: i <= j
+                t :int a[i]
+                a[i] := a[j]
+                a[j] := t
+                i := i + 1L
+                j := j - 1L
+        Sort\run(a, lo, j)
+        Sort\run(a, i, hi)
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        data :[100000]int
+        seed :uint32_t 1U
+        sum :uint32_t 0U
+        round :int 0
+        while: round < 150
+            seed := Fill\run(@data, 100000U, seed)
+            Sort\run(@data, 0L, 99999L)
+            i :size_t 0U
+            while: i < 100000U
+                if: i > 0U && data[i - 1U] > data[i]
+                    return: 1
+                sum := sum * 31U + cast: (uint32_t) data[i]
+                i := i + 1U
+            round := round + 1
+        c.printf("%u\n" sum)
+        return: 0
+Main\run()

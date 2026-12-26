@@ -6,12 +6,17 @@
 #undef main
 
 static int pair_launch(int argc, char **argv) {
-    if ((argc != 5 && argc != 6) || !pair_configure(argc, argv)) {
+    /* Provision only our own identity. This branch never opens a socket
+       and cannot pin a remote identity. */
+    if (argc == 3 && !strcmp(argv[1],"local") && *argv[2]) {
+        pair_owner = pair_local = 1;
+        pair_path = argv[2];
+    } else if ((argc != 5 && argc != 6) || !pair_configure(argc, argv)) {
         fputs("mix-pair offer KEYS IP PORT [2..5]\n"
               "mix-pair join  KEYS IP PORT\n", stderr);
         return 2;
     }
-    if (!pair_interactive()) {
+    if (!pair_local && !pair_interactive()) {
         fputs("Use a terminal for both input and output.\n", stderr);
         return 1;
     }

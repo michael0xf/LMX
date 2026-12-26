@@ -15,7 +15,7 @@ typedef socklen_t PairLength;
 
 /* The pairing utility is a single foreground session. No daemon, DNS
    search, retries or fallback. Commander never starts a listener itself. */
-static int pair_owner, pair_port;
+static int pair_owner, pair_port, pair_local;
 static char *pair_ip,*pair_path;
 static char pair_slot[6]="1.pub";
 static LmxWwmSocket pair_socket=LMX_WWM_INVALID;

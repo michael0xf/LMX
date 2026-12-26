@@ -39,7 +39,16 @@ TreeChannel:
                 return: 1
             if: (role = 'r' || role = 's') && (c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0)
                 return: 1
-            if: role != 'r'
+            # Document-only channels have no file, shell, delegation or
+            # tree management capability, even for an editor of a text.
+            if: role = 'a' || role = 'd'
+                if: c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || c.strcmp(op "resolve") = 0
+                    return: 1
+                if: role = 'a'
+                    return: 0
+                if: c.strcmp(op "redeem") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0
+                    return: 1
+            if: role != 'r' && role != 'd'
                 return: 0
             return: c.strcmp(op "members") = 0 || c.strcmp(op "imageGet") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "presence") = 0 || c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
     message:
@@ -53,7 +62,11 @@ TreeChannel:
             args :@c.cJSON MixExchange.params\read(arena action)
             if: args = 0
                 return: 0
-            if: MixWire.field\get(args "_via") = 0 && MixWire.field\get(args "_route") = 0 && MixWire.field\get(args "_base") = 0 && allowed\check(State\role MixWire.string\read(args "op"))
+            op :@char MixWire.string\read(args "op")
+            textOnly :int 1
+            if: State\role = 'd' && op != 0 && c.strcmp(op "edit") = 0
+                textOnly := MixWire.field\get(args "beginByte") != 0 && MixWire.field\get(args "endByte") != 0
+            if: textOnly && MixWire.field\get(args "_via") = 0 && MixWire.field\get(args "_route") = 0 && MixWire.field\get(args "_base") = 0 && allowed\check(State\role op)
                 run :@Apply (cast: (@Apply) State\apply)
                 State\output := run((cast: (@) s) id args State\input)
             else:
@@ -163,11 +176,13 @@ TreeChannel:
             roles :@char c.getenv("LMX_TREE_ROLES")
             if: roles = 0
                 roles := "owwww"
-            if: c.strlen(roles) != 5U || roles[0] != 'o' || c.strspn(roles + 1U "wrfs-") != 4U
+            if: c.strlen(roles) != 5U || roles[0] != 'o' || c.strspn(roles + 1U "wrfsda-") != 4U
                 return: 0
             MixPins\State\roles := roles
             if: MixLink.start\owner(keys) = 0
                 return: 0
+            MixDocuments\Contacts\names := MixPins\State\names
+            MixDocuments\Contacts\roles := roles
             State\apply := (cast: (@) callback)
             State\bound := bound
             MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))

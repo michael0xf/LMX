@@ -4,6 +4,7 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<port_operations.h>"
 include: "<port_images.h>"
+include: "<miniz.h>"
 
 # A local filename can come only from the Insert dialog. The text marker
 # contains no path. F3 on an existing marker reads the owner's image by id.
@@ -168,6 +169,11 @@ NcImages:
             if: count > 8192
                 return: 8192
             return: count
+    checksum:
+        crc :@char
+        compute:
+            sum :uint (cast: (uint) c.mz_crc32(0U (cast: (@byte) State\data) (cast: (size_t) State\bytes)))
+            c.snprintf(crc 9U "%08x" sum)
     action:
         packet :@c.cJSON
         op :int
@@ -193,6 +199,10 @@ NcImages:
             c.cJSON_AddNumberToObject(packet "bytes" State\bytes)
             c.cJSON_AddStringToObject(packet "name" NcTree\State\input)
             c.cJSON_AddStringToObject(packet "hex" @hex[0])
+            if: (State\part + 1) * 8192 >= State\bytes
+                crc :[9]char
+                checksum\compute(@crc[0])
+                c.cJSON_AddStringToObject(packet "crc32" @crc[0])
             return: "imagePut"
     reply:
         doc :@c.cJSON
@@ -225,6 +235,11 @@ NcImages:
         receive:
             NcShared\State\phase := 0
             ok :int State\data != 0 && reply\copy(doc)
+            if: ok && (State\part + 1) * 8192 >= State\bytes
+                expected :@char NcTree\field\text(doc "crc32")
+                crc :[9]char
+                checksum\compute(@crc[0])
+                ok := expected != 0 && c.strcmp(expected @crc[0]) = 0
             c.cJSON_Delete(doc)
             if: ok = 0
                 return: view\fail()

@@ -1,0 +1,454 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<port_wwm_bytes.h>"
+
+# A large plain text has one logical page and many physical blocks. The
+# block length precedes its UTF-8 payload so skipping a block does not read
+# any of the text. A split never adds a newline or converts CRLF to LF.
+MixBlocks:
+    import: @MapTypes
+    import: @MixData
+    owner:
+        doc :@Doc
+        return: @c.cJSON
+        locate:
+            return: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+    item:
+        text :@char
+        bytes :int
+        return: @c.cJSON
+        make:
+            part :@c.cJSON c.cJSON_CreateArray()
+            if: part = 0 || c.cJSON_AddItemToArray(part c.cJSON_CreateNumber(bytes)) = 0 || c.cJSON_AddItemToArray(part c.cJSON_CreateString(text)) = 0
+                c.cJSON_Delete(part)
+                return: 0
+            return: part
+    width:
+        part :@c.cJSON
+        return: int
+        get:
+            node :@c.cJSON part\child
+            return: node\valueint
+    body:
+        part :@c.cJSON
+        return: @char
+        get:
+            node :@c.cJSON part\child
+            return: c.cJSON_GetStringValue(node\next)
+    size:
+        blocks :@c.cJSON
+        return: int
+        get:
+            count :int 0
+            part :@c.cJSON blocks\child
+            while: part != 0
+                count += width\get(part)
+                part := part\next
+            return: count
+    # A small text keeps using the normal page planner and admission rules.
+    # Only when a caller needs a stream do we present it as one block.
+    adapter:
+        doc :@Doc
+        return: @c.cJSON
+        open:
+            blocks :@c.cJSON owner\locate(doc)
+            if: blocks != 0
+                return: blocks
+            source :[32769]char
+            starts :[4097]int
+            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: n < 0
+                return: 0
+            blocks := c.cJSON_CreateArray()
+            if: blocks = 0 || c.cJSON_AddItemToArray(blocks item\make(@source[0] n)) = 0
+                c.cJSON_Delete(blocks)
+                return: 0
+            return: blocks
+    slice:
+        blocks :@c.cJSON
+        a :int
+        b :int
+        text :@char
+        return: int
+        read:
+            if: a < 0 || b < a
+                return: 0
+            part :@c.cJSON blocks\child
+            start :int 0
+            while: part != 0 && start < b
+                stop :int start + width\get(part)
+                if: stop > a
+                    left :int start
+                    right :int stop
+                    if: left < a
+                        left := a
+                    if: right > b
+                        right := b
+                    c.memcpy(text + (left - a) body\get(part) + (left - start) (cast: (size_t) (right - left)))
+                start := stop
+                part := part\next
+            text[b - a] := 0
+            return: start >= b
+    boundary:
+        blocks :@c.cJSON
+        pos :int
+        return: int
+        valid:
+            if: pos < 0
+                return: 0
+            part :@c.cJSON blocks\child
+            last :char 0
+            while: part != 0
+                n :int width\get(part)
+                data :@char body\get(part)
+                if: pos < n
+                    if: pos > 0
+                        last := data[pos - 1]
+                    return: (data[pos] & 192) != 128 && (last != '\r' || data[pos] != '\n')
+                if: n > 0
+                    last := data[n - 1]
+                pos -= n
+                part := part\next
+            return: pos = 0
+    checksum:
+        blocks :@c.cJSON
+        crc :@char
+        compute:
+            c.strcpy(crc "00000000")
+            part :@c.cJSON blocks\child
+            while: part != 0
+                c.lmx_wwm_crc32(crc body\get(part) width\get(part))
+                part := part\next
+    window:
+        blocks :@c.cJSON
+        pos :int
+        radius :int
+        out :@c.cJSON
+        snapshot :int
+        fill:
+            n :int size\get(blocks)
+            if: pos > n
+                pos := n
+            if: pos < 0
+                pos := 0
+            a :int pos - radius
+            b :int pos + radius
+            if: a < 0
+                a := 0
+            if: b > n
+                b := n
+            while: a > 0 && boundary\valid(blocks a) = 0
+                a -= 1
+            while: b < n && boundary\valid(blocks b) = 0
+                b += 1
+            text :[8199]char
+            if: slice\read(blocks a b @text[0]) = 0
+                c._Exit(6)
+            if: snapshot
+                c.cJSON_AddBoolToObject(out "large" 1)
+                c.cJSON_AddStringToObject(out "profile" "text")
+                c.cJSON_AddNumberToObject(out "pageBytes" 32768)
+                cells :@c.cJSON c.cJSON_AddArrayToObject(out "cells")
+                c.cJSON_AddItemToArray(cells c.cJSON_CreateString(@text[0]))
+            else:
+                c.cJSON_AddStringToObject(out "text" @text[0])
+            c.cJSON_AddNumberToObject(out "bytes" n)
+            c.cJSON_AddNumberToObject(out "beginByte" a)
+            c.cJSON_AddNumberToObject(out "endByte" b)
+    snapshot:
+        doc :@Doc
+        pos :int
+        return: @c.cJSON
+        make:
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            window\fill(owner\locate(doc) pos 4096 out 1)
+            return: out
+    fragment:
+        doc :@Doc
+        h :@Handle
+        peer :@char
+        args :@c.cJSON
+        blocks :@c.cJSON
+        return: @c.cJSON
+        read:
+            a :int MixWire.number\read(args "beginByte" -1)
+            b :int MixWire.number\read(args "endByte" -1)
+            pos :int MixWire.number\read(args "atByte" -1)
+            who :@char MixWire.string\read(args "around")
+            if: who != 0
+                pos := MixReader.point\find(doc who)
+                if: pos < 0
+                    return: MixWire.error\make("unknownCursor" doc\revision)
+            else:
+                if: pos < 0 && a < 0 && b < 0 && h != 0
+                    pos := h\caret
+            out :@c.cJSON 0
+            if: pos >= 0
+                radius :int MixWire.number\read(args "radius" 128)
+                if: radius < 0 || radius > 4096
+                    return: MixWire.error\make("badRange" doc\revision)
+                out := MixReader.reply\make(doc\revision)
+                window\fill(blocks pos radius out 0)
+                a := MixWire.number\read(out "beginByte" 0)
+            else:
+                if: a < 0 || b < a || boundary\valid(blocks a) = 0 || boundary\valid(blocks b) = 0
+                    return: MixWire.error\make("badPosition" doc\revision)
+                if: b - a > 8198
+                    return: MixWire.error\make("limit" doc\revision)
+                part :[8199]char
+                if: slice\read(blocks a b @part[0]) = 0
+                    return: MixWire.error\make("badPosition" doc\revision)
+                out := MixReader.reply\make(doc\revision)
+                c.cJSON_AddStringToObject(out "text" @part[0])
+                c.cJSON_AddNumberToObject(out "bytes" size\get(blocks))
+                c.cJSON_AddNumberToObject(out "beginByte" a)
+                c.cJSON_AddNumberToObject(out "endByte" b)
+            if: h = 0
+                MixReaders.touch\update(doc peer a)
+            return: out
+    # The splice touches only the blocks intersecting the two endpoints
+    # and blocks removed in full. It never shifts the untouched suffix.
+    splice:
+        blocks :@c.cJSON
+        begin :int
+        end :int
+        text :@char
+        return: int
+        write:
+            if: begin < 0 || end < begin || text = 0
+                return: 0
+            first :@c.cJSON blocks\child
+            start :int 0
+            index :int 0
+            while: first != 0 && start + width\get(first) < begin
+                start += width\get(first)
+                first := first\next
+                index += 1
+            if: first = 0 && (start != 0 || begin != 0 || end != 0)
+                return: 0
+            last :@c.cJSON first
+            stop :int start
+            while: last != 0
+                stop += width\get(last)
+                if: stop >= end
+                    break
+                last := last\next
+            if: stop < end
+                return: 0
+            added :int (cast: (int) c.strlen(text))
+            n :int (begin - start) + added + (stop - end)
+            joined :@char (cast: (@char) c.malloc((cast: (size_t) (n + 1))))
+            if: joined = 0
+                return: 0
+            if: begin > start
+                c.memcpy(joined body\get(first) (cast: (size_t) (begin - start)))
+            c.memcpy(joined + (begin - start) text (cast: (size_t) added))
+            if: end < stop
+                c.memcpy(joined + (begin - start) + added body\get(last) + (width\get(last) - (stop - end)) (cast: (size_t) (stop - end)))
+            joined[n] := 0
+            if: n <= 16384 && first != 0 && first = last && n > 0
+                ok :int c.cJSON_ReplaceItemViaPointer(blocks first item\make(joined n))
+                c.free(joined)
+                return: ok
+            while: first != 0
+                tail :@c.cJSON first\next
+                done :int first = last
+                c.cJSON_Delete(c.cJSON_DetachItemViaPointer(blocks first))
+                if: done
+                    break
+                first := tail
+            pos :int 0
+            while: pos < n
+                limit :int n
+                if: n - pos > 16384
+                    limit := pos + 12288
+                    while: (joined[limit] & 192) = 128
+                        limit -= 1
+                save :char joined[limit]
+                joined[limit] := 0
+                if: c.cJSON_InsertItemInArray(blocks index item\make(joined + pos limit - pos)) = 0
+                    c._Exit(6)
+                joined[limit] := save
+                pos := limit
+                index += 1
+            c.free(joined)
+            return: 1
+    # Rewind a compound row in descending final-offset order. Each position
+    # is the original beginByte, shifted by the preceding equal-sized edits.
+    rewindSmall:
+        text :@char
+        size :int
+        row :@c.cJSON
+        return: int
+        row:
+            before :@char MixWire.string\read(row "before")
+            after :@char MixWire.string\read(row "after")
+            removed :int MixEdits.bytes\count(row "before")
+            added :int MixEdits.bytes\count(row "after")
+            starts :@c.cJSON MixWire.field\get(row "matches")
+            i :int c.cJSON_GetArraySize(starts)
+            if: i = 0
+                return: -1
+            first :@c.cJSON starts\child
+            m :@c.cJSON first\prev
+            n :int size
+            while: i > 0
+                i -= 1
+                a :int m\valueint + i * (added - removed)
+                if: a < 0 || a + added > n || n - added + removed > 32768 || c.memcmp(text + a after (cast: (size_t) added)) != 0
+                    return: -1
+                c.memmove(text + a + removed text + a + added (cast: (size_t) (n - a - added + 1)))
+                c.memcpy(text + a before (cast: (size_t) removed))
+                n += removed - added
+                m := m\prev
+            return: n
+    rewind:
+        blocks :@c.cJSON
+        row :@c.cJSON
+        return: int
+        row:
+            before :@char MixWire.string\read(row "before")
+            removed :int MixEdits.bytes\count(row "before")
+            added :int MixEdits.bytes\count(row "after")
+            starts :@c.cJSON MixWire.field\get(row "matches")
+            if: starts = 0
+                a :int MixWire.number\read(row "beginByte" -1)
+                return: splice\write(blocks a a + added before)
+            i :int c.cJSON_GetArraySize(starts)
+            if: i = 0
+                return: 0
+            first :@c.cJSON starts\child
+            m :@c.cJSON first\prev
+            while: i > 0
+                i -= 1
+                a :int m\valueint + i * (added - removed)
+                if: splice\write(blocks a a + added before) = 0
+                    return: 0
+                m := m\prev
+            return: 1
+    past:
+        doc :@Doc
+        blocks :@c.cJSON
+        revision :int
+        return: @c.cJSON
+        copy:
+            if: revision < 0 || revision > doc\revision || doc\revision - revision > MixHistory.count\all(doc)
+                return: 0
+            # Immutable payloads are shared for the duration of this turn.
+            # Rewinding replaces whole nodes, never the referenced children.
+            result :@c.cJSON c.cJSON_CreateArray()
+            block :@c.cJSON blocks\child
+            while: block != 0
+                if: result = 0 || c.cJSON_AddItemReferenceToArray(result block) = 0
+                    c.cJSON_Delete(result)
+                    return: 0
+                block := block\next
+            if: result = 0 || revision = doc\revision
+                return: result
+            part :@c.cJSON 0
+            row :@c.cJSON MixHistory.cursor\seek(doc (cast: (@@) @part) 0)
+            current :int doc\revision
+            while: current > revision
+                if: row = 0 || MixWire.number\read(row "revision" -1) != current || rewind\row(result row) = 0
+                    c.cJSON_Delete(result)
+                    result := 0
+                    break
+                current -= 1
+                if: current > revision
+                    row := MixHistory.advance\prior(doc (cast: (@@) @part) row)
+            c.cJSON_Delete(part)
+            return: result
+    # Find the common prefix or suffix without flattening either version.
+    common:
+        left :@c.cJSON
+        right :@c.cJSON
+        n :int
+        m :int
+        tail :int
+        return: int
+        bytes:
+            x :[12289]char
+            y :[12289]char
+            total :int 0
+            while: total < n && total < m
+                count :int n - total
+                if: count > m - total
+                    count := m - total
+                if: count > 12288
+                    count := 12288
+                a :int total
+                b :int total
+                if: tail
+                    a := n - total - count
+                    b := m - total - count
+                if: slice\read(left a a + count @x[0]) = 0 || slice\read(right b b + count @y[0]) = 0
+                    return: 0
+                if: c.memcmp(@x[0] @y[0] (cast: (size_t) count)) != 0
+                    i :int 0
+                    while: i < count
+                        at :int i
+                        if: tail
+                            at := count - i - 1
+                        if: x[at] != y[at]
+                            break
+                        i += 1
+                    return: total + i
+                total += count
+            return: total
+    restore:
+        doc :@Doc
+        peer :@char
+        current :@c.cJSON
+        prior :@c.cJSON
+        return: @c.cJSON
+        apply:
+            n :int size\get(current)
+            m :int size\get(prior)
+            a :int common\bytes(current prior n m 0)
+            while: a > 0 && (boundary\valid(current a) = 0 || boundary\valid(prior a) = 0)
+                a -= 1
+            suffix :int common\bytes(current prior n m 1)
+            if: suffix > n - a
+                suffix := n - a
+            if: suffix > m - a
+                suffix := m - a
+            while: suffix > 0 && (boundary\valid(current n - suffix) = 0 || boundary\valid(prior m - suffix) = 0)
+                suffix -= 1
+            text :@char (cast: (@char) c.malloc((cast: (size_t) (m - suffix - a + 1))))
+            if: text = 0 || slice\read(prior a m - suffix text) = 0
+                c.free(text)
+                return: MixWire.error\make("limit" doc\revision)
+            out :@c.cJSON MixBulk.change\apply(doc peer peer "restore" a n - suffix text 0)
+            c.free(text)
+            return: out
+    version:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        read:
+            rev :int MixWire.number\read(args "revision" -1)
+            if: c.strcmp(op "restore") = 0 && MixWire.number\read(args "baseRevision" -1) != doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            blocks :@c.cJSON owner\locate(doc)
+            prior :@c.cJSON past\copy(doc blocks rev)
+            if: prior = 0
+                return: MixWire.error\make("unknownRevision" doc\revision)
+            out :@c.cJSON 0
+            if: c.strcmp(op "version") = 0
+                part :@c.cJSON 0
+                row :@c.cJSON 0
+                if: MixHistory.count\all(doc) > doc\revision - rev
+                    row := MixHistory.cursor\seek(doc (cast: (@@) @part) doc\revision - rev)
+                out := MixReader.reply\make(rev)
+                MixVersions.describe\add(row out)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(out "beginByte")
+                window\fill(prior MixWire.number\read(args "atByte" 0) 4096 out 0)
+                c.cJSON_AddBoolToObject(out "large" 1)
+                c.cJSON_Delete(part)
+            else:
+                out := restore\apply(doc peer blocks prior)
+            c.cJSON_Delete(prior)
+            return: out

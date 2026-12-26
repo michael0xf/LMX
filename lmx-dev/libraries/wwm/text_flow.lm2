@@ -44,6 +44,9 @@ MixTextFlow:
                 return: 1
             if: doc\textPages = 0 || at < 0 || at >= doc\count
                 return: 0
+            blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            if: blocks != 0
+                return: at = 0 && MixBlocks.boundary\valid(blocks offset)
             cell :@Value MixStore.slot\read(doc at)
             node :@c.cJSON c.cJSON_Parse(cell\text)
             text :@char c.cJSON_GetStringValue(node)
@@ -102,6 +105,7 @@ MixTextFlow:
         added :int
         cells :@c.cJSON
         at :int
+        matches :@c.cJSON
         return: @char
         apply:
             throws: copy(@MapThrows)
@@ -136,7 +140,7 @@ MixTextFlow:
                     slot :int count
                     offset :int 0
                     if: old < doc\count
-                        absolute :int MixTextFlow\shift\map(starts[old] + h\offset begin end added anchor\bias)
+                        absolute :int MixBulk.coordinate\map(starts[old] + h\offset begin end added anchor\bias matches)
                         slot := 0
                         while: slot + 1 < count && after[slot + 1] <= absolute
                             slot += 1
@@ -153,14 +157,14 @@ MixTextFlow:
                 problem := MixStore.batch\write(doc doc\revision at 1 cells 1)
             if: problem != 0
                 return: problem
-            MixReaders.shift\move(doc begin end added)
+            MixBulk.readers\move(doc begin end added matches)
             while: n > 0
                 n -= 1
                 h := (cast: (@Handle) refs[n])
                 if: at < 0
                     MapCursorMove\move((cast: (@Anchor) h\anchor) slots[n])
                 h\offset := offsets[n]
-                h\caret := MixTextFlow\shift\map(h\caret begin end added 1)
+                h\caret := MixBulk.coordinate\map(h\caret begin end added 1 matches)
             return: 0
     splice:
         doc :@Doc
@@ -216,7 +220,7 @@ MixTextFlow:
                     if: nextEnd - left + delta <= doc\textPages
                         resize := 1
                 if: resize = 0
-                    failed :@char MixTextFlow\publish\apply(doc starts begin end added cells at)
+                    failed :@char MixTextFlow\publish\apply(doc starts begin end added cells at 0)
                     return: MixEdits.append\record(doc old begin end text added failed)
             joined :[32769]char
             c.memcpy(@joined[0] old (cast: (size_t) begin))
@@ -232,7 +236,7 @@ MixTextFlow:
             Arena\arena\release(arena)
             if: pages = 0
                 return: "badTextPage"
-            result :@char MixTextFlow\publish\apply(doc starts begin end added pages -1)
+            result :@char MixTextFlow\publish\apply(doc starts begin end added pages -1 0)
             c.cJSON_Delete(pages)
             return: MixEdits.append\record(doc old begin end text added result)
             catch:

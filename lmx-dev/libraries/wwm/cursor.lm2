@@ -73,6 +73,21 @@ MixCursor:
             h\anchor := (cast: (@) MapCursorCreate\create(doc at bias))
             state\live += 1
             return: h
+    view:
+        doc :@Doc
+        peer :@char
+        args :@c.cJSON
+        caret :int
+        return: @c.cJSON
+        read:
+            if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") = 0
+                return: MixDocuments.view\snapshot(doc peer)
+            pos :int MixWire.number\read(args "atByte" caret)
+            out :@c.cJSON MixBlocks.snapshot\make(doc pos)
+            title :@char MixWire.string\read((cast: (@c.cJSON) doc\collaboration) "title")
+            if: title != 0
+                c.cJSON_AddStringToObject(out "title" title)
+            return: out
     operation:
         doc :@Doc
         h :@Handle
@@ -88,6 +103,18 @@ MixCursor:
                 if: h != 0 && c.strcmp(op "close") = 0 && MixAccess.ticket\mask(doc peer) = 0
                     MixCursor.release\close(h)
                     return: MixReader.reply\make(0)
+                if: h = 0 && c.strcmp(op "replace") = 0 && MixAccess.gate\allowed(doc peer "patch") = 0
+                    return: MixWire.error\make("denied" 0)
+                if: c.strcmp(op "find") = 0 || c.strcmp(op "replace") = 0
+                    return: MixSearch.request\run(doc peer op args)
+                if: c.strcmp(op "exportBegin") = 0 || c.strcmp(op "exportChunk") = 0
+                    stream :@c.cJSON MixBlocks.adapter\open(doc)
+                    if: stream = 0
+                        return: MixWire.error\make("badText" doc\revision)
+                    answer :@c.cJSON MixTransfer.send\read(doc op args stream)
+                    if: stream != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                        c.cJSON_Delete(stream)
+                    return: answer
                 if: c.strcmp(op "members") = 0
                     return: MixDocuments.members\list(doc peer)
                 if: c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "rename") = 0
@@ -100,6 +127,8 @@ MixCursor:
                     return: MixVersions.version\read(doc peer op args)
                 if: c.strcmp(op "setRole") = 0
                     return: MixAccess.assign\set(doc args)
+                if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0 && (c.strcmp(op "patch") = 0 || (h != 0 && c.strcmp(op "edit") = 0))
+                    return: MixBulk.selection\run(doc h peer op args)
                 if: c.strcmp(op "patch") = 0
                     problem :@char MixTextFlow.selection\change(doc MixWire.number\read(args "baseRevision" -1) args)
                     if: problem != 0
@@ -112,14 +141,31 @@ MixCursor:
                     return: MixOffers.propose\submit(doc peer args)
                 if: h != 0 && (c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0)
                     return: MixOffers.decide\run(doc peer op args)
-            if: doc\textPages && h != 0 && (c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0)
-                return: MixEdits.inverse\run(doc peer op args)
+            if: doc\textPages && (c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0)
+                if: h != 0
+                    return: MixEdits.inverse\run(doc peer op args)
+                # Agent requests use the same explicit grant as patch. A
+                # conflict always needs a new decision, never a blind force.
+                if: MixAccess.gate\allowed(doc peer "patch") = 0 || MixWire.field\get(args "force") != 0
+                    return: MixWire.error\make("denied" 0)
+                reply :@c.cJSON MixEdits.inverse\run(doc peer op args)
+                if: c.cJSON_IsTrue(MixWire.field\get(reply "ok"))
+                    caret :int MixWire.number\read(reply "caret" 0)
+                    c.cJSON_Delete(reply)
+                    reply := MixReader.reply\make(doc\revision)
+                    c.cJSON_AddNumberToObject(reply "caret" caret)
+                    MixReaders.touch\update(doc peer caret)
+                else:
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "current")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "before")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "after")
+                return: reply
             if: c.strcmp(op "watch") = 0 || c.strcmp(op "fragment") = 0
                 return: MixReader.fragment\get(doc h peer op args)
             if: c.strcmp(op "presence") = 0
                 return: MixPresence.status\read(doc h args)
             if: c.strcmp(op "snapshot") = 0 && h = 0
-                return: MixDocuments.view\snapshot(doc peer)
+                return: MixCursor.view\read(doc peer args 0)
             if: c.strcmp(op "open") = 0
                 at :int MixWire.number\read(args "position" 0)
                 if: at < 0 || at > doc\count || h != 0
@@ -169,7 +215,7 @@ MixCursor:
                     if: c.strcmp(op "snapshot") != 0 && c.strcmp(op "open") != 0 && c.strcmp(op "close") != 0
                         return: MixWire.error\make("invalidRequest" doc\revision)
             position :int MapCursorPosition\position(cursor)
-            out :@c.cJSON MixDocuments.view\snapshot(doc peer)
+            out :@c.cJSON MixCursor.view\read(doc peer args h\offset)
             c.cJSON_AddStringToObject(out "cursor" h\key)
             c.cJSON_AddNumberToObject(out "position" position)
             if: doc\textPages && MixJournal\State\legacy = 0

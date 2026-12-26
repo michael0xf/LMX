@@ -8,7 +8,7 @@ MixWire:
         op :@char
         return: int
         matches:
-            return: c.strcmp(op "documents") = 0 || c.strcmp(op "fragment") = 0 || c.strcmp(op "watch") = 0
+            return: c.strcmp(op "find") = 0 || c.strcmp(op "exportBegin") = 0 || c.strcmp(op "exportChunk") = 0 || c.strcmp(op "documents") = 0 || c.strcmp(op "fragment") = 0 || c.strcmp(op "watch") = 0
     field:
         obj :@c.cJSON
         key :@char

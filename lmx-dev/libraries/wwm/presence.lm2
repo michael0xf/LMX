@@ -64,14 +64,23 @@ MixPresence:
                 if: left = 0 && caret != h\caret
                     source :[32769]char
                     starts :[4097]int
-                    if: MixTextFlow.source\load(doc @source[0] @starts[0]) < 0 || MixTextFlow.boundary\valid(@source[0] caret) = 0
+                    blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                    valid :int 0
+                    if: blocks != 0
+                        valid := MixBlocks.boundary\valid(blocks caret)
+                    else:
+                        valid := MixTextFlow.source\load(doc @source[0] @starts[0]) >= 0 && MixTextFlow.boundary\valid(@source[0] caret)
+                    if: valid = 0
                         return: MixWire.error\make("badPosition" doc\revision)
                     h\caret := caret
                 out := c.cJSON_CreateObject()
                 c.cJSON_AddBoolToObject(out "ok" 1)
                 c.cJSON_AddNumberToObject(out "revision" doc\revision)
             else:
-                out := MixStore.book\snapshot(doc)
+                if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
+                    out := MixBlocks.snapshot\make(doc h\caret)
+                else:
+                    out := MixStore.book\snapshot(doc)
             h\seen := now
             if: left
                 h\seen := 0

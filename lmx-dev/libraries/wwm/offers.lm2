@@ -56,19 +56,27 @@ MixOffers:
             a :int MixWire.number\read(args "beginByte" -1)
             b :int MixWire.number\read(args "endByte" -1)
             text :@char MixWire.string\read(args "text")
-            source :[32769]char
-            starts :[4097]int
-            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
-            if: a < 0 || b < a || b > n || MixTextFlow.boundary\valid(@source[0] a) = 0 || MixTextFlow.boundary\valid(@source[0] b) = 0
+            if: a < 0 || b < a
+                return: MixWire.error\make("badPosition" doc\revision)
+            if: b - a > 4096
+                return: MixWire.error\make("limit" doc\revision)
+            source :[4097]char
+            blocks :@c.cJSON MixBlocks.adapter\open(doc)
+            if: blocks = 0
+                return: MixWire.error\make("badText" doc\revision)
+            valid :int MixBlocks.boundary\valid(blocks a) && MixBlocks.boundary\valid(blocks b) && MixBlocks.slice\read(blocks a b @source[0])
+            if: blocks != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                c.cJSON_Delete(blocks)
+            if: valid = 0
                 return: MixWire.error\make("badPosition" doc\revision)
             items :@c.cJSON list\get(doc)
             meta :@c.cJSON MixPresence.document\meta(doc)
             serial :int MixWire.number\read(meta "serial" 0)
-            if: text = 0 || c.strlen(text) > 4096U || b - a > 4096 || c.cJSON_GetArraySize(items) >= 32 || serial >= 2147483647
+            if: text = 0 || c.strlen(text) > 4096U || c.cJSON_GetArraySize(items) >= 32 || serial >= 2147483647
                 return: MixWire.error\make("limit" doc\revision)
             serial += 1
             offer :@c.cJSON c.cJSON_CreateObject()
-            if: offer = 0 || c.cJSON_AddNumberToObject(offer "proposalId" serial) = 0 || c.cJSON_AddNumberToObject(offer "base" doc\revision) = 0 || c.cJSON_AddNumberToObject(offer "beginByte" a) = 0 || c.cJSON_AddStringToObject(offer "peer" peer) = 0 || MixEdits.part\add(offer "before" @source[a] b - a) = 0 || c.cJSON_AddStringToObject(offer "after" text) = 0 || c.cJSON_AddItemToArray(items offer) = 0
+            if: offer = 0 || c.cJSON_AddNumberToObject(offer "proposalId" serial) = 0 || c.cJSON_AddNumberToObject(offer "base" doc\revision) = 0 || c.cJSON_AddNumberToObject(offer "beginByte" a) = 0 || c.cJSON_AddStringToObject(offer "peer" peer) = 0 || MixEdits.part\add(offer "before" @source[0] b - a) = 0 || c.cJSON_AddStringToObject(offer "after" text) = 0 || c.cJSON_AddItemToArray(items offer) = 0
                 c.cJSON_Delete(offer)
                 return: MixWire.error\make("limit" doc\revision)
             c.cJSON_DeleteItemFromObjectCaseSensitive(meta "serial")
@@ -103,6 +111,15 @@ MixOffers:
             span :[2]int
             if: project\stale(doc p @span[0])
                 return: MixWire.error\make("staleProposal" doc\revision)
+            blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            if: blocks != 0
+                buffer :[4097]char
+                if: span[1] - span[0] != MixEdits.bytes\count(p "before") || span[1] - span[0] > 4096 || MixBlocks.slice\read(blocks span[0] span[1] @buffer[0]) = 0 || c.strcmp(@buffer[0] MixWire.string\read(p "before")) != 0
+                    return: MixWire.error\make("staleProposal" doc\revision)
+                answer :@c.cJSON MixBulk.change\apply(doc peer MixWire.string\read(p "peer") op span[0] span[1] MixWire.string\read(p "after") 0)
+                if: c.cJSON_IsTrue(MixWire.field\get(answer "ok"))
+                    c.cJSON_DeleteItemFromArray(items i)
+                return: answer
             source :[32769]char
             starts :[4097]int
             n :int MixTextFlow.source\load(doc @source[0] @starts[0])

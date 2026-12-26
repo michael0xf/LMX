@@ -1,11 +1,6 @@
 # the labels are those of the signature
-FieldCallNamed:
+FieldCallNamedBare:
     import: @layout
-    Shape:
-        a :int
-        b :int
-        return: int
-    S :: @Shape
     Box:
         n :int 5
         addition:
@@ -21,8 +16,8 @@ FieldCallNamed:
             take:
                 return: a - b
         ---
-        handler :@S @(addition\add)
+        handler :@ @(addition\add)
     return: int
     run:
         return: Box\handler(b := 3 a := 4)
-end: FieldCallNamed
+end: FieldCallNamedBare

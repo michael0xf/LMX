@@ -1,0 +1,5 @@
+field_call_same	field_call_same.lm2	FieldCallSame\run	31	a field that holds the address of a method: the machine address before any store, and a store
+field_call_direct	field_call_direct.lm2	FieldCallDirect\run	34	a method is called by the path of a bare field that holds its address
+field_call_named	field_call_named.lm2	FieldCallNamed\run	43	named actuals through a bare field: the names of the method written in its declaration
+field_call_changed	field_call_changed.lm2	FieldCallChanged\run	99	the field is read at the call: another method stored while the program runs answers
+field_call_author	field_call_author.lm2	FieldCallAuthor\run	31	the book, math.en.md:34-60, less its block L2: 3.0, and the declared failure is caught by the caller

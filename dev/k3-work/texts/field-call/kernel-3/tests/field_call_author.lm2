@@ -9,8 +9,7 @@ FieldCallMath:
             throws: NumericDomain
             if: value < 0
                 throw: NumericDomain()
-            L2:
-                return: c.sqrt(value)
+            return: c.sqrt(value)
     ---
     sqrt :@ @(sqrtContext\sqrt)
 FieldCallAuthor:

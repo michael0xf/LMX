@@ -14,8 +14,8 @@ MapCutAdmission:
     revision :int 0
     position :int 0
     approved :int 0
-    rows :@ 0
-    scopes :@ 0
+    rows :@[]@ 0
+    scopes :@[]@ 0
 
 # A point at the cut follows the right document. An interval ending there
 # stays on the left. Reject a crossing before moving even the first cursor.
@@ -43,8 +43,26 @@ MapCutLink:
     stays:
         return: right = (target >= position)
 
+# Only publish the coordinates after the entire interval is admitted.
+MapCutCoordinates:
+    row :@MapCutRow
+    begin :int
+    end :int
+    position :int
+    isMark :int
+    return: int
+    set:
+        side :int MapCutSide\side(begin end position)
+        if: side < 0
+            return: 0
+        row\begin := begin
+        row\end := end
+        row\right := side
+        row\isMark := isMark
+        return: 1
+
 MapCutCapture:
-    plan :@
+    plan :@MapCutAdmission
     item :@
     position :int
     isMark :int 0
@@ -52,19 +70,14 @@ MapCutCapture:
         throws: copy(@MapThrows)
         begin :int MapCursor\position(item\cursor)
         end :int MapCursor\position(item\tail)
-        side :int MapCutSide\side(begin end position)
-        if: side < 0
+        row :@MapCutRow (merge(@MapCutRow, ()))
+        if: MapCutCoordinates\set(row begin end position isMark) = 0
             throw: MapFailure("cut crosses an annotated interval")
-        row :@ (merge(@MapCutRow, ()))
         row\item := item
-        row\begin := begin
-        row\end := end
-        row\right := side
-        row\isMark := isMark
         MapVector\push(plan\rows, row)
 
 MapTagCutPrepare:
-    document :@
+    document :@MapDocumentModel
     position :int
     return: @
     prepare:
@@ -81,7 +94,7 @@ MapTagCutPrepare:
                     throw: MapFailure("detach/rebuild P0 binding before cutting document ownership")
                 c += 1
             current := page\next
-        plan :@ (merge(@MapCutAdmission, ()))
+        plan :@MapCutAdmission (merge(@MapCutAdmission, ()))
         plan\documentId := document\id
         plan\revision := document\revision
         plan\position := position
@@ -150,7 +163,7 @@ MapTagCutPrepare:
         return: plan
 
 MapTagCutApply:
-    document :@
+    document :@MapDocumentModel
     position :int
     return: @
     split:
@@ -161,7 +174,7 @@ MapTagCutApply:
         i :int 0
         while: i < MapVector\size(plan\scopes)
             scope :@ MapVector\get(plan\scopes, i)
-            row :@ (merge(@MapCutRow, ()))
+            row :@MapCutRow (merge(@MapCutRow, ()))
             row\item := scope
             row\begin := MapCursor\position(scope\head)
             row\end := MapCursor\position(scope\tail)
@@ -230,7 +243,7 @@ MapTagCutApply:
 # Export either prospective side without mutating the source. Use the
 # physical split's admission rules, including owner and partner links.
 MapCutExport:
-    document :@
+    document :@MapDocumentModel
     position :int
     right :int
     return: @

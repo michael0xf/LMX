@@ -4,13 +4,13 @@
 
 [Проверка](../validation/native/check_forms.sh) читает все 18 исходников в порядке
 загрузки библиотеки, собирает и запускает [тест](../validation/native/mix_forms.lm2).
-На Linux x86-64 с TinyCC и GCC выполнены 24 метода. Полный граф теперь
-проходит чтение вместе с `io.lmx`. В библиотеке 401 метод.
+На Linux x86-64 с TinyCC и GCC тесты напрямую вызывают 26 методов. Полный граф теперь
+проходит чтение вместе с `io.lmx`. Опись `kernel_status.py` находит 404 метода.
 Ниже сохранена первая опись на Tool 218, чтобы можно было сравнить отказы.
 
 ### Снимок и граница двух документов
 
-[Программа на LMX](../validation/native/storage_forms.lm2) проверяет пять
+[Программа на LMX](../validation/native/storage_forms.lm2) проверяет восемь
 методов непосредственно из исходников библиотеки.
 
 - При восстановлении ссылки на Item метод `MapSnapshotResolve` ищет
@@ -49,6 +49,42 @@
 `sys.toLmx` и `sys.fromLmx` до импорта, как и физическое разделение
 дерева с метками, на 220 ещё не выполнен. Проверка таблицы сама по себе
 этого пути не покрывает.
+
+### Типы при сохранении, восстановлении и разрезе
+
+Заголовок `MapSavedDocument` объявлен в [persistence_marks](persistence_marks.lmx)
+рядом с записями областей и меток. Этот модуль загружается до [io](io.lmx).
+Структура заголовка и порядок полей формата 2 сохранились. Входы методов
+различают живой документ `MapDocumentModel`, снимок `MapSavedDocument`
+и таблицу соответствия номеров `MapTableModel`. Дочерняя область
+`MapSpanModel` хранит две границы в родительском документе.
+В [bunch_metadata](bunch_metadata.lmx) план разреза имеет тип `MapCutAdmission`.
+
+Часть входов по-прежнему принимает разные записи.
+
+- `MapSnapshotItem` и `MapSnapshotValue` получают в `item` атрибут
+  или тег. Тег объединяет `MapItemModel` и `MapTagModel`.
+- `MapCutCapture` принимает также метку, объединяющую `MapItemModel`
+  и `MapAnchorModel`. В поле `MapCutRow\item` при переносе областей
+  попадает и `MapSpanModel`.
+- `MapLegacyRename` получает составной тег. Поле `key` принадлежит
+  части `MapItemModel`. Отдельного имени у объединённой структуры нет.
+  `MapLegacyProperties` принимает в `decodeJson` метод вызывающей
+  программы либо `MapNil`.
+
+В `check_forms.sh` проверяются 30 сочетаний вида записи и вида значения
+(`MapSavedItemKind`), 75 сочетаний позиции метки и роли (`MapSavedAnchorAt`).
+Для каждого из 1 183 разрезов `MapCutCoordinates` заполняет координаты
+строки плана только для допустимого интервала. При пересечении границы
+тест проверяет, что поле стороны осталось нетронутым.
+
+При одиночном переводе через [kernel_status.py](../validation/kernel_status.py)
+на 220 `MapSnapshotValidate` проходит сравнение `snapshot\format` с 2
+и останавливается на `MapTable\create`. У `MapSnapshotExport` первый
+отказ на `length`, у `MapSaveScope`, `MapRestoreScopes` и `MapRestoreAnchors`
+на `size` (код 15). Для `MapCutCapture` и `MapCutExport` инструмент
+сообщает код 11 на `position` в `MapCutCapture`. Это пробы перевода.
+Сами проверки строк выше выполняются на данных.
 
 ### Векторы, текст и теги
 

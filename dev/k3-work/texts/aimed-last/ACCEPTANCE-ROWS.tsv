@@ -1,0 +1,6 @@
+field_unwritten	field_unwritten.lm2	FieldUnwritten\run	0	a field names a method that cannot be written, and nothing calls it: the program is whole without its machine code
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	refused:15	the same with a compiled call through the field: the code needs the method
+field_unwritten_beside	field_unwritten_beside.lm2	FieldUnwrittenBeside\run	34	a second field of the same Structure whose method can be written keeps its machine code and is called
+field_unwritten_reaches	field_unwritten_reaches.lm2	FieldUnwrittenReaches\run	47	a method of a field that cannot be written calls a good one, which a third field needs; another calls the bad one and goes with it
+field_unwritten_address	field_unwritten_address.lm2	FieldUnwrittenAddress\run	34	a method of a field takes the address of one that cannot be written, and code calls a third as usual
+interpreter_field_unwritten	interpreter_field_unwritten.lm2	InterpreterFieldUnwritten\run	0	the interpreter calls through the field of a compiled program a method that has no machine code, and the one beside it

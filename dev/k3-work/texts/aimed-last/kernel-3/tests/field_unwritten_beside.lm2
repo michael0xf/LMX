@@ -1,0 +1,21 @@
+# a second field of the same Structure whose method can be written keeps its machine code and is called
+Holding:
+    document :@
+    return: int
+    read:
+        return: document\revision
+Sums:
+    a :int
+    b :int
+    return: int
+    add:
+        return: a * 10 + b
+Api:
+    read :@ @(Holding\read)
+    add :@ @(Sums\add)
+FieldUnwrittenBeside:
+    import: @layout
+    return: int
+    run:
+        return: Api\add(3 4)
+end: FieldUnwrittenBeside

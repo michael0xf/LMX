@@ -1,0 +1,12 @@
+# SPEC-AGAINST-DECISIONS — заход 3: разделы 1–5, 13–15 (docs/DECISIONS.md, main 5700163ba)
+# section 1: 33 items, 1 sentence found; не найдено по ключевым словам: 11
+# section 2: 13 items, 0 sentences found; не найдено: 5
+# section 3: 20 items, 0 sentences found; не найдено: 5
+# section 4: 21 items, 0 sentences found; не найдено: 6
+# section 5: 16 items, 1 sentence found (уже в таблице заходов 1–2: L2_spec_en.md:328 и др.); не найдено: 3
+# section 13: 5 items, 0 sentences found; не найдено: 1
+# section 14: 6 items, 0 sentences found; не найдено: 2
+# section 15: 3 items, 0 sentences found; не найдено: 2
+# Метод: как в заходе 2 — ключевые слова из каждого решения, до 4 совпадений на слово в docs/spec/*.md (без patterns/, comparision/), прочитаны совпадения. «Не найдено» — число в шапке. Уточнения отдельно: нет.
+section	file:line	sentence	item or book line contradicted
+section 1 / item 27 (DECISIONS.md:188)	docs/spec/LMX_grammar.en.md:583	Round, square and curly brackets use the common rules for names, short forms, separators and levels.	DECISIONS.md:188 «особые только квадратные и фигурные скобки» — круглая, короткая и блочная формы взаимозаменяемы

@@ -13,7 +13,7 @@ PASS PTY trail
 PASS PTY nested
 PASS PTY notes
 PASS PTY find
-FAIL PTY records (1) Traceback (most recent call last): AssertionError: ("+/demo/Left/one's file.txt", None, b"48;2;6;36;92;38;2;210;251;255m  2  one's file.txt                            [19;49H[48;2;6;36;92;38;2
+FAIL PTY records (1) Traceback (most recent call last): AssertionError: ("+/demo/Left/one's file.txt", None, b"48;2;6;36;92;38;2;210;251;255m  2  one's file.txt                            \x1b[19;49H\x1b[48;2;6;36;92;38;2
 PASS PTY archive
 PASS PTY theme
 PASS PTY names

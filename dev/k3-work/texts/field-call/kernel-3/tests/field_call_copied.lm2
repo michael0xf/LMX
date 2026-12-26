@@ -1,0 +1,29 @@
+# the address is read out of the field into a local, and called there
+FieldCallCopied:
+    import: @layout
+    Shape:
+        a :int
+        b :int
+        return: int
+    S :: @Shape
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@S @(addition\add)
+    return: int
+    run:
+        h :@S Box\handler
+        return: h(3 4)
+end: FieldCallCopied

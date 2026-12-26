@@ -8,3 +8,9 @@ ac_assign_five	ac05_assign_five.lm2	Probe\run	refused:11	an assignment of five e
 ac_assign_six	ac06_assign_six.lm2	Probe\run	5	an assignment of six elements to a declared [2][3]int is right
 ac_open_three_five	ac07_open_three_five.lm2	Probe\run	refused:11	an open axis [][3]int with five elements: a remainder of 2, refused where the declaration is resolved (semantics :2064: "[][3]int: [1 2 3 4 5] cannot be repaired by padding or truncation")
 array_count_interpreter	kernel-3/tests/array_count_interpreter.lm2	ArrayCountInterpreter\run	0	the six cases of the interpreter: the refusal where the declaration or the assignment is resolved, not at run; the right ones give their values
+ac_first_unwritten_first	ac08_first_unwritten_first.lm2	Probe\run	refused:15	an unwritten form stays first: the bad declaration below it is not reached
+ac_three_correct_then_refused	ac09_three_correct_then_refused.lm2	Probe\run	refused:11	three legal declarations before the bad one: their notes are replaced; the refusal is the only line
+ac_two_refusals_first_wins	ac10_two_refusals.lm2	Probe\run	refused:11	two bad declarations: the first one (first) is the refusal
+ac_three_correct	ac11_three_correct.lm2	Probe\run	15	three legal declarations (six flat, two rows of three, open six) translate: 5 + 5 + 5
+ac_stale_note	ac12_stale_note.lm2	Probe\run	15	a note of a correct declaration (six flat) above an unwritten form: the words printed must be the unwritten form's own
+ac_stale_control	ac12c_control.lm2	Probe\run	15	the same unwritten form alone: its own words

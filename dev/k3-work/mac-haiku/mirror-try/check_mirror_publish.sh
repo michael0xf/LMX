@@ -73,8 +73,8 @@ shard = mirror / "html" / "search-index" / "shard-0001.json.gz"
 shard.parent.mkdir(parents=True, exist_ok=True)
 shard.write_bytes(gzip.compress(text.encode("utf-8"), mtime=0))
 (mirror / "sitemap.xml").write_text("<urlset/>\n", encoding="utf-8")
-if sys.argv[1:2] == ["--publish-to"]:
-    out = Path(sys.argv[2])
+if "--publish-to" in sys.argv:
+    out = Path(sys.argv[sys.argv.index("--publish-to") + 1])
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -340,6 +340,46 @@ if [ "$rc" -ne 0 ] && [ "$site_now" = "$(cat "$c/T")" ] && [ "$gitlab_now" = "$(
     verdict "(j) missing published copy stops the run" 0 "rc=$rc; nothing sent: site and GitLab main unchanged; the log names const publishedSite"
 else
     verdict "(j) missing published copy stops the run" 1 "rc=$rc; site unchanged=$([ "$site_now" = "$(cat "$c/T")" ] && echo yes || echo no); gitlab unchanged=$([ "$gitlab_now" = "$(cat "$c/G0")" ] && echo yes || echo no)"
+fi
+
+
+# (k) Переименование по регистру: в зеркале GitLab закоммичено имя с заглавной буквой, в источнике строчное.
+# После запуска GitLab и диск несут строчное имя; коммит содержит переименование.
+c=$scratch/k-case-rename
+fixture "$c"
+E=docs/core_catalog/bindings/extensions
+mkdir -p "$c/seed/lmx/$E"
+printf '%s\n' 'include: "../audio.lm2"' > "$c/seed/lmx/$E/media_tinysoundfont.lm2"
+git -C "$c/seed/lmx" add -A
+git -C "$c/seed/lmx" commit -qm "lowercase name in the source"
+git -C "$c/seed/lmx" push -q "$c/remote/lmx.git" main
+git -C "$c/LMX" pull -q --ff-only origin main
+mkdir -p "$c/gitlab/lmx/$E"
+printf '%s\n' 'include: "../audio.lm2"' > "$c/gitlab/lmx/$E/media_TinySoundFont.lm2"
+git -C "$c/gitlab/lmx" add -A
+git -C "$c/gitlab/lmx" commit -qm "uppercase name in the mirror"
+git -C "$c/gitlab/lmx" push -q origin main
+run_sync "$c" --gitlab; rc=$?
+remote_names=$(git -C "$c/remote/gitlab.git" ls-tree -r --name-only main | grep -i 'tinysoundfont' | tr '\n' ' ')
+disk_names=$(ls "$c/gitlab/lmx/$E" | grep -i tinysound | tr '\n' ' ')
+pushed=$(grep -c "изменения отправлены в origin/main" "$c/run.log")
+if [ "$pushed" -ge 1 ] && [ "$remote_names" = "$E/media_tinysoundfont.lm2 " ] && [ "$disk_names" = "media_tinysoundfont.lm2 " ]; then
+    verdict "(k) case-only rename reaches GitLab" 0 "pushed; GitLab main and the disk hold the lowercase name only (rc=$rc: the site verify has no site folder in this trial)"
+else
+    verdict "(k) case-only rename reaches GitLab" 1 "rc=$rc; GitLab names [$remote_names]; disk [$disk_names]"
+fi
+
+# (l) Посторонняя запись в индексе зеркала GitLab: запуск останавливается до отправки.
+c=$scratch/l-stray-staged
+fixture "$c"
+printf '%s\n' 'stray' > "$c/gitlab/lmx/stray.txt"
+git -C "$c/gitlab/lmx" add stray.txt
+run_sync "$c" --gitlab; rc=$?
+gitlab_now=$(git -C "$c/remote/gitlab.git" rev-parse main)
+if [ "$rc" -ne 0 ] && [ "$gitlab_now" = "$(cat "$c/G0")" ] && grep -q 'stray.txt' "$c/run.log"; then
+    verdict "(l) stray staged path stops the run" 0 "rc=$rc; GitLab main unchanged; the log names stray.txt"
+else
+    verdict "(l) stray staged path stops the run" 1 "rc=$rc; GitLab main unchanged=$([ "$gitlab_now" = "$(cat "$c/G0")" ] && echo yes || echo no)"
 fi
 
 echo "RESULT: $passed passed, $failed failed"

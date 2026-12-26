@@ -1,0 +1,12 @@
+adm_assign                 | PASS
+adm_literal_refused        | PASS
+adm_size_t                 | PASS
+adm_slip                   | PASS
+adm_var_warn               | PASS
+array_dynamic_fits         | PASS
+=== 6 of 6 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0
+array_dynamic_fits: warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs: target in run
+adm_var_warn: warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: p in run
+adm_size_t: warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: p in run
+adm_assign: warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: p in run
+adm_slip: warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: pa in run

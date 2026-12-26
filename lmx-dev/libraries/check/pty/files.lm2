@@ -1,0 +1,40 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Byte operations for test fixtures. A matching prefix alone is not enough.
+CheckFiles:
+    file:
+        path :@char
+        data :@char
+        size :size_t
+        return: int
+        write:
+            out :@c.FILE c.fopen(path "wb")
+            if: out = 0
+                c.perror(path)
+                return: 0
+            n :size_t c.fwrite(data 1U size out)
+            if: c.fclose(out) != 0 || n != size
+                c.fprintf(c.stderr "Cannot write all %zu bytes to %s\n" size path)
+                return: 0
+            return: 1
+        same:
+            source :@c.FILE c.fopen(path "rb")
+            if: source = 0
+                c.perror(path)
+                return: 0
+            buffer :[8192]char
+            n :size_t 0U
+            while: n < size
+                chunk :size_t (size - n)
+                if: chunk > 8192U
+                    chunk := 8192U
+                got :size_t c.fread(@buffer[0] 1U chunk source)
+                if: check.bytes\same(@buffer[0] got (data + n) chunk) = 0
+                    break
+                n += chunk
+            equal :int (n = size && c.fgetc(source) = c.EOF && c.ferror(source) = 0)
+            if: c.fclose(source) != 0 || equal = 0
+                c.fprintf(c.stderr "Expected %zu matching bytes in %s, mismatch from block at %zu\n" size path n)
+                return: 0
+            return: 1

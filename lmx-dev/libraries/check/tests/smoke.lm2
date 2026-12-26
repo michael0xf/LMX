@@ -1,0 +1,48 @@
+include: "live.lm2"
+
+LiveSmoke:
+    expect:
+        slot :int
+        expected :@char
+        return: int
+        line:
+            got :@char check.read\line(slot 5000)
+            return: got != 0 && c.strcmp(got expected) = 0
+    test:
+        return: int
+        run:
+            args :@c.cJSON c.cJSON_Parse("[\"cat\"]")
+            text :@char check.command\run(args "abc" 3000U 0)
+            c.cJSON_Delete(args)
+            if: text = 0 || check.bytes\same(text c.strlen(text) "abc" 3U) = 0 || check.bytes\same(text 2U "abc" 3U)
+                return: 11
+            c.free(text)
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "MY_VAR" "OK")
+            if: check.program\start(0 "/bin/cat" env) = 0
+                return: 1
+            if: check.child\finish(0) = 0
+                return: 2
+            if: check.program\start(0 "/no/such/exe" env) != 0
+                return: 3
+            if: check.program\start(0 "/bin/cat" env) = 0 || check.program\start(1 "/usr/bin/env" env) = 0
+                return: 4
+            if: LiveSmoke.expect\line(1 "MY_VAR=OK") = 0 || check.child\finish(1) = 0
+                return: 5
+            if: check.read\line(0 20) != 0
+                return: 6
+            if: check.send\line(0 "αβ") = 0 || check.send\line(0 "Second") = 0
+                return: 7
+            if: LiveSmoke.expect\line(0 "αβ") = 0 || LiveSmoke.expect\line(0 "Second") = 0
+                return: 8
+            if: check.child\kill(0) = 0 || check.program\start(0 "/bin/cat" env) = 0
+                return: 9
+            if: check.send\line(0 "") = 0 || LiveSmoke.expect\line(0 "") = 0 || check.child\finish(0) = 0
+                return: 10
+            c.cJSON_Delete(env)
+            return: 0
+        check:
+            rc :int LiveSmoke.test\run()
+            check.children\stop()
+            c.printf("rc=%d\n" rc)
+            return: rc

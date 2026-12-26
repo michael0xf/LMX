@@ -1,0 +1,293 @@
+include: "<cJSON.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<signal.h>"
+include: "<poll.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/select.h>"
+include: "<sys/wait.h>"
+include: "<unistd.h>"
+
+ProcessLive:
+    import: @layout
+    Slots:
+        pid :[4]int
+        input :[4]int
+        output :[4]int
+        data :[4]@char
+        used :[4]int
+        skip :[4]int
+    ---
+    fail:
+        slot :int
+        why :@char
+        return: int
+        report:
+            c.fprintf(c.stderr "process.live slot %d: %s\n" slot why)
+            return: 0
+    # All waits use the same absolute deadline through short transfers and signals.
+    endpoint:
+        fd :int
+        writing :int
+        deadline :uint64_t
+        return: int
+        ready:
+            if: fd < 0 || fd >= c.FD_SETSIZE
+                return: 0
+            while: 1
+                now :uint64_t sys.platform\uint64_t\read()
+                if: now = 0U || now >= deadline
+                    return: 0
+                left :uint64_t deadline - now
+                span :c.timespec sys.c\zero(c.timespec)
+                span\tv_sec := left / 1000U
+                span\tv_nsec := (left % 1000U) * 1000000U
+                group :c.fd_set sys.c\zero(c.fd_set)
+                c.FD_SET(fd @group)
+                count :int 0
+                if: writing
+                    count := c.pselect(fd + 1, 0, @group, 0, @span, 0)
+                else:
+                    count := c.pselect(fd + 1, @group, 0, 0, @span, 0)
+                if: count < 0 && c.errno = c.EINTR
+                    continue
+                return: count > 0
+            return: 0
+    # Keep descriptors private to each child. The exec pipe is closed on
+    # success, and carries errno back on failure. stderr stays with the driver.
+    spawn:
+        slot :int
+        exe :@char
+        vars :@@char
+        fds :@int
+        return: int
+        connect:
+            if: c.pipe(fds) < 0 || c.pipe(fds + 2) < 0 || c.pipe(fds + 4) < 0
+                return: ProcessLive.fail\report(slot "cannot create child pipes")
+            i :int 0
+            while: i < 6
+                if: fds[i] < 3 || fds[i] >= c.FD_SETSIZE || c.fcntl(fds[i] c.F_SETFD c.FD_CLOEXEC) < 0
+                    return: ProcessLive.fail\report(slot "cannot prepare child descriptor")
+                i += 1
+            if: c.fcntl(fds[1] c.F_SETFL c.O_NONBLOCK) < 0 || c.fcntl(fds[2] c.F_SETFL c.O_NONBLOCK) < 0
+                return: ProcessLive.fail\report(slot "cannot make parent pipes nonblocking")
+            args :[2]@char
+            args[0] := exe
+            args[1] := 0
+            pid :int c.fork()
+            if: pid < 0
+                return: ProcessLive.fail\report(slot "fork failed")
+            if: pid = 0
+                c.signal(c.SIGPIPE c.SIG_DFL)
+                if: c.dup2(fds[0] 0) >= 0 && c.dup2(fds[3] 1) >= 0
+                    c.execve(exe @args[0] vars)
+                reason :int c.errno
+                while: c.write(fds[5] @reason sizeof(int)) < 0 && c.errno = c.EINTR
+                    continue
+                c._exit(127)
+            c.close(fds[5])
+            fds[5] := -1
+            problem :int c.ETIMEDOUT
+            if: ProcessLive.endpoint\ready(fds[4] 0 sys.platform\uint64_t\read() + 15000U)
+                count :int (cast: (int) c.read(fds[4] @problem sizeof(int)))
+                if: count = 0
+                    Slots\pid[slot] := pid
+                    Slots\input[slot] := fds[1]
+                    Slots\output[slot] := fds[2]
+                    fds[1] := -1
+                    fds[2] := -1
+                    return: 1
+                if: count < 0
+                    problem := c.errno
+            c.kill(pid c.SIGKILL)
+            while: c.waitpid(pid 0 0) < 0 && c.errno = c.EINTR
+                continue
+            c.fprintf(c.stderr "process.live slot %d: cannot start %s: %s\n" slot exe c.strerror(problem))
+            return: 0
+    # The executable takes no arguments and receives exactly the supplied
+    # environment. No shell or inherited credentials. Copy it before fork.
+    start:
+        slot :int
+        exe :@char
+        env :@c.cJSON
+        return: int
+        open:
+            if: slot < 0 || slot >= 4 || Slots\pid[slot] != 0
+                return: ProcessLive.fail\report(slot "invalid slot or child already running")
+            if: exe = 0 || exe[0] = 0 || c.cJSON_IsObject(env) = 0
+                return: ProcessLive.fail\report(slot "expected a program path and environment object")
+            count :int c.cJSON_GetArraySize(env)
+            vars :@@char (cast: (@@char) c.calloc((cast: (size_t) count) + 1U sizeof(@char)))
+            if: vars = 0
+                return: ProcessLive.fail\report(slot "cannot allocate child environment")
+            entry :@c.cJSON env\child
+            i :int 0
+            while: entry != 0
+                key :@char entry\string
+                if: c.cJSON_IsString(entry) = 0 || key = 0 || key[0] = 0 || c.strchr(key '=') != 0
+                    break
+                value :@char entry\valuestring
+                size :size_t c.strlen(key) + c.strlen(value) + 2U
+                item :@char (cast: (@char) c.malloc(size))
+                if: item = 0
+                    break
+                c.snprintf(item size "%s=%s" key value)
+                vars[i] := item
+                i += 1
+                entry := entry\next
+            answer :int 0
+            if: entry = 0
+                fds :[]int [-1 -1 -1 -1 -1 -1]
+                answer := ProcessLive.spawn\connect(slot exe vars @fds[0])
+                n :int 0
+                while: n < 6
+                    if: fds[n] >= 0
+                        c.close(fds[n])
+                    n += 1
+            else:
+                ProcessLive.fail\report(slot "cannot copy environment, expected string entries")
+            while: i > 0
+                i -= 1
+                c.free(vars[i])
+            c.free(vars)
+            return: answer
+    child:
+        slot :int
+        return: int
+        kill:
+            if: slot < 0 || slot >= 4
+                return: 0
+            pid :int Slots\pid[slot]
+            if: pid > 0
+                c.kill(pid c.SIGKILL)
+                while: c.waitpid(pid 0 0) < 0 && c.errno = c.EINTR
+                    continue
+                ProcessLive.child\release(slot)
+            return: 1
+        release:
+            c.close(Slots\input[slot])
+            c.close(Slots\output[slot])
+            c.free(Slots\data[slot])
+            Slots\data[slot] := 0
+            Slots\skip[slot] := 0
+            Slots\used[slot] := 0
+            Slots\pid[slot] := 0
+            return: 1
+        finish:
+            if: slot < 0 || slot >= 4 || Slots\pid[slot] <= 0
+                return: ProcessLive.fail\report(slot "no child to finish")
+            c.close(Slots\input[slot])
+            Slots\input[slot] := -1
+            deadline :uint64_t sys.platform\uint64_t\read() + 15000U
+            pid :int Slots\pid[slot]
+            status :int 0
+            while: 1
+                rc :int c.waitpid(pid @status c.WNOHANG)
+                if: rc = pid
+                    ProcessLive.child\release(slot)
+                    if: c.WIFEXITED(status) && c.WEXITSTATUS(status) = 0
+                        return: 1
+                    c.fprintf(c.stderr "process.live slot %d: child failed (wait status %d)\n" slot status)
+                    return: 0
+                if: rc < 0 && c.errno != c.EINTR
+                    ProcessLive.child\release(slot)
+                    return: ProcessLive.fail\report(slot "cannot wait for child")
+                now :uint64_t sys.platform\uint64_t\read()
+                if: now = 0U || now >= deadline
+                    break
+                c.poll(0 0U 10)
+            ProcessLive.child\kill(slot)
+            return: ProcessLive.fail\report(slot "child did not finish within 15 seconds")
+    all:
+        stop:
+            i :int 0
+            while: i < 4
+                ProcessLive.child\kill(i)
+                i += 1
+    transfer:
+        fd :int
+        data :@char
+        count :size_t
+        deadline :uint64_t
+        return: int
+        write:
+            while: count > 0U
+                if: ProcessLive.endpoint\ready(fd 1 deadline) = 0
+                    return: 0
+                n :int (cast: (int) c.write(fd data count))
+                if: n < 0 && (c.errno = c.EAGAIN || c.errno = c.EINTR)
+                    continue
+                if: n <= 0
+                    return: 0
+                data := data + n
+                count := count - (cast: (size_t) n)
+            return: 1
+    send:
+        slot :int
+        text :@char
+        return: int
+        line:
+            if: slot < 0 || slot >= 4 || Slots\pid[slot] <= 0 || text = 0 || c.strchr(text '\n') != 0
+                return: ProcessLive.fail\report(slot "expected a running child and a single line")
+            fd :int Slots\input[slot]
+            deadline :uint64_t sys.platform\uint64_t\read() + 15000U
+            saved :@ (cast: (@) c.signal(c.SIGPIPE c.SIG_IGN))
+            if: saved = (cast: (@) c.SIG_ERR)
+                return: ProcessLive.fail\report(slot "cannot guard pipe write")
+            ok :int ProcessLive.transfer\write(fd text c.strlen(text) deadline) && ProcessLive.transfer\write(fd "\n" 1U deadline)
+            c.signal(c.SIGPIPE saved)
+            if: ok = 0
+                return: ProcessLive.fail\report(slot "child stopped reading or closed its input")
+            return: 1
+    # A line belongs to its slot up to the next read, finish or kill.
+    # Keep any bytes beyond the newline, even when several replies arrive together.
+    receive:
+        slot :int
+        ms :int
+        return: @char
+        line:
+            if: slot < 0 || slot >= 4 || Slots\pid[slot] <= 0 || ms <= 0
+                ProcessLive.fail\report(slot "expected a running child and a positive timeout")
+                return: 0
+            fd :int Slots\output[slot]
+            data :@char Slots\data[slot]
+            if: data = 0
+                data := (cast: (@char) c.malloc(2097153U))
+                if: data = 0
+                    ProcessLive.fail\report(slot "cannot allocate input buffer")
+                    return: 0
+                Slots\data[slot] := data
+            used :int Slots\used[slot] - Slots\skip[slot]
+            if: used > 0 && Slots\skip[slot] != 0
+                c.memmove(data data + Slots\skip[slot] (cast: (size_t) used))
+            Slots\skip[slot] := 0
+            Slots\used[slot] := used
+            scanned :int 0
+            deadline :uint64_t sys.platform\uint64_t\read() + (cast: (uint64_t) ms)
+            while: 1
+                while: scanned < used
+                    if: data[scanned] = '\n'
+                        data[scanned] := 0
+                        Slots\skip[slot] := scanned + 1
+                        return: data
+                    if: data[scanned] = 0
+                        ProcessLive.fail\report(slot "child wrote NUL in a text line")
+                        return: 0
+                    scanned += 1
+                if: used > 2097152
+                    ProcessLive.fail\report(slot "child wrote a line longer than 2 MiB")
+                    return: 0
+                if: ProcessLive.endpoint\ready(fd 0 deadline) = 0
+                    c.fprintf(c.stderr "process.live slot %d: no complete line within %d ms\n" slot ms)
+                    return: 0
+                n :int (cast: (int) c.read(fd data + used (cast: (size_t) (2097153 - used))))
+                if: n < 0 && (c.errno = c.EINTR || c.errno = c.EAGAIN)
+                    continue
+                if: n <= 0
+                    ProcessLive.fail\report(slot "child closed output before end of line")
+                    return: 0
+                used += n
+                Slots\used[slot] := used
+            return: 0

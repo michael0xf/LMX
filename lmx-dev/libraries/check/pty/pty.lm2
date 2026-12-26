@@ -1,0 +1,322 @@
+include: "<check_pty.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<signal.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<sys/wait.h>"
+include: "<unistd.h>"
+include: "<vterm.h>"
+
+# One live terminal per test process. A failed assertion stops input but
+# leaves close available to reap the child. All row numbers start at 1.
+PseudoTerminal:
+    import: @layout
+    Device:
+        master :int -1
+        slave :int -1
+        pid :int -1
+        before :@ 0
+        screen :@ 0
+        columns :int 0
+        rows :int 0
+        root :@char 0
+        steps :int 0
+        rc :int 0
+    ---
+    result:
+        return: int
+        code:
+            return: Device\rc
+    failure:
+        cause :@char
+        item :@char
+        report:
+            if: Device\rc = 0
+                c.fprintf(c.stderr "PTY step %d: %s [%s]\n" Device\steps cause item)
+                Device\rc := 1
+    size:
+        columns :int
+        rows :int
+        set:
+            if: Device\rc != 0
+                return
+            if: columns < 1 || columns > 1024 || rows < 1 || rows > 1024
+                failure\report("Invalid terminal size" "columns or rows outside 1..1024")
+                return
+            shape :c.CheckSize sys.c\zero(c.CheckSize)
+            shape\ws_col := columns
+            shape\ws_row := rows
+            if: c.ioctl(Device\slave c.TIOCSWINSZ @shape) < 0
+                failure\report("Cannot resize the terminal" c.strerror(c.errno))
+                return
+            Device\screen := MixaVTerm\size\fit((cast: (@c.VTerm) Device\screen) rows columns)
+            if: Device\screen = 0
+                failure\report("Cannot allocate the screen" "libvterm")
+                return
+            Device\columns := columns
+            Device\rows := rows
+    child:
+        exe :@char
+        env :@@char
+        return: int
+        connect:
+            if: Device\master >= 0
+                return: -1
+            Device\rc := 0
+            Device\steps := 0
+            if: exe = 0 || exe[0] != 47 || env = 0
+                return: -1
+            Device\root := (cast: (@char) c.malloc(4096U))
+            if: Device\root = 0 || c.getcwd(Device\root 4096U) = 0
+                return: -1
+            if: c.strlen(Device\root) < 5U
+                c.free(Device\root)
+                Device\root := 0
+            Device\master := c.posix_openpt(c.O_RDWR | c.O_NOCTTY)
+            fd :int Device\master
+            if: fd < 3 || c.grantpt(fd) < 0 || c.unlockpt(fd) < 0
+                return: -1
+            path :@char c.ptsname(fd)
+            if: path = 0
+                return: -1
+            Device\slave := c.open(path (c.O_RDWR | c.O_NOCTTY))
+            if: Device\slave < 3
+                return: -1
+            Device\before := c.calloc(1U sizeof(c.CheckModes))
+            if: Device\before = 0 || c.tcgetattr(Device\slave (cast: (@c.CheckModes) Device\before)) != 0
+                return: -1
+            size\set(96 20)
+            if: Device\rc
+                return: -1
+            Device\pid := c.fork()
+            if: Device\pid = 0
+                c.close(fd)
+                if: c.setsid() < 0 || c.dup2(Device\slave 0) < 0 || c.dup2(Device\slave 1) < 0 || c.dup2(Device\slave 2) < 0
+                    c._exit(126)
+                c.close(Device\slave)
+                c.execle(exe exe (cast: (@char) 0) env)
+                c.perror(exe)
+                c._exit(127)
+            return: Device\pid
+    input:
+        keys :@char
+        send:
+            if: Device\rc
+                return
+            n :size_t c.strlen(keys)
+            if: n > 0U && c.write(Device\master keys n) != (cast: (int) n)
+                failure\report("Cannot send the keystrokes" c.strerror(c.errno))
+    read:
+        ms :int
+        return: int
+        poll:
+            event :c.CheckEvent sys.c\zero(c.CheckEvent)
+            event\fd := Device\master
+            event\events := c.POLLIN
+            ready :int c.poll(@event 1U ms)
+            if: ready < 0 && c.errno = c.EINTR
+                return: 2
+            if: ready <= 0
+                return: ready
+            bytes :[16384]char
+            n :int (cast: (int) c.read(Device\master @bytes[0] 16384U))
+            if: n <= 0
+                return: -1
+            size :size_t (cast: (size_t) n)
+            if: MixaVTerm\transfer\received((cast: (@c.VTerm) Device\screen) @bytes[0] size) != size
+                return: -1
+            return: 1
+    # The test directory appears in panel headers. Substitute it only in
+    # the comparison copy of the rendered line, keeping the second panel fixed.
+    frame:
+        i :int
+        line :@char
+        render:
+            raw :[24577]char
+            n :size_t MixaVTerm\line\read((cast: (@c.VTerm) Device\screen) (i - 1) Device\columns @raw[0] 24576U)
+            line[0] := 0
+            if: n > 24576U
+                failure\report("A terminal row is too long" "libvterm")
+                return
+            while: n > 0U && raw[n - 1U] = 32
+                n -= 1U
+            raw[n] := 0
+            root :@char Device\root
+            if: root = 0 || c.strstr(@raw[0] root) = 0
+                c.memcpy(line @raw[0] (n + 1U))
+                return
+            lengthOfRoot :size_t c.strlen(root)
+            at :size_t 0U
+            used :size_t 0U
+            col :int 0
+            pad :int 0
+            mid :int (Device\columns / 2)
+            while: at < n
+                if: col = mid && Device\columns >= Device\rows * 2
+                    while: pad > 0
+                        line[used] := 32
+                        used += 1U
+                        pad -= 1
+                if: raw[at] = 47 && c.strncmp(@raw[at] root lengthOfRoot) = 0
+                    c.memcpy((line + used) "/demo" 5U)
+                    used += 5U
+                    stop :size_t (at + lengthOfRoot)
+                    while: at < stop
+                        if: (raw[at] & 192) != 128
+                            col += 1
+                            pad += 1
+                        at += 1U
+                    pad -= 5
+                else:
+                    if: (raw[at] & 192) != 128
+                        col += 1
+                    line[used] := raw[at]
+                    used += 1U
+                    at += 1U
+            line[used] := 0
+    exact:
+        text :@char
+        return: int
+        has:
+            if: Device\rc != 0
+                return: 0
+            line :[32769]char
+            i :int 1
+            while: i <= Device\rows
+                frame\render(i @line[0])
+                start :size_t c.strspn(@line[0] " ")
+                if: c.strcmp(@line[start] text) = 0
+                    return: 1
+                i += 1
+            return: 0
+    picture:
+        path :@char
+        save:
+            dest :@char c.getenv("CHECK_FRAMES")
+            if: Device\rc || dest = 0
+                return
+            name :[4096]char
+            if: c.snprintf(@name[0] 4096U "%s/%s" dest path) >= 4096
+                failure\report("Frame path is too long" path)
+                return
+            out :@c.FILE c.fopen(@name[0] "wb")
+            if: out = 0
+                failure\report("Cannot open the frame file" @name[0])
+                return
+            line :[32769]char
+            i :int 1
+            while: i <= Device\rows
+                frame\render(i @line[0])
+                if: c.fprintf(out "%s\n" @line[0]) < 0
+                    failure\report("Cannot write the frame" @name[0])
+                    break
+                i += 1
+            if: c.fclose(out) != 0
+                failure\report("Cannot finish the frame" @name[0])
+    # Each row has at most 1024 cells. VTerm may keep six scalars per cell.
+    find:
+        row :int
+        text :@char
+        return: int
+        count:
+            hits :int 0
+            i :int 0
+            if: Device\rc || row < 0 || row > Device\rows || text[0] = 0
+                return: 0
+            line :[32769]char
+            while: i < Device\rows
+                i += 1
+                if: row && row != i
+                    continue
+                frame\render(i @line[0])
+                at :@char c.strstr(@line[0] text)
+                while: at != 0
+                    hits += 1
+                    at := c.strstr(at + c.strlen(text) text)
+            return: hits
+    row:
+        number :int
+        text :@char
+        has:
+            if: find\count(number text) = 0
+                failure\report("Expected text is missing from the screen" text)
+        lacks:
+            if: find\count(number text) != 0
+                failure\report("Unexpected text on the screen" text)
+    step:
+        keys :@char
+        text :@char
+        wait:
+            if: Device\rc
+                return
+            Device\steps += 1
+            input\send(keys)
+            ms :size_t 7000U
+            if: Device\steps = 1
+                ms := 30000U
+            end :size_t (Clock\size_t\now() + ms)
+            changed :int 0
+            while: Device\rc = 0 && Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
+                update :int read\poll(80)
+                if: update < 0
+                    failure\report("Failed to read the terminal while waiting for" text)
+                    return
+                if: update = 1
+                    changed := 1
+                if: update = 0 && changed && find\count(0 text)
+                    return
+                status :int 0
+                if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid
+                    Device\pid := -1
+                    failure\report("The application stopped while waiting for" text)
+                    return
+            failure\report("Timed out waiting for" text)
+    finish:
+        return: int
+        restored:
+            saved :@c.CheckModes (cast: (@c.CheckModes) Device\before)
+            now :c.CheckModes sys.c\zero(c.CheckModes)
+            if: c.tcgetattr(Device\slave @now) < 0
+                return: 0
+            if: saved\c_iflag != now\c_iflag || saved\c_oflag != now\c_oflag || saved\c_cflag != now\c_cflag
+                return: 0
+            if: ((saved\c_lflag ^ now\c_lflag) & ~c.CHECK_PENDING) != 0
+                return: 0
+            if: c.cfgetispeed(saved) != c.cfgetispeed(@now) || c.cfgetospeed(saved) != c.cfgetospeed(@now)
+                return: 0
+            return: c.memcmp(saved\c_cc now\c_cc c.NCCS) = 0
+        close:
+            if: Device\pid > 0 && Device\rc = 0
+                input\send("\033[21~")
+                end :size_t (Clock\size_t\now() + 4000U)
+                while: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
+                    status :int 0
+                    if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid
+                        Device\pid := -1
+                        if: status != 0
+                            failure\report("Application failed after F10" "exit status")
+                        if: finish\restored() = 0
+                            failure\report("Application changed terminal settings" "termios")
+                        break
+                    read\poll(20)
+            if: Device\pid > 0
+                failure\report("Application did not quit" "F10")
+                c.kill(Device\pid c.SIGKILL)
+                while: c.waitpid(Device\pid 0 0) < 0 && c.errno = c.EINTR
+                    continue
+            if: Device\master >= 0
+                c.close(Device\master)
+            if: Device\slave >= 0
+                c.close(Device\slave)
+            c.free(Device\before)
+            c.free(Device\root)
+            MixaVTerm\release\close((cast: (@c.VTerm) Device\screen))
+            Device\master := -1
+            Device\slave := -1
+            Device\pid := -1
+            Device\before := 0
+            Device\root := 0
+            Device\screen := 0
+            return: Device\rc

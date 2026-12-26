@@ -1,0 +1,275 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<process.h>"
+
+bytes:
+    left :@char
+    n :size_t
+    right :@char
+    m :size_t
+    return: int
+    same:
+        if: n != m
+            return: 0
+        if: n = 0U
+            return: 1
+        return: left != 0 && right != 0 && c.memcmp(left right n) = 0
+
+# Arguments are separate strings. No shell expansion or reinterpretation.
+# process.command on 223 omits both captured streams in its result.
+# Use the same process package's flat entry for dynamic arguments and stdin.
+command:
+    args :@c.cJSON
+    input :@char
+    ms :size_t
+    code :int
+    return: @char
+    run:
+        if: c.cJSON_IsArray(args) = 0 || args\child = 0
+            return: 0
+        n :size_t 0U
+        count :size_t 0U
+        item :@c.cJSON args\child
+        while: item != 0
+            if: c.cJSON_IsString(item) = 0
+                return: 0
+            n += c.strlen(item\valuestring) + 1U
+            count += 1U
+            item := item\next
+        buf :@char (cast: (@char) c.malloc(n))
+        if: buf = 0
+            return: 0
+        at :@char buf
+        item := args\child
+        while: item != 0
+            size :size_t c.strlen(item\valuestring) + 1U
+            c.memcpy(at item\valuestring size)
+            at := at + size
+            item := item\next
+        len :size_t 0U
+        if: input != 0
+            len := c.strlen(input)
+        status :int 0
+        exitCode :int 0
+        out :@char 0
+        err :@char 0
+        used :size_t 0U
+        errors :size_t 0U
+        reason :[512]char
+        rc :int c.lmx_command_call(count buf n 0U 0 0U 0U 0 0U 0 input len (input != 0) ms 4194304U @status @exitCode @out @used @err @errors @reason[0] 512U)
+        if: rc != 0 || status != 1 || exitCode != code
+            why :@char "could not start"
+            if: status = 1
+                why := "unexpected exit code"
+            if: status = 2
+                why := "terminated by signal"
+            if: status = 3
+                why := "timed out"
+            if: status = 4
+                why := "output exceeds 4 MiB"
+            c.fprintf(c.stderr "%s %s (%d), expected exit %d. %s\n" buf why exitCode code @reason[0])
+            if: errors != 0U
+                c.fwrite(err 1U errors c.stderr)
+            c.free(out)
+            c.free(err)
+            c.free(buf)
+            return: 0
+        c.free(err)
+        c.free(buf)
+        # A byte block from process need not have a trailing NUL.
+        if: used != 0U && c.memchr(out 0 used) != 0
+            c.fprintf(c.stderr "Expected text on stdout, got a zero byte.\n")
+            c.free(out)
+            return: 0
+        text :@char (cast: (@char) c.realloc(out used + 1U))
+        if: text = 0
+            c.free(out)
+            return: 0
+        text[used] := 0
+        return: text
+
+# The reply belongs to the caller. Only loopback, no proxy, config or retry.
+http:
+    port :int
+    path :@char
+    key :@char
+    media :@char
+    data :@char
+    expected :int
+    return: @char
+    post:
+        return: origin\post(port path key media data expected 0)
+
+origin:
+    port :int
+    path :@char
+    key :@char
+    media :@char
+    data :@char
+    expected :int
+    site :@char
+    return: @char
+    post:
+        if: port <= 0 || port > 65535 || path = 0 || path[0] != '/' || data = 0 || media = 0
+            return: 0
+        url :[1024]char
+        header :[512]char
+        if: c.snprintf(@url[0] 1024U "http://127.0.0.1:%d%s" port path) >= 1024 || c.strpbrk(media "\r\n") != 0 || c.strlen(media) >= 480U
+            return: 0
+        args :@c.cJSON c.cJSON_CreateArray()
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("curl"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("-q"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("-gsS"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("--noproxy"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("*"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("-H"))
+        c.snprintf(@header[0] 512U "Content-Type: %s" media)
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString(@header[0]))
+        if: site != 0
+            if: c.strpbrk(site "\r\n") != 0 || c.strlen(site) >= 480U
+                c.cJSON_Delete(args)
+                return: 0
+            c.snprintf(@header[0] 512U "Origin: %s" site)
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("-H"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(@header[0]))
+        if: key != 0
+            if: c.strpbrk(key "\r\n") != 0 || c.strlen(key) >= 480U
+                c.cJSON_Delete(args)
+                return: 0
+            c.snprintf(@header[0] 512U "Authorization: Bearer %s" key)
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("-H"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(@header[0]))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("--data-binary"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("@-"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("-w"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString("\n%\173http_code}"))
+        c.cJSON_AddItemToArray(args c.cJSON_CreateString(@url[0]))
+        text :@char command\run(args data 15000U 0)
+        c.cJSON_Delete(args)
+        if: text = 0
+            return: 0
+        tail :@char c.strrchr(text 10)
+        if: tail = 0 || c.strlen(tail) != 4U || c.atoi(tail + 1U) != expected
+            c.fprintf(c.stderr "POST %s expected HTTP %d, got %.256s\n" @url[0] expected text)
+            c.free(text)
+            return: 0
+        tail[0] := 0
+        return: text
+
+request:
+    port :int
+    key :@char
+    body :@char
+    return: @char
+    mcp:
+        return: http\post(port "/mcp" key "application/json" body 200)
+    text:
+        return: http\post(port "/mcp" key "application/lmx" body 200)
+
+# Both values are fixture data. Show the first mismatch with its source line.
+answer:
+    label :@char
+    line :int
+    want :@c.cJSON
+    got :@c.cJSON
+    return: int
+    same:
+        if: want != 0 && got != 0 && c.cJSON_Compare(want got 1)
+            return: 1
+        a :@char c.cJSON_PrintUnformatted(want)
+        b :@char c.cJSON_PrintUnformatted(got)
+        if: a = 0
+            c.fprintf(c.stderr "%s line %d has no expected answer.\n" label line)
+        else:
+            c.fprintf(c.stderr "%s line %d expected %.500s\n" label line a)
+        if: b = 0
+            c.fprintf(c.stderr "No complete JSON reply.\n")
+        else:
+            c.fprintf(c.stderr "Received %.500s\n" b)
+        c.cJSON_free(a)
+        c.cJSON_free(b)
+        return: 0
+
+file:
+    path :@char
+    data :@char
+    size :size_t
+    return: int
+    write:
+        return: CheckFiles.file\write(path data size)
+    same:
+        return: CheckFiles.file\same(path data size)
+screen:
+    keys :@char
+    word :@char
+    step:
+        PseudoTerminal.step\wait(keys word)
+line:
+    row :int
+    word :@char
+    has:
+        PseudoTerminal.row\has(row word)
+    lacks:
+        PseudoTerminal.row\lacks(row word)
+occurrences:
+    row :int
+    word :@char
+    return: int
+    count:
+        return: PseudoTerminal.find\count(row word)
+window:
+    columns :int
+    rows :int
+    resize:
+        PseudoTerminal.size\set(columns rows)
+terminal:
+    return: int
+    close:
+        return: PseudoTerminal.finish\close()
+    failed:
+        return: PseudoTerminal.result\code()
+
+# The child owns stdin/stdout until finish or kill. Standard error stays visible.
+child:
+    slot :int
+    return: int
+    finish:
+        return: ProcessLive.child\finish(slot)
+    kill:
+        return: ProcessLive.child\kill(slot)
+    port:
+        text :@char ProcessLive.receive\line(slot 60000)
+        if: text != 0 && c.strlen(text) <= 5U && c.strspn(text "0123456789") = c.strlen(text)
+            number :int c.atoi(text)
+            if: number > 0 && number < 65536
+                return: number
+        c.fprintf(c.stderr "Child %d did not print a port in 1..65535.\n" slot)
+        return: 0
+program:
+    slot :int
+    exe :@char
+    env :@c.cJSON
+    return: int
+    start:
+        return: ProcessLive.start\open(slot exe env)
+    restart:
+        if: ProcessLive.child\kill(slot) = 0
+            return: 0
+        return: ProcessLive.start\open(slot exe env)
+send:
+    slot :int
+    text :@char
+    return: int
+    line:
+        return: ProcessLive.send\line(slot text)
+read:
+    slot :int
+    ms :int
+    return: @char
+    line:
+        return: ProcessLive.receive\line(slot ms)
+children:
+    stop:
+        ProcessLive.all\stop()

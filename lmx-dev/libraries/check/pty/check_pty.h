@@ -1,0 +1,18 @@
+#ifndef LMX_CHECK_PTY_H
+#define LMX_CHECK_PTY_H
+#include <poll.h>
+#include <sys/ioctl.h>
+#include <termios.h>
+
+/* The POSIX headers declare struct tags. L2 names the types directly. */
+typedef struct pollfd CheckEvent;
+typedef struct winsize CheckSize;
+typedef struct termios CheckModes;
+#ifdef __APPLE__
+#define CHECK_PENDING PENDIN
+#define CHECK_LANG "LC_ALL=en_US.UTF-8"
+#else
+#define CHECK_PENDING 0
+#define CHECK_LANG "LC_ALL=C.UTF-8"
+#endif
+#endif

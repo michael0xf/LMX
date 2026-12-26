@@ -143,7 +143,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 2. Новый механизм строят, только если его требует фраза документа или поручение автора. Если такой фразы нет, а из документов следует, что механизм не нужен, его не строят. Ограничение затравки или инструмента не становится правилом ядра.
 
 <a id="speed-up-lmx-only"></a>
-**Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays. [The author's words](LMX_blog/2026-12-23-scripts-to-lm3-tests-to-test.md).
+**Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays.
 
 <a id="write-l2-not-l1"></a>
 
@@ -166,7 +166,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 - Авторские файлы L1, которые ещё живы (входы самосборки, тесты), переводятся на L2 по описи — а не копятся.
 - Объявления C (записи, константы, типы-указатели на функцию, прототипы) руками не пишутся ни на L1, ни на C: их
   печатает генератор — ресиверы — из фактов, лежащих на LMX ([READ.ME](READ.ME), уточнение автора от 24 октября;
-  старая рабочая версия — [журнал](LMX_blog/2026-12-05-l2-abi-prelude-receivers.md)). Ресиверы, которые делают только
+  старая рабочая версия). Ресиверы, которые делают только
   C-действие, стоят в блоке вида `sys.c\include` (автор, 5 декабря 2026).
 
 <a id="structural-call-migration"></a>
@@ -293,7 +293,7 @@ Offset:
     код не содержит.
   - Парсер читает все формы Mix, их грамматика переносится из прежних парсеров; смысл пометок — надстройка, она
     прикрепляется к узлам и к позиции внутри атома. Форматирование `toLmx` и `fromLmx` по умолчанию не
-    сохраняют. [Журнал](LMX_blog/2026-12-20-base-and-superstructure.md).
+    сохраняют. [Решение](docs/DECISIONS.md#mix-attaches-to-nodes).
     <a id="sync-main-only"></a>
 - **Всё синхронно, через git; ветка только `main`** (правило автора от 5 декабря 2026; дословно: «всегда все постоянно
   синхронизируйте -- на все делайте pull commit push! ветка только main»).
@@ -329,7 +329,7 @@ Offset:
   - Дерево сборки одно для обоих хостов: на Windows и на Linux кладутся одни и те же слои наложения. Правка, нужная
     одному хосту, коммитится и приходит на другой pull'ом; слой только одного хоста и вторые копии одних файлов не
     заводятся. Действующие слои приводятся к этому правилу планом унификации
-    ([К30](LMX_blog/q/coder-self-answers-20261205.md)).
+    ([К30](#sync-main-only)).
 - Ведущий темы коммитит и пушит материалы разработки, готовые к публикации,
   точными путями. Рецензент передаёт материалы ведущему с указанием
   авторства и путей.

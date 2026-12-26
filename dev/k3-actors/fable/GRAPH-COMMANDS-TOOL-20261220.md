@@ -25,7 +25,7 @@ written. Sizes wait for coder's counts and are marked so. I ran nothing; every l
 платформы и последующей самодосборки. И надо отдельно указать что граф такой в памятии ничем не отличается от графа
 который пришел от fromLmx»
 
-([the entry](../../../LMX_blog/2026-12-20-kernel-graph-built-by-commands.md).)
+([the decision](../../../docs/DECISIONS.md#graph-tool-repeats-a-graph-whole).)
 
 «"Инструмент печатает C" -- тут прикол который ты никак не можешь понять. ЗАЧЕМ ЭТОМУ ИНСТРУМЕНТУ ПЕЧАТАТЬ СИ ЕСЛИ
 LMX->L1->СИ ПЕЧАТАЕТ ТРАНСЛЯТОР????!!!!!  Прикол в том что изначально это программ на LMX!!! Это тот же самый принцип что

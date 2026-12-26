@@ -743,7 +743,7 @@ A field declared `entries :[]@` receives a copy of the elements in its own stora
 places; `.:` retains its separate selected-slice broadcasting contract.
 
 <a id="array-lengths"></a>
-**Lengths and axes.** One check serves initialization, assignment, a group assignment and an input of a method ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-lengths-of-receiver-and-source.md)). A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
+**Lengths and axes.** One check serves initialization, assignment, a group assignment and an input of a method ([the author, 23 December 2026](../DECISIONS.md#assignment-changes-length)). A source is taken where it corresponds to the receiver in exactly one way. An ambiguous correspondence is refused.
 
 The elements always go in the order of memory. The source's own grouping must not contradict the extents written in the receiver. The grouping of a written list is its nested groups; the grouping of a typed Array is its axes. A flat source has no grouping, so the receiver's extents part its elements. An extent that the source leaves open contradicts nothing; the number of elements is checked.
 
@@ -767,10 +767,10 @@ Elements of another TYPE are admitted one by one, by the same conversion table a
 
 The TYPE and the descriptor of the receiver stay the same. Where its length changes, length and backing change as `sys.resize` changes them. In a group assignment every pair is checked before the first store.
 
-What is constant on both sides is decided at translation. A number known only when the program runs is compared once for the assignment, in L3, in the L2 interpreter and in compiled L2; this check has to be cheap ([the author, 23 December 2026](../../LMX_blog/2026-12-23-native-check-within-ten-percent.md)).
+What is constant on both sides is decided at translation. A number known only when the program runs is compared once for the assignment, in L3, in the L2 interpreter and in compiled L2; this check has to be cheap ([the author, 23 December 2026](../DECISIONS.md#native-checks-are-cheap)).
 
 <a id="array-limits"></a>
-**Limits.** An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`, 31 with a 32-bit one. Every axis counts. The product of the extents is at most `SIZE_MAX / sizeof(T)`; it is checked by division before each multiplication ([the author, 23 December 2026](../../LMX_blog/2026-12-23-array-axes-and-size-limits.md)). A zero extent is looked for first: such an Array has no elements, whatever the order of its axes. A computed number of axes or extent is checked before anything is allocated.
+**Limits.** An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`, 31 with a 32-bit one. Every axis counts. The product of the extents is at most `SIZE_MAX / sizeof(T)`; it is checked by division before each multiplication ([the author, 23 December 2026](../DECISIONS.md#number-of-axes-is-bounded)). A zero extent is looked for first: such an Array has no elements, whatever the order of its axes. A computed number of axes or extent is checked before anything is allocated.
 
 If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)
 

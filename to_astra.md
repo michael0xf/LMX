@@ -16,7 +16,7 @@ coder (ведущий проекта по [work_plan.md](work_plan.md)). Зде�
 
 ## 1. Что решил автор — коротко
 
-Дословно — одиннадцать реплик автора в [журнале](LMX_blog/2026-12-12-type-counts-template-structure.md). Ниже —
+Дословно — одиннадцать реплик автора в [решении](docs/DECISIONS.md#pointer-depth-is-always-known). Ниже —
 словами ведущего; полное правило с примерами — в [записке](design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md).
 
 1. **Примыкание.** Индекс и тип в квадратных скобках всегда пишутся с примыканием, как и `@`: пробел там привносит
@@ -54,15 +54,15 @@ coder (ведущий проекта по [work_plan.md](work_plan.md)). Зде�
 
 | Файл | Что в нём |
 | --- | --- |
-| [LMX_blog/2026-12-12-type-counts-template-structure.md](LMX_blog/2026-12-12-type-counts-template-structure.md) | одиннадцать реплик автора дословно, с контекстом, и итог ведущего |
+| [решение 2026-12-12](docs/DECISIONS.md#pointer-depth-is-always-known) | одиннадцать реплик автора дословно, с контекстом, и итог ведущего |
 | [design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md](design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md) | правило словами ведущего: раздел 1 ([правило](design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-rule)), раздел 2 ([таблица написаний](design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-cases)), раздел 2a ([три вида типов, устройство, привилегия операторов](design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)) |
 | [work_plan.md](work_plan.md#type-template-structure-20261212) | пункт плана: какие срезы переделываются |
-| [LMX_blog/q/coder-self-answers-20261212.md](LMX_blog/q/coder-self-answers-20261212.md) | решения ведущего по общему правилу: [К50](LMX_blog/q/coder-self-answers-20261212.md#k50-occurrence-provider), [К51](LMX_blog/q/coder-self-answers-20261212.md#k51-template-type-slice), [К52](LMX_blog/q/coder-self-answers-20261212.md#k52-template-type-corrections) |
-| [LMX_blog/q/pointer-depth-expression-20261212.md](LMX_blog/q/pointer-depth-expression-20261212.md) | вопрос автору о числе указателей и его ответ: противоречия нет |
+| | решения ведущего по общему правилу: [К50](docs/DECISIONS.md#repeated-name-by-number), [К51](html/LMX_grammar.ru.md#dynamic-type-postfix), [К52](html/LMX_grammar.ru.md#dynamic-type-postfix) |
+| [решение](docs/DECISIONS.md#pointer-depth-is-always-known) | вопрос автору о числе указателей и его ответ: противоречия нет |
 
 Дословные реплики двух более ранних дней остаются в силе и согласованы с новым правилом:
-[6 декабря](LMX_blog/2026-12-06-square-brackets-one-parse.md) (парсер выражение не вычисляет; группировщик берёт
-группу аргументов) и [7 декабря](LMX_blog/2026-12-07-one-analysis-every-operator.md) (группировщик сам ничего не
+[6 декабря](docs/DECISIONS.md#one-parser-everywhere) (парсер выражение не вычисляет; группировщик берёт
+группу аргументов) и [7 декабря](docs/DECISIONS.md#one-parser-everywhere) (группировщик сам ничего не
 вычисляет — вычисляют операторы).
 
 ## 3. Опубликовано

@@ -737,7 +737,7 @@ implementations. Threads share data only for reading: several Threads may read t
 writes them. Mail costs little against the work it carries, because asynchrony is appropriate only for
 fairly large Structures that are actors themselves. When mail seems to slow execution down, the cause is
 investigated; a lock or a C thread primitive is never a substitute
-([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-mail-only-synchronization.md)).
+([the author's words, 16 December 2026](../DECISIONS.md#mail-is-the-only-synchronisation)).
 
 <a id="post-between-threads"></a>
 **Another L3 Thread is reached only by post; system operators are of two kinds.** Communication with another L3
@@ -747,7 +747,7 @@ interpreter. The mail implementation that an L3 Thread uses receives the data of
 System operators are of two kinds. An operator that changes a graph of its own is not `independent: immutable`: it
 lives only in the arena of the L3 Thread that uses it, or in another L3 Thread, which is then never called directly.
 An `independent: immutable` operator cannot change its graph, and every L3 Thread may use it at the same time
-([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-post-between-threads-two-kinds-of-system-operators.md)).
+([the author's words, 18 December 2026](../DECISIONS.md#another-thread-is-reached-by-post)).
 
 <a id="child-end-control-cells"></a>
 **A parent learns of a child's end from its control cells, not from a letter or a wait.** In its own turn
@@ -768,7 +768,7 @@ A Thread that waits for a letter waits with an upper limit: the wait ends at the
 first. The one that posts wakes the one that waits; the limit is there because a child marks its control cell at the
 parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
 does not sleep between its turns. The author's words of 23 December 2026, «Если есть ход с выигрышем -- делайте именно
-их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
+их» ([the page](../DECISIONS.md#waiting-wakes-where-it-pays)), replace the short sleep without waking of
 [17 December](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md).
 
 *Sources of this paragraph.* The cell is the source book's `handoff_safe`
@@ -823,11 +823,11 @@ is ordinary LMX: the translator translates it with the rest, and compiled it bui
 The tool repeats the graph it is given, whole, and has one use: the start of the kernel's own binary. Until the class
 of that size translates in reasonable time, that binary reads its graph from its text by the parser, once, as every
 program does. A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
-([the author's words, 20 December 2026](../../LMX_blog/2026-12-20-kernel-graph-built-by-commands.md)). A translation
+([the author's words, 20 December 2026](../DECISIONS.md#graph-tool-repeats-a-graph-whole)). A translation
 whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk
 repeated where one pass suffices, and that walk is found and removed
-([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-graph-is-data-not-code.md)).
+([the author's words, 16 December 2026](../DECISIONS.md#graph-is-data-not-code)).
 
 <a id="one-pass-reader"></a>
 **Elementary structures, a one-pass parser and the graph builder.** Data in memory are elementary Structures
@@ -844,15 +844,15 @@ lower priority (also an equal one for a right-associative sign) and wraps what i
 comma or the end of the list closes the expression. `:T` after a name finds `T` back and up and writes `{T value}`;
 a user operator is resolved through the operator table; its operators are registered and compiled before the graph
 that uses them is built, so a definition never serves the build it stands in (the author, 17 December:
-[the graph and the expressions without translation](../../LMX_blog/2026-12-17-graph-and-expressions-without-translation.md));
+[the graph and the expressions without translation](../DECISIONS.md#graph-is-built-before-translation));
 an operation of finished records and a built-in sign becomes its value when it closes. One walk over the finished
 graph then writes a method, looking names up back and up and returning each node's TYPE to its caller. Besides the
 parser's material there is no working graph, no log beside the graph, no second grouping, and, outside the tool
 named [above](#no-graph-as-code), no code that writes code that builds the graph. Checks are elementary: the parser refuses only what it cannot read, the walk only where
 it cannot write code, the checks of native L2 while running are cheap, and interpreted L2 and L3 check no more than the JVM does; that is
-the maximum ([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md)).
+the maximum ([the author's words, 18 December 2026](../DECISIONS.md#graph-is-built-before-translation)).
 The temporary bootstrap translated the documented language; its limits never
-shaped the kernel ([the author's words, 16 December 2026](../../LMX_blog/2026-12-16-elementary-structures-one-pass-reader.md)).
+shaped the kernel ([the author's words, 16 December 2026](../DECISIONS.md#one-pass-parser-sees-back-and-up)).
 
 `sys.compile([@S])` passes the address of Structure `S` as the sole element of its one Array argument. `sys.compile` and `sys.translate` each take one Array of entrypoint addresses. Compile explicitly checks/prepares the selected graph, translates through L1/C, runs its required
 build/test phase in interpretation mode on the graph being accepted, and only after the tests pass invokes the host toolchain and installs

@@ -8,7 +8,7 @@ The author, 20 December (verbatim): «форматирование при fromLm
 надстройкой которая цепляется к узлам и к позиции внутри атома, на частичном вычислении выражений как раз проверим как
 будет работать редактирование, но пока надо четко отличать базовую функциональность от надстроек даже делаем заделы под
 надстройки, чтобы не накодить трудномодифицируемый слишком сложный хардкорный комок»
-([the entry](../../../LMX_blog/2026-12-20-base-and-superstructure.md); the rule: `AGENT_RULES.md#base-and-superstructure`).
+([the decision](../../../docs/DECISIONS.md#mix-attaches-to-nodes); the rule: `AGENT_RULES.md#base-and-superstructure`).
 
 ## 1. How a mark is kept: as the documents say, and as the old parsers do it
 

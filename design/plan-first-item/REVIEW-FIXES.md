@@ -1,8 +1,8 @@
 # Первый пункт плана: проект исправлений по ревью 7 декабря
 
 Проект Fable для Opus. Поручение автора и пять принципов — дословно в
-[журнале](../../LMX_blog/2026-12-07-review-principles.md); его правило о заглушке executor — в
-[журнале](../../LMX_blog/2026-12-07-executor-watches-only-r0.md).
+[решении](../../docs/DECISIONS.md#only-the-stub-is-special); его правило о заглушке executor — в
+[решении](../../docs/DECISIONS.md#only-the-stub-is-special).
 
 Основания: [ревью Astra](../../lmx-dev/review/2026-12-07-astra-kernel-draft.md) (ASTRA-01 … ASTRA-09) и
 [ревью Fable](../../lmx-dev/review/2026-12-07-fable-kernel-draft.md) (FABLE-01 … FABLE-15) на коде `bca1bf9c4`.

@@ -357,7 +357,7 @@ representation adds per-element TYPE prefixes to dense storage.
 ### 2.4. Collection
 
 The collector of an arena runs at every `endturn` of the L3 Thread that owns it
-([the author, 20 December 2026](../../LMX_blog/2026-12-20-returned-local-storage.md)). GC follows reachability from the live graph, Message/Thread state, mail, and live execution roots,
+([the author, 20 December 2026](../DECISIONS.md#local-storage-is-collected)). GC follows reachability from the live graph, Message/Thread state, mail, and live execution roots,
 including call-local places, pending actuals/results, and the state needed by active cleanups or
 continuations. It reads graph record types rather than classifying addresses by type. It follows
 Structure/reference-Array slots, reference cells, parent links, and necessary ordinary metadata.

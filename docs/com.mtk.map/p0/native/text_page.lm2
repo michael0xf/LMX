@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# An independently readable, canonical LMX fragment. A caller with a
+# continuation into a neighbouring fragment must first widen the edit.
+MixTextPage:
+    import: @layout
+    Block:
+        arena :@ 0
+        graph :@ 0
+        text :@ 0
+        slots :@@ 0
+        count :size_t 0U
+        generation :size_t 0U
+    ---
+    block:
+        page :@Block
+        return: int
+        close:
+            if: page = 0 || Arena\arena\release((cast: (@KernelArena) page\arena)) != 0
+                return: 0
+            page\arena := 0
+            page\graph := 0
+            page\text := 0
+            page\slots := 0
+            page\count := 0U
+            return: 1
+    ---
+    # The candidate's bytes, parser graph and mark slots share a lifetime.
+    # No field of the published page changes until all three are ready.
+    prepare:
+        page :@Block
+        fresh :@KernelArena
+        bytes :@char
+        size :size_t
+        expected :size_t
+        return: int
+        replace:
+            if: Types\arena_to_int\start(fresh) != 0
+                return: 0
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(fresh bytes size))
+            if: text = 0
+                return: 0
+            graph :@KernelLmx sys.fromLmx(fresh text)
+            if: graph = 0
+                return: 0
+            standard :@KernelLmx sys.toLmx(fresh graph)
+            if: standard = 0 || length(standard) != size || Memory\left_right_count\compare(standard\storage bytes size) != 0
+                return: 0
+            count :size_t MixText\bindings\collect(fresh graph 0 0U)
+            if: count > (cast: (size_t) -1) / sizeof(@)
+                return: 0
+            slots :@@ 0
+            if: count != 0U
+                slots := (cast: (@@) Arena\arena_count_alignment\allocate(fresh count * sizeof(@) sys.alignof(@)))
+                if: slots = 0 || MixText\bindings\collect(fresh graph slots count) != count
+                    return: 0
+            if: page\generation != expected || MixTextPage\block\close(page) = 0
+                return: 0
+            page\arena := fresh
+            page\text := standard
+            page\graph := graph
+            page\slots := slots
+            page\count := count
+            page\generation := expected + 1U
+            return: 1
+    ---
+    edit:
+        page :@Block
+        expected :size_t
+        bytes :@char
+        size :size_t
+        return: int
+        replace:
+            if: page = 0 || bytes = 0 || size = 0U || size > 2147483647U || expected = (cast: (size_t) -1) || page\generation != expected
+                return: 0
+            old :@KernelLmx (cast: (@KernelLmx) page\text)
+            if: old != 0 && length(old) = size && Memory\left_right_count\compare(old\storage bytes size) = 0
+                return: 1
+            fresh :@KernelArena Arena\chunk_size\create(4096U)
+            if: fresh = 0
+                return: 0
+            if: MixTextPage\prepare\replace(page fresh bytes size expected) = 0
+                Arena\arena\release(fresh)
+                return: 0
+            return: 1

@@ -480,22 +480,27 @@ immutable:
                 return: status\ok
         # THE LANDING OF A GUARD (semantics :1818; FAILURE-LEAP). A guard is the small function written around a call that a `catch: interpreter` covers: it links
         # its landing here, calls, and puts the one before back; the failure raised below it leaps to it (raise_to_int)
+        # THE ONE LOOK-UP OF A GUARD (fable_pc, 25 December): the record of the current Thread, 0 where none is current; the call site takes it and hands it on
+        current_to_ref_ThreadFields:
+            return: @ThreadFields
+            found:
+                return: item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
         catching_to_ref:
+            fields :@ThreadFields
             point :@
             return: @
             linked:
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields = 0
                     return: 0
                 before :@ (fields\catching)@
                 (fields\catching)@ := point
                 return: before
         catching_to_int:
+            fields :@ThreadFields
             before :@
             return: int
             # the call of the guard came back: nothing is raised
             passed:
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields = 0
                     return: 0
                 (fields\catching)@ := before
@@ -503,16 +508,15 @@ immutable:
                 return: 0
             # the guard was leapt to: the method that called it takes the failure
             caught:
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields = 0
                     return: 0
                 (fields\catching)@ := before
                 (fields\raised)@ := 1
                 return: 0
         raised_to_int:
+            fields :@ThreadFields
             return: int
             asked:
-                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields = 0
                     return: 0
                 return: (fields\raised)@

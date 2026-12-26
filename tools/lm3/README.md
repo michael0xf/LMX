@@ -36,6 +36,20 @@ of its program, `OUT.lmx` (for a win32 product `NAME.exe` the text is `NAME.lmx`
 under `/mnt/c`: the whole document check took 2672 s under `/mnt/c` and 283-308 s on the Linux disk (speed, 26 December, a runner built by
 gcc -O1, load about 14).
 
+## The case program, called directly
+
+A trial that needs the closure of a case and its package rows calls the case program (`tools/lm3/case/prepare.lm2`) itself, with no script
+between. Build it once with the kernel tool, then start it with seven words and N pairs on standard input, one word a line:
+
+    LM3_PROGRAM=tools/lm3/case/prepare.lm2 LM3_ENTRY='Prepare\run' sh tools/lm3/build.sh TOOL OUT
+    printf '%s\n' FOLDER FIRST_FILE LIBRARY_OR_DASH ROWS_OR_DASH MACHINE LMX_LIBRARIES_OR_DASH N PACKAGE_FOLDER PACKAGE_NAME ... | OUT
+
+The words are, in order: the case's folder; its first file's name; the library's folder or `-`; the rows file (`<SOURCES>.packages`) or `-`;
+the machine row (`linux`, `mac`, `win` or `default`); the C libraries' folder (`LMX_LIBRARIES`) or `-`; N, the number of packages (0 when none);
+then N pairs, each a package's folder and its name. The names of the closure come on standard output, sorted, one a line; a refusal of a
+package stops the run with code 2 and its words on standard error. The refusals of the case itself (a missing folder, no entry, no root code)
+are not in the program yet: `tools/lmx_dev/prepare_case.sh` gives them, and the shell scripts stay as they are until kernel 223.
+
 ## Start a script
 
 The product reads standard input, one word per line: first the path of the script, then the script's own arguments in order.

@@ -40,3 +40,7 @@ After it one fault was found and mended: an input that the call leaves out was r
 ## A method that calls its neighbours (one step, over 220)
 
 Allowed: the places of the occurrence go on from method to method as hidden formals (view_call_sibling 31, view_sibling_copy 161, view_same_group 86). What is refused is told exactly now, and no longer by the names in the text (`apart` is gone): every method called behind a pointer is listed, and when the unit is written its closure says whether that method, or anything it calls, READS THE GRAPH; such a read is written for the prototype (a leading `\`, an input that a call inside leaves out). Too strict in one case: a method that reads the graph for something else, `Config\x` by its full path, is refused too.
+
+## Proof RP38 (26 December, 03:59), macOS over 220 with nested-rows and field-call: apply.py of 64c0edd6c2
+
+Generations equal; 161 of 161: the 23 rows of this part, the 24 of field-call, 114 neighbours, with the left-out input and the calls of neighbours in. The kernel's own C differs from plain 220's in the same 26 lines. Not run: the whole table, Linux, the interpreter on these forms, `copy` and `merge` of the language (221).

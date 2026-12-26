@@ -6,3 +6,6 @@
 # 1. (unsigned short) of a signed char value is not widened (find 4 of FINDS.md; right in TinyCC mob). A unary plus promotes the
 #    operand to int first. `sizeof(unsigned short)` and the like are followed by `)`, `,` or `;` and stay as they are.
 s/(unsigned short)\([^,;)]\)/(unsigned short)+\1/g
+# The translator writes the TYPE as the program spells it, so the same fault stands under (uint16_t) too (seeds 50218, 50226, 50400 of
+# step 2 on the kernel 223).
+s/(uint16_t)\([^,;)]\)/(uint16_t)+\1/g

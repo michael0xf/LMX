@@ -8048,7 +8048,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. `a .(0)` is two fields: `a` and the Frame `.` with body 0. The former refusal (6@1:7, depth decorator without an operation designator) no longer exists.",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. `a .(0)` is two fields: `a` and the Frame `.` with body 0. The former refusal (6@1:7, depth decorator without an operation designator) no longer exists.",
       "stdout_exact": "structure fields=2 ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n",
       "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 1, diagnostic 6@1:7\nAuthority before: v3 29.8.1: an explicit depth requires a following operation designator",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -11448,7 +11448,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
       "stdout_file": "tests/parser/current/depth_kept_explicit_custom_operand.tree",
       "history": "Before the author's decision on `.(E)` (8 December): exit 0, the former tree with the depth as the body of myFunc:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"myFunc\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    structure fields=2 ##\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\nAuthority before: Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -11477,7 +11477,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. Each modifier is a Frame `.`, and each operation after it is an ordinary field, as in the examples of 5.6 (`a .(2)+ b`).",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. Each modifier is a Frame `.`, and each operation after it is an ordinary field, as in the examples of 5.6 (`a .(2)+ b`).",
       "stdout_file": "tests/parser/current/depth_kept_explicit_after_number.tree",
       "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree file:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    atom \"1\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"3\" ##\n    atom \"2\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"2\" ##\n    atom \"3\" ##\nAuthority before: Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -11506,7 +11506,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The square is a standalone field inside the group (a line break separates j from [0]), so it prints as a Square structure, not as an attached index.",
+      "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; docs/DECISIONS.md#depth-modifier-passes-depth), attached to nothing. The square is a standalone field inside the group (a line break separates j from [0]), so it prints as a Square structure, not as an attached index.",
       "stdout_file": "tests/parser/current/depth_kept_explicit_multiline_group.tree",
       "history": "former: the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12424,7 +12424,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The path `Lib\\`op with (spaces)\\`` is a composite name in an ordinary field, printed as its flat atoms (design/stage-2-parser/PORT.md line 202; sonnet/parser-port/STEP2-PLAN.md section 5, line 78); `tail` is the last field.",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The path `Lib\\`op with (spaces)\\`` is a composite name in an ordinary field, printed as its flat atoms (design/stage-2-parser/PORT.md line 202; sonnet/parser-port/STEP2-PLAN.md section 5, line 78); `tail` is the last field.",
       "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      frame head=\"f\" body=structure fields=1 ## {COMPACT}\n        atom \"2\" ##\n    atom \"Lib\" ##\n    atom \"\\\" ##\n    atom \"`op with (spaces)\\`\" ##\n    atom \"tail\" ##\n",
       "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"Lib\\`op with (spaces)\\`\" body=structure fields=1 ## {INLINE DEPTH}\n      frame head=\"f\" body=structure fields=1 ## {COMPACT}\n        atom \"2\" ##\n    atom \"tail\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12453,7 +12453,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth): `.(E)` is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. html/LMX_grammar.en.md section 5.6 (line 892): the modifier is written as `.(expression)` before an operator symbol or Frame head, and the parser retains it as a group attached to the following item. Here `.(1)` is the first field of the body of x, and `myFunc(a; b)` is the second: a call whose body is the group (a; b), with its two segments as its fields, as record 297 prints `f(1;2)`. The former tree gave the depth as the body of myFunc and the group as a sibling field; it is in history.",
       "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    frame head=\"myFunc\" body=structure fields=2 ## {COMPACT}\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\n",
       "history": "Before the author's decision on `.(E)` (8 December): exit 0, the former tree with the depth as the body of myFunc:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"myFunc\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"1\" ##\n    structure fields=2 ##\n      structure fields=1 ## [SEMICOLON]\n        atom \"a\" ## [SEP]\n      structure fields=1 ##\n        atom \"b\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12482,7 +12482,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "DERIVED by hand, not run. Record 418 is tests/parser/current/depth_line_multiline_kept.lmx (0-based index 418). The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The continuation line 1)+ b keeps its items as direct fields of x. The flags follow the accepted form of depth_kept_explicit_after_number.",
+      "authority": "DERIVED by hand, not run. Record 418 is tests/parser/current/depth_line_multiline_kept.lmx (0-based index 418). The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; docs/DECISIONS.md#depth-modifier-passes-depth), attached to nothing. The continuation line 1)+ b keeps its items as direct fields of x. The flags follow the accepted form of depth_kept_explicit_after_number.",
       "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=4 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\".\" body=structure fields=3 ## {INLINE DEPTH}\n      atom \"1\" ## [DOCUMENT]\n      atom \"+\" ## [DOCUMENT]\n      atom \"1\" ## [DOCUMENT]\n    atom \"+\" ##\n    atom \"b\" ##\n",
       "history": "former: the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12511,7 +12511,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The modifier is a Frame `.`; `+` and `b` are ordinary fields; the vertical child `c` stays a nested Structure of the body of x.",
+      "authority": "The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The modifier is a Frame `.`; `+` and `b` are ordinary fields; the vertical child `c` stays a nested Structure of the body of x.",
       "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"0\" ##\n    atom \"+\" ##\n    atom \"b\" ##\n    structure fields=1 ##\n      atom \"c\" ##\n",
       "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=4 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"0\" ##\n    atom \"b\" ##\n    structure fields=1 ##\n      atom \"c\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12679,7 +12679,7 @@
       "exit": 0,
       "authority": "Opus's decision of 8 December on record 425: `[+ -]` has no whole compact configuration, since after `+` comes no rule, list, `->` or option; by grammar 5.7 (html/LMX_grammar.en.md, section 5.7) and BRACKET_SUBPARSER section 2 it is an ordinary square group with the fields `+` and `-`. It is not an index of `.(0)`: grammar 5.6 says that writing the depth modifier next to an item or apart from it is formatting. Fields of the body of x: a, `.(0)` (a Frame headed by `.`), the group [+ -], b. The record returns to step 4, where the parser already reads `[` as an ordinary Structure.",
       "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"0\"\n    Square structure fields=2\n      atom \"+\"\n      atom \"-\"\n    atom \"b\"\n",
-      "history": "Before Opus's decision of 8 December on record 425: exit 0, the compact-operation tree (`[+ -]` read as a compact operation, fields a, `.(0)`, the operation, b) and its authority:\nstructure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"0\"\n    atom \"[\"\n    structure fields=2\n      atom \"+\"\n      atom \"-\"\n    atom \"]\"\n    atom \"b\"\nAuthority before: The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md): `.(0)` is a field of its own, a Frame headed by `.` with the body 0. The compact square operation `[+ -]` (html/LMX_grammar.en.md section 5.7, line 906: the form `[op …]` begins with an operator symbol immediately after its opening bracket) is one graph field; it is printed as its square atoms `[` and `]` around the group of its fields `+` and `-`, as record 273 prints `values[…]`. So the body of x has the fields a, `.(0)`, the compact operation and b. Its recognition needs the compact square subparser (docs/spec/BRACKET_SUBPARSER.en.md section 2), so the record is at step 4b. The former refusal (exit 1, diagnostic 6@1:10) is in history.\nBefore the author's decision on `.(E)` (8 December): exit 1, the former refusal:\ndiagnostic 6@1:10\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 section 4): the body is read before the closing parenthesis, so the first defect met is reported (the rule accepted for slices 1a-1c); the diagnostic is fixed here by that rule before the run",
+      "history": "Before Opus's decision of 8 December on record 425: exit 0, the compact-operation tree (`[+ -]` read as a compact operation, fields a, `.(0)`, the operation, b) and its authority:\nstructure fields=1\n  frame head=\"x\" body=structure fields=6\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"0\"\n    atom \"[\"\n    structure fields=2\n      atom \"+\"\n      atom \"-\"\n    atom \"]\"\n    atom \"b\"\nAuthority before: The author's decision on `.(E)` of 8 December (docs/DECISIONS.md#depth-modifier-passes-depth): `.(0)` is a field of its own, a Frame headed by `.` with the body 0. The compact square operation `[+ -]` (html/LMX_grammar.en.md section 5.7, line 906: the form `[op …]` begins with an operator symbol immediately after its opening bracket) is one graph field; it is printed as its square atoms `[` and `]` around the group of its fields `+` and `-`, as record 273 prints `values[…]`. So the body of x has the fields a, `.(0)`, the compact operation and b. Its recognition needs the compact square subparser (docs/spec/BRACKET_SUBPARSER.en.md section 2), so the record is at step 4b. The former refusal (exit 1, diagnostic 6@1:10) is in history.\nBefore the author's decision on `.(E)` (8 December): exit 1, the former refusal:\ndiagnostic 6@1:10\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 section 4): the body is read before the closing parenthesis, so the first defect met is reported (the rule accepted for slices 1a-1c); the diagnostic is fixed here by that rule before the run",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "5a3cd3f8c6b4b958def3b4f5f438dadbbeb45882be48b48f249a463a3ea3f1d4",
       "use_as_current_oracle": false
@@ -12706,7 +12706,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; docs/DECISIONS.md#hash-disables-a-structure). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
       "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out",
       "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root.",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12735,7 +12735,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; docs/DECISIONS.md#hash-disables-a-structure). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
       "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out",
       "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root.",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -12764,7 +12764,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+      "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; docs/DECISIONS.md#hash-disables-a-structure). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
       "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out",
       "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root.",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -16649,7 +16649,7 @@
     },
     "historical_expectation": {
       "exit": 0,
-      "authority": "The author's decision of 8 December (LMX_blog/2026-12-08-comma-wraps-operator-part.md, «Да, правильно»; design/stage-2-parser/PORT.md line 260 and section «Разделитель»): a comma-separated part that contains an operator sign becomes an anonymous group, as if written in parentheses; a part without an operator keeps its fields; the comma itself is not stored. So `f(a := 1, b := 2)` has two groups, one for `a := 1` and one for `b := 2`; the dump prints a group as a `structure` with its fields. The hand-made tree of H27 (six fields, [SEP] on 1) is in history.",
+      "authority": "The author's decision of 8 December («Да, правильно»; design/stage-2-parser/PORT.md line 260 and section «Разделитель»): a comma-separated part that contains an operator sign becomes an anonymous group, as if written in parentheses; a part without an operator keeps its fields; the comma itself is not stored. So `f(a := 1, b := 2)` has two groups, one for `a := 1` and one for `b := 2`; the dump prints a group as a `structure` with its fields. The hand-made tree of H27 (six fields, [SEP] on 1) is in history.",
       "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ##\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
       "history": "Before the author's comma decision of 8 December: the hand-made tree of H27:\nstructure fields=1 ##\n  frame head=\"f\" body=structure fields=6 ## {COMPACT}\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"1\" ## [SEP]\n    atom \"b\" ##\n    atom \":=\" ##\n    atom \"2\" ##\nAuthority before: H27 (lead, item 4, 7 Dec): tree by hand from §2.3 (line 351) and §6.2 (lines 960-968). Former P0 not run (compiler window closed). Expected divergence of the former P0 (second check): it prints a Frame for each name before := (as in assign_kept_two_names). f(a := 1, b := 2): the same six fields; the comma is a separator and marks the 1 with [SEP] as in f(1,2) of semicolon_call_groups.",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -28378,7 +28378,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  atom \"for\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "5f1daf0d340daad650204020935dc0de784e1a658c8aa45621fc530cf07f9193",
@@ -28407,7 +28407,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  atom \"for\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "1f86e4efab0d30a1b85fab17b13bc6c03ea6205c52e2cbb0d0936030a0acedf3",
@@ -28436,7 +28436,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=2\n  atom \"for\"\n  atom \"x\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "10bedbedd787ef0ba569e81e9b1749ba85acb096e154525303407ae931abdc44",
@@ -28523,7 +28523,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  frame head=\"foo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "6a6fae6544bdd7cbb05820344c50c5292b8ac56c01dd7c293879012db3e952f8",
@@ -28552,7 +28552,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  frame head=\"foo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "3f383f8c9679d80101662479d514763f061604d48a7c04ea88f9c09d59f2e166",
@@ -28582,7 +28582,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"bc\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "555722e0d8e87c01baf540a106de56be3f850ba658a6cabeb4fdc744df7dd455",
@@ -31786,7 +31786,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=3\n  atom \"x\"\n  atom \":=\"\n  atom \"12\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "ec78107004836b1933fee9242345c6dfd1ef0fa57fdf28345adcd10a3e378159",
@@ -31815,7 +31815,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  atom \"for\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "b84a50c136c171c58dd32a80bb993b3598e9c01ef5ce5b25257afc4338ee871f",
@@ -31844,7 +31844,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  atom \"for\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "catalogue": "NS-47",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -31874,7 +31874,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  atom \"for\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "e2eafe0034ce9e1f0f308653bfd56763c4669857df3d87e82b48b1412db94e53",
@@ -31904,7 +31904,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=5\n  atom \"Platform\"\n  atom \"\\\"\n  atom \"name\"\n  atom \"\\\"\n  atom \"environment\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "74004febed0e7770ebde8dd32c992786dbf9cf5eaeb6af82ffed03fcb7861d21",
@@ -31933,7 +31933,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"for\"\n    atom \"x\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "f66fcdb01d4d0e702775db5bfecfc6a623413996e8563d67e07ff5a07fe75c7e",
@@ -31964,7 +31964,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  frame head=\"@for\" body=structure fields=1\n    atom \"x\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "7093d3eecb93811cddd6555076d835380252e28cf0c521221bf5fb8b1494c0dc",
@@ -31993,7 +31993,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=1\n  frame head=\"for\" body=structure fields=1\n    atom \"x\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "d394bb8bfbd5b5100780dc94405b289597f4a18110b510b6b89cebe8fbbac365",
@@ -32022,7 +32022,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=4\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"a\"\n  MIX structure fields=1\n    atom \"b\"\n  atom \"r\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "catalogue": "NS-47",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
@@ -32052,7 +32052,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=3\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  structure fields=1\n    atom \"b\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "199a3dd1d3044f26a0b7b84a50323729ce01b6d53509d11622d0eb73ae7e5abc",
@@ -32082,7 +32082,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=4\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"\\\"\n  atom \"b\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+      "authority": "the author, 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "fae32972310b46ccdf97d7f84e0d2711ace9320e48212728f99705935fa58c31",
@@ -32147,7 +32147,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=5\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "1e74d9a5ad75fcfd31ee898c2228802e3d0aa63f52cbf4fc977daa528b57cf3d",
@@ -32183,7 +32183,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  structure fields=4\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "1bb69c20a5fcf226a38c6630a79731ab88be1bb390c7c9ca310eb6e37de261cc",
@@ -32218,7 +32218,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=5\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"-\"\n  atom \"y\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "8f0df55b83e592df4395ee78b5e13fc53ed2eb46e3d3492633e1d63aaa719a59",
@@ -32253,7 +32253,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=5\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"-\"\n  atom \"y\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "42e92904a1d2bf8fc2b962764b5a38c91d6f88dd2a5e0af5e6bd1238294335c2",
@@ -32288,7 +32288,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=4\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=2\n    atom \"-\"\n    atom \"y\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "fbec52aefe5c016c3da9ea41bffc33facc484a673c495b432a353bf0a1beaf69",
@@ -32328,7 +32328,7 @@
     "historical_expectation": {
       "exit": 0,
       "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  structure fields=4\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n  structure fields=3\n    atom \"q\"\n    atom \":=\"\n    atom \"1\"\n",
-      "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+      "authority": "the author, 10 Dec 2026: «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
       "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)",
       "source_revision": "c2ae59ed5577b1efef62b5d1340e9891d4e80a65",
       "source_sha256": "0d26f308a6ad393085ac8e42a79ca4bfb97f231833e8f40b7cc998eee93fcd43",

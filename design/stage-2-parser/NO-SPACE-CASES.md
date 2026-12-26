@@ -231,7 +231,7 @@ built parser matches that code is not checked here.
     Square structure fields=1
       atom "i"
   ```
-- The author, 8 Dec (`LMX_blog/2026-12-08-square-meaning-at-compile.md`): the words «тут пробел невозмможен» spoke of
+- The author, 8 Dec (`docs/DECISIONS.md#square-meaning-at-compile`): the words «тут пробел невозмможен» spoke of
   the translator and a context that wants an index, not of the graph: no `][` or `)[` stands in the graph (4e8e837ed).
 - Rule: html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets".
 - Meaning: **language** (the translator reads such a square as an index where it wants one).
@@ -645,7 +645,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
     atom "r"
   ```
 - Rule: html/LMX_grammar.en.md#mix, "2.8.1 Local source and attachment" (marks belong to the current field sequence) with the author's
-  decision of 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается
+  decision of 10 Dec 2026: «`fo{# комментарий}r` — одно слово `for`: Mix вырезается
   из слова и в графе не стоит». The lead's rule for it: a mark is cut only when a byte of a word stands directly before the first `{` and
   one directly after the last `}` of marks that follow one another with no space between.
 - Meaning: **data grammar** (Mix is part of any document).

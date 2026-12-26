@@ -485,4 +485,4 @@ Sonnet: в чистом графе нет признака квадратных 
 Документы исправлены по указанию автора коммитом `6b941279b`: грамматика и книга через `provenance/`,
 `TYPE_DECLARATION_FORMS.md`, `CORE_SEQUENCES_REGEX.{ru,en}.md`, `ARRAY_STORAGE.{ru,en}.md`, приёмочные случаи
 `LMX_Fn_Receivers`, `docs/short/GRAMMAR.md`, каталог поиска (правило `types.prefix_counts`), журнал
-`LMX_blog/2026-12-01-type-prefix-forms.md`. Строки плана §29.9 правит Opus.
+`docs/DECISIONS.md#count-is-not-a-length`. Строки плана §29.9 правит Opus.

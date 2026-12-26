@@ -9,7 +9,7 @@
   типа sys\compile (поищите) и это другое действие и логично его тоже уже сразу делать, чтобы транслятор и sljit
   потом шли по одному пути»; и раньше в тот же день: «Компиляция происходит только по явно у вызову … то есть
   конкретное дерево вызовов компилируется а не "все исходники"»
-  ([журнал](../../LMX_blog/2026-12-08-fromlmx-and-compile.md)).
+  ([журнал](../../docs/DECISIONS.md#fromlmx-builds-compile-is-separate)).
 - Семантика, таблица операций `sys\` и #explicit-compilation: `sys\compile([@S])` — «construction/checking, L1/C
   generation, build-test, machine-compilation, and registration chain»; «Semantic checking follows the calls being
   compiled and their data requirements. Other graph records remain data».

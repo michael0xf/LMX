@@ -55,7 +55,7 @@ including typed pointers». Фиксированный и динамически
 
 Снято 2 декабря (вечер): ответ в книге, `#colon-declares` — в данных `Model: x` объявляет Structure `Model`
 с содержимым `x`, а не переменную типа модели; голова TYPE с моделью — только префиксная (`@Model:`, `[]Model:`).
-Вопрос — `LMX_blog/q/model-requirement-without-value-found-in-norm-20261202.md`.
+Вопрос.
 
 ## Контроли и самопроверки
 

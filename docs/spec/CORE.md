@@ -335,7 +335,7 @@ becomes an independent application in which everything is its own: an actor uses
 Message, or reads what is `independent: immutable`, and keeps no copy of it. Today calls are direct and native
 is the default mode, because the interpreter has only its first forms; it is the first task after the self-build,
 since the self-build includes `test` by the interpreter, and the interpreter will then call native methods
-([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
+(the author's words, 18 December 2026).
 
 <a id="interpreter-thread"></a>
 **The interpreter is its own L3 Thread; the mode is chosen at `endturn`.** The choice to interpret or to run native
@@ -349,7 +349,7 @@ knows nothing of it. An earlier rule that chose the interpreter or native code a
 compilation at `endturn`; the interpreter is a separate actor, begun and not complete, needed at least for a full
 compilation, because of `test`. Later every LMX program starts with interpretation, since its launch arguments are
 LMX too
-([the author's words, 18 December 2026](../../LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md)).
+(the author's words, 18 December 2026).
 
 ## 2. Physical graph and identity
 

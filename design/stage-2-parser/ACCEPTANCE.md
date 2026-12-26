@@ -69,7 +69,7 @@ and [SIGNS](SIGNS.md#c9-точка).
 | B1 `void` spelled in the parser | done | `79c55da4b` (named in its commit message) |
 | B2 counting `@` as pointers in a word | done for the count; the reading kept | `79c55da4b` removed `word_to_size_t`; `@` glued to its word is part of that word (square blog, 8 Dec, Opus's note of the author: `@type` and `@ type` differ) |
 | B3 `@` run keeps a prefix chain over atoms | kept | Opus, 8 Dec (group 1), with A3: «[] повторяют поведение @ везде» |
-| C1 comma part holding a sign becomes a group | kept | the author, 9 Dec: an Expression is a Structure, the comma ends it (grammar 2.3); no line rule (`LMX_blog/2026-12-09-old-parser-is-the-reference.md`) |
+| C1 comma part holding a sign becomes a group | kept | the author, 9 Dec: an Expression is a Structure, the comma ends it (grammar 2.3); no line rule |
 | C2 operator-sign test | done | `b0e501956`: one list of signs (`Text\value\is_sign`); `operator_sign` removed |
 | C3 depth operator bytes | open: decided, code pending | Opus, 8 Dec (group 3): the list goes; before `(` only a word makes a call head, from the one forbidden set; Sonnet |
 | C4 call and colon heads; no call after an operator byte | open: decided, code pending | Opus, 8 Dec (group 3): the colon and call forms kept (grammar 2.1); the exception goes with C3; Sonnet |
@@ -199,7 +199,7 @@ and [SIGNS](SIGNS.md#c9-точка).
 
 ## S2 — the graph keeps what is written
 
-> Граф хранит всё написанное по смыслу: каждый Frame и группу. Способы записи — отступы, ограды, пустые строки, разделители, короткая, блочная и скобочная формы — своей записи не оставляют: `sys\toLmx` печатает стандартное оформление ([автор, 7 декабря](LMX_blog/2026-12-07-forms-in-the-clean-graph.md); грамматика 7.2.1). Конечные объявления примитивов лежат записями `{type value}`, остальное — Structure. Имена уходят в таблицу. Построитель проверяет только грамматику и имён не разрешает.
+> Граф хранит всё написанное по смыслу: каждый Frame и группу. Способы записи — отступы, ограды, пустые строки, разделители, короткая, блочная и скобочная формы — своей записи не оставляют: `sys\toLmx` печатает стандартное оформление (автор, 7 декабря; грамматика 7.2.1). Конечные объявления примитивов лежат записями `{type value}`, остальное — Structure. Имена уходят в таблицу. Построитель проверяет только грамматику и имён не разрешает.
 
 **Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
@@ -214,7 +214,7 @@ and [SIGNS](SIGNS.md#c9-точка).
 
 ## S3 — bare name
 
-> Голое имя — всё, что не входит в набор запрещённых символов самого парсера (структурные символы и знаки грамматики данных); списка допустимых символов у парсера нет, переносимую форму имён внутри дерева компилируемых методов проверяет семантика компиляции. Сделать сейчас, до самосборки ([автор, 8 декабря](LMX_blog/2026-12-08-square-meaning-at-compile.md)).
+> Голое имя — всё, что не входит в набор запрещённых символов самого парсера (структурные символы и знаки грамматики данных); списка допустимых символов у парсера нет, переносимую форму имён внутри дерева компилируемых методов проверяет семантика компиляции. Сделать сейчас, до самосборки ([автор, 8 декабря](../../docs/DECISIONS.md#square-meaning-at-compile)).
 
 **Status:** done (parser part), as P2; the narrowing inside compiled methods is stage 3.
 
@@ -225,7 +225,7 @@ and [SIGNS](SIGNS.md#c9-точка).
 
 ## S4 — parser fully separate from the language
 
-> Парсер полностью отделён от языка. Везде, где пробел не нарушает логику разбора, он разрешён и граф не меняет; набор хитрых тестов проверяет каждую такую пару записей. Все случаи, где отсутствие пробела меняет разбор, собраны в каталог для разбора с автором; после этого работа идёт по плану дальше с тем, что есть ([автор, 8 декабря](LMX_blog/2026-12-08-square-meaning-at-compile.md)).
+> Парсер полностью отделён от языка. Везде, где пробел не нарушает логику разбора, он разрешён и граф не меняет; набор хитрых тестов проверяет каждую такую пару записей. Все случаи, где отсутствие пробела меняет разбор, собраны в каталог для разбора с автором; после этого работа идёт по плану дальше с тем, что есть ([автор, 8 декабря](../../docs/DECISIONS.md#square-meaning-at-compile)).
 
 **Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 

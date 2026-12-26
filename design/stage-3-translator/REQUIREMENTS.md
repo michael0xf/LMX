@@ -75,7 +75,7 @@
 > Компоненты `expression`, `binding`, `translator`, `l1`, `cdoor` и инструмент сборки. Компиляция — отдельное действие
 > `sys\compile(@S)`: компилируется дерево вызовов от `S` с требованиями их данных, а не все исходники; переводчик с
 > первого дня стоит за этим оператором исполнителем цепочки AOT (L1 и C), и SLJIT потом встаёт за тот же оператор
-> ([автор, 8 декабря](LMX_blog/2026-12-08-fromlmx-and-compile.md);
+> ([автор, 8 декабря](../../docs/DECISIONS.md#fromlmx-builds-compile-is-separate);
 > [договор ядра](docs/spec/kernel-implementation.en.md#runtime-backend)). Инструмент первой сборки зовёт
 > `sys\compile` для входа программы. Программа первой сборки
 > запускается по норме: R0 — корень L3 Thread под заглушкой-родителем, без DATA; один Thread и одно Message,
@@ -89,7 +89,7 @@
 - **Приёмочные пункты, которые это проверяют:** A1–A7 (раздел 2): приёмка этапа 3 — «Приёмка — первая сборка» (work_plan.md:550).
 - **Основание:** Раздел перечисляет требования прежнего плана (строки 545–548) и ссылается на первую сборку (CORE 0.7).
 - **Имена в цитате (обратные кавычки):** `expression`, `binding`, `translator`, `l1`, `cdoor`, `sys\compile(@S)`, `S`, `sys\compile`.
-- **Файлы в цитате:** `LMX_blog/2026-12-08-fromlmx-and-compile.md`, `docs/spec/kernel-implementation.en.md`, `docs/spec/CORE.md`.
+- **Файлы в цитате:** `docs/DECISIONS.md#fromlmx-builds-compile-is-separate`, `docs/spec/kernel-implementation.en.md`, `docs/spec/CORE.md`.
 - **Старый механизм по ключевым словам:** нет.
 - **Номера пунктов плана M в цитате:** M14.
 - **Открытые пункты в цитате:** нет.
@@ -360,25 +360,25 @@
 
 ### R11. Запись блога 2026-12-08: построение и компиляция
 
-Источник: `LMX_blog/2026-12-08-fromlmx-and-compile.md`, якорь нет якоря (файл целиком).
+Источник: `docs/DECISIONS.md#fromlmx-builds-compile-is-separate`, якорь нет якоря (файл целиком).
 
-**`LMX_blog/2026-12-08-fromlmx-and-compile.md`:1**
+**`docs/DECISIONS.md#fromlmx-builds-compile-is-separate`:1**
 
 > # 8 декабря 2026: построитель — это `sys\fromLmx`, компиляция — `sys\compile`, один путь для транслятора и SLJIT
 
-**`LMX_blog/2026-12-08-fromlmx-and-compile.md`:3–5**
+**`docs/DECISIONS.md#fromlmx-builds-compile-is-separate`:3–5**
 
 > Контекст: перенос парсера, этап 2 ([PORT](../design/stage-2-parser/PORT.md)). Автор поправил вывод Opus, что смысл
 > объявления «судит следующий этап»: за разбором идёт построитель чистого графа, он сам решает, значение это или дерево,
 > а компиляция идёт только по явному вызову ([запись того же дня](2026-12-08-record-when-it-compiles.md)). Следом:
 
-**`LMX_blog/2026-12-08-fromlmx-and-compile.md`:7–9**
+**`docs/DECISIONS.md#fromlmx-builds-compile-is-separate`:7–9**
 
 > > Построитель чистого графа это "fromLmx" оператор и логично его уже вводить. А компиляция это что типа sys\compile
 > > (поищите) и это другое действие и логично его тоже уже сразу делать , чтобы транслятор и sljit потом шли по одному
 > > пути
 
-**`LMX_blog/2026-12-08-fromlmx-and-compile.md`:11–15**
+**`docs/DECISIONS.md#fromlmx-builds-compile-is-separate`:11–15**
 
 > Итог для плана: разбор и построение чистого графа — оператор `sys\fromLmx(text)` (семантика 15.3.4); проверки этапа 2
 > зовут его. Компиляция — отдельное действие `sys\compile(@S)`: компилируется дерево вызовов от `S` с требованиями их

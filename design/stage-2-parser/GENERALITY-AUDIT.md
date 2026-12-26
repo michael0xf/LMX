@@ -2,7 +2,7 @@
 
 Status: audit only. No code is changed by this document. Read on the working tree at HEAD `ea410d13f`
 (the uncommitted P1 files do not touch the parser). Rule basis: the author's square-meaning decision of 8 December 2026
-(`LMX_blog/2026-12-08-square-meaning-at-compile.md`): the parser needs only the name `[`; what a square means is decided
+(`docs/DECISIONS.md#square-meaning-at-compile`): the parser needs only the name `[`; what a square means is decided
 by semantic analysis at compilation or interpretation, from the graph. Task basis: Opus, 8 December 2026, after the
 author's order that the parser be written for any data, without crutches "so the language is expected".
 

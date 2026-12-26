@@ -116,8 +116,9 @@ Leaf:
             second :int Leaf2\make()
             if: second != 0
                 return: second
-        if: G\avail > 0 && Pick\of(100) < 62
-            return: Node\make(2 (mvar[G\cur] + Pick\of(G\avail)) 0 0)
+        if: G\nvis > 0 && Pick\of(100) < 62
+            vis :@int G\vis
+            return: Node\make(2 vis[Pick\of(G\nvis)] 0 0)
         lit :int Lit\make()
         if: Pick\of(100) < 18
             return: Node\make(3 lit 0 1)
@@ -224,8 +225,8 @@ Expr:
 Target:
     return: int
     of:
-        mvar :@int G\mvar
-        return: mvar[G\cur] + Pick\of(G\avail)
+        vis :@int G\vis
+        return: vis[Pick\of(G\nvis)]
 
 # one statement; depth is how many bodies may still be nested in it
 Stmt:
@@ -305,7 +306,22 @@ Block:
         first :int 0
         last :int 0
         i :int 0
+        # step 3: a block that is not the body of the method may declare a place of its own, before any of its statements
+        nested :int (cast: (int) (G\top = 0))
+        G\top := 0
+        base_nvis :int G\nvis
+        base_undo :int G\nundo
+        decl_at :int -1
+        if: G\stage >= 3 && (G\avoid & 512) = 0 && nested != 0 && Pick\of(100) < 45
+            decl_at := Pick\of(count)
         while: i < count
+            if: i = decl_at
+                d :int BlockDecl\make()
+                if: first = 0
+                    first := d
+                else:
+                    nx[last] := d
+                last := d
             s :int Stmt\make(depth)
             if: first = 0
                 first := s
@@ -316,7 +332,61 @@ Block:
             while: nx[last] != 0
                 last := nx[last]
             i := i + 1
+        # «After leaving the inner level, the outer place is visible again» (html/LMX_semantics.en.md, 17.3.7)
+        if: G\stage >= 3
+            vis :@int G\vis
+            uslot :@int G\uslot
+            uold :@int G\uold
+            while: G\nundo > base_undo
+                G\nundo := G\nundo - 1
+                vis[uslot[G\nundo]] := uold[G\nundo]
+            G\nvis := base_nvis
         return: first
+
+# STEP 3 OF START.md, the second part: a declaration inside a block. «An inner declaration creates an own place and shadows the outer one.
+# After leaving the inner level, the outer place is visible again. A future declaration is not hoisted before its source position»
+# (html/LMX_semantics.en.md, 17.3.7). The place takes a name of its own (t0, t1, ...) or the name of a place in sight, which it then
+# shadows. The first value is made before the new place comes into sight, so a name in it is the outer place; with G\avoid 256 the
+# shadowed name is kept out of that value (find 9: the C road reads the new place there)
+BlockDecl:
+    return: int
+    make:
+        vis :@int G\vis
+        uslot :@int G\uslot
+        uold :@int G\uold
+        vk :@int G\vk
+        vi :@int G\vi
+        t :int SomeType\of()
+        shadow :int (cast: (int) (Pick\of(100) < 55 && G\nvis > 0))
+        if: shadow = 0
+            value :int Expr\make(2)
+            fresh :int Place\make(t 7 G\nblk)
+            G\nblk := G\nblk + 1
+            vis[G\nvis] := fresh
+            G\nvis := G\nvis + 1
+            return: Node\make(20 fresh value 0)
+        slot :int Pick\of(G\nvis)
+        victim :int vis[slot]
+        root :int victim
+        if: vk[victim] = 8
+            root := vi[victim]
+        first_value :int 0
+        if: (G\avoid & 256) != 0
+            moved :int vis[G\nvis - 1]
+            vis[slot] := moved
+            G\nvis := G\nvis - 1
+            first_value := Expr\make(2)
+            G\nvis := G\nvis + 1
+            vis[G\nvis - 1] := moved
+            vis[slot] := victim
+        else:
+            first_value := Expr\make(2)
+        inner :int Place\make(t 8 root)
+        uslot[G\nundo] := slot
+        uold[G\nundo] := victim
+        G\nundo := G\nundo + 1
+        vis[slot] := inner
+        return: Node\make(20 inner first_value 0)
 
 # one method: inputs, locals with their first values, a body, a last return
 Method:
@@ -369,6 +439,16 @@ Method:
                     vdv[mvar[m] + i] := Actual\of(vt2[mvar[m] + i])
                 i := i + 1
         G\avail := nin
+        vis :@int G\vis
+        G\nvis := 0
+        G\nundo := 0
+        G\nblk := 0
+        G\top := 1
+        i := 0
+        while: i < nin
+            vis[G\nvis] := mvar[m] + i
+            G\nvis := G\nvis + 1
+            i := i + 1
         msum[m] := -1
         mobs[m] := -1
         if: G\stage >= 2
@@ -402,6 +482,8 @@ Method:
                 nx[last] := decl
             last := decl
             G\avail := G\avail + 1
+            vis[G\nvis] := mvar[m] + nin + i
+            G\nvis := G\nvis + 1
             i := i + 1
         body :int Block\make(2 (2 + Pick\of(5)))
         nx[last] := body

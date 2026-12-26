@@ -50,7 +50,8 @@ G:
     # the control of the tool itself: the node whose + is written as - in the copy C alone (0 none), and 1 while the copy C is written
     fault :int 0
     faulton :int 0
-    # the places: vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed.
+    # the places (step 3 adds vk 7 a place declared in a block under a name of its own, t<vi>, and 8 one declared in a block under the name of
+    # the place vi, which it shadows): vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed.
     # step 2: vk 3 a local Array without a fixed length, 4 one of a fixed length (vt the TYPE of the elements, vn0 the written length, ve0 the
     # written elements, 16 a place; vlen and ve the length and the elements now), 5 a pointer to a Structure of the root (vt its number),
     # 6 the sum of the method
@@ -122,6 +123,16 @@ G:
     # while a method is made: cur the method, avail how many of its places can be read, loops its counters, inloop the loops around, calls made in it
     cur :int 0
     avail :int 0
+    # the places a statement of the method may read and write just now, in the order they came into sight: vis, nvis. Step 3: a block
+    # declares places of its own; one of them may take the name of a place in sight (it shadows it: the slot of the outer place holds the
+    # inner one until the block ends). uslot and uold remember what to put back; top is 1 for the block that is the body of the method
+    vis :@int 0
+    nvis :int 0
+    uslot :@int 0
+    uold :@int 0
+    nundo :int 0
+    top :int 0
+    nblk :int 0
     loops :int 0
     inloop :int 0
     calls :int 0
@@ -138,7 +149,7 @@ G:
     inchoice :int 0
     # what the generator leaves out, a sum of: 1 an Array assigned to a field by the name of its Structure; 2 an assignment that changes the length
     # of a field; 4 the length of a field; 8 a local Array declared or assigned from a field; 16 an assignment between Arrays that differ in
-    # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 128 the TYPE bool (a number written before bool came into the generator is made again with 128); 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
+    # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 128 the TYPE bool (a number written before bool came into the generator is made again with 128); 256 a shadowing declaration whose first value reads the shadowed name (find 9); 512 any declaration inside a block; 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
     # and an observation counts to that length, so that the rest can be compared on a kernel where these forms are wrong (222)
     avoid :int 0
     stage :int 1
@@ -177,6 +188,9 @@ GInit:
         G\vi := c.calloc(places 4U)
         G\vval := c.calloc(places 8U)
         G\vdef := c.calloc(places 4U)
+        G\vis := c.calloc(places 4U)
+        G\uslot := c.calloc(places 4U)
+        G\uold := c.calloc(places 4U)
         G\vdv := c.calloc(places 8U)
         G\vn0 := c.calloc(places 4U)
         G\vlen := c.calloc(places 4U)
@@ -213,7 +227,7 @@ GInit:
         G\astk := c.calloc(4096U 8U)
         G\cap := 8388608U
         G\out := c.malloc(G\cap)
-        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0 || G\ao = 0 || G\vdef = 0 || G\vdv = 0 || G\ve = 0 || G\fe = 0 || G\mobs = 0
+        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0 || G\ao = 0 || G\vdef = 0 || G\vdv = 0 || G\vis = 0 || G\uslot = 0 || G\uold = 0 || G\ve = 0 || G\fe = 0 || G\mobs = 0
             return: 2
         return: 0
 

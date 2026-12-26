@@ -143,6 +143,12 @@ VName:
             Put\text("q")
         if: vk[v] = 6
             Put\text("s")
+        if: vk[v] = 7
+            Put\text("t")
+        if: vk[v] = 8
+            # a place that shadows another carries its name
+            VName\put(vi[v])
+            return
         PutN\of(vi[v])
 
 OpText:
@@ -881,11 +887,16 @@ EmM:
         mcnt0 :@int G\mcnt0
         msum :@int G\msum
         vk :@int G\vk
-        i := 0
-        while: i < mncnt[m]
-            Put\text("        ")
-            VName\put(mcnt0[m] + i)
-            Put\text(" :int 0\n")
+        # the counters of the method, wherever they stand among its places (a block of step 3 makes places between them)
+        past :int G\vn
+        if: m + 1 < G\mn
+            past := mvar[m + 1]
+        i := mvar[m]
+        while: i < past
+            if: vk[i] = 2
+                Put\text("        ")
+                VName\put(i)
+                Put\text(" :int 0\n")
             i := i + 1
         if: msum[m] >= 0
             # step 2: the pointers to the Structures of the method, then its sum

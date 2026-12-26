@@ -1470,8 +1470,8 @@ a native program (the names of a Structure's fields as values) — with the libr
 ## REOPENED by the author the same day: the native step by name, by the ADDRESS of the name (26 Dec; D, mine; a proposal put to him, not yet answered; read, nothing run)
 
 His words, my chat, word for word, to my «Если вы хотите, чтобы нативный код в таком месте сам искал поле по
-имени, скажите»: «фактически все эти мои запреты вводились  только потому что агентам было  совершенно фиолетово на
-производительность нативного L2, зато оно пеклись о беопасности. Надо придумат элегантное решение. К примеру все же
+имени, скажите»: «фактически все эти мои запреты вводились только потому что агентам было совершенно фиолетово на
+производительность нативного L2, зато они пеклись о безопасности. Надо придумать элегантное решение. К примеру все же
 использовать не имена а адреса имен -- как минимум, и ограниченно в каких-то случаях. Обдумай».
 So the purpose of «no runtime name lookup» (:1540) is SPEED, not a principle: my point 1 above («refused, the rule»)
 is no longer the last word. The interpreter's rows stand in any case.
@@ -1686,7 +1686,7 @@ place` asks `Names\arena_slot\lookup` for EVERY used place of every frame on the
    acceptance and the LM3 docs check, 0 different answers; a row for each line of 5; the seconds before and after.
 
 **The author on WHERE validation happens (26 Dec, my chat, word for word):** «Подумай над тем где происходят
-валидации. По-моему это test. Даже нативный код может ено исполнять. Что думаешь?»
+валидации. По-моему это test. Даже нативный код может его исполнять. Что думаешь?»
 The book behind it: 9.1.5 «Сохранённая форма `test:` … выполняется при соответствующей проверке `satisfies` или на
 этапе тестирования сборки»; 9.1.4 «При AOT этап `test` … запускается интерпретатором, который вызывает нативные
 методы там, где они есть»; «Проверка, которую пишет сама программа (`satisfies`, `required`, `test`), — её

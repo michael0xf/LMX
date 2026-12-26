@@ -1,0 +1,6 @@
+P4:
+    return: int
+    run:
+        x :int 1
+        n :int 65536
+        return: x ** (n * n)

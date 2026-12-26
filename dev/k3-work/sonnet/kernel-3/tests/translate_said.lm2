@@ -81,6 +81,9 @@ TranslateSaid:
         powered :@SysTranslateFields asked\of("Probe:\n    import: @layout\n    g_powered:\n        int: a b\n        return: int\n        powered:\n            return: a ** 2 + b\n    ---\nProbe\\g_powered\\powered(1, 2)\n")
         if: powered = 0
             return: 30
+        # a refusal says its reason: never the words of a stop that said nothing
+        if: c.strstr(words\first(powered) "without a reason") != 0
+            return: 31
         if: length(powered\errors) != 0U
             c.printf("** refused while running: %s\n" words\first(powered))
         else:

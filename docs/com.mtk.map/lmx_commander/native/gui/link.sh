@@ -19,5 +19,5 @@ case $target in
     linux)
         set -- "$@" "-L$out" -lSDL3 -lncfont '-Wl,-rpath=$ORIGIN' ;;
     mac)
-        set -- "$@" "-L$out" -lSDL3 -lncfont '-Wl,-rpath,@loader_path' ;;
+        set -- "$@" "-L$out" -lSDL3 -lncfont ;;
 esac

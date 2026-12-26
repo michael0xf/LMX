@@ -1,0 +1,148 @@
+/* Core Text draws one UTF-8 cluster, including any automatic fallback runs.
+   Keep its bitmap private; a subrectangle of the SDL buffer may end on the
+   last row of the window and has no writable padding after the last pixel. */
+#include "font.h"
+#include <CoreFoundation/CoreFoundation.h>
+#include <CoreGraphics/CoreGraphics.h>
+#include <CoreText/CoreText.h>
+#include <math.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    CTFontRef face;
+    CFDictionaryRef attributes;
+    CGContextRef canvas;
+    CGFloat baseline;
+    int w, h;
+} MacFont;
+
+static CTFontRef lookup(CFStringRef family, CGFloat size) {
+    if (CFStringCompare(family, CFSTR("monospace"), kCFCompareCaseInsensitive) == kCFCompareEqualTo)
+        return CTFontCreateUIFontForLanguage(kCTFontUIFontUserFixedPitch, size, NULL);
+    const void *keys[] = { kCTFontFamilyNameAttribute };
+    const void *values[] = { family };
+    CFDictionaryRef attrs = CFDictionaryCreate(NULL, keys, values, 1,
+        &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    if (!attrs) return NULL;
+    CTFontDescriptorRef desc = CTFontDescriptorCreateWithAttributes(attrs);
+    CFRelease(attrs);
+    if (!desc) return NULL;
+    CTFontRef font = CTFontCreateWithFontDescriptor(desc, size, NULL);
+    CFRelease(desc);
+    if (!font) return NULL;
+    /* An unknown family otherwise silently selects the system font and
+       suppresses the remaining choices in the LMX document. */
+    CFStringRef actual = CTFontCopyFamilyName(font);
+    int found = actual && CFStringCompare(actual, family, kCFCompareCaseInsensitive) == kCFCompareEqualTo;
+    if (actual) CFRelease(actual);
+    if (!found) {
+        CFRelease(font);
+        return NULL;
+    }
+    return font;
+}
+
+void nc_font_close(void *handle) {
+    MacFont *f = handle;
+    if (!f) return;
+    if (f->canvas) CGContextRelease(f->canvas);
+    if (f->attributes) CFRelease(f->attributes);
+    if (f->face) CFRelease(f->face);
+    free(f);
+}
+
+static int even_extent(CGFloat value) {
+    if (!isfinite(value) || value <= 0 || value > 512) return 0;
+    return ((int)ceil(value) + 1) & ~1;
+}
+
+void *nc_font_open(const char *family, int requested_px, int *width, int *height) {
+    if (!family || !*family || !width || !height || requested_px < 1 || requested_px > 512) return NULL;
+    CFStringRef name = CFStringCreateWithCString(NULL, family, kCFStringEncodingUTF8);
+    if (!name) return NULL;
+    CTFontRef original = lookup(name, requested_px);
+    CFRelease(name);
+    if (!original) return NULL;
+    CGFloat line = CTFontGetAscent(original) + CTFontGetDescent(original) + fmax(0, CTFontGetLeading(original));
+    CTFontRef face = NULL;
+    if (line > 0 && isfinite(line))
+        face = CTFontCreateCopyWithAttributes(original, requested_px * CTFontGetSize(original) / line,
+                                               NULL, NULL);
+    CFRelease(original);
+    if (!face) return NULL;
+    MacFont *f = calloc(1, sizeof *f);
+    if (!f) {
+        CFRelease(face);
+        return NULL;
+    }
+    f->face = face;
+    const UniChar sample[] = {'A','i','W','.','0'};
+    CGGlyph glyphs[5];
+    CGSize advances[5];
+    if (!CTFontGetGlyphsForCharacters(face, sample, glyphs, 5)) goto fail;
+    CTFontGetAdvancesForGlyphs(face, kCTFontOrientationHorizontal, glyphs, advances, 5);
+    for (int i = 0; i < 5; ++i)
+        if (!glyphs[i] || fabs(advances[i].width - advances[0].width) > 1.0 / 64) goto fail;
+    f->w = even_extent(advances[0].width);
+    f->h = even_extent(requested_px);
+    if (!f->w || !f->h) goto fail;
+
+    /* A Quartz bitmap's drawing coordinates start at the bottom left. */
+    f->baseline = round((f->h - CTFontGetAscent(face) + CTFontGetDescent(face)) / 2);
+    const void *keys[] = { kCTFontAttributeName, kCTForegroundColorFromContextAttributeName };
+    const void *values[] = { face, kCFBooleanTrue };
+    f->attributes = CFDictionaryCreate(NULL, keys, values, 2, &kCFTypeDictionaryKeyCallBacks,
+                                        &kCFTypeDictionaryValueCallBacks);
+    if (!f->attributes) goto fail;
+    CGColorSpaceRef rgb = CGColorSpaceCreateDeviceRGB();
+    if (!rgb) goto fail;
+    f->canvas = CGBitmapContextCreate(NULL, 2 * f->w, f->h, 8, 0, rgb,
+        kCGBitmapByteOrder32Host | kCGImageAlphaPremultipliedFirst);
+    CGColorSpaceRelease(rgb);
+    if (!f->canvas) goto fail;
+    CGContextSetShouldAntialias(f->canvas, true);
+    CGContextSetShouldSmoothFonts(f->canvas, false);
+    *width = f->w;
+    *height = f->h;
+    return f;
+fail:
+    nc_font_close(f);
+    return NULL;
+}
+
+int nc_font_draw(void *handle, const char *utf8, int bytes, unsigned *pixels,
+                 int pitch, int width, int height, unsigned foreground) {
+    MacFont *f = handle;
+    if (!f || !utf8 || bytes < 1 || bytes > 65535 || !pixels || width < 1 ||
+        width > 2 * f->w || height != f->h || pitch < width) return 0;
+    CFStringRef text = CFStringCreateWithBytes(NULL, (const UInt8 *)utf8, bytes, kCFStringEncodingUTF8, false);
+    if (!text) return 0;
+    CFAttributedStringRef attributed = CFAttributedStringCreate(NULL, text, f->attributes);
+    CFRelease(text);
+    if (!attributed) return 0;
+    CTLineRef line = CTLineCreateWithAttributedString(attributed);
+    CFRelease(attributed);
+    if (!line) return 0;
+
+    CGContextRef ctx = f->canvas;
+    unsigned *dst = CGBitmapContextGetData(ctx);
+    size_t stride = CGBitmapContextGetBytesPerRow(ctx) / sizeof *dst;
+    for (int y = 0; y < height; ++y)
+        memcpy(dst + y * stride, pixels + (size_t)y * pitch, (size_t)width * sizeof *dst);
+    CGContextSaveGState(ctx);
+    CGContextClipToRect(ctx, CGRectMake(0, 0, width, height));
+    CGContextSetRGBFillColor(ctx, ((foreground >> 16) & 255) / 255.0,
+                              ((foreground >> 8) & 255) / 255.0, (foreground & 255) / 255.0, 1);
+    CGContextSetTextMatrix(ctx, CGAffineTransformIdentity);
+    CGFloat advance = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
+    CGContextSetTextPosition(ctx, (width - advance) / 2, f->baseline);
+    CTLineDraw(line, ctx);
+    CFRelease(line);
+    CGContextRestoreGState(ctx);
+    CGContextFlush(ctx);
+    for (int y = 0; y < height; ++y)
+        memcpy(pixels + (size_t)y * pitch, dst + y * stride, (size_t)width * sizeof *dst);
+    return 1;
+}

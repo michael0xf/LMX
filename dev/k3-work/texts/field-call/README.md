@@ -37,3 +37,10 @@ The other way, turning a node into code at every call, costs a search at every c
 4. Named actuals through a bare `@`: the names of the WRITTEN method select positions, on both roads.
 
 Rows to add: the field printed by `sys.toLmx` and built again to an equal graph; `Box\held = k` before any store; a method read from text at run, stored, called by compiled code; the field in a text read by `sys.fromLmx`; an address of `c.dlsym` stored and called; two named actuals in the other order, and the same after a method with other names is stored. To be measured: a call through a place in a loop, with the test and without.
+
+## Where the place is completed (read in 218; not run)
+
+`Stub\begin\run` calls `NativeRows\...\bound` at EVERY start, whole or own (stub.lm2:388): the graph is there, no code of the program has run. An own product says `arena\system_end` less the kernel's items (unit.lm2:481), so the rows of its own methods are bound as well. The completion stands right after that call.
+So that no start walks its graph for this: `aimed` keeps a list, in the arena, of the records it made for a method; the completion goes over that list alone, and a program without such a field has an empty one.
+A method whose row was not bound (its path met twice, memory short) keeps its node; the test at the call then sends it to the interpreter and never jumps. In an own product, which carries no graph of the kernel, that road must be tried: a row for it by own_judge.
+fable_pc agreed to the test as corrected (inside the rows: call; outside: the arena is asked).

@@ -173,3 +173,48 @@ too.
 - **A view out of the graph or out of a call:** «not written yet» in native L2, as agreed on 22 December; the
   interpreter does it by name.
 No question to the author follows from this page.
+
+## A method INSIDE the Structure behind the pointer (26 December; asked by mac-opus; D, mine; I ran nothing)
+
+Read: the book :919, :921, :1436, :1503, :3336; walk.lm2 :1500-1535 (`of_type`, `holds_code`), :10106-10108 (the entry
+of a method with hidden formals), :21160-21190 (the hidden actuals of a call), :21593 (the refusal for a kept
+address); mac-opus's dev/k3-work/texts/field-call/README.md.
+
+The sentences: «The selected occurrence keeps its identity, physical parent and lexical scope regardless of the path
+used to reach it or the address of a shared native function» (:919); «Copy retains that original target and parent.
+Merge constructs copied graph records with corresponding parent links through its common map» (:921); «The candidate
+provides their values and locations in memory» (:1436); «For a callable field, the check covers the arguments, names,
+defaults, result and declared failures of that particular call» (:1503); «`copy(@Source)` … creates receiving slots
+with the original stored target addresses and parents» (:3336).
+
+**One rule.** `p\addition\add(3 4)` calls the OCCURRENCE that stands at that path in the Structure `p` holds when the
+call is reached. The Model gives the name and the check of this call. The occurrence gives the code and the lexical
+scope. After merge the occurrence is a copied record whose parent is the copy: the copy's data, by M's shared native
+function. After `copy` the slot holds the original method with the original parent: the original's data. So the
+places are «of the occurrence's parent», not «of the Structure `p` points at».
+
+**The condition on tiers 0 and 1 for a Structure with code.** A method cell is a cell (it counts in the index); two
+method cells are equal only when they are the same written method (the candidate is M, or a Structure the walk knows
+as made of M by copy or merge). A candidate with its own method of that name is another layout: tier 2 at a local's
+own declaration, tier 3 elsewhere. No new rule of the language: tiers 0 to 2 are where the correspondence is a
+constant of the translation, and for a called field that constant is the function. The CANDIDATE may hold code where
+the Model holds none (e086; with its data leading it is tier 1), so `holds_code` stops refusing on both sides.
+
+**The compiled road.**
+- A local bound at its declaration to a written Structure C: the direct call of C's method as the walk writes it
+  today; 11 by the name where C has none or this call does not fit it.
+- The candidate is M (an input, a graph field, a result, a local of tier 0 or 1): M's FUNCTION, fixed at translation;
+  each hidden place taken from the parent chain of the method's node, which is read through `p` by the Model's
+  indices (walk.lm2 :21160 already hands «the address of that place»). Where the walk cannot write that yet: «not
+  written yet», 15, by words. Never M's method with M's own places. A method that takes no hidden place and not the
+  graph is called directly with no words.
+- A written Structure with a body of its own handed to an input or stored at run: tier 3 (the place holds the
+  method's entry beside the field addresses); by words until then. The interpreter does it by name.
+This is the small form of the design named in THE-START and in COMPILED-CODE («the hidden input is the OWNER»).
+
+Rows asked: a field after a method group through `p`; `f(p :@Box)` calling `p\addition\add()` given `@Box` and two
+results of merge (each its own data); the same given a result of `copy` (the original's data); `q :@Box @Other` with
+another body, and `@Other` handed to `f` (15 compiled, Other's answer interpreted); a method that needs no owner's
+place through an input; a candidate without the method, 11.
+Not read by me: how `differs` walks a cell that is a group; whether a hidden formal is the slot's address or the
+record's. Sent to mac-opus; the condition on method cells sent to Opus for coder's item 29.

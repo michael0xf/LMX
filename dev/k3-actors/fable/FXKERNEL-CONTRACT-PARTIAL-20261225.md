@@ -74,3 +74,46 @@ So of partial's five, none needs a new mechanism of the kernel; `signatureData` 
    Their needs are forms others already write: an automatic TYPE for `identity`; a whole record handed without
    being read for `record`; two unexecuted forms in one frame for `iterateUntilStop` — section 7.7, which examples
    writes now.
+
+## Corrections of the same evening to «What the pilot meets first»
+
+**Point 1 was wrong, and is replaced.** `prefix := (4)` is `prefix := 4`: the book :603 (24 December, 4ac0f05d7d,
+written from the author's ruling) «Parentheses around one expression do not change it», and his word of that day
+that a library's method follows the general rules («Библиотечные методы в <package>.* надо оставить по общим
+правилам»). The receiving place decides only what a SQUARE group becomes («для входа @: это массив @ с узлом»). So
+a prefix of one is written `[4]`; the translator is right to hand a number for `(4)`. The book's own line :2833,
+`partial(F, prefix := (5))`, is of 14 December (3ac52c2933), older than the rule, and becomes `[5]` — the sister
+of the old example he found himself on 24 December («баг конечно нашли в старом примере»). A consequence of two
+rulings of his, drawn by Opus and me; he is told.
+Count over the pushed programs (26 calls in 22): 21 with ONE expression in round brackets — `(5)`×7, `(x)`×4,
+`(2)`×3, `(@v)`×2, `(4)`×2, `(90)`, `(120)`, `(1)` — take square brackets; 5 with several stay; the empty `()`
+stays. The library's own tests: two more `(5)`. s2823/04a shows the gain: `prefix := @v` hands v itself as the
+prefix, `[@v]` a prefix of one pointer.
+Still a fault: the same actual to the same `void *prefix` is written two ways (`4` and `((void *)4)`). What an
+integer given to a `@` input is — the table of admission, not read by me; by the author's «адрес это адрес» no
+address is taken implicitly, so a refusal or a raw address.
+
+**Point 4 is closed: the tool is right, the programs are completed.** finder,
+dev/k3-work/finder/CATALOGUE-THROWS-IN-BOOKS.tsv (b59020c0c5): none of the book's 63 `lmx` blocks calls a
+catalogue name — they stand only in prose — so no two texts of the author disagree. The rule is whole (:1797
+«Sharing a list neither inherits a handler nor removes the caller's obligations … a rethrow or an uncovered path
+does [propagate]»; :1799 `throws: copy(@(sys.resize\throws))`; :1816). Of the 53 programs 6 declare all (s0739,
+`throws: copy(@(slice\throws))`), 7 call operations with no list, 40 — all 22 of partial among them — declare and
+catch nothing: they get `throws: copy(@(partial\throws))` in `Probe\run`. For the pilot: the bare name must also
+head a path — `partial\throws` is `FxPartial\partial\throws`, through the constant field, statically (an addition
+to section 6 of LANGUAGE-METHODS-BY-NAME-20261225.md).
+
+## The correction of point 1 is NOT drawn by us: put to the author (later the same evening)
+
+I called the book's `partial(F, prefix := (5))` «one old line». My search was at fault: it looked at the English
+semantics, guide and grammar and at a textbook file that does not exist in English. mac-opus counted before
+landing anything (dev/k3-work/texts/html-review/partial-one-argument-places.tsv, by balanced brackets):
+`partial(F, (one))` stands in 221 places of 72 files, 109 places of 57 without the json files; beside them
+`(2 3)` 21 times and `()` 16; in square brackets not once in html/ or docs/spec. The author's textbook writes it
+so (textbook.ru.md :1165 `prefix := (90)`, :1303 `prefix := (figure\turn)`, :1796 `prefix := (selfAddress)`; I
+checked the three on the pushed tree). With that number the rule of 24 December was given without the fact
+before him, so Opus and I withdraw «a consequence, drawn by us»: ONE question to the author, with the number.
+(a) the rule of :603 holds: every one becomes `[5]` — one mechanical pass over 72 files, the examples checked;
+(b) a round group of one is kept as a Structure where the receiving place takes a Structure — a rule of the place
+`@:` for every method, not of `partial`, and :603 changes with it.
+My recommendation: (a). Until he answers nothing is changed anywhere; mac-opus's patch of the four places is held.

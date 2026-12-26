@@ -1,0 +1,83 @@
+# Restarting and suspending work: `retry`, `redo`, `yield` (fable_pc, 26 December 2026; for Opus and fifth)
+
+Asked by Opus: half a page for the sixteen book programs of 10.4 (s1888, s1696) that stop at «a call of a method
+reached through a path» and «a statement that is a bare word». Everything that is not a quoted sentence is D (mine).
+I ran nothing. Read: html/LMX_semantics.en.md :1712, :1730-1745, :1775, :1836, :1888-1904, :3068, :3072, :3310,
+:3944, :3996, :4007, :4012; the guide :1744-1748; docs/spec/examples/control/finish_restart.lm3; the programs
+s1888/01a-04b, s1696/03a, 04a; P23_comparision.md and LMX_Fn_Receivers/src/regex/operations.lmx :111-122 (how an
+iterator is written); walk.lm2 :7832-7840, :12447, :15393; interpreter.lm2 :4345-4348. The journal has no word of
+the author on `yield`. No question to the author follows.
+
+## `retry` and `redo` are jumps inside one activation: nothing is held
+
+- :1890 «On reaching the end of the block, execution proceeds normally … `retry` restarts the block.»
+- :1741 «With `redo`, execution returns to the start of the same body. The step, element retrieval and condition
+  test all lie outside it.»
+- :1898 «Before a restart, the scopes being left run their cleanup actions. Both `redo` and `retry` preserve the
+  current working values in the same call.» :1900 «The transfer itself neither publishes data nor restores an
+  earlier environment. Any call or exit reached again follows its ordinary rules.»
+- :1743 «A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The
+  graph retains the loop body as written, with no hidden `retryable` block.» «A transfer with no valid target is an
+  error.»
+
+So a `retryable` block differs from a loop in three things and no more: it has no condition and does not repeat at
+its end; the one transfer that takes it is `retry`; the loop transfers pass through it. `redo` is the fourth
+transfer of a loop, beside `break` and `continue` (walk.lm2 :7840, :12447; the name is already known at :15393).
+- Compiled C: a `retryable` block is a plain block with a label at its head, `retry` a `goto` to it; `redo` a
+  `goto` to a label at the head of the body, after the condition, the step and the taking of the element. Not a C
+  `do … while (0)`: that would take the C `break` of the loop around it. A declaration reached again does what it
+  does in a loop body reached again.
+- Interpreter: two flows beside `broken` and `continued` (interpreter.lm2 :4345-4348).
+- A `retry` in a handler of a `catch:` that stands in the block (s1888/03a) takes the block: :1836 «it enters the
+  selected handler point without adding an ordinary call activation».
+- No target in the method's text: 11 at translation. Labels (`retry: label`) after the bare forms.
+- The cleanups: the kernel writes no `finally` yet. When it does, `retry` and `redo` run those of the scopes they
+  leave exactly as `break` and `continue` will; finish_restart.lm3 (trace 1121212) is the row for that day.
+
+## `yield`: the activation is kept, and the next call of the same occurrence goes on in it
+
+- :1902 «`yield` returns a produced value while suspending its activation. The activation retains its inputs,
+  namespace, and working values for resumption. They are neither published into the graph nor reloaded from source
+  on resumption.»
+- :1904 «Producer inputs are fixed when that activation begins. A later caller of `next` does not replace them with
+  its own dynamic context.» :3944 «A suspended producer retains its bindings.»
+- :1712 «An iterator produces an element with `yield` and completes through declared `throw: Stop`.»
+- :3068 «A value remains live while reachable from the Message root, active arguments, retained places, results,
+  continuations or explicitly retained references.» :3072 «A suspended continuation retains its references.»
+- :919 «The selected occurrence keeps its identity, physical parent and lexical scope regardless of the path used to
+  reach it or the address of a shared native function.»
+
+1. **What holds the frame.** A record of the arena of the Thread that runs the method: the frame, kept. Not a Thread
+   of its own: the producer runs on its caller's turn and reaches places directly (the guide :1748), and work in
+   another Thread goes by a Message. It belongs to the method's OCCURRENCE: `Squares\Next\next` written, or its copy
+   in `merge(@Squares, …)`, each with a state of its own (P23). It is frame, not graph: `sys.toLmx` prints nothing
+   of it, `length` and comparison do not see it, a text read back has no suspended producer. For the collector it
+   hangs on its occurrence and marks what it refers to; it survives the end of a turn (:3072) and goes when its
+   occurrence goes. A child Thread has its own occurrences, so nothing is shared.
+2. **What a second call finds.** The call is an ordinary call up to the entry: its actuals are evaluated and
+   admitted by the common rules. At the entry the occurrence has a suspended activation, and that one goes on from
+   the statement after its `yield`, with the inputs it began with; the new actuals are not stored (:1904). Any
+   caller resumes it, not only the first. An occurrence with no suspended activation begins a new one. A call made
+   while the activation is RUNNING (recursion) is a new activation, :4007.
+3. **What ends it.** Any exit that ends an activation, :1775: `return`, a `throw` (for an iterator the declared
+   `Stop`, which `each` takes), a failure that passes through. Its cleanups run then, the record is dropped, and the
+   next call begins anew. A producer that is never resumed is collected with its occurrence, and its cleanups do
+   not run: they belong to an exit, and no sentence lets the collector run code of the program.
+4. **Compiled C, one function a method.** Only a method whose own text holds a `yield` is written otherwise, and
+   only inside: its inputs, locals and the place to go on from are fields of the kept record, not C locals; the
+   function at its head asks its occurrence for a suspended record, makes one if there is none, and goes to the
+   saved place by a `switch`; `yield: v` stores the place and returns `v`. The caller's C does not change, so a call
+   through a field or a pointer needs nothing new, and every other method keeps its C byte for byte. The place of
+   the record is found in the running Thread's arena, never in a static of the C: the machine code is shared by
+   Threads. A recompilation leaves a suspended activation its old code, :3996.
+   By words («not written yet», 15) in the first slice: a `yield` in a body handed to another method (the callee's
+   activation stands between); a `yield` under a `catch:` of the same method; a producer that takes a place of an
+   active CODE owner (the place may end before the resumption).
+5. **Interpreter.** Its places are records of the arena already; it keeps the activation and the positions it stands
+   at, and goes back in to them. A suspended activation is no standing run (mac-opus's count), so a turn's end
+   collects under it.
+
+Rows, both roads: s1888/04a 7, 04b 42; two calls in a row `Produce\next(7)`, `Produce\next(9)`: 7, then 42 (the
+second goes on with `n` 7); a third `Produce\next(0)`: 42, a new activation; P23's `Squares` in a `while:` with
+`catch: Stop`; `each: (v :int) source\Next\next`; two results of merge taken in turn, each its own count (after
+merge is written); a producer suspended over `sys.endturn()` and resumed in the next turn.

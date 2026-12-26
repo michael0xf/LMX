@@ -12,7 +12,7 @@ b0186/01b.lm2	OPERATORS-218.tsv	11	11	так	так	нет	-		11	11	11	11	так
 b0212/01a.lm2	OPERATORS-218.tsv	15	15	так	так	нет	-		15	15	15	15	так
 b0212/01b.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
 g0011/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
-g0011/01b.lm2	STATEMENTS.tsv	отказ результат 5 не отвечает требованию @int	отказ результат 5 не отвечает требованию @int	иначе	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	5	(ждёт)	(ждёт)	(ждёт)
+g0011/01b.lm2	STATEMENTS.tsv	отказ результат 5 не отвечает требованию @int	отказ результат 5 не отвечает требованию @int	иначе	иначе	нет	-		Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	5	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	5	?
 g0011/02a.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
 g0011/02b.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
 g0144/01a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
@@ -20,11 +20,11 @@ g0144/01b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 g0144/02a.lm2	STATEMENTS.tsv	11	11	так	так	нет	-		11	11	11	11	так
 g0144/02b.lm2	STATEMENTS.tsv	17	17	так	так	нет	-		17	17	17	17	так
 g0144/03a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
-g0144/03b.lm2	STATEMENTS.tsv	отказ у внутреннего + в S1 нет правого операнда	отказ у внутреннего + в S1 нет правого операнда	не написано	(ждёт)				Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
+g0144/03b.lm2	STATEMENTS.tsv	отказ у внутреннего + в S1 нет правого операнда	отказ у внутреннего + в S1 нет правого операнда	не написано	не написано	нет	-		Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet	Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet	не написано
 g0144/04a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
 g0144/04b.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
-g0164/01a.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 15 A statement that is a literal is not written yet. 9 in Names\`x y`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0164/01b.lm2	STATEMENTS.tsv	4	4	не написано	(ждёт)				Tool 15 A statement that is a literal is not written yet. 4 in Names\`x`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
+g0164/01a.lm2	STATEMENTS.tsv	9	9	не написано	не написано	нет	-		Tool 15 A statement that is a literal is not written yet. 9 in Names\`x y`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	Tool 15 A statement that is a literal is not written yet. 9 in Names\`x y`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	не написано
+g0164/01b.lm2	STATEMENTS.tsv	4	4	не написано	не написано	нет	-		Tool 15 A statement that is a literal is not written yet. 4 in Names\`x`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	Tool 15 A statement that is a literal is not written yet. 4 in Names\`x`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet	не написано
 g0193/01a.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
 g0193/01b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 g0193/02a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
@@ -714,52 +714,52 @@ s3696/04b.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
 s3731/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 s3731/01b.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	отказ прямая запись в место вызывающего без context	так	так	нет	-		Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)	?
 s3756/01a.lm2	STATEMENTS.tsv	22	22	так	так	нет	-		22	22	22	22	так
-s3756/01b.lm2	STATEMENTS.tsv	29	29	так	(ждёт)				29	29	(ждёт)	(ждёт)	(ждёт)
-s3772/01a.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-s3772/01b.lm2	STATEMENTS.tsv	21	21	так	(ждёт)				21	21	(ждёт)	(ждёт)	(ждёт)
-s3814/01a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3814/01b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s3814/02a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3814/02b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s3814/03a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-s3814/03b.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s3834/01a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s3834/01b.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
-s3834/02a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s3834/02b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3834/03a.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	отказ прямая запись в место вызывающего без context	так	(ждёт)				Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)	(ждёт)	(ждёт)	(ждёт)
-s3834/03b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s3834/04a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-s3834/04b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s3855/01a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s3855/01b.lm2	STATEMENTS.tsv	12	12	так	(ждёт)				12	12	(ждёт)	(ждёт)	(ждёт)
-s3874/01a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s3874/01b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3874/02a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s3874/02b.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-s3874/03a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	(ждёт)	(ждёт)	(ждёт)
-s3874/03b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s3874/04a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s3874/04b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3874/05a.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s3874/05b.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s3874/06a.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-s3874/06b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s3874/07a.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s3874/07b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	(ждёт)	(ждёт)	(ждёт)
-s3874/08a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s3874/08b.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s3874/09a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	(ждёт)				собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	(ждёт)	(ждёт)	(ждёт)
-s3874/09b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s3874/10a.lm2	STATEMENTS.tsv	17	17	так	(ждёт)				17	17	(ждёт)	(ждёт)	(ждёт)
-s3874/10b.lm2	STATEMENTS.tsv	отказ uninit:int при чтении x как int	отказ uninit:int при чтении x как int	так	(ждёт)				Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	(ждёт)	(ждёт)	(ждёт)
-s3921/01a.lm2	STATEMENTS.tsv	11	11	так	(ждёт)				11	11	(ждёт)	(ждёт)	(ждёт)
-s3921/01b.lm2	STATEMENTS.tsv	12	12	так	(ждёт)				12	12	(ждёт)	(ждёт)	(ждёт)
-s3921/02a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s3921/02b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+s3756/01b.lm2	STATEMENTS.tsv	29	29	так	так	нет	-		29	29	29	29	так
+s3772/01a.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
+s3772/01b.lm2	STATEMENTS.tsv	21	21	так	так	нет	-		21	21	21	21	так
+s3814/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3814/01b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s3814/02a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3814/02b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s3814/03a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+s3814/03b.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s3834/01a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s3834/01b.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
+s3834/02a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s3834/02b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3834/03a.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	отказ прямая запись в место вызывающего без context	так	так	нет	-		Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)	?
+s3834/03b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s3834/04a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+s3834/04b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s3855/01a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s3855/01b.lm2	STATEMENTS.tsv	12	12	так	так	нет	-		12	12	12	12	так
+s3874/01a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s3874/01b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3874/02a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s3874/02b.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
+s3874/03a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	?
+s3874/03b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s3874/04a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s3874/04b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3874/05a.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s3874/05b.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s3874/06a.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
+s3874/06b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s3874/07a.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s3874/07b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	?
+s3874/08a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s3874/08b.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s3874/09a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	так	так	нет	-		собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input	?
+s3874/09b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s3874/10a.lm2	STATEMENTS.tsv	17	17	так	так	нет	-		17	17	17	17	так
+s3874/10b.lm2	STATEMENTS.tsv	отказ uninit:int при чтении x как int	отказ uninit:int при чтении x как int	так	так	нет	-		Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	?
+s3921/01a.lm2	STATEMENTS.tsv	11	11	так	так	нет	-		11	11	11	11	так
+s3921/01b.lm2	STATEMENTS.tsv	12	12	так	так	нет	-		12	12	12	12	так
+s3921/02a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s3921/02b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 s3921/03a.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE description in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s3921/03b.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+s3921/03b.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 s3921/04a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path through a call that gives no pointer to a record of C is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s3921/04b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s4001/01a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s4001/01b.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
+s4001/01a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s4001/01b.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так

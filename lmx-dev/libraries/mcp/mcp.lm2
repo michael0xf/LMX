@@ -49,3 +49,13 @@ graph:
     return: @KernelLmx
     dump:
         return: sys.toLmx(arena node)
+# The agent build supplies the transport and its dependencies only where
+# the application reaches this entry. Parsing a message opens no listener.
+agent:
+    return: int
+    run:
+        return: AgentServer.start\run()
+    poll:
+        return: AgentServer.start\poll()
+    close:
+        return: AgentServer.start\close()

@@ -1,0 +1,12 @@
+# Same three methods reachable, no listener. Measure time to the first line.
+include: "<stdio.h>"
+PlainExample:
+    start:
+        return: int
+        run:
+            c.puts("ready")
+            c.fflush(c.stdout)
+            if: AgentApp.action\check(1)
+                AgentApp.action\apply(1)
+                AgentApp.action\alternate(1)
+            return: 0

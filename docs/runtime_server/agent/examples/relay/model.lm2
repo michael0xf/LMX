@@ -1,0 +1,15 @@
+# The first Thread keeps this total. A message to the other Thread adds
+# only to the other total. Replacement changes the weight on the first.
+AgentApp:
+    value :int 0
+    action:
+        x :int
+        return: int
+        apply:
+            AgentApp\value := AgentApp\value + x
+            return: AgentApp\value
+        alternate:
+            AgentApp\value := AgentApp\value + 2 * x
+            return: AgentApp\value
+        check:
+            return: x >= 1 && x <= 1000 && AgentApp\value <= 2147481647

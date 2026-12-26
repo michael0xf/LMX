@@ -6,7 +6,8 @@ include: "<stdlib.h>"
 # (dev/k3-work/sonnet/census/run_whole.py): the text of a unit is read into a graph (sys.fromLmx) and translated while running (sys.translate), and its
 # L1 text is read again. One translation serves every entry of the unit: each entry Pk\run (no inputs, the result longlong) is built by SLJIT with the
 # methods it calls (SljitUnit\compile\made, the path "Pk\Pk\run") and called. So a form the emitter does not write stops one entry, not the unit.
-# Standard input, any number of units: a line `<unit> <bytes> <entries>`, then exactly <bytes> bytes of the unit's text. The text is a program whose
+# Standard input, any number of units: a line `<unit> <bytes> <entries> <chain>`, then exactly <bytes> bytes of the unit's text. With <chain> 1
+# the entries stand on each other (they change places of the root): after the first entry without code the later ones are built and not called (SKIPPED). The text is a program whose
 # root calls every entry (else the translator, which follows calls, leaves them out).
 # A negative <entries> asks for the root method R0 of the unit alone, called with the Thread and the graph: `j <unit> R0 = <int>`.
 # Standard output:  j <unit> <k> = <the longlong that Pk\run returned>
@@ -34,7 +35,8 @@ JitRun:
         size :int 0
         entries :int 0
         path :[64]char
-        while: c.scanf("%d %d %d" @unit @size @entries) = 3
+        chain :int 0
+        while: c.scanf("%d %d %d %d" @unit @size @entries @chain) = 4
             c.getchar()
             source :@char c.malloc((cast: (size_t) (size)) + 1U)
             if: source = 0
@@ -82,18 +84,24 @@ JitRun:
                     c.printf("j %d R0 = %d\n" unit r0((cast: (@) Thread\ref_lmx\current()), (cast: (@) graph)))
                 c.fflush(c.stdout)
             k :int 0
+            broken :int 0
             while: k < entries
                 c.snprintf(@path[0] 64U "P%d\\P%d\\run" k k)
                 fault :int 0
                 code :@ SljitUnit\compile\made(lowered, @path[0], @fault)
                 if: code = 0 || fault != 0
                     c.printf("j %d %d NOCODE %d\n" unit k fault)
+                    broken := chain
                 else:
-                    c.snprintf(@path[0] 64U "P%d" k)
-                    own :@KernelLmx SljitEmit\node_word\named(graph @path[0])
-                    f :@Answer code
-                    got :longlong f((cast: (@) own))
-                    c.printf("j %d %d = %lld\n" unit k got)
+                    if: broken != 0
+                        # in a chain a call that follows one without code would run on a state the program never has: it is built and not called
+                        c.printf("j %d %d SKIPPED\n" unit k)
+                    else:
+                        c.snprintf(@path[0] 64U "P%d" k)
+                        own :@KernelLmx SljitEmit\node_word\named(graph @path[0])
+                        f :@Answer code
+                        got :longlong f((cast: (@) own))
+                        c.printf("j %d %d = %lld\n" unit k got)
                 c.fflush(c.stdout)
                 k := k + 1
         return: 0

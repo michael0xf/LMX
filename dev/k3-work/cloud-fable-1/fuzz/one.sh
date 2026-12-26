@@ -69,6 +69,16 @@ both() { # <binary> <file of the copy C> <file of the copy I>
     ( cd "$W/product" && echo -3 | timeout 60 "$1" > "$D/$2" 2> "$D/$2.err" ); rc=$?
     if [ "$rc" = 0 ]; then cp "$D/$2" "$D/$3"; return; fi
     run "$1" -1 "$2"; run "$1" -2 "$3"
+    # at step 1 no call depends on another. Where the interpreter stopped with words, every call is asked alone (the selector k),
+    # so that the calls it does carry out are still compared
+    if [ "$STEP" = 1 ] && grep -q 'a call of a post was not made: ' "$D/$3" "$D/$3.err" 2> /dev/null; then
+        k=0; n=$(wc -l < "$D/p.expect"); : > "$D/$3.each"
+        while [ "$k" -lt "$n" ]; do
+            ( cd "$W/product" && echo "$k" | timeout 60 "$1" 2>> "$D/$3.err" ) | grep '^i ' >> "$D/$3.each"
+            k=$((k + 1))
+        done
+        cat "$D/$3" >> "$D/$3.err"; mv "$D/$3.each" "$D/$3"
+    fi
 }
 if wants c || wants i; then
 if $TCC $CFLAGS -o "$W/product/lmx" "$W/product/lmx.c" $LIBS > "$D/tcc.out" 2>&1; then
@@ -104,7 +114,7 @@ nocode=$(grep -c ' NOCODE ' "$D/j.raw")
 # on another state: the road is compared only where it answered every call
 if [ "$STEP" -ge 2 ] && { [ "$nocode" != 0 ] || grep -q ' - ' "$D/j.raw"; }; then rm -f "$D/j.out"; fi
 # an interpreter that stops with words (a form it does not run yet) is no difference: the words are counted
-isaid=$(cat "$D/i.out" "$D/i.out.err" "$D/c.out" "$D/c.out.err" 2> /dev/null | sed -n 's/^.*a call of a post was not made: //p' | head -n 1 | cut -c1-140)
+isaid=$(cat "$D/i.out" "$D/i.out.err" "$D/c.out" "$D/c.out.err" "$D/gi.out.err" 2> /dev/null | sed -n 's/^.*a call of a post was not made: //p' | head -n 1 | cut -c1-140)
 line=""
 form="tool=0"
 bad=0
@@ -124,9 +134,10 @@ for road in c i gc gi j; do
     [ "$this" = bad ] && bad=1
     form="$form $road=$this"
 done
-shape "$form$notes"
+if [ -n "$isaid" ]; then notes=$(printf '%s' "$notes" | sed 's/ g\{0,1\}[ci]\.out:exit3//g'); fi
+# the words of a refusal belong to the shape: the reduction keeps the same refusal, not any refusal
+shape "$form$notes${isaid:+ irefused=$isaid}"
 refused=$(sed -n 's/^j [0-9]* - REFUSED //p' "$D/j.raw" | head -n 1 | cut -c1-120)
-if [ -n "$isaid" ]; then notes=$(printf '%s' "$notes" | sed 's/ g\{0,1\}i\.out:exit3//g'); fi
 [ -z "$notes" ] || bad=1
 if [ "$bad" = 0 ]; then
     verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"

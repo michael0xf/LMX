@@ -1,0 +1,17 @@
+admit_same_layout	admit_same_layout.lm2	Probe\run	0	a Structure of another name with the Model places is admitted
+admit_more_after	admit_more_after.lm2	Probe\run	0	a field more after the Model places is admitted
+admit_other_order	admit_other_order.lm2	Probe\run	refused:15 a pointer place takes a target	another order is refused
+admit_other_type	admit_other_type.lm2	Probe\run	refused:15 a pointer place takes a target	another TYPE is refused
+admit_nested_order	admit_nested_order.lm2	Probe\run	refused:15 a pointer place takes a target	another order is refused where the Model is nested
+admit_nested_type	admit_nested_type.lm2	Probe\run	refused:15 a pointer place takes a target	another TYPE is refused where the Model is nested
+admit_package_order	admit_package_order.lm2	Probe\run	refused:15 a pointer place takes a target	packages: process;
+admit_package_type	admit_package_type.lm2	Probe\run	refused:15 a pointer place takes a target	packages: process;
+admit_package_none	admit_package_none.lm2	Probe\run	refused:11 the call leaves out an input	packages: process;
+interpreter_admit_more_after	interpreter_admit_more_after.lm2	InterpreterAdmitMoreAfter\run	0	a field more after is admitted, interpreted
+interpreter_admit_order	interpreter_admit_order.lm2	InterpreterAdmitOrder\run	1	another order is refused, interpreted
+interpreter_admit_type	interpreter_admit_type.lm2	InterpreterAdmitType\run	1	another TYPE is refused, interpreted
+interpreter_admit_nested_order	interpreter_admit_nested_order.lm2	InterpreterAdmitNestedOrder\run	1	another order is refused where the Model is nested, interpreted
+admit_alias_shape	admit_alias_shape.lm2	ShapeLocal\run	0	a target of another name with the fields of an aliased Model is admitted
+admit_same_fields_field	admit_same_fields_field.lm2	RefusedSameFieldsField\run	0	a Structure with the fields of the Model is admitted into the field
+admit_same_fields_return	admit_same_fields_return.lm2	RefusedSameFieldsReturn\run	0	a Structure with the fields of the Model is admitted as a result
+admit_same_fields_initial	admit_same_fields_initial.lm2	RefusedSameFieldsInitial\run	0	a Structure with the fields of the Model is admitted as an initial value

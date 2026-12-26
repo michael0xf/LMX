@@ -1,8 +1,8 @@
 """Run Linux acceptance cases serially, keeping translation and native checks separate."""
 from collections import Counter
 import csv
-import hashlib
 import fcntl
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -29,6 +29,9 @@ FLAGS = {
     'memory': COMMON + ['-fsanitize=memory', '-fsanitize-memory-track-origins=1'],
     'thread': GCC + ['-fsanitize=thread'],
 }
+# Track byte origins only when replaying a case. At -O0 this can take longer
+# than the entire nightly slot even for the self-translation alone.
+MSAN_TOOL = ['-O1', *COMMON[1:], '-fsanitize=memory']
 OPTIONS = dict(ASAN_OPTIONS='detect_leaks=0:quarantine_size_mb=8:thread_local_quarantine_size_kb=128:malloc_context_size=5',
                UBSAN_OPTIONS='print_stacktrace=1',
                MSAN_OPTIONS='halt_on_error=1:exit_code=86:print_stacktrace=1',
@@ -80,7 +83,7 @@ def build_tool(a):
         (d/'s.packages').touch()
         for name in SEED:
             (d/name).symlink_to(target/name)
-        result = cases.compile_c(a, d, d, FLAGS[a.mode], a.cc)
+        result = cases.compile_c(a, d, d, a.tool_flags, a.cc)
         (target/'build.log').write_bytes(result.stdout + result.stderr)
         if result.returncode:
             raise RuntimeError('translator build failed, see '+str(target/'build.log'))
@@ -134,7 +137,16 @@ def program(a, c, src, row, second=False):
     r = cases.run(cases.command(a.translator, src, out), d, e, 480)
     code = record(a, row, label+'translate', r)
     if not cases.correct(c, code, (r.stdout+r.stderr).decode(errors='replace')):
-        return 'TRANSLATE'
+        if not (a.mode=='memory' and c.name.startswith('interpreter_') and
+                code == 86 and 'translate' in row['diagnostics']):
+            return 'TRANSLATE'
+        # A report from the checked translator must not hide the interpreter.
+        # Use a fresh folder and the reference tool. Keep the first diagnostic.
+        out = d/'reference'
+        r = cases.run(cases.command(a.tool, src, out), d, e, 480)
+        code = record(a, row, 'reference-translate', r)
+        if code or not cases.correct(c, code, (r.stdout+r.stderr).decode(errors='replace')):
+            return 'REFERENCE'
     if code:
         return 'PASS'
     # In MemorySanitizer mode exercise the interpreter itself on all its rows.
@@ -189,7 +201,7 @@ def one(a, c):
         row['result'] = verdict
         row['status'] = 'REPORT' if row['diagnostics'] else verdict
         if row['status'] != 'PASS':
-            for p in [d/'lmx.c', d/'product/lmx.c', d/'second/product/lmx.c']:
+            for p in [d/'lmx.c', d/'product/lmx.c', d/'second/product/lmx.c', d/'reference/lmx.c']:
                 if p.exists():
                     row.setdefault('sources', {})[str(p.relative_to(d))] = cases.sha(p)
     row['seconds'] = round(time.monotonic()-start, 3)
@@ -215,6 +227,8 @@ def source_digest(root):
 def main():
     p = cases.parser(__doc__)
     p.add_argument('--mode', required=True, choices=FLAGS)
+    p.add_argument('--origins', action='store_true',
+                   help='also track memory origins in the translator (slow, use a separate output)')
     p.add_argument('--seconds', type=int, default=0, help='stop before a new row after this many seconds')
     p.add_argument('--limit', type=int, default=0)
     p.add_argument('--retry', action='store_true', help='repeat saved non-green cases only')
@@ -222,6 +236,9 @@ def main():
     a = p.parse_args()
     if a.jobs != 1 or min(a.limit, a.seconds) < 0 or (a.self_only and a.mode=='thread'):
         p.error('one job, nonnegative limits, self-translation for address or memory only')
+    if a.origins and a.mode != 'memory':
+        p.error('--origins requires --mode memory')
+    a.tool_flags = MSAN_TOOL if a.mode == 'memory' and not a.origins else FLAGS[a.mode]
     if a.self_only and a.cases:
         p.error('choose --self-only or named cases')
     if a.mode != 'thread' and not (a.root/'src/tool/recipe.lm2').is_file():
@@ -248,7 +265,8 @@ def main():
     a.seed = {file: cases.sha(a.tool.parent/file) for file in SEED}
     meta = dict(mode=a.mode, seed=a.seed, sources=source_digest(a.root), tool=cases.sha(a.tool), cc=a.cc,
                 version=subprocess.check_output([a.cc, '--version'],text=True).splitlines()[0],
-                flags=FLAGS[a.mode], options=OPTIONS, cases=[c.name for c in plan],
+                flags=FLAGS[a.mode], tool_flags=None if a.mode=='thread' else a.tool_flags,
+                options=OPTIONS, cases=[c.name for c in plan],
                 driver=cases.sha(Path(__file__)), adapter=cases.sha(Path(cases.__file__)),
                 table=cases.sha(a.root/'tools/lmx_dev/acceptance_cases.tsv'))
     path = a.out/'plan.json'

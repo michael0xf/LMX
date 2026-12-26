@@ -1,5 +1,8 @@
 # The C of the http package: llhttp frames the requests, dyad runs the loop of the sockets; from the folder of the libraries (third_party/lmx_c99_compact/vendor),
-# byte for byte as they came.
+# byte for byte as they came, except dyad/src/dyad.c, which is taken prepared: third_party/lmx_c99_compact/extensions/systems/prepare_dyad.sh
+# checks its sha256 and applies the one patch beside it, dyad-select-add.patch, which changes the bound of select_add from < to <= (a descriptor
+# 1024 was written past its set). The prepared copy goes into the build folder, never into the vendored folder. The Windows cross build of
+# this package (dev/k3-work/haiku/http-win) takes dyad.c from the vendored folder as it came; the Windows branch of dyad has no such bound.
 llhttp/src/api.c
 llhttp/src/http.c
 llhttp/src/llhttp.c

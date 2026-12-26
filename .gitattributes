@@ -47,6 +47,10 @@ third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fract32.h -text
 third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/uint32.h -text
 third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat.h -text
 third_party/lmx_c99_compact/vendor/softfloat/source/include/softfloat_types.h -text
+# dyad.c keeps the bytes of the vendored source: its SHA-256 is pinned by extensions/systems/prepare_dyad.sh, which prepares the
+# copy that the builds take, and a pin breaks when CRLF becomes LF. The patch beside the script is read by patch(1) as LF bytes.
+third_party/lmx_c99_compact/vendor/dyad/src/dyad.c -text
+third_party/lmx_c99_compact/extensions/systems/dyad-select-add.patch -text
 # Comparison tables of the documentation are stored byte for byte as the author issued them (CRLF), so that the
 # author's manifests hold and a new packet compares with the tree without line-end noise.
 docs/**/*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol

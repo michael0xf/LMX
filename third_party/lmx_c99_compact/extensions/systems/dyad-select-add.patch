@@ -1,0 +1,11 @@
+--- dyad.c
++++ dyad.c
+@@ -234,7 +234,7 @@
+   f->fd_array[f->fd_count++] = fd;
+ #else
+   unsigned *p;
+-  while (s->capacity * FD_SETSIZE < fd) {
++  while (s->capacity * FD_SETSIZE <= fd) {
+     select_grow(s);
+   }
+   p = (unsigned*) s->fds[set];

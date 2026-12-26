@@ -74,8 +74,10 @@ cp "$APP/http.lm2" "$APP/check/site.lm2" "$P/src/modules/"
 "$T/lmx" "$PWD/$APP/check/recipe.lm2" "$P/src" "$PWD/$APP/check/program.lm2" "$P/out"
 . tools/lmx_dev/target_row.sh
 lmx_target "$T/lmx.build" ""
+# dyad.c берётся подготовленным в $P: скрипт сверяет sha256 исходного файла и накладывает один патч; vendor не меняется
+sh third_party/lmx_c99_compact/extensions/systems/prepare_dyad.sh "$NET" "$P/prepared/dyad"
 gcc $CFLAGS -O0 -I"$HTTP/include" -I"$NET" -o "$P/out/lmx" \
-    "$P/out/lmx.c" "$HTTP"/src/*.c "$NET/dyad.c" $LIBS
+    "$P/out/lmx.c" "$HTTP"/src/*.c "$P/prepared/dyad/dyad.c" $LIBS
 python3 -B docs/com.mtk.map/validation/temporary/http_app.py "$P/out/lmx"
 ```
 

@@ -69,6 +69,15 @@ done
 if [ -n "${APP_PACKAGE:-}" ]; then
     packages_write "$ROOT/$APP_PACKAGE" "$(basename "$APP_PACKAGE")" "$OUT/rows" || exit 2
 fi
+# The Dyad source is taken prepared (prepare_dyad.sh in the systems folder): its copy goes into the build folder, and the one source
+# row that names the vendored dyad.c is changed to it. Any other way of naming it is refused: the vendored file is never used here.
+DYAD_PREPARED=$OUT/prepared/dyad
+sh "$ROOT/third_party/lmx_c99_compact/extensions/systems/prepare_dyad.sh" "$LMX_LIBRARIES/dyad/src" "$DYAD_PREPARED" || exit 2
+awk -F "$TAB" -v OFS="$TAB" -v from="$LMX_LIBRARIES/dyad/src/dyad.c" -v to="$DYAD_PREPARED/dyad.c" '
+    $1 == "source" && $2 == from { $2 = to; n++ }
+    { print }
+    END { if (n != 1) exit 3 }' "$OUT/rows" > "$OUT/rows.prepared" && mv "$OUT/rows.prepared" "$OUT/rows" ||
+    { echo "the http rows do not name the vendored dyad.c exactly once: nothing is built" >&2; exit 2; }
 packages_apply "$OUT/rows"
 EXE=
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac

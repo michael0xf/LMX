@@ -25,6 +25,21 @@ if(WIN32)
         _dyad_view "${_dyad_view}")
     set(_dyad_source "${CMAKE_CURRENT_BINARY_DIR}/dyad-win32-view.c")
     file(WRITE "${_dyad_source}" "${_dyad_view}")
+else()
+    # The one script of this folder prepares the pinned Dyad source: it checks the sha256 of the vendored file and applies
+    # the one patch to a copy in the build folder. The vendored file stays as it came (see prepare_dyad.sh).
+    set(_dyad_prepared_dir "${CMAKE_CURRENT_BINARY_DIR}/dyad-prepared")
+    execute_process(
+        COMMAND sh "${CMAKE_CURRENT_LIST_DIR}/prepare_dyad.sh" "${_sys_vendor}/dyad/src" "${_dyad_prepared_dir}"
+        RESULT_VARIABLE _dyad_prepare_result
+        OUTPUT_VARIABLE _dyad_prepare_output
+        ERROR_VARIABLE _dyad_prepare_error)
+    if(NOT _dyad_prepare_result EQUAL 0)
+        message(FATAL_ERROR "prepare_dyad.sh refused the Dyad source: ${_dyad_prepare_error}${_dyad_prepare_output}")
+    endif()
+    set(_dyad_source "${_dyad_prepared_dir}/dyad.c")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_LIST_DIR}/prepare_dyad.sh" "${CMAKE_CURRENT_LIST_DIR}/dyad-select-add.patch")
 endif()
 lmx_system_library(dyad "${_dyad_source}")
 target_include_directories(lmx_sys_dyad PUBLIC "${_sys_vendor}/dyad/src")

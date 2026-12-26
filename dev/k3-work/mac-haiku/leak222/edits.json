@@ -1,0 +1,82 @@
+[
+ {
+  "row": "R01",
+  "edit": 0,
+  "file": "l1_graph.lm2",
+  "old": "                signs :@ExpressionSign Operations\\arena_to_ref_sign\\table(arena @signs_count)\n                if: signs = 0\n                    return: 0\n                return: Operations\\arena_signs_count_to_ref_list\\open(arena signs signs_count)\n",
+  "new": "                signs :@ExpressionSign Operations\\arena_to_ref_sign\\table(arena @signs_count)\n                if: signs = 0\n                    return: 0\n                list :@OperationList Operations\\arena_signs_count_to_ref_list\\open(arena signs signs_count)\n                if: list = 0\n                    Memory\\address\\free(signs)\n                return: list\n",
+  "verified": true
+ },
+ {
+  "row": "R01",
+  "edit": 1,
+  "file": "l1_graph.lm2",
+  "old": "            release:\n                if: list != 0\n                    Operations\\list_to_int\\release(list)\n                return: 0\n",
+  "new": "            release:\n                if: list != 0\n                    Memory\\address\\free(list\\signs)\n                    Operations\\list_to_int\\release(list)\n                return: 0\n",
+  "verified": true
+ },
+ {
+  "row": "R02",
+  "edit": 0,
+  "file": "walk.lm2",
+  "old": "                if: ops = 0 || cells = 0\n                    Memory\\address\\free(cells)\n                    Memory\\address\\free(signs)\n                    Memory\\address\\free(state)\n                    return: 0\n",
+  "new": "                if: ops = 0 || cells = 0\n                    if: ops != 0\n                        Operations\\list_to_int\\release(ops)\n                    Memory\\address\\free(block)\n                    Memory\\address\\free(cells)\n                    Memory\\address\\free(signs)\n                    Memory\\address\\free(state)\n                    return: 0\n",
+  "verified": true
+ },
+ {
+  "row": "X1",
+  "edit": 0,
+  "file": "l1_unit.lm2",
+  "old": "                Memory\\address\\free(head)\n                head := headed\n            places :@char 0\n",
+  "new": "                Memory\\address\\free(head)\n                head := headed\n            Memory\\address\\free(checks)\n            places :@char 0\n",
+  "verified": true
+ },
+ {
+  "row": "X2",
+  "edit": 0,
+  "file": "l1_receivers.lm2",
+  "old": "                        if: stated = 0\n                            refusal\\refuse(rule\\scalar(), scalar_name)\n                            return: 0\n                        if: scalar_check\\write(arena scalar_name stated) != 0\n                            return: 0\n",
+  "new": "                        if: stated = 0\n                            refusal\\refuse(rule\\scalar(), scalar_name)\n                            Memory\\address\\free(out)\n                            out := 0\n                            return: 0\n                        if: scalar_check\\write(arena scalar_name stated) != 0\n                            Memory\\address\\free(out)\n                            out := 0\n                            return: 0\n",
+  "verified": true
+ },
+ {
+  "row": "R03",
+  "edit": 0,
+  "file": "catalogue.lm2",
+  "old": "                if: walk = 0 || line = 0 || field = 0 || writer = 0 || ids = 0 || counts = 0 || signs = 0\n                    return: 1\n                list :@OperationList Operations\\arena_signs_count_to_ref_list\\open(arena signs signs_count)\n                if: list = 0\n                    return: 1\n                writer\\page := field\n                writer\\signs := list\n                if: GraphWalk\\walk_address\\met(walk root) = 0\n                    return: 1\n                ids[0] := 0U\n                counts[0] := 0U",
+  "new": "                if: walk = 0 || line = 0 || field = 0 || writer = 0 || ids = 0 || counts = 0 || signs = 0\n                    failed := 1\n                list :@OperationList 0\n                if: failed = 0\n                    list := Operations\\arena_signs_count_to_ref_list\\open(arena signs signs_count)\n                    if: list = 0\n                        failed := 1\n                if: failed = 0\n                    writer\\page := field\n                    writer\\signs := list\n                    if: GraphWalk\\walk_address\\met(walk root) = 0\n                        failed := 1\n                if: failed = 0\n                    ids[0] := 0U\n                    counts[0] := 0U",
+  "verified": true
+ },
+ {
+  "row": "R03",
+  "edit": 1,
+  "file": "catalogue.lm2",
+  "old": "                            if: wider_ids = 0 || wider_counts = 0\n                                failed := 1\n                                continue",
+  "new": "                            if: wider_ids = 0 || wider_counts = 0\n                                Memory\\address\\free(wider_ids)\n                                Memory\\address\\free(wider_counts)\n                                failed := 1\n                                continue",
+  "verified": true
+ },
+ {
+  "row": "R03",
+  "edit": 2,
+  "file": "catalogue.lm2",
+  "old": "                GraphWalk\\walk\\close(walk)\n                Catalogue\\page\\close(line)\n                Catalogue\\page\\close(field)\n                Memory\\address\\free(writer)\n                Operations\\list_to_int\\release(list)\n                Memory\\address\\free(signs)",
+  "new": "                if: walk != 0\n                    GraphWalk\\walk\\close(walk)\n                if: line != 0\n                    Catalogue\\page\\close(line)\n                if: field != 0\n                    Catalogue\\page\\close(field)\n                Memory\\address\\free(writer)\n                if: list != 0\n                    Operations\\list_to_int\\release(list)\n                Memory\\address\\free(signs)",
+  "verified": true
+ },
+ {
+  "row": "R04",
+  "edit": 0,
+  "file": "reader.lm2",
+  "old": "                state\\hold := Graph\\arena_parent_count\\create(arena 0 0U)\n                if: state\\template = 0 || state\\hold = 0\n                    Document\\document_to_int\\out_of_memory(document)\n                    return: document\n                if: Reader\\state_kind_head_level_to_ref_list\\push(state Reader\\kind\\root 0 0U) != 0 && Reader\\state_to_int\\run(state) = 0\n                    document\\root := Reader\\state_to_ref_lmx\\root(state)",
+  "new": "                state\\hold := Graph\\arena_parent_count\\create(arena 0 0U)\n                memory_short :int 0\n                if: state\\template != 0 && state\\hold != 0\n                    if: Reader\\state_kind_head_level_to_ref_list\\push(state Reader\\kind\\root 0 0U) != 0 && Reader\\state_to_int\\run(state) = 0\n                        document\\root := Reader\\state_to_ref_lmx\\root(state)\n                else:\n                    Document\\document_to_int\\out_of_memory(document)\n                    memory_short := 1",
+  "verified": true
+ },
+ {
+  "row": "R04",
+  "edit": 1,
+  "file": "reader.lm2",
+  "old": "                if: given = 0\n                    Operations\\list_to_int\\release(state\\template)\n                    Memory\\address\\free(signs)\n                if: state\\code = 0 && document\\root != 0\n                    return: document",
+  "new": "                if: given = 0\n                    if: state\\template != 0\n                        Operations\\list_to_int\\release(state\\template)\n                    Memory\\address\\free(signs)\n                if: memory_short != 0\n                    return: document\n                if: state\\code = 0 && document\\root != 0\n                    return: document",
+  "verified": true
+ }
+]

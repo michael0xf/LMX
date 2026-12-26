@@ -43,6 +43,8 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 bb_mirror=$work/bb-lmx
+# The case guard (sync_case_guard.py next to this script).
+guard=$(cd "$(dirname "$0")" && pwd)/sync_case_guard.py
 result=0
 site_blocked=
 
@@ -412,6 +414,10 @@ for mirror in "$bb_mirror" "$gitlab"; do
 
     printf 'LMX → %s\n' "$mirror"
     # Директории копируются без рекурсивного обхода rsync: каждый путь уже в списке.
+    # The case guard: the mirror index must hold no staged path before the copy, and a case-only rename of the copy
+    # list is made in two steps first: on a case-insensitive disk the copy alone writes into the old name.
+    python3 -B "$guard" start "$mirror" || exit 1
+    python3 -B "$guard" rename "$mirror" "$list" || exit 1
     rsync -dltpc -0 --files-from="$list" -- "$source_dir/" "$mirror/"
     # files-from without --delete leaves removed source files on the mirror; prune them
     # (except host-only publish paths the copy blacklist never manages).
@@ -521,6 +527,8 @@ for repo in "$gitlab" "$public_repo"; do
     git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
         tools/sync_lmx_mirrors.sh tools/build_site_index.py 2>/dev/null || true
     git add -A -- html/search-index
+    # The case guard: only in-scope paths and case-only renames may be staged; a plain commit then takes exactly those.
+    python3 -B "$guard" check "$repo" "$scope" || { result=1; continue; }
     if git diff --cached --quiet -- "$scope"; then
         printf '%s: нет изменений для коммита.\n' "$repo"
     else
@@ -528,7 +536,7 @@ for repo in "$gitlab" "$public_repo"; do
         [ "$status" -eq 1 ] || exit "$status"
         identity=$(git var GIT_AUTHOR_IDENT)
         author=${identity%% <*}
-        git commit --only -m "[$author] $message" -- "$scope"
+        git commit -m "[$author] $message"
     fi
 
     # После неудачного push коммит уже есть локально. Следующий запуск отправит его.

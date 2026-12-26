@@ -1,0 +1,11 @@
+block_stored	block_stored.lm2	BlockStored\run	68	a store into a field of `int: a := 5, b := 7` before the call is read by the method; 66 before, in silence
+block_plain	block_plain.lm2	BlockPlain\run	64	the same without a store
+block_own_call	block_own_call.lm2	BlockOwnCall\run	66	a store of the method itself stays in its call
+block_wide	block_wide.lm2	BlockWide\run	132	`double: d := 1, e := 2` and `size_t: n := 5` hold records of their TYPE: a store of 2.5 fits
+block_strings	block_strings.lm2	BlockStrings\run	120	`@char: s := "ab"` and a store of another string
+block_pointer_call	block_pointer_call.lm2	BlockPointerCall\run	68	the same behind a pointer, the method too
+block_pointer_field	block_pointer_field.lm2	BlockPointerField\run	69	`p\b` of a block that is not the first cell
+block_signs	block_signs.lm2	BlockSigns\run	97	a minus and a character
+block_folded	block_folded.lm2	BlockFolded\run	17	a value that the Builder computes
+block_address	block_address.lm2	BlockAddress\run	59	`@(Box\b)` and a store through it
+interpreter_block_values	interpreter_block_values.lm2	InterpreterBlockValues\run	0	eight programs of the same, in the interpreter

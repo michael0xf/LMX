@@ -1,0 +1,73 @@
+include: "<stddef.h>"
+
+# THE FIELDS OF A BLOCK OF DATA, `int: a := 5, b := 7`, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterBlockValues:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: a store before the call
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        Box\\b := 9\n        return: Box\\read\\it() + Box\\b\n" 68U) = 0
+            wrong := wrong + 1
+            c.printf("0: a store before the call\n")
+        # 1: no store
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\read\\it() + Box\\b\n" 64U) = 0
+            wrong := wrong + 2
+            c.printf("1: no store\n")
+        # 2: a store of the method in its call
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\twice\\it() + Box\\b\n" 66U) = 0
+            wrong := wrong + 4
+            c.printf("2: a store of the method in its call\n")
+        # 3: double and size_t
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    double: d := 1, e := 2\n    size_t: n := 5\n    read:\n        return: int\n        it:\n            return: (cast: (int) (d * 100.0 + e * 10.0)) + (cast: (int) n)\nM:\n    return: int\n    run:\n        Box\\e := 2.5\n        Box\\n := 7\n        return: Box\\read\\it()\n" 132U) = 0
+            wrong := wrong + 8
+            c.printf("3: double and size_t\n")
+        # 4: strings
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    @char: s := \"ab\", t := \"cd\"\n    read:\n        return: int\n        it:\n            return: (cast: (int) s[1]) + (cast: (int) t[0]) - 100\nM:\n    return: int\n    run:\n        Box\\s := \"xyz\"\n        return: Box\\read\\it()\n" 120U) = 0
+            wrong := wrong + 16
+            c.printf("4: strings\n")
+        # 5: behind a pointer
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        p :@Box @Box\n        p\\b := 9\n        return: p\\read\\it() + p\\b\n" 68U) = 0
+            wrong := wrong + 32
+            c.printf("5: behind a pointer\n")
+        # 6: a minus and a character
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := -5, b := 7\n    char: c := 'a'\n    read:\n        return: int\n        it:\n            return: a * 10 + b + (cast: (int) c)\nM:\n    return: int\n    run:\n        Box\\a := -1\n        Box\\c := 'd'\n        return: Box\\read\\it()\n" 97U) = 0
+            wrong := wrong + 64
+            c.printf("6: a minus and a character\n")
+        # 7: the address
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\nM:\n    return: int\n    run:\n        q :@int @(Box\\b)\n        q@ := 9\n        return: Box\\a * 10 + Box\\b\n" 59U) = 0
+            wrong := wrong + 128
+            c.printf("7: the address\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterBlockValues

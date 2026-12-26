@@ -307,6 +307,12 @@ NcTree:
                     NcShared\State\phase := 0
                     c.cJSON_Delete(doc)
                     return: query\send(9)
+                if: phase >= 8 && why != 0 && c.strcmp(why "denied") = 0
+                    c.cJSON_Delete(doc)
+                    NcShared\State\phase := 0
+                    NcLive\State\next := 0U
+                    State\result := "Access denied   Draft kept"
+                    return: 1
                 issue\show(why)
                 if: phase >= 8
                     State\result := "Not saved   Check LMX text and access"
@@ -359,7 +365,7 @@ NcTree:
     agent:
         return: int
         read:
-            if: State\doc = 0 || State\sealed || State\history || (State\mask & 1) = 0
+            if: NcTreeDraft\State\base != 0 || State\doc = 0 || State\sealed || State\history || (State\mask & 1) = 0
                 return: -2
             text :@char c.cJSON_PrintUnformatted(data\cells())
             if: text = 0
@@ -637,7 +643,7 @@ NcTreeDraft:
     draft:
         return: int
         available:
-            if: NcTree\State\cursor = 0 || NcTree\State\doc = 0 || NcTree\State\sealed || NcTree\State\history || (NcTree\State\mask & 2) = 0
+            if: NcTree\State\cursor = 0 || NcTree\State\doc = 0 || NcTree\State\sealed || NcTree\State\history || (NcTree\State\mask & 1) = 0
                 return: 0
             profile :@char NcTree\field\text((cast: (@c.cJSON) NcTree\State\doc) "profile")
             return: profile != 0 && c.strcmp(profile "lmx") = 0
@@ -666,6 +672,11 @@ NcTreeDraft:
                 State\latest := 0
             return: 1
         leave:
+            if: NcLive\State\mask = 0
+                # Retire the cursor even when read access has been withdrawn.
+                draft\close()
+                NcTree\view\clear()
+                return: NcTree\route\up()
             if: NcTree\State\cursor != 0
                 NcTree\query\send(11)
             return: draft\close()
@@ -843,6 +854,8 @@ NcTreeDraft:
                 NcConsole\line\put(0 0 width 5 "Resize to edit")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
+            if: NcLive\State\assigning || NcLive\State\mask = 0
+                return: NcLive\access\draw(width height)
             if: NcLive\State\overlap != 0
                 return: NcLive\conflict\draw(width height)
             if: NcLive\State\details
@@ -905,6 +918,14 @@ NcTreeDraft:
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
             help :@char "F2 Save   Esc Back   Ctrl+Z Undo   Ctrl+Y Redo"
+            if: NcLive\State\mask = 15
+                help := "F2 Save   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
+            if: NcLive\State\mask = 1
+                help := "Read only   Esc Back"
+            if: NcLive\State\mask = 9
+                help := "F2 Propose   Esc Back"
+                if: NcLive\State\submitted
+                    help := "Awaiting decision   Draft kept   Esc Back"
             if: NcLive\validity\available()
                 help := "F3 Review   F7 Accept   F8 Reject   Esc Back"
                 if: NcLive\validity\stale()
@@ -935,6 +956,10 @@ NcTreeDraft:
                         NcShared\State\retry := 0
                         return: draft\leave()
                 return: 1
+            if: NcLive\State\mask = 0 && k != 27
+                return: 1
+            if: NcLive\State\assigning
+                return: NcLive\grant\press(k)
             if: NcLive\State\details
                 return: NcLive\review\press(k)
             if: State\latest = 0 && NcLive\validity\available() && (k = 1003 || k = 1007 || k = 1008)
@@ -975,9 +1000,22 @@ NcTreeDraft:
                     if: choice[0] = 'r' || choice[0] = 'R'
                         return: NcTree\reply\refresh()
                 return: 1
+            if: k = 1009
+                if: NcLive\State\mask != 15
+                    NcTree\State\result := "Only the owner can change roles"
+                    return: 1
+                c.strcpy(NcTree\State\input "")
+                NcLive\State\assigning := 1
+                return: 1
+            if: NcLive\State\mask = 1 && (k = 2000 || k = 8 || k = 1110 || k = 13 || k = 1002 || k = 1005)
+                NcTree\State\result := "Read only   Cannot edit"
+                return: 1
             if: k = 1005 && State\latest != 0
                 return: mergeDraft\apply()
             if: k = 26 || k = 25
+                if: (NcLive\State\mask & 2) = 0
+                    NcTree\State\result := "Edit permission required"
+                    return: 1
                 if: CmdText\view\dirty()
                     NcTree\State\result := "Save or discard draft before undo"
                     return: 1
@@ -989,6 +1027,11 @@ NcTreeDraft:
                     return: mergeDraft\apply()
                 if: NcTree\State\cursor = 0
                     return: 1
+                if: NcLive\State\mask = 9
+                    if: NcLive\State\submitted
+                        NcTree\State\result := "Already proposed   Draft kept"
+                        return: 1
+                    return: NcTree\query\send(20)
                 return: NcTree\query\send(8)
             if: State\latest = 0
                 NcTree\State\result := 0

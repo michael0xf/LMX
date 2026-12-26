@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from machine_console import Terminal
+from machine_console import ENTER, Terminal
 from check_editor import TREE, DOWN, END, ESC, F2, F4, press
 from check_collaboration import KEYS, session
 from check_collaboration_agent import agent
@@ -12,6 +12,7 @@ from test_keys import commander_client
 
 UNDO, REDO, LEFT, UP, BACK = '\032', '\031', '\033[D', '\033[A', '\x7f'
 F7, F8 = '\033[18~', '\033[19~'
+F9 = '\033[20~'
 
 
 @contextmanager
@@ -29,13 +30,15 @@ def view(exe, tree, port, token, terminal):
             press(term, F4, 'Edit Mix 0')
             yield term
         finally:
-            if 'Edit Mix ' in term.frame():
-                term.send(ESC)
-                term.read_output(.2)
-                if 'Discard draft?' in term.frame():
-                    term.send('y')
+            try:
+                if 'Edit Mix ' in term.frame() or 'Access revoked' in term.frame():
+                    term.send(ESC)
                     term.read_output(.2)
-            term.close()
+                    if 'Discard draft?' in term.frame():
+                        term.send('y')
+                        term.read_output(.2)
+            finally:
+                term.close()
 
 
 def visible(term, text):
@@ -71,6 +74,7 @@ def proposals(a, b, tree, s):
     with agent(tree, s) as ask:
         assert any(d['path'] == '0' for d in ask('documents')['documents'])
         assert ask('fragment', path='0', beginByte=7, endByte=8)['text'] == '1'
+        assert 'People 3' in visible(a, 'agent 1:8')
         ask('propose', path='0', baseRevision=6, beginByte=7, endByte=8, text='5')
         frame = visible(a, 'Proposal agent')
         assert '"1"' in frame and '"5"' in frame and 'a :int 1\n' in frame, frame
@@ -85,6 +89,42 @@ def proposals(a, b, tree, s):
         press(a, F7, 'Cannot accept')
         assert 'a :int 9' in press(a, F8, 'Rejected')
         print('PASS agent proposal preview, accept and reject after a conflicting peer edit')
+
+
+def roles(a, b, owner, tree, s):
+    def grant(name, key):
+        press(owner, F9, 'Document roles')
+        assert name in press(owner, name + ENTER, '2 Suggest')
+        press(owner, key, 'Role updated')
+
+    visible(owner, 'Role owner')
+    press(a, F9, 'Only the owner')
+    press(b, END + BACK + '1', 'a :int 1')
+    grant('bob', '1')
+    assert 'a :int 1' in visible(b, 'Role read')
+    assert 'a :int 1' in press(b, '2', 'Cannot edit')
+    grant('bob', '0')
+    assert 'a :int' not in visible(b, 'Access revoked')
+    grant('bob', '2')
+    assert 'a :int 1' in visible(b, 'Role suggest')
+    assert 'a :int 1' in press(b, F2, 'Proposed')
+    assert 'a :int 9' in visible(a, 'Proposal bob')
+    press(b, F2, 'Already proposed')
+    assert 'a :int 1' in press(a, F7, 'Accepted')
+    assert 'a :int 1' in visible(b, 'Proposal published')
+    grant('bob', '3')
+    visible(b, 'Role edit')
+    grant('agent', '3')
+    with agent(tree, s) as ask:
+        reply = ask('patch', path='0', baseRevision=9, beginByte=7, endByte=8, text='2')
+        assert reply['revision'] == 10, reply
+        assert 'a :int 2' in visible(a, 'Last agent')
+        assert 'a :int 2' in visible(b, 'Last agent')
+        grant('agent', '0')
+        ask('patch', path='0', baseRevision=10, beginByte=7, endByte=8, text='3', error='denied')
+    press(owner, ESC, 'F4 Edit document')
+    visible(a, 'People 2')
+    print('PASS owner grants, immediate read and revoke, private draft proposal and signed agent edit')
 
 
 def check(exe, tree, terminal=Terminal):
@@ -107,6 +147,8 @@ def check(exe, tree, terminal=Terminal):
             print('PASS two participants, UTF-8 caret follows an edit above it, clean view refresh and author')
             undo(a, b)
             proposals(a, b, tree, s)
+            with view(exe, tree, s.port, KEYS['root'], terminal) as owner:
+                roles(a, b, owner, tree, s)
             press(a, ESC, 'F4 Edit document')
             visible(b, 'People 1')
             press(b, ESC, 'F4 Edit document')

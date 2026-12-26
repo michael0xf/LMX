@@ -1,0 +1,18 @@
+include: "<stdint.h>"
+
+Node:
+    value :int 0
+    next :@Node 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        nodes :[4]Node
+        i :size_t 0U
+        while: i < 4U
+            p :@Node @nodes[i]
+            c.printf("node %p\n" p)
+            i := i + 1U
+        return: 0
+Main\run()

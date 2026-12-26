@@ -1,0 +1,23 @@
+include: "<stdio.h>"
+include: "<stddef.h>"
+
+Trial:
+    import: @layout
+    Node:
+        value :int 0
+        next :@Node 0
+    Box:
+        nodes :[3]Node
+    ---
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        text :@KernelLmx sys.toLmx(arena @Box)
+        if: text = 0
+            return: 2
+        c.printf("%.*s\n" (cast: (int) length(text)) (cast: (@char) text\storage))
+        return: 0
+end: Trial
+Trial\run()

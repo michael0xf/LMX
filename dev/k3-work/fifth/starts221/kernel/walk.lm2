@@ -24317,14 +24317,19 @@ immutable:
             node_field :int
             depth :size_t
             return: int
-            # 1 where every call of the getter in node gives its value to a local used by names alone, or straight to a read by name
+            # the number of calls of the getter in node where each gives its value to a local used by names alone, or straight to a read by name; -1 where one
+            # does not, or where the word `graph` stands in node in any other way (its address handed on, another spelling of the call)
             allowed:
                 arena :@KernelArena state\arena
                 if: depth > 64U
-                    return: 0
+                    return: -1
                 cells :@@ (cast: (@@) node\storage)
+                calls :int 0
                 at :size_t 0U
                 while: at < length(node)
+                    here :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: here != 0 && Printer\arena_name_word\equals(arena here "graph") != 0
+                        return: -1
                     if: Records\value\type_of((cast: (@byte) cells[at])) != Types\arena_to_ref_lmx\structure(arena)
                         at := at + 1U
                         continue
@@ -24334,9 +24339,9 @@ immutable:
                         continue
                     if: Walk\arena_path_to_int\getter(arena cells + at) != 0
                         if: node_field != Printer\field\declaration || at != 2U || node_word = 0
-                            return: 0
+                            return: -1
                         if: Walk\state_kept_to_int\uses(state state\method 0 node_word 0U) = 0
-                            return: 0
+                            return: -1
                         top :@KernelLmx state\method
                         while: top\parent != 0
                             top := top\parent
@@ -24347,8 +24352,9 @@ immutable:
                             if: Records\value\type_of((cast: (@byte) program_cells[item])) = Types\arena_to_ref_lmx\structure(arena)
                                 program_item :@KernelLmx (cast: (@KernelLmx) program_cells[item])
                                 if: program_item != state\method && Walk\state_mention_to_int\mentions(state program_item node_word state\method 0U) != 0
-                                    return: 0
+                                    return: -1
                             item := item + 1U
+                        calls := calls + 1
                         at := at + 1U
                         continue
                     if: Walk\arena_path_to_int\reader(arena cells + at) != 0
@@ -24357,13 +24363,16 @@ immutable:
                         given :@@ (cast: (@@) given_call\storage)
                         if: Walk\arena_path_to_int\getter(arena given + 1U) != 0
                             if: Walk\state_literal_to_int\program_root(state given + 2U) = 0
-                                return: 0
+                                return: -1
+                            calls := calls + 1
                             at := at + 1U
                             continue
-                    if: Walk\state_getters_to_int\allowed(state child Names\arena_slot\lookup(arena cells + at) Printer\arena_place\field(arena cells + at) depth + 1U) = 0
-                        return: 0
+                    inside :int Walk\state_getters_to_int\allowed(state child Names\arena_slot\lookup(arena cells + at) Printer\arena_place\field(arena cells + at) depth + 1U)
+                    if: inside < 0
+                        return: -1
+                    calls := calls + inside
                     at := at + 1U
-                return: 1
+                return: calls
         ---
         state_rooted_to_int:
             state :@WalkState
@@ -24376,7 +24385,7 @@ immutable:
                     return: 0
                 if: state\callee != Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "item_to_ref_lmx" "graph")
                     return: 0
-                return: Walk\state_getters_to_int\allowed(state method 0 0 0U)
+                return: (cast: (int) (Walk\state_getters_to_int\allowed(state method 0 0 0U) > 0))
         ---
         state_step_to_size_t:
             state :@WalkState

@@ -1,0 +1,2 @@
+reader_doors	reader_doors.lm2	ReaderDoors\run	0	broken texts through the reader: refused by words or read whole; a path of 7 to 40 steps
+array_copy_no_memory	array_copy_no_memory.lm2	ArrayCopyNoMemory\run	abort	the copy of an Array that finds no place in the arena ends by words

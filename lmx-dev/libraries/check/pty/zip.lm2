@@ -1,0 +1,67 @@
+include: "<miniz.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Test archives are written in the private working directory, never extracted.
+CheckZip:
+    target:
+        archive :@c.mz_zip_archive
+        path :@char
+        return: int
+        begin:
+            c.memset(archive 0 sizeof(c.mz_zip_archive))
+            if: c.mz_zip_writer_init_file(archive path 0U)
+                return: 1
+            c.fprintf(c.stderr "Cannot create the ZIP fixture %s\n" path)
+            return: 0
+    item:
+        archive :@c.mz_zip_archive
+        name :@char
+        value :@char
+        level :int
+        return: int
+        add:
+            if: c.mz_zip_writer_add_mem(archive name value c.strlen(value) level)
+                return: 1
+            c.fprintf(c.stderr "Cannot append ZIP entry %s\n" name)
+            c.mz_zip_writer_end(archive)
+            return: 0
+    finish:
+        archive :@c.mz_zip_archive
+        return: int
+        write:
+            ok :int c.mz_zip_writer_finalize_archive(archive)
+            if: c.mz_zip_writer_end(archive) && ok
+                return: 1
+            c.fputs("Cannot finish the ZIP fixture\n" c.stderr)
+            return: 0
+    series:
+        path :@char
+        count :int
+        prefix :@char
+        value :@char
+        return: int
+        make:
+            zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: target\begin(@zip path) = 0
+                return: 0
+            i :int 0
+            while: i < count
+                name :[128]char
+                if: c.snprintf(@name[0] 128U "%s%0*d" prefix (1 + (prefix[0] != 0)) i) >= 128
+                    c.mz_zip_writer_end(@zip)
+                    return: 0
+                if: item\add(@zip @name[0] value 0) = 0
+                    return: 0
+                i += 1
+            return: finish\write(@zip)
+    single:
+        path :@char
+        name :@char
+        value :@char
+        return: int
+        make:
+            zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: target\begin(@zip path) = 0 || item\add(@zip name value 0) = 0
+                return: 0
+            return: finish\write(@zip)

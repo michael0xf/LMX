@@ -1,0 +1,106 @@
+include: "<sys/stat.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+CollectionCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0
+                return: 1
+            if: c.mkdir("Left/tree" 448) != 0 || c.mkdir("Left/tree/a" 448) != 0
+                c.perror("Left/tree/a")
+                return: 1
+            data :[150000]char
+            c.memset(@data[0] 'K' 150000U)
+            if: check.file\write("Left/tree/keep" @data[0] 150000U) = 0
+                return: 1
+            if: Panels.file\put("Left/tree/a/again" "back") = 0 || Panels.file\put("Left/tree/a/omit" "excluded") = 0
+                return: 1
+            if: Panels.file\put("Left/single" "alone") = 0 || Panels.file\put("Right/other" "other") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "single")
+            check.screen\step("\033[B\033[2~" "*tree")
+            check.screen\step("\r" "*keep")
+            check.screen\step("\033[B\033[2~" "/a")
+            check.screen\step("\r" "again")
+            check.screen\step("\033[B\033[2~" "*again")
+            check.screen\step("\033[H\r" "keep")
+            check.screen\step("\r" "single")
+            check.screen\step("\033[F\033[2~" "3 selected")
+            check.screen\step("\t\033[B\033[2~" "*other")
+            check.screen\step("\025" "*other")
+            check.line\has(0 "*tree")
+            row :[32769]char
+            i :int 1
+            while: i <= 20 && check.terminal\failed() = 0
+                PseudoTerminal.frame\render(i @row[0])
+                a :@char c.strstr(@row[0] "*other")
+                b :@char c.strstr(@row[0] "*tree")
+                if: a != 0 && (b = 0 || a < b)
+                    break
+                if: b != 0
+                    PseudoTerminal.failure\report("Panel swap did not move the selected item to the left" "*other")
+                i += 1
+            check.screen\step("\025\t" "3 selected")
+            check.screen\step("\033y" "Калькулятор")
+            check.screen\step("\033[B\r" "Продолжить  CALC")
+            PseudoTerminal.picture\save("collection.txt")
+            check.line\has(0 "+/demo/Left/tree/a/again")
+            check.line\has(0 "-/demo/Left/tree/a")
+            check.screen\step("\033[B\033[B\033[2~" "2 selected")
+            check.line\lacks(0 "+/demo/Left/single")
+            check.screen\step("\033[F\033[A\r" "Enter Calculate")
+            check.screen\step("0.1+0.2\r" "Результат  0.3")
+            check.screen\step("\033" "2 selected")
+            check.screen\step("\033m" "Выделения")
+            check.screen\step("\033[15~" "Group  COPY")
+            PseudoTerminal.picture\save("group.txt")
+            check.screen\step("\033[B\033[B" "-/demo/Left/tree/a")
+            check.screen\step("\033" "Cancelled")
+            if: c.access("Right/tree" c.F_OK) = 0
+                PseudoTerminal.failure\report("Cancelled copy created a directory" "Right/tree")
+            check.screen\step("\033[15~" "Y Confirm")
+            check.screen\step("y" "Done")
+            if: check.terminal\failed() = 0 && (check.file\same("Right/tree/keep" @data[0] 150000U) = 0 || Panels.file\same("Right/tree/a/again" "back") = 0)
+                PseudoTerminal.failure\report("The copied contents differ" "Right/tree")
+            if: c.access("Right/tree/a/omit" c.F_OK) = 0 || c.access("Right/again" c.F_OK) = 0
+                PseudoTerminal.failure\report("An excluded path was copied" "Right/tree")
+            check.screen\step("\033m" "0 selected")
+            check.line\lacks(0 "+/demo/Left")
+            check.line\lacks(0 "-/demo/Left")
+            check.screen\step("\033" "single")
+            check.screen\step("\033[H\033[B\033[2~\r" "*keep")
+            check.screen\step("\033[B\033[2~\033m" "-/demo/Left/tree/a")
+            check.screen\step("\033[B\033[2~" "1 selected")
+            check.line\lacks(0 "-/demo/Left/tree/a")
+            check.screen\step("\r" "0 selected")
+            check.screen\step("\033[19~" "The collection is empty")
+            check.screen\step("\033" "keep")
+            check.screen\step("\033[H\r" "single")
+            attempt :int 0
+            while: attempt < 2 && check.terminal\failed() = 0
+                check.screen\step("\033[F\033[2~\033[H\033[B\r" "keep")
+                check.screen\step("\033m" "Копировать сюда")
+                check.screen\step("\033[B\033[B\033[B\r" "Group  COPY")
+                if: attempt
+                    check.screen\step("y" "R Retry")
+                    check.line\lacks(0 "S Skip")
+                    if: check.terminal\failed() = 0 && c.rename("Left/tree/single" "Left/tree/previous") != 0
+                        PseudoTerminal.failure\report("Cannot move the earlier copy" "Left/tree/single")
+                    check.screen\step("r" "Done")
+                else:
+                    check.screen\step("y" "Done")
+                if: check.terminal\failed() = 0 && Panels.file\same("Left/tree/single" "alone") = 0
+                    PseudoTerminal.failure\report("Copy into the same panel failed" "Left/tree/single")
+                check.screen\step("\033[H\r" "single")
+                attempt += 1
+            check.screen\step("\033[F\033[2~\033[17~" "Group  MOVE")
+            check.screen\step("y" "Done")
+            if: check.terminal\failed() = 0 && (c.access("Left/single" c.F_OK) = 0 || Panels.file\same("Right/single" "alone") = 0)
+                PseudoTerminal.failure\report("Move did not preserve the file" "Right/single")
+            check.screen\step("\t\033[19~" "Group  DELETE")
+            check.screen\step("y" "Done")
+            if: c.access("Right/other" c.F_OK) = 0 || c.access("Right/single" c.F_OK) != 0 || Panels.file\same("Left/tree/a/omit" "excluded") = 0
+                PseudoTerminal.failure\report("Group deletion affected the wrong files" "Right/other")
+            return: check.terminal\close()

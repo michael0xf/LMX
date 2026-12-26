@@ -117,11 +117,13 @@ python3 -B docs/com.mtk.map/http/shared/secure/tests/network.py "$app" "$D/bin/l
 sh "$N/check.sh" "$TOOL"
 ```
 
-Для проверки отдельного действия передайте путь к собранной программе. Python нужен внешнему драйверу псевдотерминала. Второй аргумент — существующая папка для записи снимков.
+Для проверки отдельного действия передайте [драйверу PTY](tests/pty.sh)
+путь к Tool, путь к собранной программе и имя проверки. Для записи снимков
+задайте `CHECK_FRAMES` с абсолютным путём к существующей папке.
 
 ```sh
 mkdir "$D/snapshots"
-python3 -B "$N/tests/actions.py" "$D/bin/lmx_commander" "$D/snapshots"
+CHECK_FRAMES="$D/snapshots" sh "$N/tests/pty.sh" "$TOOL" "$D/bin/lmx_commander" actions
 ```
 
 Сравните [каталоги](tests/frames/files.txt), [Tools](tests/frames/tools.txt) и [вертикальное окно](tests/frames/portrait.txt). В снимках случайное имя временного каталога заменено на `/demo`.

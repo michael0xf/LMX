@@ -47,3 +47,10 @@ Panels:
             return: check.file\write(path data c.strlen(data))
         same:
             return: check.file\same(path data c.strlen(data))
+    expect:
+        ok :int
+        reason :@char
+        path :@char
+        that:
+            if: ok = 0
+                PseudoTerminal.failure\report(reason path)

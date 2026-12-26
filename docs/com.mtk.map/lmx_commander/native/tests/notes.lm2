@@ -1,0 +1,84 @@
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+
+NotesCheck:
+    preview:
+        return: int
+        left:
+            row :[32769]char
+            i :int 1
+            while: i <= 20 && check.terminal\failed() = 0
+                PseudoTerminal.frame\render(i @row[0])
+                at :@char c.strstr(@row[0] "View  /demo/Right")
+                if: at != 0 && at <= @row[30]
+                    return: 1
+                i += 1
+            return: 0
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || c.mkdir("Left/dest" 448) != 0
+                return: 1
+            if: Panels.file\put("Left/single" "changed") = 0 || Panels.file\put("Left/dest/single" "alone") = 0
+                return: 1
+            if: Panels.file\put("Right/other" "opposite file") = 0 || Panels.test\open() = 0
+                return: 1
+            notes :@char "\033y\033[B\033[B\033[B\r"
+            check.screen\step("" "single")
+            check.screen\step("\t\033[F\033[2~\t" "*other")
+            check.screen\step("\033[F\033[2~\033[H\033[B\r" "/demo/Left/dest")
+            check.screen\step("\033m" "Копировать сюда")
+            check.screen\step("\033[B\033[B\033[B\r" "Group  COPY")
+            check.screen\step("y" "R Retry")
+            check.screen\step("\033" "Cancelled")
+            if: Panels.file\same("Left/dest/single" "alone") = 0
+                PseudoTerminal.failure\report("Cancelled copy replaced the file" "Left/dest/single")
+            check.screen\step(notes "Продолжить  NOTES")
+            check.line\has(0 "+/demo/Left/single")
+            check.screen\step("\033[B\r" "0 selected")
+            check.line\has(0 "Продолжить  NOTES")
+            check.line\has(0 "*other")
+            check.screen\step("\r" "+ Новая строка")
+            check.screen\step("окно\r" "1  окно")
+            check.screen\step("\033[2~" "Enter Save")
+            check.screen\step("touch ran\r" "2  touch ran")
+            check.screen\step("\033[H\r" "? окно")
+            check.screen\step("\033[HЛевое \r" "1  Левое окно")
+            check.screen\step("\r" "? Левое окно")
+            check.screen\step(" черновик" "? Левое окно черновик")
+            check.screen\step("\033" "1  Левое окно")
+            check.line\lacks(0 "черновик")
+            check.screen\step("\002" "Выделения")
+            check.screen\step("\006" "2  touch ran")
+            check.screen\step("\033" "/demo/Left/dest")
+            check.screen\step(notes "1  Левое окно")
+            check.screen\step("\t\033m" "+/demo/Right/other")
+            check.line\has(0 "1  Левое окно")
+            check.screen\step("\033[B\r" "0 selected")
+            check.screen\step("\033" "other")
+            check.screen\step("\033[F\r" "opposite file")
+            if: preview\left() = 0
+                PseudoTerminal.failure\report("Expected the preview in the left panel" "View  /demo/Right")
+            check.line\lacks(0 "Левое окно")
+            check.screen\step("\033" "1  Левое окно")
+            check.line\has(0 "2  touch ran")
+            check.screen\step(notes "Enter Edit")
+            if: check.occurrences\count(0 "Левое окно") != 2
+                PseudoTerminal.failure\report("Expected a note on each side" "Левое окно")
+            check.screen\step("\033[H\r\033[F!\r" "Левое окно!")
+            if: check.occurrences\count(0 "Левое окно!") != 2
+                PseudoTerminal.failure\report("Expected the change on each side" "Левое окно!")
+            check.screen\step("\033" "other")
+            check.screen\step("\033[F\033[2~" "*other")
+            check.screen\step("\033OQ\033[B\r" "Продолжить  SAMPLE")
+            check.screen\step("\033[F\033[A\r" "echo Микс")
+            if: c.access("ran" c.F_OK) = 0 || c.access("Left/dest/ran" c.F_OK) = 0
+                PseudoTerminal.failure\report("A note was executed as a command" "touch ran")
+            if: check.terminal\close() != 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "single")
+            check.screen\step(notes "+ Новая строка")
+            check.line\lacks(0 "Левое окно")
+            check.line\lacks(0 "touch ran")
+            return: check.terminal\close()

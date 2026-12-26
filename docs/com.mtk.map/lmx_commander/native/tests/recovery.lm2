@@ -1,0 +1,76 @@
+include: "<check_pty.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+RecoveryCheck:
+    scenario:
+        cross :int
+        return: int
+        run:
+            src :@char "Left/folder"
+            dst :@char "Right/folder"
+            if: c.mkdir(src 448) != 0 || Panels.file\put("Left/folder/file" "a") = 0 || Panels.file\put("Left/folder/next" "b") = 0
+                c.perror(src)
+                return: 1
+            if: cross = 0 && (c.symlink("." "Left/folder/loop") != 0 || c.mkfifo("Left/folder/pipe" 384) != 0 || c.mkdir(dst 448) != 0 || Panels.file\put("Right/folder/file" "hold") = 0)
+                c.perror("Cannot prepare a conflict, link and FIFO")
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(160 22)
+            check.screen\step("" "folder")
+            if: cross = 0
+                check.screen\step("\033[B\033[15~" "COPY")
+                check.screen\step("Y" "S Skip")
+                check.screen\step("s" "Skipped 2")
+                pipe :int check.occurrences\count(0 "folder/pipe")
+                file :int check.occurrences\count(0 "folder/file")
+                check.screen\step("\033[B" "Skipped 2")
+                if: pipe = 0
+                    check.line\has(0 "folder/pipe")
+                if: file = 0
+                    check.line\has(0 "folder/file")
+                check.screen\step("\033" "folder")
+                link :[2]char
+                Panels.expect\that((c.readlink("Right/folder/loop" @link[0] 2U) = 1 && link[0] = 46) "Wrong symlink target" "Right/folder/loop")
+                Panels.expect\that((Panels.file\same("Right/folder/file" "hold") != 0 && c.access("Right/folder/pipe" c.F_OK) != 0) "The conflicting file or FIFO was copied" dst)
+            else:
+                check.screen\step("\033[B\033[17~" "MOVE")
+                check.screen\step("Y" "Review copy only")
+                check.screen\step("C" "COPY")
+                Panels.expect\that((c.access(dst c.F_OK) != 0 && c.access(src c.F_OK) = 0) "Move started before confirmation" src)
+                check.screen\step("y" "Inspect both trees")
+                Panels.expect\that((Panels.file\same("Left/folder/file" "a") != 0 && Panels.file\same("Right/folder/file" "a") != 0) "Cross-device copy differs" dst)
+                check.screen\step("\033[19~" "DELETE")
+                check.screen\step("\033" "Cancelled")
+                Panels.expect\that((c.access(src c.F_OK) = 0) "Cancelled deletion removed source" src)
+                check.screen\step("\033[19~" "DELETE")
+                check.screen\step("y" "Done")
+                Panels.expect\that((c.access(src c.F_OK) != 0 && Panels.file\same("Right/folder/file" "a") != 0) "Expected only the copy after deletion" dst)
+            Panels.expect\that((check.terminal\failed() || Panels.file\same("Right/folder/next" "b")) "Second file did not reach destination" dst)
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || scenario\run(0) != 0
+                return: 1
+            here :c.CheckStat sys.c\zero(c.CheckStat)
+            there :c.CheckStat sys.c\zero(c.CheckStat)
+            if: c.access("/dev/shm" c.W_OK) = 0 && (c.stat("." @here) != 0 || c.stat("/dev/shm" @there) != 0)
+                return: 1
+            if: c.access("/dev/shm" c.W_OK) != 0 || here\st_dev = there\st_dev
+                c.puts("SKIP: no separate writable /dev/shm")
+                return: 0
+            volume :[48]char
+            c.snprintf(@volume[0] 48U "/dev/shm/lmx.XXXXXX")
+            if: c.mkdir("second" 448) != 0 || c.chdir("second") != 0 || c.mkdir("Left" 448) != 0 || c.mkdtemp(@volume[0]) = 0
+                c.perror("Cannot prepare the second volume")
+                return: 1
+            status :int (c.symlink(@volume[0] "Right") != 0 || scenario\run(1) != 0)
+            c.unlink("Right/folder/file")
+            c.unlink("Right/folder/next")
+            c.rmdir("Right/folder")
+            if: c.rmdir(@volume[0]) != 0
+                c.perror(@volume[0])
+                return: 1
+            return: status

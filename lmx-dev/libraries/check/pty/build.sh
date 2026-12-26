@@ -11,12 +11,23 @@ shift 3
 here=$(cd "$(dirname "$0")" && pwd)
 base=docs/com.mtk.map
 vt=$PWD/third_party/lmx_c99_compact/vendor/libvterm
-cp "$here/pty.lm2" "$here/files.lm2" "$base/lmx_commander/ports/vterm.lm2" "$@" "$out/src/modules/"
+zip=
+for module in "$@"; do
+    if [ "$(basename "$module")" = archive.lm2 ]; then
+        zip=$vt/../miniz
+        cp "$here/zip.lm2" "$out/src/modules/"
+    fi
+done
+cp "$here/compare.lm2" "$here/pty.lm2" "$here/files.lm2" "$base/lmx_commander/ports/vterm.lm2" "$@" "$out/src/modules/"
 cp lmx-dev/libraries/check/check.lm2 "$out/src/check/check.lm2"
 sed 's/packages: modules/packages: modules check/' "$base/validation/native/recipe.lm2" > "$out/recipe.lm2"
 printf '%s\n' "$program" > "$out/program.lm2"
 "$tool" "$out/recipe.lm2" "$out/src" "$out/program.lm2" "$out/product"
 . tools/lmx_dev/target_row.sh
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
+set --
+if [ -n "$zip" ]; then
+    set -- -Idocs/core_catalog/examples -I"$zip" -I"$base/lmx_commander/native" "$zip"/miniz*.c
+fi
 "${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
-    -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c $LIBS
+    -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$@" $LIBS

@@ -22,6 +22,8 @@ PseudoTerminal:
         columns :int 0
         rows :int 0
         root :@char 0
+        capture :@char 0
+        used :size_t 0U
         steps :int 0
         rc :int 0
     ---
@@ -108,6 +110,46 @@ PseudoTerminal:
             n :size_t c.strlen(keys)
             if: n > 0U && c.write(Device\master keys n) != (cast: (int) n)
                 failure\report("Cannot send the keystrokes" c.strerror(c.errno))
+    # Retain the last 500000 bytes only for tests which inspect the exact
+    # styling sequence, as opposed to the characters decoded by libvterm.
+    raw:
+        return: int
+        watch:
+            if: Device\capture = 0
+                Device\capture := (cast: (@char) c.calloc(500001U 1U))
+            if: Device\capture = 0
+                failure\report("Cannot allocate memory" "terminal recording")
+                return: 0
+            return: 1
+    recent:
+        data :@char
+        size :size_t
+        append:
+            p :@char Device\capture
+            if: p = 0
+                return
+            if: Device\used + size > 500000U
+                drop :size_t (Device\used + size - 500000U)
+                c.memmove(p (p + drop) (Device\used - drop))
+                Device\used -= drop
+            c.memcpy((p + Device\used) data size)
+            Device\used += size
+            p[Device\used] := 0
+    style:
+        text :@char
+        has:
+            if: Device\rc
+                return
+            frame :@char Device\capture
+            if: frame = 0
+                failure\report("Enable terminal recording before sending keys" text)
+                return
+            next :@char c.strstr(frame "\033[2J")
+            while: next != 0
+                frame := next + 4
+                next := c.strstr(frame "\033[2J")
+            if: c.strstr(frame text) = 0
+                failure\report("Missing terminal sequence in the current frame" text)
     read:
         ms :int
         return: int
@@ -125,6 +167,7 @@ PseudoTerminal:
             if: n <= 0
                 return: -1
             size :size_t (cast: (size_t) n)
+            recent\append(@bytes[0] size)
             if: MixaVTerm\transfer\received((cast: (@c.VTerm) Device\screen) @bytes[0] size) != size
                 return: -1
             return: 1
@@ -195,7 +238,7 @@ PseudoTerminal:
         path :@char
         save:
             dest :@char c.getenv("CHECK_FRAMES")
-            if: Device\rc || dest = 0
+            if: Device\rc || dest = 0 || dest[0] = 0
                 return
             name :[4096]char
             if: c.snprintf(@name[0] 4096U "%s/%s" dest path) >= 4096
@@ -206,8 +249,15 @@ PseudoTerminal:
                 failure\report("Cannot open the frame file" @name[0])
                 return
             line :[32769]char
+            # Write a single final newline even for an empty terminal.
+            last :int Device\rows
+            while: last > 1
+                frame\render(last @line[0])
+                if: line[0] != 0
+                    break
+                last -= 1
             i :int 1
-            while: i <= Device\rows
+            while: i <= last
                 frame\render(i @line[0])
                 if: c.fprintf(out "%s\n" @line[0]) < 0
                     failure\report("Cannot write the frame" @name[0])
@@ -249,6 +299,12 @@ PseudoTerminal:
         keys :@char
         text :@char
         wait:
+            repeated\wait(keys text 1)
+    repeated:
+        keys :@char
+        text :@char
+        minimum :int
+        wait:
             if: Device\rc
                 return
             Device\steps += 1
@@ -265,7 +321,7 @@ PseudoTerminal:
                     return
                 if: update = 1
                     changed := 1
-                if: update = 0 && changed && find\count(0 text)
+                if: update = 0 && changed && find\count(0 text) >= minimum
                     return
                 status :int 0
                 if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid
@@ -310,6 +366,9 @@ PseudoTerminal:
                 c.close(Device\master)
             if: Device\slave >= 0
                 c.close(Device\slave)
+            c.free(Device\capture)
+            Device\capture := 0
+            Device\used := 0U
             c.free(Device\before)
             c.free(Device\root)
             MixaVTerm\release\close((cast: (@c.VTerm) Device\screen))

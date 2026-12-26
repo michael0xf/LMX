@@ -1,0 +1,39 @@
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+LongPromptCheck:
+    start:
+        return: int
+        run:
+            name :@char "prefix-界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界-tail.txt"
+            src :[192]char
+            dst :[192]char
+            c.snprintf(@src[0] 192U "Left/%s" name)
+            c.snprintf(@dst[0] 192U "Right/%s" name)
+            if: Panels.test\prepare() = 0 || Panels.file\put(@src[0] "original\n") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "prefix")
+            check.window\resize(45 11)
+            check.screen\step("\033[B\033OS" "Edit  ")
+            check.screen\step("changed" "Edit *")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.line\has(0 "Y Confirm")
+            check.line\has(0 "-tail.txt")
+            check.screen\step("\033[H" "prefix")
+            check.screen\step("\033[F" "-tail.txt")
+            check.screen\step("y" "prefix")
+            if: Panels.file\same(@src[0] "original\n") = 0
+                PseudoTerminal.failure\report("Discard changed the original" name)
+            check.screen\step("\033[15~" "Y Confirm")
+            check.screen\step("Y" "Done")
+            if: check.terminal\failed() = 0 && (Panels.file\same(@dst[0] "original\n") = 0 || Panels.file\same(@src[0] "original\n") = 0)
+                PseudoTerminal.failure\report("The files differ after copying" name)
+            check.screen\step("\033[2~\033[19~" "Group  DELETE")
+            check.screen\step("\033" "Cancelled")
+            if: c.access(@src[0] c.F_OK) != 0
+                PseudoTerminal.failure\report("The cancelled deletion removed the source" name)
+            check.screen\step("\033[19~" "Group  DELETE")
+            check.screen\step("y" "Done")
+            if: c.access(@src[0] c.F_OK) = 0 || c.access(@dst[0] c.F_OK) != 0
+                PseudoTerminal.failure\report("Expected only the copy after deletion" name)
+            return: check.terminal\close()

@@ -1,0 +1,39 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Build once, then run one case per fresh directory and process.
+TerminalChecks:
+    start:
+        return: int
+        run:
+            name :@char c.getenv("CHECK_CASE")
+            if: name = 0
+                c.fputs("Set CHECK_CASE to a Commander terminal test name\n" c.stderr)
+                return: 2
+            if: c.strcmp(name "viewer") = 0
+                return: ViewerCheck.start\run()
+            if: c.strcmp(name "records") = 0
+                return: RecordsCheck.start\run()
+            if: c.strcmp(name "notes") = 0
+                return: NotesCheck.start\run()
+            if: c.strcmp(name "long_prompt") = 0
+                return: LongPromptCheck.start\run()
+            if: c.strcmp(name "names") = 0
+                return: NamesCheck.start\run()
+            if: c.strcmp(name "nested") = 0
+                return: NestedCheck.start\run()
+            if: c.strcmp(name "collection") = 0
+                return: CollectionCheck.start\run()
+            if: c.strcmp(name "screens") = 0
+                return: ScreensCheck.start\run()
+            if: c.strcmp(name "actions") = 0
+                return: ActionsCheck.start\run()
+            if: c.strcmp(name "recovery") = 0
+                return: RecoveryCheck.start\run()
+            if: c.strcmp(name "trail") = 0
+                return: TrailCheck.start\run()
+            if: c.strcmp(name "archive") = 0
+                return: ArchiveCheck.start\run()
+            c.fprintf(c.stderr "Unknown Commander terminal test '%s'\n" name)
+            return: 2

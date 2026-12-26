@@ -1,0 +1,68 @@
+include: "<check_pty.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+ActionsCheck:
+    copy:
+        src :@char
+        dst :@char
+        text :@char
+        verify:
+            if: check.terminal\failed() = 0 && (Panels.file\same(src text) = 0 || Panels.file\same(dst text) = 0)
+                PseudoTerminal.failure\report("Copied order differs" dst)
+    start:
+        return: int
+        run:
+            src :@char "Left/заказ.lmx"
+            dst :@char "Right/заказ.lmx"
+            text :@char "order:\n    id: \"A17\"\n"
+            dir :@char "Left/Новая"
+            info :c.CheckStat sys.c\zero(c.CheckStat)
+            if: Panels.test\prepare() = 0 || Panels.file\put(src text) = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "заказ.lmx")
+            check.screen\step("\033[B\033[15~" "Y Confirm")
+            PseudoTerminal.picture\save("copy.txt")
+            Panels.expect\that((c.access(dst c.F_OK) != 0) "Copied before confirmation" dst)
+            check.screen\step("\033" "Cancelled")
+            Panels.expect\that((c.access(dst c.F_OK) != 0) "Copied after cancellation" dst)
+            check.screen\step("\033[15~" "Y Confirm")
+            check.screen\step("y" "Done")
+            copy\verify(src dst text)
+            check.screen\step("\033[15~" "Y Confirm")
+            check.screen\step("y" "Retry")
+            copy\verify(src dst text)
+            if: check.terminal\failed() = 0 && c.rename(dst "Right/old.lmx") != 0
+                PseudoTerminal.failure\report("Cannot move the first copy" dst)
+            check.screen\step("r" "Done")
+            copy\verify(src dst text)
+            if: check.terminal\failed() = 0 && c.unlink(dst) != 0
+                PseudoTerminal.failure\report("Cannot remove the second copy" dst)
+            check.screen\step("\033[17~" "Y Confirm")
+            check.screen\step("Y" "Done")
+            Panels.expect\that((c.access(src c.F_OK) != 0 && c.access(dst c.F_OK) = 0) "Move did not leave only the destination" dst)
+            check.screen\step("\033[18~" "Destination")
+            check.screen\step("Новая\r" "Y Confirm")
+            Panels.expect\that((c.access(dir c.F_OK) != 0) "Created before confirmation" dir)
+            check.screen\step("y" "Done")
+            Panels.expect\that((c.stat(dir @info) = 0 && c.S_ISDIR(info\st_mode) != 0) "Directory was not created" dir)
+            check.screen\step("\033[H\033[B\033[19~" "DELETE")
+            check.screen\step("\033" "Cancelled")
+            Panels.expect\that((c.stat(dir @info) = 0 && c.S_ISDIR(info\st_mode) != 0) "Cancelled deletion removed directory" dir)
+            check.screen\step("\033[19~" "Y Confirm")
+            check.screen\step("y" "Done")
+            Panels.expect\that((c.access(dir c.F_OK) != 0) "Deletion left directory intact" dir)
+            check.screen\step("printf \"LMX\\n\"\r" "[exit 0]")
+            PseudoTerminal.picture\save("console.txt")
+            check.screen\step("pty cat -n\r" "cat -n")
+            PseudoTerminal.repeated\wait("A17\r" "A17" 2)
+            PseudoTerminal.picture\save("pty.txt")
+            Panels.expect\that((check.occurrences\count(0 "A17") = 2) "Expected PTY echo and numbered response" "A17")
+            check.screen\step("\017" "заказ.lmx")
+            check.screen\step("\033t" "PTY #")
+            PseudoTerminal.picture\save("sessions.txt")
+            check.screen\step("\033[B\033[B\r" "A17")
+            check.screen\step("\004" "заказ.lmx")
+            check.screen\step("\017" "[pty #1 exit 0]")
+            check.screen\step("\017" "заказ.lmx")
+            return: check.terminal\close()

@@ -1,0 +1,72 @@
+ScreensCheck:
+    dimensions:
+        width :int
+        height :int
+        commander:
+            check.window\resize(width height)
+            check.screen\step("" "Right.txt")
+            if: 2 * height > width
+                ScreenRows.line\words(1 "Top Files Cmd Terms Tools Opts Bottom")
+                ScreenRows.line\starts(height - 1 " ")
+                ScreenRows.content\both(height - 1 "1 Help" "5 Copy")
+                ScreenRows.line\starts(height "6 Ren")
+                check.line\has(height "10 Quit")
+                check.line\lacks(3 "/demo/Right")
+            else:
+                ScreenRows.content\both(1 "Left" "Right")
+                ScreenRows.content\both(height "1 Help" "10 Qui")
+                check.line\has(3 "/demo/Right")
+    side:
+        name :@char
+        menus:
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\r" "Калькулятор")
+            ScreenRows.content\only(0 "MP3" name)
+            saved :@char ScreenRows.page\copy(22)
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\033[B\r" "Настройки")
+            check.line\lacks(0 "Калькулятор")
+            check.line\lacks(0 ".txt")
+            check.screen\step("\t" "Настройки")
+            check.screen\step("\033" "Калькулятор")
+            ScreenRows.snapshot\same(22 saved)
+            check.screen\step("\033" name)
+            check.screen\step("\033OP" "Справка")
+            ScreenRows.content\only(0 "Help" ".txt")
+            check.screen\step("\033" "Left.txt")
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "hello\n") = 0
+                return: 1
+            if: Panels.file\put("Right/Right.txt" "hello\n") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            dimensions\commander(96 21)
+            dimensions\commander(50 36)
+            dimensions\commander(56 34)
+            dimensions\commander(64 32)
+            check.window\resize(120 22)
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033[20~\033[B\r" "Справа")
+            check.line\lacks(0 "Right.txt")
+            check.screen\step("\033[B\r" "Просмотр")
+            ScreenRows.content\only(0 "Left.txt" "Right.txt")
+            check.screen\step("\033" "Right.txt")
+            check.screen\step("\033[20~\033[B\033[B\r" "Слева")
+            check.line\lacks(0 "Left.txt")
+            check.screen\step("\r" "Команды")
+            ScreenRows.content\only(0 "Right.txt" "Left.txt")
+            check.screen\step("\033" "Left.txt")
+            side\menus("Left.txt")
+            check.screen\step("\t" "Right.txt")
+            side\menus("Right.txt")
+            check.screen\step("\033[B\033OR" "hello")
+            ScreenRows.content\only(0 "Right.txt" "/demo/Left")
+            check.screen\step("\033OR" "hello")
+            check.line\lacks(5 "Right.txt")
+            check.window\resize(60 34)
+            check.screen\step("" "hello")
+            check.line\lacks(0 "/demo/Left")
+            check.screen\step("\033" "hello")
+            check.line\has(0 "Right.txt")
+            check.screen\step("\033" "Left.txt")
+            return: check.terminal\close()

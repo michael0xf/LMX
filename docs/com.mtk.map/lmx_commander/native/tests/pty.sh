@@ -11,10 +11,13 @@ out=$(mktemp -d)
 run=
 trap 'rm -rf "$out"; if [ -n "$run" ]; then rm -rf "$run"; fi' EXIT
 trap 'exit 1' INT TERM HUP
-sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'ViewerCheck.start\run()' \
-    "$here/panels.lm2" "$here/viewer.lm2"
+sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.start\run()' \
+    "$here/checks.lm2" "$here/panels.lm2" "$here/screens.lm2" \
+    "$here/collection.lm2" "$here/actions.lm2" "$here/recovery.lm2" \
+    "$here/viewer.lm2" "$here/trail.lm2" "$here/nested.lm2" \
+    "$here/notes.lm2" "$here/records.lm2" "$here/archive.lm2" \
+    "$here/names.lm2" "$here/long_prompt.lm2"
 for test in "$@"; do
-    [ "$test" = viewer ] || { echo "Unknown case $test" >&2; exit 2; }
     echo "PTY $test (LMX)"
     run=$(mktemp -d /tmp/lmx.XXXXXXXX)
     CHECK_WORK="$run" CHECK_CASE="$test" "$out/driver/product/lmx"

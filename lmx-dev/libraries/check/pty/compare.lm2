@@ -1,0 +1,126 @@
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# Black-box observations on rendered UTF-8. No knowledge of the tested program.
+ScreenRows:
+    line:
+        row :int
+        text :@char
+        starts:
+            if: check.terminal\failed()
+                return
+            copy :[32769]char
+            PseudoTerminal.frame\render(row @copy[0])
+            if: c.strncmp(@copy[0] text c.strlen(text)) != 0
+                PseudoTerminal.failure\report("Expected the line to begin with" text)
+        words:
+            if: check.terminal\failed()
+                return
+            copy :[32769]char
+            PseudoTerminal.frame\render(row @copy[0])
+            state :@char 0
+            word :@char c.strtok_r(@copy[0] " \t" @state)
+            at :@char text
+            while: word != 0
+                n :size_t c.strlen(word)
+                if: c.strncmp(word at n) != 0
+                    PseudoTerminal.failure\report("Unexpected words on the line" text)
+                    return
+                at := at + n
+                word := c.strtok_r(0 " \t" @state)
+                if: word != 0
+                    if: at[0] != 32
+                        PseudoTerminal.failure\report("Extra words on the line" text)
+                        return
+                    at += 1
+            if: at[0] != 0
+                PseudoTerminal.failure\report("Missing words on the line" text)
+    page:
+        rows :int
+        return: @char
+        copy:
+            if: rows < 1 || rows > 1024 || check.terminal\failed()
+                return: 0
+            # Allow for combining characters. Use only the actual line lengths
+            # in the comparison, including the final newline.
+            text :@char (cast: (@char) c.malloc(((cast: (size_t) rows) * 32769U) + 1U))
+            if: text = 0
+                PseudoTerminal.failure\report("Cannot allocate memory" "screen copy")
+                return: 0
+            at :@char text
+            i :int 1
+            while: i <= rows
+                PseudoTerminal.frame\render(i at)
+                at := at + c.strlen(at)
+                at[0] := 10
+                at += 1
+                i += 1
+            at[0] := 0
+            return: text
+    snapshot:
+        rows :int
+        before :@char
+        same:
+            after :@char page\copy(rows)
+            if: before = 0 || after = 0 || c.strcmp(before after) != 0
+                PseudoTerminal.failure\report("The restored screen differs" "screen contents")
+            c.free(before)
+            c.free(after)
+    content:
+        row :int
+        first :@char
+        second :@char
+        only:
+            check.line\has(row first)
+            check.line\lacks(row second)
+        both:
+            check.line\has(row first)
+            check.line\has(row second)
+    # The first columns of a UTF-8 line, measured in Unicode scalars.
+    prefix:
+        row :int
+        columns :int
+        out :@char
+        read:
+            out[0] := 0
+            if: check.terminal\failed()
+                return
+            PseudoTerminal.frame\render(row out)
+            i :int 0
+            left :int columns
+            while: out[i] != 0
+                if: (out[i] & 192) != 128
+                    if: left = 0
+                        break
+                    left -= 1
+                i += 1
+            out[i] := 0
+    portion:
+        rows :int
+        columns :int
+        text :@char
+        return: int
+        has:
+            line :[32769]char
+            i :int 1
+            while: i <= rows
+                prefix\read(i columns @line[0])
+                if: c.strstr(@line[0] text) != 0
+                    return: 1
+                i += 1
+            return: 0
+    order:
+        rows :int
+        first :@char
+        second :@char
+        third :@char
+        check:
+            body :@char page\copy(rows)
+            if: body = 0
+                return
+            a :@char c.strstr(body first)
+            b :@char c.strstr(body second)
+            c3 :@char c.strstr(body third)
+            if: a = 0 || b = 0 || c3 = 0 || a >= b || b >= c3
+                PseudoTerminal.failure\report("Missing or unordered screen entries near" second)
+            c.free(body)

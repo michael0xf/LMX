@@ -1,0 +1,43 @@
+NestedCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "") = 0 || Panels.file\put("Right/Right.txt" "") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(132 24)
+            check.screen\step("" "Right.txt")
+            check.screen\step("\033OQ\033[B\r" "echo Микс")
+            check.line\has(0 "Вложенная рабочая область")
+            check.line\has(0 "Справка")
+            check.line\has(0 "Фотографии")
+            check.line\has(0 "Черновик")
+            check.line\has(0 "Right.txt")
+            check.screen\step("\r\t\033[B" "Ctrl+O Terminal")
+            check.screen\step("\017" "echo Микс")
+            check.line\lacks(0 "Фотографии")
+            check.line\has(0 "Right.txt")
+            check.screen\step("\r" "[exit 0]")
+            if: PseudoTerminal.exact\has("Микс") = 0
+                PseudoTerminal.failure\report("No separate line of command output" "Микс")
+            check.screen\step("\033" "Enter Focus")
+            check.screen\step("\002" "Меню пользователя")
+            check.screen\step("\006" "[exit 0]")
+            check.line\lacks(0 "Фотографии")
+            check.line\has(0 "Right.txt")
+            check.screen\step("\033[A\r" "Справка   Enter")
+            check.screen\step("\033" "[exit 0]")
+            check.screen\step("\t\033OQ\033[B\r" "echo Микс")
+            if: check.occurrences\count(0 "Вложенная рабочая область") != 2 || check.occurrences\count(0 "Фотографии") != 1
+                PseudoTerminal.failure\report("Expected two workspaces and one photo list" "Фотографии")
+            PseudoTerminal.picture\save("nested.txt")
+            check.screen\step("\r\017\r" "[exit 0]")
+            if: check.occurrences\count(0 "[exit 0]") < 2
+                check.screen\step("" "[exit 0]")
+            if: check.occurrences\count(0 "[exit 0]") != 2
+                PseudoTerminal.failure\report("Expected both command logs" "[exit 0]")
+            check.screen\step("\033" "Enter Focus")
+            check.screen\step("\017" ">")
+            check.line\lacks(0 "[exit 0]")
+            check.line\lacks(0 "Микс")
+            check.screen\step("\017" "[exit 0]")
+            return: check.terminal\close()

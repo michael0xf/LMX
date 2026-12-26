@@ -1,0 +1,76 @@
+include: "<sys/stat.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+TrailCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0
+                return: 1
+            dir :[32]char
+            keys :[80]char
+            keys[0] := 0
+            i :int 0
+            while: i < 24
+                c.snprintf(@dir[0] 32U "Left/dir%02d" i)
+                if: c.mkdir(@dir[0] 448) != 0
+                    c.perror(@dir[0])
+                    return: 1
+                if: i < 22
+                    c.strcat(@keys[0] "\033[B")
+                i += 1
+            if: Panels.file\put("Left/dir21/old.txt" "") = 0 || Panels.file\put("Right/other.txt" "") = 0 || Panels.test\open() = 0
+                return: 1
+            PseudoTerminal.raw\watch()
+            check.window\resize(160 20)
+            check.screen\step("" "dir00")
+            check.screen\step(@keys[0] "23 / 25")
+            before :[32769]char
+            after :[32769]char
+            ScreenRows.prefix\read(4 24 @before[0])
+            check.screen\step("\r" "old.txt")
+            check.screen\step("\t\033y" "Калькулятор")
+            check.screen\step("\t\002" "23 / 25")
+            check.line\has(3 " > dir21")
+            check.line\has(0 "Калькулятор")
+            ScreenRows.prefix\read(4 24 @after[0])
+            if: c.strcmp(@before[0] @after[0]) != 0
+                PseudoTerminal.failure\report("The restored row differs" @before[0])
+            PseudoTerminal.style\has("\033[90;44mdir21")
+            check.screen\step("\006" "old.txt")
+            check.screen\step("\002\r" "old.txt")
+            check.screen\step("\002\033[B\r" "/demo/Left/dir22")
+            check.line\lacks(3 "dir21")
+            check.screen\step("\006" "/demo/Left/dir22")
+            check.screen\step("\002" "24 / 25")
+            if: c.rmdir("Left/dir22") != 0
+                PseudoTerminal.failure\report("Cannot remove directory" "dir22")
+            check.screen\step("\006" "Cannot open directory")
+            check.line\has(0 "24 / 25")
+            if: c.mkdir("Left/dir22" 448) != 0
+                PseudoTerminal.failure\report("Cannot restore directory" "dir22")
+            check.screen\step("\006" "/demo/Left/dir22")
+            check.screen\step("\033[20~\r" "Сортировка")
+            check.screen\step("\033[B\r" "Копировать сюда")
+            check.line\has(3 "Панель > Файлы")
+            check.screen\step("\002" "Сортировка")
+            check.line\has(3 "Панель > Файлы")
+            PseudoTerminal.style\has("\033[90;44mФайлы")
+            PseudoTerminal.picture\save("trail.txt")
+            check.screen\step("\006" "Копировать сюда")
+            check.screen\step("\002\033[B\033[B\r" "Исходный порядок")
+            ScreenRows.content\only(3 "Панель > Сортировка" "Файлы")
+            check.screen\step("\025\002" "Сортировка")
+            check.screen\step("\t\002" "other.txt")
+            check.line\has(0 "Панель")
+            check.line\has(3 "/demo/Right > Tools")
+            if: ScreenRows.portion\has(20 79 "Калькулятор")
+                PseudoTerminal.failure\report("Unexpected calculator in the first panel" "Калькулятор")
+            check.screen\step("\006" "Калькулятор")
+            if: ScreenRows.portion\has(20 79 "Калькулятор") = 0
+                PseudoTerminal.failure\report("Missing calculator in the first panel" "Калькулятор")
+            check.line\lacks(0 "other.txt")
+            check.screen\step("\033" "other.txt")
+            return: check.terminal\close()

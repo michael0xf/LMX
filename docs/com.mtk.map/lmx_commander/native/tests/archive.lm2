@@ -1,0 +1,72 @@
+include: "<miniz.h>"
+include: "<port_operations.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+
+ArchiveCheck:
+    fixture:
+        return: int
+        prepare:
+            zip :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: CheckZip.target\begin(@zip "Left/a.zip") = 0
+                return: 0
+            if: CheckZip.item\add(@zip "touch ran" "body is private" 6) = 0 || CheckZip.item\add(@zip "inside/" "" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@zip "inside/Микс.txt" "body is private" 6) = 0 || CheckZip.item\add(@zip "../untouched" "body is private" 6) = 0 || CheckZip.finish\write(@zip) = 0
+                return: 0
+            if: CheckZip.series\make("Right/b.ZIP" 40 "row-" "no extraction") = 0 || CheckZip.series\make("Left/b.zip" 0 "" "") = 0
+                return: 0
+            if: Panels.file\put("Left/c.zip" "not a ZIP") = 0 || c.symlink("a.zip" "Left/d.zip") != 0 || c.mkfifo("Left/e.zip" 384) != 0
+                return: 0
+            name :[1026]char
+            c.memset(@name[0] 120 1025U)
+            name[1025] := 0
+            if: CheckZip.single\make("Left/f.zip" "hide\033[2J" "control") = 0 || CheckZip.single\make("Left/g.zip" @name[0] "long name") = 0
+                return: 0
+            return: CheckZip.series\make("Left/h.zip" 10001 "" "") && Panels.file\put("Left/i.zip" "") && c.truncate("Left/i.zip" 33554433) = 0
+    select:
+        index :int
+        expected :@char
+        open:
+            keys :[64]char
+            c.strcpy(@keys[0] "\033[H")
+            n :int 0
+            while: n < index
+                c.strcat(@keys[0] "\033[B")
+                n += 1
+            check.screen\step(c.strcat(@keys[0] "\033y\033[B\033[B\033[B\033[B\r") expected)
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || fixture\prepare() = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "a.zip")
+            check.screen\step("\033[B\033y\033[B\033[B\033[B\033[B\r" "ZIP   4 entries")
+            ScreenRows.order\check(20 "touch ran" "inside/" "inside/Микс.txt")
+            ScreenRows.content\only(0 "b.ZIP" "body is private")
+            check.screen\step("\r" "ZIP list only")
+            check.screen\step("\033[19~" "ZIP list only")
+            check.screen\step("\002" "Калькулятор")
+            check.screen\step("\006" "inside/Микс.txt")
+            check.screen\step("\t\033[B\033y\033[B\033[B\033[B\033[B\r" "ZIP   40 entries")
+            ScreenRows.content\both(0 "inside/Микс.txt" "row-00")
+            check.screen\step("\033[F" "row-39")
+            check.line\has(0 "inside/Микс.txt")
+            check.screen\step("\033" "b.ZIP")
+            check.screen\step("\t\033" "c.zip")
+            select\open(2 "ZIP   0 entries")
+            check.screen\step("\033" "c.zip")
+            i :int 3
+            while: i <= 9
+                select\open(i "Cannot list ZIP")
+                check.line\lacks(0 "entries   List only")
+                check.line\lacks(0 "row-39")
+                check.screen\step("\033" "a.zip")
+                i += 1
+            info :c.CmdFsStat
+            if: c.stat("Left/a.zip" @info) != 0 || c.S_ISREG(info\st_mode) = 0
+                PseudoTerminal.failure\report("Missing regular file" "Left/a.zip")
+            if: c.access("ran" c.F_OK) = 0 || c.access("Left/ran" c.F_OK) = 0 || c.access("Right/ran" c.F_OK) = 0 || c.access("Left/inside" c.F_OK) = 0 || c.access("untouched" c.F_OK) = 0
+                PseudoTerminal.failure\report("Entry used as a command or path" "ZIP")
+            return: check.terminal\close()

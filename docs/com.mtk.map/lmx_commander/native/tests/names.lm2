@@ -1,0 +1,69 @@
+include: "<sys/stat.h>"
+include: "<stdio.h>"
+
+NamesCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0
+                return: 1
+            if: c.mkdir("Left/Лес" 448) != 0
+                c.perror("Left/Лес")
+                return: 1
+            if: Panels.file\put("Left/Лес-01.txt" "do not open") = 0 || Panels.file\put("Left/Лес-02.txt" "another") = 0
+                return: 1
+            if: Panels.file\put("Right/Лес-03.txt" "opposite") = 0 || Panels.file\put("Right/Прочее" "") = 0 || Panels.test\open() = 0
+                return: 1
+            # Preserve the unfinished command and cursor after cancelling Find.
+            check.screen\step("" "Лес-01")
+            check.screen\step("ABC\033[D\007" "Find rows")
+            check.screen\step("лес\033" "> ABC")
+            check.screen\step("!" "> AB!C")
+            check.screen\step("\033" "Лес-01")
+            check.screen\step("\007леС\r" "2 / 4")
+            check.screen\step("\016" "3 / 4")
+            check.screen\step("\016" "4 / 4")
+            check.screen\step("\016" "2 / 4")
+            check.screen\step("\020" "4 / 4")
+            check.screen\step("\007\033[A" "3 / 4")
+            check.screen\step("\007ЛЕС-01\t" "Matches 1")
+            check.line\has(0 "Лес-01.txt")
+            check.screen\step("\r" "3 / 4")
+            check.line\lacks(0 "do not open")
+            check.line\has(0 "/demo/Left")
+            # One Enter locates the command. The second runs it.
+            check.screen\step("\033[20~\007Right\r" "7 / 7")
+            check.screen\step("\r" "Поиск имён")
+            check.screen\step("\007пОиСК\r" "6 / ")
+            check.line\lacks(0 "Find names")
+            check.screen\step("\r" "Find names")
+            check.screen\step("лес\r" "Matches 1")
+            check.line\has(0 "2.2  Лес-03.txt")
+            check.screen\step("\r" "2 / 3")
+            check.line\lacks(0 "opposite")
+            check.line\has(0 "/demo/Right")
+            # Invoke the left menu from the right panel.
+            check.screen\step("\033[20~\r\007поиск\r\r" "Find names")
+            check.screen\step("ЛеС\r" "Matches 3")
+            check.line\has(0 "1.2  Лес")
+            check.line\has(0 "1.4  Лес-02.txt")
+            check.screen\step("\r" "2 / 4")
+            check.line\lacks(0 "/demo/Left/Лес")
+            check.line\has(0 "Лес-02.txt")
+            check.screen\step("\033OQ\007поиск\r\r" "Find names")
+            check.screen\step("ЛеС\t" "Matches 4")
+            check.line\has(0 "1.2  Лес")
+            check.line\has(0 "2.2  Лес-03.txt")
+            check.screen\step("\033[F\r\033y" "Калькулятор")
+            check.screen\step("\007кальк\t\r" "2 / 6")
+            check.line\lacks(0 "Enter Calculate")
+            check.line\has(0 "Калькулятор")
+            check.screen\step("\033" "Лес-03")
+            check.screen\step("\t\033" "Лес-01")
+            check.window\resize(58 32)
+            check.screen\step("" "Bottom")
+            check.screen\step("\033[20~\007right\r" "No matching row")
+            check.screen\step("\007bottom\r" "7 / 7")
+            check.screen\step("\007cmd\r" "3 / 7")
+            check.screen\step("\033" "Лес-03")
+            return: check.terminal\close()

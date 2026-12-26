@@ -1,0 +1,167 @@
+diff --git a/lmx-dev/kernel-3/kernel/builder.lm2 b/lmx-dev/kernel-3/kernel/builder.lm2
+index a9c4da2..b79533a 100644
+--- a/lmx-dev/kernel-3/kernel/builder.lm2
++++ b/lmx-dev/kernel-3/kernel/builder.lm2
+@@ -240,24 +240,17 @@ immutable:
+                     if: Names\arena_slot_record\rename(arena slot declared) != 0
+                         return: 1
+                     return: 0
+-                target :@KernelLmx 0
+-                level :@KernelLmx structure
+-                while: level != 0 && target = 0
+-                    held :@@ (cast: (@@) level\storage)
+-                    seen :size_t 0U
+-                    matches :size_t 0U
+-                    while: seen < length(level)
+-                        if: Records\value\type_of((cast: (@byte) held[seen])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena held + seen) = word && Builder\arena_place_declared_to_ref_lmx\head(arena held + seen 0) = 0
+-                            target := (cast: (@KernelLmx) (held + seen)@)
+-                            matches := matches + 1U
+-                        seen := seen + 1U
+-                    if: matches > 1U
+-                        return: 0
+-                    # after its own cells a level has the names its `import:` brings, and a nearer level shadows an outer one (dev/k3-actors/fable/TYPE-NAME-ONE-LOOKUP-20261223.md),
+-                    # as the walk reads a level: a name found there is settled, and the declaration stays as written for the walk
+-                    if: target = 0 && Builder\arena_level_name_to_int\imported(arena level word) != 0
+-                        return: 0
+-                    level := level\parent
++                # the one resolution of a declared name, which the translator asks too (F): a name that no level holds (0) may be the language's own; an answer that is not static
++                # leaves the declaration as written
++                told :int 0
++                target :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told)
++                # the language's own names are looked for after the program's (KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, slice 1a): the kernel's modules of those names
++                # are not what `@Thread` writes
++                if: told = 1 && target != 0 && (Printer\arena_name_word\equals(arena word "Thread") != 0 || Printer\arena_name_word\equals(arena word "Message") != 0) && Builder\arena_asker_to_int\systems(arena target 0) != 0
++                    told := 0
++                    target := 0
++                if: told != 0 && told != 1
++                    return: 0
+                 type :@KernelLmx 0
+                 if: target = 0
+                     # no Structure of the levels bears the name: `Thread` and `Message` then denote the language's description of their records
+@@ -330,14 +323,18 @@ immutable:
+                 label :@KernelLmx Names\arena_slot\lookup(arena first)
+                 if: label = 0
+                     return: 0
+-                reached :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure label)
++                told_first :int 0
++                reached :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 label @told_first)
++                if: told_first != 1
++                    return: 0
+                 step :size_t 1U
+                 while: reached != 0 && step < count
+                     reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
+                     step := step + 1U
+                 # the TYPE `@T` names the Structure that the path reaches, by the same levels
+-                named_type :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure word)
+-                if: reached = 0 || reached != named_type
++                told_type :int 0
++                named_type :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told_type)
++                if: told_type != 1 || reached = 0 || reached != named_type
+                     return: 0
+                 row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0)
+                 if: row = 0
+@@ -526,27 +523,36 @@ immutable:
+             reason :@int
+             return: int
+             # the cells of one level, or of a modifier group standing in it: the Structures that bear name are counted into matches, a composition that may supply it into reason.
+-            # A modifier group (`immutable:`, `const:`) holds declarations of the level, as the translator's level takes them
++            # A modifier group (`immutable:`, `const:`) holds declarations of the level, as the translator's level takes them. The same pass tells what else F needs of a level
++            # that gave nothing: in the result 1 where an `import:` stands among the cells of body itself, 2 where name is declared as a place (the two added)
+             scanned:
+                 cells :@@ (cast: (@@) body\storage)
+                 at :size_t 0U
++                import_seen :int 0
++                place_seen :int 0
+                 while: at < length(body)
+                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                     if: label != 0
+-                        if: reason@ = 0 && Walk\lmx_text_to_int\among(label "copy merge") != 0
++                        if: reason@ = 0 && (length(label) = 4U || length(label) = 5U) && Walk\lmx_text_to_int\among(label "copy merge") != 0
+                             reason@ := 2
+-                        if: reason@ = 0 && Walk\lmx_text_to_int\among(label "os") != 0 && Builder\arena_os_name_to_int\supplies(arena cells + at 0 name) != 0
++                        if: reason@ = 0 && length(label) = 2U && Walk\lmx_text_to_int\among(label "os") != 0 && Builder\arena_os_name_to_int\supplies(arena cells + at 0 name) != 0
+                             reason@ := 3
+                         kind :int Printer\arena_place\field(arena cells + at)
++                        if: import_seen = 0 && length(label) = 6U && kind = Printer\field\frame && Printer\arena_name_word\equals(arena label "import") != 0
++                            import_seen := 1
++                        if: label = name && (kind = Printer\field\declaration || kind = Printer\field\record)
++                            place_seen := 2
+                         if: (kind = Printer\field\frame || kind = Printer\field\group) && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                             inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                             if: label = name && Builder\arena_cell_name_to_int\declaring(arena inner name) = 0
+                                 found@ := inner
+                                 matches@ := matches@ + 1U
+                             if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+-                                Builder\arena_scope_cells_to_int\scanned(arena inner name found matches reason)
++                                inner_seen :int Builder\arena_scope_cells_to_int\scanned(arena inner name found matches reason)
++                                if: inner_seen >= 2
++                                    place_seen := 2
+                     at := at + 1U
+-                return: 0
++                return: import_seen + place_seen
+         ---
+         arena_root_cells_to_int:
+             arena :@KernelArena
+@@ -850,7 +856,7 @@ immutable:
+                     while: position < length(above) && (cast: (@byte) roots[position]) != (cast: (@byte) level)
+                         position := position + 1U
+                 told :int 0
+-                higher :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena above position levels name @told)
++                higher :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena above position levels 0 name @told)
+                 if: told != 1
+                     return: 0
+                 return: higher
+@@ -1445,6 +1451,7 @@ immutable:
+             level :@KernelLmx
+             position :size_t
+             levels :@BuilderLevels
++            builder :int
+             name :@KernelLmx
+             told :@int
+             return: @KernelLmx
+@@ -1471,9 +1478,18 @@ immutable:
+                         if: reason = 0 && matches = 0U
+                             Builder\arena_row_import_to_int\brought(arena levels row name @found @matches @reason)
+                     else:
+-                        Builder\arena_scope_cells_to_int\scanned(arena here name @found @matches @reason)
++                        seen :int Builder\arena_scope_cells_to_int\scanned(arena here name @found @matches @reason)
++                        placed := (cast: (int) (seen >= 2))
+                         if: reason = 0 && matches = 0U
+-                            Builder\arena_import_name_to_int\brings(arena here 0 name @found @matches @reason)
++                            # a builder executes no statement: it reads whether an import of the level brings the name, and where it does, the answer is «not static» for it. A source that the
++                            # graph at hand does not hold (a module of the kernel that a program's graph does not carry) brings nothing
++                            if: builder = 0
++                                Builder\arena_import_name_to_int\brings(arena here 0 name @found @matches @reason)
++                            else:
++                                # nothing further up changes that answer
++                                if: seen % 2 != 0 && Builder\arena_level_name_to_int\imported(arena here name) != 0
++                                    told@ := 4
++                                    return: 0
+                     # at the root a name that heads a statement of its code (a sign, the one of a call by a path too; a word of the language) is no Structure
+                     if: here\parent = 0 && matches != 0U && Walk\arena_name_to_int\heads_statement(arena name) != 0
+                         found := 0
+@@ -1488,9 +1504,8 @@ immutable:
+                             told@ := reason
+                         return: found
+                     # the nearest declaration of the name is a place (LMX_semantics 17.2, 17.3.1): no Structure further up is its meaning, as the translator's search stops
+-                    if: row = 0
+-                        placed := Builder\arena_scope_places_to_int\held(arena here name)
+-                    if: placed != 0 && Builder\name_to_int_dot\dotted(name) = 0
++                    # (a builder asks for Structures alone, and what stands below the asker is not yet visible to it, :908: a place does not end its search)
++                    if: builder = 0 && placed != 0 && Builder\name_to_int_dot\dotted(name) = 0
+                         told@ := 6
+                         if: reason != 0
+                             told@ := reason
+diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
+index 7062297..2640bc1 100644
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -16801,7 +16801,7 @@ immutable:
+                     if: state\levels = 0
+                         state\levels := Builder\arena_to_ref_levels\open(state\arena)
+                     told :int 0
+-                    declared :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena holder state\index state\levels name @told)
++                    declared :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena holder state\index state\levels 0 name @told)
+                     if: told = 1 && declared != 0
+                         state\named := 1
+                         return: declared

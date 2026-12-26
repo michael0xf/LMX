@@ -59,3 +59,7 @@ Found by asking the interpreter the same calls. From here each case is asked by 
 A function that reads the graph takes its OWN GROUP as the hidden `lm0_graph` and climbs from it by `\parent` (`based`). So the call behind a pointer hands it the group of the method in the Structure the pointer holds (`state_text_to_int_occurrence\group`, written into the hole of the call in place of the Model's), and every read and store of the method, and of what it calls, is the occurrence's. The refusal «reads the graph» and its list are gone.
 view_call_scope 8 (was words), view_graph_store 0: `\n := a` on a copy and on the prototype, each apart, from an inner group and through a neighbour too; view_sibling_left 19 (was words); interpreter_view_call has the same store and agrees.
 By words still: an Array place, a place above the Structure by its bare name, `context:`, a pointer that is no single name, an address or a place of a group behind a pointer.
+
+## Proof RP40 (26 December, 04:28), macOS over 220 with nested-rows and field-call: apply.py of 60d9710b11
+
+Generations equal; 240 of 240: the 26 rows of this part, the 24 of field-call, the neighbours, and every row of the interpreter. The kernel's own C differs from plain 220's in the same 26 lines. Not run: the whole table, Linux.

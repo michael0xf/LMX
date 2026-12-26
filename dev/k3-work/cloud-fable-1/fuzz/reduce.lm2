@@ -9,7 +9,7 @@ include: "<string.h>"
 # back. The order: the calls of the root (one is enough), the methods nobody calls any more, the statements (halves first, then smaller
 # parts), the expressions (a literal, or one of the operands, in the place of an operation), the actuals of the call, the locals nobody reads.
 # It ends when a whole round changes nothing.
-# Standard input: <seed> <step> <methods> <calls> <writing> <fault> <the folder of the reduction>
+# Standard input: <seed> <step> <methods> <calls> <writing> <fault> <avoid> <the folder of the reduction>
 # The environment (set by reduce.sh): FUZZ_ONE the path of one.sh, FUZZ_RED_STEP, FUZZ_RED_OUT = <folder>/out, FUZZ_GIVEN = <folder>/cur.
 # It writes <folder>/reduced.lm2, .unit, .expect and prints what it did. Exit: 0 reduced; 1 the roads do not differ for this seed; 2 a wrong
 # input, no memory or no program.
@@ -141,9 +141,11 @@ WalkE:
             while: a != 0
                 WalkE\of(a gather)
                 a := nx[a]
+        if: k = 9
+            WalkE\of(nb[n] gather)
 
 # the statements of a body that are not left out are walked. gather: 0 nothing is listed, 1 the expressions, 2 the statements that may be
-# left out (not a declaration, not the last return of a method). top is 1 for the body of a method itself
+# left out (not a declaration, of a local or of a local Array, not the last return of a method). top is 1 for the body of a method itself
 WalkS:
     head :int
     gather :int
@@ -153,6 +155,7 @@ WalkS:
         na :@int G\na
         nb :@int G\nb
         nd :@int G\nd
+        nt :@int G\nt
         nx :@int G\nx
         dead :@int G\dead
         refs :@int R\refs
@@ -164,9 +167,14 @@ WalkS:
             if: dead[s] = 0
                 k :int nk[s]
                 inuse[s] := 1
-                if: gather = 2 && k != 20 && !(top != 0 && nx[s] = 0)
+                if: gather = 2 && k != 20 && k != 31 && !(top != 0 && nx[s] = 0)
                     cand[R\ncand] := s
                     R\ncand := R\ncand + 1
+                if: k = 28
+                    WalkE\of(nb[s] expressions)
+                if: k = 29
+                    WalkE\of(nt[s] expressions)
+                    WalkE\of(nb[s] expressions)
                 if: k = 20
                     WalkE\of(nb[s] expressions)
                 if: k = 21
@@ -523,7 +531,8 @@ Reduce:
         said :[512]char
         roads :[64]char
         path :[4400]char
-        if: c.scanf("%llu %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @work[0]) != 7
+        avoid :int 0
+        if: c.scanf("%llu %d %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @avoid @work[0]) != 8
             return: 2
         if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 36
             return: 2
@@ -532,6 +541,7 @@ Reduce:
         R\work := @work[0]
         G\stage := stage
         G\style := style
+        G\avoid := avoid
         if: Build\of(seed stage methods calls) < 0
             return: 2
         Fault\choose(fault)

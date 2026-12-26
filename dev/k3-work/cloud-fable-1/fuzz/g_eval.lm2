@@ -20,6 +20,7 @@ Typed:
         nf :@int G\nf
         nw :@int G\nw
         vt :@int G\vt
+        ft :@int G\ft
         mret :@int G\mret
         n :int 1
         while: n < G\nn
@@ -50,6 +51,16 @@ Typed:
                 nw[n] := Com\of(Prom\of(nw[nb[n]]) Prom\of(nw[nd[n]]))
             if: k = 7
                 nw[n] := mret[nc[n]]
+            if: k = 8
+                nw[n] := ft[na[n]]
+            if: k = 9
+                if: nc[n] = 0
+                    nw[n] := vt[na[n]]
+                else:
+                    nw[n] := ft[na[n]]
+            if: k = 10
+                # «`length(array)` is the total element count» (html/LMX_semantics.en.md:2153); its TYPE here is size_t, 64 bits without a sign
+                nw[n] := 7
             n := n + 1
 
 # 1 where the 64 bits are a negative number
@@ -314,6 +325,34 @@ Ev:
             return: Fit\of(Ev\of(chosen) nw[n])
         if: k = 6
             return: Fit\of(Ev\of(na[n]) nw[n])
+        if: k = 8
+            fv :@ulonglong G\fv
+            return: fv[na[n]]
+        if: k = 9
+            at :ulonglong Ev\of(nb[n])
+            if: G\ub != 0
+                return: 0ULL
+            if: nc[n] = 0
+                vlen :@int G\vlen
+                ve :@ulonglong G\ve
+                if: at >= (cast: (ulonglong) (vlen[na[n]]))
+                    G\ub := n
+                    G\ubk := 3
+                    return: 0ULL
+                return: ve[(cast: (ulonglong) (na[n])) * 16ULL + at]
+            flen :@int G\flen
+            fe :@ulonglong G\fe
+            if: at >= (cast: (ulonglong) (flen[na[n]]))
+                G\ub := n
+                G\ubk := 3
+                return: 0ULL
+            return: fe[(cast: (ulonglong) (na[n])) * 16ULL + at]
+        if: k = 10
+            if: nc[n] = 0
+                vlen2 :@int G\vlen
+                return: (cast: (ulonglong) (vlen2[na[n]]))
+            flen2 :@int G\flen
+            return: (cast: (ulonglong) (flen2[na[n]]))
         return: Callm\of(nc[n] na[n])
 
 # a call of a generated method: the actuals are computed and converted first, then written to the inputs, then the body runs.
@@ -349,6 +388,10 @@ Callm:
         saved :int G\em
         G\em := m
         G\retv := 0ULL
+        # the sum of the method starts from 0 at every call, as its declaration in the text says
+        msum :@int G\msum
+        if: msum[m] >= 0
+            vval[msum[m]] := 0ULL
         Ex\list(mbody[m])
         G\em := saved
         G\flow := 0
@@ -461,7 +504,154 @@ Ex1:
         if: k = 26
             G\flow := 2
             return
-        G\flow := 3
+        if: k = 27
+            G\flow := 3
+            return
+        Ex2\one(s)
+
+# the statements of step 2
+Ex2:
+    s :int
+    one:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        vt :@int G\vt
+        vk :@int G\vk
+        vn0 :@int G\vn0
+        vlen :@int G\vlen
+        ve0 :@ulonglong G\ve0
+        ve :@ulonglong G\ve
+        vval :@ulonglong G\vval
+        fk :@int G\fk
+        ft :@int G\ft
+        flen :@int G\flen
+        fn0 :@int G\fn0
+        fv :@ulonglong G\fv
+        fe :@ulonglong G\fe
+        bfirst :@int G\bfirst
+        bnf :@int G\bnf
+        k :int nk[s]
+        i :int 0
+        if: k = 28
+            v :ulonglong Ev\of(nb[s])
+            if: G\ub = 0
+                fv[na[s]] := Fit\of(v ft[na[s]])
+            return
+        if: k = 29
+            at :ulonglong Ev\of(nt[s])
+            w :ulonglong Ev\of(nb[s])
+            if: G\ub != 0
+                return
+            if: nc[s] = 0
+                if: at >= (cast: (ulonglong) (vlen[na[s]]))
+                    G\ub := s
+                    G\ubk := 3
+                    return
+                ve[(cast: (ulonglong) (na[s])) * 16ULL + at] := Fit\of(w vt[na[s]])
+                return
+            if: at >= (cast: (ulonglong) (flen[na[s]]))
+                G\ub := s
+                G\ubk := 3
+                return
+            fe[(cast: (ulonglong) (na[s])) * 16ULL + at] := Fit\of(w ft[na[s]])
+            return
+        if: k = 30
+            # «An Array of a fixed length takes only an Array of the same length. An Array without a fixed length gets the length of the
+            # source» (html/LMX_semantics.en.md:1966). The source is read whole before the first write (the same Array may stand on both sides)
+            many :int 0
+            hold :[16]ulonglong
+            if: nf[s] = 0
+                many := vlen[nb[s]]
+                while: i < many
+                    hold[i] := ve[nb[s] * 16 + i]
+                    i := i + 1
+            else:
+                many := flen[nb[s]]
+                while: i < many
+                    hold[i] := fe[nb[s] * 16 + i]
+                    i := i + 1
+            if: nc[s] = 0
+                if: vk[na[s]] = 4 && vlen[na[s]] != many
+                    G\ub := s
+                    G\ubk := 3
+                    return
+                vlen[na[s]] := many
+                i := 0
+                while: i < many
+                    ve[na[s] * 16 + i] := hold[i]
+                    i := i + 1
+                return
+            if: fk[na[s]] = 2 && flen[na[s]] != many
+                G\ub := s
+                G\ubk := 3
+                return
+            if: (G\avoid & 2) != 0 && flen[na[s]] != many
+                G\ub := s
+                G\ubk := 3
+                return
+            # where the length of a field is not written (avoid 4) an observation reads the elements up to the written length, so the field
+            # may grow and may not become shorter than that
+            if: (G\avoid & 4) != 0 && many < fn0[na[s]]
+                G\ub := s
+                G\ubk := 3
+                return
+            flen[na[s]] := many
+            i := 0
+            while: i < many
+                fe[na[s] * 16 + i] := hold[i]
+                i := i + 1
+            return
+        if: k = 31
+            place :int na[s]
+            if: nc[s] = 0
+                vlen[place] := vn0[place]
+                while: i < vn0[place]
+                    ve[place * 16 + i] := ve0[place * 16 + i]
+                    i := i + 1
+                return
+            if: vk[place] = 4 && flen[nb[s]] != vn0[place]
+                G\ub := s
+                G\ubk := 3
+                return
+            vlen[place] := flen[nb[s]]
+            while: i < flen[nb[s]]
+                ve[place * 16 + i] := fe[nb[s] * 16 + i]
+                i := i + 1
+            return
+        if: k = 32
+            # every field in its written order: a number as it is, an Array as its length (where the length of a field is written at all) and
+            # then its elements. The sum is a ulonglong: sum * 31 + the field converted to ulonglong
+            total :ulonglong vval[nb[s]]
+            f :int bfirst[na[s]]
+            while: f < bfirst[na[s]] + bnf[na[s]]
+                if: fk[f] = 0
+                    total := (total * 31ULL) + fv[f]
+                else:
+                    upto :int flen[f]
+                    if: (G\avoid & 4) = 0
+                        total := (total * 31ULL) + (cast: (ulonglong) (flen[f]))
+                    else:
+                        upto := fn0[f]
+                    i := 0
+                    while: i < upto
+                        total := (total * 31ULL) + fe[f * 16 + i]
+                        i := i + 1
+                f := f + 1
+            vval[nb[s]] := total
+            return
+        if: k = 33
+            total2 :ulonglong vval[nb[s]]
+            total2 := (total2 * 31ULL) + (cast: (ulonglong) (vlen[na[s]]))
+            i := 0
+            while: i < vlen[na[s]]
+                total2 := (total2 * 31ULL) + ve[na[s] * 16 + i]
+                i := i + 1
+            vval[nb[s]] := total2
 
 # the node where the book promises no answer is changed so that it promises one. Each change removes that place for good, so the changes end
 Mend:
@@ -492,6 +682,31 @@ Mend:
                 return
             nf[n] := (nf[n] | 1)
             return
+        if: k = 9
+            # an index outside the Array: «Native L2 omits automatic checks without making invalid accesses meaningful»
+            # (html/LMX_semantics.en.md:2157). The read becomes the literal 0
+            nk[n] := 1
+            nt[n] := 4
+            nf[n] := 0
+            nv[n] := 0ULL
+            return
+        if: k = 31
+            # a local Array of a fixed length declared with a field of another length: it takes its written elements instead
+            nc[n] := 0
+            return
+        if: k = 29 || k = 30
+            # an index outside the Array, or lengths that do not fit («With any other length the assignment fails», :2107): the statement
+            # becomes sum ^= 1
+            nw :@int G\nw
+            na :@int G\na
+            unit :int Node\make(1 0 0 0)
+            nt[unit] := 4
+            nv[unit] := 1ULL
+            nk[n] := 21
+            na[n] := nw[n]
+            nb[n] := unit
+            nc[n] := 8
+            return
         if: k = 21
             nc[n] := 8
             return
@@ -503,6 +718,25 @@ Mend:
             nk[n] := 21
             nb[n] := one
             nc[n] := 8
+
+# the fields of the Structures of the root take what is written in the program: the state before the first call
+Fields:
+    start:
+        fn0 :@int G\fn0
+        flen :@int G\flen
+        finit :@ulonglong G\finit
+        fv :@ulonglong G\fv
+        fe0 :@ulonglong G\fe0
+        fe :@ulonglong G\fe
+        f :int 0
+        while: f < G\fn
+            fv[f] := finit[f]
+            flen[f] := fn0[f]
+            i :int 0
+            while: i < 16
+                fe[f * 16 + i] := fe0[f * 16 + i]
+                i := i + 1
+            f := f + 1
 
 # the expected answer of every call of the root. 0: all computed; 1: the program is given up (too many steps or too many changes)
 Answers:
@@ -517,6 +751,7 @@ Answers:
         mvar :@int G\mvar
         mnin :@int G\mnin
         mbody :@int G\mbody
+        msum :@int G\msum
         tdead :@int G\tdead
         mended :int 0
         while: mended < 3000
@@ -524,6 +759,7 @@ Answers:
             G\ub := 0
             G\ubk := 0
             G\steps := 0
+            Fields\start()
             t :int 0
             while: t < G\tn && G\ub = 0
                 m :int tm[t]
@@ -536,6 +772,8 @@ Answers:
                     G\flow := 0
                     G\asp := 0
                     G\retv := 0ULL
+                    if: msum[m] >= 0
+                        vval[msum[m]] := 0ULL
                     Ex\list(mbody[m])
                     G\flow := 0
                     texp[t] := G\retv

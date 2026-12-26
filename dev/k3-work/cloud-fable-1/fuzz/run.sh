@@ -34,10 +34,15 @@ if [ "$refused" != 0 ]; then
     echo "--- what the translator refused, by its words:"
     sed -n 's/^[0-9]* REFUSED //p' "$OUT/verdicts.txt" | sort | uniq -c | sort -rn | head -n 40
 fi
+ir=$(grep -c 'irefused=' "$OUT/verdicts.txt")
+if [ "$ir" != 0 ]; then
+    echo "--- what the interpreter refused (a letter that was not carried out), by its words:"
+    sed -n 's/.*irefused=\(.*\)$/\1/p' "$OUT/verdicts.txt" | sort | uniq -c | sort -rn | head -n 40
+fi
 jr=$(grep -c 'jrefused=' "$OUT/verdicts.txt")
 if [ "$jr" != 0 ]; then
     echo "--- what sys.translate refused while running, by its words:"
-    sed -n 's/.*jrefused=\(.*\)$/\1/p' "$OUT/verdicts.txt" | sed 's/ [a-z]*:exit.*//' | sort | uniq -c | sort -rn | head -n 40
+    sed -n 's/.*jrefused=\(.*\)$/\1/p' "$OUT/verdicts.txt" | sed 's/ irefused=.*//' | sort | uniq -c | sort -rn | head -n 40
 fi
 if [ "$diff" != 0 ]; then
     echo "--- the programs that differ:"

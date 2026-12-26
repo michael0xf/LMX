@@ -4,8 +4,8 @@ include: "<string.h>"
 
 # THE GENERATOR OF RANDOM PROGRAMS, its start (cloud-fable-1, 26 December 2026). The parts: g_state.lm2 (state, TYPEs), g_make.lm2 (the tree),
 # g_eval.lm2 (the expected answers), g_emit.lm2 (the text), g_main.lm2 (what this start shares with reduce.lm2).
-# Standard input: <seed> <step of START.md> <methods> <calls of each method> <writing 0 .. 35, see g_emit.lm2> <fault> <the path of the files to
-# write, without an ending>. The writing changes the text and never the tree or the expected answers. <fault> is 0, or for the control of the tool
+# Standard input: <seed> <step of START.md> <methods> <calls of each method> <writing 0 .. 35, see g_emit.lm2> <fault> <avoid, see g_state.lm2>
+# <the path of the files to write, without an ending>. The writing changes the text and never the tree or the expected answers. <fault> is 0, or for the control of the tool
 # the number of a + that is written as - in the copy C alone (g_main.lm2, Fault).
 # It writes <path>.lm2 (the program of the C road and of the interpreter road), <path>.unit (the unit of the sys.translate road, as jit.lm2 reads
 # it) and <path>.expect (a line `<call> <answer>` for every call of the root: the answer computed here). The same input gives the same files.
@@ -20,8 +20,9 @@ Gen:
         calls :int 0
         style :int 0
         fault :int 0
+        avoid :int 0
         prefix :[4096]char
-        if: c.scanf("%llu %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @prefix[0]) != 7
+        if: c.scanf("%llu %d %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @avoid @prefix[0]) != 8
             return: 2
         if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 36
             return: 2
@@ -29,6 +30,7 @@ Gen:
             return: 2
         G\stage := stage
         G\style := style
+        G\avoid := avoid
         attempt :int Build\of(seed stage methods calls)
         if: attempt < 0
             return: 3

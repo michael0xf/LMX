@@ -35,14 +35,18 @@ if [ -n "${FUZZ_GIVEN:-}" ]; then
     # the program is given (the reduction of a find): <FUZZ_GIVEN>.lm2, .unit, .expect
     cp "$FUZZ_GIVEN.lm2" "$D/p.lm2" && cp "$FUZZ_GIVEN.unit" "$D/p.unit" && cp "$FUZZ_GIVEN.expect" "$D/p.expect" || { verdict "NOGEN the given program is not there"; exit 0; }
 else
-    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
+    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
 fi
 ROADS=${FUZZ_ROADS:-c i gc gi j}
 wants() { case " $ROADS " in *" $1 "*) return 0 ;; esac; return 1; }
 shape() { printf '%s\n' "$1" > "$D/shape"; }
 printf 'recipe:\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
 cp "$D/p.lm2" "$W/sources/program.lm2"
-( cd "$D" && timeout 300 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" > tool.out 2>&1 ); told=$?
+told=0
+# the SLJIT road alone needs no product of the tool (the reduction of a find of that road)
+if [ "$ROADS" != j ]; then
+    ( cd "$D" && timeout 300 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" > tool.out 2>&1 ); told=$?
+fi
 if [ "$told" != 0 ]; then
     said=$(grep -v '^tool: ' "$D/tool.out" | grep -v '^[[:space:]]*$' | grep -v '^in ' | head -n 1 | cut -c1-160)
     case $told in
@@ -53,15 +57,22 @@ if [ "$told" != 0 ]; then
     exit 0
 fi
 . "$REPO/tools/lmx_dev/target_row.sh"
-lmx_target "$W/product/lmx.build" "$ATOMIC"
+[ "$ROADS" = j ] || lmx_target "$W/product/lmx.build" "$ATOMIC"
 notes=""
 run() { # <binary> <selector> <file>
     ( cd "$W/product" && echo "$2" | timeout 60 "$1" > "$D/$3" 2> "$D/$3.err" ); rc=$?
     [ "$rc" = 0 ] || notes="$notes $3:exit$rc"
 }
+# both copies answer in one run (-3). Where that run does not end with 0, each copy runs alone (-1, -2), so that a fall of one road
+# is not taken for a fall of the other
+both() { # <binary> <file of the copy C> <file of the copy I>
+    ( cd "$W/product" && echo -3 | timeout 60 "$1" > "$D/$2" 2> "$D/$2.err" ); rc=$?
+    if [ "$rc" = 0 ]; then cp "$D/$2" "$D/$3"; return; fi
+    run "$1" -1 "$2"; run "$1" -2 "$3"
+}
 if wants c || wants i; then
 if $TCC $CFLAGS -o "$W/product/lmx" "$W/product/lmx.c" $LIBS > "$D/tcc.out" 2>&1; then
-    run ./lmx -3 c.out; cp "$D/c.out" "$D/i.out"
+    both ./lmx c.out i.out
 else
     notes="$notes tcc:refused"
 fi
@@ -76,7 +87,7 @@ if [ "${FUZZ_GCC:-1}" != 0 ] && { wants gc || wants gi; }; then
     fi
     if gcc $LEVEL $GFLAGS -o "$W/product/lmxg" "$W/product/lmxg.c" $LIBS > "$D/gcc.out" 2>&1; then
         cp "$W/product/lmx.lmx" "$W/product/lmxg.lmx"
-        run ./lmxg -3 gc.out; cp "$D/gc.out" "$D/gi.out"
+        both ./lmxg gc.out gi.out
     else
         notes="$notes gcc:refused"
     fi
@@ -88,6 +99,12 @@ if wants j; then
     sed -n 's/^j [0-9]* \([0-9]*\) = \(.*\)$/j \1 \2/p' "$D/j.raw" > "$D/j.out"
 fi
 calls=$(wc -l < "$D/p.expect")
+nocode=$(grep -c ' NOCODE ' "$D/j.raw")
+# from step 2 on the calls change the fields of the root, so a call that SLJIT built no code for leaves the later answers of that road
+# on another state: the road is compared only where it answered every call
+if [ "$STEP" -ge 2 ] && { [ "$nocode" != 0 ] || grep -q ' - ' "$D/j.raw"; }; then rm -f "$D/j.out"; fi
+# an interpreter that stops with words (a form it does not run yet) is no difference: the words are counted
+isaid=$(cat "$D/i.out" "$D/i.out.err" "$D/c.out" "$D/c.out.err" 2> /dev/null | sed -n 's/^.*a call of a post was not made: //p' | head -n 1 | cut -c1-140)
 line=""
 form="tool=0"
 bad=0
@@ -102,20 +119,22 @@ for road in c i gc gi j; do
     [ "$s" = "$n" ] || this=bad
     # a road that answers must answer every call (the SLJIT road may leave calls out: it says NOCODE for them)
     [ "$road" = j ] || [ "$n" = "$calls" ] || this=bad
-    [ "$this" = ok ] || bad=1
+    # the interpreter said in words why it stopped, and gave no wrong answer: that is a refusal, counted by its words
+    case $road in i|gi) if [ -n "$isaid" ] && [ "$s" = "$n" ]; then this=refused; fi ;; esac
+    [ "$this" = bad ] && bad=1
     form="$form $road=$this"
 done
 shape "$form$notes"
-nocode=$(grep -c ' NOCODE ' "$D/j.raw")
 refused=$(sed -n 's/^j [0-9]* - REFUSED //p' "$D/j.raw" | head -n 1 | cut -c1-120)
+if [ -n "$isaid" ]; then notes=$(printf '%s' "$notes" | sed 's/ g\{0,1\}i\.out:exit3//g'); fi
 [ -z "$notes" ] || bad=1
 if [ "$bad" = 0 ]; then
-    verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}"
+    verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
     if [ "${FUZZ_KEEP:-0}" = 0 ] && [ -z "${FUZZ_GIVEN:-}" ]; then
         mv "$D/verdict" "$OUT/$SEED.verdict" && rm -rf "$D" && mkdir -p "$D" && mv "$OUT/$SEED.verdict" "$D/verdict"
     fi
 else
-    verdict "DIFF calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}$notes"
+    verdict "DIFF calls=$calls$line nocode=$nocode writing=$STYLE$notes${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
     rm -f "$W/product/lmx.c" "$W/product/lmxg.c" "$W/product/lmx" "$W/product/lmxg" "$W/product/lmxg.lmx" "$W/product/lmx.lmx"
 fi
 exit 0

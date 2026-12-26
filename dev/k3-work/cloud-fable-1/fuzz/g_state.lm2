@@ -16,6 +16,16 @@ include: "<string.h>"
 #                 22 a step (na the place, nc: 1 x++ 2 x-- 3 ++x 4 --x)           23 if (na the condition, nb the body, nd the else body or 0)
 #                 24 while with a counter (na the counter, nc its bound, nd one more condition or 0, nb the body)
 #                 25 return (na)        26 break        27 continue
+#   step 2 (Arrays, fields of Structures, pointers to them):
+#   expressions   8 a field of a Structure of the root read (na the field, nb how: 0 by the name of the Structure, else the pointer place + 1)
+#                 9 an element read (nc 0: of the local Array na; nc 1: of the field na reached as nd says; nb the index)
+#                 10 the length of an Array (nc, na, nd as for 9)
+#   statements    28 a field written (na the field, nd how, nb the value)       29 an element written (nc, na, nd as for 9; nt the index, nb the value)
+#                 30 an Array assigned to an Array (the destination nc, na, nd; the source nf 0 a local Array or 1 a field, nb, nt how)
+#                 31 a local Array declared (na the place; nc 0 with its written elements, 1 with the field nb reached as nd says, 2 with the local Array nb)
+#                 32 a Structure observed: every field of it is added to the sum of the method (na the Structure, nd how, nb the sum's place, nc a counter)
+#                 33 a local Array observed: its length and its elements are added to the sum (na the Array, nb the sum's place, nc a counter)
+#   For 29 .. 31 nw holds the sum's place of the method: where the book promises no answer for the statement it becomes `sum ^= 1`.
 #   nx is the next statement of a body, or the next actual of a call. nw is the TYPE of an expression, set by Typed\all.
 # TYPEs: 0 schar 1 uchar 2 short 3 ushort 4 int 5 uint 6 long 7 ulong 8 longlong 9 ulonglong (an even number is signed). A value is kept as the
 # 64 bits that the value has when it is widened to 64 bits by the rule of its own TYPE (the sign repeated, or zeros).
@@ -39,12 +49,36 @@ G:
     # the control of the tool itself: the node whose + is written as - in the copy C alone (0 none), and 1 while the copy C is written
     fault :int 0
     faulton :int 0
-    # the places: vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed
+    # the places: vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed.
+    # step 2: vk 3 a local Array without a fixed length, 4 one of a fixed length (vt the TYPE of the elements, vn0 the written length, ve0 the
+    # written elements, 16 a place; vlen and ve the length and the elements now), 5 a pointer to a Structure of the root (vt its number),
+    # 6 the sum of the method
     vn :int 0
     vt :@int 0
     vk :@int 0
     vi :@int 0
     vval :@ulonglong 0
+    vn0 :@int 0
+    vlen :@int 0
+    ve0 :@ulonglong 0
+    ve :@ulonglong 0
+    # step 2, the Structures of the root: bfirst the first field, bnf how many. The fields: fk 0 a number, 1 an Array without a fixed length,
+    # 2 an Array of a fixed length; ft the TYPE (of the elements); fbox its Structure, fi its number there; finit, fn0, fe0 what is written
+    # (the value, the length, the elements, 16 a field); fv, flen, fe what it holds now
+    bn :int 0
+    bfirst :@int 0
+    bnf :@int 0
+    fn :int 0
+    fk :@int 0
+    ft :@int 0
+    fbox :@int 0
+    fi :@int 0
+    fn0 :@int 0
+    flen :@int 0
+    finit :@ulonglong 0
+    fv :@ulonglong 0
+    fe0 :@ulonglong 0
+    fe :@ulonglong 0
     # the methods: mvar the first place, mnin the inputs, mnloc the locals, mncnt the counters, mret the TYPE of the result, mbody the first statement,
     # mlev how deep its calls go (1 calls nothing), mplain 1 for a method without / and % and with every shift by a literal count, which
     # calls only such methods: the forms that SLJIT builds code for today (26 December 2026), so that the sys.translate road has answers to compare
@@ -57,6 +91,10 @@ G:
     mbody :@int 0
     mlev :@int 0
     mplain :@int 0
+    # mcnt0 the first counter of a method; step 2: msum its sum's place, mobs the counter of its observations (-1 where it has none)
+    mcnt0 :@int 0
+    msum :@int 0
+    mobs :@int 0
     # the calls that the root makes: tm the method, targ the first of its actuals in av, texp the expected answer
     tn :int 0
     tm :@int 0
@@ -82,6 +120,21 @@ G:
     inloop :int 0
     calls :int 0
     plain :int 0
+    # step 2, the method being made: the two Structures it works on and its pointers to them, its sum, its counter of observations
+    ub0 :int 0
+    ub1 :int 0
+    up0 :int 0
+    up1 :int 0
+    usum :int 0
+    uobs :int 0
+    narr :int 0
+    arr0 :int 0
+    inchoice :int 0
+    # what the generator leaves out, a sum of: 1 an Array assigned to a field by the name of its Structure; 2 an assignment that changes the length
+    # of a field; 4 the length of a field; 8 a local Array declared or assigned from a field; 16 an assignment between Arrays that differ in
+    # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
+    # and an observation counts to that length, so that the rest can be compared on a kernel where these forms are wrong (222)
+    avoid :int 0
     stage :int 1
     # the text being written, and the letter before the number of a method in it
     out :@char 0
@@ -113,6 +166,25 @@ GInit:
         G\vk := c.calloc(places 4U)
         G\vi := c.calloc(places 4U)
         G\vval := c.calloc(places 8U)
+        G\vn0 := c.calloc(places 4U)
+        G\vlen := c.calloc(places 4U)
+        G\ve0 := c.calloc(places * 16U 8U)
+        G\ve := c.calloc(places * 16U 8U)
+        G\bfirst := c.calloc(methods 4U)
+        G\bnf := c.calloc(methods 4U)
+        G\fk := c.calloc(places 4U)
+        G\ft := c.calloc(places 4U)
+        G\fbox := c.calloc(places 4U)
+        G\fi := c.calloc(places 4U)
+        G\fn0 := c.calloc(places 4U)
+        G\flen := c.calloc(places 4U)
+        G\finit := c.calloc(places 8U)
+        G\fv := c.calloc(places 8U)
+        G\fe0 := c.calloc(places * 16U 8U)
+        G\fe := c.calloc(places * 16U 8U)
+        G\mcnt0 := c.calloc(methods 4U)
+        G\msum := c.calloc(methods 4U)
+        G\mobs := c.calloc(methods 4U)
         G\mvar := c.calloc(methods 4U)
         G\mnin := c.calloc(methods 4U)
         G\mnloc := c.calloc(methods 4U)
@@ -128,7 +200,7 @@ GInit:
         G\astk := c.calloc(4096U 8U)
         G\cap := 8388608U
         G\out := c.malloc(G\cap)
-        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0
+        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0 || G\ve = 0 || G\fe = 0 || G\mobs = 0
             return: 2
         return: 0
 
@@ -140,6 +212,8 @@ GReset:
         G\mn := 0
         G\tn := 0
         G\avn := 0
+        G\bn := 0
+        G\fn := 0
         G\len := 0U
 
 # the random numbers: splitmix64 (public domain, Sebastiano Vigna), all of it in ulonglong, where every operation wraps

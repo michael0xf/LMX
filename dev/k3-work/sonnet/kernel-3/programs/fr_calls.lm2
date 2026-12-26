@@ -1,0 +1,17 @@
+Work:
+    i :size_t
+    return: int
+    run:
+        buf :[1000]int
+        buf[i % 1000U] := cast: (int) (i % 7U)
+        return: buf[i % 1000U]
+Probe:
+    return: int
+    run:
+        sum :long 0L
+        q :size_t 0U
+        while: q < 4000U
+            r :int Work\run(q)
+            sum := sum + cast: (long) r
+            q := q + 1U
+        return: cast: (int) (sum % 200L)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # A local Array the method only reads is no place of the frame (dev/k3-actors/fable/LOCAL-ARRAY-STORAGE-20261226.md, last section; plan item 39): its written
-# values are a constant table of the unit, written under `const:` as the author would write it (`lm_k1 :[3]int [1 2 3]`), printed by L1 as
-# `static const int lm_k1_data[3]` with its header, and the local is the address of the header. A system scalar TYPE (integral or floating), any number of
+# values are a constant table of the unit, written under `const:` as the author would write it (`lm_tab1 :[3]int [1 2 3]`), printed by L1 as
+# `static const int lm_tab1_data[3]` with its header, and the local is the address of the header. A system scalar TYPE (integral or floating), any number of
 # axes, extents written or counted from the values, a written list, a string of char that fills the whole Array, or no value (zeros). Only where the method
 # reads elements under an index and asks `length`: any other use leaves an Array of the arena. The graph and the interpreter keep the declaration.
 # Takes the place of dev/k3-work/helper/consttable/apply_consttable.py: do not lay that one. usage: python3 -I apply_readonly.py TREE
@@ -40,7 +40,7 @@ patch("l1_unit.lm2", [('''                        cell :@@ L1Graph\\slot_at\\add
                         one := one + 1U
 ''', '''                        cell :@@ L1Graph\\slot_at\\address(group one)
                         one := one + 1U
-                        # a table of a system scalar TYPE, `lm_k1 :[3]int [1 2 3]`, is a record of the graph whose value is the Array
+                        # a table of a system scalar TYPE, `lm_tab1 :[3]int [1 2 3]`, is a record of the graph whose value is the Array
                         if: Printer\\arena_place\\field(arena cell) = Printer\\field\\record
                             scalar :int L1Unit\\arena_record_to_int\\table(arena out cell)
                             if: scalar > 0
@@ -53,7 +53,7 @@ patch("l1_unit.lm2", [('''                        cell :@@ L1Graph\\slot_at\\add
             out :@LowerText
             cell :@@
             return: int
-            # written as `static const int lm_k1_data[3] = {1, 2, 3};` and `static KernelLmx lm_k1 = {0, 3U, (void *)lm_k1_data};` under one mark of
+            # written as `static const int lm_tab1_data[3] = {1, 2, 3};` and `static KernelLmx lm_tab1 = {0, 3U, (void *)lm_tab1_data};` under one mark of
             # splice.lm2; an Array of zeros has no initializer. 0 written; -1 where the cell holds no Array of a system TYPE; 1 where memory is short
             table:
                 value :@byte Printer\\arena_slot_to_ref_byte\\recorded(arena cell)
@@ -251,12 +251,12 @@ patch("walk.lm2", [
                         return: 2
                 state\\constant_count := state\\constant_count + 1U
                 number :size_t state\\constant_count
-                if: LowerOut\\text_word_to_int\\add(state\\constants "const:\\n    lm_k") != 0 || LowerOut\\text_number_to_int\\write(state\\constants number) != 0 || LowerOut\\text_word_to_int\\add(state\\constants " :[") != 0 || LowerOut\\text_number_to_int\\write(state\\constants count) != 0 || LowerOut\\text_char_to_int\\put(state\\constants ']') != 0 || LowerOut\\text_lmx_to_int\\add(state\\constants system) != 0
+                if: LowerOut\\text_word_to_int\\add(state\\constants "const:\\n    lm_tab") != 0 || LowerOut\\text_number_to_int\\write(state\\constants number) != 0 || LowerOut\\text_word_to_int\\add(state\\constants " :[") != 0 || LowerOut\\text_number_to_int\\write(state\\constants count) != 0 || LowerOut\\text_char_to_int\\put(state\\constants ']') != 0 || LowerOut\\text_lmx_to_int\\add(state\\constants system) != 0
                     return: 2
                 if: LowerOut\\text_bytes_count_to_int\\add(state\\constants values\\bytes values\\used) != 0 || LowerOut\\text_char_to_int\\put(state\\constants '\\n') != 0
                     return: 2
                 LowerOut\\text_to_int\\release(values)
-                if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || Walk\\state_name_text_to_int\\declared(state name text) != 0 || LowerOut\\text_word_to_int\\add(text " :@KernelLmx @lm_k") != 0 || LowerOut\\text_number_to_int\\write(text number) != 0 || LowerOut\\text_char_to_int\\put(text '\\n') != 0
+                if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || Walk\\state_name_text_to_int\\declared(state name text) != 0 || LowerOut\\text_word_to_int\\add(text " :@KernelLmx @lm_tab") != 0 || LowerOut\\text_number_to_int\\write(text number) != 0 || LowerOut\\text_char_to_int\\put(text '\\n') != 0
                     return: 2
                 return: 0
         ---

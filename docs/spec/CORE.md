@@ -308,16 +308,20 @@ independent expression parser.
 
 The walker recognizes a simple word head by its canonical pointer; composed heads use the common
 expression/head resolver. After resolution, accesses use graph addresses and admitted correspondences.
-A node's name lives in the address-to-name table and is not used during execution: the table serves
-printing the graph as text and the input boundaries, and equal names share one string of the common
-name table. The name table is not a permanent map of runtime
+A node's name lives in the address-to-name relation of the arena that holds the node. Execution does not
+use it, with one exception: a step by name through a place whose Structure becomes known only at runtime
+finds the field once, by comparing the addresses of the names, in the relation of the arena that holds
+that Structure. Otherwise the relation serves printing the graph as text and the input boundaries. Equal
+names share one string of the common name table. The name table is not a permanent map of runtime
 variable bindings. Prepared native dispatch does not repeat source-name lookup
 merely to make a known direct call.
 
 <a id="names-in-tool-threads"></a>
 <a id="kernel-actors"></a>
 **One address-to-name table, in its own Thread; the kernel is divided into actors.** A running native method
-carries no name table. Names are used only by `fromLmx` and `toLmx`, which the system tools do in their own L3
+carries no name table for its own text. A graph that `sys.fromLmx` builds at runtime brings the names of its
+fields into the arena where it is built, and the step by name reads them there, creating nothing. Reading and
+printing text are done by `fromLmx` and `toLmx`, which the system tools do in their own L3
 Threads: the parser, the graph builder and the translator are standard L3 Thread modules. There is one single
 address-to-name table, kept in its own Thread, and nothing else. Parts of it that can be `independent: immutable`
 are made so; others are not, for now, and their names are given through Message. When an arena releases

@@ -618,7 +618,7 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
-A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. The operators of an expression are registered and compiled before the graph that uses them is built: the builder finds them in the operator table. An `operatorPriority` field in DATA does not make a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
 A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 
@@ -876,7 +876,7 @@ This suggests a check using [coordinate transforms](reading/vectors-transforms.e
 <a id="mathematics"></a>
 ### 6.5. Numeric operations and contexts
 
-Numeric types and operations are selected through ordinary constructors, descriptions, and callable values. They include machine integers and floating-point types, `bigint`, `real`, and `decimal`; this is not a closed list of all possible language types. A backend library is an implementation choice, while the source contract defines range, precision, rounding, and conversion behavior.
+Numeric types and operations are selected through ordinary constructors, descriptions, and callable values. An operator takes the type of its expression, and its implementation is chosen by that type; for types that C does not have, such as `real` and `decimal`, these are library methods. The chosen implementation gives the type of the result. The power follows the same rule as every other operator. They include machine integers and floating-point types, `bigint`, `real`, and `decimal`; this is not a closed list of all possible language types. A backend library is an implementation choice, while the source contract defines range, precision, rounding, and conversion behavior.
 
 An explicitly pure expression profile accepts only operations declared pure. General expressions also admit reached assignments and effectful calls. The selected method contract defines purity for arithmetic, `sqrt`, `sin`, `cos`, `pow`, `abs`, `gcd`, and rounding. An effectful method retains its effects inside an Expression. L3 itself permits effects and does not derive authority from the level number.
 
@@ -1525,7 +1525,7 @@ The address mapping refers to particular fields. It does not track graph changes
 | Explicit `satisfies` | Check the stated requirement and return 1 or 0. |
 
 <a id="automatic-check-limit"></a>
-**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. The measure is about a tenth of the cost of an average operation; it is a guide, not a bound. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
 
 - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
 - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
@@ -3683,7 +3683,7 @@ Example:
 
 Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `outer` is **10** and `Example\x` in the graph is still **1**. Adding `x :int` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
 
-Free names follow lexical links at any depth, including already reached CODE locals in the active owner. This access needs no `context` and does not activate skipped intermediate branches. An unrelated caller’s CODE local of the same name does not suffice. In the absence of an active owner the usual value source rules apply. Permission for contextual lookup and permission to write directly are checked separately.
+Free names follow lexical links at any depth, including already reached CODE locals in the active owner. This access needs no `context` and does not activate skipped intermediate branches. An unrelated caller’s CODE local of the same name does not suffice. In the absence of an active owner the usual value source rules apply. Permission for contextual lookup and permission to write directly are checked separately. A body that is started with a graph of its own begins its activation from that graph and reads its places there. A call made inside an owner's activation shares the owner's places; a copy is taken from the graph only when no frame of the owner is active.
 
 Constructing a call’s own Array creates its instance. Later assignment to an established Array checks shape and type, retains source values and copies elements into existing storage. A pointer input can refer to a shared target. Rebinding the pointer and changing that target have different effects. Returning does not copy inputs back or publish them in the graph. Returned places follow the [result storage rule](#method-reference-assignment).
 

@@ -185,7 +185,7 @@ Names:
 
 Names are compared with their case and original Unicode form preserved. A backslash inside the name is an ordinary character. The closing backtick is required.
 
-The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
+The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries. A Structure that is not compiled along the call tree may be named by any characters the grammar allows; a name is restricted only where it gets in the way of compilation.
 
 Name rules determine which fields can be described. The [section on paths](#field-paths-and-updates) explains how to find a field and distinguish several fields with the same name.
 

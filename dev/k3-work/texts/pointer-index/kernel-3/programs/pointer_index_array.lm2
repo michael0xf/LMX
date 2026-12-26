@@ -1,0 +1,11 @@
+# the control: an element of an Array of Structures is read and stored by its field, 90 + 4
+Body:
+    x :int 3
+    n :int 4
+PointerIndexArray:
+    return: int
+    run:
+        bodies :[2]Body
+        bodies[1]\n := 9
+        return: bodies[1]\n * 10 + bodies[0]\n
+end: PointerIndexArray

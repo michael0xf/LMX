@@ -1,0 +1,10 @@
+# the same without a field
+Body:
+    x :int 3
+    n :int 4
+PointerIndexValue:
+    return: int
+    run:
+        b :@Body @Body
+        return: (cast: (int) b[1])
+end: PointerIndexValue

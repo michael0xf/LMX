@@ -1,0 +1,10 @@
+# `b[1]\n` for a pointer to one Structure: refused by words; it gave C that does not build
+Body:
+    x :int 3
+    n :int 4
+PointerIndexField:
+    return: int
+    run:
+        b :@Body @Body
+        return: b[1]\n
+end: PointerIndexField

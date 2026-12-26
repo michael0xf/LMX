@@ -1,0 +1,3 @@
+pointer_index_field	../programs/pointer_index_field.lm2	PointerIndexField\run	refused:15	`b[1]\n` for a pointer to one Structure: refused by words; it gave C that does not build
+pointer_index_value	../programs/pointer_index_value.lm2	PointerIndexValue\run	refused:15	the same without a field
+pointer_index_array	../programs/pointer_index_array.lm2	PointerIndexArray\run	94	the control: an element of an Array of Structures is read and stored by its field, 90 + 4

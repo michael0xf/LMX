@@ -58,8 +58,8 @@ JOIN = r'''# the copies of wwm's files and of the programs that name it, in the 
 joined() {
     for file in "$@"; do
         sed -E -e '/^include: "[A-Za-z_]*\.lm2"$/d' \
-            -e 's/(@?)([a-z]+)\.(Mix[A-Za-z]*|MapDocumentMessage)\\/\1\3./g' \
-            -e 's/@([a-z]+)\.(Mix[A-Za-z]*|MapDocumentMessage)/@\2/g' \
+            -e 's/(@?)([a-z_]+)\.(Mix[A-Za-z]*|MapDocumentMessage)\\/\1\3./g' \
+            -e 's/@([a-z_]+)\.(Mix[A-Za-z]*|MapDocumentMessage)/@\2/g' \
             "$file" >"$file.joined" && mv "$file.joined" "$file" || exit 2
     done
 }

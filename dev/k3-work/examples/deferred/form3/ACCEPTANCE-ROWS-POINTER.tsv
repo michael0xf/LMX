@@ -1,0 +1,4 @@
+deferred_iterator	deferred_iterator.lm2	DEFERRED_ITERATOR\run	123	examples: 7.7 form 3
+deferred_loop	deferred_loop.lm2	DEFERRED_LOOP\run	4	examples: 7.7 form 3
+deferred_loop_first	deferred_loop_first.lm2	DEFERRED_LOOP_FIRST\run	1	examples: 7.7 form 3
+deferred_once_twin	deferred_once_twin.lm2	DEFERRED_ONCE_TWIN\run	1	examples: 7.7 form 3

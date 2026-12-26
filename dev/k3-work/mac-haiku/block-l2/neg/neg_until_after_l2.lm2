@@ -1,0 +1,14 @@
+Box:
+    value :int
+    return: int
+    get:
+        t :int
+        t := 0
+        L2:
+            t := t + 1
+        until: t > 3
+        return: t
+Probe:
+    return: int
+    run:
+        return: Box\get(21)

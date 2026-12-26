@@ -1,0 +1,15 @@
+Box:
+    value :int
+    return: int
+    get:
+        if: value > 100
+            return: 1
+        L2:
+            t :int
+            t := 7
+        else:
+            return: 3
+Probe:
+    return: int
+    run:
+        return: Box\get(21)

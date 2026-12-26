@@ -1,0 +1,5 @@
+include: "<math.h>"
+Probe:
+    return: int
+    run:
+        return: 5

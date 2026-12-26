@@ -24,8 +24,11 @@ t = sp.run([str(tool), "../s/recipe.lm2", "../s", "../s/program.lm2", "."], cwd=
 print("tool:", t.returncode, t.stdout.decode(errors="replace").replace("\n", " | ")[:600])
 if t.returncode:
     sys.exit(0)
-c = sp.run(["clang", "-std=gnu99", "-O0", "-w", "-o", "lmx", "lmx.c", "-lpthread", "-lm"], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT)
+c = sp.run(["clang", "-std=gnu99", os.environ.get("LMX_OPT", "-O0"), "-w", "-o", "lmx", "lmx.c", "-lpthread", "-lm"], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT)
 print("clang:", c.returncode)
+if c.returncode:
+    print("clang output (first 25 lines):")
+    print("\n".join(c.stdout.decode(errors="replace").splitlines()[:25]))
 r = sp.run(["./lmx"], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT, stdin=sp.DEVNULL, timeout=600)
 print("program output:", r.stdout.decode(errors="replace").replace("\n", " | ")[:800])
 print("program exit:", r.returncode)

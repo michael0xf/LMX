@@ -1,0 +1,6 @@
+immutable:
+    include: "<float.h>"
+Probe:
+    return: int
+    run:
+        return: 5

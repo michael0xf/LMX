@@ -1,6 +1,7 @@
 include: "<share/port_policy.h>"
 include: "<cJSON.h>"
 include: "<share/port_share.h>"
+include: "<term/port_term.h>"
 include: "<string.h>"
 
 # No client parameter selects a local path, a role or the key slot.
@@ -88,6 +89,8 @@ TreeShare:
             if: s\secured = 0 || TreeChannel\State\input = 0
                 return: MixWire.error\make("Paired machine required" 0)
             mask :int grant\mask()
+            if: (mask & 8) = 0
+                c.nc_share_term_revoke(TreeChannel\State\actor)
             if: c.strcmp(op "fsPlaces") = 0
                 return: places\list(s mask)
             need :int 0
@@ -110,5 +113,5 @@ TreeShare:
                     return: MixWire.error\make("Writing files not allowed" 0)
                 return: MixWire.error\make("Starting programs not allowed" 0)
             if: need = 8
-                return: MixWire.error\make("Operation unavailable" 0)
+                return: c.nc_share_term(c.nc_export_path() TreeChannel\State\actor op args)
             return: c.nc_share_files(c.nc_export_path() TreeChannel\State\actor op args)

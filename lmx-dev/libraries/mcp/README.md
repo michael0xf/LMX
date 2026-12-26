@@ -1,5 +1,7 @@
 # Пакет mcp
 
+[Счётчик за несколько минут](actions/COUNTER.ru.md) · [Build a counter](actions/COUNTER.en.md)
+
 [Справка](../../../html/operators/basic.ru.md#mcp-api) · [Обмен по одному адресу](../../../docs/runtime_server/TEXT_API.md) · [Обработчик L3](../../../docs/runtime_server/src/text_api.lmx) · [Пример обработчика](../../../docs/com.mtk.map/lmx_commander/examples/mcp_handler.lm2)
 
 Агент узнаёт возможности работающей программы и вызывает доступные операции. Например, `tools/list` возвращает список инструментов, а `tools/call` с именем `select` перемещает курсор в панели Commander. Набор инструментов и права на их вызов задаёт приложение.

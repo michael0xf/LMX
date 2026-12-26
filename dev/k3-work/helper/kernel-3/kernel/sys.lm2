@@ -29,6 +29,31 @@ immutable:
                 return: @char
                 next_name:
                     return: Platform\directory_to_ref_char\next_name(directory)
+            utf16:
+                wide :@char
+                start :size_t
+                return: @char
+                to_utf8:
+                    return: Platform\utf16\to_utf8(wide start)
+            wide_put:
+                buffer :@char
+                at :size_t
+                unit :int
+                put:
+                    Platform\wide_put\put(buffer at unit)
+            wide_words:
+                wide :@char
+                return: @@char
+                split:
+                    return: Platform\wide_words\split(wide)
+                block:
+                    return: Platform\wide_words\block(wide)
+            env_text:
+                table :@@char
+                name :@char
+                return: @char
+                lookup:
+                    return: Platform\env_text\lookup(table name)
             name:
                 name :@char
                 return: @char
@@ -50,11 +75,33 @@ immutable:
                     return: Platform\path_to_int\remove_file(path)
                 kind_of:
                     return: Platform\path_to_int\kind_of(path)
+                make_link:
+                    target :@char
+                    folder :int
+                    return: Platform\path_to_int\make_link(path target folder)
             path_to_char:
                 path :@char
                 return: @char
                 full_path:
                     return: Platform\path_to_char\full_path(path)
+            path_mode:
+                path :@char
+                mode :@char
+                return: @
+                open:
+                    return: Platform\path_mode\open(path mode)
+            stream_bytes_count:
+                stream :@
+                bytes :@
+                count :size_t
+                return: size_t
+                write:
+                    return: Platform\stream_bytes_count\write(stream bytes count)
+            stream_status:
+                stream :@
+                return: int
+                close:
+                    return: Platform\stream_status\close(stream)
             path_out_count:
                 path :@char
                 out_count :@size_t

@@ -1,19 +1,16 @@
-include: "<stddef.h>"
-include: "<stdio.h>"
-
 # rows: the folder and file methods of Platform, run in the run folder (the current folder of the run: the names are relative).
 # Order: remove the leftovers of an earlier run (their results are not checked), make the folder, write the file into it, kind_of of both,
 # full_path of both, remove the file, remove the folder, kind_of of both again. Exit 0 when every check passes. Otherwise the exit is the
 # sum of the bits of the failed checks, each bit added at most once:
 #      1  make_folder of the folder is not 0
-#      2  the file is not written: fopen gives 0, fwrite does not write 4 bytes, or fclose is not 0
+#      2  the file is not written: open gives 0, the write does not write 4 bytes, or the close is not 0
 #      4  kind_of of the folder is not 2 (a folder)
 #      8  kind_of of the file is not 1 (a regular file)
 #     16  full_path of the folder or of the file gives 0 (no string)
 #     32  remove_file is not 0
 #     64  remove_folder is not 0
 #    128  kind_of of the folder or of the file is not 0 after both are removed
-# The calls are the wrappers of sys.lm2: sys.platform\GROUP\METHOD(args), the group's input first in the wrapper (see README.txt).
+# The calls are the wrappers of sys.lm2: sys.platform\GROUP\METHOD(args), the group's inputs first, in their order.
 Rows:
     import: @layout
     return: int
@@ -26,12 +23,12 @@ Rows:
         made :int sys.platform\path_to_int\make_folder(folder)
         if: made != 0
             code := code + 1
-        stream :@ c.fopen(file "wb")
+        stream :@ sys.platform\path_mode\open(file "wb")
         if: stream = 0
             code := code + 2
         else:
-            written :size_t c.fwrite("rows" 1U 4U stream)
-            closed :int c.fclose(stream)
+            written :size_t sys.platform\stream_bytes_count\write(stream "rows" 4U)
+            closed :int sys.platform\stream_status\close(stream)
             if: written != 4U || closed != 0
                 code := code + 2
         folder_kind :int sys.platform\path_to_int\kind_of(folder)

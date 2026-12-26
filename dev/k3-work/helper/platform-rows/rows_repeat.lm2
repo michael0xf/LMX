@@ -1,0 +1,42 @@
+# rows_repeat: a folder made twice, and the removal of a folder that is not empty, in the run folder.
+# Order: remove the leftovers; make the folder (0); make it again (the system's EEXIST); write a file into it; remove the folder (refused,
+# the system's ENOTEMPTY); remove the file (0); remove the folder (0). Exit 0 when every check passes; else the sum of the bits:
+#      1  the first make_folder is not 0
+#      2  the second make_folder is not c.EEXIST
+#      4  the file is not written: open gives 0, the write does not write 4 bytes, or the close is not 0
+#      8  remove_folder of the folder that is not empty is 0, or is not c.ENOTEMPTY
+#     16  remove_file of the file is not 0
+#     32  remove_folder of the empty folder is not 0
+Rows:
+    import: @layout
+    return: int
+    run:
+        folder :@char "повтор-проба"
+        file :@char "повтор-проба/файл.txt"
+        code :int 0
+        sys.platform\path_to_int\remove_file(file)
+        sys.platform\path_to_int\remove_folder(folder)
+        made :int sys.platform\path_to_int\make_folder(folder)
+        if: made != 0
+            code := code + 1
+        again :int sys.platform\path_to_int\make_folder(folder)
+        if: again != c.EEXIST
+            code := code + 2
+        stream :@ sys.platform\path_mode\open(file "wb")
+        if: stream = 0
+            code := code + 4
+        else:
+            written :size_t sys.platform\stream_bytes_count\write(stream "rows" 4U)
+            closed :int sys.platform\stream_status\close(stream)
+            if: written != 4U || closed != 0
+                code := code + 4
+        refused :int sys.platform\path_to_int\remove_folder(folder)
+        if: refused = 0 || refused != c.ENOTEMPTY
+            code := code + 8
+        file_removed :int sys.platform\path_to_int\remove_file(file)
+        if: file_removed != 0
+            code := code + 16
+        folder_removed :int sys.platform\path_to_int\remove_folder(folder)
+        if: folder_removed != 0
+            code := code + 32
+        return: code

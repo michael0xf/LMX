@@ -1,0 +1,69 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# rows_links: a link to a folder and a dangling link, where the system lets them be made. Where it refuses to make a link, the row says SKIP
+# on standard output and that part is not run (the exit is 0 for it). Order: remove the leftovers; make the target folder; make the folder
+# link; kind_of of the link (2); full_path of the link and of the target (the same string); make a dangling link to a name that does not
+# exist; kind_of of it (0) and its full_path (0); remove the links (the file removal first, the folder removal where the file removal is
+# refused) and the target folder. Exit 0 when every check passes; else the sum of the bits:
+#      1  kind_of of the folder link is not 2
+#      2  full_path of the link and of the target are not the same string, or one of them is 0
+#      4  kind_of of the dangling link is not 0
+#      8  full_path of the dangling link is not 0
+#     16  a removal of a link or of the target folder fails
+#     32  the target folder is not made
+Rows:
+    import: @layout
+    return: int
+    run:
+        target :@char "ссылка-цель"
+        link :@char "ссылка-папка"
+        dangling :@char "ссылка-битая"
+        missing :@char "ссылка-нет-такой"
+        code :int 0
+        sys.platform\path_to_int\remove_file(link)
+        sys.platform\path_to_int\remove_folder(link)
+        sys.platform\path_to_int\remove_file(dangling)
+        sys.platform\path_to_int\remove_folder(target)
+        made :int sys.platform\path_to_int\make_folder(target)
+        if: made != 0
+            code := code + 32
+        linked :int sys.platform\path_to_int\make_link(link target 1)
+        if: linked != 0
+            c.printf("SKIP: the system refused the folder link (errno %d): the rows of the folder link are not run\n" linked)
+        else:
+            folder_kind :int sys.platform\path_to_int\kind_of(link)
+            if: folder_kind != 2
+                code := code + 1
+            target_full :@char sys.platform\path_to_char\full_path(target)
+            link_full :@char sys.platform\path_to_char\full_path(link)
+            if: target_full = 0 || link_full = 0
+                code := code + 2
+            else:
+                if: c.strcmp(target_full link_full) != 0
+                    code := code + 2
+            sys.memory\address\free(target_full)
+            sys.memory\address\free(link_full)
+            link_gone :int sys.platform\path_to_int\remove_file(link)
+            if: link_gone != 0
+                link_gone := sys.platform\path_to_int\remove_folder(link)
+            if: link_gone != 0
+                code := code + 16
+        dangling_made :int sys.platform\path_to_int\make_link(dangling missing 0)
+        if: dangling_made != 0
+            c.printf("SKIP: the system refused the dangling link (errno %d): the rows of the dangling link are not run\n" dangling_made)
+        else:
+            dangling_kind :int sys.platform\path_to_int\kind_of(dangling)
+            if: dangling_kind != 0
+                code := code + 4
+            dangling_full :@ sys.platform\path_to_char\full_path(dangling)
+            if: dangling_full != 0
+                code := code + 8
+            sys.memory\address\free(dangling_full)
+            dangling_gone :int sys.platform\path_to_int\remove_file(dangling)
+            if: dangling_gone != 0
+                code := code + 16
+        target_gone :int sys.platform\path_to_int\remove_folder(target)
+        if: target_gone != 0
+            code := code + 16
+        return: code

@@ -1,0 +1,46 @@
+# rows_space: the same checks as rows.lm2, with a Cyrillic folder name that has a space, and a Cyrillic file name with a space in it, in the run
+# folder. The exit bits are those of rows.lm2 (1 make_folder, 2 the file, 4 and 8 kinds, 16 full_path, 32 remove_file, 64 remove_folder,
+# 128 kinds after the removal); 0 when every check passes.
+Rows:
+    import: @layout
+    return: int
+    run:
+        folder :@char "папка проба"
+        file :@char "папка проба/файл проба.txt"
+        code :int 0
+        sys.platform\path_to_int\remove_file(file)
+        sys.platform\path_to_int\remove_folder(folder)
+        made :int sys.platform\path_to_int\make_folder(folder)
+        if: made != 0
+            code := code + 1
+        stream :@ sys.platform\path_mode\open(file "wb")
+        if: stream = 0
+            code := code + 2
+        else:
+            written :size_t sys.platform\stream_bytes_count\write(stream "rows" 4U)
+            closed :int sys.platform\stream_status\close(stream)
+            if: written != 4U || closed != 0
+                code := code + 2
+        folder_kind :int sys.platform\path_to_int\kind_of(folder)
+        if: folder_kind != 2
+            code := code + 4
+        file_kind :int sys.platform\path_to_int\kind_of(file)
+        if: file_kind != 1
+            code := code + 8
+        folder_full :@ sys.platform\path_to_char\full_path(folder)
+        file_full :@ sys.platform\path_to_char\full_path(file)
+        if: folder_full = 0 || file_full = 0
+            code := code + 16
+        sys.memory\address\free(folder_full)
+        sys.memory\address\free(file_full)
+        file_removed :int sys.platform\path_to_int\remove_file(file)
+        if: file_removed != 0
+            code := code + 32
+        folder_removed :int sys.platform\path_to_int\remove_folder(folder)
+        if: folder_removed != 0
+            code := code + 64
+        folder_gone :int sys.platform\path_to_int\kind_of(folder)
+        file_gone :int sys.platform\path_to_int\kind_of(file)
+        if: folder_gone != 0 || file_gone != 0
+            code := code + 128
+        return: code

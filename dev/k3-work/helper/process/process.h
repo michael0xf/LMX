@@ -11,5 +11,7 @@ int lmx_command_call(size_t argc, const char *argv, size_t argv_len,
                      size_t timeout_ms, size_t limit,
                      int *status, int *code, char **out, size_t *out_len, char **err, size_t *err_len,
                      char *reason, size_t reason_cap);
+void lmx_share_guard(const char *lock, const char *tmp);
+int lmx_process_id(void);
 
 #endif

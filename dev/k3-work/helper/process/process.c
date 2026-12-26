@@ -15,6 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <signal.h>
 
 #define LMX_CMD_EXITED 1
 #define LMX_CMD_SIGNALLED 2
@@ -580,6 +581,64 @@ static void win_reason(lmx_command_result *r, const char *what, DWORD err) {
     snprintf(r->reason, sizeof r->reason, "%s: %s (error %lu)", what, utf8, (unsigned long)err);
 }
 
+/* a folder of PATH is absolute when it is a drive path (X:\ or X:/) or starts with a slash or a backslash (a rooted or a UNC path); a
+   relative folder is one of the current folder, which the search never looks in */
+static int win_abs_folder(const WCHAR *a, size_t n) {
+    if (n >= 3 && ((a[0] >= L'A' && a[0] <= L'Z') || (a[0] >= L'a' && a[0] <= L'z')) && a[1] == L':' && (a[2] == L'\\' || a[2] == L'/')) return 1;
+    return n >= 1 && (a[0] == L'\\' || a[0] == L'/');
+}
+
+/* 1 when the path names a file: it exists and is not a folder */
+static int win_is_file(const WCHAR *path) {
+    DWORD attr = GetFileAttributesW(path);
+    return attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY);
+}
+
+/* The program's full path. CreateProcessW with no application name searches the current folder first, so a bare name (no backslash,
+   slash or colon) is looked for here, on PATH, folder by folder in the order of PATH: DIR\name.exe, then DIR\name. The quotes of the PATH
+   text are dropped; an empty folder and a relative one are skipped. The PATH is this process's, which CreateProcess itself reads.
+   Returns 0 with *app the malloc'd full path (*app is NULL when the name is not bare: it is then used as it is); 1 when the program is not
+   on PATH; -1 when memory runs out. */
+static int win_program_path(const char *name, WCHAR **app) {
+    WCHAR *wname = NULL, *pathv = NULL, *cand = NULL, *a, *b, *dst, *src;
+    size_t dl, nl;
+    DWORD got;
+    int rc = 1;
+    *app = NULL;
+    if (strchr(name, '\\') || strchr(name, '/') || strchr(name, ':')) return 0;
+    if (!name[0]) return 1;
+    wname = to_wide(name);
+    pathv = malloc(sizeof(WCHAR) * 32768);
+    if (!wname || !pathv) { free(wname); free(pathv); return -1; }
+    got = GetEnvironmentVariableW(L"PATH", pathv, 32768);
+    if (!got || got >= 32768) { free(wname); free(pathv); return 1; }
+    for (src = dst = pathv; *src; ++src) if (*src != L'"') *dst++ = *src;
+    *dst = 0;
+    nl = wcslen(wname);
+    cand = malloc(sizeof(WCHAR) * (32768 + nl + 8));
+    if (!cand) { free(wname); free(pathv); return -1; }
+    for (a = pathv; ; a = b + 1) {
+        for (b = a; *b && *b != L';'; ++b) {}
+        dl = (size_t)(b - a);
+        if (dl && win_abs_folder(a, dl)) {
+            size_t k;
+            for (k = 0; k < dl; ++k) cand[k] = a[k];
+            if (cand[dl - 1] != L'\\' && cand[dl - 1] != L'/') cand[dl++] = L'\\';
+            wcscpy(cand + dl, wname);
+            wcscat(cand, L".exe");
+            if (win_is_file(cand)) { rc = 0; break; }
+            wcscpy(cand + dl, wname);
+            if (win_is_file(cand)) { rc = 0; break; }
+        }
+        if (!*b) break;
+    }
+    if (rc == 0) { *app = cand; cand = NULL; }
+    free(cand);
+    free(wname);
+    free(pathv);
+    return rc;
+}
+
 /* the environment block of the child: the inherited names but those set or unset, then the names set (wide, double-NUL ended) */
 static WCHAR *win_env_block(size_t envc, WCHAR **sn, WCHAR **sv, size_t unsetc, WCHAR **un) {
     WCHAR *inherited = GetEnvironmentStringsW(), *row;
@@ -657,7 +716,7 @@ static DWORD WINAPI win_write_main(LPVOID arg) {
 int lmx_command_run(const lmx_command_spec *s, lmx_command_result *r) {
     const char **argv_items = NULL, **env_items = NULL, **unset_items = NULL;
     WCHAR **sn = NULL, **sv = NULL, **un = NULL;
-    WCHAR *cmdline = NULL, *envb = NULL, *folder = NULL;
+    WCHAR *cmdline = NULL, *envb = NULL, *folder = NULL, *app = NULL;
     wbuf cl = {NULL, 0, 0};
     HANDLE in_r = NULL, in_w = NULL, out_r = NULL, out_w = NULL, err_r = NULL, err_w = NULL, job = NULL;
     HANDLE threads[3] = {NULL, NULL, NULL};
@@ -766,8 +825,14 @@ int lmx_command_run(const lmx_command_spec *s, lmx_command_result *r) {
     siex.StartupInfo.hStdOutput = out_w;
     siex.StartupInfo.hStdError = err_w;
     siex.lpAttributeList = attrs;
+    /* the program: a bare name is looked for on PATH (win_program_path); a name that is not there fails the start as a refused CreateProcessW does */
+    {
+        int found = win_program_path(argv_items[0], &app);
+        if (found < 0) { snprintf(r->reason, sizeof r->reason, "call: no memory"); goto finish; }
+        if (found > 0) { win_reason(r, "not started", ERROR_FILE_NOT_FOUND); goto finish; }
+    }
     /* suspended until the job holds it: the tree of the child is then in the job from its first instruction */
-    if (!CreateProcessW(NULL, cmdline, NULL, NULL, TRUE,
+    if (!CreateProcessW(app, cmdline, NULL, NULL, TRUE,
                         CREATE_SUSPENDED | CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW | EXTENDED_STARTUPINFO_PRESENT,
                         envb, folder, &siex.StartupInfo, &pi)) {
         win_reason(r, "not started", GetLastError());
@@ -857,6 +922,7 @@ finish:
     free(cmdline);
     free(envb);
     free(folder);
+    free(app);
     free(cl.p == cmdline ? NULL : cl.p);
     for (i = 0; i < s->envc; ++i) { free(sn ? sn[i] : NULL); free(sv ? sv[i] : NULL); }
     for (i = 0; i < s->unsetc; ++i) free(un ? un[i] : NULL);
@@ -878,6 +944,74 @@ finish:
 }
 
 #endif /* _WIN32 */
+
+/* The share guard (lmx_share_guard, for the share program): it takes the signals of the shell's traps in tools/k3_share.sh (HUP 129, INT 130,
+   TERM 143). A handler only stores the number of the signal. lmx_share_check runs twice in lmx_command_call: right before a child starts and
+   right after it has finished and been reaped. If a signal is pending it removes the temporary index and the lock, then ends the program
+   with the trap's status. No child is ended here: the shell runs its trap after the foreground command, and so does this. */
+static volatile sig_atomic_t lmx_share_sig = 0;
+static char *lmx_share_lock = NULL;
+static char *lmx_share_tmp = NULL;
+
+static void lmx_share_handler(int sig) {
+    lmx_share_sig = (sig_atomic_t)sig;
+}
+
+void lmx_share_guard(const char *lock, const char *tmp) {
+    free(lmx_share_lock);
+    free(lmx_share_tmp);
+    lmx_share_lock = lock ? strdup(lock) : NULL;
+    lmx_share_tmp = tmp ? strdup(tmp) : NULL;
+    signal(SIGINT, lmx_share_handler);
+    signal(SIGTERM, lmx_share_handler);
+#ifdef SIGHUP
+    signal(SIGHUP, lmx_share_handler);
+#endif
+}
+
+#if defined(_WIN32)
+#include <direct.h>
+#include <io.h>
+#endif
+
+/* the status of the shell's trap for a signal the guard takes */
+static int lmx_share_status(int sig) {
+#ifdef SIGHUP
+    if (sig == SIGHUP) return 129;
+#endif
+    if (sig == SIGINT) return 130;
+    if (sig == SIGTERM) return 143;
+    return 128 + sig;
+}
+
+static void lmx_share_check(void) {
+    int sig = (int)lmx_share_sig;
+    if (!sig) return;
+    if (lmx_share_tmp) {
+#if defined(_WIN32)
+        _unlink(lmx_share_tmp);
+#else
+        unlink(lmx_share_tmp);
+#endif
+    }
+    if (lmx_share_lock) {
+#if defined(_WIN32)
+        _rmdir(lmx_share_lock);
+#else
+        rmdir(lmx_share_lock);
+#endif
+    }
+    _exit(lmx_share_status(sig));
+}
+
+/* the number of this process: getpid, or GetCurrentProcessId on Windows */
+int lmx_process_id(void) {
+#if defined(_WIN32)
+    return (int)GetCurrentProcessId();
+#else
+    return (int)getpid();
+#endif
+}
 
 /* The flat form of lmx_command_run, for the LMX package process.lm2, which packs the texts (once) and passes plain values and addresses.
    out and err come back as malloc'd blocks that the caller frees with free() (as c.free in LMX); reason is written into reason_cap bytes.
@@ -908,7 +1042,9 @@ int lmx_command_call(size_t argc, const char *argv, size_t argv_len,
     s.has_input = has_input;
     s.timeout_ms = timeout_ms;
     s.limit = limit;
+    lmx_share_check();   /* right before the child starts: a signal that came before ends the program here, and no child is started */
     rc = lmx_command_run(&s, &r);
+    lmx_share_check();   /* right after the child has finished and been reaped: a signal that came meanwhile ends the program now */
     if (reason && reason_cap) snprintf(reason, reason_cap, "%s", r.reason);
     if (rc != 0) {
         lmx_command_free(&r);

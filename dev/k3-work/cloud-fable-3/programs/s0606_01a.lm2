@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:606: «f(1 + (v := 2) + 3) supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged.»
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+Probe:
+    return: int
+    run:
+        v :int 5
+        a :int F\sum(1 + (v := 2) + 3)
+        if: a != 62
+            return: 1
+        if: v != 5
+            return: 2
+        return: 0

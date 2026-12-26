@@ -130,6 +130,10 @@ rule_s0493_01a	../programs/rules/s0493_01a.lm2	Probe\run	0	LMX_semantics.en.md:4
 rule_s0493_01a_interpreted	../programs/rules/s0493_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0506_01a	../programs/rules/s0506_01a.lm2	Probe\run	0	LMX_semantics.en.md:506: `data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. … `data := p` is valid for a mutable variable.
 rule_s0506_01a_interpreted	../programs/rules/s0506_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0575_01a	../programs/rules/s0575_01a.lm2	Probe\run	0	LMX_semantics.en.md:575: таблица :575-582: `-2 ** 2` gives −4; `(-2) ** 2` 4; `2 ** 3 ** 2` 512; `2 * 3 ** 2` 18; `2 ** 3 * 4` 32
+rule_s0575_01a_interpreted	../programs/rules/s0575_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0602_01a	../programs/rules/s0602_01a.lm2	Probe\run	0	LMX_semantics.en.md:602: When `v := expression` forms the entire argument, the call supplies input `v` by name.
+rule_s0602_01a_interpreted	../programs/rules/s0602_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

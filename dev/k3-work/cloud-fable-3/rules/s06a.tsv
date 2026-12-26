@@ -1,0 +1,25 @@
+rule	line	phrase	program	expected	note
+s0531_1	531	Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents.	-	-	не моя область: записи, равные по смыслу, ведёт cloud-fable-1 (72 записи одной программы)
+s0533_1	533	Unused inputs remain unevaluated.	-	-	отложено: 6.2.3 и 7.6.2
+s0542_1	542	When Expression is evaluated, the grouper removes single-element wrappers: `(((1)))` yields `1`, while `(((1 2 3)))` yields `(1 2 3)`.	books:s0536/01	-	
+s0542_2	542	An empty group also remains a separate occurrence.	books:s0536/02	-	
+s0542_3	542	This rule does not turn a typed Array with one element into a scalar.	s0126_02b	0	
+s0547_1	547	LMX precedence extends C: every operation with a C counterpart keeps that operation's relative precedence and associativity.	s0547_02a	0	строки таблицы :549-564 над местами; случайные выражения без скобок ведёт cloud-fable-1. Интерпретатор: «an operation of this sign is not interpreted yet»
+s0547_2	547	`==` itself is not an LMX operation, and the translator refuses it.	s0547_01a	отказ	отказывает читатель текста: «`==` is no operator of LMX» (код 9)
+s0563_1	563	Conditional `? :`: Right; consume only the selected branch	books:s0536/03	-	правая ассоциативность: s0547_02a
+s0566_1	566	LMX has no C comma operator; `=` means comparison and `:=` means assignment.	s0566_01a	отказ	
+s0566_2	566	A modified operation retains its base operation's precedence, associativity and way of attaching to arguments.	-	-	отложено: 6.2.4 (модификатор глубины)
+s0571_1	571	The equal power threshold on the right makes power right-associative.	books:s0569/01	-	
+s0573_1	573	Power follows call/index/field selection and precedes multiplication.	books:s0569/02	-	
+s0575_1	575	таблица :575-582: `-2 ** 2` gives −4; `(-2) ** 2` 4; `2 ** 3 ** 2` 512; `2 * 3 ** 2` 18; `2 ** 3 * 4` 32	s0575_01a	0	литералы, считает построитель; степень над местами ведёт mac-numbers
+s0584_1	584	The selected operation's numeric contract determines negative or fractional powers, exceptional values and conversion.	-	-	не моя область: mac-numbers
+s0592_1	592	`1 + (v := 2) + 3`: result 6, new v 2. `v := 2 - 3`: −1, −1	s0592_01a	0	интерпретатор: «an operation of this sign is not interpreted yet»
+s0595_1	595	Each reached operation occurrence runs once during one dynamic evaluation. Its consumer receives the retained result, not a later reread of a place that may have changed.	s0128_03a	0	
+s0595_2	595	Plain reads do not search for later assignments: `v := v + 1` reads the prior v on the right, and `10 * 2 + 3` remains 23.	books:s0586/01	-	
+s0597_1	597	Neither `0 && (x := 1)` nor `1 || (x := 1)` writes x.	s0592_01a	0	
+s0602_1	602	When `v := expression` forms the entire argument, the call supplies input `v` by name.	s0602_01a	0	
+s0604_1	604	Parentheses around one expression do not change it: `f((v := e))` is `f(v := e)`, and it is an error if `f` has no input `v`.	s0602_01b	отказ	
+s0606_1	606	For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged.	s0606_01a	0	переводчик пишет 2 в `v` вызывающего, вызов берёт своё умолчание. Письмо от 13:59
+s0608_1	608	A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value.	books:s0599/01	-	
+s0608_2	608	An ordinary `Producer()` actual remains a call.	books:s0599/02	-	
+s0610_1	610	In `while ((c := getchar()) != EOF)`, each condition check calls getchar once, stores its result in c and compares that same result. With A, B, EOF there are three reads and two body executions	s0610_01a	0	интерпретатор: «an operation of this sign is not interpreted yet»

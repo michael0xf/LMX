@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:547-564, the table of priorities over places: assignment and the conditional associate to the right; shift is weaker than
+# addition, comparison than shift, equality than comparison; & then ^ then |; && then ||
+Probe:
+    return: int
+    run:
+        one :int 1
+        zero :int 0
+        two :int 2
+        a :int 0
+        b :int 0
+        a := b := 7
+        if: a != 7 || b != 7
+            return: 1
+        if: (zero ? 1 : one ? 2 : 3) != 2
+            return: 2
+        if: (one << two + one) != 8 || (one < two = one) != 1
+            return: 3
+        if: (6 & 3 ^ one | 8) != 11 || (one || zero && zero) != 1
+            return: 4
+        if: (-two * 3 + !zero) != -5
+            return: 5
+        return: 0

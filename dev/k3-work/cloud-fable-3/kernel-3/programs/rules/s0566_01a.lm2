@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:566: «LMX has no C comma operator»: (1, 2) is a group of two values and no one number, a refusal is due
+Probe:
+    return: int
+    run:
+        x :int (1, 2)
+        return: x

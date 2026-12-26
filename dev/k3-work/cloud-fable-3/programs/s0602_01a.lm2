@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:602: «When v := expression forms the entire argument, the call supplies input v by name»
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+Probe:
+    return: int
+    run:
+        v :int 5
+        if: F\sum(6, v := 2) != 62
+            return: 1
+        if: F\sum(v := 3, x := 4) != 43
+            return: 2
+        if: v != 5
+            return: 3
+        return: 0

@@ -1,5 +1,6 @@
 # apply.py KERNELFOLDER (26 December 2026, mac-sonnet; over 223 and the shares of texts owner-active, array-forms, reader-doors, array-group). writer.lm2.
 # THE WRITER OF sys.toLmx: what it writes reads back to the same graph (cloud-opus-3, FINDS.md 8-10 and 14). NOT PROVEN yet.
+# The heads written with a colon (colon_headed: 8.4 `[]a:`, `@[]@:`) are mac-numbers' place and are not touched here.
 import sys, os
 
 
@@ -111,14 +112,60 @@ lay('writer.lm2', '''                if: Printer\\arena_place\\field(arena cells
                     return
                 Printer\\state_word\\write(state\\page ",")
 ''')
-# FINDS 8.4: a head that begins with a square (`[]a:`) is written with its colon under another head too
-lay('writer.lm2', '''                if: Printer\\arena_place\\field(arena parts) = Printer\\field\\group
-                    return: 1
-''', '''                if: Printer\\arena_place\\field(arena parts) = Printer\\field\\group || Printer\\arena_place\\field(arena parts) = Printer\\field\\square
-                    return: 1
-''')
 # FINDS 8.5: the steps of a TYPE path are atoms `\`; a value that begins with `\` is no step, so the body below does not move to the value's line
 lay('writer.lm2', '''                while: at + 1U < length(list) && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "\\\\") != 0
 ''', '''                while: at + 1U < length(list) && Printer\\arena_place\\field(arena cells + at) = Printer\\field\\atom && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "\\\\") != 0
+''')
+# FINDS 8.3: after a glued `@` the first bracket is the form's own, so an operand that is a group gets a second pair
+lay('writer.lm2', '''                if: kind = Printer\\field\\skip && at + 1U != length(parent\\node)
+''', '''                if: use = Writer\\use\\prefix && kind = Printer\\field\\group
+                    of_sign :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) parent\\node))
+                    if: of_sign != 0 && length(of_sign) = 1U && Printer\\arena_name_word\\equals(arena of_sign "@") != 0
+                        Printer\\state_word\\write(state\\page "(")
+                        form\\flags := Writer\\flag\\bracket
+                        form\\outer := parent\\node
+                        form\\stopped := 0
+                        return
+                if: kind = Printer\\field\\skip && at + 1U != length(parent\\node)
+''')
+# FINDS 8.1: after the value of a declaration a deeper line is read as a group. So only a body (a group, a comment) goes below the value; where further plain cells
+# follow the value, the value goes below the TYPE with them (`x :int` over `5`, `6`), as the source that makes such cells writes it
+lay('writer.lm2', '''                        if: at > Writer\\arena_list_to_size_t\\valued(state\\page\\arena form\\node)
+                            Printer\\state_column\\newline(state\\page form\\column + 4U)
+                            return
+''', '''                        valued_at :size_t Writer\\arena_list_to_size_t\\valued(state\\page\\arena form\\node)
+                        body_cells :@@ (cast: (@@) form\\node\\storage)
+                        value_at :size_t valued_at
+                        if: value_at < length(form\\node) && Printer\\arena_place\\field(state\\page\\arena body_cells + value_at) = Printer\\field\\atom
+                            colon_word :@KernelLmx Names\\arena_slot\\lookup(state\\page\\arena body_cells + value_at)
+                            if: colon_word != 0 && Printer\\arena_name_word\\equals(state\\page\\arena colon_word ":") != 0
+                                value_at := value_at + 1U
+                        plain_after :int 0
+                        each :size_t value_at + 1U
+                        while: each < length(form\\node)
+                            of_each :int Printer\\arena_place\\field(state\\page\\arena body_cells + each)
+                            if: of_each != Printer\\field\\group && of_each != Printer\\field\\comment && of_each != Printer\\field\\string_mark && of_each != Printer\\field\\skip
+                                plain_after := 1
+                            each := each + 1U
+                        if: plain_after != 0 && at >= value_at
+                            Printer\\state_column\\newline(state\\page form\\column + 4U)
+                            return
+                        if: at > valued_at
+                            if: state\\walk\\kind = Printer\\field\\group || state\\walk\\kind = Printer\\field\\comment || Printer\\arena_place\\field(state\\page\\arena body_cells + (at - 1U)) = Printer\\field\\group || Printer\\arena_place\\field(state\\page\\arena body_cells + (at - 1U)) = Printer\\field\\comment
+                                Printer\\state_column\\newline(state\\page form\\column + 4U)
+                                return
+''')
+# FINDS 8.1: what follows a `:` of a declaration is glued to it, its value as its TYPE (`a :int :x`)
+lay('writer.lm2', '''                    if: at != 0U && (form\\flags & Writer\\flag\\glued) = 0 && (role != Writer\\role\\declaration || (at != 1U && Writer\\state_to_int\\mark(state) = 0))
+                        Printer\\state\\space(state\\page)
+''', '''                    if: at != 0U && (form\\flags & Writer\\flag\\glued) = 0 && (role != Writer\\role\\declaration || (at != 1U && Writer\\state_to_int\\mark(state) = 0))
+                        glue :int 0
+                        if: role = Writer\\role\\declaration
+                            marks :@@ (cast: (@@) form\\node\\storage)
+                            before_word :@KernelLmx Names\\arena_slot\\lookup(state\\page\\arena marks + (at - 1U))
+                            if: before_word != 0 && Printer\\arena_name_word\\equals(state\\page\\arena before_word ":") != 0 && Printer\\arena_place\\field(state\\page\\arena marks + (at - 1U)) = Printer\\field\\atom
+                                glue := 1
+                        if: glue = 0
+                            Printer\\state\\space(state\\page)
 ''')
 print('roundtrip laid')

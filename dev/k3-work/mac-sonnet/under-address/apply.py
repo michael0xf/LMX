@@ -97,8 +97,8 @@ lay('walk.lm2', '''                            if: Walk\\state_pointer_value_to_
                                 if: addressed_node != 0
                                     record_under := addressed_node
 ''')
-lay('walk.lm2', '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (Printer\\arena_place\\field(arena operands) = Printer\\field\\frame || Walk\\state_local_to_ref_lmx\\pointed(state operands) != 0)))
-''', '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (Printer\\arena_place\\field(arena operands) = Printer\\field\\frame || Walk\\state_local_to_ref_lmx\\pointed(state operands) != 0 || Walk\\state_element_to_int\\structure(state operands) != 0)))
+lay('walk.lm2', '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (length_bare != 0 || Printer\\arena_place\\field(arena operands) = Printer\\field\\frame || Walk\\state_local_to_ref_lmx\\pointed(state operands) != 0)))
+''', '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (length_bare != 0 || Printer\\arena_place\\field(arena operands) = Printer\\field\\frame || Walk\\state_local_to_ref_lmx\\pointed(state operands) != 0 || Walk\\state_element_to_int\\structure(state operands) != 0)))
 ''')
 lay('walk.lm2', '''                    named_record :@KernelLmx 0
                     if: frame_operand != 0 && Walk\\lmx_text_to_int\\among(name "length") != 0 && Walk\\arena_slot_to_int\\path(arena operands) != 0

@@ -1,0 +1,72 @@
+include: "<stddef.h>"
+
+# WriterReadsBack (mac-sonnet, 26 December 2026; cloud-opus-3, FINDS 8 and 14): what the writer of sys\toLmx writes is the expected text, and that text reads
+# back. 0 where all is so, the number of the failed pair otherwise
+WriterReadsBack:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        if: WriterReadsBack\arena_source_expected\same(arena "good: (-2) ** k + 10\n" "good: (-2) ** k + 10") = 0
+            return: 2
+        if: WriterReadsBack\arena_source_expected\same(arena "y: (-2)\\x\n" "y: (-2)\\x") = 0
+            return: 3
+        if: WriterReadsBack\arena_source_expected\same(arena "Box:\n    x :int 5\n        y :int 6\n        z :int 7\n" "Box:\n    x :int 5\n        y :int 6,\n        z :int 7\n        ") = 0
+            return: 4
+        if: WriterReadsBack\arena_source_expected\same(arena "Box:\n    x :int 5\n        # note\n        y :int 6\n" "Box:\n    x :int 5\n        # note\n        y :int 6\n        ") = 0
+            return: 5
+        if: WriterReadsBack\arena_source_expected\same(arena "# note\n- b\n" "# note\n- b") = 0
+            return: 6
+        if: WriterReadsBack\arena_source_expected\same(arena "x: @((a))\n" "x: @((a))") = 0
+            return: 7
+        if: WriterReadsBack\arena_source_expected\same(arena "x: @((a + b))\n" "x: @((a + b))") = 0
+            return: 8
+        if: WriterReadsBack\arena_source_expected\same(arena "a :a :a\n" "a :a :a") = 0
+            return: 9
+        if: WriterReadsBack\arena_source_expected\same(arena "x :int\n    5\n    6\n" "x :int\n    5\n    6") = 0
+            return: 10
+        if: WriterReadsBack\arena_source_expected\same(arena "a :int \\x\n    b\n" "a :int \\x\n    b") = 0
+            return: 11
+        return: 0
+    arena_source_expected:
+        arena :@KernelArena
+        source :@char
+        expected :@char
+        return: int
+        same:
+            one :@KernelLmx WriterReadsBack\arena_source\built(arena source)
+            if: one = 0
+                return: 0
+            printed :@KernelLmx Writer\arena_structure\text(arena one)
+            if: printed = 0
+                return: 0
+            copied :@char (cast: (@char) Memory\count_size\allocate(length(printed) + 1U 1U))
+            if: copied = 0
+                return: 0
+            Memory\destination_source_count\copy(copied (cast: (@char) printed\storage) length(printed))
+            copied[length(printed)] := '\0'
+            if: Memory\text\measure(expected) != length(printed) || Memory\left_right_count\compare(copied expected length(printed)) != 0
+                Platform\text\line("the written text is not the expected one")
+                Platform\text\line(copied)
+                return: 0
+            two :@KernelLmx WriterReadsBack\arena_source\built(arena copied)
+            if: two = 0
+                return: 0
+            again :@KernelLmx Writer\arena_structure\text(arena two)
+            if: again = 0 || length(again) != length(printed) || Memory\left_right_count\compare((cast: (@char) again\storage) (cast: (@char) printed\storage) length(printed)) != 0
+                return: 0
+            return: 1
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+end: WriterReadsBack

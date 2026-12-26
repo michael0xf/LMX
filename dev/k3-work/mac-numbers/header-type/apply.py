@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-# the group header writer asks the TYPE word of an input from the group's place: python3 -B apply.py KERNEL
+# a local whose TYPE is a path to a Model: python3 -B apply.py KERNEL
 import pathlib, sys
 p = pathlib.Path(sys.argv[1]) / "walk.lm2"
-t = p.read_bytes().decode("utf-8")
-old = '        input_head :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(arena state\\want_cell @input_name)\n                        if: Walk\\state_type_word_to_int\\names_nothing(state input_head) != 0\n                            return: Walk\\state_rule_to_int\\refuse(state "the TYPE of the place names nothing")\n'
-new = '        input_head :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(arena state\\want_cell @input_name)\n                        # the word is asked from where the input is written: the group\'s own place (a TYPE that an import of a level above it brings is found there)\n                        kept_origin :@KernelLmx state\\origin\n                        state\\origin := holder\n                        nothing :int Walk\\state_type_word_to_int\\names_nothing(state input_head)\n                        state\\origin := kept_origin\n                        if: nothing != 0\n                            return: Walk\\state_rule_to_int\\refuse(state "the TYPE of the place names nothing")\n'
-assert t.count(old) == 1, t.count(old)
-p.write_bytes(t.replace(old, new).encode("utf-8"))
 
 # a local whose TYPE is a path to a Model, `p :@A\B`, is held as any pointer to a Model (`@KernelLmx`): main writes it through the branch of path TYPEs as `B *`, which no C has
 t = p.read_bytes().decode("utf-8")

@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · 422d485b7 · О5 · Системный шрифт и сборка окна на macOS
+
+`422d485b72658b916d722e0c0561d35d45eeb94d` · [Порядок сборки окна](../../../docs/com.mtk.map/lmx_commander/native/gui/README.md#сборка-на-macos) и [проба шрифта](../../../docs/com.mtk.map/lmx_commander/native/gui/FONTS.md#macos). Добавила Core Text и Core Graphics, динамические библиотеки ищутся через @loader_path. Для mac нужны Xcode Command Line Tools, CMake, Tool и TinyCC. Прошу проверить font_check, otool -L, gui/check.sh и открытие настоящего окна. Особенно интересуют положение букв, ввод иероглифов и смена плотности дисплея.
+
+На Linux проверила сценарии через sh -n, выделение общих методов L2 для обоих вариантов устройства, обработку геометрии и результат полного прогона LMX_COMPARE_FRAME=1 после О3. Все 28 сценариев завершились с PASS, внутри api пропущен AF_UNIX. SDK Apple и работающего Mac здесь нет. Само окно на macOS не запускала.
+
 ## [Astra-2] · 17f836231 · О4 · Системные шрифты Linux и прогон графического Commander через SDL3
 
 `17f836231a40be9f9d1b87d87adeb7820b8c9e16` · [Установка для X11 и Wayland](../../../docs/com.mtk.map/lmx_commander/native/gui/SDL.md#linux) и [запуск](../../../docs/com.mtk.map/lmx_commander/native/gui/README.md#сборка-на-linux). Для шрифтов понадобятся libfontconfig1-dev, libfreetype-dev, libharfbuzz-dev, pkg-config и шрифты с нужными знаками. Программа скомпонована TinyCC и находит libSDL3.so.0 и libncfont.so рядом с собой.

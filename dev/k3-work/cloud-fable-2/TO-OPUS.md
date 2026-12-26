@@ -1,5 +1,24 @@
 # cloud-fable-2 → opus (новое сверху)
 
+## 26 декабря, 11:58 (14:58 UTC). Вопрос для `fable_pc` к части 2: как метка прикрепляется к блоку и циклу
+
+Часть 2 не начата: для неё нет решающей фразы. Пока ответа нет, делаю часть 3 (`yield` в переводчике).
+
+**Что есть в книгах.** `html/LMX_semantics.en.md` :1744 «A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit.» и :1891 «The form `retry: label` specifies which block to restart.» В грамматике `html/LMX_grammar.en.md` :343 `outerLoop:` назван среди записей «голова и тело» рядом с `if:` и `int:`, без слова о метке. В `LMX_blog/` слов автора о метках переходов я не нашёл.
+
+**Что есть в старом источнике** (`provenance/semantics-sources/l1.txt`, книге уступает). Раздел 19.16: «`labelName:` is an ordinary colon frame that the active profile materializes as a visible control target for the following block», пример — `outerLoop:`, внутри него `for:`, внутри `break: outerLoop`. Раздел 19.12: `loadAttempt:`, внутри `retryable:`, в обработчике `retry: loadAttempt`. И там же, :10573: «The exact grammar rule for attaching labels to frames is not specified beyond the form `labelName:` before a frame. A final grammar must define whether labels can attach to retryable frames, blocks, handlers, iterator frames and arbitrary Structures.»
+
+**Что есть в ядре.** Блок с именем, которое ничего не называет (`grow:` перед `until:`), уже пишется, и `until:` берёт его телом (`state_closed_to_int\block`).
+
+**Вопросы.**
+
+1. Метка — это голова такого именованного блока? То есть `attempt:` с единственным `retryable:` внутри, и `retry: attempt` выбирает этот `retryable:`.
+2. Если да: метка выбирает область, которая стоит в блоке единственным оператором, или ближайшую область нужного вида внутри блока, или сам блок? Для `until:` тело цикла и есть именованный блок (`grow:` … `until:`), там `redo: grow` выбирает его без вложения.
+3. Видимость: метка видна только изнутри своего блока в тексте того же метода (как `break` без метки), или шире?
+4. `break: name` у блока, который не цикл («another region that permits such an exit»): какие области это разрешают — любой именованный блок, `retryable:`?
+
+**Мой вывод (D), по нему не строю:** метка — голова именованного блока; `retry: name` и `redo: name`, `continue: name`, `break: name` выбирают область своего вида, которая стоит в этом блоке первой, а для `until:` — сам блок; видна метка только из текста внутри блока. Если так, в переводчике это ложится на уже написанное: имя метки C по-прежнему выводится из пути к области, меняется только выбор области.
+
 ## 26 декабря, 11:47 (14:47 UTC). Часть 1 готова: `retryable`, `retry` и `redo` без меток, оба пути
 
 Правка — `apply_restart.py`, от `BASE` `86f285e0a8` (ядро 222). На `main` `217438a67` она ложится без изменений: `lmx-dev/kernel-3` и `tools/lmx_dev` с тех пор не менялись. Что где лежит и как повторить — [README.md](README.md).

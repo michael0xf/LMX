@@ -1250,3 +1250,92 @@ interpreter, builder, graph, native_rows) asks only the KIND of the field and pa
 documentation and of the agents and the catalogue package read none; no test compares a print of the kernel with
 comments. Not looked at: a Mix anchor or a diagnostic that quotes such a node. So the loss is one: an agent that
 prints a kernel method out of a running program sees it without its comment and finds it in src/.
+
+**The count α/β/γ and the rule for the builder (coder, table of 217, 981 rows, his count; ruled 25 Dec, D mine).**
+Records in the table: owed 37, aimed 10 (all aimed agree with F); the kernel has none. Records whose target stands
+lower than the asker: α 0; β 1 — to_lmx_forward (`Root:` / `p :@B 0`, `B:` below); γ 2 — pointer_path_nested
+(`Rings: Left: Under: other :@Right 0`, `Right:` below on the level of Rings) and to_lmx_nested_refused
+(`Root: A: next :@B 0`, `B:` below). All three are our own tests on a bare forward TYPE name. So the restriction is
+nearly free, and the builder follows the book.
+The builder's view through F: what is read so far — on its own level the cells before the asker, on each
+enclosing level the cells before the one that holds it (γ is β one level up; the builder reads the text once);
+inside a method the method's level and those above whole (:905), a lower target completed at the end; an explicit
+path whose first segment is available reaches a later field and is completed at the end (:908, :489) — the author's
+condition 3 and the book's own way to refer forward; a level with an import on the way is «not static».
+The three tests keep their purpose and take the book's writing: `p :@Root\B 0`, `other :@Rings\Right 0`,
+`next :@Root\B 0`. A bare forward name is not refused by the builder (it checks nothing) but left as written;
+whether the program then works is the translator's, which sees a level whole today — a line of the list of
+divergences (rule :1522, expected a refusal of the resolution, observed both roads), not a green row.
+Also from coder: names of the language (`Thread`, `Message`) now pass by the kernel's modules (an error of F); a
+place declared lower than the asker is not seen; two records of thread_names on a level with an import are no
+longer built — asked whether that row still passes and whether its print changes.
+A change of the builder's behaviour: a step of its own for Opus — the kernel's C byte-equal, the table, the three
+rewritten tests, the number of rows whose printed graph changes.
+
+**thread_names and the names of the language (coder's answers, 25 Dec; ruled, D mine; the walk not opened here).**
+With the builder's retreat before an import, thread_names is refused at translation (15, «an input of the group has
+no TYPE text … at the name w»): the translator takes the TYPE text of the input `w :@Thread` from the RECORD the
+builder makes, and under `import: @layout` the record is gone. coder tried a special reading of the import's
+operands for `Thread` and `Message` in the builder's view. Ruled: no — a rule for one kind of name. What the row
+shows is the translator's dependence on the builder's record. For `x :@KernelLmx 0` under the same import it does
+not depend on it (1 904 such places in the kernel, no records), so the road «a declaration as written → the
+translator finds the TYPE» exists and lacks only the name of the language, which F now has («one's own, then the
+language's»). So: a name of the language is F's last answer after own and imported names for ANY asker; where the
+builder left a declaration as written the translator asks F itself; the builder under an import stays «not static»
+for names of the language too (an import may give a library's `Message`). Order: first the translator stops needing
+the record (judge: thread_names passes without it), then the record stops being built. Until then the builder
+builds those two as today.
+to_lmx_nested_refused: the PRINT refuses, rightly — a pointer whose target cannot be named in the printed text so
+that the text reads back (a bare forward name does not read back as a reference: the same law from the other side).
+The test is split, not rewritten: (a) a target inside the printed Structure named by a path from the common
+ancestor (`@Root\B`) prints and reads back to the same graph; (b) a target with no common name in the printed text
+is refused by words, as today.
+
+**WITHDRAWN the same evening: the diagnosis of thread_names above.** coder: with the records of `Thread` and
+`Message` built as today the row is STILL refused (15); his hypothesis «the translation fails because those records
+are gone» was wrong, the cause is unknown and he is bisecting; item 26 is not laid until it is found. So my
+«what the row shows is the translator's dependence on the builder's record» and the two-step order built on it are
+withdrawn — a ruling on a hypothesis, not on lines I read. What stands, whatever the cause: no special reading of
+an import's operands for two names in the builder's view; a name of the language is F's last answer after own and
+imported names for any asker.
+
+**The builder and an import on the way: my rule was too strict — corrected (25 Dec, late; coder's program).** Both
+of coder's letters on thread_names were void (his trial translated another tree's kernel with the new tool); with
+his own tree the row passes. The real break is elsewhere: `RecordHolder:` / `import: @layout` /
+`p :@RecordModel 0`, read as `RecordHolder\p` from another method — on main it translates and answers 0; with «a
+level with an import is always not static» the translation is refused (15, «the field is a declaration that is not
+one record p»). `RecordModel` is not brought by that import, and today's builder therefore makes the record.
+What I wrote too strictly: «even where that import would not give the name — to know, one must execute it». Not so
+for a source written statically: `@layout` is a Structure whose root level lies in the graph as written, and to
+READ whether it declares a name is not to execute the operator. The author's words forbid putting into the graph
+what was obtained THROUGH an import. The rule, which is what today's builder and the translator do:
+- the import's source is written statically and its written root level does NOT declare the name — the import is
+  passed by and the climb goes on; a record is made where the name is found higher, back and up;
+- the source declares the name, or cannot be read statically (a value of the run) — «not static», as written;
+- a record THROUGH an import, aimed at something found in its source, is never made.
+A mutation of the source at run does not undo this: every static record is computed by the text as written (the
+four conditions in general). So the step of item 26 changes no behaviour, and the order «the translator first» is
+not needed for it. Proof: the kernel's C byte-equal, every row as on main, owed 37 and aimed 10 as before, and
+`RecordHolder` as a row — the guard of this rule. Still as before: a field of the graph whose TYPE is a name that
+comes from an import of its own level gets no record and its read by path is refused by words.
+
+**V6, and what the step is (coder, 25 Dec, late).** «A source that cannot be read → not static» breaks
+`RecordHolder` too, at RUN (p not null, exit 3): `@layout` is a module of the kernel, and since 218 a product that
+starts by its own text has no kernel graph, so at its start the source is ABSENT, F says «cannot be read», and no
+record is made — while today's builder takes an absent source for one that does not bring the name. So the step of
+item 26 is strictly «the builder asks F, behaviour unchanged»: at a level with an import today's question by
+today's reader (`imported`) — brings: «not static»; does not bring, or the source is absent: climb on. My clause
+about an unreadable source is withdrawn from this step. Never a record THROUGH an import: that stays.
+The finding beside it, for Opus and fifth and not coder's step: the graph built at an own start is not built in
+the world the translator saw (the kernel's modules are absent), so a static decision that depends on a kernel
+module's content can differ between translation and start — in one case: a Structure of the program's own, higher,
+with a name the kernel module also brings (the translator: «not static»; the own start: a record aimed at the
+program's own). Rule: the graph built at a start is the graph the program was translated against. A row for the
+list of divergences; no product of the table does it.
+
+**V6 proven by its conditions (coder, 26 Dec, his runs).** Over the table of 218 (1015 rows: translated 903,
+refused as the table says 112, others 0): `owed` 37, `aimed` 10; F against today's builder asked at EVERY question,
+not only where a record is made — 0 differences. The kernel's C byte-equal over 218 and over the build of 219. The
+row `record_under_import` stands in his folder. The C and the whole acceptance over main 219 are running; the
+share goes to Opus after it. Item 26 as «the builder asks F, behaviour unchanged» is then done; the narrowing by
+the book (forward targets: α 0, β 1, γ 2) is a separate step by Opus's order.

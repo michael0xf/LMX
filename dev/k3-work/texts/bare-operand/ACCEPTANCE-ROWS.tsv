@@ -5,3 +5,4 @@ bare_beside_narrower	../programs/bare_beside_narrower.lm2	BareBesideNarrower\run
 bare_beside_bare	../programs/bare_beside_bare.lm2	BareBesideBare\run	refused:15	two values found by name in one operation: nothing states a TYPE
 bare_beside_zero	../programs/bare_beside_zero.lm2	BareBesideZero\run	1	a Structure found by name is an address and not 0
 bare_input_positive	../programs/bare_input_positive.lm2	BareInputPositive\run	1	s1406/01a of the book check: `item\n > 0` through an input `:@`
+bare_beside_unsigned	../programs/bare_beside_unsigned.lm2	BareBesideUnsigned\run	213	an unsigned byte fits an int beside it: 200 + 5; an unsigned int fits a longlong: 7 + 1

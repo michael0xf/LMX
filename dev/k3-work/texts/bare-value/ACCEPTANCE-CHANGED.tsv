@@ -1,0 +1,1 @@
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	abort	a field read through a bare pointer is written now; the program hands 0 for the document, and the read fails by words

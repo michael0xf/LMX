@@ -78,7 +78,8 @@ edit('names.lm2',[(r"""            valued:
                 if: from != 0 && into != 0 && ConversionTable\admits\allowed(arena from into) != 0
                     kind :int ConversionTable\arithmetic_kind\of(arena from into)
                     # an integer fits a floating TYPE without loss where that TYPE is double or wider and the integer has 32 bits or fewer
-                    if: kind = 0 || kind = 1 || (kind = 4 && Types\item\bytes(into) >= sizeof(double) && Types\item\bytes(from) <= 4U)
+                    # and an unsigned integer fits a signed one of more bytes: every value of it is there
+                    if: kind = 0 || kind = 1 || (kind = 3 && ConversionTable\arithmetic_sign\of(arena from) = 2 && Types\item\bytes(from) < Types\item\bytes(into)) || (kind = 4 && Types\item\bytes(into) >= sizeof(double) && Types\item\bytes(from) <= 4U)
                         routed := 1
                 if: routed != 0
                     if: Names\arena_from_value_into_place\converted(arena from slot_of@ into place) = 0

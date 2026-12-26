@@ -234,23 +234,23 @@ def render_catalog(table, lang, output, sources=None):
         lines += [f'<a id="{anchor}"></a>', '', '### ' + text(lang, en, ru) + f' ({len(selected)})', '']
         if anchor == 'bootstrap-profiles':
             lines += [text(lang,
-                'Check the C spelling when names look alike. LMX `bool` maps to `int`, while `native_bool` preserves C `bool`. Likewise `ssize_t` maps to `ptrdiff_t` and `native_ssize_t` keeps the POSIX definition.',
-                'Для похожих имён проверьте столбец с типом C. Например, `bool` переводится в `int`, а `native_bool` сохраняет тип `bool` языка C. Аналогично `ssize_t` соответствует `ptrdiff_t`, а `native_ssize_t` сохраняет определение POSIX.'), '']
+                'Check the C spelling when names look alike. LMX `bool` maps to `_Bool`, while `native_bool` preserves C `bool`. Likewise `ssize_t` maps to `ptrdiff_t` and `native_ssize_t` keeps the POSIX definition.',
+                'Для похожих имён проверьте столбец с типом C. Например, `bool` переводится в `_Bool`, а `native_bool` сохраняет тип `bool` языка C. Аналогично `ssize_t` соответствует `ptrdiff_t`, а `native_ssize_t` сохраняет определение POSIX.'), '']
         elif anchor == 'compound-types':
             lines += [text(lang,
                 'Ordinary combinations of `const` and pointer levels are written directly. A separate native description remains when the C contract qualifies an inner pointer level or requires `volatile`; its exact declaration is shown in the next column.',
                 'Обычные сочетания `const` и уровней указателя записаны непосредственно. Отдельное нативное описание сохраняется, если договор C уточняет внутренний уровень указателя или требует `volatile`; точное объявление приведено в соседнем столбце.'), '']
         elif anchor == 'native-arrays':
             lines += [text(lang,
-                'An adapter that uses the original Array declares a pointer to it: `@[]int: intArr`. Passing an Array to this parameter preserves its identity, including when the actual argument is written without `@`. A value parameter `[]int: intArr` instead copies elements into its own storage; it does not acquire the source descriptor.',
-                'Adapter, которому нужен исходный массив, объявляет указатель на него: `@[]int: intArr`. При передаче массива в такой параметр сохраняется исходный объект, в том числе когда аргумент записан без `@`. Параметр `[]int: intArr` копирует элементы в собственный storage и сохраняет свой дескриптор.'), '',
+                'An adapter that uses the original Array declares a pointer to it: `@[]int: intArr`. Pass the Array\'s address, `@source`, to this parameter: the original keeps its identity. A value parameter `[]int: intArr` instead copies elements into its own storage; it does not acquire the source descriptor.',
+                'Adapter, которому нужен исходный массив, объявляет указатель на него: `@[]int: intArr`. Передайте этому входу адрес массива, `@source`: исходный массив сохраняет свою идентичность. Параметр `[]int: intArr` копирует элементы в собственный storage и сохраняет свой дескриптор.'), '',
                 text(lang,
                 'A one-dimensional C array parameter therefore has the LMX form `@[]T`. A C parameter `T[N][M]` uses `@[][M]T`: the inner dimension determines the row layout, while the written outer C bound stays in the exact C contract. Inside the adapter, `sys.storage(intArr)` supplies C with the element-storage address. A scalar pointer `@int` remains a different requirement.',
                 'Поэтому одномерному параметру-массиву C соответствует форма LMX `@[]T`. Для параметра C `T[N][M]` используется `@[][M]T`: внутренний размер определяет устройство строки, а записанная внешняя граница C остаётся в точном договоре C. Внутри adapter `sys.storage(intArr)` передаёт C адрес хранилища элементов. Указатель на скаляр `@int` сохраняет своё отдельное назначение.'), '',
                 text(lang, '#### Copying and borrowing an Array', '#### Копирование массива и передача указателя'), '',
                 text(lang,
-                'Both calls below receive the same `source`. `Copy\\setFirst` changes the first element of its own copy to 77, leaving the original at 10. `Borrow\\setFirst` then changes the original element to 99. The recorded results are `(77 10 99)`.',
-                'Оба вызова ниже получают один и тот же `source`. `Copy\\setFirst` меняет первый элемент своей копии на 77; в исходном массиве остаётся 10. Затем `Borrow\\setFirst` меняет исходный элемент на 99. Записанные результаты — `(77 10 99)`.'), '',
+                'Both calls below receive `source`: `Copy\\setFirst(source)` receives a copy, so it changes the first element of its own copy to 77, leaving the original at 10. `Borrow\\setFirst(@source)` receives its address and changes the original element to 99. The recorded results are `(77 10 99)`.',
+                'Оба вызова ниже получают `source`. `Copy\\setFirst(source)` получает его копию и меняет первый элемент своей копии на 77; в исходном массиве остаётся 10. `Borrow\\setFirst(@source)` получает адрес и меняет исходный элемент на 99. Записанные результаты — `(77 10 99)`.'), '',
                 '```lmx', (ROOT / 'docs/core_catalog/examples/array_argument_transfer.lm3').read_text().rstrip(), '```', '',
                 '[' + text(lang, 'C99 prototype', 'Прототип C99') + '](' + source_viewer_url(
                     'docs/core_catalog/examples/array_argument_transfer.c', 1, output.relative_to(ROOT).as_posix(), lang, revision='main') + ') · [' +

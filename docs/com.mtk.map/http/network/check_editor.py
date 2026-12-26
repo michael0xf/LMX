@@ -77,10 +77,11 @@ def check(exe, tree):
             assert 'b :int 29' in press(b, ESC, 'Draft kept')
             merged = press(b, F5, 'Merged')
             assert 'a :int 18' in merged and 'b :int 29' in merged, merged
+            # Both drafts must start before the owner publishes revision 2.
+            press(a, DOWN + END + '7', 'b :int 27')
             press(b, F2, 'Saved')
             latest = call(port, admin, 'check', 'snapshot', path='0.0')
             assert latest['revision'] == 2 and latest['cells'] == ['a :int 18', 'b :int 29'], latest
-            press(a, DOWN + END + '7', 'b :int 27')
             press(a, F2, 'Draft kept')
             assert 'b :int 27' in press(a, F5, 'Overlapping')
             press(a, ESC, 'Discard draft?')

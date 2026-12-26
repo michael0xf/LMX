@@ -181,44 +181,6 @@ static cJSON *ncs_read(NcsDir *dir,const char *leaf,cJSON *args,const char *vers
     return r;
 }
 
-/* One in-flight block per transfer, acknowledged in order. A lost
- * response (even to the final block) can be recovered without a second
- * write. Only handles owned by this process can ever be resumed. */
-typedef struct {
-    char id[33],block[33],version[33];
-    long long last,next;
-    uint64_t age;
-    int done;
-    NcsTemp file;
-} NcsUpload;
-static NcsUpload ncs_uploads[NCS_RECENT];
-static uint64_t ncs_clock;
-static void ncs_release(NcsUpload *u) {
-    if (u->age && !u->done) ncs_drop(&u->file);
-    memset(u,0,sizeof *u);
-}
-static void ncs_finish(void) {
-    for (int i=0;i<NCS_RECENT;++i) ncs_release(&ncs_uploads[i]);
-}
-static NcsUpload *ncs_upload(const char *id,NcsUpload **old) {
-    *old=ncs_uploads;
-    for (int i=0;i<NCS_RECENT;++i) {
-        NcsUpload *u=ncs_uploads+i;
-        if (u->age && !strcmp(id,u->id)) return u;
-        if (u->age<(*old)->age) *old=u;
-    }
-    return NULL;
-}
-static cJSON *ncs_ack(NcsUpload *u) {
-    cJSON *r=ncs_reply(NULL);
-    if (!r || !cJSON_AddNumberToObject(r,"next",(double)u->next) ||
-        !cJSON_AddBoolToObject(r,"done",u->done) ||
-        (u->done && !cJSON_AddStringToObject(r,"version",u->version))) {
-        cJSON_Delete(r);
-        return NULL;
-    }
-    return r;
-}
 static const char *ncs_target(NcsDir *dir,const char *leaf,const char *version) {
     NcsMark m;
     int exists=ncs_stat(dir,leaf,&m);
@@ -226,6 +188,7 @@ static const char *ncs_target(NcsDir *dir,const char *leaf,const char *version) 
     if (*version) return exists && ncs_matches(&m,version)?NULL:"File changed";
     return exists?"Destination exists":NULL;
 }
+#include "uploads.h"
 static cJSON *ncs_write(NcsDir *d,const char *root,const char *leaf,const char *path,
                         int actor,cJSON *args,const char *version) {
     const char *transfer=ncs_string(args,"transfer"),*hex=ncs_string(args,"hex");
@@ -248,13 +211,14 @@ static cJSON *ncs_write(NcsDir *d,const char *root,const char *leaf,const char *
         free(bytes);
         return ncs_reply("Invalid block");
     }
+    if (ncs_failed) { free(bytes); return ncs_reply("Transfer journal unavailable"); }
     NcsUpload *old,*u=ncs_upload(id,&old);
-    if (u && u->last==offset && u->done==final && !strcmp(u->block,block)) {
+    if (u && u->r.last==offset && (u->r.state!=NCS_OPEN)==final && !strcmp(u->r.block,block)) {
         free(bytes);
-        u->age=++ncs_clock;
+        if (u->r.state==NCS_PUBLISH) return ncs_complete(u,d,leaf);
         return ncs_ack(u);
     }
-    if (u?(u->done || u->next!=offset):offset!=0) {
+    if (u?(u->r.state!=NCS_OPEN || u->r.next!=offset):offset!=0) {
         free(bytes);
         return ncs_reply("Wrong transfer offset");
     }
@@ -267,35 +231,29 @@ static cJSON *ncs_write(NcsDir *d,const char *root,const char *leaf,const char *
         }
     }
     if (!u) {
-        unsigned char token[16];
-        char temp[48]=".lmx-part-";
-        randombytes_buf(token,sizeof token);
-        sodium_bin2hex(temp+10,sizeof temp-10,token,sizeof token);
         u=old;
-        if (!ncs_clock && atexit(ncs_finish)) { free(bytes); return ncs_reply("Cannot stage file"); }
-        ncs_release(u);
-        if (!ncs_stage(&u->file,d,temp)) { free(bytes); return ncs_reply("Cannot stage file"); }
-        strcpy(u->id,id);
+        if (!ncs_begin(u,d,id,path,version,actor)) {
+            free(bytes);
+            return ncs_reply("Cannot stage file");
+        }
     }
-    u->age=++ncs_clock;
-    int written=ncs_part(&u->file,bytes,n,offset);
+    NcsReceipt *r=&u->r;
+    int written=ncs_part(&u->file,bytes,n,offset) && ncs_temp_sync(&u->file) &&
+        ncs_temp_mark(&u->file,&r->mark) && r->mark.size==(uint64_t)offset+n &&
+        !crypto_generichash_update(&u->hash,bytes,n) && ncs_digest(u,r->content);
     free(bytes);
-    if (!written || (final && !ncs_publish(&u->file,d,leaf,*version!=0))) {
+    if (!written) {
         ncs_release(u);
         return ncs_reply("Cannot write file");
     }
-    u->last=offset;
-    u->next=offset+(long long)n;
-    u->done=final;
-    strcpy(u->block,block);
-    if (final) {
-        NcsMark m;
-        if (ncs_stat(d,leaf,&m)!=1 || !ncs_version(u->version,&m)) {
-            ncs_release(u);
-            return ncs_reply("Check destination");
-        }
-    }
-    return ncs_ack(u);
+    r->age=++ncs_clock;
+    r->last=offset;
+    r->next=offset+(long long)n;
+    r->blocks++;
+    r->state=final?NCS_PUBLISH:NCS_OPEN;
+    strcpy(r->block,block);
+    if (!ncs_store(u)) return ncs_reply("Cannot record transfer");
+    return final?ncs_complete(u,d,leaf):ncs_ack(u);
 }
 static cJSON *ncs_apply(NcsDir *d,const char *root,const char *leaf,const char *path,
                         int actor,const char *op,cJSON *args) {
@@ -326,7 +284,7 @@ static cJSON *ncs_apply(NcsDir *d,const char *root,const char *leaf,const char *
     return ncs_reply("Unknown operation");
 }
 static cJSON *nc_share_files(const char *root,int actor,const char *op,cJSON *args) {
-    if (!root || !*root || actor<=0 || !op || !cJSON_IsObject(args)) return ncs_reply("Access denied");
+    if (!root || !*root || actor<=0 || actor>5 || !op || !cJSON_IsObject(args)) return ncs_reply("Access denied");
     const char *path=ncs_string(args,"path");
     NcsDir dir;
     char leaf[256]={0};

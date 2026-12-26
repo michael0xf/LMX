@@ -15,8 +15,7 @@ def policy(path, words):
     tmp.replace(path)
 
 
-@contextmanager
-def network(exe, base, program=None):
+def provision(exe, base, program=None):
     keys, peer, files = [base / k for k in ('keys', 'peer', 'share')]
     doc = base / 'rights.lmx'
     for folder in (keys, peer, files):
@@ -32,8 +31,14 @@ def network(exe, base, program=None):
                LMX_SHARE_ROOT=str(files), LMX_SHARE_POLICY=str(doc))
     if program:
         env['LMX_SHARE_PROGRAM'] = program
+    return files, doc, env, dict(LMX_TREE_CLIENT=str(exe), LMX_TREE_CHANNEL=str(peer))
+
+
+@contextmanager
+def network(exe, base, program=None):
+    files, doc, env, client = provision(exe, base, program)
     with owner(exe, env) as port:
-        yield files, doc, dict(LMX_TREE_CLIENT=str(exe), LMX_TREE_PORT=str(port), LMX_TREE_CHANNEL=str(peer))
+        yield files, doc, dict(client, LMX_TREE_PORT=str(port))
 
 
 @contextmanager

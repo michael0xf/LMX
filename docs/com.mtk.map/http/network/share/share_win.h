@@ -15,7 +15,13 @@ typedef struct {
     int n;
     NcsMark mark;
 } NcsDir;
-typedef struct { HANDLE h; NcsMark parent; } NcsTemp;
+typedef struct {
+    HANDLE h;
+    NcsMark parent;
+    char name[48];
+    uint64_t keep;
+    NcsMark interrupted;
+} NcsTemp;
 static int ncs_info(HANDLE h,NcsMark *m) {
     BY_HANDLE_FILE_INFORMATION i;
     if (GetFileType(h)!=FILE_TYPE_DISK || !GetFileInformationByHandle(h,&i) ||
@@ -183,28 +189,105 @@ static int ncs_move(NcsDir *src,const char *from,NcsDir *dst,const char *to) {
     CloseHandle(h);
     return ok;
 }
+/* The complete hidden basename is supplied by the owner journal. */
+static int ncs_temp_name(const char *name) {
+    return name && !strncmp(name,".lmx-part-",10) && strlen(name)==42 &&
+           strspn(name+10,"0123456789abcdef")==32;
+}
+static void ncs_temp_close(NcsTemp *t) {
+    if (t->h!=INVALID_HANDLE_VALUE) CloseHandle(t->h);
+    t->h=INVALID_HANDLE_VALUE;
+}
 static int ncs_stage(NcsTemp *t,NcsDir *d,const char *name) {
     WCHAR path[MAX_PATH];
-    if (!ncs_join(d,name,path)) return 0;
+    t->h=INVALID_HANDLE_VALUE;
+    t->keep=t->interrupted.size=0;
+    if (!ncs_temp_name(name) || !ncs_join(d,name,path)) return 0;
     t->parent=d->mark;
+    memmove(t->name,name,43);
     t->h=CreateFileW(path,GENERIC_READ|GENERIC_WRITE|DELETE,0,NULL,CREATE_NEW,
                      FILE_FLAG_OPEN_REPARSE_POINT,NULL);
     return t->h!=INVALID_HANDLE_VALUE;
 }
+static int ncs_temp_mark(NcsTemp *t,NcsMark *m) {
+    return ncs_info(t->h,m)==1 && !m->directory;
+}
+static int ncs_temp_sync(NcsTemp *t) {
+    return FlushFileBuffers(t->h)!=0;
+}
+static int ncs_seek_temp(NcsTemp *t,long long offset) {
+    LARGE_INTEGER p;
+    p.QuadPart=offset;
+    return SetFilePointerEx(t->h,p,NULL,FILE_BEGIN)!=0;
+}
+/* OPEN_EXISTING with no sharing pins this specific file. Never follow a
+ * reparse point or resume via an 8.3 alias, a hard link or a directory. */
+static int ncs_reopen(NcsTemp *t,NcsDir *d,const char *name,const NcsMark *expected,
+                      size_t slack) {
+    WCHAR path[MAX_PATH];
+    NcsMark m;
+    t->h=INVALID_HANDLE_VALUE;
+    if (!ncs_temp_name(name) || !expected || expected->directory ||
+        !ncs_join(d,name,path) || ncs_actual(path)!=1) return 0;
+    t->h=CreateFileW(path,GENERIC_READ|GENERIC_WRITE|DELETE,0,NULL,OPEN_EXISTING,
+                     FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    if (t->h==INVALID_HANDLE_VALUE) return 0;
+    if (!ncs_temp_mark(t,&m) || !m.inode || !ncs_same(&m,expected) ||
+        m.size<expected->size || m.size-expected->size>slack ||
+        ncs_actual(path)!=1 || !ncs_seek_temp(t,m.size)) {
+        ncs_temp_close(t);
+        return 0;
+    }
+    t->parent=d->mark;
+    memmove(t->name,name,43);
+    t->keep=expected->size;
+    t->interrupted=m;
+    return 1;
+}
+static int ncs_resume(NcsTemp *t,NcsDir *d,const char *name,const NcsMark *expected) {
+    return ncs_reopen(t,d,name,expected,0);
+}
+static int ncs_resume_tail(NcsTemp *t,NcsDir *d,const char *name,const NcsMark *expected) {
+    return ncs_reopen(t,d,name,expected,NCS_CHUNK);
+}
+static int ncs_temp_tail(NcsTemp *t,unsigned char *buf,size_t n,long long offset) {
+    NcsMark m;
+    DWORD got=0;
+    if (offset<0 || n>NCS_CHUNK || !ncs_temp_mark(t,&m) ||
+        (uint64_t)offset+n>m.size || !ncs_seek_temp(t,offset)) return 0;
+    int ok=!n || (ReadFile(t->h,buf,(DWORD)n,&got,NULL) && got==n);
+    return ncs_seek_temp(t,m.size) && ok;
+}
+static int ncs_temp_truncate(NcsTemp *t,long long n) {
+    NcsMark m;
+    if (n<0 || (uint64_t)n!=t->keep || t->interrupted.size<=t->keep ||
+        !ncs_temp_mark(t,&m) || memcmp(&m,&t->interrupted,sizeof m) ||
+        !ncs_seek_temp(t,n) || !SetEndOfFile(t->h)) return 0;
+    t->interrupted.size=0;
+    return ncs_temp_sync(t);
+}
+static int ncs_published(NcsDir *d,const char *leaf,const NcsMark *expected,NcsMark *actual) {
+    NcsMark m;
+    if (!leaf || !ncs_name(leaf) || !expected || expected->directory ||
+        ncs_stat(d,leaf,&m)!=1 || m.directory || !m.inode || !ncs_same(&m,expected) ||
+        m.size!=expected->size) return 0;
+    if (actual) *actual=m;
+    return 1;
+}
 static int ncs_part(NcsTemp *t,const unsigned char *bytes,size_t n,long long offset) {
     NcsMark m;
     DWORD done;
-    return ncs_info(t->h,&m)==1 && m.size==(uint64_t)offset &&
+    return ncs_temp_mark(t,&m) && m.size==(uint64_t)offset && ncs_seek_temp(t,offset) &&
            WriteFile(t->h,bytes,(DWORD)n,&done,NULL) && done==n;
 }
 static void ncs_drop(NcsTemp *t) {
-    ncs_unlink(t->h);
-    CloseHandle(t->h);
+    if (t->h!=INVALID_HANDLE_VALUE) ncs_unlink(t->h);
+    ncs_temp_close(t);
 }
 static int ncs_publish(NcsTemp *t,NcsDir *d,const char *name,int replace) {
     if (!ncs_same(&d->mark,&t->parent) || !FlushFileBuffers(t->h) ||
         !ncs_relocate(t->h,d,name,replace)) return 0;
-    CloseHandle(t->h);
+    ncs_temp_close(t);
     return 1;
 }
 #endif

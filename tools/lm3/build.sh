@@ -52,7 +52,8 @@ case $TARGET in
     *) echo "LM3_TARGET must be linux or win, not $TARGET" >&2; exit 2 ;;
 esac
 REV=${LM3_REV:-HEAD}
-RUN=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$REV^{commit}") || { echo "no commit $REV in the repository" >&2; exit 2; }
+# a folder export has no git: a program built from LM3_SOURCES needs no commit; a runner (archive of RUN, below) still needs one
+RUN=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$REV^{commit}" 2> /dev/null) || RUN=
 if [ -n "${LM3_SOURCES:-}" ]; then
     SRC=$(cd "$LM3_SOURCES" 2>/dev/null && pwd) || { echo "no folder LM3_SOURCES: $LM3_SOURCES" >&2; exit 2; }
     FULL="folder $SRC"

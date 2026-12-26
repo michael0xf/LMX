@@ -3301,6 +3301,18 @@ NcWindow:
             State\details := @details[0]
             State\source := @src[0]
             State\target := @dst[0]
+            # Fixed arrays are allocated in the thread arena. Allocate
+            # editor and transfer workspaces once for the entire loop.
+            firstBuffer :[32769]char
+            secondBuffer :[32769]char
+            requestId :[33]char
+            label :[512]char
+            peers :[128]int
+            NcTree\Scratch\first := @firstBuffer[0]
+            NcTree\Scratch\second := @secondBuffer[0]
+            NcTree\Scratch\id := @requestId[0]
+            NcTree\Scratch\label := @label[0]
+            NcTree\Scratch\peers := @peers[0]
             listening :int NcApi\tick\open()
             if: listening < 0
                 State\note := "Cannot open local API"

@@ -120,7 +120,7 @@ NcSearch:
             at :int NcShared\number\get(doc "caret" 67108864)
             if: State\sent = 0 || at < 0
                 return: 0
-            mine :[32769]char
+            mine :@char NcTree\Scratch\first
             if: NcTreeDraft\local\read(@mine[0]) = 0
                 return: 0
             if: c.strcmp(@mine[0] State\sent) = 0
@@ -264,7 +264,7 @@ NcSearch:
             if: State\active = 2
                 x := last
                 y += 1
-            line :[512]char
+            line :@char NcTree\Scratch\label
             c.strcpy(@line[0] State\message)
             count :int c.cJSON_GetArraySize(report\list())
             if: count > 0

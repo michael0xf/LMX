@@ -43,6 +43,49 @@ def memory(term):
     return None
 
 
+def interrupted(exe, tree, terminal):
+    # Disconnect after the owner accepted a block. R must retry the same
+    # frame, while only a fully verified document or file may become visible.
+    from check_collaboration_relay import relay
+
+    with session(tree) as s, relay(s.port) as wire, TemporaryDirectory() as directory:
+        root = Path(directory)
+        left = root / 'Left'
+        left.mkdir()
+        (root / 'Right').mkdir()
+        data = ('начало\r\n' * 3200).encode()
+        (left / 'probe.txt').write_bytes(data)
+        a = terminal(exe, root, LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=commander_client(tree),
+                     LMX_TREE_TOKEN=KEYS['root'], LMX_TREE_PORT=str(wire.port), LMX_TREE_IP='127.0.0.1')
+        try:
+            a.wait('probe.txt', timeout=45)
+            press(a, TREE, 'F3 Open file')
+            press(a, F3, 'Open local file')
+            wire.fail_next('drop_and_pause', op='importChunk')
+            wire.fail_next('duplicate', op='importFinish')
+            press(a, 'probe.txt' + ENTER, 'No reply', 'R Retry')
+            assert wire.offline and not s.request('root', 'snapshot')['cells']
+            wire.offline = False
+            press(a, 'r', 'Edit Mix 0', 'начало')
+            assert len(s.request('root', 'documents')['documents']) == 1
+            press(a, ESC, 'F4 Edit document')
+            press(a, F5, 'Save Mix document')
+            wire.fail_next('drop_and_pause', op='exportChunk')
+            press(a, CLEAR + 'copy.txt' + ENTER, 'No reply', 'R Retry')
+            assert wire.offline and not (left / 'copy.txt').exists()
+            wire.offline = False
+            press(a, 'r', 'Saved to file')
+            assert (left / 'copy.txt').read_bytes() == data
+            assert not list(left.glob('.lmx-part-*'))
+            for op in ('importChunk', 'exportChunk'):
+                frames = [key for kind, name, key in wire.events if name == op and kind != 'offline']
+                assert frames[0] == frames[1], list(wire.events)
+            assert not wire.forced
+            print('PASS resumed both transfers with original IDs, duplicate finish, no partial publication')
+        finally:
+            a.close()
+
+
 def multiple(exe, tree, terminal):
     # Two skipped matches at offsets of the old revision. Their current
     # offsets differ because replacement text has a different byte count.
@@ -105,6 +148,8 @@ def search(a, b, first, stride):
 
 
 def check(exe, tree, terminal=Terminal, sizes=(1, 10, 50)):
+    if 1 in sizes:
+        interrupted(exe, tree, terminal)
     if 10 in sizes:
         multiple(exe, tree, terminal)
     for size in sizes:
@@ -173,8 +218,13 @@ def check(exe, tree, terminal=Terminal, sizes=(1, 10, 50)):
                 elapsed = monotonic() - saving
                 assert (left / 'result.txt').read_bytes() == b'HEAD\n' + data + b'+'
                 assert not list(left.glob('.lmx-part-*'))
-                if before and after:
-                    print(f'Commander {size} MiB RSS (KiB): before={before}, open={after}, saved={memory(a)}')
+                saved = memory(a)
+                if before and after and saved:
+                    print(f'Commander {size} MiB RSS (KiB): before={before}, open={after}, saved={saved}')
+                    # Allow ample headroom for a second view, glyphs and UI caches.
+                    # Re-allocating work buffers per packet cost > 180 MiB on 10 MiB.
+                    if size >= 10:
+                        assert max(after, saved) - before < 32 * 1024, 'Commander RSS grew by >= 32 MiB'
                 print(f'PASS {size} MiB, import {loaded-started:.2f}s, export {elapsed:.2f}s, '
                       'two disjoint edits, first and last bytes, full search, byte comparison')
             finally:

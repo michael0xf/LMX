@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from time import monotonic
 
 from check_restart import call, owner
 from test_keys import WINDOWS, commander_client, system_env
@@ -15,9 +16,27 @@ F2, F4, F5, END = '\033OQ', '\033OS', '\033[15~', '\033[F'
 F10 = '\033[21~'
 
 
-def press(term, keys, expected):
+def wait_frame(term, expected, absent, timeout, *, sent=False):
+    """Check one frame, even if the title is painted before the document."""
+    deadline = monotonic() + timeout
+    frame = '' if sent else term.frame()
+    if sent or expected[0] not in frame:
+        frame = term.wait(expected[0], timeout=timeout)
+    while not all(text in frame for text in expected) or any(text in frame for text in absent):
+        if monotonic() >= deadline:
+            raise AssertionError(('expected together', expected, 'absent', absent, frame))
+        term.read_output(.04)
+        frame = term.frame()
+    return frame
+
+
+def visible(term, text, *also, absent=()):
+    return wait_frame(term, (text, *also), absent, 30)
+
+
+def press(term, keys, expected, *also, absent=()):
     term.send(keys)
-    return term.wait(expected, timeout=60)
+    return wait_frame(term, (expected, *also), absent, 60, sent=True)
 
 
 @contextmanager
@@ -36,8 +55,7 @@ def editor(exe, tree, port, token, direct=False):
             press(t, ENTER, '0   [document]')
             if not direct:
                 press(t, ENTER, 'F4 Edit document')
-            frame = press(t, F4, 'Edit Mix')
-            assert 'a :int 1' in frame and 'b :int 2' in frame and 'pageBytes' not in frame
+            press(t, F4, 'Edit Mix', 'a :int 1', 'b :int 2', absent=('pageBytes',))
             yield t
             complete = True
         finally:
@@ -76,24 +94,21 @@ def check(exe, tree):
             press(b, DOWN + END + '9', 'b :int 29')
             press(a, END + '8', 'a :int 18')
             press(a, F2, 'Saved')
-            conflict = press(b, F2, 'Draft kept')
-            assert 'Before' in conflict and 'Owner' in conflict and 'a :int 18' in conflict, conflict
-            assert 'b :int 29' in conflict, conflict
+            press(b, F2, 'Draft kept', 'Before', 'Owner', 'a :int 18', 'b :int 29')
             assert call(port, admin, 'peek', 'snapshot', path='0.0')['cells'] == ['a :int 18', 'b :int 2']
-            assert 'a :int 18' in press(b, '\033OR', 'Owner revision')
-            assert 'a :int 18' not in press(b, '\033OR', 'Original revision')
-            assert 'b :int 29' in press(b, ESC, 'Draft kept')
-            merged = press(b, F5, 'Merged')
-            assert 'a :int 18' in merged and 'b :int 29' in merged, merged
+            press(b, '\033OR', 'Owner revision', 'a :int 18')
+            press(b, '\033OR', 'Original revision', absent=('a :int 18',))
+            press(b, ESC, 'Draft kept', 'b :int 29')
+            press(b, F5, 'Merged', 'a :int 18', 'b :int 29')
             # Both drafts must start before the owner publishes revision 2.
             press(a, DOWN + END + '7', 'b :int 27')
             press(b, F2, 'Saved')
             latest = call(port, admin, 'check', 'snapshot', path='0.0')
             assert latest['revision'] == 2 and latest['cells'] == ['a :int 18', 'b :int 29'], latest
             press(a, F2, 'Draft kept')
-            assert 'b :int 27' in press(a, F5, 'Overlapping')
+            press(a, F5, 'Overlapping', 'b :int 27')
             press(a, F10, 'Discard draft?   Y Quit')
-            assert 'b :int 27' in press(a, ESC, 'Overlapping')
+            press(a, ESC, 'Overlapping', 'b :int 27')
             press(a, ESC, 'Discard draft?')
             press(a, 'y', 'Draft closed')
             press(b, ESC, 'F4 Edit document')

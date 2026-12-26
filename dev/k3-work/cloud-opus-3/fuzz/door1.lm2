@@ -1,0 +1,273 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<signal.h>"
+
+# DOORS 1 AND 2 (cloud-opus-3, 26 December 2026): a text is read into a graph as sys.fromLmx reads it (the Reader, then the Builder), written as sys.toLmx writes it
+# and read again. Kernel code, built once (build.sh) and run on any number of texts without the tool; the texts come from spoil.lm2 by their numbers, or are files.
+# The bytes are given to the Reader in an allocation of exactly their size, with nothing after them, so that a sanitizer sees a read past the text.
+#   CO3_FILES   the file with the paths of the corpus, one a line           CO3_FROM, CO3_COUNT   the numbers of the texts
+#   CO3_LIMIT   the greatest length of a name or a run (40000)              CO3_SECONDS   the time a text may take; then the process ends by SIGALRM (20)
+#   CO3_AT      the file that holds the number of the text being read       CO3_WRITE   with it the text of CO3_FROM is written there and not read
+#   CO3_SHRINK  with it the text of CO3_TEXT, or of the number CO3_FROM, is made shorter (shrink.lm2) and written there
+#   CO3_TEXT    instead of the numbers: one file, read as it is             CO3_SHOW   with it the graph is printed as sys.toLmx writes it
+# Standard output, one line for each text that is not as it should be, and the counts at the end:
+#   BAD <number> wordless | place | memory | builder | writer <failure> | reread <code> | differs | slow <milliseconds>
+# Exit: 0 every text was built into a graph or refused by words; 1 a BAD line was written; 2 no corpus or no memory.
+Door1:
+    import: @layout
+    word_or:
+        name :@char
+        otherwise :ulonglong
+        return: ulonglong
+        # the number that a word of the environment holds
+        number:
+            word :@char Platform\name\environment(name)
+            if: word = 0
+                return: otherwise
+            return: c.strtoull(word 0 10)
+    ---
+    paths:
+        list :@char
+        count :@size_t
+        return: @@char
+        # the lines of the file `list`
+        read:
+            size :size_t 0U
+            file :@char Platform\path_out_count\read(list @size)
+            if: file = 0
+                return: 0
+            size_t: at := 0U, lines := 0U
+            while: at < size
+                if: file[at] = '\n'
+                    lines := lines + 1U
+                at := at + 1U
+            made :@@char (cast: (@@char) c.malloc((lines + 1U) * sizeof(@)))
+            if: made = 0
+                return: 0
+            size_t: k := 0U, from := 0U
+            at := 0U
+            while: at < size
+                if: file[at] = '\n'
+                    file[at] := 0
+                    made[k] := file + from
+                    k := k + 1U
+                    from := at + 1U
+                at := at + 1U
+            count@ := k
+            return: made
+    ---
+    said:
+        number :ulonglong
+        const: what :@char
+        code :int
+        const: words :@char
+        return: int
+        bad:
+            c.printf("BAD %llu %s %d %s\n" number what code words)
+            c.fflush(c.stdout)
+            return: 1
+    ---
+    text:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        show :int
+        return: int
+        # one text through both doors; counts: by the code of the refusal below 1024, 1024 the graphs built, 1025 written and read again, 1026 not written, 1027 the numerals of Pair
+        # 0 as it should be; 1 a line was said
+        passed:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            if: Types\arena_to_int\start(arena) != 0 || Names\arena\own_spellings(arena) != 0
+                Arena\arena\release(arena)
+                return: 0
+            answer :int Door1\arena_text\through(arena bytes size number counts show)
+            Arena\arena\release(arena)
+            return: answer
+    ---
+    arena_text:
+        arena :@KernelArena
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        show :int
+        return: int
+        through:
+            refusal :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes size @refusal)
+            answer :int 0
+            if: graph = 0
+                if: refusal = 0
+                    return: Door1\said\bad(number "builder" 0 "neither a graph nor a refusal")
+                code :int refusal\code
+                if: code >= 0 && code < 1024
+                    counts[code] := counts[code] + 1U
+                if: show != 0
+                    c.printf("refused %d at %lu:%lu: %s\n" code (cast: (ulong) refusal\line) (cast: (ulong) refusal\column) refusal\message)
+                if: refusal\message = 0 || refusal\message[0] = 0
+                    answer := Door1\said\bad(number "wordless" code "")
+                else:
+                    if: code = 1
+                        answer := Door1\said\bad(number "memory" code refusal\message)
+                    else:
+                        if: Door1\text_line_column\stands(bytes size refusal\line refusal\column) = 0
+                            answer := Door1\said\bad(number "place" code refusal\message)
+                Document\document\close(refusal)
+                return: answer
+            counts[1024] := counts[1024] + 1U
+            written :@KernelLmx 0
+            failing :@KernelLmx 0
+            failed :int Writer\arena_structure_to_int\refusal(arena graph @written @failing 1)
+            if: failed != 0 || written = 0
+                counts[1026] := counts[1026] + 1U
+                if: show != 0
+                    Pair\arena_root_failing\shown(arena graph failing)
+                return: Door1\said\bad(number "writer" failed "")
+            if: show != 0
+                Platform\text_count\line((cast: (@char) written\storage) length(written))
+            again :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) written\storage) length(written) @refusal)
+            if: again = 0
+                if: refusal = 0
+                    return: Door1\said\bad(number "reread" 0 "neither a graph nor a refusal")
+                answer := Door1\said\bad(number "reread" refusal\code refusal\message)
+                Document\document\close(refusal)
+                return: answer
+            rules :[4]int
+            k :size_t 0U
+            while: k < 4U
+                rules[k] := 0
+                k := k + 1U
+            if: Pair\arena_left_right_rules\equal(arena graph again @rules[0]) = 0
+                return: Door1\said\bad(number "differs" 0 "")
+            counts[1025] := counts[1025] + 1U
+            if: rules[0] + rules[1] + rules[2] + rules[3] != 0
+                counts[1027] := counts[1027] + 1U
+            return: 0
+    ---
+    counted:
+        counts :@size_t
+        said:
+            at :size_t 0U
+            while: at < 1032U
+                if: counts[at] != 0U
+                    c.printf("COUNT %lu %lu\n" (cast: (ulong) at) (cast: (ulong) counts[at]))
+                    counts[at] := 0U
+                at := at + 1U
+            c.fflush(c.stdout)
+    ---
+    # one text, for the reduction (shrink.lm2)
+    judged:
+        bytes :@char
+        size :size_t
+        return: int
+        judged:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            c.alarm((cast: (uint) Door1\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door1\text\passed(bytes size 0ULL counts 0)
+            c.free(counts)
+            return: answer
+    ---
+    text_line_column:
+        bytes :@char
+        size :size_t
+        line :size_t
+        column :size_t
+        return: int
+        # 1 where the text has the line, and the line the column or its end
+        stands:
+            size_t: at := 0U, lines := 1U
+            while: at < size && lines < line
+                if: bytes[at] = '\n'
+                    lines := lines + 1U
+                at := at + 1U
+            if: line = 0U || column = 0U || lines != line
+                return: 0
+            width :size_t 0U
+            while: at < size && bytes[at] != '\n'
+                width := width + 1U
+                at := at + 1U
+            return: (cast: (int) (column <= width + 1U))
+    ---
+    return: int
+    run:
+        counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+        if: counts = 0
+            return: 2
+        seconds :uint (cast: (uint) Door1\word_or\number("CO3_SECONDS" 20ULL))
+        show :int (cast: (int) Door1\word_or\number("CO3_SHOW" 0ULL))
+        one :@char Platform\name\environment("CO3_TEXT")
+        size :size_t 0U
+        if: one != 0
+            file :@char Platform\path_out_count\read(one @size)
+            if: file = 0
+                return: 2
+            if: Platform\name\environment("CO3_SHRINK") != 0
+                return: Shrink\text\shorter(file size @(Door1\judged\judged) Platform\name\environment("CO3_SHRINK"))
+            c.alarm(seconds)
+            started :uint64_t Platform\uint64_t\read()
+            answer :int Door1\text\passed(file size 0ULL counts show)
+            if: show != 0
+                c.printf("milliseconds %llu bytes %lu\n" (cast: (ulonglong) (Platform\uint64_t\read() - started)) (cast: (ulong) size))
+            c.free(file)
+            c.free(counts)
+            return: answer
+        list :@char Platform\name\environment("CO3_FILES")
+        if: list = 0
+            return: 2
+        files :size_t 0U
+        paths :@@char Door1\paths\read(list @files)
+        if: paths = 0 || files = 0U
+            return: 2
+        from :ulonglong Door1\word_or\number("CO3_FROM" 1ULL)
+        count :ulonglong Door1\word_or\number("CO3_COUNT" 1ULL)
+        limit :size_t (cast: (size_t) Door1\word_or\number("CO3_LIMIT" 40000ULL))
+        write :@char Platform\name\environment("CO3_WRITE")
+        at_path :@char Platform\name\environment("CO3_AT")
+        at_file :@ 0
+        if: at_path != 0
+            at_file := Platform\path_mode\open(at_path "wb")
+        bad :int 0
+        k :ulonglong 0ULL
+        while: k < count
+            number :ulonglong from + k
+            k := k + 1ULL
+            text :@LowerText Spoil\paths_count_number_limit\made(paths files number limit)
+            if: text = 0
+                return: 2
+            size := text\used
+            if: write != 0
+                out :@ Platform\path_mode\open(write "wb")
+                if: out = 0
+                    return: 2
+                Platform\stream_bytes_count\write(out text\bytes size)
+                Platform\stream\close(out)
+                return: 0
+            if: Platform\name\environment("CO3_SHRINK") != 0
+                return: Shrink\text\shorter(text\bytes size @(Door1\judged\judged) Platform\name\environment("CO3_SHRINK"))
+            if: at_file != 0
+                Platform\stream\rewind(at_file)
+                c.fprintf(at_file "%llu\n" number)
+                c.fflush(at_file)
+            exact :@char (cast: (@char) c.malloc(size))
+            if: size != 0U
+                c.memcpy(exact text\bytes size)
+            LowerOut\text_to_int\release(text)
+            c.alarm(seconds)
+            started :uint64_t Platform\uint64_t\read()
+            if: Door1\text\passed(exact size number counts 0) != 0
+                bad := 1
+            took :uint64_t Platform\uint64_t\read() - started
+            c.alarm(0U)
+            if: took > 1000U + (cast: (uint64_t) (size / 100U))
+                bad := Door1\said\bad(number "slow" (cast: (int) took) "")
+            c.free(exact)
+            # a process that falls later takes only the counts of its last hundred texts with it
+            if: k % 100ULL = 0ULL
+                Door1\counted\said(counts)
+        Door1\counted\said(counts)
+        return: bad

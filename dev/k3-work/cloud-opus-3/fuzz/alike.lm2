@@ -1,0 +1,45 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# TWO QUESTIONS OF THE COMPARER for graphs read one after the other into one arena (cloud-opus-3). tests/pair.lm2 compares TYPEs and pointers by their addresses, and a Model that both texts declare
+# is a Structure of each. Here a TYPE is as another where the words of Pair say the same of both, and a pointer as another where both are empty or both point at things of one name and one TYPE.
+Alike:
+    import: @layout
+    type:
+        arena :@KernelArena
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        same:
+            if: left = right
+                return: 1
+            if: left = 0 || right = 0
+                return: 0
+            first :@LowerText LowerOut\to_ref_text\new()
+            second :@LowerText LowerOut\to_ref_text\new()
+            Pair\line_type\described(arena first left 0U)
+            Pair\line_type\described(arena second right 0U)
+            answer :int (cast: (int) (first\used = second\used && c.memcmp(first\bytes second\bytes first\used) = 0))
+            LowerOut\text_to_int\release(first)
+            LowerOut\text_to_int\release(second)
+            return: answer
+    ---
+    pointed:
+        arena :@KernelArena
+        left :@
+        right :@
+        return: int
+        same:
+            if: left = right
+                return: 1
+            if: left = 0 || right = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena (cast: (@byte) left)) = 0 || Arena\arena_address\held_value(arena (cast: (@byte) right)) = 0
+                return: 0
+            x :@KernelLmx Names\arena_address\lookup(arena left)
+            y :@KernelLmx Names\arena_address\lookup(arena right)
+            if: x = y
+                return: 1
+            if: x = 0 || y = 0
+                return: 0
+            return: Pair\arena_left_right\names(arena x y)

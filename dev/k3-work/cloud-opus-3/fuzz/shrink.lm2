@@ -1,0 +1,168 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<fcntl.h>"
+include: "<sys/wait.h>"
+
+# THE REDUCTION OF A FIND (cloud-opus-3): a text gets shorter while a door does the same with it. Each trial runs in a copy of the process (fork), so the kernel starts once and a trial that falls
+# takes nothing with it. What a trial said and how it ended is its sign: the exit code or the signal, and of its words the BAD line without its numbers, or the places of the first three
+# frames of a sanitizer's report (asked for with symbolize=0, so that a report costs little).
+# Pieces are taken away, first half of the text, then a quarter, down to one byte, and the round is made again until it takes nothing; then every letter and digit that may be `a` becomes `a`.
+Shrink:
+    import: @layout
+    ShapeDoor:
+        bytes :@char
+        size :size_t
+        return: int
+    Judge :: @ShapeDoor
+    trial:
+        bytes :@char
+        size :size_t
+        judge :@Judge
+        # where the words of a trial go: a file of the system's own, opened by the caller
+        file :int
+        sign :@char
+        room :size_t
+        return: int
+        # the sign of what the door does with the text is written into sign; 0, 1 where no process could be made
+        run:
+            c.fflush(c.NULL)
+            c.lseek(file 0 c.SEEK_SET)
+            c.ftruncate(file 0)
+            child :int c.fork()
+            if: child < 0
+                return: 1
+            if: child = 0
+                c.dup2(file 1)
+                c.dup2(file 2)
+                # an allocation of exactly the size, as the door gives it
+                exact :@char (cast: (@char) c.malloc(size))
+                if: size != 0U
+                    c.memcpy(exact bytes size)
+                answer :int judge(exact size)
+                c.fflush(c.NULL)
+                c._exit(answer)
+            state :int 0
+            c.waitpid(child @state 0)
+            said :[16384]char
+            c.lseek(file 0 c.SEEK_SET)
+            got :long c.read(file @said[0] 16383U)
+            if: got < 0L
+                got := 0L
+            said[got] := 0
+            Shrink\sign\write(@said[0] state sign room)
+            return: 0
+    ---
+    sign:
+        said :@char
+        state :int
+        sign :@char
+        room :size_t
+        write:
+            c.snprintf(sign room "%d " state)
+            line :@char c.strstr(said "BAD ")
+            if: line != 0
+                # the word of the BAD line, and its code
+                line := c.strchr(line + 4 (cast: (int) ' '))
+                k :size_t c.strlen(sign)
+                spaces :int 0
+                while: line != 0 && line[0] != 0 && line[0] != '\n' && k + 1U < room
+                    if: line[0] = ' '
+                        spaces := spaces + 1
+                    if: spaces = 3
+                        break
+                    sign[k] := line[0]
+                    k := k + 1U
+                    line := line + 1
+                sign[k] := 0
+                return
+            frame :int 0
+            line := said
+            while: frame < 3
+                line := c.strstr(line "    #")
+                if: line = 0
+                    return
+                place :@char c.strstr(line "+0x")
+                if: place = 0
+                    return
+                # a frame of the program, not of a library of the system
+                own :@char c.strstr(line "/lmx+0x")
+                if: own != 0 && own + 4 = place
+                    k :size_t c.strlen(sign)
+                    while: place[0] != 0 && place[0] != ')' && k + 1U < room
+                        sign[k] := place[0]
+                        k := k + 1U
+                        place := place + 1
+                    sign[k] := 0
+                    frame := frame + 1
+                line := place
+    ---
+    letter:
+        letter :char
+        return: int
+        plain:
+            return: (cast: (int) (letter != 'a' && ((letter >= 'b' && letter <= 'z') || (letter >= 'A' && letter <= 'Z') || (letter >= '1' && letter <= '9') || letter = '_')))
+    ---
+    text:
+        bytes :@char
+        size :size_t
+        judge :@Judge
+        path :@char
+        return: int
+        # the text made as short as it gets is written to the file `path`, its sign is said; 1 where the door has nothing to say about the text
+        shorter:
+            path_of_words :[32]char
+            c.strcpy(@path_of_words[0] "/tmp/co3-shrink-XXXXXX")
+            file :int c.mkstemp(@path_of_words[0])
+            if: file < 0
+                return: 2
+            c.unlink(@path_of_words[0])
+            sign :[256]char
+            asked :[256]char
+            Shrink\trial\run(bytes size judge file @sign[0] 256U)
+            if: c.strcmp(@sign[0] "0 ") = 0
+                c.puts("fine")
+                return: 1
+            taken :int 1
+            trials :int 0
+            while: taken != 0
+                taken := 0
+                cut :size_t size / 2U + 1U
+                while: cut != 0U
+                    at :size_t 0U
+                    while: at < size
+                        piece :size_t cut
+                        if: piece > size - at
+                            piece := size - at
+                        exact :@char (cast: (@char) c.malloc(size - piece))
+                        if: at != 0U
+                            c.memcpy(exact bytes at)
+                        if: at + piece < size
+                            c.memcpy(exact + at, bytes + at + piece, size - at - piece)
+                        Shrink\trial\run(exact, size - piece, judge, file, @asked[0], 256U)
+                        trials := trials + 1
+                        if: c.strcmp(@sign[0] @asked[0]) = 0
+                            c.memcpy(bytes exact, size - piece)
+                            size := size - piece
+                            taken := 1
+                        else:
+                            at := at + piece
+                        c.free(exact)
+                    cut := cut / 2U
+            at :size_t 0U
+            while: at < size
+                if: Shrink\letter\plain(bytes[at]) != 0
+                    before :char bytes[at]
+                    bytes[at] := 'a'
+                    Shrink\trial\run(bytes size judge file @asked[0] 256U)
+                    if: c.strcmp(@sign[0] @asked[0]) != 0
+                        bytes[at] := before
+                at := at + 1U
+            out :@ Platform\path_mode\open(path "wb")
+            if: out = 0
+                return: 2
+            Platform\stream_bytes_count\write(out bytes size)
+            Platform\stream\close(out)
+            c.printf("%lu bytes after %d trials, sign %s\n" (cast: (ulong) size) trials @sign[0])
+            return: 0

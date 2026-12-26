@@ -1,0 +1,15 @@
+# a declaration in a loop takes the elements anew each time
+ArrayGroupLoop:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        b :[]int [4 5 6]
+        i :int 0
+        n :int 0
+        while: i < 2
+            c :[3]int (a)
+            n := n + c[2]
+            c[2] := 50
+            i := i + 1
+        return: n + a[2]
+end: ArrayGroupLoop

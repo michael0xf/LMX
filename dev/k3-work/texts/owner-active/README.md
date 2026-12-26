@@ -20,3 +20,6 @@ Generations equal with ../array-forms on top (RP54, macOS), six parts over 222; 
 The count behind step 2: of the 1358 rows, 241 have an inner group that takes a place of an outer one; all were translated and their direct calls judged. 64 copies are made by calls from outside, none of them can run while the owner is active; one is that of a method with an input of the name (own_input_kept, step 1); eight are entries, which step 2 leaves alone. So no right program of the table is refused by it.
 
 Rows by a kernel of one step holding all six parts: 88 asked, 88 right (the rows of owner-active, array-forms and array-pointers, and the neighbours: context, own_, owner, entry, plain_, percall, stale_, callback, hidden, shadow, signature, running, nested).
+
+## Mended on 26 December, 14:55: the version before this one is not to be laid
+6c177c3b88 and 6e1a0c629a changed the shared reading of calls, on which the question of `context:` stands too: `refused_context_generic` was then refused by other words (15 both times). The strict count (a group, a statement's head and a sign are no methods called) now belongs to the question of the owner's place alone, `state\calls_alone`. The C of the kernel by the new tool is the C by its own, byte for byte, and the row says its words again.

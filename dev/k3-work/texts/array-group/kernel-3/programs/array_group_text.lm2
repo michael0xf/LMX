@@ -1,0 +1,9 @@
+# `c :[]char ("abc")`: the text and its length
+ArrayGroupText:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        b :[]int [4 5 6]
+        c :[]char ("abc")
+        return: (cast: (int) c[2]) + (cast: (int) length(c))
+end: ArrayGroupText

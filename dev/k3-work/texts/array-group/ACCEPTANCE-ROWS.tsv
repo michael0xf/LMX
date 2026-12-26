@@ -1,0 +1,11 @@
+array_group_fixed	../programs/array_group_fixed.lm2	ArrayGroupFixed\run	141	`c :[3]int (a)` is `c :[3]int a`
+array_group_open	../programs/array_group_open.lm2	ArrayGroupOpen\run	141	`c :[]int (a)` takes the length and the elements
+array_group_twice	../programs/array_group_twice.lm2	ArrayGroupTwice\run	141	`c :[3]int ((a))`
+array_group_field	../programs/array_group_field.lm2	ArrayGroupField\run	141	a field of a Structure in parentheses, declared from and assigned
+array_group_call	../programs/array_group_call.lm2	ArrayGroupCall\run	141	a call in parentheses
+array_group_text	../programs/array_group_text.lm2	ArrayGroupText\run	102	`c :[]char ("abc")`: the text and its length
+array_group_loop	../programs/array_group_loop.lm2	ArrayGroupLoop\run	9	a declaration in a loop takes the elements anew each time
+array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	refused:11	`c :[3]int (a * b)`: refused by words, not zeros
+array_group_scalar	../programs/array_group_scalar.lm2	ArrayGroupScalar\run	refused:11	`c :[]int (a + 1)`: the same
+array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:11	`c :[3]int (a = b)`: the same
+interpreter_array_group	interpreter_array_group.lm2	InterpreterArrayGroup\run	0	the seven that run, in the interpreter

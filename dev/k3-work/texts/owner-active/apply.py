@@ -7,6 +7,12 @@ def edit(f,pairs):
         if t.count(a)!=1: sys.exit('%s: %d times: %s'%(f,t.count(a),a[:120]))
         t=t.replace(a,b)
     open(D+f,'w',encoding='utf-8').write(t)
+# a flag of the walk: the graph of calls is read for methods alone
+edit('layout.lm2',[(r"""            ctx_any :int
+""",r"""            ctx_any :int
+            # 1 while the owner of an active place is asked for: the graph of calls then holds the methods called and nothing else (state_node_ref_size_size_to_int_path)
+            calls_alone :int
+""")])
 # STEP 1. A METHOD THAT DECLARES THE NAME ITSELF HANDS THE OWNER'S PLACE ON. Its own `base` is another place (LMX_semantics 17.2), and what it calls below the owner needs the owner's: the hidden formal
 # `lm_base` stands beside its own `base`, so that all calls below one call that entered the owner share one place. It took a copy for every call
 edit('walk.lm2',[(r"""        state_shadow_to_int:
@@ -46,6 +52,8 @@ edit('walk.lm2',[(r"""        state_shadow_to_int:
                 base :size_t state\ctx_count
                 answer :int 0
                 # the groups to read stand in ctx_groups from base on: this one, then those met that declare the name too
+                kept_alone :int state\calls_alone
+                state\calls_alone := 1
                 if: Walk\state_node_size_size_to_int_reach\add(state group base 0U) != 0
                     answer := 1
                 at :size_t base
@@ -53,6 +61,9 @@ edit('walk.lm2',[(r"""        state_shadow_to_int:
                     reading :@KernelLmx (cast: (@KernelLmx) state\ctx_groups[at])
                     at := at + 1U
                     if: reading = 0 || Records\value\type_of((cast: (@byte) reading)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    # a node of a call stands among the groups too (it bears the name of what it calls): it holds no method, and what it calls is read in the body around it
+                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @reading)) = 0
                         continue
                     if: (cast: (@byte) reading) != (cast: (@byte) group)
                         inside :@KernelLmx reading\parent
@@ -70,6 +81,7 @@ edit('walk.lm2',[(r"""        state_shadow_to_int:
                             answer := 1
                         one := one + 1U
                 state\ctx_count := base
+                state\calls_alone := kept_alone
                 state\want_name := kept_name
                 state\want_cell := kept_cell
                 state\want_holder := kept_holder
@@ -235,8 +247,16 @@ edit('interpreter.lm2',[(r"""                frame\link_count := 0U
 edit('walk.lm2',[(r"""                if: found = 0 || found\parent = 0
                     return: 0
                 return: Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
-""",r"""                if: found = 0 || found\parent = 0 || Walk\state_slot_to_int\callable(state (cast: (@@) @found)) = 0
+""",r"""                if: found = 0 || found\parent = 0
                     return: 0
+                # the question of the owner's place counts methods alone: a group is called by nobody, and neither the head of a statement (`return: int` of the group's own header) nor a sign (`@` of `@T: a b`) is a method. The
+                # question of `context:` keeps its wider count, which its refusals stand on
+                if: state\calls_alone != 0
+                    if: Unit\state_slot_to_int\holds_method(state (cast: (@@) @found)) != 0
+                        return: 0
+                    last_word :@KernelLmx Names\arena_slot\lookup(arena steps + (count - 1U))
+                    if: Operations\list_name_to_ref_sign\row(state\ops last_word) != 0 || Walk\lmx_text_to_int\among(last_word "return const required dynamic immutable independent uninit import") != 0 || Walk\lmx_text_to_int\among(last_word "if else while until break continue os default throws throw catch cast") != 0
+                        return: 0
                 return: Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
 """)])
 # STEP 2. A CALL FROM OUTSIDE THE OWNER THAT CAN RUN WHILE THE OWNER IS ACTIVE. Its place is the active one (LMX_semantics 17.2), and compiled code has no record of it yet: refused by words where a
@@ -273,6 +293,8 @@ edit('walk.lm2',[(r"""                        if: apart != 0
                 kept_method :@KernelLmx state\callee
                 base :size_t state\ctx_count
                 answer :int 0
+                kept_alone :int state\calls_alone
+                state\calls_alone := 1
                 failed :int Walk\state_node_size_size_to_int_reach\add(state owner base 0U)
                 at :size_t base
                 while: failed = 0 && answer = 0 && at < state\ctx_count
@@ -296,6 +318,7 @@ edit('walk.lm2',[(r"""                        if: apart != 0
                                 failed := Walk\state_node_size_size_to_int_reach\calls(state child base 0U)
                         one := one + 1U
                 state\ctx_count := base
+                state\calls_alone := kept_alone
                 state\want_name := kept_name
                 state\want_cell := kept_cell
                 state\want_holder := kept_holder

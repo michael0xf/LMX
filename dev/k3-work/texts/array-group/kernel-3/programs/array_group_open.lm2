@@ -1,0 +1,9 @@
+# `c :[]int (a)` takes the length and the elements
+ArrayGroupOpen:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        b :[]int [4 5 6]
+        c :[]int (a)
+        return: c[0] + c[1] * 10 + c[2] * 40
+end: ArrayGroupOpen

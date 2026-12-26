@@ -2,18 +2,33 @@
 
 LM3 is the interpreted form of LMX: a script (an LM3 text) that the kernel's interpreter runs, not a compiled program. `lm3.lm2` is the
 runner: a compiled program that reads a script, moves it into its own graph and runs its last method. Its doors are the C functions a script
-may call. Written by helper, 25 December 2026; checked on kernel 218 (commit 05ae3c39d2).
+may call. Written by helper, 25 December 2026. The checks of 25 and 26 December ran on the kernel commit named in `COMMIT` beside the
+kernel tool (`05ae3c39d` on 25 December; `7c4fa9e4a` on 26 December, when the shared tool was rebuilt); each build's first line names it.
 
 ## Build
 
-    sh tools/lm3/build.sh TOOL OUT
+    sh tools/lm3/build.sh TOOL OUT                      the linux product (gcc -O1, see the compiler paragraph)
+    LM3_TREE=1 sh tools/lm3/build.sh TOOL OUT           the runner and its json package from the working tree, not yet committed
+    LM3_TARGET=win sh tools/lm3/build.sh TOOL OUT.exe   the win32 product, cross-compiled in WSL
+    LM3_SOURCES=DIR sh tools/lm3/build.sh TOOL OUT      the kernel from a folder export, for a tool that has no COMMIT beside it
+    LM3_PROGRAM=FILE LM3_ENTRY='Name\run' sh tools/lm3/build.sh TOOL OUT   a program of its own (for example tools/lm3/case/prepare.lm2), no runner
 
-`TOOL` is the kernel tool binary (WSL path, for example `/home/mtk/k3-tool/lmx`); the kernel sources are the commit written in `COMMIT` beside
-the tool. Keep `TOOL.c`, `TOOL.lmx` and the build record `lmx.build` beside the executable. The short recipe uses the kernel
-identified by the companion C file. On kernel 218 the long recipe produced an empty program call table, so even `puts` was refused.
-The build exports the matching kernel sources and JSON definitions to a temporary directory and removes it on exit. Run it in WSL through
-`tools/lmx_dev/room_wsl.sh` (it waits for free memory). The build writes two files: `OUT`, the product, and `OUT.lmx`, the text
-of its program, which the product reads beside itself: keep them together. Then `sh tools/lm3/check.sh OUT` checks a constant result, a refusal, a missing script and a C call.
+The compiler of the Linux product is the system's optimising compiler at `-O1` without `-Werror`: gcc, else clang; TinyCC where none is found
+or where `CC=tcc` is said. `CC=gcc` or `CC=clang` names one and is refused where the machine has none. The win32 product stays on the win32
+TinyCC. Measured on kernel 220 (`dev/k3-work/speed/cc/README.md`): the own judge of the 220 folder runs 31 s on the TinyCC runner and 18 s on
+the gcc one (its shell judge 11-12 s); the manifest judge's clean check 20.7 s and 6.2 s, its stale check 21.8 s and 5.6 s, its fix 46.4 s and 29.9 s.
+
+`TOOL` is the kernel tool binary (WSL path, for example `/home/mtk/k3-tool/lmx`). The kernel tree, `tools/lmx_dev`, the vendored C libraries, the
+crypto package and the cJSON package are those of the commit written in `COMMIT` beside the tool, taken with `git archive`. The crypto package
+has the SHA-256 lines from commit `7c4fa9e4a` on (`05ae3c39d` had none, and the build then took it from `LM3_REV`). The runner
+(`tools/lm3/lm3.lm2`) is taken from `LM3_REV` (default `HEAD`), so a committed runner is the one built; `LM3_TREE=1` takes the runner and the cJSON
+package from the working tree instead. The tool is shared and can be rebuilt by another agent, so the build's first line names the commits it used.
+Keep `TOOL.c`, `TOOL.lmx` and the build record `lmx.build` beside the executable (the build refuses without them). The short recipe
+uses the kernel identified by the companion C file. On kernel 218 the long recipe produced an empty program call table, so even `puts` was refused.
+The build exports the matching sources and JSON definitions to a temporary directory and removes it on exit; a win32 build puts a `uname` shim on
+`PATH` first, so that the packages' rows (`prepare_case.sh` writes them) and the target row are the win ones (without it the linux rows went
+into the win32 C). Run it in WSL through `tools/lmx_dev/room_wsl.sh` (it waits for free memory). The build writes two files: `OUT`, the product, and the text
+of its program, `OUT.lmx` (for a win32 product `NAME.exe` the text is `NAME.lmx`: the product looks for its name without the extension). Keep them together. Then `sh tools/lm3/check.sh OUT` checks a constant result, a refusal, a missing script and a C call.
 
 ## Start a script
 
@@ -36,7 +51,9 @@ when the run returns a known value, 1 otherwise. The script is the last method o
    that the program's own text does not call this way`.
 
 The door groups cover streams (`files`), byte buffers and their zeroing (`memory`), string operations and output (`text`), SHA-256 and conversion
-to hex (`hash`), cJSON (`json`), and POSIX file and directory operations (`paths`). Each group is a method. The entry takes the method addresses to keep their C rows.
+to hex (`hash`), cJSON (`json`), and the POSIX path tests (`paths`: `realpath` and `access`, under `os: default` and `mac`; under `os: win` the
+group is empty, see Windows below). Each group is a method. The entry takes the method addresses to keep their C rows, and `start` checks the
+path doors of its platform through `keep`.
 
 ## How a door is added
 
@@ -163,12 +180,29 @@ Not reproduced, by construction:
 
 Equal in the edge cases: an empty `results.tsv`, and a words text of 600 bytes.
 
-### Open: Windows
+### Windows
 
-The runner's `paths` group (`c.opendir`, `c.closedir`, `c.realpath`, `c.access`) and the includes `<dirent.h>` and `<unistd.h>` are POSIX
-only. The document checks (`check_docs.lm3`, `docs/grammar.lm3`, `docs/imports.lm3`, `docs/links.lm3`) use the same calls, so the runner is not
-expected to build on Windows (not tried). The judge uses only the kernel's `Platform` methods and standard calls. The fix is to replace the
-POSIX calls with the kernel's methods; it is not made here, because those checks are not the judge's.
+A win32 product is built in WSL with `LM3_TREE=1 LM3_TARGET=win sh tools/lm3/build.sh TOOL build/lm3-win/lmx.exe` and runs under Git Bash. Checked on
+26 December 2026 with the product `build/lm3-win/lmx.exe` (the runner of the working tree over HEAD):
+
+- `printf 'tools/lm3/checks/answer.lm3\n' | build/lm3-win/lmx.exe` prints `7` and exits 0.
+- `sh tools/lm3/check.sh build/lm3-win/lmx.exe`: the four checks pass.
+- `sh tools/lm3/own_judge_check.sh build/lm3-win/lmx.exe tools/lm3/checks/own-judge-red tools/lm3/checks/own-judge-red/cases.tsv build/lm3-win/judge-red`:
+  the summary line, the seven problem lines and the exit code agree with the shell judge. The folder methods of `Platform` work on Windows
+  (the judge lists the folders).
+
+Not on Windows yet:
+
+- `realpath` and `access` are POSIX and have no `Platform` method, so the win32 product has an empty `paths` group. The document checks
+  (`check_docs.lm3`, `docs/grammar.lm3`, `docs/imports.lm3`, `docs/links.lm3`) call them and are refused on Windows. They need `Platform` methods
+  for an existence test and a canonical path; these are a kernel change and are not added here.
+- The manifest judge (`judge.sh`) and the document judges were not run on Windows.
+- The two probes in `checks/platform/` show the path doors on each system. `printf 'tools/lm3/checks/platform/probe-access.lm3\n' | PRODUCT` prints
+  `0` and exits 0 on linux, where `access` runs. On win32 the same script exits 1 with `a call of C did not run`: the kernel refuses a C call that
+  the product does not have (`native_rows.lm2`), so the win32 branch is the one selected and no value is made up. `probe-realpath.lm3` is the same for `realpath`.
+
+A win32 product writes CRLF line ends (the C runtime's text mode). `check.sh` and `own_judge_check.sh` remove the CR before they compare, and
+they pass Windows paths (`cygpath -m`) to the product under Git Bash. Its program text is `NAME.lmx` for `NAME.exe`.
 
 ## Line endings and control bytes
 

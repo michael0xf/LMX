@@ -12,9 +12,9 @@ DocGrammarPage:
         if: c.access(@path[0] 0) != 0
             c.printf("FileNotFoundError: [Errno 2] No such file or directory: '%s'\n" @path[0])
             return: 1
-        directory :@ c.opendir(@path[0])
+        directory :@ Platform\path\open_directory(@path[0])
         if: directory != 0
-            c.closedir(directory)
+            Platform\directory\close(directory)
             c.printf("IsADirectoryError: [Errno 21] Is a directory: '%s'\n" @path[0])
             return: 1
         size :size_t 0U
@@ -250,10 +250,10 @@ DocGrammarSource:
             len :size_t c.strlen(root)
             other :int c.strncmp(actual root len)
             if: other = 0 && actual[len] = 47
-                dir :@ c.opendir(actual)
+                dir :@ Platform\path\open_directory(actual)
                 if: dir = 0
                     return: DocGrammarFile\check(actual source sections counts)
-                c.closedir(dir)
+                Platform\directory\close(dir)
         blank :@char 0
         none :@size_t 0
         return: DocGrammarSections\check(sections blank none 0 counts)

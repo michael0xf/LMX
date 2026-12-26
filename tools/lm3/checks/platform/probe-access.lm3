@@ -1,0 +1,6 @@
+main:
+    return: int
+    run:
+        pathname :[8192]char
+        probe :int c.access(@pathname[0] 0)
+        return: 0

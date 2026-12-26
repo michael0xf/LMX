@@ -20,9 +20,9 @@ DocImportFile:
         exists :int c.access(path 0)
         if: exists != 0
             return: 0
-        dir :@ c.opendir(path)
+        dir :@ Platform\path\open_directory(path)
         if: dir != 0
-            c.closedir(dir)
+            Platform\directory\close(dir)
             return: 0
         return: 1
 
@@ -131,9 +131,9 @@ DocImportEntry:
                 c.printf("Retired import still present %s\n" path)
                 return: -1
         else:
-            dir :@ c.opendir(@full[0])
+            dir :@ Platform\path\open_directory(@full[0])
             if: dir != 0
-                c.closedir(dir)
+                Platform\directory\close(dir)
                 c.printf("IsADirectoryError: [Errno 21] Is a directory: '%s'\n" @full[0])
                 return: -1
             size :size_t 0U

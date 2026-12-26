@@ -154,9 +154,9 @@ DocLinkFile:
         test :int c.access(path 0)
         if: test != 0
             return: 0
-        dir :@ c.opendir(path)
+        dir :@ Platform\path\open_directory(path)
         if: dir != 0
-            c.closedir(dir)
+            Platform\directory\close(dir)
             return: 0
         return: 1
 

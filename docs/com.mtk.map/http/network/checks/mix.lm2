@@ -190,15 +190,7 @@ MixTest:
             if: c.strcmp(actor "client") = 0
                 if: owner\client() = 0
                     return: 0
-                line :@char c.cJSON_PrintUnformatted(msg)
-                sent :int check.send\line(1 line)
-                c.cJSON_free(line)
-                if: sent = 0
-                    return: 0
-                response :@char check.read\line(1 60000)
-                if: response = 0
-                    return: 0
-                return: c.cJSON_ParseWithOpts(response 0 1)
+                return: check.dialog\json(1 msg 60000)
             tokenValue :@char token\get(actor)
             if: tokenValue = 0
                 return: 0
@@ -562,11 +554,17 @@ MixTest:
                 return: 1
             setupRow :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
             count :@c.cJSON field\get(setupRow "requests")
-            if: c.cJSON_IsNumber(count) = 0 || count\valueint <= 0 || setup\open(setupRow) = 0
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint <= 0
                 c.cJSON_Delete(setupRow)
                 return: 1
             n :int count\valueint
+            if: c.cJSON_IsTrue(field\get(setupRow "panel"))
+                c.cJSON_Delete(setupRow)
+                return: MachineCheck.sequence\run(n)
+            ready :int setup\open(setupRow)
             c.cJSON_Delete(setupRow)
+            if: ready = 0
+                return: 1
             i :int 0
             while: i < n
                 if: c.fgets(@line[0] 262145 c.stdin) = 0

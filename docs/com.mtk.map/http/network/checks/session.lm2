@@ -1,0 +1,106 @@
+include: "<cJSON.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+
+# Isolated Linux test fixture. The application generates both identities.
+# Only public files cross between the two private directories.
+MachineSession:
+    import: @layout
+    State:
+        port :int 0
+    ---
+    path:
+        env :@c.cJSON
+        key :@char
+        name :@char
+        return: int
+        add:
+            full :[4096]char
+            if: c.getcwd(@full[0] 4096U) = 0 || c.strlen(@full[0]) + c.strlen(name) + 2U > 4096U
+                return: 0
+            c.strcat(@full[0] "/")
+            c.strcat(@full[0] name)
+            return: c.cJSON_AddStringToObject(env key @full[0]) != 0
+    identity:
+        directory :@char
+        return: int
+        make:
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_MIX_MODE" "keygen")
+            ok :int c.mkdir(directory 448) = 0 && path\add(env "LMX_MIX_KEYS" directory) && check.program\start(2 c.getenv("CHECK_EXE") env) && check.child\finish(2)
+            c.cJSON_Delete(env)
+            return: ok
+    file:
+        name :@char
+        bytes :@char
+        count :size_t
+        return: int
+        create:
+            fd :int c.open(name (c.O_CREAT | c.O_EXCL | c.O_WRONLY | c.O_NOFOLLOW) 384)
+            if: fd < 0
+                c.perror(name)
+                return: 0
+            ok :int c.write(fd bytes count) = (cast: (int) count)
+            return: c.close(fd) = 0 && ok
+    pin:
+        source :@char
+        target :@char
+        return: int
+        copy:
+            fd :int c.open(source (c.O_RDONLY | c.O_NOFOLLOW))
+            if: fd < 0
+                c.perror(source)
+                return: 0
+            publicKey :[33]char
+            ok :int c.read(fd @publicKey[0] 33U) = 32
+            return: c.close(fd) = 0 && ok && file\create(target @publicKey[0] 32U)
+    policy:
+        words :@char
+        return: int
+        set:
+            if: words = 0
+                return: c.unlink("rights.lmx") = 0 || c.errno = c.ENOENT
+            text :[1024]char
+            n :int c.snprintf(@text[0] 1024U "message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"%s\"\n" words)
+            return: n > 0 && n < 1024 && file\create("rights.next" @text[0] (cast: (size_t) n)) && c.rename("rights.next" "rights.lmx") = 0
+    start:
+        return: int
+        panel:
+            port :[16]char
+            c.snprintf(@port[0] 16U "%d" State\port)
+            client :@char c.getenv("CHECK_CLIENT")
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "panel")
+            c.cJSON_AddStringToObject(env "LMX_TREE_CLIENT" client)
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @port[0])
+            ok :int path\add(env "LMX_TREE_CHANNEL" "identities/alice") && check.program\start(1 client env)
+            c.cJSON_Delete(env)
+            return: ok
+        reconnect:
+            return: check.child\finish(1) && start\panel()
+        open:
+            work :@char c.getenv("CHECK_WORK")
+            exe :@char c.getenv("CHECK_EXE")
+            client :@char c.getenv("CHECK_CLIENT")
+            if: work = 0 || exe = 0 || exe[0] != 47 || client = 0 || client[0] != 47 || c.chdir(work) != 0 || c.mkdir("identities" 448) != 0 || c.mkdir("share" 448) != 0 || c.access("rights.lmx" c.F_OK) = 0
+                c.fputs("Supply a fresh CHECK_WORK and absolute paths CHECK_EXE and CHECK_CLIENT.\n" c.stderr)
+                return: 0
+            if: identity\make("identities/root") = 0 || identity\make("identities/alice") = 0 || pin\copy("identities/root/public" "identities/root/1.pub") = 0 || pin\copy("identities/root/public" "identities/alice/1.pub") = 0 || pin\copy("identities/alice/public" "identities/root/2.pub") = 0
+                c.fputs("Cannot prepare the two temporary machine identities.\n" c.stderr)
+                return: 0
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "desk")
+            c.cJSON_AddStringToObject(env "LMX_TREE_ROLES" "os---")
+            ok :int path\add(env "LMX_TREE_CHANNEL" "identities/root") && path\add(env "LMX_SHARE_ROOT" "share") && path\add(env "LMX_SHARE_POLICY" "rights.lmx") && check.program\start(0 exe env)
+            c.cJSON_Delete(env)
+            if: ok = 0
+                return: 0
+            State\port := check.child\port(0)
+            return: State\port > 0 && start\panel()

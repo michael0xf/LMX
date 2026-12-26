@@ -168,6 +168,24 @@ request:
     text:
         return: http\post(port "/mcp" key "application/lmx" body 200)
 
+# A request and its reply each occupy one complete line. The caller owns
+# both JSON objects. The child's channel stays open across exchanges.
+dialog:
+    slot :int
+    message :@c.cJSON
+    ms :int
+    return: @c.cJSON
+    json:
+        line :@char c.cJSON_PrintUnformatted(message)
+        sent :int send\line(slot line)
+        c.cJSON_free(line)
+        if: sent = 0
+            return: 0
+        response :@char read\line(slot ms)
+        if: response = 0
+            return: 0
+        return: c.cJSON_ParseWithOpts(response 0 1)
+
 # Both values are fixture data. Show the first mismatch with its source line.
 answer:
     label :@char

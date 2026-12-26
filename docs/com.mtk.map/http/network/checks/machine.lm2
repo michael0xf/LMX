@@ -1,0 +1,143 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<cJSON.h>"
+
+# Each panel speaks one line of JSON at a time, using its own request sequence.
+MachineCheck:
+    import: @layout
+    State:
+        serial :int 0
+        version :[33]char
+    ---
+    field:
+        parent :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(parent key)
+    # The byte at absolute offset k is k modulo 256, including NUL and FF.
+    block:
+        obj :@c.cJSON
+        offset :int
+        return: int
+        expand:
+            n :@c.cJSON field\get(obj "hex")
+            if: c.cJSON_IsNumber(n) = 0
+                return: 1
+            if: n\valueint <= 0 || n\valueint > 16384 || offset < 0
+                return: 0
+            digits :@char "0123456789abcdef"
+            encoded :[32769]char
+            i :int 0
+            while: i < n\valueint
+                b :int (i + offset) & 255
+                encoded[2 * i] := digits[b / 16]
+                encoded[2 * i + 1] := digits[b % 16]
+                i += 1
+            encoded[2 * i] := 0
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(obj "hex" c.cJSON_CreateString(@encoded[0]))
+    # A file version is opaque and may change when the object is renamed.
+    version:
+        obj :@c.cJSON
+        reply :@c.cJSON
+        return: int
+        expand:
+            mark :@char c.cJSON_GetStringValue(field\get(obj "version"))
+            if: mark = 0
+                return: 1
+            if: c.strcmp(mark "save") = 0
+                value :@char c.cJSON_GetStringValue(field\get(reply "version"))
+                if: value = 0 || c.strlen(value) != 32U || c.strspn(value "0123456789abcdef") != 32U
+                    return: 0
+                c.strcpy(@(State\version[0]) value)
+            else:
+                if: c.strcmp(mark "match") != 0 || State\version[0] = 0
+                    return: 0
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(obj "version" c.cJSON_CreateString(@(State\version[0])))
+    exchange:
+        msg :@c.cJSON
+        want :@c.cJSON
+        line :int
+        return: int
+        run:
+            name :@char c.cJSON_GetStringValue(field\get(msg "op"))
+            if: name = 0 || want = 0
+                return: 0
+            id :[24]char
+            State\serial += 1
+            c.snprintf(@id[0] 24U "q%d" State\serial)
+            c.cJSON_AddStringToObject(msg "id" @id[0])
+            c.cJSON_AddStringToObject(msg "machine" "")
+            off :@c.cJSON field\get(msg "offset")
+            pos :int 0
+            if: off != 0
+                pos := off\valueint
+            if: block\expand(msg pos) = 0 || block\expand(want pos) = 0 || version\expand(msg 0) = 0
+                return: 0
+            reply :@c.cJSON check.dialog\json(1 msg 60000)
+            entry :@c.cJSON c.cJSON_GetArrayItem(field\get(want "entries") 0)
+            ok :int version\expand(want reply) && version\expand(entry 0) && check.answer\same(name line want reply)
+            c.cJSON_Delete(reply)
+            return: ok
+    step:
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            info :@c.cJSON c.cJSON_GetArrayItem(row 2)
+            rights :@c.cJSON field\get(info "policy")
+            if: rights != 0 && MachineSession.policy\set(c.cJSON_GetStringValue(rights)) = 0
+                return: 0
+            if: c.cJSON_IsTrue(field\get(info "reconnect"))
+                State\serial := 0
+                if: MachineSession.start\reconnect() = 0
+                    return: 0
+            path :@char c.cJSON_GetStringValue(field\get(info "external"))
+            if: path != 0 && check.file\write(path "newer" 5U) = 0
+                return: 0
+            if: exchange\run(c.cJSON_GetArrayItem(row 0) c.cJSON_GetArrayItem(row 1) line) = 0
+                return: 0
+            if: c.cJSON_IsTrue(field\get(info "empty"))
+                args :@c.cJSON c.cJSON_Parse("[\"ls\",\"-A\",\"share\"]")
+                listing :@char check.command\run(args 0 4000U 0)
+                c.cJSON_Delete(args)
+                empty :int listing != 0 && listing[0] = 0
+                c.free(listing)
+                return: empty
+            path := c.cJSON_GetStringValue(field\get(info "missing"))
+            if: path != 0 && c.access(path c.F_OK) = 0
+                c.fprintf(c.stderr "File %s was visible before the last block\n" path)
+                return: 0
+            path := c.cJSON_GetStringValue(field\get(info "published"))
+            if: path != 0
+                expected :[84736]char
+                i :int 0
+                while: i < 84736
+                    expected[i] := i & 255
+                    i += 1
+                return: check.file\same(path @expected[0] 84736U)
+            return: 1
+    sequence:
+        count :int
+        return: int
+        run:
+            buf :[4097]char
+            if: MachineSession.start\open() = 0
+                return: 1
+            i :int 0
+            while: i < count
+                if: c.fgets(@buf[0] 4097 c.stdin) = 0
+                    return: 1
+                row :@c.cJSON c.cJSON_ParseWithOpts(@buf[0] 0 1)
+                ok :int step\run(row i + 2)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Shared panel check failed at line %d.\n" i + 2)
+                    return: 1
+                i += 1
+            if: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin) || check.child\finish(1) = 0
+                return: 1
+            c.printf("PASS %d shared panel requests\n" count)
+            return: 0

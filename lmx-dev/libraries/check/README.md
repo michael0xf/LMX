@@ -33,6 +33,11 @@ sh "$D/build.sh" "$TOOL" "$OUT" "$(cat "$D/tests/entry/program.lm2")" "$D/tests/
 * `check.send\line(slot text)` дописывает LF. `check.read\line(slot ms)`
   возвращает строку до LF, не длиннее 2 МиБ. Она живёт до чтения следующей
   строки из того же канала или остановки процесса. При отказе вернётся 0.
+* `check.dialog\json(slot message ms)` передаёт объект cJSON одной строкой
+  и разбирает весь ответ до LF. Вернёт 0 при ошибке. Вызывающий освобождает
+  оба объекта через `c.cJSON_Delete`. Канал остаётся открыт для следующих
+  запросов. Примеры есть у [агента](../../../docs/com.mtk.map/http/network/checks/mix.lm2)
+  и [файловой панели](../../../docs/com.mtk.map/http/network/checks/machine.lm2).
 * `check.child\finish(slot)` закрывает ввод и ждёт нормального завершения
   до 15 секунд. `check.child\kill(slot)` принудительно останавливает процесс
   и забирает статус. `check.program\restart` принимает те же параметры,

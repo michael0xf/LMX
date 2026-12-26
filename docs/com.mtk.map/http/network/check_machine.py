@@ -1,10 +1,7 @@
-"""Only generated keys, private folders and a real two-process WWM channel."""
+"""Fixture for the remaining Python clients. The rights scenario is in checks/rights.jsonl."""
 from contextlib import contextmanager
 import json
-from pathlib import Path
 from subprocess import Popen, PIPE
-import sys
-from tempfile import TemporaryDirectory
 from check_restart import owner
 from test_keys import client_exe, commander_client, line, make_keys, system_env
 
@@ -56,30 +53,3 @@ def panel(exe, config):
         finally:
             proc.stdin.close()
             proc.wait(timeout=15)
-
-
-def test(exe, path):
-    with network(exe, path) as (files, doc, config), panel(exe, config) as ask:
-        assert ask('fsPlaces')['mask'] == 0
-        assert not ask('open')['ok']
-        for op, label in [('fsList','listing'), ('fsRead','Reading'), ('fsWrite','Writing'),
-                          ('fsRename','Writing'), ('fsDelete','Writing'), ('termOpen','Starting')]:
-            r = ask(op, path='test', actor=1, mask=15)
-            assert not r['ok'] and label in r['error'], r
-        assert not list(files.iterdir())
-        for words, mask in [('see', 1), ('read', 2), ('write', 4), ('launch', 8),
-                            ('see read write launch', 15), ('read typo', 0), ('', 0)]:
-            policy(doc, words)
-            r = ask('fsPlaces')
-            assert r['mask'] == mask and r['owner'] == 'desk', (words, r)
-        doc.unlink()
-        assert ask('fsPlaces')['mask'] == 0
-        assert not ask('open')['ok']
-        print('PASS default deny, authenticated slot, independent rights, malformed policy and revocation')
-
-
-if __name__ == '__main__':
-    if not __debug__ or len(sys.argv) != 2:
-        raise SystemExit('usage: check_machine.py TREE')
-    with TemporaryDirectory() as tmp:
-        test(Path(sys.argv[1]).resolve(), Path(tmp))

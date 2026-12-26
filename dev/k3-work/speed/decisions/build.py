@@ -24,10 +24,9 @@ for a, title, rule, merged in spec["ITEMS"]:
     done.update([a] + merged)
 gone = spec.get("GONE", [])
 done.update(a for a, _ in gone)
+done.update(spec.get("MOVED", []))
 left = [a for a, v in items.items() if v[0] == sys.argv[1] and a not in done]
 assert not left, ("not placed", left)
-if spec.get("MOVED"):
-    done.update(spec["MOVED"])
 if gone:
     out += ["**Не идут в документ:**", ""] + ["- `%s` — %s" % g for g in gone] + [""]
 merges = [(b, a) for a, t, r, m in spec["ITEMS"] for b in m]

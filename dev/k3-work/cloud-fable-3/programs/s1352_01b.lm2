@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:1352: «Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return value.»
+Tally:
+    n :int 0
+P:
+    stop :int
+    step:
+        Tally\n += 1
+        if: stop = 1
+            return
+        Tally\n += 10
+Probe:
+    return: int
+    run:
+        P\step(1)
+        if: Tally\n != 1
+            return: 1
+        P\step(0)
+        if: Tally\n != 12
+            return: 2
+        return: 0

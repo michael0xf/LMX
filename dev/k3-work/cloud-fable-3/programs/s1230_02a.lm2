@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:1230: «An admitted explicit argument sets the input value; its original initializer is skipped.» Метод outer сам вход k не читает и подаёт его соседу по имени.
+Example:
+    x :int 1
+    k :int
+    return: int
+    own:
+        if: x = k
+            return: 0
+        return: 1
+    outer:
+        return: own(k := x)
+Probe:
+    return: int
+    run:
+        return: Example\outer(1)

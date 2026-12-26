@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:1348: «A reached return: value evaluates the value, follows the type-checking rules, and ends the call.»
+Tally:
+    n :int 0
+M:
+    return: int
+    get:
+        s :short -5
+        Tally\n += 1
+        return: s
+        Tally\n += 10
+Probe:
+    return: int
+    run:
+        if: M\get() != -5
+            return: 1
+        if: Tally\n != 1
+            return: 2
+        return: 0

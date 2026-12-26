@@ -1,0 +1,15 @@
+rule	line	phrase	program	expected	note
+s1348_1	1348	A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.	s1348_01a	0	
+s1348_1	1348	A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.	s1348_01b	отказ	сосед: строка в результат int. Переводчик отказывает; интерпретатор отвечает 185. Письмо от 14:23
+s1352_1	1352	Each activation obtains its own result when `return: value` executes in CODE.	s1352_01a	0	
+s1352_2	1352	Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return value.	s1352_01b	0	
+s1354_1	1354	To use a call's result, the receiving operation first reads its description in the callable's actual DATA.	s0370_01b	отказ	
+s1354_2	1354	For example, `square := x * x` inside square is not a return: square names a Structure, not a writable result cell.	-	-	не проверено: книга не называет исход такой записи
+s1357_1	1357	DATA can describe a structural result in a nested return block, for example one with int fields x, y and z.	-	-	не проверено: книга не показывает, как записать значение структурного результата
+s1359_1	1359	A computed lmx used as a value follows the common grouping rule, including the simplification of single-element wrappers.	-	-	отложено: lmx как значение
+s1361_1	1361	Returning from the called Structure ends its invocation.	books:s1349/01	-	
+s1364_1	1364	Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected caller place.	s1364_01a	0	
+s1382_1	1382	Four successive calls to `stream\next()` from the initial state shown return `5`, `10`, `15`, `-1`. … after four calls, `stream\reads = 4`.	books:s1366/01	-	
+s1387_1	1387	Returning to an earlier indentation closes all deeper blocks in both data and code. The words `return`, `end` and `until` do not alter indentation.	books:s1384/01	-	
+s1400_1	1400	Both branches reach the same `return: 0`. It ends the method containing the fragment.	kernel:programs/book/e092.lm2	-	блок автора
+s1402_1	1402	The meaning of optional `end: head` depends on the complete head, source position and context of use.	-	-	не проверено: пойдёт с книгой грамматики

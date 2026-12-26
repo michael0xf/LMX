@@ -200,6 +200,18 @@ rule_s1240_01a	../programs/rules/s1240_01a.lm2	Probe\run	0	LMX_semantics.en.md:1
 rule_s1240_01a_interpreted	../programs/rules/s1240_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1316_01a	../programs/rules/s1316_01a.lm2	Probe\run	0	LMX_semantics.en.md:1314: The named equivalent supplies the same two arguments
 rule_s1316_01a_interpreted	../programs/rules/s1316_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1230_02b	../programs/rules/s1230_02b.lm2	Probe\run	0	LMX_semantics.en.md:1230: An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.
+rule_s1230_02b_interpreted	../programs/rules/s1230_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1338_01a	../programs/rules/s1338_01a.lm2	Probe\run	0	LMX_semantics.en.md:1338: For example, `if` takes a condition and uses everything that follows as its body. There is no search for named arguments. The same applies to modifier…
+rule_s1338_01a_interpreted	../programs/rules/s1338_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1348_01a	../programs/rules/s1348_01a.lm2	Probe\run	0	LMX_semantics.en.md:1348: A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.
+rule_s1348_01a_interpreted	../programs/rules/s1348_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1352_01a	../programs/rules/s1352_01a.lm2	Probe\run	0	LMX_semantics.en.md:1352: Each activation obtains its own result when `return: value` executes in CODE.
+rule_s1352_01a_interpreted	../programs/rules/s1352_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1352_01b	../programs/rules/s1352_01b.lm2	Probe\run	0	LMX_semantics.en.md:1352: Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return value.
+rule_s1352_01b_interpreted	../programs/rules/s1352_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1364_01a	../programs/rules/s1364_01a.lm2	Probe\run	0	LMX_semantics.en.md:1364: Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected…
+rule_s1364_01a_interpreted	../programs/rules/s1364_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

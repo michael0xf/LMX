@@ -117,3 +117,10 @@ s1259_1	1259	For a target with no inputs, one declaration is an excess argument 
 s1261_1	1261	The method can later execute the retained declaration explicitly. Each reached execution repeats the initializer and establishes or updates the corresponding place.	books:s1242/05,s1242/06	-	
 s1312_1	1312	Consequently demo returns 12, with four next calls, three body executions and final position 3.	books:s1268/01	-	
 s1314_1	1314	The named equivalent supplies the same two arguments	s1316_01a	0	
+s1230_1	1230	An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.	s1230_02a	0	метод подаёт вход соседу по имени и сам его не читает. Интерпретатор верно; переводчик: «Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run». Письмо от 14:23
+s1230_1	1230	An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.	s1230_02b	0	сосед: тот же вызов, вход читается без `if:`; верно
+s1326_1	1326	A present empty body differs from an omitted body. A genuinely nested declaration of item can shadow the supplemented root place	-	-	не проверено: книга не называет числа
+s1335_1	1335	With this body `demo` returns 6, the sum of 1, 2 and 3. … Without them `total := total + item` would supply an input named `total`, which `iterate` does not have.	books:s1268/02	-	
+s1338_1	1338	For example, `if` takes a condition and uses everything that follows as its body. There is no search for named arguments. The same applies to modifiers and groups opened by a type, such as `int: body := 5, var := 3`.	s1338_01a	0	
+s1340_1	1340	Both the iterator `cycles\iterate` and package methods reached through a dot, such as `math.cephes\sqrt`, follow those rules.	-	-	не проверено: метод пакета
+s1343_1	1343	Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules.	books:s1242/05	-	

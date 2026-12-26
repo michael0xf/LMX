@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:1352: «Each activation obtains its own result when return: value executes in CODE.»
+F:
+    n :int
+    return: int
+    fact:
+        if: n <= 1
+            return: 1
+        below :int F\fact(n - 1)
+        return: n * below
+Probe:
+    return: int
+    run:
+        if: F\fact(5) != 120
+            return: 1
+        if: F\fact(1) != 1
+            return: 2
+        return: 0

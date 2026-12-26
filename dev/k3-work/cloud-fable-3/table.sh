@@ -1,6 +1,6 @@
 #!/bin/sh
 # table.sh [<answers.tsv>] : writes RULES.tsv from the hand-made rows of rules/*.tsv (rule, line, phrase, program, expected, note) and the
-# answers of run.sh (build/cloud-fable-3/run/answers.tsv); rulings.tsv (program TAB verdict) holds the verdicts given by hand, which stand
+# answers of run.sh (answers.tsv beside this script: program, c, gc, i, kernel); rulings.tsv (program TAB verdict) holds the verdicts given by hand, which stand
 # in place of the computed one. The counts of each chapter go to the standard output.
 # The computed verdict of a program that expects 0: «верно» where every road answers 0; «иначе» where a road gives another number, stops
 # by a signal, or the translator's C is refused by a C compiler; «отказ» where a road refuses in words that do not say «not written yet»
@@ -8,7 +8,7 @@
 # refuses, «иначе: принято» where a road runs it. The worst of the roads names the verdict, and the roads it comes from follow it.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
-A=${1:-$HERE/../../../build/cloud-fable-3/run/answers.tsv}
+A=${1:-$HERE/answers.tsv}
 [ -f "$A" ] || { echo "no answers: $A (run.sh writes them)"; exit 2; }
 [ -f "$HERE/rulings.tsv" ] || : > "$HERE/rulings.tsv"
 awk -F'\t' -v OFS='\t' -v answers="$A" -v rulings="$HERE/rulings.tsv" '
@@ -49,9 +49,9 @@ function verdict(expected, c, gc, i,   kc, kg, ki, w) {
     return "верно (отказ)"
 }
 BEGIN {
-    while ((getline line < answers) > 0) { split(line, f, "\t"); ac[f[1]] = f[2]; ag[f[1]] = f[3]; ai[f[1]] = f[4] }
+    while ((getline line < answers) > 0) { split(line, f, "\t"); ac[f[1]] = f[2]; ag[f[1]] = f[3]; ai[f[1]] = f[4]; ak[f[1]] = f[5] }
     while ((getline line < rulings) > 0) { split(line, f, "\t"); if (f[1] != "") ruled[f[1]] = f[2] }
-    print "rule", "book", "line", "phrase", "program", "expected", "c: TinyCC", "gc: gcc -O1", "i: interpreter", "verdict", "note"
+    print "rule", "book", "line", "phrase", "program", "expected", "c: TinyCC", "gc: gcc -O1", "i: interpreter", "verdict", "note", "kernel"
 }
 FNR == 1 { next }
 {
@@ -67,7 +67,7 @@ FNR == 1 { next }
         class = "mine"
         if (!((chapter, $4) in counted)) { counted[chapter, $4] = 1; programs[chapter]++; if (v ~ /^верно/) rightp[chapter]++ }
     }
-    print rule, book, $2, $3, program, $5, c, g, i, v, ($6 == "" ? "-" : $6)
+    print rule, book, $2, $3, program, $5, c, g, i, v, ($6 == "" ? "-" : $6), (class == "mine" && ($4 in ak) && ak[$4] != "" ? ak[$4] : "-")
     if (!((chapter, rule) in seen)) { seen[chapter, rule] = 1; order[chapter, ++n[chapter]] = rule; kindof[chapter, rule] = class; worst[chapter, rule] = "верно" }
     if (class == "mine" && rank(v) > rank(worst[chapter, rule])) worst[chapter, rule] = v
     if (class == "none") worst[chapter, rule] = v

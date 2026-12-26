@@ -1,0 +1,30 @@
+# LMX_semantics.en.md:1364: «Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected caller place.»
+Example:
+    x :int 1
+    p :@int
+    return: int
+    own:
+        if: x != 5
+            return: 2
+        if: @x = p
+            return: 1
+        return: 0
+    inner1:
+        q :@int
+        return: int
+        bound:
+            if: @x = q
+                return: 0
+            return: 1
+    outer:
+        x := 5
+        if: own(p := @x) != 0
+            return: 1
+        if: inner1\bound(@x) != 0
+            return: 2
+        return: 0
+Probe:
+    return: int
+    run:
+        z :int 0
+        return: Example\outer(1, @z)

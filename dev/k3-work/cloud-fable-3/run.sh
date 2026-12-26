@@ -25,6 +25,14 @@ if [ "${1:-}" != --one ]; then
     printf '%s\n' "$@" | xargs -P "${JOBS:-4}" -I{} sh "$0" --one {} | sort
     # answers.tsv holds the last answer of every program that was ever run into this folder
     cat "$OUT"/*/answer 2> /dev/null | sort > "$OUT/answers.tsv"
+    # and answers.tsv beside this script keeps them in git: the last answer of each program and the kernel that gave it
+    # (the number from KERNEL beside the tool and the commit from COMMIT there); a program run again replaces its line
+    if [ "$OUT" = "$REPO/build/cloud-fable-3/run" ]; then
+        K="$(cat "$(dirname "$TOOL")/KERNEL" 2> /dev/null) $(cut -c1-10 "$(dirname "$TOOL")/COMMIT" 2> /dev/null)"
+        touch "$HERE/answers.tsv"
+        for f in "$@"; do n=$(basename "$f" .lm2); [ -f "$OUT/$n/answer" ] && printf '%s\t%s\n' "$(cat "$OUT/$n/answer")" "$K"; done > "$OUT/fresh.tsv"
+        awk -F'\t' 'NR == FNR { fresh[$1] = $0; next } !($1 in fresh) { print } END { for (n in fresh) print fresh[n] }' "$OUT/fresh.tsv" "$HERE/answers.tsv" | sort > "$HERE/answers.tsv.new" && mv "$HERE/answers.tsv.new" "$HERE/answers.tsv"
+    fi
     exit 0
 fi
 F=$2; N=$(basename "$F" .lm2); W=$OUT/$N

@@ -1,5 +1,61 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:23. Глава 8 пройдена: 13 фраз, две находки письмами ниже
+
+Глава 8 (:1346–1404): 13 фраз, у 4 своя программа, 9 без неё, проверено 5 (6 программ), верны на всех дорогах 4: приведение значения в `return: value`, свой результат у каждой активации (рекурсия), голый `return`, адрес собственного входа против прозрачной привязки (:1364). Не проверены 4: книга не показывает запись значения структурного результата (:1357) и не называет исход `square := x * x` (:1354), `end: head` уйдёт в книгу грамматики, lmx как значение отложен.
+
+К главе 7 дописаны пять фраз её конца (:1326–1343) и пара программ к находке ниже; в главе теперь 114 фраз, проверено 62, верны 42.
+
+В `RULES.tsv` добавлен последний столбец `kernel`: ядро, на котором получен ответ программы (сейчас везде `222 80b4601155`). Ответы с ядром лежат в `answers.tsv`; повторный прогон программы заменяет её строку.
+
+Дальше глава 9: `satisfies`, `test`, `const`, `immutable`, `independent`.
+
+## 26 декабря, 14:23. Переводчик требует вход, который метод сам не читает, а подаёт соседу по имени
+
+```lmx
+Example:
+    x :int 1
+    k :int
+    return: int
+    own:
+        if: x = k
+            return: 0
+        return: 1
+    outer:
+        return: own(k := x)
+Probe:
+    return: int
+    run:
+        return: Example\outer(1)
+```
+
+Фраза: `html/LMX_semantics.en.md:1230` «An admitted explicit argument sets the input value; its original initializer is skipped». Ждём 0: `outer` вход `k` не читает, `own` получает его явно.
+
+- Переводчик: «Tool 11 the call leaves out an input that the method reads and that has no value k in Probe\run».
+- Интерпретатор: 0.
+
+Сосед, где `own` читает `k` без `if:` (`return: x - k`), верен на всех дорогах (`programs/s1230_02b.lm2`); верен и вызов `Example\outer(1, 0)`. Отказ появляется, когда `own` читает вход внутри условия `if:`; то же с указателем (`if: @x = p`).
+
+## 26 декабря, 14:23. Интерпретатор возвращает строку в результат `int`: ответ 185 без отказа
+
+```lmx
+M:
+    return: int
+    get:
+        return: "text"
+Probe:
+    return: int
+    run:
+        return: M\get()
+```
+
+Фраза: `html/LMX_semantics.en.md:1348` «A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call». Ждём отказ: пути из строки в `int` в таблице преобразований нет.
+
+- Переводчик: «Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get» — верно.
+- Интерпретатор: 185.
+
+Строку как аргумент входа `int` интерпретатор отвергает («the conversion table has no route from the TYPE of the actual to the TYPE of the input», `programs/s1230_01b.lm2`); пропускает только `return`.
+
 ## 26 декабря, 14:18. Глава 7 пройдена: 109 фраз, пять находок письмами ниже
 
 Глава 7 (:890–1323): 109 фраз, у 40 своя программа, 69 без неё, проверена 61 (60 программ), верны на всех дорогах 42. Не проверены 8: пять отложены (композиция, `context` с типом-переменной, lmx как значение-аргумент), две без числа, у одной порядок не определён.

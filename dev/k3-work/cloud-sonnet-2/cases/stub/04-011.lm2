@@ -1,0 +1,13 @@
+S:
+    return: int
+    publish:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        WriteMessage\add(transport := @S, amount := 5)
+        return: 0
+        catch:
+            carried :@
+            Amount:
+                return: 100

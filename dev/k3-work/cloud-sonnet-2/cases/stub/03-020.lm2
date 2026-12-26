@@ -1,0 +1,11 @@
+S:
+    return: int
+    scalar:
+        return: 0
+    execute:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Accounts\balance(db := @S, id := 7)
+        return: 0

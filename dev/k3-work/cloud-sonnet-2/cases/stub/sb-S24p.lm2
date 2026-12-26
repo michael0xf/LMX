@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        a_items :[]int [1 2 3]
+        ProducerMessage\start(items := a_items, worker := @WorkerMessage, collector := @CollectorMessage)
+        return: 0

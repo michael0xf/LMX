@@ -39,3 +39,19 @@ I	an expression of this form is not interpreted	interpreter_expression_form
 I	a named block that has no value stands where a value is due	block_without_value
 I	this form of satisfies is not interpreted	interpreter_satisfies
 I	the arena of the Thread has no TYPE in this graph	interpreter_no_type_in_arena
+T	A reference to a method that is hidden here	hidden_method_reference
+T	The address of a place of the caller.s context	caller_context_address
+T	a head is names joined by the path step	method_passed_without_address
+I	a merge of two sources in code is not interpreted	interpreter_merge
+I	names an input the method does not have	interpreter_group_input_name
+I	arithmetic on a pointer is not interpreted	interpreter_pointer_arithmetic
+I	a write into a place of this TYPE is not interpreted	interpreter_write_of_type
+I	a pointer to what the interpreter holds no record of	interpreter_pointer_without_record
+I	under context: that no caller has	interpreter_context_name
+I	the two sides of a group assignment	interpreter_group_assignment
+I	a group of several expressions has no one value	interpreter_group_of_expressions
+I	copy: the copy could not be made	interpreter_copy_abort
+I	a path of one step to what the graph does not declare	interpreter_path_through_pointer
+I	a post: to a method that stands in no group	interpreter_post_in_no_group
+I	an answer of a post: by a path	interpreter_post_answer_path
+I	a place of this TYPE is not interpreted	interpreter_place_of_i64

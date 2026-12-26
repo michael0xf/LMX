@@ -1,0 +1,19 @@
+S:
+    return: int
+    pump:
+        return: 0
+    rejected:
+        return: 0
+    finished:
+        return: 0
+    replySeen:
+        return: 0
+    status:
+        return: 0
+    stopped:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        SelectiveMessage\work(selfAddress := @S, events := @S, requestId := 1, value := 2, mode := 0)
+        return: 0

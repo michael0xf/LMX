@@ -1,0 +1,15 @@
+# road: interpreter
+Reading:
+    context: int: scale := 2, value
+    Eval:
+        return: int
+        read:
+            return: value * scale
+Bound:
+    return: int
+    read:
+        return: Reading\Eval\read()
+ZProbe:
+    return: int
+    run:
+        return: Bound\read()

@@ -1,0 +1,3 @@
+# file (from docs/spec)	the outcome words	keep the run outcome after them (yes/no)
+patterns/08_objects_and_composition/examples/lmx/077_multiton.lm3	отказ: пример против книги (:1942, :2496: return: @First, а не return: First)	no
+comparision/perl_comparison/source/lmx/procedural/P19.lm3	пример против книги (:2139, Array без @ на вход-указатель); в копии исправлен	yes

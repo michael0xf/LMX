@@ -1,0 +1,11 @@
+S:
+    return: int
+    add:
+        return: 0
+    accepted:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        MapperMessage\map(even := @S, odd := @S, barrier := @S, value := 3)
+        return: 0

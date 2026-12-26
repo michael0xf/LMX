@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        a_items :@ ((2 "a") (1 "b") (2 "c") (1 "d"))
+        got :@ Example\run(items := a_items, limit := 3)
+        return: 0

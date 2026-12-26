@@ -1,0 +1,9 @@
+S:
+    return: int
+    work:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        PoolMessage\submit(worker0 := @S, worker1 := @S, job := 3)
+        return: 0

@@ -1,0 +1,23 @@
+# comparision/julia_comparison/source/lmx/procedural/J05.lm3: 5
+Example:
+    xs :[]int
+    baseline :int
+    return: int
+    run:
+        int:
+            total := 0
+            i := 0
+        while: i < length(xs)
+            delta :int (xs[i] - baseline)
+            total += delta * delta
+            i += 1
+        return: total
+
+ZProbe:
+    return: int
+    run:
+        a_xs :[]int [4 7 5]
+        a_baseline :int 5
+        if: Example\run(xs := a_xs, baseline := a_baseline) != 5
+            return: 1
+        return: 0

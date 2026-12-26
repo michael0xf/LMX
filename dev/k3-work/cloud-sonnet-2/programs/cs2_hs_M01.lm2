@@ -1,0 +1,19 @@
+# comparision/haskell_comparision/source/lmx/M01.lm3: 13
+Counter:
+    value :int 0
+    delta :int
+    return: int
+    add:
+        \value += delta
+        return: read()
+    read:
+        return: \value
+
+ZProbe:
+    return: int
+    run:
+        Counter\add(delta := 4)
+        Counter\add(delta := 9)
+        if: Counter\read() != 13
+            return: 1
+        return: 0

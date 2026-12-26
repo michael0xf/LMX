@@ -1,0 +1,11 @@
+S:
+    return: int
+    submitRead:
+        return: 0
+    write:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        ProactorMessage\begin(io := @S, completionTarget := @S, sink := @S)
+        return: 0

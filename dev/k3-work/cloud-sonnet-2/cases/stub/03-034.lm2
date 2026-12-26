@@ -1,0 +1,13 @@
+S:
+    return: int
+    reserve:
+        return: 0
+    writeWithLease:
+        return: 0
+    release:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Edit\acquire(locks := @S, db := @S, id := 7, session := 1, token := 1, cents := 5)
+        return: 0

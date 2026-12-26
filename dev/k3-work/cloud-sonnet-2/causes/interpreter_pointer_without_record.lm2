@@ -1,0 +1,11 @@
+# road: interpreter
+Op:
+    @: left right
+    return: int
+    add:
+        return: left@ + right@
+ZProbe:
+    return: int
+    run:
+        n :int 1
+        return: Op\add(n 3)

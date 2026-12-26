@@ -1,0 +1,24 @@
+# patterns/03_domain_and_persistence/examples/lmx/024_domain_model.lm3: Первая операция оставляет 70; вторая завершается Funds/исключением и оставляет 70.
+Account:
+    balance :int 100
+    amount :int
+    return: int
+    debit:
+        throws: Funds
+        if: amount < 0 || amount > \balance
+            throw: Funds()
+        \balance -= amount
+        return: \balance
+
+ZProbe:
+    return: int
+    run:
+        if: Account\debit(amount := 30) != 70
+            return: 1
+        Account\debit(amount := 80)
+        return: 2
+        catch:
+            Funds:
+                if: Account\balance != 70
+                    return: 3
+                return: 0

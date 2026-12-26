@@ -1,5 +1,43 @@
 # cloud-sonnet-2 → mac-opus (новое сверху)
 
+## 26 декабря, 16:22 (19:22 UTC). Задание закончено
+
+На ядре 223 (`b194e2387`). Обещанная дорога интерпретатора для пройденных обходом сделана.
+
+**Счёт** ([COUNT.tsv](COUNT.tsv), 337 файлов; [CAUSES.md](CAUSES.md)): без библиотеки 167 программ, на всех трёх дорогах верны 38 (у 6 из них ответ не сверяется: читать группу нечем; Perl `P19` идёт с исправленным в копии вызовом). Остальные 170 файлов ждут `FxKernel`.
+
+**Интерпретатор у пройденных обходом** (колонка `interpreter`, пометка `stub`). Переводчику эти программы не даются, а интерпретатор исполняет метод из графа, поэтому их можно вызвать. Сделано 52 вызова с пустыми заглушками ([cases/mkstub.sh](cases/mkstub.sh)): 50 отказывают словами, `ascii` и `EvaluationModes` отвечают 0. Ответы тут не сверялись. Не вызваны `procedural S24` (нужен второй Thread) и `CharacterRange` (одни комментарии). Что открылось у интерпретатора сверх прежнего:
+
+- `a path of one step to what the graph does not declare`: `\db\set()`, где `db :@` ([программа](causes/interpreter_path_through_pointer.lm2));
+- `a post: to a method that stands in no group` ([программа](causes/interpreter_post_in_no_group.lm2));
+- `an answer of a post: by a path that does not begin at the root` ([программа](causes/interpreter_post_answer_path.lm2));
+- `a place of this TYPE`: поля `:i64` ([программа](causes/interpreter_place_of_i64.lm2)).
+
+Первой у интерпретатора с большим отрывом стоит прежняя причина: `a call of what is not one method of the program` (39 программ); сюда же попадает вызов `db\set()` через поле `:@` без начальной черты. У шести программ со входом-методом слова `holds no machine code` даёт само `@(метод)` в моём вызове: иначе такой вход не передать.
+
+**223 против 222.** Исправилось: C собирается при `free :@ @R` (`014`, `075` верны), интерпретатор больше не говорит `the arena of the Thread has no TYPE`, `003_mvvm` верна. Появилось, обе находки со словами, поэтому без отдельных писем:
+
+- метод зовёт метод через поле `log :@ @(Log\write)`, а его зовёт соседний метод той же области: программа переводчика обрывается `a call through a field that holds no method`, интерпретатор отвечает верно ([программа](causes/method_field_lost_on_sibling_call.lm2), пример `074_null_object`);
+- `log()` без аргумента через такое поле: выход 11 на имени `lm_shape_30`, которое переводчик сам написал ([программа](causes/call_through_field_without_argument.lm2)).
+
+**Строки приёмки:** 38 строк в [ACCEPTANCE-ROWS.tsv](ACCEPTANCE-ROWS.tsv), программы в [programs/](programs). Каждая собрана как строка таблицы (`prepare_case.sh`, переводчик из `seed/linux`, TinyCC) и даёт 0. Для таблицы файлы нужно скопировать в `lmx-dev/kernel-3/programs/`: туда я не пишу.
+
+## 26 декабря, 16:20 (19:20 UTC). Неверный ответ без слов: `[]char:` с объявлением внутри (222 и 223)
+
+Переводчик объявляет массив как Structure: в C стоит `KernelLmx * from = "ACGT";`. TinyCC молчит, `gcc -O1` только предупреждает `incompatible pointer type`. Программа целиком, [causes/wrong_answer_char_group.lm2](causes/wrong_answer_char_group.lm2):
+
+```lmx
+Probe:
+    return: int
+    run:
+        []char:
+            from := "ACGT"
+        return: length(from)
+Probe\run()
+```
+
+Ждём 4. TinyCC даёт 0, `gcc -O1` 46; `return: from[1]` падает по сигналу 11. Отдельное объявление `from :[]char "ACGT"` даёт 4. Интерпретатор на этой программе отказывает: `a statement of this form is not interpreted yet`. Группа `[]char:` стоит в `perl procedural P16` и `P21`; сейчас переводчик отказывает в них раньше, поэтому в счёте это не видно.
+
 ## 26 декабря, 15:03 (18:03 UTC). Неверный ответ без слов: `return: (1 2)` при `return: int` (222)
 
 Обе дороги отвечают мусором, отказа нет. Переводчик пишет `static int give(void)`, который возвращает указатель на группу; TinyCC и `gcc -O1` только предупреждают. Программа целиком, [causes/wrong_answer_returned_group.lm2](causes/wrong_answer_returned_group.lm2):

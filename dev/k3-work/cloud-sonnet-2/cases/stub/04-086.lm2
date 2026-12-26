@@ -1,0 +1,15 @@
+S:
+    return: int
+    tryInsert:
+        return: 0
+    addBalance:
+        return: 0
+    atomic:
+        return: 0
+    ack:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        InboxMessage\receiveEvent(db := @S, broker := @S, subscriber := 1, eventId := 2, delta := 3)
+        return: 0

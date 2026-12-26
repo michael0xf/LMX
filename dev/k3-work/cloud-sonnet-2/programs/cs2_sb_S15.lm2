@@ -1,0 +1,17 @@
+# comparision/SBCL_comparison/source/lmx/S15.lm3: [3,2,4,3]
+Example:
+    int: n capacity
+    return: @
+    run:
+        int:
+            remainder := n % capacity
+            full := (n - remainder) / capacity
+        return: (full; remainder; full + (remainder != 0); (capacity - remainder) % capacity)
+
+ZProbe:
+    return: int
+    run:
+        a_n :int 17
+        a_capacity :int 5
+        got :@ Example\run(n := a_n, capacity := a_capacity)
+        return: 0

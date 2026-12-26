@@ -1,0 +1,15 @@
+Log:
+    value :int
+    mark :int 0
+    write:
+        Log\mark := value
+Client:
+    log :@ @(Log\write)
+    return: int
+    execute:
+        log(5)
+        return: Log\mark
+    demo:
+        return: execute()
+if: Client\demo() != 5
+    sys.exit(1)

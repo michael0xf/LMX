@@ -1,0 +1,10 @@
+S:
+    return: int
+    accept:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int ProducerMessage\grant(consumer := @S, value := 1)
+        got2 :int ProducerMessage\offer(consumer := @S, value := 1)
+        return: 0

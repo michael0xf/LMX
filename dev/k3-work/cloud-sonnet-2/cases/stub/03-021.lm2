@@ -1,0 +1,9 @@
+S:
+    return: int
+    execute:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Row\update(db := @S)
+        return: 0

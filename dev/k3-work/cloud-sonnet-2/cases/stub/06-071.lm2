@@ -1,0 +1,11 @@
+S:
+    return: int
+    process:
+        return: 0
+    write:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        IngressMessage\received(worker := @S, frame := 3)
+        return: 0

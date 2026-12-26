@@ -1,0 +1,27 @@
+# patterns/01_ui_and_navigation/examples/lmx/003_mvvm.lm3: 12; обновление доходит до экрана через зарегистрированную связь.
+Screen:
+    shown :int 0
+    value :int
+    show:
+        \shown := value
+
+ViewModel:
+    count :int 0
+    value :int
+    changed :@ @(Screen\show)
+    set:
+        \count := value
+        changed(value := \count * 2)
+
+Demo:
+    return: int
+    run:
+        ViewModel\set(value := 6)
+        return: Screen\shown
+
+ZProbe:
+    return: int
+    run:
+        if: Demo\run() != 12
+            return: 1
+        return: 0

@@ -1,0 +1,22 @@
+# comparision/SBCL_comparison/source/lmx/S12.lm3: [12,4]
+Area:
+    int:
+        width := 1
+        height := 1
+    return: int
+    area:
+        return: width * height
+
+Example:
+    int: width height
+    return: @
+    run:
+        return: (Area\area(height := height, width := width); Area\area(width := width))
+
+ZProbe:
+    return: int
+    run:
+        a_width :int 4
+        a_height :int 3
+        got :@ Example\run(width := a_width, height := a_height)
+        return: 0

@@ -1,0 +1,11 @@
+# road: interpreter
+F:
+    token :i64 0
+    return: int
+    bump:
+        \token += 1
+        return: 7
+ZProbe:
+    return: int
+    run:
+        return: F\bump() - 7

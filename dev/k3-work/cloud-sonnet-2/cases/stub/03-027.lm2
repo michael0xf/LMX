@@ -1,0 +1,15 @@
+S:
+    return: int
+    atomic:
+        return: 0
+    load:
+        return: 0
+    debit:
+        return: 0
+    save:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Checkout\execute(db := @S, repository := @S, accountId := 7, amount := 30)
+        return: 0

@@ -86,7 +86,7 @@ BookDriver\start()
 LETTER
 . "$REPO/tools/lmx_dev/target_row.sh"
 # the words of a refusal without the lines that only say which walk ran
-words() { grep -v -e '^tool: text:' -e '^tool: exit' -e '^every method is walked' -e '^the graph has no text' -e '^the program is the tool' -e '^L1Unit prints' -e '^[[:space:]]*$' "$1" | tr -s ' \t\n' ' ' | sed "s#$W/[dl]/##g" | cut -c1-"${2:-300}" | sed 's/ $//'; }
+words() { grep -v -e '^warning: ' -e '^tool: text:' -e '^tool: exit' -e '^every method is walked' -e '^the graph has no text' -e '^the program is the tool' -e '^L1Unit prints' -e '^[[:space:]]*$' "$1" | tr -s ' \t\n' ' ' | sed "s#$W/[dl]/##g" | cut -c1-"${2:-300}" | sed 's/ $//'; }
 translate() { # <side>: a failure of the called method that ZProbe\run does not catch gets its handler there, and the side is translated again
     tries=0
     while :; do
@@ -110,7 +110,7 @@ translate() { # <side>: a failure of the called method that ZProbe\run does not 
 }
 # refusals <tool.out> : one line per refusal, `<words> TAB <method> TAB <whose method: example, library, wrapper, ->`
 refusals() {
-    grep -v -e '^tool: ' -e '^every method is walked' -e '^the graph has no text' -e '^the program is the tool' -e '^L1Unit prints' -e '^[[:space:]]*$' "$1" |
+    grep -v -e '^warning: ' -e '^tool: ' -e '^every method is walked' -e '^the graph has no text' -e '^the program is the tool' -e '^L1Unit prints' -e '^[[:space:]]*$' "$1" |
     awk -v ex="$(cat "$W"/d/examples/zex*.lm2 | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)[ \t]*:.*/\1/p' | tr '\n' ' ')" \
         -v lib="$(sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)[ \t]*:.*/\1/p' "$W/zlib.lm2" | tr '\n' ' ')" '
         BEGIN { split(ex, a, " "); for (i in a) E[a[i]] = 1; split(lib, b, " "); for (i in b) L[b[i]] = 1 }

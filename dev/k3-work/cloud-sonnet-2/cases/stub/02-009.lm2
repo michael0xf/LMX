@@ -1,0 +1,11 @@
+S:
+    return: int
+    quote:
+        return: 0
+    exchange:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Checkout\buy(exchange := @(S\exchange), quantity := 2)
+        return: 0

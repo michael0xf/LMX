@@ -1,0 +1,35 @@
+# patterns/04_events_and_consistency/examples/lmx/050_materialized_view.lm3: total=15,last=2. Дубль игнорируется. Пропуск последовательности выдаёт Gap до изменения состояния.
+ProjectionMessage:
+    total :int 0
+    last :int 0
+    seq :int
+    delta :int
+    return: int
+    apply:
+        throws: Gap
+        if: seq <= \last
+            return: query()
+        if: seq != \last + 1
+            throw: Gap()
+        \total += delta
+        \last := seq
+        return: query()
+    query:
+        return: \total
+
+ZProbe:
+    return: int
+    run:
+        if: ProjectionMessage\apply(seq := 1, delta := 10) != 10
+            return: 1
+        if: ProjectionMessage\apply(seq := 2, delta := 5) != 15
+            return: 2
+        if: ProjectionMessage\apply(seq := 2, delta := 5) != 15
+            return: 3
+        ProjectionMessage\apply(seq := 4, delta := 9)
+        return: 4
+        catch:
+            Gap:
+                if: ProjectionMessage\total != 15 || ProjectionMessage\last != 2
+                    return: 5
+                return: 0

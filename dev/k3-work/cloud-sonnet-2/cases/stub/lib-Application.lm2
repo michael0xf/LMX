@@ -1,0 +1,9 @@
+S:
+    return: int
+    op:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Application\apply(operation := @(S\op), value := 2)
+        return: 0

@@ -1,0 +1,11 @@
+S:
+    return: int
+    compute:
+        return: 0
+    accept:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        ClientMessage\start(service := @S, sink := @S)
+        return: 0

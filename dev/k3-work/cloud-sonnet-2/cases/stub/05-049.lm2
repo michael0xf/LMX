@@ -1,0 +1,11 @@
+S:
+    return: int
+    read:
+        return: 0
+    write:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int CacheMessage\get(store := @S, value := 1)
+        return: 0

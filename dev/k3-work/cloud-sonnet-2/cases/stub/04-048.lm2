@@ -1,0 +1,19 @@
+S:
+    return: int
+    updateAccount:
+        return: 0
+    insertOutbox:
+        return: 0
+    atomic:
+        return: 0
+    pending:
+        return: 0
+    publish:
+        return: 0
+    markSent:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        OutboxMessage\execute(db := @S, accountId := 7, cents := 5, eventId := 1)
+        return: 0

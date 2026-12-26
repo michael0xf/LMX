@@ -1,0 +1,16 @@
+# patterns/07_state_coordination/examples/lmx/069_thread_local_storage.lm3: A получает 1,2; B получает 1. В LMX участник — Message; в Java/Rust — OS/Java thread.
+CounterMessage:
+    count :int 0
+    return: int
+    next:
+        \count += 1
+        return: \count
+
+ZProbe:
+    return: int
+    run:
+        if: CounterMessage\next() != 1
+            return: 1
+        if: CounterMessage\next() != 2
+            return: 2
+        return: 0

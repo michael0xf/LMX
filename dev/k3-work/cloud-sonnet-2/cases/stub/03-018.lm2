@@ -1,0 +1,11 @@
+S:
+    return: int
+    read:
+        return: 0
+    write:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :@ Mapper\load(rowStore := @S, id := 7)
+        return: 0

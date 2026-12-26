@@ -1,0 +1,18 @@
+Context:
+    context: y :int
+    Own:
+        context: y :int
+        step:
+            y += 3
+Probe:
+    action :@
+    return: int
+    run:
+        context: y :int 0
+        action()
+        return: y
+W:
+    return: int
+    run:
+        return: Probe\run(Context\Own\step)
+W\run()

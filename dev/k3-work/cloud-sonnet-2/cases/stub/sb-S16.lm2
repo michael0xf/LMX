@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        a_tree :@ (2 (3 4))
+        got :int Example\run(tree := a_tree)
+        return: 0

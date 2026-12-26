@@ -1,0 +1,7 @@
+ZProbe:
+    return: int
+    run:
+        a :int 3
+        b :int 4
+        got :int PreparedOps\twice(left := @a, right := @b)
+        return: 0

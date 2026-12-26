@@ -1,0 +1,49 @@
+# comparision/haskell_comparision/source/lmx/procedural/V02.lm3: 1
+TicketCode:
+    candidate :[]char
+    return: int
+    accepts:
+        if: length(candidate) != 5
+            return: 0
+        i :int 0
+        while: i < 5
+            if: i != 2
+                char:
+                    first := '0'
+                    last := '9'
+                if: i < 2
+                    first := 'A'
+                    last := 'Z'
+                if: candidate[i] < first || candidate[i] > last
+                    return: 0
+                ---
+            i += 1
+        return: candidate[2] = '-'
+
+ZProbe:
+    return: int
+    run:
+        fixture :[]char [65 66 0 48 57]
+        if: TicketCode\accepts("AB-09") != 1
+            return: 1
+        if: TicketCode\accepts("QZ-70") != 1
+            return: 2
+        if: TicketCode\accepts("") != 0
+            return: 3
+        if: TicketCode\accepts("AB-9") != 0
+            return: 4
+        if: TicketCode\accepts("AB-090") != 0
+            return: 5
+        if: TicketCode\accepts("ab-09") != 0
+            return: 6
+        if: TicketCode\accepts("AB-0X") != 0
+            return: 7
+        if: TicketCode\accepts("XAB-09Y") != 0
+            return: 8
+        if: TicketCode\accepts(candidate := fixture) != 0
+            return: 9
+        if: TicketCode\accepts("ÄB-09") != 0
+            return: 10
+        if: TicketCode\accepts("AB-٠9") != 0
+            return: 11
+        return: 0

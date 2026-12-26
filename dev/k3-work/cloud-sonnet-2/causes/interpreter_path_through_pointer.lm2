@@ -1,0 +1,13 @@
+# road: interpreter
+Db:
+    set:
+        return
+Row:
+    db :@ @Db
+    go:
+        \db\set()
+ZProbe:
+    return: int
+    run:
+        Row\go()
+        return: 0

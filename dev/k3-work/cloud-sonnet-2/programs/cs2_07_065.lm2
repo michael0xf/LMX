@@ -1,0 +1,20 @@
+# patterns/07_state_coordination/examples/lmx/065_read_write_lock.lm3: Последовательный сценарий даёт 10,20. Java/Rust допускают параллельных читателей; LMX owner обслуживает их последовательно.
+ValueMessage:
+    newValue :int, value :int 10
+    return: int
+    read:
+        return: \value
+    write:
+        \value := newValue
+        return: read()
+
+ZProbe:
+    return: int
+    run:
+        if: ValueMessage\read() != 10
+            return: 1
+        if: ValueMessage\write(newValue := 20) != 20
+            return: 2
+        if: ValueMessage\read() != 20
+            return: 3
+        return: 0

@@ -1,0 +1,39 @@
+# case	test file	entry	expected exit	note
+cs2_sb_S12	../programs/cs2_sb_S12.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/S12.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_sb_S14	../programs/cs2_sb_S14.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/S14.lm3
+cs2_sb_S15	../programs/cs2_sb_S15.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/S15.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_sb_S03p	../programs/cs2_sb_S03p.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/procedural/S03.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_sb_S15p	../programs/cs2_sb_S15p.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/procedural/S15.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_sb_S17p	../programs/cs2_sb_S17p.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/procedural/S17.lm3
+cs2_sb_S21p	../programs/cs2_sb_S21p.lm2	ZProbe\run	0	comparision/SBCL_comparison/source/lmx/procedural/S21.lm3
+cs2_hs_H02	../programs/cs2_hs_H02.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/H02.lm3
+cs2_hs_H06	../programs/cs2_hs_H06.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/H06.lm3
+cs2_hs_M01	../programs/cs2_hs_M01.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/M01.lm3
+cs2_hs_M05	../programs/cs2_hs_M05.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/M05.lm3
+cs2_hs_R04	../programs/cs2_hs_R04.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/R04.lm3
+cs2_hs_R06a	../programs/cs2_hs_R06a.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/R06a.lm3
+cs2_hs_H02p	../programs/cs2_hs_H02p.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/procedural/H02.lm3
+cs2_hs_H06p	../programs/cs2_hs_H06p.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/procedural/H06.lm3
+cs2_hs_V02p	../programs/cs2_hs_V02p.lm2	ZProbe\run	0	comparision/haskell_comparision/source/lmx/procedural/V02.lm3
+cs2_ju_J05p	../programs/cs2_ju_J05p.lm2	ZProbe\run	0	comparision/julia_comparison/source/lmx/procedural/J05.lm3
+cs2_ju_J07p	../programs/cs2_ju_J07p.lm2	ZProbe\run	0	comparision/julia_comparison/source/lmx/procedural/J07.lm3
+cs2_ju_J13p	../programs/cs2_ju_J13p.lm2	ZProbe\run	0	comparision/julia_comparison/source/lmx/procedural/J13.lm3
+cs2_ju_J16p	../programs/cs2_ju_J16p.lm2	ZProbe\run	0	comparision/julia_comparison/source/lmx/procedural/J16.lm3
+cs2_pl_P03p	../programs/cs2_pl_P03p.lm2	ZProbe\run	0	comparision/perl_comparison/source/lmx/procedural/P03.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_pl_P05p	../programs/cs2_pl_P05p.lm2	ZProbe\run	0	comparision/perl_comparison/source/lmx/procedural/P05.lm3; the answer is not compared: a group, the wrapper has nothing to read it with
+cs2_pl_P19p	../programs/cs2_pl_P19p.lm2	ZProbe\run	0	comparision/perl_comparison/source/lmx/procedural/P19.lm3; with the call of fixes.tsv
+cs2_01_003	../programs/cs2_01_003.lm2	ZProbe\run	0	patterns/01_ui_and_navigation/examples/lmx/003_mvvm.lm3
+cs2_01_004	../programs/cs2_01_004.lm2	ZProbe\run	0	patterns/01_ui_and_navigation/examples/lmx/004_flux_redux.lm3
+cs2_02_014	../programs/cs2_02_014.lm2	ZProbe\run	0	patterns/02_architecture_and_boundaries/examples/lmx/014_blackboard.lm3
+cs2_02_046	../programs/cs2_02_046.lm2	ZProbe\run	0	patterns/02_architecture_and_boundaries/examples/lmx/046_anti_corruption_layer.lm3
+cs2_03_024	../programs/cs2_03_024.lm2	ZProbe\run	0	patterns/03_domain_and_persistence/examples/lmx/024_domain_model.lm3
+cs2_04_050	../programs/cs2_04_050.lm2	ZProbe\run	0	patterns/04_events_and_consistency/examples/lmx/050_materialized_view.lm3
+cs2_05_040	../programs/cs2_05_040.lm2	ZProbe\run	0	patterns/05_cloud_and_resilience/examples/lmx/040_bulkhead.lm3
+cs2_05_052	../programs/cs2_05_052.lm2	ZProbe\run	0	patterns/05_cloud_and_resilience/examples/lmx/052_throttling.lm3
+cs2_06_060	../programs/cs2_06_060.lm2	ZProbe\run	0	patterns/06_async_and_messages/examples/lmx/060_actor_model.lm3
+cs2_07_065	../programs/cs2_07_065.lm2	ZProbe\run	0	patterns/07_state_coordination/examples/lmx/065_read_write_lock.lm3
+cs2_07_068	../programs/cs2_07_068.lm2	ZProbe\run	0	patterns/07_state_coordination/examples/lmx/068_balking.lm3
+cs2_07_069	../programs/cs2_07_069.lm2	ZProbe\run	0	patterns/07_state_coordination/examples/lmx/069_thread_local_storage.lm3
+cs2_07_070	../programs/cs2_07_070.lm2	ZProbe\run	0	patterns/07_state_coordination/examples/lmx/070_monitor_object.lm3
+cs2_075	../programs/cs2_075.lm2	ZProbe\run	0	patterns/08_objects_and_composition/examples/lmx/075_object_pool.lm3
+cs2_09_083p	../programs/cs2_09_083p.lm2	ZProbe\run	0	patterns/09_functional_computation/examples/lmx/procedural/083_trampoline.lm3

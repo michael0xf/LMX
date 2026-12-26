@@ -1,0 +1,16 @@
+S:
+    return: int
+    put:
+        return: 0
+    publish:
+        return: 0
+    get:
+        return: 0
+    consume:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        payload :[]char "abc"
+        SenderMessage\send(blobs := @S, transport := @S, payload := payload)
+        return: 0

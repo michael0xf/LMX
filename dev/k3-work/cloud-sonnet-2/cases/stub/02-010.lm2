@@ -1,0 +1,13 @@
+S:
+    return: int
+    audit:
+        return: 0
+    stock:
+        return: 0
+    sendEvent:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Publisher\publish(audit := @S, stock := @S, sendEvent := @(S\sendEvent), quantity := 2)
+        return: 0

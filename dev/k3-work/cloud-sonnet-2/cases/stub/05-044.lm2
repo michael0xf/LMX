@@ -1,0 +1,11 @@
+S:
+    return: int
+    append:
+        return: 0
+    write:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        AppMessage\run(sidecar := @S, record := 1)
+        return: 0

@@ -1,0 +1,28 @@
+# patterns/05_cloud_and_resilience/examples/lmx/052_throttling.lm3: Результаты allow: 1,1,0,1.
+ThrottleMessage:
+    now :int
+    window :int -1
+    count :int 0
+    return: int
+    allow:
+        current :int (now / 10)
+        if: current != \window
+            \window := current
+            \count := 0
+        if: \count >= 2
+            return: 0
+        \count += 1
+        return: 1
+
+ZProbe:
+    return: int
+    run:
+        if: ThrottleMessage\allow(now := 0) != 1
+            return: 1
+        if: ThrottleMessage\allow(now := 1) != 1
+            return: 2
+        if: ThrottleMessage\allow(now := 2) != 0
+            return: 3
+        if: ThrottleMessage\allow(now := 10) != 1
+            return: 4
+        return: 0

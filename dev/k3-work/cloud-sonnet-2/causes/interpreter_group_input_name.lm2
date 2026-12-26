@@ -1,0 +1,11 @@
+# road: interpreter
+Example:
+    []int: required available
+    return: int
+    run:
+        return: 1
+ZProbe:
+    return: int
+    run:
+        r :[]int [1]
+        return: Example\run(required := r, available := r)

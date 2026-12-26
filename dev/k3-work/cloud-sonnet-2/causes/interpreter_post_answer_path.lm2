@@ -1,0 +1,22 @@
+# road: interpreter
+Service:
+    return: int
+    compute:
+        return: 2
+Client:
+    sink :@ @Sink
+    start:
+        post:
+            ask:
+                Service\compute()
+            answer:
+                sink\accept
+Sink:
+    value :int
+    accept:
+        return
+ZProbe:
+    return: int
+    run:
+        Client\start()
+        return: 0

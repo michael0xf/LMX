@@ -1,0 +1,17 @@
+S:
+    return: int
+    set:
+        return: 0
+    entries:
+        return: 0
+    atomic:
+        return: 0
+    upsert:
+        return: 0
+    clear:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Work\flush(dirty := @S, db := @S)
+        return: 0

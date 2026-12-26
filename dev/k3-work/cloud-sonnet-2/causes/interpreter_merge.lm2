@@ -1,0 +1,10 @@
+# road: interpreter
+Model:
+    a :int 2
+Patch:
+    a :int 5
+ZProbe:
+    return: int
+    run:
+        r :@ (merge(@Model, @Patch))
+        return: 0

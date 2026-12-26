@@ -1,0 +1,13 @@
+S:
+    return: int
+    readReady:
+        return: 0
+    write:
+        return: 0
+    unregister:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        ReactorMessage\ready(io := @S, sink := @S, fd := 3)
+        return: 0

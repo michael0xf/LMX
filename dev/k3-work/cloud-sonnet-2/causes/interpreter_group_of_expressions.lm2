@@ -1,0 +1,15 @@
+# road: interpreter
+F:
+    return: int
+    run:
+        cache :[]@ []
+        throws: copy(@(sys.resize\throws))
+        sys.resize(cache, 1)
+        a :int 4
+        cache[0] := (a; a + 1)
+        row :@ cache[0]
+        return: row[1]@
+ZProbe:
+    return: int
+    run:
+        return: F\run() - 5

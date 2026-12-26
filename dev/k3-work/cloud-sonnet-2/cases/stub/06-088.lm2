@@ -1,0 +1,11 @@
+S:
+    return: int
+    requestStopChildren:
+        return: 0
+    finish:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        ScopeMessage\stopped(lifecycle := @S, result := @S, childId := 0, ok := 1, value := 5)
+        return: 0

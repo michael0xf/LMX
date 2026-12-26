@@ -1,0 +1,10 @@
+# road: interpreter
+Pair:
+    int: left 1, right 2
+ZProbe:
+    a :int 0
+    b :int 0
+    return: int
+    run:
+        (a b) := (copy(@Pair))
+        return: a

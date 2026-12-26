@@ -1,0 +1,11 @@
+S:
+    return: int
+    iteration:
+        return: 0
+    body:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Cycles\iterate(iteration := @(S\iteration), body := @(S\body))
+        return: 0

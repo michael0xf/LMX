@@ -1,0 +1,15 @@
+# road: interpreter
+Sink:
+    accept:
+        return
+ProducerMessage:
+    consumer :@ @Sink
+    send:
+        post:
+            ask:
+                consumer\accept()
+ZProbe:
+    return: int
+    run:
+        ProducerMessage\send()
+        return: 0

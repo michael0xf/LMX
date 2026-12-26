@@ -1,0 +1,9 @@
+# road: interpreter
+UninitializedGraph:
+    number :int
+    graphWrite:
+        UninitializedGraph\number := 5
+ZProbe:
+    run:
+        if: UninitializedGraph\graphWrite() != 5
+            return: 2

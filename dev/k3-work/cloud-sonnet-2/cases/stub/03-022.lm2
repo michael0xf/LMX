@@ -1,0 +1,9 @@
+S:
+    return: int
+    scalar:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Service\read(dao := @DbDao, id := 7)
+        return: 0

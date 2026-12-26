@@ -1,0 +1,11 @@
+Silent:
+    write:
+        return
+Client:
+    log :@ @(Silent\write)
+    return: int
+    execute:
+        log()
+        return: 10
+if: Client\execute() != 10
+    sys.exit(1)

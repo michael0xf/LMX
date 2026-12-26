@@ -1,0 +1,15 @@
+S:
+    return: int
+    has:
+        return: 0
+    set:
+        return: 0
+    get:
+        return: 0
+    load:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :@ Session\get(cache := @S, load := @S, id := 7)
+        return: 0

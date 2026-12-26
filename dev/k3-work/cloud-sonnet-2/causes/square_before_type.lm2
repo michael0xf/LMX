@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        []char:
+            from := "ACGT"
+            to := "TGCA"
+        return: length(from) + length(to)
+Probe\run()

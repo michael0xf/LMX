@@ -1,0 +1,13 @@
+S:
+    return: int
+    compareAndSet:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Save\execute(db := @S, id := 7, version := 4, cents := 120)
+        return: 0
+        catch:
+            carried :@
+            Conflict:
+                return: 100

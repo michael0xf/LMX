@@ -1,0 +1,14 @@
+S:
+    return: int
+    get:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        targets :[]@ [@S @S]
+        got :@ RouterMessage\get(targets := targets, transport := @S, id := 3)
+        return: 0
+        catch:
+            carried :@
+            Shard:
+                return: 100

@@ -1,0 +1,20 @@
+# comparision/haskell_comparision/source/lmx/H06.lm3: 910
+Functions:
+    x :int
+    return: int
+    twice:
+        return: x * 2
+    next:
+        return: x + 1
+
+CompositionProbe:
+    return: int
+    run:
+        return: Functions\next(Functions\twice(4)) * 100 + Functions\twice(Functions\next(4))
+
+ZProbe:
+    return: int
+    run:
+        if: CompositionProbe\run() != 910
+            return: 1
+        return: 0

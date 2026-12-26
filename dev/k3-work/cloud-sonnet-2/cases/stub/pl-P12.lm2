@@ -1,0 +1,11 @@
+Base:
+    width :int 80
+    height :int 24
+Patch:
+    width :int 120
+    border :int 0
+ZProbe:
+    return: int
+    run:
+        got :@ Example\run(base := @Base, patch := @Patch)
+        return: 0

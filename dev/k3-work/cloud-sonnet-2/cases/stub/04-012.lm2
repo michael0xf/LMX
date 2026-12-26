@@ -1,0 +1,11 @@
+S:
+    return: int
+    read:
+        return: 0
+    append:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int EventMessage\balance(store := @S, expected := 0, delta := 1)
+        return: 0

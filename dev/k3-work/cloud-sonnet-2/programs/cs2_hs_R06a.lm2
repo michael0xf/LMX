@@ -1,0 +1,20 @@
+# comparision/haskell_comparision/source/lmx/R06a.lm3: 2107
+SharedValue:
+    value :int 7
+
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+SharingProbe:
+    return: int
+    run:
+        copied :@ (merge(@SharedPair, ()))
+        copied\left\value := 21
+        return: copied\right\value * 100 + SharedValue\value
+
+ZProbe:
+    return: int
+    run:
+        if: SharingProbe\run() != 2107
+            return: 1
+        return: 0

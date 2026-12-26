@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        []char:
+            from := "ACGT"
+        return: length(from)
+Probe\run()

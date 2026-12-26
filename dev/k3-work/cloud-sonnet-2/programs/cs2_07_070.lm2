@@ -1,0 +1,22 @@
+# patterns/07_state_coordination/examples/lmx/070_monitor_object.lm3: Ровно один запрос успешен; итоговый баланс 3. Отдельные read+write этим свойством не обладают.
+AccountMessage:
+    amount :int, balance :int 10
+    return: int
+    withdraw:
+        if: amount < 0 || read() < amount
+            return: 0
+        \balance -= amount
+        return: 1
+    read:
+        return: \balance
+
+ZProbe:
+    return: int
+    run:
+        if: AccountMessage\withdraw(amount := 7) != 1
+            return: 1
+        if: AccountMessage\withdraw(amount := 7) != 0
+            return: 2
+        if: AccountMessage\read() != 3
+            return: 3
+        return: 0

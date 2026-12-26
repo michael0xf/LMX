@@ -1,0 +1,17 @@
+S:
+    return: int
+    readLocked:
+        return: 0
+    write:
+        return: 0
+    atomic:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        Transfer\execute(db := @S, fromId := 1, toId := 2, amount := 30)
+        return: 0
+        catch:
+            carried :@
+            Funds:
+                return: 100

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        c :char 'a'
+        got :int Ascii\letter(value := c)
+        return: 0

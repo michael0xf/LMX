@@ -1,0 +1,9 @@
+S:
+    return: int
+    post:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int GatewayMessage\dispatch(http := @S, route := 1)
+        return: 0

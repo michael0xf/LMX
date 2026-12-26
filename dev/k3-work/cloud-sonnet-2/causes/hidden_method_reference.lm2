@@ -1,0 +1,16 @@
+Around:
+    use:
+Trace:
+    events :int 0
+    lib:
+    Acquire:
+        open:
+            lib\code(1 2)
+    Example:
+        return: int
+        run:
+            value :int Around\use(@(Acquire\open), @(Release\close), @(Action\use))
+ZProbe:
+    run:
+        if: Trace\Example\run(mode := 2) != -1
+ZProbe\run()

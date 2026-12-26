@@ -1,0 +1,22 @@
+# patterns/09_functional_computation/examples/lmx/procedural/083_trampoline.lm3: 0 → true, 1 → false, 100001 → false; LMX возвращает 1, 0, 0. Каждый шаг возвращает управление драйверу; вложенная цепочка вызовов even/odd не накапливается.
+Steps:
+    Example:
+        n :int
+        return: int
+        run:
+            value :int 1
+            while: n > 0
+                value := 1 - value
+                n -= 1
+            return: value
+
+ZProbe:
+    return: int
+    run:
+        if: Steps\Example\run(n := 0) != 1
+            return: 1
+        if: Steps\Example\run(n := 1) != 0
+            return: 2
+        if: Steps\Example\run(n := 100001) != 0
+            return: 3
+        return: 0

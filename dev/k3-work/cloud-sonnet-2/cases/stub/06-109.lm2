@@ -1,0 +1,19 @@
+S:
+    return: int
+    compute:
+        return: 0
+    schedule:
+        return: 0
+    rejected:
+        return: 0
+    finished:
+        return: 0
+    status:
+        return: 0
+    received:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        AskClientMessage\start(service := @S, timer := @S, selfAddress := @S, events := @S, value := 6)
+        return: 0

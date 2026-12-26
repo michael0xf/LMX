@@ -1,0 +1,9 @@
+S:
+    return: int
+    binary:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :@ Curry\capture(binary := @(S\binary), first := 2)
+        return: 0

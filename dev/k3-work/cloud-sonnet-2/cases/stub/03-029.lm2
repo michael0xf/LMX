@@ -1,0 +1,9 @@
+S:
+    return: int
+    load:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int Holder\get(load := @(S\load))
+        return: 0

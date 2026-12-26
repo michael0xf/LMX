@@ -1,0 +1,9 @@
+# road: interpreter
+Slots:
+    x :int 2
+ZProbe:
+    return: int
+    run:
+        same :@ @Slots
+        same[1] := 3
+        return: 0

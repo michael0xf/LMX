@@ -1,0 +1,13 @@
+S:
+    return: int
+    query:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :@ RangeQuery\execute(db := @S, minimum := 100, maximum := 200)
+        return: 0
+        catch:
+            carried :@
+            Range:
+                return: 100

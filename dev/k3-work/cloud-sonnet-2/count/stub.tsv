@@ -1,0 +1,53 @@
+# file	answer of the interpreter road (cases/stub.tsv, run.sh)
+patterns/03_domain_and_persistence/examples/lmx/017_unit_of_work.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/018_data_mapper.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/019_active_record.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/020_table_data_gateway.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/021_row_data_gateway.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/022_dao.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/025_transaction_script.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/027_service_layer.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/028_identity_map.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/029_lazy_load.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: load
+patterns/03_domain_and_persistence/examples/lmx/030_query_object.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/033_optimistic_offline_lock.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/03_domain_and_persistence/examples/lmx/034_pessimistic_offline_lock.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/011_cqrs.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/012_event_sourcing.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/041_saga.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/048_transactional_outbox.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/051_sharding.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/055_leader_election.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/057_claim_check.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/04_events_and_consistency/examples/lmx/086_idempotent_consumer_inbox.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/042_api_gateway.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/044_sidecar.lm3	no answer: a call of a post was not made: a post: to a method that stands in no group is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/049_cache_aside.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/053_queue_based_load_leveling.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/054_competing_consumers.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/05_cloud_and_resilience/examples/lmx/087_backpressure.lm3	no answer: a call of a post was not made: a post: to a method that stands in no group is not interpreted yet
+patterns/02_architecture_and_boundaries/examples/lmx/009_microservices.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: exchange
+patterns/02_architecture_and_boundaries/examples/lmx/010_event_driven_architecture.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: sendEvent
+patterns/06_async_and_messages/examples/lmx/058_thread_pool.lm3	no answer: a call of a post was not made: a post: to a method that stands in no group is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/059_producer_consumer.lm3	no answer: a call of a post was not made: a post: to a method that stands in no group is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/061_active_object.lm3	no answer: a call of a post was not made: an answer of a post: by a path that does not begin at the root is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/062_reactor.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/063_proactor.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/064_future_promise.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/071_half_sync_half_async.lm3	no answer: a call of a post was not made: a post: to a method that stands in no group is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/088_structured_concurrency.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/089_supervision_tree.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/090_map_reduce.lm3	no answer: a call of a post was not made: an answer of a post: by a path that does not begin at the root is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/109_request_response_ask.lm3	no answer: a call of a post was not made: a place of this TYPE is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/110_become_selective_stash.lm3	no answer: a call of a post was not made: a path of one step to what the graph does not declare is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/111_phased_message_lifecycle.lm3	no answer: a call of a post was not made: a place of this TYPE is not interpreted yet
+patterns/06_async_and_messages/examples/lmx/112_external_blocking_adapter.lm3	no answer: a call of a post was not made: a place of this TYPE is not interpreted yet
+patterns/07_state_coordination/examples/lmx/067_guarded_suspension.lm3	no answer: a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+comparision/SBCL_comparison/source/lmx/S16.lm3	no answer: a call of a post was not made: arithmetic on a pointer is not interpreted yet
+comparision/SBCL_comparison/source/lmx/procedural/S07.lm3	no answer: a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+comparision/perl_comparison/source/lmx/common/ascii.lm3	0
+comparision/libraries/lmx/Application.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: op
+comparision/libraries/lmx/Cycles.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: iteration
+comparision/libraries/lmx/EvaluationModes.lm3	0
+comparision/libraries/lmx/ProceduralCapture.lm3	no answer: a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: binary
+comparision/perl_comparison/source/lmx/P12.lm3	no answer: a call of a post was not made: a merge of two sources in code is not interpreted yet

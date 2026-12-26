@@ -1,0 +1,11 @@
+S:
+    return: int
+    reportExhausted:
+        return: 0
+    startChild:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        SupervisorMessage\stopped(lifecycle := @S, template := @S, failed := 1)
+        return: 0

@@ -1,0 +1,9 @@
+S:
+    return: int
+    publish:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        SagaMessage\handle(transport := @S, kind := 0, ok := 1)
+        return: 0

@@ -1,0 +1,18 @@
+# patterns/06_async_and_messages/examples/lmx/060_actor_model.lm3: После подтверждённого выполнения обеих операций read возвращает 7 при любом порядке их admission.
+CounterMessage:
+    delta :int, total :int 0
+    return: int
+    add:
+        \total += delta
+        return: read()
+    read:
+        return: \total
+
+ZProbe:
+    return: int
+    run:
+        CounterMessage\add(delta := 2)
+        CounterMessage\add(delta := 5)
+        if: CounterMessage\read() != 7
+            return: 1
+        return: 0

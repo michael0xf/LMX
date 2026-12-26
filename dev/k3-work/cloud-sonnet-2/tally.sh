@@ -10,6 +10,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$HERE" || exit 2
 runs=$(for g in 10 08 zero check walk; do [ -f count/$g.tsv ] && echo count/$g.tsv; done)
 awk -F '\t' '
+    FILENAME == "count/stub.tsv" { if ($0 !~ /^#/) stub[$1] = $2; next }
     FILENAME == "causes.tsv" { if ($0 !~ /^#/) { road[++n] = $1; re[n] = $2; prog[n] = $3 }; next }
     FILENAME == "INVENTORY.tsv" { if (FNR > 1 && ($6 == "-" || $1 ~ /shared\/107_dirty_flag/)) free[$1] = 1; next }
     FILENAME ~ /^cases\// { if ($0 !~ /^#/) { split($3, p, " "); main[FILENAME == "cases/10.call.tsv" ? "10:" $1 : $1] = p[1] }; next }
@@ -38,9 +39,10 @@ awk -F '\t' '
             if (k == 1) one++
             for (i in have) { all[i]++; if (k == 1) alone[i]++ }
             if (checked[f]) for (i = 1; i <= n; i++) if (road[i] == "I" && interp[f] ~ re[i]) { all[i]++; break }
+            if (!checked[f] && (f in stub)) { stubbed++; for (i = 1; i <= n; i++) if (road[i] == "I" && stub[f] ~ re[i]) { all[i]++; break } }
         }
-        printf "programs\t%d\tright\t%d\tno-refusal\t%d\tone-form\t%d\tchecked\t%d\n", total, right, clean, one, nchecked
+        printf "programs\t%d\tright\t%d\tno-refusal\t%d\tone-form\t%d\tchecked\t%d\tstubbed\t%d\n", total, right, clean, one, nchecked, stubbed
         for (i = 1; i <= n; i++) printf "%s\t%d\t%d\t%s\t%s\n", road[i], alone[i], all[i], prog[i], re[i]
         for (x in other) printf "?\t0\t0\t-\t%s (%s)\n", x, other[x]
     }
-' causes.tsv INVENTORY.tsv cases/10.call.tsv cases/08.tsv $(ls cases/zero.tsv cases/check.tsv 2>/dev/null) cases/walk.tsv $runs | { IFS= read -r first; echo "$first"; sort -t "$(printf '\t')" -k1,1r -k2,2nr -k3,3nr; }
+' count/stub.tsv causes.tsv INVENTORY.tsv cases/10.call.tsv cases/08.tsv $(ls cases/zero.tsv cases/check.tsv 2>/dev/null) cases/walk.tsv $runs | { IFS= read -r first; echo "$first"; sort -t "$(printf '\t')" -k1,1r -k2,2nr -k3,3nr; }

@@ -1,0 +1,17 @@
+S:
+    return: int
+    size:
+        return: 0
+    pop:
+        return: 0
+    process:
+        return: 0
+    received:
+        return: 0
+    take:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        got :int JobQueueMessage\take(queue := @S)
+        return: 0

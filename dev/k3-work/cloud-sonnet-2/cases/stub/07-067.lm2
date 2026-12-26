@@ -1,0 +1,15 @@
+S:
+    return: int
+    send:
+        return: 0
+    push:
+        return: 0
+    size:
+        return: 0
+    pop:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        ReadyMessage\awaitValue(waiters := @S, replies := @S, requestId := 1, next := 2)
+        return: 0

@@ -1,0 +1,15 @@
+S:
+    return: int
+    push:
+        return: 0
+    size:
+        return: 0
+    pop:
+        return: 0
+    process:
+        return: 0
+ZProbe:
+    return: int
+    run:
+        BufferMessage\accept(queue := @S, process := @S, job := 1)
+        return: 0

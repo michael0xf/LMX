@@ -2,7 +2,12 @@
 # Build one distributable executable from the seed Tool and the Mix documents.
 set -eu
 [ "$#" = 2 ] || { echo "usage: build.sh TOOL OUT" >&2; exit 2; }
-tool=$(realpath "$1")
+if command -v realpath >/dev/null; then
+    tool=$(realpath "$1")
+else
+    # Older macOS releases have no realpath utility.
+    tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
+fi
 root=$(cd "$(dirname "$0")/../../../.." && pwd)
 here=$root/docs/com.mtk.map/lmx_commander/native
 docs=$here/..
@@ -65,7 +70,14 @@ if [ "${LMX_COMPARE_FRAME:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_COMPARE"; fi
 vendor=$root/third_party/lmx_c99_compact/vendor
 vt=$vendor/libvterm
 set --
-if [ "${NC_SDL:-0}" = 1 ]; then . "$here/gui/link.sh"; fi
+if [ "${NC_SDL:-0}" = 1 ]; then
+    . "$here/gui/link.sh"
+elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
+    [ "$target" = linux ] || { echo 'the SDL mirror test requires Linux' >&2; exit 2; }
+    runtime=$(cd "$NC_MIRROR_RUNTIME" && pwd)
+    CFLAGS="$CFLAGS -DNC_COMPARE -DNC_MIRROR -I$vendor/sdl3/include"
+    set -- "$here/tests/sdl_mirror.c" "-L$runtime" -lSDL3 -lncfont -lnc_image "-Wl,-rpath=$runtime"
+fi
 audio=
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then audio=-DLMX_TEST_AUDIO; fi
 ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \

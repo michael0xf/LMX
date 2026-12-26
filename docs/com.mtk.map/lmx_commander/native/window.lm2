@@ -2124,6 +2124,8 @@ NcWindow:
                     return: "Cmd"
                 if: c.strcmp(key "TERMINALS") = 0
                     return: "Terms"
+                if: c.strcmp(key "OPTIONS") = 0
+                    return: "Opts"
             if: State\stacked
                 if: c.strcmp(key "LEFTMENU") = 0
                     return: "Top"

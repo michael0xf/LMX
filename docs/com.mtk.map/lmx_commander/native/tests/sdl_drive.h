@@ -68,16 +68,60 @@ static int nc_test_photos(void) {
     } else return 0;
     return 1;
 }
+static int nc_test_editor(void) {
+    static int phase;
+    SDL_Event e={0};
+    switch (phase) {
+    case 0:
+        nc_test_key(SDLK_END,0);
+        break;
+    case 1:
+        nc_test_key(SDLK_F4,0);
+        break;
+    case 2:
+        nc_test_assert(nc_test_has("Edit  "),"F4 editor");
+        nc_test_assert(SDL_SetClipboardText("# alpha\r\n# beta\n"),"editor clipboard");
+        nc_test_key(SDLK_INSERT,SDL_KMOD_SHIFT);
+        break;
+    case 3:
+        nc_test_assert(nc_test_has("Edit *") && nc_test_has("# alpha") && nc_test_has("# beta") &&
+                       nc_test_has("3:1"),"editor multiline paste");
+        e.type=SDL_EVENT_WINDOW_CLOSE_REQUESTED;
+        nc_test_assert(SDL_PushEvent(&e),"window close");
+        break;
+    case 4:
+        nc_test_assert(nc_test_has("DISCARD CHANGES"),"close must ask");
+        nc_test_key(SDLK_ESCAPE,0);
+        break;
+    case 5:
+        nc_test_assert(nc_test_has("Edit *") && nc_test_has("# beta"),"cancel keeps changes");
+        nc_test_key(SDLK_ESCAPE,0);
+        break;
+    case 6:
+        nc_test_assert(nc_test_has("DISCARD CHANGES"),"discard prompt");
+        e.type=SDL_EVENT_TEXT_INPUT; e.text.text="y";
+        nc_test_assert(SDL_PushEvent(&e),"confirm discard");
+        break;
+    case 7:
+        nc_test_assert(!nc_test_has("Edit *") && nc_test_has("example.lmx"),"back to files");
+        nc_test_key(SDLK_HOME,0);
+        puts("PASS SDL multiline paste, close request, cancel and discard");
+        break;
+    default: return 0;
+    }
+    ++phase;
+    return 1;
+}
 static void nc_test_drive(void) {
     static int step,turns;
     if (++turns>500) nc_test_assert(0,"event loop did not make progress");
     if (SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) return;
-    if (nc_test_photos()) return;
+    if (nc_test_photos() || nc_test_editor()) return;
     SDL_Event e={0};
     switch (++step) {
     case 1:
         nc_test_assert(nc_pixel(nc_ink(1,0).bg)==0xff00aaaa && nc_pixel(nc_ink(2,0).bg)==0xff0000aa,"ANSI colours");
-        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.px-1]==0xff00aaaa,"top bar pixels");
+        nc_test_assert(((unsigned *)ui.canvas->pixels)[ui.cols*ui.cw-1]==0xff00aaaa,"top bar pixels");
         nc_test_assert(nc_test_has("Left") && nc_test_has("Right") && nc_test_has("Tools"),"landscape");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"landscape.bmp"),"landscape snapshot");
         nc_test_key(SDLK_F9,0); break;

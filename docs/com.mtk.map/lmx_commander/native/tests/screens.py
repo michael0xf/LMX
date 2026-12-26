@@ -24,11 +24,11 @@ def run(exe):
 
         try:
             t.wait('Left.txt')
-            for w, h in [(96, 21), (56, 34), (64, 32)]:
+            for w, h in [(96, 21), (50, 36), (56, 34), (64, 32)]:
                 t.resize(w, h)
                 rows = t.wait('Right.txt').splitlines()
                 if 2 * h > w:
-                    assert 'Top' in rows[0] and 'Bottom' in rows[0]
+                    assert rows[0].split() == ['Top', 'Files', 'Cmd', 'Terms', 'Tools', 'Opts', 'Bottom'], rows[0]
                     assert rows[-2].startswith(' ') and '1 Help' in rows[-2] and '5 Copy' in rows[-2]
                     assert rows[-1].startswith('6 Ren') and '10 Quit' in rows[-1]
                     assert '/demo/Right' not in rows[2]

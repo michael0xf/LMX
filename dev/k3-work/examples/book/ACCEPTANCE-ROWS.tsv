@@ -22,3 +22,4 @@ book_basic162_price	../programs/book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	
 book_basic179_guard	../programs/book_basic179_guard.lm2	BOOK_BASIC179_GUARD\run	0	examples: the block of the book, the answer its text tells
 book_basic64_write	../programs/book_basic64_write.lm2	BOOK_BASIC64_WRITE\run	7	examples: the block of the book, the answer its text tells
 interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter
+book_guide792_sumptr	../programs/book_guide792_sumptr.lm2	BOOK_GUIDE792_SUMPTR\run	55	examples: the block of the book, the answer its text tells

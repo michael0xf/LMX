@@ -35,7 +35,7 @@ def controls():
     head, args = text.split("        throws: copy(@(partial\\throws))\n        f :@ partial(")
     args = args.split(")\n")[0]
     operation, prefix = args.split(", prefix := ")
-    if operation != r"@(Calculator\value)" or prefix != "(4)":
+    if operation != r"@(Calculator\value)" or prefix != "[4]":
         raise ValueError("Revisit controls for s2607/02a")
     receipt = "Receipt:\n    @: operation prefix\n    return: int\n    accept:\n        return: 7\n"
     call = head + f"        return: Receipt\\accept({args})\n"
@@ -48,7 +48,6 @@ def controls():
         "method": (receipt + call, "7"),
         "integer": (receipt + integer, "7"),
         "prefix-length": (read_length + integer, "1"),
-        "array-length": (read_length + integer.replace("prefix := (4)", "prefix := [4]"), "1"),
         "local-array": (local + "        return: length(values) * 10 + values[0]\n", "14"),
         "ordinary": (receipt.replace("@: operation prefix", "operation :@\n    prefix :@") + call, "7"),
     }

@@ -137,3 +137,45 @@ failures.lmx 53, inside a string 6 (`fx_engine` is a local name inside a string 
 step of a path, no call outside `throw:`. So none of the 17 is an ask of the kernel; the kernel's list for the
 library stays `merge` and the 19 methods of the bridge `FxKernel`. finder's caution, kept: the bare names in
 failures.lmx are an enumeration, not a declaration.
+
+## 6. How a BARE name of the books reaches the library, with nothing paid for 216 registrations (half a page for the pilot; D, mine; nothing run)
+
+Read for it: the library's API.md :12-30, OPERATOR_REGISTRATION_MIGRATION.md (head), src/public.lmx (head),
+src/public_registrations.lmx. This corrects my section 4: I wrote that a bare name comes «by the catalogue's own
+road — forms registered in sys.operators». It does not. There are two things, and only one of them is
+registration.
+
+**(a) A bare CALL name — `partial(…)`, `foldl(…)` — is a NAME, and no registration.** The library says so itself:
+the public names are the fields of `fun:` / `const:` in src/public.lmx, each of the form
+`partial :@ @(FxPartial\partial)`, and API.md: «Пользователь пишет `partial(...)`, `map(...)` … напрямую; ни
+import, ни выбор версии/варианта набора ему не требуются … Подготовка ядра включает эти owning-field declarations
+в штатный корневой namespace и сохраняет настоящие DATA/parent методов. Это не отдельный runtime registry, не
+второй граф и не обязательный вызов import при каждом старте программы.»
+So a bare name of the catalogue is a name of the LANGUAGE, found as `Thread` and `Message` are: the one resolver's
+LAST answer, after the program's own names and the imported ones. What it answers is the constant field, and the
+field is exactly the form of CALL-THROUGH-A-FIELD-20261225.md — a place that holds the address of a method — with
+one difference that removes all cost: it stands under `const:`. For a `const` the translator uses the written
+value directly (:1540 «For `const: a :int 5` it can use `5` directly»): `partial(f x)` is written as a direct call
+of `FxPartial\partial`. Nothing is looked up, loaded or registered when the program runs.
+What a product pays: the cells of the library's methods that its own text REACHES, which go into its own text as
+a package's cells do — a program that names `partial` carries `FxPartial` and what that calls, and none of the
+other 215. An own start stays own. The interpreter reads the same field and calls its target by the contract of
+the call through a field, from the cells the product carries.
+A program's own `map` wins (own first); the library's is then chosen by its explicit path — API.md gives
+`fun\const\map`; its spelling under the rule of the dot depends on where the package lies and is settled with
+that, not here.
+
+**(b) An operator WRITING — `x then y`, `` `->` ``, `x optional` — is a row of `sys.operators`, and that is
+registration.** The grouper must know the sign when the expression is BUILT (the author, 17 December, in the
+library's own page: the operators of expressions are collected by the start of the graph's building; they cannot
+be used for building while they are being compiled). The catalogue's own writings are a fixed list (13 direct
+ones in src/public_registrations.lmx and those published by `asOperand`). Fixed text needs no execution at every
+start: those rows are DATA of the standing table of signs, written once where the kernel's own signs are, each
+naming its method by the same constant field; the method's cells go into a product only when an expression of the
+product uses that sign. A program's own operators, registered while it runs by `FxRegisterOperator\register`, stay
+as the library writes them: `sys.operators` is ordinary LMX storage, extended by `sys.resize`.
+
+**Not decided here, left to Astra's inventory and the pilot:** where the package lies in the kernel's tree and its
+dotted name; whether the standing rows of (b) are written in the kernel's table or read from the library's text at
+the build; and the operations the catalogue marks «role-aware-translator» (`uncurry`, `identity`, `optional`),
+which need more of the translator than a name.

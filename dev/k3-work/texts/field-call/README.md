@@ -88,7 +88,7 @@ What is refused, and why:
 Generations 2, 3 and 4 equal. The 15 rows of this part and 58 neighbours pass, no red. The kernel's own C differs from that of 219's tool in the 36 lines named above (two methods lose `lm_body`), nowhere else. The whole table and Linux: not run.
 Apply first `../nested-rows/apply.py`, then `apply.py`. The row of nested-rows is `field_call_same` (its method stands in a group inside a group); of the nearer method that shadows: `field_call_author`.
 
-## Step 7: a field of a named signature, `f :@S @(Other\go)` (26 December, about 01:40; NOT in the proof RP32)
+## Step 7: a field of a named signature, `f :@S @(Other\go)` (26 December, about 01:10; NOT in the proof RP32)
 
 `S :: @Shape`, `S :: @(Calls\body)`, or the group's own name. Direct, named by the signature's labels, read into a variable and called there, stored, through a pointer; both roads. An input left out: words, as through a variable of the signature. The method has other inputs than the signature, or declares failures: words. `S :: (a :int; return: int)`, a signature written where its alias stands, has no name for the program's text to spell: the field stays as written, refused as before.
 **Two things found by it that concern a bare `@` too:**

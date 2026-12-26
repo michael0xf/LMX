@@ -1,0 +1,7 @@
+array_owner_read	array_owner_read.lm2	ArrayOwnerRead\run	123	a method of an inner group reads the Array of its owner, called from outside
+array_owner_store	array_owner_store.lm2	ArrayOwnerStore\run	123	a store of the method into it is seen in the call only (LMX_semantics 17.2)
+array_owner_active	array_owner_active.lm2	ArrayOwnerActive\run	146	a method hands the Array on to a neighbour, which sees its store; the graph stays
+array_owner_local	array_owner_local.lm2	ArrayOwnerLocal\run	89	a local Array of the same name
+array_view_read	array_view_read.lm2	ArrayViewRead\run	123	the same behind a pointer
+array_view_store	array_view_store.lm2	ArrayViewStore\run	123	a store behind a pointer is seen in the call only
+array_view_merged	array_view_merged.lm2	ArrayViewMerged\run	100	an object made by merge and its prototype: each method call takes the Array of its own

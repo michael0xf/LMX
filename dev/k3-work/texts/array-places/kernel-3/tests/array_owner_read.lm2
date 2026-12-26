@@ -1,0 +1,18 @@
+# a method of an inner group reads the Array of its owner, called from outside
+ArrayOwnerRead:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2]
+            set:
+                xs[1] := 7
+                return: xs[1]
+        ---
+    return: int
+    run:
+        return: Box\sum\all()
+end: ArrayOwnerRead

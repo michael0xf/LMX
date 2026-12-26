@@ -1,0 +1,24 @@
+# a method hands the Array on to a neighbour, which sees its store; the graph stays
+ArrayOwnerActive:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2]
+            set:
+                xs[1] := 7
+                return: xs[1]
+        ---
+        over:
+            return: int
+            set:
+                xs[0] := 9
+                return: sum\all()
+        ---
+    return: int
+    run:
+        return: Box\over\set() - 800 + Box\sum\all() - 100
+end: ArrayOwnerActive

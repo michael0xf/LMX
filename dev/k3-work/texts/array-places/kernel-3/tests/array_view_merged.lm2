@@ -1,0 +1,22 @@
+# an object made by merge and its prototype: each method call takes the Array of its own
+ArrayViewMerged:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2]
+            set:
+                xs[1] := 7
+                return: xs[1]
+        ---
+    return: int
+    run:
+        p :@Box merge(@Box ())
+        cells :@@ (cast: (@@) ((cast: (@KernelLmx) (cast: (@) p)))\storage)
+        its :@int (cast: (@int) ((cast: (@KernelLmx) cells[0]))\storage)
+        its[0] := 2
+        return: p\sum\all() - Box\sum\all()
+end: ArrayViewMerged

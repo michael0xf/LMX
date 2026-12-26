@@ -1,0 +1,24 @@
+# a local Array of the same name
+ArrayOwnerLocal:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        sum:
+            return: int
+            all:
+                return: xs[0] * 100 + xs[1] * 10 + xs[2]
+            set:
+                xs[1] := 7
+                return: xs[1]
+        ---
+        local:
+            return: int
+            own:
+                xs :[2]int [8 9]
+                return: xs[0] * 10 + xs[1]
+        ---
+    return: int
+    run:
+        return: Box\local\own()
+end: ArrayOwnerLocal

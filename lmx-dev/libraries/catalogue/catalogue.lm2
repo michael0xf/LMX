@@ -18,7 +18,7 @@ os:
 # WHAT AN AGENT MAY SEE, said here once. Of the rows only the public inputs of the application, its files src/program.lm2, src/recipe.lm2 and src/modules/NAME.lm2, with
 # their hashes. Of their cells only the roots of the modules: a Frame at the root of a file that is not `include` nor `import`, with no type and no value. The methods
 # under those roots whose paths are NAME\NAME and longer; the calls between such methods; the names resolved in those modules, each word a NAME or empty. No literal, no
-# diagnostic, no call of the kernel. An explicit build opt-in adds the verified source lines. Of signatures, those of the public methods with their inputs named by a NAME or by nothing; of the calls that no method makes, those
+# diagnostic, no call of the kernel. An explicit build opt-in adds verified source lines and unambiguous method positions. Of signatures, those of the public methods with their inputs named by a NAME or by nothing; of the calls that no method makes, those
 # to public methods. A NAME is [A-Za-z_][A-Za-z_0-9]*. A TYPE stands as its source writes it, extents and counts included (`[4]int` is not `[]int`): what is hidden is values,
 # the literals of DATA and of code, never the spelling of a TYPE. The walk must have gone over everything with nothing refused, unwritten or unknown, the reader
 # must have read every file, and the files must stand as the walk read them.
@@ -511,6 +511,117 @@ listed:
                 bad := catalogue\put\text(statement 1 @path[0] 0LL) | catalogue\stepped\write(statement)
         Platform\directory\close(open)
         return: bad
+# The rows describe a clean graph and carry no source positions. While verifying
+# the same bytes, ask the native Reader for its open named heads after each line.
+# Only a unique full path already reached by the walk can enter method_source.
+position:
+    arena :@KernelArena
+    top :@ReadList
+    buffer :@char
+    end :size_t
+    package :@char
+    prefix :size_t
+    statement :@
+    file :longlong
+    return: int
+    keep:
+        list :@ReadList top
+        at :size_t end
+        buffer[at] := 0
+        while: list\below != 0
+            word :@KernelLmx list\head
+            if: list\kind != Reader\kind\body || word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: Modifiers\arena_name_to_int\modifier(arena word) != 0
+                if: list = top
+                    return: 0
+            else:
+                n :size_t length(word)
+                if: at < n + 1U || catalogue\named\word((cast: (@char) word\storage) n) = 0
+                    return: 0
+                if: at < end
+                    at := at - 1U
+                    buffer[at] := '\\'
+                at := at - n
+                c.memcpy(buffer + at word\storage n)
+            list := list\below
+        if: prefix > 0U
+            if: at < prefix + 1U
+                return: 0
+            at := at - 1U
+            buffer[at] := '\\'
+            at := at - prefix
+            c.memcpy(buffer + at package prefix)
+        bad :int catalogue\put\text(statement 1 buffer + at 0LL) | catalogue\put\number(statement 2 0 file) | catalogue\put\number(statement 3 0 (cast: (longlong) top\line))
+        return: bad | catalogue\stepped\write(statement)
+positions:
+    arena :@KernelArena
+    bytes :@char
+    count :size_t
+    path :@char
+    file :longlong
+    statement :@
+    return: int
+    read:
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        prefix :size_t 0U
+        from :size_t Catalogue\path_out_to_int\packaged(path @prefix)
+        room :size_t count + prefix + 1U
+        buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena room + 1U 1U))
+        if: buffer = 0
+            return: 1
+        # Strip CR only after taking the CRC of the original bytes.
+        i :size_t 0U
+        size :size_t 0U
+        while: i < count
+            if: bytes[i] != '\r'
+                bytes[size] := bytes[i]
+                size += 1U
+            i += 1U
+        doc :@P0Document Document\arena_source_count\open(arena bytes size)
+        if: doc = 0
+            return: 1
+        state :@ReadState (cast: (@ReadState) Document\document_bytes_alignment\zeroed(doc sizeof(ReadState) sys.alignof(ReadState)))
+        if: state = 0
+            Document\document\close(doc)
+            return: 1
+        state\text := bytes
+        state\end := size
+        state\line := 1U
+        state\arena := arena
+        state\scratch := doc\scratch
+        state\columns := (cast: (@size_t) Document\document_bytes_alignment\zeroed(doc 8U * sizeof(size_t) sys.alignof(size_t)))
+        state\column_count := 1U
+        state\column_room := 8U
+        total :size_t 0U
+        signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @total)
+        if: signs != 0
+            state\template := Operations\arena_signs_count_to_ref_list\open(arena signs total)
+        state\hold := Graph\arena_parent_count\create(arena 0 0U)
+        bad :int 1
+        if: state\columns != 0 && state\template != 0 && state\hold != 0 && Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0
+            bad := 0
+            while: bad = 0 && state\at < size
+                first :size_t state\line
+                bad := Reader\state_to_int\line(state)
+                if: state\code != 0
+                    bad := 1
+                head :@ReadList state\open
+                while: bad = 0 && head != 0 && head\line >= first
+                    if: head\kind = Reader\kind\body
+                        bad := catalogue\position\keep(arena head buffer room path + from prefix statement file)
+                    head := head\below
+        left :@ReadList state\open
+        while: left != 0
+            if: left\ops != 0
+                Operations\list_to_int\release(left\ops)
+            left := left\below
+        if: state\template != 0
+            Operations\list_to_int\release(state\template)
+        Memory\address\free(signs)
+        Document\document\close(doc)
+        return: bad
 # the CRC-32 (8 hex digits) and the length of a file as it stands; 1 where it cannot be read
 stood:
     const: path :@char
@@ -596,12 +707,18 @@ start:
         setting :@char c.getenv("LMX_CATALOGUE_SOURCE")
         publish_source :int (cast: (int) (setting != 0 && c.strcmp(setting "1") = 0))
         save_lines :@ 0
+        spot :@ 0
         if: publish_source
             if: catalogue\db\run(db "create table source_line(file integer, line integer, text text not null, primary key(file,line))") != 0
                 return: catalogue\said\line("source lines cannot be prepared" 4)
             save_lines := db.sqlite\db_text_to_ref\prepare(db "insert into source_line values(?1,?2,?3)")
             if: save_lines = 0
                 return: catalogue\said\line("source lines cannot be prepared" 4)
+            if: catalogue\db\run(db "create index method_path on method(path); create table position(path text, file integer, line integer)") != 0
+                return: catalogue\said\line("the source index is not made" 4)
+            spot := db.sqlite\db_text_to_ref\prepare(db "insert into position(path,file,line) select ?1,?2,?3 where exists(select 1 from method where named=1 and path=?1)")
+            if: spot = 0
+                return: catalogue\said\line("the position statement is refused" 4)
         each :@ db.sqlite\db_text_to_ref\prepare(db "select number,hash,length,path from source order by number")
         stand :@ db.sqlite\db_text_to_ref\prepare(db "insert into stood(number,relative,hash,length) values(?1,?2,?3,?4)")
         if: each = 0 || stand = 0
@@ -637,6 +754,11 @@ start:
                 saved := 1
                 if: c.memchr(input 0 count) = 0
                     saved := catalogue\source_lines\save(save_lines number input count)
+                if: saved = 0
+                    arena :@KernelArena Arena\chunk_size\create(4096U)
+                    saved := catalogue\positions\read(arena input count relative number spot)
+                    if: arena != 0
+                        Arena\arena\release(arena)
             Memory\address\free(input)
             if: saved != 0
                 return: catalogue\said\line("source lines are not written" 4)
@@ -645,6 +767,7 @@ start:
         db.sqlite\statement_to_int\finalize(each)
         db.sqlite\statement_to_int\finalize(stand)
         if: publish_source
+            db.sqlite\statement_to_int\finalize(spot)
             db.sqlite\statement_to_int\finalize(save_lines)
         listing :@ db.sqlite\db_text_to_ref\prepare(db "insert into listing(path) values(?1)")
         if: listing = 0 || catalogue\listed\tree(db "src" listing) != 0
@@ -705,6 +828,23 @@ start:
         if: publish_source
             if: catalogue\db\run(db "create table pub.source_line(file integer not null references file(id), line integer not null, text text not null, primary key(file,line)); insert into pub.source_line select file,line,text from main.source_line; pragma pub.user_version = 7") != 0
                 return: catalogue\said\line("source lines are not published" 7)
+            locations :@char (
+===
+CREATE TABLE pub.method_source(
+    method INTEGER PRIMARY KEY REFERENCES method(number),
+    file INTEGER NOT NULL REFERENCES file(id),
+    line INTEGER NOT NULL CHECK(line>0)
+);
+INSERT INTO pub.method_source
+SELECT m.number,p.file,p.line
+FROM position p JOIN method m ON m.path=p.path
+JOIN pub.method reached ON reached.number=m.number
+WHERE (SELECT count(*) FROM method other WHERE other.path=m.path)=1
+GROUP BY m.number HAVING count(*)=1;
+===
+            )
+            if: catalogue\db\run(db locations) != 0
+                return: catalogue\said\line("the source locations are not published" 7)
         counted :@ db.sqlite\db_text_to_ref\prepare(db "select (select count(*) from pub.file), (select count(*) from pub.method), (select count(*) from pub.call), (select count(*) from pub.binding)")
         if: counted = 0 || db.sqlite\statement_to_int\step(counted) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(counted 1) = 0
             return: catalogue\said\line("no method of a module is reached" 7)

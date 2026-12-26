@@ -24,6 +24,19 @@ with sqlite3.connect((out / "build.sqlite").resolve().as_uri() + "?mode=ro", uri
     ).fetchall()
     assert callers == [(r"Demo\start\total",)], callers
 
+    sources = db.execute("""
+        select m.path, f.path, s.line from method m
+        left join method_source s on m.number=s.method
+        left join file f on f.id=s.file order by m.path
+    """).fetchall()
+    assert sources == [
+        (r"Demo\host\answer", "src/modules/demo.lm2", 25),
+        (r"Demo\start\run", "src/modules/demo.lm2", 13),
+        (r"Demo\start\total", "src/modules/demo.lm2", 9),
+        (r"Demo\sums\first", "src/modules/demo.lm2", 30),
+        (r"Shapes\flat\area", "src/modules/shapes.lm2", 7),
+    ], sources
+
     files = db.execute("select id, path from file").fetchall()
     assert {"src/program.lm2", "src/modules/demo.lm2", "src/modules/shapes.lm2"} <= {
         path for _, path in files

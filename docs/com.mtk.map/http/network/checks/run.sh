@@ -14,7 +14,7 @@ if [ "$(basename "$base")" = tree ] && [ -x "$base/../client/lmx" ]; then
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 sh lmx-dev/libraries/check/build.sh "$tool" "$out" "$(cat "$here/program.lm2")" "$here/mix.lm2"
-[ "$#" -gt 0 ] || set -- presence undo roles proposals text agent documents revoke mounted text_pages history history_pages compact cursors upload
+[ "$#" -gt 0 ] || set -- presence undo roles proposals text agent documents revoke mounted text_pages history history_pages compact cursors upload pages
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP

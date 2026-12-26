@@ -45,6 +45,8 @@ MixTest:
                 return: "DDDDDDDDDDDDDDDDDDDDDDDD"
             if: c.strcmp(actor "root") = 0
                 return: "AAAAAAAAAAAAAAAAAAAAAAAA"
+            if: c.strcmp(actor "agent2") = 0
+                return: "HHHHHHHHHHHHHHHHHHHHHHHH"
             if: c.strcmp(actor "agent") = 0
                 return: "GGGGGGGGGGGGGGGGGGGGGGGG"
             return: 0
@@ -131,7 +133,10 @@ MixTest:
             c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
             c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
             c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("root"))
-            c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "alice=EEEEEEEEEEEEEEEEEEEEEEEE,bob=BBBBBBBBBBBBBBBBBBBBBBBB,agent=GGGGGGGGGGGGGGGGGGGGGGGG")
+            if: c.cJSON_IsTrue(field\get(fixture "agent2"))
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "alice=EEEEEEEEEEEEEEEEEEEEEEEE,bob=BBBBBBBBBBBBBBBBBBBBBBBB,agent=GGGGGGGGGGGGGGGGGGGGGGGG,agent2=HHHHHHHHHHHHHHHHHHHHHHHH")
+            else:
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "alice=EEEEEEEEEEEEEEEEEEEEEEEE,bob=BBBBBBBBBBBBBBBBBBBBBBBB,agent=GGGGGGGGGGGGGGGGGGGGGGGG")
             roles :@char string\get(fixture "roles")
             if: roles != 0
                 c.cJSON_AddStringToObject(env "LMX_WWM_ROLES" roles)
@@ -237,6 +242,16 @@ MixTest:
             if: c.cJSON_IsObject(value) = 0
                 return: 1
             size :@c.cJSON field\get(value "xBytes")
+            number :@c.cJSON field\get(value "number")
+            if: number != 0
+                before :@char string\get(value "before")
+                after :@char string\get(value "after")
+                item :[1024]char
+                if: before = 0 || after = 0 || c.cJSON_IsNumber(number) = 0 || c.snprintf(@item[0] 1024U "%s%d%s" before (number\valueint + turn) after) >= 1024
+                    return: 0
+                if: key = 0
+                    return: c.cJSON_ReplaceItemInArray(parent 0 c.cJSON_CreateString(@item[0]))
+                return: c.cJSON_ReplaceItemInObjectCaseSensitive(parent key c.cJSON_CreateString(@item[0]))
             cycle :@char string\get(value "cycle")
             letters :@char "x"
             prefix :@char ""
@@ -336,8 +351,35 @@ MixTest:
                     return: 1
             c.fprintf(c.stderr "Expected only %s in the journal.\n" path)
             return: 0
+    # The caller has stopped its owner. Only that case's generated archive
+    # is present under data/. Verify the marker is absent before changing it.
+    archive:
+        path :@char
+        marker :@char
+        return: int
+        damage:
+            file :@c.FILE c.fopen(path "r+b")
+            if: file = 0
+                return: 0
+            ok :int 0
+            if: c.fseek(file 0 c.SEEK_END) = 0
+                n :int64_t (cast: (int64_t) c.ftell(file))
+                if: n > 0 && n <= 16777216 && c.fseek(file 0 c.SEEK_SET) = 0
+                    size :size_t (cast: (size_t) n)
+                    bytes :@char (cast: (@char) c.malloc(size))
+                    if: bytes != 0 && c.fread(bytes 1U size file) = size
+                        width :size_t c.strlen(marker)
+                        offset :size_t 0U
+                        while: offset + width <= size && c.memcmp(bytes + offset marker width) != 0
+                            offset += 1U
+                        if: offset + width > size && c.fseek(file 0 c.SEEK_SET) = 0
+                            bytes[0] := bytes[0] ^ 1
+                            ok := c.fwrite(bytes 1U 1U file) = 1U
+                    c.free(bytes)
+            return: c.fclose(file) = 0 && ok
     pages:
         count :@c.cJSON
+        marker :@char
         return: int
         verify:
             if: count = 0
@@ -345,8 +387,19 @@ MixTest:
             matches :c.glob_t sys.c\zero(c.glob_t)
             rc :int c.glob("data/*.?????????" 0 0 @matches)
             n :int (cast: (int) matches\gl_pathc)
+            good :int rc = 0 && n = count\valueint
+            if: marker != 0
+                good := rc = 0 && n >= count\valueint && marker[0] != 0
+                i :int 0
+                while: good && i < n
+                    good := archive\damage(matches\gl_pathv[i] marker)
+                    i += 1
+                if: good = 0
+                    c.fprintf(c.stderr "Cannot verify and damage the archived pages of this test.\n")
+                c.globfree(@matches)
+                return: good
             c.globfree(@matches)
-            if: rc != 0 || n != count\valueint
+            if: good = 0
                 c.fprintf(c.stderr "Expected %d archived files after shutdown, found %d.\n" count\valueint n)
                 return: 0
             return: 1
@@ -384,7 +437,7 @@ MixTest:
             active :@char string\get(info "journal")
             if: c.cJSON_IsTrue(field\get(info "restart"))
                 check.child\kill(0)
-                if: journal\verify(active) = 0 || pages\verify(field\get(info "pages")) = 0
+                if: journal\verify(active) = 0 || pages\verify(field\get(info "pages") string\get(info "damage")) = 0
                     return: 0
                 State\exe := c.getenv("CHECK_EXE")
                 if: c.cJSON_IsTrue(field\get(info "alternate")) && string\get((cast: (@c.cJSON) State\owner) "LMX_TREE_COMPACT") != 0
@@ -406,8 +459,16 @@ MixTest:
                     c.snprintf(@label[0] 48U "%s-%d" id turn)
                 id := @label[0]
                 if: field\get(info "edits") != 0
-                    c.cJSON_ReplaceItemInObjectCaseSensitive(msg "baseRevision" c.cJSON_CreateNumber(turn))
-                    c.cJSON_ReplaceItemInObjectCaseSensitive(expected "revision" c.cJSON_CreateNumber(turn + 1))
+                    base :@c.cJSON field\get(msg "baseRevision")
+                    nextRev :@c.cJSON field\get(expected "revision")
+                    if: base = 0 || nextRev = 0
+                        return: 0
+                    c.cJSON_SetNumberValue(base base\valueint + turn)
+                    c.cJSON_SetNumberValue(nextRev nextRev\valueint + turn)
+            first :@c.cJSON field\get(info "first")
+            if: first != 0
+                c.snprintf(@label[0] 48U "%s_%012d" string\get(msg "id") (first\valueint + turn))
+                id := @label[0]
             if: State\stream[0] != 0
                 State\serial += 1
                 c.snprintf(@label[0] 48U "W%s_%012d" @(State\stream[0]) State\serial)

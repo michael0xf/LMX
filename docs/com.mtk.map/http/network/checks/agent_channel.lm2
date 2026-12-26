@@ -1,0 +1,64 @@
+include: "<port_tree_agent.h>"
+include: "<sys/wait.h>"
+include: "<unistd.h>"
+AgentChannel:
+    start:
+        return: int
+        run:
+            buf :[4097]char
+            n :size_t c.fread(@buf[0] 1U 4096U c.stdin)
+            buf[n] := 0
+            doc :@c.cJSON c.cJSON_ParseWithOpts(@buf[0] 0 1)
+            if: n = 4096U || doc = 0
+                return: 3
+            # A child gets one row on stdin and starts only the synthetic printer.
+            if: c.cJSON_IsArray(doc)
+                group :@c.cJSON doc\child\next
+                while: group != 0
+                    item :@c.cJSON group\child
+                    while: item != 0
+                        if: c.setenv(item\string item\valuestring 1) != 0
+                            return: 3
+                        item := item\next
+                    group := group\next
+                if: c.getenv("LMX_TREE_AGENT") != 0 || c.strcmp(doc\child\valuestring "absent") != 0 && c.setenv("LMX_TREE_AGENT" "/usr/bin/env" 1) != 0
+                    return: 3
+                if: c.lmx_agent_start() = 0
+                    return: 2
+                status :int 0
+                if: c.lmx_agent_pid != 0 && c.waitpid(c.lmx_agent_pid @status 0) < 0
+                    return: 3
+                c._exit(c.WIFEXITED(status) = 0 || c.WEXITSTATUS(status) != 0)
+            rows :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "tests")
+            if: c.cJSON_GetArraySize(rows) != 10 || c.mkdir("owner" 448) || c.mkdir("agent keys" 448) || c.symlink("owner" "alias") || check.file\write("file" "data" 4U) = 0
+                return: 3
+            args :@c.cJSON c.cJSON_Parse("[\"/usr/bin/env\",\"-i\"]")
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_DRIVER")))
+            i :int 0
+            while: i < c.cJSON_GetArraySize(rows)
+                row :@c.cJSON c.cJSON_GetArrayItem(rows i)
+                name :@char row\child\valuestring
+                want :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc name)
+                c.cJSON_AddItemReferenceToArray(row c.cJSON_GetObjectItemCaseSensitive(doc "base"))
+                input :@char c.cJSON_PrintUnformatted(row)
+                out :@char check.command\run(args input 10000U 2 * (c.strcmp(name "reject") = 0))
+                c.cJSON_free(input)
+                got :@c.cJSON c.cJSON_CreateObject()
+                text :@char out
+                while: text != 0 && text[0] != 0
+                    line :@char c.strsep(@text "\n")
+                    eq :@char c.strchr(line '=')
+                    if: eq = 0
+                        return: 1
+                    eq[0] := 0
+                    c.cJSON_AddStringToObject(got line eq + 1U)
+                if: out = 0 || check.answer\same("agent channel case" i + 1 want got) = 0
+                    c.fprintf(c.stderr "Agent channel case %d (%s) failed.\n" i + 1 name)
+                    return: 1
+                c.free(out)
+                c.cJSON_Delete(got)
+                i += 1
+            c.cJSON_Delete(doc)
+            c.cJSON_Delete(args)
+            c.printf("PASS isolated agent channel, no token fallback, aliases, explicit local client\n")
+            return: 0

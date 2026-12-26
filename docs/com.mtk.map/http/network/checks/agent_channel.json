@@ -1,0 +1,29 @@
+{
+  "base": {
+    "LMX_TREE_IP":"127.0.0.1","LMX_TREE_PORT":"8123","LMX_MIX_IP":"127.0.0.1","LMX_MIX_PORT":"8124",
+    "LMX_WWM_LOCAL":"1","LMX_TREE_TOKEN":"loopback-only","LMX_TREE_AGENT_KEYS":"agent-branch",
+    "LMX_MIX_KEYS":"owner-branch","LMX_TREE_JOURNAL_KEYS":"journal","LMX_WWM_TOKEN":"owner-token"
+  },
+  "local": {
+    "LMX_TREE_IP":"127.0.0.1","LMX_TREE_PORT":"8123","LMX_MIX_IP":"127.0.0.1","LMX_MIX_PORT":"8124",
+    "LMX_TREE_MODE":"agent","LMX_MIX_KEYS":"agent-branch","LMX_WWM_LOCAL":"1","LMX_TREE_TOKEN":"loopback-only"
+  },
+  "channel": {
+    "LMX_TREE_IP":"127.0.0.1","LMX_TREE_PORT":"8123","LMX_MIX_IP":"127.0.0.1","LMX_MIX_PORT":"8124",
+    "LMX_TREE_MODE":"agent","LMX_MIX_KEYS":"agent-branch","LMX_TREE_CHANNEL":"agent keys"
+  },
+  "reject": {},
+  "absent": {},
+  "tests": [
+    ["local", {}],
+    ["channel", {"LMX_TREE_AGENT_CHANNEL":"agent keys"}],
+    ["channel", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":"agent keys"}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner"}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":""}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":"owner"}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":"alias"}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":"file"}],
+    ["reject", {"LMX_TREE_CHANNEL":"owner","LMX_TREE_AGENT_CHANNEL":"missing"}],
+    ["absent", {"LMX_TREE_CHANNEL":"owner"}]
+  ]
+}

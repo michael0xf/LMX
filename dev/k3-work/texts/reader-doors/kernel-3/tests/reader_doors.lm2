@@ -1,0 +1,88 @@
+# TEXTS THAT NOBODY WOULD WRITE, through the reader: each is a graph or a refusal by words, and nothing of the text is lost in silence (finds of cloud-opus-3)
+ReaderDoors:
+    import: @layout
+    text_count:
+        text :@char
+        fields :size_t
+        return: int
+        # 1 where the text is read and its first field has that many elements; with 0, where it is refused by words
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            count :size_t Memory\text\measure(text)
+            # the bytes alone, with nothing after them: a byte read past the end is seen by a guarded allocator
+            alone :@char (cast: (@char) Memory\count_size\allocate(count 1U))
+            if: alone = 0
+                return: 0
+            Memory\destination_source_count\copy((cast: (@byte) alone) (cast: (@byte) text) count)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena alone count @refused)
+            Memory\address\free(alone)
+            if: fields = 0U
+                return: (cast: (int) (graph = 0 && refused != 0))
+            if: graph = 0 || length(graph) = 0U
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            first :@KernelLmx (cast: (@KernelLmx) cells[0])
+            return: (cast: (int) (length(first) = fields))
+    return: int
+    run:
+        wrong :int 0
+        # a square operation with a [ glued to it: refused, alone and after fields (it wrote to address 0, and it took the 10 away)
+        if: ReaderDoors\text_count\gives("[*][]" 0U) = 0
+            wrong := wrong + 1
+        if: ReaderDoors\text_count\gives("price: 10 20 [+][7]" 0U) = 0
+            wrong := wrong + 2
+        if: ReaderDoors\text_count\gives("[*](5)" 0U) = 0
+            wrong := wrong + 4
+        # the neighbours that stay: an index of a name and of a group
+        if: ReaderDoors\text_count\gives("price: 10 20 m[7]" 3U) = 0
+            wrong := wrong + 8
+        if: ReaderDoors\text_count\gives("price: 10 20 (m)[7]" 3U) = 0
+            wrong := wrong + 16
+        # a level dot with nothing after it
+        ReaderDoors\text_count\gives("." 1U)
+        ReaderDoors\text_count\gives("a: 1\n." 1U)
+        # a path of 7, 8, 9, 17 and 40 steps: the first position and the last are what was written
+        steps :size_t 7U
+        while: steps < 41U
+            text :[100]char
+            text[0] := 'x'
+            text[1] := ':'
+            text[2] := ' '
+            text[3] := 'a'
+            at :size_t 0U
+            while: at < steps
+                text[4U + at * 2U] := '\\'
+                text[5U + at * 2U] := 'b'
+                at += 1U
+            text[4U + steps * 2U] := '\0'
+            text[3U + steps * 2U] := 'c'
+            if: ReaderDoors\text_size\path(@text[0] steps) = 0
+                wrong := wrong + 32
+            steps := steps + 1U
+        return: wrong
+    text_size:
+        text :@char
+        steps :size_t
+        return: int
+        # 1 where the text `x: a\b\..\c` is read as one path of steps + 1 positions, all of them filled
+        path:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0 || length(graph) != 1U
+                return: 0
+            field :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            if: length(field) != 1U
+                return: 0
+            whole :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) field\storage))[0])
+            if: length(whole) != steps + 1U
+                return: 0
+            cells :@@ (cast: (@@) whole\storage)
+            at :size_t 0U
+            while: at < steps + 1U
+                if: cells[at] = 0
+                    return: 0
+                at += 1U
+            return: 1
+end: ReaderDoors

@@ -1,0 +1,13 @@
+# the copy of an Array that the arena has no place for ends by words, not by a read at address 0 (find of cloud-sonnet-3): an Array that says it has 2^50 elements
+ArrayCopyNoMemory:
+    import: @layout
+    return: int
+    run:
+        data :[]int [1 2 3]
+        head :@KernelLmx (cast: (@KernelLmx) @data)
+        if: length(Arrays\source_to_ref_lmx\copied(head)) != 3U
+            return: 1
+        head\length := 1125899906842624U
+        Arrays\source_to_ref_lmx\copied(head)
+        return: 2
+end: ArrayCopyNoMemory

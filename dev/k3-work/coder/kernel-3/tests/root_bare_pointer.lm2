@@ -1,0 +1,24 @@
+# root_bare_pointer.lm2 (coder, 26 December 2026): `:@ @X` written in the root of the file and one level down, the target above and below; the code of the root reads through its own, a method through the inner ones
+X:
+    n :int 5
+A :@ @X
+B :@ @Z
+Seen:
+    a :int 0
+    b :int 0
+Seen\a := A\n
+Seen\b := B\n
+RootBarePointer:
+    import: @layout
+    G:
+        C :@ @X
+        D :@ @Z
+    return: int
+    run:
+        if: Seen\a != 5 || Seen\b != 9
+            return: 1
+        if: G\C\n != 5 || G\D\n != 9
+            return: 2
+        return: 0
+Z:
+    n :int 9

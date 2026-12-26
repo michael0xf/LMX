@@ -99,3 +99,6 @@ admit_alias_shape	admit_alias_shape.lm2	ShapeLocal\run	0	a target of another nam
 admit_same_fields_field	admit_same_fields_field.lm2	RefusedSameFieldsField\run	0	a Structure with the fields of the Model is admitted into the field
 admit_same_fields_return	admit_same_fields_return.lm2	RefusedSameFieldsReturn\run	0	a Structure with the fields of the Model is admitted as a result
 admit_same_fields_initial	admit_same_fields_initial.lm2	RefusedSameFieldsInitial\run	0	a Structure with the fields of the Model is admitted as an initial value
+root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the root and one level down, target above and below
+root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
+interpreter_root_bare	interpreter_root_bare.lm2	InterpreterRootBare\run	0	the same declarations read by the interpreter from the text

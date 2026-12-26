@@ -13,7 +13,9 @@ Not translator warnings (run-time messages through `Platform\text\warn`, kept as
 
 ## Status (223)
 - Chain on clean 222 (80b4601155): admission/apply.py applies 3 of 3 blocks; warnings/apply.py (d7c62cc1b4) applies 21 of 21 on top; a second run of each changes nothing.
-- Generations and the six cases on this chain: pending (the 223 check, its log in the scratchpad). The results and the W2 lines of each case are written here after that check, not before.
+- Generations on this chain (clean 222 + admission + warnings): equal; product 2 and product 3 C are both `54be2b21a1b42eaa` (5793950 bytes).
+- The six cases on it: all PASS (`array_dynamic_fits`, `adm_var_warn`, `adm_size_t`, `adm_assign`, `adm_slip`, `adm_literal_refused`); `check_words.sh`: W1 ok, W2 ok.
+- W2 line of each case: `adm_var_warn`, `adm_size_t` and `adm_assign` print `: p in run`; `adm_slip` prints `: pa in run`; `adm_literal_refused` prints none (quiet).
 - Earlier, on 18faae8e54: the kernel's own translations (a/2, b/3, b/4) printed 0 warnings with the naming walk as well.
 
 ## Open (not done on 223)

@@ -218,6 +218,21 @@ lay("graph_transfer.lm2", """        source_destination_graph_eternal_roots:
             copy:
 """)
 
+# a later source is mapped to the result for the references alone: an ancestor's cell that holds it stays absent, the result bears the model's name there already (a name is of the value)
+lay("graph_transfer.lm2", """                        known :@KernelLmx GraphTransfer\\context_row\\exact(context (cast: (@byte) from[index]))
+                        if: known != 0
+                            held :@TransferPairFields (cast: (@TransferPairFields) known\\storage)
+                            into[index] := (held\\value)@
+""", """                        known :@KernelLmx GraphTransfer\\context_row\\exact(context (cast: (@byte) from[index]))
+                        if: known != 0
+                            aliased :@TransferPairFields (cast: (@TransferPairFields) known\\storage)
+                            if: (aliased\\description)@ = 0
+                                known := 0
+                        if: known != 0
+                            held :@TransferPairFields (cast: (@TransferPairFields) known\\storage)
+                            into[index] := (held\\value)@
+""")
+
 # the sources gathered, merged
 lay("arrays.lm2", """        duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx

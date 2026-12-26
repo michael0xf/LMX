@@ -18,3 +18,7 @@ book_result54_prefixlength	../programs/book_result54_prefixlength.lm2	BOOK_RESUL
 book_seq5369_find	../programs/book_seq5369_find.lm2	BOOK_SEQ5369_FIND\run	9	examples: the block of the book, the answer its text tells
 book_seq5383_sumrange	../programs/book_seq5383_sumrange.lm2	BOOK_SEQ5383_SUMRANGE\run	50	examples: the block of the book, the answer its text tells
 book_sys98_countervalue	../programs/book_sys98_countervalue.lm2	BOOK_SYS98_COUNTERVALUE\run	1	examples: the block of the book, the answer its text tells
+book_basic162_price	../programs/book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	2	examples: the block of the book, the answer its text tells
+book_basic179_guard	../programs/book_basic179_guard.lm2	BOOK_BASIC179_GUARD\run	0	examples: the block of the book, the answer its text tells
+book_basic64_write	../programs/book_basic64_write.lm2	BOOK_BASIC64_WRITE\run	7	examples: the block of the book, the answer its text tells
+interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter

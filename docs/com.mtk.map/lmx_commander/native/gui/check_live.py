@@ -1,6 +1,6 @@
 """Run the same live editor scenario with two real SDL3 event loops.
 
-python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx
+python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx [--daily]
 Use the test build produced by gui/check.sh, including its runtime libraries.
 """
 from pathlib import Path
@@ -18,7 +18,7 @@ from machine_console import win_env
 # Send physical modifier combinations through SDL_KEY_DOWN. Ordinary input
 # goes through SDL_TEXT_INPUT so it can include more than one UTF-8 scalar.
 _KEYS = {
-    '\033n': 'Alt+N', '\x1a': 'Ctrl+Z', '\x19': 'Ctrl+Y',
+    '\033n': 'Alt+N', '\x1a': 'Ctrl+Z', '\x19': 'Ctrl+Y', '\x15': 'Ctrl+U',
     '\033[A': 'Up', '\033[B': 'Down', '\033[C': 'Right', '\033[D': 'Left',
     '\033[H': 'Home', '\033[F': 'End', '\033[3~': 'Delete', '\x7f': 'Backspace',
     '\033[5~': 'PageUp', '\033[6~': 'PageDown', '\r': 'Return', '\033': 'Escape',
@@ -112,8 +112,15 @@ class Sdl:
 
 
 if __name__ == '__main__':
-    if not __debug__ or len(sys.argv) != 3:
+    if not __debug__ or len(sys.argv) < 3 or sys.argv[3:] not in ([], ['--daily']):
         raise SystemExit(__doc__)
-    from live import check
-    check(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), terminal=Sdl)
-    print('PASS SDL3 shared editors, owner window and peer caret pixels')
+    exe, tree = (Path(p).resolve() for p in sys.argv[1:3])
+    if sys.argv[3:]:
+        import live_documents, live_files, live_images, live_offline
+        for scenario in (live_documents, live_files, live_images, live_offline):
+            scenario.check(exe, tree, terminal=Sdl)
+        print('PASS SDL3 invitations, local files, embedded images and offline edits')
+    else:
+        from live import check
+        check(exe, tree, terminal=Sdl)
+        print('PASS SDL3 shared editors, owner window and peer caret pixels')

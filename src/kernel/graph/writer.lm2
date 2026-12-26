@@ -1481,6 +1481,14 @@ immutable:
                         if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0 || Writer\arena_value_name_to_int\digits(arena state\walk\value state\walk\name) != 0
                             Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
                             return
+                    value_family :@KernelLmx (cast: (@KernelTypeFields) (Records\value\type_of(state\walk\value))\storage)\family
+                    in_line :@KernelLmx Names\arena_address\lookup(arena (cast: (@) form\node))
+                    of_type :@KernelLmx Records\value\type_of(state\walk\value)
+                    # (a number kept as its spelling is a record of the pointer family too: it is no address)
+                    address_value :int (cast: (int) (of_type != Types\arena_to_ref_lmx\literal_spelling(arena) && value_family = Types\arena_to_ref_lmx\pointer(arena)))
+                    if: address_value != 0 || (Types\arena_type_to_ref_lmx\system_name(arena of_type) != 0 && in_line != 0 && state\walk\name = 0 && Printer\arena_name\composite(arena in_line) = 0 && Printer\arena_name_word\equals(arena in_line ":=") != 0)
+                        Writer\state_slot\valued(state state\walk\slot)
+                        return
                     if: Writer\state_form_to_int\marked(state form) = 0
                         Printer\state_value\literal(state\page state\walk\value)
                     return

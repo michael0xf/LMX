@@ -6,4 +6,4 @@ SizeofPointed:
     run:
         three :[3]int
         pointed :@[]int @three
-        return: (cast: (int) sizeof(pointed))
+        return: (cast: (int) (sizeof(pointed) - sizeof(@)))

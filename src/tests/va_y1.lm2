@@ -1,0 +1,16 @@
+Box:
+    size :int 4
+    units :@[]@int 0
+FieldTest:
+    bytes :@Box
+    return: int
+    get:
+        return: bytes\size
+Probe:
+    return: int
+    run:
+        n :int 255
+        a :[]@int [@n]
+        Box\units := @a
+        x :int FieldTest\get(@Box)
+        return: x != 4

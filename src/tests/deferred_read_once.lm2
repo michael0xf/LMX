@@ -8,6 +8,7 @@ Source:
         \n += 1
         return: \n
 Keep:
+    import: @layout
     step :@
     return: int
     read:
@@ -18,7 +19,6 @@ Keep:
             return: 99
         return: item
 DEFERRED_READ_ONCE:
-    import: @layout
     return: int
     run:
         return: Keep\read(item :int Source\next())

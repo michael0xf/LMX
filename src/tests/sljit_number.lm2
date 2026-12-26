@@ -1,0 +1,67 @@
+include: "<stddef.h>"
+
+# The number package and machine code in one product. Before this case the product did not build: the groups of number\power were marked as methods, so the walk
+# refused the library's own methods. The compiled program computes with decimal, bigint and `**`; a method is translated by sys.translate while it runs, built
+# by SLJIT, and its answer is compared with the C of the same method.
+Probe:
+    import: @layout
+    g_plain:
+        int: a b
+        return: int
+        plain:
+            return: a * 3 + b
+    ---
+    g_powered:
+        int: a b
+        return: int
+        powered:
+            return: a ** 2 + b
+    ---
+
+SljitNumber:
+    import: @layout
+    ShapePlain:
+        int: a b
+        return: int
+    Plain :: @ShapePlain
+    return: int
+    run:
+        two :bigint 2
+        big :bigint two ** 100
+        same :bigint 1267650600228229401496703205376
+        if: big != same
+            return: 40
+        half :decimal 0.5
+        sum :decimal half + 0.25
+        squared :decimal sum ** 2
+        want :decimal 0.5625
+        if: squared != want
+            return: 41
+        if: Probe\g_powered\powered(3, 4) != 13
+            return: 42
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    import: @layout\n    g_plain:\n        int: a b\n        return: int\n        plain:\n            return: a * 3 + b\n    ---\nProbe\\g_plain\\plain(1, 2)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 46
+        translated :@KernelLmx sys.translate(graph)
+        if: translated = 0
+            return: 47
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) translated\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 48
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 43
+        probe :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        group :@KernelLmx SljitEmit\node_word\named(probe "g_plain")
+        fault :int 0
+        code :@ SljitEmit\method\compile(group, SljitEmit\node_word\named(group "plain"), @fault)
+        if: code = 0 || fault != 0
+            return: 44
+        made :@Plain code
+        if: made(3, 4) != Probe\g_plain\plain(3, 4)
+            return: 45
+        c.printf("sljit number: decimal, bigint and ** in C; a method translated while running answers as C by machine code\n")
+        return: 0

@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# Structures of one letter at the root, one for each letter that an aligned pointer's low byte can be. The emitter in the product holds TYPE cells that
+# are descriptions; a kernel that reads such a cell as a name finds one of these Structures and refuses the unit (fifth, 26 December).
+H:
+    a :int 1
+P:
+    a :int 1
+X:
+    a :int 1
+h:
+    a :int 1
+p:
+    a :int 1
+x:
+    a :int 1
+
+TypedHeadLetters:
+    import: @layout
+    return: int
+    run:
+        fault :int 0
+        if: fault != 0
+            code :@ SljitUnit\compile\made(0 "x" @fault)
+        return: 0

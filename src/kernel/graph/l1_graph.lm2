@@ -19,13 +19,17 @@ immutable:
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
                 if: signs = 0
                     return: 0
-                return: Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                if: list = 0
+                    Memory\address\free(signs)
+                return: list
         ---
         operation_release:
             list :@OperationList
             return: int
             release:
                 if: list != 0
+                    Memory\address\free(list\signs)
                     Operations\list_to_int\release(list)
                 return: 0
         ---

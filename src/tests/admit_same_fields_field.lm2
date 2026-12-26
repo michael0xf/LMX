@@ -1,0 +1,14 @@
+# admit_same_fields_field.lm2 (coder, 26 December 2026): a Structure with the Model's fields is admitted into a field declared `:@Model` (the same names and TYPEs are one layout)
+RefusedSameFieldsField:
+    import: @layout
+    Model:
+        n :int 7
+    Same:
+        n :int 7
+    Holder:
+        link :@Model 0
+    ---
+    return: int
+    run:
+        Holder\link := @Same
+        return: 0

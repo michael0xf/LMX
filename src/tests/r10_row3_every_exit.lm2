@@ -1,0 +1,51 @@
+# R10 row 3 (opus's list, 26 December 2026): every way out of run passes the one cleaning. Three texts run by the interpreter (the helper of
+# interpreter_deferred.lm2): each makes a piece (a block `total++` handed to a bare input `@: piece`, whose method calls it) before it leaves:
+#   1. a normal return: 102 (100 + 1 + 1);
+#   2. a refusal after the piece: a name the method does not have (its words of the rule);
+#   3. a failure that no caller handles after the piece: the words of that failure.
+# The number of the case that failed, 0 where all are right.
+PieceRow3:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    ---
+    return: int
+    run:
+        failed :int 0
+        if: PieceRow3\text_expected\gives("Box:\n    @: piece\n    twice:\n        piece()\n        piece()\nmain:\n    return: int\n    run:\n        total :int 100\n        Box\\twice:\n            total++\n        return: total\n", 102, 0) = 0
+            failed += 1
+        if: PieceRow3\text_expected\gives("Box:\n    @: piece\n    twice:\n        piece()\nmain:\n    return: int\n    run:\n        total :int 100\n        Box\\twice:\n            total++\n        return: nosuch\n", 0, "a name that no place of the method has is not interpreted yet") = 0
+            failed += 2
+        if: PieceRow3\text_expected\gives("Box:\n    @: piece\n    twice:\n        piece()\nmain:\n    return: int\n    run:\n        throws: Bad\n        total :int 100\n        Box\\twice:\n            total++\n        throw: Bad()\n", 0, "a failure that no caller handles left the method that was started") = 0
+            failed += 4
+        return: failed
+end: PieceRow3

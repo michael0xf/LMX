@@ -1,0 +1,30 @@
+# `type` of a local pointer of a constant declared TYPE is the shared description of that TYPE (LMX_semantics 12.1.6): equal for equal TYPEs,
+# never the TYPE of what it points to. The number of the case that failed, 0 where all are right
+Same:
+    required:
+        a :lmx
+        b :lmx
+    return: int
+    do:
+        return: a = b
+TypeOfPointer:
+    return: int
+    run:
+        x :int 1
+        q :@int @x
+        q2 :@int @x
+        numbers :[]int [4 5]
+        p :@[]int @numbers
+        p2 :@[]int @numbers
+        other :[]int [8]
+        if: type(q) != type(q2)
+            return: 1
+        if: type(q) = type(p)
+            return: 2
+        if: type(p) = type(other)
+            return: 3
+        if: type(p) != type(p2)
+            return: 4
+        if: Same\do(type(p) type(p2)) != 1
+            return: 5
+        return: 0

@@ -1,0 +1,17 @@
+# signature_alias_group.lm2 (coder, 26 December 2026): a find, no row yet. A signature with a method of its own (return: and run:), named by an alias in a program: the C does not build, `NoArgs` undeclared (223)
+sigs:
+    no_args:
+        return: int
+        run:
+            return: 11
+NoArgs :: @(sigs\no_args)
+Probe:
+    return: int
+    run:
+        x :@NoArgs 0
+        if: x != 0
+            return: 1
+        y :@NoArgs @(sigs\no_args\run)
+        if: y = 0
+            return: 2
+        return: 0

@@ -222,11 +222,17 @@ mcp_wire:
         ask:
             session\sequence := session\sequence + 1
             serial :int session\sequence
+            process :@Process (cast: (@Process) session\process)
+            process\awaiting := 1
             if: mcp_wire.send\message(session method params serial) = 0
                 return: 0
             session\incoming := c.cJSON_CreateObject()
             c.cJSON_AddNumberToObject(session\incoming "id" serial)
-            until :uint64_t sys.platform\uint64_t\read() + 10000U
+            # The first reply includes the provider's cold start.
+            limit :uint64_t 10000U
+            if: c.strcmp(method "initialize") = 0
+                limit := 60000U
+            until :uint64_t sys.platform\uint64_t\read() + limit
             reply :@ 0
             while: sys.platform\uint64_t\read() < until && session\online != 0
                 done :int mcp_wire.io\poll(session)
@@ -234,7 +240,14 @@ mcp_wire:
                 if: reply != 0
                     break
                 if: done = 0
+                    if: mcp_stdio.io\reap(process) != 0
+                        mcp_wire.io\lost(session)
+                        break
                     c.usleep(1000U)
+            if: session\online
+                process\awaiting := 0
+                if: reply = 0
+                    c.fprintf(c.stderr "MCP provider timed out waiting for %s\n" method)
             value :@c.cJSON c.cJSON_DetachItemFromObjectCaseSensitive(reply "result")
             c.cJSON_Delete(session\incoming)
             session\incoming := 0

@@ -21,6 +21,7 @@ mcp_stdio:
         child :int 0
         fd :int -1
         failed :int 0
+        awaiting :int 0
         input :@char 0
         start :size_t 0U
         scanned :size_t 0U
@@ -115,8 +116,26 @@ mcp_stdio:
         return: int
         alive:
             return: s != 0 && s\child > 0 && s\failed = 0
+        # A descendant can still hold the socket when the provider has
+        # exited. Only reap this child, and keep its buffers until close.
+        reap:
+            if: s\child = 0
+                return: 1
+            status :int 0
+            got :int c.waitpid(s\child @status c.WNOHANG)
+            if: got = 0 || (got < 0 && c.errno = c.EINTR)
+                return: 0
+            if: got < 0 && c.errno != c.ECHILD
+                return: -1
+            if: got = s\child && s\awaiting
+                if: c.WIFEXITED(status)
+                    c.fprintf(c.stderr "MCP provider exited before replying (exit code %d)\n" c.WEXITSTATUS(status))
+                if: c.WIFSIGNALED(status)
+                    c.fprintf(c.stderr "MCP provider terminated before replying (signal %d, exit code %d)\n" c.WTERMSIG(status), 128 + c.WTERMSIG(status))
+            s\child := 0
+            return: 1
         close:
-            if: s = 0 || s\child = 0
+            if: s = 0 || (s\child = 0 && s\input = 0)
                 return: 1
             s\failed := 1
             c.close(s\fd)
@@ -127,14 +146,11 @@ mcp_stdio:
             s\output := 0
             tries :int 0
             while: 1
-                status :int 0
-                got :int c.waitpid(s\child @status c.WNOHANG)
-                if: got = s\child || (got < 0 && c.errno = c.ECHILD)
-                    s\child := 0
-                    return: 1
-                if: got < 0 && c.errno != c.EINTR
-                    return: 0
+                done :int mcp_stdio.io\reap(s)
+                if: done != 0
+                    return: done > 0
                 if: tries = 50
+                    s\awaiting := 0
                     c.kill(s\child c.SIGTERM)
                 if: tries = 100
                     c.kill(s\child c.SIGKILL)

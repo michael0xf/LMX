@@ -1,0 +1,4 @@
+# cJSON, the C of MessageValues (lmx-dev/libraries/door/json/values.lm2). The same file that lmx-dev/libraries/wwm/wwm.sources names:
+# one name a line, from the folder of the libraries (LMX_LIBRARIES). Written by helper (tools/lm3, 25 December 2026); it is a package's
+# declaration only, lmx-dev is not changed.
+cjson/cJSON.c

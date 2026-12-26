@@ -1,0 +1,180 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sodium.h>"
+include: "<cJSON.h>"
+# THE RUNNER OF LM3 TEXTS (tools/lm3/lm3.lm2; helper, 25 December 2026; the first version was lm3-first/lm3.lm2 and its trial lm3-trial.lm2). It takes, on
+# standard input, one word per line: the path of a script of LMX, then the script's own arguments, which the script reads in order with c.scanf. The script
+# is read into the running Thread's arena with L1Graph, its graph is MOVED into the one cell of the runner's Structure script (moveField, LMX_semantics
+# 13.6), so that the script's group up to the graph of the Thread is a cell of each Structure it stands in, and the interpreter takes the script as the
+# program's own (interpreter.lm2, frame_top_to_int). The last method of the last group of the script is run. The answer is printed on one line: the
+# magnitude where the run is returned and known, else the refusal text. Exit 0 where the run is returned and known; 1 otherwise.
+# WHAT IT IS FOR: scripts of one's own, written by the team and run on this machine. The move makes the script part of the program, so this runner is NOT
+# for texts that come from the network or from another agent: a text from outside is given its parent and is no cell of it (interpreter.lm2,
+# frame_top_to_int), and this runner makes the script its own on purpose. A C call from a script is answered only from the rows of the calls that the
+# doors below make (kernel/native_rows.lm2): a script can call only the functions the doors list, with the TYPEs the doors list gives. See README.md.
+lm3:
+    import: @layout
+    script:
+        # the one cell of the runner's Structure: the read graph of the script is moved into it; script is a cell of lm3 (this group)
+        cell :@ 0
+    doors:
+        return: int
+        # NEVER RUN (the entry is start\run). The doors are the C calls that the scripts may make. Each group is a method that start calls once in a
+        # guard that never passes, so that the compiled program holds the row of every call (kernel/native_rows.lm2). A row is the name of the function
+        # with the classes of its actuals and of its result, so a door must be written in the form a script uses: an Array given to C as @x[0], a
+        # result declared :@ when its C TYPE is not char (a cJSON pointer), :@char for char pointers.
+        # files: the reads and writes of a script's files, and the close of a stream
+        files:
+            fpath :@char (cast: (@char) "doors.txt")
+            fmode :@char (cast: (@char) "rb")
+            fbytes :@ 0
+            fcount :size_t 1U
+            fgot :size_t 0U
+            fstream :@ 0
+            fstream := c.fopen(fpath fmode)
+            fgot := c.fread(fbytes 1U fcount fstream)
+            fgot := c.fwrite(fbytes 1U fcount fstream)
+            c.fclose(fstream)
+            return: 0
+        # memory: the allocation and release of a script's buffers, and the copy and comparison of bytes
+        memory:
+            mdigest :@char c.malloc(32U)
+            mhex :@char c.malloc(65U)
+            msrc :@char (cast: (@char) "xyz")
+            mcount :size_t 3U
+            c.memcpy(mhex msrc mcount)
+            if: c.memcmp(mhex msrc mcount) != 0
+                return: 1
+            c.free(mhex)
+            c.free(mdigest)
+            return: 0
+        # text: the characters of a script: search, length, comparison, formatting into a buffer, output, and the number of a text
+        text:
+            tstr :@char (cast: (@char) "abc")
+            tother :@char (cast: (@char) "abd")
+            tn :size_t 3U
+            tlen :size_t 0U
+            tfound :@char c.strstr(tstr "ll")
+            tlen := c.strlen(tstr)
+            if: c.memcmp(tstr tother tn) != 0
+                return: 1
+            tbuf :[16]char
+            c.snprintf(@tbuf[0] 16U "n=%d" 7)
+            tpath :[4096]char
+            tr :[4096]char
+            c.snprintf(@tpath[0] 4096U "%s/docs/spec/%s" @tr[0] tstr)
+            c.snprintf(@tpath[0] 4096U "%s/docs/spec/ARCHIVE_MANIFEST.json" @tr[0])
+            c.puts("")
+            c.printf("%d\n" 5)
+            c.printf("%s\n" tstr)
+            tnum :int c.atoi(tstr)
+            return: 0
+        # hash: sha256 (crypto_hash_sha256 of the crypto package) and its hex (sodium_bin2hex)
+        hash:
+            hdigest :@char (cast: (@char) "digest")
+            htext :@char (cast: (@char) "abc")
+            hhex :@char (cast: (@char) "hexbuf")
+            hn :size_t 3U
+            c.crypto_hash_sha256(hdigest htext 3U)
+            c.crypto_hash_sha256(hdigest htext hn)
+            c.sodium_bin2hex(hhex 65U hdigest 32U)
+            return: 0
+        # json: the reads of a JSON text with cJSON (its objects, arrays and strings); a cJSON pointer is declared :@, its C TYPE is not char
+        json:
+            jtext :@char (cast: (@char) "json")
+            jroot :@ c.cJSON_Parse(jtext)
+            jfiles :@ c.cJSON_GetObjectItemCaseSensitive(jroot "files")
+            jcount :int c.cJSON_GetArraySize(jfiles)
+            jitem :@ c.cJSON_GetArrayItem(jfiles jcount)
+            jpath :@ c.cJSON_GetObjectItemCaseSensitive(jitem "path")
+            jstr :@char c.cJSON_GetStringValue(jpath)
+            jprinted :@char c.cJSON_PrintUnformatted(jpath)
+            c.free(jprinted)
+            c.cJSON_Delete(jroot)
+            return: 0
+    named:
+        owner :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        # the record of the declared Structure named name in owner: the cell of owner whose slot label is name (the walk's explicit paths read the same
+        # labels, as kernel/records.lm2 does). Records\owner_name_index_to_ref is not called: the tool refuses it (no inputs, and a result without a TYPE)
+        find:
+            if: owner = 0 || name = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            wanted :size_t Memory\text\measure(name)
+            cells :@@ (cast: (@@) owner\storage)
+            k :size_t 0U
+            while: k < length(owner)
+                label :@KernelLmx Names\arena_slot\held(arena cells + k)
+                if: label != 0 && length(label) = wanted && Memory\left_right_count\compare((cast: (@char) label\storage) name wanted) = 0
+                    return: (cast: (@KernelLmx) cells[k])
+                k := k + 1U
+            return: 0
+    file:
+        path :@char
+        return: int
+        # the script at path: read into the Thread's arena, moved into script, built and run; the exit code (0 known and returned, 1 otherwise)
+        answer:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                c.puts("lm3: the file cannot be read")
+                return: 1
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text count @refused)
+            if: graph = 0
+                if: refused != 0
+                    c.printf("lm3: the text does not read: %s\n" refused\message)
+                    Document\document\close(refused)
+                else:
+                    c.puts("lm3: the text does not build")
+                Memory\address\free(text)
+                return: 1
+            # the graph becomes the one cell of script. The address of a compiled Structure is its body function, not its record (a cast of it crashed in
+            # moveField), so the record of script is found by name in the graph of the program: lm3 in the program, script in lm3 (named\find)
+            top_graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            lm3_record :@KernelLmx lm3\named\find(top_graph "lm3")
+            script_record :@KernelLmx lm3\named\find(lm3_record "script")
+            if: script_record = 0
+                c.puts("lm3: the cell script is not found in the graph of the program")
+                Memory\address\free(text)
+                return: 1
+            moveField(graph script_record 0U)
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            result :int 1
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value != 0
+                rule :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+                if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                    c.printf("%llu\n" value\magnitude)
+                    result := 0
+                else:
+                    if: rule != 0
+                        c.printf("%s\n" rule)
+                    else:
+                        c.puts("lm3: the run is not returned and known")
+                Memory\address\free(value)
+            Memory\address\free(text)
+            return: result
+    start:
+        return: int
+        run:
+            a :@char (cast: (@char) c.malloc(8193U))
+            if: a = 0
+                return: 2
+            # never run: a is not 0 here (the test above returned), so the && stops before the call; the sum makes the translator write each door group
+            if: a = 0 && lm3\doors\files() + lm3\doors\memory() + lm3\doors\text() + lm3\doors\hash() + lm3\doors\json() != 0
+                return: 4
+            if: c.scanf("%8192s" a) != 1
+                c.free(a)
+                return: 3
+            code :int lm3\file\answer(a)
+            c.free(a)
+            c.fflush(c.stdout)
+            return: code

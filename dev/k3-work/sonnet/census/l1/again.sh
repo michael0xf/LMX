@@ -1,8 +1,13 @@
 # the census of the sampled texts again, with the emitter of the built product
 out=/tmp/k3-sonnet-census-again
-rm -rf $out && mkdir -p $out
+# the sample: every fourth text of the corpus that has a program, the kernel's modules left out; a result already made is kept
+mkdir -p $out
+n=0
 for d in /tmp/k3-sonnet-census-corpus/*/; do
-    c=$(basename $d)
+    c=$(basename $d); case $c in kernel_*) continue ;; esac
+    [ -f $d/aug.lm2 ] || continue
+    n=$((n + 1)); [ $((n % 4)) = 1 ] || { rm -rf $out/$c; continue; }
+    [ -s $out/$c/census.out ] && continue
     mkdir -p $out/$c
     (cd $out/$c && LMX_CENSUS_PROGRAM=/tmp/k3-sonnet-census-corpus/$c/aug.lm2 timeout 300 /tmp/k3-haiku-census-sonnet2/product/lmx > census.out 2>&1) || true
 done

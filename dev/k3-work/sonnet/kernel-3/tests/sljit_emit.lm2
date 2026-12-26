@@ -2442,8 +2442,7 @@ SljitValues:
     ---
     # DATA may declare an anonymous result through an ordered block of
     # fields. Absent values in the declaration contribute their TYPE only.
-    # never named `layout`: a child of this module by that name would be what its own `import: @layout` takes, and the kernel's records unknown here
-    arranged:
+    layout:
         left :@KernelLmx
         right :@KernelLmx
         depth :int
@@ -2465,7 +2464,7 @@ SljitValues:
                 if: field != Printer\arena_place\field(arena b + i)
                     return: 0
                 if: field = Printer\field\frame
-                    if: SljitValues\arranged\matches((cast: (@KernelLmx) a[i]) (cast: (@KernelLmx) b[i]) (depth + 1)) = 0
+                    if: SljitValues\layout\matches((cast: (@KernelLmx) a[i]) (cast: (@KernelLmx) b[i]) (depth + 1)) = 0
                         return: 0
                 else:
                     if: field != Printer\field\record
@@ -2490,7 +2489,7 @@ SljitValues:
                     return: held
                 if: Printer\arena_place\field(arena value) = Printer\field\atom
                     return: SljitStructures\model\find(arena row Names\arena_slot\lookup(arena value))
-            if: SljitValues\arranged\matches(row row 0) = 0
+            if: SljitValues\layout\matches(row row 0) = 0
                 return: 0
             return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) row 0 0 0 0)
     ---
@@ -2513,7 +2512,7 @@ SljitValues:
             word :@KernelLmx Names\arena_bytes_count\intern(arena "return" 6U)
             if: word = 0 || (Names\arena_address\lookup(arena a) != word && Names\arena_address\lookup(arena b) != word)
                 return: 0
-            return: SljitValues\arranged\matches(a b 0)
+            return: SljitValues\layout\matches(a b 0)
     ---
     # A result, an argument and a local initializer all receive a value
     # under a known TYPE. Perform conversions and snapshots exactly once.

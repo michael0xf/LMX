@@ -45,6 +45,23 @@ CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 Для проверки на машине без дисплея соберите SDL3 с `NC_SDL_HEADLESS=1`,
 затем запустите проверку из последнего раздела.
 
+## Сборка на macOS
+
+Нужны Xcode Command Line Tools и CMake. Выполните команды для своей
+архитектуры и [проверьте Core Text](FONTS.md#macos).
+
+```sh
+sh "$G/build_sdl.sh" "$OUT"
+sh "$G/font_mac.sh" "$OUT"
+CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
+otool -L "$OUT/lmx_commander"
+"$OUT/lmx_commander"
+```
+
+Убедитесь, что пути к библиотекам SDL3 и ncfont в выводе `otool` указывают
+на каталог программы через `@loader_path`. Для проверки со штатным
+компилятором macOS можно установить `CC=clang`.
+
 ## Управление
 
 Окно использует [документ рабочего места](../../layout.lmx), прежние меню,

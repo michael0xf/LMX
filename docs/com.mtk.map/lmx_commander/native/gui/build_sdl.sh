@@ -36,7 +36,7 @@ case $(uname -s) in
         runtime=libSDL3.0.dylib
         alias_name=libSDL3.dylib
         # The temporary CMake directory is deleted before linking Commander.
-        set -- "$@" -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON -DCMAKE_INSTALL_NAME_DIR=@rpath \
+        set -- "$@" -DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON -DCMAKE_INSTALL_NAME_DIR=@loader_path \
             -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF -DSDL_METAL=ON -DSDL_RENDER_METAL=ON ;;
     MINGW*|MSYS*|CYGWIN*)
         runtime=SDL3.dll

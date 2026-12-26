@@ -8,7 +8,7 @@ src=$1
     sed -n '1,/^    device:$/p' "$src/console.lm2"
     echo '        return: int'
     cat "$here/device.lm2"
-    sed -n '/^        pixelsX:$/,/^    \(event\|poll\):$/ { /^    \(event\|poll\):$/!p; }' "$src/console.lm2"
+    awk '/^        pixelsX:$/ { keep=1 } /^    (event|poll):$/ { exit } keep' "$src/console.lm2"
     cat "$here/event.lm2"
 } > "$src/console.new"
 mv "$src/console.new" "$src/console.lm2"

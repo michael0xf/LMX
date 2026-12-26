@@ -1,0 +1,11 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+tcc version 0.9.28rc 2026-12-23 mob@f3a7f68d (AArch64 Darwin)
+-> /dev/null
+<- /private/tmp/cmd.VHMoIchU/version.o
+tool: text: 4988728 bytes taken as stored, 332786 written
+In file included from /var/folders/xf/wrvq4zjj5lg1s9xkychk9dq40000gn/T/tmp.sKGEch7Y3H/normal/.commander.W6EPo2GD/bin/lmx.c:3143:
+In file included from ~/nyahska_planet/git/LMX/build/mac/cmdr/tree/docs/com.mtk.map/lmx_commander/native/port_apps.h:25:
+~/nyahska_planet/git/LMX/build/mac/cmdr/tree/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h:14483: error: #error Unsupported architecture.

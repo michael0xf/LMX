@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, over 222 (80b4601155). NOT PROVEN yet. arrays.lm2, admission.lm2, interpreter.lm2, printer.lm2.
+# apply.py KERNELFOLDER, over 222 (80b4601155). NOT PROVEN yet. arrays.lm2, admission.lm2, interpreter.lm2, printer.lm2, reader.lm2, walk.lm2.
 # A written empty value (`""`, `[]`) is present, an Array never filled is none (LMX_semantics :2631; opus, 26 December). Both have length 0; the record
 # tells them apart by its storage: the written one has the smallest reserve of its own (one zeroed element, for char the closing zero of the text), the
 # one never filled has 0. No flag and no second TYPE. The writer prints `""` / `[]` where storage stands and nothing where it does not.
@@ -105,5 +105,82 @@ lay('printer.lm2', '''                    array :@KernelLmx (cast: (@KernelLmx) 
                     if: length(array) = 0U
                         return: (cast: (int) (array\\storage != 0))
                     return: Admission\\arena_type_count_storage\\defaulted(arena type length(array) array\\storage) = 0
+''')
+# the head `[]@[]char` (LMX_grammar :913, `[n]@[m]T`; books s2113/01a): a `[` behind `@` behind a square ended the chain at once, so the head was
+# «missing separator». It is one head where a base follows; with no base the run is none, as before
+lay('reader.lm2', '''                previous :int 0
+                while: i < stop
+                    if: text[i] = '['
+                        square_shut :size_t Reader\\state_at_stop_to_size_t\\closer(state i stop)
+''', '''                previous :int 0
+                between :int 0
+                while: i < stop
+                    if: text[i] = '['
+                        square_shut :size_t Reader\\state_at_stop_to_size_t\\closer(state i stop)
+''')
+lay('reader.lm2', '''                        if: previous != 0 && i + n < stop && text[i + n] = '['
+                            squares@ := 0U
+                            marks@ := 0U
+                            groups@ := 0U
+                            return: at
+                        marks@ := marks@ + 1U
+''', '''                        if: previous != 0 && i + n < stop && text[i + n] = '['
+                            between := 1
+                        marks@ := marks@ + 1U
+''')
+lay('reader.lm2', '''                    if: named < stop && (text[named] = '(' || text[named] = '@')
+                        named := Reader\\state_at_stop_to_size_t\\computed_end(state i stop)
+                    i := named
+                return: i
+''', '''                    if: named < stop && (text[named] = '(' || text[named] = '@')
+                        named := Reader\\state_at_stop_to_size_t\\computed_end(state i stop)
+                    i := named
+                if: between != 0 && base@ = 0U
+                    squares@ := 0U
+                    marks@ := 0U
+                    groups@ := 0U
+                    return: at
+                return: i
+''')
+# compiled code gives a local its pointer: a local declared written empty has storage from its declaration on, so what takes it sees it present
+lay('arrays.lm2', '''        arena_destination_source:
+            arena :@KernelArena
+''', '''        present_ref_lmx:
+            item :@KernelLmx
+            return: @KernelLmx
+            written:
+                arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+                if: Arrays\\arena_array_to_int\\written_empty(arena item) != 0
+                    return: 0
+                return: item
+        ---
+        arena_destination_source:
+            arena :@KernelArena
+''')
+lay('walk.lm2', '''                checked_array :int Walk\\state_indent_size_name_to_int\\no_memory(state indent text 0U name)
+                if: checked_array != 0
+                    LowerOut\\text_to_int\\release(element_text)
+                    return: checked_array
+''', '''                checked_array :int Walk\\state_indent_size_name_to_int\\no_memory(state indent text 0U name)
+                if: checked_array != 0
+                    LowerOut\\text_to_int\\release(element_text)
+                    return: checked_array
+                if: count = 0U && (square != 0 || chars_text != 0 || (by_record != 0 && Printer\\arena_value_to_int\\written(arena record_value) != 0))
+                    present_call :@KernelLmx Walk\\state_text_text_to_ref_lmx\\library(state "Arrays" "present_ref_lmx")
+                    if: present_call = 0
+                        LowerOut\\text_to_int\\release(element_text)
+                        return: Walk\\state_form_to_int\\note(state "array_library_fill" "This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.")
+                    if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || LowerOut\\text_name_to_int\\add(text name) != 0 || LowerOut\\text_word_to_int\\add(text " := ") != 0
+                        LowerOut\\text_to_int\\release(element_text)
+                        return: 2
+                    state\\callee := present_call
+                    if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0 || LowerOut\\text_name_to_int\\add(text name) != 0 || LowerOut\\text_word_to_int\\add(text ")\\n") != 0
+                        LowerOut\\text_to_int\\release(element_text)
+                        return: 2
+                    state\\callee := 0
+                    checked_present :int Walk\\state_indent_size_name_to_int\\no_memory(state indent text 0U name)
+                    if: checked_present != 0
+                        LowerOut\\text_to_int\\release(element_text)
+                        return: checked_present
 ''')
 print('empty-value laid')

@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# strings_input_sysname.lm2 (f225, 26 December 2026): `sys.name(cat)` given to the same `[]char` input as strings_input.lm2. The answer of the call is not a record of a
+# written text, so it keeps its own route: the bytes of the word `cat` (interpreter_sys_name.lm2 gives them as length 3) take the input with the length 3.
+# run returns the length the method reads: 3 expected.
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+
+Probe:
+    import: @layout
+    return: int
+    run:
+        got :int F\len(sys.name(cat))
+        return: got

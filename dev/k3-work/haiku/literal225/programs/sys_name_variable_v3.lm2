@@ -1,0 +1,14 @@
+Sig :: (s :[]char; return: int)
+
+Words:
+    s :[]char
+    return: int
+    measure:
+        return: (cast: (int) length(s))
+
+Probe:
+    import: @layout
+    return: int
+    run:
+        f :@Sig @(Words\measure)
+        return: f(sys.name(cat))

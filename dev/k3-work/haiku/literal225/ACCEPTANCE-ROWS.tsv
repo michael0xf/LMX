@@ -1,0 +1,8 @@
+throw_caught	../programs/throw_caught.lm2	Probe\run	1	a text given to a throw is the payload of the catch's place: the handler runs (LMX_semantics 10.3.2, 10.3.3)
+throw_read	../programs/throw_read.lm2	Probe\run	0	the handler reads the payload as a []char of its own length 4 and reason[1] = 'e' (101); compares inside, returns 0
+strings_length	../programs/strings_length.lm2	Probe\run	3	a literal with a zero byte in a declaration: its length is the record's, 3, not strlen
+strings_after_zero	../programs/strings_after_zero.lm2	Probe\run	98	the byte past the zero byte of a literal declaration: 98 (control)
+strings_input	../programs/strings_input.lm2	Probe\run	3	a literal with a zero byte given to a []char input: its length is the record's, 3, not strlen
+strings_input_name	../programs/strings_input_name.lm2	Probe\run	3	the same through the name of an input (control)
+strings_input_sysname	../programs/strings_input_sysname.lm2	Probe\run	3	the same through sys.name (control)
+sys_name_variable_v3	../programs/sys_name_variable_v3.lm2	Probe\run	3	a literal given to an Array input through a pointer to a signature: the entry takes the given Array (lm_in_s); the method's length is 3

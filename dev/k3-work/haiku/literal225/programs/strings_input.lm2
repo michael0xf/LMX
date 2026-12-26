@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# strings_input.lm2 (coder, 26 December 2026): a written text with a zero byte, "a\0b", given to an input `a :[]char` (LMX_semantics 3.4; array_literal.lm2 gives
+# a written text to an input the same way). The input takes the characters as a new Array of the record's own length, 3. run returns the length the method
+# reads: 3 expected.
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+
+Probe:
+    import: @layout
+    return: int
+    run:
+        got :int F\len("a\0b")
+        return: got

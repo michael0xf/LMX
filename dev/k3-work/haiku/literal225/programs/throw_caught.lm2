@@ -1,0 +1,23 @@
+# a text given to a throw is the payload of the catch's place (LMX_semantics 10.3.2 and 10.3.3; the form of named.lm2): the handler runs, so the program returns 1
+ProbeFailures:
+    MapFailure
+
+ProbeCheck:
+    size :int
+    return: int
+    check:
+        throws: copy(@ProbeFailures)
+        if: size < 0
+            throw: MapFailure("text")
+        return: size
+
+Probe:
+    return: int
+    run:
+        bad :int ProbeCheck\check(-1)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+Probe\run()

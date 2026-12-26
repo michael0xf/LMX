@@ -4,7 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#ifndef NC_OWNER_TERMINAL
 #include <port_files.h>
+#endif
 
 /* System boundary for the L2 session book and its single trusted connector.
    Keep all Win32 handles pointer-sized, including HPCON on 64-bit systems. */
@@ -66,6 +68,21 @@ static void nc_win_dispose(NcWinProcess *p) {
     nc_win_drop(&p->process);
 }
 
+#ifdef NC_OWNER_TERMINAL
+/* The owner launches only its configured interactive program. The
+   environment for that program has no connector or user settings. */
+static WCHAR *nc_win_environment(int kind) {
+    WCHAR *env = calloc(MAX_PATH + 48, sizeof(WCHAR));
+    UINT n;
+    (void)kind;
+    if (!env) return NULL;
+    wcscpy(env, L"SystemRoot=");
+    n = GetWindowsDirectoryW(env + 11, MAX_PATH);
+    if (!n || n >= MAX_PATH) { free(env); return NULL; }
+    wcscpy(env + 12 + n, L"TERM=xterm-256color");
+    return env;
+}
+#else
 /* Build a private, double-NUL-terminated Unicode environment. Never change
    the Commander's environment, even temporarily. Windows names ignore case.
    0 shell; 1 Mix client; 2 tree client (also needs Mix credentials). */
@@ -100,6 +117,7 @@ static WCHAR *nc_win_environment(int kind) {
     return copy;
 }
 
+#endif
 static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *cwd,
                          int kind, int tty, int rows, int cols) {
     NcAttrInit init = NC_KERNEL(NcAttrInit, "InitializeProcThreadAttributeList");
@@ -176,6 +194,7 @@ done:
     return ok ? slot : -1;
 }
 
+#ifndef NC_OWNER_TERMINAL
 static int nc_win_spawn(const char *cwd, const char *cmd, int tty, int rows, int cols) {
     WCHAR exe[MAX_PATH + 16], line[4160], *folder;
     UINT n = GetSystemDirectoryW(exe, MAX_PATH);
@@ -232,6 +251,7 @@ static int nc_win_client(const char *path, int tree) {
     free(exe);
     return result;
 }
+#endif
 static int nc_win_size(int slot, int rows, int cols) {
     COORD size;
     if (slot < 1 || slot > 17 || !nc_processes[slot].console) return -1;

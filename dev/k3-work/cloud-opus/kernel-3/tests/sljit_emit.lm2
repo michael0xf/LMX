@@ -1270,7 +1270,7 @@ SljitEmit:
                 if: SljitEmit\admitted\kind(n wanted) = 0
                     return: SljitRefusal\reason\told(s n "a cast to this TYPE")
                 input_type :@KernelLmx 0
-                status :int SljitEmit\expression\written(s n right (depth + 1) @input_type)
+                status :int SljitEmit\expected\written(s n right (depth + 1) @input_type wanted)
                 if: status != 0
                     return: status
                 typed@ := wanted
@@ -1293,6 +1293,10 @@ SljitEmit:
             negation :int (cast: (int) (code = Static\operators\negation))
             if: code = Static\operators\none
                 return: 15
+            if: n[4] = 2U && operands = 2U && s[203] != 0
+                compared :int SljitForeign\compared\emit(s n name left right depth typed)
+                if: compared >= 0
+                    return: compared
             left_type :@KernelLmx 0
             first :int SljitEmit\expression\written(s n left (depth + 1) @left_type)
             if: first != 0
@@ -1518,6 +1522,16 @@ SljitEmit:
         type :@KernelLmx
         return: int
         written:
+            if: n[4] = 2U
+                # a call of C asks what takes its value (SljitForeign): the TYPE and the very cell it was said of
+                bare :@@ SljitForeign\cell\bare(cell)
+                @: outer_type := s[210], outer_cell := s[211]
+                s[210] := (cast: (@) type)
+                s[211] := (cast: (@) bare)
+                told :int SljitEmit\expression\written(s n cell depth out)
+                s[210] := outer_type
+                s[211] := outer_cell
+                return: told
             if: n[4] != 1U || s[203] = 0
                 return: SljitEmit\expression\written(s n cell depth out)
             outer :@ s[206]
@@ -3840,6 +3854,8 @@ SljitUnit:
             if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0 - 1
             word :@char Tool\word\text(name)
+            if: n[4] = 2U && SljitForeign\cell_is\called(slot) != 0
+                return: SljitForeign\call\emit(s n slot depth typed 0)
             if: c.strncmp(word "l_" 2U) != 0
                 return: 0 - 1
             unit :@@ (cast: (@@) s[203])
@@ -3877,7 +3893,7 @@ SljitUnit:
                 if: status = 0
                     value_type := formal
                 else:
-                    status := SljitEmit\expression\written(s n actual (depth + inputs) @value_type)
+                    status := SljitEmit\expected\written(s n actual (depth + inputs) @value_type formal)
                 if: status != 0
                     return: status
                 if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
@@ -3958,7 +3974,7 @@ SljitUnit:
                 if: status = 0
                     value_type := formal
                 else:
-                    status := SljitEmit\expression\written(s n actual (depth + 1) @value_type)
+                    status := SljitEmit\expected\written(s n actual (depth + 1) @value_type formal)
                 if: status != 0
                     return: status
                 if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
@@ -4261,6 +4277,274 @@ SljitRefusal:
             return: 0
     ---
 end: SljitRefusal
+
+# CALLS OF C from a unit. LMX holds no signature of a function of C; the product holds a wrapper for each call of C that its own text makes (lm_program_c_rows,
+# kernel/native_thunks.lm2), found by the function's name and by a key: what takes the result, and the class of each actual after the default promotions of C. The key is
+# made here by the rule of the walk (kernel/walk.lm2, state_slot_char_char_to_int c_call) and the wrapper is called as the interpreter calls it (kernel/native_rows.lm2,
+# c_made). A call of another key has no wrapper in this product and is refused by its key: nothing is called by a guess.
+SljitForeign:
+    import: @layout
+    ShapeWrapper:
+        actuals :@@
+        result :@
+        failure :@
+        entry :@
+        graph :@
+        return: int
+    Wrapper :: @ShapeWrapper
+    ShapeOut:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+    Out :: @ShapeOut
+    cell:
+        slot :@@
+        return: @@
+        # the cell inside the groups of one cell
+        bare:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@@ slot
+            @@: one := 0, two := 0
+            while: Printer\arena_place\field(arena at) = Printer\field\group && at@ != 0 && SljitEmit\node_cells\carried((cast: (@KernelLmx) at@) @one @two) = 1U
+                at := one
+            return: at
+    ---
+    cell_is:
+        slot :@@
+        return: int
+        # 1 for a Frame `c.NAME(...)`
+        called:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || length(name) < 3U
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "c." 2U) = 0))
+        # 1 for a number as written
+        number:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) = 0U || Printer\arena_place\field(arena slot) != Printer\field\literal
+                return: 0
+            first :char ((cast: (@char) name\storage))@
+            return: (cast: (int) ((first >= '0' && first <= '9') || first = '-'))
+    ---
+    type_text:
+        type :@KernelLmx
+        text :@LowerText
+        return: int
+        # the TYPE as the key spells what takes a result: its stars and its name; a pointer to what is no system TYPE is `@`. 0; 1 where it has no spelling
+        spelled:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx type
+            stars :size_t 0U
+            while: at != 0 && Walk\arena_type_to_int\pointer(arena at) != 0
+                stars := stars + 1U
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) at\storage)
+                at := 0
+                if: fields\target != 0
+                    at := (cast: (@KernelLmx) (fields\target)@)
+            name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena at)
+            if: stars = 0U && name = 0
+                return: 1
+            if: name = 0
+                stars := 1U
+            if: name != 0 && Printer\arena_name_word\equals(arena name "void") != 0
+                name := 0
+            while: stars > 0U
+                if: LowerOut\text_char_to_int\put(text '@') != 0
+                    return: 1
+                stars := stars - 1U
+            return: (cast: (int) (name != 0 && LowerOut\text_lmx_to_int\add(text name) != 0))
+    ---
+    type_class:
+        type :@KernelLmx
+        return: @KernelLmx
+        # what the default promotions of C make of the TYPE: the TYPE the wrapper reads the actual in. 0 for a TYPE this module does not pass
+        promoted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            kind :int SljitEmit\kind\held(type)
+            if: kind = 3
+                return: Types\arena_item\pointer(arena Literal\arena_spelled\system(arena "void"))
+            if: kind = 4 || kind = 5
+                return: Literal\arena_spelled\system(arena "double")
+            if: kind = 1 || kind = 2
+                return: type
+            if: kind >= 9
+                return: Literal\arena_spelled\system(arena "int")
+            return: 0
+    ---
+    row:
+        name :@KernelLmx
+        key :@LowerText
+        return: @KernelCRow
+        # the row of the product whose wrapper calls the function name (`c.` before it) by this key; 0 where it has none
+        found:
+            rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+            at :size_t 0U
+            while: rows[at]\name != 0
+                one :@KernelCRow rows + at
+                at := at + 1U
+                if: Memory\text\measure(one\name) != length(name) - 2U || Memory\left_right_count\compare(one\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                    continue
+                if: Memory\text\measure(one\key) = key\used && Memory\left_right_count\compare(one\key key\bytes key\used) = 0
+                    return: one
+            return: 0
+    ---
+    out:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+        called:
+            one :@KernelCRow (cast: (@KernelCRow) row)
+            wrapper :@Wrapper one\thunk
+            return: wrapper(actuals result failure 0 (cast: (@) Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())))
+    ---
+    compared:
+        s :@@
+        n :@size_t
+        sign :@KernelLmx
+        left :@@
+        right :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        # `c.f(...) = 0`: C compares the function's own result, of the TYPE that only C knows, so the comparison stands in the wrapper. -1 where it is no such comparison
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            called :@@ SljitForeign\cell\bare(left)
+            if: SljitForeign\cell_is\called(called) = 0 || SljitForeign\cell_is\number(right) = 0 || Walk\lmx_text_to_int\among(sign "= != < > <= >=") = 0
+                return: -1
+            tail :@LowerText LowerOut\to_ref_text\new()
+            if: tail = 0
+                return: 16
+            if: LowerOut\text_char_to_int\put(tail ' ') != 0 || LowerOut\text_lmx_to_int\add(tail sign) != 0 || LowerOut\text_char_to_int\put(tail ' ') != 0 || LowerOut\text_lmx_to_int\add(tail Names\arena_slot\lookup(arena right)) != 0
+                return: 16
+            answer :int SljitForeign\call\emit(s n called depth typed tail)
+            LowerOut\text_to_int\release(tail)
+            return: answer
+    ---
+    call:
+        s :@@
+        n :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        tail :@LowerText
+        return: int
+        # the call at slot, its value in R0 where typed is given
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            unit :@@ (cast: (@@) s[203])
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            int_type :@KernelLmx Literal\arena_spelled\system(arena "int")
+            key :@LowerText LowerOut\to_ref_text\new()
+            if: key = 0
+                return: 16
+            result_type :@KernelLmx 0
+            if: tail != 0
+                result_type := int_type
+            if: tail = 0 && typed != 0
+                if: s[211] = (cast: (@) slot)
+                    result_type := (cast: (@KernelLmx) s[210])
+                if: result_type = 0
+                    return: SljitRefusal\reason\told(s n "a call of C whose value goes to no place of a TYPE")
+            if: result_type = 0
+                if: LowerOut\text_word_to_int\add(key "void") != 0
+                    return: 16
+            else:
+                sized :int SljitEmit\kind\held(result_type)
+                if: sized = 0 || (sized >= 6 && sized <= 8) || SljitForeign\type_text\spelled(result_type key) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C whose result has this TYPE")
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) node\storage)
+            most :size_t 0U
+            at :size_t 0U
+            while: at < length(node)
+                if: SljitEmit\cell_of\floating(actuals + at) != 0
+                    most := most + 1U
+                at := at + 1U
+            base :size_t (cast: (size_t) unit[9])
+            need :size_t most * 2U + 4U
+            if: base + need > 128U
+                return: SljitRefusal\reason\told(s n "a call of C with more actuals than places")
+            unit[9] := (cast: (@) (base + need))
+            given :size_t 0U
+            at := 0U
+            while: at < length(node)
+                actual :@@ (actuals + at)
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(actual) = 0
+                    continue
+                if: LowerOut\text_char_to_int\put(key ' ') != 0
+                    return: 16
+                # a name of C stands in the wrapper as written
+                word :@KernelLmx Names\arena_slot\lookup(arena actual)
+                if: Printer\arena_place\field(arena actual) = Printer\field\atom && word != 0 && length(word) > 2U && Memory\left_right_count\compare((cast: (@char) word\storage) "c." 2U) = 0
+                    if: LowerOut\text_lmx_to_int\add(key word) != 0
+                        return: 16
+                    continue
+                inner :@@ SljitForeign\cell\bare(actual)
+                if: SljitForeign\cell_is\called(inner) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C inside the actuals of another")
+                # a written zero is a null pointer constant of C, which no variable holds: it stands in the wrapper too, with the TYPE of its cast
+                if: SljitEmit\zero_cell\literal(inner) != 0
+                    if: LowerOut\text_char_to_int\put(key '0') != 0
+                        return: 16
+                    continue
+                inner_name :@KernelLmx Names\arena_slot\lookup(arena inner)
+                if: Printer\arena_place\field(arena inner) = Printer\field\frame && inner_name != 0 && Printer\arena_name_word\equals(arena inner_name "cast") != 0
+                    @@: written_cell := 0, value_cell := 0
+                    if: SljitEmit\node_cells\carried((cast: (@KernelLmx) inner@) @written_cell @value_cell) = 2U && SljitEmit\zero_cell\literal(SljitForeign\cell\bare(value_cell)) != 0
+                        if: LowerOut\text_word_to_int\add(key "0:") != 0 || SljitForeign\type_text\spelled(SljitEmit\written_type\read(SljitForeign\cell\bare(written_cell)) key) != 0
+                            return: SljitRefusal\reason\told(s n "a call of C with a null pointer of this TYPE")
+                        continue
+                value_type :@KernelLmx 0
+                status :int SljitEmit\expression\written(s n actual (depth + 1) @value_type)
+                if: status != 0
+                    return: status
+                class_type :@KernelLmx SljitForeign\type_class\promoted(value_type)
+                if: class_type = 0 || SljitForeign\type_text\spelled(class_type key) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C with an actual of this TYPE")
+                if: SljitEmit\kind\held(class_type) != 3 && SljitEmit\turn\made(s value_type class_type actual c.SLJIT_R0) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C with an actual of this TYPE")
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(class_type)), c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + given)), c.SLJIT_R0, 0)
+                given := given + 1U
+            if: tail != 0 && LowerOut\text_bytes_count_to_int\add(key tail\bytes tail\used) != 0
+                return: 16
+            row :@KernelCRow SljitForeign\row\found(name key)
+            if: row = 0
+                told :@LowerText LowerOut\to_ref_text\new()
+                if: told = 0 || LowerOut\text_word_to_int\add(told "a call of C that the text of this product does not make: ") != 0 || LowerOut\text_lmx_to_int\add(told name) != 0 || LowerOut\text_word_to_int\add(told ": ") != 0
+                    return: 16
+                if: LowerOut\text_bytes_count_to_int\add(told key\bytes key\used) != 0 || LowerOut\text_char_to_int\put(told '\0') != 0
+                    return: 16
+                return: SljitRefusal\reason\told(s n told\bytes)
+            LowerOut\text_to_int\release(key)
+            k :size_t 0U
+            while: k < given
+                c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, 768 + 8 * (cast: (long) (base + k)))
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + most)) + (cast: (long) (sizeof(@) * k)), c.SLJIT_R0, 0)
+                k := k + 1U
+            answer :long 768 + 8 * (cast: (long) (base + 2U * most))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) row))
+            c.sljit_get_local_base(s[0], c.SLJIT_R1, 0, 768 + 8 * (cast: (long) (base + most)))
+            c.sljit_get_local_base(s[0], c.SLJIT_R2, 0, answer)
+            c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, answer + 16)
+            helper :@SljitForeign\Out @(SljitForeign\out\called)
+            shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 4)
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) helper))) != 0
+                return: 16
+            if: result_type != 0
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(result_type)), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), answer)
+            unit[9] := (cast: (@) base)
+            if: typed != 0
+                typed@ := result_type
+            return: 0
+    ---
 
 # Records of C that the unit's L1 names. A pointer to one keeps the record's name, so a path `x\field` finds the field. The unit declares every record it spells
 # (`struct:`), and that block is what the C of the product is printed from; a field stands where C puts it: after the one before it, at the next multiple of the

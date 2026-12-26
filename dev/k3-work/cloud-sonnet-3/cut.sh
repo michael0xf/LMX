@@ -11,6 +11,8 @@
 #       fields    every call of Records\owner_index\method_input_to_ref (a field of a Structure, asked by its place at
 #                 run time) replaced by the read it ends with, ((void **)(owner->storage))[N], without its checks
 #       cells     fields, and where the owner is an input of the method the address of the field read once, at its head
+#       stack     a local Array of one axis and a constant length, in a method other than Main: its descriptor and its
+#                 elements on the stack instead of the arena of the Thread (only for an Array whose address stays inside)
 #       Several in one run are joined with a plus: budget+storage, budget+restrict.
 set -eu
 how=$1
@@ -25,10 +27,11 @@ BEGIN {
         else if (parts[p] == "restrict") { storage = 1; restrict = "restrict " }
         else if (parts[p] == "fields") fields = 1
         else if (parts[p] == "cells") { fields = 1; cells = 1 }
+        else if (parts[p] == "stack") stack = 1
         else { print "unknown cut: " parts[p] > "/dev/stderr"; exit 2 }
     }
 }
-/^\/\*@ definition l_lm_program__/ { print; inside = 1; count = 0; next }
+/^\/\*@ definition l_lm_program__/ { print; inside = 1; count = 0; isroot = ($0 ~ /__Main_Main_run_/); next }
 !inside { print; next }
 { body[++count] = fields ? direct($0) : $0 }
 /^}/ { flush(); inside = 0 }
@@ -52,7 +55,25 @@ function direct(line,   at, rest, i, c, depth, comma, owner, place, stop, quoted
     }
     return line
 }
-function flush(   i, line, core, type, name, key, keys, nk, param, where, k, skip, type_of, name_of) {
+# the eleven lines that make a local Array of a constant length in the arena, written as one line that makes it on the stack
+function onstack(   i, j, made, name, n, type, line) {
+    j = 0
+    for (i = 1; i <= count; i++) {
+        if (body[i] ~ /l_Arrays_rank_to_ref_lmx_axes_[A-Za-z0-9_]*\(1U\);$/ && i + 10 <= count && body[i + 5] ~ /l_Arrays_extent_to_ref_byte_known_/ && body[i + 6] ~ /l_Arrays_offset_levels_axes_count_to_ref_l/ && body[i + 10] ~ /l_Memory_destination_value_count_fill_/) {
+            name = body[i + 6]; sub(/^ *KernelLmx \* /, "", name); sub(/ = .*/, "", name)
+            n = body[i + 10]; sub(/.*->storage, 0, /, "", n); sub(/U \* sizeof.*/, "", n)
+            type = body[i + 10]; sub(/.*sizeof\(/, "", type); sub(/\)\);$/, "", type)
+            out_[++j] = sprintf("    KernelLmx desc_%s; %s stack_%s[%s]; KernelLmx * %s = &desc_%s; %s->storage = stack_%s; %s->length = %sU; __builtin_memset(%s->storage, 0, sizeof(stack_%s)); /* fill_ */", name, type, name, n, name, name, name, name, name, n, name, name)
+            i += 10
+            continue
+        }
+        out_[++j] = body[i]
+    }
+    count = j
+    for (i = 1; i <= count; i++) body[i] = out_[i]
+}
+function flush(   j, i, line, core, type, name, key, keys, nk, param, where, k, skip, type_of, name_of) {
+    if (stack && !isroot) onstack()
     # the pairs (element type, Array) the method reads through the descriptor
     nk = 0
     if (storage)
@@ -68,6 +89,7 @@ function flush(   i, line, core, type, name, key, keys, nk, param, where, k, ski
             }
         }
     # where each pointer is declared: after the head of the body for an input, else after the line that fills the made Array
+    # or, for an Array made with a written list, after the check that it was made; an Array assigned again later is left alone
     for (k = 1; k <= nk; k++) {
         name = name_of[keys[k]]
         param = 0
@@ -78,8 +100,17 @@ function flush(   i, line, core, type, name, key, keys, nk, param, where, k, ski
             if (param && body[i] ~ /^{/) { where[k] = i; break }
             if (!param && index(body[i], "fill_") && index(body[i], "(" name "->storage,")) { where[k] = i; break }
         }
+        if (!where[k])
+            for (i = 1; i + 2 <= count; i++)
+                if (body[i] ~ ("^ *if \\(" name " == 0\\) \\{$")) { where[k] = i + 2; break }
         if (!where[k]) { print "cut.sh: no place for the pointer of " name > "/dev/stderr"; exit 2 }
+        for (i = where[k] + 1; i <= count; i++)
+            if (body[i] ~ ("^ *" name " = ")) where[k] = -1
     }
+    j = 0
+    for (k = 1; k <= nk; k++)
+        if (where[k] > 0) { keys[++j] = keys[k]; where[j] = where[k] }
+    nk = j
     # cells: the fields of an input owner, their addresses at the head of the method
     nc = 0
     if (cells) {

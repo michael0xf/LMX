@@ -8,7 +8,8 @@
 # OUT=<folder>   the products and the figures; /tmp/cloud-sonnet-3 by default, never in git
 # RUNS=<n>       timed runs of each binary, 7 by default; the runs of all binaries of a pair go in turn
 # CC_LIST        compilers, "gcc clang" by default; both sides of a pair take the same compiler and -O2
-# CUTS           the cuts (cut.sh), "budget storage budget+storage budget+restrict fields budget+cells" by default;
+# CUTS           the cuts (cut.sh), "budget storage budget+storage budget+restrict fields budget+cells stack
+#                budget+storage+stack" by default;
 #                CUTS= for none. A cut that leaves the C as it was, or as an earlier cut left it, is not built
 # INSTR=0        no callgrind
 # JOBS=<n>       builds and callgrind runs side by side, the number of processors by default. The timed runs go one by one,
@@ -24,7 +25,7 @@ root=$(cd "$here/../../.." && pwd)
 OUT=${OUT:-/tmp/cloud-sonnet-3}
 RUNS=${RUNS:-7}
 CC_LIST=${CC_LIST:-gcc clang}
-CUTS=${CUTS-budget storage budget+storage budget+restrict fields budget+cells}
+CUTS=${CUTS-budget storage budget+storage budget+restrict fields budget+cells stack budget+storage+stack}
 INSTR=${INSTR:-1}
 JOBS=${JOBS:-$(nproc)}
 names=$*

@@ -1,0 +1,16 @@
+# the address of an element
+PointerFieldAddress:
+    import: @layout
+    State:
+        line :@char 0
+        nums :@int 0
+    ---
+    return: int
+    run:
+        nums :[4]int
+        State\nums := @nums[0]
+        State\nums[2] := 5
+        q :@int @(State\nums[2])
+        q@ := 6
+        return: nums[2]
+end: PointerFieldAddress

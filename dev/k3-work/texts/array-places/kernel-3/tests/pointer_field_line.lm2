@@ -1,0 +1,14 @@
+# `State\line[0] := 0`, a store through a field that points to characters (the probe of Astra-2, b67ecc33af)
+PointerFieldLine:
+    import: @layout
+    State:
+        line :@char 0
+        nums :@int 0
+    ---
+    return: int
+    run:
+        text :[4]char
+        State\line := @text[0]
+        State\line[0] := 0
+        return: 0
+end: PointerFieldLine

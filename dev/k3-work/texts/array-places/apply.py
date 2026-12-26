@@ -35,6 +35,17 @@ edit('walk.lm2',[(r'''                        # the TYPE's name is looked up fro
                 if: type = Types\arena_to_ref_lmx\structure(arena)
                     type := Walk\state_formal_to_ref_lmx\declared(state slot)
                 return: (cast: (int) (type != 0 && Walk\arena_type_to_int\array(arena type) != 0 && Walk\arena_type_to_int\pointer(arena type) = 0))
+            # 1 where it is a record of a pointer to a number or a character, `line :@char 0`, under any number of `@`
+            numbers:
+                arena :@KernelArena state\arena
+                if: slot = 0 || slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\record
+                    return: 0
+                under :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                if: under = 0 || Walk\arena_type_to_int\pointer(arena under) = 0
+                    return: 0
+                while: under != 0 && Walk\arena_type_to_int\pointer(arena under) != 0
+                    under := Walk\arena_type_to_ref_lmx\target(arena under)
+                return: (cast: (int) (under != 0 && Walk\arena_type_to_int\number(arena under) != 0))
             # 1 where it is a finished Array of the graph
             finished:
                 return: (cast: (int) (held() != 0 && Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(state\arena)))
@@ -231,7 +242,10 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                             return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
 ''',r'''                        if: met\hits = 1 && met\unknown = 0 && met\type != 0 && Walk\arena_type_to_int\number(arena met\type) != 0
                             return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
-                        if: met\hits = 1 && met\cell != 0 && Walk\state_slot_to_int_array\held(state met\cell) != 0
+                        to_numbers :int 0
+                        if: met\hits = 1 && met\cell != 0
+                            to_numbers := Walk\state_slot_to_int_array\numbers(state met\cell)
+                        if: met\hits = 1 && met\cell != 0 && (to_numbers != 0 || Walk\state_slot_to_int_array\held(state met\cell) != 0)
                             of_array :@KernelLmx met\type
                             array_cell :@@ met\cell
                             array_owner :@KernelLmx met\owner
@@ -246,8 +260,10 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                             if: index_outcome != 0
                                 return: index_outcome
                             of_fields :@KernelTypeFields (cast: (@KernelTypeFields) of_array\storage)
-                            of_shape :@KernelLmx (cast: (@KernelLmx) (of_fields\axes)@)
-                            if: of_shape = 0 || length(of_shape) != 1U
+                            of_shape :@KernelLmx 0
+                            if: to_numbers = 0
+                                of_shape := (cast: (@KernelLmx) (of_fields\axes)@)
+                            if: to_numbers = 0 && (of_shape = 0 || length(of_shape) != 1U)
                                 state\wanted := base
                                 return: Walk\state_form_to_int\note(state "an element of an Array of several axes that is a field" 0)
                             state\pathtype := (cast: (@KernelLmx) (of_fields\target)@)
@@ -395,7 +411,7 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                             return: 0
                         found := cells + at
                     at := at + 1U
-                if: found = 0 || Walk\state_slot_to_int_array\finished(state found) = 0
+                if: found = 0 || (Walk\state_slot_to_int_array\finished(state found) = 0 && Walk\state_slot_to_int_array\numbers(state found) = 0)
                     return: 0
                 return: found
         ---
@@ -413,22 +429,34 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 arena :@KernelArena state\arena
                 type :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
-                if: shape = 0 || length(shape) != 1U
+                # a pointer to numbers, `line :@char`: the element is counted from the address the field holds now
+                pointed :int Walk\state_slot_to_int_array\numbers(state slot)
+                shape :@KernelLmx 0
+                if: pointed = 0
+                    shape := (cast: (@KernelLmx) (fields\axes)@)
+                if: pointed = 0 && (shape = 0 || length(shape) != 1U)
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "an element of an Array of several axes that is a field" 0)
                 read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
                 if: read_call = 0
                     return: Walk\state_form_to_int\note(state "graph_place_read" "Reading this place of the graph through a path is not written yet.")
-                if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                read_as :@KernelLmx type
+                if: pointed = 0
+                    read_as := (cast: (@KernelLmx) (fields\target)@)
+                if: (pointed != 0 && LowerOut\text_char_to_int\put(text '(') != 0) || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
                     return: 2
-                spelled :int Walk\state_model_text_to_int\spelled(state (cast: (@KernelLmx) (fields\target)@) text)
+                spelled :int Walk\state_model_text_to_int\spelled(state read_as text)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "graph_place_type" "The TYPE of this place of the graph is not written yet.")
-                if: LowerOut\text_word_to_int\add(text ") ((cast: (@KernelLmx) ") != 0
+                opening :@char ") ((cast: (@KernelLmx) "
+                closing :@char ")))\\storage))["
+                if: pointed != 0
+                    opening := ") "
+                    closing := ")))[0])["
+                if: LowerOut\text_word_to_int\add(text opening) != 0
                     return: 2
                 kept_callee :@KernelLmx state\callee
                 kept_bound :@KernelLmx state\bind_callee
@@ -452,7 +480,7 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
                     return: 2
                 state\want_name := name
-                if: Walk\state_text_to_int\graph_names(state text) != 0 || LowerOut\text_word_to_int\add(text ")))\\storage))[") != 0
+                if: Walk\state_text_to_int\graph_names(state text) != 0 || LowerOut\text_word_to_int\add(text closing) != 0
                     return: 2
                 state\callee := kept_callee
                 state\bind_callee := kept_bound
@@ -637,3 +665,28 @@ edit('walk.lm2',[(r'''                    if: steps != 0U && LowerOut\text_word_
                     if: steps != 0U && LowerOut\text_word_to_int\add(text "lm_") != 0
                         return: 2
                     # a formal of the method written by its declared name''')])
+# the interpreter: the address of an element that a path reaches, `@(State\nums[2])`, `@(Box\xs[1])`
+edit('interpreter.lm2',[(r'''                last_step :@@ (cast: (@@) path\storage) + length(path) - 1U
+                last :@KernelLmx Names\arena_slot\lookup(arena last_step)
+''',r'''                last_step :@@ (cast: (@@) path\storage) + length(path) - 1U
+                if: Interpreter\state_slot_to_int\subscript(state last_step) != 0 && Interpreter\state_slot_to_int\behind_group(state last_step) = 0
+                    state\path_base := base
+                    element_met :int Interpreter\state_slot_to_int\element(state last_step)
+                    if: element_met != Interpreter\flows\next
+                        return: element_met
+                    element_kind :@KernelLmx state\aimed_type
+                    if: element_kind = 0
+                        element_kind := Records\value\type_of(state\target)
+                    to_element :@KernelLmx Builder\arena_type_count\pointers(arena element_kind 1U 0)
+                    if: to_element = 0
+                        return: Interpreter\flows\memory
+                    of_element :@StaticValue state\answer
+                    of_element\state := Static\states\known
+                    of_element\negative := 0
+                    of_element\floating := 0
+                    of_element\exponent := 0
+                    of_element\type := to_element
+                    of_element\magnitude := (cast: (ulonglong) (cast: (uintptr_t) state\target))
+                    return: Interpreter\flows\next
+                last :@KernelLmx Names\arena_slot\lookup(arena last_step)
+''')])

@@ -40,3 +40,9 @@ Found on the way: the hidden formal had one `@` too many (`KernelLmx **`, right 
 Twenty rows, all right by a kernel of one step.
 
 Laid over today's parts too (26 December, 09:40): ../view-methods, ../block-values, ../front-observer, ../signature-call, then this: no anchor is lost, the 44 rows of the four parts are right by a kernel of one step. Still over 221: to be proven over 222, with haiku/bare-step (va_y3, va_y4 are taken here, by the letter of Opus).
+
+## Step 5 (26 December): an index on a field that is a pointer to numbers
+
+`State: line :@char 0`, `State\line[0] := 0` (the probe of Astra-2, b67ecc33af, docs/com.mtk.map/validation/native/probes/linefield.lm2; Opus: Mix lives by this form). It is no Array: the element is counted from the address the field holds now, `(((cast: (@@char) read(S, k, ..)))[0])[i]`. Read, stored into, `+=`, its address, behind a pointer `p\nums[1]`, and in a method that fills the field. Pointers to numbers and characters under any number of `@`; a pointer to a Structure keeps its own writings. On 221 all five were refused by words.
+The interpreter read and stored it already; the address of an element that a path reaches, `@(State\nums[2])`, `@(Box\xs[1])`, was refused by words and is written now.
+Six rows more, twenty-six in all.

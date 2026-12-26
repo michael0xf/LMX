@@ -16,7 +16,7 @@ static int widen(const WCHAR *path) {
     if (!mix_pin_security(&d) || !CreateWellKnownSid(WinWorldSid, NULL, world, &length) ||
         !AddAccessAllowedAce((PACL)d.access, ACL_REVISION, FILE_READ_ATTRIBUTES, world))
         return 0;
-    HANDLE h = CreateFileW(path, WRITE_DAC, FILE_SHARE_READ | FILE_SHARE_WRITE,
+    HANDLE h = CreateFileW(path, READ_CONTROL | WRITE_DAC, FILE_SHARE_READ | FILE_SHARE_WRITE,
         NULL, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT, NULL);
     if (h == INVALID_HANDLE_VALUE) return 0;
     DWORD result = SetSecurityInfo(h, 1, DACL_SECURITY_INFORMATION | PROTECTED_DACL_SECURITY_INFORMATION,

@@ -22,6 +22,8 @@ MixVault:
         seen :int 0
         size :longlong 0
         ready :int 0
+        slot :int 0
+        staging :int 0
     ---
     bytes:
         fd :int
@@ -84,12 +86,23 @@ MixVault:
         put:
             wire :c.uint32_t c.htonl(value)
             c.memcpy(field @wire 4U)
+    # The authenticated marker selects exactly one file. Context 1
+    # keeps existing vaults readable without an on-disk migration.
+    files:
+        slot :int
+        return: @char
+        name:
+            if: slot
+                return: "vault.alt"
+            return: "vault.log"
     marker:
         return: int
         publish:
             storage :[92]byte
             blob :@byte @storage[0]
             context :@byte (cast: (@byte) "wwm:head:1")
+            if: State\slot
+                context := (cast: (@byte) "wwm:head:2")
             if: MixSodium\field\seal(State\key blob State\tip 52U context 10U (blob + 24) 68U) = 0
                 return: 0
             if: fixed\store("vault.next" blob 92) = 0
@@ -108,7 +121,10 @@ MixVault:
             if: fixed\load("vault.head" blob 92) = 0
                 return: 0
             if: MixSodium\field\open(State\key blob (blob + 24) 68U context 10U State\head 52U) = 0
-                return: 0
+                context := (cast: (@byte) "wwm:head:2")
+                if: MixSodium\field\open(State\key blob (blob + 24) 68U context 10U State\head 52U) = 0
+                    return: 0
+                State\slot := 1
             State\total := number\read(State\head + 16)
             return: State\total >= 0
     chain:
@@ -170,7 +186,7 @@ MixVault:
             recovery\reset()
             return: c.mv_seek(State\file 0 c.SEEK_SET) = 0
         new:
-            if: c.mv_absent(State\keys "vault.head") = 0 || c.mv_absent(State\keys "vault.next") = 0 || c.mv_absent(State\data "vault.log") = 0
+            if: c.mv_absent(State\keys "vault.head") = 0 || c.mv_absent(State\keys "vault.next") = 0 || c.mv_absent(State\data "vault.log") = 0 || c.mv_absent(State\data "vault.alt") = 0
                 return: 0
             State\key := MixSodium\keys\create()
             if: State\key = 0 || secret\store() = 0
@@ -187,7 +203,7 @@ MixVault:
             State\key := (cast: (@byte) c.sodium_malloc(32U))
             if: State\key = 0 || secret\load() = 0 || marker\load() = 0
                 return: 0
-            State\file := c.mv_open(State\data "vault.log" 0 -1)
+            State\file := c.mv_open(State\data files\name(State\slot) 0 -1)
             if: State\file < 0
                 return: 0
             return: journal\verify()
@@ -228,7 +244,7 @@ MixVault:
         count:
             # count is the number of rows already committed, including
             # any writes by this instance. Exhaust the scan before append.
-            if: State\ready
+            if: State\ready && State\staging = 0
                 return: State\total
             return: -1
     row:
@@ -267,14 +283,61 @@ MixVault:
             State\total := 0
             State\seen := 0
             State\size := 0
+            State\slot := 0
+            State\staging := 0
+    # Both directory locks stay held. A failed generation is abandoned
+    # by closing the vault, never by appending through the old descriptor.
+    generation:
+        return: int
+        begin:
+            if: State\ready = 0 || State\staging || State\seen != State\total
+                return: 0
+            State\ready := 0
+            if: c.mv_named(State\data State\file files\name(State\slot)) = 0
+                return: 0
+            closed :int c.mv_close(State\file)
+            State\file := -1
+            State\slot := 1 - State\slot
+            target :@char files\name(State\slot)
+            if: closed != 0 || c.mv_discard(State\data target) = 0
+                return: 0
+            State\file := c.mv_open(State\data target 1 0)
+            if: State\file < 0
+                return: 0
+            c.randombytes_buf(State\head 16U)
+            recovery\reset()
+            State\total := 0
+            State\staging := 1
+            State\ready := 1
+            return: 1
+        commit:
+            if: State\ready = 0 || State\staging = 0 || State\seen = 0
+                return: 0
+            State\ready := 0
+            if: c.mv_sync(State\file) != 0 || c.mv_sync_dir(State\data) != 0
+                return: 0
+            if: c.mv_named(State\data State\file files\name(State\slot)) = 0 || c.mv_seek(State\file 0 c.SEEK_END) != State\size
+                return: 0
+            if: marker\publish() = 0
+                return: 0
+            State\staging := 0
+            State\ready := 1
+            # Reclamation is best-effort. The old file can also be
+            # reclaimed at the next begin after a crash here.
+            removed :int c.mv_discard(State\data files\name(1 - State\slot))
+            return: 1
     log:
         text :@char
         return: int
         append:
             if: State\ready = 0 || State\seen != State\total || text = 0 || State\total >= 2147483647
+                if: State\staging
+                    State\ready := 0
                 return: 0
             size :size_t c.mv_length(text 500001U)
             if: size = 0U || size > 500000U
+                if: State\staging
+                    State\ready := 0
                 return: 0
             State\ready := 0
             packet :@byte State\packet
@@ -283,15 +346,20 @@ MixVault:
             if: MixSodium\field\seal(State\key (packet + 4) (cast: (@byte) text) size State\tip 52U (packet + 28) (size + 16U)) = 0
                 return: 0
             # Do not commit an append to a journal detached from its name.
-            if: c.mv_named(State\data State\file "vault.log") = 0
+            if: c.mv_named(State\data State\file files\name(State\slot)) = 0
                 return: 0
             if: c.mv_seek(State\file 0 c.SEEK_END) != State\size
                 return: 0
             if: bytes\write(State\file packet (n + 44)) = 0
                 return: 0
-            if: c.mv_sync(State\file) != 0
+            if: State\staging = 0 && c.mv_sync(State\file) != 0
                 return: 0
-            if: chain\advance(n) = 0 || marker\publish() = 0
+            if: chain\advance(n) = 0
                 return: 0
+            if: State\staging
+                State\total := State\seen
+            else:
+                if: marker\publish() = 0
+                    return: 0
             State\ready := 1
             return: 1

@@ -1,6 +1,6 @@
 include: "<sys/wait.h>"
 
-# The driver inserts six stop points in a private copy. The application
+# The driver inserts stop points in a private copy. The application
 # has no failure switches and the child's _exit closes its own locks.
 MixVaultTest:
     import: @layout
@@ -60,6 +60,42 @@ MixVaultTest:
                 count += 1
             if: prefix\read(count) = 0
                 return: 0
+            MixVault.finish\close()
+            return: 1
+    rotate:
+        n :int
+        count :int
+        return: int
+        crash:
+            pid :int c.fork()
+            if: pid < 0
+                return: 0
+            if: pid = 0
+                if: MixVault.start\open("keys" "data") = 0
+                    c._exit(51)
+                while: MixVault.row\next() != 0
+                    count -= 1
+                State\stop := n
+                if: count != 0 || MixVault.generation\begin() = 0 || MixVault.log\append("snapshot-first") = 0 || MixVault.log\append("snapshot-last") = 0
+                    c._exit(52)
+                if: MixVault.generation\commit() = 0
+                    c._exit(53)
+                c._exit(54)
+            status :int 0
+            if: c.waitpid(pid @status 0) != pid || c.WIFEXITED(status) = 0 || c.WEXITSTATUS(status) != 60 + n
+                return: 0
+            if: MixVault.start\open("keys" "data") = 0
+                return: 0
+            if: n = 5 || n = 6 || n = 10
+                count := 2
+            if: MixVault.scan\count() != count
+                return: 0
+            if: count = 2
+                if: event\read("snapshot-first") = 0 || event\read("snapshot-last") = 0
+                    return: 0
+            else:
+                if: event\read("owner-start") = 0 || event\read("grant-steps") = 0
+                    return: 0
             MixVault.finish\close()
             return: 1
     change:
@@ -166,4 +202,26 @@ MixVaultTest:
             if: c.rename("data/replaced" "data/vault.log") != 0
                 return: 48
             c.puts("PASS: maximum row, oversized input and detached journal")
+            i := 1
+            while: i <= 10
+                if: i != 5 && i != 6 && i != 10
+                    if: rotate\crash(i 5) = 0
+                        return: 60 + i
+                i += 1
+            if: rotate\crash(5 5) = 0 || rotate\crash(6 2) = 0 || rotate\crash(10 2) = 0
+                return: 71
+            if: MixVault.start\open("keys" "data") = 0 || event\read("snapshot-first") = 0 || event\read("snapshot-last") = 0
+                return: 72
+            if: MixVault.generation\begin() = 0 || MixVault.log\append("snapshot-first") = 0 || MixVault.generation\commit() = 0 || MixVault.log\append("snapshot-last") = 0
+                return: 73
+            MixVault.finish\close()
+            if: MixVault.start\open("keys" "data") = 0 || MixVault.scan\count() != 2 || event\read("snapshot-first") = 0 || event\read("snapshot-last") = 0
+                return: 74
+            if: MixVault.generation\begin() = 0 || MixVault.log\append("incomplete") = 0 || MixVault.log\append("") || MixVault.generation\commit()
+                return: 75
+            MixVault.finish\close()
+            if: MixVault.start\open("keys" "data") = 0 || MixVault.scan\count() != 2 || event\read("snapshot-first") = 0 || event\read("snapshot-last") = 0
+                return: 76
+            MixVault.finish\close()
+            c.puts("PASS: ten generation stops, both directions and append after snapshot")
             return: 0

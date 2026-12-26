@@ -506,7 +506,13 @@ immutable:
                     if: alike > 1U
                         found := 0
                 if: flow = Interpreter\flows\next && found = 0
-                    flow := Interpreter\state_rule_to_int\refuse(state "a call of a function of C that the program's own text does not call this way")
+                    # the sentence names the function and the shape it was asked in (`c.strcmp: int @char @char`): by it a runner's list of doors gets its line. The text
+                    # stays with the process, as the refusal that holds it
+                    said :@LowerText LowerOut\to_ref_text\new()
+                    told :@char "a call of a function of C that the program's own text does not call this way"
+                    if: said != 0 && LowerOut\text_word_to_int\add(said "a call of a function of C that the program's own text does not call this way: ") = 0 && LowerOut\text_bytes_count_to_int\add(said (cast: (@char) name\storage) length(name)) = 0 && LowerOut\text_word_to_int\add(said ": ") = 0 && LowerOut\text_bytes_count_to_int\add(said key\bytes key\used - 1U) = 0 && LowerOut\text_char_to_int\put(said '\0') = 0
+                        told := said\bytes
+                    flow := Interpreter\state_rule_to_int\refuse(state told)
                 if: flow = Interpreter\flows\next
                     thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
                     shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))

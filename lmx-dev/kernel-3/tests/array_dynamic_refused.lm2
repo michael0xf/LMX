@@ -1,4 +1,4 @@
-# the same with three elements into two: the implicit failure `interpreter`, which the catch takes (42); today the compiled code aborts
+# the same with three elements into two: the implicit failure `interpreter`, which the catch takes (42)
 include: "<stddef.h>"
 
 ArrayDynamicRefused:

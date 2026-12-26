@@ -479,6 +479,9 @@ immutable:
             entered_from :@@
             # the landing point of the turn that runs (a jmp_buf of the method that entered it), which sys.endturn leaps to; 0 between turns
             landing :@@
+            # the landing of the innermost guard of a covered call (kernel/thread.lm2 catching_to_ref; semantics :1818), 0 where none is linked; and whether
+            # the guard that returned last was reached by a leap
+            catching :@@, raised :@int
             # the launch record of the first build (ExecutorSettingsFields: the arguments and the environment), which the stub sets
             # before it calls R0 and R0 reads. It is a runtime value, not an argument of the program and not a field of its graph:
             # when mail exists the same record comes as an ordinary Message and the field goes. The Thread may keep it to its end:
@@ -815,6 +818,13 @@ immutable:
         # {type value} record named in the table) and how many are filled, the TYPE and the value of the result, and why it was refused
         # the places of the outer levels that the text of one method names, found once at its first call: the method, the cells it had then (a method edited since is
         # read again), and for each name the record's slot and the name
+        # the cells of one outer level as the gathering of a method's list has asked them: the name of each and whether it is a context block; they live for
+        # that walk only, in which nothing is run and nothing named
+        InterpreterOuter:
+            level :@KernelLmx
+            names :@@
+            blocks :@int
+            below :@InterpreterOuter
         InterpreterHead:
             method :@KernelLmx
             cells :@byte
@@ -856,6 +866,11 @@ immutable:
             codes_count :size_t, codes_room :size_t
             # a `return` in a piece: the frame of the method it is written in, and the value it leaves with, carried out to that frame
             supplied_to :@InterpreterFrame
+            # while a method runs a held declaration: the frame where it is written, and the frame of the method that runs it, which takes the place it declares
+            declare_from :@InterpreterFrame
+            # the frame of the method that runs a piece now: its joined places are seen by the piece
+            joining :@InterpreterFrame
+            declare_into :@InterpreterFrame
             supplied :@StaticValue
             # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
             skip_to :@InterpreterFrame
@@ -868,6 +883,7 @@ immutable:
             # how many links the frames of the run hold now
             linked :size_t
             heads :@InterpreterHead
+            outers :@InterpreterOuter
             head_count :size_t, head_room :size_t
             list :@OperationList
             frame :@InterpreterFrame
@@ -884,6 +900,10 @@ immutable:
             aimed_at :@@
             # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
             path_base :@KernelLmx
+            # the Structure whose field the last target by a path named, 0 for any other target: a store asks whether it is immutable
+            stored_into :@KernelLmx
+            # for const: the write cells already asked about, pairs of cell and answer, 1024 of them, found by the cell's address; 0 until the first
+            bound_cells :@@
             # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
             names :@WalkState
             # the record that a write or a dereference found
@@ -912,6 +932,8 @@ immutable:
             caller :@InterpreterFrame
             # the caller's places that the names of this activation stand for: names declared with `context:` above its group (LMX_semantics 17.3.3)
             links :@InterpreterLink
+            # the places, by their number, that a held declaration declared in this frame
+            joined :ulonglong
             link_count :size_t, link_room :size_t
             # at the number of a place: 1 where its declaration stands under `context:`, so that a callee may write it
             opened :@byte
@@ -1493,6 +1515,10 @@ immutable:
             # 1 where the statement just refused has a call that can fail inside a larger expression: it is written again, with the call in a statement of its own before it; the calls taken out so, each the cell
             # it stood in and the number of the local lm_v<n> that holds its value, and the number given last
             fault_inner :int
+            # the guards of covered calls: the method whose next written name is its guard's; 1 where the call just written was guarded, so that the statement
+            # asks whether it raised; the methods guarded, whose guards the unit writes after the methods
+            guard_callee :@KernelLmx, fault_guarded :int
+            guarded :@@, guarded_count :size_t, guarded_room :size_t
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
             # the cell of a written number that a `decimal` place takes: it is written as a C string of its own spelling (Walk state_into_value_text_to_int opening)
@@ -1532,6 +1558,8 @@ immutable:
             call_at :size_t
             # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten
             form_name :@KernelLmx
+            # of a refused call of a name, the level the name was asked at: the words are chosen where the refusal is printed (Walk state_group_name_to_ref_char)
+            form_group :@KernelLmx
             # the statement being written when the first form not written was met (the shadow tells its source)
             statement_cell :@@, form_statement :@@
             # the variable of a group that the count of its variables is asked for (Walk state_container_cell_size_to_int before): the one at the position want_at is kept in want_cell while want_on is 1

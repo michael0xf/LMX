@@ -60,6 +60,8 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
         [ -z "$ENTRY" ] && [ "$need" = "$name" ] && continue
         [ ! -e "$SOURCES/test/${need##*/}" ] || { echo "two files of the case are named ${need##*/}" >&2; exit 2; }
         mkdir -p "$SOURCES/test" && cp "$folder/$need" "$SOURCES/test/${need##*/}" || exit 2
+        # the sources a case includes stand in <case>.inc beside it (`include: "<case>.inc/x.lm2"`); the folder `test` is read flat, so they are not joined with it
+        [ ! -d "$folder/${need%.lm2}.inc" ] || cp -R "$folder/${need%.lm2}.inc" "$SOURCES/test/" || exit 2
         program=test
     done
 fi

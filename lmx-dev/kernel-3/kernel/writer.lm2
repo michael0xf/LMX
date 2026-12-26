@@ -1016,6 +1016,10 @@ immutable:
                     return: 1
                 if: role = Writer\role\head && (form\flags & Writer\flag\below) != 0
                     return: 1
+                if: role = Writer\role\operation && length(form\node) = 2U
+                    of_sign :@KernelLmx Names\arena_address\lookup(state\page\arena (cast: (@) form\node))
+                    if: of_sign != 0 && length(of_sign) = 2U && Printer\arena_name_word\equals(state\page\arena of_sign ":=") != 0
+                        return: 1
                 if: role = Writer\role\operation || role = Writer\role\assigned
                     return: 0
                 return: form\written = length(form\node)
@@ -1155,7 +1159,12 @@ immutable:
                 arena :@KernelArena state\page\arena
                 form :@WriterForm state\forms + (state\count - 1U)
                 use :int parent\use
-                if: kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\string_mark
+                named_value :int 0
+                if: (kind = Printer\field\record || kind = Printer\field\declaration) && at = 1U && length(parent\node) = 2U
+                    sign_of :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parent\node))
+                    if: sign_of != 0 && length(sign_of) = 2U && Printer\arena_name_word\equals(arena sign_of ":=") != 0
+                        named_value := 1
+                if: named_value = 0 && (kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\string_mark)
                     state\page\failed := Writer\failure\shape
                     return
                 if: kind = Printer\field\skip && at + 1U != length(parent\node)

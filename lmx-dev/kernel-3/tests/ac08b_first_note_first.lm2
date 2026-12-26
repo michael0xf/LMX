@@ -1,0 +1,15 @@
+# ac08b (mac-haiku, for mac-opus): an unwritten form of code 15 (root_block_length's a block of a TYPE as a value int) above a bad array:
+# the note stays first, the bad declaration below it is not reached.
+RootBlockLength:
+    import: @layout
+    H:
+        int: a := 1, b := 2
+        return: int
+        n:
+            return: 1
+    ---
+    return: int
+    run:
+        k :size_t length(H\int)
+        values :[2][3]int [1 2 3 4 5]
+        return: 0

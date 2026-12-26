@@ -1,0 +1,7 @@
+include: "left.lm2"
+Right:
+    return: int
+    base:
+        return: 10
+    get:
+        return: 20

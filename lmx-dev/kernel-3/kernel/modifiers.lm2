@@ -106,6 +106,20 @@ immutable:
                     i += 1U
                 return: 0
         ---
+        arena_node_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            return: int
+            # 1 where node or a Structure above it is the body of `immutable`: what stands under the mark is one constructed value that nothing changes
+            frozen:
+                above :@KernelLmx node
+                while: above != 0
+                    label :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
+                    if: label != 0 && Printer\arena_name_word\equals(arena label "immutable") != 0
+                        return: 1
+                    above := above\parent
+                return: 0
+        ---
         arena_name_to_int:
             arena :@KernelArena
             name :@KernelLmx

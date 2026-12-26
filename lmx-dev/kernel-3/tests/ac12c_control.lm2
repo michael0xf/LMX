@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        ghost :int missing_name
+        return: 0

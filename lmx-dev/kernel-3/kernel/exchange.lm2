@@ -1550,6 +1550,8 @@ immutable:
                     state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
                     if: state\list != 0
                         has := (cast: (int) Interpreter\state_group_label_to_size_t\inputs(state group 0))
+                        if: state\names != 0
+                            Walk\state_to_int\release(state\names)
                         Operations\list_to_int\release(state\list)
                 Memory\address\free(state)
                 Memory\address\free(signs)

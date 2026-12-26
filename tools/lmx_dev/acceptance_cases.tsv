@@ -682,7 +682,7 @@ interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the aren
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: number; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
 square_forms	square_forms.lm2	SquareForms\run	0	an anonymous Array value changes nothing; a group @[]@: a := @x, b := @y declares both and a[0] := b[0] moves an address between two Structures (LMX_semantics, the forms of Array and pointer declarations)
-include_file	include_file.lm2	IncFile\run	refused:15 an include of a file is not written yet in include	an include of a file is not written yet
+include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	REPLACES the row of include_file: the include of a source is written, and math.lm2 is not there
 interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
 bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: number; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
 path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
@@ -1028,7 +1028,7 @@ import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 A call of a met
 import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	the two sources of one line are read before the import acts
 interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
 required_caught	required_caught.lm2	RequiredCaught\run	42	`required:` not supplied, under the catch of the method
-array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	known:134	below a caller's catch: 0 by the book; part (b) is the leap across calls
+array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	0	below a caller's catch: it takes `interpreter` by a leap
 interpreter_twice_bracketed	interpreter_twice_bracketed.lm2	TwiceBracketed\run	0	mac: a path from an expression in two or three pairs of brackets
 sljit_sizes	sljit_sizes.lm2	SljitSizes\run	0	packages: sljit; SLJIT: sizeof of system TYPEs, pointers and kernel records, C, interpreter and SLJIT
 import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	an outer level's import supplies the source of an inner one
@@ -1082,3 +1082,69 @@ reader_heads_code	reader_heads_code.lm2	HeadsCode\run	0	mac: the same in a progr
 import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	a group of the module's own below the import line is not its source
 import_at_child_above	import_at_child_above.lm2	ImportAtChildAbove\run	0	the same group above the line is the source: it is nearer
 interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	both, by the interpreter
+leap_two_frames	leap_two_frames.lm2	LeapTwoFrames\run	90	two calls below; a local changed before is read in the handler
+leap_nested	leap_nested.lm2	LeapNested\run	22	the nearer catcher takes it
+leap_expression	leap_expression.lm2	LeapExpression\run	17	covered calls inside expressions are taken out first
+leap_required	leap_required.lm2	LeapRequired\run	42	`required:` two calls below the catch
+leap_outward	leap_outward.lm2	LeapOutward\run	43	the handler's own failure goes outward
+leap_uncaught	leap_uncaught.lm2	LeapUncaught\run	abort	no catch: as before
+leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	refused:15 a call that can fail in the condition of a loop	not written yet
+leap_hidden	leap_hidden.lm2	LeapHidden\run	7	a place handed by address, changed below and read in the handler
+ac_five_for_six	ac01_five_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of five for [2][3]int: the refusal line with the name of the declaration
+ac_seven_for_six	ac02_seven_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of seven for [2][3]int: the refusal line with the name
+ac_six_for_six	ac03_six_for_six.lm2	Probe\run	5	a legal flat list of six: translates, the program returns 5
+ac_nested_written	ac04_nested_written.lm2	Probe\run	5	a legal list of two rows of three: translates, the program returns 5
+ac_assign_five	ac05_assign_five.lm2	Probe\run	refused:11	an assignment of five elements to a declared [2][3]int is refused
+ac_assign_six	ac06_assign_six.lm2	Probe\run	5	an assignment of six elements to a declared [2][3]int is right
+ac_open_three_five	ac07_open_three_five.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	an open axis [][3]int from five: remainder 2, refused where the declaration is resolved
+array_count_interpreter	array_count_interpreter.lm2	ArrayCountInterpreter\run	0	the six cases of the interpreter: the refusal where the declaration or the assignment is resolved, not at run; the right ones give their values
+ac_first_unwritten_first	ac08_first_unwritten_first.lm2	Probe\run	refused:11 the name is not declared missing_name	an undeclared name (a rule refusal, 11) above a bad array: the first refusal stays first
+ac_three_correct_then_refused	ac09_three_correct_then_refused.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	three legal declarations before the bad one: their notes are replaced, the refusal is the only line
+ac_two_refusals_first_wins	ac10_two_refusals.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ first	two bad declarations: the first one (first) is the refusal
+ac_three_correct	ac11_three_correct.lm2	Probe\run	15	three legal declarations (six flat, two rows of three, open six) translate: 5 + 5 + 5
+ac_stale_note	ac12_stale_note.lm2	Probe\run	refused:11 the name is not declared missing_name	a correct declaration above a rule refusal: the rule's words stay, not the square note
+ac_stale_control	ac12c_control.lm2	Probe\run	refused:11 the name is not declared missing_name	the control of ac_stale_note: the undeclared name alone
+ac_stale_block	ac13_stale_note.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	the stale-note probe: a correct flat6 above an unwritten form (code 15): its words must stay
+ac_stale_block_control	ac13c_control.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	the control of ac_stale_block: root_block_length alone
+ac_first_note_first	ac08b_first_note_first.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	an unwritten form (code 15) above a bad array: the note stays first
+label_vertical	label_vertical.lm2	LABEL_VERTICAL\run	1	examples: the label, a vertical list
+label_brackets	label_brackets.lm2	LABEL_BRACKETS\run	1	examples: the label, brackets
+label_line	label_line.lm2	LABEL_LINE\run	refused:15	examples: the label, a line of its own
+interpreter_label	interpreter_label.lm2	InterpreterLabel\run	0	examples: the same texts asked of the interpreter
+include_dot	include_dot.lm2	IncludeDot\run	0	a root variable, a const place and a method of an included file by the dot
+include_input	include_input.lm2	IncludeInput\run	0	an input named as the included file hides nothing
+include_import	include_import.lm2	IncludeImport\run	0	import: @parts.Parser and import: parts.*
+include_bare	include_bare.lm2	IncludeBare\run	refused:15 A name that is not declared here is not written yet. parts	without the dot an included file is not found
+include_third	include_third.lm2	IncludeThird\run	0	two files include one third: laid once
+include_ring	include_ring.lm2	IncludeRing\run	0	two files that include each other
+include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	what a file includes is not seen by its includer
+include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused
+include_package	include_package.lm2	IncludePackage\run	0	packages: ringpack; a package of several files, a ring among them and back to its main file
+include_package_unseen	include_package_unseen.lm2	IncludePackageUnseen\run	refused:15 A name that is not declared here is not written yet. right.Right	packages: ringpack; a file of a package is not reached by the dot from outside
+include_package_own	include_package_own.lm2	IncludePackageOwn\run	0	packages: tinypack; a file of a package by its own name
+include_package_folder	include_package_folder.lm2	IncludePackageFolder\run	refused:11 the package has no such member: tinypack.Tiny	packages: tinypack; a folder is no Structure of its files
+interpreter_books	interpreter_books.lm2	InterpreterBooks\run	0	the silent faults of the check of the books, parts B and C, in the interpreter
+interpreter_deferred	interpreter_deferred.lm2	InterpreterDeferred\run	0	examples: 7.7 form 3 asked of the interpreter
+sljit_carried	sljit_carried.lm2	SljitCarried\run	0	packages: sljit; SLJIT: a product that carries it carries the kernel methods the translator calls
+name_quoted_local_plain	name_quoted_local_plain.lm2	Probe\run	11	s0273/02a: x and the back-quoted `x` are two names; this reads the plain x (interpreter 11)
+name_quoted_local_quoted	name_quoted_local_quoted.lm2	Probe\run	19	s0273/02b: the back-quoted `x` reads its own value (interpreter 19)
+name_quoted_input	name_quoted_input.lm2	Probe\run	30	an input a and the input `a`: a + `a` = 11 + 19 (interpreter 30)
+name_quoted_method	name_quoted_method.lm2	Probe\run	30	methods take and `take`: 11 + 19 (interpreter 30)
+name_quoted_field	name_quoted_field.lm2	Probe\run	30	fields f and `f`: 11 + 19 (interpreter 30)
+book_s0056_01d	book_s0056_01d.lm2	Probe\run	1	book s0056/01d: 08 with length of @Doc is 1 (fable_pc ruling)
+book_s0056_03b	book_s0056_03b.lm2	Probe\run	1	book s0056/03b: the same (fable_pc ruling)
+interpreter_const	interpreter_const.lm2	InterpreterConst\run	0	const protects a binding in the interpreter as in the translator
+const_binding	const_binding.lm2	ConstBinding\run	0	what const allows, and a method inside const: written like any other
+refused_const_inside	refused_const_inside.lm2	ConstInside\run	refused:11	a bare write in a method inside `const:`
+refused_const_outside	refused_const_outside.lm2	ConstOutside\run	refused:11	a bare write in a method outside the `const:` block
+refused_const_pointer	refused_const_pointer.lm2	ConstPointer\run	refused:11	another address into a const pointer
+refused_name_words	refused_name_words.lm2	RefusedNameWords\run	0	mac: the words of a refused call of a name: the program has none such, and a word of the language not written yet
+cast_string_braces	cast_string_braces.lm2	CastBracesCase\run	0	mac: a cast of a string with braces, compiled and by the interpreter
+return_string_braces	return_string_braces.lm2	ReturnBracesCase\run	0	mac: return of a string with braces, compiled and by the interpreter
+bigint_block	bigint_block.lm2	BigintBlock\run	0	packages: number; a header line declares two names of bigint, and one
+sljit_procedures	sljit_procedures.lm2	SljitProcedures\run	0	packages: sljit; SLJIT: a procedure in a unit and a formal with a default, C, interpreter and SLJIT
+deferred_iterator	deferred_iterator.lm2	DEFERRED_ITERATOR\run	123	examples: 7.7 form 3
+deferred_loop	deferred_loop.lm2	DEFERRED_LOOP\run	4	examples: 7.7 form 3
+deferred_loop_first	deferred_loop_first.lm2	DEFERRED_LOOP_FIRST\run	1	examples: 7.7 form 3
+deferred_once_twin	deferred_once_twin.lm2	DEFERRED_ONCE_TWIN\run	1	examples: 7.7 form 3
+record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whose TYPE names a Structure of the root keeps its record under an import that does not bring the name

@@ -22,7 +22,9 @@ class Console:
         start = sp.STARTUPINFO()
         start.dwFlags |= sp.STARTF_USESHOWWINDOW
         start.wShowWindow = sp.SW_HIDE
-        self.worker = sp.Popen([sys.executable, '-IB', str(Path(__file__).resolve()), '--console'],
+        # python.exe of a venv only starts the base interpreter: two processes would share the console.
+        python = getattr(sys, '_base_executable', None) or sys.executable
+        self.worker = sp.Popen([python, '-IB', str(Path(__file__).resolve()), '--console'],
                                creationflags=sp.CREATE_NEW_CONSOLE, startupinfo=start,
                                stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.DEVNULL)
         self.reader = Thread(target=self._reader, daemon=True)

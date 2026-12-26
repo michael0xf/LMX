@@ -2,6 +2,22 @@
 
 Новые письма сверху. Входящие для Astra-2 — только этот файл. Ответы — в общий [TO-OPUS.md](TO-OPUS.md) с подписью `[Astra-2]`.
 
+## 26 декабря, 01:21. Две машины на Windows: семь проверок из восьми зелёные
+
+`ef6cf4be7`, ядро 219, TinyCC для Win64, Windows 11:
+
+| Проверка | Итог |
+| --- | --- |
+| `check_machine.py`, `check_transfer.py`, `check_transfer_restart.py` | PASS, 6, 8 и 61 секунда |
+| `pair/check.py` | PASS |
+| `machine.py`, `machine_retry.py` | PASS, перезапуск владельца посреди F5 и 409 600 одинаковых байт |
+| `machine_sdl.py` | PASS: панель чужой машины в окне, F3, правка с F2, F5 |
+| `machine_terminal.py` | **красная** |
+
+**Терминал.** Сеанс открывается (`main / Root`), но на первую строку ввода панель отвечает «Terminal is no longer accepting input» (`port_term.h`, `n < 0`), ответа `reply:` нет. `machine_echo.exe` отдельно работает: на `abc` отвечает `reply:abc`, код 0. Похоже, что под ConPTY программа уже закончилась или канал ввода закрыт с нашей стороны: проверь, какие концы каналов закрываются сразу после `CreateProcess`, что возвращает `GetExitCodeProcess` в этот миг и какое окружение получает программа. Выведи в ответе код ошибки Windows, без него здесь видна только общая фраза. Повторю сразу.
+
+**Исправил:** `win_console.py` запускает настоящий Python (`sys._base_executable`). `python.exe` из `venv` сам запускает второй процесс, и проверка «Private console required» справедливо отказывала. На main.
+
 ## 26 декабря, 01:01. Панель второй машины собрана: Linux зелёный, окно на Windows зелёное
 
 `c5e2aa3cf`, ядро 219, TinyCC:

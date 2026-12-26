@@ -1,0 +1,6 @@
+# case	test file	entry	expected exit	note
+r10_row1_piece_twice	r10_row1_piece_twice.lm2	PieceRow1\run	0	R10 row 1: a piece handed to a bare input and called twice (102)
+r10_row2_inner_run	r10_row2_inner_run.lm2	PieceRow2\run	0	R10 row 2: an inner run inside an outer run, the call names run (outer 102, inner 7)
+r10_row3_every_exit	r10_row3_every_exit.lm2	PieceRow3\run	0	R10 row 3: every way out of run passes the one cleaning (normal, refusal, failure)
+r10_meter_200	r10_meter_200.lm2	PieceMeter\run	0	R10 meter: 200 letters, the peak and the leaks are measured on the binary
+r10_meter_2000	r10_meter_2000.lm2	PieceMeter\run	0	R10 meter: 2000 letters, the peak and the leaks are measured on the binary

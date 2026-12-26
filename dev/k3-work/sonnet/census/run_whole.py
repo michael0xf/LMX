@@ -1,7 +1,7 @@
 # run_whole.py TREE CORPUS: does each program of the census sample RUN from a unit SLJIT made while running, and give the answer C gives?
 # For every sampled text that is a case of TREE's acceptance table with an entry MODULE\method, a case t_NAME is written into TREE's tests: the program as it
-# is (so its code and graph are in the product), and a method that translates the same text while running, builds MODULE\MODULE\method by SLJIT, calls it with
-# the node of its module (the hidden formal lm0_graph of a method that reads the program's own data) and compares the answer with the case's expected one.
+# is (so its code and graph are in the product), and a method that translates the same text while running, builds the unit's root R0 by SLJIT, calls it with the
+# Thread and the graph, and compares the answer with the case's expected one.
 # The rows go to TREE/run_whole.tsv. Exits of a case: 0 the same answer; 2..5 the text is not read or not translated while running; 6 SLJIT builds no code;
 # 7 another answer; anything else a crash or the program's own end.
 # The sample is the census's: every fourth text of the corpus that has a program, the kernel's modules left out (census/l1/again.sh).
@@ -31,7 +31,9 @@ HARNESS = r'''%(includes)s
 
 SljitTime:
     import: @layout
+    # the unit's own root method: it calls the entry with every formal filled as the static start fills them
     ShapeEntry:
+        thread :@
         own :@
         return: int
     Entry :: @ShapeEntry
@@ -60,11 +62,11 @@ SljitTime:
         if: lowered = 0
             return: 5
         fault :int 0
-        code :@ SljitUnit\compile\made(lowered, "%(path)s", @fault)
+        code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
         if: code = 0 || fault != 0
             return: 6
         f :@Entry code
-        got :int f((cast: (@) Records\owner_index_to_ref\read(graph %(at)dU)))
+        got :int f((cast: (@) Thread\ref_lmx\current()), (cast: (@) graph))
         if: got != %(expected)s
             c.printf("SLJIT-OTHER %%d\n" got)
             return: 7
@@ -106,7 +108,9 @@ for name in sample:
     originals.append("t_%s.lm2 %s" % (name, cells[1]))
     note = cells[4] if len(cells) > 4 else ""
     packages = note[len("packages: "):].split(";")[0] if note.startswith("packages: ") else ""
-    rows.append("t_%s\tt_%s.lm2\tSljitTime\\run\t0\tpackages: %s; run_whole" % (name, name, (packages + " sljit").strip()))
+    # a case whose own end is a signal (134, a named abort) ends the unit too: the row expects that end
+    ending = cells[3] if int(cells[3]) >= 128 else "0"
+    rows.append("t_%s\tt_%s.lm2\tSljitTime\\run\t%s\tpackages: %s; run_whole" % (name, name, ending, (packages + " sljit").strip()))
 
 open(tree + "/run_whole.tsv", "w", encoding="utf-8", newline="\n").write("".join(r + "\n" for r in rows))
 # the closure of a case t_X (LMX_CASE_CLOSURE of prepare_case.sh): itself, the emitter, and what X itself needs. The usual closure would take every file

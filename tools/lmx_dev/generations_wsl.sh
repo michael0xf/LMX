@@ -153,7 +153,34 @@ else
 fi
 if [ "$#" -gt 0 ] && [ "$code" = 0 ]; then
     [ "$1" = all ] && shift
-    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$B/3/lmx" "$OUT/acceptance" --jobs 8 "$@" 2>&1 | cut -c1-240
+    # THE TOOL OF THE TABLE (26 December, Opus): generation 3's C compiled once more by gcc -O1, without -Werror, as tools/lm3/build.sh does for the
+    # runner. The generations stay TinyCC and so do the products of the cases. LMX_TOOL_CC=tcc keeps generation 3's own TinyCC binary; without gcc,
+    # or where its build fails, the table keeps it too. The head of results.tsv says which binary judged.
+    gcc_tool() {  # the tool built by gcc -O1 from generation 3's C, beside its lmx.build and its text; 0 where it is built
+        mkdir -p "$OUT/tool-gcc" || return 1
+        cp "$B/3/lmx.c" "$B/3/lmx.build" "$B/3/lmx.lmx" "$OUT/tool-gcc/" || return 1
+        lmx_target "$OUT/tool-gcc/lmx.build" "$ATOMIC"
+        GCC_CFLAGS=$(printf '%s' "$CFLAGS" | sed 's/ -Werror//g')
+        ( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/tool-gcc/compile.time" timeout 600 gcc -O1 $GCC_CFLAGS \
+            -o "$OUT/tool-gcc/lmx" "$OUT/tool-gcc/lmx.c" $LIBS > "$OUT/tool-gcc/compile.out" 2>&1 )
+        [ "$?" = 0 ] && [ -x "$OUT/tool-gcc/lmx" ]
+    }
+    TOOL_ACC="$B/3/lmx"
+    TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx"))"
+    if [ "${LMX_TOOL_CC:-gcc}" = tcc ]; then
+        TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx")); LMX_TOOL_CC=tcc"
+    elif ! command -v gcc > /dev/null 2>&1; then
+        TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx")); no gcc on this machine"
+    elif gcc_tool; then
+        TOOL_ACC="$OUT/tool-gcc/lmx"
+        TOOL_NOTE="gcc -O1 of the same C as generation 3 (C sha256 $(sha "$B/3/lmx.c"); binary sha256 $(sha "$OUT/tool-gcc/lmx"); gcc $(gcc -dumpversion))"
+    else
+        TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx")); the gcc -O1 build failed: see tool-gcc/compile.out"
+    fi
+    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$TOOL_ACC" "$OUT/acceptance" --jobs 8 "$@" 2>&1 | cut -c1-240
     code=$?
+    if [ -f "$OUT/acceptance/results.tsv" ]; then
+        { echo "# tool: $TOOL_NOTE"; cat "$OUT/acceptance/results.tsv"; } > "$OUT/acceptance/results.tsv.new" && mv "$OUT/acceptance/results.tsv.new" "$OUT/acceptance/results.tsv"
+    fi
 fi
 exit $code

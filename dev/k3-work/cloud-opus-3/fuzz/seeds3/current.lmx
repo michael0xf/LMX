@@ -1,0 +1,4 @@
+message:
+    id: "read-1"
+    expression:
+        current:

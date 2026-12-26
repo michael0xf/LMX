@@ -1,0 +1,165 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# DOOR 3 (cloud-opus-3, 26 December 2026): the messages of the packages door and mcp. The same variables and the same lines as door1.lm2. One text goes three ways:
+#   1  it is a letter: door.message\send, whose receiver takes it apart as the agent's server does (mcp.invocation, mcp.tool, the parameters as JSON), prints the JSON and reads it again
+#   2  it is JSON: MessageValues.raw\object, printed and read again
+#   3  it is the text of an answer: MessageValues.literal\quote puts it into a letter, the letter is read, and the text taken out of it is to be the same, byte for byte
+#   4  it is the arguments of a tool: its lines stand deeper, under `arguments:` of a whole letter, so that most texts come as far as MessageValues.tree
+# BAD <number> json-lost | json-differs | quote-unread | quote-differs | slow
+Door3:
+    import: @layout
+    printed:
+        value :@c.cJSON
+        number :ulonglong
+        counts :@size_t
+        return: int
+        # a JSON value printed and read again is the same print; the value is given back. 0, or 1 where a line was said
+        again:
+            first :@char c.cJSON_PrintUnformatted(value)
+            c.cJSON_Delete(value)
+            if: first = 0
+                return: 0
+            answer :int 0
+            second :@c.cJSON MessageValues.raw\object(first)
+            if: second = 0
+                answer := Door1\said\bad(number "json-lost" 0 first)
+            else:
+                text :@char c.cJSON_PrintUnformatted(second)
+                if: text = 0 || c.strcmp(first text) != 0
+                    answer := Door1\said\bad(number "json-differs" 0 first)
+                c.cJSON_free(text)
+                c.cJSON_Delete(second)
+            c.cJSON_free(first)
+            return: answer
+    ---
+    # the receivers of the letters; client: an Array of three pointers, the counts, the text that is to come and the place of the answer
+    receiver:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        taken:
+            held :@@ (cast: (@@) client)
+            counts :@size_t (cast: (@size_t) held[0])
+            answer :@int (cast: (@int) held[2])
+            counts[1] := counts[1] + 1U
+            call :@KernelLmx door.field\read(arena action "invoke")
+            params :@KernelLmx 0
+            method :@char MessageValues.string\copy(mcp.invocation\read(arena call @params))
+            if: method = 0
+                return: 1
+            c.free(method)
+            counts[2] := counts[2] + 1U
+            if: params = 0
+                return: 1
+            arguments :@KernelLmx 0
+            mcp.tool\read(arena params @arguments)
+            fields :@c.cJSON MessageValues.tree\object(arena params 0)
+            if: fields = 0
+                return: 1
+            counts[3] := counts[3] + 1U
+            answer@ := Door3\printed\again(fields 0ULL counts)
+            return: 1
+        quoted:
+            held :@@ (cast: (@@) client)
+            answer :@int (cast: (@int) held[2])
+            field :@KernelLmx door.field\read(arena action "result")
+            if: field = 0
+                return: 1
+            json :@KernelLmx door.field\read(arena field "json")
+            text :@char 0
+            if: json != 0
+                text := MessageValues.string\copy(MessageValues.marks\literal(arena json))
+            if: text = 0
+                answer@ := 2
+                return: 1
+            answer@ := 1
+            if: c.strcmp(text (cast: (@char) held[1])) != 0
+                answer@ := 3
+            c.free(text)
+            return: 1
+    ---
+    text:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        passed:
+            answer :int 0
+            held :[3]@
+            held[0] := (cast: (@) counts)
+            held[1] := 0
+            held[2] := (cast: (@) @answer)
+            counts[0] := counts[0] + 1U
+            door.message\send(bytes size (cast: (@) @held[0]) @(Door3\receiver\taken))
+            ended :@char (cast: (@char) c.malloc(size + 1U))
+            if: size != 0U
+                c.memcpy(ended bytes size)
+            ended[size] := 0
+            value :@c.cJSON MessageValues.raw\object(ended)
+            if: value != 0
+                counts[4] := counts[4] + 1U
+                if: Door3\printed\again(value number counts) != 0
+                    answer := 1
+            bad :int answer
+            literal :@char MessageValues.literal\quote(ended)
+            if: literal != 0
+                room :size_t c.strlen(literal) + 128U
+                letter :@char (cast: (@char) c.malloc(room))
+                c.snprintf(letter room "message:\n    id: \"read-1\"\n    expression:\n        result:\n            json: %s\n" literal)
+                c.free(literal)
+                answer := 0
+                held[1] := (cast: (@) ended)
+                door.message\send(letter c.strlen(letter) (cast: (@) @held[0]) @(Door3\receiver\quoted))
+                c.free(letter)
+                if: answer = 1
+                    counts[5] := counts[5] + 1U
+                else:
+                    if: answer = 3
+                        bad := Door1\said\bad(number "quote-differs" 0 "")
+                    else:
+                        bad := Door1\said\bad(number "quote-unread" 0 "")
+            c.free(ended)
+            inside :@LowerText LowerOut\to_ref_text\new()
+            LowerOut\text_word_to_int\add(inside "message:\n    id: \"read-1\"\n    expression:\n        invoke:\n            method: \"tools/call\"\n            params:\n                name: \"select\"\n                arguments:\n")
+            at :size_t 0U
+            while: at < size
+                stop :size_t at
+                while: stop < size && bytes[stop] != '\n'
+                    stop := stop + 1U
+                LowerOut\text_word_to_int\add(inside "                    ")
+                LowerOut\text_bytes_count_to_int\add(inside bytes + at, stop - at)
+                LowerOut\text_word_to_int\add(inside "\n")
+                at := stop + 1U
+            answer := 0
+            letter_bytes :@char (cast: (@char) c.malloc(inside\used))
+            c.memcpy(letter_bytes inside\bytes inside\used)
+            door.message\send(letter_bytes inside\used (cast: (@) @held[0]) @(Door3\receiver\taken))
+            c.free(letter_bytes)
+            LowerOut\text_to_int\release(inside)
+            if: answer != 0
+                bad := Door1\said\bad(number "arguments" 0 "")
+            return: bad
+    ---
+    judged:
+        bytes :@char
+        size :size_t
+        return: int
+        judged:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            c.alarm((cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door3\text\passed(bytes size 0ULL counts)
+            c.free(counts)
+            if: answer = 0
+                answer := Round\leaks\asked(0ULL)
+            return: answer
+    ---
+    return: int
+    run:
+        return: Round\door\run(@(Door3\text\passed) @(Door3\judged\judged))

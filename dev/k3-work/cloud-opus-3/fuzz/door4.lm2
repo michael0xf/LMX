@@ -1,0 +1,227 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<fcntl.h>"
+include: "<errno.h>"
+include: "<sys/socket.h>"
+include: "<netinet/in.h>"
+include: "<arpa/inet.h>"
+include: "<dyad.h>"
+
+# DOOR 4 (cloud-opus-3, 26 December 2026): requests to the package http. The listener of the package runs in this process on 127.0.0.1, on a port that the system gives; a text is sent to it in one to
+# three pieces, as its number says, and the answer is read to its end. The same variables and lines as door1.lm2.
+# BAD <number> answer | length | echo | hang | slow. An answer is right where it is empty (the request had no end and the client closed), or begins with HTTP/1.1, holds one blank line and as many
+# bytes behind it as its Content-Length says; /echo gives the body back.
+Door4:
+    import: @layout
+    import: http.*
+    port: at :int 0
+    handler:
+        raw :@
+        return: int
+        # every reader of a request that the package gives, on every request
+        handle:
+            req :@Request http.request\read(raw)
+            field :[24]char
+            asked :[24]char
+            http.form\get(req "name" @asked[0] 24U)
+            http.query\get(req "name" @field[0] 24U)
+            http.header\get(req "X-Sample")
+            tag :@char http.header\get(req "X-Sample")
+            if: tag != 0
+                http.response\header(req "X-Back" tag)
+            user :@char http.route\getUnder(req "/user/")
+            if: user != 0
+                return: http.reply\text(req 200 user)
+            if: http.route\post(req "/echo")
+                return: http.bytes\send(req 200 "application/octet-stream" req\body req\size)
+            if: http.route\get(req "/hello")
+                return: http.reply\text(req 200 @field[0])
+            if: http.route\put(req "/entry")
+                return: http.bytes\send(req 204 "" 0 0U)
+            if: http.route\delete(req "/entry")
+                return: 1
+            return: 0
+    ---
+    turns:
+        count :int
+        run:
+            while: count > 0
+                http.loop\poll()
+                count := count - 1
+    ---
+    answer:
+        got :@char
+        size :size_t
+        sent :@char
+        sent_size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        right:
+            got[size] := 0
+            if: size = 0U
+                counts[1] := counts[1] + 1U
+                return: 0
+            if: size < 13U || c.strncmp(got "HTTP/1.1 " 9U) != 0
+                return: Door1\said\bad(number "answer" 0 "no status line")
+            status :int c.atoi(got + 9U)
+            if: status >= 200 && status < 600
+                counts[status] := counts[status] + 1U
+            else:
+                return: Door1\said\bad(number "answer" status "")
+            end :@char c.strstr(got "\r\n\r\n")
+            if: end = 0
+                return: Door1\said\bad(number "answer" status "no end of the headers")
+            body :size_t size - (cast: (size_t) (end + 4U - got))
+            said :@char c.strstr(got "Content-Length: ")
+            if: said != 0 && said < end
+                head :int (cast: (int) (c.strncmp(sent "HEAD " 5U) = 0))
+                if: c.strtoul(said + 16U 0 10) != body && (head = 0 || body != 0U)
+                    return: Door1\said\bad(number "length" status "")
+            else:
+                if: body != 0U
+                    return: Door1\said\bad(number "length" status "a body with no length")
+            if: status = 200 && c.strncmp(sent "POST /echo " 11U) = 0
+                given :@char c.strstr(sent "\r\n\r\n")
+                # what came behind the body that Content-Length gives, in a piece of its own after the answer, is not the request's
+                if: given = 0 || body > sent_size - (cast: (size_t) (given + 4U - sent)) || c.memcmp(end + 4U, given + 4U, body) != 0
+                    return: Door1\said\bad(number "echo" status "")
+                counts[2] := counts[2] + 1U
+            return: 0
+    ---
+    text:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        passed:
+            counts[0] := counts[0] + 1U
+            client :int c.socket(c.AF_INET c.SOCK_STREAM 0)
+            if: client < 0
+                return: 0
+            place :c.sockaddr_in_t sys.c\zero(c.sockaddr_in_t)
+            place\sin_family := c.AF_INET
+            place\sin_port := c.htons((cast: (ushort) Door4\port\at))
+            c.inet_pton(c.AF_INET "127.0.0.1" @place\sin_addr)
+            if: c.connect(client (cast: (@) @place) sizeof(c.sockaddr_in_t)) != 0
+                c.close(client)
+                return: Door1\said\bad(number "hang" 0 "no connection")
+            c.fcntl(client c.F_SETFL c.O_NONBLOCK)
+            Door4\turns\run(2)
+            seed :ulonglong number + 5ULL
+            pieces :size_t 1U + Spoil\pick\below(@seed 3U)
+            got :@char (cast: (@char) c.malloc(2097153U))
+            used :size_t 0U
+            at :size_t 0U
+            idle :int 0
+            over :int 0
+            if: size = 0U
+                c.shutdown(client c.SHUT_WR)
+            while: over = 0 && idle < 400
+                moved :int 0
+                if: at < size
+                    piece :size_t size - at
+                    if: pieces > 1U
+                        piece := 1U + Spoil\pick\below(@seed piece)
+                    went :long c.send(client bytes + at, piece, c.MSG_NOSIGNAL)
+                    if: went > 0L
+                        at := at + (cast: (size_t) went)
+                        moved := 1
+                        if: pieces > 1U
+                            pieces := pieces - 1U
+                        # the whole request went: the client says that no more comes
+                        if: at = size
+                            c.shutdown(client c.SHUT_WR)
+                    else:
+                        if: c.errno != c.EAGAIN
+                            at := size
+                Door4\turns\run(1)
+                came :long c.recv(client got + used, 2097152U - used, 0)
+                if: came > 0L
+                    used := used + (cast: (size_t) came)
+                    moved := 1
+                if: came = 0L || (came < 0L && c.errno != c.EAGAIN)
+                    over := 1
+                if: moved != 0
+                    idle := 0
+                else:
+                    idle := idle + 1
+            c.close(client)
+            Door4\turns\run(2)
+            answer :int 0
+            if: over = 0
+                answer := Door1\said\bad(number "hang" (cast: (int) used) "the connection stays open")
+            else:
+                # the text with an end, for the questions about what was sent
+                ended :@char (cast: (@char) c.malloc(size + 1U))
+                if: size != 0U
+                    c.memcpy(ended bytes size)
+                ended[size] := 0
+                answer := Door4\answer\right(got used ended size number counts)
+                c.free(ended)
+            if: Platform\name\environment("CO3_SHOW") != 0
+                Platform\text_count\line(got used)
+            c.free(got)
+            return: answer
+    ---
+    # CO3_CROWD: so many connections stay open at once, each with the first half of a request; then each gets the other half and its answer. The kernel of the system has to allow the descriptors
+    # (ulimit -n); 0 every one was answered with 200, else 1 and a line
+    crowd:
+        many :int
+        return: int
+        served:
+            clients :@int (cast: (@int) c.calloc((cast: (size_t) many) sizeof(int)))
+            first :@char "GET /hello?name=a HTTP/1.1\r\nHo"
+            rest :@char "st: a\r\n\r\n"
+            k :int 0
+            while: k < many
+                clients[k] := c.socket(c.AF_INET c.SOCK_STREAM 0)
+                place :c.sockaddr_in_t sys.c\zero(c.sockaddr_in_t)
+                place\sin_family := c.AF_INET
+                place\sin_port := c.htons((cast: (ushort) Door4\port\at))
+                c.inet_pton(c.AF_INET "127.0.0.1" @place\sin_addr)
+                if: clients[k] < 0 || c.connect(clients[k] (cast: (@) @place) sizeof(c.sockaddr_in_t)) != 0
+                    c.printf("CROWD %d connections, no more descriptors\n" k)
+                    return: 1
+                c.send(clients[k] first c.strlen(first) c.MSG_NOSIGNAL)
+                Door4\turns\run(2)
+                k := k + 1
+            served :int 0
+            k := 0
+            while: k < many
+                c.send(clients[k] rest c.strlen(rest) c.MSG_NOSIGNAL)
+                Door4\turns\run(3)
+                back :[256]char
+                came :long c.recv(clients[k] @back[0] 255U c.MSG_DONTWAIT)
+                if: came > 12L && c.strncmp(@back[0] "HTTP/1.1 200" 12U) = 0
+                    served := served + 1
+                c.close(clients[k])
+                k := k + 1
+            c.printf("CROWD %d connections, %d answered\n" many served)
+            return: (cast: (int) (served != many))
+    ---
+    judged:
+        bytes :@char
+        size :size_t
+        return: int
+        judged:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            c.alarm((cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door4\text\passed(bytes size Spoil\word_or\number("CO3_FROM" 0ULL) counts)
+            c.free(counts)
+            return: answer
+    ---
+    return: int
+    run:
+        Door4\port\at := http.server\listen(0 @(Door4\handler\handle))
+        if: Door4\port\at = 0
+            return: 2
+        c.dyad_setUpdateTimeout(0.0)
+        crowd :int (cast: (int) Spoil\word_or\number("CO3_CROWD" 0ULL))
+        if: crowd != 0
+            return: Door4\crowd\served(crowd)
+        answer :int Round\door\run(@(Door4\text\passed) @(Door4\judged\judged))
+        return: answer

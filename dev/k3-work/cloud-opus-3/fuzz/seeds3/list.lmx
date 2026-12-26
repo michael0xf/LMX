@@ -1,0 +1,5 @@
+message:
+    id: "a_B-9"
+    expression:
+        invoke:
+            method: "tools/list"

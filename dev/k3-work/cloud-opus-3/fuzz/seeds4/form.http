@@ -1,0 +1,6 @@
+POST /form HTTP/1.1
+Host: a
+Content-Type: application/x-www-form-urlencoded; charset=utf-8
+Content-Length: 27
+
+name=a+b%26c&row=5&note=%41

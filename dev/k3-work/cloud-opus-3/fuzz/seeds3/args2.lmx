@@ -1,0 +1,12 @@
+a:
+    b:
+        c: "x"
+    e: [[["y"]] []]
+empty:
+zero: -0
+one: 0x1F
+two: 017
+three: 1.5f
+four: 'c'
+five: 1e400
+six: [1.0 -1.0 +1]

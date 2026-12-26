@@ -1,0 +1,15 @@
+message:
+    id: "n1"
+    expression:
+        invoke:
+            method: "tools/call"
+            params:
+                name: "Demo.sums.first"
+                arguments:
+                    a:
+                        b:
+                            c:
+                                d: "x"
+                            e: [[["y"]] []]
+                    empty:
+                    text: "\u0416 \x41 \101 {/b} {'t'}"

@@ -1,0 +1,14 @@
+message:
+    id: "read-1"
+    expression:
+        invoke:
+            method: "tools/call"
+            params:
+                name: "select"
+                arguments:
+                    row: 5
+                    path: "003.017.4.0.0002"
+                    deep: [1 -2 3.5 "a\tb" [true false null]]
+                    note: "line\nquote \" brace {b} end"
+                    big: 12345678901234567890
+                    small: 1.25e-7

@@ -1,0 +1,6 @@
+{color: red}
+{color: green}
+x :int 7
+{end: red}
+y :int 8
+{end}

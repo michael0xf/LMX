@@ -1,0 +1,111 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# DOOR 5 (cloud-opus-3, 26 December 2026): the documents of Mix (docs/com.mtk.map/p0/native/text.lm2, docs/com.mtk.map/http/address.lm2). The variables and lines of door1.lm2. One text goes three ways:
+#   1  it is a document: its marks are counted, and MixText\read\parse gives a table of exactly that many slots, every one of them filled
+#   2  it is a mark: MixText\spelling\valid; a valid one is woven into a document at a random place, and the document woven has the bytes of both
+#   3  it is an address: MixPath\text\canonical, which gives itself when it is asked again, covers itself and is its own neighbour
+# BAD <number> table | weave | path | slow
+Door5:
+    import: @layout
+    text:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        passed:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            answer :int 0
+            if: Types\arena_to_int\start(arena) = 0 && Names\arena\own_spellings(arena) = 0
+                answer := Door5\arena_text\through(arena bytes size number counts)
+            Arena\arena\release(arena)
+            return: answer | Door5\address\through(bytes size number counts)
+    ---
+    arena_text:
+        arena :@KernelArena
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        through:
+            counts[0] := counts[0] + 1U
+            seed :ulonglong number + 9ULL
+            document :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes size))
+            if: document = 0
+                return: 0
+            graph :@KernelLmx sys.fromLmx(arena document)
+            if: graph != 0
+                counts[1] := counts[1] + 1U
+                found :size_t MixText\bindings\collect(arena graph 0 0U)
+                if: found = (cast: (size_t) -1)
+                    return: Door1\said\bad(number "table" 0 "the marks are not counted")
+                slots :@@ (cast: (@@) c.calloc(found + 1U sizeof(@)))
+                if: found != 0U
+                    counts[2] := counts[2] + 1U
+                    if: MixText\read\parse(arena document slots found) = 0 || slots[found - 1U] = 0 || slots[found] != 0
+                        c.free(slots)
+                        return: Door1\said\bad(number "table" (cast: (int) found) "the second reading gives another table")
+                if: MixText\read\parse(arena document slots found + 1U) != 0 || slots[0] != 0
+                    c.free(slots)
+                    return: Door1\said\bad(number "table" (cast: (int) found) "a wrong count is taken")
+                c.free(slots)
+            if: MixText\spelling\valid(arena document) = 0
+                return: 0
+            counts[3] := counts[3] + 1U
+            plain :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena "x :int 7\r\ny: \"л🙂ево {b}\"" 29U))
+            places :[2]size_t
+            places[0] := Spoil\pick\below(@seed 31U)
+            places[1] := places[0]
+            parts :[2]@
+            parts[0] := (cast: (@) document)
+            parts[1] := (cast: (@) document)
+            woven :@KernelLmx MixText\weave\insert(arena plain @places[0] @parts[0] 2U)
+            if: woven = 0
+                return: 0
+            counts[4] := counts[4] + 1U
+            chars :@char (cast: (@char) woven\storage)
+            if: length(woven) != 29U + 2U * size || c.memcmp(chars + places[0], bytes, size) != 0 || c.memcmp(chars + places[0] + size, bytes, size) != 0
+                return: Door1\said\bad(number "weave" 0 "")
+            return: 0
+    ---
+    address:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        through:
+            path :@char (cast: (@char) c.malloc(size + 1U))
+            if: size != 0U
+                c.memcpy(path bytes size)
+            path[size] := 0
+            answer :int 0
+            if: MixPath\text\canonical(path) != 0
+                counts[5] := counts[5] + 1U
+                again :@char c.strdup(path)
+                if: MixPath\text\canonical(again) = 0 || c.strcmp(path again) != 0 || MixPath\pair\covers(path again) = 0 || MixPath\pair\siblings(path again) != 0
+                    answer := Door1\said\bad(number "path" 0 path)
+                c.free(again)
+            c.free(path)
+            return: answer
+    ---
+    judged:
+        bytes :@char
+        size :size_t
+        return: int
+        judged:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            c.alarm((cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door5\text\passed(bytes size 0ULL counts)
+            c.free(counts)
+            return: answer
+    ---
+    return: int
+    run:
+        return: Round\door\run(@(Door5\text\passed) @(Door5\judged\judged))

@@ -1,0 +1,5 @@
+label :[]char "л{color:red}🙂{end}ево"
+{b}
+title: "x"
+{/b}
+    text: "a{i}b{/i}c"

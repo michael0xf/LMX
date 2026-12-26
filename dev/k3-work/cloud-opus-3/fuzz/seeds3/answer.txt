@@ -1,0 +1,2 @@
+Text of an answer: {1} {b}bold{/b} "quoted" \back \u12 Ж {{ }} %s
+second line	tab

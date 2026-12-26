@@ -1,0 +1,156 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# THE ROUND OF A DOOR (cloud-opus-3, 26 December 2026): the numbers one after another through the door that the caller gives; the variables stand in door1.lm2.
+Round:
+    import: @layout
+    ShapeServe:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+    Serve :: @ShapeServe
+    paths:
+        list :@char
+        count :@size_t
+        return: @@char
+        # the lines of the file `list`
+        read:
+            size :size_t 0U
+            file :@char Platform\path_out_count\read(list @size)
+            if: file = 0
+                return: 0
+            size_t: at := 0U, lines := 0U
+            while: at < size
+                if: file[at] = '\n'
+                    lines := lines + 1U
+                at := at + 1U
+            made :@@char (cast: (@@char) c.malloc((lines + 1U) * sizeof(@)))
+            if: made = 0
+                return: 0
+            size_t: k := 0U, from := 0U
+            at := 0U
+            while: at < size
+                if: file[at] = '\n'
+                    file[at] := 0
+                    made[k] := file + from
+                    k := k + 1U
+                    from := at + 1U
+                at := at + 1U
+            count@ := k
+            return: made
+    ---
+    counted:
+        counts :@size_t
+        said:
+            at :size_t 0U
+            while: at < 1032U
+                if: counts[at] != 0U
+                    c.printf("COUNT %lu %lu\n" (cast: (ulong) at) (cast: (ulong) counts[at]))
+                    counts[at] := 0U
+                at := at + 1U
+            c.fflush(c.stdout)
+    ---
+    leaks:
+        number :ulonglong
+        return: int
+        # CO3_LEAKS, in the asan build with detect_leaks=1: 1 and a line where the text left memory that nothing points at
+        asked:
+            if: Platform\name\environment("CO3_LEAKS") = 0 || c.__lsan_do_recoverable_leak_check() = 0
+                return: 0
+            return: Door1\said\bad(number "leak" 0 "")
+    ---
+    door:
+        serve :@Serve
+        judge :@Shrink\Judge
+        return: int
+        run:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            if: counts = 0
+                return: 2
+            seconds :uint (cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL))
+            show :int (cast: (int) Spoil\word_or\number("CO3_SHOW" 0ULL))
+            one :@char Platform\name\environment("CO3_TEXT")
+            size :size_t 0U
+            if: one != 0
+                file :@char Platform\path_out_count\read(one @size)
+                if: file = 0
+                    return: 2
+                if: Platform\name\environment("CO3_SHRINK") != 0
+                    return: Shrink\text\shorter(file size judge Platform\name\environment("CO3_SHRINK"))
+                c.alarm(seconds)
+                started :uint64_t Platform\uint64_t\read()
+                answer :int serve(file size 0ULL counts)
+                if: show != 0
+                    c.printf("milliseconds %llu bytes %lu\n" (cast: (ulonglong) (Platform\uint64_t\read() - started)) (cast: (ulong) size))
+                c.free(file)
+                c.free(counts)
+                return: answer
+            list :@char Platform\name\environment("CO3_FILES")
+            if: list = 0
+                return: 2
+            files :size_t 0U
+            paths :@@char Round\paths\read(list @files)
+            if: paths = 0 || files = 0U
+                return: 2
+            from :ulonglong Spoil\word_or\number("CO3_FROM" 1ULL)
+            count :ulonglong Spoil\word_or\number("CO3_COUNT" 1ULL)
+            limit :size_t (cast: (size_t) Spoil\word_or\number("CO3_LIMIT" 40000ULL))
+            times :size_t (cast: (size_t) Spoil\word_or\number("CO3_TIMES" 0ULL))
+            if: times != 0U
+                found :int 0
+                while: count != 0ULL
+                    count := count - 1ULL
+                    if: Grow\number\search(from + count, times, judge) != 0
+                        found := 1
+                return: found
+            write :@char Platform\name\environment("CO3_WRITE")
+            at_path :@char Platform\name\environment("CO3_AT")
+            at_file :@ 0
+            if: at_path != 0
+                at_file := Platform\path_mode\open(at_path "wb")
+            bad :int 0
+            k :ulonglong 0ULL
+            while: k < count
+                number :ulonglong from + k
+                k := k + 1ULL
+                text :@LowerText Spoil\paths_count_number_limit\made(paths files number limit)
+                if: text = 0
+                    return: 2
+                size := text\used
+                if: write != 0
+                    out :@ Platform\path_mode\open(write "wb")
+                    if: out = 0
+                        return: 2
+                    Platform\stream_bytes_count\write(out text\bytes size)
+                    Platform\stream\close(out)
+                    return: 0
+                if: Platform\name\environment("CO3_SHRINK") != 0
+                    return: Shrink\text\shorter(text\bytes size judge Platform\name\environment("CO3_SHRINK"))
+                if: at_file != 0
+                    Platform\stream\rewind(at_file)
+                    c.fprintf(at_file "%llu\n" number)
+                    c.fflush(at_file)
+                exact :@char (cast: (@char) c.malloc(size))
+                if: size != 0U
+                    c.memcpy(exact text\bytes size)
+                LowerOut\text_to_int\release(text)
+                c.alarm(seconds)
+                started :uint64_t Platform\uint64_t\read()
+                if: serve(exact size number counts) != 0
+                    bad := 1
+                if: Round\leaks\asked(number) != 0
+                    bad := 1
+                took :uint64_t Platform\uint64_t\read() - started
+                c.alarm(0U)
+                if: took > 1000U + (cast: (uint64_t) (size / 100U))
+                    bad := Door1\said\bad(number "slow" (cast: (int) took) "")
+                c.free(exact)
+                # a process that falls later takes only the counts of its last hundred texts with it
+                if: k % 100ULL = 0ULL
+                    Round\counted\said(counts)
+            Round\counted\said(counts)
+            return: bad

@@ -4,7 +4,7 @@
 # and every END line: `END <number> <exit> <the first frames>`), counts.txt. CO3_FILES, CO3_LIMIT and CO3_SECONDS go through. MEM: the greatest address space of a plain run, KiB.
 set -u
 REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
-D=$REPO/build/cloud-opus-3/$1; BIN=$D/$2.d/lmx; W=$D/$2-$3
+D=${OUT:-$REPO/build/cloud-opus-3}/$1; BIN=$D/$2.d/lmx; W=$D/$2-$3
 JOBS=${5:-$(nproc)}
 export CO3_FILES=${CO3_FILES:-$REPO/build/cloud-opus-3/files.txt} CO3_LIMIT=${CO3_LIMIT:-2000} CO3_SECONDS=${CO3_SECONDS:-10}
 [ -x "$BIN" ] || { echo "not built: $BIN"; exit 2; }

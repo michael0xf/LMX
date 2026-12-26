@@ -1,1 +1,3 @@
 sljit_number	sljit_number.lm2	SljitNumber\run	0	packages: number sljit; the number package and machine code in one product: **, bigint, decimal
+translate_said	translate_said.lm2	TranslateSaid\run	0	packages: sljit; sys.translate while running: the smallest method runs, a wrong one is refused by words in errors
+translate_said_number	translate_said.lm2	TranslateSaid\run	0	packages: number sljit; the same in a product with the number package, where translate answered nothing

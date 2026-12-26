@@ -1,0 +1,155 @@
+файл	строка	метод	переменная	категория	почему
+builder	226	owed	above	OTHER?	тело: проверяет, держит ли уровень выше метод (is_method/holds_method); комментария нет
+builder	307	aimed	level	OTHER	тело: уровень с собственным методом — данные; проверка держателя метода
+builder	406	upward	here	NAME	тело: arena_level_name_to_ref_lmx\only ищет имя вверх по уровням
+builder	593	seen_by_program	top	ROOT	тело: идёт до клетки прямо под корнем (top\parent != root)
+builder	619	systems	top_of	ROOT	тело: до клетки под корнем, системные пакеты
+builder	723	reached	top	ROOT?	тело: идёт до верхней клетки; комментария нет
+builder	731	reached	outer	ROOT?	тело: до клетки под top; комментария нет
+builder	746	reached	here	OTHER?	тело: перебор клеток уровня; шаг подъёма в теле не виден
+builder	866	resolved	here	ROOT	комментарий: сначала корень дерева, пакеты разбора
+builder	874	resolved	here	ROOT	тело: поиск пакета на корне, подъём до корня
+builder	936	first	top	ROOT?	тело: подъём до верха; комментария нет
+builder	985	unlisted	here	NAME?	тело: ищет, приносит ли импорт имя; комментарий про необъявленные источники
+builder	1587	lexical	here	NAME	комментарий: builder читает, приносит ли import уровня имя
+calls	31	root	top	ROOT	тело: до корня программы (top\parent != 0)
+catalogue	570	path	at	OTHER	тело: растёт буфер, считается глубина пути
+graph_tool	544	targets	above	ROOT	тело: до state\root — корня графа
+graph_tool	1552	chain	over	ROOT?	тело: до arena\root или до таблицы адресов
+graph_transfer	553	filled	above	NAME?	тело: копирует значения контекста вверх по уровням
+interpreter	133	linked	at	NAME?	тело: перебирает связи каждого уровня (InterpreterLink)
+interpreter	155	seen	at	NAME	тело: frame_name place — ищет имя по уровням
+interpreter	357	visible	at	NAME	тело: ищет видимое имя по уровням
+interpreter	378	member_above	here	OTHER?	комментарий: тип члена — заголовок его группы; подъём к группе
+interpreter	401	declared_in_graph	here	NAME?	тело: ищет объявление в клетках уровней графа
+interpreter	415	written_above	here	NAME	комментарий: место объявления активации, кто назвал первым
+interpreter	441	occurrence	at	NAME	тело: frame_name place — выбор вхождения имени
+interpreter	475	selected	at	NAME	тело: frame_name place — выбранное место имени
+interpreter	497	written_here	in_frame	NAME	тело: bound — записанное имя в кадре
+interpreter	515	active	at	OTHER?	тело: подъём к уровню группы (at\group != group)
+interpreter	521	owning	above	OTHER?	тело: активный кадр владеющей группы
+interpreter	740	needed	owner	NAME?	тело: ищет найденный слот среди слотов владельцев
+interpreter	757	empty	bare	OTHER?	тело: проверка пустоты по местам уровней; комментария нет
+interpreter	771	lent	owned	OTHER?	тело: отданные места владельцев; комментария нет
+interpreter	785	written	holds	OTHER?	тело: записанные места держателя; комментария нет
+interpreter	4059	moved_under	ancestor	OTHER	тело: проверка цикла предков при смене родителя (ошибка)
+interpreter	4096	moved_field	ancestor	OTHER	тело: проверка цикла при переносе поля (ошибка)
+interpreter	7748	reads	over	OTHER?	тело: до группы кадра — метод вложенной группы читает её входы
+interpreter	8074	nearer	at	NAME	тело: ближний уровень, где размещено имя
+interpreter	8092	nearer	further	NAME	тело: ближайший уровень, объявляющий слот
+interpreter	8098	nearer	above	NAME?	тело: принадлежность слота уровню выше
+interpreter	8272	printed	here	ROOT?	тело: сумма именованных структур до корня
+interpreter	8429	below	here	OTHER?	тело: клетки уровней ниже корня
+interpreter	8564	gathered	here	NAME?	тело: собирает имена из уровней (outer)
+interpreter	8581	gathered	level	NAME	тело: имя дано от уровня (sourced)
+l1_graph	603	of	slow	ROOT?	тело: до code (корень метода); комментария нет
+modifiers	116	frozen	above	OTHER	тело: ищет модификатор immutable вверх
+operations	573	unfinished	outer	OTHER?	тело: незавершённые узлы списка вверх
+operations	633	colon	above	OTHER?	тело: узлы списка выше (двоеточие)
+operations	653	conditional	above	OTHER?	тело: условные узлы списка выше
+records	355	change	ancestor	OTHER	тело: проверка цикла предков (сообщение об ошибке)
+records	384	change	ancestor	OTHER	тело: проверка цикла при переносе поля
+tool	797	path	here	OTHER?	тело: считает глубину пути
+tool	805	path	here	OTHER?	тело: собирает цепочку пути
+unit	68	ready	top	ROOT?	тело: до верха; комментария нет
+unit	319	else	above	ROOT?	тело: проверяет объявления уровней до корня (above != root)
+unit	970	from	top	MODULE	тело: до уровня модуля (module_level)
+unit	1145	os_branch	at	MODULE	тело: ветка os: — уровень os
+unit	1218	selected	above	ROOT?	тело: до корня метода (code_root)
+unit	1270	gathered	module	MODULE	тело: до уровня модуля (module_level)
+unit	1281	gathered	same	MODULE	тело: до уровня модуля (module_level)
+unit	1320	native_names	top	MODULE	тело: до уровня модуля; имена C
+unit	1660	data	up	MODULE?	тело: до code_root, проверка os_level
+unit	1756	depth	up	MODULE	тело: глубина группы в модуле (module_level)
+walk	114	system_method	top	ROOT	тело: до клетки под корнем системного метода
+walk	371	sentence	top_level	ROOT?	тело: до верхнего уровня; комментария нет
+walk	492	imported	here	NAME	комментарий: индекс уровня знает import-клетки; ищет имя по import
+walk	554	found	here	NAME?	тело: число копий источника вверх; комментария нет
+walk	597	find	holder	NAME	тело: ищет имя держателя (lookup)
+walk	640	find	outer	ROOT?	тело: сканирует внешние контейнеры до системного метода
+walk	1472	module_level	above	MODULE	комментарий: безымянная Structure под корнем; module_level
+walk	3747	cell	above	NAME	тело: holder_name — ищет имя вверх
+walk	3842	method	upper	NAME	тело: holder_name — метод по имени вверх
+walk	3905	reaches	above	OTHER?	тело: до reads_owner
+walk	5530	declared_anywhere	top	NAME?	тело: ищет объявление вверх по дереву
+walk	5680	pathed	top	MODULE	тело: путь до module_level
+walk	5749	written	owner	OTHER	тело: владелец модификатора (Modifiers)
+walk	5796	chain	up	MODULE	тело: до module_level, проверка os_level
+walk	5806	chain	up	MODULE?	тело: заполнение цепочки до levels
+walk	10067	else	level_node	NAME	тело: holder_name — имя по уровням
+walk	10075	else	level_node	NAME	тело: поиск слова в клетках уровня
+walk	10090	else	above	OTHER?	тело: проверяет, стоит ли клетка внутри владельца
+walk	10086	scan	found	OTHER?	комментарий: метод владельца, не группа
+walk	10358	printed	top	ROOT	тело: до клетки под корнем
+walk	10429	block	module	MODULE	тело: до module_level
+walk	10568	name	module	MODULE	тело: до module_level, имя модуля
+walk	10594	block	module	MODULE	тело: до module_level
+walk	10814	context_taken	seen_from	OTHER	комментарий: скрытые места владельцев (context)
+walk	10811	context_taken	above	OTHER	тело: контекст до code_root
+walk	10997	supplied_above	root	ROOT	тело: до корня программы (context)
+walk	11102	calls	level	NAME	тело: holder_name — имя вызова по уровням
+walk	11111	else	upper	NAME	тело: holder_name — имя по уровням
+walk	11154	from	top	ROOT?	тело: до корня; комментария нет
+walk	11309	taken	upper	NAME	тело: holder_name — имя по уровням
+walk	11332	unseen	around	OTHER?	тело: auto-имя группы
+walk	11435	expand	around	OTHER?	тело: клетки внешних групп
+walk	11541	put	up	OTHER?	тело: своё место метода
+walk	12165	frame_address	owner	OTHER	тело: до метода или группы (адрес кадра)
+walk	13049	word	owner	OTHER	тело: модификатор — держатель объявлений
+walk	13694	else	owner_above	OTHER	комментарий: места владельца выше — скрытые формалы группы
+walk	14044	exposed	top	ROOT?	комментарий: вызывающий без уровня; до корня
+walk	14136	looped	around	OTHER	тело: до метода; ключевые слова циклов
+walk	15174	statement	module	MODULE	тело: до module_level
+walk	16166	of_group	holder	OTHER	тело: модификатор группы
+walk	16697	hides	top	ROOT?	тело: до корня; комментария нет
+walk	16714	holds	top	ROOT	тело: до уровня ниже корня (top\parent != root)
+walk	16960	plain	level	NAME	тело: holder_name — ищет имя
+walk	16995	kernels	above	NAME	тело: имя и declares вверх
+walk	17133	structure	holder	NAME	комментарий: ближайшее объявление имени
+walk	17160	connected	top	ROOT?	тело: до корня пакета; комментарий про пакет ядра
+walk	17209	inline	holder	NAME	тело: клетки держателя с именем
+walk	17336	aliased	holder	NAME	тело: клетка `::` с именем
+walk	17484	method	top	ROOT?	тело: до корня; комментария нет
+walk	17589	scoped	owner	OTHER	тело: группа или метод владельца
+walk	17809	owner_step	top	ROOT?	тело: до корня; комментария нет
+walk	17993	library	top	ROOT?	тело: до корня (библиотека); комментария нет
+walk	18020	library	top	ROOT?	тело: до корня (библиотека); комментария нет
+walk	18050	between	holder	NAME	тело: ищет имя между держателями
+walk	18103	block	level	MODULE?	тело: клетки уровня; level\parent = 0 — корень
+walk	18150	layout	root	ROOT	тело: до корня (layout)
+walk	18280	described	top	ROOT	тело: клетка под корнем
+walk	18417	valued	top	ROOT?	тело: до корня; комментария нет
+walk	18822	else	above_level	NAME	тело: holder_name — имя вызова вверх по уровням
+walk	19286	declared	holder	NAME	тело: ищет объявленное имя
+walk	19408	opened	root	ROOT	тело: до корня
+walk	19470	spot	owner	OTHER	тело: модификатор — владелец места
+walk	19474	spot	holder	NAME?	тело: шаги до держателя
+walk	19570	head	holder	NAME	тело: ищет имя головы
+walk	19696	declared	holder	NAME	тело: ищет объявление имени
+walk	20248	chosen_occurrence	owner	OTHER	тело: модификатор — выбранное вхождение
+walk	20251	chosen_occurrence	above	NAME?	тело: выбор вхождения имени вверх
+walk	21225	path_name	module	MODULE	тело: до module_level, путь имени
+walk	21622	hidden	above	MODULE	комментарий: модуль — владелец формалов
+walk	21635	hidden	walker	OTHER?	тело: счётчик шагов до above
+walk	23050	else	declared_in	OTHER	тело: модификатор объявления
+walk	23222	kernel_cell	top	ROOT	тело: клетка под корнем ядра
+walk	23353	c_name	module	MODULE	тело: до module_level, имена C
+walk	23394	graph_node	climb	ROOT	тело: глубина узла до корня
+walk	23419	graph_node	child	OTHER?	тело: подъём на up уровней
+walk	23633	graph_place	climb	ROOT?	тело: глубина места до корня
+walk	23717	else	child	OTHER?	тело: подъём на up уровней
+walk	24067	handler	around	NAME?	тело: клетки уровня, passed != name
+walk	24827	of_the_kernel	top	ROOT	тело: до корня ядра
+walk	24891	based	start	ROOT?	комментарий: R0 — code_root
+walk	24897	based	held	OTHER?	тело: до общего предка
+walk	24895	based	common	OTHER?	тело: до общего предка
+walk	24906	based	inside	OTHER?	тело: до code_root
+walk	24916	based	above	OTHER?	тело: подъём при записи выше
+walk	24995	graph_owner	standing	OTHER?	тело: владелец места
+walk	25838	row	here	OTHER?	тело: подъём при строке
+writer	684	pathed	step	OTHER	тело: считает глубину пути до корня
+writer	691	pathed	step	OTHER	тело: считает подъём до корня
+writer	708	pathed	step	OTHER	тело: заполняет стек путей
+writer	713	pathed	step	OTHER	тело: заполняет стек путей
+writer	772	pathed	nearer	OTHER?	тело: ближний держатель пути
+writer	1890	takes	above	NAME?	тело: ищет имя вверх

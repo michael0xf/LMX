@@ -3,7 +3,7 @@ Same:
     return: int
     run:
         return: a = b
-Check:
+ZProbe:
     return: int
     run:
         left :[]int [1 2 3]

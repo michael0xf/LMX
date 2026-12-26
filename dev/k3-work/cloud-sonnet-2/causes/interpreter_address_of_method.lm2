@@ -4,7 +4,7 @@ Twice:
     return: int
     run:
         return: a * 2
-Check:
+ZProbe:
     return: int
     run:
         chosen :@ @(Twice\run)

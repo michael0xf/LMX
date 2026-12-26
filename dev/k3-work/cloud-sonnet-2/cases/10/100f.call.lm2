@@ -3,7 +3,7 @@ Less:
     return: int
     run:
         return: element < needle
-Check:
+ZProbe:
     return: int
     run:
         items :[]int [1 2 2 2 7]

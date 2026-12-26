@@ -3,9 +3,9 @@
 # <out>/answers.tsv:   <case> TAB <tcc> TAB <gcc> TAB <interpreter>
 # tasks.tsv: <case id> TAB <wrapper .lm2, from this folder> TAB <example files, from docs/spec, separated by spaces>
 #   A case is the example files (copied unchanged), the declarations of LMX_Fn_Receivers they name (libclose.awk) and a wrapper.
-#   The wrapper declares `Check:` with `run` returning 0 when the answer is the recorded one.
-#   tcc, gcc    the root calls Check\run(); the translator's C is built by TinyCC 0.9.27 and by gcc -O1
-#   interpreter the root asks its own Thread by a letter for Check\run(), so the kernel's interpreter runs it
+#   The wrapper declares `ZProbe:` with `run` returning 0 when the answer is the recorded one.
+#   tcc, gcc    the root calls ZProbe\run(); the translator's C is built by TinyCC 0.9.27 and by gcc -O1
+#   interpreter the root asks its own Thread by a letter for ZProbe\run(), so the kernel's interpreter runs it
 # An answer is the exit of the built program, or words: `Tool <exit>: <the translator's words>`, `TinyCC: <words>`, `gcc: <words>`,
 # `signal <n>`, `timeout`, `no answer: <words>`. Environment: TOOL (the translator), OUT, JOBS (4), LMX_TCC_ROOT, ATOMIC, GCC (0: none).
 set -u
@@ -47,7 +47,7 @@ awk -f "$HERE/libclose.awk" -v seeds="$seeds $W/d/examples/zcheck.lm2" $libs > "
 [ -s "$W/zlib.lm2" ] && cp "$W/zlib.lm2" "$W/d/examples/zlib.lm2"
 cp "$W/d/examples/"*.lm2 "$W/l/examples/" || exit 2
 for side in d l; do printf 'recipe:\n    program: examples\n    product: "lmx.c"\n    checks:\n' > "$W/$side/recipe.lm2"; done
-printf 'Check\\run()\n' > "$W/d/program.lm2"
+printf 'ZProbe\\run()\n' > "$W/d/program.lm2"
 cat > "$W/l/program.lm2" <<'LETTER'
 BookDriver:
     turns :int 0
@@ -64,7 +64,7 @@ BookDriver:
             me :@ Thread.ref_lmx\current()
             post:
                 ask:
-                    me\Check\run()
+                    me\ZProbe\run()
                 answer:
                     BookDriver\receive\put
         if: BookDriver\turns < 20 && BookDriver\result = 126
@@ -75,12 +75,12 @@ LETTER
 . "$REPO/tools/lmx_dev/target_row.sh"
 # the words of a refusal without the lines that only say which walk ran
 words() { grep -v -e '^tool: text:' -e '^tool: exit' -e '^every method is walked' -e '^the graph has no text' -e '^the program is the tool' -e '^L1Unit prints' -e '^[[:space:]]*$' "$1" | tr -s ' \t\n' ' ' | sed "s#$W/[dl]/##g" | cut -c1-"${2:-300}" | sed 's/ $//'; }
-translate() { # <side>: a failure of the called method that Check\run does not catch gets its handler there, and the side is translated again
+translate() { # <side>: a failure of the called method that ZProbe\run does not catch gets its handler there, and the side is translated again
     tries=0
     while :; do
         rm -rf "$W/$1/bin"; mkdir -p "$W/$1/bin"
         ( cd "$W/$1" && timeout 300 "$TOOL" recipe.lm2 . program.lm2 bin > tool.out 2>&1 ); rc=$?
-        more=$(awk '/throws of the caller / { n = $NF; getline; if ($0 == "in Check\\run") print n }' "$W/$1/tool.out" | sort -u)
+        more=$(awk '/throws of the caller / { n = $NF; getline; if ($0 == "in ZProbe\\run") print n }' "$W/$1/tool.out" | sort -u)
         new=
         for n in $more; do grep -q "^            $n:\$" "$W/$1/examples/zcheck.lm2" || new="$new $n"; done
         [ -n "$new" ] && [ $tries -lt 8 ] || break
@@ -105,8 +105,8 @@ refusals() {
         function flush(   m, who) {
             if (msg == "") return
             m = where; sub(/[\\.].*$/, "", m)
-            who = (m == "Check") ? "-" : (m in E) ? "example" : (m in L) ? "library" : "-"
-            if (!(msg ~ /throws of the caller/ && m == "Check")) print msg "\t" where "\t" who
+            who = (m == "ZProbe") ? "-" : (m in E) ? "example" : (m in L) ? "library" : "-"
+            if (!(msg ~ /throws of the caller/ && m == "ZProbe")) print msg "\t" where "\t" who
             msg = ""; where = ""
         }
         /^in the / { where = "-"; flush(); next }

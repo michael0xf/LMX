@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: Demo\run() != 21
+            return: 1
+        return: 0

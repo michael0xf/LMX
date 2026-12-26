@@ -4,7 +4,7 @@ Count:
     return: int
     run:
         return: length(items)
-Check:
+ZProbe:
     return: int
     run:
         items :[]int [1 2 3]

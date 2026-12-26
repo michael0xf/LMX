@@ -1,0 +1,11 @@
+# case	wrapper	files (from docs/spec)
+072	cases/08/072.lm2	patterns/08_objects_and_composition/examples/lmx/072_dependency_injection.lm3
+073	cases/08/073.lm2	patterns/08_objects_and_composition/examples/lmx/073_service_locator.lm3
+074	cases/08/074.lm2	patterns/08_objects_and_composition/examples/lmx/074_null_object.lm3
+075	cases/08/075.lm2	patterns/08_objects_and_composition/examples/lmx/075_object_pool.lm3
+076	cases/08/076.lm2	patterns/08_objects_and_composition/examples/lmx/076_simple_factory.lm3
+077	cases/08/077.lm2	patterns/08_objects_and_composition/examples/lmx/077_multiton.lm3
+078	cases/08/078.lm2	patterns/08_objects_and_composition/examples/lmx/078_marker_interface.lm3
+079	cases/08/079.lm2	patterns/08_objects_and_composition/examples/lmx/079_fluent_interface.lm3
+080	cases/08/080.lm2	patterns/08_objects_and_composition/examples/lmx/080_type_object.lm3
+081	cases/08/081.lm2	patterns/08_objects_and_composition/examples/lmx/081_extension_object.lm3

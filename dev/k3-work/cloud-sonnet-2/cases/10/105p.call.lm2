@@ -1,4 +1,4 @@
-Check:
+ZProbe:
     return: int
     run:
         e1 :[]int [1 4]

@@ -11,7 +11,8 @@ def same(a, b):
     a, b = norm(a), norm(b)
     n = min(len(a), len(b))
     return a == b or (n >= 60 and a[:n] == b[:n]) or (n >= 20 and (a.startswith(b) or b.startswith(a)))
-UNWRITTEN = re.compile(r'not written|not interpreted|is not yet|not yet|не написан')
+# «not … yet» (Opus's rule, 26 Dec) and the exit-15 gap (`Tool 15`, «not written yet») both say the form is not ready
+UNWRITTEN = re.compile(r'\bnot\b[^.;]*?\byet\b|not written|not interpreted|not yet|не написан|^Tool 15\b')
 def judge(expected, t, i):
     if re.fullmatch(r'-?\d+', expected):
         hit = [x == expected or x.startswith(expected + ' ') and not UNWRITTEN.search(x) for x in (norm(t), norm(i))]
@@ -19,6 +20,8 @@ def judge(expected, t, i):
             return 'так'
     if UNWRITTEN.search(t) or UNWRITTEN.search(i):
         return 'не написано'
+    if expected.startswith('отказ') and any(re.fullmatch(r'-?\d+', norm(x)) for x in (t, i)):
+        return 'иначе'          # a refusal is due and an answer is a number: the program runs where it must be refused
     if expected.startswith('отказ'):
         return '?'
     return 'иначе' if re.fullmatch(r'-?\d+', expected) else '?'
@@ -33,6 +36,8 @@ with open(f"{ROOT}/dev/k3-work/mac/CHECKS-221.tsv", encoding="utf-8") as f:
 # the expectations and book texts changed after 221 (the books now hold the corrected programs; s0896 is settled at 5)
 EXPECT_OVERRIDE = {"s3020/01a.lm2": "11", "s3020/01b.lm2": "10", "s0896/03b.lm2": "5"}
 PROGRAM_FIXED = {"o-types0229/01a.lm2", "s3020/01a.lm2", "s3020/01b.lm2"}
+# the 13 rows that Opus decided «так» in the 58-row table (otherwise README, «так (верно): 13 строк»): the verdict is the decision, not the 221 one
+DECIDED_SO = {n + ".lm2": "так" for n in ["g0596/01b", "g0690/01a", "g0577/04b", "s0983/02b", "s2046/02b", "s1785/01b", "s1801/02b", "s1636/02b", "o-types0069/01a", "o-types0069/01b", "s0056/03a", "s2148/01b", "s2408/03a"]}
 # notes that a row carries for the lead (Opus, 26 Dec): the translator's refusal is right; the interpreter still needs the same words (for fifth)
 NOTE_EXTRA = {"s2402/01b.lm2": "переводчик: отказ верный («the name selects no place»); интерпретатору нужно то же слово (список для fifth)"}
 # the programs that step by name into the graph from sys.fromLmx (s2986, s3001, s3320, s3387; LMX_semantics :1540: once compiled,
@@ -80,7 +85,10 @@ for name in sorted(before):
         unchanged = same(tr, b["translator"]) and same(inn, b["interpreter"])
         fresh = pair_judge(PAIR[name], tr, inn) if name in PAIR else judge(exp, tr, inn)
         # Opus's rule (26 Dec): an answer that says «not … yet» makes the verdict «не написано», whether the expectation is a refusal or not
-        v222 = b["verdict_221"] if (unchanged and exp == exp221 and fresh != "не написано") else fresh
+        # a number's verdict is computed now (the 221 verdict of a number may be stale: the author's word 26 Dec); a refusal keeps its 221 verdict when the words cannot be checked
+        v222 = b["verdict_221"] if (unchanged and exp == exp221 and fresh != "не написано" and not re.fullmatch(r'-?\d+', exp)) else fresh
+        if name in DECIDED_SO:
+            v222 = DECIDED_SO[name]
         if not unchanged:
             if b["verdict_221"] != "так" and v222 == "так":
                 cat = "стало верно"
@@ -96,6 +104,8 @@ for name in sorted(before):
                 cat = "не написано по правилу «not … yet» (ответы те же)"
             else:
                 cat = "-" if (fresh == b["verdict_221"] or fresh == "?") else "вердикт 221 устарел (ответы те же)"
+            if name in DECIDED_SO and b["verdict_221"] != DECIDED_SO[name]:
+                cat = "так по решению (otherwise)"
         changed = "нет" if unchanged else "да"
     else:
         tr, inn, v222, cat, changed, fresh = "(ждёт)", "(ждёт)", "(ждёт)", "", "", "(ждёт)"
@@ -136,7 +146,7 @@ for chunk in sorted(chunks):
                     names.add(p[0])
     lines.append(f"== chunk {chunk}: {len(names)} programs")
     for r in out_rows:
-        if r[0] in names and r[7] in ("стало верно", "перестало быть верно", "другие слова отказа", "прочее", "вердикт 221 устарел (ответы те же)", "не написано по правилу «not … yet» (ответы те же)"):
+        if r[0] in names and r[7] in ("стало верно", "перестало быть верно", "другие слова отказа", "прочее", "вердикт 221 устарел (ответы те же)", "не написано по правилу «not … yet» (ответы те же)", "так по решению (otherwise)"):
             lines.append(f"{r[7]}\t{r[0]}\t221: {r[4]} (exp {r[2]})\t222: {r[5]} (exp {r[3]})\tTR {norm(r[11])[:90]}\tIN {norm(r[12])[:90]}\t{r[8]}")
 open(sys.argv[2], "w", encoding="utf-8", newline="").write("\n".join(lines) + "\n")
 print("report lines", len(lines))

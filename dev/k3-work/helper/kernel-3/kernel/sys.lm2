@@ -1,0 +1,225 @@
+# The operators of the language a program reaches under sys. Their formals are the DATA of the group, as the formals of
+# every method are: the arena first, then the operand, a Structure. A kernel method never asks who runs it (the lead,
+# 19 December): the arena is given at each call.
+# The operators the translator reads itself (sys\alignof, sys\c\zero, ...) are no members here: their contracts are the table of the
+# receivers, Binding\receivers (design/stage-3-translator/P3-BINDING.md 3.6).
+immutable:
+    sys:
+        import: @layout
+        # WHAT A PROGRAM IS GIVEN of the kernel's own modules Platform and Memory, by the same member paths (`sys.platform\text\line`): plain methods that call
+        # them; only what programs call. The kernel itself names its modules as before
+        # the kernel's member a package `door` calls, beside platform and memory (fable_pc's sheet)
+        door:
+            return: int
+            answered:
+                return: Door\answered()
+        platform:
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                binary:
+                    return: Platform\buffer_size\binary(buffer size)
+            directory:
+                directory :@
+                close:
+                    Platform\directory\close(directory)
+            directory_to_ref_char:
+                directory :@
+                return: @char
+                next_name:
+                    return: Platform\directory_to_ref_char\next_name(directory)
+            name:
+                name :@char
+                return: @char
+                environment:
+                    return: Platform\name\environment(name)
+            path:
+                path :@char
+                return: @
+                open_directory:
+                    return: Platform\path\open_directory(path)
+            path_to_int:
+                path :@char
+                return: int
+                make_folder:
+                    return: Platform\path_to_int\make_folder(path)
+                remove_folder:
+                    return: Platform\path_to_int\remove_folder(path)
+                remove_file:
+                    return: Platform\path_to_int\remove_file(path)
+                kind_of:
+                    return: Platform\path_to_int\kind_of(path)
+            path_to_char:
+                path :@char
+                return: @char
+                full_path:
+                    return: Platform\path_to_char\full_path(path)
+            path_out_count:
+                path :@char
+                out_count :@size_t
+                return: @char
+                read:
+                    return: Platform\path_out_count\read(path out_count)
+            text:
+                text :@char
+                line:
+                    Platform\text\line(text)
+            text_code:
+                text :@char
+                code :int
+                line:
+                    Platform\text_code\line(text code)
+            text_count:
+                text :@char
+                count :size_t
+                line:
+                    Platform\text_count\line(text count)
+            uint64_t:
+                return: uint64_t
+                read:
+                    return: Platform\uint64_t\read()
+        memory:
+            address:
+                address :@
+                free:
+                    Memory\address\free(address)
+            count_size:
+                count :size_t
+                size :size_t
+                return: @
+                allocate:
+                    return: Memory\count_size\allocate(count size)
+            destination_source_count:
+                destination :@
+                source :@
+                count :size_t
+                copy:
+                    Memory\destination_source_count\copy(destination source count)
+            flag_value:
+                flag :@int
+                value :int
+                store:
+                    Memory\flag_value\store(flag value)
+            left_right_count:
+                left :@
+                right :@
+                count :size_t
+                return: int
+                compare:
+                    return: Memory\left_right_count\compare(left right count)
+            text:
+                text :@char
+                return: size_t
+                measure:
+                    return: Memory\text\measure(text)
+        # fromLmx: a source text, a char array; toLmx: a Structure
+        arena :@KernelArena
+        operand :@KernelLmx
+        return: @KernelLmx
+        # The clean graph of a source text: the Structure of its fields as the parser reads them, each [...] the Structure
+        # [ of what it holds, then Builder's value or tree, each declaration a record where the translator would admit it.
+        # What a square means is read at compilation or interpretation. The one Reader reads it and the Builder makes the graph in the arena
+        # (kernel/l1_graph.lm2, the same two steps as the start of a program from the text beside it); 0 where no arena was given or the source is refused.
+        fromLmx:
+            if: arena = 0 || operand = 0
+                return: 0
+            return: L1Graph\arena_bytes_count\read(arena (cast: (@char) operand\storage) length(operand))
+        # The text of a Structure in the base grammar as a char array, which fromLmx reads back into an equal one (kernel/writer.lm2
+        # says each kind of cell by one rule). 0 where no arena or no operand was given, memory is short, or a cell of the graph
+        # has no spelling in the base grammar (Writer arena_structure_to_int refusal names it).
+        toLmx:
+            if: arena = 0 || operand = 0
+                return: 0
+            made :@KernelLmx 0
+            place :@KernelLmx 0
+            Writer\arena_structure_to_int\refusal(arena operand @made @place 1)
+            return: made
+        # The end of the current turn (html/LMX_semantics 17.7): exits to the ordinary boundary of the turn through every nested call; no `catch` meets it, and the call does not return to its site.
+        # `worker :@Thread sys.thread(@Counter)` (the author, 23 December; THREAD-OF-A-PROGRAM-20261223.md): a Thread whose graph is a copy of the Structure; the
+        # reference answered, 0 where it could not be made. The mail manager is the default one
+        thread:
+            if: operand = 0
+                return: 0
+            return: Thread\made_to_ref_lmx\of(operand)
+        endturn:
+            Thread\turn_to_int\end()
+            return: 0
+        # `sys.translate(@S)` (LMX_semantics :3778): the diagnostics of the calls of the Structure S, an ordinary Structure with `l1` and `errors`; each row of `errors` holds rule, node and
+        # its number (11 a refusal, 14 a fault of the translator, 15 not written yet). `l1` (only without errors) holds the methods of S and its own root, a prototype line for each method of the program
+        # they call, and for now the declarations of the whole program. Written with S alone: the translator gives the arena of the current Thread
+        # for `arena`. A refused source is told by `errors`, never by 0, and nothing is printed or run; 0 where no operand was given or memory is short (kernel/translator.lm2)
+        translate:
+            if: arena = 0 || operand = 0
+                return: 0
+            return: Translator\arena_structure_to_ref_lmx\selected(arena operand)
+        # The same Structure with the C text of the unit in the field `c`: compile is translate and its next phase. In the first
+        # build it writes no file, runs no compiler and registers nothing.
+        compile:
+            if: arena = 0 || operand = 0
+                return: 0
+            return: Translator\arena_entries_to_ref_lmx\compile(arena operand)
+        ---
+        # `sys.priority(name)` (LMX_semantics :739-743): the priority of the operation that the bytes of `name` spell, by the table of the signs of the language: the number
+        # of its use with two arguments. The operations a program adds of its own, and the signs that take one argument only, are not answered yet: the program is stopped
+        # by words, never given a number that no rule gives. An operator whose result is not the group's @KernelLmx stands in a group of its own, under its name, with its
+        # result: `sys.name` calls the method of that group
+        priority:
+            arena :@KernelArena
+            operand :[]char
+            return: int
+            priority:
+                if: arena = 0
+                    return: 0
+                spelled :@KernelLmx Names\arena_bytes_count\intern(arena @operand[0] length(operand))
+                count :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
+                if: spelled = 0 || signs = 0
+                    Platform\text\warn("sys.priority: memory is short")
+                    c.abort()
+                at :size_t 0U
+                while: at < count
+                    if: signs[at]\name = spelled && signs[at]\priority != 0
+                        found :int signs[at]\priority
+                        Memory\address\free(signs)
+                        return: found
+                    at := at + 1U
+                Memory\address\free(signs)
+                Platform\text\warn("sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)")
+                c.abort()
+                return: 0
+        ---
+        # `sys.capacity(S)` (the page's table; LMX_semantics :2142 and the section on Arrays): a dynamic Array's capacity, its length where no reserve is recorded; a fixed Array has none,
+        # so the program is stopped by words, as `sys.priority` stops it
+        capacity:
+            arena :@KernelArena
+            operand :@KernelLmx
+            return: size_t
+            capacity:
+                found :size_t 0U
+                if: Arrays\arena_item_result\read(arena operand @found) != 0
+                    Platform\text\warn("sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)")
+                    c.abort()
+                return: found
+        # `sys.resize(S, n)`: the length of a dynamic Array changes, the storage moves where it must, the descriptor and its TYPE stay
+        resize:
+            arena :@KernelArena
+            operand :@KernelLmx
+            count :size_t
+            return: int
+            resize:
+                if: Arrays\arena_item_count\resize(arena operand count) != 0
+                    Platform\text\warn("sys.resize: a fixed Array cannot be resized, or memory is short")
+                    c.abort()
+                return: 0
+        # `sys.reserve(S, n)`: the reserve of a dynamic Array changes, its length and TYPE stay
+        reserve:
+            arena :@KernelArena
+            operand :@KernelLmx
+            count :size_t
+            return: int
+            reserve:
+                if: Arrays\arena_item_count\reserve(arena operand count) != 0
+                    Platform\text\warn("sys.reserve: a fixed Array has no reserve, or memory is short")
+                    c.abort()
+                return: 0

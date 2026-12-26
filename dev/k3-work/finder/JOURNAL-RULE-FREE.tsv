@@ -1,0 +1,86 @@
+file	status	links_free_by_rule	free_flag_notes
+2026-12-01-lmx-revision.md	FREE	328	dev-notes=322; drop-line-in-README=1; journal-itself=2; lmx-dev/old=2; work_plan=1
+2026-12-02-structures-are-data.md	FREE	127	dev-notes=121; drop-line-in-README=1; from-mail=1; journal-itself=1; lmx-dev/old=1; steps-history=2
+2026-12-03-expression-grouping.md	FREE	225	dev-notes=219; journal-itself=2; lmx-dev/old=4
+2026-12-03-grammar-graph-methods.md	FREE	196	design-history=2; dev-notes=188; drop-line-in-README=1; journal-itself=2; lmx-dev/old=1; steps-history=2
+2026-12-04-structural-close-and-expression.md	FREE	356	dev-notes=336; drop-line-in-README=1; from-mail=2; journal-itself=1; lmx-dev/old=13; steps-history=2; work_plan=1
+2026-12-05-l2-abi-prelude-receivers.md	FREE	113	dev-notes=109; from-mail=2; journal-itself=2
+2026-12-06-parser-and-semantic-completion.md	FREE	108	dev-notes=104; drop-line-in-README=1; lmx-dev/old=3
+2026-12-07-close-levels-with-blank-line.md	FREE	54	dev-notes=49; drop-line-in-README=1; lmx-dev/old=3; steps-history=1
+2026-12-07-one-analysis-every-operator.md	FREE	67	dev-notes=65; drop-line-in-README=1; steps-history=1
+2026-12-07-review-principles.md	FREE	112	dev-notes=108; drop-line-in-README=1; lmx-dev/old=1; steps-history=1; work_plan=1
+2026-12-08-square-operation-first.md	FREE	86	dev-notes=81; drop-line-in-README=1; journal-itself=2; steps-history=2
+2026-12-09-c-sizeof-is-a-door.md	FREE	55	dev-notes=53; drop-line-in-README=1; steps-history=1
+2026-12-09-colon-bracket-is-call-bracket.md	FREE	37	dev-notes=35; drop-line-in-README=1; steps-history=1
+2026-12-09-no-g-subparser-receivers.md	FREE	116	dev-notes=111; drop-line-in-README=1; journal-itself=1; provenance=2; steps-history=1
+2026-12-12-types-primitives-arrays-pointers.md	FREE	45	dev-notes=44; from-mail=1
+2026-12-17-conditional-one-structure-three-operands.md	FREE	25	dev-notes=23; drop-line-in-README=1; steps-history=1
+2026-11-27-array-address-types.md	FREE	43	dev-notes=42; drop-line-in-README=1
+2026-11-27-from-lmx.md	FREE	25	dev-notes=24; drop-line-in-README=1
+2026-11-27-runtime-graph-api.md	FREE	67	dev-notes=64; docs/spec/reviews=2; drop-line-in-README=1
+2026-11-27-semicolon.md	FREE	57	dev-notes=55; drop-line-in-README=1; journal-itself=1
+2026-11-27-typeref-structure.md	FREE	29	dev-notes=28; drop-line-in-README=1
+2026-11-28-python-gateway.md	FREE	32	dev-notes=30; drop-line-in-README=1; steps-history=1
+2026-11-29-array-admission.md	FREE	44	dev-notes=43; drop-line-in-README=1
+2026-11-29-lexical-name-visibility.md	FREE	259	design-history=2; dev-notes=248; drop-line-in-README=1; journal-itself=1; lmx-dev/old=6; steps-history=1
+2026-12-05-satisfies-and-conversions.md	FREE	70	dev-notes=69; drop-line-in-README=1
+2026-12-06-storage-is-a-pointer.md	FREE	38	dev-notes=37; drop-line-in-README=1
+2026-12-07-actuals-separated-by-spaces.md	FREE	58	dev-notes=56; drop-line-in-README=1; steps-history=1
+2026-12-07-executor-watches-only-r0.md	FREE	57	dev-notes=54; drop-line-in-README=1; journal-itself=1; lmx-dev/old=1
+2026-12-07-operators-in-sys.md	FREE	48	dev-notes=45; drop-line-in-README=1; steps-history=2
+2026-12-07-until-like-end.md	FREE	71	dev-notes=69; drop-line-in-README=1; journal-itself=1
+2026-12-08-mix-anchors-in-strings.md	FREE	60	dev-notes=59; drop-line-in-README=1
+2026-12-08-parser-most-general-form.md	FREE	26	dev-notes=24; drop-line-in-README=1; journal-itself=1
+2026-12-09-dot-five-and-double-equals.md	FREE	60	dev-notes=58; drop-line-in-README=1; steps-history=1
+2026-12-13-choose-ordered-types.md	FREE	60	dev-notes=59; drop-line-in-README=1
+2026-12-13-closed-calls.md	FREE	44	dev-notes=41; drop-line-in-README=1; lmx-dev/old=2
+2026-12-14-native-l2-checks-nothing.md	FREE	126	dev-notes=123; drop-line-in-README=1; journal-itself=2
+2026-12-14-numeric-spellings.md	FREE	66	dev-notes=65; drop-line-in-README=1
+2026-12-16-checks-no-more-than-jvm.md	FREE	137	dev-notes=130; drop-line-in-README=1; journal-itself=3; steps-history=3
+2026-12-16-elementary-structures-one-pass-reader.md	FREE	77	dev-notes=74; drop-line-in-README=1; steps-history=1; work_plan=1
+2026-12-16-graph-is-data-not-code.md	FREE	62	dev-notes=60; drop-line-in-README=1; steps-history=1
+2026-12-16-mail-only-synchronization.md	FREE	127	dev-notes=125; drop-line-in-README=1; steps-history=1
+2026-12-16-names-restricted-only-where-compiled.md	FREE	70	dev-notes=67; drop-line-in-README=1; steps-history=2
+2026-12-16-one-pass-rulings.md	FREE	51	dev-notes=49; drop-line-in-README=1; steps-history=1
+2026-12-16-unary-adjoins-binary-separator-continues.md	FREE	74	dev-notes=72; drop-line-in-README=1; steps-history=1
+2026-12-17-author-numbers-table-overflow.md	FREE	166	dev-notes=163; drop-line-in-README=1; steps-history=2
+2026-12-17-semicolon-closes-short-form-only.md	FREE	58	dev-notes=55; drop-line-in-README=1; steps-history=2
+2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md	FREE	69	dev-notes=65; drop-line-in-README=1; journal-itself=2; steps-history=1
+2026-12-18-post-between-threads-two-kinds-of-system-operators.md	FREE	45	dev-notes=43; drop-line-in-README=1; steps-history=1
+q/coder-self-answers-20261213.md	FREE	135	dev-notes=131; from-mail=4
+q/integer-overflow-20261217.md	FREE	42	dev-notes=41; journal-itself=1
+q/interior-address-merge-20261217.md	FREE	29	dev-notes=27; journal-itself=1; work_plan=1
+q/parser-or-builder-groups-expressions-20261218.md	FREE	27	dev-notes=26; journal-itself=1
+2026-11-27-l1-common-grammar.md	BLOCKED by 1	47	steps/current.md
+2026-12-01-type-prefix-forms.md	BLOCKED by 1	181	design-in-force
+2026-12-06-kernel-redesign.md	BLOCKED by 1	280	design-in-force
+2026-12-07-forms-in-the-clean-graph.md	BLOCKED by 1	99	design-in-force
+2026-12-07-lmx-types-without-c-door.md	BLOCKED by 1	54	design-in-force
+2026-12-08-comma-wraps-operator-part.md	BLOCKED by 1	51	expectations.json (read)
+2026-12-08-square-brackets-general-parser.md	BLOCKED by 1	84	design-in-force
+2026-12-09-old-parser-is-the-reference.md	BLOCKED by 1	108	design-in-force
+2026-12-12-type-counts-template-structure.md	BLOCKED by 1	339	to_*.md
+2026-12-17-graph-and-expressions-without-translation.md	BLOCKED by 1	130	design-in-force
+q/l1-headers-transition-order-20261205.md	BLOCKED by 1	52	design-in-force
+q/model-requirement-without-value-found-in-norm-20261202.md	BLOCKED by 1	47	design-in-force
+q/pointer-depth-expression-20261212.md	BLOCKED by 1	75	to_*.md
+q/pointer-to-ended-frame-place-print-ruled-20261202.md	BLOCKED by 1	55	design-in-force
+q/pointer-to-primitive-outside-slots-answered-20261201.md	BLOCKED by 1	49	design-in-force
+2026-11-22.md	BLOCKED by 2	388	design-in-force
+2026-12-05-required-explicit-actual.md	BLOCKED by 2	111	lmx-dev/kernel-3; src/
+2026-12-06-square-brackets-one-parse.md	BLOCKED by 2	151	design-in-force; to_*.md
+2026-12-18-names-only-in-tool-threads-native-default.md	BLOCKED by 2	214	docs/spec
+q/coder-self-answers-20261204.md	BLOCKED by 2	767	steps/current.md
+2026-12-02-arrays-lmx-link.md	BLOCKED by 3	425	lmx-dev/kernel-3; seed/; src/
+2026-12-08-percent-disables-structure.md	BLOCKED by 3	94	expectations.json (read)
+2026-12-08-record-when-it-compiles.md	BLOCKED by 3	139	design-in-force
+2026-12-16-dot-only-without-include.md	BLOCKED by 3	403	lmx-dev/kernel-3; seed/; src/
+2026-11-23.md	BLOCKED by 4	724	design-in-force; steps/current.md
+2026-11-30-data-and-assignment.md	BLOCKED by 4	541	design-in-force; lmx-dev/kernel-3; seed/; src/
+2026-12-06-no-locks-in-arenas.md	BLOCKED by 4	306	design-in-force; lmx-dev/kernel-3; seed/; src/
+q/coder-self-answers-20261212.md	BLOCKED by 4	903	design-in-force; to_*.md
+2026-12-08-square-meaning-at-compile.md	BLOCKED by 6	432	design-in-force
+2026-12-08-fromlmx-and-compile.md	BLOCKED by 8	136	design-in-force
+2026-12-08-depth-modifier-named-argument.md	BLOCKED by 9	133	expectations.json (read)
+q/coder-self-answers-20261205.md	BLOCKED by 23	1485	design-in-force; steps/current.md
+2026-12-10-short-form-ends-at-its-level.md	BLOCKED by 26	288	design-in-force; expectations.json (read)

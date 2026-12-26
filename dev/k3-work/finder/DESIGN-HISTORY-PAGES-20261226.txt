@@ -1,0 +1,14 @@
+design/astra/ARRAY_DESCRIPTOR_REUSE_2026-12-02_V5.md
+design/path-step/REVIEW-DESIGN-PATH-STEP.md
+design/physical-write/DESIGN-PHYSICAL-WRITE.md
+design/physical-write/REVIEW-DESIGN-PHYSICAL-WRITE.md
+design/pointer-forms/DESIGN-POINTER-FORMS.md
+design/pointer-forms/DESIGN-TYPE-CONSUMER.md
+design/square-subparser/DESIGN-SQUARE-SUBPARSER.md
+design/stage-3-translator/P2-C-NOTE.md
+design/stage-3-translator/P2-CALLBACK-CARRIER.md
+design/stage-3-translator/P3-BINDING.md
+design/stage-3-translator/P4-EXPRESSIONS.md
+design/stage-3-translator/P5-LOWERING.md
+design/structural-call/AUDIT-FABLE-2026-11-29.md
+design/structural-call/REVIEW-DESIGN-STRUCTURAL-CALL.md

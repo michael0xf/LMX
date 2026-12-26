@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# the text of typed_head_letters given to sys.translate by the program itself: no error, and a unit of L1
+TypedHeadTranslate:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "include: \"<stddef.h>\"\nH:\n    a :int 1\nP:\n    a :int 1\nX:\n    a :int 1\nh:\n    a :int 1\np:\n    a :int 1\nx:\n    a :int 1\n\nHooks:\n    shape:\n        int: v\n        return: int\n    Hook :: @(Hooks\\shape)\n    twice:\n        int: v\n        return: int\n        run:\n            return: v * 2\nTypedHeadInner:\n    import: @layout\n    return: int\n    run:\n        h0 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h1 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h2 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h3 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h4 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h5 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h6 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h7 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h8 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h9 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h10 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h11 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h12 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h13 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h14 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h15 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h16 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h17 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h18 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h19 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h20 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h21 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h22 :@Hooks\\Hook @(Hooks\\twice\\run)\n        h23 :@Hooks\\Hook @(Hooks\\twice\\run)\n        if: h0(21) != 42 || h23(1) != 2\n            return: 1\n        return: 0\n"
+        given :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena given)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        return: 0

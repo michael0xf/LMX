@@ -44,7 +44,8 @@ TESTS=TREE/'lmx-dev/kernel-3/tests'
 rows=[r for r in (HERE/'root-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
 for r in rows:
     f=r.split('\t')[1]
-    (TESTS/f).write_bytes((HERE/'kernel-3/tests'/f).read_bytes().replace(b'\r\n',b'\n'))
+    src=HERE/'kernel-3'/f[3:] if f.startswith('../') else HERE/'kernel-3/tests'/f
+    (TESTS/f).write_bytes(src.read_bytes().replace(b'\r\n',b'\n'))
 p=TREE/'tools/lmx_dev/acceptance_cases.tsv'
 b=p.read_bytes(); nl='\r\n' if b'\r\n' in b else '\n'
 lines=b.decode('utf-8').replace('\r\n','\n').rstrip('\n').split('\n')

@@ -1,0 +1,51 @@
+6	2026-12-09-no-g-subparser-receivers.md	calls	Ресиверы получают аргументы стандартным образом; подпарсера G нет.	NOT-IN-BOOK	Автор, дословно:
+22	2026-12-08-square-meaning-at-compile.md	grammar	} не даёт скобке имя: после } квадратная скобка остаётся свободной.	NOT-IN-BOOK	Итог: правило касается только ) и ]; после } квадратная скобка остаётся
+24	2026-12-08-square-meaning-at-compile.md	names	Имена парсера и чистого графа шире имён языка; переносимую форму проверяет семантика компиляции.	NOT-IN-BOOK	Итог: имена парсера и чистого графа шире имён языка — всё, что
+27	2026-12-08-record-when-it-compiles.md	graph	Литерал даёт запись {type value}, только если транслятор принял бы его как значение TYPE; иначе дерево.	NOT-IN-BOOK	Контекст: перенос парсера, шаг 2 ([PORT](../design/stage-2-parser/PORT.md)). Построитель д
+38	2026-12-07-one-analysis-every-operator.md	composition	Каждое выражение с оператором проходит один анализ: приоритеты и аргументы left и right шаблона.	NOT-IN-BOOK	7 декабря 2026 года. Реплики автора в сеансе Opus.
+39	2026-12-07-lmx-types-without-c-door.md	types	Типы, объявленные в LMX, пишутся без двери c.: место — @Name, не @c.Name.	NOT-IN-BOOK	7 декабря 2026 года. Реплика автора в сеансе Opus при ведении первого
+43	2026-12-07-executor-watches-only-r0.md	actors	Executor следит только за своим ребёнком R0; остальное делает сам R0 общим путём.	NOT-IN-BOOK	7 декабря 2026 года. Реплика автора в сеансе Opus после ревью Astra
+52	2026-12-06-kernel-redesign.md	calls	Методы объединяются в группы единообразных аргументов по образцу адаптеров.	NOT-IN-BOOK	изучи специфику переноса кода из классической Си-образной схемы в LMX на примере
+64	q/coder-self-answers-20261205.md	checks	TITLE	NOT-IN-BOOK	Вопрос. Ревью 72f887cf2 объявило проверенным пробой приведение (cast: (@) (text[at + 1U]))
+66	q/coder-self-answers-20261205.md	work	Записи фикстур блочного текста выводятся из правила; прогон с ними сверяется.	NOT-IN-BOOK	Вопрос. Батарея linux-str09 ([D-106](../../steps/defects.md#multiline-value-l1-literal-d10
+68	q/coder-self-answers-20261205.md	native	Контроль порождения: литерал C декодируется в атом по правилу.	NOT-IN-BOOK	Вопрос. План реализации задавал для стадии порождения «порождённый C побайтно равен». С
+69	q/coder-self-answers-20261205.md	numbers	Слой значения ядра: чтение элемента, сравнение и длина места — открытый пункт.	NOT-IN-BOOK	Вопрос. На маршруте графа (linux-str09, linux-str10) исполняется только length литерала-вы
+75	q/coder-self-answers-20261205.md	native	Объявления C генерируются ресиверами из фактов на LMX, не пишутся руками.	NOT-IN-BOOK	Вопрос. [Вопрос автору](l1-headers-transition-order-20261205.md): для 211 записей C указан
+76	q/coder-self-answers-20261205.md	calls	Единица-реестр и ресиверы прелюдии: вход переводчика, проверка, отказ вне реестра.	NOT-IN-BOOK	Вопрос. Ресиверов sys\c\… (К32) в сегодняшнем переводчике нет: путь с \ разбирается
+79	q/coder-self-answers-20261205.md	types	Единица-реестр — дерево записей в стиле адаптеров, не таблица ролей.	NOT-IN-BOOK	Вопрос. Пакет автора от 5 декабря показан ещё и как образец стиля.
+81	q/coder-self-answers-20261205.md	native	Преобразователь заголовков: язык не держит стиль на обоих уровнях.	NOT-IN-BOOK	Вопрос. Шаг 4 перехода заголовков ([дизайн](../../design/l1-to-l2/DESIGN-L1-TO-L2.md)) пер
+82	q/coder-self-answers-20261205.md	checks	D-113: противоречия правил нет, норма старше пакета; фикс идёт по ней.	NOT-IN-BOOK	Вопрос. Helper остановил D-113 по правилу противоречия ([диагноз](../../dev/pointerforms/h
+83	q/coder-self-answers-20261205.md	calls	copy: Name — не целая копия; целая подаётся как @Source.	NOT-IN-BOOK	Вопрос. Пакет автора от 5 декабря ждёт от CopiedMethods: copy: RequiredCode вызова
+84	q/coder-self-answers-20261205.md	calls	D-114: запись, единственное поле которой — вызов состава, — составленная запись.	NOT-IN-BOOK	Вопрос. Copied: copy(@Orig), затем Copied\read() отвечало 3 (имя без источника). Чем являе
+85	q/coder-self-answers-20261205.md	calls	D-113: отказ поданной декларации при входе-значении — одно место для всех маршрутов.	NOT-IN-BOOK	Вопрос. Отказ №4 (в lmxgraphactualreceive) закрыл строку пакета, но вызов fn (id((int:
+88	2026-12-05-required-explicit-actual.md	names	Неинициализированная переменная кадра может быть лексически связана.	NOT-IN-BOOK	там обновляется кадр просто поэтому неинициализированные переменные могут оказаться лексич
+91	2026-12-05-required-explicit-actual.md	calls	Вызов без actual при пустом DATA: утверждение о том, что связывание отменяет обязательность, убирается.	NOT-IN-BOOK	Ещё одна техническая выдержка автора:
+93	2026-12-05-l2-abi-prelude-receivers.md	native	Объявления C печатает генератор-ресивер из фактов на LMX, не пишутся руками.	NOT-IN-BOOK	Исполнитель показал, что 49 живых заголовков базовой стадии — рукописный L1 (записи
+94	2026-12-05-l2-abi-prelude-receivers.md	native	c.* — прямой доступ к C-имени, не запись исходников; объявления C печатаются ресиверами.	NOT-IN-BOOK	1. c. — прямой доступ к C-имени, но не запись исходников. Фраза
+95	q/coder-self-answers-20261204.md	calls	Запись-объявление в CODE — вызов системного ресивера объявления, не вызов пользователя.	NOT-IN-BOOK	Вопрос. Коммит c7b0f4c32 добавил в lmxgraphpreflightscope отказ «имя не найдено» (ответ 3)
+96	q/coder-self-answers-20261204.md	names	Одноимённые методы на одном уровне не компилируются; повторяются только Structure.	NOT-IN-BOOK	Правило. Автор, 4 декабря, после трёх сообщений: «откомпилировать одноименные методы на од
+104	q/coder-self-answers-20261204.md	grammar	Квадратный подпарсер делится на два подшага; «D4» описи снимается.	NOT-IN-BOOK	Вопрос. Опись helper S3 (dev/pointerforms/helper/p2911/SQUARE-INVENTORY.md) перечисляет че
+111	q/coder-self-answers-20261204.md	native	TITLE	NOT-IN-BOOK	Вопрос (ответы helper по чтению, battery-str07/item-strings2-questions.md). Где слово-лите
+115	2026-12-04-structural-close-and-expression.md	grammar	TITLE	NOT-IN-BOOK	и изъятие одного символа такого слова внутри блока в случае если такое
+118	2026-12-04-structural-close-and-expression.md	grammar	TITLE	NOT-IN-BOOK	единственный способ написать цельную строку которая начинается с той же последовательности
+121	2026-12-04-structural-close-and-expression.md	grammar	TITLE	NOT-IN-BOOK	О расстановке трейлеров — при разборе правки helper в l2frontendemit.lm2 (порождённая уста
+123	2026-12-03-grammar-graph-methods.md	calls	TITLE	NOT-IN-BOOK	Техническая выдержка из следующего сообщения; остальные пункты сообщения не включены.
+127	2026-12-03-grammar-graph-methods.md	names	TITLE	NOT-IN-BOOK	Техническая выдержка из того же сообщения. Последующая поправка автора приведена отдельно 
+129	2026-12-03-grammar-graph-methods.md	calls	TITLE	NOT-IN-BOOK	Отдельная техническая выдержка из того же сообщения. Слово «ресивер» в предыдущих цитатах
+135	2026-12-03-expression-grouping.md	composition	Исключений для корня документа нет, кроме правила пустой строки.	NOT-IN-BOOK	У нас нет никаких исключений ни для какого корня (кроме правила пустой
+136	2026-12-03-expression-grouping.md	grammar	Префиксная и инфиксная формы переключателей отменены; postfix не был введён.	NOT-IN-BOOK	да, prefix и infix отменяются, postfix и не было
+140	2026-12-02-structures-are-data.md	checks	Необъявленное имя становится ошибкой только при вызове.	NOT-IN-BOOK	чтобы необъявленное x там стало ошибкой, этот holder или Model внутри него
+144	2026-12-02-arrays-lmx-link.md	pointers	Присваивание массивов — копирование в storage, без изменения дескриптора того, кому присваивают.	NOT-IN-BOOK	присваивание массивов это именно копирование в storage, без изменения дескриптора того ком
+145	2026-12-02-arrays-lmx-link.md	pointers	TITLE	NOT-IN-BOOK	Эти уточнения дополняют редакцию 1 декабря (LMXblog/2026-12-01-lmx-revision.md) и заменяют
+146	2026-12-01-type-prefix-forms.md	types	Объявление и описание типа не различаются; место ни на что не влияет.	NOT-IN-BOOK	Выдержка из сообщения автора о плане фазы A, где исправление было расписано
+150	2026-12-01-type-prefix-forms.md	checks	Допуск по типу; неоднозначное отвергается.	NOT-IN-BOOK	Три сообщения автора Opus в сессии Claude Code 1 декабря. Первые два
+151	2026-12-01-lmx-revision.md	composition	TITLE	NOT-IN-BOOK	Операторы prefix и infix отменены [3 декабря](2026-12-03-expression-grouping.md#имена-пере
+152	2026-12-01-lmx-revision.md	composition	TITLE	NOT-IN-BOOK	Пункты 12–13 и последние ответы заменяют более ранние формулировки того же сообщения
+157	2026-11-30-data-and-assignment.md	composition	TITLE	NOT-IN-BOOK	Выдержка из последующего сообщения автора в чате Astra.
+161	2026-11-30-data-and-assignment.md	pointers	TITLE	NOT-IN-BOOK	Сообщения автора в чате Fable об адресе в строке таблицы имён и
+162	2026-11-30-data-and-assignment.md	numbers	TITLE	IN-RULES	Три сообщения автора в чате Fable о том, где лежит число и
+167	2026-11-29-lexical-name-visibility.md	calls	TITLE	NOT-IN-BOOK	Автор сформулировал общее правило выбора DATA.
+168	2026-11-29-lexical-name-visibility.md	names	TITLE	NOT-IN-BOOK	const защищает привязку в namespace кадра при выполнении. Имя объявленной Structure уже
+169	2026-11-29-array-admission.md	types	TITLE	NOT-IN-BOOK	Выдержка из первого сообщения автора в чате Astra.
+176	2026-11-27-array-address-types.md	types	TITLE	NOT-IN-BOOK	Техническое уточнение автора в чате Sol 27 ноября 2026 года.
+177	2026-11-23.md	control	end: нужен для длинной функции без завершающего return и для длинной вложенной формы.	NOT-IN-BOOK	если вдруг это функции которые не заканчиваются на return и очень длинные,

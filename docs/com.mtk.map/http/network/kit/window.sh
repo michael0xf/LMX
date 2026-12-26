@@ -1,0 +1,82 @@
+#!/bin/sh
+# Native build. Only install a complete GUI with a desktop video driver.
+set -eu
+fail() { echo "$*" >&2; exit 2; }
+usage() { fail 'usage: sh window.sh --runtime OUT | KIT GUI_DIR | KIT --build TOOL'; }
+[ "$#" -eq 2 ] || [ "$#" -eq 3 ] || usage
+here=$(cd "$(dirname "$0")" && pwd -P)
+root=$(cd "$here/../../../../.." && pwd -P)
+native=$root/docs/com.mtk.map/lmx_commander/native
+gui=$native/gui
+vendor=$root/third_party/lmx_c99_compact/vendor
+unset NC_SDL_CHECK NC_MIRROR_RUNTIME LMX_COMPARE_FRAME LMX_TEST_AUDIO IMAGE_TARGET
+exe=lmx_commander
+case $(uname -s) in
+    Linux) TARGET=linux; lib=libSDL3.so.0; font=build_font_linux ;;
+    Darwin) TARGET=mac; lib=libSDL3.0.dylib; font=font_mac ;;
+    MINGW*|MSYS*|CYGWIN*) TARGET=win; lib=SDL3.dll; font=font_win; exe=$exe.exe ;;
+    *) fail 'Use Linux, MSYS2 UCRT64 or macOS.' ;;
+esac
+export TARGET
+if [ "$1" = --runtime ]; then
+    [ "$#" -eq 2 ] || usage
+    dest=$2
+    mode=runtime
+else
+    if [ "$2" = --build ]; then
+        [ "$#" -eq 3 ] || usage
+        mode=build
+    else
+        [ "$#" -eq 2 ] || usage
+        mode=copy
+    fi
+    kit=$(cd "$1" && pwd -P)
+    test -f "$kit/terminal/$exe" && test -d "$kit/licenses" || fail 'Expected the terminal kit for this OS.'
+    dest=$kit/window
+fi
+[ ! -e "$dest" ] && [ ! -L "$dest" ] || fail "Already exists: $dest"
+stage=$(mktemp -d "$(dirname "$dest")/.window.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+trap 'exit 1' INT TERM HUP
+mkdir "$stage/bin"
+if [ -n "${SDL_RUNTIME:-}" ]; then
+    [ -z "${SDL3_NATIVE:-}" ] || fail 'Set either SDL_RUNTIME or SDL3_NATIVE.'
+    runtime=$SDL_RUNTIME
+else
+    runtime=$stage/runtime
+    mkdir "$runtime"
+    if [ -n "${SDL3_NATIVE:-}" ]; then
+        cp -L "$SDL3_NATIVE" "$runtime/$lib"
+    else
+        NC_SDL_HEADLESS=0 sh "$gui/build_sdl.sh" "$runtime"
+    fi
+    sh "$gui/$font.sh" "$runtime"
+    sh "$gui/build_image.sh" "$runtime"
+fi
+sh "$here/runtime.sh" "$runtime" "$stage/bin"
+case $mode in
+    copy)
+        cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/bin/" ;;
+    build)
+        NC_SDL=1 sh "$native/build.sh" "$3" "$stage/bin" ;;
+esac
+if [ "$mode" = runtime ]; then
+    "${PYTHON:-python3}" -B "$here/check_window.py" "$stage/bin" --runtime
+else
+    "${PYTHON:-python3}" -B "$here/check_window.py" "$stage/bin"
+fi
+if [ "$mode" != runtime ]; then
+    install_license() {
+        if [ -e "$kit/licenses/$2" ]; then
+            cmp "$vendor/$1" "$kit/licenses/$2" || fail "Existing license differs: $2"
+        else
+            cp "$vendor/$1" "$kit/licenses/$2"
+        fi
+    }
+    install_license sdl3/LICENSE.txt SDL3.txt
+    install_license stb/LICENSE stb.txt
+    install_license libwebp/COPYING libwebp.txt
+    install_license libwebp/PATENTS libwebp-PATENTS.txt
+fi
+mv "$stage/bin" "$dest"
+echo "Ready: $dest"

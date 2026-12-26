@@ -65,6 +65,20 @@ PACKAGE = '''        arena_include_to_ref_lmx:
                 LowerOut\\text_to_int\\release(built)
                 return: word
         ---
+        arena_laid_to_int:
+            arena :@KernelArena
+            top :@KernelLmx
+            return: int
+            # 1 where the tool has laid included files: they stand at the end of the root
+            any:
+                if: top = 0 || length(top) = 0U
+                    return: 0
+                cells :@@ (cast: (@@) top\\storage)
+                label :@KernelLmx Names\\arena_slot\\lookup(arena cells + (length(top) - 1U))
+                if: label = 0 || length(label) <= 9U || Memory\\left_right_count\\compare((cast: (@char) label\\storage) "lmx_file_" 9U) != 0
+                    return: 0
+                return: 1
+        ---
         arena_package_to_ref_lmx:
             arena :@KernelArena
             from :@KernelLmx
@@ -169,9 +183,17 @@ for end in ("                # the level's own look, so that a member under `os:
     a = WT.index(start)
     b = WT.index(end, a)
     WT = WT[:a] + MODULE + WT[b:]
-top_lines = "                top :@KernelLmx state\\method\n                while: top\\parent != 0\n                    top := top\\parent\n                module_word :@KernelLmx Names\\arena_bytes_count\\intern(arena chars dot)\n"
-assert WT.count(top_lines) == 2, ("walk top", WT.count(top_lines))
-WT = WT.replace(top_lines, "                module_word :@KernelLmx Names\\arena_bytes_count\\intern(arena chars dot)\n")
+# the walk's quick refusal of a name that no group at the top bears does not see a laid file (it stands as lmx_file_<name>): it holds where none are laid
+quick = "                if: Walk\\state_container_name_to_int\\absent(state top module_word) != 0\n                    return: 0\n"
+assert WT.count(quick) <= 1, ("walk quick", WT.count(quick))
+WT = WT.replace(quick, """                if: Walk\\state_container_name_to_int\\absent(state top module_word) != 0
+                    # an included file stands as lmx_file_<name>: where any is laid, that name is asked too, so the quick refusal stays for every other dotted name
+                    if: Builder\\arena_laid_to_int\\any(state\\arena top) = 0
+                        return: 0
+                    laid_word :@KernelLmx Builder\\arena_laid_name_to_ref_lmx\\made(state\\arena module_word)
+                    if: laid_word = 0 || Walk\\state_container_name_to_int\\absent(state top laid_word) != 0
+                        return: 0
+""")
 text["walk"] = WT
 
 # ------------------------------------------------------------------ unit: an include of a source is no line of C and no refusal

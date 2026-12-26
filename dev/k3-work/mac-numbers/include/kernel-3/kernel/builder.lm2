@@ -689,6 +689,20 @@ immutable:
                 LowerOut\text_to_int\release(built)
                 return: word
         ---
+        arena_laid_to_int:
+            arena :@KernelArena
+            top :@KernelLmx
+            return: int
+            # 1 where the tool has laid included files: they stand at the end of the root
+            any:
+                if: top = 0 || length(top) = 0U
+                    return: 0
+                cells :@@ (cast: (@@) top\storage)
+                label :@KernelLmx Names\arena_slot\lookup(arena cells + (length(top) - 1U))
+                if: label = 0 || length(label) <= 9U || Memory\left_right_count\compare((cast: (@char) label\storage) "lmx_file_" 9U) != 0
+                    return: 0
+                return: 1
+        ---
         arena_package_to_ref_lmx:
             arena :@KernelArena
             from :@KernelLmx

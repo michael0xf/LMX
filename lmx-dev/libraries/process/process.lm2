@@ -3,14 +3,18 @@ include: "<string.h>"
 include: "<process.h>"
 # process.command\run: start a command with its arguments, its environment, its folder and its input, and give back its result. The C
 # core (process.c, lmx_command_call) runs the child; this file packs the texts once, for every caller, and writes the result into the
-# Structure the caller passes (its fields: status, code, out, err, reason). No shell line. The packed texts are NUL-separated, as process.c takes them.
+# Structure the caller passes. No shell line. The packed texts are NUL-separated, as process.c takes them.
 # The arena is the arena of the running Thread (as the number package takes it): the caller passes none; the texts of the result are made there.
-# NOT YET (26 December, helper): the writes of the result into the caller's Structure (result\status, result\code, result\out, result\err,
-# result\reason) are not in this file: the tool refuses a write into a field whose TYPE this package does not know; the form is asked of fable_pc.
-# Verified so far: the arguments are walked in the Thread's arena (a probe: 2 texts, 6 bytes), packed, and the C core is called (rc 0 for a child
-# that runs: the probe process_probe, PASS).
+# The result is a Model (fable_pc, 26 December; tests/pointer_model.lm2): the fields below, in this order, with these TYPEs. The caller passes the
+# address of its own Structure of the same layout (same names, TYPEs and order), and the Model takes it by name. Not yet written in the kernel:
+# a caller's Structure with more fields after these (coder's item 29), and a Model with a method group in it (refused today): so this Model
+# has no methods. NOT YET: the texts out, err, reason are not in this Model: a pointer field of a Model is a declaration to the walk (kernel
+# walk.lm2:23461-23462) and is refused when written through `result\out`. Until that form is known the result carries status and code only.
 command:
     import: @layout
+    Result:
+        status :int 0
+        code :int 0
     args :@KernelLmx
     environment :@KernelLmx
     unset :@KernelLmx
@@ -19,11 +23,11 @@ command:
     has_input :int
     timeout :size_t
     limit :size_t
-    result :@KernelLmx
+    result :@Result
     return: int
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-        if: arena = 0 || args = 0 || result = 0
+        if: arena = 0 || args = 0
             return: -1
         argc :size_t length(args)
         if: argc = 0U
@@ -70,6 +74,8 @@ command:
             return: -1
         c_reason[0] := 0
         rc :int c.lmx_command_call(argc argv total 0U 0 0U 0U 0 0U 0 0 0U has_input timeout limit @c_status @c_code @c_out @c_out_len @c_err @c_err_len c_reason 512U)
+        result\status := c_status
+        result\code := c_code
         c.free(c_out)
         c.free(c_err)
         c.free(c_reason)

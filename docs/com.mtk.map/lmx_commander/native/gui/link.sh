@@ -10,7 +10,7 @@ case $target in
         {
             echo 'LIBRARY SDL3.dll'
             echo EXPORTS
-            grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/picture.h" "$here/tests/sdl_drive.h" |
+            grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/picture.h" "$here/tests"/sdl_*.h |
                 tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | grep -v '^SDL_CreateThread$' | sort -u
             echo SDL_CreateThreadRuntime
             echo SDL_strcasecmp

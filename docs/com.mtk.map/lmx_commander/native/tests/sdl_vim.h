@@ -1,3 +1,4 @@
+#include "sdl_selection.h"
 /* Optional, real Vim in a PTY. Only SDL events reach Commander. */
 static void nc_test_text(const char *s) {
     SDL_Event e={0};
@@ -26,6 +27,7 @@ static int nc_test_vim(void) {
         nc_test_key(SDLK_RETURN,SDL_KMOD_ALT); break;
     case 3:
         if (!nc_test_has("mix-probe") || !nc_test_has("example.lmx")) return 1;
+        if (nc_test_selection()) return 1;
         nc_test_text(":set lines? columns?"); break;
     case 4:
         nc_test_key(SDLK_RETURN,0); break;

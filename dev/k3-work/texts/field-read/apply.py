@@ -28,8 +28,9 @@ edit('walk.lm2',[(r"""        state_through_fields_text_to_int:
                         return: 2
                     left := left - 1U
                 present_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_to_ref_lmx")
+                # the source of an older kernel has no such method: the null owner is the machine's signal there
                 if: present_call = 0
-                    return: Walk\state_form_to_int\note(state "graph_place_read" "Reading this place of the graph through a path is not written yet.")
+                    return: (cast: (int) (LowerOut\text_char_to_int\put(text '(') != 0)) * 2
                 state\callee := present_call
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2

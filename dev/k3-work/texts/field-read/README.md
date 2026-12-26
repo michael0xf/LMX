@@ -17,4 +17,6 @@ Proved: two generations build; six programs answer as due (`p\next\n` among them
 
 Proved also: the generations by the usual script over 223 and the six parts (C 97fd5d21a91fd424, `main` the same C and text), nine rows of its own, among them a slot of the graph replaced under the reader (`field_slot_replaced`, `interpreter_field_slot`).
 
-Not done: the neighbouring rows, `b[1]\x` (its C does not build), a field declared without a value (the translator refuses it behind a pointer; when it is taken, a read and a store of it must ask for the skipped position).
+Neighbours: see `../path-read`.
+
+Not done: `b[1]\x` (its C does not build), a field declared without a value (the translator refuses it behind a pointer; when it is taken, a read and a store of it must ask for the skipped position).

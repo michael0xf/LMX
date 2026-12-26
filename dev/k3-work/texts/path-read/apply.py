@@ -80,8 +80,6 @@ edit('walk.lm2',[(r"""        state_owner_text_to_int:
             # what stands before the base of a path of `steps` steps. 0, the note, or 2 where memory is short
             before_base:
                 present_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_to_ref_lmx")
-                if: present_call = 0
-                    return: Walk\state_form_to_int\note(state "graph_place_read" "Reading this place of the graph through a path is not written yet.")
                 if: LowerOut\text_word_to_int\add(text "((cast: (@@) ") != 0
                     return: 2
                 left :size_t steps
@@ -89,6 +87,9 @@ edit('walk.lm2',[(r"""        state_owner_text_to_int:
                     if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ((cast: (@@) ") != 0
                         return: 2
                     left := left - 1U
+                # the source of an older kernel has no such method: the null base is the machine's signal there
+                if: present_call = 0
+                    return: (cast: (int) (LowerOut\text_char_to_int\put(text '(') != 0)) * 2
                 state\callee := present_call
                 if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                     return: 2

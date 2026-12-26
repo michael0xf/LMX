@@ -6,4 +6,6 @@ Each step of `S\T\U\v` was a call with four questions. The numbers of the fields
 
 A loop of 100 million `S\T\U\v := S\T\U\v + S\n`, macOS M1, clang -O2, one run: 4.70 s and 28.8 thousand million instructions before, 0.53 s and 2.0 after.
 
-Not done: the generations by the usual script, the neighbouring rows, a row where a slot of the graph is replaced under a compiled reader (asked by `fable_pc`), `b[1]\x`.
+Proved with `../field-read` and `../pointer-index` over 223 and the six parts: the generations by the usual script (C f31b6bb7d282748b); the source of 223 translated by the new tool differs in eight lines after the shapes are renumbered: the text's signature, the reads of its own fields, the table of native methods. Rows: 17 of its own and of the two parts beside it; 106 neighbours asked with an earlier form, 104 right by their words. Of the other two, `graph_copy_bytes` is a row of two runs that my judge cannot ask; `group_occurrence_written` was refused once with a name of broken bytes and is right in five runs after, with and without these parts: a find of its own, not explained.
+
+The source of a kernel that has no `Records owner_to_ref_lmx` is translated without the question about null.

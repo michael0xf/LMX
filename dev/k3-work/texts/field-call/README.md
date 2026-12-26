@@ -44,3 +44,9 @@ Rows to add: the field printed by `sys.toLmx` and built again to an equal graph;
 So that no start walks its graph for this: `aimed` keeps a list, in the arena, of the records it made for a method; the completion goes over that list alone, and a program without such a field has an empty one.
 A method whose row was not bound (its path met twice, memory short) keeps its node; the test at the call then sends it to the interpreter and never jumps. In an own product, which carries no graph of the kernel, that road must be tried: a row for it by own_judge.
 fable_pc agreed to the test as corrected (inside the rows: call; outside: the arena is asked).
+
+## Done over 219 (7c4fa9e4ae), 25 December, near midnight: steps 1 and 2 for a bare `@`
+
+`apply.py`: the Builder makes the record and lists it (`arena\aimed_methods`), the start completes it after the rows are bound (`NativeRows\arena\completed`). By a kernel of one step: `field_call_same_address` 31 (the field equals `@(Box\go\of)` before any store, and takes a store). No whole table, no equal generations yet.
+Found on the way: the row of a method in a group INSIDE a group was never bound, because its path says the groups as one word, `Box_go`; so the interpreter walked such methods though their code was there, and the field kept its node. `joined` reads such a word. With it 1691 of the 1695 rows of a small whole program are bound, 1628 of 1693 without: 61 more methods of the kernel itself. To be watched in the table: they are now called by machine code from the interpreter.
+Not yet: the call by the path; `f :@S`; the test for a node; the interpreter; sys.toLmx.

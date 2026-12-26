@@ -1,0 +1,5 @@
+# there is no rule that a folder is the Structure of its files: `Tiny` of Tiny.lm2 is no member of the package
+IncludePackageFolder:
+    return: int
+    run:
+        return: tinypack.Tiny\go(6) - 6

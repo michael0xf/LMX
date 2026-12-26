@@ -216,6 +216,53 @@ one("tool", """                settled_out@ := settled_out@ + settled
                 root_out@ := root
 """)
 
+# ------------------------------------------------------------------ a package folder of several files with `name.lm2` among them: that file is the package, read alone into `name`;
+# the others are laid by the `include:` lines that name them (the author, 25 December: each file of a package is a root by its own name)
+# a package of one file is framed as it was; of several, only where its own file does not wrap itself in its name (the form before the author's rule, wwm today)
+one("tool", """                named :size_t 0U
+                Catalogue\\path_out_to_int\\packaged(path\\bytes @named)
+                if: named = 0U
+""", """                named :size_t 0U
+                Catalogue\\path_out_to_int\\packaged(path\\bytes @named)
+                if: named = 0U && Tool\\path_to_int_leads\\leads((cast: (@char) path\\bytes)) = 0
+""")
+one("tool", """                wrapped :int 0
+                if: package != 0 && count = 1U && outcome = 0
+                    wrapped := Catalogue\\file_name_to_int\\package_file(names[0] name)
+                psize :size_t Memory\\text\\measure(path)
+                at :size_t 0U
+                while: at < count && outcome = 0
+""", """                wrapped :int 0
+                # the file of the folder that bears its name, where there is one: of a package it is the whole that is read here
+                main :size_t count
+                k :size_t 0U
+                while: package != 0 && k < count && outcome = 0
+                    if: Catalogue\\file_name_to_int\\package_file(names[k] name) != 0 && (count = 1U || Tool\\path_file_to_int_leads\\leads_in(path names[k]) != 0)
+                        main := k
+                        wrapped := 1
+                    k := k + 1U
+                psize :size_t Memory\\text\\measure(path)
+                at :size_t 0U
+                while: at < count && outcome = 0
+                    if: wrapped != 0 && at != main
+                        Memory\\address\\free(names[at])
+                        at := at + 1U
+                        continue
+""")
+# an include of the package's own main file is that package: nothing is laid again
+one("tool", """                # laid already: the same file is one package; another of its name is refused
+""", """                # the main file of a package of the recipe stands already, under the package's name
+                owned :@LowerText LowerOut\\to_ref_text\\new()
+                if: owned = 0
+                    return: 3
+                if: Tool\\arena_package_name_to_int\\main(arena listed packages stem sources_folder owned) != 0 && owned\\used = path\\used && Memory\\left_right_count\\compare((cast: (@char) owned\\bytes) (cast: (@char) path\\bytes) path\\used) = 0
+                    LowerOut\\text_to_int\\release(owned)
+                    LowerOut\\text_to_int\\release(path)
+                    return: 0
+                LowerOut\\text_to_int\\release(owned)
+                # laid already: the same file is one package; another of its name is refused
+""")
+
 for name, t in text.items():
     with open(K / (name + ".lm2"), "w", encoding="utf-8", newline="") as f:
         f.write(t)

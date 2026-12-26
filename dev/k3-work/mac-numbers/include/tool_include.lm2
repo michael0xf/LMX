@@ -22,11 +22,114 @@
                 if: joined < first
                     joined := first
                 end :size_t length(root)
-                code :int Tool\arena_structure_include_to_int\followed(arena root root first joined 0 0U sources_folder program_path listed packages folders seen settled_out)
+                code :int 0
+                k :size_t first
+                while: k < joined && code = 0
+                    held :@@ (cast: (@@) root\storage)
+                    label :@KernelLmx Names\arena_slot\lookup(arena held + k)
+                    own :@LowerText LowerOut\to_ref_text\new()
+                    if: own = 0
+                        return: 3
+                    # a package read alone bears the name of its folder: the paths it writes are its folder's
+                    base :@char 0
+                    base_count :size_t 0U
+                    if: label != 0 && Tool\arena_package_name_to_int\main(arena listed packages label sources_folder own) != 0
+                        base := (cast: (@char) own\bytes)
+                        base_count := Tool\path_count_to_size_t\folder((cast: (@char) own\bytes) own\used)
+                    code := Tool\arena_structure_include_to_int\followed(arena root root k (k + 1U) base base_count sources_folder program_path listed packages folders seen settled_out)
+                    LowerOut\text_to_int\release(own)
+                    k := k + 1U
                 if: code = 0
                     code := Tool\arena_structure_include_to_int\followed(arena root root joined end program_path Tool\path_to_size_t\folder(program_path) sources_folder program_path listed packages folders seen settled_out)
                 LowerOut\text_to_int\release(seen)
                 return: code
+        ---
+        path_count_to_size_t:
+            @char: path
+            count :size_t
+            return: size_t
+            # how many of the first count bytes of path name its folder
+            folder:
+                last :size_t count
+                while: last > 0U && path[last - 1U] != '/' && path[last - 1U] != '\\'
+                    last := last - 1U
+                return: last
+        ---
+        arena_package_name_to_int:
+            arena :@KernelArena
+            listed :@KernelArena
+            packages :@KernelLmx
+            name :@KernelLmx
+            @char: sources_folder
+            out :@LowerText
+            return: int
+            # 1 where name is a package of the recipe whose folder has the file of its own name: that file's path into out
+            main:
+                written :@LowerText LowerOut\to_ref_text\new()
+                if: written = 0 || LowerOut\text_bytes_count_to_int\add(written (cast: (@char) name\storage) length(name)) != 0 || LowerOut\text_word_to_int\add(written ".lm2") != 0
+                    return: 0
+                found :int 0
+                k :size_t 0U
+                while: found = 0 && packages != 0 && k < length(packages)
+                    folder_name :@KernelLmx Tool\arena_slot_to_ref_lmx\folder(listed (cast: (@@) packages\storage) + k)
+                    k := k + 1U
+                    if: folder_name = 0
+                        continue
+                    word :@char (cast: (@char) folder_name\storage)
+                    n :size_t length(folder_name)
+                    start :size_t n
+                    while: start > 0U && word[start - 1U] != '/'
+                        start := start - 1U
+                    if: n - start != length(name) || Memory\left_right_count\compare(word + start (cast: (@char) name\storage) length(name)) != 0
+                        continue
+                    found := Tool\text_bytes_to_int\candidate(out sources_folder Memory\text\measure(sources_folder) word n (cast: (@char) written\bytes) written\used)
+                LowerOut\text_to_int\release(written)
+                return: found
+        ---
+        path_to_int_leads:
+            @char: path
+            return: int
+            # 1 where the file at path is a package file that takes the other files of its folder by `include:`: it declares no root Structure of its own name (the form before the
+            # author's rule: such a package is joined as it was). The file is read into the Thread's arena and left there
+            leads:
+                last :size_t Memory\text\measure(path)
+                start :size_t last
+                while: start > 0U && path[start - 1U] != '/' && path[start - 1U] != '\\'
+                    start := start - 1U
+                if: last - start < 5U
+                    return: 0
+                size :size_t 0U
+                bytes :@char Platform\path_out_count\read(path @size)
+                if: bytes = 0
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                refusal :@P0Document 0
+                graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes size @refusal)
+                Memory\address\free(bytes)
+                if: graph = 0
+                    # the framed read tells the refusal
+                    if: refusal != 0
+                        Document\document\close(refusal)
+                    return: 1
+                stem :@KernelLmx Names\arena_bytes_count\intern(arena path + start last - start - 4U)
+                cells :@@ (cast: (@@) graph\storage)
+                at :size_t 0U
+                while: at < length(graph)
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = stem
+                        return: 0
+                    at := at + 1U
+                return: 1
+        ---
+        path_file_to_int_leads:
+            @char: folder file
+            return: int
+            leads_in:
+                built :@LowerText LowerOut\to_ref_text\new()
+                if: built = 0 || LowerOut\text_word_to_int\add(built folder) != 0 || LowerOut\text_char_to_int\put(built '/') != 0 || LowerOut\text_word_to_int\add(built file) != 0 || LowerOut\text_char_to_int\put(built '\0') != 0
+                    return: 0
+                answer :int Tool\path_to_int_leads\leads((cast: (@char) built\bytes))
+                LowerOut\text_to_int\release(built)
+                return: answer
         ---
         path_to_size_t:
             @char: path

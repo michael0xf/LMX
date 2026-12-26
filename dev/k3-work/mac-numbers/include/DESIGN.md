@@ -9,8 +9,17 @@ frame of the file that includes it and for that file alone; each file's graph is
 - `apply.py KERNEL`, after `../import-f/apply.py KERNEL`: edits builder, walk, unit, unit_declarations and lays `tool_include.lm2` into tool.lm2 (`BASE` says the base).
 - `tools/lmx_dev/prepare_case.sh`: takes the folder `<case>.inc` beside a case (the sources it includes; the folder `test` is read flat, so they are not joined with it).
 - `kernel-3/tests/include_*.lm2` and their `.inc` folders; `ACCEPTANCE-ROWS.tsv` (the last row REPLACES the row `include_file` of the table).
-- Proof over 218 with import-f: generations equal; 8 of 8 include rows; 95 of 96 neighbours (the one is `include_file`, the replaced row); 5 of 5 by the interpreter; main's C byte for
-  byte; translate calls 2354.27 -> 2347.54 M. Not tried: a store into an included place; a package of several files.
+- Proof over 218 with import-f: generations equal; 14 of 14 include rows (the old row `include_file` apart); 100 of 101 neighbours (the one is `include_file`); 5 of 5 by the
+  interpreter; main's C byte for byte; translate calls 2362.46 -> 2353.81 M. Not tried: a store into an included place.
+
+## A package folder of several files (`packages: wwm`)
+
+Where the folder has `NAME.lm2` among several and that file declares no root Structure `NAME` of its own (the form before the author's rule), the tool reads that file alone
+as the package `NAME`; every other file of the folder is laid by the `include:` that names it (a file of a package is taken by its own name: `include: "Tiny.lm2"`, then
+`Tiny.X`; `NAME.Tiny` is refused, «the package has no such member»). An include back to `NAME.lm2` is the package itself. A folder whose `NAME.lm2` still wraps itself in
+`NAME:` (wwm today) is joined as before, so this side can be laid before wwm's lines. Packages `packages/ringpack` (a ring back to the package file) and `packages/tinypack`
+are the rows' own. NOT YET: a framed package sees the program's root `include:` lines as its own (only a laid file ends the climb); the catalogue shows a package of several
+files as it did.
 
 ## Laying (the tool)
 

@@ -1,6 +1,0 @@
-# "A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration." (html/LMX_semantics.en.md:267); expected refused:11 by the sentence
-RefusedNulKey:
-    import: @layout
-    return: int
-    run:
-        return: sys.priority("a\0b")

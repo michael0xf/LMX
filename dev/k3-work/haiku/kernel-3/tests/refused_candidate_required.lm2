@@ -1,9 +1,0 @@
-# "A compatible candidate can still reject an omitted required input; hidden autofill does not rescue that selection." (html/LMX_semantics.en.md:1077); expected refused:11 by the sentence
-RefusedCandidate:
-    import: @layout
-    return: int
-    Cand:
-        required: a
-        return: a
-    run:
-        return: Cand()

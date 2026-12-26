@@ -1,11 +1,6 @@
 # another method of the signature is stored while the program runs
-FieldCallChanged:
+FieldCallChangedBare:
     import: @layout
-    Shape:
-        a :int
-        b :int
-        return: int
-    S :: @Shape
     Box:
         n :int 5
         addition:
@@ -21,10 +16,10 @@ FieldCallChanged:
             take:
                 return: a - b
         ---
-        handler :@S @(addition\add)
+        handler :@ @(addition\add)
     return: int
     run:
         before :int Box\handler(9 4)
         Box\handler := @(Box\taking\take)
         return: before + Box\handler(9 4)
-end: FieldCallChanged
+end: FieldCallChangedBare

@@ -1,11 +1,6 @@
 # a field that holds the address of a method is called by its path
-FieldCallDirect:
+FieldCallDirectBare:
     import: @layout
-    Shape:
-        a :int
-        b :int
-        return: int
-    S :: @Shape
     Box:
         n :int 5
         addition:
@@ -21,8 +16,8 @@ FieldCallDirect:
             take:
                 return: a - b
         ---
-        handler :@S @(addition\add)
+        handler :@ @(addition\add)
     return: int
     run:
         return: Box\handler(3 4)
-end: FieldCallDirect
+end: FieldCallDirectBare

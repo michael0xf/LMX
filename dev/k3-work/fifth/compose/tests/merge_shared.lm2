@@ -7,6 +7,6 @@ Holder:
 Probe:
     return: int
     run:
-        made :@Holder (merge(@Holder ()))
+        made :@ (merge(@Holder ()))
         made\a\x := 7
         return: Model\x * 100 + made\b\x

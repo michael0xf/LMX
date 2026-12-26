@@ -125,3 +125,7 @@ Item 26 laid by Opus into join220 (intact; only another share's `arena_laid_to_i
 
 ## 26 December, 01:15 — `:@ @X` record (for 221)
 Cause: no record was made for `name :@ @X` (aimed took a named TYPE only) and the translator read the cell as a record, getting the declaration's `parent`. Fix: apply221.py (aimed: a bare `@` takes the TYPE of what it names). Over fifth's join220+compose tree: pair_addr 3, pair_p 73, pair_direct 73, copy_shared 0; kernel C byte-equal, generations equal. To do: over 220 when on main — whole acceptance, rows (fifth's pair_* are already in the table), share; merge (deep copy) records not checked. mac-opus: none of my lines in walk/of_type etc.; item 29 not started.
+
+## 26 December, 01:48 — apply221 complete (for 221, after fifth's compose220)
+`python3 -I apply221.py KERNEL` (builder + walk): the record of `:@ @X` is a void pointer with X's address; the walk takes the model from such a record, and a path ENDING at a bare `@` keeps TYPE `@` (only a step through goes by the model). Over main 220 (= join220 for these files) + compose220: pair_addr 3, pair_p 73, pair_direct 73, copy_shared 0, interpreter_compose 0, bare_at_store 0, interpreter_bare_store 0 (rows in ACCEPTANCE-ROWS.tsv, tests in kernel-3/tests); kernel C byte-equal to tool 220's, generations equal. merge (deep copy) records: fifth checks.
+Daily cycle of the 26th started 01:42 from 85765c19f8 (220).

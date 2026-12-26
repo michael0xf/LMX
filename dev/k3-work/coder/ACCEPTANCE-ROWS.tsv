@@ -70,3 +70,5 @@ cast_address_width	cast_address_width.lm2	CastAddress\run	0	an address cast to i
 refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	a return of a TYPE word is no value
 to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer from a nested Structure to a later one is refused by words that name the cell and the target
 record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whose TYPE names a Structure of the root keeps its record under an import that does not bring the name
+bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
+interpreter_bare_store	interpreter_bare_store.lm2	InterpreterBareStore\run	0	bare_at_store interpreted from its text

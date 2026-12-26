@@ -29,7 +29,8 @@ patch("unit.lm2", [('''                state\\field_shapes := 0
                     outcome := 2
 ''', '''                if: outcome = 0 && declarations != 0 && state\\field_shapes != 0 && LowerOut\\text_bytes_count_to_int\\add(declarations state\\field_shapes\\bytes state\\field_shapes\\used) != 0
                     outcome := 2
-                if: outcome = 0 && declarations != 0 && state\\constants != 0 && LowerOut\\text_bytes_count_to_int\\add(declarations state\\constants\\bytes state\\constants\\used) != 0
+                # the tables are of the file and are printed from the text of its methods (L1Unit), not from the header part
+                if: outcome = 0 && methods != 0 && state\\constants != 0 && LowerOut\\text_bytes_count_to_int\\add(methods state\\constants\\bytes state\\constants\\used) != 0
                     outcome := 2
 ''')])
 

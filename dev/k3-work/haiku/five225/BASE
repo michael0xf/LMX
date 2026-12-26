@@ -1,0 +1,1 @@
+34ffc4039 (join224/kernel as its whole table runs, over b194e2387). Scripts 1-throw-walk.py, 2-throw-interp.py, 3-strings-3176.py, 4-strings-input.py, 5-entry.py over the kernel folder (argv[1]), in this order. Rows: ACCEPTANCE-ROWS.tsv, programs/.

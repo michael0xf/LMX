@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# strings_input_name.lm2 (f225, 26 December 2026): a declared text without a zero byte, `word :[]char "abc"`, given by its name to the same `[]char` input as
+# strings_input.lm2 (LMX_semantics 3.4). A name is an Array already and keeps its own route (the binder's arrayed, not the literal route): the input takes it with its
+# length, 3. run returns the length the method reads: 3 expected.
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+
+Probe:
+    import: @layout
+    return: int
+    run:
+        word :[]char "abc"
+        got :int F\len(word)
+        return: got

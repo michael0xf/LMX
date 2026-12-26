@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# strings_after_zero.lm2 (coder, 26 December 2026): the same declaration as strings_length.lm2; the byte past the zero byte is in the Array, it is `b`, 98
+# (LMX_semantics 3.4 and 12.1). run returns that byte as an int: 98 expected.
+Probe:
+    import: @layout
+    return: int
+    run:
+        k :[]char "a\0b"
+        return: (cast: (int) k[2])

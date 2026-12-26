@@ -1745,3 +1745,38 @@ One condition: the place holds the value as it was at the ENTRY, not at the firs
 the entry and before the first ask through the helper an explicit path writes the graph (`\base := 7`); the method
 then adds 5 and the answer is 45. And with `yield`: the first slice refuses a producer that takes a place of an
 active CODE owner, so the two do not meet yet; later the record must never point at a place of a frame that is gone.
+
+## The kernel's graph at the start of the tool: cloud-fable-4's step C (26 Dec; mac-opus; D, mine; read, nothing run)
+
+His page: dev/k3-work/cloud-fable-4/DESIGN.md (b1fd694f98). Measured by him: the kernel's graph is 606 106 cells,
+`fib(20)` needs 10 174, the same as an empty program; the tool's start (reading its own text, 5.33 MB) is 68 % of
+the work, 156 MiB. Step B (one start for many programs): built now, nothing to rule. Step C: the tool does not
+read the kernel's text at its start; a package of the kernel is read from text whole when the program names it
+through the dot. A ready image of the graph he rejected himself (a second form of the graph).
+The question: is a package read whole on being connected «a part of the graph», which the author forbade on 23
+December? My reading: no, it is a whole.
+- 23 December forbade cells chosen by what the C reads, built by commands before the text, with gaps.
+- 21–22 December, of the kernel itself: the imprint holds «минимально необходимая для развертывания» part, «та же
+  самая часть которая необходима для старта бинарника»; of toLmx printing only that part: «ну разумеется только её
+  печатает … Для какой цели ему печатать ещё и то что уже напечатано?»
+- 25 December: a connected file is a Structure, a root by its own name; a package of the kernel goes by the dot.
+Conditions: (1) the unit is the whole text of a package, bodies included; (2) what is read is decided only by a
+connection visible in the language, never by what the C reads; (3) a package whose places a running method of the
+kernel reads is connected before that method runs, whole packages listed as a fact of the tool's own build;
+constant answers about the whole kernel only with the hash of its text; (4) toLmx prints what is in memory,
+self-translation reads all, the C byte-equal by two tools.
+Because the two days of his words pull apart and he answered 23 December sharply, the yes is asked of him. C is
+not built before it.
+
+## A field read through a typed pointer is read in place (26 Dec; Opus, from cloud-sonnet-3; D, mine; read, nothing run)
+
+`b\x` with `b :@Body` is written today as a call that asks at every read and store: null, the owner's length, the
+TYPE of the cell and its bytes (dev/k3-work/cloud-sonnet-3/CAUSES.md: n-body 12.5 times C by hand; in place 1.5).
+Ruled: in native L2 the read and the store are in place. «Is the position skipped, is the cell of the TYPE» is
+answered once at translation: semantics :1541 «Where the translator knows the Structure, it performs no runtime
+name lookup … It performs no modifier handling or automatic checks». The TYPE of a cell can change under a pointer
+only by an edit of the graph (a slot replaced by an index, changeParent, fromLmx, a cell put before the field), and
+:1514 says of that «It does not track graph changes»; the author: such changes reach compiled code at the
+compilation on endturn. The null owner is the machine's signal: :3632 «Native L2 follows its C machine contract».
+The interpreter keeps asking and answers by words; compiled L3 keeps the null test. The kernel's own code gets the
+same. Conditions and rows in my letter to Opus; the work is mac-opus's, first after 224.

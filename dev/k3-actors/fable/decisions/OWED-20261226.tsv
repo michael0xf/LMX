@@ -1,0 +1,34 @@
+source	file	date	subject	rule
+OLD-3:6	2026-12-09-no-g-subparser-receivers.md	2026-12-09	calls	Ресиверы получают аргументы стандартным образом; подпарсера G нет.
+OLD-3:22	2026-12-08-square-meaning-at-compile.md	2026-12-08	grammar	} не даёт скобке имя: после } квадратная скобка остаётся свободной.
+OLD-3:24	2026-12-08-square-meaning-at-compile.md	2026-12-08	names	Имена парсера и чистого графа шире имён языка; переносимую форму проверяет семантика компиляции.
+OLD-3:27	2026-12-08-record-when-it-compiles.md	2026-12-08	graph	Литерал даёт запись {type value}, только если транслятор принял бы его как значение TYPE; иначе дерево.
+OLD-3:38	2026-12-07-one-analysis-every-operator.md	2026-12-07	composition	Каждое выражение с оператором проходит один анализ: приоритеты и аргументы left и right шаблона.
+OLD-3:39	2026-12-07-lmx-types-without-c-door.md	2026-12-07	types	Типы, объявленные в LMX, пишутся без двери c.: место — @Name, не @c.Name.
+OLD-3:43	2026-12-07-executor-watches-only-r0.md	2026-12-07	actors	Executor следит только за своим ребёнком R0; остальное делает сам R0 общим путём.
+OLD-3:52	2026-12-06-kernel-redesign.md	2026-12-06	calls	Методы объединяются в группы единообразных аргументов по образцу адаптеров.
+OLD-3:88	2026-12-05-required-explicit-actual.md	2026-12-05	names	Неинициализированная переменная кадра может быть лексически связана.
+OLD-3:91	2026-12-05-required-explicit-actual.md	2026-12-05	calls	Вызов без actual при пустом DATA: утверждение о том, что связывание отменяет обязательность, убирается.
+OLD-3:93	2026-12-05-l2-abi-prelude-receivers.md	2026-12-05	native	Объявления C печатает генератор-ресивер из фактов на LMX, не пишутся руками.
+OLD-3:94	2026-12-05-l2-abi-prelude-receivers.md	2026-12-05	native	c.* — прямой доступ к C-имени, не запись исходников; объявления C печатаются ресиверами.
+OLD-3:115	2026-12-04-structural-close-and-expression.md	2026-12-04	grammar	TITLE
+OLD-3:118	2026-12-04-structural-close-and-expression.md	2026-12-04	grammar	TITLE
+OLD-3:121	2026-12-04-structural-close-and-expression.md	2026-12-04	grammar	TITLE
+OLD-3:123	2026-12-03-grammar-graph-methods.md	2026-12-03	calls	TITLE
+OLD-3:127	2026-12-03-grammar-graph-methods.md	2026-12-03	names	TITLE
+OLD-3:129	2026-12-03-grammar-graph-methods.md	2026-12-03	calls	TITLE
+OLD-3:136	2026-12-03-expression-grouping.md	2026-12-03	grammar	Префиксная и инфиксная формы переключателей отменены; postfix не был введён.
+OLD-3:140	2026-12-02-structures-are-data.md	2026-12-02	checks	Необъявленное имя становится ошибкой только при вызове.
+OLD-3:144	2026-12-02-arrays-lmx-link.md	2026-12-02	pointers	Присваивание массивов — копирование в storage, без изменения дескриптора того, кому присваивают.
+OLD-3:145	2026-12-02-arrays-lmx-link.md	2026-12-02	pointers	TITLE
+OLD-3:146	2026-12-01-type-prefix-forms.md	2026-12-01	types	Объявление и описание типа не различаются; место ни на что не влияет.
+OLD-3:150	2026-12-01-type-prefix-forms.md	2026-12-01	checks	Допуск по типу; неоднозначное отвергается.
+OLD-3:151	2026-12-01-lmx-revision.md	2026-12-01	composition	TITLE
+OLD-3:152	2026-12-01-lmx-revision.md	2026-12-01	composition	TITLE
+OLD-3:157	2026-11-30-data-and-assignment.md	2026-11-30	composition	TITLE
+OLD-3:161	2026-11-30-data-and-assignment.md	2026-11-30	pointers	TITLE
+OLD-3:162	2026-11-30-data-and-assignment.md	2026-11-30	numbers	TITLE
+OLD-3:167	2026-11-29-lexical-name-visibility.md	2026-11-29	calls	TITLE
+OLD-3:168	2026-11-29-lexical-name-visibility.md	2026-11-29	names	TITLE
+OLD-3:169	2026-11-29-array-admission.md	2026-11-29	types	TITLE
+OLD-3:177	2026-11-23.md	2026-11-23	control	end: нужен для длинной функции без завершающего return и для длинной вложенной формы.

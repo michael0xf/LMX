@@ -134,3 +134,11 @@ Checks added: the method printed by `sys.toLmx` before and after is the same tex
 this kind in a loop of calls — the arena does not grow at all; an element written through an explicit path into the
 method's text: the interpreter shows the new value at the next declaration, compiled code after `sys.compile` and
 `endturn` (a row that states both, so that neither is taken for a fault).
+
+**The price accepted by the author (26 December, my chat, word for word, slips corrected):** to «the elements of such
+Arrays stand twice, in the graph and in the data of the code» — «это мелочи, потому что нативный код должен
+работать быстро, в современных приложениях вовсе не код занимает гигабайты. Если кому-то придёт в голову класть
+целые документы в массив в метод таким образом, значит, это его выбор». So no measure of size is put on this kind.
+
+**And the constant in the code confirmed (the author, 26 December, my chat):** to «an edit of that Array in the graph
+reaches compiled code after recompilation» — «в том и смысл компиляции на endturn — мы обновляем нативный код».

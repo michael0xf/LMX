@@ -2385,3 +2385,73 @@ Ruled: the form is to be written; only the CALL of the examples changes.
 - The call: an Array goes to a pointer input as `@items` (the author, 25 December; :2139); without `@` refused on
   both roads.
 Not asked, not ruled: an index through a bare `@` (an element of unknown TYPE: the second step of 9.1.4).
+
+## 68. The root's exit value (26 Dec; Opus, from cloud-opus-2's ten programs; D, mine; read, nothing run)
+
+semantics :3641 «The root's last evaluated expression supplies the file's exit value. R0 itself declares no result,
+so return at that entry is bare.» The translator takes only a call of a method of LMX that stands as the last line
+(walk.lm2 :7440-7445: control words and `c.` doors left out; `x + 1` last gives 0 in silence — my W9 of 20 Dec);
+the interpreter keeps the last value any method returned. The journal has no word of the author.
+Ruled: the value of the LAST STATEMENT THE ROOT EXECUTED, where it is an expression whose value nobody took and
+that value has a route to `int` in the table of the root's actor; else 0.
+- taken: the right side of an assignment, a declaration's value, a condition, an actual. So an assignment, a
+  declaration, a control head, a transfer (a bare `return` too) supply none. An assignment's own value exists only
+  inside a larger expression (:602).
+- a call counts whoever is called, a `c.` function too (no kind is special): `c.printf("a\n")` last gives 2. Told
+  to the author as a consequence he may overrule. A callee with no result, or a value with no route to `int`
+  (pointer, floating, Structure): none, 0, no refusal.
+- a block at the end: the last statement executed in the root's own code. An early end with a value: `c.exit(n)`.
+The ten: 85; call_in_if 85; call_in_while 0; call_then_assign 0; call_then_printf 2; cond_only 0; exit_assign 0;
+exit_inner 3; sum_of_call 86; exit_sum 86. No program of the tables ends with a `c.` call at the root (counted:
+kernel-3/tests 1198, astra-web 764, examples 437, cloud-fable-3 203 files).
+
+## 69. A type group is dense (26 Dec; Opus, from cloud-fable-3; the author's words decide)
+
+`S: int: x := 10, y := 20`: the kernel of 222 keeps a record `{type value}` per member, 16 bytes apart. The
+author, 23 December: «value второй формы лежит в памяти как массив int фиксированной длины, его элементы именованы в
+address->name для транслятора и интерпретатора»; book :300 «a dense `[2]int`. Its values are contiguous». So dense
+storage with names from the arena's table stands, and 222's records are the fault; a store from outside goes into
+the element at its named address. `S\int\x` for the single `S: x :int 10` is refused (:298). Not ruled: a member
+whose value is a computation.
+
+## 70. «Unused inputs remain unevaluated» (26 Dec; Opus, from cloud-fable-3; D, mine)
+
+:533, :702 against `Ignore\run(Count\next())`, which runs `Count\next()` once on both roads. Ruled: both roads are
+right. An input declared with a value TYPE demands its actual by its declaration (:247, :1228): evaluated and
+admitted before the body, read or not. «Unused» is said of arguments taken in a role and left aside (a retained
+body, a branch, the right side of `&&` and `||`, TYPE, DATA, WHOLE, PLACE) and of an input's own computed default
+(:3958). Laziness for value inputs would be a mechanism C does not have (the author's measure of 20 Dec). One
+sentence for :533 sent to Opus.
+
+**Section 68 read by the author (26 Dec, my chat, slips corrected):** «это вообще старая фраза и не важна. Делайте в
+максимально общем виде без костылей. Можете так оставить, если хотите — заглушка-экзекутор должна же откуда-то
+брать код выхода». The rule stands as ruled, with no exception for `c.` calls; the book's sentence is released to
+Opus. Only «no crutches» is fixed by his word: a simpler general form found while building may replace mine.
+
+## 71. `a :int b` with `b :int 4` below (26 Dec; Opus, from cloud-fable-3; D, mine; read, nothing run)
+
+All roads give 4; semantics :906 «This does not permit an earlier direct DATA atom to refer forward» and :909 «An
+unresolved word does not retroactively become a reference». Ruled: the kernel is right, no refusal. The initial
+value of a declared place is an expression with a variable (:918), evaluated when the value is needed, with the
+DATA of the call complete; :906 and :909 speak of a bare word that stands in the clean graph as a link, tied by
+the builder backward and upward. The same rule as for a value under `@` (this morning; the author's front page,
+Mix about 264 times). One sentence for :906 sent to Opus.
+
+## 72. When a computed default of an input runs (26 Dec; Opus, from cloud-fable-3; the author's words decide)
+
+`M: x :int Do\makeValue(), work: Do\mark(), return: x`: on all three roads makeValue runs at the entry, before the
+body's first statement; semantics 17.3.11 said «When an own computed place is first demanded by a bare name … its
+written expression obtains the value». The author, 23 December: «Да, вычисляется в кадре при вызове»; «Вы при
+трансляции просто вставляете необходимые вызовы в начале нативного метода, никаких спец инициализаторов нет».
+So the kernel is right and the book lagged: two paragraphs of 17.3.11 mended in both editions (sent to Opus) — the
+entry evaluates the computed defaults of the unsupplied inputs that the method reads; a CODE local runs where its
+declaration is reached; an input the method does not read is not computed. No mark and no test at each first read.
+
+## 73. The decisions the books do not hold: sentences for particular places (plan item 38; with Opus)
+
+docs/DECISIONS.md lies on main (ea27b5d8f). Of its items, 53 from 12–26 December are not in the books. They go in
+five at a time, each a sentence for a named place, both editions. First five sent 26 Dec: `return` in a supplied
+body (semantics 10.1); the three ways to write the graph and a Structure of the frame going with the call
+(semantics, frame-and-graph-assignment); a package's name with the dot everywhere, never hidden (grammar, paths);
+a file not wrapping itself, each file of a package a root (grammar, `include`). Items about the kernel's
+construction belong to the contract, not to the books.

@@ -25,4 +25,4 @@ Plan item 37, slices 5–8 of [the page of `fable_pc`](../../../k3-actors/fable/
 
 Slice C has a row that waits for it: s1406/01a of `cloud-fable-3`, `return: item\n > 0` with `item :@`; `fifth` left it to this part. Until C is written such an operand is refused, with the words «The TYPE `lmx` (a link) in this operation is not written yet».
 
-Not proved yet: the generations by the usual script, the neighbours, the interpreter's answers to the eight programs. A pointer place that receives an address found by name is not in A.
+Proved: the generations over the join and my four parts are equal, and the source of the join with the four by the new tool is the same C as before but the signature of the text. Not proved yet: the neighbours, the interpreter's answers to the eight programs. A pointer place that receives an address found by name is not in A.

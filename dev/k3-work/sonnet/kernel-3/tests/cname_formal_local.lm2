@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        return: Box\twice(4)
+
+Box:
+    x :int
+    return: int
+    twice:
+        x :int 9
+        return: \x

@@ -4,7 +4,8 @@ include: "<string.h>"
 
 # ONE FILE THROUGH THE CIRCLE (opus, kernel 225): text -> graph -> the writer of sys.toLmx -> text -> graph, and the two graphs are compared (tests/pair.lm2 asking
 # cloud-opus-3's alike.lm2). The file is LMX_JUDGE_FILE, relative to LMX_KERNEL_TEST_ROOT. One line is printed: `JUDGE verdict code words`; the verdicts are
-# unread, refused (the first reading), unwritten (the writer's code), reread (the written text is refused), differs, equal.
+# unread, refused (the first reading), unwritten (the writer's code), reread (the written text is refused), differs, equal. With LMX_JUDGE_SHOW the written
+# text is printed too.
 Judge:
     import: @layout
     said:
@@ -41,6 +42,9 @@ Judge:
         failed :int Writer\arena_structure_to_int\refusal(arena graph @written @failing 1)
         if: failed != 0 || written = 0
             return: Judge\said\line("unwritten" failed "")
+        if: Platform\name\environment("LMX_JUDGE_SHOW") != 0
+            c.printf("WRITTEN<<\n%.*s>>\n" (cast: (int) length(written)) (cast: (@char) written\storage))
+            c.fflush(c.stdout)
         again :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) written\storage) length(written) @refusal)
         if: again = 0
             if: refusal = 0

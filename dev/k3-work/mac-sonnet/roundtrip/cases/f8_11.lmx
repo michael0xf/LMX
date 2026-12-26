@@ -1,0 +1,4 @@
+Box:
+    x :int 5
+        # note
+        y :int 6

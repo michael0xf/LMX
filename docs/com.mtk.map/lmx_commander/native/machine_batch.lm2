@@ -1,0 +1,153 @@
+include: "<port_batch.h>"
+# One queue per confirmed operation. Discovery finishes before creating
+# anything. The iterator in NcMachine transfers one block of its current
+# file at a time, using the same receipts as a single-file transfer.
+NcBatch:
+    import: @NcWindow
+    marks:
+        p :@Page
+        return: int
+        book:
+            return: 2 + (p = State\right)
+        toggle:
+            d :@c.NmDir NcMachine.pane\current(p)
+            if: d != 0 && p\focus > 0
+                if: CmdMarks.item\toggle(marks\book(p) c.nb_path(d p\focus)) < 0
+                    State\note := "Cannot mark this entry"
+            return: 1
+    meta:
+        v :@c.NbItem
+        removing :int
+        return: int
+        read:
+            if: c.nb_remote() = 0
+                return: c.nb_local_stat(v)
+            req :@c.cJSON NcMachine.query\make(c.nb_route() "fsStat")
+            c.cJSON_AddStringToObject(req "path" v\src + 1U)
+            reply :@c.cJSON NcMachine.wire\call(req)
+            ok :int c.nm_ok(reply) && c.nb_remote_stat(v reply removing)
+            if: c.nm_ok(reply) = 0
+                State\note := c.nm_reason(reply)
+            c.cJSON_Delete(reply)
+            return: ok
+    expand:
+        v :@c.NbItem
+        return: int
+        children:
+            if: c.nb_remote() = 0
+                return: c.nb_children(v)
+            d :@c.NmDir c.nm_new(c.nb_route() "listing" v\src + 1U 0)
+            if: d = 0
+                return: 0
+            offset :int 0
+            while: offset >= 0
+                req :@c.cJSON NcMachine.query\make(c.nb_route() "fsList")
+                c.cJSON_AddStringToObject(req "path" d\folder)
+                c.cJSON_AddNumberToObject(req "offset" offset)
+                reply :@c.cJSON NcMachine.wire\call(req)
+                if: c.nm_ok(reply) = 0
+                    State\note := c.nm_reason(reply)
+                    c.cJSON_Delete(reply)
+                    c.nm_drop(d)
+                    return: 0
+                offset := c.nm_page(d reply offset)
+                c.cJSON_Delete(reply)
+            ok :int offset = -1
+            rows :@c.cJSON d\list
+            item :@c.cJSON rows\child
+            while: ok && item != 0
+                ok := c.nb_child(v item)
+                item := item\next
+            c.nm_drop(d)
+            # A mutation between pages invalidates the combined listing.
+            return: ok && meta\read(v 0)
+    queue:
+        return: int
+        scan:
+            b :@c.NbBatch c.nb_job()
+            i :int 0
+            found :int 0
+            while: i < b\count
+                v :@c.NbItem c.nb_at(i)
+                i += 1
+                if: b\marked
+                    v\keep := CmdMarks.branch\mixed(CmdMarks.panel\get(b\book) v\src)
+                    if: v\keep = 0 && CmdMarks.item\marked(b\book v\src) = 0
+                        v\skip := 1
+                        continue
+                if: meta\read(v 0) = 0
+                    return: 0
+                # A selected descendant disappearing or a mixed directory
+                # turning into a file invalidates the entire plan.
+                if: v\keep && v\folder = 0
+                    return: 0
+                if: b\marked
+                    found += CmdMarks.branch\selected(CmdMarks.panel\get(b\book) v\src)
+                v\rename := b\op = 6 && c.nb_same() && v\keep = 0
+                if: c.nb_size(v) = 0
+                    return: 0
+                if: v\folder && v\rename = 0 && expand\children(v) = 0
+                    return: 0
+            if: found != b\marked
+                return: 0
+            return: c.nb_advance(State\source State\target 1)
+        next:
+            b :@c.NbBatch c.nb_job()
+            if: c.nb_advance(State\source State\target 0)
+                return: 1
+            if: b\marked
+                CmdMarks.list\clear(b\book)
+            c.nb_clear()
+            return: 0
+        directory:
+            b :@c.NbBatch c.nb_job()
+            if: b\back
+                if: c.nb_remote()
+                    if: meta\read(c.nb_at(b\pos) 1) = 0
+                        c.nm_error("Cannot verify source directory")
+                        return: -1
+                    return: 1
+                if: c.nb_local_dir(1)
+                    return: 0
+                c.nm_error("Cannot remove directory. Check remaining files")
+                return: -1
+            dst :@c.NmEnd c.nm_out()
+            if: dst\remote
+                return: 1
+            if: c.nb_local_dir(0)
+                return: 0
+            c.nm_error("Cannot create local directory")
+            return: -1
+    plan:
+        p :@Page
+        q :@Page
+        op :int
+        marked :int
+        return: int
+        prepare:
+            a :@c.NmDir NcMachine.pane\current(p)
+            b :@c.NmDir NcMachine.pane\current(q)
+            if: c.nb_start(a b NcDirectory.location\base(q\folder) op State\side marked) = 0
+                return: 0
+            if: marked
+                if: c.strlen(State\line) > 0U || c.nm_identical(a b)
+                    State\note := "Select another destination for the group"
+                    return: 0
+                batch :@c.NbBatch c.nb_job()
+                i :int 0
+                while: i < marked
+                    path :@char CmdMarks.entry\path(batch\book i)
+                    i += 1
+                    if: CmdMarks.branch\nested(CmdMarks.panel\get(batch\book) path) = 0
+                        if: c.nb_root(path "" 0) = 0
+                            return: 0
+            else:
+                src :@c.NmEnd c.nm_in()
+                path :@char src\path
+                version :@char 0
+                if: a != 0
+                    path := c.nb_path(a p\focus)
+                    version := src\version
+                if: c.nb_root(path State\line version) = 0
+                    return: 0
+            return: queue\scan()

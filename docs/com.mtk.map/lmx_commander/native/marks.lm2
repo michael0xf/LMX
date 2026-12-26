@@ -12,6 +12,8 @@ CmdMarks:
     State:
         left :@ 0
         right :@ 0
+        farLeft :@ 0
+        farRight :@ 0
         side :int -1
         action :int 0
         index :int 0
@@ -35,16 +37,24 @@ CmdMarks:
                 return: (cast: (@Book) State\left)
             if: side = 1
                 return: (cast: (@Book) State\right)
+            if: side = 2
+                return: (cast: (@Book) State\farLeft)
+            if: side = 3
+                return: (cast: (@Book) State\farRight)
             return: 0
         open:
             b :@Book panel\get(side)
-            if: b != 0 || side < 0 || side > 1
+            if: b != 0 || side < 0 || side > 3
                 return: b
             b := (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
             if: side = 0
                 State\left := b
-            else:
+            if: side = 1
                 State\right := b
+            if: side = 2
+                State\farLeft := b
+            if: side = 3
+                State\farRight := b
             return: b
     normalized:
         path :@char
@@ -259,7 +269,7 @@ CmdMarks:
                 return: 0
             return: b\used - b\selected
         clear:
-            if: side < 0 || side > 1 || side = State\side
+            if: side < 0 || side > 3 || side = State\side
                 return: -1
             b :@Book panel\get(side)
             if: b != 0
@@ -276,6 +286,13 @@ CmdMarks:
         b :@Book
         name :@char
         return: int
+        selected:
+            at :int where\nearest(b name -1)
+            if: at < 0
+                return: 0
+            rows :@@char b\rows
+            row :@char rows[at]
+            return: row[0] = '+' && c.strcmp(row + 1 name) = 0
         mixed:
             rows :@@char b\rows
             i :int 0
@@ -616,12 +633,17 @@ CmdMarks:
             saved :@ State\left
             State\left := State\right
             State\right := saved
+            saved := State\farLeft
+            State\farLeft := State\farRight
+            State\farRight := saved
             return: 0
         release:
             if: State\phase != 0
                 result\stop(3)
             list\clear(0)
             list\clear(1)
+            list\clear(2)
+            list\clear(3)
             return: 0
         cancel:
             if: State\phase = 0

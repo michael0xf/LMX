@@ -267,9 +267,30 @@ static cJSON *ncs_apply(NcsDir *d,const char *root,const char *leaf,const char *
     if (!strcmp(op,"fsMkdir")) return ncs_reply(ncs_mkdir(d,leaf)?NULL:"Cannot create directory");
     NcsMark m;
     int status=ncs_stat(d,leaf,&m);
+    /* A write-only guest may validate its own receipt before removing
+       the source. Do not reveal metadata or distinguish absence. */
+    if (!strcmp(op,"fsCheck"))
+        return ncs_reply(status>0 && !m.directory && *version && ncs_matches(&m,version)?
+                         NULL:"Cannot verify destination");
     if (!status) return ncs_reply("Not found");
     if (status<0) return ncs_reply("Not a shared file");
     if (!ncs_matches(&m,version)) return ncs_reply("File changed");
+    if (!strcmp(op,"fsStat")) {
+        /* Contents change during a move. Check directory identity again
+           before asking to remove the now empty original. */
+        char stamp[33],identity[33];
+        uint64_t key[2]={m.device,m.inode};
+        cJSON *r=ncs_reply(NULL);
+        if (!r || !ncs_hash(identity,key,sizeof key) || !ncs_version(stamp,&m) ||
+            !cJSON_AddStringToObject(r,"identity",identity) ||
+            !cJSON_AddStringToObject(r,"version",stamp) ||
+            !cJSON_AddBoolToObject(r,"dir",m.directory!=0) ||
+            !cJSON_AddNumberToObject(r,"size",m.directory?0:(double)m.size)) {
+            cJSON_Delete(r);
+            return NULL;
+        }
+        return r;
+    }
     if (!strcmp(op,"fsDelete"))
         return ncs_reply(ncs_delete(d,leaf,&m)?NULL:"Cannot remove entry");
     if (!strcmp(op,"fsRename")) {

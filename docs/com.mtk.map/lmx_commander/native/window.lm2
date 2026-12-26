@@ -1,4 +1,4 @@
-include: "<port_machine.h>"
+include: "<port_batch.h>"
 include: "<port_linux.h>"
 include: "<port_directory.h>"
 
@@ -829,6 +829,8 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
+            if: other\mode >= 11 && (op = 5 || op = 6)
+                return: NcMachine.action\start(p op)
             folder :@char NcDirectory\location\base(other\folder)
             if: op = 8
                 folder := ""
@@ -1547,6 +1549,8 @@ NcWindow:
             w :int NcConsole\device\width()
             y :int NcConsole\device\height() / 2 - 2
             label :@char planTitle\name()
+            if: c.nb_active()
+                label := c.nb_title(label)
             origin :@char "Keyboard"
             if: State\agent
                 origin := "Agent"
@@ -1566,7 +1570,7 @@ NcWindow:
             if: State\machineJob
                 job :@c.NmPlan c.nm_job()
                 if: State\phase = 2
-                    NcConsole\line\put(y + 3 0 w 1 c.nm_status())
+                    NcConsole\line\put(y + 3 0 w 1 c.nb_status())
                 if: State\phase = 3
                     NcConsole\line\put(y 0 w 5 job\message)
                     NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
@@ -2404,7 +2408,11 @@ NcWindow:
                     if: p\mode = 1
                         terminalRow\paint(i @buf[0])
                     else:
-                        c.nm_row((cast: (@c.NmDir) p\machine) i @buf[0])
+                        dir :@c.NmDir (cast: (@c.NmDir) p\machine)
+                        c.nm_row(dir i @buf[0])
+                        if: p\mode = 12 && i && CmdMarks.item\marked(NcBatch.marks\book(p) c.nb_path(dir i))
+                            buf[0] := '*'
+                            style := 4
                 else:
                     if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10
                         representation\paint(p i @buf[0])
@@ -2431,7 +2439,11 @@ NcWindow:
             if: p\mode = 11
                 c.strcpy(@buf[0] "Enter Open   Ctrl+R Refresh   Esc Back")
             if: p\mode = 12
-                c.strcpy(@buf[0] "Alt+V Terminal   Ctrl+R Refresh   Esc Back")
+                marked :int CmdMarks.list\count(NcBatch.marks\book(p))
+                if: marked
+                    c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Ctrl+U Clear" marked)
+                else:
+                    c.strcpy(@buf[0] "Ins Mark   Alt+V Terminal   Ctrl+R Refresh")
             if: p\mode = 7
                 c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" Pad\count)
             if: p\mode = 5
@@ -3265,6 +3277,7 @@ NcWindow:
             if: State\phase != 0
                 aborted :int CmdFiles\drive\cancel()
             NcRemoteTerm.view\close()
+            c.nb_clear()
             c.nm_release()
             first :@Page side\get(0)
             second :@Page side\get(1)

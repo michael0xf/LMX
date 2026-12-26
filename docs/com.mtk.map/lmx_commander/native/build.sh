@@ -21,7 +21,7 @@ for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window directory console embedded sessions switcher marks tools_ui operations api text find archive shared tree machine machine_term; do
+for name in window directory console embedded sessions switcher marks tools_ui operations api text find archive shared tree machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 case $(uname -s) in

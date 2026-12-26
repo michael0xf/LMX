@@ -1,4 +1,4 @@
-include: "<port_machine.h>"
+include: "<port_batch.h>"
 include: "<string.h>"
 
 # Mode 11 is the list of places, 12 a remote directory. They share the
@@ -69,6 +69,8 @@ NcMachine:
                 NcWindow\listing\close(p)
                 p\saved := p\focus
                 p\oldTop := p\top
+            if: c.nb_changed((cast: (@c.NmDir) p\machine) d)
+                CmdMarks.list\clear(NcBatch.marks\book(p))
             c.nm_drop((cast: (@c.NmDir) p\machine))
             p\machine := (cast: (@) d)
             p\mode := mode
@@ -194,11 +196,19 @@ NcMachine:
             a :@c.NmDir pane\current(p)
             b :@c.NmDir pane\current(q)
             copying :int op = 5 || op = 6
+            if: p\mode = 5 && copying && b != 0
+                if: CmdMarks.list\count(State\side) = 0
+                    State\note := "The collection is empty"
+                    return: 1
+                NcWindow.listing\close(p)
             if: p\mode = 11 || (copying && q\mode != 0 && b = 0) || (p\mode != 0 && a = 0)
                 State\note := "Open a directory first"
                 return: 1
-            if: CmdMarks\list\count(State\side) && op >= 5 && op != 7
-                State\note := "Clear marks first. Send one file at a time."
+            marked :int CmdMarks.list\count(State\side)
+            if: a != 0
+                marked := CmdMarks.list\count(NcBatch.marks\book(p))
+            if: marked && op = 8
+                State\note := "Clear remote marks first with Ctrl+U or Ins"
                 return: 1
             if: op <= 4 && (State\reader != 0 || q\mode = 13)
                 State\note := "Close the other view first"
@@ -210,21 +220,27 @@ NcMachine:
                 need := 4
             if: rights\allow(a need) = 0 || (copying && rights\allow(b 4) = 0)
                 return: 1
-            if: (op = 7 || (copying && c.nm_identical(a b))) && c.strlen(State\line) = 0U
+            if: (op = 7 || (copying && marked = 0 && c.nm_identical(a b))) && c.strlen(State\line) = 0U
                 State\inputMode := op
                 return: 1
             leaf :@char ""
             if: a = 0
                 leaf := NcDirectory\row\name(p\folder p\focus)
             c.nm_begin(op)
-            if: c.nm_prepare(a p\focus NcDirectory\location\base(p\folder) b NcDirectory\location\base(q\folder) leaf State\line State\source State\target) = 0
+            if: (copying = 0 || marked = 0) && c.nm_prepare(a p\focus NcDirectory\location\base(p\folder) b NcDirectory\location\base(q\folder) leaf State\line State\source State\target) = 0
                 State\note := "Select an entry and a valid destination name"
                 return: 1
-            c.strcpy(State\line "")
-            if: op <= 5 || (op = 6 && c.nm_same() = 0)
-                if: (a != 0 && c.nm_folder(a p\focus)) || (a = 0 && NcDirectory\info\folder(p\folder p\focus))
-                    State\note := "Select a regular file"
+            directory :int (a != 0 && c.nm_folder(a p\focus)) || (a = 0 && NcDirectory\info\folder(p\folder p\focus))
+            if: op <= 4 && directory
+                State\note := "Select a regular file"
+                return: 1
+            if: copying && (marked || (directory && (op = 5 || c.nm_same() = 0)))
+                if: NcBatch.plan\prepare(p q op marked) = 0
+                    c.nb_clear()
+                    if: State\note = 0
+                        State\note := "Cannot prepare group. Check names and source entries."
                     return: 1
+            c.strcpy(State\line "")
             if: op <= 4 && c.nm_reader(op = 4) = 0
                 State\note := "Cannot create private preview"
                 return: 1
@@ -253,6 +269,25 @@ NcMachine:
             dst :@c.NmEnd c.nm_out()
             req :@c.cJSON 0
             r :@c.cJSON 0
+            if: c.nb_active() && (j\op = 7 || j\op = 8)
+                result :int NcBatch.queue\directory()
+                if: result <= 0
+                    return: result
+            if: j\remove
+                # A previous reply only proves publication at that instant.
+                # Recheck this exact copy on every retry of source removal.
+                if: dst\remote
+                    req := query\make(dst\route "fsCheck")
+                    c.cJSON_AddStringToObject(req "path" dst\path)
+                    c.cJSON_AddStringToObject(req "version" dst\version)
+                    r := wire\call(req)
+                    if: c.nm_ok(r) = 0
+                        return: problem\remote(r)
+                    c.cJSON_Delete(r)
+                else:
+                    if: c.nm_verified(dst\path) = 0
+                        c.nm_error("Cannot verify destination")
+                        return: -1
             if: j\op = 7 || j\op = 8 || j\remove || (j\op = 6 && c.nm_same())
                 if: j\op = 7
                     req := query\make(dst\route "fsMkdir")
@@ -287,7 +322,7 @@ NcMachine:
                 if: NcShared\identifier\make(j\token) = 0
                     c.nm_error("Cannot allocate transfer id")
                     return: -1
-                if: src\remote = 0 && c.nm_source(src\path) = 0
+                if: src\remote = 0 && (c.nm_source(src\path) = 0 || c.nb_bound() = 0)
                     c.nm_error("Cannot open local source")
                     return: -1
                 if: dst\remote = 0 && j\reading = 0 && c.nm_target(dst\path) = 0
@@ -335,6 +370,10 @@ NcMachine:
                 ok :int c.nm_append(j\at hex)
                 c.cJSON_Delete(r)
                 if: ok = 0
+                    if: j\reading = 0
+                        c.nm_abandon()
+                        j\ready := 0
+                        j\at := 0
                     c.nm_error("Cannot write local file")
                     return: -1
                 if: last
@@ -356,6 +395,8 @@ NcMachine:
                 State\phase := 3
                 return: 1
             c.nm_abandon()
+            if: c.nb_active() && NcBatch.queue\next()
+                return: 1
             State\machineJob := 0
             State\phase := 0
             if: j\reading
@@ -380,13 +421,14 @@ NcMachine:
             j :@c.NmPlan c.nm_job()
             if: k = 27 || k = 3
                 c.nm_abandon()
+                c.nb_clear()
                 if: j\reading
                     c.nm_release()
                 State\machineJob := 0
                 State\phase := 0
                 State\note := "Cancelled"
                 if: j\remove
-                    State\note := "Copied. Check source separately."
+                    State\note := "Check both copies before continuing."
                 return: 1
             if: k = 2000
                 text :@char NcConsole\text\key()
@@ -448,6 +490,11 @@ NcMachine:
                 return: 1
             if: c.strlen(State\line) > 0U && k != 9 && k != 27
                 State\note := "Esc clears the local command line"
+                return: 1
+            if: p\mode = 12 && k = 1109
+                return: NcBatch.marks\toggle(p)
+            if: p\mode = 12 && k = 21
+                CmdMarks.list\clear(NcBatch.marks\book(p))
                 return: 1
             if: k = 1418
                 return: terminal\prompt(p)

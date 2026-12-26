@@ -2,7 +2,7 @@
 # The acceptance by the tool on macOS: tools/lmx_dev/acceptance_by_tool_wsl.sh itself, with only what is Linux's replaced
 # in a copy made for the run: no `ulimit -v` (macOS refuses it), `timeout` and `sha256sum` given from the run's own bin,
 # TinyCC of this Mac without libatomic, any out folder, and no cross check of win32.
-# A case that passed leaves only its result.tsv: the trees of a whole table are gigabytes.
+# A case that passed leaves only its result.tsv, c.sha (the hash of its C without the line of the sources' hash: two tools on one set of sources compare): the trees of a whole table are gigabytes.
 #   sh dev/k3-work/mac/mac_acceptance.sh <a folder of mac_generations.sh> <out folder, not there yet> [--jobs N] [<case> …]
 # Run from the root of the checkout. The tool is product 2 of the generations; the kernel and the tests are its sources.
 set -u
@@ -43,8 +43,8 @@ true' \
 cat > "$WORK/bin/mac_trim" <<'TRIM'
 #!/bin/sh
 f=$1; c=$f/product/lmx.c; kept=
-[ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; }
-find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err -exec rm -rf {} +
+[ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; sed '2s/ [0-9a-f]* \*\/$/ *\//' "$c" | shasum -a 256 | cut -c1-32 > "$f/c.sha"; }
+find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err ! -name c.sha -exec rm -rf {} +
 [ -z "$kept" ] || { mkdir -p "$f/product" && mv "$f/own.c" "$f/product/lmx.c"; }
 TRIM
 chmod +x "$WORK/bin/mac_trim"

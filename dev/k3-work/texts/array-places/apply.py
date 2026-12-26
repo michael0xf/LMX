@@ -194,3 +194,34 @@ edit('walk.lm2',[(r'''                state\origin := above
                     return: 2
                 if: owned != 0 && arrayed = 0
                     if: LowerOut\text_word_to_int\add(text ", sizeof(")''')])
+# THE INTERPRETER: an Array of an owner that no active frame holds takes its working place at the entry of the call, as a number does, so a store is seen in the call and the graph stays (LMX_semantics 17.2)
+edit('interpreter.lm2',[(r'''                        shared :int 0
+                        if: Interpreter\state_type_to_ref_lmx\element(state of) = 0
+                            shared := Interpreter\state_slot_label_to_int\shared(state slot label)
+''',r'''                        shared :int Interpreter\state_slot_label_to_int\shared(state slot label)
+'''),
+(r'''                        if: shared = 0 && Interpreter\state_type_to_ref_lmx\element(state of) = 0
+                            own :@byte Records\arena_description_source\write(arena of (cast: (@) held))
+''',r'''                        if: shared = 0
+                            own :@byte 0
+                            if: Interpreter\state_type_to_ref_lmx\element(state of) = 0
+                                own := Records\arena_description_source\write(arena of (cast: (@) held))
+                            else:
+                                its_array :@KernelLmx (cast: (@KernelLmx) held)
+                                own := (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena of 0 length(its_array) its_array\storage))
+''')])
+# an Array is named in the text as `xs[`, the head of its element: the list of the names that a method takes from above has it too, and so have the methods called below
+edit('interpreter.lm2',[(r'''                        if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\record && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) cells[at]))) = 0
+''',r'''                        if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\record
+'''),
+(r'''                while: at < length(code)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0
+                        listed :int 0
+''',r'''                while: at < length(code)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\square && Printer\arena_name\composite(arena label) = 0 && length(label) > 1U && ((cast: (@char) label\storage))[length(label) - 1U] = '['
+                        label := Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) length(label) - 1U)
+                    if: label != 0
+                        listed :int 0
+''')])

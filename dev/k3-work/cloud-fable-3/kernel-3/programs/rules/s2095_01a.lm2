@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2095: «[][3]int: [1 2 3 4 5] cannot be repaired by padding or truncation» (nonexact division), a refusal is due
+Probe:
+    return: int
+    run:
+        a :[][3]int [1 2 3 4 5]
+        return: 0

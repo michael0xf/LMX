@@ -20,7 +20,7 @@ s1966_1	1966	In an evaluated expression a bare declared structure name denotes t
 s1968_1	1968	An empty or multi-field group remains one occurrence. Adjacent expressions stay separate. The link target and the source graph remain intact.	s1968_01a	0	
 s1970_1	1970	A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer.	s1970_01a	0	
 s1974_1	1974	`[]int` stores integers, `[]@` raw void-pointer addresses, and `[]lmx` link values. … A `[]@` element need not point to an arena record.	s1974_01a	0	
-s1974_2	1974	Admission from `lmx` to `[]@` exposes the target Structure's storage contract; the reverse is not an implicit conversion.	s1974_01b	отказ	моё чтение: Array сырых адресов не идёт туда, где нужен `lmx`. Принято молча; причина та же, что у s1952_2
+s1974_2	1974	Admission from `lmx` to `[]@` exposes the target Structure's storage contract; the reverse is not an implicit conversion.	s1974_01b	0	Array сырых адресов в `lmx` принимается: решение opus от 13:39 (нетипизированный `@`). Программа ждёт 0
 s1974_3	1974	A checked `lmx` element must address an arena value.	books:s1941/01	-	
 s1976_1	1976	an Array pointer can be indexed … Access through the pointer preserves the target's type and group or Array boundaries.	s1976_01a	0	
 s1976_2	1976	a callable pointer can be called	s1976_02a	0	указатель `:@` без сигнатуры
@@ -30,7 +30,7 @@ s1978_1	1978	The language does not limit pointer depth.	s1978_03b	0	сосед: 
 s1978_2	1978	An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`	s1978_01a	0	63 оси
 s1978_2	1978	An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`	s1978_01b	отказ	сосед: 64 оси. Переводчик отказывает словами книги, интерпретатор принимает. Письмо от 13:29
 s1978_3	1978	A graph path such as `S[i]\[j]\[k]` follows successive objects.	s1978_02a	0	`S[1]\x`: интерпретатор отвечает верно, переводчик отказывает (11) и советует объявить место с моделью
-s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01a	0	`a[Seq\next()] := Seq\next() * 10`: TinyCC и интерпретатор сначала берут место, gcc сначала значение. Письмо от 13:28
+s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01a	0	место и правая часть считают каждая свои вызовы: по одному. Что из двух берётся первым, не определено, как в C (решение opus от 13:39, правило автора от 20 декабря): TinyCC и интерпретатор берут сначала место, gcc сначала значение
 s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01b	0	сосед: `+=` берёт место один раз
 s1987_1	1987	Pointer place and pointer value, including `@Struct`: Store the admitted address in the pointer place.	s1942_01a	0	
 s1989_1	1989	Pointer to Array and Array value: Copy elements into the target Array's existing storage.	s1989_01a	0	интерпретатор верно; переводчик «An operator applied to a whole Array is not written yet»

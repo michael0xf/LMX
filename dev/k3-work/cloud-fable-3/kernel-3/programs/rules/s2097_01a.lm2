@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2097: «A list of five or seven elements is invalid for [2][3]int»: seven, a refusal is due
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6 7]
+        return: 0

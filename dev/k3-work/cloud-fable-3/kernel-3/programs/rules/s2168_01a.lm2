@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2168: a fixed Array «has no capacity, so sys.capacity and sys.reserve do not apply»: a refusal is due
+Probe:
+    return: int
+    run:
+        f :[3]int [1 2 3]
+        return: (cast: (int) sys.capacity(f))

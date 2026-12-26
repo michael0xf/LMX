@@ -3,6 +3,7 @@
 #   kernel-3/programs/rules/<name>.lm2              the program as it is in programs/ (the row's entry is Probe\run)
 #   kernel-3/programs/rules/<name>_interpreted.lm2  the same with a root of its own: Probe\run is asked for by a letter, so the interpreter runs it
 #   ACCEPTANCE-ROWS.tsv                             two rows for each: case, file from tests/, entry, exit, note (the book's line and phrase)
+#   ACCEPTANCE-ROWS-refused.tsv                     one row for each program that expects a refusal and gets it from the translator
 # The folder kernel-3/programs/rules is written anew at each run. Run table.sh first.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -48,4 +49,24 @@ DRIVER
     printf 'rule_%s_interpreted\t../programs/rules/%s_interpreted.lm2\t-\t0\tthe same in the interpreter\n' "$name" "$name" >> "$HERE/ACCEPTANCE-ROWS.tsv"
 done < "$HERE/rows.tmp"
 rm -f "$HERE/rows.tmp"
+# the programs that expect a refusal: where the translator refuses with 11, a row `refused:11 <its words> in Probe\run`; where the built
+# program stops itself by abort with the words of the failure, a row `abort`. One row each, called from the root.
+: > "$HERE/ACCEPTANCE-ROWS-refused.tsv"
+awk -F'\t' 'NR > 1 && $6 == "отказ" && $5 ~ /^programs\// && !seen[$5]++ {
+    name = $5; sub(/^programs\//, "", name); sub(/\.lm2$/, "", name)
+    book = $2; sub(/^html\//, "", book)
+    phrase = $4; gsub(/[[:cntrl:]]/, " ", phrase); if (length(phrase) > 150) phrase = substr(phrase, 1, 150) "…"
+    c = $7
+    if (c ~ /^Tool 11 / && index(c, " in Probe\\run") > 0) {
+        words = substr(c, 9, index(c, " in Probe\\run") + length(" in Probe\\run") - 9)
+        print name "\trefused:11 " words "\t" book ":" $3 ": " phrase
+    } else if (c ~ /^134 \(the exit, or the signal 6\) [a-z]/) {
+        said = c; sub(/^134 \(the exit, or the signal 6\) /, "", said); sub(/ \| Tool: .*$/, "", said)
+        print name "\tabort\t" book ":" $3 ": " phrase "; it stops with the words: " substr(said, 1, 120)
+    }
+}' "$HERE/RULES.tsv" | while IFS="$(printf '\t')" read -r name expected note; do
+    cp "$HERE/programs/$name.lm2" "$D/$name.lm2" || exit 2
+    printf 'rule_%s\t../programs/rules/%s.lm2\tProbe\\run\t%s\t%s\n' "$name" "$name" "$expected" "$note" >> "$HERE/ACCEPTANCE-ROWS-refused.tsv"
+done
+echo "$(wc -l < "$HERE/ACCEPTANCE-ROWS-refused.tsv") rows of refusals"
 echo "$(wc -l < "$HERE/ACCEPTANCE-ROWS.tsv") rows, $(ls "$D" | wc -l) files in kernel-3/programs/rules"

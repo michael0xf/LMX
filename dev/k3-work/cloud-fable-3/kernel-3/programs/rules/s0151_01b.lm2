@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:151, the neighbour: «An absence record has no payload address from which to step backward»: a refusal is due
+S:
+    y :int
+Probe:
+    return: int
+    run:
+        p :@int @(S\y)
+        return: 0

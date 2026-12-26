@@ -118,6 +118,8 @@ rule_s1978_03a	../programs/rules/s1978_03a.lm2	Probe\run	0	LMX_semantics.en.md:1
 rule_s1978_03a_interpreted	../programs/rules/s1978_03a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1978_01a	../programs/rules/s1978_01a.lm2	Probe\run	0	LMX_semantics.en.md:1978: An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`
 rule_s1978_01a_interpreted	../programs/rules/s1978_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1983_01a	../programs/rules/s1983_01a.lm2	Probe\run	0	LMX_semantics.en.md:1983: An assignment first resolves its destination and obtains the required right-hand side once.
+rule_s1983_01a_interpreted	../programs/rules/s1983_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1983_01b	../programs/rules/s1983_01b.lm2	Probe\run	0	LMX_semantics.en.md:1983: An assignment first resolves its destination and obtains the required right-hand side once.
 rule_s1983_01b_interpreted	../programs/rules/s1983_01b_interpreted.lm2	-	0	the same in the interpreter
 rule_s1990_01a	../programs/rules/s1990_01a.lm2	Probe\run	0	LMX_semantics.en.md:1990: Array place and Array value: Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer.

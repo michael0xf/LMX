@@ -14,6 +14,7 @@
 | [table.sh](table.sh) | Сборка `RULES.tsv` и числа по главе |
 | [rows.sh](rows.sh) | Готовит верные программы к приёмке: пишет `kernel-3/programs/rules/` и `ACCEPTANCE-ROWS.tsv` |
 | [ACCEPTANCE-ROWS.tsv](ACCEPTANCE-ROWS.tsv) | Строки приёмки: по две на программу, прямой вызов и письмо интерпретатору |
+| [ACCEPTANCE-ROWS-refused.tsv](ACCEPTANCE-ROWS-refused.tsv) | Строки программ, которые ждут отказа: `refused:11` со словами переводчика или `abort` |
 | `kernel-3/programs/rules/` | Копии верных программ и их варианты с собственным корнем; через `tools/k3_work.sh` ложатся в `lmx-dev/kernel-3/programs/rules/` |
 | `BASE` | Коммит ядра, на котором получены ответы |
 

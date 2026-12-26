@@ -29,7 +29,7 @@ if [ "${LMX_AGENT:-0}" = 1 ]; then
     cp "$sources/$PROGRAM" "$work/entry.lm2"
     cp lmx-dev/libraries/door/json/values.lm2 "$work/"
     agentModules="published.lm2 values.lm2"
-    for file in arguments external lookup owner server tools wire; do
+    for file in arguments external jobs statements lookup owner server tools wire; do
         cp "$agent/$file.lm2" "$work/"
         agentModules="$agentModules $file.lm2"
     done

@@ -8943,8 +8943,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/API.md",
-      "bytes": 54695,
-      "sha256": "787c72db531d03d00464b1eb67d98dea6ce0ab6da5a3ab46b4a1b0c53bc4a662"
+      "bytes": 55257,
+      "sha256": "f98b6be6a0557572d9056765663e80c3e057084ae2a07a25dee2b828d2381063"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",

@@ -7,6 +7,7 @@ F:
 Probe:
     return: int
     run:
+        throws: copy(@(partial\throws))
         v :int 5
         fn :@ partial(@(F\calc), prefix := (@v))
         v := 8

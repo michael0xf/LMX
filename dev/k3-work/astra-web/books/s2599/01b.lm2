@@ -7,5 +7,6 @@ Sub:
 Probe:
     return: int
     run:
+        throws: copy(@(foldl\throws))
         a :[]int [5]
         return: foldl(a 20 @(Sub\take))

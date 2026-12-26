@@ -141,8 +141,15 @@ AgentServer:
                     return: -status
             alive :int http.loop\poll()
             AgentKeys.rights := 0
+            if: AgentJobs.queue\poll(0) != 0
+                return: -7
             return: alive
         close:
+            while: AgentJobs.count > 0
+                if: AgentJobs.queue\poll(1) != 0
+                    return: 7
+                if: AgentJobs.count > 0
+                    Platform\ms\milliseconds(1U)
             if: AgentKeys.opened && http.loop\close() = 0
                 return: 7
             return: AgentServer.start\clear()

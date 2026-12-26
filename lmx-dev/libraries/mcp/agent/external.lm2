@@ -2,10 +2,8 @@ include: "<cJSON.h>"
 include: "<string.h>"
 include: "<float.h>"
 
-# Called on the owner's turn. Untrusted code has no parent in the program,
-# no native bindings and no access to data other than the input records.
-# 218 has no step budget for Interpreter.run. Admit one bounded expression
-# before sys.fromLmx, with no method calls, paths, pointers, assignments or loops.
+# Only the owner's turn reads the manifest or the request. Prepare typed
+# records in a fresh child arena before giving it to the interpreter.
 AgentExternal:
     import: @layout
     field:
@@ -233,72 +231,50 @@ AgentExternal:
             if: number > 4294967295.0 || number != (cast: (double) (cast: (uint) number))
                 return: 0
             return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena model negative (cast: (ulonglong) number))
-    evaluate:
+    prepare:
+        packet :@KernelLmx
         arena :@KernelArena
         source :@LowerText
         inputs :@c.cJSON
         kind :@char
         args :@c.cJSON
         validate :int
-        return: @c.cJSON
-        run:
-            if: Types\arena_to_int\start(arena) != 0
-                return: AgentExternal.issue\error("Cannot initialize interpreter types")
+        return: @char
+        read:
             body :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source\bytes source\used))
             if: body = 0
-                return: AgentExternal.issue\error("Cannot allocate source")
+                return: "Cannot allocate source"
             graph :@KernelLmx sys.fromLmx(arena body)
             if: graph = 0 || graph\parent != 0 || length(graph) != 1U
-                return: AgentExternal.issue\error("sys.fromLmx did not read the method")
+                return: "sys.fromLmx did not read the method"
             group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
             if: group = 0 || length(group) < 2U
-                return: AgentExternal.issue\error("Missing interpreted method")
+                return: "Missing interpreted method"
             method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
             if: method = 0
-                return: AgentExternal.issue\error("Missing interpreted body")
+                return: "Missing interpreted body"
             count :int c.cJSON_GetArraySize(inputs)
             if: validate = 0 && (c.cJSON_IsArray(args) = 0 || c.cJSON_GetArraySize(args) != count)
-                return: AgentExternal.issue\error("Text replacement needs all its inputs")
+                return: "Text replacement needs all its inputs"
             records :@KernelLmx Graph\arena_parent_count\create(arena 0 (cast: (size_t) count))
             if: records = 0
-                return: AgentExternal.issue\error("Cannot allocate arguments")
+                return: "Cannot allocate arguments"
             slots :@@ (cast: (@@) records\storage)
             i :int 0
             while: i < count
                 param :@char AgentExternal.field\text(c.cJSON_GetArrayItem(inputs i) "type")
                 slots[i] := AgentExternal.argument\record(arena param c.cJSON_GetArrayItem(args i) validate)
                 if: slots[i] = 0
-                    return: AgentExternal.issue\error("Cannot encode argument")
+                    return: "Cannot encode argument"
                 i := i + 1
-            value :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
-            if: value = 0
-                return: AgentExternal.issue\error("Cannot allocate return value")
-            rule :@char 0
-            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method records value @rule)
-            if: flow != Interpreter\flows\returned || value\state != Static\states\known
-                if: rule != 0
-                    return: AgentExternal.issue\error(rule)
-                return: AgentExternal.issue\error("Interpreter did not return a value")
-            if: value\type != Literal\arena_spelled\system(arena kind)
-                return: AgentExternal.issue\error("Interpreter result has the wrong type")
-            answer :double 0.0
-            if: value\floating = 2
-                answer := (cast: (double) value\floated)
-                if: answer != answer || answer > c.DBL_MAX || answer < -c.DBL_MAX
-                    return: AgentExternal.issue\error("Non-finite result")
-            else:
-                answer := (cast: (double) value\magnitude)
-                if: value\negative != 0
-                    answer := 0.0 - answer
-            if: validate != 0
-                answer := 0.0
-            result :@c.cJSON c.cJSON_CreateObject()
-            c.cJSON_AddStringToObject(result "type" kind)
-            if: c.strcmp(kind "bool") = 0
-                c.cJSON_AddBoolToObject(result "result" (cast: (int) (answer != 0.0)))
-            else:
-                c.cJSON_AddNumberToObject(result "result" answer)
-            return: result
+            slots := (cast: (@@) packet\storage)
+            slots[0] := graph
+            slots[1] := records
+            slots[2] := Literal\arena_bytes_count\text(arena kind c.strlen(kind) + 1U)
+            slots[5] := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+            if: slots[2] = 0 || slots[5] = 0
+                return: "Cannot prepare result records"
+            return: 0
     replacement:
         text :@char
         args :@c.cJSON
@@ -313,15 +289,117 @@ AgentExternal:
             source :@LowerText LowerOut\to_ref_text\new()
             if: source = 0
                 return: AgentExternal.issue\error("Cannot allocate source")
-            error :@char AgentExternal.source\make(source kind inputs text)
+            target :@char 0
+            error :@char AgentTail.source\make(source signature text @target)
             if: error != 0
                 LowerOut\text_to_int\release(source)
                 return: AgentExternal.issue\error(error)
-            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: AgentJobs.count >= 16 || AgentJobs.pending != 0
+                LowerOut\text_to_int\release(source)
+                return: AgentExternal.issue\error("Interpreter busy")
+            parent :@KernelLmx Thread\ref_lmx\current()
+            owner :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+            arena :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(owner) 4096U)
             if: arena = 0
                 LowerOut\text_to_int\release(source)
                 return: AgentExternal.issue\error("Cannot allocate interpreter arena")
-            reply :@c.cJSON AgentExternal.evaluate\run(arena source inputs kind args validate)
-            Arena\arena\release(arena)
+            # Graph, inputs, zero-terminated type, number, refusal, completion time.
+            packet :@KernelLmx Graph\arena_parent_count\create(arena 0 6U)
+            error := "Cannot allocate child graph"
+            if: packet != 0
+                error := AgentExternal.prepare\read(packet arena source inputs kind args validate)
             LowerOut\text_to_int\release(source)
-            return: reply
+            if: error = 0 && validate = 0
+                return: AgentJobs.launch\start(arena packet target)
+            if: Ownership\arena\release(arena) != 0
+                return: AgentExternal.issue\error("Cannot release preparation arena")
+            if: error != 0
+                return: AgentExternal.issue\error(error)
+            return: c.cJSON_CreateObject()
+
+# A final published call is a continuation held by the owner. Only its
+# argument expression enters the interpreter. Only the resulting integer
+# can trigger a new letter, after a successful join and release.
+AgentTail:
+    import: @layout
+    source:
+        out :@LowerText
+        signature :@c.cJSON
+        text :@char
+        target :@@char
+        return: @char
+        make:
+            kind :@char AgentExternal.field\text(signature "type")
+            inputs :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(signature "inputs")
+            if: c.strlen(text) > 4096U
+                return: "Text replacement exceeds 4096 bytes"
+            line :@char (cast: (@char) c.strrchr(text '\n'))
+            if: line = 0
+                line := text
+            else:
+                line := line + 1U
+            # The result of an earlier return cannot be sent in place of
+            # this argument. Admit exactly one, unconditional final return.
+            if: c.strncmp(line "return: " 8U) = 0 && c.strstr(text "return:") = line && c.strcmp(kind "int") = 0
+                start :@char line + 8U
+                size :size_t c.strspn(start "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.")
+                if: size > 0U && size <= 256U && start[size] = '(' && c.memchr(start '.' size) != 0
+                    if: c.strncmp(start "c." 2U) = 0 || c.strncmp(start "sys." 4U) = 0
+                        return: "Calls to C and sys are not available"
+                    path :[257]char
+                    c.memcpy(@path[0] start size)
+                    path[size] := 0
+                    method :@c.cJSON AgentSlots.method\find(@path[0])
+                    if: method = 0 || AgentExternal.field\text(method "reason") != 0 || c.strcmp(AgentExternal.field\text(signature "name") @path[0]) = 0
+                        return: "Expected another published method"
+                    params :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(method "inputs")
+                    if: c.strcmp(AgentExternal.field\text(method "type") "int") != 0 || c.cJSON_GetArraySize(params) != 1 || c.strcmp(AgentExternal.field\text(c.cJSON_GetArrayItem(params 0) "type") "int") != 0
+                        return: "Published call requires one int input and an int result"
+                    # Check that the matching ')' closes the entire return.
+                    tail :@char start + size
+                    level :int 1
+                    i :size_t 1U
+                    while: tail[i] != 0 && level > 0
+                        if: tail[i] = '('
+                            level := level + 1
+                        if: tail[i] = ')'
+                            level := level - 1
+                        i := i + 1U
+                    if: level != 0 || tail[i] != 0
+                        return: "Expected return: Published.path(expression)"
+                    body :@char c.strdup(text)
+                    if: body = 0
+                        return: "Cannot copy argument expression"
+                    c.strcpy(body + (start - text) tail)
+                    target[0] := AgentExternal.field\text(method "name")
+                    error :@char AgentStatements.source\make(out kind inputs body)
+                    c.free(body)
+                    return: error
+            if: c.strchr(text '\n') != 0
+                return: AgentStatements.source\make(out kind inputs text)
+            return: AgentExternal.source\make(out kind inputs text)
+    letter:
+        path :@char
+        answer :@c.cJSON
+        return: @c.cJSON
+        send:
+            if: path = 0 || AgentExternal.field\text(answer "error") != 0
+                return: answer
+            # The live slot may have changed while the worker was running.
+            routes :@c.cJSON (cast: (@c.cJSON) AgentSlots.routes)
+            route :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(routes path)
+            if: AgentExternal.field\text(route "text") != 0
+                c.cJSON_Delete(answer)
+                return: AgentExternal.issue\error("A published call cannot chain text replacements")
+            value :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(answer "result")
+            if: c.cJSON_IsNumber(value) = 0
+                c.cJSON_Delete(answer)
+                return: AgentExternal.issue\error("Missing argument for published call")
+            args :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(args "path" path)
+            values :@c.cJSON c.cJSON_AddArrayToObject(args "args")
+            c.cJSON_AddItemToArray(values c.cJSON_Duplicate(value 1))
+            c.cJSON_Delete(answer)
+            result :@c.cJSON AgentOwner.request\run("call" args)
+            c.cJSON_Delete(args)
+            return: result

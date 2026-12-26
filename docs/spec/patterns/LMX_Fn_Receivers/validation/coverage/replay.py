@@ -21,7 +21,7 @@ def with_paths(path, sites):
             raise ValueError(f"{path} uses an infix operator, use --bare")
         api = variants[name, family]["api"]
         groups.update(dict.fromkeys(closure(api.split("\\")[0])))
-        token = "graph.names" if kind == "qualified" else name
+        token = {"names": "graph.names", "->": "`->`"}.get(name, name)
         line = lines[row - 1]
         if not line.startswith(token, col - 1):
             raise ValueError(f"{path}:{row}:{col} expected {token}")
@@ -32,15 +32,24 @@ def with_paths(path, sites):
 def controls():
     """Isolate direct invocation, taking an address and accepting the two actuals."""
     text = (BOOKS / "s2607/02a.lm2").read_text(encoding="utf-8")
-    head, args = text.split("        f :@ partial(")
+    head, args = text.split("        throws: copy(@(partial\\throws))\n        f :@ partial(")
     args = args.split(")\n")[0]
+    operation, prefix = args.split(", prefix := ")
+    if operation != r"@(Calculator\value)" or prefix != "(4)":
+        raise ValueError("Revisit controls for s2607/02a")
     receipt = "Receipt:\n    @: operation prefix\n    return: int\n    accept:\n        return: 7\n"
     call = head + f"        return: Receipt\\accept({args})\n"
+    integer = head + f"        n :int 4\n        return: Receipt\\accept(@n, prefix := {prefix})\n"
+    read_length = receipt.replace("return: 7", "return: length(prefix)")
+    local = "Probe:\n    return: int\n    run:\n        values :[]int [4]\n"
     return {
         "direct": (head + "        return: Calculator\\value(4 3)\n", "43"),
         "method-only": (head + "        fn :@ @(Calculator\\value)\n        return: 7\n", "7"),
         "method": (receipt + call, "7"),
-        "integer": (receipt + head + "        n :int 4\n        return: Receipt\\accept(@n, prefix := (4))\n", "7"),
+        "integer": (receipt + integer, "7"),
+        "prefix-length": (read_length + integer, "1"),
+        "array-length": (read_length + integer.replace("prefix := (4)", "prefix := [4]"), "1"),
+        "local-array": (local + "        return: length(values) * 10 + values[0]\n", "14"),
         "ordinary": (receipt.replace("@: operation prefix", "operation :@\n    prefix :@") + call, "7"),
     }
 
@@ -109,7 +118,10 @@ def main():
         elif args.bare:
             source = (BOOKS / path).read_text(encoding="utf-8")
         else:
-            source = with_paths(path, sites)
+            try:
+                source = with_paths(path, sites)
+            except ValueError as exc:
+                parser.error(str(exc))
         if args.emit:
             print(source, end="")
             return

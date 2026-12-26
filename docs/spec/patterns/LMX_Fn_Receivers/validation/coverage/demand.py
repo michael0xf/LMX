@@ -70,7 +70,7 @@ def variant(label):
 # Keep offsets while suppressing quoted literals, comments and unrelated signs.
 IGNORE = re.compile(r'''"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?!->`)[^`]*`|#.*''')
 SITE = re.compile(r"(?<![\w.$\\])(?:(?P<call>graph\.names|[A-Za-z_]\w*|`->`)\s*\("
-                  r"|(?P<throws>\w+)\\throws\b)|(?P<sign>->)")
+                  r"|(?P<throws>graph\.names|\w+)\\throws\b)|(?P<sign>->)")
 REVIEWED = {"partial", "splice", "replaceRange", "hasPrefix", "hasSuffix",
             "optional", "scanl", "foldl", "types", "graph.names", "slice", "->"}
 
@@ -89,7 +89,9 @@ def book_rows():
                         kind = m.lastgroup
                         spelling = m[kind].strip("`")
                         if spelling == "graph.names":
-                            name, kind = "names", "qualified"
+                            name = "names"
+                            if kind == "call":
+                                kind = "qualified"
                         elif spelling in families and spelling != "type":
                             name = spelling
                         else:

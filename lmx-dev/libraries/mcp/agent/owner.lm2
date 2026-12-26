@@ -164,9 +164,9 @@ AgentSlots:
             c.cJSON_Delete(values)
             return: reply
 
-# The listener is synchronous. Only the owner's own mailbox can use the
-# borrowed request, by ticket, before send returns. The other Thread only
-# sees an integer and has no access to the owner or to the transport.
+# Only the owner's mailbox borrows the request, by ticket, until send
+# returns. Peer sees an integer. An interpreter job keeps its own records
+# after the owner has replied to the initial ticket.
 AgentOwner:
     import: @layout
     other :@ 0
@@ -218,7 +218,9 @@ AgentOwner:
             while: AgentOwner\ready = 0 && arena\waits != 0 && sys.platform\uint64_t\read() < until
                 if: Exchange\item_end\turned(me 0) = 0
                     Platform\ms\milliseconds(1U)
-            if: Collection\arena_thread\collect(arena me) != 0
+            # Amortize collection over a burst. The listener also collects after
+            # the last lane is drained. Each request still takes its own turn.
+            if: (AgentJobs.count = 0 || ticket % 32 = 0) && Collection\arena_thread\collect(arena me) != 0
                 return: 0
             return: AgentOwner\ready
     request:

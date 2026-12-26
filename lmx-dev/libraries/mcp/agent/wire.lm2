@@ -117,7 +117,11 @@ AgentWire:
                     else:
                         if: c.strcmp(method "tools/call") != 0
                             return: AgentWire.response\send(req id -32601 "Unknown method" 0)
-                        result := AgentWire.binding\result(AgentTools.call\run(access params))
+                        answer :@c.cJSON AgentTools.call\run(access params)
+                        if: AgentJobs.pending != 0
+                            c.cJSON_Delete(answer)
+                            return: AgentJobs.connection\defer(req id 0)
+                        result := AgentWire.binding\result(answer)
             if: result = 0
                 return: AgentWire.response\send(req id -32603 "Internal error" 0)
             return: AgentWire.response\send(req id 0 "" result)
@@ -145,8 +149,18 @@ AgentWire:
                     answer := AgentTools.call\run(access fields)
                     c.cJSON_Delete(fields)
             c.free(method)
+            if: AgentJobs.pending != 0
+                c.cJSON_Delete(answer)
+                return: AgentJobs.connection\defer(req 0 id)
             if: answer = 0
                 return: 0
+            return: AgentWire.message\send(req id answer)
+    message:
+        req :@Request
+        id :@char
+        answer :@c.cJSON
+        return: int
+        send:
             tag :@char "result"
             if: AgentTools.field\text(answer "error") != 0
                 tag := "failure"

@@ -1,6 +1,7 @@
 Probe:
     return: int
     run:
+        throws: copy(@(splice\throws))
         a :[]int [3 4 5]
         v :[]int [8]
         b :[]int splice(a 1 2 v)

@@ -73,7 +73,7 @@ In an argument list, the target of a link is processed within its own region und
 <a id="interpretable-tree"></a>
 ### 3.1. Tree projection
 
-Lowering preserves the graph for the walker and `sys.toLmx`. A graph field can be selected by position or through the common name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
+Lowering preserves the graph for the walker and `sys.toLmx`. A graph field can be selected by position or through the arena's name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
 
 An unresolved numeric atom retains its typed spelling, including any suffix, and its own name in the clean graph; it is not made into a ready `double` in advance. When a place's TYPE is known, the spelling fills its value directly at that TYPE's precision: `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. A ready value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules without being reparsed from its spelling. A built-in computation can give its ready result a canonical name, such as `4` for `2 + 2`. In `Numbers: 7 7`, `(i)name` selects duplicate names; `7` and `0x7` remain distinct names.
 

@@ -8,7 +8,7 @@ ptr :@Model @myModel
 int: a := 1, b := 2
 ```
 
-A grouped primitive declaration is a dense named array: `int: a := 1, b := 2` is `[2]int` with contiguous values, and names in the common `address → name` table. Paths retain the group, for example `S\int\a`. `T: a := 1, b := 2` follows the same rule after resolving `T`.
+A grouped primitive declaration is a dense named array: `int: a := 1, b := 2` is `[2]int` with contiguous values, and names in the arena's `address → name` table. Paths retain the group, for example `S\int\a`. `T: a := 1, b := 2` follows the same rule after resolving `T`.
 
 Ordinary user Structures do not declare variables of their own type. Use `lmx` and typed pointers for structural values. Direct children of `case` are branch Structures even when their heads are primitive type names. Repeated declarations are allowed; once a same-level name repeats, use `(number)name` for an unambiguous occurrence.
 
@@ -131,7 +131,7 @@ does not retag its actual elements or invent a new storage layout.
 <a id="initializer-literals"></a>
 ### Numeric literals in a typed initializer
 
-An unresolved numeric operand remains a typed spelling in the clean graph, including any suffix; it is not preconverted to a machine `double`. A free numeral keeps its full spelling as its name, so `7` and `0x7` remain distinct. The common `address → name` table associates completed value addresses with names, not parent storage slots. When a receiving place is known, its TYPE directly determines how the source spelling fills its value: `x :ldouble 0.1` is read at `ldouble` precision, without an intermediate `double` or second rounding. The suffixes in `0.1f` and `0.1L` remain present and select `float` or `ldouble` when obtaining a value. A ready numeric value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules. Known built-in expressions still fold: standalone `2 + 2` is a value named `4`; in `x :int (2 + 2)` the initialized place `x` keeps its name. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
+An unresolved numeric operand remains a typed spelling in the clean graph, including any suffix; it is not preconverted to a machine `double`. A free numeral keeps its full spelling as its name, so `7` and `0x7` remain distinct. The arena's `address → name` table associates completed value addresses with names, not parent storage slots. When a receiving place is known, its TYPE directly determines how the source spelling fills its value: `x :ldouble 0.1` is read at `ldouble` precision, without an intermediate `double` or second rounding. The suffixes in `0.1f` and `0.1L` remain present and select `float` or `ldouble` when obtaining a value. A ready numeric value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules. Known built-in expressions still fold: standalone `2 + 2` is a value named `4`; in `x :int (2 + 2)` the initialized place `x` keeps its name. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
 
 In a typed Array initializer, the complete left requirement supplies the element type.
 

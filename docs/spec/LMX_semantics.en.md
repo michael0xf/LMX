@@ -384,7 +384,7 @@ A name can be supplied explicitly as a string. In that position, the key consist
 
 An empty string key, a name consisting of two backticks and the absence of a name are distinct cases. NUL in a name is rejected before lookup or publication. Details and examples appear under [identifiers and string keys](reference/field-name-keys.md#key-bytes).
 
-A system method can obtain a name from a known value address through the common value-address-to-name table. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
+A system method can obtain a name from a known value address through the value-address-to-name table of the arena that holds the value. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
 
 A pointer variable and its target have distinct value addresses. In `ptr :@Struct @Struct`, the pointer variable's value address carries the name `ptr`, while the target body's address carries the name `Struct`. Two separately named pointer variables may hold the same target address. Two Structure storage slots holding the same value address observe that value's same name. The table retrieves the name directly from the known value address; selecting one occurrence among repeated references still requires the containing Structure and, when ambiguous, an occurrence number. A named dense pointer element likewise uses its own element address for its name, not the address of its pointee.
 
@@ -413,9 +413,9 @@ A nested form retains its position in the source tree. An `if:` inside DATA Stru
 <a id="primitive-declaration-is-the-element"></a>
 ### Paths to single values and declaration groups
 
-A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the common `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
+A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the arena's `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
 
-The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
 
 The complete computation in `x :int f()` is retained. Reading its source record through an [explicit path](#path-reads-no-execution) does not itself run `f()`. An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails; a formal record without a default is not a finished value.
 
@@ -447,7 +447,7 @@ Construction and source order determine the initial number and order of fields. 
 
 Identical spellings use one shared string with a stable address. This string is **canonical**; finding or adding the shared string is called **interning**. Interning takes place at parsing, loading, `sys.fromLmx` and external-region attachment boundaries. Within one context, names can be compared by these string addresses.
 
-The common name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
+The arena's name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
 
 All names—heads, fields, arguments, paths, failures and operators—share one representation without separate numeric codes. Graph copying transfers the names of copied addresses and interns their spellings in the receiving context. Anonymous values need no synthetic names.
 
@@ -486,7 +486,7 @@ Descriptions are composed with ordinary `merge` under the common [occurrence-ord
 
 A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and composition, without hidden search over argument readings. Suitability checking does not execute it; a conversion action performs the selected call. Same-named ordinary Structure definitions remain separate and require explicit occurrence selection; same-level declarations remain separate; when several candidates share a name, an explicit `(i)` is required and bare-name selection is ambiguous. Within one merge a later admitted model-field replacement writes the corresponding model slot. A table's explicit row-selection policy is separate from lexical declarations. [Tables](#registries).
 
-The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
+The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
 
 <a id="conversion-context"></a>
 ## 6. Shared types and primitive conversions

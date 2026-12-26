@@ -1,0 +1,1142 @@
+# CARRIED-GROUPS (finder, opus/fifth): программы таблицы acceptance_cases.tsv (закрытие case_closure) и службы (build.sh). Kernel = модули из lmx-dev/kernel-3/kernel (product lmx.lmx); группа = отступ 8, член = отступ 12; байты: utf-8 текст блоков из product, включая вложенное.
+label	groups	members	bytes_groups	bytes_members	bytes_modules	modules
+docs/runtime_server/native (service)	28	34	82236	29869	2792416	Arena Arrays Graph Interpreter L1Graph Literal Memory Names NativeRows Printer Records Static Thread Types
+tools/astra_mcp/native (service)	7	12	14722	2587	341391	Arrays Graph Literal Printer Types
+program lmx-dev/kernel-3/tests/base.lm2	18	18	73491	21479	1431493	Arena Builder Memory Names Platform Records Types
+program lmx-dev/kernel-3/tests/physical.lm2	41	62	124928	43769	2101207	Arena Arrays Collection Graph Literal Memory Names Numbers Platform Records Types
+program lmx-dev/kernel-3/tests/names.lm2	9	9	46447	13253	363136	Arena Graph Names Types
+program lmx-dev/kernel-3/tests/conversion_table.lm2	15	18	61028	18343	861844	Admission Arena ConversionIndex ConversionTable Records Types
+program lmx-dev/kernel-3/tests/lexer.lm2	17	27	22265	7312	363009	Memory Platform Scan Text
+program lmx-dev/kernel-3/tests/literal_typed.lm2	9	9	52312	17480	368272	Arena Literal Names Records Types
+program lmx-dev/kernel-3/tests/p0_right_tail.lm2	66	102	122495	60342	3178150	Admission Arena Arrays Builder Document GraphWalk Literal LowerOut Memory Names Numbers Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/p0_square_terminal.lm2	45	62	104000	49498	2646186	Admission Arena Arrays Builder Document Graph Literal Memory Names Numbers Platform Printer Reader Records SquareParts Types Writer
+program lmx-dev/kernel-3/tests/builder_pair.lm2	17	17	59909	16356	1335884	Admission Arena Arrays Builder Literal Memory Names Platform Reader Records Types
+program lmx-dev/kernel-3/tests/parser_stream.lm2	40	55	92170	44121	2171578	Admission Arena Arrays Builder Document Literal Memory Names Numbers Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/parser_set.lm2	52	67	104207	52380	2459936	Admission Arena Arrays Builder Clock Document Graph Literal Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types Writer
+program lmx-dev/kernel-3/tests/parser_service.lm2	51	69	81672	49001	2500767	Admission Arrays Builder Document Executor Literal Memory Names Numbers ParserService Platform Printer Reader Records Thread Types Writer
+program lmx-dev/kernel-3/tests/parser_parallel.lm2	32	47	51047	35411	1706818	Admission Arrays Document Literal Memory Message Names Numbers Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/printer.lm2	65	100	121731	60342	3138837	Admission Arena Arrays Builder Document GraphWalk Literal LowerOut Memory Names Numbers Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/parser_random.lm2	43	58	62412	42776	1987184	Admission Arrays Clock Document Graph Literal Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types Writer
+program lmx-dev/kernel-3/tests/static_rules.lm2	14	23	67263	12119	723838	Arena Literal Memory Platform Static Types
+program lmx-dev/kernel-3/tests/graph_tables.lm2	16	17	62364	20847	764229	Arena Graph Names Records Tables Types
+program lmx-dev/kernel-3/tests/arrays.lm2	20	25	65508	25464	907031	Arena Arrays Graph Records Types
+program lmx-dev/kernel-3/tests/mark_byte.lm2	1	1	537	0	26722	Memory
+program lmx-dev/kernel-3/tests/places.lm2	8	8	8097	4113	1885756	Names Platform Printer Thread Walk
+program lmx-dev/kernel-3/tests/places_context.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/places_graph.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/mail.lm2	58	79	72588	27815	1606025	Arena Deliver Graph Memory Message Ownership Platform Post Records RuntimeRecords Service Thread Types
+program lmx-dev/kernel-3/tests/memory.lm2	40	50	83006	29779	1156067	Admission Arena Checkpoint Collection Graph GraphTransfer Literal Memory Message Names Ownership Platform Records Retention RuntimeRecords Tables Types
+program lmx-dev/kernel-3/tests/ownership.lm2	76	102	115301	56168	2103684	Arena Arrays Calls Child Clock Collection Graph GraphTransfer Memory Message Names Orphan Ownership Platform Records Reparent Retention RuntimeRecords Service Settle Thread Turn Types
+program lmx-dev/kernel-3/tests/name_identity.lm2	21	21	59154	16815	672002	Collection Graph Memory Message Names Ownership Platform Records Types
+program lmx-dev/kernel-3/tests/names_index.lm2	13	13	53396	19107	500408	Arena Memory Names Platform Types
+program lmx-dev/kernel-3/tests/child.lm2	11	11	8673	6604	397331	Child ConversionTable Graph Message Post Thread Types
+program lmx-dev/kernel-3/tests/callback.lm2	23	32	56572	18064	699563	Arena Callback Collection Graph Message Ownership Platform Tables Thread Types
+program lmx-dev/kernel-3/tests/running_message.lm2	8	8	7368	3922	82948	Message Platform RunningWork
+program lmx-dev/kernel-3/tests/thread_leave.lm2	9	10	12125	4992	283937	Graph Message Ownership Post Thread
+program lmx-dev/kernel-3/tests/collect_current.lm2	9	9	29825	4727	246035	Collection Graph Message Ownership RuntimeRecords Thread
+program lmx-dev/kernel-3/tests/forms.lm2	77	112	143178	68740	4932041	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Unit Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types W
+program lmx-dev/kernel-3/tests/thread.lm2	44	55	57730	27921	1317464	Arena Calls Graph Memory Message Ownership Platform Records RuntimeRecords Service Settle Thread Turn Types
+program lmx-dev/kernel-3/tests/running.lm2	49	53	88375	26572	1294071	Arena Calls Clock Graph Manager Memory Message Ownership Platform Post ProcessDeadline Records RunningLane RuntimeRecords Schedule Thread Types
+program lmx-dev/kernel-3/tests/executor.lm2	72	92	97903	52335	1791066	Arena Callback Calls Child Clock Executor Graph Manager Memory Message Orphan Ownership Platform ProcessDeadline Records RuntimeRecords Schedule Service Settle Thread Turn Types
+program lmx-dev/kernel-3/tests/watchdog.lm2	6	6	40126	11330	175207	Arena Clock Platform ProcessDeadline Types
+program lmx-dev/kernel-3/tests/executor_mail.lm2	46	48	84473	29933	1366814	Arena Calls Clock Collection Executor ExecutorMail Memory Message Ownership Platform Post Records Retention RuntimeRecords Service Thread Types
+program lmx-dev/kernel-3/tests/l1_graph.lm2	88	123	142577	72776	3693695	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types Writer
+program lmx-dev/kernel-3/tests/l1_text.lm2	18	23	32243	12945	398198	Clock Graph L1Text Memory Message Ownership ParserService Platform Settle Thread
+program lmx-dev/kernel-3/tests/l1_state.lm2	92	142	182548	105151	3966113	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Headers L1State Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thr
+program lmx-dev/kernel-3/tests/l1_emit_expr.lm2	80	120	135215	68397	3615121	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitExpr L1Graph L1Headers Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle 
+program lmx-dev/kernel-3/tests/l1_emit_stmt.lm2	84	124	142305	71034	3687125	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitExpr L1EmitStmt L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle
+program lmx-dev/kernel-3/tests/l1_emit_decl.lm2	83	112	136526	68529	3684693	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitDecl L1Graph L1Headers Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle 
+program lmx-dev/kernel-3/tests/l1_emit_header.lm2	76	110	134230	68106	3363104	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitHeader L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread T
+program lmx-dev/kernel-3/tests/l1_receivers.lm2	83	114	146672	74485	3549262	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitHeader L1Graph L1Headers L1Receivers Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader R
+program lmx-dev/kernel-3/tests/l1_emit_fn.lm2	83	115	148304	69004	3585485	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitFn L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types
+program lmx-dev/kernel-3/tests/l1_platform.lm2	5	5	395	0	67568	L1Platform Memory Platform
+program lmx-dev/kernel-3/tests/l1_unit.lm2	77	112	141444	68795	3408136	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Headers L1Unit Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thre
+program lmx-dev/kernel-3/tests/reader_check.lm2	52	67	104207	52380	2459936	Admission Arena Arrays Builder Clock Document Graph Literal Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types Writer
+program lmx-dev/kernel-3/tests/kernel_lines_check.lm2	43	59	97062	47815	2300826	Admission Arena Arrays Builder Document Literal Memory Names Numbers Operations Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/fold.lm2	25	35	67515	25198	2885373	Arena Document Literal Memory Names Platform Reader Records Static Types Walk Writer
+program lmx-dev/kernel-3/tests/l1_two_routes.lm2	81	116	136596	70637	3541628	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph Literal LowerOut Memory Message Names Numbers Operations Ownership ParserService Platform Printer Reader Records Settle Thread Typ
+program lmx-dev/kernel-3/tests/definition_collision_check.lm2	78	112	145793	68106	3455137	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitFn L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types
+program lmx-dev/kernel-3/tests/graph_tool_types.lm2	14	16	64121	13862	919801	Arena Graph GraphTool LowerOut Platform Records Types
+program lmx-dev/kernel-3/tests/walk_check.lm2	45	58	437047	81692	15883113	Arena CDoor Document Graph LowerOut Memory Names Operations Platform Printer Reader Records Types Walk Writer
+program lmx-dev/kernel-3/tests/extents.lm2	29	31	74237	29467	1079140	Arena Builder L1Graph LowerOut Memory Names Platform Printer Records Types WalkText
+program lmx-dev/kernel-3/tests/skip_read.lm2	4	4	4240	2770	148083	L1Graph Records Thread
+program lmx-dev/kernel-3/tests/types_arenas.lm2	43	59	98677	44308	2167933	Admission Arena Arrays Collection Document Graph GraphTransfer Literal Memory Message Names Numbers Ownership Printer Reader Records Retention Types Writer
+program lmx-dev/kernel-3/tests/test_uncalled.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_expression.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_unreadable.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_data_group.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_two_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_return_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_call_scalar.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_index_scalar.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_type_names_nothing.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/named_through.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/deep_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_no_right.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_no_left.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stored_no_operand.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/absent_places.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/absent_store.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/absent_step.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/c_words.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/shape_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_no_left_statement.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/pair.lm2	44	74	79500	28975	1900216	Arena Arrays Builder Document GraphWalk LowerOut Memory Names Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/pointer_model.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/disabled_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/occurrences.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/doc_examples.lm2	16	16	39966	8556	716370	Arena Document Memory Platform Reader Types
+program lmx-dev/kernel-3/tests/counted_calls.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/struct_occurrence.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/numbers_pairs.lm2	17	18	19962	9503	564095	Clock Graph Literal Memory Message Ownership ParserService Platform Records Settle Thread Types
+program lmx-dev/kernel-3/tests/pointer_return.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/folded_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_eq.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/view_slots.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/routed_actuals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/fold_random_gen.lm2	19	20	20320	9493	620149	Clock Graph Literal Memory Message Ownership ParserService Platform Records Settle Thread Types
+program lmx-dev/kernel-3/tests/fold_random.lm2	18	19	20077	9493	593427	Clock Graph Literal Memory Message Ownership ParserService Platform Records Settle Thread Types
+program lmx-dev/kernel-3/tests/float_midpoint.lm2	2	2	1751	1078	56054	Memory Platform
+program lmx-dev/kernel-3/tests/conditional.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/local_array_init.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/postfix_update.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_random_gen.lm2	14	14	14784	9964	334865	Clock Graph Literal Memory Message Names Ownership ParserService Platform Settle Thread
+program lmx-dev/kernel-3/tests/walk_random_s1.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s2.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s3.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c1.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c2.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c3.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s1_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s2_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s3_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c1_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c2_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c3_negative_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s1_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s2_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_s3_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c1_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c2_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/walk_random_c3_branch_control.lm2	2	2	436	0	58664	Platform
+program lmx-dev/kernel-3/tests/pointer_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/pointer_field_zero.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/held_bytes.lm2	6	6	39331	9573	415732	Arena Literal Platform Types
+program lmx-dev/kernel-3/tests/float_printer.lm2	8	8	11557	9889	285512	Memory Numbers
+program lmx-dev/kernel-3/tests/walk_v3_hand9.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_hand9_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_refused_p2_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_p5_slots.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_p5_slots_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s1.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s1_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s2.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s2_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s3.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_s3_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_random_gen3.lm2	4	4	932	0	109498	Memory Platform
+program lmx-dev/kernel-3/tests/routed_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/zeroed_object.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/data_rows.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/pointer_deref_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_check.lm2	34	37	70985	31310	4842285	Arena Builder Document Graph Interpreter Literal Memory Message Names Numbers Platform Printer Reader Static Thread Types
+program lmx-dev/kernel-3/tests/walk_v3_p1_explicit.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_p1_explicit_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/holder_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signed_numbers.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/modified_name.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/step_names_modifier.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/modified_row_direct.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/immutable_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_zero.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_no_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/returned_cell.lm2	8	8	30569	4731	316861	Arena Builder Collection Literal Message Ownership Records
+program lmx-dev/kernel-3/tests/test_in_data.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/collision_assertions.lm2	85	117	148304	69004	3661067	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1EmitFn L1Graph Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types
+program lmx-dev/kernel-3/tests/deliver_letter.lm2	14	14	16924	5785	337251	Deliver Graph Message Ownership Platform Records Thread Types
+program lmx-dev/kernel-3/tests/enter_array_probe.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/enter_probe.lm2	4	4	1665	1101	136059	Graph Platform Thread
+program lmx-dev/kernel-3/tests/losses_return_element.lm2	3	3	395	0	82776	Memory Platform
+program lmx-dev/kernel-3/tests/losses.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/recipe.lm2	19	20	22707	14414	629034	Arena Clock Graph L1Graph Memory Message Names Ownership ParserService Platform Reader Recipe Settle Thread
+program lmx-dev/kernel-3/tests/squares.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/thread_methods.lm2	12	13	20860	5508	423303	Graph Message Ownership Platform Thread
+program lmx-dev/kernel-3/tests/repair_graph.lm2	8	9	49325	12024	318226	Arena Graph Modifiers Records Types
+program lmx-dev/kernel-3/tests/terra_arena_page_index.lm2	10	10	8398	4245	249496	Arena Memory
+program lmx-dev/kernel-3/tests/returned_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/losses_return_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/losses_return_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_of_requirement.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stack_left.lm2	1	1	0	0	29332	Platform
+program lmx-dev/kernel-3/tests/returned_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/losses_return_expression.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/losses_return_local_array.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/platform_file.lm2	15	15	14269	8740	412293	Memory Message Names Ownership Platform
+program lmx-dev/kernel-3/tests/interpreter_random_s1.lm2	24	25	59010	22410	2841652	Arena Builder Document Graph Interpreter Literal Memory Message Names Platform Printer Reader Thread Types
+program lmx-dev/kernel-3/tests/interpreter_random_s2.lm2	24	25	59010	22410	2841652	Arena Builder Document Graph Interpreter Literal Memory Message Names Platform Printer Reader Thread Types
+program lmx-dev/kernel-3/tests/interpreter_random_s3.lm2	24	25	59010	22410	2841652	Arena Builder Document Graph Interpreter Literal Memory Message Names Platform Printer Reader Thread Types
+program lmx-dev/kernel-3/tests/losses_type_groups.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/layout_scalar.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/layout_scalar_wrong.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/path_store.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren_negative_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/path_into_literals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/path_group_address.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/return_of_address.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signs_table.lm2	9	9	45551	14132	447712	Arena Memory Names Operations Platform Types
+program lmx-dev/kernel-3/tests/array_of_model_pointers.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_of_structures.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/prefix_address_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/climbed_parent.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/writer_marks.lm2	65	100	121731	60342	3138837	Admission Arena Arrays Builder Document GraphWalk Literal LowerOut Memory Names Numbers Platform Printer Reader Records Types Writer
+program lmx-dev/kernel-3/tests/family/family_types.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/family_types_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/layout_alias.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/branch_copy.lm2	11	11	7511	3848	454699	Graph GraphTransfer Message Ownership Platform Records RuntimeRecords Thread Types
+program lmx-dev/kernel-3/tests/test_of_requirement.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/pointer_part.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/splice_check.lm2	14	14	51489	19572	446847	Arena LowerOut Memory Names Platform Splice Types
+program lmx-dev/kernel-3/tests/nested_same_name.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/element_copy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/family/int_family.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/int_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/family/pointer_family.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/pointer_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/family/double_family.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/double_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/int_pow_L.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/element_list.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/join_index.lm2	16	16	64127	18906	787058	Arena L1Graph Memory Message Names Ownership Platform Types
+program lmx-dev/kernel-3/tests/copy_address.lm2	8	8	39540	9478	372305	Arena GraphTransfer L1Graph Memory Message Platform Types
+program lmx-dev/kernel-3/tests/index_paths.lm2	2	2	74	0	53444	Memory
+program lmx-dev/kernel-3/tests/array_assign.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/graph_copy_make.lm2	15	15	43031	9786	621233	Arena GraphTool L1Graph LowerOut Memory Names Platform Types
+program lmx-dev/kernel-3/tests/computed_default.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/default_of_sibling.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/family/arrays_family.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/arrays_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/arrays_growth_int_m07.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/arrays_growth_pointer_m14.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/arrays_growth_structure_m20.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/prototype_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/thread_stack.lm2	7	9	6302	4968	94484	Message Platform RunningWork
+program lmx-dev/kernel-3/tests/service_text.lm2	34	35	27490	14579	1294209	Builder Clock Document Executor Memory Names ParserService Platform Reader Thread Writer
+program lmx-dev/kernel-3/tests/family/control_calls_family.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/control/control_calls_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/char_array_text.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/control_calls_single_c23.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/control_calls_single_c24.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/target_branches.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/registry_mixed.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/implicit_declaration.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unread_default.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/cast_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/lexical_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/choose_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/fold_bases.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/left_out_unread.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_declared_from_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signature_aliases.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/end_without_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/left_out_from_frame.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_assign.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/group_structure.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_of_name.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/number_to_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sized_literals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/lmx_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_pointer.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/throws_depth.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_depth_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_propagate.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_propagate_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_after_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_after_call_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_before_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_before_call_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_break.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_break_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_nested_blocks.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_nested_blocks_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_rethrow.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_rethrow_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_type_block.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/number_in_record.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_then_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/conversion_rule.lm2	6	6	41586	12520	274487	Arena ConversionTable Types
+program lmx-dev/kernel-3/tests/group_occurrence.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/group_occurrence_written.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/fold_quotient.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/long_numerals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_taken.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_taken_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_two_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_before_exit.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_before_exit_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_depth.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_depth_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_rethrow.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_rethrow_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_shared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_shared_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_rethrow_nested.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_value_rethrow_control_nested.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/c_type_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_shadowed.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/builder_continue.lm2	18	18	55514	14503	1085778	Arena Builder Document LowerOut Memory Names Platform Reader Records Types Writer
+program lmx-dev/kernel-3/tests/throws_in_sum.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_sum_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_argument.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_argument_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_two_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_condition.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/throws_in_condition_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/call_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/call_result_more.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_arrays.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/group_arrays_mixed.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/throws_chain.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_in_code.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_in_code.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_throws.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_unknown_candidate.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_returns_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_returns_minus.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_requirement_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_requirement_minus.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_second.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_resized.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_flat_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_run_length_same.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_run_length_short.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_grown.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_elements.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_shape_parted.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_run_length.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_void_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_locals_63.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_locals_64.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_locals_65.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/unset_locals_96.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_override.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/test_override_rev.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_test_two_calls.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/valued_path_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/endturn_deep.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/endturn_past_catch.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/endturn_not_reached.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_other_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/running_endless.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/running_continue.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/running_nested.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/running_operation.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/running_answer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_fill.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_block_copy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mail_admit.lm2	16	18	13650	5064	580608	Graph Memory Message Post Records Thread Types
+program lmx-dev/kernel-3/tests/turn_lent.lm2	32	32	37131	19997	890553	Calls Clock Deliver Executor Graph Message Ownership Platform Post RunningLane Schedule Thread Types
+program lmx-dev/kernel-3/tests/translate_asked.lm2	5	5	2199	855	185822	Literal Memory Thread
+program lmx-dev/kernel-3/tests/array_longlong_from_long.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_pointer_takes_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/choose_uint_or_ulong.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/platforms_same.lm2	5	7	3023	360	242359	Admission Literal Static Thread
+program lmx-dev/kernel-3/tests/refused_pointer_long.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/omitted_under_shadow.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/turn_lent_root.lm2	27	27	23007	11918	840207	Calls Clock Deliver Graph Message Ownership Platform Post RunningLane Schedule Thread Types
+program lmx-dev/kernel-3/tests/platforms_operation.lm2	6	9	3015	1010	342132	Literal Static Thread
+program lmx-dev/kernel-3/tests/choose_operation.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_choose_operation.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_automatic_operation.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_07_dyn_longer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_08_dyn_shorter.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_09_dyn_empty.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_10_2d_open_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_13_2d_flat_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/in_08_2d_flat_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/in_15_open_2d_from_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_12_2d_same.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_17_dyn_assign_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dl_18_dyn_assign_five.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/in_07_2d_same.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_sum.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_list_self.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_int.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/nested_whole.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/door_text.lm2	8	8	6211	2534	290348	Door Memory Platform Thread
+program lmx-dev/kernel-3/tests/platforms_asked.lm2	8	8	6440	2662	372248	Literal Memory Message Ownership Static Thread Types
+program lmx-dev/kernel-3/tests/const_table_call.lm2	76	110	140503	68106	3361352	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Unit Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types W
+program lmx-dev/kernel-3/tests/const_table_refused.lm2	76	110	140503	68106	3361352	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Unit Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types W
+program lmx-dev/kernel-3/tests/const_table_sum.lm2	76	110	140503	68106	3361352	Admission Arena Arrays Builder Clock Document Graph GraphWalk L1Graph L1Unit Literal LowerOut Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types W
+program lmx-dev/kernel-3/tests/refused_rows_a.lm2	7	6	2314	855	215453	Literal Memory Platform Shape Thread
+program lmx-dev/kernel-3/tests/refused_rows_b.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/refused_rows_c.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/refused_rows_d.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/refused_rows_e.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/refused_rows_f.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/refused_rows_g.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/native_row.lm2	3	3	1474	691	44966	Calls Memory
+program lmx-dev/kernel-3/tests/axes_63_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/axes_64_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/overflow_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/zero_last_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/zero_first_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/at_limit_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/over_limit_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/zero_last_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/zero_first_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/b4_array_input_emitter.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/c4_unit_reader_refused.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/conversion_memory.lm2	3	3	37284	8556	162706	Arena Platform Types
+program lmx-dev/kernel-3/tests/orphan_carry.lm2	19	22	36585	22651	481784	Child Executor Message Orphan Platform Schedule Service Thread Turn
+program lmx-dev/kernel-3/tests/orphan_print_after_adopt.lm2	17	18	36464	20958	455746	Child Executor Message Orphan Platform Schedule Thread Turn
+program lmx-dev/kernel-3/tests/p6_address_dump.lm2	52	67	104207	52380	2459936	Admission Arena Arrays Builder Clock Document Graph Literal Memory Message Names Numbers Ownership ParserService Platform Printer Reader Records Settle Thread Types Writer
+program lmx-dev/kernel-3/tests/immutable_frame_copy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_fill.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/nested_count.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mail_own_word.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_turns_three.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/success_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/success_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/door_input.lm2	11	11	6097	1768	306146	Door Memory Platform
+program lmx-dev/kernel-3/tests/signature_inline.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/exchange.lm2	36	37	35135	17017	3369583	Clock Deliver Exchange Graph L1Graph Memory Message Names Platform Post Records Thread Turn Types Walk
+program lmx-dev/kernel-3/tests/sys_thread.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/sys_thread_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/native_rows_check.lm2	9	9	44558	12421	367181	Arena Literal Memory Names NativeRows Platform Printer Tables Types
+program lmx-dev/kernel-3/tests/bell.lm2	5	6	321	0	118587	Clock Platform
+program lmx-dev/kernel-3/programs/root_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_hidden.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/keep_count.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/keep_bare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book_e105.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_form.lm2	18	18	17802	13019	845240	Clock Exchange L1Graph Memory Message Platform Post Thread Turn Types
+program lmx-dev/kernel-3/tests/throws_copy_operator.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/keep_outer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_literal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signature_literal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/required_supplied.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/required_missing.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/exchange_loop.lm2	38	39	45704	21126	1095403	Calls Clock Deliver Executor Graph Message Ownership Platform Post Records RunningLane Schedule Thread Types
+program lmx-dev/kernel-3/tests/common_table.lm2	4	4	38646	9683	245484	Arena CommonTable Types
+program lmx-dev/kernel-3/tests/refused_no_common_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_once.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_slot.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/two_threads.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_wide.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/shared_ref_5.lm2	7	7	43864	13458	389940	Arena Literal Memory Names Printer Types Writer
+program lmx-dev/kernel-3/tests/include_inside.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_unreached.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/own_service.lm2	1	0	0	0	13019	Service
+program lmx-dev/kernel-3/programs/root_service.lm2	1	0	0	0	13019	Service
+program lmx-dev/kernel-3/programs/own_thread.lm2	3	2	0	0	74898	Service Thread
+program lmx-dev/kernel-3/tests/post_named.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dot_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/native_rows_call.lm2	4	4	3050	2637	186954	Names Printer Thread
+program lmx-dev/kernel-3/tests/block_defaults.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/dot_own_thread.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/post_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_address_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/shared_ref_1.lm2	7	7	41508	11328	310710	Arena Literal Memory Names Printer Types
+program lmx-dev/kernel-3/tests/shared_ref_2.lm2	7	7	41508	11328	310710	Arena Literal Memory Names Printer Types
+program lmx-dev/kernel-3/tests/shared_ref_3.lm2	7	7	41508	11328	310710	Arena Literal Memory Names Printer Types
+program lmx-dev/kernel-3/tests/array_literal_call_and.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_literal_call_loop.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_of_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/platform_names_linux.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_e067.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/book_g023.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/root_int_block.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/dot_import.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_int_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_undelivered.lm2	6	6	2454	1751	273669	Graph Message Thread Types
+program lmx-dev/kernel-3/tests/post_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_catch.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/shared_ref_4.lm2	7	7	41508	11328	310710	Arena Literal Memory Names Printer Types
+program lmx-dev/kernel-3/programs/root_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_call_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_graphs.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book_e085.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book_e087.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_signs.lm2	0	0	0	0	0	
+program lmx-dev/libraries/number/tests/decimal_ops.lm2	0	0	0	0	0	
+program lmx-dev/libraries/number/tests/decimal_values.lm2	0	0	0	0	0	
+program lmx-dev/libraries/number/tests/decimal_compare.lm2	0	0	0	0	0	
+program lmx-dev/libraries/number/tests/power_check.lm2	0	0	0	0	0	
+program lmx-dev/libraries/number/tests/operator_branches.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_dot_seven.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_timeout.lm2	3	3	607	360	175148	Exchange Thread
+program lmx-dev/kernel-3/programs/root_kernel_name.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_compare_signs.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/group_return_not_written.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/nil_not_written.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/catalogue_calls_start.lm2	30	30	86550	60882	2763839	Catalogue L1Graph LowerOut Memory Message Modifiers Names Platform Printer Recipe RuntimeRecords Thread Tool Types Unit Walk
+program lmx-dev/kernel-3/tests/rows_interpreted.lm2	15	15	21254	12645	1651632	Graph Interpreter Literal Memory Names NativeRows Platform Printer Thread Types
+program lmx-dev/kernel-3/programs/kw_dot.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/kw_dot_compound.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/kw_bare.lm2	2	2	296	0	97720	Thread
+program lmx-dev/kernel-3/programs/kw_bare_compound.lm2	2	2	296	0	97720	Thread
+program lmx-dev/kernel-3/tests/at_group_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/lmx_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_catch_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/model_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/hex_reader.lm2	2	2	1739	1078	53444	Memory
+program lmx-dev/kernel-3/tests/decimal_beside_int.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/choose_kept_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sizeof_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/piece_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/dot_os_member.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_example_103.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_array_element.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_array_formal.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_body_reads.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_formal_argument.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_formal_condition.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_formal_local.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_return_and_named.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/type_word_places.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/tests/post_actual_fails.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/post_interpreted.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/linear_grouping.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_book_e072.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_through.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_word_names.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_open_wait.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/memory_returned.lm2	12	12	24869	9210	5221803	Exchange Memory Thread Walk
+program lmx-dev/kernel-3/tests/local_decimal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_word_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/path_through_root.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/linear_own.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_through_own.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_several.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/decimal_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_place_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_case_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_nine.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/post_made_inside.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/type_of_primitive.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_lines.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_loops.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_locals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_arrays.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_return.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_turns.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_for.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_until.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_from_int.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_from_double_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_written_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/thread_names.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/post_main.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/post_main_fails.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/decimal_int_sign.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/power_signs.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/bare_call.lm2	1	1	321	0	29332	Platform
+program lmx-dev/kernel-3/programs/bare_path.lm2	1	1	725	0	77428	Exchange
+program lmx-dev/kernel-3/programs/bare_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/layout_import.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_until_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_for_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_until_none.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_until_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/bare_thread_path.lm2	2	2	296	0	97720	Thread
+program lmx-dev/kernel-3/tests/power_fold.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/power_fold_constants.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/power_real.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_until_fence.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_until_method.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/door_turns.lm2	8	8	4824	1393	262708	Door Memory Thread
+program lmx-dev/kernel-3/tests/single/double_dpow_L.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/control_calls_single_c04.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/control_calls_single_c20.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/single/control_calls_single_c21.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_bare_operands.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/power_exponent_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catalogue_text.lm2	18	18	65979	47238	2298233	Catalogue L1Graph LowerOut Memory Message Ownership Platform RuntimeRecords Thread Types Unit Walk
+program lmx-dev/kernel-3/tests/post_bare_number.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/post_ends_native.lm2	3	3	570	360	127052	Platform Thread
+program lmx-dev/kernel-3/tests/post_ends_turn.lm2	3	3	570	360	127052	Platform Thread
+program lmx-dev/kernel-3/tests/pointer_field_initial.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_from_actual.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/array_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/array_pointer_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/collect_waits.lm2	13	13	12124	5518	510980	Collection Door Memory Message Ownership Thread Types
+program lmx-dev/kernel-3/tests/array_links_copy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/iterate_book.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/iterate_twice.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/decimal_text.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_print.lm2	14	14	53333	10761	1031876	Arena Builder Memory Platform Reader Records Types Writer
+program lmx-dev/kernel-3/programs/interpreter_decimal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/interpreter_decimal_no_package.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_given_back.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/made_reach.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/array_pointer_null.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sizeof_pointed.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_fold_quantum.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_field_minus.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_block_length.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_inputs.lm2	11	11	15145	8692	1458594	Interpreter L1Graph Memory Static Thread
+program lmx-dev/kernel-3/tests/iterate_named.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/post_native_made.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/type_of_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_pointers.lm2	13	13	16055	8692	1536786	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/root_list_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_place_formal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_place_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/sqlite_purchases.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/sqlite_examples.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_add.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_type_array.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_type_keep.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/named_lookup.lm2	8	8	12517	6801	1885756	Names Platform Printer Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_records.lm2	12	12	13447	8380	1465788	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_signatures.lm2	15	14	19496	11624	3098227	Interpreter L1Graph Memory Names Platform Shape Static Thread Walk
+program lmx-dev/kernel-3/programs/root_field_index.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_field_copy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/sqlite_methods.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_print.lm2	14	14	44245	10462	946022	Arena Builder GraphTransfer Memory Message Platform Reader Types Writer
+program lmx-dev/kernel-3/tests/bigint_method_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_into_int.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_into_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_block_of_structure.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_cast_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/atoms_in_graph.lm2	28	33	51050	13267	979659	Arena Builder Document GraphWalk LowerOut Memory Platform Printer Reader Types
+program lmx-dev/kernel-3/tests/interpreter_bare.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_sizes.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_reach.lm2	19	19	20249	11624	1739935	Arena Graph Interpreter L1Graph Memory Message Ownership Platform Static Thread Types
+program lmx-dev/kernel-3/tests/interpreter_zero.lm2	11	11	13265	8380	1439066	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/programs/backup_busy.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/each_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/each_by_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_each.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_unresolved_dot.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/root_unresolved_dot_known.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/turn_lent_ground.lm2	32	32	37131	19997	890553	Calls Clock Deliver Executor Graph Message Ownership Platform Post RunningLane Schedule Thread Types
+program lmx-dev/kernel-3/tests/array_computed.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/level_wide.lm2	19	20	55941	19790	2071701	Arena Builder Document Graph Interpreter Literal Memory Names Platform Printer Reader Types
+program lmx-dev/kernel-3/tests/interpreter_index.lm2	13	13	14336	9121	1474795	Graph Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_heads.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_sizeof.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/array_two_axes_index.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_through.lm2	13	13	14336	9121	1474795	Graph Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_kept.lm2	16	16	24894	12830	1689642	Interpreter L1Graph Memory Names Platform Records Static Thread Types
+program lmx-dev/kernel-3/tests/os_native_rows.lm2	10	10	44721	12421	366519	Arena Literal Memory Names NativeRows Printer Tables Target Types
+program lmx-dev/kernel-3/tests/root_e099.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_group_count.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_group_next.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_group_swap.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_group_three.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_group_twice.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_owner.lm2	11	11	13265	8380	1439066	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/root_book_p_e099.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_named_group.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_parent.lm2	15	15	18487	10823	1508841	Graph Interpreter L1Graph Memory Message Ownership Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_stopped.lm2	19	21	21968	10333	1788317	Graph Interpreter L1Graph Memory Message Platform Static Thread Types
+program lmx-dev/kernel-3/tests/refused_named_line.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_signs.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_add_sub.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_mul.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_divide.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_compare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_unary_place.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_int_beside.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_methods.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/bigint_power.lm2	0	0	0	0	0	
+program lmx-dev/libraries/crypto/tests/sodium_vectors.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_three_axes.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/c_rows_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/iterate_square.lm2	1	1	115	0	29332	Platform
+program lmx-dev/kernel-3/tests/refused_iterate_line.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_iterate_seven.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/owner_lent.lm2	4	4	1921	855	159100	Literal Memory Thread
+program lmx-dev/kernel-3/tests/owner_given.lm2	5	5	4122	1167	207960	Literal Memory Thread
+program lmx-dev/kernel-3/tests/interpreter_alias.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_live.lm2	13	13	19396	11771	1579737	Graph Interpreter Literal Memory Names Platform Printer Thread Types
+program lmx-dev/kernel-3/tests/interpreter_standing.lm2	15	17	37717	10315	1606124	Collection Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_turns_hold.lm2	14	14	11778	9133	507708	Clock InterpreterPost L1Graph Memory Message Names Printer Thread Turn Types
+program lmx-dev/kernel-3/programs/interpreter_bigint.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/square_forms.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_file.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_number.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/bigint_integers.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/path_written_head.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_context.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/copy_path_inside.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/copy_path_outside.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/copy_path_block.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/c_call_strcmp.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/c_call_strstr.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_printf_int.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_printf_char.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_snprintf.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_fflush.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_atomic_store_4.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_atomic_load_4.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_compare_strcmp.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_compare_strstr.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_taken_assigned.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_taken_returned.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_printf_double.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_taken_input.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_call_taken_pointee.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_fraction_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_listed_structures.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_lent.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/context_middle.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_context_middle.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_chain.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_context_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_e120.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_e121.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_forms.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_told.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_sys.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/refused_path_address_record.lm2	1	1	0	0	26722	Memory
+program lmx-dev/kernel-3/tests/refused_path_address_structure.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_copy.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/copy_merge_frame.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_code_address.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decl_zero_method.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sys_priority.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/real_suffix_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/real_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/to_lmx_fresh.lm2	5	5	37902	8916	257816	Arena Memory Thread Types
+program lmx-dev/kernel-3/tests/interpreter_over_text.lm2	10	10	14867	8692	1431872	Interpreter L1Graph Memory Static Thread
+program lmx-dev/kernel-3/tests/interpreter_alias_chain.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/c_call_platforms.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/point_numerals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/decimal_point_numerals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sizeof_told.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/pointer_path_nested.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/pointer_path_other_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_forest.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_groups.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/computed_step.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_computed_after_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_computed_no_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_computed_step.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/stale_int.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_bump.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_zero.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_twice.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_loop.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_actual.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_whole.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/c_type_place.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/stale_interp.lm2	14	14	16170	8692	1566118	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_fill.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/context_by_address.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_callback_same_name.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_context_generic.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_forward.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_chain_through.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_chain_line.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/copy_path_stored.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/interpreter_steps.lm2	12	12	13447	8380	1465788	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/programs/interpreter_number_steps.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/to_lmx_forward.lm2	3	3	733	360	124442	Memory Thread
+program lmx-dev/kernel-3/tests/context_missing_unused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_missing_used.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/context_two_in_group.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/through_kernel.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/cast_address_width.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_method.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_no_value.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/registration_walk.lm2	10	10	8660	5696	318974	Graph Message Names Reparent Thread
+program lmx-dev/kernel-3/tests/interpreter_context_type.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_slot_view.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/view_slots_translated.lm2	6	6	5951	2447	1769102	Literal Memory Names Thread Walk
+program lmx-dev/kernel-3/tests/translate_own_initial.lm2	5	5	2199	855	185822	Literal Memory Thread
+program lmx-dev/kernel-3/programs/bigint_element_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/bigint_element_interpreted.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/refused_return_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_path.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/to_lmx_nested_refused.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/called_reads.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/not_ready.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/not_ready_later.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/translate_not_ready.lm2	5	5	2199	855	185822	Literal Memory Thread
+program lmx-dev/kernel-3/tests/top_level_rows.lm2	7	7	9115	2483	1791992	Memory Names Tables Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_handed.lm2	11	11	18805	9960	2953734	Interpreter Memory Names Tables Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_element_type.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/programs/dot_package.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/refused_dot_package_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/refused_dot_package_method.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_sign_type.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_suffix_type.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_control_words.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/ring_of_one.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ring_of_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ring_descendant.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ring_goes.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/change_parent_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ring_of_one_book.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_wide_operands.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/programs/book/e064.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e065.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e066.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e067.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e068.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e069.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e070.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e071.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e072.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e073.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e075.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e076.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e079_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e082.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e083.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e084.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e085.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e087.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e088.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e089.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e090.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e091.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e091_iterate.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e092.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e095.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e096.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e097.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e098.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e100.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e101.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e102.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e103.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e105.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e106.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e107.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e109.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e110.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e111.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e116.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e117.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e118.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e119.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e120.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e121.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e123.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e124.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g007.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g008.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g009.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g011.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g012.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g013.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g014.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g015.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g016.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g023.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g024.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g030.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g031.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g032.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g034.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g044.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g047.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g049.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g060.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g061.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g062.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/g063.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e067_remaining.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e072_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e076_normal.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e079_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e080_nocall.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e081_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e081_noconst.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e092_checked.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e099_elements.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e099_nothrows.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e101_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e103_names.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e106_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e109_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e112_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e115_alone.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_e124_f.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_g008_char.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_g042_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_g044_value.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/p_g047_values.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_called_pointer.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/named_blocks.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_named_blocks.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/refused_named_block_several.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_named_block_side.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_named_block_ring.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_named_block_empty.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_named_block_place.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_widths.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/interpreter_loops_in_row.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/named_blocks_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_named_blocks_read.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/real_signs.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/real_decimal_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/interpreter_power.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_calls.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/c_call_one_actual.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/stale_computed.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/big_numeral_without_place.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/c_pointer_result.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_name_value.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/programs/mcp_message.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/block_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_block_path.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/callback_graph.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/callback_foreign.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/callback_plain.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_callback_hidden.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e115.lm2	1	0	0	0	73729	Tool
+program lmx-dev/kernel-3/tests/package_dot_shadow.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/nil_zero.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/nil_explicit.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/nil_omitted_again.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/programs/book/e074.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_pointers.lm2	70	114	176057	69216	19316578	Arrays Builder Calls L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/own_name_hides.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/address_handed.lm2	1	0	0	0	9122	Calls
+program lmx-dev/kernel-3/tests/refused_address_kept.lm2	1	0	0	0	9122	Calls
+program lmx-dev/kernel-3/tests/refused_address_to_c.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/cell_store.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/from_lmx_after_refusal.lm2	8	9	10026	6329	348176	Literal Memory Names Printer Thread
+program lmx-dev/kernel-3/tests/owner_entered.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_owner_entered.lm2	14	14	16170	8692	1566118	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/mf01.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf02.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf03.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf04.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf05.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf06.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf07.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf08.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf09.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf10.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf11.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf12.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf13.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf14.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf15.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf16.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/mf17.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/own_input_kept.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/catch_returns.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/own_input_shared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/c_nested_call.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/c_macro_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/left_out_by_address.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_native.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/interpreter_ambiguous_input.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/root_climb.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_parent_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/door_road.lm2	2	2	455	360	97720	Thread
+program lmx-dev/kernel-3/tests/interpreter_slot_replaced.lm2	12	12	19508	12018	3034280	Interpreter Memory Names Printer Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_method_replaced.lm2	12	12	19508	12018	3034280	Interpreter Memory Names Printer Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_cell_next_turn.lm2	10	10	16913	9741	2945046	Interpreter Memory Names Thread Walk
+program lmx-dev/kernel-3/tests/interpreter_context_next_turn.lm2	14	15	25991	14191	3156309	Interpreter Memory Names Records Thread Types Walk
+program lmx-dev/kernel-3/tests/package_file_root.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/package_file_bare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/package_rows.lm2	5	5	5454	4010	74558	Catalogue LowerOut Memory
+program lmx-dev/kernel-3/tests/package_file_text.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/root_running.lm2	1	1	933	849	9122	Calls
+program lmx-dev/kernel-3/tests/repeated_local.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_local_three.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_local_inner.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_local_bare_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_local_bare_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_local_no_such.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_repeated_names.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/own_iterate_book.lm2	15	17	28696	15916	3155016	Interpreter Memory Names Platform Records Tables Thread Types Walk
+program lmx-dev/kernel-3/tests/sljit_fields.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/c_signed_call.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/repeated_input_position.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_input_named.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_input_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_input_bare_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_input_bare_named.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_repeated_inputs.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/repeated_default_both.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_default_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_default_one.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_default_running.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_repeated_default.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/default_named_one.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_owner_read.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_owner_given.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_owner_write.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_owner_deep.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/repeated_owner_bare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_repeated_owner.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/sljit_addresses.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/l2_gap_run.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/l2_gap_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/l2_gap_cfield.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/l2_gap_index.lm2	2	2	74	0	53444	Memory
+program lmx-dev/kernel-3/tests/l2_gap_sizeof.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/automatic_common.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sys_name_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sys_name_cyrillic.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sys_name_declared.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_sys_name.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/l2_gap_element.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/named_graph.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/letter_graph.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/built_graph.lm2	5	5	1314	495	493392	Builder Document Reader Thread
+program lmx-dev/kernel-3/tests/thread_graph.lm2	1	1	0	0	48860	Thread
+program lmx-dev/kernel-3/tests/getter_call.lm2	2	2	2201	312	97720	Thread
+program lmx-dev/kernel-3/tests/getter_through.lm2	2	2	2201	312	97720	Thread
+program lmx-dev/kernel-3/tests/getter_handed.lm2	1	1	2201	312	48860	Thread
+program lmx-dev/kernel-3/tests/named_graph_struct.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_dynamic_fits.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_dynamic_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_sys.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_db.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_deep.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_nearer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_root.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_above.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_below.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_beside.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_import_order.lm2	11	11	13265	8380	1439066	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/required_caught.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_callee_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_twice_bracketed.lm2	15	16	24213	10692	3211591	Interpreter Literal Memory Names Platform Records Static Thread Types Walk
+program lmx-dev/kernel-3/tests/sljit_sizes.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/import_at_outer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_outer_type.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/declaration_actual_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/declaration_actual_03a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/declaration_actual_03b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_declaration_actual.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_store_table.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_required.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/compare_only.lm2	2	2	589	0	97720	Thread
+program lmx-dev/kernel-3/tests/compare_returned.lm2	2	2	589	0	97720	Thread
+program lmx-dev/kernel-3/tests/compare_stepped.lm2	2	2	589	0	97720	Thread
+program lmx-dev/kernel-3/tests/signature_array_result.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signature_array_result_plain.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signature_array_result_wrapped.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/signature_array_result_call.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s2402_01b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s1913_04a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s1913_04b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s2575_01b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_bare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0193_03a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0193_03b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0217_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0286_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0350_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0350_01b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0350_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0350_02b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0376_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0376_01b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0482_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0482_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0482_03a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0482_03b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0525_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0560_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0653_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0653_02b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g0653_03a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g1081_03a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g1180_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g1180_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g1225_01a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_g1225_02a.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_length_s0056_01c.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/type_of_places.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2	12	12	5186	2625	786265	Builder Memory Platform Reader Thread Writer
+program lmx-dev/kernel-3/tests/reader_heads_code.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_child_below.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/import_at_child_above.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_import_child.lm2	11	11	13265	8380	1439066	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/leap_two_frames.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_nested.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_expression.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_required.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_outward.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_uncaught.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_loop_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/leap_hidden.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac01_five_for_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac02_seven_for_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac03_six_for_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac04_nested_written.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac05_assign_five.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac06_assign_six.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac07_open_three_five.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/array_count_interpreter.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/ac08_first_unwritten_first.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac09_three_correct_then_refused.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac10_two_refusals.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac11_three_correct.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac12_stale_note.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac12c_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac13_stale_note.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac13c_control.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/ac08b_first_note_first.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/label_vertical.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/label_brackets.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/label_line.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_label.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/include_dot.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_import.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_bare.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_third.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_ring.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_unseen.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_two.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_package.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_package_unseen.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_package_own.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/include_package_folder.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_books.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/interpreter_deferred.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/sljit_carried.lm2	69	113	175128	68721	19281920	Arrays Builder Calls L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/name_quoted_local_plain.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/name_quoted_local_quoted.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/name_quoted_input.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/name_quoted_method.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/name_quoted_field.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s0056_01d.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/book_s0056_03b.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/interpreter_const.lm2	12	12	15466	8692	1487926	Interpreter L1Graph Memory Platform Static Thread
+program lmx-dev/kernel-3/tests/const_binding.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_const_inside.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_const_outside.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_const_pointer.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/refused_name_words.lm2	6	6	2314	855	215154	Literal Memory Platform Thread
+program lmx-dev/kernel-3/tests/cast_string_braces.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/return_string_braces.lm2	12	13	17470	9741	3044296	Interpreter Memory Names Platform Static Thread Walk
+program lmx-dev/kernel-3/tests/bigint_block.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/sljit_procedures.lm2	73	118	186562	78038	20433883	Arrays Builder Calls Graph Interpreter L1CName L1Graph Literal Memory Names Numbers Printer Records Static Thread Tool Types Walk WalkText
+program lmx-dev/kernel-3/tests/deferred_iterator.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/deferred_loop.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/deferred_loop_first.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/deferred_once_twin.lm2	0	0	0	0	0	
+program lmx-dev/kernel-3/tests/record_under_import.lm2	0	0	0	0	0	
+table (all programs together)	499	703	1213339	560534	47120436	Admission Arena Arrays Builder CDoor Callback Calls Catalogue Checkpoint Child Clock Collection CommonTable ConversionIndex ConversionTable Deliver Document Door Exchange Executor ExecutorMail Graph G

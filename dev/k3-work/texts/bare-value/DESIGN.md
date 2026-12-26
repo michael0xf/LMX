@@ -1,6 +1,6 @@
 # A value read through a bare `:@`, in compiled code (mac-opus, 26 December 2026)
 
-Plan item 37, slices 5–8 of [the page of `fable_pc`](../../../k3-actors/fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md), whose rule the author approved the same day and the book holds (`html/LMX_semantics.en.md`, 9.1.4, the paragraph «A value read through a step by name»). Over the join of 224 (34ffc4039) after my four parts. Nothing is written in the kernel yet.
+Plan item 37, slices 5–8 of [the page of `fable_pc`](../../../k3-actors/fable/COMPILED-CODE-AND-THE-GRAPH-20261224.md), whose rule the author approved the same day and the book holds (`html/LMX_semantics.en.md`, 9.1.4, the paragraph «A value read through a step by name»). Over the join of 224 (34ffc4039) after my four parts. Slices A and B are written (`apply.py`).
 
 **What stands.** `fifth` built the search: `Names\arena_structure_bytes_count\held` finds the slot of the one field of a name, and `Walk\state_unknown_path_to_int` writes a path of such steps. A field that is no Structure ends with «a value read through a step by name is not written yet», when the program runs.
 
@@ -21,4 +21,8 @@ Plan item 37, slices 5–8 of [the page of `fable_pc`](../../../k3-actors/fable/
 
 **What must not change.** A program that has no such step: its C is the same byte for byte, the kernel's own among them. A store through a bare `:@` stays refused: the page does not order it.
 
-**To be asked before slice B is written.** The table says whether a pair is admitted, but its rows have no converter («not authored yet»). For the pairs of the closed set the conversion is that of C, and a method of the kernel has to do it by the two TYPEs; whether one stands already in the interpreter is the first thing to look for.
+**State, 26 December, 19:15.** Slices A and B are one part: a declaration, an assignment, a result and an input of an arithmetic TYPE take a value found by name; its own TYPE or one that the table of the running arena routes. Eight rows of eight by the second generation. The kernel had no method that converts a value while a program runs, so `Names\arena_from_value_into_place` does it as C would. Between two integers of which the table says nothing (`longlong` has no rank there) the conversion is the built-in one of the book, 2.6.
+
+Slice C has a row that waits for it: s1406/01a of `cloud-fable-3`, `return: item\n > 0` with `item :@`; `fifth` left it to this part. Until C is written such an operand is refused, with the words «The TYPE `lmx` (a link) in this operation is not written yet».
+
+Not proved yet: the generations by the usual script, the neighbours, the interpreter's answers to the eight programs. A pointer place that receives an address found by name is not in A.

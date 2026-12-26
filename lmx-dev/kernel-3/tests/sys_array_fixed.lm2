@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# sys_array_fixed.lm2 (coder, 26 December 2026): a fixed Array refuses sys.resize with words and ends by abort (LMX_semantics, Arrays)
+SysArrayFixed:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        sys.resize(a, 5)
+        return: 0
+    ---

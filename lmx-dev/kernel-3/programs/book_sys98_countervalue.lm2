@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# book_sys98_countervalue: html/operators/sys.en.md:98, the answer of the text is 1
+CounterValue:
+    present :int
+    count :int
+    return: int
+    read:
+        return: present ? count : 42
+BOOK_SYS98_COUNTERVALUE:
+    return: int
+    run:
+        zero :int CounterValue\read(1 0)
+        seven :int CounterValue\read(1 7)
+        missing :int CounterValue\read(0 0)
+        return: (zero = 0 && seven = 7 && missing = 42 ? 1 : 0)

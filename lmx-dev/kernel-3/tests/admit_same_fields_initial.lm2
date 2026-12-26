@@ -1,0 +1,14 @@
+# admit_same_fields_initial.lm2 (coder, 26 December 2026): a Structure with the Model's fields is admitted as the initial value of a local `p :@Model`
+RefusedSameFieldsInitial:
+    import: @layout
+    Model:
+        n :int 7
+    Same:
+        n :int 7
+    Holder:
+        link :@Model 0
+    ---
+    return: int
+    run:
+        p :@Model @Same
+        return: p\n - 7

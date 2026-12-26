@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# sys_array_grow.lm2 (coder, 26 December 2026): sys.resize, sys.reserve and sys.capacity on a dynamic Array: the length changes, the elements that stay keep their values, reserve keeps the
+# length (html/operators/sys.en.md)
+SysArrayGrow:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        sys.resize(a, 5)
+        if: length(a) != 5
+            return: 1
+        if: a[0] != 1 || a[2] != 3
+            return: 2
+        a[4] := 9
+        sys.resize(a, 2)
+        if: length(a) != 2 || a[1] != 2
+            return: 3
+        sys.reserve(a, 100)
+        if: length(a) != 2 || sys.capacity(a) < 100
+            return: 4
+        if: a[0] != 1 || a[1] != 2
+            return: 5
+        sys.resize(a, 4)
+        if: length(a) != 4 || a[1] != 2
+            return: 6
+        return: 0
+    ---

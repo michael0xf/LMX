@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# book_grammar815_width: html/LMX_grammar.en.md:815, the answer of the text is 85
+Width: 8 + 2
+
+Height: 3 + 1
+
+Area: Width * Height
+
+Calculation:
+    return: int
+    run:
+        return: 2 * Area + 5
+BOOK_GRAMMAR815_WIDTH:
+    return: int
+    run:
+        return: Calculation\run()

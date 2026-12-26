@@ -292,8 +292,12 @@ immutable:
                         scalar_name :@KernelLmx L1Graph\cell_name\lookup(arena entry)
                         if: stated = 0
                             refusal\refuse(rule\scalar(), scalar_name)
+                            Memory\address\free(out)
+                            out := 0
                             return: 0
                         if: scalar_check\write(arena scalar_name stated) != 0
+                            Memory\address\free(out)
+                            out := 0
                             return: 0
                         m := m + 1U
                         entry := L1Headers\cells\nth(arena registry m)

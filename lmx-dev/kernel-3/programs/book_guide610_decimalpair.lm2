@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# book_guide610_decimalpair: html/LMX_semantics_guide.en.md:610, the answer of the text is 74
+DecimalPair:
+    tens :int
+    units :int
+    return: int
+    encode:
+        return: 10 * tens + units
+
+Positions:
+    return: int
+    run:
+        return: DecimalPair\encode(units := 4, tens := 7)
+BOOK_GUIDE610_DECIMALPAIR:
+    return: int
+    run:
+        return: Positions\run()

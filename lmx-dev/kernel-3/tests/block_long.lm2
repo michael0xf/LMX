@@ -1,0 +1,14 @@
+# a number kept as its spelling becomes a record of double: a store into it is read
+BlockLong:
+    import: @layout
+    Box:
+        double: d := 18446744073709551616.0, e := 18446744073709551616.0
+        read:
+            return: int
+            it:
+                return: (cast: (int) (d / 9223372036854775808.0)) + (cast: (int) (e * 10.0))
+    return: int
+    run:
+        Box\e := 2.5
+        return: Box\read\it()
+end: BlockLong

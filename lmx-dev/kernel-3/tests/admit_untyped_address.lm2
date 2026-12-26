@@ -1,0 +1,26 @@
+# admit_untyped_address.lm2 (coder, 26 December 2026): an untyped address (a bare `@` place, an element of `@@`) says nothing of its Model: it is taken where the input asks `@Path`, as C takes a void pointer
+AdmitUntyped:
+    import: @layout
+    Ops:
+        frame:
+            p :@Path
+            return: int
+            seen:
+                if: p = 0
+                    return: 1
+                return: 0
+        Path:
+            n :int 4
+    return: int
+    run:
+        x :@ @AdmitUntyped\Ops\Path
+        if: AdmitUntyped\Ops\frame\seen(x) != 0
+            return: 1
+        all :@@ (cast: (@@) c.calloc(1U sizeof(@)))
+        all[0] := @AdmitUntyped\Ops\Path
+        v :int AdmitUntyped\Ops\frame\seen(all[0])
+        c.free(all)
+        if: v != 0
+            return: 2
+        return: 0
+end: AdmitUntyped

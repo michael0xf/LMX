@@ -1,0 +1,57 @@
+# an object made by `merge(@Box ())` and its prototype through the same methods: each reads and writes its own fields; the number of the check that fails
+ViewMerged:
+    import: @layout
+    Box:
+        n :int 5
+        own:
+            a :int
+            return: int
+            set:
+                \n := a
+                return: \n
+            get:
+                return: \n
+        ---
+        inner:
+            k :int 3
+            deep:
+                a :int
+                return: int
+                add:
+                    \k := \k + a
+                    return: \k * 10 + n
+        ---
+        by:
+            return: int
+            twice:
+                return: own\set(own\get() * 2)
+        ---
+        m :int 6
+    asked:
+        given :@Box
+        value :int
+        return: int
+        set:
+            return: given\own\set(value)
+        get:
+            return: given\own\get()
+        deep:
+            return: given\inner\deep\add(value)
+        twice:
+            return: given\by\twice()
+    ---
+    return: int
+    run:
+        p :@Box merge(@Box ())
+        if: asked\set(p 9) != 9 || asked\get(p 0) != 9 || p\n != 9
+            return: 1
+        if: Box\n != 5 || asked\get(@Box 0) != 5
+            return: 2
+        if: asked\set(@Box 8) != 8 || Box\n != 8 || asked\get(p 0) != 9
+            return: 3
+        if: asked\twice(p 0) != 18 || asked\twice(@Box 0) != 16 || p\n != 18 || Box\n != 16
+            return: 4
+        if: asked\deep(p 1) != 58 || asked\deep(p 1) != 68 || asked\deep(@Box 2) != 66
+            return: 5
+        return: 0
+end: ViewMerged

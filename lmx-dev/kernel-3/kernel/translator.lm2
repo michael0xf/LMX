@@ -573,6 +573,37 @@ immutable:
                     if: answer != 0 && phase = 1
                         with_unwritten :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                         with_unwritten\unwritten := unwritten
+                else:
+                    # ANYTHING ELSE STOPPED THE TRANSLATION AND SAID NOTHING: it is said here, a fault of the translator. 0 is left for no memory, where the answer is not built
+                    stopped :@KernelLmx 0
+                    if: phase = 0
+                        stopped := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysTranslateFields) / sizeof(@))
+                    else:
+                        stopped := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysCompileFields) / sizeof(@))
+                    if: stopped != 0
+                        first_entry :@KernelLmx 0
+                        if: entries != 0 && length(entries) != 0U
+                            entry_slots :@@ (cast: (@@) entries\storage)
+                            first_entry := (cast: (@KernelLmx) entry_slots[0])
+                        answer := Translator\arena_made_rule_node_to_ref_lmx\faulted(arena stopped "the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory)" first_entry)
+                    if: answer != 0
+                        blank :@SysTranslateFields (cast: (@SysTranslateFields) answer\storage)
+                        blank\l1 := 0
+                        # what the walk had told before it stopped stands first, and the unit it had begun is no answer
+                        Translator\arena_errors_kind_to_int\stamp(arena errors 11)
+                        Translator\arena_errors_kind_to_int\stamp(arena blank\errors 11)
+                        told :@KernelLmx errors
+                        if: phase = 0 && unwritten != 0
+                            Translator\arena_errors_kind_to_int\stamp(arena unwritten 15)
+                            told := Translator\arena_array_array_to_ref_lmx\joined(arena told unwritten)
+                        if: told != 0
+                            whole_list :@KernelLmx Translator\arena_array_array_to_ref_lmx\joined(arena told blank\errors)
+                            if: whole_list != 0
+                                blank\errors := whole_list
+                        if: phase = 1
+                            blank_c :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
+                            blank_c\c := 0
+                            blank_c\unwritten := unwritten
                 if: answer != 0 && phase = 1
                     with_tests :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                     with_tests\tests := tests

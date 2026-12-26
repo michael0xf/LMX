@@ -1,0 +1,21 @@
+Alias:
+    Shape:
+        n :int
+        return: int
+    Doubler :: @Shape
+    State:
+        writer :@ 0
+    ---
+    double:
+        n :int
+        return: int
+        run:
+            return: n + n
+    use:
+        return: int
+        keep:
+            Alias\State\writer := (cast: (@) @(Alias\double\run))
+            return: 0
+        run:
+            held :@Doubler (cast: (@Doubler) Alias\State\writer)
+            return: held(21)

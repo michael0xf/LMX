@@ -1,0 +1,19 @@
+# a store through the pointer is a store into the Structure
+ViewStores:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        p\m := 8
+        return: p\m * 10 + Box\m
+end: ViewStores

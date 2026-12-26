@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# book_seq5383_sumrange: html/operators/seq.en.md:5383, the answer of the text is 50
+SumRange:
+    return: int
+    run:
+        squares :[]int [1 4 9 16 25]
+        i :int 2
+        total :int 0
+        while: i < 5
+            total += squares[i]
+            i += 1
+        return: total
+BOOK_SEQ5383_SUMRANGE:
+    return: int
+    run:
+        return: SumRange\run()

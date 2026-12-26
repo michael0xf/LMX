@@ -1,0 +1,15 @@
+# what a package includes stands on the system's side as the package does: a root of the kernel is named bare here (`Arrays\…`)
+Copies:
+    import: @layout
+    Pair:
+        a :int 7
+        b :int 0
+    ---
+    made:
+        return: int
+        one:
+            item :@Pair 0
+            item := (cast: (@Pair) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(Copies\Pair))))
+            if: item = 0
+                return: 0
+            return: item\a

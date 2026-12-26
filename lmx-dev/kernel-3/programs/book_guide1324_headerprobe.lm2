@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# book_guide1324_headerprobe: html/LMX_semantics_guide.en.md:1324, the answer of the text is 2
+Data:
+    length :int 40
+    width :int 7
+
+HeaderProbe:
+    return: size_t
+    count:
+        return: length(@Data)
+BOOK_GUIDE1324_HEADERPROBE:
+    return: int
+    run:
+        return: HeaderProbe\count()

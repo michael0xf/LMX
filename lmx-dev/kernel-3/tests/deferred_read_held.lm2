@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# deferred_read_held: deferred_read without the check of parent(step), which is not written yet: two runs of the held declaration, then the read of its place: 2 (astra s1242/05a)
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    step :@
+    return: int
+    read:
+        step()
+        step()
+        return: item
+DEFERRED_READ_HELD:
+    return: int
+    run:
+        return: Keep\read(item :int Source\next())

@@ -1,0 +1,5 @@
+# A file that a package includes sees the kernel's names bare, as the package's own file does.
+IncludePackageSystem:
+    return: int
+    run:
+        return: seenpack.Start\run()

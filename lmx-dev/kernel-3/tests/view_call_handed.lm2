@@ -1,0 +1,47 @@
+# the pointer is an input, the actual is read through it
+ViewCallHanded:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        own:
+            a :int
+            return: int
+            plus:
+                return: a + n
+        ---
+        scope:
+            a :int
+            return: int
+            plus:
+                return: a + \n
+        ---
+        inner:
+            deep:
+                a :int
+                return: int
+                twice:
+                    return: a * 2
+        ---
+        two:
+            a :int
+            return: int
+            by:
+                return: addition\add(a 1)
+        ---
+        m :int 6
+    asked:
+        given :@Box
+        return: int
+        of:
+            return: given\addition\add(given\n 2)
+    return: int
+    run:
+        return: asked\of(@Box)
+end: ViewCallHanded

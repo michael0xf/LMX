@@ -28,7 +28,8 @@ include: "<stddef.h>"
 #      the words of a text record hold out of the tree's reach, the record is opaque)
 #   6  a limit written as a NUMBER: a record whose type has a fixed extent (a characters or pointer_array
 #      type with an axis of the size family; an axis of the absent_size family passes), or a declaration's
-#      type atom whose letters hold [ followed by a digit. No # fixed: escape. A named extent is obtained
+#      type atom whose letters hold [ followed by a digit. No # fixed: escape in a source. A number that is no ceiling (an exact count, `actuals :[2]@` for the two actuals of one call) is judged in the
+#      list beside the gate with its reason: the gate looks for CEILINGS, numbers that cut what may be longer. A named extent is obtained
 #      at run and passes — and the spelling :[limit] is refused by the reader as not written yet, so no
 #      named extent reaches the tree today. Also: an extent written as a number in the square of a TYPE (the TYPE of a declaration, or a
 #      head that is a TYPE) and every fixed extent above are asked of the kernel and the tool only: in a test (LMX_GATE_TEST)
@@ -591,6 +592,8 @@ FormGate:
                             findings := findings + 1
                             # the path is the chain: chain[0..depth], the current path of visited names
                             FormGate\row_names_size_name_to_int\said(row chain (depth + 1U) shown)
+                            if: row = 6
+                                sys.platform\text\line("to be judged: a number written in a TYPE")
                         if: vcode = 1
                             pushed :@KernelLmx held_value
                             child_in_path :int in_path

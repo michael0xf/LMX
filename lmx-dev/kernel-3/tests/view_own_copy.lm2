@@ -1,0 +1,47 @@
+# one method, two Structures of one Model: the prototype and a copy of it; each call reads the fields of the one its pointer holds, and its write stays in the call
+ViewOwnCopy:
+    import: @layout
+    Box:
+        n :int 5
+        own:
+            a :int
+            return: int
+            plus:
+                return: a + n
+            put:
+                n := a
+                return: 0
+        ---
+        m :int 6
+    asked:
+        given :@Box
+        return: int
+        of:
+            return: given\own\plus(2)
+        ---
+    stored:
+        given :@Box
+        return: int
+        of:
+            return: given\own\put(1)
+        ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        other :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: other = 0
+            return: 89
+        copied :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena other (cast: (@KernelLmx) (cast: (@) @Box)) 0)
+        if: copied = 0
+            return: 90
+        p :@Box (cast: (@Box) (cast: (@) copied))
+        cells :@@ (cast: (@@) copied\storage)
+        held :@int (cast: (@int) cells[0])
+        held@ := 7
+        if: asked\of(p) != 9
+            return: asked\of(p)
+        if: asked\of(@Box) != 7
+            return: 91
+        stored\of(p)
+        return: held@ * 10 + Box\n
+end: ViewOwnCopy

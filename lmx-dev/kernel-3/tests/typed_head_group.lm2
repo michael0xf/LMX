@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# opus's text (26 December): a written group with a one-letter name, written through, and the emitter in the product
+TypedHeadGroup:
+    import: @layout
+    return: int
+    run:
+        S :@ (
+            a :int 5
+        )
+        S\a := 9
+        fault :int 0
+        if: fault != 0
+            code :@ SljitUnit\compile\made(0 "x" @fault)
+        return: 0

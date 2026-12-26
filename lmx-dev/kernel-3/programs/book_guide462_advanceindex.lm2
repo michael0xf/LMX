@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# book_guide462_advanceindex: html/LMX_semantics_guide.en.md:462, the answer of the text is 123
+AdvanceIndex:
+    return: int
+    run:
+        values :[]int [2 7]
+        i :int 0
+        old :int values[i++]++
+        return: 100 * i + 10 * old + values[0]
+BOOK_GUIDE462_ADVANCEINDEX:
+    return: int
+    run:
+        return: AdvanceIndex\run()

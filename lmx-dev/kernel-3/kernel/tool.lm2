@@ -216,6 +216,8 @@ immutable:
             listed :@KernelArena
             packages :@KernelLmx
             folders :@KernelLmx
+            # the files laid already, one a line, across the passes
+            seen :@LowerText
             settled_out :@size_t
             return: int
             # THE INCLUDED SOURCES (the author, 25 December: an included file is a Structure named by the file, reached from the frame): every `include: "x.lm2"` of the cells of root from
@@ -223,9 +225,6 @@ immutable:
             # A path is relative to the folder of the file that writes it: the program's for its cells (from program_from); for a joined folder, the one folder of the recipe that has it.
             # 0; 3 memory; 9 refused and told
             laid:
-                seen :@LowerText LowerOut\to_ref_text\new()
-                if: seen = 0
-                    return: 3
                 # the cells before the program's are of joined folders, whose file is not told; the program's are beside its file
                 joined :size_t program_from
                 if: joined < first
@@ -250,7 +249,6 @@ immutable:
                     k := k + 1U
                 if: code = 0
                     code := Tool\arena_structure_include_to_int\followed(arena root root joined end program_path Tool\path_to_size_t\folder(program_path) sources_folder program_path listed packages folders seen settled_out)
-                LowerOut\text_to_int\release(seen)
                 return: code
         ---
         path_count_to_size_t:
@@ -867,6 +865,9 @@ immutable:
                 part :int 0
                 # the cells of the root from here are followed for includes: the packages, the folders and the program
                 include_from :size_t 0U
+                seen_includes :@LowerText LowerOut\to_ref_text\new()
+                if: seen_includes = 0
+                    return: 3
                 wraps :@LowerText LowerOut\to_ref_text\new()
                 if: wraps = 0
                     return: 3
@@ -922,6 +923,11 @@ immutable:
                                 if: gone != 0
                                     return: gone
                                 k := k + 1U
+                            # what the packages include is of the system's side, as they are: laid before the boundary
+                            if: root != 0
+                                package_code :int Tool\arena_root_include_to_int\laid(arena root include_from (length(root)) sources_folder program_path listed packages folders seen_includes settled_out)
+                                if: package_code != 0
+                                    return: package_code
                         continue
                     # the line of the refusal is told in the one text, as the index of the files counts
                     counted :size_t 0U
@@ -969,7 +975,7 @@ immutable:
                     Document\document\close(program_refused)
                     return: 9
                 settled_out@ := settled_out@ + settled
-                laid_code :int Tool\arena_root_include_to_int\laid(arena root include_from before_out@ sources_folder program_path listed packages folders settled_out)
+                laid_code :int Tool\arena_root_include_to_int\laid(arena root (before_out@) (before_out@) sources_folder program_path listed packages folders seen_includes settled_out)
                 if: laid_code != 0
                     return: laid_code
                 root_out@ := root

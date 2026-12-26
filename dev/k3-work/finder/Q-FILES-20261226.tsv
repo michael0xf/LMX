@@ -1,0 +1,13 @@
+q_file	main_line_NEW	lines_NEW	lines_OLD-3	lines_EXTRA-6-11DEC	note
+q/coder-self-answers-20261212.md	22	22,23,24,25,26,27,28,29,30	27,47	2,3,4,5	12 Dec type-counts replies 1st–11th; 6 Dec (OLD-3:47) and 8 Dec record (OLD-3:27) from OLD-3; 8 Dec «пробел возможен», 10 Dec «Изучите», 11 Dec примыкание и TinyCC — EXTRA rows (no journal entry carries them)
+q/pointer-depth-expression-20261212.md	26	25,26			12 Dec 8th reply (main) and 7th reply
+q/coder-self-answers-20261213.md	27	27,28,29			12 Dec 9th–11th replies: builder 2*3 (10th, main), cancelled rule (9th, SUPERSEDED), built-in privilege (11th)
+q/former-trees-20261221.md	нет	нет			слов автора нет (NO-DECISION row 143 is in the table for the count)
+q/imprint-and-self-build-text-20261222.md	102	102			22 Dec sys.toLmx remark, same as row 102
+q/imprint-graph-and-squares-20261221.md	107	107,142			21 Dec imprint minimal part (main, row 107); 21 Dec instruction to answer q/current questions (row 142, WORK)
+q/integer-overflow-20261217.md	134	134			16 Dec JVM limit (row 134); the 22 Nov quote is not in the map (out of the requested dates)
+q/interior-address-merge-20261217.md	нет	нет			слов автора нет (NO-DECISION row 144 is in the table for the count)
+q/operators-by-type-missing-20261223.md	72	72,73			23 Dec common type lmx (main, row 72) and decimal and double (row 73)
+q/parser-or-builder-groups-expressions-20261218.md	117	117			18 Dec parser builds its material (row 117)
+q/power-numeric-contract-20261222.md	52	52			23 Dec operator implementation chosen by type (row 52)
+q/program-creates-thread-20261223.md	63	63			23 Dec program creates a Thread (row 63)

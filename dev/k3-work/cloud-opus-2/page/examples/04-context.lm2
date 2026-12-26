@@ -1,0 +1,16 @@
+# The caller gives a context value | Значение из контекста вызывающего
+Library:
+    x :int 10
+    Reader:
+        return: int
+        lexical:
+            return: x
+        fromCaller:
+            context: x :int
+            return: x
+Caller:
+    return: int
+    run:
+        x :int 21
+        return: 100 * Library\Reader\lexical() + Library\Reader\fromCaller()
+c.printf("%d\n" Caller\run())

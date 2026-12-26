@@ -1,0 +1,6 @@
+# A loop with no end: the page stops it | Цикл без конца: страница его остановит
+n :int 0
+while: 1
+    n += 1
+    if: n % 50000 = 0
+        c.printf("%d\n" n)

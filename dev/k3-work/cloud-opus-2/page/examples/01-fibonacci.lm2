@@ -1,0 +1,12 @@
+# Recursion: Fibonacci numbers | Рекурсия: числа Фибоначчи
+Fib:
+    n :int
+    return: int
+    of:
+        if: n < 2
+            return: n
+        return: Fib\of(n - 1) + Fib\of(n - 2)
+i :int 0
+while: i <= 15
+    c.printf("fib(%d) = %d\n" i Fib\of(i))
+    i += 5

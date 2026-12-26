@@ -7,7 +7,9 @@ export class Exit { constructor(code) { this.code = code; } }
 export class System {
     // args: the words of the start; files: { path: string | Uint8Array }; self: the path of the running binary, which /proc/self/exe names;
     // out(bytes, descriptor): what the program writes to 1 and 2; input: the bytes of the standard input
-    constructor({ args, files = {}, self = '/lmx', out, input = new Uint8Array(0), env = [] }) {
+    constructor(given) { this.begin(given); }
+    // the same system for another start: nothing of the one before stays
+    begin({ args, files = {}, self = '/lmx', out, input = new Uint8Array(0), env = [] }) {
         this.args = args.map(a => text.encode(a + '\0'));
         this.env = env.map(a => text.encode(a + '\0'));
         this.out = out;
@@ -24,6 +26,8 @@ export class System {
         this.nodes.set(path, { bytes, size: bytes.length });
     }
     folder(path) { this.put(path + '/.', ''); this.nodes.delete(path + '/.'); }
+    // the node at a path; `missing(path)`, where the host sets it, may supply one that is not there (the checks give the files of the repository so)
+    at(path) { const n = this.nodes.get(path); return n && !n.unread ? n : this.missing ? this.missing(path) || n : n; }
     get(path) { const n = this.nodes.get(path); return n && n.bytes ? n.bytes.subarray(0, n.size) : undefined; }
     start(instance) {
         this.memory = instance.exports.memory;
@@ -95,7 +99,8 @@ export class System {
                 s.bytes(at, 24).fill(0);
                 s.view.setUint8(at, !h.node ? 2 : h.node.folder ? 3 : 4);
                 s.view.setUint16(at + 2, h.append ? 1 : 0, true);
-                s.view.setBigUint64(at + 8, 0x1fffffffn, true);
+                // the three standard streams cannot be sought in: by that the libc knows a terminal, and hands over each line as it ends
+                s.view.setBigUint64(at + 8, h.node ? 0x1fffffffn : 0x1fffffdbn, true);
                 s.view.setBigUint64(at + 16, 0x1fffffffn, true);
                 return OK;
             },
@@ -176,7 +181,7 @@ export class System {
             },
             path_open: (base, follow, at, count, how, rights, inherited, flags, to) => {
                 const path = s.path(base, at, count);
-                let node = s.nodes.get(path);
+                let node = s.at(path);
                 if (node && (how & 5) === 5) return EXIST;
                 if (!node) {
                     if (!(how & 1)) return NOENT;
@@ -194,7 +199,7 @@ export class System {
                 s.view.setUint32(to, f, true);
                 return OK;
             },
-            path_filestat_get: (base, follow, at, count, to) => { const n = s.nodes.get(s.path(base, at, count)); return n ? s.stat(n, to) : NOENT; },
+            path_filestat_get: (base, follow, at, count, to) => { const n = s.at(s.path(base, at, count)); return n ? s.stat(n, to) : NOENT; },
             path_readlink: (base, at, count, to, room, used) => {
                 const n = s.nodes.get(s.path(base, at, count));
                 if (!n || !n.link) return n ? INVAL : NOENT;

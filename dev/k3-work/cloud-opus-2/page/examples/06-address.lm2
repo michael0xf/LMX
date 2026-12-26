@@ -1,0 +1,14 @@
+# An address outlives the call | Адрес результата живёт после вызова
+Half:
+    right :@int
+    return: @int
+    half:
+        return: @(right@ / 2)
+Keep:
+    return: int
+    run:
+        n :int 8
+        result :@int Half\half(@n)
+        n := 40
+        return: result@
+c.printf("%d\n" Keep\run())

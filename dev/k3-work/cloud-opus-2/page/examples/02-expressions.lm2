@@ -1,0 +1,9 @@
+# Named expressions: Area is computed where it is read | Именованные выражения: Area вычисляется там, где читается
+Width: 8 + 2
+Height: 3 + 1
+Area: Width * Height
+Calculation:
+    return: int
+    run:
+        return: 2 * Area + 5
+c.printf("%d\n" Calculation\run())

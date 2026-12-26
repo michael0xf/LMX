@@ -1,0 +1,12 @@
+F:
+    return: int
+    f:
+        return: 85
+N:
+    seen :int 0
+    n:
+        \seen := F\f()
+x :int 0
+while: x < 3
+    F\f()
+    x += 1

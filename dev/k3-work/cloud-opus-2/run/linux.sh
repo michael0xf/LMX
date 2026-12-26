@@ -3,7 +3,8 @@
 # A line of <folder>/linux.tsv: case, expected, the module's verdict and exit, SAME | OTHER, the exit on Linux, its words. SAME: the same exit, or the same words of a refusal.
 set -u
 if [ "${1:-}" != --one ]; then
-    RUNNER=$1 CASES=$2 OUT=$4; here=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$here/../../../.." && pwd); mkdir -p "$OUT"
+    RUNNER=$1 CASES=$2 OUT=$4; here=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$here/../../../.." && pwd); mkdir -p "$OUT"; full() { (cd "$(dirname "$1")" && printf %s/%s "$(pwd)" "$(basename "$1")"); }
+    RUNNER=$(full "$RUNNER") CASES=$(full "$CASES") OUT=$(full "$OUT"); [ -x "$RUNNER" ] && [ -d "$CASES" ] || { echo "no runner or no cases" >&2; exit 2; }
     MODULES=$(cd "$REPO" && ls lmx-dev/kernel-3/kernel/*.lm2 lmx-dev/kernel-3/tests/*.lm2 | tr '\n' ';' | sed 's/;$//'); export RUNNER CASES OUT REPO MODULES
     awk -F'\t' '$3 != "PASS" && $3 != "TRANSLATOR" { printf "%s%c%s%c%s%c%s%c%s%c", $1, 0, $2, 0, $3, 0, $4, 0, $6, 0 }' "$3" | xargs -0 -r -P "${5:-4}" -n 5 sh "$0" --one
     cat "$OUT"/*.line > "$OUT/linux.tsv"; cut -f3,5 "$OUT/linux.tsv" | sort | uniq -c; exit 0

@@ -637,7 +637,7 @@ operators:
 
 This is one ordinary body with the common argument and result rules. Ordinary calls and explicitly registered operator forms may use it. Registration associates operand sides with inputs; argument names are unrestricted. Operator notation alone requires no duplicate body or signature.
 
-The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions.
+The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions. Which type is common to a pair is given by a table of pairs that lies beside the conversion table and is ordinary LMX data; for machine types its rows are the rules of C99. A pair without a row, such as `decimal` and `double`, has no common type, and the program writes the conversion.
 
 **When does a method receive a type automatically?** Suppose it has an input `T :lmx`. If another input in the same DATA uses `T` as its type, as in `left :T`, `T: left right`, `items :[]T` or `p :@T`, the method receives the type descriptor automatically. This also works for an [ordinary call](operators/call.en.md#base-call-forms). An automatic input takes no argument position. With `return: T` alone, `T` remains an ordinary input.
 
@@ -1562,7 +1562,7 @@ Here `op` is associated with the checking Structure `checkIncrement`. After chec
 
 A stored `test:` form remains data. It runs for the corresponding `satisfies` check, in the build-test phase, or by a separate call. A nested Consumer owns its own tests; reading the graph does not run them. The association and test body remain in the graph for copying, serialization and editing.
 
-A `test` is a check stored in the graph beside what it checks. It can be run whenever a check is wanted: during `satisfies`, in the build-test phase, or by a separate call, from native code as well. So the operations themselves contain no checks. The checking Structure is an ordinary method, and a separate call is a call of it.
+A `test` is a check stored in the graph beside what it checks. It can be run whenever a check is wanted: during `satisfies`, in the build-test phase, or by a separate call, from native code as well. So the operations themselves contain no checks. A `test` may hold any code, not only checks of sources: a refusal of the translator is checked by an ordinary `test` that itself calls the parser or the translator. The checking Structure is an ordinary method, and a separate call is a call of it.
 
 <a id="admission-recipes"></a>
 ### 9.2. Using the checks
@@ -2457,7 +2457,7 @@ A source declaration `novalue :int` has no initialized payload to receive a grap
 
 Given `i :int -1` in the graph, `S\i := 0` updates the record. A separate slot operation can replace the address of an absence record with that of another valid record. For `i :int f()` the path `S\i` reaches the retained computation. It has no ready integer payload to update.
 
-Graph editing does not automatically refresh native methods. Where changed source needs new machine code, explicit compilation and the [endturn boundary](#explicit-compilation) apply. Frame writes remain unpublished unless an explicit operation writes the graph.
+Editing the working graph is not forbidden: no operation is refused because an edit may break the program. Editing a clone first is a matter of style, not a check. Graph editing does not automatically refresh native methods. Where changed source needs new machine code, explicit compilation and the [endturn boundary](#explicit-compilation) apply. Frame writes remain unpublished unless an explicit operation writes the graph.
 
 The graph is written in three ways: by a path that begins with `\`, by an index, or through the lexical environment, where the first name of the path is not declared in the frame. The leading `\` is the surest. A Structure made in the frame, the result of `merge` included, lasts as long as the frame: unless it is written into the graph explicitly, it goes with the call.
 

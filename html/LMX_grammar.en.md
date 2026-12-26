@@ -1084,7 +1084,7 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 The entire path is attached. Leading `\` selects lexical scope, as in `\state`. Standalone `\` denotes that scope and `@\` takes its address. So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.
 
-For a kernel package or a file named in `include`, put a single dot before the first field and a backslash (`\`) before each subsequent field. Examples include `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock` and `parts.Parser\read`. Use `math.*` or `sys.*` to name the whole package, as in `import: math.*`.
+For a kernel package or a file named in `include`, put a single dot before the first field and a backslash (`\`) before each subsequent field. Examples include `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock` and `parts.Parser\read`. Use `math.*` or `sys.*` to name the whole package, as in `import: math.*`. `.*` stands only after the name of a package. A Structure inside a package is imported by its address, `import: @sys.platform`; there is no form `import: sys.platform.*`. Package names are written in lower case.
 
 An ordinary user Structure with the same name retains its own paths, such as `net\layers`. The name of a package is written with the dot everywhere, in the package's own file too; an input, a field or a local of the same name does not hide it.
 

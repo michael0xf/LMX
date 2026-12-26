@@ -11,8 +11,14 @@ sieve	gcc	1.29	1.18	1.27	1.01	1.01	-	-	-	-
 sieve	clang	1.62	1.09	1.31	0.99	0.99	-	-	-	-
 nbody	gcc	12.51	12.40	-	-	-	1.68	1.56	-	-
 nbody	clang	11.75	11.70	-	-	-	1.49	1.22	-	-
+spectral	gcc	1.01	1.00	1.01	1.02	1.01	-	-	-	-
+spectral	clang	1.05	1.05	1.03	1.01	1.00	-	-	-	-
 fib	gcc	0.91	0.91	-	-	-	-	-	-	-
 fib	clang	1.01	0.99	-	-	-	-	-	-	-
+levenshtein	gcc	2.28	0.82	1.30	0.80	0.82	-	-	-	-
+levenshtein	clang	5.83	2.40	5.35	2.41	2.42	-	-	-	-
+strsearch	gcc	1.17	0.99	1.09	0.99	0.99	-	-	-	-
+strsearch	clang	1.31	1.10	1.34	1.24	1.10	-	-	-	-
 wordcount	gcc	1.25	1.05	1.16	1.05	1.05	-	-	-	-
 wordcount	clang	1.28	1.01	1.32	1.00	1.04	-	-	-	-
 hashtab	gcc	1.17	1.02	1.26	1.01	1.03	-	-	-	-
@@ -31,6 +37,8 @@ sha256	gcc	2.77	2.61	2.83	2.70	-	-	-	1.22	1.04
 sha256	clang	2.44	2.35	2.35	2.33	-	-	-	1.00	0.98
 numtext	gcc	12.12	11.04	11.30	11.19	-	-	-	1.39	1.13
 numtext	clang	10.42	10.17	10.31	9.95	-	-	-	1.19	0.99
+mandel	gcc	1.00	1.00	-	-	-	-	-	-	-
+mandel	clang	1.04	1.01	-	-	-	-	-	-	-
 empty	gcc	2.00	-	-	-	-	-	-	-	-
 empty	clang	2.00	-	-	-	-	-	-	-	-
 copyin	gcc	32.97	31.84	34.71	33.29	-	-	-	-	-

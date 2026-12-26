@@ -1,15 +1,33 @@
-# The first Thread keeps this total. A message to the other Thread adds
-# only to the other total. Replacement changes the weight on the first.
-AgentApp:
+AgentAccess:
+    peer: "apply"
+    branches: "Channel"
+    methods: "Relay.send.once" "Relay.send.twice"
+
+Channel:
     value :int 0
-    action:
+    test: value @Relay\bounds\lower
+    test: value @Relay\bounds\upper
+
+Relay:
+    bounds:
+        n :int
+        return: int
+        lower:
+            return: n >= 0
+        upper:
+            return: n <= 2147481647
+    send:
         x :int
         return: int
-        apply:
-            AgentApp\value := AgentApp\value + x
-            return: AgentApp\value
-        alternate:
-            AgentApp\value := AgentApp\value + 2 * x
-            return: AgentApp\value
-        check:
-            return: x >= 1 && x <= 1000 && AgentApp\value <= 2147481647
+        once:
+            throws: Rejected
+            if: x < 1 || x > 1000 || Channel\value > 2147481647
+                throw: Rejected(x)
+            Channel\value += x
+            return: Channel\value
+        twice:
+            throws: Rejected
+            if: x < 1 || x > 1000 || Channel\value > 2147481647
+                throw: Rejected(x)
+            Channel\value += 2 * x
+            return: Channel\value

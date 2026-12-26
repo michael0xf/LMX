@@ -1,0 +1,19 @@
+ShortCircuit:
+    step:
+        n :int
+        return: int
+        read:
+            throws: Rejected
+            if: n < 0
+                throw: Rejected(n)
+            return: n
+    start:
+        return: int
+        run:
+            if: ShortCircuit.step\read(1) != 1 || ShortCircuit.step\read(2) != 2
+                return: 1
+            catch:
+                n :int
+                Rejected:
+                    return: 2
+            return: 0

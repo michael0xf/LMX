@@ -2,21 +2,48 @@ include: "<cJSON.h>"
 include: "<string.h>"
 
 # The two wire formats share discovery, admission and execution. The caller
-# owns the cJSON result. Never build executable source out of input bytes.
+# owns the cJSON result. Only the owner resolves published paths and TYPEs.
 AgentTools:
-    import: @db.sqlite
     field:
         obj :@c.cJSON
         key :@char
         return: @char
         text:
             return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(obj key))
+    option:
+        fields :@c.cJSON
+        choices :@c.cJSON
+        key :@char
+        add:
+            option :@c.cJSON c.cJSON_AddObjectToObject(fields key)
+            if: c.strcmp(key "reset") = 0
+                c.cJSON_AddBoolToObject(option "const" 1)
+            else:
+                c.cJSON_AddStringToObject(option "type" "string")
+                c.cJSON_AddNumberToObject(option "minLength" 1)
+                if: c.strcmp(key "with") = 0
+                    c.cJSON_AddNumberToObject(option "maxLength" 256)
+            branch :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddItemToArray(choices branch)
+            required :@c.cJSON c.cJSON_AddArrayToObject(branch "required")
+            c.cJSON_AddItemToArray(required c.cJSON_CreateString(key))
+    allowed:
+        schema :@c.cJSON
+        rows :@c.cJSON
+        paths:
+            names :@c.cJSON c.cJSON_AddArrayToObject(schema "enum")
+            row :@c.cJSON rows\child
+            while: row != 0
+                c.cJSON_AddItemToArray(names c.cJSON_CreateString(AgentTools.field\text(row "name")))
+                row := row\next
     entry:
         tools :@c.cJSON
         name :@char
         description :@char
-        count :int
+        rows :@c.cJSON
         add:
+            if: rows != 0 && c.cJSON_GetArraySize(rows) = 0
+                return
             row :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddItemToArray(tools row)
             c.cJSON_AddStringToObject(row "name" name)
@@ -26,13 +53,29 @@ AgentTools:
             c.cJSON_AddBoolToObject(schema "additionalProperties" 0)
             fields :@c.cJSON c.cJSON_AddObjectToObject(schema "properties")
             required :@c.cJSON c.cJSON_AddArrayToObject(schema "required")
-            if: count > 0
-                member :@c.cJSON c.cJSON_AddObjectToObject(fields "name")
-                c.cJSON_AddStringToObject(member "type" "string")
-                c.cJSON_AddNumberToObject(member "minLength" 1)
-                c.cJSON_AddNumberToObject(member "maxLength" 256)
-                c.cJSON_AddItemToArray(required c.cJSON_CreateString("name"))
-            if: count > 1
+            key :@char "path"
+            if: c.strcmp(name "find") = 0 || c.strcmp(name "post") = 0
+                key := "name"
+            member :@c.cJSON c.cJSON_AddObjectToObject(fields key)
+            c.cJSON_AddStringToObject(member "type" "string")
+            c.cJSON_AddNumberToObject(member "minLength" 1)
+            c.cJSON_AddNumberToObject(member "maxLength" 256)
+            c.cJSON_AddItemToArray(required c.cJSON_CreateString(key))
+            if: rows != 0
+                AgentTools.allowed\paths(member rows)
+            if: c.strcmp(name "call") = 0
+                args :@c.cJSON c.cJSON_AddObjectToObject(fields "args")
+                types :@c.cJSON c.cJSON_AddArrayToObject(args "type")
+                c.cJSON_AddItemToArray(types c.cJSON_CreateString("array"))
+                c.cJSON_AddItemToArray(types c.cJSON_CreateString("object"))
+            if: c.strcmp(name "replace") = 0
+                choices :@c.cJSON c.cJSON_AddArrayToObject(schema "oneOf")
+                AgentTools.option\add(fields choices "with")
+                AgentTools.allowed\paths(c.cJSON_GetObjectItemCaseSensitive(fields "with") rows)
+                AgentTools.option\add(fields choices "text")
+                AgentTools.option\add(fields choices "reset")
+            if: c.strcmp(name "post") = 0
+                c.cJSON_AddStringToObject(member "const" "apply")
                 number :@c.cJSON c.cJSON_AddObjectToObject(fields "value")
                 c.cJSON_AddStringToObject(number "type" "integer")
                 c.cJSON_AddNumberToObject(number "minimum" -2147483648.0)
@@ -44,15 +87,37 @@ AgentTools:
         make:
             result :@c.cJSON c.cJSON_CreateObject()
             tools :@c.cJSON c.cJSON_AddArrayToObject(result "tools")
+            manifest :@c.cJSON c.cJSON_Parse(AgentPublished.description\read())
+            if: manifest = 0
+                return: result
+            methods :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "methods")
+            branches :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "branches")
             if: (access & 1) != 0
-                AgentTools.entry\add(tools "find" "Find a method by name or path, its source location and callers" 1)
-                AgentTools.entry\add(tools "graph" "Read the published LMX graph on its owner's turn" 0)
-                AgentTools.entry\add(tools "state" "Read the current value and handler" 0)
+                AgentTools.entry\add(tools "find" "Find a published method by its full dotted path, its source location and published callers" methods)
+                AgentTools.entry\add(tools "graph" "Read a published branch of the LMX graph" branches)
+                AgentTools.entry\add(tools "state" "Read a published value on its owner's turn" branches)
+            # Keep inadmissible methods in discovery with their reason.
+            # Do not offer them in the call or replace path enums.
+            current :@c.cJSON methods\child
+            blocked :@c.cJSON 0
+            while: current != 0
+                following :@c.cJSON current\next
+                if: c.cJSON_IsFalse(c.cJSON_GetObjectItemCaseSensitive(current "callable"))
+                    if: (access & 1) != 0
+                        if: blocked = 0
+                            find :@c.cJSON c.cJSON_GetArrayItem(tools 0)
+                            schema :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(find "inputSchema")
+                            blocked := c.cJSON_AddArrayToObject(schema "x-unavailable")
+                        c.cJSON_AddItemToArray(blocked c.cJSON_Duplicate(current 1))
+                    c.cJSON_Delete(c.cJSON_DetachItemViaPointer(methods current))
+                current := following
             if: (access & 2) != 0
-                AgentTools.entry\add(tools "call" "Call apply with one integer on the owner" 2)
-                AgentTools.entry\add(tools "replace" "Set the handler to alternate or restore apply" 1)
-                AgentTools.entry\add(tools "post" "Send apply with one integer to the other Thread" 2)
-                AgentTools.entry\add(tools "test" "Run check with one integer on the owner" 2)
+                AgentTools.entry\add(tools "call" "Call a published method with positional or named arguments" methods)
+                AgentTools.entry\add(tools "replace" "Replace a method with another path or LMX text, or reset it" methods)
+                if: c.cJSON_GetObjectItemCaseSensitive(manifest "peer") != 0
+                    AgentTools.entry\add(tools "post" "Send apply with one integer to the other Thread" 0)
+                AgentTools.entry\add(tools "test" "Run the tests of a published branch" branches)
+            c.cJSON_Delete(manifest)
             return: result
     issue:
         reason :@char
@@ -61,6 +126,47 @@ AgentTools:
             result :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddStringToObject(result "error" reason)
             return: result
+    arguments:
+        op :@char
+        args :@c.cJSON
+        return: @char
+        error:
+            count :int c.cJSON_GetArraySize(args)
+            if: c.strcmp(op "find") = 0 || c.strcmp(op "post") = 0
+                name :@char AgentTools.field\text(args "name")
+                if: name = 0 || name[0] = 0 || c.strlen(name) > 256U
+                    return: "Expected a name"
+                if: c.strcmp(op "post") = 0
+                    if: count != 2 || c.strcmp(name "apply") != 0
+                        return: "Expected apply and value"
+                    n :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "value")
+                    if: c.cJSON_IsNumber(n) = 0 || n\valuedouble != (cast: (double) n\valueint)
+                        return: "Expected an integer in int32 range"
+                    return: 0
+            else:
+                path :@char AgentTools.field\text(args "path")
+                if: path = 0 || path[0] = 0 || c.strlen(path) > 256U
+                    return: "Expected a path"
+                if: c.strcmp(op "call") = 0
+                    values :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "args")
+                    if: values != 0
+                        if: count != 2 || (c.cJSON_IsArray(values) = 0 && c.cJSON_IsObject(values) = 0)
+                            return: "Expected args as an array or object"
+                        return: 0
+                if: c.strcmp(op "replace") = 0
+                    if: count = 2
+                        other :@char AgentTools.field\text(args "with")
+                        if: other != 0 && other[0] != 0 && c.strlen(other) <= 256U
+                            return: 0
+                        text :@char AgentTools.field\text(args "text")
+                        if: text != 0 && text[0] != 0
+                            return: 0
+                        if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(args "reset"))
+                            return: 0
+                    return: "Expected exactly one of with, text, reset true"
+            if: count != 1
+                return: "Unexpected arguments"
+            return: 0
     call:
         access :int
         params :@c.cJSON
@@ -68,45 +174,27 @@ AgentTools:
         run:
             op :@char AgentTools.field\text(params "name")
             args :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(params "arguments")
-            if: op = 0 || (args != 0 && c.cJSON_IsObject(args) = 0)
+            meta :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(params "_meta")
+            if: op = 0 || c.cJSON_IsObject(args) = 0 || (meta != 0 && c.cJSON_IsObject(meta) = 0) || c.cJSON_GetArraySize(params) != 2 + (meta != 0)
                 return: AgentTools.issue\refuse("Invalid parameters")
             # Resolve only names present in this principal's own list.
             listing :@c.cJSON AgentTools.list\make(access)
             tools :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(listing "tools")
-            count :int -1
+            allowed :int 0
             i :int 0
             while: i < c.cJSON_GetArraySize(tools)
                 row :@c.cJSON c.cJSON_GetArrayItem(tools i)
                 key :@char AgentTools.field\text(row "name")
                 if: key != 0 && c.strcmp(key op) = 0
-                    schema :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(row "inputSchema")
-                    count := c.cJSON_GetArraySize(c.cJSON_GetObjectItemCaseSensitive(schema "required"))
+                    allowed := 1
                 i := i + 1
             c.cJSON_Delete(listing)
-            if: count < 0
+            if: allowed = 0
                 return: AgentTools.issue\refuse("Tool not available")
-            if: c.cJSON_GetArraySize(args) != count
-                return: AgentTools.issue\refuse("Wrong arguments")
-            name :@char ""
-            value :int 0
-            if: count > 0
-                name := AgentTools.field\text(args "name")
-                if: name = 0 || name[0] = 0 || c.strlen(name) > 256U
-                    return: AgentTools.issue\refuse("Expected a name")
-            if: count > 1
-                n :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "value")
-                if: c.cJSON_IsNumber(n) = 0 || n\valuedouble != (cast: (double) n\valueint)
-                    return: AgentTools.issue\refuse("Expected an integer in int32 range")
-                value := n\valueint
-            raw :@char 0
-            if: c.strcmp(op "find") = 0
-                raw := AgentLookup.method\find(name)
-            else:
-                raw := AgentOwner.request\run(op name value)
-            if: raw = 0
-                return: AgentTools.issue\refuse("Unavailable")
-            answer :@c.cJSON MessageValues.raw\object(raw)
-            c.sqlite3_free(raw)
+            why :@char AgentTools.arguments\error(op args)
+            if: why != 0
+                return: AgentTools.issue\refuse(why)
+            answer :@c.cJSON AgentOwner.request\run(op args)
             if: answer = 0
-                return: AgentTools.issue\refuse("Invalid owner reply")
+                return: AgentTools.issue\refuse("Unavailable")
             return: answer

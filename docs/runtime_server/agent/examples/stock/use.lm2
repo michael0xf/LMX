@@ -1,0 +1,16 @@
+Example:
+    start:
+        return: int
+        check:
+            if: BusinessModel.batch\receive(7 2) != 7
+                return: 1
+            if: BusinessModel.batch\pairs(3 3) != 6
+                return: 1
+            if: BusinessModel.limits\lower(Inventory\value) = 0 || BusinessModel.limits\upper(Inventory\value) = 0
+                return: 2
+            catch:
+                units :int
+                aisle :int
+                Rejected:
+                    return: 3
+            return: 0

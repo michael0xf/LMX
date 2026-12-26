@@ -98,6 +98,7 @@ AgentServer:
     start:
         return: int
         clear:
+            AgentSlots.store\clear()
             c.free(AgentKeys.readKey)
             c.free(AgentKeys.writeKey)
             AgentKeys.readKey := 0

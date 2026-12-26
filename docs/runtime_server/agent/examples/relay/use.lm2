@@ -1,0 +1,15 @@
+Example:
+    start:
+        return: int
+        check:
+            if: Relay.send\once(7) != 7
+                return: 1
+            if: Relay.send\twice(3) != 13
+                return: 1
+            if: Relay.bounds\lower(Channel\value) = 0 || Relay.bounds\upper(Channel\value) = 0
+                return: 2
+            catch:
+                rejected :int
+                Rejected:
+                    return: 3
+            return: 0

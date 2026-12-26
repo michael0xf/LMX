@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# 218. A separate arena rejects calls of C. There is no step or time
+# budget argument to Interpreter.run. Use a finite loop to see the owner
+# execute all iterations before it gets control back.
+ExternalProbe:
+    import: @layout
+    experiment:
+        arena :@KernelArena
+        text :@char
+        expect_refusal :int
+        return: int
+        check:
+            if: Types\arena_to_int\start(arena) != 0
+                return: 1
+            graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text))))
+            if: graph = 0 || graph\parent != 0 || length(graph) != 1U
+                return: 2
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            value :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: value = 0
+                return: 3
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule)
+            if: expect_refusal != 0
+                if: flow != Interpreter\flows\refused || rule = 0
+                    return: 4
+                c.puts(rule)
+                return: c.strcmp(rule "a call of what is not one method of the program is not interpreted yet")
+            if: flow != Interpreter\flows\returned || value\state != Static\states\known || value\magnitude != 10000ULL
+                return: 5
+            c.printf("iterations=%llu\n" value\magnitude)
+            return: 0
+    start:
+        return: int
+        run:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 1
+            rc :int ExternalProbe.experiment\check(arena "Sample:\n    return: int\n    run:\n        return: c.puts(\"unreachable\")\n" 1)
+            Arena\arena\release(arena)
+            if: rc != 0
+                return: 2
+            arena := Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 3
+            rc := ExternalProbe.experiment\check(arena "Sample:\n    return: int\n    run:\n        n :int 0\n        while: n < 10000\n            n++\n        return: n\n" 0)
+            Arena\arena\release(arena)
+            return: rc

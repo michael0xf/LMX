@@ -1,67 +1,69 @@
+include: "<cJSON.h>"
 include: "<string.h>"
 
-# The caller frees the result with sqlite3_free. Never open the database for
-# writing. All names, locations and callers belong to one statement's snapshot.
+# Read the build catalogue in one snapshot. The owner supplies the manifest.
+# Both the requested method and its callers must be explicitly published.
 AgentLookup:
     import: @db.sqlite
     method:
         name :@char
-        return: @char
+        manifest :@char
+        return: @c.cJSON
         find:
-            if: name = 0 || name[0] = 0 || c.strlen(name) > 1024U
+            if: name = 0 || name[0] = 0 || c.strlen(name) > 256U || manifest = 0
                 return: 0
             db :@c.sqlite3 0
             if: c.sqlite3_open_v2("build.sqlite" @db c.SQLITE_OPEN_READONLY 0) != db.sqlite\code\ok()
                 c.sqlite3_close(db)
                 return: 0
             c.sqlite3_limit(db c.SQLITE_LIMIT_LENGTH 131072)
-            result :@char AgentLookup\query\read(db name)
+            result :@c.cJSON AgentLookup\query\read(db name manifest)
             if: c.sqlite3_close(db) != db.sqlite\code\ok()
-                c.sqlite3_free(result)
+                c.cJSON_Delete(result)
                 return: 0
             return: result
     query:
         db :@c.sqlite3
         name :@char
-        return: @char
+        manifest :@char
+        return: @c.cJSON
         read:
-            # Exact suffix at a path boundary, including a qualified path.
-            # Keep the full counts when a result is too long for one reply.
             sql :@char (
 ===
-WITH matches AS (
-    SELECT number,path FROM method
-    WHERE substr(char(92)||replace(path,'.',char(92)), -length(?1)-1)
-          = char(92)||replace(?1,'.',char(92))
-), page AS (
-    SELECT * FROM matches ORDER BY path,number LIMIT 16
+WITH published AS (
+    SELECT number, replace(path,char(92),'.') AS path FROM method
+    WHERE replace(path,char(92),'.') IN (
+        SELECT json_extract(value,'$.name') FROM json_each(?2,'$.methods')
+        WHERE type='object'
+    )
+), target AS (
+    SELECT number,path FROM published WHERE path=?1
 ), callers AS (
-    SELECT DISTINCT c.callee AS method, m.path
-    FROM call c JOIN method m ON m.number=c.caller
-    WHERE c.callee IN (SELECT number FROM page)
+    SELECT DISTINCT m.path FROM call c
+    JOIN target t ON t.number=c.callee
+    JOIN published m ON m.number=c.caller
 )
-SELECT json_object('count',(SELECT count(*) FROM matches),
-    'methods',json_group_array(json_object(
-        'path',p.path, 'file',f.path, 'line',s.line,
-        'callerCount',(SELECT count(*) FROM callers WHERE method=p.number),
-        'callers',json((SELECT json_group_array(path) FROM (
-            SELECT path FROM callers WHERE method=p.number ORDER BY path LIMIT 32))),
-        'outside',json((SELECT json_group_array(origin) FROM (
-            SELECT origin FROM outside_call WHERE method=p.number ORDER BY origin)))
-    ) ORDER BY p.path,p.number))
-FROM page p LEFT JOIN method_source s ON s.method=p.number
-LEFT JOIN file f ON f.id=s.file
+SELECT json_object('count',1,'methods',json_array(json_object(
+    'path',t.path, 'file',f.path, 'line',s.line,
+    'callerCount',(SELECT count(*) FROM callers),
+    'callers',json((SELECT json_group_array(path ORDER BY path) FROM callers))
+)))
+FROM target t JOIN method_source s ON s.method=t.number
+JOIN file f ON f.id=s.file
 ===
             )
             st :@c.sqlite3_stmt 0
             if: c.sqlite3_prepare_v2(db sql -1 @st 0) != db.sqlite\code\ok()
                 return: 0
-            answer :@char 0
-            if: c.sqlite3_bind_text(st 1 name -1 c.SQLITE_TRANSIENT) = c.SQLITE_OK && c.sqlite3_step(st) = c.SQLITE_ROW
+            answer :@c.cJSON 0
+            if: c.sqlite3_bind_text(st 1 name -1 c.SQLITE_TRANSIENT) = c.SQLITE_OK && c.sqlite3_bind_text(st 2 manifest -1 c.SQLITE_TRANSIENT) = c.SQLITE_OK && c.sqlite3_step(st) = c.SQLITE_ROW
                 json :@char (cast: (@char) c.sqlite3_column_text(st 0))
-                if: json != 0
-                    answer := c.sqlite3_mprintf("%s" json)
+                answer := MessageValues.raw\object(json)
+                # A full path must identify exactly one source location.
+                if: c.sqlite3_step(st) != c.SQLITE_DONE
+                    c.cJSON_Delete(answer)
+                    answer := 0
             if: c.sqlite3_finalize(st) != c.SQLITE_OK
-                c.sqlite3_free(answer)
+                c.cJSON_Delete(answer)
                 return: 0
             return: answer

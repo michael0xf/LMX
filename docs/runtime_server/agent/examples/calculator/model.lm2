@@ -1,22 +1,131 @@
-# A non-negative integer accumulator. Both operations check the next result
-# before replacing the displayed value. -1 is the owner's refusal.
-AgentApp:
+AgentAccess:
+    peer: "apply"
+    branches: "Display"
+    methods:
+        "Calculator.change.add" "Calculator.change.multiply"
+        "Calculator.scale.by" "Calculator.logic.flip"
+        "Calculator.series.sum" "Calculator.order.reverse"
+        "Calculator.word.bytes" "Calculator.label.echo"
+        "Calculator.samples.positive" "Calculator.copying.same"
+        "Calculator.bits.all" "Calculator.natural.half" "Calculator.screen.current"
+        "Calculator.caption.name"
+
+Display:
     value :int 0
-    action:
-        x :int
+    test: value @Gauge\range\nonnegative
+    test: value @Gauge\range\small
+
+Gauge:
+    range:
+        n :int
         return: int
-        apply:
-            if: x < 0 || x > 2147483647 - AgentApp\value
-                return: -1
-            AgentApp\value := AgentApp\value + x
-            return: AgentApp\value
-        alternate:
-            if: x < 0
-                return: -1
-            if: x > 0
-                if: AgentApp\value > 2147483647 / x
-                    return: -1
-            AgentApp\value := AgentApp\value * x
-            return: AgentApp\value
-        check:
-            return: x >= 0
+        nonnegative:
+            return: n >= 0
+        small:
+            return: n < 100
+
+Calculator:
+    change:
+        x :int 0
+        return: int
+        add:
+            throws: Limit
+            required: x
+            if: x < -1000 || x > 1000 || Display\value < -1000000 || Display\value > 1000000
+                throw: Limit(x)
+            Display\value := Display\value + x
+            return: Display\value
+        multiply:
+            throws: Limit
+            required: x
+            if: x < -1000 || x > 1000 || Display\value < -1000000 || Display\value > 1000000
+                throw: Limit(x)
+            Display\value := Display\value * x
+            return: Display\value
+    scale:
+        x :double
+        factor :float 2.0
+        return: double
+        by:
+            return: x * factor
+    logic:
+        flag :bool
+        return: bool
+        flip:
+            return: !flag
+    series:
+        items :[]int
+        return: int
+        sum:
+            throws: Limit
+            i :size_t 0U
+            total :int 0
+            while: i < length(items)
+                part :int items[i]
+                if: part < -1000000 || part > 1000000
+                    throw: Limit(part)
+                total += part
+                i += 1U
+            return: total
+    word:
+        text :[]char
+        return: int
+        bytes:
+            return: (cast: (int) length(text))
+    order:
+        items :[]int
+        return: []int
+        reverse:
+            n :size_t length(items)
+            result :[n]int
+            i :size_t 0U
+            while: i < n
+                result[i] := items[n - i - 1U]
+                i += 1U
+            return: result
+    label:
+        text :[]char
+        return: []char
+        echo:
+            return: text
+    samples:
+        items :[]double
+        return: []bool
+        positive:
+            n :size_t length(items)
+            result :[n]bool
+            i :size_t 0U
+            while: i < n
+                result[i] := items[i] > 0.0
+                i += 1U
+            return: result
+    copying:
+        items :[]double
+        return: []double
+        same:
+            return: items
+    bits:
+        flags :[]bool
+        return: bool
+        all:
+            i :size_t 0U
+            while: i < length(flags)
+                if: !flags[i]
+                    return: 0
+                i += 1U
+            return: 1
+    natural:
+        n :uint
+        return: uint
+        half:
+            return: n / 2U
+    screen:
+        return: int
+        current:
+            return: Display\value
+    # This legacy method is discoverable, but its address cannot be mailed.
+    caption:
+        source :@char
+        return: @char
+        name:
+            return: source

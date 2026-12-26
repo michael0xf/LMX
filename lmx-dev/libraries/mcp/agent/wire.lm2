@@ -75,7 +75,9 @@ AgentWire:
             c.cJSON_AddStringToObject(item "type" "text")
             c.cJSON_AddStringToObject(item "text" text)
             c.cJSON_free(text)
-            failed :int c.cJSON_GetObjectItemCaseSensitive(answer "error") != 0
+            # A published state can have a numeric field named error.
+            # Refusals and throws always supply a string.
+            failed :int AgentTools.field\text(answer "error") != 0
             c.cJSON_AddBoolToObject(result "isError" failed)
             c.cJSON_AddItemToObject(result "structuredContent" answer)
             return: result
@@ -146,7 +148,7 @@ AgentWire:
             if: answer = 0
                 return: 0
             tag :@char "result"
-            if: c.cJSON_GetObjectItemCaseSensitive(answer "error") != 0
+            if: AgentTools.field\text(answer "error") != 0
                 tag := "failure"
             text :@char c.cJSON_PrintUnformatted(answer)
             c.cJSON_Delete(answer)

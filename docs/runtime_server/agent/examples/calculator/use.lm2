@@ -1,0 +1,36 @@
+Example:
+    start:
+        return: int
+        check:
+            if: Calculator.change\add(7) != 7
+                return: 1
+            if: Calculator.change\multiply(3) != 21
+                return: 1
+            if: Gauge.range\nonnegative(Display\value) = 0 || Gauge.range\small(Display\value) = 0
+                return: 2
+            flag :bool 0
+            if: Calculator.scale\by(0.5 2.0f) != 1.0 || !Calculator.logic\flip(flag)
+                return: 3
+            values :[]int [2 3]
+            reverse :[]int Calculator.order\reverse(values)
+            if: Calculator.series\sum(values) != 5 || reverse[0] != 3
+                return: 4
+            label :[]char ['O' 'K']
+            text :[]char Calculator.label\echo(label)
+            if: Calculator.word\bytes(text) != 2
+                return: 5
+            sample :[]double [1.25]
+            copy :[]double Calculator.copying\same(sample)
+            flags :[]bool Calculator.samples\positive(copy)
+            if: !flags[0]
+                return: 6
+            if: !Calculator.bits\all(flags) || Calculator.natural\half(8U) != 4U || Calculator.screen\current() != 21
+                return: 7
+            caption :@char Calculator.caption\name("LMX")
+            if: caption[0] != 'L'
+                return: 8
+            catch:
+                detail :int
+                Limit:
+                    return: 9
+            return: 0

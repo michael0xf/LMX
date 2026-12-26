@@ -1,0 +1,21 @@
+Example:
+    group:
+        arg :int
+        return: int
+        check:
+            throws: Invalid
+            if: arg = 0
+                throw: Invalid(2.5)
+            return: 7
+Sample:
+    group:
+        return: int
+        run:
+            n :int Example.group\check(0)
+            catch:
+                value :double
+                Invalid:
+                    if: value = 2.5
+                        return: 0
+                    return: 2
+            return: 1

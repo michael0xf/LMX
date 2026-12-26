@@ -13,107 +13,189 @@ AgentPeer:
             AgentPeer\count := AgentPeer\count + x
             return: AgentPeer\count
 
-# Mail resolves apply by name in AgentRoute, even after the swap. Its two
-# implementations have the same name and signature, and keep their parents.
-# The predicate and the mutation share one turn. A reply of -1 is refusal.
-AgentRoute:
-    action:
-        x :int
-        test: x @AgentApp.action\check
+# One live slot per published path. The compiled signature stays immutable.
+# Resolve a replacement to its implementation once, never follow name chains.
+AgentSlots:
+    import: @layout
+    manifest :@ 0
+    routes :@ 0
+    store:
         return: int
-        apply:
-            if: AgentApp.action\check(x) != 1
-                return: -1
-            return: AgentApp.action\apply(x)
-        check:
-            return: AgentApp.action\check(x)
-
-AgentAlternative:
-    action:
-        x :int
-        test: x @AgentApp.action\check
+        open:
+            if: AgentSlots\manifest != 0
+                return: 1
+            table :@c.cJSON c.cJSON_Parse(AgentPublished.description\read())
+            routes :@c.cJSON c.cJSON_CreateObject()
+            if: table = 0 || routes = 0
+                c.cJSON_Delete(table)
+                c.cJSON_Delete(routes)
+                return: 0
+            AgentSlots\manifest := table
+            AgentSlots\routes := routes
+            return: 1
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) AgentSlots\manifest))
+            c.cJSON_Delete((cast: (@c.cJSON) AgentSlots\routes))
+            AgentSlots\manifest := 0
+            AgentSlots\routes := 0
+            return: 0
+    method:
+        path :@char
+        return: @c.cJSON
+        find:
+            table :@c.cJSON (cast: (@c.cJSON) AgentSlots\manifest)
+            methods :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(table "methods")
+            if: methods = 0
+                return: 0
+            row :@c.cJSON methods\child
+            while: row != 0
+                if: c.strcmp(path AgentTools.field\text(row "name")) = 0
+                    return: row
+                row := row\next
+            return: 0
+    match:
+        first :@c.cJSON
+        second :@c.cJSON
         return: int
-        apply:
-            if: AgentApp.action\check(x) != 1
-                return: -1
-            return: AgentApp.action\alternate(x)
+        same:
+            if: second = 0
+                return: 0
+            if: c.strcmp(AgentTools.field\text(first "type") AgentTools.field\text(second "type")) != 0
+                return: 0
+            if: c.cJSON_Compare(c.cJSON_GetObjectItemCaseSensitive(first "inputs") c.cJSON_GetObjectItemCaseSensitive(second "inputs") 1) = 0
+                return: 0
+            if: c.cJSON_Compare(c.cJSON_GetObjectItemCaseSensitive(first "payloads") c.cJSON_GetObjectItemCaseSensitive(second "payloads") 1) = 0
+                return: 0
+            return: c.cJSON_Compare(c.cJSON_GetObjectItemCaseSensitive(first "throws") c.cJSON_GetObjectItemCaseSensitive(second "throws") 1)
+    change:
+        path :@char
+        signature :@c.cJSON
+        args :@c.cJSON
+        return: @c.cJSON
+        replace:
+            routes :@c.cJSON (cast: (@c.cJSON) AgentSlots\routes)
+            other :@char AgentTools.field\text(args "with")
+            text :@char AgentTools.field\text(args "text")
+            handler :@char path
+            if: other != 0
+                if: AgentSlots.match\same(signature AgentSlots.method\find(other)) = 0
+                    return: AgentTools.issue\refuse("Expected a published method with the same signature")
+                handler := other
+            if: text != 0
+                checked :@c.cJSON AgentExternal.replacement\run(text 0 signature 1)
+                if: checked = 0 || c.cJSON_GetObjectItemCaseSensitive(checked "error") != 0
+                    return: checked
+                c.cJSON_Delete(checked)
+                handler := "text"
+            # Copy the validated candidate before releasing the old slot.
+            if: other != 0 || text != 0
+                replacement :@c.cJSON c.cJSON_Duplicate(args 1)
+                if: replacement = 0
+                    return: 0
+                ok :int 0
+                if: c.cJSON_GetObjectItemCaseSensitive(routes path) = 0
+                    ok := c.cJSON_AddItemToObject(routes path replacement)
+                else:
+                    ok := c.cJSON_ReplaceItemInObjectCaseSensitive(routes path replacement)
+                if: ok = 0
+                    c.cJSON_Delete(replacement)
+                    return: 0
+            else:
+                c.cJSON_DeleteItemFromObjectCaseSensitive(routes path)
+            answer :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(answer "handler" handler)
+            return: answer
+    operation:
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: AgentSlots.store\open() = 0
+                return: 0
+            path :@char AgentTools.field\text(args "path")
+            lookup :int c.strcmp(op "find") = 0
+            if: lookup
+                path := AgentTools.field\text(args "name")
+            if: path = 0
+                return: 0
+            if: c.strcmp(op "graph") = 0 || c.strcmp(op "state") = 0 || c.strcmp(op "test") = 0
+                branch :@c.cJSON AgentPublished.branch\run(path op)
+                if: branch = 0
+                    return: AgentTools.issue\refuse("Branch unavailable")
+                return: branch
+            signature :@c.cJSON AgentSlots.method\find(path)
+            if: signature = 0
+                return: AgentTools.issue\refuse("Method unavailable")
+            reason :@char AgentTools.field\text(signature "reason")
+            if: lookup = 0 && reason != 0
+                return: AgentTools.issue\refuse(reason)
+            if: c.strcmp(op "replace") = 0
+                return: AgentSlots.change\replace(path signature args)
+            route :@c.cJSON c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) AgentSlots\routes) path)
+            text :@char AgentTools.field\text(route "text")
+            handler :@char AgentTools.field\text(route "with")
+            if: handler = 0
+                handler := path
+            if: lookup
+                info :@c.cJSON AgentLookup.method\find(path AgentPublished.description\read())
+                # A method with an inadmissible result may have no native
+                # callers, hence no emitted method_source row in the product.
+                if: info = 0 && reason != 0
+                    info := c.cJSON_CreateObject()
+                    c.cJSON_AddNumberToObject(info "count" 0)
+                    c.cJSON_AddArrayToObject(info "methods")
+                if: info = 0
+                    return: AgentTools.issue\refuse("Catalogue unavailable")
+                if: text != 0
+                    handler := "text"
+                c.cJSON_AddStringToObject(info "handler" handler)
+                c.cJSON_AddItemToObject(info "signature" c.cJSON_Duplicate(signature 1))
+                return: info
+            if: c.strcmp(op "call") != 0
+                return: 0
+            values :@c.cJSON AgentArguments.bind\read(signature c.cJSON_GetObjectItemCaseSensitive(args "args"))
+            if: c.cJSON_IsArray(values) = 0
+                return: values
+            reply :@c.cJSON 0
+            if: text != 0
+                reply := AgentExternal.replacement\run(text values signature 0)
+            else:
+                reply := AgentPublished.invoke\run(handler values)
+            c.cJSON_Delete(values)
+            return: reply
 
+# The listener is synchronous. Only the owner's own mailbox can use the
+# borrowed request, by ticket, before send returns. The other Thread only
+# sees an integer and has no access to the owner or to the transport.
 AgentOwner:
     import: @layout
-    import: @db.sqlite
     other :@ 0
-    changed :int 0
+    serial :int 0
     ready :int 0
     result :int 0
-    serial :int 0
+    operation :@char 0
+    requestData :@ 0
+    response :@ 0
     receive:
         answer :int
         ticket :int
         take:
-            # Expiry does not cancel work. A late answer must never settle
-            # a newer request, even if the newer request has the same value.
             if: ticket = AgentOwner\serial
                 AgentOwner\result := answer
                 AgentOwner\ready := 1
     ---
-    switch:
-        choice :int
-        return: int
-        select:
-            if: choice = AgentOwner\changed
-                return: choice
-            me :@KernelLmx Thread\ref_lmx\current()
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
-            root :@KernelLmx Thread\item_to_ref_lmx\graph(me)
-            app :@KernelLmx door.field\read(arena root "AgentRoute")
-            action :@KernelLmx door.field\read(arena app "action")
-            if: action = 0
-                return: -1
-            a :@@ Walk\arena_named_to_ref_ref\found(arena action Names\arena_bytes_count\find(arena "apply" 5U))
-            next :@KernelLmx door.field\read(arena root "AgentAlternative")
-            source :@KernelLmx door.field\read(arena next "action")
-            if: source = 0
-                return: -1
-            b :@@ Walk\arena_named_to_ref_ref\found(arena source Names\arena_bytes_count\find(arena "apply" 5U))
-            if: a = 0 || b = 0
-                return: -1
-            # Keep both objects reachable, including after collection.
-            old :@ a@
-            a@ := b@
-            b@ := old
-            AgentOwner\changed := choice
-            return: choice
-    ---
     mail:
-        op :int
+        peer :int
         x :int
         return: int
         send:
             me :@KernelLmx Thread\ref_lmx\current()
-            if: AgentOwner\serial = 2147483647
+            if: AgentOwner\serial = 2147483647 || @(AgentDispatch\turn\run) = 0
                 return: 0
-            AgentOwner\serial := AgentOwner\serial + 1
+            AgentOwner\serial += 1
             ticket :int AgentOwner\serial
             AgentOwner\ready := 0
-            if: op = 1
-                post:
-                    ask:
-                        me\AgentRoute\action\apply(x)
-                    answer:
-                        AgentOwner\receive\take(ticket)
-            if: op = 2
-                post:
-                    ask:
-                        me\AgentRoute\action\check(x)
-                    answer:
-                        AgentOwner\receive\take(ticket)
-            if: op = 3
-                post:
-                    ask:
-                        me\AgentOwner\switch\select(x)
-                    answer:
-                        AgentOwner\receive\take(ticket)
-            if: op = 4
+            if: peer
                 if: AgentOwner\other = 0
                     AgentOwner\other := sys.thread(@AgentPeer)
                     if: AgentOwner\other = 0
@@ -124,8 +206,12 @@ AgentOwner:
                         target\action\apply(x)
                     answer:
                         AgentOwner\receive\take(ticket)
-            # Use the same exchange as the main loop. The listener waits for
-            # one reply at a time, without changing the current Thread.
+            else:
+                post:
+                    ask:
+                        me\AgentDispatch\turn\run(ticket)
+                    answer:
+                        AgentOwner\receive\take(ticket)
             Exchange\item_end\turned(me 1)
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
             until :uint64_t sys.platform\uint64_t\read() + 5000U
@@ -135,83 +221,41 @@ AgentOwner:
             if: Collection\arena_thread\collect(arena me) != 0
                 return: 0
             return: AgentOwner\ready
-    ---
-    # Copy only the published model and route. The writer's temporary graph
-    # and text die with the donor. The JSON string belongs to the caller.
-    snapshot:
-        label :@char
-        return: @char
-        quote:
-            me :@KernelLmx Thread\ref_lmx\current()
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
-            app :@KernelLmx door.field\read(arena Thread\item_to_ref_lmx\graph(me) label)
-            # The new method still belongs to its own DATA. Ask for the
-            # selected body itself. Its owner may lie outside this partial view.
-            if: c.strcmp(label "AgentRoute") = 0
-                action :@KernelLmx door.field\read(arena app "action")
-                app := door.field\read(arena action "apply")
-            if: app = 0
-                return: 0
-            donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 4096U)
-            if: donor = 0
-                return: 0
-            copy :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena donor app 0)
-            quoted :@char 0
-            if: copy != 0
-                text :@KernelLmx mcp.graph\dump(donor copy)
-                if: text != 0
-                    raw :@char c.sqlite3_mprintf("%.*s" (cast: (int) length(text)) text\storage)
-                    if: raw != 0
-                        item :@c.cJSON c.cJSON_CreateString(raw)
-                        c.sqlite3_free(raw)
-                        if: item != 0
-                            quoted := c.cJSON_PrintUnformatted(item)
-                            c.cJSON_Delete(item)
-            Ownership\arena\release(donor)
-            return: quoted
-    ---
-    return: @char
-    graph:
-        model :@char AgentOwner\snapshot\quote("AgentApp")
-        route :@char AgentOwner\snapshot\quote("AgentRoute")
-        payload :@char 0
-        if: model != 0 && route != 0
-            payload := c.sqlite3_mprintf("{\"graph\":%s,\"route\":%s}" model route)
-        c.cJSON_free(model)
-        c.cJSON_free(route)
-        return: payload
     request:
-        operation :@char
-        name :@char
-        value :int
-        return: @char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
         run:
-            # Register native rows, including the alternative before it is selected.
-            if: @(AgentRoute\action\apply) = 0 || @(AgentRoute\action\check) = 0 || @(AgentAlternative\action\apply) = 0
+            if: c.strcmp(op "post") = 0
+                value :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "value")
+                if: AgentOwner.mail\send(1 value\valueint) = 0
+                    return: AgentTools.issue\refuse("No answer from peer")
+                if: AgentOwner\result < 0
+                    return: AgentTools.issue\refuse("Peer counter out of range")
+                peer :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(peer "type" "int")
+                c.cJSON_AddNumberToObject(peer "result" AgentOwner\result)
+                return: peer
+            AgentOwner\operation := op
+            AgentOwner\requestData := args
+            ok :int AgentOwner.mail\send(0 0)
+            AgentOwner\operation := 0
+            AgentOwner\requestData := 0
+            reply :@c.cJSON (cast: (@c.cJSON) AgentOwner\response)
+            AgentOwner\response := 0
+            if: ok = 0
+                c.cJSON_Delete(reply)
+                return: AgentTools.issue\refuse("No answer from owner")
+            return: reply
+
+AgentDispatch:
+    turn:
+        ticket :int
+        return: int
+        run:
+            if: ticket != AgentOwner\serial || AgentOwner\requestData = 0
                 return: 0
-            if: c.strcmp(operation "graph") = 0
-                return: AgentOwner\graph()
-            if: c.strcmp(operation "state") = 0
-                handler :@char "apply"
-                if: AgentOwner\changed
-                    handler := "alternate"
-                return: c.sqlite3_mprintf("{\"value\":%d,\"handler\":\"%s\"}" AgentApp.value handler)
-            if: name = 0
-                return: c.sqlite3_mprintf("{\"error\":\"missing name\"}")
-            op :int 0
-            if: c.strcmp(operation "call") = 0 && c.strcmp(name "apply") = 0
-                op := 1
-            if: c.strcmp(operation "test") = 0 && c.strcmp(name "check") = 0
-                op := 2
-            if: c.strcmp(operation "replace") = 0 && (c.strcmp(name "apply") = 0 || c.strcmp(name "alternate") = 0)
-                op := 3
-                value := (cast: (int) (c.strcmp(name "alternate") = 0))
-            if: c.strcmp(operation "post") = 0 && c.strcmp(name "apply") = 0
-                op := 4
-            if: op = 0
-                return: c.sqlite3_mprintf("{\"error\":\"unknown operation or name\"}")
-            if: AgentOwner\mail\send(op value) = 0
-                return: c.sqlite3_mprintf("{\"error\":\"no answer\"}")
-            if: AgentOwner\result = -1
-                return: c.sqlite3_mprintf("{\"error\":\"refused\"}")
-            return: c.sqlite3_mprintf("{\"result\":%d}" AgentOwner\result)
+            args :@c.cJSON (cast: (@c.cJSON) AgentOwner\requestData)
+            AgentOwner\requestData := 0
+            AgentOwner\response := AgentSlots.operation\run(AgentOwner\operation args)
+            return: 1

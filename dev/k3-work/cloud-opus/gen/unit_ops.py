@@ -231,11 +231,30 @@ Probe:
                 h := Probe\fold\one(h (cast: (long) line[at]))
                 at++
             return: h
+    numerals:
+        a :int
+        return: long
+        of:
+            h :long Probe\fold\one(29L (cast: (long) (1099511627783 + a)))
+            h := Probe\fold\one(h (cast: (long) (-4294967296 - a)))
+            h := Probe\fold\one(h (cast: (long) (4294967295 / 3)))
+            h := Probe\fold\one(h (cast: (long) (0xffffffff >> 4)))
+            h := Probe\fold\one(h (cast: (long) (0x7fffffff - a)))
+            h := Probe\fold\one(h (cast: (long) (2147483648 * 2)))
+            h := Probe\fold\one(h (cast: (long) ((-2147483647 - 1) / 7)))
+            h := Probe\fold\one(h (cast: (long) (9223372036854775807 % 1000)))
+            h := Probe\fold\one(h (cast: (long) (11899565409207736863UL >> 3)))
+            h := Probe\fold\one(h (cast: (long) (4294967296UL * (cast: (ulong) a) / 5UL)))
+            if: a < 3000000000
+                h := h + 1L
+            return: h
     all:
         return: int
         run:
             h :long Probe\lettered\of()
             h := Probe\fold\one(h Probe\bits_of\wide(0.3))
+            h := Probe\fold\one(h Probe\numerals\of(5))
+            h := Probe\fold\one(h Probe\numerals\of(-77))
             h := Probe\fold\one(h Probe\bits_of_float\narrow(-0.7))
             i :int 0
             while: i < 8

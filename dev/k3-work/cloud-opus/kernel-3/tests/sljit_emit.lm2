@@ -875,15 +875,18 @@ SljitEmit:
                     return: typed
                 # A multi-platform graph may keep 4294967298L as spelling
                 # because long has different widths across its targets.
-                # A native entry uses this machine's signed long only.
+                # A native entry uses this machine's long, signed or not.
                 held :@@ (cast: (@@) value)
                 chars :@KernelLmx (cast: (@KernelLmx) held@)
                 radix :uint 0U
                 magnitude :ulonglong 0ULL
                 suffix :int 0
-                if: Literal\text_count_radix_value_suffix\integer((cast: (@char) chars\storage) length(chars) @radix @magnitude @suffix) != 1 || suffix != 2
+                if: Literal\text_count_radix_value_suffix\integer((cast: (@char) chars\storage) length(chars) @radix @magnitude @suffix) != 1 || (suffix != 2 && suffix != 3)
                     return: 0
                 local :@KernelLmx Literal\arena_spelled\system(arena "long")
+                # 1 for the u and 2 for each l (Literal text_count_radix_value_suffix): `UL`
+                if: suffix = 3
+                    local := Literal\arena_spelled\system(arena "ulong")
                 return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena local 0 magnitude)
             return: value
     ---
@@ -1143,8 +1146,10 @@ SljitEmit:
                 if: record = 0 || Types\arena_record_to_int\integer(arena record @negative @magnitude) != 0
                     return: 15
                 made :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
+                # an open numeral is an int; in a unit of sys.translate one that no int holds has the TYPE its record names, by which the C of the unit writes its suffix
                 if: Static\arena_record_to_int\open(arena record) != 0
-                    made := number_type
+                    if: n[4] != 2U || made = 0 || Static\arena_type_negative_magnitude_to_int\fits(arena number_type negative magnitude) != 0
+                        made := number_type
                 wide :int SljitEmit\kind\plain(made)
                 if: (wide != 1 && wide != 2) || Static\arena_type_negative_magnitude_to_int\fits(arena made negative magnitude) = 0
                     return: 15

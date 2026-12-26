@@ -1,0 +1,2 @@
+base: main 80b4601155 (222). apply_find.py over kernel/names.lm2. Rows: ACCEPTANCE-ROWS.tsv, tests/.
+Slice 1 verified 26 December over 222: generations equal, step_find and step_find_missing PASS, array_pointer C unchanged but the text header line.

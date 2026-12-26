@@ -161,6 +161,10 @@ static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *c
         if (NC_KERNEL(NcPtyCreate, "CreatePseudoConsole")(size, child[0], child[1], 0, &p->console) < 0 ||
             !update(startup.attributes, 0, 0x00020016 /* PSEUDOCONSOLE */,
                     p->console, sizeof(HANDLE), NULL, NULL)) goto done;
+        /* An owner whose own input or output is redirected would hand those handles to the
+           program in place of the pseudoconsole's. Named and left empty, they are taken from
+           the console (Win32 error 6 at the first read otherwise). */
+        startup.si.dwFlags = STARTF_USESTDHANDLES;
     } else {
         flags |= CREATE_NO_WINDOW;
         startup.si.dwFlags = STARTF_USESTDHANDLES;

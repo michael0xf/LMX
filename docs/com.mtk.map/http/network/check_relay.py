@@ -2,7 +2,6 @@
 import argparse
 from contextlib import ExitStack
 from pathlib import Path
-import os
 import shutil
 import socket
 import subprocess as sp
@@ -10,31 +9,15 @@ import sys
 from tempfile import TemporaryDirectory
 
 import json
-from check import Secure, line as posix_line
-
-WINDOWS = os.name == 'nt'
-
-
-def line(proc):
-    if not WINDOWS:
-        return posix_line(proc)
-    # select on Windows handles sockets only. Bound a blocking pipe read.
-    from threading import Timer
-    timeout = Timer(60, proc.kill)
-    timeout.start()
-    try:
-        data = proc.stdout.readline()
-        assert data, ('process stopped or no reply', proc.args, proc.poll())
-        return data
-    finally:
-        timeout.cancel()
+from check import Secure
+from test_keys import BRANCHES, USERS, WINDOWS, client_exe, line, make_keys, system_env
 
 
 def run(build, tmp, dual=False):
     exe = build / ('tree/product/lmx.exe' if WINDOWS else 'tree/product/lmx')
-    client = build / 'client/lmx.exe' if WINDOWS else exe
+    client = client_exe(exe)
     service = build if WINDOWS else build / 'business'
-    system = {'SystemRoot': os.environ['SystemRoot']} if WINDOWS else {}
+    system = system_env()
     # Plain WWM must be explicit and confined to exactly 127.0.0.1.
     for settings in [{}, dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='127.0.0.2'),
                      dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='::1'),
@@ -43,34 +26,12 @@ def run(build, tmp, dual=False):
         config = dict(LMX_TREE_MODE='node', LMX_WWM_SERVICE='local', LMX_WWM_TOKEN='x'*24)
         proc = sp.run([exe], env=dict(system, **config, **settings), capture_output=True, timeout=45)
         assert proc.returncode == 2 and not proc.stdout, proc
-    user = ('root', 'alice', 'bob', 'reader', 'rogue')
-    branches = ('desk', 'orders', 'stock')
-    keys = {name: tmp / name for name in (*user, *branches)}
-
-    def pin(who, slot, other):
-        shutil.copy(keys[other]/'public', keys[who]/(str(slot)+'.pub'))
-
-    if WINDOWS:
-        # The fixture can only initialise its own new, empty working directory.
-        sp.run([build/'client/test_network_keys.exe'], cwd=tmp, check=True, timeout=45)
-    else:
-        for folder in keys.values():
-            folder.mkdir(mode=0o700)
-            sp.run([exe], env=dict(LMX_MIX_MODE='keygen', LMX_MIX_KEYS=str(folder)),
-                   check=True, timeout=45)
-        for who in user:
-            pin(who, 1, 'root')
-            for name in branches:
-                pin(who, 'to-'+name, name)
-        for index, who in enumerate(user[1:], 2):
-            pin('root', index, who)
-        for name in branches:
-            for index, who in enumerate((name, 'root', 'alice', 'bob', 'reader'), 1):
-                pin(name, index, who)
+    user, branches = USERS, BRANCHES
+    keys = make_keys(exe, tmp)
 
     with ExitStack() as stack:
         def start(path, who, **config):
-            proc = sp.Popen([path], cwd=tmp/who, env=dict(system, **config), stdin=sp.PIPE, stdout=sp.PIPE)
+            proc = sp.Popen([path], cwd=keys[who], env=dict(system, **config), stdin=sp.PIPE, stdout=sp.PIPE)
             stack.callback(Secure.stop, proc)
             return proc
 
@@ -156,7 +117,7 @@ def run(build, tmp, dual=False):
             # Cross-slot DPAPI blobs must be refused locally.
             shutil.copyfile(keys['alice']/'to-stock.pub', keys['alice']/'to-desk.pub')
         else:
-            pin('alice', 'to-desk', 'stock')
+            shutil.copyfile(keys['stock']/'public', keys['alice']/'to-desk.pub')
         assert not call('alice', 'wrongOwner', 'edit', cursor=a, baseRevision=3,
                         remove=0, cells=['untrusted'], ok=False)['ok']
         assert call('reader', 'unchanged', 'snapshot', cursor=r)['cells'] == ['alpha', 'beta', 'gamma']

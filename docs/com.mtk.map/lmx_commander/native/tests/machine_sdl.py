@@ -4,11 +4,12 @@ python3 -B tests/machine_sdl.py CAPTURES/bin/lmx_commander TREE/product/lmx
 """
 from pathlib import Path
 from subprocess import run
+import os
 import sys
 from tempfile import TemporaryDirectory
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'http' / 'network'))
+from machine_console import win_env
 from check_machine import network, policy
 
 
@@ -27,6 +28,8 @@ def check(commander, owner, root):
                    LMX_LEFT='Left', LMX_RIGHT='Right', HOME=str(root), TMPDIR=str(root),
                    LC_ALL='en_US.UTF-8' if sys.platform == 'darwin' else 'C.UTF-8',
                    PATH='/usr/bin:/bin')
+        if os.name == 'nt':
+            env = win_env(root, env)
         run([commander], cwd=root, env=env, check=True, timeout=120)
         expected = '# правка\r\n'.encode() + original
         assert remote.read_bytes() == expected, 'F4 did not publish the edited bytes on the owner'

@@ -12,8 +12,9 @@ static void nc_test_machine(void) {
         nc_test_key(SDLK_F2,SDL_KMOD_ALT);
         break;
     case 1:
-        if (!nc_test_has("Places") || !nc_test_has("desk")) return;
-        nc_test_key(SDLK_DOWN,0);
+        if (!nc_test_has("Places")) return;
+        /* Windows lists local drives first. The sole test owner is last. */
+        nc_test_key(SDLK_END,0);
         break;
     case 2:
         nc_test_key(SDLK_RETURN,0);

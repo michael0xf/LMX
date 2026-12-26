@@ -7,6 +7,7 @@ include: "<stdlib.h>"
 include: "<wchar.h>"
 include: "<unistd.h>"
 include: "<errno.h>"
+include: "<port_frame.h>"
 
 # Linux terminal device. The decoder returns events. It never performs a
 # Commander command or interprets the bytes of a file as terminal input.
@@ -61,6 +62,7 @@ NcConsole:
             c.fputs("\033[?1049h\033[?7l\033[?1000h\033[?1006h" c.stdout)
             return: 1
         leave:
+            c.nc_frame_close()
             c.nc_restore()
             c.free(Screen\keys)
             Screen\keys := 0
@@ -100,14 +102,12 @@ NcConsole:
             return: Screen\keys
     frame:
         begin:
-            c.printf("\033[?25l\033[%sm\033[H\033[2J" NcConsole\style\code(40))
+            c.nc_frame_begin(Screen\cols Screen\rows Screen\light)
     cursor:
         row :int
         col :int
         finish:
-            if: row >= 0 && row < Screen\rows && col >= 0 && col < Screen\cols
-                c.printf("\033[%d;%dH\033[?25h" row + 1 col + 1)
-            c.fflush(c.stdout)
+            c.nc_frame_finish(row col)
     glyphs:
         text :@char
         width :int
@@ -117,7 +117,7 @@ NcConsole:
             state :c.mbstate_t sys.c\zero(c.mbstate_t)
             letter :c.wchar_t sys.c\zero(c.wchar_t)
             used :int 0
-            while: text != 0 && text[0] != 0 && used < width
+            while: text != 0 && text[0] != 0
                 n :size_t c.mbrtowc(@letter text 4U @state)
                 w :int -1
                 if: n = 0U || n > 4U || letter > 1114111
@@ -125,16 +125,18 @@ NcConsole:
                     n := 1U
                 else:
                     w := c.wcwidth(letter)
+                if: used >= width && w != 0
+                    break
                 if: w < 0
                     # No raw controls or malformed input escape to the TTY.
                     if: draw
-                        c.putchar('?')
+                        c.nc_frame_glyph("?" 1U 1)
                     used += 1
                 else:
                     if: used + w > width
                         break
                     if: draw
-                        c.fwrite(text 1U n c.stdout)
+                        c.nc_frame_glyph(text n w)
                     used += w
                 text += n
             return: used
@@ -143,70 +145,6 @@ NcConsole:
         return: int
         length:
             return: NcConsole\glyphs\cells(text 65535 0)
-    style:
-        color :int
-        return: @char
-        code:
-            # List roles mirror the RGB values in the graphical viewer.
-            # Preserve the source lexer roles below in both panel palettes.
-            if: color >= 40
-                if: Screen\light
-                    if: color = 41
-                        return: "48;2;146;223;235;38;2;2;20;59"
-                    if: color = 48
-                        return: "48;2;146;223;235;38;2;8;29;71"
-                    if: color = 44
-                        return: "48;2;220;248;255;38;2;117;51;0"
-                    if: color = 46
-                        return: "48;2;220;248;255;38;2;10;65;97"
-                    return: "48;2;220;248;255;38;2;8;29;71"
-                if: color = 41
-                    return: "48;2;71;209;221;38;2;2;20;59"
-                if: color = 48
-                    return: "48;2;22;72;134;38;2;210;251;255"
-                if: color = 44
-                    return: "48;2;6;36;92;38;2;255;226;108"
-                if: color = 46
-                    return: "48;2;6;36;92;38;2;118;219;250"
-                return: "48;2;6;36;92;38;2;210;251;255"
-            # Source roles follow html/viewer.css in the terminal RGB palette.
-            if: color = 10
-                return: "38;2;85;255;255;44"
-            if: color = 12
-                return: "38;2;255;255;85;44"
-            if: color = 13
-                return: "38;2;255;255;255;44"
-            if: color = 15
-                return: "38;2;255;85;85;44"
-            if: color = 16
-                return: "38;2;170;170;170;44"
-            if: color = 17
-                return: "38;2;85;255;85;44"
-            if: color = 19
-                return: "38;2;255;85;255;44"
-            if: color = 22
-                return: "38;2;255;170;0;44"
-            if: color = 29
-                return: "38;2;170;85;255;44"
-            if: color = 1
-                return: "30;46"
-            if: color = 2
-                return: "93;44"
-            if: color = 3
-                return: "97;40"
-            if: color = 4
-                return: "30;43"
-            if: color = 5
-                return: "97;41"
-            if: color = 6
-                return: "90;44"
-            if: color = 7
-                return: "92;44"
-            if: color = 8
-                return: "97;46"
-            if: color = 9
-                return: "95;44"
-            return: "96;44"
     line:
         row :int
         col :int
@@ -214,18 +152,14 @@ NcConsole:
         color :int
         text :@char
         put:
-            if: row < 0 || row >= Screen\rows || col < 0 || col >= Screen\cols || width <= 0
+            width := c.nc_frame_line(row col width color)
+            if: width <= 0
                 return
-            if: width > Screen\cols - col
-                width := Screen\cols - col
-            c.printf("\033[%d;%dH\033[%sm" row + 1 col + 1 NcConsole\style\code(color))
             if: Screen\large && color = 41 && width >= 2
-                c.fputs("▶ " c.stdout)
+                c.nc_frame_glyph("▶" 3U 1)
+                c.nc_frame_glyph(" " 1U 1)
                 width -= 2
             n :int NcConsole\glyphs\cells(text width 1)
-            while: n < width
-                c.putchar(' ')
-                n += 1
     poll:
         wait :int
         return: int

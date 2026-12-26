@@ -9,6 +9,7 @@
             NcConsole\device\geometry()
             return: 1
         leave:
+            c.nc_frame_close()
             c.nc_restore()
             c.free(Screen\keys)
             Screen\keys := 0

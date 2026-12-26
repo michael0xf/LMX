@@ -12,6 +12,7 @@ cd "$here"
 } > "$modules/api.lm2"
 {
     echo 'include: "<port_console.h>"'
+    echo 'include: "<port_frame.h>"'
     sed -n '/^NcConsole:$/,/^    device:$/p' console.lm2
     echo '        return: int'
     cat "$win/device.lm2"

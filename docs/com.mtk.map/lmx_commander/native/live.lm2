@@ -22,11 +22,16 @@ NcLive:
         seenB :int 0
         seenC :int 0
         ready :int 0
+        details :int 0
+        shown :int 0
+        proposal :int 0
     ---
     tick:
         return: int
         begin:
             State\next := 0U
+            State\shown := 0
+            State\details := 0
             State\pending := 0
             State\offline := 0
             return: 1
@@ -165,6 +170,9 @@ NcLive:
             same :int c.cJSON_Compare(doc (cast: (@c.cJSON) State\data) 1)
             tick\clear()
             State\data := (cast: (@) doc)
+            if: State\details && State\shown != NcShared\number\get(offer\current() "proposalId" 2147483647)
+                State\details := 0
+                tick\dismiss()
             refresh :int State\offline || State\pending || same = 0
             State\offline := 0
             tick\finish()
@@ -288,6 +296,12 @@ NcLive:
         request:
             if: c.cJSON_AddNumberToObject(packet "baseRevision" State\expected) = 0
                 return: 0
+            if: op = 14 || op = 15
+                if: c.cJSON_AddNumberToObject(packet "proposalId" State\proposal) = 0
+                    return: 0
+                if: op = 14
+                    return: "accept"
+                return: "reject"
             if: State\confirmed && c.cJSON_AddBoolToObject(packet "force" 1) = 0
                 return: 0
             if: op = 12
@@ -322,8 +336,18 @@ NcLive:
                     NcTree\State\result := "Nothing to redo"
                 if: c.strcmp(why "staleRevision") = 0
                     NcTree\State\result := "Revision changed   Review and try again"
+                if: c.strcmp(why "staleProposal") = 0 || c.strcmp(why "unknownProposal") = 0
+                    NcTree\State\result := "Proposal expired"
                 c.cJSON_Delete(doc)
                 return: 1
+            if: op = 14 || op = 15
+                c.cJSON_DeleteItemFromObjectCaseSensitive((cast: (@c.cJSON) State\data) "proposal")
+                if: op = 15
+                    # Reject changes only the queue. Keep the open draft.
+                    NcTree\State\result := "Rejected"
+                    NcShared\State\phase := 0
+                    c.cJSON_Delete(doc)
+                    return: 1
             text :@char NcTreeDraft\source\read(doc)
             if: rev < NcTree\State\revision || text = 0
                 c.free(text)
@@ -339,6 +363,8 @@ NcLive:
             NcTree\State\result := "Undone"
             if: op = 13
                 NcTree\State\result := "Redone"
+            if: op = 14
+                NcTree\State\result := "Accepted"
             return: 1
     # Display as quoted strings: newlines, tabs and empty replacements
     # stay distinguishable. Confirmation needs complete visible ranges.
@@ -410,3 +436,111 @@ NcLive:
                     State\confirmed := 1
                     return: NcTree\query\send(State\target)
             return: 1
+    # The owner supplies the proposal id, projected range, identity and
+    # before/after bytes. A receipt is bound to what was on screen.
+    offer:
+        return: @c.cJSON
+        current:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\data) "proposal")
+    validity:
+        return: int
+        available:
+            p :@c.cJSON offer\current()
+            return: p != 0
+        stale:
+            doc :@c.cJSON (cast: (@c.cJSON) State\data)
+            return: NcShared\number\get(doc "revision" 2147483647) != NcTree\State\revision || c.cJSON_IsFalse(c.cJSON_GetObjectItemCaseSensitive(offer\current() "stale")) = 0
+    banner:
+        y :int
+        width :int
+        draw:
+            p :@c.cJSON offer\current()
+            State\shown := NcShared\number\get(p "proposalId" 2147483647)
+            first :int NcShared\number\get(p "beginByte" 32768)
+            end :int NcShared\number\get(p "endByte" 32768)
+            who :@char NcTree\field\text(p "author")
+            if: who = 0 || State\shown <= 0 || first < 0 || end < first
+                State\ready := 0
+                return
+            flag :@char "Proposal"
+            if: validity\stale()
+                flag := "Stale proposal"
+            title :[256]char
+            n :int c.snprintf(@title[0] 256U "%s %s   Bytes %d..%d" flag who first end)
+            if: n < 0 || n >= 256 || NcConsole\measure\length(@title[0]) > width
+                State\ready := 0
+            NcConsole\line\put(y 0 width 41 @title[0])
+    sample:
+        y :int
+        width :int
+        label :@char
+        key :@char
+        draw:
+            NcConsole\line\put(y 0 8 5 label)
+            field :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(offer\current() key)
+            text :@char c.cJSON_PrintUnformatted(field)
+            if: text = 0 || c.cJSON_IsString(field) = 0 || NcConsole\measure\length(text) > width - 8
+                State\ready := 0
+            if: text != 0
+                NcConsole\line\put(y 8 width - 8 3 text)
+                c.cJSON_free(text)
+    summary:
+        width :int
+        height :int
+        draw:
+            State\ready := 1
+            banner\draw(height - 6 width)
+            sample\draw(height - 5 width "Before" "before")
+            sample\draw(height - 4 width "After" "after")
+    preview:
+        width :int
+        height :int
+        return: int
+        draw:
+            State\ready := 1
+            p :@c.cJSON offer\current()
+            banner\draw(0 width)
+            State\seenA := part\draw(p "before" "Before" 2 width State\seenA)
+            State\seenB := part\draw(p "after" "After" 4 width State\seenB)
+            help :@char "F7 Accept   F8 Reject   Esc Back"
+            if: State\ready = 0
+                help := "Left/Right Read all   Esc Back"
+            if: validity\stale()
+                help := "Stale   F8 Reject   Esc Back"
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    review:
+        k :int
+        return: int
+        press:
+            if: k = 1003 || k = 27
+                State\details := 1 - State\details
+                return: tick\dismiss()
+            if: k = 1107 && State\pan > 0
+                State\pan -= 1
+            if: k = 1108 && State\pan < 65535
+                State\pan += 1
+            if: k != 1007 && k != 1008
+                return: 1
+            if: State\shown <= 0 || State\shown != NcShared\number\get(offer\current() "proposalId" 2147483647)
+                return: 1
+            if: k = 1007
+                if: validity\stale()
+                    State\details := 0
+                    NcTree\State\result := "Stale proposal   Cannot accept"
+                    return: 1
+                if: CmdText\view\dirty()
+                    State\details := 0
+                    NcTree\State\result := "Save or discard draft before accepting"
+                    return: 1
+                if: State\ready = 0
+                    State\details := 1
+                    return: 1
+            State\details := 0
+            State\expected := NcTree\State\revision
+            State\proposal := State\shown
+            tick\dismiss()
+            if: k = 1007
+                return: NcTree\query\send(14)
+            return: NcTree\query\send(15)

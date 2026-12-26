@@ -2,8 +2,8 @@ include: "<stddef.h>"
 
 # lmx-dev/libraries/crypto/crypto.lm2 (mac-haiku, 24 December 2026): libsodium 1.0.22 as a package, in the form of lmx-dev/libraries/db.
 # Its C is the list crypto.sources (the portable sources, built by TinyCC; no vendor file is changed); its headers are the vendor's, and version.h
-# is in include/sodium of this folder. The methods bear the library's names without the `sodium_` prefix, grouped by their signatures. A product takes
-# the C only where a method here is reached. The rights check (docs/com.mtk.map/rights) calls the C names directly (`c.`) and reaches none of these.
+# is in include/sodium of this folder. Operations with the same signature share an argument list.
+# Applications can use the package alongside the field operations in docs/com.mtk.map/rights.
 
 # `crypto.sodium`: the package `crypto` and its member `sodium`. A package is written with the dot everywhere, here too: no input or local of the name `crypto` can hide it
 sodium:
@@ -35,3 +35,25 @@ sodium:
             return: c.crypto_kx_client_session_keys(rx tx pk sk peer)
         server:
             return: c.crypto_kx_server_session_keys(rx tx pk sk peer)
+    seededPair:
+        pk :@byte
+        sk :@byte
+        seed :@byte
+        return: int
+        generate:
+            return: c.crypto_kx_seed_keypair(pk sk seed)
+    kxSize:
+        return: size_t
+        publicKey:
+            return: c.crypto_kx_publickeybytes()
+        secretKey:
+            return: c.crypto_kx_secretkeybytes()
+        seed:
+            return: c.crypto_kx_seedbytes()
+        sessionKey:
+            return: c.crypto_kx_sessionkeybytes()
+    kxName:
+        return: @char
+        # Borrowed, read-only, valid for the lifetime of the process.
+        primitive:
+            return: (cast: (@char) c.crypto_kx_primitive())

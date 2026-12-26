@@ -6,7 +6,7 @@ Key agreement — the libsodium, Mbed TLS and Monocypher libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `crypto`.
+Group: `crypto`. [`crypto.sodium` · Key exchange in Mix](#crypto-kx).
 
 Key agreement derives a shared secret from a local private key and a peer public key. Box functions use the peers’ keys for protected messages; beforenm/afternm variants separate shared-state preparation from repeated message operations.
 
@@ -713,17 +713,52 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-### Directional session keys
+<a id="crypto-kx"></a>
+### Key exchange in Mix
 
-Client and server forms derive separate receive and transmit keys.
+When an editor opens a document, the editor acts as the client and the owner as the server. Each party has its own key pair and the verified public key of the peer. Each secret key `sk` stays with its owner. The two operators [compare fingerprints](../../docs/com.mtk.map/http/network/RELAY.md#ключи) when pairing the nodes.
 
-| Arguments | Purpose and use |
-| --- | --- |
-| `pk`, `sk`, `seed` | Keypair writes a public key and secret key; seed_keypair takes a seed for reproducible generation. |
-| `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session-key generation takes the local pair and the other side’s public key. |
-| `rx`, `tx` | Output receive and transmit keys: client rx matches server tx, and client tx matches server rx. Family size functions return their sizes. |
+Each party derives two keys. The client sends an edit using its `tx` key and the server receives it using its `rx` key. The server sends a reply using its `tx` key and the client receives it using its `rx` key. See [the Mix implementation](../../docs/com.mtk.map/http/shared/secure/keys.lm2#L116).
 
-- [`crypto.crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
+### Calls in `crypto.sodium`
+
+Add `import: @crypto.sodium` to the method and call `crypto.sodium\start\init()`. A negative result indicates an initialization error. The first column links to the package methods and the last column to the corresponding library entries.
+
+| LMX call | Purpose | Function |
+| --- | --- | --- |
+| [`crypto.sodium\pair\generate(pk sk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L25) | Writes a new pair to two buffers. | [`crypto_kx_keypair`](#crypto-kx-keypair) |
+| [`crypto.sodium\seededPair\generate(pk sk seed)`](../../lmx-dev/libraries/crypto/crypto.lm2#L43) | Derives a repeatable pair from a secret `seed`. | [`crypto_kx_seed_keypair`](#crypto-kx-seed-keypair) |
+| [`crypto.sodium\session\client(rx tx clientPk clientSk serverPk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L34) | Writes the client’s receive and transmit keys. | [`crypto_kx_client_session_keys`](#crypto-kx-client-session-keys) |
+| [`crypto.sodium\session\server(rx tx serverPk serverSk clientPk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L36) | Writes the server’s receive and transmit keys. | [`crypto_kx_server_session_keys`](#crypto-kx-server-session-keys) |
+| [`crypto.sodium\kxSize\publicKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L47) | Public key size in bytes (`pk`). | [`crypto_kx_publickeybytes`](#crypto-kx-publickeybytes) |
+| [`crypto.sodium\kxSize\secretKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L49) | Secret key size in bytes (`sk`). | [`crypto_kx_secretkeybytes`](#crypto-kx-secretkeybytes) |
+| [`crypto.sodium\kxSize\seed()`](../../lmx-dev/libraries/crypto/crypto.lm2#L51) | Seed size in bytes. | [`crypto_kx_seedbytes`](#crypto-kx-seedbytes) |
+| [`crypto.sodium\kxSize\sessionKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L53) | Size of each direction key, `rx` or `tx`, in bytes. | [`crypto_kx_sessionkeybytes`](#crypto-kx-sessionkeybytes) |
+| [`crypto.sodium\kxName\primitive()`](../../lmx-dev/libraries/crypto/crypto.lm2#L58) | Algorithm name `x25519blake2b`. The library owns the string. | [`crypto_kx_primitive`](#crypto-kx-primitive) |
+
+Allocate separate buffers for `pk`, `sk`, `seed`, `rx` and `tx`. Pass pointers to their first bytes (`@byte`). All four size queries return `size_t`. Each returns 32 in this version. Pair generation and session key derivation return `int`. Use the output only on success, indicated by 0.
+
+### Checking both directions
+
+The [LMX example](../../lmx-dev/libraries/crypto/tests/kx.lm2) runs both roles in one process so it can compare their results. The first two calls derive keys for each party. The program then checks that each sender’s key matches the corresponding receiver’s key.
+
+```lm2
+if: crypto.sodium\session\client(clientRx clientTx clientPk clientSk serverPk) != 0
+    return: 1
+if: crypto.sodium\session\server(serverRx serverTx serverPk serverSk clientPk) != 0
+    return: 2
+if: c.sodium_memcmp(clientTx serverRx 32U) != 0 || c.sodium_memcmp(serverTx clientRx 32U) != 0
+    return: 3
+return: 0
+```
+
+The [test runner](../../lmx-dev/libraries/crypto/tests/kx.sh) checks all nine bindings. A return value of 0 means both directions match. In a network application the two roles run in separate processes. The session keys stay local.
+
+### `crypto.libsodium` adapter reference
+
+<a id="crypto-kx-client-session-keys"></a>
+
+- [`crypto.libsodium\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
 
   **Call shape [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188):**
 
@@ -733,7 +768,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-34)
 
-  Source: [crypto_kx.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6174)
+  Source: [crypto_kx.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71772a08077e8b9b).
 
@@ -741,7 +776,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155)
+<a id="crypto-kx-keypair"></a>
+
+- [`crypto.libsodium\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155)
 
   **Call shape [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155):**
 
@@ -751,7 +788,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-23)
 
-  Source: [crypto_kx.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6149)
+  Source: [crypto_kx.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d50767ae7769312).
 
@@ -759,7 +796,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337)
+<a id="crypto-kx-primitive"></a>
+
+- [`crypto.libsodium\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337)
 
   **Call shape [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337):**
 
@@ -769,7 +808,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-140)
 
-  Source: [crypto_kx.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6302)
+  Source: [crypto_kx.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_151cc178675cf2b8).
 
@@ -777,7 +816,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279)
+<a id="crypto-kx-publickeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279)
 
   **Call shape [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279):**
 
@@ -787,7 +828,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-116)
 
-  Source: [crypto_kx.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
+  Source: [crypto_kx.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-17) · [LMX adapter: crypto.lm2:7279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-7279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8748a7d48209f00e).
 
@@ -795,7 +836,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284)
+<a id="crypto-kx-secretkeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284)
 
   **Call shape [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284):**
 
@@ -805,7 +848,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-122)
 
-  Source: [crypto_kx.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
+  Source: [crypto_kx.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-21) · [LMX adapter: crypto.lm2:7284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-7284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b776d79e737ce07).
 
@@ -813,7 +856,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169)
+<a id="crypto-kx-seed-keypair"></a>
+
+- [`crypto.libsodium\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169)
 
   **Call shape [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169):**
 
@@ -823,7 +868,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-13)
 
-  Source: [crypto_kx.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6160)
+  Source: [crypto_kx.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea00f13feea4d622).
 
@@ -831,7 +876,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289)
+<a id="crypto-kx-seedbytes"></a>
+
+- [`crypto.libsodium\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289)
 
   **Call shape [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289):**
 
@@ -852,7 +899,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-128)
 
-  Source: [crypto_kx.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
+  Source: [crypto_kx.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-25) · [LMX adapter: crypto.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-7289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2e9791bb3578b8af).
 
@@ -860,7 +907,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
+<a id="crypto-kx-server-session-keys"></a>
+
+- [`crypto.libsodium\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
 
   **Call shape [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
 
@@ -870,7 +919,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-75)
 
-  Source: [crypto_kx.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-55) · [LMX adapter: crypto.lm2:6192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6192)
+  Source: [crypto_kx.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-55) · [LMX adapter: crypto.lm2:6206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6206)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cfdebc6301b469e8).
 
@@ -878,7 +927,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto.crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294)
+<a id="crypto-kx-sessionkeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294)
 
   **Call shape [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294):**
 
@@ -888,7 +939,7 @@ Client and server forms derive separate receive and transmit keys.
 
   **C implementation:** [crypto_kx.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=en#line-134)
 
-  Source: [crypto_kx.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6433)
+  Source: [crypto_kx.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=en#line-29) · [LMX adapter: crypto.lm2:7294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-7294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_36e6b0a8f6c1d4d3).
 

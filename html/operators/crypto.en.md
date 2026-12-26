@@ -22,6 +22,8 @@ Cryptographic operations are grouped by task: protect contents, authenticate dat
 
 ## Operations by purpose
 
+[`crypto.sodium` · Key exchange in Mix](crypto--key-exchange.en.md#crypto-kx)
+
 | Section | Operations |
 | --- | ---: |
 | [Passwords and key derivation](crypto--passwords.en.md) | 191 |

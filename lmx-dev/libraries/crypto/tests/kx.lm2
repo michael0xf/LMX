@@ -1,0 +1,62 @@
+include: "<string.h>"
+
+KxCheck:
+    import: @crypto.sodium
+    # Local interoperability check. These two roles normally run on different machines.
+    exchange:
+        clientPk :@byte
+        clientSk :@byte
+        serverPk :@byte
+        serverSk :@byte
+        directions :@byte
+        return: int
+        check:
+            clientRx :@byte directions
+            clientTx :@byte directions + 32U
+            serverRx :@byte directions + 64U
+            serverTx :@byte directions + 96U
+            if: crypto.sodium\session\client(clientRx clientTx clientPk clientSk serverPk) != 0
+                return: 1
+            if: crypto.sodium\session\server(serverRx serverTx serverPk serverSk clientPk) != 0
+                return: 2
+            if: c.sodium_memcmp(clientTx serverRx 32U) != 0 || c.sodium_memcmp(serverTx clientRx 32U) != 0
+                return: 3
+            return: 0
+    test:
+        data :@byte
+        return: int
+        run:
+            clientPk :[32]byte
+            serverPk :[32]byte
+            again :[32]byte
+            clientSk :@byte data
+            serverSk :@byte data + 32U
+            seed :@byte data + 64U
+            checkSk :@byte data + 96U
+            if: crypto.sodium\pair\generate(@clientPk[0] clientSk) != 0
+                return: 4
+            c.randombytes_buf(seed 32U)
+            if: crypto.sodium\seededPair\generate(@serverPk[0] serverSk seed) != 0
+                return: 5
+            if: crypto.sodium\seededPair\generate(@again[0] checkSk seed) != 0
+                return: 6
+            if: c.sodium_memcmp(@again[0] @serverPk[0] 32U) != 0 || c.sodium_memcmp(checkSk serverSk 32U) != 0
+                return: 7
+            return: exchange\check(@clientPk[0] clientSk @serverPk[0] serverSk data + 128U)
+    start:
+        return: int
+        run:
+            if: crypto.sodium\start\init() < 0
+                return: 8
+            if: crypto.sodium\kxSize\publicKey() != 32U || crypto.sodium\kxSize\secretKey() != 32U
+                return: 9
+            if: crypto.sodium\kxSize\seed() != 32U || crypto.sodium\kxSize\sessionKey() != 32U
+                return: 10
+            if: c.strcmp(crypto.sodium\kxName\primitive() "x25519blake2b") != 0
+                return: 11
+            data :@byte (cast: (@byte) c.sodium_malloc(256U))
+            if: data = 0
+                return: 12
+            status :int test\run(data)
+            c.sodium_free(data)
+            return: status

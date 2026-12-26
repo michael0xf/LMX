@@ -1,0 +1,7 @@
+main:
+    return: int
+    run:
+        pathname :[8192]char
+        resolved :[8192]char
+        actual :@char c.realpath(@pathname[0] @resolved[0])
+        return: 0

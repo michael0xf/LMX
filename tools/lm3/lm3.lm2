@@ -1,10 +1,17 @@
 include: "<stdio.h>"
-include: "<dirent.h>"
-include: "<unistd.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<sodium.h>"
 include: "<cJSON.h>"
+# the POSIX header of the path doors is included where those doors stand (win32 has no unistd.h). win lists io.h, the win32 header of files,
+# as the kernel's own win variant (platform.lm2) lists its headers; the runner's win doors use none of it.
+os:
+    win:
+        include: "<io.h>"
+    default:
+        include: "<unistd.h>"
+    mac:
+        include: "<unistd.h>"
 # THE RUNNER OF LM3 TEXTS (tools/lm3/lm3.lm2; helper, 25 December 2026; the first version was lm3-first/lm3.lm2 and its trial lm3-trial.lm2). It takes, on
 # standard input, one word per line: the path of a script of LMX, then the script's own arguments, which the script reads in order with c.scanf. The script
 # is read into the running Thread's arena with L1Graph, its graph is MOVED into the one cell of the runner's Structure script (moveField, LMX_semantics
@@ -134,19 +141,41 @@ lm3:
             jitem := c.cJSON_AddTrueToObject(obj jtext)
             c.cJSON_Delete(obj)
             return: 0
-        # Directory and path operations, including canonicalization of an
-        # existing local link. The script supplies the destination buffer.
-        paths:
-            path :@char (cast: (@char) "file")
-            buf :@char c.malloc(8192U)
-            actual :@char c.realpath(path buf)
-            exists :int c.access(path 0)
-            if: c.access(path 0) != 0
-                return: 1
-            dir :@ c.opendir(path)
-            c.closedir(dir)
-            c.free(buf)
-            return: 0
+        # Path operations that Platform does not give yet: the canonical path (realpath) and the existence of a path (access). They are POSIX,
+        # so they stand under os: default and mac (mac takes default's); on win32 the paths method is empty (its own, see below), so a script that
+        # reads them is refused there (README.md). The folders of the document checks are Platform's: Platform\path\open_directory and Platform\directory\close.
+        os:
+            win:
+                return: int
+                # its own paths, with nothing in it: without it the win variant would take default's paths, and the C calls of realpath and access
+                # would stand in the win C too
+                paths:
+                    return: 0
+            default:
+                return: int
+                paths:
+                    pathname :[8192]char
+                    resolved :[8192]char
+                    actual :@char c.realpath(@pathname[0] @resolved[0])
+                    exists :int c.access(@pathname[0] 0)
+                    if: c.access(@pathname[0] 0) != 0
+                        return: 1
+                    return: 0
+    # keep: the check that start makes of the path doors of its platform (the address of paths exists under default and mac only); on win32 there is
+    # none, and the check passes
+    os:
+        win:
+            keep:
+                return: int
+                run:
+                    return: 0
+        default:
+            keep:
+                return: int
+                run:
+                    if: @(lm3\doors\paths) = 0
+                        return: 1
+                    return: 0
     named:
         owner :@KernelLmx
         name :@char
@@ -222,8 +251,8 @@ lm3:
             a :@char (cast: (@char) c.malloc(8193U))
             if: a = 0
                 return: 2
-            # Keep each door body and its C rows by taking the method address.
-            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0 || @(lm3\doors\paths) = 0
+            # Keep each door body and its C rows by taking the method address; keep does the same for the path doors of the platform.
+            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0 || lm3\keep\run() != 0
                 c.free(a)
                 return: 4
             if: c.scanf("%8192s" a) != 1

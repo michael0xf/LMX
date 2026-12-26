@@ -1,4 +1,4 @@
-# mandel.lm2 (cloud-sonnet-3): Mandelbrot set, 3000x2000 points, at most 200 steps; the sum of the steps; the pair of mandel.c
+# mandel.lm2 (cloud-sonnet-3): Mandelbrot set, 3000x2200 points, at most 200 steps; the sum of the steps; the pair of mandel.c
 Point:
     cr :double
     ci :double
@@ -21,8 +21,8 @@ Main:
     run:
         sum :long 0L
         row :int 0
-        while: row < 2000
-            ci :double -1.2 + 2.4 * (cast: (double) row) / 2000.0
+        while: row < 2200
+            ci :double -1.2 + 2.4 * (cast: (double) row) / 2200.0
             col :int 0
             while: col < 3000
                 cr :double -2.0 + 3.0 * (cast: (double) col) / 3000.0

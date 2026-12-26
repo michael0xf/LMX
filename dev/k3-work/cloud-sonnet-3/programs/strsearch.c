@@ -24,7 +24,7 @@ int main(void)
         text[i] = (char)(97U + (seed >> 16) % 4U);
     }
     long sum = 0;
-    for (int round = 0; round < 220; round++) {
+    for (int round = 0; round < 270; round++) {
         for (size_t k = 0; k < 8; k++)
             pat[k] = text[(size_t)round * 997 + k];
         sum += count(text, 1000000, pat, 8);

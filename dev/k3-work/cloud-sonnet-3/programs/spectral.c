@@ -39,7 +39,7 @@ int main(void)
     static double u[2000], v[2000], t[2000];
     for (size_t i = 0; i < 2000; i++)
         u[i] = 1.0;
-    for (int step = 0; step < 40; step++) {
+    for (int step = 0; step < 46; step++) {
         atav(u, v, t, 2000);
         atav(v, u, t, 2000);
     }

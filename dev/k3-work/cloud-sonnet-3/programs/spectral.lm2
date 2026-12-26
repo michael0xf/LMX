@@ -1,7 +1,7 @@
 include: "<stdint.h>"
 include: "<math.h>"
 
-# spectral.lm2 (cloud-sonnet-3): spectral norm, n = 2000, forty power steps, the known benchmark; the pair of spectral.c
+# spectral.lm2 (cloud-sonnet-3): spectral norm, n = 2000, 46 power steps, the known benchmark; the pair of spectral.c
 A:
     i :size_t
     j :size_t
@@ -67,7 +67,7 @@ Main:
             u[i] := 1.0
             i := i + 1U
         step :int 0
-        while: step < 40
+        while: step < 46
             AtAv\run(@u, @v, @t, 2000U)
             AtAv\run(@v, @u, @t, 2000U)
             step := step + 1

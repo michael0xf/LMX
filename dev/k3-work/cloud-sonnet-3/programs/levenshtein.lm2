@@ -1,6 +1,6 @@
 include: "<stdint.h>"
 
-# levenshtein.lm2 (cloud-sonnet-3): the edit distance of two strings of 4000 letters with two rows, 40 pairs; the pair of levenshtein.c
+# levenshtein.lm2 (cloud-sonnet-3): the edit distance of two strings of 4000 letters with two rows, 60 pairs; the pair of levenshtein.c
 Distance:
     a :@[]char
     b :@[]char
@@ -46,7 +46,7 @@ Main:
         seed :uint32_t 1U
         sum :long 0L
         round :int 0
-        while: round < 40
+        while: round < 60
             i :size_t 0U
             while: i < 4000U
                 seed := seed * 1103515245U + 12345U

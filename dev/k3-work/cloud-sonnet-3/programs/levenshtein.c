@@ -31,7 +31,7 @@ int main(void)
     static int prev[4001], cur[4001];
     uint32_t seed = 1U;
     long sum = 0;
-    for (int round = 0; round < 40; round++) {
+    for (int round = 0; round < 60; round++) {
         for (size_t i = 0; i < 4000; i++) {
             seed = seed * 1103515245U + 12345U;
             a[i] = (char)(97U + (seed >> 16) % 4U);

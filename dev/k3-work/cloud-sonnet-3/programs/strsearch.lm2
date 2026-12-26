@@ -1,6 +1,6 @@
 include: "<stdint.h>"
 
-# strsearch.lm2 (cloud-sonnet-3): the plain search of a pattern of 8 letters in a text of 1000000 letters of four, 220 rounds; the pair of strsearch.c
+# strsearch.lm2 (cloud-sonnet-3): the plain search of a pattern of 8 letters in a text of 1000000 letters of four, 270 rounds; the pair of strsearch.c
 Count:
     text :@[]char
     n :size_t
@@ -33,7 +33,7 @@ Main:
             i := i + 1U
         sum :long 0L
         round :int 0
-        while: round < 220
+        while: round < 270
             k :size_t 0U
             while: k < 8U
                 pat[k] := text[cast: (size_t) round * 997U + k]

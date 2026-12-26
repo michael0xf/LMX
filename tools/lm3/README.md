@@ -15,8 +15,10 @@ kernel tool (`05ae3c39d` on 25 December; `7c4fa9e4a` on 26 December, when the sh
 
 The compiler of the Linux product is the system's optimising compiler at `-O1` without `-Werror`: gcc, else clang; TinyCC where none is found
 or where `CC=tcc` is said. `CC=gcc` or `CC=clang` names one and is refused where the machine has none. The win32 product stays on the win32
-TinyCC. Measured on kernel 220 (`dev/k3-work/speed/cc/README.md`): the own judge of the 220 folder runs 31 s on the TinyCC runner and 18 s on
-the gcc one (its shell judge 11-12 s); the manifest judge's clean check 20.7 s and 6.2 s, its stale check 21.8 s and 5.6 s, its fix 46.4 s and 29.9 s.
+TinyCC. Measured at the same load, one after the other, both runners from main (26 December; `/tmp/timing-same/times.txt`; the speed team's
+numbers are in `dev/k3-work/speed/cc/README.md`): the LM3 runner in the own judge of the 220 folder takes 30 s on TinyCC and 10 s on gcc -O1
+(the shell judge 9 s and 10 s); the manifest judge's clean check 13.8 s and 4.1 s, its stale check 12.5 s and 4.6 s, its fix 45.5 s and 15.5 s.
+The fix gives identical bytes on both. Times taken at other loads do not compare with these.
 
 `TOOL` is the kernel tool binary (WSL path, for example `/home/mtk/k3-tool/lmx`). The kernel tree, `tools/lmx_dev`, the vendored C libraries, the
 crypto package and the cJSON package are those of the commit written in `COMMIT` beside the tool, taken with `git archive`. The crypto package

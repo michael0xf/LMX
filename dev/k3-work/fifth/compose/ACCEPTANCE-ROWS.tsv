@@ -10,3 +10,5 @@ bare_none	bare_none.lm2	Probe\run	refused:11 a step through a bare `@` with no w
 bare_other	bare_other.lm2	Probe\run	1	another model stored: native reads by the written one
 copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
 member_bare	member_bare.lm2	Probe\run	21	a path through a member `:@ @X` by the written value's model
+member_typed	member_typed.lm2	Probe\run	5	a path through a pointer member behind `:@X`
+member_bare_typed	member_bare_typed.lm2	Probe\run	5	the same through a member `:@ @X`

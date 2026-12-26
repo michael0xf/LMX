@@ -23686,7 +23686,8 @@ immutable:
                     return: 0
                 return: Walk\state_written_to_ref_lmx\model(state cell)
         ---
-        # 1 where the path of holder, its steps looked up from the model, meets a member declared with a bare `@` and a written value
+        # 1 where the path of holder, its steps looked up from the model, goes on through a member that holds a pointer (declared with a bare `@` and a
+        # written value, or of a pointer TYPE to a Structure): C has no struct that such a step could name
         state_crossed_to_int:
             state :@WalkState
             holder :@KernelLmx
@@ -23713,6 +23714,8 @@ immutable:
                         else:
                             if: met\type != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
                                 model := Walk\state_model_to_ref_lmx\of_type(state met\type 0)
+                                if: model != 0 && step + 1U < length(holder)
+                                    crossed := 1
                     step := step + 1U
                 state\wanted := kept_wanted
                 state\found := kept_found

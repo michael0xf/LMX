@@ -83,10 +83,19 @@ def proposals(a, b, tree, s):
 
 
 def roles(a, b, owner, tree, s):
-    def grant(name, key):
+    def select(name):
         press(owner, F9, 'Document roles')
         press(owner, name + ENTER, '2 Suggest', name)
-        press(owner, key, 'Role updated')
+
+    def confirm(name, key, *updated):
+        press(owner, key, 'Role updated', 'Role owner', *updated, absent=('Waiting for owner',))
+        people = s.request('root', 'members', path='0')['people']
+        masks = {row['name']: row['mask'] for row in people}
+        assert masks.get(name, 0) == {'0': 0, '1': 1, '2': 9, '3': 3}[key], (name, key, masks)
+
+    def grant(name, key):
+        select(name)
+        confirm(name, key)
 
     visible(owner, 'Role owner')
     press(a, F9, 'Only the owner')
@@ -107,11 +116,14 @@ def roles(a, b, owner, tree, s):
     visible(b, 'Role edit')
     grant('agent', '3')
     with agent(tree, s) as ask:
+        # A peer edit during the dialog must not erase the confirmation.
+        # Check the updated text and the acknowledgement in the same frame.
+        select('agent')
         reply = ask('patch', path='0', baseRevision=9, beginByte=7, endByte=8, text='2')
         assert reply['revision'] == 10, reply
+        confirm('agent', '0', 'Last agent', 'Rev 10', 'a :int 2')
         visible(a, 'Last agent', 'a :int 2')
         visible(b, 'Last agent', 'a :int 2')
-        grant('agent', '0')
         ask('patch', path='0', baseRevision=10, beginByte=7, endByte=8, text='3', error='denied')
     press(owner, ESC, 'F4 Edit document')
     visible(a, 'People 2')

@@ -167,7 +167,9 @@ NcLive:
                     if: previous = at && current >= 0
                         pos := current
                 change\install(text pos rev)
-                if: NcSearch\State\active = 0
+                # The header already shows the new author and revision.
+                # A heartbeat can arrive before the command receipt is drawn.
+                if: NcSearch\State\active = 0 && NcTree\State\result = 0
                     NcTree\State\result := "Updated"
             c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
             NcTree\State\doc := (cast: (@) copyDoc)

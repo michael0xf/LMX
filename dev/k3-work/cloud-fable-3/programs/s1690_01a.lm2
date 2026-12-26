@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1690: «With several arguments, the modifier applies to each in order. const(a :int 1; b :int 2) processes two declarations.»
+D:
+    const(a :int 1; b :int 2)
+    return: int
+    read:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        return: D\read() - 12

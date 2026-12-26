@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1678: «The interpreter rejects an immutable write before changing the value. … Compiled L2 adds no automatic check; such a write has undefined behavior if the compiler did not reject it.» Запись через указатель.
+Probe:
+    return: int
+    run:
+        immutable: k :int 5
+        p :@int @k
+        p@ := 6
+        return: k

@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1655: «For a pointer, const prevents pointer replacement; immutable protects its target.» Запись в цель постоянного указателя разрешена.
+Probe:
+    return: int
+    run:
+        a :int 1
+        const: p :@int @a
+        p@ := 7
+        if: a != 7
+            return: 1
+        return: 0

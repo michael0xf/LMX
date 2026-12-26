@@ -1,0 +1,55 @@
+rule	line	phrase	program	expected	note
+s1409_1	1409	The `satisfies` check follows the accesses the consumer makes. At each explicitly requested level it checks the fields in use.	books:s1414/01	-	satisfies не написано
+s1411_1	1411	Checking whether the number is positive requires the value itself.	books:s1406/01	-	
+s1413_1	1413	The `satisfies` result is cached, including checks made during compilation.	-	-	непроверяемо: кеш не виден программе
+s1417_1	1417	If Consumer reads only `x`, the check requires `x` and a compatible type.	books:s1414/01	-	
+s1425_1	1425	An explicit structural template — Only model fields used by Consumer, matched by name	books:s1419/01	-	
+s1433_1	1433	`requirement` describes what the receiving place requires: in the declaration `p :@A`, `A` supplies that description.	books:s1430/01	-	
+s1480_1	1480	From the initial state shown, it returns **4797**	books:s1430/02	-	
+s1497_1	1497	This time `before` is `97`, so the second call returns **9797**.	books:s1430/03	-	
+s1503_1	1503	If Consumer reads only `view\x`, the used field `x` is checked against the model's requirement.	books:s1430/04	-	
+s1503_2	1503	For a model with a nested field `position\x`, an access to `p\position\x` requires the corresponding steps `position`, `int` and `x` in the candidate.	books:s1430/05	-	
+s1507_1	1507	Instead of a structural model, `requirement` can specify a named signature created through `::`. Input types are then compared by position, along with the result type.	s1084_01a	0	
+s1507_1	1507	Instead of a structural model, `requirement` can specify a named signature created through `::`. Input types are then compared by position, along with the result type.	s1084_01b	отказ	сосед: число входов разное; письмо в главе 7
+s1514_1	1514	Writes keep their own rules: `S\x := value` preserves the declared field's type, `x := value` writes a working place	s1514_01a	0	
+s1514_2	1514	`slots[n] := p` through `[]@` replaces a slot address	-	-	отложено: то же правило со своим разделом в главе 14 (:2439)
+s1525_1	1525	Explicit `satisfies` — Check the stated requirement and return 1 or 0.	books:s1414/01	-	
+s1528_1	1528	The limit of automatic checks. The checks that native L2 makes while running must be cheap.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s1530_1	1530	While running, an operation checks only its own operands, at its own place: a null pointer, an array index	books:s1516/02	-	индекс Array
+s1530_2	1530	While running, an operation checks only its own operands, at its own place: a null pointer	s1530_01a	отказ	native L2: Segmentation fault, как и сказано в :1528
+s1530_3	1530	… integer division by zero	s1530_01b	отказ	native L2: Floating point exception; слова интерпретатора «an operation with no value» деление не называют
+s1530_4	1530	… and the end of the stack or memory	s1530_01c	отказ	native L2: Segmentation fault
+s1531_1	1531	The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. … The interpreter checks them when it reaches the operation.	s1531_01a	отказ	
+s1536_1	1536	A required `test` returning 0 stops the build.	-	-	отложено: test не написан
+s1541_1	1541	For `const: a :int 5` it can use `5` directly in a computation.	s1653_01b	0	
+s1543_1	1543	A value read through a step by name that finds its field at runtime has the type that its position in the expression states: the receiving place or the other operand.	-	-	не проверено: шаг по имени, который ищет поле во время работы
+s1559_1	1559	After checking used fields, `satisfies` passes the candidate to that Structure.	books:s1548/01	-	
+s1561_1	1561	Multiple tests run in order. The first 0 stops the check; success requires every test to return 1.	books:s1548/01	-	
+s1561_2	1561	The checking method must also have access to the fields it uses.	books:s1548/02	-	
+s1563_1	1563	A stored `test:` form remains data.	books:s1548/03	-	
+s1573_1	1573	Structures with those fields and compatible types fit the same Consumer regardless of their other fields or Structure name.	books:s1430/02	-	
+s1593_1	1593	An explicit path writes to the selected target. … Inputs and locals belong to their call.	s0981_01a	0	
+s1598_1	1598	An Array formal receives copied elements; a pointer formal retains a shared target, an alias.	s1598_01a	0	
+s1598_2	1598	`copy` copies addresses; `merge` deep-copies the graph while preserving internal relationships.	-	-	отложено: глава о композиции
+s1603_1	1603	If no permitted source supplies a value, a primitive input remains uninitialized.	books:s1596/01	-	
+s1608_1	1608	Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.	s1608_01a	0	
+s1618_1	1618	`merge` uses its first source as the model: a later compatible field replaces the corresponding slot, and a new field is appended.	-	-	отложено: глава о композиции
+s1623_1	1623	`sys.resize` preserves the descriptor address and moves storage when necessary.	s2231_01a	0	
+s1628_1	1628	For example, 256 does not fit an unsigned 8-bit value.	-	-	не проверено: проверяющий преобразователь и test не написаны
+s1645_1	1645	`const` — Prevents writes to a binding	s1653_01a	отказ	
+s1649_1	1649	For each modifier the arena stores only marked addresses, meaning true; absence means false.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s1649_2	1649	`const` and `case` apply only to direct children of their group.	books:s1636/02	-	
+s1653_1	1653	`const` protects a binding in a frame or namespace.	s1653_01a	отказ	
+s1653_1	1653	`const` protects a binding in a frame or namespace.	s1653_01b	0	сосед: постоянные только читаются
+s1653_2	1653	A declared Structure name has a constant binding without `const`.	s1653_02a	отказ	`Point := 5`: переводчик пишет 5 в первое поле Structure, ответ 4. Письмо от 14:27
+s1655_1	1655	For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	s1655_01a	0	
+s1655_1	1655	For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	s1655_01b	отказ	сосед: замена постоянного указателя
+s1655_2	1655	The modifier remains in the graph, for example on the path `D\const\Inner`.	books:s1646/01	-	
+s1659_1	1659	`immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.	s1659_01a	отказ	`immutable: k :int 5` в CODE: «Tool 15 A call of a method reached through a path is not written yet. immutable»; интерпретатор «more arguments than the method has inputs»
+s1659_2	1659	All references preserve its identity; qualification does not create a copy.	s1659_02a	0	`immutable:` не написан
+s1672_1	1672	Data already stored in a method must meet the immutable requirement; inspecting CODE creates no future locals or results.	books:s1652/01	-	
+s1678_1	1678	The interpreter rejects an immutable write before changing the value.	s1659_01b	отказ	`immutable:` не написан
+s1682_1	1682	`independent` constructs a root with parent = 0, retaining its fields and internal links.	books:s1675/01	-	
+s1690_1	1690	With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.	s1690_01a	0	
+s1690_1	1690	With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.	s1690_01b	отказ	сосед: запись во второе объявление
+s1690_2	1690	`const: (a :int 1; b :int 2)` supplies one anonymous Structure as DATA.	-	-	не проверено: книга не называет, что видно из такой записи

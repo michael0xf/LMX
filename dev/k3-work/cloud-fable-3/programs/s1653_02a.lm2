@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1653: «A declared Structure name has a constant binding without const.»
+Point:
+    x :int 1
+Probe:
+    return: int
+    run:
+        Point := 5
+        return: Point\x - 1

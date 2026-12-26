@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1659: «All references preserve its identity; qualification does not create a copy.»
+Probe:
+    return: int
+    run:
+        immutable: k :int 5
+        p :@int @k
+        q :@int @k
+        if: p != q
+            return: 1
+        if: p@ + k != 10
+            return: 2
+        return: 0

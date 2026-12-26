@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1530: «While running, an operation checks only its own operands, at its own place: … and the end of the stack or memory». Рекурсия без конца.
+F:
+    n :int
+    return: int
+    down:
+        return: F\down(n + 1) + 1
+Probe:
+    return: int
+    run:
+        return: F\down(0)

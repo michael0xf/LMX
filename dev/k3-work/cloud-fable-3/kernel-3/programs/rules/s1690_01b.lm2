@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1690: «With several arguments, the modifier applies to each in order.» Сосед: запись во второе объявление той же группы const.
+D:
+    const(a :int 1; b :int 2)
+    return: int
+    edit:
+        b := 5
+        return: b
+Probe:
+    return: int
+    run:
+        return: D\edit()

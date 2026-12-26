@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:1530: «While running, an operation checks only its own operands, at its own place: a null pointer, an array index, … integer division by zero». Чтение через нулевой указатель.
+Probe:
+    return: int
+    run:
+        p :@int 0
+        return: p@

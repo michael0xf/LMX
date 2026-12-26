@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:1659: «immutable applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.» Запись в неизменяемое число по имени.
+Probe:
+    return: int
+    run:
+        immutable: k :int 5
+        k := 6
+        return: k

@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1653: «const protects a binding in a frame or namespace.» Сосед: постоянная только читается (:1541: «For const: a :int 5 it can use 5 directly in a computation»).
+D:
+    const: a :int 5
+    return: int
+    read:
+        return: a + 1
+Probe:
+    return: int
+    run:
+        const: k :int 3
+        return: D\read() + k - 9

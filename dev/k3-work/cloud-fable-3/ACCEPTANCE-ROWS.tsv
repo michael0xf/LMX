@@ -212,6 +212,18 @@ rule_s1352_01b	../programs/rules/s1352_01b.lm2	Probe\run	0	LMX_semantics.en.md:1
 rule_s1352_01b_interpreted	../programs/rules/s1352_01b_interpreted.lm2	-	0	the same in the interpreter
 rule_s1364_01a	../programs/rules/s1364_01a.lm2	Probe\run	0	LMX_semantics.en.md:1364: Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected…
 rule_s1364_01a_interpreted	../programs/rules/s1364_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1514_01a	../programs/rules/s1514_01a.lm2	Probe\run	0	LMX_semantics.en.md:1514: Writes keep their own rules: `S\x := value` preserves the declared field's type, `x := value` writes a working place
+rule_s1514_01a_interpreted	../programs/rules/s1514_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1653_01b	../programs/rules/s1653_01b.lm2	Probe\run	0	LMX_semantics.en.md:1541: For `const: a :int 5` it can use `5` directly in a computation.
+rule_s1653_01b_interpreted	../programs/rules/s1653_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1598_01a	../programs/rules/s1598_01a.lm2	Probe\run	0	LMX_semantics.en.md:1598: An Array formal receives copied elements; a pointer formal retains a shared target, an alias.
+rule_s1598_01a_interpreted	../programs/rules/s1598_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1608_01a	../programs/rules/s1608_01a.lm2	Probe\run	0	LMX_semantics.en.md:1608: Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.
+rule_s1608_01a_interpreted	../programs/rules/s1608_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1655_01a	../programs/rules/s1655_01a.lm2	Probe\run	0	LMX_semantics.en.md:1655: For a pointer, `const` prevents pointer replacement; `immutable` protects its target.
+rule_s1655_01a_interpreted	../programs/rules/s1655_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1690_01a	../programs/rules/s1690_01a.lm2	Probe\run	0	LMX_semantics.en.md:1690: With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.
+rule_s1690_01a_interpreted	../programs/rules/s1690_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

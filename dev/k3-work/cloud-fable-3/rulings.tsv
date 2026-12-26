@@ -1,2 +1,5 @@
 s1994_01b	верно
 s2191_01b	верно: интерпретатор отказывает (interpreter); native L2 индекс не проверяет (:2187)
+s1530_01a	верно: интерпретатор отказывает (a dereference of a null pointer); native L2 не проверяет (:1528)
+s1530_01b	верно: интерпретатор отказывает (an operation with no value); native L2 не проверяет (:1528)
+s1530_01c	верно: интерпретатор отказывает (the stack of the interpreter's Thread is at its end); native L2 не проверяет (:1528)

@@ -1,11 +1,16 @@
-# `include: "x.lm2"` of a source of LMX — how it is to be laid (mac-numbers, 25 December; not written yet)
+# `include: "x.lm2"` of a source of LMX (mac-numbers, 25 December; written, for opus to lay)
 
 Ground: the author, «include … он только в кадре открывает доступ», «каждый файл как корень по своему имени», «первый переход — точка, дальше косые черты»;
 `dev/k3-actors/fable/INCLUDE-IS-A-PACKAGE-20261224.md` (its last sections of 25 December); opus, 25 December: the file is the Structure of its name, in the
 frame of the file that includes it and for that file alone; each file's graph is built once, the rings of wwm are the judges.
 
-Today: `kernel/unit.lm2` answers «an include of a file is not written yet». The tool already reads a file as its own document into a Structure of its name
-(`Tool\arena_root_folder_name_to_int\framed`, a package of one file).
+## What is here, and how it is laid
+
+- `apply.py KERNEL`, after `../import-f/apply.py KERNEL`: edits builder, walk, unit, unit_declarations and lays `tool_include.lm2` into tool.lm2 (`BASE` says the base).
+- `tools/lmx_dev/prepare_case.sh`: takes the folder `<case>.inc` beside a case (the sources it includes; the folder `test` is read flat, so they are not joined with it).
+- `kernel-3/tests/include_*.lm2` and their `.inc` folders; `ACCEPTANCE-ROWS.tsv` (the last row REPLACES the row `include_file` of the table).
+- Proof over 218 with import-f: generations equal; 8 of 8 include rows; 95 of 96 neighbours (the one is `include_file`, the replaced row); 5 of 5 by the interpreter; main's C byte for
+  byte; translate calls 2354.27 -> 2347.54 M. Not tried: a store into an included place; a package of several files.
 
 ## Laying (the tool)
 

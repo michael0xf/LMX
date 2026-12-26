@@ -1,0 +1,36 @@
+# REFUSALS-THREE-SCRIPTS-20261226 (finder, для helper): каждый отказ и каждый silent-выход трёх скриптов tools/lmx_dev/prepare_case.sh, packages.sh, case_closure.py на main. Слова и коды даны как в исходнике.
+script	line	stream	script_exit	message_exact	printed_by	trigger_input	note
+prepare_case.sh	27	stderr	2	no such file or no kernel folder	prepare_case.sh	arg 3 (FILE) is not a file, or arg 1 (KERNEL3) has no kernel/ folder	
+prepare_case.sh	29	stdout (echo without >&2)	20	no entry and no root code: there is nothing to translate (give entry, the method the root calls)	prepare_case.sh	arg 4 (ENTRY) empty or "-", and FILE has no line at column 0 matching ^[A-Za-z_][A-Za-z0-9_.\\]*(	exit 20 = "nothing to translate", the only code not 2; printed on stdout, not stderr
+prepare_case.sh	40	stderr	2	the case names the package $package and there is no folder $from	prepare_case.sh	a word of LMX_CASE_PACKAGES whose folder ${LMX_PACKAGES:-KERNEL3/../libraries}/$package is missing	from the note "packages: NAME;" of a case row
+prepare_case.sh	61	stderr	2	two files of the case are named ${need##*/}	prepare_case.sh	the closure brings a second file with the name of one already taken into SOURCES/test/	closure output from case_closure.py
+prepare_case.sh	84	stderr	2	the case names sources and there is no $KERNEL3/recipe.lm2 to take the target rows from	prepare_case.sh	csources set (FILE.sources beside the case) and KERNEL3/recipe.lm2 missing	
+prepare_case.sh	109-110	stderr (printf to /dev/stderr, from awk)	2 (awk exits 3, the group at line 117 turns it into exit 2)	the kernel recipe has a target line of another shape: %s (a target is a name of letters, digits and underscores, then a colon)	prepare_case.sh (awk inside)	a line at 8-space depth in KERNEL3/recipe.lm2 under targets: that is not ^        [A-Za-z_][A-Za-z0-9_]*:$	the awk exit 3 is lost; the script exits 2
+prepare_case.sh	54	none in this script (python traceback or the tool prints)	2 (|| exit 2)	(printed by the callee: case_closure.py or LMX_CASE_CLOSURE)	case_closure.py or the tool LMX_CASE_CLOSURE	the closure command fails (non-zero)	python3 path at line 56 uses python3, which is broken on Windows (memory); LMX_CASE_CLOSURE path at line 54 calls the tool with --case-closure
+prepare_case.sh	26	none (silent)	2		prepare_case.sh	. packages.sh cannot be sourced	silent exit 2 on a failed command
+prepare_case.sh	32	none (silent)	2		prepare_case.sh	cd/pwd of FILE dirname fails	silent exit 2 on a failed command
+prepare_case.sh	35	none (silent)	2		prepare_case.sh	mkdir -p SOURCES fails	silent exit 2 on a failed command
+prepare_case.sh	37	none (silent)	2		prepare_case.sh	: > SOURCES.packages fails	silent exit 2 on a failed command
+prepare_case.sh	42	none (silent)	2		prepare_case.sh	mkdir/cp of a package module fails	silent exit 2 on a failed command
+prepare_case.sh	44	none (silent)	2		prepare_case.sh	packages_write fails (its own message is printed first, see packages.sh rows)	silent exit 2 on a failed command
+prepare_case.sh	62	none (silent)	2		prepare_case.sh	cp of a test file fails	silent exit 2 on a failed command
+prepare_case.sh	64	none (silent)	2		prepare_case.sh	cp -R of NAME.inc folder fails	silent exit 2 on a failed command
+prepare_case.sh	79	none (silent)	2		prepare_case.sh	mkdir SOURCES/kernel fails	silent exit 2 on a failed command
+prepare_case.sh	80	none (silent)	2		prepare_case.sh	cp of kernel modules fails	silent exit 2 on a failed command
+prepare_case.sh	117	none (silent)	2		prepare_case.sh	writing recipe.lm2 (group) fails, incl. awk exit	silent exit 2 on a failed command
+prepare_case.sh	123	none (silent)	2		prepare_case.sh	writing program.lm2 (call line) fails	silent exit 2 on a failed command
+prepare_case.sh	125	none (silent)	2		prepare_case.sh	cp FILE to program.lm2 fails	silent exit 2 on a failed command
+packages.sh	51	stderr	2 (return 2; prepare exits 2 at line 44)	a package names $2 and LMX_LIBRARIES, the folder of the C libraries, is not set	packages.sh packages_place	a row path not starting with ./ while LMX_LIBRARIES is unset	called from packages_write
+packages.sh	59	stderr	2 (return 2; prepare exits 2)	no folder $1	packages.sh packages_write	packages_write called with a folder that cd cannot enter (prepare checks -d first, line 39, so this is reached only by a direct call)	
+packages.sh	68	stderr	2 (return 2; prepare exits 2)	$pw_def: a row it cannot read: $bad	packages.sh packages_write	a line of NAME.defines (or the package's .defines file) that is not a comment, blank, or default|win|mac|linux.(defines|libraries|include)=	$bad = first such line
+packages.sh	74	stderr	2 (return 2; prepare exits 2)	$pw_def: $count rows $chosen.$kind, one at most	packages.sh packages_write	more than one row of the same chosen platform and kind	
+packages.sh	82	stderr	2 (return 2; prepare exits 2)	$pw_def: a library is a name, not a path: $lib	packages.sh packages_write	a libraries row whose value has / or \	
+packages.sh	99	stderr	2 (return 2; prepare exits 2)	$pw_def names the folder $place, which is not there	packages.sh packages_write	an include row whose folder does not exist	
+packages.sh	107	stderr	2 (return 2; prepare exits 2)	$pw_src names the file $place, which is not there	packages.sh packages_write	a source row whose file does not exist	
+packages.sh	78	none (silent)	2 (return 2; prepare exits 2)		packages.sh packages_write	defines row: printf >> pw_out fails	silent return 2
+packages.sh	84	none (silent)	2 (return 2; prepare exits 2)		packages.sh packages_write	folder row: printf >> pw_out fails	silent return 2
+packages.sh	87	none (silent)	2 (return 2; prepare exits 2)		packages.sh packages_write	libraries row: printf >> pw_out fails	silent return 2
+packages.sh	100	none (silent)	2 (return 2; prepare exits 2)		packages.sh packages_write	include row: printf >> pw_out fails	silent return 2
+packages.sh	108	none (silent)	2 (return 2; prepare exits 2)		packages.sh packages_write	source row: printf >> pw_out fails	silent return 2
+case_closure.py	62 (__main__)	python traceback on stderr (no message of its own)	1 (uncaught exception)		case_closure.py	fewer than 3 arguments (sys.argv[1:4] is passed as closure(folder, first, library)); a missing argument raises TypeError	no refusal of the script itself; a missing folder gives no error (glob is empty)
+# count per script (printed message / silent): prepare_case.sh: 7 printed, 13 silent, packages.sh: 7 printed, 5 silent, case_closure.py: 0 printed, 1 silent

@@ -42,6 +42,8 @@ MixWire:
             if: result = 0 || c.cJSON_AddBoolToObject(result "ok" 0) = 0 || c.cJSON_AddStringToObject(result "error" code) = 0 || c.cJSON_AddNumberToObject(result "revision" revision) = 0
                 c.cJSON_Delete(result)
                 return: 0
+            if: c.strcmp(code "historyUnavailable") = 0
+                c.cJSON_AddStringToObject(result "message" "Cannot read a history page. Ask the owner to check the archive and its backup.")
             return: result
     packet:
         id :@char

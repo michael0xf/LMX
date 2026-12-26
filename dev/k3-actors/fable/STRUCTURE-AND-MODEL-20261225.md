@@ -218,3 +218,38 @@ another body, and `@Other` handed to `f` (15 compiled, Other's answer interprete
 place through an input; a candidate without the method, 11.
 Not read by me: how `differs` walks a cell that is a group; whether a hidden formal is the slot's address or the
 record's. Sent to mac-opus; the condition on method cells sent to Opus for coder's item 29.
+
+## A fault found by helper's probes: a NESTED Model is admitted unchecked (26 December; his runs on kernels 220 and 221)
+
+Writing process.command\run, helper declared the result's Model and took `result :@Result`, the caller handing the
+address of its own Structure. His runs:
+- Model at the ROOT of the file: own layout right; the caller's fields in another order, and a field of another TYPE,
+  refused by words («a pointer place takes a target of its Model's own layout: this one is not told to be one»).
+- Model NESTED in the group of the method: another order accepted and the write went by POSITION; another TYPE
+  accepted; an extra field after accepted. Nothing is checked.
+In main `Walk\state_layout_to_int\differs` (walk.lm2 :1303-1321) answers 1 for another count and for another name at
+a place; so the admission of this actual does not reach it where the Model is nested.
+**Ruled:** one admission wherever the Model is declared: 9.1.2 says only «in the declaration `p :@A`, `A` supplies
+that description». A fault of the kernel, for coder before new tiers: a silent wrong write. The table does not see
+it, since the kernel's own cases with a nested Model (pointer_model, model_input) hand it no Structure of another
+shape in a direct compiled call. Rows: own layout, another order, another TYPE, an extra field after; each with the
+Model at the root and nested; each with a callee of the program's own and of a package.
+**A correction of mine:** I told helper that his extra field passed by tier 1. It passed by this hole. By rule 2 it
+is still sound and due; whether a root Model admits it today is to be run.
+For the package: `Result` at the root of process.lm2, so that callers are checked today. Texts back to the caller:
+`out :[]char ""` in the Model and `result\out := text` passed (the caller read length 5); a pointer field
+`out :@[]char 0` filled with `@(Greeting\text)` is refused by «An operator applied to a whole Array is not written
+yet». helper's first probe of that form wrote `@Greeting\text`, which by the grammar :745 is `(@Greeting)\text`, the
+value.
+
+**helper's whole matrix on 221, in one sentence (the same day):** a direct compiled call admits a Structure into
+`p :@Model` by its NAME or identity and never by its layout. A caller of the program's own with the same layout under
+another name is refused by words («not told to be one»): too strict, safe. A callee of a package, the caller's
+Structure bearing the Model's name: accepted whatever its fields, another order and another TYPE written by
+position: unsafe. A nested Model: nothing checked. So item 29's first slice is a mend and no new tier: the admission
+of an actual compares LAYOUTS by `differs`, for a Model at the root and nested, for a callee of the program and of a
+package (rule 2: tier 0 under any name, :1568; tier 1; the rest by words). Until then process.command\run is usable
+only with a caller's Structure named `Result` of the same fields.
+For a `[]char` of a length known at run (helper's texts): `text :[]char ""`, `sys.resize(text, n)` (:2140),
+`c.memcpy(@text[0], block, n)` (grammar :745, the address of an element), `result\out := text` (11.3, 12.1.3); or
+the kernel's maker of a text and `result\out := made@`. Not verified against the tool of 221.

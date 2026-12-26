@@ -1339,3 +1339,48 @@ not only where a record is made — 0 differences. The kernel's C byte-equal ove
 row `record_under_import` stands in his folder. The C and the whole acceptance over main 219 are running; the
 share goes to Opus after it. Item 26 as «the builder asks F, behaviour unchanged» is then done; the narrowing by
 the book (forward targets: α 0, β 1, γ 2) is a separate step by Opus's order.
+
+**A bare forward name printed by `sys.toLmx` (26 Dec; Opus's question after mac-opus's aimed-last of 221; D, mine;
+nothing run).** With aimed-last the Writer asks the Builder `lexical` from the very cell, and `Root: A: next :@B 0 /
+B: v :int 7` with `Root\A\next := @(Root\B)` stored while running prints `next :@B @B`; the text read again by
+`sys.fromLmx` prints alike and the new A's record holds the new B (compared by the program). Opus asked for a case
+where the forward name reads back to ANOTHER Structure.
+**It exists:** a `B:` at the level of the file, earlier and above, and the later `Root\B`. Today's builder sees a
+level whole, so the bare name is `Root\B` at the print and at the read. By the book the same text names the upper
+`B` (:908 «A direct reference atom can resolve backward and upward … An unresolved word does not retroactively
+become a reference because a matching declaration later appears»; 7.1 «does not permit an earlier direct DATA atom
+to refer forward»). When the builder is narrowed to that view (the ordered step, α 0, β 1, γ 2), a text SAVED by
+221 is read as the other Structure and nothing refuses. `told_here = 1` and the comparison of the address guard a
+print and a read by the same builder only.
+**The law, with the half I had not written:** a pointer is printed only in a form that reads back to the same graph
+by the BOOK's rule, not by today's leniency.
+**What is printed:** the bare name only where the name is declared before the cell on its own level, or before the
+cell's holder on an enclosing level; otherwise the path whose first segment is available, the nearest common
+ancestor's name and then down, `@(Root\B)` (:908, the book's own way forward), with the same comparison kept; two
+declarations of the name on one level, the occurrence, `@(Root\(1)B)` (:901). The TYPE part `:@B` stays as written.
+Rows: to_lmx_nested_later printed `next :@B @(Root\B)`, read back, the target compared; the case with the two `B`,
+the upper one untouched; a target declared before the cell, bare; two on one level, with its occurrence;
+to_lmx_nested_refused as it is.
+
+**CORRECTED the same day (Opus's snag): under an UNNAMED root there is no path from a common ancestor.**
+`sys.toLmx` prints the body of its operand; the text is `A:` / `next :@B @B` / `B:` / `v :int 7`, with no name for
+its root, and a file's root groups are the same. So my `@(Root\B)` cannot be written there. Read again:
+- the contract, docs/spec/LMX_semantics.ru.md :1523 (the author, 29 and 30 November): «сослаться вперёд можно
+  переходом: выбрать себя или любого лексического предка и дойти до нужного поля через `\`, например
+  `me\(3)field`» — the base is self or an ancestor chosen BY NAME;
+- 13.2 «A leading `\` selects the lexical scope above the running method»: for a cell written in `A` that scope is
+  `A`, so `@(\B)` from inside `A` names `A\B`; it is right only for a cell directly at the root of the text;
+- an occurrence selects among same-named fields of one owner and is no base; :899 gives the root no exception;
+- yet :2990 «The text preserves … shared references, cycles». For an unnamed root the book asks for what it gives no
+  form for: a gap of the book.
+**The rule for the Writer (a pointer stored while running; a written path is printed as written):** (1) the target
+stands before the cell: the bare name; (2) a common ancestor printed WITH its name: the path from it; the cell
+directly at the root of the text: `@(\B)`; (3) only the unnamed root is common and the cell is nested: the bare
+name as 221 prints it, with the comparison — the form Mix writes (`get :@ @(Later\get)`, `Later:` below) — and a
+refusal by words where the same name is also declared earlier on an enclosing level.
+**What I owe:** coder's α/β/γ counted the kernel and our table, not Mix nor LMX_Fn_Receivers, so «nearly free» was
+not shown for the author's libraries. Before the builder's narrowing touches VALUES: finder's count of a forward
+first segment in a value under `@` and in a TYPE head, at the root of a file and deeper, over Mix,
+LMX_Fn_Receivers and the examples of html/ and docs/spec. Then either :908 is about direct atoms and a value under
+`@` is computed when its DATA is complete (:905, first sentence), or his rule and his library disagree, which is
+his to settle. Until the count the narrowing stays for direct atoms and TYPE heads only.

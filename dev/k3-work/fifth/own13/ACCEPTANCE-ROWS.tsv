@@ -1,0 +1,2 @@
+interp_constant	interp_constant.lm2	Probe\run	4	packages: door; own: the interpreter reads a constant of the kernel carried with the product
+interp_kernel_call	interp_kernel_call.lm2	Probe\run	3	packages: door; own: the interpreter calls a method of the kernel by its row

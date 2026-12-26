@@ -1,6 +1,7 @@
 # BY-NAME-READERS (finder, 26 December): screen of main 700447ced0 kernel, read only. Result: NO true by-name reader found by this screen.
 # Start point from fifth, door.field\read, does NOT exist in kernel/door.lm2 on 700447ced0 (door.lm2 has no field/read sub-block). Screen: 1397 sub-blocks with a KernelLmx parameter, 365 with a text/word/label input; 25 pairs pass the coarse test (the holder never in a call with a name except a call that passes it on); each was read by hand and is «нет».
 # Coarse test misses member lookups that pass the holder by name to a helper; a finer pattern (Names lookup by the holder) is not covered here.
+# Строка из lmx-dev/libraries/door/door.lm2:44-65 (field\read), по указанию fifth: вход-держатель node читается только по имени (asked\name name, строка 58); оговорка: перебор членов по номеру (i < length(node), slots + i, строки 55–57).
 модуль	группа	метод	номер входа-держателя	номер входа-имени	строка, где вход читается	да/нет	причина
 admission.lm2	arena_type_literal_negate	number	2	3	66	нет	вход передаётся в Types\arena_type_record_negate\admitted (return) дальше
 graph_tool.lm2	arena_structure_name_bound_out_refused	write	2	3,5	1795; 1800	нет	передаётся в GraphTool\...\emitted
@@ -26,3 +27,4 @@ walk.lm2	state_name_text_to_int_context	actual	2	3	11526	нет	передаёт
 walk.lm2	state_name_indent_text_to_int_piece	called	2	4	14993	нет	пишет текст name в LowerOut (14993)
 walk.lm2	state_word_first_second_type_to_int	head	5	2	24407	нет	передаётся в state_word_first_second_text_to_int\numbered (24407)
 walk_text.lm2	lmx_size_t_text_to_int	spell	1	3	309	нет	пишет name в LowerOut (309)
+lmx-dev/libraries/door/door.lm2	field	read	2	3	50 (node = 0), 52 (node\storage), 55 (length(node)), 58 (asked\name name)	да, с оговоркой	вход-держатель ищется по имени; перебирает члены по номеру i; node передаётся в read из text (65) — тот же вид метода

@@ -1,0 +1,16 @@
+include: "<string.h>"
+import: @layout
+# the running root held by a program (fable_pc, 26 December): a name computed: whole
+Held:
+    value :int 5
+Probe:
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        source :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+        name :@char "Held"
+        module :@KernelLmx door.field\read(source live name)
+        if: module = 0
+            return: 1
+        return: 0

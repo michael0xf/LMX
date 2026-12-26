@@ -6,3 +6,4 @@ include_third	include_third.lm2	IncludeThird\run	0	two files include one third: 
 include_ring	include_ring.lm2	IncludeRing\run	0	two files that include each other
 include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	what a file includes is not seen by its includer
 include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused
+include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	REPLACES the row of include_file: the include of a source is written, and math.lm2 is not there

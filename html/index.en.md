@@ -14,8 +14,6 @@
 
 [WWM](operators/basic.en.md#wwm-api) is independent of the transport. In principle, even a carrier pigeon with a flash drive could deliver the messages.
 
-**Embedding LMX.** The compact LMX kernel can be embedded in any program capable of calling C functions in a shared library. LMX itself provides gateways to [C99](read.html?doc=semantics&lang=en#c-boundary) and [Python](read.html?doc=semantics&lang=en#python-gateway).
-
 <a id="project-documents"></a>**Contents**
 
 1. [The LMX language](read.html?doc=language&lang=en) — how data is represented and how programs run.

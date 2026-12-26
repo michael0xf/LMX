@@ -3,3 +3,4 @@ step_find_missing	step_find_missing.lm2	StepFindMissing\run	134	a name the Struc
 step_length	../programs/step_length.lm2	StepLength\run	2	length of a Structure found by name in a graph built while running
 step_two	../programs/step_two.lm2	StepTwo\run	0	two steps by name; the address held and compared
 step_absent	../programs/step_absent.lm2	StepAbsent\run	134	a missing field fails at the access
+fromlmx_step_refused	../programs/fromlmx_step_refused.lm2	FromLmxStep\run	2	a step by name into the graph built while running, and its length

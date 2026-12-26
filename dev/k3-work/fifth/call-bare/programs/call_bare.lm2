@@ -1,0 +1,13 @@
+# a call through a bare `@` input, whose method is not named at the place: refused by words until the step by name carries it (cloud-sonnet-2)
+S:
+    zero:
+        return
+F:
+    candidate :@
+    check:
+        candidate()
+CallBare:
+    return: int
+    run:
+        F\check(candidate := @(S\zero))
+        return: 0

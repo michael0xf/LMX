@@ -1,0 +1,18 @@
+# a method called by its sibling hands the place it does not name itself on to the one that reads it: the call from outside reads it from the graph
+Log:
+    value :int
+    mark :int 0
+    write:
+        Log\mark := value
+Client:
+    log :@ @(Log\write)
+    return: int
+    execute:
+        log(5)
+        return: Log\mark
+    demo:
+        return: execute()
+SiblingFieldCall:
+    return: int
+    run:
+        return: Client\demo()

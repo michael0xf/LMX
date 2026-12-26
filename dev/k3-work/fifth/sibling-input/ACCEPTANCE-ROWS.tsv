@@ -1,0 +1,5 @@
+sibling_field_call	../programs/sibling_field_call.lm2	SiblingFieldCall\run	5	a method called by its sibling hands on a field it does not name
+sibling_place_read	../programs/sibling_place_read.lm2	SiblingPlaceRead\run	49	through two siblings, a place written between the calls is read as it stands
+sibling_place	../programs/sibling_place.lm2	SiblingPlace\run	9	a method that calls its sibling hands on the place as it stands, not the declared value
+sibling_place_recursive	../programs/sibling_place_recursive.lm2	SiblingPlaceRecursive\run	9	the need carried through a method that calls itself
+sibling_place_pointer	../programs/sibling_place_pointer.lm2	SiblingPlacePointer\run	9	the same behind a pointer to a method

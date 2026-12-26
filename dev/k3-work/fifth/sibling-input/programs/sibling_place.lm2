@@ -1,0 +1,13 @@
+# a method that never names a place of its group but calls a sibling that reads it: the call from outside reads the place as it stands
+Client:
+    n :int 7
+    return: int
+    execute:
+        return: n
+    demo:
+        return: execute()
+SiblingPlace:
+    return: int
+    run:
+        Client\n := 9
+        return: Client\demo()

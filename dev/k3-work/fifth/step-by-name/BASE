@@ -1,2 +1,3 @@
 base: main 80b4601155 (222). apply_find.py over kernel/names.lm2. Rows: ACCEPTANCE-ROWS.tsv, tests/.
 Slice 1 verified 26 December over 222: generations equal, step_find and step_find_missing PASS, array_pointer C unchanged but the text header line.
+base since 223: main b194e2387; lay step-by-name/apply_find.py, apply_step.py, then length-bare, dup-name, call-bare. The row fromlmx_step_refused here REPLACES the one in the table (it answers 2 now).

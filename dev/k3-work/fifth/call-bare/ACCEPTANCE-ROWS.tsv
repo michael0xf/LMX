@@ -1,0 +1,1 @@
+call_bare	../programs/call_bare.lm2	CallBare\run	refused:15 a call through a bare pointer, whose method is not named at the place, is not written yet in F\check	a call through a bare pointer is refused by words

@@ -125,7 +125,7 @@ once("""                if: outcome = 0 && length(holder) > 1U && state\\pathtyp
 once("""                        if: pointer_answer = 0 && described != 0 && Walk\\state_route_into_to_int\\routed_into(state described inner) = 0
 """, """                        if: pointer_answer = 0 && described != 0 && Walk\\state_route_into_to_int\\routed_into(state described inner) = 0
                             if: Printer\\arena_place\\field(state\\arena inner) = Printer\\field\\frame && Printer\\arena_name_word\\equals(state\\arena Names\\arena_slot\\lookup(state\\arena inner) "\\\\") != 0 && Walk\\state_unknown_path_to_int\\named(state (cast: (@KernelLmx) inner@)) != 0
-                                return: Walk\\state_form_to_int\\note(state "a value read through a step by name is not written yet" 0)
+                                return: Walk\\state_form_to_int\\note(state "a field read through a bare pointer, whose Structure is not named at the place, is not written yet" 0)
 """)
 # the writer of a path goes by name before the roads that need a Structure
 once("""                if: state\\flat != 0 && length(holder) >= 2U

@@ -1,0 +1,17 @@
+# the same need carried through a method that calls itself
+Client:
+    n :int 7
+    c :int 3
+    return: int
+    execute:
+        return: n
+    down:
+        if: Client\c > 0
+            Client\c := Client\c - 1
+            return: down()
+        return: execute()
+SiblingPlaceRecursive:
+    return: int
+    run:
+        Client\n := 9
+        return: Client\down()

@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:2275: «Neither the first nor the last occurrence is chosen implicitly.» Сосед: поле и метод с одним именем, путь без номера.
+S:
+    v :int 3
+    return: int
+    v:
+        return: 9
+Probe:
+    return: int
+    run:
+        n :int S\v
+        return: n

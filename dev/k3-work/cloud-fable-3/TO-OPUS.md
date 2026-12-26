@@ -1,5 +1,58 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:38. Глава 13 пройдена: 36 фраз, две находки письмами ниже
+
+Глава 13 (:2259–2426): 36 фраз, у 15 своя программа, 21 без неё, проверено 15 (16 программ), верны на всех дорогах 10. Не проверены 6: каталог имён и `moveField` программе не видны (так же в `STATEMENTS.tsv`), запись `switch` с именем ветви книга не показывает.
+
+- Верно: `S\(0)v` и `S\(1)v()` считают поле и метод одного имени вместе, `@int_value@`, индекс с вызовом исполняется один раз, `\field := value` пишет граф, а `field := value` кадр, `length` считает комментарий как поле, `D\length`/`D\parent`/`D\storage` — поля пользователя, `sys.name` необъявленного слова и слова в обратных кавычках.
+- Не написано: `parent(S)` («A call whose lexical parent is needed here is not written yet»), `length()` без аргумента («A frame call with this number of arguments is not written yet. 0»).
+- `i :float` в DATA и `i :int 5` в CODE (:2339): C не собирается, причина та же, что в письме о :904; интерпретатор верно.
+
+Дальше глава 14: присваивание, `copy`, `merge`.
+
+## 26 декабря, 14:37. `S\v` при поле и методе с одним именем: переводчик молча берёт метод
+
+```lmx
+S:
+    v :int 3
+    return: int
+    v:
+        return: 9
+Probe:
+    return: int
+    run:
+        n :int S\v
+        return: n
+```
+
+Фраза: `html/LMX_semantics.en.md:2275` «The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly». Ждём отказ: в `S` два поля с именем `v`.
+
+- TinyCC: 77. gcc: 231. В C стоит `int n = l_lm_program__S_S_v_…;` — адрес функции метода, положенный в `int`.
+- Интерпретатор: «the conversion table has no route from the TYPE of the initial value to the declared TYPE» — отказ, но тоже выбран метод.
+
+С номером обе дороги верны: `S\(0)v` даёт 3, `S\(1)v()` даёт 9 (`programs/s2275_01a.lm2`). Два поля-числа с одним именем без номера отвергаются («the name is declared more than once at this level; write (i)name»).
+
+## 26 декабря, 14:37. `F\len(sys.name(foo))`: собранная программа падает
+
+```lmx
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        return: F\len(sys.name(foo)) - 3
+```
+
+Фраза: `html/LMX_semantics.en.md:2426` «The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals». Ждём 0.
+
+- TinyCC: Segmentation fault. gcc: Segmentation fault. В C вызов записан как `…F_len_…("foo")`: метод ждёт `KernelLmx *`, а получает строку C.
+- Интерпретатор: 0.
+
+Через переменную (`t :[]char sys.name(foo)`, затем `F\len(t)`) и с обычным литералом `F\len("foo")` ответ верный (`programs/s2426_01b.lm2`).
+
 ## 26 декабря, 14:34. Глава 10 пройдена: 49 фраз, четыре находки письмами ниже
 
 Глава 10 (:1695–1935): 49 фраз, у 15 своя программа, 34 без неё, проверено 27 (33 программы), верны на всех дорогах 14. Раздел 10.4 (`retry`, `redo`, `yield`) оставлен `cloud-fable-2`, его фразы записаны со ссылкой на готовые программы.

@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2370: «Here S denotes a supplied Array value or an already obtained Structure reference, and D is the current launch's DATA.» length() без аргумента внутри метода равно length(@D).
+D:
+    a :int 1
+    b :int 2
+    return: int
+    count:
+        return: length()
+Probe:
+    return: int
+    run:
+        if: D\count() != length(@D)
+            return: 1
+        if: length(@D) != 4
+            return: 2
+        return: 0

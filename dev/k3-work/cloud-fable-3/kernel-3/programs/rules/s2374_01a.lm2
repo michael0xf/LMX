@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2374: «These are method calls, not header pseudo-fields in a path. D\length, D\parent, and D\storage select written user fields with those names.»
+D:
+    length :int 50
+    parent :int 60
+    storage :int 70
+Probe:
+    return: int
+    run:
+        if: D\length != 50
+            return: 1
+        if: D\parent != 60
+            return: 2
+        if: D\storage != 70
+            return: 3
+        if: length(@D) != 3
+            return: 4
+        return: 0

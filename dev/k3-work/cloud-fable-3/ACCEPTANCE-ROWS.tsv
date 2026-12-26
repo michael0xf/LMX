@@ -332,3 +332,19 @@ rule_s2204_01a	../programs/rules/s2204_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2204_01a_interpreted	../programs/rules/s2204_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2235_01a	../programs/rules/s2235_01a.lm2	Probe\run	0	LMX_semantics.en.md:2235: Machine element types retain their C99 target-profile meaning, including plain `char` signedness.
 rule_s2235_01a_interpreted	../programs/rules/s2235_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2348_01a	../programs/rules/s2348_01a.lm2	Probe\run	0	LMX_semantics.en.md:2261: Local assignment and a graph-path write can therefore address different places.
+rule_s2348_01a_interpreted	../programs/rules/s2348_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2271_01a	../programs/rules/s2271_01a.lm2	Probe\run	0	LMX_semantics.en.md:2271: An ordinary `object\choose` transition still selects the literal field named `choose`.
+rule_s2271_01a_interpreted	../programs/rules/s2271_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2275_01a	../programs/rules/s2275_01a.lm2	Probe\run	0	LMX_semantics.en.md:2275: The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the…
+rule_s2275_01a_interpreted	../programs/rules/s2275_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2279_01a	../programs/rules/s2279_01a.lm2	Probe\run	0	LMX_semantics.en.md:2279: Thus `@ptr@` returns the original pointer value, and `@int_value@` the original integer value. The base, index and each call are evaluated once.
+rule_s2279_01a_interpreted	../programs/rules/s2279_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2374_01a	../programs/rules/s2374_01a.lm2	Probe\run	0	LMX_semantics.en.md:2365: `length(S)` — Immediate field or element count.
+rule_s2374_01a_interpreted	../programs/rules/s2374_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2372_01a	../programs/rules/s2372_01a.lm2	Probe\run	0	LMX_semantics.en.md:2372: `length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.
+rule_s2372_01a_interpreted	../programs/rules/s2372_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2422_01a	../programs/rules/s2422_01a.lm2	Probe\run	0	LMX_semantics.en.md:2418: The name may be undeclared. The query reads no variable value, executes no initializer and calls no same-named entity. (и таблица :2422-2424)
+rule_s2422_01a_interpreted	../programs/rules/s2422_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2426_01b	../programs/rules/s2426_01b.lm2	Probe\run	0	LMX_semantics.en.md:2426: The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.
+rule_s2426_01b_interpreted	../programs/rules/s2426_01b_interpreted.lm2	-	0	the same in the interpreter

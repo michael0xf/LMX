@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2271: «An ordinary object\choose transition still selects the literal field named choose.»
+Obj:
+    choose :int 5
+    type :int 6
+Probe:
+    return: int
+    run:
+        if: Obj\choose != 5
+            return: 1
+        if: Obj\type != 6
+            return: 2
+        return: 0

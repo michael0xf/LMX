@@ -316,3 +316,17 @@ s2218_01b	Tool 15 the TYPE of a value that is no Array, as a value point in Prob
 s2218_01c	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	Tool 15 the TYPE of a value that is no Array, as a value point in Probe\run	no answer a call of a post was not made: a value that is no integer is not interpreted yet	222 80b4601155
 s2231_01a	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	Tool 15 The TYPE of a pointer to this, as a value, is not written yet. shortType in Probe\run	0	222 80b4601155
 s2235_01a	0	0	0	222 80b4601155
+s2271_01a	0	0	0	222 80b4601155
+s2275_01a	0	0	0	222 80b4601155
+s2275_01b	77	231	no answer a call of a post was not made: the conversion table has no route from the TYPE of the initial value to the declared TYPE	222 80b4601155
+s2279_01a	0	0	0	222 80b4601155
+s2339_01a	TinyCC refused bin/lmx.c:108195: error: redeclaration of 'i'	gcc refused /home/user/lmx/build/cloud-fable-3/run/s2339_01a/d/bin/lmxg.c:108196:9: error: 'i' redeclared as different kind of symbol	0	222 80b4601155
+s2339_01b	Tool 11 the name is declared more than once at this level; write (i)name i in M\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	Tool 11 the name is declared more than once at this level; write (i)name i in M\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	no answer a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	222 80b4601155
+s2348_01a	0	0	0	222 80b4601155
+s2364_01a	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	Tool 15 A call whose lexical parent is needed here is not written yet. p in Probe\run	no answer a call of a post was not made: a parent of what is no pointer to a Structure is not interpreted yet	222 80b4601155
+s2370_01a	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	Tool 15 A frame call with this number of arguments is not written yet. 0 in D\count	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s2372_01a	0	0	0	222 80b4601155
+s2374_01a	0	0	0	222 80b4601155
+s2422_01a	0	0	0	222 80b4601155
+s2426_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	0	222 80b4601155
+s2426_01b	0	0	0	222 80b4601155

@@ -1,0 +1,46 @@
+# LMX_semantics.en.md:2279: «Thus @ptr@ returns the original pointer value, and @int_value@ the original integer value. The base, index and each call are evaluated once.»
+Count:
+    calls :int 0
+    return: int
+    next:
+        Count\calls += 1
+        return: 1
+Probe:
+    return: int
+    run:
+        n :int 7
+        p :@int @n
+        if: @n@ != 7
+            return: 1
+        if: @p@ != p
+            return: 2
+        xs :[3]int [10 20 30]
+        xs[Count\next()] += 5
+        if: Count\calls != 1
+            return: 3
+        if: xs[1] != 25
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

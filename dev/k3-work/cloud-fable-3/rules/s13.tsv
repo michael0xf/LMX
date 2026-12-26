@@ -1,0 +1,40 @@
+rule	line	phrase	program	expected	note
+s2261_1	2261	Local assignment and a graph-path write can therefore address different places.	s2348_01a	0	
+s2265_1	2265	If a slot contains a computation Structure, that Structure executes in the current frame and must return the pointer for the next transition.	books:s2255/03	-	
+s2271_1	2271	An ordinary `object\choose` transition still selects the literal field named `choose`.	s2271_01a	0	
+s2275_1	2275	A same-name occurrence is selected by a parenthesized expression before the name: `struct\(index)field` or `(index)field`.	books:s2293/01	-	
+s2275_2	2275	The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.	s2275_01a	0	
+s2275_2	2275	The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.	s2275_01b	отказ	сосед: поле и метод с одним именем, путь без номера. Переводчик берёт метод и кладёт его адрес в int: 77 и 231. Письмо от 14:37
+s2279_1	2279	Thus `@ptr@` returns the original pointer value, and `@int_value@` the original integer value. The base, index and each call are evaluated once.	s2279_01a	0	
+s2281_1	2281	In CODE, once another declaration appears at the same level, selecting that name requires `(i)`.	books:s2232/03	-	
+s2283_1	2283	An `if:` inside DATA Structure D is reached through `D\if`.	-	-	не проверено: чтение записи формы числа не даёт
+s2305_1	2305	The `case` modifier applies only to its direct children: `double:` and `float:` here are ordinary branch Structures, not variable groups.	books:s2255/01	-	
+s2305_2	2305	`choose` considers only `case` branches in order and selects the first match: `satisfies` for Structures, or the base type for primitives.	books:s2255/02	-	
+s2313_1	2313	`choose` returns a pointer for the next transition. … The literal field path remains `math\T`; a shared type descriptor is not itself invoked.	books:s2255/03,s2255/04	-	
+s2315_1	2315	`switch(name)` and `switch(names)` select by branch names; `choose` uses type admission.	-	-	не проверено: книга не показывает, как в `switch` пишется имя ветви
+s2321_1	2321	For repeated `case` groups with same-name method `code`, `dispatch` selects a variant using the supplied data, invokes it and returns the call result.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s2326_1	2326	The index counts fields with the selected name. Two fields named `7` leave the numbering of the `int` fields unchanged.	books:s2293/01	-	
+s2339_1	2339	After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous.	s2339_01a	0	интерпретатор верно; C не собирается («redeclaration of 'i'»): та же причина, что в письме о :904
+s2339_1	2339	After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous.	s2339_01b	отказ	сосед: `b := i` без номера
+s2344_1	2344	A leading `\` selects the lexical scope above the running method: `\field`. It remains the same throughout the call, including nested control bodies.	books:s2311/01	-	
+s2346_1	2346	Writing a nested call's own argument does not rewrite the caller's argument merely because the methods share a header.	s1016_01a	0	
+s2348_1	2348	An explicit path `\field := value` changes the selected graph place under the operation's contract. Filling or changing an ordinary local frame does not publish it into the graph.	s2348_01a	0	
+s2354_1	2354	Repeated execution of one source record is allowed. Different declarations at the same level remain distinct occurrences.	s0902_01a	0	
+s2364_1	2364	`parent(S)` — S's lexical parent, or 0.	s2364_01a	0	«Tool 15 A call whose lexical parent is needed here is not written yet»; интерпретатор «a parent of what is no pointer to a Structure is not interpreted yet»
+s2365_1	2365	`length(S)` — Immediate field or element count.	s2374_01a	0	
+s2366_1	2366	`sys.storage(S)` — Element-storage pointer. `sys.native(S)` … `sys.capacity(S)`	books:s2327/01	-	
+s2370_1	2370	Without an explicit argument: `length(D)` … D is the current launch's DATA.	s2370_01a	0	`length()`: «Tool 15 A frame call with this number of arguments is not written yet. 0»
+s2372_1	2372	`length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.	s2372_01a	0	
+s2374_1	2374	These are method calls, not header pseudo-fields in a path. `D\length`, `D\parent`, and `D\storage` select written user fields with those names.	s2374_01a	0	
+s2379_1	2379	For an ordinary Array/Structure `S`, `sys.descriptor(S)` returns a Structure holding addresses of S's three actual header fields, in the order `parent`, `length`, `storage`.	books:s2344/01,s2344/02	-	
+s2388_1	2388	`sys.indexof(field parent)` returns the physical index of a unique immediate occurrence of `field` in `parent`.	books:s2353/01,s2353/02	-	
+s2395_1	2395	`sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.	books:s2360/01	-	
+s2397_1	2397	The `moveField` method moves an existing Structure to a selected element of the destination parent.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s2405_1	2405	Compilation adds the graph to a catalogue whose name search returns every match.	-	-	непроверяемо: в STATEMENTS.tsv так же
+s2409_1	2409	Selecting one occurrence requires the containing structure and, in ambiguous cases, the occurrence number.	books:s2370/03	-	
+s2411_1	2411	Through a raw view of Structure storage, `struct[5] := @newField` replaces the address stored in a slot.	-	-	отложено: сырой вид хранилища, глава 14 (:2439)
+s2413_1	2413	The `sys.name(NAME)` method returns the bytes of a written identifier.	books:s2370/05	-	
+s2418_1	2418	`sys.name(identifier)` consumes one written identifier and returns all of its token bytes in an ordinary variable-length `[]char`, without a trailing NUL.	books:s2383/01	-	
+s2418_2	2418	The name may be undeclared. The query reads no variable value, executes no initializer and calls no same-named entity. (и таблица :2422-2424)	s2422_01a	0	
+s2426_1	2426	The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.	s2426_01a	0	интерпретатор верно; собранная программа падает (Segmentation fault): в метод уходит строка C вместо Array. Письмо от 14:37
+s2426_1	2426	The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.	s2426_01b	0	сосед: имя сначала в переменной `t :[]char sys.name(foo)`; верно

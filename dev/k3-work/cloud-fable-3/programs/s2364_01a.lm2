@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:2364: «parent(S) — S's lexical parent, or 0.»
+Outer:
+    k :int 6
+    Inner:
+        m :int 2
+Probe:
+    return: int
+    run:
+        p :@ @(Outer\Inner)
+        if: parent(p) != @Outer
+            return: 1
+        if: parent(@(Outer\Inner)) != @Outer
+            return: 2
+        return: 0

@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:2372: «length(S) counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.»
+Plain:
+    a :int 1
+    b :int 2
+Noted:
+    a :int 1
+    # a note between the fields
+    b :int 2
+Probe:
+    return: int
+    run:
+        if: length(@Plain) != 2
+            return: 1
+        if: length(@Noted) != 3
+            return: 2
+        return: 0

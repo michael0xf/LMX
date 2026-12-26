@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2339: «and b := i is ambiguous. Expected type and writing do not select an occurrence without a number.»
+M:
+    i :float 2.5
+    b :int 0
+    return: int
+    run:
+        i :int 5
+        b := i
+        return: b
+Probe:
+    return: int
+    run:
+        return: M\run()

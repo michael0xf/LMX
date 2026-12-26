@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        if: UninitializedGraph\localWrite() != 5
+            return: 1
+        if: UninitializedGraph\graphWrite() != 5
+            return: 2
+        return: 0

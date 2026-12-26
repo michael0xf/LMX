@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: SlotProbe\run() != 209
+            return: 1
+        return: 0

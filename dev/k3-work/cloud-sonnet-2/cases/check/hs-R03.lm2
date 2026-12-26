@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: ImportProbe\run() != 712
+            return: 1
+        return: 0

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: ClosureProbe\run() != 6101006
+            return: 1
+        return: 0

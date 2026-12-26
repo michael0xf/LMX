@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: CycleProbe\run() != 83
+            return: 1
+        return: 0

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: MergeProbe\run() != 257
+            return: 1
+        return: 0

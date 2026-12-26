@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        Counter\add(delta := 4)
+        Counter\add(delta := 9)
+        if: Counter\read() != 13
+            return: 1
+        return: 0

@@ -1,0 +1,26 @@
+ZProbe:
+    return: int
+    run:
+        if: TicketCode\accepts("AB-09") != 1
+            return: 1
+        if: TicketCode\accepts("QZ-70") != 1
+            return: 2
+        if: TicketCode\accepts("") != 0
+            return: 3
+        if: TicketCode\accepts("AB-9") != 0
+            return: 4
+        if: TicketCode\accepts("AB-090") != 0
+            return: 5
+        if: TicketCode\accepts("ab-09") != 0
+            return: 6
+        if: TicketCode\accepts("AB-0X") != 0
+            return: 7
+        if: TicketCode\accepts("XAB-09Y") != 0
+            return: 8
+        if: TicketCode\accepts(candidate := fixture) != 0
+            return: 9
+        if: TicketCode\accepts("ÄB-09") != 0
+            return: 10
+        if: TicketCode\accepts("AB-٠9") != 0
+            return: 11
+        return: 0

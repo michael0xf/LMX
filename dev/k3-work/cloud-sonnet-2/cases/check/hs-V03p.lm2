@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: SamplingCheck\check(candidate := Measurement\sample) != 1
+            return: 1
+        if: SamplingCheck\check(candidate := Measurement\biased) != 0
+            return: 2
+        if: SamplingCheck\check(candidate := Measurement\readsTwice) != 0
+            return: 3
+        return: 0

@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        if: FailureCheck\check(candidate := UnavailableSensor\read) != 1
+            return: 1
+        if: FailureCheck\check(candidate := UnavailableSensor\zero) != 0
+            return: 2
+        return: 0

@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: ApplyProbe\run() != 1408
+            return: 1
+        return: 0

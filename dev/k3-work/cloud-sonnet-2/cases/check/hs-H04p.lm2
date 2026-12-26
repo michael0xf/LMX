@@ -1,0 +1,6 @@
+ZProbe:
+    return: int
+    run:
+        if: DefaultProbe\run() != 6260106
+            return: 1
+        return: 0

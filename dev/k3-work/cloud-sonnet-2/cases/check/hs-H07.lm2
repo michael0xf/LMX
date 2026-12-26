@@ -1,0 +1,14 @@
+ZProbe:
+    return: int
+    run:
+        Meter\int\calls := 0
+        if: Evaluation\prepared() != 2
+            return: 1
+        if: Evaluation\prepared() != 4
+            return: 2
+        Meter\int\calls := 0
+        if: Evaluation\raw() != 3
+            return: 3
+        if: Evaluation\raw() != 7
+            return: 4
+        return: 0

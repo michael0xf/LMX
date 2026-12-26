@@ -1,0 +1,13 @@
+S:
+    zero:
+        return
+F:
+    candidate :@
+    check:
+        candidate()
+Probe:
+    return: int
+    run:
+        F\check(candidate := @(S\zero))
+        return: 0
+Probe\run()

@@ -1,0 +1,8 @@
+ZProbe:
+    return: int
+    run:
+        if: StateProbe\run(Context\Own\step) != 0
+            return: 1
+        if: StateProbe\run(Context\Free\step) != 3
+            return: 2
+        return: 0

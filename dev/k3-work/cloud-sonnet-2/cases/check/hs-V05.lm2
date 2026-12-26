@@ -1,0 +1,10 @@
+ZProbe:
+    return: int
+    run:
+        if: Commissioning\check(candidate := device) != 1
+            return: 1
+        if: Commissioning\check(candidate := device) != 0
+            return: 2
+        if: Commissioning\check(candidate := device) != 0
+            return: 3
+        return: 0

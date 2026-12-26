@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, over 218 (05ae3c39d2) with book-finds, bigint-view and books-bc. NOT PROVEN yet.
+# apply.py KERNELFOLDER, over 219 (7c4fa9e4ae) with books-bc. NOT PROVEN yet.
 # `const` protects a binding (LMX_semantics :1640, :1648): nothing writes it by its bare name, in both roads; a path `\` and a write through a
 # pointer follow the slot's and the target's rules. A method inside `const:` is written into the C like any other.
 import sys, os
@@ -45,12 +45,8 @@ lay('walk.lm2', '''        state_name_to_int:
             forwards:
 ''')
 # the translator: a write by a bare name, one target or a group of them
-lay('walk.lm2', '''                if: Walk\\state_slot_to_int\\lacking(state slot) != 0
-                    return: 1
-                # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
-''', '''                if: Walk\\state_slot_to_int\\lacking(state slot) != 0
-                    return: 1
-                # `const` protects a binding: nothing writes it by its bare name (LMX_semantics :1640, :1648)
+lay('walk.lm2', '''                # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+''', '''                # `const` protects a binding: nothing writes it by its bare name (LMX_semantics :1640, :1648)
                 if: Walk\\lmx_text_to_int\\among(word ":= += -= *= /= %= <<= >>= &= ^= |= var++ var-- ++var --var") != 0 && length(body) != 0U
                     written :@@ inner
                     named_count :size_t 1U

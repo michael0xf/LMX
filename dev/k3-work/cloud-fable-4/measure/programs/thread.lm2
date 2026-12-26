@@ -1,0 +1,11 @@
+Counter:
+    n :int 0
+Made:
+    import: @layout
+    return: int
+    one:
+        worker :@Thread sys.thread(@Counter)
+        if: worker = 0
+            return: 1
+        return: 0
+c.printf("one Thread: %d\n" Made\one())

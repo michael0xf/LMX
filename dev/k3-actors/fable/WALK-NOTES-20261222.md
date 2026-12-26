@@ -2071,3 +2071,101 @@ Astra's «`4` in one header, `((void *)4)` in the other» was on 218 and is not 
 dropped from my contract page as unconfirmed.
 For the author's open question on `partial(F, (5))`: under «the rule holds» that slip is the address 5 handed as
 the prefix — caught by `satisfies` in the interpreter and L3, unchecked in native L2.
+
+**Section 58, a warning where a number that is no literal comes to a pointer place (26 Dec; asked by Opus; D, mine;
+nothing run).** haiku wrote the ruling of section 58 (literal or variable, admitted, unchecked in native L2). In the
+trial of 221 five rows of refused_rows_b turn from a refusal to an acceptance; three are one slip: `Rec: y :longlong
+10`, `pa :@longlong @Rec\y` — by the grammar :745 («Prefix `@` binds before postfix `@`, which binds before path
+`\` … To address the complete path result, write `@(S\field)`») this is `(@Rec)\y`, the value 10, taken as an
+address; the refusal used to show the slip, native L2 now dies at the first read without a word.
+Opus's three ways: nothing more; a `warning`; the variable refused and the literal admitted. Ruled the second, by
+ONE criterion taken from the book's one warning (:2106 «The length of `u` can change, so it is compared during the
+assignment … Compilation of all three emits only a `warning`: a compiler message after which the program is still
+accepted»): the translator warns where a number whose VALUE it does not know comes to a pointer place. A written
+literal: none. Any variable or computed number of any integer TYPE: the warning; `size_t` is not quiet (no sentence
+makes it the TYPE of an address), an input of a `c.` function is not exempt; who means it writes `cast: (@T) n`.
+The third way is out: :1957 parts no literal from a variable. No question to the author.
+Conditions: one door for warnings (the Array warning's); verdict, exit code and C unchanged; a count over the table,
+the kernel's text and Mix by receiving place and TYPE before the whole table, each one in the kernel's text listed.
+Rows: the three slips translated with the warning, and by the interpreter the assignment fails; `x :int 3`,
+`p :@int x` warned; `p := 16384`, `p := 0`, `@(Rec\y)` quiet.
+
+**Section 59, `sys.indexof` with its optional input in the middle (26 Dec; asked by Opus for coder; D, mine; nothing
+run).** coder writes the operations of `sys` as ordinary declarations of sys.lm2 with no list of names in the walk
+(capacity, resize, reserve done). 13.5 has two forms: :2355 «`sys.indexof(field parent)`» and :2357
+«`sys.indexof(field index parent)` … Both forms require the parent argument»; the operator page calls them
+«two-argument» and «three-argument». His proposal: two methods `indexof`, chosen by the number of actuals for the
+module `sys`.
+Ruled:
+1. Out, for every module: :1183 «An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument
+   count and types do not choose among same-name targets.»
+2. The book's choice by shape is explicit, never a plain call: `case` branches by `choose` in a path (:2274) or by
+   `dispatch(methods, code, args)` (:2290).
+3. One ordinary declaration does not give both forms: :1187 «Unnamed arguments fill successive inputs starting with
+   the first … Skipping an input breaks it».
+4. The two forms are the reading of a kernel operation, by the author's words of 24 December (LMX_blog/2026-12-24-
+   round-group-opens-square-is-one-argument.md :63-69): «ну внешне не отличаются но внутренне-то отличаются»; «а
+   дальше-то у него собственный разбор чистого графа. У нас не было цели делать все операторы ядра в точности как
+   вызовы функций». One target; the first field is `field`, the last `parent`, one between them `index`.
+The line for coder, no rule for one module: an operation whose documented reading IS the common call rule becomes an
+ordinary declaration; one whose reading is not stays a receiver the translator knows, as `if`, `length`, `sizeof`.
+`indexof` is of the second kind, and so is `sys.name(identifier)` (:2385, «consumes one written identifier … The
+query reads no variable value»). One table for all such receivers instead of word lists: a step of its own.
+Not brought to the author: written `sys.indexof(field parent index)`, both forms would be one ordinary declaration;
+it would change his text.
+
+**Section 60, `[]Model` and `[]@Model` are two TYPEs; what a new element holds (26 Dec; Opus for coder; D, mine;
+nothing run).** coder's `sys.resize` works for primitives and pointers; `xs :[]Model`, `sys.resize(xs,2)`,
+`xs[0]\n := 6` ends at a null pointer. Opus read: at translation the two are two TYPEs (walk.lm2 :2581-2584 of
+join221), but the Array made for `[2]Model` gets the TYPE of `[]@Model` (arrays.lm2 :371-381, `levels := 1U`; «the
+storage holds the addresses of the instances, as that of `[]@Model` does»), so a method given `@[]Model` cannot know.
+Ruled, with Opus:
+1. Two requirements: :2115 «Its requirement includes element type and storage, pointer levels, axis count and order,
+   and explicit extents»; :2027 «An ordinary `[]T` stores values of T directly. `[]@` instead stores raw
+   void-pointer addresses». The Array's descriptor carries the TYPE that was written; that the storage holds
+   addresses of the instances is the implementation's way and no part of the requirement.
+2. `[2]Model` making instances is right: :2041 «A structural element is nested under its Array». **This closes the
+   open point of section 43** («instances at the declaration, asked of nobody»): the kernel is right, its comment
+   «held by value» is wrong. A reference may stand in a slot where the program writes one (`[@Model @Model]`,
+   `xs[1] := @Model`); that does not make the TYPE `[]@Model`.
+3. One rule for a new element, at the declaration and at growth by `sys.resize` or by assignment: the place is
+   filled as a declaration of the element's TYPE with no source fills it — `[]int` uninitialized numbers (:2041,
+   :1239), `[]@Model` pointer places with no target (:2033), `[]Model` new instances from Model's written contents.
+The mend, for 222: readers of elements ask the written TYPE; «a Structure TYPE with no pointer level» means own
+instances held by address. First finder's list of every reader of an Array element's pointer level. Proof:
+array_of_structures, array_grown, the whole table unchanged. Rows: resize then `xs[0]\n := 6`, `xs[1]\n` Model's
+written value, `Model\n` untouched; the same through `@[]Model`; `[]@Model` grown, a read through a new element is
+the null pointer's stop; shrunk and grown again gives new instances; `sys.toLmx` prints `[]Model`; an Array made as
+`[2]Model` admitted to `@[]Model` and refused to `@[]@Model` by the interpreter.
+
+**Section 61, a callable whose own body holds `return: int` and statements (26 Dec; Opus; mac-haiku's find in
+dev/k3-work/mac-haiku/leak222/NESTED-CAUSE-20261226.md; D, mine; nothing run).** `G:` holds only `nested:`, whose body
+is `return: int`, `x :int 7`, `if: x = 0` / `return: -1`, `return: x`; called `G\nested()`. The translator makes a
+function and answers 7; the interpreter runs nothing and hands back garbage (74, 138, 234 by the build).
+Opus's reading: the body is DATA, so the call names no method: refused. Ruled otherwise, and against the
+translator too:
+- :912 «A **callable** is an ordinary Structure selected for execution. The call executes the selected C's own body
+  as CODE. Its actual `parent(C)` supplies DATA: input places, their requirements and defaults, and any result
+  description.» :958 «Input declarations still come from C's actual parent». :978 «`Step()` would execute Step
+  itself».
+- the author, 6 December (work_plan #parser-semantic-closure-20261206, point 3): «У `return` нет роли trailer. Он
+  действует только на своём написанном месте: в CODE возвращает результат, в DATA описывает результат.»
+So the call is valid; `nested`'s body is CODE; its first line is a return ACTION whose value is the TYPE `int`;
+nothing after it runs; G describes no result. Wanted as a number: refused at translation by words, 11, by both
+roads. As a statement: valid, does nothing. One Structure's `return: int` is a description when a child of it is
+called and an action when it is called itself: the role is by the use.
+The same defect in another shape: a stray `return: int` in a method's body under a group that describes
+`return: int` gave exit 24 without a word (helper, 24 Dec). One mend: a return action whose value is a TYPE where a
+number is wanted is refused by words.
+Before the translator's reading goes: finder's count of callables called directly whose own body holds a
+`return:` with a TYPE name beside other statements (table, the books' programs, html/ and docs/spec in both
+editions, Mix, LMX_Fn_Receivers); if the books write it, the places come to me first.
+
+**Section 61, the count and the book's own confirmation (26 Dec; finder a94616c460,
+dev/k3-work/finder/RETURN-IN-OWN-BODY-20261226.tsv; Opus opened the four places of the book).** 70 places look like
+the form, none is it; the book's own are groups whose MEMBERS are called. And the book states the rule itself, read
+by me now: :892 «The selected Structure is CODE; its actual parent supplies DATA. This single relationship
+determines the input declarations and the result description»; :997 «it cannot obtain a result from `Inner()`.
+Inner's actual parent is const, which has no result description»; :1001 the table's row; :1005 «The failure occurs
+before Inner's body runs». So the refusal where the result is consumed and the parent describes none is the book's,
+and it comes before the body runs. The mend is with mac-sonnet, one for both shapes (Opus).

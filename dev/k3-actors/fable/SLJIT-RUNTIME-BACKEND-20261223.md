@@ -397,3 +397,35 @@ count of entries into SLJIT-written code per case, and 0 is «not proved», sinc
 new code before the share of references; (3) the list of «not compared» is by the book, not by C: integer division
 by zero is checked at the operation by the book, so the three paths must agree there; only what the book leaves
 undefined is listed, each with its sentence.
+
+## sonnet's proposal to compile hot methods of an interpreted script (26 Dec; dev/k3-work/sonnet/LM3-COMPILE-20261226.md, 3093235350; asked by Opus; D, mine; nothing run)
+
+The proposal: a whole method, at a call, once its loops have cost more interpreted than a translation (a counter by
+the method's node, about 30 000); the entry kept as a row of the arena's table `native`, which the interpreter
+already calls; forgotten at the end of a turn in which a cell of its code was written, on collection, revert, join;
+what the emitter refuses stays interpreted.
+**Taken:** the rows (no new path, no second table); the unit (a whole method with what it calls); a refusal
+remembered; what the emitter refuses stays interpreted; no wrong answer published.
+**Not taken: the trigger and the time.**
+- The book leaves the time of an edit open only around a compilation the program ORDERED: :3345 «Editing the graph
+  leaves native entries in place. To guarantee an update at the next entry, complete a successful explicit
+  compilation followed by `endturn`. Before that boundary the time at which an executable edit takes effect is
+  unspecified.» With a counter the programmer cannot know whether a method is compiled, so a call after an edit in
+  the same turn would see the edit or not by how hot the method was: two roads, two answers.
+- «Forgotten at the end of a turn in which a cell was written» is against the same sentence (an edit clears
+  nothing; ruled for Astra on 24 December).
+- The counter is a mechanism neither the author nor the book names: 18 December, «Нативный код знает только
+  компиляцию на endturn»; the book says «explicit» at every mention (:3345, :3996, :4014) and of the neighbour
+  :3992 «It does not become a hidden consequence of calling or editing a Structure».
+**Instead, inside what exists:** the runner of a script orders `sys.compile` of the script's unit before its first
+turn, then the boundary (:3996 «In an interpreted Thread the interpreter executes the body or calls that variant»);
+whether to order it is written in the runner's own text; a script run often is built as a product. speed's answer
+on that page: the time of check_docs.lm3 is not in the interpreter's steps yet. If a measured number still asks for
+an automatic trigger after that, it is a question for the author, with the numbers.
+**A compiled unit is closed downward:** the guide :1744, «The interpreter can call native methods … Native code
+cannot call back into the interpreter». So «a callee that stays interpreted (machine code calling back)» is out; a
+method with a refused callee stays interpreted itself, or the unit is refused by words. **By the same sentence I
+withdraw the «interpreter's bridge» of my ruling on the call through a field** (CALL-THROUGH-A-FIELD-20261225.md):
+compiled code that meets a node answers by words, as mac-opus wrote it.
+The judge for the road: the table by the interpreter with every program compiled where the emitter takes it, and
+without; alike. The 0.4 to 2.5 s of a translation is the next slow place for speed's circle.

@@ -77,3 +77,8 @@ sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuse
 interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
 interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
 sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	a resize that moves the storage keeps the descriptor address and the elements
+elem_model_assign	elem_model_assign.lm2	ElemModelAssign\run	0	an assignment that grows []Model makes instances of the receiver own
+elem_pointer_grow	elem_pointer_grow.lm2	ElemPointerGrow\run	abort	a cell sys.resize adds to []@Model has no target
+interpreter_elem_model_grow	interpreter_elem_model_grow.lm2	InterpreterElemModelGrow\run	0	sys.resize of []Model makes new instances, interpreted
+interpreter_elem_model_assign	interpreter_elem_model_assign.lm2	InterpreterElemModelAssign\run	0	growth of []Model by assignment, interpreted
+interpreter_elem_pointer_grow	interpreter_elem_pointer_grow.lm2	InterpreterElemPointerGrow\run	1	a read through an empty cell of []@Model stops by words

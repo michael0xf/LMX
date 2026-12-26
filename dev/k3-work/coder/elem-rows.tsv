@@ -1,0 +1,5 @@
+elem_model_assign	elem_model_assign.lm2	ElemModelAssign\run	0	an assignment that grows []Model makes instances of the receiver own
+elem_pointer_grow	elem_pointer_grow.lm2	ElemPointerGrow\run	abort	a cell sys.resize adds to []@Model has no target
+interpreter_elem_model_grow	interpreter_elem_model_grow.lm2	InterpreterElemModelGrow\run	0	sys.resize of []Model makes new instances, interpreted
+interpreter_elem_model_assign	interpreter_elem_model_assign.lm2	InterpreterElemModelAssign\run	0	growth of []Model by assignment, interpreted
+interpreter_elem_pointer_grow	interpreter_elem_pointer_grow.lm2	InterpreterElemPointerGrow\run	1	a read through an empty cell of []@Model stops by words

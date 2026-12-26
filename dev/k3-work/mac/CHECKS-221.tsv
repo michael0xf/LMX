@@ -1,0 +1,765 @@
+program	table	expected	before_on	verdict_before	verdict_221	changed	translator	interpreter
+b0039/01a.lm2	OPERATORS-218.tsv	73	218	так	так	-	73	73
+b0039/01b.lm2	OPERATORS-218.tsv	77	218	так	так	-	77	77
+b0057/01a.lm2	OPERATORS-218.tsv	48	218	так	так	-	48	48
+b0057/01b.lm2	OPERATORS-218.tsv	48	218	так	так	-	48	48
+b0073/01a.lm2	OPERATORS-218.tsv	77	218	так	так	-	77	77
+b0073/01b.lm2	OPERATORS-218.tsv	57	218	так	так	-	57	57
+b0171/01a.lm2	OPERATORS-218.tsv	20	218	так	так	-	20	20
+b0171/01b.lm2	OPERATORS-218.tsv	101	218	так	так	-	101	101
+b0186/01a.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+b0186/01b.lm2	OPERATORS-218.tsv	11	218	так	так	-	11	11
+b0212/01a.lm2	OPERATORS-218.tsv	15	218	так	так	-	15	15
+b0212/01b.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+g0011/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g0011/01b.lm2	STATEMENTS.tsv	отказ результат 5 не отвечает требованию @int	218	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	5
+g0011/02a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+g0011/02b.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0144/01a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+g0144/01b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g0144/02a.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+g0144/02b.lm2	STATEMENTS.tsv	17	218	так	так	-	17	17
+g0144/03a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g0144/03b.lm2	STATEMENTS.tsv	отказ у внутреннего + в S1 нет правого операнда	218	не написано	не написано	-	Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+g0144/04a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0144/04b.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+g0164/01a.lm2	STATEMENTS.tsv	9	218	не написано	не написано	-	Tool 15 A statement that is a literal is not written yet. 9 in Names\`x y`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+g0164/01b.lm2	STATEMENTS.tsv	4	218	не написано	не написано	-	Tool 15 A statement that is a literal is not written yet. 4 in Names\`x`	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+g0193/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+g0193/01b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g0193/02a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0193/02b.lm2	STATEMENTS.tsv	отказ для двоичной операции нужны разделители с обеих сторон	218	так	так	-	Tool 9 examples/probe.lm2:4: an expression that the rules of the operations refuse	Tool 9 examples/probe.lm2:4: an expression that the rules of the operations refuse
+g0193/03a.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+g0193/03b.lm2	STATEMENTS.tsv	4	219	так	так	-	4	4
+g0217/01a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0217/01b.lm2	STATEMENTS.tsv	отказ после закрывающей кавычки требуется граница поля	219	так	так	-	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g0247/01a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+g0247/01b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+g0286/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0286/01b.lm2	STATEMENTS.tsv	отказ нет закрывающей границы блочного текста в нулевой колонке	219	так	так	-	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g0330/01a.lm2	STATEMENTS.tsv	137	218	так	так	-	137	137
+g0330/01b.lm2	STATEMENTS.tsv	137	218	так	так	-	137	137
+g0350/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0350/01b.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0350/02a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0350/02b.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0376/01a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0376/01b.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0376/02a.lm2	STATEMENTS.tsv	14	218	так	так	-	14	14
+g0376/02b.lm2	STATEMENTS.tsv	отказ две группы вместо трёх числовых аргументов	218	не написано	не написано	-	Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+g0427/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g0427/01b.lm2	STATEMENTS.tsv	отказ отступ не возвращается ни к одному из установленных уровней	218	так	так	-	Tool 9 examples/probe.lm2:4: unindent does not match any outer indentation level	Tool 9 examples/probe.lm2:4: unindent does not match any outer indentation level
+g0482/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0482/01b.lm2	STATEMENTS.tsv	отказ продолжение внутри скобок должно быть глубже открывающей строки	219	так	так	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/02a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0482/02b.lm2	STATEMENTS.tsv	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	219	так	так	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/03a.lm2	STATEMENTS.tsv	4	219	так	так	-	4	4
+g0482/03b.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+g0482/04a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g0482/04b.lm2	STATEMENTS.tsv	отказ отдельная скобка не задаёт индекс arr	218	не написано	не написано	-	Tool 11 return: takes one value; several are written as a group arr in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: of this form is not interpreted yet
+g0508/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g0508/01b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+g0525/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0525/01b.lm2	STATEMENTS.tsv	отказ маркер уровня не может пропускать уровень	219	так	так	-	Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step
+g0560/02a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0560/02b.lm2	STATEMENTS.tsv	отказ требуется соответствующая закрывающая скобка )	219	так	так	-	Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket
+g0577/01a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+g0577/01b.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+g0577/02a.lm2	STATEMENTS.tsv	16	218	так	так	-	16	16
+g0577/02b.lm2	STATEMENTS.tsv	25	218	так	так	-	25	25
+g0577/03a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+g0577/03b.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0577/04a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g0577/04b.lm2	STATEMENTS.tsv	отказ при завершении тела значение не возвращено	218	иначе	иначе	-	собран без запуска	нет ответа a call of a post was not made: a call that gives no value is used as a value
+g0577/05a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0577/05b.lm2	STATEMENTS.tsv	отказ у вызова нет описания результата в DATA	218	не написано	не написано	-	Tool 11 return: value in a method whose group describes no result return in Sum\get L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: with a value where the group describes no result is not interpreted yet
+g0596/01a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0
+g0596/01b.lm2	STATEMENTS.tsv	3	219	иначе	иначе	-	3	3
+g0621/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g0621/01b.lm2	STATEMENTS.tsv	отказ в отключённой структуре требуется парная скобка )	218	так	так	-	Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket
+g0621/02a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+g0621/02b.lm2	STATEMENTS.tsv	отказ нет чистой закрывающей границы блочного комментария	218	так	так	-	Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block
+g0653/01a.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+g0653/01b.lm2	STATEMENTS.tsv	отказ в Doc нет поля count	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. count in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+g0653/02a.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+g0653/02b.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g0653/03a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g0653/03b.lm2	STATEMENTS.tsv	отказ фигурная скобка } без пары	219	так	так	-	Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace
+g0690/01a.lm2	STATEMENTS.tsv	2	219	иначе	иначе	-	2	2
+g0690/01b.lm2	STATEMENTS.tsv	отказ скобка ) без пары внутри Mix	219	так	так	-	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark
+g0710/01a.lm2	STATEMENTS.tsv	14	218	иначе	иначе	changed	Tool 11 the local is read before anything gives it a value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+g0710/01b.lm2	STATEMENTS.tsv	отказ число значений и мест группового присваивания различно	218	так	так	-	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+g0710/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g0710/02b.lm2	STATEMENTS.tsv	отказ у сложения отсутствует числовой правый операнд	218	не написано	не написано	-	Tool 15 A group that holds several values here is not written yet. x in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+g0728/01a.lm2	STATEMENTS.tsv	21	218	так	так	-	21	21
+g0728/01b.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+g0728/02a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g0728/02b.lm2	STATEMENTS.tsv	отказ адрес места ptr имеет тип @@int вместо @int	218	не написано	не написано	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @int
+g0728/03a.lm2	STATEMENTS.tsv	11	218	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet
+g0728/03b.lm2	STATEMENTS.tsv	10	218	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet
+g0766/01a.lm2	STATEMENTS.tsv	26	218	так	так	-	26	26
+g0766/01b.lm2	STATEMENTS.tsv	20	218	так	так	-	20	20
+g0771/01a.lm2	STATEMENTS.tsv	5	218	иначе	не написано	changed	TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g0771/01b.lm2	STATEMENTS.tsv	4	218	иначе	не написано	changed	TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g0810/01a.lm2	STATEMENTS.tsv	85	218	так	так	-	85	85
+g0810/01b.lm2	STATEMENTS.tsv	105	218	так	так	-	105	105
+g0834/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+g0834/01b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g0834/02a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g0834/02b.lm2	STATEMENTS.tsv	отказ результат сложения не является адресуемым местом	218	не написано	не написано	changed	Tool 11 In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: an address of this form is not interpreted yet
+g0889/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+g0889/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+g0904/01a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g0904/01b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g0941/01a.lm2	STATEMENTS.tsv	2	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	2
+g0941/01b.lm2	STATEMENTS.tsv	отказ глубина указателя не может быть неуказанной	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+g0991/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+g0991/01b.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+g1004/01a.lm2	STATEMENTS.tsv	8	218	иначе	не написано	changed	TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g1004/01b.lm2	STATEMENTS.tsv	4	218	иначе	не написано	changed	TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g1081/01a.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+g1081/01b.lm2	STATEMENTS.tsv	9	219	так	так	-	9	9
+g1081/02a.lm2	STATEMENTS.tsv	11	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+g1081/02b.lm2	STATEMENTS.tsv	13	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+g1081/03a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g1081/03b.lm2	STATEMENTS.tsv	отказ сразу после закрывающей кавычки нужна граница поля	219	так	так	-	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g1138/01a.lm2	STATEMENTS.tsv	8	219	иначе	иначе	-	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written
+g1138/01b.lm2	STATEMENTS.tsv	отказ для продолжения пути нужен указатель	218	не написано	не написано	-	Tool 15 every method is walked, for: the graph has no text to compare This kind of path step is not written yet. 3 in Probe\run	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written
+g1142/01a.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+g1142/01b.lm2	STATEMENTS.tsv	8	219	так	так	-	8	8
+g1142/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g1142/02b.lm2	STATEMENTS.tsv	отказ неоднозначному имени x нужен номер вхождения	218	так	так	-	Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+g1180/01a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+g1180/01b.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+g1180/02a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g1180/02b.lm2	STATEMENTS.tsv	отказ не закрыта круглая скобка	219	так	так	-	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g1189/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g1189/01b.lm2	STATEMENTS.tsv	отказ знаки : и = не образуют двустороннее присваивание	218	не написано	не написано	-	Tool 15 A statement that is a bare word is not written yet. x in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+g1189/02a.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+g1189/02b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+g1189/03a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+g1189/03b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+g1225/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g1225/01b.lm2	STATEMENTS.tsv	отказ отсутствует граница исходной длины 4	219	так	так	-	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g1225/02a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+g1225/02b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+g1256/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+g1256/01b.lm2	STATEMENTS.tsv	отказ == не является оператором LMX	218	так	так	-	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX
+g1256/02a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+g1256/02b.lm2	STATEMENTS.tsv	отказ ::: не является оператором LMX	218	так	так	-	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX
+m6394/01a.lm2	OPERATORS-218.tsv	51	218	так	так	-	51	51
+m6394/01b.lm2	OPERATORS-218.tsv	64	218	так	так	-	64	64
+m6440/01a.lm2	OPERATORS-218.tsv	35	218	так	так	-	35	35
+m6440/01b.lm2	OPERATORS-218.tsv	44	218	так	так	-	44	44
+o-basic0131/01a.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+o-basic0131/01b.lm2	OPERATORS-218.tsv	2	218	так	так	-	2	2
+o-basic0131/02a.lm2	OPERATORS-218.tsv	13	218	так	так	-	13	13
+o-basic0131/02b.lm2	OPERATORS-218.tsv	123	218	так	так	-	123	123
+o-basic0131/03a.lm2	OPERATORS-218.tsv	22	218	так	так	-	22	22
+o-basic0131/03b.lm2	OPERATORS-218.tsv	26	218	так	так	-	26	26
+o-basic0131/04a.lm2	OPERATORS-218.tsv	7	218	так	так	-	7	7
+o-basic0131/04b.lm2	OPERATORS-218.tsv	2	218	так	так	-	2	2
+o-basic0345/01a.lm2	OPERATORS-218.tsv	3	218	так	так	-	3	3
+o-basic0345/01b.lm2	OPERATORS-218.tsv	8	218	так	так	-	8	8
+o-call0100/01a.lm2	OPERATORS-218.tsv	37	218	так	так	-	37	37
+o-call0100/01b.lm2	OPERATORS-218.tsv	39	218	так	так	-	39	39
+o-call0100/02a.lm2	OPERATORS-218.tsv	38	218	так	так	-	38	38
+o-call0100/02b.lm2	OPERATORS-218.tsv	53	218	так	так	-	53	53
+o-call0127/01a.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+o-call0127/01b.lm2	OPERATORS-218.tsv	14	218	так	так	-	14	14
+o-call0127/02a.lm2	OPERATORS-218.tsv	1	218	так	так	-	1	1
+o-call0127/02b.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+o-sys0009/01a.lm2	OPERATORS-218.tsv	6	219	так	так	-	6	6
+o-sys0009/01b.lm2	OPERATORS-218.tsv	9	219	так	так	-	9	9
+o-sys0050/01a.lm2	OPERATORS-218.tsv	192	218	так	так	-	192	192
+o-sys0050/01b.lm2	OPERATORS-218.tsv	242	218	так	так	-	242	242
+o-sys0091/01a.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+o-sys0091/01b.lm2	OPERATORS-218.tsv	42	218	так	так	-	42	42
+o-types0010/01a.lm2	OPERATORS-218.tsv	66	218	так	так	-	66	66
+o-types0010/01b.lm2	OPERATORS-218.tsv	66	218	так	так	-	66	66
+o-types0010/02a.lm2	OPERATORS-218.tsv	2	219	так	так	-	2	2
+o-types0010/02b.lm2	OPERATORS-218.tsv	5	219	так	так	-	5	5
+o-types0069/01a.lm2	OPERATORS-218.tsv	0	218	так	так	-	0	0
+o-types0069/01b.lm2	OPERATORS-218.tsv	1	218	так	так	-	1	1
+o-types0229/01a.lm2	OPERATORS-218.tsv	99	219	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	99
+o-types0229/01b.lm2	OPERATORS-218.tsv	99	219	так	так	-	99	99
+o-types0235/01a.lm2	OPERATORS-218.tsv	77	218	так	так	-	77	77
+o-types0235/01b.lm2	OPERATORS-218.tsv	10	218	так	так	-	10	10
+q5366/01a.lm2	OPERATORS-218.tsv	9	218	так	так	-	9	9
+q5366/01b.lm2	OPERATORS-218.tsv	1	218	так	так	-	1	1
+q5395/01a.lm2	OPERATORS-218.tsv	50	218	так	так	-	50	50
+q5395/01b.lm2	OPERATORS-218.tsv	50	218	так	так	-	50	50
+s0056/01a.lm2	STATEMENTS.tsv	35	218	так	так	-	35	35
+s0056/01b.lm2	STATEMENTS.tsv	38	218	так	так	-	38	38
+s0056/01c.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s0056/01d.lm2	STATEMENTS.tsv	отказ 08 нельзя записать как готовое целое	219	иначе	иначе	-	собран без запуска	1
+s0056/02a.lm2	STATEMENTS.tsv	16	218	не написано	не написано	-	16	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0056/02b.lm2	STATEMENTS.tsv	4	218	не написано	не написано	-	4	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0056/03a.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+s0056/03b.lm2	STATEMENTS.tsv	отказ 08 нельзя записать как готовое целое	219	иначе	иначе	-	собран без запуска	1
+s0115/01a.lm2	STATEMENTS.tsv	2	218	не написано	не написано	-	Tool 15 A group of several parts used where one operand is expected is not written yet. n in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+s0115/01b.lm2	STATEMENTS.tsv	отказ у length один аргумент, переданы два	218	не написано	не написано	-	Tool 15 A frame call with this number of arguments is not written yet. n in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0115/02a.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+s0115/02b.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	8	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s0115/03a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+s0115/03b.lm2	STATEMENTS.tsv	отказ обязательный аргумент n пропущен	219	так	так	-	Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0115/04a.lm2	STATEMENTS.tsv	6	219	так	так	-	6	6
+s0115/04b.lm2	STATEMENTS.tsv	отказ адрес не отвечает требованию int	219	так	так	-	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place
+s0115/05a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s0115/05b.lm2	STATEMENTS.tsv	отказ отсутствующему значению поля графа не отведено места для записи	218	не написано	не написано	-	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write into a place of this TYPE is not interpreted yet
+s0169/01a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s0169/01b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s0169/02a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s0169/02b.lm2	STATEMENTS.tsv	отказ чтение локального места без значения	218	так	так	-	Tool 11 the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s0211/01a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0211/01b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0221/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s0221/01b.lm2	STATEMENTS.tsv	отказ преобразование 1.5 в i32 требует явного правила числового профиля	218	иначе	иначе	-	собран без запуска	1
+s0237/02a.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s0237/02b.lm2	STATEMENTS.tsv	13	218	так	так	-	13	13
+s0254/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s0254/01b.lm2	STATEMENTS.tsv	0	219	не написано	так	changed	0	0
+s0273/01a.lm2	STATEMENTS.tsv	3	218	так	не написано	changed	Tool 11 a quoted name that is no C identifier is not written yet at the name `é`	3
+s0273/01b.lm2	STATEMENTS.tsv	8	218	так	не написано	changed	Tool 11 a quoted name that is no C identifier is not written yet at the name `é`	8
+s0273/02a.lm2	STATEMENTS.tsv	11	218	иначе	так	changed	11	11
+s0273/02b.lm2	STATEMENTS.tsv	19	218	иначе	так	changed	19	19
+s0296/01a.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s0296/01b.lm2	STATEMENTS.tsv	отказ поле x не является прямым полем S	218	не написано	не написано	-	собран без запуска	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0377/01a.lm2	STATEMENTS.tsv	17	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/01b.lm2	STATEMENTS.tsv	2	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02a.lm2	STATEMENTS.tsv	9	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02b.lm2	STATEMENTS.tsv	отказ неоднозначному импортированному имени read нужен номер вхождения	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0387/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s0387/01b.lm2	STATEMENTS.tsv	0	218	иначе	иначе	changed	TinyCC 1 bin/lmx.c:106341: error: redeclaration of 'r'	0
+s0405/01a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0405/01b.lm2	STATEMENTS.tsv	12	218	не написано	не написано	-	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0405/02a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s0405/02b.lm2	STATEMENTS.tsv	отказ чтение b без начального значения	218	так	так	-	Tool 11 the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s0437/01a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	7	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0437/01b.lm2	STATEMENTS.tsv	отказ context требует явно указанного типа x	218	не написано	не написано	-	Tool 15 context_member at the name x	Tool 15 context_member at the name x
+s0476/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s0476/01b.lm2	STATEMENTS.tsv	отказ для вызова i нужна вызываемая цель	218	не написано	не написано	-	Tool 11 the name is no method and no place that holds one i in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0476/02a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s0476/02b.lm2	STATEMENTS.tsv	отказ у Holder нет прямого поля x	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0476/03a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s0476/03b.lm2	STATEMENTS.tsv	отказ одноимённым методам read требуется номер вхождения	218	иначе	иначе	-	Tool 11 the name is declared more than once at this level; write (i)name read in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	4
+s0504/01a.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	8	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0504/01b.lm2	STATEMENTS.tsv	отказ x не является вызываемой целью	218	не написано	не написано	changed	Tool 11 the name is no method and no place that holds one x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0536/01a.lm2	STATEMENTS.tsv	15	218	иначе	так	changed	15	15
+s0536/01b.lm2	STATEMENTS.tsv	отказ у группы три значения при двух местах	218	так	так	-	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+s0536/02a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 A group that holds several values here is not written yet. present in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+s0536/02b.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент data	219	так	так	-	Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0536/03a.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	8	нет ответа a call of a post was not made: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+s0536/03b.lm2	STATEMENTS.tsv	18	218	не написано	не написано	-	18	нет ответа a call of a post was not made: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+s0569/01a.lm2	STATEMENTS.tsv	64	218	так	так	-	64	64
+s0569/01b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s0569/02a.lm2	STATEMENTS.tsv	18	218	так	так	-	18	18
+s0569/02b.lm2	STATEMENTS.tsv	36	218	так	так	-	36	36
+s0586/01a.lm2	STATEMENTS.tsv	24	218	так	так	-	24	24
+s0586/01b.lm2	STATEMENTS.tsv	25	218	так	так	-	25	25
+s0599/01a.lm2	STATEMENTS.tsv	6	219	не написано	не написано	-	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0599/01b.lm2	STATEMENTS.tsv	9	219	не написано	не написано	-	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0599/02a.lm2	STATEMENTS.tsv	15	218	так	так	-	15	15
+s0599/02b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s0618/01a.lm2	STATEMENTS.tsv	84	218	не написано	иначе	changed	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f
+s0618/01b.lm2	STATEMENTS.tsv	84	218	не написано	иначе	changed	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f
+s0618/02a.lm2	STATEMENTS.tsv	6	219	не написано	не написано	-	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet
+s0618/02b.lm2	STATEMENTS.tsv	отказ нет источника значения для входа T	218	не написано	не написано	-	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet
+s0618/03a.lm2	STATEMENTS.tsv	0	219	так	так	-	0	0
+s0618/03b.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s0618/04a.lm2	STATEMENTS.tsv	7	219	иначе	иначе	-	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/04b.lm2	STATEMENTS.tsv	отказ required для пропущенного левого операнда	219	так	так	-	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05a.lm2	STATEMENTS.tsv	4	219	иначе	иначе	-	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05b.lm2	STATEMENTS.tsv	16	219	иначе	иначе	-	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/06a.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s0618/06b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s0618/07a.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s0618/07b.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s0652/01a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	changed	Tool 15 A group of several parts used where one operand is expected is not written yet. count in Probe\run a length of what is no Array and no pointer to a Structure items in Group\count	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s0652/01b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 A group that holds several values here is not written yet. count in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+s0652/02a.lm2	STATEMENTS.tsv	50	218	так	так	-	50	50
+s0652/02b.lm2	STATEMENTS.tsv	23	218	так	так	-	23	23
+s0652/03a.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s0652/03b.lm2	STATEMENTS.tsv	14	218	так	так	-	14	14
+s0652/04a.lm2	STATEMENTS.tsv	отказ у внутреннего + нет правого операнда	218	не написано	не написано	-	Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0652/04b.lm2	STATEMENTS.tsv	15	218	так	так	-	15	15
+s0682/01a.lm2	STATEMENTS.tsv	20	218	так	так	-	20	20
+s0682/01b.lm2	STATEMENTS.tsv	14	218	так	так	-	14	14
+s0682/02a.lm2	STATEMENTS.tsv	30	218	так	так	-	30	30
+s0682/02b.lm2	STATEMENTS.tsv	42	218	так	так	-	42	42
+s0697/01a.lm2	STATEMENTS.tsv	14	218	так	так	-	14	14
+s0697/01b.lm2	STATEMENTS.tsv	17	218	так	так	-	17	17
+s0710/01a.lm2	STATEMENTS.tsv	19	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s0710/01b.lm2	STATEMENTS.tsv	отказ двусторонняя операция [*] не принимает скаляры	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s0710/02a.lm2	STATEMENTS.tsv	32	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0710/02b.lm2	STATEMENTS.tsv	отказ размеры осей обхода не совпадают	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0726/01a.lm2	STATEMENTS.tsv	1	218	иначе	иначе	-	1	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s0726/01b.lm2	STATEMENTS.tsv	0	218	иначе	иначе	-	0	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s0739/01a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/01b.lm2	STATEMENTS.tsv	отказ размер источника не равен ни единице, ни размеру назначения	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/02a.lm2	STATEMENTS.tsv	19	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/02b.lm2	STATEMENTS.tsv	31	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/03a.lm2	STATEMENTS.tsv	35	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/03b.lm2	STATEMENTS.tsv	12	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/01a.lm2	STATEMENTS.tsv	12	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/01b.lm2	STATEMENTS.tsv	отказ не совпадают размеры осей пакета матриц	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/02b.lm2	STATEMENTS.tsv	отказ вырожденная матрица коэффициентов B	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/03a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/03b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/04a.lm2	STATEMENTS.tsv	41	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/04b.lm2	STATEMENTS.tsv	87	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/05a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/05b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0896/01a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	-	Tool 15 throws payload (a place of a catch for the values of a failure) return in Probe\run	3
+s0896/01b.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 throws payload (a place of a catch for the values of a failure) return in Probe\run	7
+s0896/03a.lm2	STATEMENTS.tsv	5	218	не написано	так	changed	5 · Tool every method is walked, for: the graph has no text to compare	5 · Tool every method is walked, for: the graph has no text to compare
+s0896/03b.lm2	STATEMENTS.tsv	отказ имя later ещё не видно	218	не написано	?	changed	собран без запуска · Tool every method is walked, for: the graph has no text to compare	5 · Tool every method is walked, for: the graph has no text to compare
+s0911/01a.lm2	STATEMENTS.tsv	2	219	не написано	не написано	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	2
+s0911/01b.lm2	STATEMENTS.tsv	3	219	не написано	не написано	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	3
+s0911/02a.lm2	STATEMENTS.tsv	19	218	так	так	-	19	19
+s0911/02b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s0924/01a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s0924/01b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s0924/02a.lm2	STATEMENTS.tsv	19	218	так	так	-	19	19
+s0924/02b.lm2	STATEMENTS.tsv	92	218	так	так	-	92	92
+s0947/01a.lm2	STATEMENTS.tsv	64	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. call in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0947/01b.lm2	STATEMENTS.tsv	36	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. call in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0983/01a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s0983/01b.lm2	STATEMENTS.tsv	отказ в D нет непосредственного поля n	218	не написано	не написано	-	Tool 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name n in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0983/02a.lm2	STATEMENTS.tsv	7	218	иначе	иначе	-	Tool 11 a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s0983/02b.lm2	STATEMENTS.tsv	отказ у фактического родителя const нет описания результата	218	иначе	иначе	-	Tool 11 a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s1011/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s1011/01b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s1023/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s1023/01b.lm2	STATEMENTS.tsv	отказ сигнатура процедуры не допускает результата int	218	не написано	не написано	-	Tool 11 the TYPE of the place names nothing Contract in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Contract
+s1023/02a.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s1023/02b.lm2	STATEMENTS.tsv	17	218	так	так	-	17	17
+s1023/03a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s1023/03b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s1081/01a.lm2	STATEMENTS.tsv	6	218	иначе	иначе	-	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a
+s1081/01b.lm2	STATEMENTS.tsv	отказ различаются размеры массива у цели указателя сигнатуры	218	иначе	иначе	-	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a
+s1081/02a.lm2	STATEMENTS.tsv	1	218	не написано	так	changed	1	1
+s1081/02b.lm2	STATEMENTS.tsv	0	218	не написано	так	changed	0	0
+s1110/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1110/01b.lm2	STATEMENTS.tsv	отказ в сигнатуре нет публичной метки n	218	не написано	не написано	-	Tool 15 A name that is not declared here is not written yet. n in Probe\run	нет ответа a call of a post was not made: the call names an input the method does not have
+s1110/02a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1110/02b.lm2	STATEMENTS.tsv	отказ порядок типов входов не совпадает с сигнатурой	218	иначе	не написано	changed	TinyCC 1 bin/lmx.c:106385: error: assignment from incompatible pointer type	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s1140/01a.lm2	STATEMENTS.tsv	42	218	так	так	-	42	42
+s1140/01b.lm2	STATEMENTS.tsv	42	218	не написано	не написано	-	Tool 15 a local that points to a Structure of the source fn in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Contract
+s1140/02a.lm2	STATEMENTS.tsv	39	218	так	так	-	39	39
+s1140/02b.lm2	STATEMENTS.tsv	отказ p0 не является публичной меткой входа	218	так	так	-	Tool 11 the name is not declared p0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call names an input the method does not have
+s1140/03a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s1140/03b.lm2	STATEMENTS.tsv	0	219	так	так	-	0	0
+s1140/04a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s1140/04b.lm2	STATEMENTS.tsv	отказ нет обязательного аргумента y	219	не написано	не написано	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s1140/05a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s1140/05b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 This operator sign in an expression is not written yet. -> in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s1180/01a.lm2	STATEMENTS.tsv	19	218	не написано	не написано	-	19	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1180/01b.lm2	STATEMENTS.tsv	отказ после нарушения порядка все аргументы должны быть именованными	218	не написано	не написано	-	Tool 11 an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1180/02a.lm2	STATEMENTS.tsv	19	218	не написано	не написано	-	19	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1180/02b.lm2	STATEMENTS.tsv	отказ после нарушения порядка требуется имя c	218	не написано	не написано	-	Tool 11 an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1198/01a.lm2	STATEMENTS.tsv	24	218	не написано	не написано	changed	Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run a length of what is no Array and no pointer to a Structure tail in Receive\count	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s1198/01b.lm2	STATEMENTS.tsv	4	218	не написано	не написано	-	Tool 15 A group that holds several values here is not written yet. count in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value
+s1223/01a.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s1223/01b.lm2	STATEMENTS.tsv	отказ чтение неинициализированного входа n	218	так	так	-	Tool 11 the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1242/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s1242/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s1242/02a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s1242/02b.lm2	STATEMENTS.tsv	0	219	не написано	так	changed	0	0
+s1242/03a.lm2	STATEMENTS.tsv	0	219	так	так	-	0	0
+s1242/03b.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s1242/04a.lm2	STATEMENTS.tsv	3	219	не написано	не написано	changed	Tool 15 A declaration written as a value in this position is not written yet. a in Probe\run	3
+s1242/04b.lm2	STATEMENTS.tsv	отказ неизвестная публичная метка a	219	не написано	не написано	-	Tool 15 A name that is not declared here is not written yet. a in Probe\run	нет ответа a call of a post was not made: the call names an input the method does not have
+s1242/05a.lm2	STATEMENTS.tsv	2	219	не написано	не написано	changed	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read	2
+s1242/05b.lm2	STATEMENTS.tsv	1	219	не написано	не написано	changed	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read	1
+s1242/06a.lm2	STATEMENTS.tsv	4	219	не написано	так	changed	4	4
+s1242/06b.lm2	STATEMENTS.tsv	1	219	не написано	так	changed	1	1
+s1268/01a.lm2	STATEMENTS.tsv	12	218	не написано	не написано	-	12	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1268/01b.lm2	STATEMENTS.tsv	6	218	не написано	не написано	-	6	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1268/02a.lm2	STATEMENTS.tsv	6	218	не написано	не написано	-	6	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1268/02b.lm2	STATEMENTS.tsv	отказ неизвестный именованный аргумент total	218	не написано	не написано	-	Tool 11 the call names an input the method does not have total in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	нет ответа a call of a post was not made: the call names an input the method does not have
+s1349/01a.lm2	STATEMENTS.tsv	13	218	так	так	-	13	13
+s1349/01b.lm2	STATEMENTS.tsv	18	218	так	так	-	18	18
+s1366/01a.lm2	STATEMENTS.tsv	18	218	так	так	-	18	18
+s1366/01b.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1384/01a.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+s1384/01b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s1406/01a.lm2	STATEMENTS.tsv	1	218	не написано	иначе	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n in Check\positive the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one sys	1
+s1406/01b.lm2	STATEMENTS.tsv	0	218	не написано	иначе	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n in Check\positive the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one sys	0
+s1414/01a.lm2	STATEMENTS.tsv	1	218	не написано	иначе	changed	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1414/01b.lm2	STATEMENTS.tsv	0	218	не написано	иначе	changed	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1419/01a.lm2	STATEMENTS.tsv	1	218	не написано	иначе	changed	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1419/01b.lm2	STATEMENTS.tsv	0	218	не написано	иначе	changed	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1430/01a.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @A
+s1430/01b.lm2	STATEMENTS.tsv	отказ отсутствует требуемое поле x	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @A
+s1430/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/02b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/03a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Read\apply	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/03b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Read\apply	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/04a.lm2	STATEMENTS.tsv	32	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/04b.lm2	STATEMENTS.tsv	отказ отсутствует используемое поле y	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/05a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1430/05b.lm2	STATEMENTS.tsv	отказ отсутствует вложенное поле position\x	218	не написано	не написано	-	Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Model
+s1516/02a.lm2	STATEMENTS.tsv	24	218	так	так	-	24	24
+s1516/02b.lm2	STATEMENTS.tsv	отказ interpreter при выходе за границы массива	218	так	так	-	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s1548/01a.lm2	STATEMENTS.tsv	0	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/01b.lm2	STATEMENTS.tsv	11	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/02b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s1548/03a.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	0
+s1548/03b.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	1
+s1596/01a.lm2	STATEMENTS.tsv	отказ чтение неинициализированного примитивного входа n	218	так	так	-	Tool 11 the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1596/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s1636/02a.lm2	STATEMENTS.tsv	8	219	так	так	-	8	8
+s1636/02b.lm2	STATEMENTS.tsv	отказ запись в постоянную привязку n	219	иначе	?	changed	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) n in const\Data\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s1646/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1646/01b.lm2	STATEMENTS.tsv	отказ поле Inner отсутствует непосредственно в D	218	иначе	иначе	-	Tool 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	3
+s1652/01a.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1652/01b.lm2	STATEMENTS.tsv	3	219	не написано	не написано	-	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1675/01a.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+s1675/01b.lm2	STATEMENTS.tsv	отказ внешнее имя n недоступно без родительской связи	219	иначе	иначе	-	собран без запуска	9
+s1696/01a.lm2	STATEMENTS.tsv	15	218	так	так	-	15	15
+s1696/01b.lm2	STATEMENTS.tsv	16	218	так	так	-	16	16
+s1696/02a.lm2	STATEMENTS.tsv	15	218	так	так	-	15	15
+s1696/02b.lm2	STATEMENTS.tsv	15	218	так	так	-	15	15
+s1696/03a.lm2	STATEMENTS.tsv	22	218	не написано	не написано	-	Tool 15 A statement that is a bare word is not written yet. redo in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s1696/03b.lm2	STATEMENTS.tsv	21	218	так	так	-	21	21
+s1696/04a.lm2	STATEMENTS.tsv	2	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1696/04b.lm2	STATEMENTS.tsv	отказ у retry нет блока retryable	218	не написано	не написано	-	Tool 15 A statement that is a bare word is not written yet. retry in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s1746/01a.lm2	STATEMENTS.tsv	42	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1746/01b.lm2	STATEMENTS.tsv	отказ необработанный NotChosen	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1746/02a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s1746/02b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s1785/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s1785/01b.lm2	STATEMENTS.tsv	отказ для Invalid нет catch и объявления throws	218	иначе	?	changed	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller Invalid in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a failure of the method called is neither caught nor declared in the throws of the caller
+s1801/01a.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s1801/01b.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s1801/02a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1801/02b.lm2	STATEMENTS.tsv	отказ два обработчика Lost на одном уровне	218	иначе	?	changed	Tool 11 a second handler of one failure at the level of one block Lost in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a second handler of one failure at the level of one block
+s1826/01a.lm2	STATEMENTS.tsv	21	218	так	так	-	21	21
+s1826/01b.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s1826/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s1826/02b.lm2	STATEMENTS.tsv	отказ чтение неинициализированного поля detail	218	так	так	-	Tool 11 a handler reads a place of its catch that the failure gives no value to detail in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1888/01a.lm2	STATEMENTS.tsv	12	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/01b.lm2	STATEMENTS.tsv	22	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/02a.lm2	STATEMENTS.tsv	34	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/02b.lm2	STATEMENTS.tsv	37	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/03a.lm2	STATEMENTS.tsv	17	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/03b.lm2	STATEMENTS.tsv	19	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. retryable in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/04a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. yield in Produce\next	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s1888/04b.lm2	STATEMENTS.tsv	42	218	не написано	не написано	changed	Tool 15 This word of the language is not written yet. yield in Produce\next	42
+s1913/01a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	changed	Tool 15 a length of what is no Array and no pointer to a Structure Text in Probe\run	нет ответа a call of a post was not made: the address of what is no place of an activation is not interpreted yet
+s1913/01b.lm2	STATEMENTS.tsv	2	219	так	иначе	changed	Tool 15 a length of what is no Array and no pointer to a Structure Point in Probe\run	2
+s1913/02a.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+s1913/02b.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s1913/03a.lm2	STATEMENTS.tsv	17	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1913/03b.lm2	STATEMENTS.tsv	11	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1913/04a.lm2	STATEMENTS.tsv	2	219	так	так	-	2	2
+s1913/04b.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+s1941/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s1941/01b.lm2	STATEMENTS.tsv	отказ элемент lmx требует адреса структуры в арене	218	иначе	?	changed	TinyCC 1 bin/lmx.c:106351: error: assignment from incompatible pointer type	нет ответа a call of a post was not made: a pointer place takes a pointer of its TYPE or 0
+s1950/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s1950/01b.lm2	STATEMENTS.tsv	отказ несовпадение фиксированных длин массивов	218	так	так	-	Tool 11 the Array does not take that shape: its written extents and the source's differ b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s1976/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/01b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/02a.lm2	STATEMENTS.tsv	99	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/02b.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	Tool 15 throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1998/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s1998/01b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s1998/02a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s1998/02b.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s2023/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s2023/01b.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s2029/01a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 a counted step that is called a in Check\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2029/01b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 a counted step that is called a in Check\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2046/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s2046/01b.lm2	STATEMENTS.tsv	отказ неизвестны размеры осей	218	не написано	не написано	-	Tool 15 An index with an outside value (not a size) is not written yet. 1 in Probe\run	нет ответа a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet
+s2046/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s2046/02b.lm2	STATEMENTS.tsv	отказ interpreter при нарушении заданного размера массива	218	так	?	changed	Tool 11 the Array does not take that shape: its written extents and the source's differ values in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the Array does not take that shape: its written extents and the source's differ
+s2046/03a.lm2	STATEMENTS.tsv	33	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2046/03b.lm2	STATEMENTS.tsv	30	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2046/04a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s2046/04b.lm2	STATEMENTS.tsv	отказ число осей должно быть положительным	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2092/01a.lm2	STATEMENTS.tsv	6	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2092/01b.lm2	STATEMENTS.tsv	отказ нарушены заданные размеры массива	218	не написано	не написано	-	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2092/02a.lm2	STATEMENTS.tsv	2	219	так	так	-	2 · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs, in run	2
+s2092/02b.lm2	STATEMENTS.tsv	отказ interpreter при разных длинах во время присваивания	219	так	так	-	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2092/02c.lm2	STATEMENTS.tsv	7	219	так	так	-	7 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	7
+s2092/02d.lm2	STATEMENTS.tsv	42	219	так	так	-	42 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	42
+s2113/01a.lm2	STATEMENTS.tsv	0	218	иначе	иначе	-	Tool 9 examples/probe.lm2:4: missing separator	Tool 9 examples/probe.lm2:4: missing separator
+s2113/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s2113/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	changed	Tool 15 the sys operations are not written in this slice >= in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2113/02b.lm2	STATEMENTS.tsv	отказ у массива фиксированного размера нет capacity	218	не написано	не написано	changed	Tool 15 the sys operations are not written in this slice >= in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2113/03a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2113/03b.lm2	STATEMENTS.tsv	отказ interpreter при выходе за границы массива	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2113/04a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2113/04b.lm2	STATEMENTS.tsv	отказ interpreter при выходе за границы массива	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2148/01a.lm2	STATEMENTS.tsv	19	218	так	так	-	19	19
+s2148/01b.lm2	STATEMENTS.tsv	отказ interpreter при выходе линейного индекса за границы массива	218	иначе	?	changed	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2177/01a.lm2	STATEMENTS.tsv	1	219	так	так	-	1	1
+s2177/01b.lm2	STATEMENTS.tsv	0	219	иначе	не написано	changed	Tool 15 The TYPE of a pointer to an Array, as a value, is not written yet. p in Probe\run	0
+s2177/02a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/02b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 the TYPE of a value that is no Array, as a value q in Probe\run	0
+s2177/03a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/03b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 a counted step that is called p in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/04a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	changed	Tool 15 This word of the language is not written yet. types in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/04b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	changed	Tool 15 This word of the language is not written yet. types in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/05a.lm2	STATEMENTS.tsv	17	219	не написано	не написано	-	Tool 15 the TYPE of a value that is no Array, as a value value in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/05b.lm2	STATEMENTS.tsv	7	219	не написано	не написано	-	Tool 15 the TYPE of a value that is no Array, as a value value in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/06a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/06b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/01a.lm2	STATEMENTS.tsv	2	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/01b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/02a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2207/02b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2232/01a.lm2	STATEMENTS.tsv	5	219	так	так	-	5	5
+s2232/01b.lm2	STATEMENTS.tsv	8	219	так	так	-	8	8
+s2232/02a.lm2	STATEMENTS.tsv	11	219	так	так	-	11	11
+s2232/02b.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+s2232/03a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s2232/03b.lm2	STATEMENTS.tsv	отказ неоднозначное имя n требует номера вхождения	218	так	так	-	Tool 11 the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2255/01a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s2255/01b.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s2255/02a.lm2	STATEMENTS.tsv	9	219	так	так	-	9	9
+s2255/02b.lm2	STATEMENTS.tsv	4	219	так	так	-	4	4
+s2255/03a.lm2	STATEMENTS.tsv	9	219	так	так	-	9	9
+s2255/03b.lm2	STATEMENTS.tsv	отказ у выбранной ветви нет метода black	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. black in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2255/04a.lm2	STATEMENTS.tsv	6	219	так	так	-	6	6
+s2255/04b.lm2	STATEMENTS.tsv	9	219	так	так	-	9	9
+s2293/01a.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s2293/01b.lm2	STATEMENTS.tsv	20	218	так	так	-	20	20
+s2311/01a.lm2	STATEMENTS.tsv	4	218	иначе	иначе	changed	TinyCC 1 bin/lmx.c:106339: error: redeclaration of 'value'	4
+s2311/01b.lm2	STATEMENTS.tsv	отказ неоднозначное имя value без номера вхождения	218	так	так	-	Tool 11 the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2311/01c.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s2311/01d.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s2327/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2327/01b.lm2	STATEMENTS.tsv	отказ у фиксированного массива нет capacity	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2344/01a.lm2	STATEMENTS.tsv	2	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2344/01b.lm2	STATEMENTS.tsv	3	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2344/02a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	changed	Tool 15 a length of what is no Array and no pointer to a Structure a in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2344/02b.lm2	STATEMENTS.tsv	отказ у дескриптора нет поля capacity	218	не написано	не написано	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` capacity in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2353/01a.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2353/01b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2353/02a.lm2	STATEMENTS.tsv	5	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2353/02b.lm2	STATEMENTS.tsv	2	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2360/01a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	-	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	1
+s2360/01b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	-	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	0
+s2370/03a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2370/03b.lm2	STATEMENTS.tsv	отказ несколько вхождений одной ссылки	218	не написано	не написано	-	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2370/05a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s2370/05b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s2383/01a.lm2	STATEMENTS.tsv	97	218	так	так	-	97	97
+s2383/01b.lm2	STATEMENTS.tsv	98	218	так	так	-	98	98
+s2402/01a.lm2	STATEMENTS.tsv	3	219	так	так	-	3	3
+s2402/01b.lm2	STATEMENTS.tsv	отказ слева от присваивания нет доступного для записи места	219	так	так	-	Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet
+s2402/02a.lm2	STATEMENTS.tsv	77	218	не написано	не написано	-	77	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s2402/02b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	0	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s2408/02a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s2408/02b.lm2	STATEMENTS.tsv	отказ запись через привязку const	218	иначе	не написано	changed	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s2408/03a.lm2	STATEMENTS.tsv	отказ изменение immutable	218	иначе	?	changed	Tool 11 the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the place is immutable: nothing writes it (LMX_semantics :1548)
+s2408/03b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s2433/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s2433/01b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s2433/02a.lm2	STATEMENTS.tsv	41	218	иначе	так	changed	41	41
+s2433/02b.lm2	STATEMENTS.tsv	14	218	так	так	-	14	14
+s2433/03a.lm2	STATEMENTS.tsv	8	218	так	так	-	8 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	8
+s2433/03b.lm2	STATEMENTS.tsv	отказ interpreter при разных длинах во время присваивания	218	так	так	-	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2433/04a.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s2433/04b.lm2	STATEMENTS.tsv	отказ правая ось 2 не совпадает с 3 и не равна единице	218	не написано	не написано	-	Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s2499/01a.lm2	STATEMENTS.tsv	6	218	не написано	так	changed	6	6
+s2499/01b.lm2	STATEMENTS.tsv	5	218	не написано	так	changed	5	5
+s2499/02a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s2499/02b.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s2499/03a.lm2	STATEMENTS.tsv	9	218	не написано	иначе	changed	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system T	9
+s2499/03b.lm2	STATEMENTS.tsv	8	218	не написано	так	changed	8	8
+s2499/04a.lm2	STATEMENTS.tsv	1	218	не написано	так	changed	1 · Tool every method is walked, for: the graph has no text to compare	1 · Tool every method is walked, for: the graph has no text to compare
+s2499/04b.lm2	STATEMENTS.tsv	0	218	не написано	так	changed	0 · Tool every method is walked, for: the graph has no text to compare	0 · Tool every method is walked, for: the graph has no text to compare
+s2542/01a.lm2	STATEMENTS.tsv	9	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s2542/01b.lm2	STATEMENTS.tsv	5	218	не написано	не написано	-	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s2560/01a.lm2	STATEMENTS.tsv	1	219	не написано	не написано	changed	Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare
+s2560/01b.lm2	STATEMENTS.tsv	0	219	не написано	не написано	changed	Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare
+s2560/01c.lm2	STATEMENTS.tsv	1	219	не написано	не написано	changed	Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare
+s2560/01d.lm2	STATEMENTS.tsv	0	219	не написано	не написано	changed	Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare
+s2575/01a.lm2	STATEMENTS.tsv	0	219	так	так	-	0	0
+s2575/01b.lm2	STATEMENTS.tsv	9	219	не написано	не написано	-	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	9
+s2599/01a.lm2	STATEMENTS.tsv	13	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2599/01b.lm2	STATEMENTS.tsv	15	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/02a.lm2	STATEMENTS.tsv	43	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/02b.lm2	STATEMENTS.tsv	40	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/03a.lm2	STATEMENTS.tsv	13	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/03b.lm2	STATEMENTS.tsv	23	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/01a.lm2	STATEMENTS.tsv	23	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/01b.lm2	STATEMENTS.tsv	отказ после заполнения префикса входов нет	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/02b.lm2	STATEMENTS.tsv	отказ у optional только левый операнд	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/01a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/01b.lm2	STATEMENTS.tsv	9	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/02a.lm2	STATEMENTS.tsv	4	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/02b.lm2	STATEMENTS.tsv	8	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/03a.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/03b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/01b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/02a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/02b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/01a.lm2	STATEMENTS.tsv	23	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/01b.lm2	STATEMENTS.tsv	53	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/03a.lm2	STATEMENTS.tsv	3	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/03b.lm2	STATEMENTS.tsv	4	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/01a.lm2	STATEMENTS.tsv	13	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/01b.lm2	STATEMENTS.tsv	5	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/02a.lm2	STATEMENTS.tsv	6	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/02b.lm2	STATEMENTS.tsv	отказ нет входа x в остаточной сигнатуре	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/03a.lm2	STATEMENTS.tsv	90	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/03b.lm2	STATEMENTS.tsv	120	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/04a.lm2	STATEMENTS.tsv	10	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/04b.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/06a.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент x	219	так	так	-	Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s2823/06b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s2889/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/01b.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/03a.lm2	STATEMENTS.tsv	12	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/03b.lm2	STATEMENTS.tsv	42	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2898/01a.lm2	STATEMENTS.tsv	37	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2898/01b.lm2	STATEMENTS.tsv	отказ захвачено больше аргументов, чем принимает цель	218	не написано	не написано	-	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2922/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	1	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/01b.lm2	STATEMENTS.tsv	0	218	иначе	иначе	-	1	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/01c.lm2	STATEMENTS.tsv	36	218	иначе	иначе	-	22	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/01d.lm2	STATEMENTS.tsv	35	218	иначе	иначе	-	22	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/02a.lm2	STATEMENTS.tsv	10	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s2922/02b.lm2	STATEMENTS.tsv	11	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s2933/01a.lm2	STATEMENTS.tsv	9	219	не написано	не написано	-	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2933/01b.lm2	STATEMENTS.tsv	отказ имя limit не введено в пространство вызывающего	219	не написано	не написано	-	Tool 15 The end of this path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02a.lm2	STATEMENTS.tsv	15	219	не написано	не написано	-	15	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02b.lm2	STATEMENTS.tsv	отказ изменяемое поле counter не импортировано	219	не написано	не написано	-	Tool 15 A name that is not declared here is not written yet. counter in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2986/01a.lm2	STATEMENTS.tsv	2	218	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the address of what is no place of an activation is not interpreted yet
+s2986/01b.lm2	STATEMENTS.tsv	2	218	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the address of what is no place of an activation is not interpreted yet
+s3001/01a.lm2	STATEMENTS.tsv	7	219	иначе	иначе	-	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3001/01b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	не написано	не написано	-	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3020/01a.lm2	STATEMENTS.tsv	неверная программа (нет canonical_chunk_size), см. 01c	218	непроверяемо	непроверяемо	-	0	0
+s3020/01b.lm2	STATEMENTS.tsv	неверная программа (нет canonical_chunk_size), см. 01d	218	непроверяемо	непроверяемо	-	0	0
+s3020/01c.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s3020/01d.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3054/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3054/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3054/02a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3054/02b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s3085/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3085/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3085/02a.lm2	STATEMENTS.tsv	9	218	не написано	не написано	changed	Tool 11 a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s3085/02b.lm2	STATEMENTS.tsv	3	218	не написано	не написано	changed	Tool 11 a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet
+s3097/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3097/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3097/02a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3097/02b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/01a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3129/01b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/02a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3129/02b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/03a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3129/03b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/04a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3129/04b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/05a.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3129/05b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3145/01a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	нет ответа a call of a post was not made: this form of satisfies is not interpreted yet
+s3145/01b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	changed	Tool 15 This form of satisfies is not written yet. satisfies in Probe\run	0
+s3215/01a.lm2	STATEMENTS.tsv	7	218	не написано	не написано	-	Tool 15 the field is a declaration that is not one record value in Probe\run	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s3215/01b.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s3261/01a.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s3261/01b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3261/02a.lm2	STATEMENTS.tsv	73	218	так	так	-	73	73
+s3261/02b.lm2	STATEMENTS.tsv	33	218	так	так	-	33	33
+s3283/01a.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s3283/01b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3320/01a.lm2	STATEMENTS.tsv	58	218	так	так	-	58	58
+s3320/01b.lm2	STATEMENTS.tsv	55	218	так	так	-	55	55
+s3320/02a.lm2	STATEMENTS.tsv	2	218	иначе	иначе	-	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3320/02b.lm2	STATEMENTS.tsv	1	218	иначе	иначе	-	Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3320/03a.lm2	STATEMENTS.tsv	2	219	не написано	не написано	changed	2	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s3320/03b.lm2	STATEMENTS.tsv	1	219	иначе	не написано	changed	2	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s3371/01a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3371/01b.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+s3387/01a.lm2	STATEMENTS.tsv	1	218	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run the call leaves out an input that the method reads and that has no value operand in Local\deliver L	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s3387/01b.lm2	STATEMENTS.tsv	0	218	иначе	иначе	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run the call leaves out an input that the method reads and that has no value operand in Local\deliver L	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s3527/01a.lm2	STATEMENTS.tsv	22	218	не написано	не написано	-	22	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3527/01b.lm2	STATEMENTS.tsv	11	218	не написано	не написано	-	11	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3585/01a.lm2	STATEMENTS.tsv	2	218	так	так	-	2	2
+s3585/01b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3585/02a.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3585/02b.lm2	STATEMENTS.tsv	0	218	так	так	-	0	0
+s3611/01a.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3611/01b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3611/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3611/02b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3611/03a.lm2	STATEMENTS.tsv	5	219	так	так	-	5	5
+s3611/03b.lm2	STATEMENTS.tsv	отказ required, x заполнен из активного вызова без явного аргумента	219	так	так	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3611/04a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	changed	Tool 11 a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3611/04b.lm2	STATEMENTS.tsv	8	218	не написано	не написано	changed	Tool 11 a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3660/01a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s3660/01b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s3675/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3675/01b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3675/02a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3675/02b.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	218	так	так	-	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3696/01a.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s3696/01b.lm2	STATEMENTS.tsv	отказ нет источника типа T и значения x для типизированного чтения	218	так	так	-	Tool 11 no argument fills an input of the automatic TYPE and the call does not name it T in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: an input whose TYPE comes with its value is given none
+s3696/02a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3696/02b.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s3696/03a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3696/03b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3696/04a.lm2	STATEMENTS.tsv	отказ uninit:int при чтении x как int	218	так	так	-	Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s3696/04b.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3731/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3731/01b.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	218	так	так	-	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3756/01a.lm2	STATEMENTS.tsv	22	218	так	так	-	22	22
+s3756/01b.lm2	STATEMENTS.tsv	29	218	так	так	-	29	29
+s3772/01a.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10
+s3772/01b.lm2	STATEMENTS.tsv	21	218	так	так	-	21	21
+s3814/01a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3814/01b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3814/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3814/02b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3814/03a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s3814/03b.lm2	STATEMENTS.tsv	7	218	так	так	-	7	7
+s3834/01a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3834/01b.lm2	STATEMENTS.tsv	4	218	так	так	-	4	4
+s3834/02a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s3834/02b.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3834/03a.lm2	STATEMENTS.tsv	отказ прямая запись в место вызывающего без context	218	так	так	-	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3834/03b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s3834/04a.lm2	STATEMENTS.tsv	3	218	так	так	-	3	3
+s3834/04b.lm2	STATEMENTS.tsv	8	218	так	так	-	8	8
+s3855/01a.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3855/01b.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s3874/01a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/01b.lm2	STATEMENTS.tsv	5	219	так	так	-	5	5
+s3874/02a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/02b.lm2	STATEMENTS.tsv	10	219	так	так	-	10	10
+s3874/03a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/03b.lm2	STATEMENTS.tsv	9	219	так	так	-	9	9
+s3874/04a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/04b.lm2	STATEMENTS.tsv	5	219	так	так	-	5	5
+s3874/05a.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+s3874/05b.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+s3874/06a.lm2	STATEMENTS.tsv	0	219	так	так	-	0	0
+s3874/06b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/07a.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+s3874/07b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/08a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/08b.lm2	STATEMENTS.tsv	7	219	так	так	-	7	7
+s3874/09a.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	219	так	так	-	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/09b.lm2	STATEMENTS.tsv	8	219	так	так	-	8	8
+s3874/10a.lm2	STATEMENTS.tsv	17	218	так	так	-	17	17
+s3874/10b.lm2	STATEMENTS.tsv	отказ uninit:int при чтении x как int	218	так	так	-	Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s3921/01a.lm2	STATEMENTS.tsv	11	218	так	так	-	11	11
+s3921/01b.lm2	STATEMENTS.tsv	12	218	так	так	-	12	12
+s3921/02a.lm2	STATEMENTS.tsv	5	218	так	так	-	5	5
+s3921/02b.lm2	STATEMENTS.tsv	9	218	так	так	-	9	9
+s3921/03a.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE description in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s3921/03b.lm2	STATEMENTS.tsv	1	218	так	так	-	1	1
+s3921/04a.lm2	STATEMENTS.tsv	1	218	не написано	не написано	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path through a call that gives no pointer to a record of C is not interpreted yet
+s3921/04b.lm2	STATEMENTS.tsv	0	218	не написано	не написано	-	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s4001/01a.lm2	STATEMENTS.tsv	6	218	так	так	-	6	6
+s4001/01b.lm2	STATEMENTS.tsv	10	218	так	так	-	10	10

@@ -1,0 +1,55 @@
+builder	immutable\Builder\arena_root_cells_to_int\seen_by_program	while: top\parent != 0 && top\parent != root	1	top	ROOT
+builder	immutable\Builder\arena_asker_to_int\systems	while: top_of\parent\parent != 0	1	top_of	ROOT
+builder	immutable\Builder\arena_package_to_ref_lmx\reached	while: top\parent != 0	1	top	ROOT
+builder	immutable\Builder\arena_package_to_ref_lmx\reached	while: outer\parent != 0 && outer\parent != top	1	outer	ROOT
+builder	immutable\Builder\arena_operand_source_to_ref_lmx\resolved	while: here\parent != 0	1	here	ROOT
+builder	immutable\Builder\arena_operand_source_to_ref_lmx\resolved	while: here\parent != 0 && (root_slot = 0 || Records\value\type_of((cast: (@byte) root_slot@)) != Types\arena_to_ref_lmx\structure(arena))	1	here	ROOT
+builder	immutable\Builder\arena_operand_first_to_ref_lmx\first	while: top\parent != 0	1	top	ROOT
+graph_tool	immutable\GraphTool\state_types_to_ref_lmx\targets	while: above != 0 && above != state\root	1	above	ROOT
+unit	immutable\Unit\arena_entries_methods_tests_lines_to_ref_state\ready	while: top != 0 && top\parent != 0	1	top	ROOT
+unit	immutable\Unit\state_root_key_to_int\from	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	1	top	MODULE
+unit	immutable\Unit\arena_lmx_to_ref_lmx\os_branch	while: at != 0 && at\parent != 0	1	at	MODULE
+unit	immutable\Unit\state_node_to_int\selected	while: above != 0 && above != state\code_root	1	above	ROOT
+unit	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+unit	immutable\Unit\state_sinks_wanted_out_to_int\gathered	while: same != 0 && same\parent != 0 && Walk\arena_rooted_to_int\module_level(arena same) = 0	1	same	MODULE
+unit	immutable\Unit\state_text_to_int\native_names	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	1	top	MODULE
+unit	immutable\Unit\state_holder_key_to_int\data	while: up != 0 && up\parent != 0 && up != state\code_root	1	up	MODULE
+unit	immutable\Unit\state_holder_to_int\depth	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	1	up	MODULE
+walk	immutable\Walk\state_to_int\system_method	while: top\parent\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_group_name_to_ref_char\sentence	while: top_level\parent != 0	1	top_level	ROOT
+walk	immutable\Walk\arena_rooted_to_int\module_level	while: above\parent != 0	1	above	MODULE
+walk	immutable\Walk\state_node_text_to_int\pathed	while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0	1	top	MODULE
+walk	immutable\Walk\state_group_text_to_int\chain	while: up != 0 && up\parent != 0 && Walk\arena_rooted_to_int\module_level(arena up) = 0	1	up	MODULE
+walk	immutable\Walk\state_group_text_to_int\chain	while: filled < levels	1	up	MODULE
+walk	immutable\Walk\state_module_text_to_int\printed	while: top\parent\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_guard_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_entry_text_to_int\name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_entry_text_to_int\block	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_name_node_size_to_int\supplied_above	while: root\parent != 0	1	root	ROOT
+walk	immutable\Walk\state_node_size_size_to_int_reach\from	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_slot_name_to_ref_lmx\exposed	while: top != 0 && top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_slot_indent_text_to_int_piece\statement	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_kernel_word_to_int\hides	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_kernel_to_int\holds	while: top\parent != 0 && top\parent != root	1	top	ROOT
+walk	immutable\Walk\state_name_to_ref_lmx\connected	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_sys_to_ref_lmx\method	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_text_to_ref_lmx\owner_step	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_text_text_to_ref_lmx\library	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_text_text_text_to_ref_lmx\library	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_door_to_ref_lmx\layout	while: root\parent != 0	1	root	ROOT
+walk	immutable\Walk\state_language_to_ref_lmx\described	while: top\parent\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_dotted_to_int\valued	while: top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_root_places_to_int\opened	while: root\parent != 0	1	root	ROOT
+walk	immutable\Walk\state_slot_text_to_int\path_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_node_root_to_int\kernel_cell	while: top\parent\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_node_to_ref_char\c_name	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_owner_text_to_int\graph_node	while: climb != 0 && climb\parent != 0	1	climb	ROOT
+walk	immutable\Walk\state_owner_leaf_text_to_int\graph_place	while: climb != 0 && climb\parent != 0	1	climb	ROOT
+walk	immutable\Walk\state_node_kernel_to_int\of_the_kernel	while: top\parent != 0 && top\parent\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_owner_text_size_to_int\based	while: start != 0 && start\parent != 0	1	start	ROOT
+unit	immutable\Unit\state_to_int_fields\listed	while: program_top != 0 && program_top\parent != 0	1	program_top	ROOT
+unit	immutable\Unit\state_to_int_fields\listed	while: top != 0 && top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_word_to_int\looked_for	while: top != 0 && top\parent != 0	1	top	ROOT
+walk	immutable\Walk\state_method_number_to_int\helper	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+walk	immutable\Walk\state_slot_text_to_int\call_text	while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0	1	module	MODULE
+interpreter	immutable\Interpreter\arena_group_method_arguments_result_rule_to_int\run	while: state\own_top != 0 && state\own_top\parent != 0	1	state\own_top	ROOT

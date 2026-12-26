@@ -108,7 +108,8 @@ NcConsole:
         col :int
         finish:
             c.nc_frame_finish(row col)
-    glyphs:
+    span:
+        rest :@@char
         text :@char
         width :int
         draw :int
@@ -139,7 +140,41 @@ NcConsole:
                         c.nc_frame_glyph(text n w)
                     used += w
                 text += n
+            if: rest != 0
+                rest@ := text
             return: used
+    glyphs:
+        text :@char
+        width :int
+        draw :int
+        return: int
+        cells:
+            return: span\cells(0 text width draw)
+    # Scroll in display cells. Skip the entire glyph at a split boundary
+    # including zero-width marks, preserving the end of a wide filename.
+    path:
+        y :int
+        w :int
+        text :@char
+        pan :int
+        show:
+            length :int measure\length(text)
+            if: length <= w || w < 4
+                line\put(y 0 w 3 text)
+                return
+            limit :int length - w + 2
+            if: pan < 0 || pan > limit
+                pan := limit
+            tail :@char text
+            skipped :int span\cells(@tail text pan 0)
+            if: skipped < pan
+                skipped := span\cells(@tail text (pan + 1) 0)
+            line\put(y 0 w 3 "")
+            if: skipped > 0
+                line\put(y 0 1 4 "<")
+            line\put(y 1 (w - 2) 3 tail)
+            if: skipped < limit
+                line\put(y (w - 1) 1 4 ">")
     measure:
         text :@char
         return: int

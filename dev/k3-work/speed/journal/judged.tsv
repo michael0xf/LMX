@@ -1,0 +1,52 @@
+row	file	fate	where
+6	2026-12-09-no-g-subparser-receivers.md	PENDING	still being read
+22	2026-12-08-square-meaning-at-compile.md	PENDING	still being read
+24	2026-12-08-square-meaning-at-compile.md	PENDING	still being read
+27	2026-12-08-record-when-it-compiles.md	PENDING	still being read
+38	2026-12-07-one-analysis-every-operator.md	PENDING	still being read
+39	2026-12-07-lmx-types-without-c-door.md	PENDING	still being read
+43	2026-12-07-executor-watches-only-r0.md	PENDING	still being read
+52	2026-12-06-kernel-redesign.md	PENDING	still being read
+64	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+66	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+68	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+69	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+75	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+76	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+79	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+81	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+82	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+83	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+84	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+85	q/coder-self-answers-20261205.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+88	2026-12-05-required-explicit-actual.md	PENDING	still being read
+91	2026-12-05-required-explicit-actual.md	PENDING	still being read
+93	2026-12-05-l2-abi-prelude-receivers.md	PENDING	still being read
+94	2026-12-05-l2-abi-prelude-receivers.md	PENDING	still being read
+95	q/coder-self-answers-20261204.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+96	q/coder-self-answers-20261204.md	IN-RULES	01-LMX-rules.ru.md:69 «Повторные объявления разрешены. Выбор вхождения записывается (number)name … в CODE с появления повторного объявления на том же уровне действует общее требование явного номера вхождения» (the entry's words of the author: two same-named methods on one level are not compiled, the target is told by an explicit index)
+104	q/coder-self-answers-20261204.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+111	q/coder-self-answers-20261204.md	NO-DECISION	no decision of the author in the entry: the file records the coder's own answers («ответил coder»; its head: «решения исполнителя его словами не называются»)
+115	2026-12-04-structural-close-and-expression.md	PENDING	still being read
+118	2026-12-04-structural-close-and-expression.md	PENDING	still being read
+121	2026-12-04-structural-close-and-expression.md	PENDING	still being read
+123	2026-12-03-grammar-graph-methods.md	PENDING	still being read
+127	2026-12-03-grammar-graph-methods.md	PENDING	still being read
+129	2026-12-03-grammar-graph-methods.md	PENDING	still being read
+135	2026-12-03-expression-grouping.md	IN-BOOK	html/LMX_grammar.en.md:598 «A blank physical line closes all open blocks to the current document root and resets the level counter to 0.»
+136	2026-12-03-expression-grouping.md	PENDING	still being read
+140	2026-12-02-structures-are-data.md	PENDING	still being read
+144	2026-12-02-arrays-lmx-link.md	PENDING	still being read
+145	2026-12-02-arrays-lmx-link.md	PENDING	still being read
+146	2026-12-01-type-prefix-forms.md	PENDING	still being read
+150	2026-12-01-type-prefix-forms.md	PENDING	still being read
+151	2026-12-01-lmx-revision.md	PENDING	still being read
+152	2026-12-01-lmx-revision.md	PENDING	still being read
+157	2026-11-30-data-and-assignment.md	PENDING	still being read
+161	2026-11-30-data-and-assignment.md	PENDING	still being read
+162	2026-11-30-data-and-assignment.md	PENDING	still being read
+167	2026-11-29-lexical-name-visibility.md	PENDING	still being read
+168	2026-11-29-lexical-name-visibility.md	PENDING	still being read
+169	2026-11-29-array-admission.md	PENDING	still being read
+176	2026-11-27-array-address-types.md	IN-BOOK	html/LMX_grammar.en.md:939 «A composite form can omit the base. For example, [](3), []@, [5]@ and [](2)@(3) are already complete heads.»
+177	2026-11-23.md	PENDING	still being read

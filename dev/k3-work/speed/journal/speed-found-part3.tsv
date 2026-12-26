@@ -1,0 +1,15 @@
+number	place	quote
+91	html/LMX_semantics.en.md:1238 (the rule on required inputs; the binding-cancels case: none found)	An input's `required` checks explicit supply during call selection.
+91	later LMX_blog entry by name (not read): 2026-12-16-one-pass-rulings.md	—
+93	none found: searched "generated" and "declar" in the three books; nearby only: html/LMX_grammar.en.md:1113	C headers keep their usual syntax.
+94	html/LMX_grammar.en.md:1212	A **door** is a name through which a program reaches another language. `c.*` provides access to [C](LMX_semantics.en.md#c-boundary) and `py.*` to [Python](LMX_semantics.en.md#python-gateway).
+94	later LMX_blog entry by name (not read): 2026-12-09-c-sizeof-is-a-door.md	—
+95	html/LMX_semantics.en.md:519 (nearby: the call form x: j)	In CODE, `x: j` requires a callable target x.
+95	later LMX_blog entry by name (not read): 2026-12-09-colon-bracket-is-call-bracket.md	—
+96	none found: searched "same level" and "same name" methods in the three books	—
+104	none found: searched "square" with "two steps"	—
+111	none found: searched "word" with "literal" and "keyword" in the three books	—
+115	html/LMX_grammar.en.md:347 (nearby: a colon form opens a body at the next level, not a trailer rule)	A colon form at source level N opens a body at N + 1.
+118	html/LMX_grammar.en.md:270 (nearby: a text beginning with the same quote kind)	To begin the text with quotes of the same kind, choose a different delimiter; otherwise those quotes become part of the opening run.
+118	later LMX_blog entry by name (not read): 2026-12-06-square-brackets-one-parse.md	—
+121	html/LMX_grammar.en.md:299 (the rule of a delimiter run losing one character)	A word of M delimiter characters, where M > N, loses one character, leaving M − 1.

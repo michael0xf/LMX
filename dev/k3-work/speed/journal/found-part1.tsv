@@ -1,0 +1,16 @@
+number	place	quote
+6	none found: searched "subparser" and "receiver" in html/LMX_grammar.en.md, html/LMX_semantics.en.md, html/LMX_semantics_guide.en.md (html/LMX_grammar.en.md:749 is a heading only)	—
+6	later LMX_blog entry, same subject (receivers are ordinary structures): 2026-12-24-round-group-opens-square-is-one-argument.md	—
+22	none found: searched "square" with "}" and "closing bracket" in the three books; nearby only (not the same rule): html/LMX_grammar.en.md:499	"A closing bracket without an opener is an error."
+24	html/LMX_grammar.en.md:146 (nearby: parser keeps names whole)	"An unquoted name may contain any characters except those the grammar uses for structure and expression signs. The parser preserves it whole."
+24	later LMX_blog entry, same subject: 2026-12-18-parser-builds-material-builder-builds-the-clean-graph.md	—
+27	html/LMX_semantics.en.md:64 (nearby: what can stop the builder)	"Only errors that prevent grouping or recording a final primitive can stop the build. The builder imposes no other restrictions on names or forms."
+27	later LMX_blog entry, same subject: 2026-12-12-type-counts-template-structure.md	—
+38	html/LMX_semantics.en.md:2788 (nearby: left and right arguments of operator templates)	"`then`, `|`, `times`, `atLeast` and `atMost` each have one left and one right argument; suffix optional has only a left argument."
+38	later LMX_blog entry, same subject: 2026-12-17-graph-and-expressions-without-translation.md	—
+39	html/LMX_grammar.en.md:1212 (nearby: doors; the rule on c.lmx types: none found, searched "@c." and "c.lmx")	"A **door** is a name through which a program reaches another language."
+43	html/LMX_semantics.en.md:3633 (nearby: Thread parent and children are not parent(R0))	"Supervisory Thread.parent and Thread.children relationships are not parent(R0), a shared lexical frame or a shared program graph."
+43	later LMX_blog entries, same subject: 2026-12-18-names-only-in-tool-threads-native-default.md; 2026-12-24-actor-of-kernel-and-of-program.md	—
+52	html/LMX_semantics.en.md:2644 (nearby: adapters; the grouping of methods into uniform argument groups: none found)	"Argument adapters and Pattern builders use the same access mechanism."
+64	none found: searched "cast" in the three books (only slice lines)	—
+66	html/LMX_grammar.en.md:286 (heading only; the rule on block-text fixtures: none found)	"#### 1.4.3 Block text"

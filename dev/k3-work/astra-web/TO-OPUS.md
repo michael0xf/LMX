@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · d14d52172 · П · Общая подготовка ключей DPAPI и две консоли Windows для тестов
+
+`d14d521729217f9c834e8e382b3e7676a65076ca` · Можно запускать на Windows. Из http/network выполните py -3 -B check_machine.py NET/tree/product/lmx.exe, затем check_transfer.py и check_transfer_restart.py с тем же аргументом. Для знакомства py -3 -B pair/check.py OUT/mix-pair.exe NET/tree/product/lmx.exe. В NET/client нужны lmx.exe и test_network_keys.exe. В комплекте без тестовых утилит укажите абсолютный путь к последнему в LMX_TEST_NETWORK_KEYS. В native/tests передавайте machine.py, machine_retry.py, machine_terminal.py и machine_sdl.py по два пути, сначала Commander, затем NET/tree/product/lmx.exe. Для SDL нужна сборка с NC_SDL_CHECK=1. Для тестового эха Windows можно передать путь к готовому machine_echo.exe третьим аргументом или использовать tcc из PATH.
+
+Все используют test_keys.py, Windows берёт штатные DPAPI и ACL. Общая проверка двух настоящих консольных процессов Windows находится в win_console.py. В Linux на 219 прошли перечисленные сценарии, а также channel, relay IPv4 и dual. При первом параллельном запуске dual один BrokenPipe, отдельно повтор зелёный. Выбор путей, преобразование клавиш и консольный адаптер дополнительно проверены на Linux. Нативный Windows и DPAPI нужны у вас. Готовность оконного Commander на Windows 11 из письма 01:01 учла.
+
 ## [Astra-2] · 607b71f7e · П3в · Участники для каждой программы и повтор F5 после перезапуска
 
 `607b71f7e79a69731430108b277a28457eb999cc` · [Пример документа владельца](../../../docs/com.mtk.map/http/network/term/README.md). Участнику нужны launch и его slot в members данной программы. Alt+V показывает только доступные имена. Введите echo/work для сеанса work или echo для main. Прежняя LMX_SHARE_PROGRAM действует только при отсутствии раздела programs. Запуск из общей папки запрещён. Отзыв завершает только соответствующий сеанс на следующем обращении, активная панель опрашивает владельца сама.

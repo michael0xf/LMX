@@ -22,6 +22,7 @@ TreeChannel:
         input :@char 0
         output :@char 0
         role :char 0
+        actor :int 0
         nested :int 0
         bound :size_t 0U
         stream :@c.dyad_Stream 0
@@ -35,6 +36,8 @@ TreeChannel:
             if: op = 0
                 return: 0
             if: role = 'o' || role = 'w'
+                return: 1
+            if: (role = 'r' || role = 's') && (c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0)
                 return: 1
             if: role != 'r'
                 return: 0
@@ -108,10 +111,12 @@ TreeChannel:
                 if: c.strcmp(s\name s\peer) = 0
                     s\peer := 0
                     return: 0
+            State\actor := actor
             State\role := role
             State\input := request
             State\output := 0
             rc :int door.message\send(request c.strlen(request) (cast: (@) s) @(TreeChannel.message\handle))
+            State\actor := 0
             State\input := 0
             s\peer := 0
             out :@char State\output
@@ -158,7 +163,7 @@ TreeChannel:
             roles :@char c.getenv("LMX_TREE_ROLES")
             if: roles = 0
                 roles := "owwww"
-            if: c.strlen(roles) != 5U || roles[0] != 'o' || c.strspn(roles + 1U "wrf-") != 4U
+            if: c.strlen(roles) != 5U || roles[0] != 'o' || c.strspn(roles + 1U "wrfs-") != 4U
                 return: 0
             MixPins\State\roles := roles
             if: MixLink.start\owner(keys) = 0

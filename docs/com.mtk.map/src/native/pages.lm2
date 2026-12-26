@@ -23,6 +23,7 @@ MapTypes:
         published :int 0
         textPages :int 0
         collaboration :@ 0
+        readers :@ 0
         fresh :@Anchor 0
         receipt :@Receipt 0
         older :@Doc 0

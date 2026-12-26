@@ -76,6 +76,8 @@ MixReader:
                 author :@char MixWire.string\read(MixPresence.document\meta(doc) "author")
                 if: author != 0
                     c.cJSON_AddStringToObject(event "lastAuthor" author)
+                if: h = 0
+                    MixReaders.touch\update(doc peer -1)
                 return: event
             source :[32769]char
             starts :[4097]int
@@ -110,6 +112,8 @@ MixReader:
                 return: MixWire.error\make("badPosition" doc\revision)
             if: b - a > 8198
                 return: MixWire.error\make("limit" doc\revision)
+            if: h = 0
+                MixReaders.touch\update(doc peer a)
             source[b] := 0
             out :@c.cJSON reply\make(doc\revision)
             c.cJSON_AddStringToObject(out "text" @source[a])

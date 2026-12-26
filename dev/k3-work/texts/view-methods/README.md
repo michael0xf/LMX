@@ -72,3 +72,7 @@ One line had changed under this part (the step through a bare `@`); the anchor i
 ## Over the second draft of 221 (join221 of 8b3d2dcbf3) with ../aimed-last
 
 One more anchor moved (`begun` stands before `modeled` now); apply.py lies on 220, and on the draft after aimed-last. Eight rows asked there by a kernel of one step, all right.
+
+## Proof RP43 (26 December, 06:43), macOS over kernel 221 (18faae8e54): apply.py of 315b718ad4
+
+Generations equal; the whole table 1261 of 1261, the 28 rows of this part among them; own_judge: wrong 0, own and not PASS 0. The kernel's own C is the same with and without this part. Not run: Linux.

@@ -1,0 +1,2 @@
+case	file	entry	expected	note
+p12a_runtime_composite	p12a_runtime_composite.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648)	composite write under a const block the method runs (part 2 of item 10); base today: translator 0, interpreter 0; expected: refusal with the bare-name words on both roads

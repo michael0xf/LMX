@@ -79,7 +79,7 @@ WALK = [
                         each_named := each_named + 1U
 ''', r'''                            return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
                         # a composite occurrence, or a group that wraps one, written by name: the same question (state_slot_const_written)
-                        if: Walk\state_slot_const_written(state written + each_named) != 0
+                        if: Walk\state_slot_const_written\const_written(state written + each_named) != 0
                             return: Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
                         each_named := each_named + 1U
 '''),
@@ -88,7 +88,7 @@ WALK = [
                     # the suffix operand under const: the same question as the statement road (state_slot_const_written)
                     if: kind = Operations\kinds\increment
                         if: Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0
-                            if: Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
+                            if: Walk\state_slot_const_written\const_written(state (cast: (@@) holder\storage)) != 0
                                 outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
     (r'''                        state\rule := "the operand of @ before it and of ++ and -- is a place (CORE 5: an operation consumes each occurrence as a value or a place by its contract; C99 6.5.2.4, 6.5.3.1, 6.5.3.2)"
@@ -97,7 +97,7 @@ WALK = [
                     if: kind = Operations\kinds\increment
                         if: outcome = 0
                             if: Walk\state_slot_to_int\place(state (cast: (@@) holder\storage)) != 0
-                                if: Walk\state_slot_const_written(state (cast: (@@) holder\storage)) != 0
+                                if: Walk\state_slot_const_written\const_written(state (cast: (@@) holder\storage)) != 0
                                     outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
     (r'''                    if: kind = Operations\kinds\assignment && Walk\state_slot_to_int\place(state operands) = 0
@@ -110,7 +110,7 @@ WALK = [
                     if: outcome = 0
                         if: kind = Operations\kinds\assignment
                             if: Walk\state_slot_to_int\place(state operands) != 0
-                                if: Walk\state_slot_const_written(state operands) != 0
+                                if: Walk\state_slot_const_written\const_written(state operands) != 0
                                     outcome := Walk\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
 '''),
 ]

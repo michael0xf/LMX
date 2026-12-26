@@ -1,0 +1,25 @@
+# `text :[]char ""` takes a text (Mix, values.lmx)
+Key:
+    id :int 41
+    text :[]char ""
+    after :int 42
+Finder:
+    key :@Key
+    code :int
+    return: int
+    find:
+        i :int 0
+        while: i < (cast: (int) length(key\text))
+            if: key\text[i] = (cast: (char) code)
+                return: i
+            i += 1
+        return: -1
+ArrayTextField:
+    return: int
+    run:
+        name :[]char "end:red"
+        Key\text := name
+        if: Key\id != 41 || Key\after != 42
+            return: 90
+        return: Finder\find(@Key 58) * 10 + (cast: (int) length(Key\text))
+end: ArrayTextField

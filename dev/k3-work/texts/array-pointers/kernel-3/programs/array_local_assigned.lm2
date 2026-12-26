@@ -1,0 +1,9 @@
+# a local Array takes a longer one and its length
+ArrayLocalAssigned:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        x :[]int [7 8 9 10 11 12 13 14]
+        a := x
+        return: (cast: (int) length(a)) * 10 + a[1]
+end: ArrayLocalAssigned

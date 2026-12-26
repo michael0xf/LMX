@@ -1,0 +1,28 @@
+# `p\xs := x` of a longer Array: 222 wrote past the end and kept the length
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Writer:
+    b :@Box
+    return: int
+    longer:
+        x :[]int [7 8 9 10 11 12 13 15]
+        b\xs := x
+        return: b\xs[7] * 10
+ArrayFieldBehind:
+    return: int
+    run:
+        s :int Writer\longer(@Box)
+        if: Whole\kept() = 0
+            return: 90
+        return: s + (cast: (int) length(Box\xs))
+end: ArrayFieldBehind

@@ -1,0 +1,25 @@
+# the value of an Array field: declared from it, given as an actual, answered by a method; behind a pointer too (222 read the first word of its header as an address)
+Box:
+    xs :[]int [1 2 3]
+    n :int 9
+Give:
+    return: []int
+    all:
+        return: Box\xs
+Sum:
+    a :[]int
+    return: int
+    of:
+        a[0] := 50
+        return: a[0] + a[1] + (cast: (int) length(a))
+ArrayFieldValue:
+    return: int
+    run:
+        a :[]int Box\xs
+        a[1] := 7
+        b :[]int Give\all()
+        p :@Box @Box
+        c :[]int [0]
+        c := p\xs
+        return: Sum\of(Box\xs) + a[1] * 10 + b[2] + (cast: (int) length(c)) + Box\xs[1] - 2 + Box\xs[0] - 1
+end: ArrayFieldValue

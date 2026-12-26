@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# AN ASSIGNMENT TO A FIELD THAT IS AN ARRAY OR A POINTER TO ONE, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterArrayPointers:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: array_local_assigned
+        if: InterpreterArrayPointers\text_expected\gives("ArrayLocalAssigned:\n    return: int\n    run:\n        a :[]int [1 2 3]\n        x :[]int [7 8 9 10 11 12 13 14]\n        a := x\n        return: (cast: (int) length(a)) * 10 + a[1]\n" 88U) = 0
+            wrong := wrong + 1
+            c.printf("0 WRONG\n")
+        # 1: array_field_assigned
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nArrayFieldAssigned:\n    return: int\n    run:\n        x :[]int [7 8 9 10 11 12 13 15]\n        Box\\xs := x\n        if: Whole\\kept() = 0\n            return: 90\n        return: Box\\xs[7] * 10 + (cast: (int) length(Box\\xs))\n" 158U) = 0
+            wrong := wrong + 2
+            c.printf("1 WRONG\n")
+        # 2: array_field_behind
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nWriter:\n    b :@Box\n    return: int\n    longer:\n        x :[]int [7 8 9 10 11 12 13 15]\n        b\\xs := x\n        return: b\\xs[7] * 10\nArrayFieldBehind:\n    return: int\n    run:\n        s :int Writer\\longer(@Box)\n        if: Whole\\kept() = 0\n            return: 90\n        return: s + (cast: (int) length(Box\\xs))\n" 158U) = 0
+            wrong := wrong + 4
+            c.printf("2 WRONG\n")
+        # 3: array_field_fixed
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nWriter:\n    b :@Box\n    return: int\n    same:\n        x :[]int [7 8 9]\n        b\\fixed := x\n        return: b\\fixed[2] * 10\nArrayFieldFixed:\n    return: int\n    run:\n        s :int Writer\\same(@Box)\n        y :[]int [6 8 5]\n        Box\\fixed := y\n        if: Whole\\kept() = 0\n            return: 90\n        return: s + Box\\fixed[1]\n" 98U) = 0
+            wrong := wrong + 8
+            c.printf("3 WRONG\n")
+        # 4: array_field_of_field
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nArrayFieldOfField:\n    return: int\n    run:\n        x :[]int [5 6]\n        Box\\xs := Box\\fixed\n        x := Box\\xs\n        Box\\fixed[0] := 50\n        if: Whole\\kept() = 0\n            return: 90\n        return: Box\\xs[0] * 10 + x[2]\n" 13U) = 0
+            wrong := wrong + 16
+            c.printf("4 WRONG\n")
+        # 5: array_pointer_field
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nArrayPointerField:\n    return: int\n    run:\n        a :[]int [4 5 6]\n        Box\\units := @a\n        Box\\units[1] := 50\n        if: Whole\\kept() = 0\n            return: 90\n        return: a[1] + (cast: (int) length(Box\\units@)) + (cast: (int) length(Box\\units))\n" 56U) = 0
+            wrong := wrong + 32
+            c.printf("5 WRONG\n")
+        # 6: array_pointer_stored
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nWriter:\n    b :@Box\n    with :@[]int\n    return: int\n    point:\n        b\\units := with\n        return: b\\units[1]\nArrayPointerStored:\n    return: int\n    run:\n        a :[]int [4 5 6]\n        s :int Writer\\point(@Box @a)\n        a[2] := 6\n        if: Whole\\kept() = 0\n            return: 90\n        return: s * 10 + Box\\units[2]\n" 56U) = 0
+            wrong := wrong + 64
+            c.printf("6 WRONG\n")
+        # 7: array_pointer_copied
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nWriter:\n    b :@Box\n    return: int\n    copied:\n        x :[]int [7 8 9]\n        b\\units := x\n        return: b\\units[1]\nArrayPointerCopied:\n    return: int\n    run:\n        a :[]int [4 5 6]\n        Box\\units := @a\n        s :int Writer\\copied(@Box)\n        if: Whole\\kept() = 0\n            return: 90\n        return: s * 10 + a[2]\n" 89U) = 0
+            wrong := wrong + 128
+            c.printf("7 WRONG\n")
+        # 8: array_pointer_view
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    before :int 71\n    xs :[]int [1 2 3]\n    after :int 77\n    fixed :[3]int [1 2 3]\n    last :int 78\n    units :@[]int 0\n    end_mark :int 79\nWhole:\n    return: int\n    kept:\n        return: Box\\before = 71 && Box\\after = 77 && Box\\last = 78 && Box\\end_mark = 79\nTaker:\n    with :@[]int\n    return: int\n    first:\n        return: with[0]\nArrayPointerView:\n    return: int\n    run:\n        a :[]int [4 5 6]\n        Box\\units := @a\n        u :@[]int Box\\units\n        w :@[]int 0\n        w := Box\\units\n        return: u[2] * 10 + w[1] + Taker\\first(Box\\units) - 4\n" 65U) = 0
+            wrong := wrong + 256
+            c.printf("8 WRONG\n")
+        # 9: array_text_field
+        if: InterpreterArrayPointers\text_expected\gives("Key:\n    id :int 41\n    text :[]char \"\"\n    after :int 42\nFinder:\n    key :@Key\n    code :int\n    return: int\n    find:\n        i :int 0\n        while: i < (cast: (int) length(key\\text))\n            if: key\\text[i] = (cast: (char) code)\n                return: i\n            i += 1\n        return: -1\nArrayTextField:\n    return: int\n    run:\n        name :[]char \"end:red\"\n        Key\\text := name\n        if: Key\\id != 41 || Key\\after != 42\n            return: 90\n        return: Finder\\find(@Key 58) * 10 + (cast: (int) length(Key\\text))\n" 37U) = 0
+            wrong := wrong + 512
+            c.printf("9 WRONG\n")
+        # 10: array_field_value
+        if: InterpreterArrayPointers\text_expected\gives("Box:\n    xs :[]int [1 2 3]\n    n :int 9\nGive:\n    return: []int\n    all:\n        return: Box\\xs\nSum:\n    a :[]int\n    return: int\n    of:\n        a[0] := 50\n        return: a[0] + a[1] + (cast: (int) length(a))\nArrayFieldValue:\n    return: int\n    run:\n        a :[]int Box\\xs\n        a[1] := 7\n        b :[]int Give\\all()\n        p :@Box @Box\n        c :[]int [0]\n        c := p\\xs\n        return: Sum\\of(Box\\xs) + a[1] * 10 + b[2] + (cast: (int) length(c)) + Box\\xs[1] - 2 + Box\\xs[0] - 1\n" 131U) = 0
+            wrong := wrong + 1024
+            c.printf("10 WRONG\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterArrayPointers

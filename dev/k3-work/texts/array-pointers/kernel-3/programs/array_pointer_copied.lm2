@@ -1,0 +1,30 @@
+# an Array value into such a field: its elements go into the Array it points to
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Writer:
+    b :@Box
+    return: int
+    copied:
+        x :[]int [7 8 9]
+        b\units := x
+        return: b\units[1]
+ArrayPointerCopied:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        Box\units := @a
+        s :int Writer\copied(@Box)
+        if: Whole\kept() = 0
+            return: 90
+        return: s * 10 + a[2]
+end: ArrayPointerCopied

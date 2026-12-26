@@ -1,0 +1,9 @@
+# the same by an assignment
+ArrayElementsAssigned:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        u :@[]double 0
+        u := @a
+        return: (cast: (int) u[1])
+end: ArrayElementsAssigned

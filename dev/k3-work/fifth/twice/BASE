@@ -1,1 +1,2 @@
 base: main 80b4601155 (222). apply_twice.py over kernel/interpreter.lm2. Rows: ACCEPTANCE-ROWS.tsv, programs/.
+Verified 26 December over 222 with word223 and const223: generations equal, 240 rows of 240 PASS (these rows among them), books s0726 1 and 0 by both roads, s0476/03b refused by both.

@@ -8630,7 +8630,22 @@
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
-          "declared_throws": [],
+          "declared_throws": [
+            "FxArity",
+            "FxCallFailure",
+            "FxIndex",
+            "FxKernelFailure",
+            "FxPredicate",
+            "FxRecordArity",
+            "FxShape",
+            "FxTypeToken",
+            "PatternArgument",
+            "PatternEncoding",
+            "PatternPosition",
+            "ReceiverIndex",
+            "SequenceElement",
+            "SequenceSize"
+          ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "RxMatchedValue:\n    result :@Match\n    return: @"
         },
@@ -8708,7 +8723,13 @@
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
-          "declared_throws": [],
+          "declared_throws": [
+            "FxCallFailure",
+            "FxKernelFailure",
+            "FxPredicate",
+            "FxTypeToken",
+            "ReceiverIndex"
+          ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "RxCaptureSpans:\n    result :@Match\n    name :[]char\n    return: @"
         },
@@ -8786,7 +8807,13 @@
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
-          "declared_throws": [],
+          "declared_throws": [
+            "FxCallFailure",
+            "FxKernelFailure",
+            "FxPredicate",
+            "FxTypeToken",
+            "ReceiverIndex"
+          ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "RxLastCapture:\n    result :@Match\n    name :[]char\n    return: @"
         },
@@ -8864,7 +8891,22 @@
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
-          "declared_throws": [],
+          "declared_throws": [
+            "FxArity",
+            "FxCallFailure",
+            "FxIndex",
+            "FxKernelFailure",
+            "FxPredicate",
+            "FxRecordArity",
+            "FxShape",
+            "FxTypeToken",
+            "PatternArgument",
+            "PatternEncoding",
+            "PatternPosition",
+            "ReceiverIndex",
+            "SequenceElement",
+            "SequenceSize"
+          ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "RxCaptureValue:\n    result :@Match\n    name :[]char\n    return: @"
         },
@@ -8942,7 +8984,22 @@
           "declaration_copies": [],
           "required": [],
           "result_declaration": "@",
-          "declared_throws": [],
+          "declared_throws": [
+            "FxArity",
+            "FxCallFailure",
+            "FxIndex",
+            "FxKernelFailure",
+            "FxPredicate",
+            "FxRecordArity",
+            "FxShape",
+            "FxTypeToken",
+            "PatternArgument",
+            "PatternEncoding",
+            "PatternPosition",
+            "ReceiverIndex",
+            "SequenceElement",
+            "SequenceSize"
+          ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "RxCaptureValues:\n    result :@Match\n    name :[]char\n    return: @"
         },

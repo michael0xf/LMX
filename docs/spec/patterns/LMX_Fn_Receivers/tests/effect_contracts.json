@@ -2763,6 +2763,52 @@
     "SequenceElement",
     "SequenceSize"
   ],
+  "RxCaptureLatest\\find": [
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxTypeToken",
+    "ReceiverIndex"
+  ],
+  "RxCaptureSpans\\captureSpans": [
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxTypeToken",
+    "ReceiverIndex"
+  ],
+  "RxCaptureValue\\captureValue": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "PatternArgument",
+    "PatternEncoding",
+    "PatternPosition",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
+  "RxCaptureValues\\captureValues": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "PatternArgument",
+    "PatternEncoding",
+    "PatternPosition",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
   "RxCapture\\capture": [
     "FxArity",
     "FxCallFailure",
@@ -2932,6 +2978,13 @@
     "SequenceElement",
     "SequenceSize"
   ],
+  "RxLastCapture\\lastCapture": [
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxTypeToken",
+    "ReceiverIndex"
+  ],
   "RxLiteralProbe\\probe": [
     "FxArity",
     "FxCallFailure",
@@ -2949,6 +3002,22 @@
     "SequenceSize"
   ],
   "RxMatchAt\\matchAt": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "PatternArgument",
+    "PatternEncoding",
+    "PatternPosition",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
+  "RxMatchedValue\\matchedValue": [
     "FxArity",
     "FxCallFailure",
     "FxIndex",

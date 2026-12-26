@@ -189,6 +189,7 @@ RxMatchedValue:
     result :@Match
     return: @
     matchedValue:
+        throws: copy(@(FxThrows\pattern))
         return: RxSourceSlice\copyValue(result\prepared result\begin result\end)
 
 RxCaptureSpans:
@@ -196,6 +197,7 @@ RxCaptureSpans:
     name :[]char
     return: @
     captureSpans:
+        throws: copy(@(FxThrows\predicate))
         count :int 0
         cursor :@ result\captures
         while: cursor != 0
@@ -217,6 +219,7 @@ RxLastCapture:
     name :[]char
     return: @
     lastCapture:
+        throws: copy(@(FxThrows\predicate))
         latest :@ RxCaptureLatest\find(result\captures name)
         if: latest\present = 0
             return: latest
@@ -228,6 +231,7 @@ RxCaptureValue:
     name :[]char
     return: @
     captureValue:
+        throws: copy(@(FxThrows\pattern))
         latest :@ RxLastCapture\lastCapture(result name)
         if: latest\present = 0
             return: latest
@@ -241,6 +245,7 @@ RxCaptureValues:
     name :[]char
     return: @
     captureValues:
+        throws: copy(@(FxThrows\pattern))
         spans :@ RxCaptureSpans\captureSpans(result name)
         texts :[]@ []
         sys.resize(texts, length(spans))

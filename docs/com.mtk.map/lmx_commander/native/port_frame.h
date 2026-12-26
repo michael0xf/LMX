@@ -7,7 +7,12 @@
 
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
-typedef struct { unsigned off; unsigned short len; unsigned char width, role, start; } NcCell;
+typedef struct { unsigned off; unsigned short len; unsigned char width, role, start;
+#ifdef NC_GUI
+    unsigned char attrs;
+    unsigned fg,bg;
+#endif
+} NcCell;
 typedef struct {
     NcCell *cells;
     char *text;
@@ -94,8 +99,11 @@ static NcInk nc_ink(int role,int light) {
     return (NcInk){NC_INDEX+fg[role],NC_INDEX+bg[role]};
 }
 #ifdef NC_GUI
+#include "gui/port_vterm.h"
 #include "gui/port_sdl.h"
 #else
+#define nc_start_at(i,n,s) ((i)*((n)/2))
+#define nc_part_size(i,n,s) ((n)/2-!(s))
 #ifdef NC_COMPARE
 #include "tests/compare_frame.h"
 #else

@@ -35,6 +35,7 @@ case $target in
     "$host") ;;
     *) echo "unsupported target $target on $host" >&2; exit 2 ;;
 esac
+if [ "${NC_SDL:-0}" = 1 ]; then sh "$here/gui/assemble.sh" "$dir/src/modules"; fi
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
@@ -63,6 +64,8 @@ esac
 if [ "${LMX_COMPARE_FRAME:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_COMPARE"; fi
 vendor=$root/third_party/lmx_c99_compact/vendor
 vt=$vendor/libvterm
+set --
+if [ "${NC_SDL:-0}" = 1 ]; then . "$here/gui/link.sh"; fi
 audio=
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then audio=-DLMX_TEST_AUDIO; fi
 ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
@@ -72,7 +75,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/bin/lmx.c" "$vt/src/"*.c $LIBS
+    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/bin/lmx.c" "$vt/src/"*.c "$@" $LIBS
 mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
 mv -f "$dir/lmx_commander$suffix" "$out/lmx_commander$suffix"
 echo "built $out/lmx_commander$suffix"

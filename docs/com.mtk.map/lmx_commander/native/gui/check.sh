@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pass a directory with the platform DLLs or shared objects and a fresh
+# directory for the two BMP captures. Do not replace a normal executable.
+set -eu
+[ "$#" = 3 ] || { echo 'usage: sh gui/check.sh TOOL RUNTIME NEW_CAPTURE_DIR' >&2; exit 2; }
+here=$(cd "$(dirname "$0")" && pwd -P)
+mkdir "$3"
+out=$(cd "$3" && pwd -P)
+mkdir "$out/Left" "$out/Right" "$out/bin"
+cp "$here"/../../layout.lmx "$here"/../../menus.lmx "$out/Left/"
+cp "$here"/../../example.lmx "$out/Right/"
+app=lmx_commander
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) app=lmx_commander.exe; cp "$2/SDL3.dll" "$2/ncfont.dll" "$out/bin/" ;;
+    Darwin) cp "$2"/lib*.dylib "$out/bin/" ;;
+    *) cp "$2"/lib*.so* "$out/bin/" ;;
+esac
+NC_SDL=1 NC_SDL_CHECK=1 sh "$here/../build.sh" "$1" "$out/bin"
+cd "$out"
+export LMX_LEFT=Left LMX_RIGHT=Right
+unset LMX_COMMANDER_API LMX_COMMANDER_PIPE LMX_COMMANDER_SOCKET
+SDL_VIDEO_DRIVER=dummy "$out/bin/$app"
+test -s landscape.bmp && test -s portrait.bmp

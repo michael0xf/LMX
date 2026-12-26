@@ -1,0 +1,10 @@
+    display:
+        id :int
+        row :int
+        y :int
+        x :int
+        width :int
+        paint:
+            record :@Job NcSessions\slots\find(id)
+            if: record != 0
+                c.nc_vt_row((cast: (@c.VTerm) record\vt) row y x width)

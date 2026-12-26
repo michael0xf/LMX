@@ -1,0 +1,26 @@
+        enter:
+            font :@KernelLmx MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "font" 0U)
+            i :int 0
+            while: i < 64
+                item :@KernelLmx NcWindow\rows\at(font i)
+                if: item = 0
+                    break
+                c.nc_gui_family(NcWindow\literal\read(item "caption"))
+                i += 1
+            Screen\keys := (cast: (@char) c.calloc(8U 1U))
+            if: Screen\keys = 0
+                return: 0
+            if: c.nc_gui_open(c.atoi(NcWindow\literal\read(font "height"))) = 0
+                c.free(Screen\keys)
+                Screen\keys := 0
+                return: 0
+            NcConsole\device\geometry()
+            return: 1
+        leave:
+            c.nc_gui_close()
+            c.nc_frame_close()
+            c.free(Screen\keys)
+            Screen\keys := 0
+            return: 0
+        geometry:
+            return: c.nc_gui_geometry(@(Screen\cols) @(Screen\rows) @(Screen\px) @(Screen\py))

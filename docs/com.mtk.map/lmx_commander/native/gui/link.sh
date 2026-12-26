@@ -1,0 +1,23 @@
+# Sourced by build.sh after the target's C99 flags have been selected.
+# Keep the GUI in a separate output directory so .lmx matches its executable.
+gui=$here/gui
+CFLAGS="$CFLAGS -DNC_GUI -I$vendor/sdl3/include"
+if [ "${NC_SDL_CHECK:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_SDL_TEST"; fi
+set -- "$gui/port_sdl.c"
+case $target in
+    win)
+        # TinyCC accepts a .def as an import library. Use only actual calls.
+        {
+            echo 'LIBRARY SDL3.dll'
+            echo EXPORTS
+            grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$here/tests/sdl_drive.h" |
+                tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | sort -u
+            echo SDL_free
+        } > "$dir/SDL3.def"
+        printf '%s\n' 'LIBRARY ncfont.dll' EXPORTS nc_font_open nc_font_close nc_font_draw > "$dir/ncfont.def"
+        set -- "$@" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui ;;
+    linux)
+        set -- "$@" "-L$out" -lSDL3 -lncfont '-Wl,-rpath=$ORIGIN' ;;
+    mac)
+        set -- "$@" "-L$out" -lSDL3 -lncfont '-Wl,-rpath,@loader_path' ;;
+esac

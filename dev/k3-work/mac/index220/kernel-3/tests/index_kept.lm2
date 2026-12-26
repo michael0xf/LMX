@@ -1,0 +1,10 @@
+# An Array kept in a local, then indexed (mac, 26 December 2026)
+IndexKept:
+    return: []int
+    make:
+        return: [6 7]
+Probe:
+    return: int
+    run:
+        got :[]int IndexKept\make()
+        return: got[1]

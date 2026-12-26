@@ -8,6 +8,12 @@ import pathlib, sys
 folder = pathlib.Path(sys.argv[1])
 p = folder / "walk.lm2"
 text = open(p, newline="").read()
+layout = folder / "layout.lm2"
+kept = open(layout, newline="").read()
+old_field = "            held_count :size_t, held_room :size_t, held_serial :size_t"
+assert kept.count(old_field) == 1
+ending = "\r\n" if "\r\n" in kept else "\n"
+open(layout, "w", newline="").write(kept.replace(old_field, old_field + ending + "            # the group of the call whose actuals are being typed: `v := e` below one gives its input `v`, so the caller need not have the name" + ending + "            absorbing :@KernelLmx"))
 
 
 def lay(old, new):
@@ -25,8 +31,31 @@ lay("""                operands :@@ (cast: (@@) holder\\storage)
 """, """                operands :@@ (cast: (@@) holder\\storage)
                 if: kind = Operations\\kinds\\assignment && Walk\\lmx_text_to_int\\among(name ":=") != 0 && length(holder) = 2U && Walk\\state_slot_held_to_int\\held(state slot) != 0
                     return: Walk\\state_slot_out_to_int\\type(state operands + 1U out)
+                if: kind = Operations\\kinds\\assignment && Walk\\lmx_text_to_int\\among(name ":=") != 0 && length(holder) = 2U && state\\absorbing != 0 && Printer\\arena_place\\field(arena operands) = Printer\\field\\atom
+                    given_name :@KernelLmx Names\\arena_slot\\lookup(arena operands)
+                    given :@PlaceList Walk\\state_places_ensure\\ensure(state state\\absorbing)
+                    if: given = 0
+                        return: 1
+                    given_at :size_t 0U
+                    while: given_at < given\\count
+                        if: (given\\entries + given_at)\\name = given_name
+                            return: Walk\\state_slot_out_to_int\\type(state operands + 1U out)
+                        given_at := given_at + 1U
                 left :@WalkType Walk\\state_to_ref_type\\cell(state)
                 right :@WalkType Walk\\state_to_ref_type\\cell(state)
+""")
+
+# the typing of a call's actuals knows whose inputs they give
+lay("""                while: outcome = 0 && i < length(invoked)
+""", """                absorbing_before :@KernelLmx state\\absorbing
+                state\\absorbing := group
+                while: outcome = 0 && i < length(invoked)
+""")
+lay("""                state\\top := state\\top - (i - marks)
+                if: outcome != 0
+""", """                state\\top := state\\top - (i - marks)
+                state\\absorbing := absorbing_before
+                if: outcome != 0
 """)
 
 # the binding of a call: the assignments inside its actuals give their inputs

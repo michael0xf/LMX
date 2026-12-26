@@ -59,9 +59,12 @@ async def check(exe):
             listing = await client.list_tools()
             names = {t.name for t in listing.tools}
             assert names == {'documents', 'fragment', 'watch', 'propose', 'patch',
-                             'revisions', 'version', 'snapshot'}, names
+                             'revisions', 'version', 'snapshot', 'find', 'replace', 'undo', 'redo'}, names
             for name, args in [('restore', {}), ('fragment', dict(path=path, **bounds, op='setRole')),
-                               ('watch', dict(path=path, since=True))]:
+                               ('watch', dict(path=path, since=True)),
+                               ('find', dict(path=path, query='a', backward=1)),
+                               ('replace', dict(path=path, query='a', all=False, text='b',
+                                                requestId='missing', baseRevision=0))]:
                 try:
                     await client.call_tool(name, args)
                 except McpError as exc:
@@ -76,6 +79,7 @@ async def check(exe):
             print('PASS MCP initialization, discovery, validation, polling and UTF-8 fragments')
             patch = dict(path=path, baseRevision=0, text='день', **bounds)
             await call(client, 'propose', requestId='denied1', denied=True, **patch)
+            await call(client, 'undo', path=path, baseRevision=0, requestId='undoDeny', denied=True)
             role('suggest')
             await call(client, 'patch', requestId='denied2', denied=True, **patch)
             offer = await call(client, 'propose', requestId='offer', **patch)
@@ -106,6 +110,45 @@ async def check(exe):
             print('PASS MCP proposal, author, edit, reconnect and exact retry, history and live revocation')
 
 
+async def search(exe):
+    with session(exe, LMX_WWM_ROLES='alice=edit,bob=edit,agent=edit') as s:
+        text = 'a :[]char "ёж-ёж-ёж"'
+        s.create(text)
+        args = dict(path=s.path, query='ёж')
+        async with connect(exe, s.port, LMX_WWM_LOCAL='1', LMX_TREE_AGENT_TOKEN=KEYS['agent']) as client:
+            first = await call(client, 'find', **args)
+            assert first['count'] == 3 and first['revision'] == 0
+            second = await call(client, 'find', fromByte=first['endByte'], **args)
+            back = await call(client, 'find', fromByte=second['beginByte'], backward=True, **args)
+            assert first['beginByte'] == back['beginByte'] < second['beginByte']
+            s.editor('bob', 'edit', baseRevision=0, beginByte=second['beginByte'],
+                     endByte=second['endByte'], text='кит')
+            batch = dict(args, all=True, text='лис', requestId='Wmcp_000000000001', baseRevision=0)
+            reply = await call(client, 'replace', **batch)
+            assert reply['changed'] == 2 and reply['skipped'] == [second['beginByte']], reply
+            assert await call(client, 'replace', **batch) == reply
+            s.verify('a :[]char "лис-кит-лис"', 2)
+            match = await call(client, 'find', path=s.path, query='кит')
+            one = await call(client, 'replace', path=s.path, query='кит', all=False,
+                             beginByte=match['beginByte'], baseRevision=2, text='кот',
+                             requestId='Wmcp_000000000002')
+            assert one['changed'] == 1 and not one['skipped'], one
+            s.verify('a :[]char "лис-кот-лис"', 3)
+            undo = dict(path=s.path, baseRevision=3, requestId='Wmcp_000000000003')
+            moved = await call(client, 'undo', **undo)
+            assert moved == await call(client, 'undo', **undo)
+            assert moved['revision'] == 4 and not {'cells', 'text'} & moved.keys()
+            s.verify('a :[]char "лис-кит-лис"', 4)
+            await call(client, 'redo', path=s.path, baseRevision=4, requestId='Wmcp_000000000004')
+            s.verify('a :[]char "лис-кот-лис"', 5)
+            s.request('root', 'setRole', path=s.path, subject='agent', role='read')
+            await call(client, 'replace', denied=True, **dict(batch, requestId='Wmcp_000000000005',
+                                                               baseRevision=5))
+            s.request('root', 'setRole', path=s.path, subject='agent', role='none')
+            await call(client, 'find', denied=True, **args)
+            print('PASS MCP next/previous, concurrent replace-all, retry, single replacement, revocation')
+
+
 async def channel(exe):
     with TemporaryDirectory() as folder:
         keys = make_keys(exe, folder)
@@ -129,4 +172,5 @@ async def channel(exe):
 if __name__ == '__main__':
     exe = tree()
     asyncio.run(check(exe))
+    asyncio.run(search(exe))
     asyncio.run(channel(exe))

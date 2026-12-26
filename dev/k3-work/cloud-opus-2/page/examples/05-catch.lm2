@@ -1,0 +1,20 @@
+# A failure with a value, caught by name | Отказ со значением, пойманный по имени
+Step:
+    kind :int
+    run:
+        throws: Again Skip
+        if: kind > 0
+            throw: Skip(kind)
+        throw: Again()
+Try:
+    return: int
+    run:
+        Step\run(7)
+        catch:
+            detail :int
+            Again:
+                return: 5
+            Skip:
+                return: detail
+        return: 0
+c.printf("%d\n" Try\run())

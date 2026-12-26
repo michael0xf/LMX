@@ -1,0 +1,7 @@
+# sys.endturn: the program starts its next turn | sys.endturn: программа начинает следующий ход
+Box:
+    turn :int 0
+Box\turn := Box\turn + 1
+c.printf("turn %d\n" Box\turn)
+if: Box\turn < 3
+    sys.endturn()

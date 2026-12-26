@@ -1,0 +1,159 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<setjmp.h>"
+
+# THE RUNNER (cloud-opus-2, 26 December 2026): a program given as a text is read into this program's own graph, as the build tool reads one in its short way (kernel/tool.lm2), and its root is
+# run by the interpreter at once: no C and no compiler of C. It is built once; the page of the browser and the table of the acceptance start it with a text each.
+# Kernel code, built by `packages: run` with the one root line `Runner.run()`: that line is the last cell of the root, and every cell before it is the system's.
+#   <runner> <recipe> <the folder of the sources> <the program> [ready]     the words of the tool's start without the folder of the product
+# `ready` as the fourth word: the runner reads no program; it says `ready N` on the standard output, N the number of its method `resumed` in the table of functions, and leaves. Its memory is
+# then whole, with the kernel's graph read: a host that keeps a copy of it (a page of a browser) puts the copy back, writes the files and calls the method N, for each program anew.
+# The recipe is the tool's own without `components`: `packages:` and `program:` are read as the tool reads them.
+# Exit: that of the program (html/LMX_semantics 17.1). Where the run did not come to its end: 64 the sources were not read (the words of the tool and its exit are printed before), 65 the
+# interpreter refused a form or an operation (its words), 66 a failure that nobody caught left the root (its name), 67 memory.
+Runner:
+    import: @layout
+    arena_words_to_ref:
+        arena :@KernelArena
+        @char: recipe_path sources_folder program_path
+        onto :@KernelLmx
+        return: int
+        # the program's text behind the system's cells of onto; 0, else the tool's exit
+        read:
+            count :size_t 0U
+            refusal :@P0Document 0
+            recipe_text :@char Platform\path_out_count\read(recipe_path @count)
+            if: recipe_text = 0
+                return: 4
+            recipe :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @refusal)
+            Memory\address\free(recipe_text)
+            if: refusal != 0
+                Platform\path_line_text_detail\report(recipe_path refusal\line refusal\message "")
+                Document\document\close(refusal)
+                return: 5
+            if: recipe = 0
+                return: 3
+            @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new()
+            if: whole = 0 || index = 0
+                return: 3
+            size_t: settled := 0U, before := 0U
+            made :@ 0
+            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena 0 Recipe\arena_root\packages(arena recipe) Recipe\arena_root\program(arena recipe) sources_folder program_path whole index 0 onto @settled @before @made)
+            LowerOut\text_to_int\release(whole)
+            LowerOut\text_to_int\release(index)
+            return: result
+    arena_root_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        exit_out :@int
+        return: int
+        # one turn of the root from its first line; 0 it came to its end (exit_out@ is what it answers), 1 `sys.endturn()` ended the turn, else the exit of the runner
+        turned:
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 67
+            rule :@char 0
+            thrown :@KernelLmx 0
+            arena\turn_ended := 0
+            # compiled code of the kernel that ends the turn (sys.endturn, a stop) leaps to the landing of the turn: it is here while the root runs, for the one of `main` would begin this
+            # program anew and not the one that is run
+            turn :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+            if: turn = 0
+                return: 67
+            outer :@ (turn\landing)@
+            point :c.jmp_buf
+            (turn\landing)@ := (cast: (@) @point)
+            left :int c.setjmp((cast: (@) @point))
+            flow :int Interpreter\flows\ended
+            if: left = 0
+                flow := Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena root root 0 value @rule 0 @thrown)
+            (turn\landing)@ := outer
+            result :int 0
+            if: left != 0 || flow = Interpreter\flows\ended || arena\turn_ended != 0
+                result := 1
+            else:
+                if: flow = Interpreter\flows\returned
+                    if: value\state = Static\states\known && value\floating = 0
+                        exit_out@ := (cast: (int) value\magnitude)
+                        if: value\negative != 0
+                            exit_out@ := 0 - exit_out@
+                    ---
+                if: flow = Interpreter\flows\uncaught
+                    result := 66
+                    Platform\text\warn("the program stops: a failure that nobody caught:")
+                    if: value\rule != 0
+                        Platform\text\warn(value\rule)
+                    ---
+                if: flow = Interpreter\flows\memory
+                    result := 67
+                    Platform\text\warn("the program stops: no memory")
+                if: result = 0 && flow != Interpreter\flows\returned
+                    result := 65
+                    Platform\text\warn("the program stops: the interpreter does not run this:")
+                    if: rule != 0
+                        Platform\text\warn(rule)
+            Memory\address\free(value\rule)
+            Memory\address\free(value)
+            return: result
+    launched:
+        return: int
+        # the program that the words of the start name, from its text to its exit
+        program:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+            launch :@KernelLmx Thread\item_to_ref_lmx\launch(thread)
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            words :@@ (cast: (@@) settings\mainArgs\storage)
+            @char:
+                recipe_path := Tool\word\text((cast: (@KernelLmx) words[1]))
+                sources_folder := Tool\word\text((cast: (@KernelLmx) words[2]))
+                program_path := Tool\word\text((cast: (@KernelLmx) words[3]))
+            if: recipe_path = 0 || sources_folder = 0 || program_path = 0
+                return: 67
+            read :int arena_words_to_ref\read(arena recipe_path sources_folder program_path root)
+            if: read != 0
+                Platform\text_code\line("tool: exit", read)
+                return: 64
+            answer :int 0
+            turns :int 1
+            while: turns = 1
+                turns := arena_root_to_int\turned(arena root @answer)
+                if: turns = 1
+                    if: Stub\again\turn(thread) = 0
+                        return: 0
+            if: turns != 0
+                return: turns
+            return: answer
+    # what the host calls by its number: the run, then the end that the written `main` gives a program (kernel/stub.lm2 finish)
+    resumed:
+        return: int
+        whole:
+            result :int Stub\finish\run(Thread\ref_lmx\current() Runner\launched\program())
+            c.fflush(0)
+            return: result
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
+        never :int 0
+        if: never != 0
+            Doors\kept()
+        launch :@KernelLmx Thread\item_to_ref_lmx\launch(thread)
+        if: Thread\item_to_ref_KernelArena\arena(thread) = 0 || root = 0 || launch = 0
+            return: 64
+        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+        if: settings\mainArgs = 0 || length(settings\mainArgs) < 4U
+            Platform\text\line("the runner takes the recipe, the folder of the sources and the program")
+            return: 64
+        # the one line of this program's own file leaves the root, as the tool's own leaves it
+        root\length := length(root) - 1U
+        if: length(settings\mainArgs) > 4U
+            # room for a small program: the memory of the module then keeps its size while it runs, and the host puts the copy back into the same module
+            room :@ c.malloc(16777216U)
+            c.printf("ready %zu, room at %zu\n" (cast: (size_t) (cast: (uintptr_t) @(Runner\resumed\whole))) (cast: (size_t) (cast: (uintptr_t) room)))
+            c.free(room)
+            c.fflush(c.stdout)
+            c._Exit(0)
+        return: Runner\launched\program()
+---

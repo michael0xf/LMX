@@ -30,6 +30,7 @@ case $(uname -s) in
     *) host=linux ;;
 esac
 target=${TARGET:-$host}
+if [ "$target" = mac ]; then CC=${CC:-clang}; fi
 suffix=
 port=$here
 case $target in

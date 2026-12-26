@@ -8,7 +8,7 @@
 
 ## Сборка на Windows x64
 
-В MSYS2 UCRT64 установите MinGW-w64 с C++, CMake и Ninja. При сборке декодера в MinGW задайте `PLATFORM_CC=gcc`. Для [DirectWrite](font_win.cpp)
+В MSYS2 UCRT64 установите MinGW-w64 с C++, CMake и Ninja. Декодер собирается GCC со статической libgcc. Для [DirectWrite](font_win.cpp)
 нужен заголовок `dwrite.h`. Сам Commander собирается TinyCC с подготовленным
 Tool, рядом с которым лежат `lmx.lmx` и `lmx.build`. Все команды выполняются из корня проекта.
 
@@ -18,7 +18,7 @@ G=$N/gui
 OUT="$HOME/lmx-window"
 sh "$G/build_sdl.sh" "$OUT"
 sh "$G/font_win.sh" "$OUT"
-PLATFORM_CC=gcc sh "$G/build_image.sh" "$OUT"
+sh "$G/build_image.sh" "$OUT"
 CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 "$OUT/lmx_commander.exe"
 ```
@@ -56,14 +56,13 @@ CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 sh "$G/build_sdl.sh" "$OUT"
 sh "$G/font_mac.sh" "$OUT"
 sh "$G/build_image.sh" "$OUT"
-CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
+CC=clang NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 otool -L "$OUT/lmx_commander"
 "$OUT/lmx_commander"
 ```
 
 Убедитесь, что пути к библиотекам SDL3, ncfont и nc_image в выводе `otool` указывают
-на каталог программы через `@loader_path`. Для проверки со штатным
-компилятором macOS можно установить `CC=clang`.
+на каталог программы через `@loader_path`. На Apple Silicon используйте Clang также для оконной проверки.
 
 ## Управление
 

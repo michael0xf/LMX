@@ -14,9 +14,20 @@ trap 'exit 1' INT TERM HUP
 mkdir -p "$dir/src/webp"
 # Portable C decoder, no architecture-specific object files or helper threads.
 echo '/* No WEBP_HAVE_* or WEBP_USE_THREAD. */' >"$dir/src/webp/config.h"
-case ${IMAGE_TARGET:-$(uname -s)} in
+host=$(uname -s)
+compiler=${PLATFORM_CC:-cc}
+case ${IMAGE_TARGET:-$host} in
     Darwin) name=libnc_image.dylib; mode="-dynamiclib -fPIC -fvisibility=hidden -Wl,-install_name,@loader_path/libnc_image.dylib" ;;
-    win|MINGW*|MSYS*|CYGWIN*) name=nc_image.dll; mode="-shared" ;;
+    win|MINGW*|MSYS*|CYGWIN*) # The Win64 TinyCC build produced incorrect JPEG pixels.
+        name=nc_image.dll; mode="-m64 -shared -static-libgcc"
+        case $host in
+            MINGW*|MSYS*|CYGWIN*) compiler=${PLATFORM_CC:-gcc} ;;
+            *) compiler=${PLATFORM_CC:-x86_64-w64-mingw32-gcc} ;;
+        esac
+        case $("$compiler" -dumpmachine) in
+            x86_64*mingw*) ;;
+            *) echo 'nc_image.dll needs MinGW-w64 GCC for Windows x64' >&2; exit 2 ;;
+        esac ;;
     Linux) name=libnc_image.so; mode="-shared -fPIC -fvisibility=hidden -Wl,-z,defs -Wl,-soname,libnc_image.so" ;;
     *) echo "unsupported target" >&2; exit 2 ;;
 esac
@@ -29,7 +40,7 @@ for unit in bit_reader_utils color_cache_utils filters_utils huffman_utils palet
     set -- "$@" "$webp/src/utils/$unit.c"
 done
 # image.c includes src/utils/utils.c with the same heap limits as stb_image.
-"${PLATFORM_CC:-cc}" -std=c99 -Os -DNDEBUG $mode ${IMAGE_CFLAGS:-} \
+"$compiler" -std=c99 -Os -DNDEBUG $mode ${IMAGE_CFLAGS:-} \
     -DHAVE_CONFIG_H -DWEBP_EXTERN=extern -I"$dir" -I"$webp" \
     -I"$vendor/stb" -I"$vendor/miniz" -I"$root/docs/core_catalog/examples" \
     -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \

@@ -1,0 +1,76 @@
+# The bridge `FxKernel` for partial's pilot: a page of names (fable_pc, 25 December 2026; D, mine; nothing run)
+
+Asked by Opus. Read: Astra's inventory docs/spec/patterns/LMX_Fn_Receivers/validation/bridge/README.md and
+validation/coverage/README.md (9d68cefa09), her probe word.lmx; finder's FXKERNEL-CANDIDATES.tsv (five rows);
+src/kernel_contracts.lmx (head), src/generic_functions.lmx (`FxPartial`); html/LMX_semantics.en.md :733,
+:947-958, :1816-1818, :2380-2393; the head of kernel/graph_put.lm2; my pages CALL-THROUGH-A-FIELD and
+LANGUAGE-METHODS-BY-NAME. NOT read: the kernel methods named below beyond their first lines and comments —
+each «K» is a candidate to be confirmed by whoever writes it, and I say so where it matters.
+
+## What the bridge is
+
+`FxKernel` is the library's own door: nineteen signatures declared in src/kernel_contracts.lmx («INTERNAL
+INTERFACES TO THE EXISTING KERNEL, NOT IMPLEMENTED KERNEL BODIES»), and one more, `attemptAccepted`. Its BODIES
+are written once, in L2, as one module of the kernel's own tree. Each body is a few lines over what the kernel
+already has. No method of the kernel is renamed for it, no second engine is written, and nothing in it is a
+public name of `sys`.
+Three marks: **L** — writable today in LMX over forms Astra measured on both roads (`length`, `parent`, a cell by
+its number, `type(value)`, a store through `target :@[]int` and `:@[]@`); **K** — the kernel does it today under
+another name; **N** — truly new, with one sentence of what it must do and what it returns.
+
+## The names
+
+| Name | Mark | What answers it |
+| --- | --- | --- |
+| `signature` | K + L | A method's value to its node: K, the table of rows read backwards — the look-up mac-opus writes for the call through a field and for `sys.toLmx`. The node to its owner, the owner's cells by number: L. Which cell is a declaration, its TYPE and roles, `return:`, `throws:`: K (`Builder\arena_place_declared_to_ref_lmx\head`, the walk's «inputs of a group as the header of its functions writes them», walk.lm2 :8914; interpreter.lm2 :806). The name of a cell: K (`Names\arena_slot\lookup`; the book :2380, «Slot-address name lookup and name registration are ordinary kernel methods written in LMX. A graph path reaches each method»). The record it returns is an ordinary Structure of the frame made by the body's own lines. |
+| `normalizeType` | L + K | A typed value: L (`type(value)`, measured). A written TYPE token to its canonical description: K, what the kernel's reader of a declaration's TYPE does (types.lm2, the canonical intern, :1926). |
+| `signatureData` | K to confirm, else N | Real DATA declarations from TypeRefs, a result and labels. Candidate: kernel/graph_put.lm2, the commands that put a cell with its name and TYPE into a Structure being made (the seed's builder). If it does not serve at run: the one new thing of the five — make a named declaration cell of a given TYPE with no value in a new Structure; returns that Structure. |
+| `frameSlot` | K (interpreted) | interpreter.lm2 :98 knows the place a slot declared in a frame. «Supplied or not» is the mask of inputs left out, which a call already carries. Partial's own path does not call it (Astra's trace); not in the pilot. |
+| `callable` | L over two works in hand | A new Structure with the DATA made above, the CODE read by `sys.fromLmx`, its state fields and parents (`sys.changeParent`, `merge`). It is an ordinary graph-only method: the interpreter runs it; a compiled call through a place reaches it by the kind test and the bridge of CALL-THROUGH-A-FIELD. Waits for fifth's copy/merge and mac-opus's field call; nothing else new. |
+| `currentCall`, `prepare`, `enter`, `releaseCall`, `attempt` | K | The base form `call(code := @C, args := @A)` (:947-956) seen from inside. They are asked by the CODE the library generates, which is graph-only and runs in the interpreter, so the frame is the interpreter's (interpreter.lm2 :7297, «ONE ACTIVATION»). A call of a compiled method with a ready vector of actuals: `Calls\row_thunks_count_actuals_result_failure_graph\call`. |
+| `raise` | K, one small gap | The interpreter delivers a failure by its name; Astra's probe shows it does not yet take the name from a VALUE (`throw: name()` with `name :[]char`). That is the gap. |
+| `acceptsRequirement` | K | The admission (`Admission\arena_into_from_to_int\admitted`) as a pure observation; it is `satisfies`, which mac writes now. |
+| `arrayRead`, `arrayWrite` | L | Measured: `target[index] := value` through `target :@[]int` changes the caller's Array on both roads; through `:@[]@` it replaces the reference. |
+| `arrayInfo` | L + K | `type`, `length`, `sys.descriptor`; the element's TYPE and density from the descriptor: K (arrays.lm2). |
+| `arrayAdmit` | K, part N | The admission returns a number today; the contract wants the PREPARED record. The conversion exists (the table of conversions); returning its result as a record is the new part. |
+| `fieldNames` | K | `Names\arena_slot\lookup` by owner and number. `sys.name(x)` is not it and must not become it: by the book (:2385) it returns the bytes of a WRITTEN identifier, which is what Astra's probe got. |
+| `renameFields` | K, and a clash to settle | `Names\arena_slot_record\rename`. But the contract asks to rename «only the chosen cells of a copy, keeping shared targets», and the author ruled on 25 December that a name goes with the RECORD, not the slot: two cells that share one record cannot bear two names. Not partial's path; when its turn comes the library's line is brought to his ruling, not the kernel to the line. |
+| `operandDepthContext`, `attemptAccepted` | — | Not partial's; after the pilot. |
+
+So of partial's five, none needs a new mechanism of the kernel; `signatureData` is the one to confirm.
+
+## What the pilot meets first, outside the bridge (from Astra's trace of s2607/02a)
+
+1. `prefix := (4)` handed to a reference input (`@: operation prefix`) arrives as the number 4 — in C `4` or
+   `((void *)4)`; no record builds the prefix. A fault of the translator: for a reference input the receiving
+   contract keeps the supplied anonymous Structure whole (7.6.2, 7.7); the library reads `length(prefix)`. Both
+   roads must hand the Structure of one cell.
+2. `@(Calculator\value)` handed as `operation :@` and read as a node: the question of the node and the machine
+   address, already with mac-opus.
+3. The translation of partial's path did not end in 65 s and then said «no memory for the list of places». A
+   number for speed's circle; the pilot cannot be judged while one program takes a minute to translate.
+4. `FxArity`, declared in partial's `throws`, is not in the `throws` of the book's `Probe\run`, and the tool
+   refuses (11). By :1816 «Unhandled declared failures propagate through matching `throws` contracts» the tool is
+   right — and then none of the book's programs that call `partial` bare could translate. NOT ruled: a count first
+   (finder): of the 53 book programs with a catalogue name, how many declare or catch a failure of the operation
+   they call. If the author's examples never do, his examples and :1816 disagree, and that is a question for him.
+
+## Astra's three proposals
+
+1. **Sources stay in src/, laid at the build into one module, a bare name found last after own and connected
+   names — yes. The name `LMXFn` — no.** The author: packages are not named with a capital letter; and by his rule
+   of 25 December the FILE names the root. The library already has its word: its public group is `fun:`
+   (src/public.lmx; API.md calls it the group of the kernel's source descriptions). So the laid module is
+   `fun.lm2`, the wrapper `fun:` goes as it went from the bindings, and the explicit path is `fun.const\partial`.
+   Laying many files into one is what the tool already does for the kernel's own tree, and the library «belongs to
+   the current kernel» (CORE_FUNCTIONS.md); the sources are not rewritten. The choice of a family by
+   PublishedFamilies: by the pilot.
+2. **The standing rows of signs read at the build from the library's texts, no registrations at a start, a
+   program's own registrations left to it — yes.** A row is data: the sign, the sides of its template, the
+   operation. The grouper turns the writing into the ordinary call of the operation by that row; an adapter object
+   is needed only where the operand form is taken as a VALUE, and is made then. To be confirmed against
+   public_operands.lmx by the pilot: that its 209 rows carry nothing but those three facts.
+3. **Three profiles deferred (`uncurry`, `replaceFirst`, `replace`), the other eight with constant rows — yes.**
+   Their needs are forms others already write: an automatic TYPE for `identity`; a whole record handed without
+   being read for `record`; two unexecuted forms in one frame for `iterateUntilStop` — section 7.7, which examples
+   writes now.

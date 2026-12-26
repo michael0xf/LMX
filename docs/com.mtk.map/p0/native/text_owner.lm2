@@ -1,0 +1,146 @@
+# A cell is one complete LMX page with its own parse arena, never an
+# individual byte. The caller owns the Block records and closes them when
+# retiring the document. Only the document owner can replace a page.
+MixTextOwner:
+    import: @layout
+    import: @MapTypes
+    import: @MixTextPage
+    target:
+        doc :@Doc
+        cursor :@Anchor
+        revision :int
+        return: @Block
+        get:
+            if: doc = 0 || cursor = 0 || cursor\document != doc || doc\healthy = 0 || doc\revision != revision || doc\txDepth != 0
+                return: 0
+            index :int MapCursorPosition\position(cursor)
+            location :@Place MapStorageLocate\locate(doc index 0)
+            leaf :@Page location\leaf
+            cells :@@ leaf\slots
+            return: (cast: (@Block) cells[location\slot])
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0
+    ---
+    boundary:
+        data :@char
+        size :size_t
+        at :size_t
+        return: int
+        valid:
+            if: at > size || data = 0
+                return: 0
+            if: at = 0U || at = size
+                return: 1
+            return: (data[at] & 192) != 128 && (data[at - 1U] != '\r' || data[at] != '\n')
+    ---
+    # A byte interval in one standard page. The caller may borrow its
+    # replacement from the old spelling until this call returns.
+    splice:
+        doc :@Doc
+        cursor :@Anchor
+        revision :int
+        begin :size_t
+        end :size_t
+        bytes :@char
+        size :size_t
+        return: int
+        apply:
+            page :@Block MixTextOwner\target\get(doc cursor revision)
+            if: page = 0 || page\text = 0 || begin > end || (size != 0U && bytes = 0)
+                return: 0
+            text :@KernelLmx (cast: (@KernelLmx) page\text)
+            n :size_t length(text)
+            if: end > n || n > 2147483647U || size > 2147483647U - (n - (end - begin))
+                return: 0
+            old :@char (cast: (@char) text\storage)
+            if: MixTextOwner\boundary\valid(old n begin) = 0 || MixTextOwner\boundary\valid(old n end) = 0
+                return: 0
+            total :size_t n - (end - begin) + size
+            if: total = 0U
+                return: 0
+            buffer :@char (cast: (@char) Memory\count_size\allocate(total 1U))
+            if: buffer = 0
+                return: 0
+            if: begin > 0U
+                Memory\destination_source_count\copy(buffer old begin)
+            if: size > 0U
+                Memory\destination_source_count\copy(buffer + begin bytes size)
+            if: end < n
+                Memory\destination_source_count\copy(buffer + begin + size old + end n - end)
+            result :int MixTextOwner\edit\replace(doc cursor revision buffer total)
+            Memory\address\free(buffer)
+            return: result
+    ---
+    edit:
+        doc :@Doc
+        cursor :@Anchor
+        revision :int
+        bytes :@char
+        size :size_t
+        return: int
+        replace:
+            page :@Block MixTextOwner\target\get(doc cursor revision)
+            if: page = 0
+                return: 0
+            before :size_t page\generation
+            MapTreeBegin\begin(doc 1)
+            ok :int MixTextPage\edit\replace(page before bytes size)
+            if: ok != 0 && before != page\generation
+                doc\dirty := 1
+            MapTreeCommit\commit(doc)
+            if: doc\revision != revision
+                MapOwnerPublish\publish(doc)
+            return: ok
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0
+    ---
+    # Emit the stored standard pages in order. No graph is reparsed here.
+    document:
+        arena :@KernelArena
+        doc :@Doc
+        return: @KernelLmx
+        text:
+            if: arena = 0 || doc = 0 || doc\healthy = 0 || doc\txDepth != 0
+                return: 0
+            result :@KernelLmx 0
+            size_t: total := 0U, pass := 0U
+            while: pass < 2U
+                used :size_t 0U
+                leaf :@Page doc\first
+                seen :int 0
+                while: leaf != 0
+                    cells :@@ leaf\slots
+                    i :int 0
+                    while: i < leaf\used
+                        page :@Block (cast: (@Block) cells[i])
+                        if: page = 0 || page\text = 0
+                            return: 0
+                        part :@KernelLmx (cast: (@KernelLmx) page\text)
+                        if: used >= 2147483647U || length(part) > 2147483647U - used - 1U
+                            return: 0
+                        if: pass = 1U
+                            output :@char (cast: (@char) result\storage)
+                            if: seen != 0
+                                output[used] := '\n'
+                                used += 1U
+                            Memory\destination_source_count\copy(output + used part\storage length(part))
+                        else:
+                            if: seen != 0
+                                used += 1U
+                        used += length(part)
+                        seen += 1
+                        i += 1
+                    leaf := leaf\next
+                if: seen != doc\count
+                    return: 0
+                if: pass = 0U
+                    total := used
+                    result := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) 0 total)
+                    if: result = 0
+                        return: 0
+                pass += 1U
+            return: result

@@ -1,0 +1,175 @@
+include: "<stdio.h>"
+include: "<string.h>"
+MixPageCheck:
+    import: @layout
+    import: @MixTextPage
+    import: @MapTypes
+    # Reparse the ENTIRE source independently. Compare canonical spelling,
+    # number, order, location in a string and contents of every mark.
+    compare:
+        doc :@Doc
+        pages :@@
+        source :@@
+        arena :@KernelArena
+        return: int
+        full:
+            a :@char (cast: (@char) source[0])
+            b :@char (cast: (@char) source[1])
+            cText :@char (cast: (@char) source[2])
+            all :[1024]char
+            n :int c.snprintf(@all[0] 1024U "%s\n%s\n%s" a b cText)
+            if: n <= 0 || n >= 1024
+                return: 11
+            size :size_t (cast: (size_t) n)
+            joined :@KernelLmx MixTextOwner\document\text(arena doc)
+            if: joined = 0 || length(joined) != size || Memory\left_right_count\compare(joined\storage @all[0] size) != 0
+                return: 20
+            raw :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena @all[0] size))
+            graph :@KernelLmx sys.fromLmx(arena raw)
+            if: graph = 0
+                return: 12
+            canonical :@KernelLmx sys.toLmx(arena graph)
+            if: canonical = 0 || length(canonical) != size || Memory\left_right_count\compare(canonical\storage @all[0] size) != 0
+                return: 13
+            slots :[32]@
+            count :size_t MixText\bindings\collect(arena graph @slots[0] 32U)
+            if: count > 32U
+                return: 14
+            size_t: i := 0U, k := 0U
+            while: i < 3U
+                page :@Block (cast: (@Block) pages[i])
+                local :@KernelArena (cast: (@KernelArena) page\arena)
+                standard :@KernelLmx (cast: (@KernelLmx) page\text)
+                want :@char (cast: (@char) source[i])
+                if: length(standard) != Memory\text\measure(want) || Memory\left_right_count\compare(standard\storage want length(standard)) != 0
+                    return: 15
+                saved :@@ page\slots
+                j :size_t 0U
+                while: j < page\count
+                    if: k >= count
+                        return: 16
+                    left :@@ (cast: (@@) saved[j])
+                    right :@@ (cast: (@@) slots[k])
+                    first :@KernelLmx Names\arena_slot\lookup(local left)
+                    second :@KernelLmx Names\arena_slot\lookup(arena right)
+                    if: first = 0 || second = 0 || length(first) != length(second) || Memory\left_right_count\compare(first\storage second\storage length(first)) != 0
+                        return: 17
+                    x :@KernelLmx sys.toLmx(local (cast: (@KernelLmx) left@))
+                    y :@KernelLmx sys.toLmx(arena (cast: (@KernelLmx) right@))
+                    if: x = 0 || y = 0 || length(x) != length(y) || Memory\left_right_count\compare(x\storage y\storage length(x)) != 0
+                        return: 18
+                    j += 1U
+                    k += 1U
+                i += 1U
+            if: k != count
+                return: 19
+            return: 0
+    ---
+    start:
+        return: int
+        run:
+            doc :@Doc MapPages.book\create()
+            if: doc = 0
+                return: 1
+            pages :[3]@
+            lines :[3]@
+            lines[0] := (cast: (@) "first :[]char \"a{color:red}b{end}\"")
+            lines[1] := (cast: (@) "middle :[]char \"!{color:blue}строка{end}\"")
+            lines[2] := (cast: (@) "last :[]char \"c{note}d\"")
+            i :int 0
+            while: i < 3
+                page :@Block (cast: (@Block) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixTextPage\Block))))
+                bytes :@char (cast: (@char) lines[i])
+                if: page = 0 || MixTextPage\edit\replace(page 0U bytes Memory\text\measure(bytes)) = 0
+                    return: 2
+                pages[i] := page
+                i += 1
+            request :@Edit @(MapTypes\Edit)
+            request\values := request
+            request\items := @pages[0]
+            request\n := 3
+            MapOwnerApply\apply(doc request)
+            if: doc\count != 3 || MapPages.prepare\cursor(doc) = 0
+                return: 3
+            cursor :@Anchor MapCursorCreate\create(doc 1 0)
+            left :@Block (cast: (@Block) pages[0])
+            right :@Block (cast: (@Block) pages[2])
+            middle :@Block (cast: (@Block) pages[1])
+            leftSlots :@@ left\slots
+            rightSlots :@@ right\slots
+            if: left\count != 2U || right\count != 1U
+                return: 4
+            first :@ leftSlots[0]
+            last :@ rightSlots[0]
+            choices :[6]@
+            choices[0] := (cast: (@) "middle :[]char \"!без меток\"")
+            choices[1] := (cast: (@) "middle :[]char \"!е{color:green}🙂{end}ё\"")
+            choices[2] := (cast: (@) "middle :[]char \"!{a}{b}в{end:a}{end}\"")
+            choices[3] := (cast: (@) "middle :[]char \"!{outer: {inside} text}\"")
+            choices[4] := (cast: (@) "middle :[]char \"!\"")
+            choices[5] := (cast: (@) "middle :[]char \"!{note}\"")
+            i := 0
+            while: i < 132
+                next :@char (cast: (@char) choices[i % 6])
+                revision :int doc\revision
+                # Keep the declaration and quotes. Change only the value.
+                previous :@char (cast: (@char) lines[1])
+                begin :size_t Memory\text\measure("middle :[]char \"!")
+                end :size_t Memory\text\measure(previous) - 1U
+                amount :size_t Memory\text\measure(next) - begin - 1U
+                if: MixTextOwner\splice\apply(doc cursor revision begin end next + begin amount) = 0
+                    c.fprintf(c.stderr "failed edit %d\n" i)
+                    return: 5
+                lines[1] := (cast: (@) next)
+                if: i % 6 = 0
+                    if: MixTextOwner\splice\apply(doc cursor doc\revision begin + 1U begin + 1U next 1U) != 0
+                        return: 28
+                if: doc\revision != revision + 1 || doc\published != doc\revision || doc\count != 3
+                    return: 6
+                if: left\generation != 1U || right\generation != 1U || left\slots != leftSlots || right\slots != rightSlots || leftSlots[0] != first || rightSlots[0] != last
+                    return: 7
+                full :@KernelArena Arena\chunk_size\create(4096U)
+                if: full = 0 || Types\arena_to_int\start(full) != 0
+                    return: 8
+                result :int MixPageCheck\compare\full(doc @pages[0] @lines[0] full)
+                if: Arena\arena\release(full) != 0
+                    return: 9
+                if: result != 0
+                    return: result
+                i += 1
+            current :int doc\revision
+            # The supplied range must not run beyond the page.
+            if: MixTextOwner\splice\apply(doc cursor current 0U 4096U 0 0U) != 0
+                return: 27
+            original :@ middle\graph
+            oldSlots :@@ middle\slots
+            bad :@char "x == 1"
+            if: MixTextOwner\edit\replace(doc cursor current bad Memory\text\measure(bad)) != 0
+                return: 21
+            old :@char (cast: (@char) choices[0])
+            if: MixTextOwner\edit\replace(doc cursor 1 old Memory\text\measure(old)) != 0
+                return: 22
+            same :@char (cast: (@char) lines[1])
+            if: MixTextOwner\edit\replace(doc cursor current same Memory\text\measure(same)) = 0
+                return: 23
+            other :@char "middle  :[]char \"different spacing\""
+            if: MixTextOwner\edit\replace(doc cursor current other Memory\text\measure(other)) != 0
+                return: 29
+            # On 220 an empty []char initializer loses its quotes in
+            # canonical output. Do not silently change the page offsets.
+            empty :@char "middle :[]char \"\""
+            if: MixTextOwner\edit\replace(doc cursor current empty Memory\text\measure(empty)) != 0
+                return: 30
+            if: middle\graph != original || oldSlots != middle\slots || doc\revision != current || doc\txDepth != 0
+                return: 24
+            i := 0
+            while: i < 3
+                if: MixTextPage\block\close((cast: (@Block) pages[i])) = 0
+                    return: 25
+                i += 1
+            MapPages.storage\close()
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 26

@@ -19,7 +19,6 @@ MixRoute:
             if: c.getenv("LMX_WWM_TREE") = 0 || c.cJSON_IsTrue(MixWire.field\get(result "ok")) = 0
                 return: result
             c.cJSON_AddStringToObject(result "owner" s\name)
-            c.cJSON_AddNumberToObject(result "mask" 3)
             return: MixBranch.reply\pathOf(MixBranch.address\spell(doc -1 base) result)
     member:
         s :@Service
@@ -158,7 +157,6 @@ MixRoute:
             else:
                 if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
                     c.cJSON_AddStringToObject(result "owner" s\name)
-                    c.cJSON_AddNumberToObject(result "mask" 3)
             return: MixWire.local\reply(id result)
     walk:
         s :@Service
@@ -231,7 +229,6 @@ MixRoute:
             result :@c.cJSON MixCursor.operation\apply(doc 0 peer route op args)
             if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
                 c.cJSON_AddStringToObject(result "owner" s\name)
-                c.cJSON_AddNumberToObject(result "mask" 3)
             return: MixWire.local\reply(id result)
     action:
         s :@Service

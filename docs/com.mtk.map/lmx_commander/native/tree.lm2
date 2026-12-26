@@ -17,7 +17,7 @@ NcTree:
         nextFocus :int 0
         position :int 0
         revision :int 0
-        mask :int 0
+        mask :int -1
         sealed :int 0
         history :int 0
         input :@char 0
@@ -39,7 +39,7 @@ NcTree:
             State\sealed := 0
             State\history := 0
             State\position := 0
-            State\mask := 0
+            State\mask := -1
             State\revision := 0
     panel:
         return: int
@@ -275,7 +275,9 @@ NcTree:
             cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
             owner :@char field\text(doc "owner")
             mask :int NcShared\number\get(doc "mask" 7)
-            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (phase != 4 && (owner = 0 || mask < 0))
+            rights :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "mask")
+            sealed :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "sealed"))
+            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (phase != 4 && (owner = 0 || ((sealed || rights != 0) && mask < 0)))
                 c.cJSON_Delete(doc)
                 return: reply\lost()
             State\history := (phase = 4)
@@ -313,7 +315,8 @@ NcTree:
             NcApi\field\text("path" State\path)
             NcApi\field\text("owner" field\text((cast: (@c.cJSON) State\doc) "owner"))
             NcApi\number\add("revision" State\revision)
-            NcApi\number\add("mask" State\mask)
+            if: State\mask >= 0
+                NcApi\number\add("mask" State\mask)
             NcApi\number\add("position" State\position)
             NcApi\field\text("cellsJson" text)
             c.cJSON_free(text)
@@ -367,7 +370,10 @@ NcTree:
                     footer := "H Previous   R Current   Backspace Up   Esc Close"
                 else:
                     owner :@char field\text(doc "owner")
-                    c.snprintf(buf 8448U "Owner %s   Revision %d   Rights %d" owner State\revision State\mask)
+                    if: State\mask < 0
+                        c.snprintf(buf 8448U "Owner %s   Revision %d" owner State\revision)
+                    else:
+                        c.snprintf(buf 8448U "Owner %s   Revision %d   Rights %d" owner State\revision State\mask)
                     footer := "Enter Open   Backspace Up   R Refresh   Esc Close"
                 NcConsole\line\put(1 0 width 46 buf)
                 if: State\history = 0 && State\cursor != 0

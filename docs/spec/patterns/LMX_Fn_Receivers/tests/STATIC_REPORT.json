@@ -3,14 +3,14 @@
   "lmx_runtime_executed": false,
   "combined_file": "LMX_Receivers.lmx",
   "source_parts": 54,
-  "source_lines": 11123,
+  "source_lines": 11131,
   "requested_receivers": 216,
   "canonical_variants": 228,
   "uploaded_export_migrations": 212,
   "catalog_status_counts": {
     "BODY_WITH_BRIDGE": 216
   },
-  "active_root_definitions": 650,
+  "active_root_definitions": 651,
   "disabled_catalog_skeletons": [],
   "intentional_external_providers": [
     "FxKernel"

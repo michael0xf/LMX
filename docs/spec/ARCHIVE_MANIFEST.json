@@ -9058,8 +9058,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
-      "bytes": 393213,
-      "sha256": "00833b98ce0f9e57d0ec2e809f5f8bb4ad1613389b2fd7017dde619a81dfe530"
+      "bytes": 393351,
+      "sha256": "b62e93c243d6a2afd887a9e1713eaae63f03c949c5727c322c787f21821a8401"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/MANIFEST.json",
@@ -9288,8 +9288,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/operation_forms.lmx",
-      "bytes": 1673,
-      "sha256": "c4f3aea8fe68a9ebb23d86951bc828f454332395a3fc4ceda1054dd69ae6dd9f"
+      "bytes": 1811,
+      "sha256": "77358a2b9f586c95fe6bc54985137f146fcebcca3c502d4d536bd4b1a663f277"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/operator_registration.lmx",
@@ -9419,7 +9419,7 @@
     {
       "path": "patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
       "bytes": 1701,
-      "sha256": "b951d574575cf266c6c69662d6c0cea7a29873a54216cf65655962b4fed29e19"
+      "sha256": "ca882daeaa6143ac7cda46e8c5ac761950178b15f8edf01c76a6d065d600868b"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json",
@@ -9453,8 +9453,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/effect_contracts.json",
-      "bytes": 68190,
-      "sha256": "4a332500c366dceb8079e25d8c83467576f4d3fdb1bf2461bb34c5addbfac5b7"
+      "bytes": 68673,
+      "sha256": "4eb29b7aa9b0c15ef39037a760fe3c0cf5c1edcdae67ebe2377a47f0b2166d19"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/effect_formatting_review.json",
@@ -9869,7 +9869,7 @@
     {
       "path": "patterns/LMX_Fn_Receivers/tests/standard_objects_source_review.json",
       "bytes": 5444,
-      "sha256": "a9e894d8e873becbcbb2aa7b44e77e24597545054ffe7339d5c59145572162cd"
+      "sha256": "4f7cf338c5040aa0cd396ca8aa6247f860e2df209bb352a4c3528477989d1e57"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/standard_text_numeric_cases.json",
@@ -9908,13 +9908,13 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py",
-      "bytes": 12519,
-      "sha256": "a762e6c6558451061b7a0d09eb7766e02836dd370d2fe4c1b2b825a1ea491124"
+      "bytes": 12673,
+      "sha256": "a8fe422a8844979cc9792122ce840c9a8a6ea8b1d98d6cd2aa794c79a8e202ba"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tools/check_standard_objects.py",
-      "bytes": 3692,
-      "sha256": "3fe44bc3b10f4e098d07456ee7e5b9b8663cefe093cadeb84760789c1672f477"
+      "bytes": 3920,
+      "sha256": "35cb1f4c871b07b51bfb378457d28ad1dfd8386ea3a3627bebc1e8f30d592c49"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tools/check_static.py",

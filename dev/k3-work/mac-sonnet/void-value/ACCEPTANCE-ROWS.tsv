@@ -1,0 +1,3 @@
+return_type_word	return_type_word.lm2	ReturnTypeWord\run	0	`return: int` in a called body without a described result returns with no value
+refused_no_result	refused_no_result.lm2	RefusedNoResult\run	0	a call that gives no value is refused where a value is due, by words
+interpreter_return_type_word	interpreter_return_type_word.lm2	InterpreterReturnTypeWord\run	0	the same in the interpreter

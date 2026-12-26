@@ -2,9 +2,11 @@
 """Items 6 and 7 of opus's findings (dev/k3-work/opus/FINDS-RULES-20261226.md; cloud-fable-3 TO-OPUS.md, 26 December 2026),
 on kernel 222 (80b4601155). Independent of the form 1 patch (different hunks).
 
-7. The implicit failure `interpreter` (LMX_semantics :1849, :1852): the eight refusals `a dereference of a null pointer` of the
-   path walks become the failure that an index past the end already raises; an integer division or remainder by the integer
-   zero, which the folder has no value for, raises it too (the refusal `an operation with no value` is kept for the rest).
+7. The implicit failure `interpreter` (LMX_semantics :1849, :1852): one place raises it, `state_failure_to_int\\raised(state rule)`,
+   called from the twenty refusals `a dereference of a null pointer` (reads and writes alike) and from the integer division or
+   remainder by the integer zero (`an operation with no value` before). The words of the rule travel with the failure
+   (state\\failure_rule). A failure that no catch takes ends the method that was started with those words, as before; the
+   index failures keep their own (0 words). A catch of `interpreter:` takes the failure as before.
 6. The places of a catch (LMX_semantics :1834, :1859): a group declared in the catch's DATA (`int: code extra`) counts its
    members in their order, as an ordinary call counts a group's inputs. Both roads: the interpreter's catch filling and the
    translator's place of a catch (Walk state_container_number_to_ref_ref).
@@ -16,8 +18,10 @@ import pathlib
 import sys
 
 kernel = pathlib.Path(sys.argv[1])
+layout_path = kernel / "layout.lm2"
 interp_path = kernel / "interpreter.lm2"
 walk_path = kernel / "walk.lm2"
+layout = layout_path.read_text(encoding="utf-8")
 interp = interp_path.read_text(encoding="utf-8")
 walk = walk_path.read_text(encoding="utf-8")
 
@@ -28,21 +32,54 @@ def expect(text, anchor, count, label):
         sys.exit(f"{label}: anchor found {found} times; expected {count}")
 
 
-# ---- 7a: the path walks' null refusals become the implicit failure (the eight sites)
-NULL_OLD = 'Interpreter\\state_rule_to_int\\refuse(state "a dereference of a null pointer")'
-NULL_NEW = "Interpreter\\state_failure_to_int\\raised(state)"
-expect(interp, NULL_OLD, 8, "null dereference refusals")
-interp = interp.replace(NULL_OLD, NULL_NEW)
+# ---- the state field (layout.lm2): the words of the rule that raised the implicit failure
+expect(layout, "            thrown :@KernelLmx\n", 1, "thrown field")
+layout = layout.replace(
+    "            thrown :@KernelLmx\n",
+    "            thrown :@KernelLmx\n"
+    "            # the words of the rule that raised the implicit failure `interpreter`, 0 where none did: a failure that no catch takes ends with them (LMX_semantics :1852)\n"
+    "            failure_rule :@char\n")
 
-# ---- 7b: an integer division or remainder by the integer zero: the implicit failure (before the refusal without a value)
+# ---- the one place that raises it: state_failure_to_int\raised takes the rule's words
+expect(interp, "        state_failure_to_int:\n            state :@InterpreterState\n            return: int\n", 1, "raiser signature")
+interp = interp.replace(
+    "        state_failure_to_int:\n            state :@InterpreterState\n            return: int\n",
+    "        state_failure_to_int:\n            state :@InterpreterState\n            rule :@char\n            return: int\n")
+expect(interp, "                state\\thrown := named\n                return: Interpreter\\flows\\thrown\n", 1, "raiser body")
+interp = interp.replace(
+    "                state\\thrown := named\n                return: Interpreter\\flows\\thrown\n",
+    "                state\\thrown := named\n                state\\failure_rule := rule\n                return: Interpreter\\flows\\thrown\n")
+
+# the existing calls (the index and length failures) keep their own words: none
+OLD_CALL = "Interpreter\\state_failure_to_int\\raised(state)"
+expect(interp, OLD_CALL, 7, "existing raised calls")
+interp = interp.replace(OLD_CALL, "Interpreter\\state_failure_to_int\\raised(state (cast: (@char) 0))")
+
+# the twenty null refusals of the path walks become the raise, with their words
+NULL_OLD = 'Interpreter\\state_rule_to_int\\refuse(state "a dereference of a null pointer")'
+expect(interp, NULL_OLD, 20, "null dereference refusals")
+interp = interp.replace(NULL_OLD, 'Interpreter\\state_failure_to_int\\raised(state "a dereference of a null pointer")')
+
+# an integer division or remainder by the integer zero: the raise (before the refusal without a value)
 DIV_OLD = ("                        if: kept = 0\n"
            "                            return: Interpreter\\state_rule_to_int\\refuse(state \"an operation with no value\")\n")
 DIV_NEW = ("                        # an integer division or remainder by the integer zero is an operation error in a correct graph: the implicit failure `interpreter` (LMX_semantics :1852)\n"
            "                        if: (Static\\arena_name_to_int\\operator(arena sign\\name) = Static\\operators\\divide || Static\\arena_name_to_int\\operator(arena sign\\name) = Static\\operators\\remainder) && right != 0 && right\\floating = 0 && right\\magnitude = 0ULL\n"
-           "                            return: Interpreter\\state_failure_to_int\\raised(state)\n"
+           "                            return: Interpreter\\state_failure_to_int\\raised(state \"an operation with no value\")\n"
            + DIV_OLD)
 expect(interp, DIV_OLD, 1, "division refusal")
 interp = interp.replace(DIV_OLD, DIV_NEW)
+
+# the root: a failure that no catch takes ends the started method with the words of its rule (the implicit failure only)
+ROOT_OLD = ('                            flow := Interpreter\\state_rule_to_int\\refuse(state "a failure that no caller handles left the method that was started")\n')
+ROOT_NEW = ("                            # the implicit failure keeps the words of the rule that raised it, as a run without a catch had them (LMX_semantics :1852)\n"
+            "                            named_failure :@KernelLmx Names\\arena_bytes_count\\intern(state\\arena \"interpreter\" 11U)\n"
+            "                            if: state\\thrown = named_failure && state\\failure_rule != 0\n"
+            "                                flow := Interpreter\\state_rule_to_int\\refuse(state state\\failure_rule)\n"
+            "                            else:\n"
+            "                                flow := Interpreter\\state_rule_to_int\\refuse(state \"a failure that no caller handles left the method that was started\")\n")
+expect(interp, ROOT_OLD, 1, "root refusal")
+interp = interp.replace(ROOT_OLD, ROOT_NEW)
 
 # ---- 6a: the interpreter's catch filling walks the places in order, a group's members among them
 SEG_START_MARK = "            # the values of the failure in the places that the DATA of its catch declares, in their order"
@@ -80,7 +117,6 @@ segment = segment.replace(LOOP_END_OLD, LOOP_END_NEW)
 segment = segment.replace("cells + at", "cell")
 interp = interp[:seg_start] + segment + interp[seg_end:]
 
-# the helper: the cell of the place number `at` (from 0) in a catch container, a group's members in its place
 HELPER = ("        # the cell of the place number `at` (from 0) in the DATA of a catch container: its declarations and records, a group's members in the group's place (LMX_semantics :1834, :1859); 0 after the last\n"
           "        state_container_place_to_ref_cell:\n"
           "            state :@InterpreterState\n"
@@ -146,6 +182,7 @@ WALK_NEW = ("                while: at < length(container)\n"
 expect(walk, WALK_OLD, 1, "translator catch place loop")
 walk = walk.replace(WALK_OLD, WALK_NEW)
 
+layout_path.write_text(layout, encoding="utf-8")
 interp_path.write_text(interp, encoding="utf-8")
 walk_path.write_text(walk, encoding="utf-8")
 print("applied items 6 and 7 to", kernel)

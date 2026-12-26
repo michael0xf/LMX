@@ -66,3 +66,24 @@ Patch on kernel 222: `form1-on-222.patch` in this folder (layout.lm2 and interpr
 ## Acceptance of form 1 (26 December 2026)
 
 Forty neighbours (cases with an assignment inside parentheses, the first of every two of the 89 candidates; cases-neighbours.txt) run through `mac_acceptance.sh` on the patched product: 40 of 40 PASS, none ran with another exit, none refused by the tool (build/mac-haiku/f1/acc).
+
+## Items 6 and 7 (opus, 26 December 2026), on kernel 222
+
+Patch: `dev/k3-work/mac-haiku/interp-forms/apply_catch_items.py` (scratch copy build/mac-haiku/f2/patched). One raiser `state_failure_to_int\raised(state rule)` with the rule's words kept in `state\failure_rule`; the twenty null sites and the integer division or remainder by zero call it; the root ends an uncaught `interpreter` failure with those words, so a run without catch keeps the old words (rows 17, 58, 74, 158, 159 stay unchanged). Catch places count a group's members on both roads (interpreter `state_container_place_to_ref_cell\of`; translator `state_container_number_to_ref_ref\place`).
+
+Rows: `make_catch_test.py` adds eight rows to the interpreter check (catch: interpreter: for the division, the compound division, the division in a method, the null read and write, the index control; the group catch of the cloud-fable-3 letter and its control of two single declarations).
+
+Base product (before): the catch rows that catch the failure fail with «an operation with no value»; the run exits 1 (build/mac-haiku/f2/rows-base.log).
+
+### Status of items 6 and 7 (26 December 2026, evening): NOT closed
+- Interpreter, patched copy (`apply_catch_items.py`, generations equal), interpreter check on the eight new rows, from the
+  diagnostic runs (full output, not the truncated log): rows `catch: interpreter:` for the division (row 1), the compound
+  division (row 2), the null read (row 4) and the null write (row 5) fail; the index control (row 6) fails too; the group
+  catch `int: code extra` (row 7) fails; the two single declarations (row 8) pass. The division inside a method (row 3) passes,
+  but the caller sets 0 itself, so it proves nothing.
+- Translator road: the group catch (`int: code extra`) and two probes (one member `int: code` with one value; two members
+  with one value) are refused with «a failure carries more values than its catch has places» (code 11). The group branch in
+  `state_container_number_to_ref_ref\place` (walk.lm2) is not reached for them.
+- Earlier statement that rows 7 and 8 passed came from `run_case_long.py`, which cuts the program output at 800 characters;
+  `block-l2/run_case_full.py` keeps the whole output in `program.out`. Use it for counts.
+- Base is now 223 (`b194e2387`, opus): the patch was made on 222 (`80b4601155`) and must be redone on 223.

@@ -43,7 +43,7 @@ immutable:
             root:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
                 if: arena != 0
-                    product :@KernelLmx Types\arena_to_ref_KernelArena\canonical(arena)\program_graph
+                    product :@KernelLmx arena\program_graph
                     if: product != 0
                         return: product
                 return: Calls\lexical_graph\root(lexical)

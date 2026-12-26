@@ -58,23 +58,23 @@ immutable:
                 if: row = 0U
                     if: column = 0
                         return: "__atomic_load_4"
-                    return: "!defined(__GNUC__) || defined(__clang__)"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
                 if: row = 1U
                     if: column = 0
                         return: "__atomic_load_8"
-                    return: "!defined(__GNUC__) || defined(__clang__)"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
                 if: row = 2U
                     if: column = 0
                         return: "__atomic_store_4"
-                    return: "!defined(__GNUC__) || defined(__clang__)"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
                 if: row = 3U
                     if: column = 0
                         return: "__atomic_store_8"
-                    return: "!defined(__GNUC__) || defined(__clang__)"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
                 if: row = 4U
                     if: column = 0
                         return: "__atomic_exchange_4"
-                    return: "!defined(__GNUC__) || defined(__clang__)"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
                 return: 0
             ---
         ---

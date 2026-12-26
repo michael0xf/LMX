@@ -13,7 +13,7 @@ from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from check_collaboration import KEYS, session, span, tree
+from mix_session import KEYS, session, span, tree
 from check_restart import owner
 from test_keys import client_exe, make_keys, system_env
 

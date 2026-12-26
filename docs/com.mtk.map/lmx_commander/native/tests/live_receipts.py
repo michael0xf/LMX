@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 
 from live import view, visible
 from machine_console import Terminal
-from check_collaboration import KEYS, session
+from mix_session import KEYS, session
 from check_editor import END, F2, TREE, press
 from test_keys import commander_client
 

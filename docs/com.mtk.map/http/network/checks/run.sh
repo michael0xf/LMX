@@ -1,0 +1,29 @@
+#!/bin/sh
+# From the repository root. Build once; each test gets its own process and data.
+set -eu
+[ "$#" -ge 3 ] || { echo 'checks/run.sh TOOL NEW_DIRECTORY TREE [CASE ...]' >&2; exit 2; }
+tool=$1
+out=$2
+tree=$(cd "$(dirname "$3")" && pwd -P)/$(basename "$3")
+shift 3
+base=$(dirname "$tree")
+if [ "$(basename "$base")" = product ]; then base=$(dirname "$base"); fi
+client=$tree
+if [ "$(basename "$base")" = tree ] && [ -x "$base/../client/lmx" ]; then
+    client=$base/../client/lmx
+fi
+here=$(cd "$(dirname "$0")" && pwd)
+sh lmx-dev/libraries/check/build.sh "$tool" "$out" "$(cat "$here/program.lm2")" "$here/mix.lm2"
+[ "$#" -gt 0 ] || set -- presence undo roles proposals text
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' INT TERM HUP
+export CHECK_EXE="$tree" CHECK_CLIENT="$client"
+n=0
+for name in "$@"; do
+    case "$name" in ''|*[!a-z0-9_]*) echo "Invalid case name $name" >&2; exit 2;; esac
+    n=$((n + 1))
+    echo "Mix $name"
+    mkdir "$work/$n"
+    CHECK_WORK="$work/$n" "$out/product/lmx" < "$here/$name.jsonl"
+done

@@ -3,7 +3,7 @@ from contextlib import contextmanager
 import json
 from subprocess import PIPE, Popen
 
-from check_collaboration import KEYS, same, session, span, tree
+from mix_session import KEYS, same, session, span, tree
 from test_keys import client_exe, line, system_env
 
 

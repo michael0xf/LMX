@@ -4,7 +4,7 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
-from check_collaboration import same, session, span, tree
+from mix_session import same, session, span, tree
 from test_keys import system_env
 
 

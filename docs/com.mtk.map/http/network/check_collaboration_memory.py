@@ -5,7 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-from check_collaboration import same, tree
+from mix_session import same, tree
 from check_collaboration_link import Run, TOKENS, rss_kib
 from check_restart import call
 

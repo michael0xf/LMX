@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zlib import crc32
 
-from check_collaboration import tree
+from mix_session import tree
 from check_collaboration_link import Run, TOKENS
 from check_restart import call
 

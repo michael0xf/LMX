@@ -3,7 +3,7 @@ from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check_collaboration import same, span, tree
+from mix_session import same, span, tree
 from check_collaboration_link import Run, TOKENS
 from check_restart import call
 

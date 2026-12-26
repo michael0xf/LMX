@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 from threading import Event
 from zlib import crc32
 
-from check_collaboration import Session, session
+from mix_session import Session, session
 from test_keys import system_env
 
 

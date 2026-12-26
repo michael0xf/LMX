@@ -25,7 +25,7 @@ python3 -B - "$out/tree/product/lmx" <<'PY'
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
-from check_collaboration import session, tree
+from mix_session import session, tree
 
 exe = tree()
 with TemporaryDirectory() as work:

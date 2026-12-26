@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from machine_console import ENTER, Terminal
 from check_editor import TREE, DOWN, END, ESC, F2, F4, press, visible
-from check_collaboration import KEYS, session
+from mix_session import KEYS, session
 from check_collaboration_agent import agent
 from live_history import history
 from test_keys import commander_client

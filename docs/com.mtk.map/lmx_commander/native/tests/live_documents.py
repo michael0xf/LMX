@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 from live import F7, F8, F9, visible
 from machine_console import ENTER, Terminal
-from check_collaboration import KEYS, session
+from mix_session import KEYS, session
 from check_editor import END, ESC, F2, F4, TREE, press
 from test_keys import commander_client
 

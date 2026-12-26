@@ -4,7 +4,7 @@ import sys
 
 from live import BACK, view, visible
 from machine_console import Terminal
-from check_collaboration import KEYS, same, session
+from mix_session import KEYS, same, session
 from check_collaboration_relay import relay
 from check_editor import END, ESC, F2, press
 

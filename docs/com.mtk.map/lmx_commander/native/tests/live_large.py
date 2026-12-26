@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from machine_console import ENTER, Terminal
-from check_collaboration import KEYS, session
+from mix_session import KEYS, session
 from check_editor import ESC, F2, F4, F5, TREE, press, visible, wait_frame
 from live import F7, F9, UNDO, view
 from live_files import CLEAR, F3

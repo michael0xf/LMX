@@ -10,7 +10,7 @@ from subprocess import run
 import sys
 from tempfile import TemporaryDirectory
 
-from check_collaboration import same, span
+from mix_session import same, span
 from check_collaboration_link import Run, TOKENS
 from check_restart import call
 

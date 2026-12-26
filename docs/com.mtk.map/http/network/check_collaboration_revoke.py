@@ -4,7 +4,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 import os
 
-from check_collaboration import KEYS, session, span, tree
+from mix_session import KEYS, session, span, tree
 from check_restart import call, owner
 from test_keys import system_env
 

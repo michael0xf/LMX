@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import agent
-from check_collaboration import KEYS, session
+from mix_session import KEYS, session
 from test_keys import client_exe, line
 
 

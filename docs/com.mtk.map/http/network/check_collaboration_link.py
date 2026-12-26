@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory, TemporaryFile
 from time import monotonic, sleep
 from zlib import crc32
 
-from check_collaboration import KEYS, EDITORS, same, span
+from mix_session import KEYS, EDITORS, same, span
 from check_collaboration_relay import DURABLE, relay
 from check_restart import call
 from test_keys import client_exe, line, system_env

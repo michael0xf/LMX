@@ -7,7 +7,7 @@ from time import monotonic
 
 from live import BACK, F7, F8, REDO, UNDO, UP, view
 from machine_console import Terminal
-from check_collaboration import EDITORS, KEYS, same, session
+from mix_session import EDITORS, KEYS, same, session
 from check_collaboration_agent import agent
 from check_editor import DOWN, END, ESC, F2, press
 

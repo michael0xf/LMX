@@ -11,7 +11,7 @@ from subprocess import run
 from tempfile import TemporaryDirectory
 from zlib import crc32
 
-from check_collaboration import EDITORS, session, span
+from mix_session import EDITORS, session, span
 from test_keys import system_env
 
 

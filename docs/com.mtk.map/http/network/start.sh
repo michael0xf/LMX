@@ -11,8 +11,10 @@ for exe in "$tree" "$build"/business/orders/product/lmx "$build"/business/stock/
 done
 unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_TREE_TOKEN LMX_WWM_TREE \
     LMX_MIX_MODE LMX_MIX_KEYS LMX_MIX_DATA LMX_MIX_PORT LMX_MIX_IP \
-    LMX_WWM_SEALED LMX_WWM_PEERS LMX_WWM_LINKS LMX_WWM_PARENT
+    LMX_WWM_SEALED LMX_WWM_PEERS LMX_WWM_LINKS LMX_WWM_PARENT \
+    LMX_TREE_JOURNAL_KEYS LMX_TREE_JOURNAL_DATA
 ip=127.0.0.1
+root_ip=${LMX_TREE_DEMO_IP:-$ip}
 base=$(mktemp -d /tmp/lmx-tree.XXXXXXXX)
 children=
 cleanup() {
@@ -53,7 +55,7 @@ start_node() {
                LMX_WWM_LINKS="$4" LMX_WWM_PORT=0 LMX_WWM_BIND="$ip"
         case "$1" in
             orders|stock) exec "$build/business/$1/product/lmx" ;;
-            root) export LMX_WWM_SEALED=secure ;;
+            root) export LMX_WWM_SEALED=secure LMX_WWM_BIND="$root_ip" ;;
         esac
         export LMX_TREE_MODE=node LMX_WWM_TREE=1
         exec "$tree"
@@ -63,7 +65,7 @@ start_node() {
     ready "$1" "$node_pid"
 }
 admin() {
-    LMX_TREE_MODE=admin LMX_TREE_IP=$ip LMX_TREE_PORT=$1 LMX_TREE_TOKEN=$2 "$tree"
+    LMX_TREE_MODE=admin LMX_TREE_IP=${3:-$ip} LMX_TREE_PORT=$1 LMX_TREE_TOKEN=$2 "$tree"
 }
 # Validate startup replies without logging private data.
 confirmed() {
@@ -130,7 +132,7 @@ links="orders=$ip:$orders/$to_orders,stock=$ip:$stock/$to_stock,secure=$ip:$secu
 start_node root "$root_owner" "editor=$editor" "$links"
 root=$port
 root_pid=$node_pid
-admin "$root" "$root_owner" <<'ROOT' | confirmed 4 root
+admin "$root" "$root_owner" "$root_ip" <<'ROOT' | confirmed 4 root
 {"id":"linkOrders","op":"attach","target":"orders"}
 {"id":"linkStock","op":"attach","target":"stock"}
 {"id":"linkSecure","op":"attach","target":"secure"}
@@ -138,7 +140,7 @@ admin "$root" "$root_owner" <<'ROOT' | confirmed 4 root
 ROOT
 
 # Data only. Do not execute the build path or credentials as shell source.
-printf '%s\n' "$build" "$root" "$secure" "$editor" >"$base/settings"
+printf '%s\n' "$build" "$root" "$secure" "$editor" "$root_ip" >"$base/settings"
 chmod 600 "$base/settings"
 for launcher in commander-1 commander-2 agent; do
     cat >"$base/$launcher" <<'CLIENT'
@@ -150,8 +152,9 @@ base=$(cd "$(dirname "$0")" && pwd)
     IFS= read -r LMX_TREE_PORT
     IFS= read -r LMX_MIX_PORT
     IFS= read -r LMX_TREE_TOKEN
+    IFS= read -r LMX_TREE_IP
 } <"$base/settings"
-export LMX_TREE_PORT LMX_TREE_TOKEN LMX_MIX_PORT LMX_TREE_IP=127.0.0.1 LMX_MIX_IP=127.0.0.1
+export LMX_TREE_PORT LMX_TREE_TOKEN LMX_MIX_PORT LMX_TREE_IP LMX_MIX_IP=127.0.0.1
 export LMX_TREE_CLIENT="$build/tree/product/lmx" LMX_MIX_CLIENT="$build/tree/product/lmx"
 unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_MIX_MODE LMX_MIX_KEYS LMX_MIX_DATA
 case "${0##*/}" in
@@ -164,7 +167,7 @@ exec "$build/commander/lmx_commander"
 CLIENT
     chmod 700 "$base/$launcher"
 done
-printf 'Mix ready at %s:%s\n' "$ip" "$root"
+printf 'Mix ready at %s:%s\n' "$root_ip" "$root"
 printf 'In two other terminals run these commands, then press Alt+N in each Commander:\n'
 printf '  sh %s/commander-1\n  sh %s/commander-2\n' "$base" "$base"
 printf 'Agent on stdin (one JSON object per line): sh %s/agent\n' "$base"

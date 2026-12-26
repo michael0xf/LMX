@@ -1,0 +1,11 @@
+include: "<port_tree_client.h>"
+
+MixPeer:
+    remote:
+        ip :@char
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
+            return: c.lmx_tree_http(ip port token body)

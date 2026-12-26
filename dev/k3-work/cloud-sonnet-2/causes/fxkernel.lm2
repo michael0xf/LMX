@@ -1,0 +1,6 @@
+Probe:
+    source :@ 0
+    return: @
+    run:
+        return: FxKernel\arrayInfo(source := source)
+Probe\run()

@@ -1,0 +1,7 @@
+Probe:
+    return: @
+    run:
+        out :@ (copy(()))
+        sys.resize(out 1)
+        return: out
+Probe\run()

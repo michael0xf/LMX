@@ -1,0 +1,11 @@
+# road: interpreter
+Twice:
+    a :int
+    return: int
+    run:
+        return: a * 2
+Check:
+    return: int
+    run:
+        chosen :@ @(Twice\run)
+        return: chosen(21)

@@ -1,0 +1,11 @@
+Less:
+    int: element needle
+    return: int
+    run:
+        return: element < needle
+Check:
+    return: int
+    run:
+        items :[]int [1 2 2 2 7]
+        FxLowerBound\lowerBound(items 2 @(Less\run))
+        return: 0

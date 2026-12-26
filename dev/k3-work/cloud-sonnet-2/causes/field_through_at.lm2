@@ -1,0 +1,12 @@
+State:
+    n :int 3
+Read:
+    state :@
+    return: int
+    run:
+        return: state\n
+Probe:
+    return: int
+    run:
+        return: Read\run(@State)
+Probe\run()

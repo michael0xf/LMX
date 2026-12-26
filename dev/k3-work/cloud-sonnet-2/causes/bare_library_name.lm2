@@ -1,0 +1,5 @@
+Probe:
+    return: @
+    run:
+        return: range(0 3)
+Probe\run()

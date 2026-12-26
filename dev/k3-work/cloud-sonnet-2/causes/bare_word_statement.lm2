@@ -1,0 +1,14 @@
+Lists:
+    kernel:
+        Stop
+Work:
+    return: int
+    run:
+        throws: copy(@(Lists\kernel))
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Work\run()
+        catch: Stop: return: 1
+Probe\run()

@@ -1,0 +1,13 @@
+# case	wrapper	files (from docs/spec)
+100f	cases/10/100f.call.lm2	patterns/10_algorithms/examples/lmx/100_lower_bound.lm3
+100p	cases/10/100p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/100_lower_bound.lm3
+101f	cases/10/101f.call.lm2	patterns/10_algorithms/examples/lmx/101_breadth_first_search.lm3 patterns/10_algorithms/examples/lmx/common/101_breadth_first_search.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+101p	cases/10/101p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/101_breadth_first_search.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+102f	cases/10/102f.call.lm2	patterns/10_algorithms/examples/lmx/102_topological_sort.lm3 patterns/10_algorithms/examples/lmx/common/102_topological_sort.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+102p	cases/10/102p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/102_topological_sort.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+103f	cases/10/103f.call.lm2	patterns/10_algorithms/examples/lmx/103_union_find.lm3 patterns/10_algorithms/examples/lmx/common/103_union_find.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+103p	cases/10/103p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/103_union_find.lm3 patterns/10_algorithms/examples/lmx/common/103_union_find.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+104f	cases/10/104f.call.lm2	patterns/10_algorithms/examples/lmx/104_edit_distance.lm3 patterns/10_algorithms/examples/lmx/common/104_edit_distance.lm3
+104p	cases/10/104p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/104_edit_distance.lm3
+105f	cases/10/105f.call.lm2	patterns/10_algorithms/examples/lmx/105_dijkstra.lm3 patterns/10_algorithms/examples/lmx/common/105_dijkstra.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3
+105p	cases/10/105p.call.lm2	patterns/10_algorithms/examples/lmx/procedural/105_dijkstra.lm3 patterns/10_algorithms/examples/lmx/common/array.lm3

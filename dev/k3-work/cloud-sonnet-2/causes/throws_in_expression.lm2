@@ -1,0 +1,14 @@
+Stop:
+Work:
+    a :@
+    return: @
+    run:
+        throws: Stop
+        return: a
+Probe:
+    return: int
+    run:
+        @: x := Work\run(0), y := Work\run(Work\run(x))
+        return: 0
+        catch: Stop: return: 9
+Probe\run()

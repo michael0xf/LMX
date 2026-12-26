@@ -54,7 +54,10 @@ lay("builder.lm2", """                slots :@@ (cast: (@@) structure\\storage)
                                     return: labelled_status
                                 if: made_pair = 1
                                     sides[1] := slots[k]
-                                    sys.changeParent((cast: (@KernelLmx) sides[1]) label)
+                                    # only a Structure or a text has a parent: a record of a number is its bytes
+                                    of_made :@KernelTypeFields (cast: (@KernelTypeFields) (Records\\value\\type_of((cast: (@byte) sides[1])))\\storage)
+                                    if: of_made\\family = Types\\arena_to_ref_lmx\\structure(arena) || of_made\\family = Types\\arena_to_ref_lmx\\characters(arena)
+                                        sys.changeParent((cast: (@KernelLmx) sides[1]) label)
                                 slots[k] := whole
                     k := k + 1U
                 i :size_t 0U
@@ -75,6 +78,17 @@ lay("writer.lm2", """                if: kind = Printer\\field\\comment || kind 
                 if: named_value = 0 && (kind = Printer\\field\\comment || kind = Printer\\field\\record || kind = Printer\\field\\declaration || kind = Printer\\field\\string_mark)
                     state\\page\\failed := Writer\\failure\\shape
                     return
+""")
+
+# and a record may stand there: the single form `name :TYPE value` is one operand on the line of the label
+lay("writer.lm2", """                if: role = Writer\\role\\operation || role = Writer\\role\\assigned
+                    return: 0
+""", """                if: role = Writer\\role\\operation && length(form\\node) = 2U
+                    of_sign :@KernelLmx Names\\arena_address\\lookup(state\\page\\arena (cast: (@) form\\node))
+                    if: of_sign != 0 && length(of_sign) = 2U && Printer\\arena_name_word\\equals(state\\page\\arena of_sign ":=") != 0
+                        return: 1
+                if: role = Writer\\role\\operation || role = Writer\\role\\assigned
+                    return: 0
 """)
 
 for name, text in texts.items():

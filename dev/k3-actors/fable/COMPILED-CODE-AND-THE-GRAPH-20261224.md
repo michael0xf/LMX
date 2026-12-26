@@ -1620,3 +1620,24 @@ words when it would be the field's. So native code gives the interpreter's value
    literal for each of the three classes (`outcome\ok = 0`, a floating field, `heldState\top != 0`); a return of a
    declared result; a refusal for arithmetic of two such reads; s3387/01a as written (`message\units > 0`) now 1 on
    both roads. The kernel's ready C byte-equal; the price by speed.
+
+**The author on the conversion at the find (26 Dec, my chat, word for word), to my «принимающее место … преобразует
+найденное значение по обычным правилам книги: между целыми типами сохраняются младшие биты»:** «главное чтобы вы не
+забыли про таблицу конвертаций которая к тому же динамическая и у каждого актора своя».
+So my wording was too fixed. Made exact (D, mine, from the book and conversion_table.lm2, read):
+- the conversion of a found value is a ROUTE of the conversion table of the actor that runs the code — :247 «To
+  convert a primitive, a method uses a permitted route from its actor's conversion table. Without such a route, the
+  conversion is rejected … A cached route must retain the same selection»; the guide 8.2 «Each actor has its own
+  primitive compatibility and conversion table. A child actor inherits the table and can set its own»; :3574 «It
+  is not a process-wide type registry». The built-in rule of integers (:227) is only what holds where the table
+  says nothing else; a converter that the program supplies may check and refuse.
+- machine code is shared by actors and the table is the actor's: the route cannot be chosen at translation. It is
+  chosen at the find, while running, in the arena of the running Thread, by the pair (address of the field's TYPE,
+  address of the stated TYPE) — the kernel's table is kept an arena and indexed by the address of the «from»
+  descriptor (conversion_table.lm2, head). No route, or a forbidden pair: the failure by words.
+- the table changes while running: the kept route holds only while the table is unchanged (the site keeps what the
+  table tells of its state; changed — chosen again). Only a site whose TYPEs differ pays this; the same TYPE is a
+  plain load and asks no table.
+- what the kernel has today: rows «admitted / forbidden»; the receiver of a row (a converter of the program) «is
+  not authored yet» (conversion_table.lm2 :6-7). The find calls it when it exists.
+Slices 5 and 6 are amended so; the book's paragraph names the actor's table.

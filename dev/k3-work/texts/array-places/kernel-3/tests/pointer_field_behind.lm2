@@ -1,0 +1,16 @@
+# the field behind a pointer, `p\nums[1] := 9`
+PointerFieldBehind:
+    import: @layout
+    State:
+        line :@char 0
+        nums :@int 0
+    ---
+    return: int
+    run:
+        nums :[4]int
+        nums[1] := 0
+        p :@State @State
+        p\nums := @nums[0]
+        p\nums[1] := 9
+        return: nums[1]
+end: PointerFieldBehind

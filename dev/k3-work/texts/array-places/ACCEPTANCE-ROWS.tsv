@@ -18,3 +18,9 @@ array_only_read	array_only_read.lm2	ArrayOnlyRead\run	126	an Array that the prog
 array_only_read_pointer	array_only_read_pointer.lm2	ArrayOnlyReadPointer\run	126	the same behind a pointer
 array_changed_by_address	array_changed_by_address.lm2	ArrayChangedByAddress\run	106	a store through the address of an element before the call is seen
 array_changed_in_call	array_changed_in_call.lm2	ArrayChangedInCall\run	27	the method changes the graph by a path: its own Array is that of the entry of the call, the next call sees the change
+pointer_field_line	pointer_field_line.lm2	PointerFieldLine\run	0	`State\line[0] := 0`, a store through a field that points to characters (the probe of Astra-2, b67ecc33af)
+pointer_field_store	pointer_field_store.lm2	PointerFieldStore\run	38	stores and reads by an index through such a field, `+=` among them
+pointer_field_address	pointer_field_address.lm2	PointerFieldAddress\run	6	the address of an element
+pointer_field_behind	pointer_field_behind.lm2	PointerFieldBehind\run	9	the field behind a pointer, `p\nums[1] := 9`
+pointer_field_method	pointer_field_method.lm2	PointerFieldMethod\run	8	a method fills the field and stores through it
+interpreter_pointer_field	interpreter_pointer_field.lm2	InterpreterPointerField\run	0	the same five programs, in the interpreter

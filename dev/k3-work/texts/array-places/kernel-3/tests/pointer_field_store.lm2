@@ -1,0 +1,16 @@
+# stores and reads by an index through such a field, `+=` among them
+PointerFieldStore:
+    import: @layout
+    State:
+        line :@char 0
+        nums :@int 0
+    ---
+    return: int
+    run:
+        nums :[4]int
+        State\nums := @nums[0]
+        State\nums[1] := 7
+        State\nums[0] := 3
+        State\nums[1] += 1
+        return: State\nums[0] * 10 + State\nums[1]
+end: PointerFieldStore

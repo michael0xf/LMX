@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The leak set of 222 over the joined kernel-3 (dev/k3-work/opus/join221/kernel.patch on origin/main): the ten verified edits of the map
+"""The leak set of 222 over kernel 221 (commit 18faae8e54 on main, byte for byte the join of 221 with aimed-last): the ten verified edits of the map
 (R01 x2 l1_graph, R02 walk.lm2 [the 12-line walk patch], X1 l1_unit, X2 l1_receivers, R03 x3 catalogue, R04 x2 reader) and R10 (interpreter.lm2,
 the one cleaning at the end of run). Every old text is checked to occur exactly once in its file as it stands when its edit comes; a refusal writes nothing.
 Usage: python3 -B dev/k3-work/mac-haiku/leak222/apply_222.py KERNEL_DIR   (the kernel/ folder of a copy, the one that holds walk.lm2)
@@ -40,7 +40,16 @@ EDITS = [
      '                if: given = 0\n                    if: state\\template != 0\n                        Operations\\list_to_int\\release(state\\template)\n                    Memory\\address\\free(signs)\n                if: memory_short != 0\n                    return: document\n                if: state\\code = 0 && document\\root != 0\n                    return: document'),
     ('R10', 0, 'interpreter.lm2',
      '                if: arena\\interpreted = 1\n                    arena\\system_end := state\\system_end\n                Memory\\address\\free(state\\structured)\n                Memory\\address\\free(state)\n',
-     '                if: arena\\interpreted = 1\n                    arena\\system_end := state\\system_end\n                Memory\\address\\free(state\\structured)\n                # the one cleaning of every way out of the run (the only return after the state is made is the one below): the pairs that\n                # kept made (each a cell and a frame, read only through state\\codes of this run), the array of the codes, the cells that bound\n                # keeps, and the value of supplied\n                pieces :size_t 0U\n                while: pieces < state\\codes_count\n                    Memory\\address\\free(state\\codes[pieces])\n                    pieces := pieces + 1U\n                Memory\\address\\free(state\\codes)\n                Memory\\address\\free(state\\bound_cells)\n                Memory\\address\\free(state\\supplied)\n                Memory\\address\\free(state)\n'),
+     '                if: arena\\interpreted = 1\n                    arena\\system_end := state\\system_end\n                Memory\\address\\free(state\\structured)\n                # the one cleaning of every way out of the run (the only return after the state is made is the one below): the pairs that\n                # kept made (each a cell and a frame, read only through state\\codes of this run), the array of the codes, the cells that bound\n                # keeps, and the value of supplied\n                pieces :size_t 0U\n                while: pieces < state\\codes_count\n                    Memory\\address\\free(state\\codes[pieces])\n                    pieces := pieces + 1U\n                Memory\\address\\free(state\\codes)\n                Memory\\address\\free(state\\bound_cells)\n                Memory\\address\\free(state\\supplied)\n                # the table of asked calls (made lazily by a call with faults, `state\\asked_calls`, 768 pointers, zeroed when made): one per run, never freed before\n                Memory\\address\\free(state\\asked_calls)\n                Memory\\address\\free(state)\n'),
+]
+
+# the rows of 222 are installed in the tests of the copy (kernel-3/tests), beside the kernel; the acceptance table takes them by its own lines
+ROWS = [
+    ("rows/r10_row1_piece_twice.lm2", "r10_row1_piece_twice.lm2"),
+    ("rows/r10_row2_inner_run.lm2", "r10_row2_inner_run.lm2"),
+    ("rows/r10_row3_every_exit.lm2", "r10_row3_every_exit.lm2"),
+    ("meter/meter_200.lm2", "r10_meter_200.lm2"),
+    ("meter/meter_2000.lm2", "r10_meter_2000.lm2"),
 ]
 
 
@@ -61,7 +70,15 @@ def main():
         print(f"applied {row} #{n} to {name}")
     for name, text in texts.items():
         (kernel / name).write_text(text, encoding="utf-8")
-    print(f"done: {len(EDITS)} edits over {len(texts)} files")
+    tests = kernel.parent / "tests"
+    here = Path(__file__).resolve().parent
+    for source, target in ROWS:
+        if not (tests / target).parent.is_dir():
+            print(f"REFUSED no tests folder beside {kernel}; nothing of the rows written", file=sys.stderr)
+            sys.exit(2)
+        (tests / target).write_text((here / source).read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"installed tests/{target}")
+    print(f"done: {len(EDITS)} edits over {len(texts)} files; {len(ROWS)} rows installed")
 
 
 if __name__ == "__main__":

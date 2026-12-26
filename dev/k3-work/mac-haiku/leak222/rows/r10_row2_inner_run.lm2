@@ -11,7 +11,7 @@ Nester:
     inner :int 0
     nest:
         piece()
-        Nester\inner := PieceRow2\nested()
+        Nester\inner := PieceRow2\nested\run()
         piece()
 OuterRun2:
     return: int
@@ -66,12 +66,13 @@ PieceRow2:
     ---
     nested:
         return: int
-        # the inner run: DeepRun\run is interpreted in a run of its own, while the outer run waits in nest
-        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-        deep :@KernelLmx PieceRow2\graph_first_second_third\node(graph "DeepRun" "run" 0)
-        if: deep = 0
-            return: -1
-        return: PieceRow2\method_number\interpreted(deep)
+        run:
+            # the inner run: DeepRun\run is interpreted in a run of its own, while the outer run waits in nest
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            deep :@KernelLmx PieceRow2\graph_first_second_third\node(graph "DeepRun" "run" 0)
+            if: deep = 0
+                return: -1
+            return: PieceRow2\method_number\interpreted(deep)
     ---
     return: int
     run:

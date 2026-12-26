@@ -20,11 +20,12 @@
 # win row of lmx.build, named as Git Bash would name it (target_row.sh and packages.sh read the row from uname, so the name is set for them
 # here). The C is the tool's; the product is run on Windows. The compiler is TinyCC only. Run it in WSL, through tools/lmx_dev/room_wsl.sh:
 #   MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- sh -c 'export ROOM_WHO=...; bash <repo>/tools/lmx_dev/room_wsl.sh sh <repo>/tools/lm3/build.sh TOOL OUT'
+# LM3_CASE_PACKAGES=<names> and LM3_PACKAGE_DIR=<folder>: program mode only, the packages of the case of the program (default: none, and $T/pkg). LM3_REPO=<checkout>: the root of the repository when the script is run from elsewhere (default: beside tools/).
 # The product reads its script from standard input (see README.md).
 TOOL=${1:?usage: build.sh TOOL OUT}
 OUT=${2:?usage: build.sh TOOL OUT}
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$HERE/../.." && pwd)
+REPO=${LM3_REPO:-$(cd "$HERE/../.." && pwd)}
 TARGET=${LM3_TARGET:-linux}
 TCC=${TCC:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc}
 TCC_LIBDIR=${TCC_LIBDIR:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc}
@@ -154,7 +155,7 @@ if [ -n "${LM3_PROGRAM:-}" ]; then
     # a program of its own (for instance tools/lm3/case/prepare.lm2, with the modules beside it): no runner and no json; its entry is LM3_ENTRY
     PROG=$(cd "$(dirname "$LM3_PROGRAM")" && pwd)/$(basename "$LM3_PROGRAM")
     ENTRY=${LM3_ENTRY:?LM3_PROGRAM needs LM3_ENTRY, the entry method (for instance Prepare\\run)}
-    PKGS=
+    PKGS=${LM3_CASE_PACKAGES:-}
     echo "== kernel, tools, vendor: $FULL (tool $TOOL); program $PROG, entry $ENTRY; target $TARGET"
 else
     cp "$RUNNER_SRC" "$K3/tests/lm3.lm2" || exit 2
@@ -169,7 +170,7 @@ fi
 
 printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages ${PKGS:-none}"
 # A whole-unit build treats the runner as kernel code and emits an empty C-door table.
-LMX_CASE_WAY=short LMX_PACKAGES="$T/pkg" LMX_CASE_PACKAGES="$PKGS" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$PROG" "$ENTRY" 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
+LMX_CASE_WAY=short LMX_PACKAGES="${LM3_PACKAGE_DIR:-$T/pkg}" LMX_CASE_PACKAGES="$PKGS" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$PROG" "$ENTRY" 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
 
 echo "== tool, four arguments"
 ( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )

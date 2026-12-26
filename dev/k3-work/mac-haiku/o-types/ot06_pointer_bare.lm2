@@ -1,0 +1,11 @@
+Borrow:
+    data :@[]int
+    setFirst:
+        data[0] := 99
+Probe:
+    return: int
+    run:
+        source :[]int [10 20]
+        reference :@[]int @source
+        Borrow\setFirst(reference)
+        return: source[0]

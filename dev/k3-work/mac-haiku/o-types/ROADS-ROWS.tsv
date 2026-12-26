@@ -1,0 +1,8 @@
+# name	program	direct road (the translator; refusal: code and words)	interpreter road (the compiled program's on-demand interpreter; refusal: words)	note
+ot01a_bare_dynamic	ot01a_bare_dynamic.lm2	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	refused the conversion table has no route from the TYPE of the actual to the TYPE of the input	book 0229 01a: a named [] Array without @ into @[]int; before the patch the interpreter gave 99
+ot01b_at_dynamic	ot01b_at_dynamic.lm2	99	99	book 0229 01b: the same with @source; shares, 99
+ot02_value_formal_at	ot02_value_formal_at.lm2	refused:15 an Array actual that is no named Array	refused a place of this TYPE is not interpreted yet	a value input []int given @source: not written yet on both roads (the interpreter's own note stays)
+ot03_fixed_bare	ot03_fixed_bare.lm2	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	refused the conversion table has no route from the TYPE of the actual to the TYPE of the input	a fixed [3]int without @ into @[]int: refused by the table, not shared
+ot04_fixed_at	ot04_fixed_at.lm2	99	99	a fixed [3]int given with @: shares, 99
+ot05_char_bare	ot05_char_bare.lm2	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	refused the conversion table has no route from the TYPE of the actual to the TYPE of the input	a named [4]char without @ into @[]char: before the patch the interpreter gave 1
+ot06_pointer_bare	ot06_pointer_bare.lm2	99	99	a named pointer reference :@[]int @source passed without @ into @[]int: a pointer is not a bare Array, shares, 99

@@ -1,0 +1,2 @@
+length_of_path	length_of_path.lm2	LengthOfPath\run	0	length of a Structure reached by a path, three forms
+refused_type_pointer_array	refused_type_pointer_array.lm2	TypePointerArray\run	refused:15	type of a pointer to an Array as a value is not written

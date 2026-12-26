@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, over 219 (7c4fa9e4ae) after ../books-bc and ../const. NOT PROVEN yet.
+# apply.py KERNELFOLDER, over 220 (700447ced0). NOT PROVEN yet.
 # A `const:` block in a method's BODY runs in the interpreter as the translator writes it: its cells are statements and its declarations stand in the
 # method. Before, it was «a call of what is not one method». The const question looks from the running block, so that it sees them.
 import sys, os

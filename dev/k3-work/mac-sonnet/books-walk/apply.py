@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, over 219 (7c4fa9e4ae) after ../books-bc, ../const, ../const-body, ../books-throws. NOT PROVEN yet. walk.lm2 only.
+# apply.py KERNELFOLDER, over 220 (700447ced0) after ../const-body, ../books-throws. NOT PROVEN yet. walk.lm2 only.
 # 1. `length(A\B)` of a Structure reached by a path wrote the NAME OF A FUNCTION into C and read its length (232): it takes the Structure's record in
 #    the graph, as `@(A\B)` does. (By LMX_grammar :745 `@A\B` is `(@A)\B`, the same Structure.)
 # 2. `type(p)` of a pointer place to an Array (books/s2177/01b.lm2: `@[]int` and `[]int` were equal): a place of the graph tells it by its declaration;

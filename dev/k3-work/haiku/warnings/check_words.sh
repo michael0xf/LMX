@@ -7,7 +7,7 @@ O=$1
 rc=0
 f1="$O/array_dynamic_fits/tool.out"
 if [ -f "$f1" ]; then
-  if grep -q "warning: an Array whose length is known only when the program runs goes into a place of" "$f1"; then echo "W1 ok"; else echo "W1 missing"; rc=1; fi
+  if grep -q "warning: an Array whose length is known only when the program runs goes into a place of" "$f1" && grep -q ": target in " "$f1"; then echo "W1 ok"; else echo "W1 missing (the words or the place target)"; rc=1; fi
 fi
 f2="$O/adm_var_warn/tool.out"
 if [ -f "$f2" ]; then

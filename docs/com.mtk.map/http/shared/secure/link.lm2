@@ -126,6 +126,7 @@ MixLink:
     Receiver :: @Delivery
     State:
         handler :@ 0
+        transcript :@byte 0
         server :@byte 0
         client :@byte 0
         tags :@byte 0
@@ -250,7 +251,12 @@ MixLink:
                     answer :@char 0
                     if: State\handler != 0
                         receive :@Receiver (cast: (@Receiver) State\handler)
+                        # A deferred reply must copy the current transcript
+                        # before the receiver returns.
+                        previous :@byte State\transcript
+                        State\transcript := @prior[0]
                         answer := receive(actor request)
+                        State\transcript := previous
                     c.sodium_memzero(request c.strlen(request))
                     c.free(request)
                     if: answer = 0

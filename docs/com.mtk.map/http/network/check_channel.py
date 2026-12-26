@@ -1,10 +1,12 @@
 """Exercise the real wwm listener on a separate loopback IP via a recording relay."""
+from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from subprocess import Popen, PIPE
 from tempfile import TemporaryDirectory
 from threading import Thread
+import shutil
 import sys
 
 from check_restart import owner
@@ -31,11 +33,17 @@ class Relay(BaseHTTPRequestHandler):
 
     def do_POST(self):
         packet = self.rfile.read(int(self.headers['Content-Length']))
+        if packet[:1] == self.server.truncate:
+            self.server.truncate = None
+            packet = packet[:-1]
         status, data = post(self.server.target, packet)
         self.server.frames.append((bytes(self.headers), packet, data))
         if data[:1] == self.server.truncate:
-            self.server.truncate = None
-            data = data[:-1]
+            if self.server.skip:
+                self.server.skip -= 1
+            else:
+                self.server.truncate = None
+                data = data[:-1]
         self.send_response(status)
         self.send_header('Connection', 'close')
         self.send_header('Content-Type', 'application/lmx')
@@ -44,16 +52,26 @@ class Relay(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
+@contextmanager
+def record(port):
+    with HTTPServer(('127.0.0.1', 0), Relay) as relay:
+        relay.target, relay.frames = port, []
+        relay.truncate, relay.skip = None, 0
+        thread = Thread(target=relay.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield relay
+        finally:
+            relay.shutdown()
+            thread.join()
+
+
 def test(exe, tmp):
     c = Cluster(exe, tmp)
     token = 'only-used-for-local-configuration'
     env = dict(LMX_WWM_BIND='127.0.0.2', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                LMX_WWM_SERVICE='root', LMX_TREE_ROLES='oww--', LMX_WWM_TOKEN=token, LMX_TREE_CHANNEL=str(c.keys[1]))
-    with owner(exe, env) as port, HTTPServer(('127.0.0.1', 0), Relay) as relay:
-        relay.target, relay.frames = port, []
-        relay.truncate = None
-        thread = Thread(target=relay.serve_forever, daemon=True)
-        thread.start()
+    with owner(exe, env) as port, record(port) as relay:
         try:
             for i in (2, 3, 6):
                 config = dict(LMX_TREE_PORT=str(relay.server_port), LMX_TREE_MODE='panel',
@@ -64,7 +82,7 @@ def test(exe, tmp):
             cursor = opened['cursor']
             edit = dict(id='write', op='edit', cursor=cursor, cells=['UNIQUE_CONTENT'],
                         baseRevision=0, remove=0)
-            for kind in (b'A', b'R'):
+            for kind in (b'H', b'A', b'Q', b'R'):
                 relay.truncate = kind
                 assert not c.call(2, edit)['ok']
                 assert relay.truncate is None
@@ -89,8 +107,58 @@ def test(exe, tmp):
             print('PASS H/A/Q/R, two editors, retry, replay, truncation, foreign key and capture')
         finally:
             c.close()
-            relay.shutdown()
-            thread.join()
+    forwarded(exe, c)
+
+
+def forwarded(exe, c):
+    # This time the recorder sits between two real owners. The first R
+    # carries the editor's A. The second carries the receipt of its edit.
+    for slot, actor in enumerate((4, 1, 2), 1):
+        shutil.copy(c.keys[actor]/'public', c.keys[4]/f'{slot}.pub')
+    for actor in (1, 2):
+        shutil.copy(c.keys[4]/'public', c.keys[actor]/'to-desk.pub')
+    node = dict(LMX_TREE_MODE='node', LMX_WWM_TREE='1')
+    desk = dict(node, LMX_WWM_BIND='127.0.0.2', LMX_WWM_SERVICE='desk',
+                LMX_TREE_ROLES='ofw--', LMX_TREE_CHANNEL=str(c.keys[4]))
+
+    def start(actor, port, ip='127.0.0.1'):
+        env = dict(LMX_TREE_CHANNEL=str(c.keys[actor]), LMX_TREE_IP=ip,
+                   LMX_TREE_MODE='admin' if actor == 1 else 'panel', LMX_TREE_PORT=str(port))
+        return Popen([exe], env=env, stdin=PIPE, stdout=PIPE)
+
+    with owner(exe, desk) as target, record(target) as wire:
+        root = dict(node, LMX_WWM_SERVICE='root', LMX_TREE_ROLES='ow---',
+                    LMX_TREE_CHANNEL=str(c.keys[1]), LMX_WWM_LINKS=f'desk=127.0.0.1:{wire.server_port}')
+        with owner(exe, root) as port:
+            try:
+                # A different service at the root address cannot replace the pinned root.
+                c.clients[2] = start(2, target, '127.0.0.2')
+                assert not c.call(2, dict(id='otherRoot', op='snapshot'))['ok']
+                c.close()
+                for actor in (1, 2):
+                    c.clients[actor] = start(actor, port)
+                assert c.ok(1, dict(id='attachDesk', op='attach', target='desk'))['path'] == '0'
+                cursor = c.ok(2, dict(id='openDesk', op='open', path='0'))['cursor']
+                assert cursor.startswith('desk/')
+                edit = dict(id='write', op='edit', cursor=cursor, remove=0,
+                            baseRevision=0, cells=['RELAYED_CONTENT'])
+                wire.truncate, wire.skip = b'R', 1
+                assert not c.call(2, edit)['ok'] and wire.truncate is None
+                view = c.ok(2, dict(id='beforeRetry', op='snapshot', cursor=cursor))
+                assert view['revision'] == 1 and view['cells'] == edit['cells'], view
+                receipt = c.ok(2, edit)
+                assert receipt['revision'] == 1 and c.ok(2, edit) == receipt
+                view = c.ok(2, dict(id='afterRetry', op='snapshot', cursor=cursor))
+                assert view['revision'] == 1 and view['cells'] == edit['cells'], view
+                blocked = c.call(1, dict(id='blocked', op='snapshot', path='0'))
+                assert not blocked['ok'] and 'cells' not in blocked
+                capture = b''.join(b''.join(row) for row in wire.frames)
+                for item in (b'RELAYED_CONTENT', b'baseRevision', b'beforeRetry',
+                             *((folder/'secret').read_bytes() for folder in c.keys.values())):
+                    assert item not in capture
+                print('PASS wrong root, lost forwarded receipt, exactly one edit and sealed second hop')
+            finally:
+                c.close()
 
 
 if __name__ == '__main__':

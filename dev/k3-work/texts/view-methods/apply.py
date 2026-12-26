@@ -43,10 +43,16 @@ edit('layout.lm2',[('''            path_cell :@@, path_owner :@KernelLmx
 ''','''            called_field :@@
             # the Model of the pointer behind which the called method stands (`p\\\\group\\\\go(args)`); 0 where the path names its Structure
             called_view :@KernelLmx
+            # the call behind a pointer that is being written: its Frame, the Model, the path it stands in, and how many places of the occurrence it has handed (Walk hidden)
+            view_frame :@@, view_model :@KernelLmx, view_path :@@, view_passed :size_t
 ''')])
 edit('unit.lm2',[('''                state\\called_field := 0
 ''','''                state\\called_field := 0
                 state\\called_view := 0
+                state\\view_frame := 0
+                state\\view_model := 0
+                state\\view_path := 0
+                state\\view_passed := 0U
 ''')])
 edit('walk.lm2',[
 ('''                made\\path_owner := 0
@@ -134,10 +140,33 @@ edit('walk.lm2',[
                     return: pathed
                 actuals_from :size_t text\\used
                 if: after = 0U
+                    # a view call among the actuals writes these four too: they are given back after it
+                    outer_frame :@@ state\\view_frame
+                    outer_model :@KernelLmx state\\view_model
+                    outer_path :@@ state\\view_path
+                    outer_passed :size_t state\\view_passed
+                    if: view != 0
+                        # the steps before the groups are the pointer: one step is written here
+                        view_steps :size_t 1U
+                        view_climb :@KernelLmx Walk\\method_group_to_ref_lmx\\of(state viewed_method)
+                        while: view_climb != 0 && view_climb != view
+                            view_steps := view_steps + 1U
+                            view_climb := view_climb\\parent
+                        state\\view_path := 0
+                        if: view_climb = view && view_steps + 1U = length(holder)
+                            state\\view_path := (cast: (@@) holder\\storage)
+                        state\\view_frame := frame
+                        state\\view_model := view
+                        state\\view_passed := 0U
                     plain_text :int Walk\\state_slot_text_to_int\\emit(state frame text)
+                    view_handed :size_t state\\view_passed
+                    state\\view_frame := outer_frame
+                    state\\view_model := outer_model
+                    state\\view_path := outer_path
+                    state\\view_passed := outer_passed
                     if: plain_text != 0
                         return: plain_text
-                    if: view != 0 && Walk\\text_size_to_size_t\\actuals(text actuals_from) != Walk\\state_method_view_to_size_t\\taken(state viewed_method view)
+                    if: view != 0 && Walk\\text_size_to_size_t\\actuals(text actuals_from) != Walk\\state_method_view_to_size_t\\taken(state viewed_method view) + view_handed
                         state\\wanted := Names\\arena_address\\lookup(arena (cast: (@) viewed_method))
                         return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses its own Structure: the places of the Structure the pointer holds are not handed to it" 0)
 '''),
@@ -151,7 +180,114 @@ edit('walk.lm2',[
                     return: called_text
 '''),
 ('''        state_shape_to_ref_lmx:
-''','''        state_method_view_to_int:
+''','''        state_above_context_text_to_int:
+            state :@WalkState
+            above :@KernelLmx
+            declared_context :int
+            text :@LowerText
+            return: int
+            # one hidden actual of a call behind a pointer: the address of the place state want_name of the owner above, in the occurrence that the pointer holds
+            occurrence_place:
+                arena :@KernelArena state\\arena
+                place_name :@KernelLmx state\\want_name
+                place_cell :@@ state\\want_cell
+                place_holder :@KernelLmx state\\want_holder
+                view :@KernelLmx state\\view_model
+                callee :@KernelLmx state\\callee
+                group :@KernelLmx Walk\\method_group_to_ref_lmx\\of(state callee)
+                inside :@KernelLmx above
+                while: inside != 0 && inside != view
+                    inside := inside\\parent
+                state\\wanted := place_name
+                if: inside = 0
+                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses a place above the Structure the pointer holds" 0)
+                if: declared_context != 0
+                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses a place declared with context:" 0)
+                if: state\\view_path = 0
+                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses its own Structure, where the pointer is no single name" 0)
+                if: place_holder != above || place_cell = 0 || Printer\\arena_place\\field(arena place_cell) = Printer\\field\\declaration
+                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses a place which is not one record of its Structure" 0)
+                number :size_t Records\\arena_list_slot_to_size_t\\index(arena above place_cell)
+                read_call :@KernelLmx Walk\\state_text_text_to_ref_lmx\\library(state "Records" "owner_index_method_input_to_ref")
+                typed :@LowerText LowerOut\\to_ref_text\\new()
+                names :@LowerText LowerOut\\to_ref_text\\new()
+                if: read_call = 0 || typed = 0 || names = 0
+                    return: 2
+                state\\origin := above
+                type_answer :int Walk\\state_text_to_int\\wanted_type(state typed)
+                state\\origin := 0
+                if: type_answer != 0
+                    state\\wanted := place_name
+                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses a place whose TYPE is not written here" 0)
+                # the name said aloud where the place is missing
+                kept_bound :@KernelLmx state\\bind_callee
+                state\\bind_callee := state\\method
+                state\\want_name := place_name
+                if: Walk\\state_text_to_int\\graph_names(state names) != 0
+                    return: 2
+                state\\bind_callee := kept_bound
+                if: LowerOut\\text_word_to_int\\add(text "((cast: (@") != 0 || LowerOut\\text_bytes_count_to_int\\add(text typed\\bytes typed\\used) != 0 || LowerOut\\text_word_to_int\\add(text ") ") != 0
+                    return: 2
+                state\\callee := read_call
+                if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_word_to_int\\add(text "(((cast: (@KernelLmx) ") != 0
+                    return: 2
+                # down to the group of the method in the occurrence
+                down :size_t 0U
+                walker :@KernelLmx group
+                while: walker != view
+                    down := down + 1U
+                    walker := walker\\parent
+                step :size_t 0U
+                while: step < down
+                    state\\callee := read_call
+                    if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_word_to_int\\add(text "(") != 0
+                        return: 2
+                    if: step + 1U < down && LowerOut\\text_word_to_int\\add(text "(cast: (@KernelLmx) ") != 0
+                        return: 2
+                    step := step + 1U
+                state\\callee := 0
+                base_word :@KernelLmx Walk\\state_path_to_ref_lmx\\pointer_word(state state\\view_path)
+                if: base_word != 0 && LowerOut\\text_name_to_int\\add(text base_word) != 0
+                    return: 2
+                if: base_word = 0
+                    base_written :int Walk\\state_slot_text_to_int\\node(state state\\view_path text)
+                    if: base_written != 0
+                        return: base_written
+                step := 0U
+                while: step < down
+                    child :@KernelLmx group
+                    climbed :size_t 0U
+                    while: climbed + step + 1U < down
+                        child := child\\parent
+                        climbed := climbed + 1U
+                    if: LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_number_to_int\\write(text Records\\arena_list_child_to_size_t\\position(arena child\\parent child)) != 0 || LowerOut\\text_word_to_int\\add(text "U, ") != 0
+                        return: 2
+                    if: LowerOut\\text_bytes_count_to_int\\add(text names\\bytes names\\used) != 0 || LowerOut\\text_char_to_int\\put(text ')') != 0
+                        return: 2
+                    if: step + 1U < down && LowerOut\\text_char_to_int\\put(text ')') != 0
+                        return: 2
+                    step := step + 1U
+                if: LowerOut\\text_word_to_int\\add(text "))") != 0
+                    return: 2
+                # and up to the owner of the place, by the parents of the occurrence
+                walker := group
+                while: walker != above
+                    if: LowerOut\\text_word_to_int\\add(text "\\\\parent") != 0
+                        return: 2
+                    walker := walker\\parent
+                if: LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_number_to_int\\write(text number) != 0 || LowerOut\\text_word_to_int\\add(text "U, ") != 0
+                    return: 2
+                if: LowerOut\\text_bytes_count_to_int\\add(text names\\bytes names\\used) != 0 || LowerOut\\text_word_to_int\\add(text ")))") != 0
+                    return: 2
+                LowerOut\\text_to_int\\release(typed)
+                LowerOut\\text_to_int\\release(names)
+                state\\callee := callee
+                state\\want_name := place_name
+                state\\want_cell := place_cell
+                state\\want_holder := place_holder
+                return: 0
+        ---
+        state_method_view_to_int:
             state :@WalkState
             method :@KernelLmx
             view :@KernelLmx
@@ -263,3 +399,18 @@ edit('walk.lm2',[
         ---
         state_shape_to_ref_lmx:
 ''')])
+# the places of the OCCURRENCE: the group is read through the pointer by the Model's indices, and its lexical owner is its parent (fable_pc, 26 December: after merge the copy's data, after `copy` the
+# slot holds the original with its original parent)
+edit('walk.lm2',[('''                        if: passed != 0U && LowerOut\\text_word_to_int\\add(text ", ") != 0
+                            return: 2
+                        # A PLACE DECLARED WITH `context:` above the callee''','''                        if: passed != 0U && LowerOut\\text_word_to_int\\add(text ", ") != 0
+                            return: 2
+                        if: slot != 0 && slot = state\\view_frame
+                            sent_place :int Walk\\state_above_context_text_to_int\\occurrence_place(state above declared_context text)
+                            if: sent_place != 0
+                                return: sent_place
+                            state\\view_passed := state\\view_passed + 1U
+                            passed := passed + 1U
+                            index := index + 1U
+                            continue
+                        # A PLACE DECLARED WITH `context:` above the callee''')])

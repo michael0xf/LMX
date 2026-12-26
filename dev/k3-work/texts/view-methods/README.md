@@ -24,3 +24,9 @@ To be looked at first: how `differs` walks a cell that is a group; whether a hid
 `p\addition\add(3 4)` where the method takes nothing of the Structure it stands in: the Model's function is called directly, which is exact for whatever the place may hold (tiers 0 and 1). view_call 34, _named 49, _deep 7, _handed 52. A method that needs a place of its Structure (by its bare name, by a leading `\`, or through another method of the Structure): 15 by words, never the Model's place. A place or a method's address behind the pointer: 15 by words.
 How it is told: the text of the method names no callable of the Structures from its group up to the Model and has no path with a leading `\` (`apart`), and the call hands no actual beside its inputs, its mask and the places of its failures (`taken`): a hidden place would be one more.
 Next: the PLACES of the occurrence, read through p and handed as the hidden actuals; then the interpreter; copy and merge.
+
+## Step 3, the places of the occurrence, over 220 (26 December, by a kernel of one step)
+
+A method behind a pointer that uses fields of its Structure gets those of the OCCURRENCE: the group of the method is read through the pointer by the Model's indices, its owner is its parent (`\parent`, as many as the groups between), the field is that owner's cell by the Model's index; its address is the hidden actual. So after merge it is the copy's data, and after `copy` the original's, by fable_pc's ruling. view_call_own 8 (was words), view_own_store 87, _deep 135, _nested 16, _handed 6.
+By words still: a leading `\`; a method of the Structure that calls another one; a place above the Structure; a place with `context:`; an Array or another place that is not one record; a pointer that is no single name.
+Not tried: two occurrences of one Model (a copy, a merge). It is the case that proves the reading; it needs copy/merge of 221.

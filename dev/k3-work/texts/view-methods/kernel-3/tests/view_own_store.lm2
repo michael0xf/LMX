@@ -1,0 +1,33 @@
+# a store of the method into its Structure is seen through the pointer and by the name
+ViewOwnStore:
+    import: @layout
+    Box:
+        n :int 5
+        own:
+            a :int
+            return: int
+            plus:
+                return: a + n
+        ---
+        store:
+            a :int
+            return: int
+            put:
+                n := a
+                return: 0
+        ---
+        inner:
+            k :int 3
+            deep:
+                a :int
+                return: int
+                sum:
+                    return: a * 100 + k * 10 + n
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        p\store\put(7)
+        return: p\own\plus(1) * 10 + Box\n
+end: ViewOwnStore

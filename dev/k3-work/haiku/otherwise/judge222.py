@@ -41,8 +41,18 @@ EXPECT_OVERRIDE = {"s3020/01a.lm2": "11", "s3020/01b.lm2": "10", "s0896/03b.lm2"
 PROGRAM_FIXED = {"o-types0229/01a.lm2", "s3020/01a.lm2", "s3020/01b.lm2"}
 # the 13 rows that Opus decided «так» in the 58-row table (otherwise README, «так (верно): 13 строк»): the verdict is the decision, not the 221 one
 DECIDED_SO = {n + ".lm2": "так" for n in ["g0596/01b", "g0690/01a", "g0577/04b", "s0983/02b", "s2046/02b", "s1785/01b", "s1801/02b", "s1636/02b", "o-types0069/01a", "o-types0069/01b", "s0056/03a", "s2148/01b", "s2408/03a"]}
+# Opus's decisions «иначе» (26 Dec): s2113/02b — the translator's fault (sys.capacity of [3]int must be refused by words, coder);
+# s2113/03b — the interpreter's fault only (a[3] past the length, its refusal is due; on 223 ask again)
+DECIDED_IN = {"s2113/02b.lm2": "иначе", "s2113/03b.lm2": "иначе"}
 # notes that a row carries for the lead (Opus, 26 Dec): the translator's refusal is right; the interpreter still needs the same words (for fifth)
-NOTE_EXTRA = {"s2402/01b.lm2": "переводчик: отказ верный («the name selects no place»); интерпретатору нужно то же слово (список для fifth)"}
+NOTE_EXTRA = {
+    "s2402/01b.lm2": "переводчик: отказ верный («the name selects no place»); интерпретатору нужно то же слово (список для fifth)",
+    "s2113/02b.lm2": "решение Опуса: иначе — ошибка переводчика: sys.capacity у [3]int, отказ словами (LMX_semantics :2168; coder)",
+    "s2113/03b.lm2": "решение Опуса: иначе — ошибка только интерпретатора: a[3] за длиной, отказ due (12.1.5); на 223 спросить снова",
+    "s2113/02a.lm2": "иначе — дефект интерпретатора (the arena of the Thread, как у s0726); исправлено в 223 (Опус): спросить снова",
+    "s2113/03a.lm2": "иначе — дефект интерпретатора (the arena of the Thread, как у s0726); исправлено в 223 (Опус): спросить снова",
+    "s1941/01b.lm2": "иначе — неверный C TinyCC вместо отказа; слова отказа — в 223 (sonnet): спросить снова",
+}
 # the programs that step by name into the graph from sys.fromLmx (s2986, s3001, s3320, s3387; LMX_semantics :1540: once compiled,
 # L2 performs no runtime name lookup). Opus's correction (26 Dec): the translator's outcome counts as «не написано», not as a right
 # refusal; the interpreter's numbers of the base table stay expected. Invalid C where a refusal is due stays «иначе» (fifth's).
@@ -92,6 +102,8 @@ for name in sorted(before):
         v222 = b["verdict_221"] if (unchanged and exp == exp221 and fresh != "не написано" and not re.fullmatch(r'-?\d+', exp)) else fresh
         if name in DECIDED_SO:
             v222 = DECIDED_SO[name]
+        if name in DECIDED_IN:
+            v222 = DECIDED_IN[name]
         if not unchanged:
             if b["verdict_221"] != "так" and v222 == "так":
                 cat = "стало верно"
@@ -109,6 +121,8 @@ for name in sorted(before):
                 cat = "-" if (fresh == b["verdict_221"] or fresh == "?") else "вердикт 221 устарел (ответы те же)"
             if name in DECIDED_SO and b["verdict_221"] != DECIDED_SO[name]:
                 cat = "так по решению (otherwise)"
+        if name in DECIDED_IN and b["verdict_221"] != DECIDED_IN[name]:
+            cat = "решение Опуса: " + DECIDED_IN[name]
         changed = "нет" if unchanged else "да"
     else:
         tr, inn, v222, cat, changed, fresh = "(ждёт)", "(ждёт)", "(ждёт)", "", "", "(ждёт)"

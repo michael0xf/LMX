@@ -1,1 +1,2 @@
 base: main 18faae8e54 (221). apply13.py over lmx-dev/kernel-3/kernel (kernel/*.lm2 are what it gives). Rows: ACCEPTANCE-ROWS.tsv, tests/; with them the table row getter_call changes `whole:` to `own: the root only compared`.
+For 223. The comparison of the C of the whole table by the two tools was NOT finished (my own time limit ended the translation pass); rows 14 of 14 PASS, own_judge wrong 0 over them.

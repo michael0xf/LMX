@@ -1,0 +1,16 @@
+# sys.resize of a dynamic []int: the length is the new one; the program returns 1 where it is not
+Cell:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    calc:
+        arr :[]int [6 4 3]
+        sys.resize(arr,5)
+        return: length(arr)
+    run:
+        value :int Cell\calc()
+        sys.platform\text_code\line("matrix value" value)
+        return: value != 5

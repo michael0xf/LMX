@@ -177,6 +177,17 @@ MixCheckpoint:
                 if: here\parent != 0 || (cast: (@) here) = s\root
                     if: first = 0 || here\healthy = 0 || here\published != here\revision
                         return: 0
+                    # One vault record is limited to 500000 bytes. Leave
+                    # room for the escaped cells too. If the full history
+                    # has outgrown one record, retain the committed log
+                    # and defer compaction before opening a generation.
+                    if: here\collaboration != 0
+                        packed :@char c.cJSON_PrintUnformatted((cast: (@c.cJSON) here\collaboration))
+                        tooLarge :int packed = 0 || c.strlen(packed) > 200000U
+                        c.cJSON_free(packed)
+                        if: tooLarge
+                            Policy\delta := 0
+                            return: 1
                     first -= 1
                     docs[first] := (cast: (@) here)
                 here := here\older

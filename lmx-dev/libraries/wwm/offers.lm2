@@ -30,7 +30,7 @@ MixOffers:
             while: row != 0 && MixWire.number\read(row "revision" 0) <= base
                 row := row\next
             overlap :int MixEdits.range\follow(row span)
-            return: overlap || c.cJSON_IsTrue(MixWire.field\get(offer "withdrawn"))
+            return: overlap || c.cJSON_IsTrue(MixWire.field\get(offer "withdrawn")) || MixAccess.gate\allowed(doc MixWire.string\read(offer "peer") "propose") = 0
     preview:
         doc :@Doc
         out :@c.cJSON

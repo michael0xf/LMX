@@ -447,6 +447,20 @@ TreeProxy:
                 c.snprintf(@name[0] 1200U "%s/%s" target local)
                 c.cJSON_DeleteItemFromObjectCaseSensitive(result "cursor")
                 c.cJSON_AddStringToObject(result "cursor" @name[0])
+            # A direct encrypted request uses paths local to the remote
+            # owner. Return the root's spelling for every listed document.
+            docs :@c.cJSON MixWire.field\get(result "documents")
+            if: mount != 0 && c.cJSON_IsArray(docs)
+                row :@c.cJSON docs\child
+                while: row != 0
+                    part :@char MixWire.string\read(row "path")
+                    combined :[8200]char
+                    if: part = 0 || part[0] = 0 || c.strspn(part "0123456789.") != c.strlen(part) || c.snprintf(@combined[0] 8200U "%s.%s" mount part) > 8192
+                        c.cJSON_Delete(result)
+                        return: MixWire.error\make("badPath" 0)
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(row "path")
+                    c.cJSON_AddStringToObject(row "path" @combined[0])
+                    row := row\next
             relative :@char MixWire.string\read(result "path")
             if: mount != 0 && relative != 0
                 full :[8200]char

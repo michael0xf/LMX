@@ -215,7 +215,8 @@ MixTextFlow:
                     if: nextEnd - left + delta <= doc\textPages
                         resize := 1
                 if: resize = 0
-                    return: MixTextFlow\publish\apply(doc starts begin end added cells at)
+                    failed :@char MixTextFlow\publish\apply(doc starts begin end added cells at)
+                    return: MixEdits.append\record(doc old begin end text added failed)
             joined :[32769]char
             c.memcpy(@joined[0] old (cast: (size_t) begin))
             c.memcpy(@joined[begin] text (cast: (size_t) added))
@@ -229,7 +230,7 @@ MixTextFlow:
                 return: "badTextPage"
             result :@char MixTextFlow\publish\apply(doc starts begin end added pages -1)
             c.cJSON_Delete(pages)
-            return: result
+            return: MixEdits.append\record(doc old begin end text added result)
             catch:
                 reason :@char
                 MapFailure:

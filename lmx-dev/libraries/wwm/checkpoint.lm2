@@ -104,6 +104,11 @@ MixCheckpoint:
                 return: output\write(row 0)
             if: doc\textPages && (c.cJSON_AddStringToObject(row "profile" "lmx") = 0 || c.cJSON_AddNumberToObject(row "pageBytes" doc\textPages) = 0)
                 return: output\write(row 0)
+            if: doc\collaboration != 0
+                meta :@c.cJSON c.cJSON_Duplicate((cast: (@c.cJSON) doc\collaboration) 1)
+                if: meta = 0 || c.cJSON_AddItemToObject(row "collaboration" meta) = 0
+                    c.cJSON_Delete(meta)
+                    return: output\write(row 0)
             cells :@c.cJSON c.cJSON_AddArrayToObject(row "cells")
             if: cells = 0
                 return: output\write(row 0)
@@ -282,6 +287,13 @@ MixCheckpoint:
                 return: 0
             doc\revision := rev
             doc\published := rev
+            meta :@c.cJSON MixWire.field\get(row "collaboration")
+            if: meta != 0
+                if: c.cJSON_IsObject(meta) = 0 || doc\textPages = 0
+                    return: 0
+                doc\collaboration := (cast: (@) c.cJSON_Duplicate(meta 1))
+                if: doc\collaboration = 0
+                    return: 0
             return: 1
     restoreHandle:
         docs :@@

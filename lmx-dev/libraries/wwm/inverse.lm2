@@ -1,0 +1,178 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# One row per published splice. Neighbouring page splits and joins are
+# invisible here. Store the bytes on both sides, not whole document copies.
+MixEdits:
+    import: @MapTypes
+    import: @MixData
+    log:
+        doc :@Doc
+        return: @c.cJSON
+        rows:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            rows :@c.cJSON MixWire.field\get(meta "edits")
+            if: rows = 0
+                rows := c.cJSON_AddArrayToObject(meta "edits")
+            return: rows
+    part:
+        row :@c.cJSON
+        label :@char
+        source :@char
+        n :int
+        return: int
+        add:
+            part :@char c.strndup(source (cast: (size_t) n))
+            ok :int part != 0 && c.cJSON_AddStringToObject(row label part) != 0
+            c.free(part)
+            return: ok
+    append:
+        doc :@Doc
+        old :@char
+        start :int
+        end :int
+        text :@char
+        added :int
+        problem :@char
+        return: @char
+        record:
+            if: problem != 0
+                return: problem
+            row :@c.cJSON c.cJSON_CreateObject()
+            if: row = 0 || part\add(row "before" old + start end - start) = 0 || part\add(row "after" text added) = 0 || c.cJSON_AddNumberToObject(row "beginByte" start) = 0 || c.cJSON_AddNumberToObject(row "revision" doc\revision) = 0 || c.cJSON_AddNumberToObject(row "time" MixJournal\State\stamp) = 0 || c.cJSON_AddItemToArray(log\rows(doc) row) = 0
+                # Never acknowledge a mutation without its inverse.
+                c._Exit(6)
+            return: 0
+    bytes:
+        row :@c.cJSON
+        key :@char
+        return: int
+        count:
+            return: (cast: (int) c.strlen(MixWire.string\read(row key)))
+    sign:
+        doc :@Doc
+        peer :@char
+        author :@char
+        op :@char
+        target :@c.cJSON
+        return: int
+        commit:
+            rows :@c.cJSON log\rows(doc)
+            first :@c.cJSON rows\child
+            row :@c.cJSON first\prev
+            if: target != 0
+                c.cJSON_AddBoolToObject(target "spent" 1)
+            else:
+                # A fresh edit invalidates only this editor's redo chain.
+                p :@c.cJSON first
+                while: p != row
+                    if: c.cJSON_IsTrue(MixWire.field\get(p "inverse")) && MixWire.field\get(p "spent") = 0 && c.strcmp(peer MixWire.string\read(p "peer")) = 0
+                        c.cJSON_AddBoolToObject(p "spent" 1)
+                    p := p\next
+            if: c.cJSON_AddStringToObject(row "peer" peer) = 0 || c.cJSON_AddStringToObject(row "author" MixPresence.display\name(author)) = 0 || c.cJSON_AddStringToObject(row "op" op) = 0 || c.cJSON_AddBoolToObject(row "inverse" c.strcmp(op "undo") = 0) = 0
+                c._Exit(6)
+            MixPresence.author\set(doc author)
+            return: MixWire.number\read(row "beginByte" 0) + bytes\count(row "after")
+    choose:
+        doc :@Doc
+        peer :@char
+        redo :int
+        return: @c.cJSON
+        find:
+            rows :@c.cJSON log\rows(doc)
+            first :@c.cJSON rows\child
+            if: first = 0
+                return: 0
+            p :@c.cJSON first\prev
+            while: p != 0
+                if: MixWire.field\get(p "spent") = 0 && c.cJSON_IsTrue(MixWire.field\get(p "inverse")) = redo && c.strcmp(peer MixWire.string\read(p "peer")) = 0
+                    return: p
+                if: p = first
+                    break
+                p := p\prev
+            return: 0
+    # Project the original half-open range through the following splices.
+    # Insertions on the two outer edges belong to the neighbouring text.
+    # If someone wrote inside the range preserve the union for comparison.
+    range:
+        next :@c.cJSON
+        span :@int
+        return: int
+        follow:
+            conflict :int 0
+            while: next != 0
+                a :int MixWire.number\read(next "beginByte" 0)
+                b :int a + bytes\count(next "before")
+                n :int bytes\count(next "after")
+                if: b <= span[0] && (a != b || a != span[0] || span[0] != span[1])
+                    span[0] += n - (b - a)
+                    span[1] += n - (b - a)
+                else:
+                    if: a < span[1] || (a = span[0] && span[0] = span[1])
+                        conflict := 1
+                        if: a < span[0]
+                            span[0] := a
+                        if: b > span[1]
+                            span[1] := b
+                        span[1] += n - (b - a)
+                next := next\next
+            return: conflict
+    change:
+        doc :@Doc
+        peer :@char
+        author :@char
+        op :@char
+        source :@char
+        starts :@int
+        size :int
+        span :@int
+        text :@char
+        target :@c.cJSON
+        return: @c.cJSON
+        apply:
+            rev :int doc\revision
+            issue :@char MixTextFlow.splice\write(doc starts source size span[0] span[1] text -1 0)
+            if: issue != 0
+                return: MixWire.error\make(issue doc\revision)
+            caret :int span[0]
+            if: rev != doc\revision
+                caret := sign\commit(doc peer author op target)
+            result :@c.cJSON MixStore.book\snapshot(doc)
+            c.cJSON_AddNumberToObject(result "caret" caret)
+            return: result
+    inverse:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            redo :int c.strcmp(op "redo") = 0
+            target :@c.cJSON choose\find(doc peer redo)
+            if: target = 0
+                if: redo
+                    return: MixWire.error\make("nothingToRedo" doc\revision)
+                return: MixWire.error\make("nothingToUndo" doc\revision)
+            span :[2]int
+            span[0] := MixWire.number\read(target "beginByte" 0)
+            span[1] := span[0] + bytes\count(target "after")
+            conflict :int range\follow(target\next @span[0])
+            source :[32769]char
+            starts :[4097]int
+            size :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: span[0] < 0 || span[0] > span[1] || span[1] > size
+                return: MixWire.error\make("badRange" doc\revision)
+            before :@char MixWire.string\read(target "before")
+            after :@char MixWire.string\read(target "after")
+            n :int span[1] - span[0]
+            if: conflict && c.cJSON_IsTrue(MixWire.field\get(args "force")) = 0 && (c.strlen(after) != (cast: (size_t) n) || c.memcmp(@source[span[0]] after (cast: (size_t) n)) != 0)
+                out :@c.cJSON MixWire.error\make("overlap" doc\revision)
+                c.cJSON_AddStringToObject(out "before" before)
+                c.cJSON_AddStringToObject(out "after" after)
+                c.cJSON_AddNumberToObject(out "beginByte" span[0])
+                part\add(out "current" @source[span[0]] n)
+                return: out
+            return: change\apply(doc peer peer op @source[0] @starts[0] size @span[0] before target)

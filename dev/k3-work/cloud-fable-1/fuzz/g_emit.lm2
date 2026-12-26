@@ -350,7 +350,11 @@ EmE:
                 return
             EmX\of(na[n] lvl)
             Put\text(" ")
-            OpText\put(op)
+            if: n = G\fault && G\faulton != 0 && op = 1
+                # the control of the tool: this + is written as - in the copy C (reduce.lm2 and FUZZ_FAULT of one.sh)
+                OpText\put(2)
+            else:
+                OpText\put(op)
             Put\text(" ")
             EmX\of(nb[n] (lvl + 1))
             return
@@ -383,6 +387,20 @@ EmE:
         EmActuals\of(nc[n] na[n])
         Put\text(")")
 
+# 1 where a body has a statement that is not left out
+Live:
+    head :int
+    return: int
+    any:
+        nx :@int G\nx
+        dead :@int G\dead
+        s :int head
+        while: s != 0
+            if: dead[s] = 0
+                return: 1
+            s := nx[s]
+        return: 0
+
 # the statements of a body at a level of indentation
 EmS:
     head :int
@@ -396,9 +414,12 @@ EmS:
         nx :@int G\nx
         vt :@int G\vt
         forms :int ((G\style / 9) % 4)
+        dead :@int G\dead
         s :int head
         while: s != 0
             k :int nk[s]
+            if: dead[s] != 0
+                k := 0
             if: k = 20
                 PutInd\of(level)
                 VName\put(na[s])
@@ -441,7 +462,7 @@ EmS:
                 EmX\of(na[s] 0)
                 Put\text("\n")
                 EmS\list(nb[s] (level + 1))
-                if: nd[s] != 0
+                if: nd[s] != 0 && Live\any(nd[s]) != 0
                     PutInd\of(level)
                     Put\text("else:\n")
                     EmS\list(nd[s] (level + 1))
@@ -602,7 +623,7 @@ EmCall:
 # translator writes its C. The copy I is called only by a letter (post), so it has no native and the interpreter runs it from the graph:
 # «In an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one exists»
 # (html/LMX_semantics.en.md, 15.5.1). The program reads one number: -1 prints the answers of the copy C (lines `c <call> <answer>`), -2 those of the
-# copy I by one letter (lines `i <call> <answer>`), a call's number that one answer of the copy I alone.
+# copy I by one letter (lines `i <call> <answer>`), -3 both, a call's number that one answer of the copy I alone.
 EmProgram:
     of:
         t :int 0
@@ -615,26 +636,33 @@ EmProgram:
             PutN\of(t)
             Put\text(" :longlong 0\n")
             t := t + 1
+        mdead :@int G\mdead
+        tdead :@int G\tdead
         G\pfx := 67
+        G\faulton := 1
         m := 0
         while: m < G\mn
-            EmM\of(m)
+            if: mdead[m] = 0
+                EmM\of(m)
             m := m + 1
+        G\faulton := 0
         G\pfx := 73
         m := 0
         while: m < G\mn
-            EmM\of(m)
+            if: mdead[m] = 0
+                EmM\of(m)
             m := m + 1
         Put\text("Ask:\n    sel :int\n    take:\n")
         t := 0
         while: t < G\tn
-            Put\text("        if: ((sel < 0) || (sel = ")
-            PutN\of(t)
-            Put\text("))\n            Out\\r")
-            PutN\of(t)
-            Put\text(" := (cast: (longlong) (")
-            EmCall\of(t)
-            Put\text("))\n")
+            if: tdead[t] = 0
+                Put\text("        if: ((sel < 0) || (sel = ")
+                PutN\of(t)
+                Put\text("))\n            Out\\r")
+                PutN\of(t)
+                Put\text(" := (cast: (longlong) (")
+                EmCall\of(t)
+                Put\text("))\n")
             t := t + 1
         Put\text("        Out\\done := 1\n")
         Put\text("Main:\n    turns :int 0\n    return: int\n    go:\n")
@@ -645,29 +673,33 @@ EmProgram:
         Put\text("            if: c.scanf(\"%d\" @sel) != 1\n")
         Put\text("                return: 2\n")
         Put\text("            Out\\sel := sel\n")
-        Put\text("            if: sel = -1\n")
+        Put\text("            if: sel = -1 || sel = -3\n")
         G\pfx := 67
         t := 0
         while: t < G\tn
-            Put\text("                c.printf(\"c %d %lld\\n\" ")
-            PutN\of(t)
-            Put\text(" (cast: (longlong) (")
-            EmCall\of(t)
-            Put\text(")))\n")
+            if: tdead[t] = 0
+                Put\text("                c.printf(\"c %d %lld\\n\" ")
+                PutN\of(t)
+                Put\text(" (cast: (longlong) (")
+                EmCall\of(t)
+                Put\text(")))\n")
             t := t + 1
-        Put\text("                return: 0\n")
+        Put\text("                c.fflush(c.stdout)\n")
+        Put\text("                if: sel = -1\n                    return: 0\n")
+        Put\text("                Out\\sel := -2\n")
         Put\text("            post:\n                ask:\n                    me\\Ask\\take(Out\\sel)\n")
         Put\text("        if: Main\\turns < 400 && Out\\done = 0\n            sys.endturn()\n")
         Put\text("        if: Out\\done = 0\n            return: 3\n")
         t := 0
         while: t < G\tn
-            Put\text("        if: Out\\sel < 0 || Out\\sel = ")
-            PutN\of(t)
-            Put\text("\n            c.printf(\"i %d %lld\\n\" ")
-            PutN\of(t)
-            Put\text(" Out\\r")
-            PutN\of(t)
-            Put\text(")\n")
+            if: tdead[t] = 0
+                Put\text("        if: Out\\sel < 0 || Out\\sel = ")
+                PutN\of(t)
+                Put\text("\n            c.printf(\"i %d %lld\\n\" ")
+                PutN\of(t)
+                Put\text(" Out\\r")
+                PutN\of(t)
+                Put\text(")\n")
             t := t + 1
         Put\text("        return: 0\nMain\\go()\n")
 
@@ -677,23 +709,28 @@ EmUnit:
     of:
         t :int 0
         m :int 0
+        mdead :@int G\mdead
+        tdead :@int G\tdead
         G\pfx := 67
         while: m < G\mn
-            EmM\of(m)
+            if: mdead[m] = 0
+                EmM\of(m)
             m := m + 1
         while: t < G\tn
-            Put\text("P")
-            PutN\of(t)
-            Put\text(":\n    return: longlong\n    run:\n        return: (cast: (longlong) (")
-            EmCall\of(t)
-            Put\text("))\n")
+            if: tdead[t] = 0
+                Put\text("P")
+                PutN\of(t)
+                Put\text(":\n    return: longlong\n    run:\n        return: (cast: (longlong) (")
+                EmCall\of(t)
+                Put\text("))\n")
             t := t + 1
         Put\text("Pall:\n    return: int\n    run:\n")
         t := 0
         while: t < G\tn
-            Put\text("        P")
-            PutN\of(t)
-            Put\text("\\run()\n")
+            if: tdead[t] = 0
+                Put\text("        P")
+                PutN\of(t)
+                Put\text("\\run()\n")
             t := t + 1
         Put\text("        return: 0\nPall\\run()\n")
 

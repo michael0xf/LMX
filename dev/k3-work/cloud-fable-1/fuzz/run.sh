@@ -12,13 +12,16 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../../.." && pwd)
 OUT=${4:-$REPO/build/cloud-fable-1/run-$STEP-$FIRST-$N}
 B=${FUZZ_BUILD:-$REPO/build/cloud-fable-1/fuzz}
-export FUZZ_BUILD=$B
 [ -x "$B/gen/lmx" ] && [ -x "$B/jit/lmx" ] || sh "$HERE/build.sh" "$B" || exit 2
 mkdir -p "$OUT" || exit 2
+# a run takes its own copy of the worker and of the built programs, so that a change of the tool while it runs does not reach it
+# (26 December: a run of a thousand lost 921 programs to an edit of one.sh)
+rm -rf "$OUT/tool" && mkdir -p "$OUT/tool" && cp "$HERE/one.sh" "$OUT/tool/one.sh" && cp -r "$B/gen" "$B/jit" "$OUT/tool/" || exit 2
+export FUZZ_BUILD=$OUT/tool FUZZ_REPO=$REPO
 JOBS=${JOBS:-$(nproc 2> /dev/null || echo 2)}
 i=0
-while [ "$i" -lt "$N" ]; do echo $((FIRST + i)); i=$((i + 1)); done | xargs -P "$JOBS" -I{} sh "$HERE/one.sh" {} "$STEP" "$OUT"
-cat "$OUT"/*/verdict > "$OUT/verdicts.txt"
+while [ "$i" -lt "$N" ]; do echo $((FIRST + i)); i=$((i + 1)); done | xargs -P "$JOBS" -I{} sh "$OUT/tool/one.sh" {} "$STEP" "$OUT"
+cat "$OUT"/[0-9]*/verdict > "$OUT/verdicts.txt"
 total=$(wc -l < "$OUT/verdicts.txt")
 same=$(grep -c '^[0-9]* SAME' "$OUT/verdicts.txt")
 diff=$(grep -c '^[0-9]* DIFF' "$OUT/verdicts.txt")

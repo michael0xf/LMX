@@ -359,9 +359,11 @@ Ex:
     head :int
     list:
         nx :@int G\nx
+        dead :@int G\dead
         s :int head
         while: s != 0 && G\flow = 0 && G\ub = 0
-            Ex1\one(s)
+            if: dead[s] = 0
+                Ex1\one(s)
             s := nx[s]
 
 Ex1:
@@ -515,6 +517,7 @@ Answers:
         mvar :@int G\mvar
         mnin :@int G\mnin
         mbody :@int G\mbody
+        tdead :@int G\tdead
         mended :int 0
         while: mended < 3000
             Typed\all()
@@ -524,17 +527,18 @@ Answers:
             t :int 0
             while: t < G\tn && G\ub = 0
                 m :int tm[t]
-                i :int 0
-                while: i < mnin[m]
-                    vval[mvar[m] + i] := Fit\of(av[targ[t] + i] vt[mvar[m] + i])
-                    i := i + 1
-                G\em := m
-                G\flow := 0
-                G\asp := 0
-                G\retv := 0ULL
-                Ex\list(mbody[m])
-                G\flow := 0
-                texp[t] := G\retv
+                if: tdead[t] = 0
+                    i :int 0
+                    while: i < mnin[m]
+                        vval[mvar[m] + i] := Fit\of(av[targ[t] + i] vt[mvar[m] + i])
+                        i := i + 1
+                    G\em := m
+                    G\flow := 0
+                    G\asp := 0
+                    G\retv := 0ULL
+                    Ex\list(mbody[m])
+                    G\flow := 0
+                    texp[t] := G\retv
                 t := t + 1
             if: G\ub = 0
                 return: 0

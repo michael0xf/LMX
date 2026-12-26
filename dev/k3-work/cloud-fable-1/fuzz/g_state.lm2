@@ -32,6 +32,13 @@ G:
     nx :@int 0
     nw :@int 0
     nv :@ulonglong 0
+    # for the reduction of a find (reduce.lm2): dead 1 a statement that is left out; mdead a method, tdead a call of the root that is left out
+    dead :@int 0
+    mdead :@int 0
+    tdead :@int 0
+    # the control of the tool itself: the node whose + is written as - in the copy C alone (0 none), and 1 while the copy C is written
+    fault :int 0
+    faulton :int 0
     # the places: vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed
     vn :int 0
     vt :@int 0
@@ -99,6 +106,9 @@ GInit:
         G\nx := c.calloc(nodes 4U)
         G\nw := c.calloc(nodes 4U)
         G\nv := c.calloc(nodes 8U)
+        G\dead := c.calloc(nodes 4U)
+        G\mdead := c.calloc(methods 4U)
+        G\tdead := c.calloc(places 4U)
         G\vt := c.calloc(places 4U)
         G\vk := c.calloc(places 4U)
         G\vi := c.calloc(places 4U)

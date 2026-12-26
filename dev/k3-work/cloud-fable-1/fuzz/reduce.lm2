@@ -1,0 +1,616 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE REDUCTION OF A FIND (step 4 of START.md; cloud-fable-1, 26 December 2026). It is started by reduce.sh.
+# The program of a seed is made anew (the same seed gives the same tree), and then parts of the tree are left out or made simpler, one change
+# at a time. After each change the expected answers are computed anew, the program is written and sent through the roads (one.sh with
+# FUZZ_GIVEN); the change stays where the roads still differ in the same way (the file `shape` of one.sh says the same words), else it is taken
+# back. The order: the calls of the root (one is enough), the methods nobody calls any more, the statements (halves first, then smaller
+# parts), the expressions (a literal, or one of the operands, in the place of an operation), the actuals of the call, the locals nobody reads.
+# It ends when a whole round changes nothing.
+# Standard input: <seed> <step> <methods> <calls> <writing> <fault> <the folder of the reduction>
+# The environment (set by reduce.sh): FUZZ_ONE the path of one.sh, FUZZ_RED_STEP, FUZZ_RED_OUT = <folder>/out, FUZZ_GIVEN = <folder>/cur.
+# It writes <folder>/reduced.lm2, .unit, .expect and prints what it did. Exit: 0 reduced; 1 the roads do not differ for this seed; 2 a wrong
+# input, no memory or no program.
+R:
+    work :@char 0
+    base :@char 0
+    tests :int 0
+    kept :int 0
+    cand :@int 0
+    ncand :int 0
+    inuse :@int 0
+    refs :@int 0
+    reach :@int 0
+    b_nn :int 0
+    b_nk :@int 0
+    b_na :@int 0
+    b_nb :@int 0
+    b_nd :@int 0
+    b_nc :@int 0
+    b_nt :@int 0
+    b_nf :@int 0
+    b_nx :@int 0
+    b_dead :@int 0
+    b_mdead :@int 0
+    b_tdead :@int 0
+    b_nv :@ulonglong 0
+    b_av :@ulonglong 0
+
+RInit:
+    return: int
+    all:
+        nodes :size_t 400000U
+        places :size_t 20000U
+        R\cand := c.calloc(nodes 4U)
+        R\inuse := c.calloc(nodes 4U)
+        R\refs := c.calloc(places 4U)
+        R\reach := c.calloc(places 4U)
+        R\b_nk := c.calloc(nodes 4U)
+        R\b_na := c.calloc(nodes 4U)
+        R\b_nb := c.calloc(nodes 4U)
+        R\b_nd := c.calloc(nodes 4U)
+        R\b_nc := c.calloc(nodes 4U)
+        R\b_nt := c.calloc(nodes 4U)
+        R\b_nf := c.calloc(nodes 4U)
+        R\b_nx := c.calloc(nodes 4U)
+        R\b_dead := c.calloc(nodes 4U)
+        R\b_nv := c.calloc(nodes 8U)
+        R\b_mdead := c.calloc(places 4U)
+        R\b_tdead := c.calloc(places 4U)
+        R\b_av := c.calloc(places 8U)
+        R\base := c.calloc(600U 1U)
+        if: R\cand = 0 || R\b_nv = 0 || R\b_av = 0 || R\base = 0
+            return: 2
+        return: 0
+
+# the tree as it stands is kept, and brought back
+Snap:
+    save:
+        n :size_t (cast: (size_t) (G\nn))
+        R\b_nn := G\nn
+        c.memcpy(R\b_nk G\nk (n * 4U))
+        c.memcpy(R\b_na G\na (n * 4U))
+        c.memcpy(R\b_nb G\nb (n * 4U))
+        c.memcpy(R\b_nd G\nd (n * 4U))
+        c.memcpy(R\b_nc G\nc (n * 4U))
+        c.memcpy(R\b_nt G\nt (n * 4U))
+        c.memcpy(R\b_nf G\nf (n * 4U))
+        c.memcpy(R\b_nx G\nx (n * 4U))
+        c.memcpy(R\b_dead G\dead (n * 4U))
+        c.memcpy(R\b_nv G\nv (n * 8U))
+        c.memcpy(R\b_mdead G\mdead ((cast: (size_t) (G\mn)) * 4U))
+        c.memcpy(R\b_tdead G\tdead ((cast: (size_t) (G\tn)) * 4U))
+        c.memcpy(R\b_av G\av ((cast: (size_t) (G\avn)) * 8U))
+    ---
+    back:
+        n :size_t (cast: (size_t) (R\b_nn))
+        G\nn := R\b_nn
+        c.memcpy(G\nk R\b_nk (n * 4U))
+        c.memcpy(G\na R\b_na (n * 4U))
+        c.memcpy(G\nb R\b_nb (n * 4U))
+        c.memcpy(G\nd R\b_nd (n * 4U))
+        c.memcpy(G\nc R\b_nc (n * 4U))
+        c.memcpy(G\nt R\b_nt (n * 4U))
+        c.memcpy(G\nf R\b_nf (n * 4U))
+        c.memcpy(G\nx R\b_nx (n * 4U))
+        c.memcpy(G\dead R\b_dead (n * 4U))
+        c.memcpy(G\nv R\b_nv (n * 8U))
+        c.memcpy(G\mdead R\b_mdead ((cast: (size_t) (G\mn)) * 4U))
+        c.memcpy(G\tdead R\b_tdead ((cast: (size_t) (G\tn)) * 4U))
+        c.memcpy(G\av R\b_av ((cast: (size_t) (G\avn)) * 8U))
+
+# an expression is walked: every node of it is marked as used, a place read is counted, a called method is marked as reached; with
+# gather the nodes go to the list of candidates, a parent before its children
+WalkE:
+    n :int
+    gather :int
+    of:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nx :@int G\nx
+        inuse :@int R\inuse
+        refs :@int R\refs
+        reach :@int R\reach
+        cand :@int R\cand
+        if: n = 0
+            return
+        inuse[n] := 1
+        if: gather != 0
+            cand[R\ncand] := n
+            R\ncand := R\ncand + 1
+        k :int nk[n]
+        if: k = 2
+            refs[na[n]] := refs[na[n]] + 1
+        if: k = 3 || k = 6
+            WalkE\of(na[n] gather)
+        if: k = 4
+            WalkE\of(na[n] gather)
+            WalkE\of(nb[n] gather)
+        if: k = 5
+            WalkE\of(na[n] gather)
+            WalkE\of(nb[n] gather)
+            WalkE\of(nd[n] gather)
+        if: k = 7
+            reach[nc[n]] := 1
+            a :int na[n]
+            while: a != 0
+                WalkE\of(a gather)
+                a := nx[a]
+
+# the statements of a body that are not left out are walked. gather: 0 nothing is listed, 1 the expressions, 2 the statements that may be
+# left out (not a declaration, not the last return of a method). top is 1 for the body of a method itself
+WalkS:
+    head :int
+    gather :int
+    top :int
+    list:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nx :@int G\nx
+        dead :@int G\dead
+        refs :@int R\refs
+        cand :@int R\cand
+        inuse :@int R\inuse
+        expressions :int (cast: (int) (gather = 1))
+        s :int head
+        while: s != 0
+            if: dead[s] = 0
+                k :int nk[s]
+                inuse[s] := 1
+                if: gather = 2 && k != 20 && !(top != 0 && nx[s] = 0)
+                    cand[R\ncand] := s
+                    R\ncand := R\ncand + 1
+                if: k = 20
+                    WalkE\of(nb[s] expressions)
+                if: k = 21
+                    refs[na[s]] := refs[na[s]] + 1
+                    WalkE\of(nb[s] expressions)
+                if: k = 22
+                    refs[na[s]] := refs[na[s]] + 1
+                if: k = 23
+                    WalkE\of(na[s] expressions)
+                    WalkS\list(nb[s] gather 0)
+                    WalkS\list(nd[s] gather 0)
+                if: k = 24
+                    WalkE\of(nd[s] expressions)
+                    WalkS\list(nb[s] gather 0)
+                if: k = 25
+                    WalkE\of(na[s] expressions)
+            s := nx[s]
+
+# the whole program that is not left out is walked from the calls of the root: the methods nobody reaches are left out, the used nodes are
+# marked, the reads and writes of the places are counted, and with gather the candidates are listed
+Mark:
+    gather :int
+    all:
+        tm :@int G\tm
+        tdead :@int G\tdead
+        mdead :@int G\mdead
+        mbody :@int G\mbody
+        inuse :@int R\inuse
+        refs :@int R\refs
+        reach :@int R\reach
+        c.memset(inuse 0 ((cast: (size_t) (G\nn)) * 4U))
+        c.memset(refs 0 ((cast: (size_t) (G\vn)) * 4U))
+        c.memset(reach 0 ((cast: (size_t) (G\mn)) * 4U))
+        R\ncand := 0
+        t :int 0
+        while: t < G\tn
+            if: tdead[t] = 0
+                reach[tm[t]] := 1
+            t := t + 1
+        # a method calls only methods of a lower number, so one pass from the highest number reaches all
+        m :int G\mn - 1
+        while: m >= 0
+            if: reach[m] != 0
+                mdead[m] := 0
+                WalkS\list(mbody[m] gather 1)
+            else:
+                mdead[m] := 1
+            m := m - 1
+
+# 0 where an `if` that is not left out has no statement left in its body: such a program is not written
+ValidS:
+    head :int
+    return: int
+    list:
+        nk :@int G\nk
+        nb :@int G\nb
+        nd :@int G\nd
+        nx :@int G\nx
+        dead :@int G\dead
+        s :int head
+        while: s != 0
+            if: dead[s] = 0
+                if: nk[s] = 23
+                    if: Live\any(nb[s]) = 0
+                        return: 0
+                    if: ValidS\list(nb[s]) = 0 || ValidS\list(nd[s]) = 0
+                        return: 0
+                if: nk[s] = 24
+                    if: ValidS\list(nb[s]) = 0
+                        return: 0
+            s := nx[s]
+        return: 1
+
+Valid:
+    return: int
+    all:
+        mdead :@int G\mdead
+        mbody :@int G\mbody
+        m :int 0
+        while: m < G\mn
+            if: mdead[m] = 0
+                if: ValidS\list(mbody[m]) = 0
+                    return: 0
+            m := m + 1
+        return: 1
+
+# the first line of a file of the folder of the reduction, without its end of line; "" where the file is not there
+FirstLine:
+    name :@char
+    into :@char
+    of:
+        path :[4400]char
+        into[0] := '\0'
+        c.snprintf(@path[0] 4400U "%s/%s" R\work name)
+        f :@ c.fopen(@path[0] "r")
+        if: f = 0
+            return
+        if: c.fgets(into 500 f) = 0
+            into[0] := '\0'
+        c.fclose(f)
+        k :size_t c.strlen(into)
+        if: k > 0U && into[k - 1U] = '\n'
+            into[k - 1U] := '\0'
+
+# the program as it stands goes through the roads; the words of its shape are left in the buffer
+Roads:
+    into :@char
+    go:
+        path :[4400]char
+        into[0] := '\0'
+        if: Answers\all() != 0
+            return
+        c.snprintf(@path[0] 4400U "%s/cur" R\work)
+        if: Files\write(@path[0] 0) != 0
+            return
+        R\tests := R\tests + 1
+        c.system("sh \"$FUZZ_ONE\" 0 \"$FUZZ_RED_STEP\" \"$FUZZ_RED_OUT\" > /dev/null 2>&1")
+        FirstLine\of("out/0/shape" into)
+
+# 1 where the program as it stands still differs in the same way
+Check:
+    return: int
+    of:
+        said :[512]char
+        if: Valid\all() = 0
+            return: 0
+        Roads\go(@said[0])
+        if: said[0] = '\0'
+            return: 0
+        return: (cast: (int) (c.strcmp(@said[0] R\base) = 0))
+
+# the candidates of the list are left out, halves first, then smaller parts. kind 1: calls of the root, kind 2: statements
+Halves:
+    kind :int
+    run:
+        cand :@int R\cand
+        inuse :@int R\inuse
+        flags :@int G\dead
+        if: kind = 1
+            flags := G\tdead
+        n :int R\ncand
+        size :int (n + 1) / 2
+        while: size >= 1
+            i :int 0
+            while: i < n
+                Snap\save()
+                changed :int 0
+                j :int i
+                while: j < n && j < i + size
+                    # a statement inside one that is left out already is not there any more: it is no candidate
+                    if: flags[cand[j]] = 0 && (kind = 1 || inuse[cand[j]] != 0)
+                        flags[cand[j]] := 1
+                        changed := 1
+                    j := j + 1
+                if: changed != 0
+                    # the candidates of this list stay as they are numbered; only the marks change
+                    Mark\all(0)
+                    R\ncand := n
+                    if: Check\of() != 0
+                        R\kept := R\kept + 1
+                    else:
+                        Snap\back()
+                        Mark\all(0)
+                        R\ncand := n
+                i := i + size
+            if: size = 1
+                size := 0
+            else:
+                size := (size + 1) / 2
+
+# a node becomes a literal of TYPE int
+ToLit:
+    n :int
+    v :ulonglong
+    of:
+        nk :@int G\nk
+        nt :@int G\nt
+        nf :@int G\nf
+        nv :@ulonglong G\nv
+        nk[n] := 1
+        nt[n] := 4
+        nf[n] := 0
+        nv[n] := v
+
+# a node takes the whole content of another one (one of its operands); its place among the actuals of a call stays
+Hoist:
+    n :int
+    from :int
+    of:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        nv :@ulonglong G\nv
+        k :int nk[from]
+        a :int na[from]
+        b :int nb[from]
+        d :int nd[from]
+        o :int nc[from]
+        t :int nt[from]
+        f :int nf[from]
+        v :ulonglong nv[from]
+        nk[n] := k
+        na[n] := a
+        nb[n] := b
+        nd[n] := d
+        nc[n] := o
+        nt[n] := t
+        nf[n] := f
+        nv[n] := v
+
+# one try of a simpler expression at a node: way 1 the literal 1, 2 the literal 0, 3 the first operand, 4 the second, 5 the third.
+# 1: the way applies to this node and is written into the tree; 0: it does not apply
+Simpler:
+    n :int
+    way :int
+    return: int
+    of:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nt :@int G\nt
+        nv :@ulonglong G\nv
+        k :int nk[n]
+        if: way = 1 || way = 2
+            want :ulonglong 1ULL
+            if: way = 2
+                want := 0ULL
+            if: k = 1 && nt[n] = 4 && nv[n] <= 1ULL
+                return: 0
+            ToLit\of(n want)
+            return: 1
+        if: way = 3
+            if: k = 3 || k = 4 || k = 6
+                Hoist\of(n na[n])
+                return: 1
+            if: k = 5
+                Hoist\of(n nb[n])
+                return: 1
+            return: 0
+        if: way = 4
+            if: k = 4
+                Hoist\of(n nb[n])
+                return: 1
+            if: k = 5
+                Hoist\of(n nd[n])
+                return: 1
+            return: 0
+        if: k = 5
+            Hoist\of(n na[n])
+            return: 1
+        return: 0
+
+# every expression of the program gets its simpler forms tried, a parent before its children
+Expressions:
+    run:
+        inuse :@int R\inuse
+        cand :@int R\cand
+        Mark\all(1)
+        n :int R\ncand
+        # the list is copied aside: Mark\all is called again after each change that stays
+        mine :@int c.malloc(((cast: (size_t) (n)) + 1U) * 4U)
+        if: mine = 0
+            return
+        c.memcpy(mine cand ((cast: (size_t) (n)) * 4U))
+        i :int 0
+        while: i < n
+            node :int mine[i]
+            if: inuse[node] != 0
+                way :int 1
+                while: way <= 5
+                    Snap\save()
+                    if: Simpler\of(node way) != 0
+                        if: Check\of() != 0
+                            R\kept := R\kept + 1
+                            Mark\all(0)
+                            way := 5
+                        else:
+                            Snap\back()
+                    way := way + 1
+            i := i + 1
+        c.free(mine)
+
+# the actuals of the calls of the root become 0 or 1 where the find stays
+Actuals:
+    run:
+        tm :@int G\tm
+        targ :@int G\targ
+        tdead :@int G\tdead
+        av :@ulonglong G\av
+        mnin :@int G\mnin
+        t :int 0
+        while: t < G\tn
+            if: tdead[t] = 0
+                i :int 0
+                while: i < mnin[tm[t]]
+                    at :int targ[t] + i
+                    want :ulonglong 0ULL
+                    while: want <= 1ULL
+                        if: av[at] > 1ULL
+                            Snap\save()
+                            av[at] := want
+                            if: Check\of() != 0
+                                R\kept := R\kept + 1
+                            else:
+                                Snap\back()
+                        want := want + 1ULL
+                    i := i + 1
+            t := t + 1
+
+# the declarations of locals that nothing reads or writes any more are left out, all in one try
+Unused:
+    run:
+        nk :@int G\nk
+        na :@int G\na
+        nx :@int G\nx
+        dead :@int G\dead
+        mdead :@int G\mdead
+        mbody :@int G\mbody
+        refs :@int R\refs
+        Mark\all(0)
+        Snap\save()
+        changed :int 0
+        m :int 0
+        while: m < G\mn
+            if: mdead[m] = 0
+                s :int mbody[m]
+                while: s != 0
+                    if: dead[s] = 0 && nk[s] = 20 && refs[na[s]] = 0
+                        dead[s] := 1
+                        changed := 1
+                    s := nx[s]
+            m := m + 1
+        if: changed != 0
+            if: Check\of() != 0
+                R\kept := R\kept + 1
+            else:
+                Snap\back()
+
+Reduce:
+    return: int
+    run:
+        seed :ulonglong 0ULL
+        stage :int 1
+        methods :int 0
+        calls :int 0
+        style :int 0
+        fault :int 0
+        work :[4096]char
+        said :[512]char
+        roads :[64]char
+        path :[4400]char
+        if: c.scanf("%llu %d %d %d %d %d %4000s" @seed @stage @methods @calls @style @fault @work[0]) != 7
+            return: 2
+        if: methods < 1 || methods > 400 || calls < 1 || calls > 8 || style < 0 || style >= 36
+            return: 2
+        if: GInit\all() != 0 || RInit\all() != 0
+            return: 2
+        R\work := @work[0]
+        G\stage := stage
+        G\style := style
+        if: Build\of(seed stage methods calls) < 0
+            return: 2
+        Fault\choose(fault)
+        # the find as it is: every road
+        c.setenv("FUZZ_ROADS" "c i gc gi j" 1)
+        Roads\go(@said[0])
+        c.printf("the find: %s\n" @said[0])
+        if: said[0] = '\0'
+            return: 2
+        tool_stopped :int (cast: (int) (c.strncmp(@said[0] "tool=0" 6U) != 0))
+        if: tool_stopped = 0 && c.strstr(@said[0] "bad") = 0 && c.strstr(@said[0] "exit") = 0 && c.strstr(@said[0] "refused") = 0
+            c.printf("the roads do not differ for this seed: nothing to reduce\n")
+            return: 1
+        # only one build that differs is gone from here on, the cheapest: TinyCC (c, i), else SLJIT (j), else gcc (gc, gi). At the end
+        # reduce.sh sends the reduced program through every road once more
+        roads[0] := '\0'
+        if: tool_stopped = 0
+            if: c.strstr(@said[0] " c=bad") != 0 || c.strstr(@said[0] " i=bad") != 0 || c.strstr(@said[0] "c.out") != 0 || c.strstr(@said[0] "tcc") != 0
+                c.strcat(@roads[0] "c i")
+            else:
+                if: c.strstr(@said[0] " j=bad") != 0 || c.strstr(@said[0] " j:") != 0
+                    c.strcat(@roads[0] "j")
+                else:
+                    c.strcat(@roads[0] "gc gi")
+        if: roads[0] = '\0'
+            c.strcat(@roads[0] "none")
+        c.setenv("FUZZ_ROADS" @roads[0] 1)
+        base :@char R\base
+        Roads\go(base)
+        c.printf("the roads gone while reducing: %s; the shape to keep: %s\n" @roads[0] base)
+        if: base[0] = '\0'
+            return: 2
+        # 1. one call of the root is enough where one differs: the first of the file diffcalls
+        FirstLine\of("out/0/diffcalls" @said[0])
+        if: said[0] != '\0'
+            focus :int c.atoi(@said[0])
+            tdead :@int G\tdead
+            Snap\save()
+            t :int 0
+            while: t < G\tn
+                if: t != focus
+                    tdead[t] := 1
+                t := t + 1
+            Mark\all(0)
+            if: Check\of() != 0
+                R\kept := R\kept + 1
+            else:
+                Snap\back()
+        # the calls that are still there: halves
+        cand :@int R\cand
+        tdead2 :@int G\tdead
+        R\ncand := 0
+        u :int 0
+        while: u < G\tn
+            if: tdead2[u] = 0
+                cand[R\ncand] := u
+                R\ncand := R\ncand + 1
+            u := u + 1
+        if: R\ncand > 1
+            Halves\run(1)
+        # 2. rounds until one changes nothing
+        round :int 0
+        going :int 1
+        while: going != 0 && round < 12
+            before :int R\kept
+            Mark\all(2)
+            Halves\run(2)
+            Expressions\run()
+            Actuals\run()
+            Unused\run()
+            round := round + 1
+            c.printf("round %d: %d changes stay so far, %d programs sent through the roads\n" round R\kept R\tests)
+            c.fflush(c.stdout)
+            if: R\kept = before
+                going := 0
+        if: Answers\all() != 0
+            return: 2
+        c.snprintf(@path[0] 4400U "%s/reduced" R\work)
+        if: Files\write(@path[0] 0) != 0
+            return: 2
+        c.printf("reduced: %d changes stay, %d programs sent through the roads\n" R\kept R\tests)
+        return: 0

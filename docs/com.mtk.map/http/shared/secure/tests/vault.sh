@@ -13,16 +13,16 @@ trap 'exit 1' INT TERM HUP
 # Each checkpoint must actually fire or the parent refuses the test.
 awk '
 function point(n) { print "            MixVaultTest.point\\stop(" n ")" }
-/^            if: c.fsync\(State\\file\) != 0$/ { point(1) }
+/^            if: c.mv_sync\(State\\file\) != 0$/ { point(1) }
 /^            if: chain\\advance\(n\)/ { point(2) }
-/^            ok :int bytes\\write\(fd buf length\) && c.fsync\(fd\)/ {
+/^            ok :int bytes\\write\(fd buf length\) && c.mv_sync\(fd\)/ {
     print "            wrote :int bytes\\write(fd buf length)"
     point(3)
-    print "            ok :int wrote && c.fsync(fd) = 0"
+    print "            ok :int wrote && c.mv_sync(fd) = 0"
     next
 }
-/^            if: c.renameat\(State\\keys/ { point(4) }
-/^            if: c.fsync\(State\\keys\)/ { point(5) }
+/^            if: c.mv_publish\(State\\keys/ { point(4) }
+/^            if: c.mv_sync_dir\(State\\keys\)/ { point(5) }
 /^            c.memcpy\(State\\head State\\tip/ { point(6) }
 { print }
 ' "$dir/vault.lm2" > "$work/vault.lm2"

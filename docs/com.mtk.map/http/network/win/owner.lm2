@@ -7,13 +7,17 @@ WindowsTree:
         return: int
         run:
             mode :@char c.getenv("LMX_TREE_MODE")
-            if: mode = 0 || c.strcmp(mode "node") != 0
+            if: mode = 0
                 return: 2
-            # Never ignore a request for a persistent journal.
-            if: c.getenv("LMX_TREE_JOURNAL_KEYS") != 0 || c.getenv("LMX_TREE_JOURNAL_DATA") != 0
-                return: 6
+            if: c.strcmp(mode "journal-init") = 0
+                return: 1 - TreeJournal.start\run(1)
+            if: c.strcmp(mode "node") != 0
+                return: 2
             if: TreePort.process\start() = 0
                 return: 3
+            if: TreeJournal.start\run(0) = 0
+                return: 6
             rc :int TreeOwner.listener\start()
             MixLink.endpoints\close()
+            MixVault.finish\close()
             return: rc

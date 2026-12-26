@@ -118,6 +118,7 @@ typedef LONG (WINAPI *MixPinOpen)(HANDLE *, ACCESS_MASK, MixPinObject *,
 /* Use the same case-sensitive ASCII names as MixDirectory. Windows may
    match a differently cased filename, but the DPAPI slot must match exactly. */
 static int mix_pin_name(const char *name) {
+    if (name && !strcmp(name, "vault.key")) return 1;
     if (!name) return 0;
     if (!strcmp(name, "secret") || !strcmp(name, "public") || !strcmp(name, "candidate"))
         return 1;

@@ -1,6 +1,13 @@
 #!/bin/sh
 # From the repository root, sh build.sh TOOL NEW_DIRECTORY [tree]
 set -eu
+# macOS 11 and 12 lack the standalone realpath utility.
+if ! command -v realpath >/dev/null; then
+    realpath() {
+        if [ -d "$1" ]; then (cd "$1" && pwd -P)
+        else echo "$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")"; fi
+    }
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 tool=$(realpath "$1")
 mkdir "$2"

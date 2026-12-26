@@ -110,3 +110,27 @@ method reference as «fixed by the program, a constant as a number is» (:21389)
 stores into; a field is a place that may be stored into («Structure and method pointers can be assigned or
 nulled», :3539), so the call must read it. If the constant reading is kept anywhere, say where and by what it is
 known that no store reaches the place.
+
+## The two counts (finder, dev/k3-work/finder/FIELD-CALLS.tsv, 1845d239d5) and what they settle
+
+**Named actuals — now ruled.** Calls through a field of the bare `@` form whose receiver is the Structure that
+declares it: Mix 1 346, of them 37 with a named actual, 1 309 by position; with a variable as receiver (resolved by
+the field's name alone, less certain): Mix 97 (3 named), LMX_Fn_Receivers 387 (24 named). The author's own text:
+`MapTree\touch(document, position, position, kind := 2, itemId := mark\id)` (anchors.lmx :101),
+`MapQuery\range(item\document, item\key, position, position, relation := 3, exclude := item)` (api.lmx :265),
+`MapDictionary\refresh(item, before := 1)` (bunch_metadata.lmx :159). So his library does name arguments there, and
+the names are those of the method written in the field's declaration.
+The rule, which is :1112 with the written target in the signature's role («In a call through a pointer the label
+selects a position in the signature. The method receives the value at that position»): through a bare `@` field
+the labels are the input names of the method WRITTEN in the field's declaration; a label selects a POSITION; the
+stored target receives the value at that position. Both roads map names to positions by the written target — the
+interpreter too — so that a method of the same shape and other names stored later gets the same values by both.
+Through `:@Sig` the labels are the signature's, as before.
+
+**merge — the «inside» case does not occur.** 140 places of `merge(@Model, ())`: Mix 60 (58, and 2 with two
+sources), LMX_Fn_Receivers 80. Merged models that hold a method field: Mix none; LMX_Fn_Receivers 2 — ArrayView
+(regex/source.lmx :25, `prepare :@ @(RxArrayPrepare\make)`) and TextView (regex/text.lmx :107) — both targets
+OUTSIDE the merged Structure. Targets inside: 0. So the «not written yet» of section 4 costs nothing today.
+finder's caution: he looked at a model's own header block only, not at fields that come through chains of merges.
+Also from the count: 896 fields are declared with a signature (`:@Sig`, `:Sig`) and none of them is called as
+`receiver\name(` in either library.

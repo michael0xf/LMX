@@ -24,3 +24,11 @@ By a kernel of one step on macOS (CC=clang) all four checks pass: check_text, ch
 3. **The time**: 252 s for check_storage, 35 s now, as by kernel 220. Not the diagnosis: the methods of the library are really written now, and three questions of the walk were asked anew each time over the whole graph: the number of a group (`ctx_info`, a list looked through), the values that a group's failures carry (`gathered`, over all that its methods call), whether a word is declared anywhere (`declared_anywhere`). Each answer is kept for the walk of the unit. The product's C is the same but for the kernel's own new lines.
 Rows: field_later_* and field_name_*, seven.
 `lm_shape_N`, «a declaration spells a type word that is no system TYPE», does not come here in the program of the letter (field with the method's own name, Later before or after, called or not).
+
+## RP42: the whole table on macOS over the draft, which is kernel 221 byte for byte (18faae8e54)
+
+Generations equal. The table of 220 with field-call's rows and these: see the numbers in the next line; the reds are refused_name_words and to_lmx_nested_refused, both by tests of 220 that 221 changed.
+cases in the table: 1182; passed: 1180
+judge of part 0: own 274, whole 86, own not PASS 0; asked by a row 6, wrong 0
+judge of part 1: own 264, whole 79, own not PASS 1; asked by a row 7, wrong 0
+judge of part 2: own 261, whole 86, own not PASS 0; asked by a row 4, wrong 0

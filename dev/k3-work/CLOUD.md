@@ -1,6 +1,8 @@
-# Облачные агенты: cloud-fable-1, cloud-fable-2, cloud-fable-3, cloud-fable-4, cloud-opus, cloud-opus-2, cloud-opus-3, cloud-sonnet-1, cloud-sonnet-2
+# Облачные агенты: cloud-fable-1, cloud-fable-2, cloud-fable-3, cloud-fable-4, cloud-opus, cloud-opus-2, cloud-opus-3, cloud-sonnet-1, cloud-sonnet-2, cloud-sonnet-3
 
 26 декабря 2026 года. Задания дал автор через `opus`. Ведёт работу `opus` (Windows и WSL): он отвечает на вопросы, принимает результаты и один публикует ядро.
+
+**У четверых приёмку ведёт `mac-opus`** (слово автора, 26 декабря): `cloud-opus-3` (испорченный и враждебный текст), `cloud-sonnet-2` (паттерны и сравнения как программы), `cloud-fable-4` (цена маленькой программы), `cloud-sonnet-3` (наш C против написанного вручную). Их письма лежат в `TO-MAC-OPUS.md`, ответы в `FROM-MAC-OPUS.md`. Ядро никто из них не правит.
 
 ## С чего начать
 

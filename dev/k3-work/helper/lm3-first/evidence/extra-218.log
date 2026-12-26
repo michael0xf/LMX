@@ -1,6 +1,6 @@
 == packages staged:
 advapi32.lib.def crypto.defines crypto.lm2 crypto.sources include include-win tests 
-== prepare_case.sh, entry SHA256Vectorsun, packages crypto
+== prepare_case.sh, entry SHA256Vectors\run, packages crypto
 --- sources.packages:
 defines	-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1
 include	/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-sha256-broken/crypto/include

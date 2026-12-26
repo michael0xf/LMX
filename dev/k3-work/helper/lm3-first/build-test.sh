@@ -29,7 +29,7 @@ mkdir -p "$PKG/crypto" "$CASE/product" || exit 2
 cp -r "$REPO/lmx-dev/libraries/crypto/." "$PKG/crypto/" || exit 2
 echo "== packages staged:"; ls "$PKG/crypto" | tr '\n' ' '; echo
 
-echo "== prepare_case.sh, entry $ENTRY, packages crypto"
+printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages crypto"
 LMX_PACKAGES="$PKG" LMX_CASE_PACKAGES="crypto" sh "$TOOLS/prepare_case.sh" "$K3" "$CASE/sources" "$PROGRAM" "$ENTRY" 2> "$CASE/prepare.err" || { echo "prepare failed:"; cat "$CASE/prepare.err"; exit 3; }
 echo "--- sources.packages:"; cat "$CASE/sources.packages"
 

@@ -1,0 +1,66 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE GENERATOR OF RANDOM PROGRAMS, its start (cloud-fable-1, 26 December 2026). The parts: g_state.lm2 (state, TYPEs), g_make.lm2 (the tree),
+# g_eval.lm2 (the expected answers), g_emit.lm2 (the text).
+# Standard input: <seed> <step of START.md> <methods> <calls of each method> <writing 0 .. 35, see g_emit.lm2> <the path of the files to write,
+# without an ending>. The writing changes the text and never the tree or the expected answers.
+# It writes <path>.lm2 (the program of the C road and of the interpreter road), <path>.unit (the unit of the sys.translate road, as jit.lm2 reads
+# it) and <path>.expect (a line `<call> <answer>` for every call of the root: the answer computed here). The same input gives the same files.
+# Standard output: one line, `seed <seed> attempt <which try gave the program> methods <n> calls <n> nodes <n>`.
+# Exit: 0 written; 2 a wrong input or no memory; 3 no program after 50 tries (each try takes too many steps); 4 a file is not written.
+Gen:
+    return: int
+    run:
+        seed :ulonglong 0ULL
+        stage :int 1
+        methods :int 0
+        calls :int 0
+        prefix :[4096]char
+        path :[4200]char
+        style :int 0
+        if: c.scanf("%llu %d %d %d %d %4000s" @seed @stage @methods @calls @style @prefix[0]) != 6
+            return: 2
+        if: style < 0 || style >= 36
+            return: 2
+        if: methods < 1 || methods > 400 || calls < 1 || calls > 8
+            return: 2
+        if: GInit\all() != 0
+            return: 2
+        G\stage := stage
+        G\style := style
+        texp :@ulonglong G\texp
+        attempt :int 0
+        made :int 0
+        while: made = 0 && attempt < 50
+            GReset\all()
+            G\seed := ((seed * 1000003ULL) + ((cast: (ulonglong) (attempt)) * 7919ULL) + ((cast: (ulonglong) (stage)) << 56ULL))
+            Rng\next()
+            Program\make(methods calls)
+            if: Answers\all() = 0
+                made := 1
+            else:
+                attempt := attempt + 1
+        if: made = 0
+            return: 3
+        EmProgram\of()
+        c.snprintf(@path[0] 4200U "%s.lm2" @prefix[0])
+        if: Save\file(@path[0] -1) != 0
+            return: 4
+        EmUnit\of()
+        c.snprintf(@path[0] 4200U "%s.unit" @prefix[0])
+        if: Save\file(@path[0] (cast: (int) (seed & 1073741823ULL))) != 0
+            return: 4
+        t :int 0
+        while: t < G\tn
+            PutN\of(t)
+            Put\text(" ")
+            PutI\of((cast: (longlong) (texp[t])))
+            Put\text("\n")
+            t := t + 1
+        c.snprintf(@path[0] 4200U "%s.expect" @prefix[0])
+        if: Save\file(@path[0] -1) != 0
+            return: 4
+        c.printf("seed %llu attempt %d methods %d calls %d nodes %d writing %d\n" seed attempt G\mn G\tn G\nn style)
+        return: 0

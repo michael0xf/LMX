@@ -1,0 +1,77 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# THE RUNNER OF THE sys.translate ROAD (cloud-fable-1, 26 December 2026). Kernel code: it is built once, as a case of tests/ is (packages: sljit, with
+# tests/sljit_emit.lm2 beside it), and then runs any number of units without the tool. The steps are those of sonnet's census harness
+# (dev/k3-work/sonnet/census/run_whole.py): the text of a unit is read into a graph (sys.fromLmx) and translated while running (sys.translate), and its
+# L1 text is read again. One translation serves every entry of the unit: each entry Pk\run (no inputs, the result longlong) is built by SLJIT with the
+# methods it calls (SljitUnit\compile\made, the path "Pk\Pk\run") and called. So a form the emitter does not write stops one entry, not the unit.
+# Standard input, any number of units: a line `<unit> <bytes> <entries>`, then exactly <bytes> bytes of the unit's text. The text is a program whose
+# root calls every entry (else the translator, which follows calls, leaves them out).
+# Standard output:  j <unit> <k> = <the longlong that Pk\run returned>
+#                   j <unit> <k> NOCODE <fault of SljitUnit\compile\made: 15 a form the emitter does not write, 16 the SLJIT library refused>
+#                   j <unit> - REFUSED <the words of the first refusal of sys.translate>          (the whole unit)
+#                   j <unit> - UNREAD <step: 2 the text is not read, 3 sys.translate gave nothing, 5 its L1 text is not read>
+JitRun:
+    import: @layout
+    ShapeAnswer:
+        return: longlong
+    Answer :: @ShapeAnswer
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        unit :int 0
+        size :int 0
+        entries :int 0
+        path :[64]char
+        while: c.scanf("%d %d %d" @unit @size @entries) = 3
+            c.getchar()
+            source :@char c.malloc((cast: (size_t) (size)) + 1U)
+            if: source = 0
+                return: 2
+            if: c.fread(source 1U (cast: (size_t) (size)) c.stdin) != (cast: (size_t) (size))
+                return: 2
+            source[size] := '\0'
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source (cast: (size_t) (size))))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                c.printf("j %d - UNREAD 2\n" unit)
+                c.fflush(c.stdout)
+                continue
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                c.printf("j %d - UNREAD 3\n" unit)
+                c.fflush(c.stdout)
+                continue
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: length(answer\errors) != 0U
+                items :@@ (cast: (@@) answer\errors\storage)
+                refusal :@KernelLmx (cast: (@KernelLmx) items[0])
+                said :@SysDiagnosticFields (cast: (@SysDiagnosticFields) refusal\storage)
+                why :@char Tool\word\text(said\rule)
+                c.printf("j %d - REFUSED %s\n" unit why)
+                c.fflush(c.stdout)
+                continue
+            if: answer\l1 = 0
+                c.printf("j %d - REFUSED no l1 and no words\n" unit)
+                c.fflush(c.stdout)
+                continue
+            lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+            if: lowered = 0
+                c.printf("j %d - UNREAD 5\n" unit)
+                c.fflush(c.stdout)
+                continue
+            k :int 0
+            while: k < entries
+                c.snprintf(@path[0] 64U "P%d\\P%d\\run" k k)
+                fault :int 0
+                code :@ SljitUnit\compile\made(lowered, @path[0], @fault)
+                if: code = 0 || fault != 0
+                    c.printf("j %d %d NOCODE %d\n" unit k fault)
+                else:
+                    f :@Answer code
+                    got :longlong f()
+                    c.printf("j %d %d = %lld\n" unit k got)
+                c.fflush(c.stdout)
+                k := k + 1
+        return: 0

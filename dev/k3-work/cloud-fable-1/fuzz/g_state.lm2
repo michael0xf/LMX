@@ -1,0 +1,285 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE GENERATOR OF RANDOM PROGRAMS, part 1: its state, the random numbers, the TYPEs of the generated programs (cloud-fable-1, 26 December 2026).
+# The task: dev/k3-work/cloud-fable-1/START.md. The pages of the book that decide what a generated program may hold: README.md beside this file.
+#
+# A generated program is a tree of nodes kept in parallel Arrays (G\nk, G\na ...): a node is a number, 0 is no node. Children are made before
+# their parent, so a child's number is always less than its parent's.
+#   expressions   1 a literal (nv its value, nt its TYPE)        2 a place read (na the place)
+#                 3 a prefix operation (nc: 1 -  2 +  3 ~  4 !; na the operand)
+#                 4 an operation of two (nc: 1 + 2 - 3 * 4 / 5 % 6 & 7 | 8 ^ 9 << 10 >> 11 < 12 <= 13 > 14 >= 15 = 16 != 17 && 18 ||; na, nb;
+#                   nf bit 1: written through the unsigned TYPE of the same width, so that no overflow is left open; bit 2: the count of a shift is masked)
+#                 5 a choice c ? a : b (na, nb, nd)        6 a conversion (nt the TYPE, na)        7 a call (nc the method, na its first actual, the next by nx)
+#   statements    20 a declaration of a local (na the place, nb the value)       21 an assignment (na the place, nb the value, nc 0 for := or the operation)
+#                 22 a step (na the place, nc: 1 x++ 2 x-- 3 ++x 4 --x)           23 if (na the condition, nb the body, nd the else body or 0)
+#                 24 while with a counter (na the counter, nc its bound, nd one more condition or 0, nb the body)
+#                 25 return (na)        26 break        27 continue
+#   nx is the next statement of a body, or the next actual of a call. nw is the TYPE of an expression, set by Typed\all.
+# TYPEs: 0 schar 1 uchar 2 short 3 ushort 4 int 5 uint 6 long 7 ulong 8 longlong 9 ulonglong (an even number is signed). A value is kept as the
+# 64 bits that the value has when it is widened to 64 bits by the rule of its own TYPE (the sign repeated, or zeros).
+G:
+    seed :ulonglong 0
+    nn :int 1
+    nk :@int 0
+    na :@int 0
+    nb :@int 0
+    nd :@int 0
+    nc :@int 0
+    nt :@int 0
+    nf :@int 0
+    nx :@int 0
+    nw :@int 0
+    nv :@ulonglong 0
+    # the places: vt the TYPE, vk 0 an input 1 a local 2 a counter, vi the number among those of its kind, vval the value while the answers are computed
+    vn :int 0
+    vt :@int 0
+    vk :@int 0
+    vi :@int 0
+    vval :@ulonglong 0
+    # the methods: mvar the first place, mnin the inputs, mnloc the locals, mncnt the counters, mret the TYPE of the result, mbody the first statement,
+    # mlev how deep its calls go (1 calls nothing), mplain 1 for a method without / and % and with every shift by a literal count, which
+    # calls only such methods: the forms that SLJIT builds code for today (26 December 2026), so that the sys.translate road has answers to compare
+    mn :int 0
+    mvar :@int 0
+    mnin :@int 0
+    mnloc :@int 0
+    mncnt :@int 0
+    mret :@int 0
+    mbody :@int 0
+    mlev :@int 0
+    mplain :@int 0
+    # the calls that the root makes: tm the method, targ the first of its actuals in av, texp the expected answer
+    tn :int 0
+    tm :@int 0
+    targ :@int 0
+    texp :@ulonglong 0
+    avn :int 0
+    av :@ulonglong 0
+    # while the answers are computed: ub the node where the book promises no answer (0 none, -1 too many steps), ubk why (1 the count of a
+    # shift, 2 its left side, 0 anything else), flow 0 on 1 return 2 break 3 continue, em the method that runs, astk the actuals being gathered
+    ub :int 0
+    ubk :int 0
+    bad :int 0
+    flow :int 0
+    retv :ulonglong 0
+    steps :int 0
+    em :int 0
+    asp :int 0
+    astk :@ulonglong 0
+    # while a method is made: cur the method, avail how many of its places can be read, loops its counters, inloop the loops around, calls made in it
+    cur :int 0
+    avail :int 0
+    loops :int 0
+    inloop :int 0
+    calls :int 0
+    plain :int 0
+    stage :int 1
+    # the text being written, and the letter before the number of a method in it
+    out :@char 0
+    len :size_t 0
+    cap :size_t 0
+    pfx :int 67
+    style :int 0
+
+GInit:
+    return: int
+    all:
+        nodes :size_t 400000U
+        places :size_t 20000U
+        methods :size_t 2000U
+        G\nk := c.calloc(nodes 4U)
+        G\na := c.calloc(nodes 4U)
+        G\nb := c.calloc(nodes 4U)
+        G\nd := c.calloc(nodes 4U)
+        G\nc := c.calloc(nodes 4U)
+        G\nt := c.calloc(nodes 4U)
+        G\nf := c.calloc(nodes 4U)
+        G\nx := c.calloc(nodes 4U)
+        G\nw := c.calloc(nodes 4U)
+        G\nv := c.calloc(nodes 8U)
+        G\vt := c.calloc(places 4U)
+        G\vk := c.calloc(places 4U)
+        G\vi := c.calloc(places 4U)
+        G\vval := c.calloc(places 8U)
+        G\mvar := c.calloc(methods 4U)
+        G\mnin := c.calloc(methods 4U)
+        G\mnloc := c.calloc(methods 4U)
+        G\mncnt := c.calloc(methods 4U)
+        G\mret := c.calloc(methods 4U)
+        G\mbody := c.calloc(methods 4U)
+        G\mlev := c.calloc(methods 4U)
+        G\mplain := c.calloc(methods 4U)
+        G\tm := c.calloc(places 4U)
+        G\targ := c.calloc(places 4U)
+        G\texp := c.calloc(places 8U)
+        G\av := c.calloc(places 8U)
+        G\astk := c.calloc(4096U 8U)
+        G\cap := 8388608U
+        G\out := c.malloc(G\cap)
+        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0
+            return: 2
+        return: 0
+
+# the state is emptied before a program is made anew
+GReset:
+    all:
+        G\nn := 1
+        G\vn := 0
+        G\mn := 0
+        G\tn := 0
+        G\avn := 0
+        G\len := 0U
+
+# the random numbers: splitmix64 (public domain, Sebastiano Vigna), all of it in ulonglong, where every operation wraps
+Rng:
+    return: ulonglong
+    next:
+        G\seed := (G\seed + 0x9E3779B97F4A7C15ULL)
+        z :ulonglong G\seed
+        z := ((z ^ (z >> 30ULL)) * 0xBF58476D1CE4E5B9ULL)
+        z := ((z ^ (z >> 27ULL)) * 0x94D049BB133111EBULL)
+        return: (z ^ (z >> 31ULL))
+
+# a number 0 .. bound - 1
+Pick:
+    bound :int
+    return: int
+    of:
+        if: bound <= 1
+            return: 0
+        return: (cast: (int) (Rng\next() % (cast: (ulonglong) (bound))))
+
+# the width in bits of a TYPE
+TyW:
+    t :int
+    return: int
+    of:
+        if: t < 2
+            return: 8
+        if: t < 4
+            return: 16
+        if: t < 6
+            return: 32
+        return: 64
+
+# 1 where the TYPE is signed
+TyS:
+    t :int
+    return: int
+    of:
+        return: (cast: (int) ((t & 1) = 0))
+
+# the 64 bits of a value converted to a TYPE: «The built-in conversion between integer types keeps the low bits of the value and does not fail»
+# (html/LMX_semantics.en.md, 2.6)
+Fit:
+    v :ulonglong
+    t :int
+    return: ulonglong
+    of:
+        w :int TyW\of(t)
+        if: w = 64
+            return: v
+        mask :ulonglong ((1ULL << (cast: (ulonglong) (w))) - 1ULL)
+        r :ulonglong (v & mask)
+        if: TyS\of(t) != 0 && ((r >> (cast: (ulonglong) (w - 1))) != 0ULL)
+            r := (r | (~mask))
+        return: r
+
+# the TYPE an operand has in an operation: C99 6.3.1.1, every TYPE narrower than int becomes int
+Prom:
+    t :int
+    return: int
+    of:
+        if: t < 4
+            return: 4
+        return: t
+
+# the common TYPE of two promoted operands: C99 6.3.1.8 on a machine where int has 32 bits and long and longlong 64
+Com:
+    a :int
+    b :int
+    return: int
+    of:
+        if: a = b
+            return: a
+        wa :int TyW\of(a)
+        wb :int TyW\of(b)
+        if: wa > wb
+            return: a
+        if: wb > wa
+            return: b
+        if: wa = 32
+            return: 5
+        if: TyS\of(a) != 0 && TyS\of(b) != 0
+            return: 8
+        if: a = 9 || b = 9 || a = 8 || b = 8
+            return: 9
+        return: 7
+
+# the signed TYPE of a width, and the unsigned one: the TYPEs a node written through the unsigned TYPE names
+SignedOf:
+    w :int
+    return: int
+    of:
+        if: w = 32
+            return: 4
+        return: 8
+
+UnsignedOf:
+    w :int
+    return: int
+    of:
+        if: w = 32
+            return: 5
+        return: 9
+
+# a new node
+Node:
+    kind :int
+    a :int
+    b :int
+    op :int
+    return: int
+    make:
+        nk :@int G\nk
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        nt :@int G\nt
+        nf :@int G\nf
+        nx :@int G\nx
+        nw :@int G\nw
+        nv :@ulonglong G\nv
+        me :int G\nn
+        G\nn := G\nn + 1
+        nk[me] := kind
+        na[me] := a
+        nb[me] := b
+        nc[me] := op
+        nd[me] := 0
+        nt[me] := 0
+        nf[me] := 0
+        nx[me] := 0
+        nw[me] := 4
+        nv[me] := 0ULL
+        return: me
+
+# a new place of the method being made
+Place:
+    t :int
+    kind :int
+    index :int
+    return: int
+    make:
+        vt :@int G\vt
+        vk :@int G\vk
+        vi :@int G\vi
+        me :int G\vn
+        G\vn := G\vn + 1
+        vt[me] := t
+        vk[me] := kind
+        vi[me] := index
+        return: me

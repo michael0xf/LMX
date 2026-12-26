@@ -949,6 +949,8 @@ See [the argument and result conversion example](LMX_semantics_guide.en.md#messa
 
 При исполнении внутри Structure запись `test: op @checkIncrement` связывает принимаемое место `op` с проверяющей структурой `checkIncrement` по переданному адресу. Имя `test` зарезервировано; пользовательское имя для обычного метода может быть `mytest`. Связь принадлежит Consumer, не кандидату; несколько `test:` задают несколько обязательных проверок. Проверки вложенного Consumer не становятся автоматически проверками внешнего.
 
+`test` — проверка, которая хранится в графе при том, что она проверяет. Выполнить её можно всякий раз, когда нужна проверка: при `satisfies`, на этапе тестирования сборки или отдельным вызовом, в том числе из нативного кода. Поэтому сами операции проверок не содержат. Проверяющая Structure — обычный метод, и отдельный вызов — это её вызов.
+
 Форма `test` подчиняется общим [правилам исполнения через методы](#data-root-declaration-execution). Проход namespace DATA интерпретирует корневые объявления и, когда до них доходят или когда они требуются, потребляет явно заданные `import`, `copy` и `merge`, используя их стандартные аргументы-источники CODE. Это не проход произвольного исполнения тела DATA: форма `test:` среди данных не исполняется лишь потому, что присутствует. Исполняющийся метод может достичь переданного ему кода, а этот код может достичь `test`. Отдельного прохода, который находит и исполняет `test` во вложенных данных, нет (уточнение автора).
 
 Проверяющему выражению передаётся фактический кандидат обычным аргументом. Пригодность структуры для его собственных обращений проверяется до исполнения; непосредственно названная Structure передаётся целиком как `@Candidate`, а голая ссылка (link) на данные сохраняет собственную группу. Проверка возвращает обычный `int`: 1 — успех, 0 — неуспех. Ожидаемый отказ проверяется обычным `catch`, а произвольный `throw` не считается успехом.
@@ -1004,6 +1006,8 @@ Without explicit Consumer, checks belong to the receiving description `bVar`, no
 #### The `test:` method
 
 When executed inside a Structure, `test: op @checkIncrement` associates receiving place `op` with the checker Structure `checkIncrement` at the supplied address. The name `test` is reserved; an ordinary user method may be called `mytest`. The association belongs to Consumer, not the candidate; multiple `test:` forms require multiple checks. A nested Consumer's checks are not automatically promoted to its outer Consumer.
+
+A `test` is a check stored in the graph beside what it checks. It can be run whenever a check is wanted: during `satisfies`, in the build-test phase, or by a separate call, from native code as well. So the operations themselves contain no checks. The checking Structure is an ordinary method, and a separate call is a call of it.
 
 A `test` form follows the general [rules for execution through methods](#data-root-declaration-execution). The DATA namespace pass interprets root declarations and, when reached or required, consumes explicitly specified `import`, `copy` and `merge` using their standard CODE source arguments. It is not an arbitrary DATA-body execution pass: a `test:` form among the data does not run merely by being present. An executing method may reach code supplied to it, and that code may reach `test`. There is no separate pass that finds and executes `test` in nested data (the author's clarification).
 
@@ -1540,6 +1544,8 @@ Context:
 
 
 Последующее чтение имени не меняет задним числом роль уже записанной головы. В следующем примере у `f` нет входа `x` в данных `F`, видимого внешнего значения или ранее установленного свободного входа `x`: запись `x: j` стоит в коде, поэтому она — вызов `x`, а не присваивание примитиву и не объявление Structure; голова `x` не называет ни вызываемого, ни Structure, и запись ошибочна ([роли `data` и `code`](#data-code-roles)). Прежде она определяла именованную Structure, и ошибочным был `return: x`. Одноимённое значение вызывающего не меняет эту классификацию. Пример записан формами нормы 2026-11-19: результат описывает поле `return` данных `F`, код — вложенная Structure `f`.
+
+Голова, которая ничего не называет и содержит только цикл или блок `retryable`, — это [метка](#transfer-labels).
 
 ```text
 F:
@@ -2337,6 +2343,8 @@ This is an ordinary operator in the complete binary tree, not a separate “save
 
 
 A later read does not retroactively change the role of an already written head. In the following example, `f` has no input `x` in the data `F`, no visible outer value and no previously established free input `x`: the form `x: j` stands in code, so it is a call of `x`, neither an assignment of a primitive nor a declaration of a Structure; the head `x` names neither a callable nor a Structure, and the form is an error ([the roles `data` and `code`](#data-code-roles)). Formerly it defined a named Structure, and `return: x` was the error. A caller's same-named value does not change this classification. The example is written in the forms of the norm of 2026-11-19: the result is described by the field `return` of the data `F`, the code is the nested Structure `f`.
+
+A head that names nothing and holds only a loop or a `retryable` block is a [label](#transfer-labels).
 
 ```text
 F:

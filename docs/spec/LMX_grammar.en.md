@@ -419,7 +419,7 @@ print: count # print the current value of count
 
 ### Three ways to write a Frame
 
-`f(a, b, c)` is a compact Frame: parentheses bound its body of three fields. The short form `f: a b c` opens the body after the colon. The vertical form places fields on following, more deeply indented lines. The head may be ordinary, exact or symbolic; the body rules do not depend on it.
+`f(a, b, c)` is a compact Frame: parentheses bound its body of three fields. The short form `f: a b c` opens the body after the colon. The vertical form places fields on following, more deeply indented lines. The head may be ordinary, exact or symbolic; the body rules do not depend on it. In CODE such a head can name a loop, as in `outer: while: i < 3`; [transfers](LMX_semantics.en.md#transfer-labels) such as `continue: outer` then select it.
 
 A short form opened at level N receives its fields at the implicit level N + 1. Spaces and commas separate fields in its tail. When the opening line has an empty tail, the body can continue vertically.
 
@@ -1049,7 +1049,7 @@ A reference to LMX data retains its own region. With `S: 2 + 3`, `10 * S` evalua
 
 ### Priority and action order
 
-Registration defines a unary or binary user form; a unary form specifies its side of attachment. User operators have the highest expression-operator priority. A DATA field named `operatorPriority` no longer determines operator status, sides or priority.
+Registration defines a unary or binary user form; a unary form specifies its side of attachment. User operators have the highest expression-operator priority. Two-sided forms group from the left. A DATA field named `operatorPriority` no longer determines operator status, sides or priority.
 
 A registration stores a method address `operation :@` and an ordinary template structure reference `template :lmx`. Its fields `left :int` and `right :int` are 0 or 1: `0/1` is prefix, `1/0` suffix, `1/1` binary; `0/0` is invalid. These count sides, excluding automatic `T` and `depth`, rather than naming formals. A method may have several registrations. The library example uses `FxOperatorTemplates\prefix`, `\suffix`, `\binary` and `FxRegisterOperator\register(operation template)`; these names are not new language keywords. [Registration contract](EXPRESSION_ALGORITHM.md#registered-operator-forms).
 

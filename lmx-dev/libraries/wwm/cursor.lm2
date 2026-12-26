@@ -68,6 +68,8 @@ MixCursor:
                 h\peer := 0
                 return: 0
             h\offset := 0
+            h\seen := 0
+            h\caret := 0
             h\anchor := (cast: (@) MapCursorCreate\create(doc at bias))
             state\live += 1
             return: h
@@ -80,6 +82,8 @@ MixCursor:
         args :@c.cJSON
         return: @c.cJSON
         apply:
+            if: c.strcmp(op "presence") = 0
+                return: MixPresence.status\read(doc h args)
             if: c.strcmp(op "snapshot") = 0 && h = 0
                 return: MixStore.book\snapshot(doc)
             if: c.strcmp(op "open") = 0
@@ -125,6 +129,8 @@ MixCursor:
                         problem := MixStore.edit\replace(doc rev here remove MixWire.field\get(args "cells"))
                     if: problem != 0
                         return: MixWire.error\make(problem doc\revision)
+                    if: doc\textPages && rev != doc\revision
+                        MixPresence.author\set(doc peer)
                 else:
                     if: c.strcmp(op "snapshot") != 0 && c.strcmp(op "open") != 0 && c.strcmp(op "close") != 0
                         return: MixWire.error\make("invalidRequest" doc\revision)

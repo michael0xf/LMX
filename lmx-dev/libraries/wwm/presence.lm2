@@ -1,0 +1,96 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<time.h>"
+include: "<cJSON.h>"
+
+# Only the document owner observes presence. A caret is a byte boundary in
+# the text view. Heartbeats never move a durable page handle or take an id.
+MixPresence:
+    import: @MapTypes
+    import: @MixData
+    clock:
+        return: int
+        now:
+            return: (cast: (int) c.time(0))
+        ttl:
+            cfg :@char c.getenv("LMX_WWM_PRESENCE_TTL")
+            if: cfg != 0 && c.strlen(cfg) <= 4U && c.strspn(cfg "0123456789") = c.strlen(cfg) && c.atoi(cfg) > 0
+                return: c.atoi(cfg)
+            return: 15
+    display:
+        peer :@char
+        return: @char
+        name:
+            last :@char c.strrchr(peer '/')
+            if: last != 0
+                return: last + 1U
+            return: peer
+    document:
+        doc :@Doc
+        return: @c.cJSON
+        meta:
+            if: doc\collaboration = 0
+                doc\collaboration := (cast: (@) c.cJSON_CreateObject())
+            return: (cast: (@c.cJSON) doc\collaboration)
+    author:
+        doc :@Doc
+        peer :@char
+        set:
+            meta :@c.cJSON document\meta(doc)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(meta "author")
+            c.cJSON_AddStringToObject(meta "author" display\name(peer))
+    active:
+        doc :@Doc
+        h :@Handle
+        since :int
+        return: int
+        test:
+            anchor :@Anchor (cast: (@Anchor) h\anchor)
+            return: anchor != 0 && anchor\document = doc && h\seen > since
+    status:
+        doc :@Doc
+        h :@Handle
+        args :@c.cJSON
+        return: @c.cJSON
+        read:
+            if: h = 0 || doc\textPages = 0
+                return: MixWire.error\make("unknownCursor" 0)
+            rev :int MixWire.number\read(args "baseRevision" -1)
+            now :int clock\now()
+            left :int c.cJSON_IsTrue(MixWire.field\get(args "leave"))
+            out :@c.cJSON 0
+            if: rev = doc\revision || left
+                caret :int MixWire.number\read(args "caret" h\caret)
+                if: left = 0 && caret != h\caret
+                    source :[32769]char
+                    starts :[4097]int
+                    if: MixTextFlow.source\load(doc @source[0] @starts[0]) < 0 || MixTextFlow.boundary\valid(@source[0] caret) = 0
+                        return: MixWire.error\make("badPosition" doc\revision)
+                    h\caret := caret
+                out := c.cJSON_CreateObject()
+                c.cJSON_AddBoolToObject(out "ok" 1)
+                c.cJSON_AddNumberToObject(out "revision" doc\revision)
+            else:
+                out := MixStore.book\snapshot(doc)
+            h\seen := now
+            if: left
+                h\seen := 0
+            authorName :@char MixWire.string\read(document\meta(doc) "author")
+            if: authorName = 0
+                authorName := ""
+            c.cJSON_AddStringToObject(out "lastAuthor" authorName)
+            c.cJSON_AddNumberToObject(out "caret" h\caret)
+            c.cJSON_AddNumberToObject(out "mask" 3)
+            people :@c.cJSON c.cJSON_AddArrayToObject(out "people")
+            since :int now - clock\ttl()
+            p :@Handle MixData\State\handles
+            while: p != 0
+                if: active\test(doc p since)
+                    row :@c.cJSON c.cJSON_CreateObject()
+                    c.cJSON_AddStringToObject(row "name" display\name(p\peer))
+                    c.cJSON_AddNumberToObject(row "caret" p\caret)
+                    c.cJSON_AddBoolToObject(row "self" p = h)
+                    c.cJSON_AddNumberToObject(row "mask" 3)
+                    c.cJSON_AddItemToArray(people row)
+                p := p\older
+            return: out

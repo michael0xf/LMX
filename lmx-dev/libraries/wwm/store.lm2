@@ -19,6 +19,8 @@ MixData:
         key :@char 0
         anchor :@ 0
         offset :int 0
+        caret :int 0
+        seen :int 0
         older :@Handle 0
     State:
         all :@Value 0
@@ -223,6 +225,11 @@ MixStore:
             return: result
     storage:
         close:
+            doc :@Doc MapTypes\Pool\documents
+            while: doc != 0
+                c.cJSON_Delete((cast: (@c.cJSON) doc\collaboration))
+                doc\collaboration := 0
+                doc := doc\older
             item :@Value MixData\State\all
             while: item != 0
                 c.cJSON_free(item\text)

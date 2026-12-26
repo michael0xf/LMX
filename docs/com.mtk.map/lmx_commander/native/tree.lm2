@@ -24,6 +24,7 @@ NcTree:
         mode :int 0
         result :@char 0
         leaving :int 0
+        editOnOpen :int 0
     ---
     view:
         clear:
@@ -44,6 +45,8 @@ NcTree:
     panel:
         return: int
         close:
+            State\editOnOpen := 0
+            NcTreeDraft\draft\close()
             NcShared\view\close()
             view\release()
             c.free(State\input)
@@ -132,6 +135,12 @@ NcTree:
             name :@char "snapshot"
             if: op = 1
                 name := "open"
+            if: op = 8
+                name := "edit"
+                if: NcTreeDraft\patch\add(req) = 0
+                    c.cJSON_Delete(req)
+                    State\result := "Cannot prepare edit"
+                    return: 1
             if: op = 3
                 name := "edit"
                 c.cJSON_AddNumberToObject(req "baseRevision" State\revision)
@@ -170,7 +179,8 @@ NcTree:
             c.snprintf(NcShared\State\request 32768U "%s\n" text)
             c.cJSON_free(text)
             State\result := 0
-            view\clear()
+            if: op < 8
+                view\clear()
             return: NcShared\query\send(op)
     route:
         return: int
@@ -220,7 +230,8 @@ NcTree:
                 return: 1
             NcShared\State\retry := NcShared\State\phase
             NcShared\State\phase := 0
-            view\clear()
+            if: NcTreeDraft\State\base = 0
+                view\clear()
             State\result := "No reply   R Retry"
             return: 1
         refresh:
@@ -265,7 +276,15 @@ NcTree:
                 route\resume()
                 return: 1
             if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
-                issue\show(field\text(doc "error"))
+                State\editOnOpen := 0
+                why :@char field\text(doc "error")
+                if: phase = 8 && why != 0 && c.strcmp(why "staleRevision") = 0
+                    NcShared\State\phase := 0
+                    c.cJSON_Delete(doc)
+                    return: query\send(9)
+                issue\show(why)
+                if: phase >= 8
+                    State\result := "Not saved   Check LMX text and access"
                 c.cJSON_Delete(doc)
                 return: 1
             if: phase = 5
@@ -280,6 +299,11 @@ NcTree:
             if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (phase != 4 && (owner = 0 || ((sealed || rights != 0) && mask < 0)))
                 c.cJSON_Delete(doc)
                 return: reply\lost()
+            if: phase >= 8
+                if: NcTreeDraft\reply\receive(doc phase) = 0
+                    c.cJSON_Delete(doc)
+                    return: reply\lost()
+                view\clear()
             State\history := (phase = 4)
             if: phase != 4
                 path :@char field\text(doc "path")
@@ -300,6 +324,10 @@ NcTree:
             State\doc := (cast: (@) doc)
             State\revision := rev
             NcShared\State\phase := 0
+            if: phase = 1 && State\editOnOpen
+                State\editOnOpen := 0
+                if: NcTreeDraft\draft\available()
+                    return: NcTreeDraft\draft\open()
             if: phase = 3
                 State\result := "Inserted"
             return: 1
@@ -325,6 +353,8 @@ NcTree:
         text :@char
         return: int
         stage:
+            if: NcTreeDraft\State\base != 0 || NcTreeDraft\draft\available()
+                return: -1
             if: text = 0 || c.strlen(text) > 511U
                 return: -1
             if: State\doc = 0 || State\cursor = 0 || State\mode || State\history || State\sealed || (State\mask & 2) = 0
@@ -350,6 +380,8 @@ NcTree:
         height :int
         return: int
         draw:
+            if: NcTreeDraft\State\base != 0
+                return: NcTreeDraft\screen\draw(width height)
             s :[8448]char
             buf :@char @s[0]
             path :@char State\path
@@ -380,6 +412,8 @@ NcTree:
                     c.snprintf(buf 8448U "Cursor %d   M Move   I Insert" State\position)
                     if: (State\mask & 2) = 0
                         c.snprintf(buf 8448U "Cursor %d   M Move   Read only" State\position)
+                    if: NcTreeDraft\draft\available()
+                        c.strcpy(buf "F4 Edit document")
                     if: State\sealed
                         c.strcat(buf "   H History")
                     NcConsole\line\put(2 0 width 3 buf)
@@ -390,6 +424,13 @@ NcTree:
                     i := 0
                 item :@c.cJSON c.cJSON_GetArrayItem(data\cells() i)
                 y :int 3
+                if: NcTreeDraft\draft\available()
+                    footer := "F4 Edit   Backspace Up   R Refresh   Esc Close"
+                    preview :@char NcTreeDraft\source\read(doc)
+                    if: preview != 0
+                        NcTreeDraft\lines\paint(preview 0 3 height - 6 width)
+                        c.free(preview)
+                    item := 0
                 while: item != 0 && y < height - 3
                     color :int 40
                     if: i = State\focus
@@ -468,6 +509,8 @@ NcTree:
                         State\result := "Line full"
             return: 1
         press:
+            if: NcTreeDraft\State\base != 0
+                return: NcTreeDraft\key\press(k)
             if: State\mode
                 return: keyboard\prompt(k)
             if: k = 27
@@ -502,6 +545,16 @@ NcTree:
                 return: query\send(4)
             if: State\history
                 return: 1
+            if: NcTreeDraft\draft\available()
+                if: k = 1004
+                    return: NcTreeDraft\draft\open()
+                return: 1
+            if: k = 1004
+                row :@c.cJSON c.cJSON_GetArrayItem(data\cells() State\focus)
+                if: row != 0 && c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "document"))
+                    State\editOnOpen := 1
+                    return: route\enter()
+                return: 1
             if: k = 13
                 return: route\enter()
             if: letter = 'm' && State\cursor != 0
@@ -510,4 +563,385 @@ NcTree:
                 State\mode := 1
             if: letter = 'c' && kind\business()
                 State\mode := 2
+            return: 1
+
+# A draft outlives any individual network reply. The original and the
+# owner's new revision are separate from the editable CmdText piece table.
+NcTreeDraft:
+    State:
+        base :@char 0
+        latest :@char 0
+        top :int 0
+        discard :int 0
+        compare :int 0
+        scroll :int 0
+        # Half-open changed ranges in original and replacement.
+        begin :int 0
+        end :int 0
+        stop :int 0
+    ---
+    source:
+        doc :@c.cJSON
+        return: @char
+        read:
+            profile :@char NcTree\field\text(doc "profile")
+            if: profile = 0 || c.strcmp(profile "lmx") != 0
+                return: 0
+            cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
+            if: c.cJSON_IsArray(cells) = 0 || cells\child = 0
+                return: 0
+            out :@char (cast: (@char) c.malloc(32769U))
+            if: out = 0
+                return: 0
+            used :size_t 0U
+            node :@c.cJSON cells\child
+            while: node != 0
+                line :@char c.cJSON_GetStringValue(node)
+                if: line = 0 || used + c.strlen(line) >= 32768U
+                    c.free(out)
+                    return: 0
+                if: used != 0U
+                    out[used] := '\n'
+                    used += 1U
+                c.strcpy(out + used line)
+                used += c.strlen(line)
+                node := node\next
+            return: out
+    draft:
+        return: int
+        available:
+            if: NcTree\State\cursor = 0 || NcTree\State\doc = 0 || NcTree\State\sealed || NcTree\State\history || (NcTree\State\mask & 2) = 0
+                return: 0
+            profile :@char NcTree\field\text((cast: (@c.cJSON) NcTree\State\doc) "profile")
+            return: profile != 0 && c.strcmp(profile "lmx") = 0
+        open:
+            text :@char source\read((cast: (@c.cJSON) NcTree\State\doc))
+            if: text = 0 || CmdText\memory\open(text) < 0
+                c.free(text)
+                NcTree\State\result := "Cannot open editor"
+                return: 1
+            State\base := text
+            State\compare := 0
+            State\top := 0
+            State\discard := 0
+            NcTree\State\result := 0
+            return: 1
+        close:
+            if: State\base != 0
+                CmdText\view\close()
+                c.free(State\base)
+                c.free(State\latest)
+                State\base := 0
+                State\latest := 0
+            return: 1
+    local:
+        out :@char
+        return: int
+        read:
+            pos :longlong 0
+            if: CmdText\progress\size() > 32768
+                return: 0
+            while: pos < CmdText\progress\size()
+                data :@char CmdText\span\get(pos)
+                n :int CmdText\State\available
+                if: data = 0 || n <= 0
+                    return: 0
+                c.memcpy(out + pos data (cast: (size_t) n))
+                pos += n
+            out[pos] := 0
+            return: 1
+    delta:
+        text :@char
+        return: int
+        find:
+            base :@char State\base
+            a :int 0
+            b :int (cast: (int) c.strlen(base))
+            cEnd :int (cast: (int) c.strlen(text))
+            while: a < b && a < cEnd && base[a] = text[a]
+                a += 1
+            while: a > 0 && ((base[a] & 192) = 128 || (base[a] = '\n' && base[a - 1] = '\r'))
+                a -= 1
+            while: b > a && cEnd > a && base[b - 1] = text[cEnd - 1]
+                b -= 1
+                cEnd -= 1
+            while: (base[b] & 192) = 128 || (b > 0 && base[b] = '\n' && base[b - 1] = '\r')
+                b += 1
+                cEnd += 1
+            State\begin := a
+            State\end := b
+            State\stop := cEnd
+            return: a
+    patch:
+        req :@c.cJSON
+        return: int
+        add:
+            mine :[32769]char
+            if: local\read(@mine[0]) = 0 || State\latest != 0
+                return: 0
+            begin :int delta\find(@mine[0])
+            mine[State\stop] := 0
+            return: c.cJSON_AddNumberToObject(req "baseRevision" NcTree\State\revision) != 0 && c.cJSON_AddNumberToObject(req "beginByte" begin) != 0 && c.cJSON_AddNumberToObject(req "endByte" State\end) != 0 && c.cJSON_AddStringToObject(req "text" @mine[begin]) != 0
+    reply:
+        doc :@c.cJSON
+        phase :int
+        return: int
+        receive:
+            text :@char source\read(doc)
+            if: text = 0
+                return: 0
+            if: phase = 8
+                c.free(State\base)
+                State\base := text
+                CmdText\State\dirty := 0
+                NcTree\State\result := "Saved"
+            else:
+                c.free(State\latest)
+                State\latest := text
+                NcTree\State\result := "Conflict   F5 Merge   Draft kept"
+            return: 1
+    # Merge only two disjoint replacements. In doubt leave both versions
+    # intact. The next F2 still has to pass the owner's revision check.
+    mergeDraft:
+        return: int
+        apply:
+            mine :[32769]char
+            merged :[32769]char
+            if: State\latest = 0 || local\read(@mine[0]) = 0
+                return: 1
+            from :int delta\find(@mine[0])
+            a :int from
+            b :int State\end
+            n :int State\stop - a
+            other :@char State\latest
+            x :int delta\find(other)
+            if: State\end < a
+                shift :int State\stop - State\end
+                b += shift
+                a += shift
+            else:
+                if: b >= x
+                    NcTree\State\result := "Overlapping changes   Draft kept"
+                    return: 1
+            if: (cast: (int) c.strlen(other)) + n - (b - a) > 32768
+                NcTree\State\result := "Merged text too long"
+                return: 1
+            c.memcpy(@merged[0] other (cast: (size_t) a))
+            c.memcpy(@merged[a] @mine[from] (cast: (size_t) n))
+            c.strcpy(@merged[a + n] other + b)
+            c.free(State\base)
+            State\base := other
+            State\latest := 0
+            caret :int (cast: (int) CmdText\State\offset)
+            if: caret >= State\end
+                caret += State\stop - State\end
+            else:
+                if: caret > x
+                    caret := x
+            line :int 0
+            j :int 0
+            while: j < caret
+                if: merged[j] = '\n'
+                    line += 1
+                j += 1
+            CmdText\memory\reset(@merged[0])
+            CmdText\caret\place(line 2147483647 caret)
+            CmdText\State\dirty := 1
+            NcTree\State\result := "Merged   F2 Save"
+            return: 1
+    lines:
+        text :@char
+        skip :int
+        y :int
+        rows :int
+        width :int
+        return: int
+        paint:
+            start :@char text
+            while: rows > 0
+                end :@char c.strchr(start 10)
+                if: skip > 0
+                    skip -= 1
+                else:
+                    if: end != 0
+                        end[0] := 0
+                    NcConsole\line\put(y 0 width 0 start)
+                    if: end != 0
+                        end[0] := '\n'
+                    rows -= 1
+                    y += 1
+                if: end = 0
+                    return: 0
+                start := end + 1U
+            return: 1
+    excerpt:
+        y :int
+        width :int
+        label :@char
+        text :@char
+        at :int
+        show:
+            start :int at
+            while: start > 0 && text[start - 1] != '\n' && at - start < 16
+                start -= 1
+            while: (text[start] & 192) = 128
+                start += 1
+            end :int start
+            while: text[end] != 0 && text[end] != '\n'
+                end += 1
+            saved :char text[end]
+            text[end] := 0
+            NcConsole\line\put(y 0 8 5 label)
+            NcConsole\line\put(y 8 width - 8 6 text + start)
+            text[end] := saved
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            if: width < 36 || height < 9
+                NcConsole\line\put(0 0 width 5 "Resize to edit")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            if: State\compare
+                version :@char State\latest
+                title :@char "Owner revision"
+                if: State\compare = 2
+                    version := State\base
+                    title := "Original revision"
+                NcConsole\line\put(0 0 width 41 title)
+                lines\paint(version State\scroll 1 height - 2 width)
+                NcConsole\line\put(height - 1 0 width 46 "F3 Switch   Up/Down Scroll   Esc Draft")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            buf :[32769]char
+            s :@char @buf[0]
+            row :int CmdText\view\line()
+            col :int CmdText\view\column()
+            star :@char ""
+            if: CmdText\view\dirty()
+                star := "*"
+            c.snprintf(s 32769U "Edit Mix %s  %s  %d:%d" NcTree\State\path star (row + 1) (col + 1))
+            NcConsole\line\put(0 0 width 41 s)
+            rows :int height - 3
+            if: State\latest != 0
+                rows -= 2
+                first :int delta\find(State\latest)
+                excerpt\show(height - 4 width "Before" State\base first)
+                excerpt\show(height - 3 width "Owner" State\latest first)
+            if: row < State\top
+                State\top := row
+            if: row >= State\top + rows
+                State\top := row - rows + 1
+            i :int 0
+            x :int 0
+            while: i < rows
+                if: CmdText\row\read(State\top + i s 32769) != 1
+                    break
+                start :int 0
+                if: i + State\top = row
+                    end :int NcWindow\prefix\length(s col)
+                    saved :char s[end]
+                    s[end] := 0
+                    x := NcConsole\measure\length(s)
+                    if: x >= width
+                        start := NcWindow\prefix\length(s col - width / 3)
+                        x := NcConsole\measure\length(s + start)
+                    s[end] := saved
+                NcConsole\line\put(i + 1 0 width 0 s + start)
+                i += 1
+            if: NcTree\State\result != 0
+                NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
+            help :@char "F2 Save   Esc Back"
+            if: State\latest != 0
+                help := "F3 Compare   F5 Merge   Esc Back"
+            if: State\discard
+                help := "Discard draft?   Y Yes   Esc No"
+            if: NcShared\State\phase
+                help := "Waiting for owner"
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(row - State\top + 1 x)
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: NcShared\State\phase
+                return: 1
+            if: State\discard
+                State\discard := 0
+                if: k = 2000
+                    letter :@char NcConsole\text\key()
+                    if: letter[0] = 'y' || letter[0] = 'Y'
+                        NcTree\State\result := "Draft closed"
+                        NcShared\State\retry := 0
+                        return: draft\close()
+                return: 1
+            if: k = 1003 && State\latest != 0
+                if: State\compare = 0
+                    State\scroll := 0
+                    State\compare := 1
+                else:
+                    State\compare := 3 - State\compare
+                return: 1
+            if: State\compare
+                if: k = 27
+                    State\compare := 0
+                if: k = 1101 && State\scroll > 0
+                    State\scroll -= 1
+                if: k = 1102
+                    version :@char State\latest
+                    if: State\compare = 2
+                        version := State\base
+                    row :int 0
+                    while: row <= State\scroll
+                        version := c.strchr(version 10)
+                        if: version = 0
+                            return: 1
+                        version := version + 1U
+                        row += 1
+                    State\scroll += 1
+                return: 1
+            if: k = 27
+                if: CmdText\view\dirty()
+                    State\discard := 1
+                    return: 1
+                return: draft\close()
+            if: NcShared\State\retry
+                if: k = 2000
+                    choice :@char NcConsole\text\key()
+                    if: choice[0] = 'r' || choice[0] = 'R'
+                        return: NcTree\reply\refresh()
+                return: 1
+            if: k = 1005 && State\latest != 0
+                return: mergeDraft\apply()
+            if: k = 1002 && CmdText\view\dirty()
+                if: State\latest != 0
+                    return: mergeDraft\apply()
+                if: NcTree\State\cursor = 0
+                    return: 1
+                return: NcTree\query\send(8)
+            if: State\latest = 0
+                NcTree\State\result := 0
+            if: k = 2000
+                if: CmdText\edit\insert(NcConsole\text\key()) < 0
+                    NcTree\State\result := "Cannot insert"
+                return: 1
+            code :int 0
+            if: k = 1107 || k = 1108
+                code := k - 1106
+            if: k = 1101 || k = 1102
+                code := k - 1098
+            if: k = 1105 || k = 1106
+                code := k - 1100
+            if: k = 1103 || k = 1104
+                code := k - 1093
+            if: k = 8
+                code := 7
+            if: k = 1110
+                code := 8
+            if: k = 13
+                code := 9
+            if: code != 0
+                CmdText\control\key(code)
             return: 1

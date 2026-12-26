@@ -3016,6 +3016,8 @@ NcWindow:
         return: int
         press:
             State\note := 0
+            if: k = 1010 && State\popup = 4 && NcTreeDraft\State\base != 0
+                return: NcTreeDraft\key\press(27)
             if: k < 0 || (k = 1010 && State\phase = 0 && State\reader = 0)
                 State\quit := 1
                 return: 1

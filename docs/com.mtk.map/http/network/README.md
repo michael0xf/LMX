@@ -144,11 +144,15 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 
 [Два редактора](check_text_pages.py) открывают соседние [страницы LMX](../../../../lmx-dev/libraries/wwm/README.md#страницы-стандартного-текста-lmx), меняют их по курсорам и продолжают работу после перезапуска владельца. В том же дереве остаётся обычный документ. Сценарий выполняется с повтором журнала и с загрузкой контрольной точки.
 
+[Смена границ](check_reflow.py) проверяет сохранность курсоров при делении и объединении страниц и замену выделения через перевод строки. [Два экземпляра Commander](check_editor.py) открывают текст через корень на соседней службе, правят его в двух терминалах и сравнивают редакции после конфликта. [Клавиши редактора](../../lmx_commander/native/TREE.md#совместная-правка-текста).
+
 [Проверка стандартного интервала](check_compact.py) создаёт 255 записей,
 перезапускает владельца и проверяет переход на 256-й записи. Вторым
 аргументом можно указать исполняемый файл прежней версии для создания
 исходного журнала. Обе проверки работают во временных каталогах.
 
+    python3 -B check_reflow.py /path/to/tree/product/lmx
+    python3 -B check_editor.py /path/to/commander/lmx_commander /path/to/tree/product/lmx
     python3 -B check_text_pages.py /path/to/tree/product/lmx
     python3 -B check_restart.py /path/to/tree/product/lmx
     python3 -B check_compact.py /path/to/tree/product/lmx

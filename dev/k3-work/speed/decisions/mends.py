@@ -56,3 +56,14 @@ def places():
         if "**В книге.** Нет" in items[a] and "**В договоре.**" not in items[a]:
             items[a] = items[a].rstrip() + "\n**В договоре.** %s.\n" % PLACE.get(a, "нет")
 places()
+# mac-opus put the missing sentences into the contract (main c1ee166a5c); fable_pc gave the places
+C, K = "docs/spec/CORE.md", "docs/spec/kernel-implementation.en.md"
+for a, where in (("imprint-is-the-same-generated-c", C + ":236"), ("no-limit-of-c-functions-per-method", K + ":143"),
+                 ("waiting-wakes-where-it-pays", C + ", абзац «A Thread that waits for a letter waits with an upper limit»"),
+                 ("kernel-is-split-into-actors", C + ":330"), ("r0-is-an-actor-like-any", C + ":66"), ("builder-computes-static-addresses", K + ":147"),
+                 ("a-table-is-ordinary-lmx", K + ":145"), ("program-restores-its-graph-at-start", K + ":162"), ("no-value-nesting-beyond-primitives", "docs/spec/L2_spec_en.md:306"),
+                 ("l1-grammar-is-lmx", "docs/spec/L1_spec_en.md:319–323"), ("arrays-are-shared-for-reading", C + ", абзац «Mail is the only synchronization»")):
+    items[a], n = re.subn(r"(?m)^\*\*В договоре\.\*\*.*$", lambda m: "**В договоре.** " + where + ".", items[a]); assert n == 1, (a, n)
+x = items["builder-computes-static-addresses"]
+items["builder-computes-static-addresses"] = x.replace("цели, объявленные позже, доделываются в конце постройки;", "цели, объявленные позже, доделываются в конце постройки, и если цель не нашлась, это отказ словами;")
+assert "отказ словами" in items["builder-computes-static-addresses"]

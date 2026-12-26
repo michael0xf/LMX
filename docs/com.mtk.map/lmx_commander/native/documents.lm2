@@ -1,0 +1,355 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Document actions are relative to the selected branch, not the cursor
+# of an open text. Keep the route prefix when operating through a relay.
+NcDocuments:
+    State:
+        mode :int 0
+        members :@ 0
+        selected :int 0
+        role :@char 0
+        line :@char 0
+    ---
+    view:
+        return: int
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\members))
+            State\members := 0
+            if: State\line != 0
+                c.memset(State\line 0 8257U)
+                c.free(State\line)
+                State\line := 0
+            State\role := 0
+            State\mode := 0
+            State\selected := 0
+            return: 1
+        cancel:
+            NcTree\State\result := 0
+            if: NcShared\State\retry
+                return: NcTree\panel\close()
+            return: view\clear()
+        target:
+            row :@c.cJSON c.cJSON_GetArrayItem(NcTree\data\cells() NcTree\State\focus)
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "document")) = 0
+                return: 0
+            dot :@char "."
+            if: c.strlen(NcTree\State\path) = 0U
+                dot := ""
+            n :int c.snprintf(NcTree\State\nextPath 8193U "%s%s%d" NcTree\State\path dot NcTree\State\focus)
+            return: n > 0 && n <= 8192
+        refresh:
+            view\clear()
+            return: NcTree\reply\refresh()
+        owner:
+            return: NcShared\number\get((cast: (@c.cJSON) State\members) "mask" 15) = 15
+    dialog:
+        k :int
+        return: int
+        open:
+            view\clear()
+            if: k != 1007 && k != 1008 && view\target() = 0
+                NcTree\State\result := "Select a document"
+                return: 1
+            State\line := (cast: (@char) c.calloc(8257U 1U))
+            if: State\line = 0
+                NcTree\State\result := "Cannot open document action"
+                return: 1
+            if: k = 1007
+                State\mode := 1
+            if: k = 1006
+                State\mode := 2
+            if: k = 1008
+                State\mode := 3
+            if: k = 1009
+                State\mode := 7
+                return: request\send(25)
+            return: 1
+    # Generate invitation bytes independently of the receipt id. Never
+    # put them into the normal status line, document tree, or command log.
+    request:
+        op :int
+        return: int
+        send:
+            id :[33]char
+            if: NcShared\identifier\make(@id[0]) = 0
+                NcTree\State\result := "Cannot prepare request"
+                return: 1
+            path :@char NcTree\State\nextPath
+            cmd :@char "members"
+            packet :@c.cJSON c.cJSON_CreateObject()
+            if: packet = 0
+                return: 1
+            valid :int 1
+            if: op = 21
+                path := NcTree\State\path
+                cmd := "create"
+                valid := c.cJSON_AddStringToObject(packet "profile" "text") != 0 && c.cJSON_AddStringToObject(packet "text" "") != 0
+            if: op = 22
+                cmd := "rename"
+            if: op = 21 || op = 22
+                valid := valid && c.cJSON_AddStringToObject(packet "title" State\line) != 0
+            if: op = 23
+                cmd := "invite"
+                valid := NcShared\identifier\make(State\line)
+                code :@char State\line
+                code[24] := 0
+                valid := valid && c.cJSON_AddStringToObject(packet "role" State\role) != 0
+            if: op = 24
+                cmd := "redeem"
+            if: op = 23 || op = 24
+                valid := valid && c.cJSON_AddStringToObject(packet "code" State\line) != 0
+            if: op = 26
+                cmd := "setRole"
+                valid := c.cJSON_AddStringToObject(packet "role" State\role) != 0 && c.cJSON_AddStringToObject(packet "subject" State\line) != 0
+            valid := valid && c.cJSON_AddStringToObject(packet "op" cmd) != 0 && c.cJSON_AddStringToObject(packet "path" path) != 0 && c.cJSON_AddStringToObject(packet "id" @id[0]) != 0
+            data :@char c.cJSON_PrintUnformatted(packet)
+            c.cJSON_Delete(packet)
+            if: valid = 0 || data = 0 || c.strlen(data) > 32766U
+                c.cJSON_free(data)
+                NcTree\State\result := "Cannot prepare request"
+                return: 1
+            c.snprintf(NcShared\State\request 32768U "%s\n" data)
+            c.cJSON_free(data)
+            NcTree\State\result := 0
+            return: NcShared\query\send(op)
+    outcome:
+        doc :@c.cJSON
+        op :int
+        return: int
+        receive:
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
+                why :@char NcTree\field\text(doc "error")
+                if: why = 0 || c.strcmp(why "offline") = 0 || c.strcmp(why "outcomeUnknown") = 0
+                    c.cJSON_Delete(doc)
+                    return: NcTree\reply\lost()
+                NcTree\State\result := "Refused by owner"
+                if: c.strcmp(why "denied") = 0
+                    NcTree\State\result := "Access denied"
+                if: c.strcmp(why "badTitle") = 0
+                    NcTree\State\result := "Invalid document name"
+                if: c.strcmp(why "badInvite") = 0
+                    NcTree\State\result := "Invalid or expired code"
+                if: c.strcmp(why "badRole") = 0
+                    NcTree\State\result := "Invalid role or peer"
+                NcShared\State\phase := 0
+                c.cJSON_Delete(doc)
+                c.memset(NcShared\State\request 0 32768U)
+                return: view\clear()
+            NcShared\State\phase := 0
+            c.memset(NcShared\State\request 0 32768U)
+            if: op = 25
+                c.cJSON_Delete((cast: (@c.cJSON) State\members))
+                State\members := (cast: (@) doc)
+                State\mode := 7
+                State\selected := 0
+                c.strcpy(State\line "")
+                return: 1
+            if: op = 21
+                created :@char NcTree\field\text(doc "path")
+                if: created != 0
+                    suffix :@char c.strrchr(created 46)
+                    if: suffix != 0
+                        created := suffix + 1U
+                    NcTree\State\focus := c.atoi(created)
+            c.cJSON_Delete(doc)
+            if: op = 23
+                State\mode := 5
+                return: 1
+            if: op = 24
+                # The code may point to a document under another branch.
+                view\clear()
+                return: NcTree\route\upFromTarget()
+            if: op = 26
+                request\send(25)
+                NcTree\State\result := "Role updated"
+                return: 1
+            return: view\refresh()
+    roster:
+        return: @c.cJSON
+        rows:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\members) "people")
+    member:
+        index :int
+        return: @char
+        label:
+            row :@c.cJSON c.cJSON_GetArrayItem(roster\rows() index)
+            name :@char NcTree\field\text(row "name")
+            if: name = 0
+                return: ""
+            return: name
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            title :@char "New document"
+            help :@char "Enter Confirm   Esc Cancel"
+            if: State\mode = 2
+                title := "Rename document"
+            if: State\mode = 3
+                title := "Share document"
+                help := "1 Create code   2 Enter code   Esc Cancel"
+            if: State\mode = 4
+                title := "Access for a single recipient"
+                help := "1 Read   2 Suggest   3 Edit   Esc Cancel"
+            if: State\mode = 5
+                title := "Single-use code   Valid for 10 minutes"
+                help := "Esc Hide code"
+                line :[8257]char
+                c.snprintf(@line[0] 8257U "%s-%s" NcTree\State\nextPath State\line)
+                if: NcConsole\measure\length(@line[0]) > width
+                    help := "Resize to display code   Esc Cancel"
+                else:
+                    NcConsole\line\put(2 0 width 6 @line[0])
+            if: State\mode = 6
+                title := "Enter code   path-code"
+            if: State\mode = 7
+                title := "Document participants"
+                help := "Up/Down or type name   Enter Role   F9 Refresh list   Esc Back"
+                if: view\owner() = 0
+                    help := "Up/Down   F9 Refresh list   Esc Back"
+                list :@c.cJSON roster\rows()
+                start :int State\selected - (height - 7)
+                if: start < 0
+                    start := 0
+                i :int start
+                while: i < c.cJSON_GetArraySize(list) && i - start < height - 6
+                    row :@c.cJSON c.cJSON_GetArrayItem(list i)
+                    color :int 0
+                    if: i = State\selected
+                        color := 6
+                    at :@char "offline"
+                    if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "online"))
+                        at := "online"
+                    mask :int NcShared\number\get(row "mask" 15)
+                    NcConsole\line\put(i - start + 1 0 10 color at)
+                    NcConsole\line\put(i - start + 1 10 10 color NcLive\level\name(mask))
+                    NcConsole\line\put(i - start + 1 20 width - 20 color member\label(i))
+                    i += 1
+            if: State\mode = 8
+                title := "Change role"
+                help := "1 Read   2 Suggest   3 Edit   0 Revoke   Esc Cancel"
+            if: State\mode = 1 || State\mode = 2 || State\mode >= 6
+                NcConsole\line\put(height - 4 0 width 6 State\line)
+                if: NcConsole\measure\length(State\line) > width
+                    help := "Resize to display input   Esc Cancel"
+            if: NcShared\State\phase
+                help := "Waiting for owner"
+            if: NcShared\State\retry
+                help := "No reply   R Retry   Esc Close"
+            NcConsole\line\put(0 0 width 41 title)
+            if: NcTree\State\result != 0
+                NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    # Accept a complete numeric path and exactly one invitation. Do not
+    # silently apply a truncated address, title or role at a narrow width.
+    token:
+        return: int
+        submit:
+            value :@char State\line
+            split :@char c.strrchr(value 45)
+            NcTree\State\result := "Expected path-code"
+            if: split = 0 || split = value || c.strlen(split) != 25U
+                return: 1
+            code :@char split + 1U
+            if: c.strspn(code "0123456789abcdef") != 24U
+                return: 1
+            split[0] := 0
+            n :size_t c.strlen(value)
+            if: n > 8192U || c.strspn(value "0123456789.") != n || value[0] = '.' || value[n - 1U] = '.' || c.strstr(value "..") != 0
+                split[0] := '-'
+                return: 1
+            c.strcpy(NcTree\State\nextPath value)
+            c.memmove(value code 25U)
+            return: request\send(24)
+    key:
+        k :int
+        return: int
+        press:
+            if: NcShared\State\phase
+                if: k = 27
+                    return: NcTree\panel\close()
+                return: 1
+            if: k = 27
+                return: view\cancel()
+            ch :@char ""
+            if: k = 2000
+                ch := NcConsole\text\key()
+            if: NcShared\State\retry
+                if: ch[0] = 'r' || ch[0] = 'R'
+                    return: NcTree\reply\refresh()
+                return: 1
+            if: NcConsole\device\width() < 48 || NcConsole\device\height() < 10
+                return: 1
+            NcTree\State\result := 0
+            if: State\mode = 3
+                if: ch[0] = '1'
+                    if: view\target()
+                        State\mode := 4
+                    else:
+                        NcTree\State\result := "Select a document to create a code"
+                if: ch[0] = '2'
+                    State\mode := 6
+                return: 1
+            if: State\mode = 5
+                return: 1
+            if: State\mode = 4 || State\mode = 8
+                if: NcConsole\measure\length(State\line) > NcConsole\device\width()
+                    return: 1
+                State\role := 0
+                if: ch[0] = '1'
+                    State\role := "read"
+                if: ch[0] = '2'
+                    State\role := "suggest"
+                if: ch[0] = '3'
+                    State\role := "edit"
+                if: ch[0] = '0' && State\mode = 8
+                    State\role := "none"
+                if: State\role = 0
+                    return: 1
+                if: State\mode = 4
+                    return: request\send(23)
+                return: request\send(26)
+            line :@char State\line
+            n :int (cast: (int) c.strlen(line))
+            if: k = 8 && n > 0
+                n -= 1
+                while: n > 0 && (line[n] & 192) = 128
+                    n -= 1
+                line[n] := 0
+                return: 1
+            if: State\mode = 7
+                if: k = 1009
+                    return: request\send(25)
+                if: k = 1101 && State\selected > 0
+                    State\selected -= 1
+                if: k = 1102 && State\selected + 1 < c.cJSON_GetArraySize(roster\rows())
+                    State\selected += 1
+                if: view\owner() = 0
+                    if: k = 13 || k = 2000
+                        NcTree\State\result := "Only the owner can change roles"
+                    return: 1
+                if: k = 13
+                    if: n = 0
+                        c.snprintf(line 8257U "%s" member\label(State\selected))
+                    if: line[0] != 0
+                        State\mode := 8
+                    return: 1
+            if: k = 2000
+                if: c.strlen(ch) + c.strlen(line) < 8257U
+                    c.strcat(line ch)
+            if: k != 13 || n = 0 || NcConsole\measure\length(line) > NcConsole\device\width()
+                return: 1
+            if: State\mode = 6
+                return: token\submit()
+            if: n > 96
+                NcTree\State\result := "Name exceeds 96 bytes"
+                return: 1
+            if: State\mode = 1
+                return: request\send(21)
+            return: request\send(22)

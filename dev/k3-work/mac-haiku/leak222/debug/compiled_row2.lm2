@@ -1,0 +1,82 @@
+# R10 row 2 (opus's list, 26 December 2026): an inner run inside a run. OuterRun2\run is run by the interpreter; its block `total++` is handed
+# to Nester\nest (machine code). nest calls piece() once, then runs a second interpreter run of DeepRun\run (its own state, made and ended inside
+# nest), then calls piece() again: the piece of the outer run is used AFTER the inner run has ended. Expected: the outer run gives 102, the inner 7.
+# The number of the case that failed, 0 where all are right.
+DeepRun:
+    return: int
+    run:
+        return: 7
+Nester:
+    @: piece
+    inner :int 0
+    nest:
+        piece()
+        Nester\inner := PieceRow2\nested()
+        piece()
+OuterRun2:
+    return: int
+    run:
+        total :int 100
+        Nester\nest:
+            total++
+        return: total
+PieceRow2:
+    import: @layout
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        # the Structure that the names lead to, 0 where one is not there; third may be 0
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    method_number:
+        method :@KernelLmx
+        return: int
+        # what a run of the interpreter gives for method, -1 where it gives nothing
+        interpreted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: -1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method 0 value @rule 0 0)
+            answer :int -1
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+    ---
+    nested:
+        return: int
+        # the inner run: DeepRun\run is interpreted in a run of its own, while the outer run waits in nest
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        deep :@KernelLmx PieceRow2\graph_first_second_third\node(graph "DeepRun" "run" 0)
+        if: deep = 0
+            return: -1
+        return: PieceRow2\method_number\interpreted(deep)
+    ---
+    return: int
+    run:
+        total :int 100
+        Nester\nest:
+            total++
+        return: 50 + Nester\inner
+end: PieceRow2

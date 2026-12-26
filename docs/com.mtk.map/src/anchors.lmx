@@ -23,27 +23,34 @@ MapAnchorModel:
     sourceTokenChar :int 0
     coordinateKind :int 0
 
+# Private to one scan. Each entry borrows its Var by identity and records
+# the pairing fields at the opening. The two lists order all openings and
+# openings of one key. A failed close must not add a bucket to the index.
 MapActiveMarkModel:
     anchor :@ 0
-    previous :@ MapNil
-    next :@ MapNil
-    previousSame :@ MapNil
-    nextSame :@ MapNil
-    bucket :@ MapNil
+    explicitPairId :int 0
+    previous :@MapActiveMarkModel 0
+    next :@MapActiveMarkModel 0
+    previousSame :@MapActiveMarkModel 0
+    nextSame :@MapActiveMarkModel 0
+    bucket :@MapMarkBucketModel 0
 
 MapMarkBucketModel:
     key :@ 0
-    latest :@ MapNil
+    latest :@MapActiveMarkModel 0
+    previous :@MapMarkBucketModel 0
+
+MapMarkIndexModel:
+    first :@MapActiveMarkModel 0
+    latest :@MapActiveMarkModel 0
+    buckets :@MapMarkBucketModel 0
 
 MapMarkScanModel:
-    document :@ 0
-    scope :@ MapNil
-    first :@ MapNil
-    latest :@ MapNil
-    buckets :@ 0
-    intervals :@ 0
-    unmatchedCloses :@ 0
-    unclosed :@ 0
+    document :@MapDocumentModel 0
+    scope :@MapSpanModel 0
+    intervals :@[]@ 0
+    unmatchedCloses :@[]@ 0
+    unclosed :@[]@ 0
     revision :int 0
     scannedPositions :int 0
 
@@ -129,93 +136,100 @@ MapAnchorRemove:
         return: mark
 
 MapMarkBucket:
-    state :@
+    state :@MapMarkIndexModel
     key :@
-    return: @
+    create :int
+    return: @MapMarkBucketModel
     get:
-        throws: copy(@MapThrows)
-        i :int 0
-        while: i < MapVector\size(state\buckets)
-            bucket :@ MapVector\get(state\buckets, i)
+        bucket :@MapMarkBucketModel state\buckets
+        while: bucket != 0
             if: bucket\key = key
                 return: bucket
-            i += 1
-        bucket :@ (merge(@MapMarkBucketModel, ()))
+            bucket := bucket\previous
+        if: create = 0
+            return: 0
+        bucket := (merge(@MapMarkBucketModel ()))
         bucket\key := key
-        MapVector\push(state\buckets, bucket)
+        bucket\previous := state\buckets
+        state\buckets := bucket
         return: bucket
 
 MapMarkOpen:
-    state :@
+    state :@MapMarkIndexModel
     mark :@
-    return: @
+    key :@
+    explicitPairId :int
+    return: @MapActiveMarkModel
     open:
-        throws: copy(@MapThrows)
-        active :@ (merge(@MapActiveMarkModel, ()))
+        active :@MapActiveMarkModel (merge(@MapActiveMarkModel ()))
         active\anchor := mark
+        active\explicitPairId := explicitPairId
         active\previous := state\latest
-        if: state\latest != MapNil
+        if: state\latest != 0
             state\latest\next := active
         ---
         else:
             state\first := active
         state\latest := active
-        active\bucket := MapMarkBucket\get(state, mark\closeKey)
+        active\bucket := MapMarkBucket\get(state key 1)
         active\previousSame := active\bucket\latest
-        if: active\previousSame != MapNil
+        if: active\previousSame != 0
             active\previousSame\nextSame := active
         active\bucket\latest := active
         return: active
 
 MapMarkFindOpen:
-    state :@
-    mark :@
-    return: @
+    state :@MapMarkIndexModel
+    key :@
+    named :int
+    explicitPairId :int
+    return: @MapActiveMarkModel
     find:
-        throws: copy(@MapThrows)
-        if: mark\explicitPairId != 0
-            active :@ state\latest
-            while: active != MapNil
-                if: active\anchor\explicitPairId = mark\explicitPairId
+        if: explicitPairId != 0
+            active :@MapActiveMarkModel state\latest
+            while: active != 0
+                if: active\explicitPairId = explicitPairId
                     return: active
                 active := active\previous
-            return: MapNil
-        if: mark\closeKey = MapNil
+            return: 0
+        if: named = 0
             return: state\latest
-        bucket :@ MapMarkBucket\get(state, mark\closeKey)
+        bucket :@MapMarkBucketModel MapMarkBucket\get(state key 0)
+        if: bucket = 0
+            return: 0
         return: bucket\latest
 
 MapMarkUnlink:
-    state :@
-    active :@
+    state :@MapMarkIndexModel
+    active :@MapActiveMarkModel
     unlink:
-        throws: copy(@MapThrows)
-        if: active\previous != MapNil
+        if: active\previous != 0
             active\previous\next := active\next
         ---
         else:
             state\first := active\next
-        if: active\next != MapNil
+        if: active\next != 0
             active\next\previous := active\previous
         ---
         else:
             state\latest := active\previous
-        if: active\previousSame != MapNil
+        if: active\previousSame != 0
             active\previousSame\nextSame := active\nextSame
-        if: active\nextSame != MapNil
+        if: active\nextSame != 0
             active\nextSame\previousSame := active\previousSame
         ---
         else:
             active\bucket\latest := active\previousSame
 
 MapMarkClose:
-    state :@
+    state :@MapMarkScanModel
+    index :@MapMarkIndexModel
     mark :@
     return: @
     close:
         throws: copy(@MapThrows)
-        active :@ MapMarkFindOpen\find(state, mark)
-        if: active = MapNil
+        active :@MapActiveMarkModel MapMarkFindOpen\find(index mark\closeKey (mark\closeKey != MapNil) mark\explicitPairId)
+        if: active = 0
             MapVector\push(state\unmatchedCloses, mark)
             return: MapNil
         beginMark :@ active\anchor
@@ -233,17 +247,17 @@ MapMarkClose:
         beginMark\pairId := tag\id
         mark\pairId := tag\id
         MapVector\push(state\intervals, tag)
-        MapMarkUnlink\unlink(state, active)
+        MapMarkUnlink\unlink(index active)
         return: tag
 
 MapMarkOrder:
-    marks :@
-    document :@
+    marks :@[]@
+    document :@MapDocumentModel
     scope :@ MapNil
-    return: @
+    return: @[]@
     ordered:
         throws: copy(@MapThrows)
-        result :@ MapVector\create()
+        result :@[]@ MapVector\create()
         i :int 0
         while: i < MapVector\size(marks)
             mark :@ MapVector\get(marks, i)
@@ -264,16 +278,16 @@ MapMarkOrder:
         return: result
 
 MapMarkScan:
-    document :@
-    scope :@ MapNil
-    return: @
+    document :@MapDocumentModel
+    scope :@MapSpanModel MapNil
+    return: @MapMarkScanModel
     scan:
         throws: copy(@MapThrows)
-        state :@ (merge(@MapMarkScanModel, ()))
+        state :@MapMarkScanModel (merge(@MapMarkScanModel ()))
         state\document := document
         state\scope := scope
         state\revision := document\revision
-        state\buckets := MapVector\create()
+        index :@MapMarkIndexModel (merge(@MapMarkIndexModel ()))
         state\intervals := MapVector\create()
         state\unmatchedCloses := MapVector\create()
         state\unclosed := MapVector\create()
@@ -297,18 +311,18 @@ MapMarkScan:
                 mark\partner := MapNil
                 mark\pairId := 0
             i += 1
-        cursor :@ MapCursor\create(document, begin, 0)
+        cursor :@MapCursorModel MapCursor\create(document, begin, 0)
         position :int begin
         while: 1
-            marks :@ MapMarkOrder\ordered(MapCursor\annotationsAt(cursor), document, scope)
+            marks :@[]@ MapMarkOrder\ordered(MapCursor\annotationsAt(cursor), document, scope)
             i := 0
             while: i < MapVector\size(marks)
                 mark :@ MapVector\get(marks, i)
                 mark\scanPosition := position
                 if: mark\role = 1
-                    MapMarkOpen\open(state, mark)
+                    MapMarkOpen\open(index mark mark\closeKey mark\explicitPairId)
                 if: mark\role = 2
-                    MapMarkClose\close(state, mark)
+                    MapMarkClose\close(state index mark)
                 # role3 is a standalone nested-document Var; it stays a direct
                 # anchor for a later consumer without inventing an interval.
                 i += 1
@@ -319,8 +333,8 @@ MapMarkScan:
                 break
             position += 1
         MapCursor\release(cursor)
-        active :@ state\first
-        while: active != MapNil
+        active :@MapActiveMarkModel index\first
+        while: active != 0
             MapVector\push(state\unclosed, active\anchor)
             active := active\next
         MapTree\commit(document)

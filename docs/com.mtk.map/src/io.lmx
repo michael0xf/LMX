@@ -93,7 +93,9 @@ MapSnapshotExport:
     return: @
     export:
         throws: copy(@MapThrows)
-        if: begin < 0 || end < begin || end > MapTree\length(document)
+        if: begin < 0 || end < begin
+            throw: MapFailure("snapshot range")
+        if: end > MapTree\length(document)
             throw: MapFailure("snapshot range")
         result :@MapSavedDocument (merge(@MapSavedDocument, ()))
         result\revision := document\revision
@@ -155,12 +157,12 @@ MapSnapshotValidate:
         throws: copy(@MapThrows)
         if: snapshot\format != 2
             throw: MapFailure("snapshot format")
-        ids :@ MapTable\create()
-        kinds :@ MapTable\create()
-        paired :@ MapTable\create()
+        ids :@MapTableModel MapTable\create()
+        kinds :@MapTableModel MapTable\create()
+        paired :@MapTableModel MapTable\create()
         i :int 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\begin < 0 || row\end < row\begin || row\end > MapVector\size(snapshot\body)
                 throw: MapFailure("snapshot item range")
             if: row\id <= 0 || MapTable\getInt(ids, row\id) != MapNil
@@ -170,7 +172,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\scopes)
-            row :@ MapVector\get(snapshot\scopes, i)
+            row :@MapSavedScope MapVector\get(snapshot\scopes, i)
             if: row\begin < 0 || row\end < row\begin || row\end > MapVector\size(snapshot\body)
                 throw: MapFailure("snapshot scope range")
             if: row\id <= 0 || MapTable\getInt(ids, row\id) != MapNil
@@ -180,7 +182,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            row :@ MapVector\get(snapshot\anchors, i)
+            row :@MapSavedAnchor MapVector\get(snapshot\anchors, i)
             if: MapSavedAnchorAt\valid(row MapVector\size(snapshot\body)) = 0
                 throw: MapFailure("snapshot anchor range/role")
             if: row\id <= 0 || MapTable\getInt(ids, row\id) != MapNil
@@ -190,7 +192,7 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            row :@ MapVector\get(snapshot\anchors, i)
+            row :@MapSavedAnchor MapVector\get(snapshot\anchors, i)
             if: row\scopeId != 0 && MapTable\getInt(ids, row\scopeId) = MapNil
                 throw: MapFailure("snapshot anchor scope")
             if: row\childId != 0 && MapTable\getInt(ids, row\childId) = MapNil
@@ -202,19 +204,19 @@ MapSnapshotValidate:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\scopes)
-            row :@ MapVector\get(snapshot\scopes, i)
+            row :@MapSavedScope MapVector\get(snapshot\scopes, i)
             if: row\anchorId != 0
-                category :@ MapTable\getInt(kinds, row\anchorId)
+                category :@int MapTable\getInt(kinds, row\anchorId)
                 if: category = MapNil || category@ != 3
                     throw: MapFailure("snapshot scope anchor")
-                host :@ MapTable\getInt(ids, row\anchorId)
+                host :@MapSavedAnchor MapTable\getInt(ids, row\anchorId)
                 if: host\childId != row\id
                     throw: MapFailure("snapshot scope back reference")
             ---
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\scopeId != 0 && MapTable\getInt(ids, row\scopeId) = MapNil
                 throw: MapFailure("snapshot item scope")
             if: MapSavedItemKind\valid(row) = 0
@@ -231,45 +233,45 @@ MapSnapshotValidate:
         # Cross-reference categories are checked before any destination write.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\scopeId != 0
-                kind :@ MapTable\getInt(kinds, row\scopeId)
+                kind :@int MapTable\getInt(kinds, row\scopeId)
                 if: kind@ != 2
                     throw: MapFailure("item scope is not a scope")
             ---
             if: row\kind != 1
-                owner :@ MapTable\getInt(ids, row\ownerId)
-                category :@ MapTable\getInt(kinds, row\ownerId)
+                owner :@MapSavedItem MapTable\getInt(ids, row\ownerId)
+                category :@int MapTable\getInt(kinds, row\ownerId)
                 if: category@ != 1 || owner\kind != 1
                     throw: MapFailure("attribute owner is not a tag")
             ---
             if: row\valueKind = 2
-                category :@ MapTable\getInt(kinds, row\targetId)
+                category :@int MapTable\getInt(kinds, row\targetId)
                 if: category != MapNil && category@ != 1
                     throw: MapFailure("Item reference targets non-Item")
             ---
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\anchors)
-            row :@ MapVector\get(snapshot\anchors, i)
+            row :@MapSavedAnchor MapVector\get(snapshot\anchors, i)
             if: row\scopeId != 0
-                category :@ MapTable\getInt(kinds, row\scopeId)
+                category :@int MapTable\getInt(kinds, row\scopeId)
                 if: category@ != 2
                     throw: MapFailure("anchor scope category")
             ---
             if: row\childId != 0
-                category :@ MapTable\getInt(kinds, row\childId)
+                category :@int MapTable\getInt(kinds, row\childId)
                 if: category@ != 2
                     throw: MapFailure("anchor child category")
-                child :@ MapTable\getInt(ids, row\childId)
+                child :@MapSavedScope MapTable\getInt(ids, row\childId)
                 if: child\anchorId != 0 && child\anchorId != row\id
                     throw: MapFailure("snapshot child owner")
             ---
             if: (row\partnerId = 0) != (row\spanId = 0)
                 throw: MapFailure("incomplete anchor pair")
             if: row\spanId != 0
-                category :@ MapTable\getInt(kinds, row\spanId)
-                span :@ MapTable\getInt(ids, row\spanId)
+                category :@int MapTable\getInt(kinds, row\spanId)
+                span :@MapSavedItem MapTable\getInt(ids, row\spanId)
                 if: category@ != 1 || span\kind != 1
                     throw: MapFailure("anchor span category")
                 if: span\scopeId != row\scopeId
@@ -280,8 +282,8 @@ MapSnapshotValidate:
                     MapTable\putInt(paired, row\spanId, row)
             ---
             if: row\partnerId != 0
-                category :@ MapTable\getInt(kinds, row\partnerId)
-                partner :@ MapTable\getInt(ids, row\partnerId)
+                category :@int MapTable\getInt(kinds, row\partnerId)
+                partner :@MapSavedAnchor MapTable\getInt(ids, row\partnerId)
                 if: category@ != 3
                     throw: MapFailure("anchor partner category")
                 if: MapSavedPair\matches(row partner\id partner\partnerId partner\scopeId partner\spanId partner\role partner\position) = 0
@@ -302,7 +304,7 @@ MapSnapshotImport:
         if: position < 0 || position > MapTree\length(document)
             throw: MapFailure("snapshot destination")
         MapSize\sum(MapTree\length(document), MapVector\size(snapshot\body), document\scope\limit)
-        mapping :@ MapTable\create()
+        mapping :@MapTableModel MapTable\create()
         if: externalItems != MapNil
             e :int 0
             while: e < MapVector\size(externalItems\keys)
@@ -322,7 +324,7 @@ MapSnapshotImport:
         # First create every tag so arbitrary attribute order is harmless.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\kind = 1
                 tag :@ MapTag\create(document, MapKeys\intern(document, row\name), position + row\begin, position + row\end, beginBias := row\beginBias, endBias := row\endBias)
                 tag\scope := MapTable\getInt(mapping, row\scopeId)
@@ -330,7 +332,7 @@ MapSnapshotImport:
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             if: row\kind != 1
                 owner :@ MapTable\getInt(mapping, row\ownerId)
                 item :@ MapItem\create(owner, MapKeys\intern(document, row\name), kind := row\kind, position := position + row\begin, local := row\local)
@@ -342,7 +344,7 @@ MapSnapshotImport:
         # Reconnect Item references only after every identity has been mapped.
         i := 0
         while: i < MapVector\size(snapshot\items)
-            row :@ MapVector\get(snapshot\items, i)
+            row :@MapSavedItem MapVector\get(snapshot\items, i)
             item :@ MapTable\getInt(mapping, row\id)
             value :@ MapNil
             if: row\valuePresent != 0
@@ -357,7 +359,7 @@ MapSnapshotImport:
                 value\steps := MapVector\create()
                 j :int 0
                 while: j < MapVector\size(row\value)
-                    saved :@ MapVector\get(row\value, j)
+                    saved :@MapSavedLinkStep MapVector\get(row\value, j)
                     step :@ (merge(@MapLinkStepModel, ()))
                     step\mode := saved\mode
                     step\key := MapKeys\intern(document, saved\name)

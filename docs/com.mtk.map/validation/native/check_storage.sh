@@ -25,3 +25,4 @@ compiler=${CC:-tcc}
 "$compiler" $CFLAGS -std=c99 -o "$work/out/lmx" "$work/out/lmx.c" $LIBS
 "$work/out/lmx"
 echo 'PASS Mix cut rows in a fresh arena: header, scope, tag, paired anchors, no sender sentinel'
+echo 'PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback'

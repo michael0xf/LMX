@@ -70,6 +70,64 @@ MixStorageCodec:
                 return: 6
             return: 0
     ---
+    # Serialize both ends independently. Only saved IDs can connect the
+    # new rows. A point at the boundary must have exactly one recipient.
+    cuts:
+        owner :@KernelArena
+        receiver :@KernelArena
+        return: int
+        check:
+            seed :uint 751U
+            i :int 0
+            while: i < 100
+                seed := seed * 1664525U + 1013904223U
+                cut :int 1 + (cast: (int) ((seed >> 8U) % 63U))
+                base :int 0
+                limit :int cut
+                keepEnd :int 0
+                if: i % 2 = 1
+                    base := cut
+                    limit := 64
+                    keepEnd := 1
+                seed := seed * 1664525U + 1013904223U
+                first :int base + (cast: (int) ((seed >> 8U) % (cast: (uint) (limit - base))))
+                if: i % 4 = 1
+                    first := cut
+                seed := seed * 1664525U + 1013904223U
+                last :int first + (cast: (int) ((seed >> 8U) % (cast: (uint) (limit - first + keepEnd))))
+                if: i % 4 = 3
+                    last := 64
+                if: MapSavedRange\offset(cut cut 0 cut 0) != -1 || MapSavedRange\offset(cut cut cut 64 1) != 0
+                    return: 10
+                identity :int 1000 + 3 * i
+                MapSavedItem\id := identity
+                MapSavedItem\begin := MapSavedRange\offset(first last base limit keepEnd)
+                MapSavedItem\end := last - base
+                MapSavedItem\scopeId := 0
+                tag :@MapSavedItem (cast: (@MapSavedItem) MixStorageCodec\transfer\read(owner receiver @MapSavedItem))
+                if: tag = 0 || tag\id != identity || tag\begin != first - base || tag\end != last - base
+                    return: 11
+                MapSavedAnchor\scopeId := 0
+                MapSavedAnchor\spanId := identity
+                MapSavedAnchor\id := identity + 1
+                MapSavedAnchor\partnerId := identity + 2
+                MapSavedAnchor\role := 1
+                MapSavedAnchor\position := MapSavedRange\offset(first first base limit keepEnd)
+                a :@MapSavedAnchor (cast: (@MapSavedAnchor) MixStorageCodec\transfer\read(owner receiver @MapSavedAnchor))
+                MapSavedAnchor\id := identity + 2
+                MapSavedAnchor\partnerId := identity + 1
+                MapSavedAnchor\role := 2
+                MapSavedAnchor\position := MapSavedRange\offset(last last base limit keepEnd)
+                b :@MapSavedAnchor (cast: (@MapSavedAnchor) MixStorageCodec\transfer\read(owner receiver @MapSavedAnchor))
+                if: a = 0 || b = 0 || a\position != tag\begin || b\position != tag\end || a\spanId != tag\id
+                    return: 12
+                if: MapSavedPair\matches(a b\id b\partnerId b\scopeId b\spanId b\role b\position) = 0
+                    return: 13
+                if: MapSavedPair\matches(b a\id a\partnerId a\scopeId a\spanId a\role a\position) = 0
+                    return: 14
+                i += 1
+            return: 0
+    ---
     start:
         return: int
         run:
@@ -80,6 +138,8 @@ MixStorageCodec:
             result :int 8
             if: Types\arena_to_int\start(receiver) = 0
                 result := MixStorageCodec\rows\check(owner receiver)
+            if: result = 0
+                result := MixStorageCodec\cuts\check(owner receiver)
             if: Arena\arena\release(receiver) != 0
                 return: 9
             return: result

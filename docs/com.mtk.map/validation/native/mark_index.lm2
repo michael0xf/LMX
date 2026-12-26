@@ -1,0 +1,75 @@
+# The links span 100 different Var identities. Remove the middle of both
+# lists by explicit number, then close by key and by the global order.
+MixTestMark:
+    number :int 0
+
+MixKeyRed:
+    kind :int 1
+
+MixKeyBlue:
+    kind :int 2
+
+MixMarkIndex:
+    return: int
+    check:
+        state :@MapMarkIndexModel (merge(@MapMarkIndexModel ()))
+        marks :[100]@
+        i :int 1
+        while: i <= 100
+            mark :@MixTestMark (merge(@MixTestMark ()))
+            mark\number := i
+            marks[i - 1] := mark
+            if: i % 2 = 1
+                MapMarkOpen\open(state mark @MixKeyRed i)
+            ---
+            else:
+                MapMarkOpen\open(state mark @MixKeyBlue i)
+            i += 1
+        if: state\first\explicitPairId != 1 || state\latest\explicitPairId != 100
+            return: 1
+        buckets :@MapMarkBucketModel state\buckets
+        if: MapMarkFindOpen\find(state @MixTestMark 1 0) != 0 || state\buckets != buckets
+            return: 2
+        if: MapMarkFindOpen\find(state @MixKeyRed 1 101) != 0
+            return: 3
+        # Explicit pair wins over both key and order. The even-numbered
+        # openings have the other key. Remove them from the middle first.
+        i := 4
+        while: i <= 98
+            active :@MapActiveMarkModel MapMarkFindOpen\find(state @MixKeyRed 1 i)
+            if: active = 0 || active\explicitPairId != i
+                return: 4
+            if: active\anchor != marks[i - 1]
+                return: 5
+            MapMarkUnlink\unlink(state active)
+            if: active\previous\next != active\next || active\next\previous != active\previous
+                return: 6
+            if: active\previousSame\nextSame != active\nextSame || active\nextSame\previousSame != active\previousSame
+                return: 7
+            i += 2
+        tip :@MapActiveMarkModel MapMarkFindOpen\find(state @MixKeyRed 1 0)
+        if: tip\explicitPairId != 99 || state\latest\explicitPairId != 100
+            return: 8
+        MapMarkUnlink\unlink(state tip)
+        tip := MapMarkFindOpen\find(state @MixKeyRed 0 0)
+        if: tip\explicitPairId != 100
+            return: 9
+        MapMarkUnlink\unlink(state tip)
+        tip := MapMarkFindOpen\find(state @MixKeyBlue 1 0)
+        if: tip\explicitPairId != 2
+            return: 10
+        MapMarkUnlink\unlink(state tip)
+        if: MapMarkFindOpen\find(state @MixKeyBlue 1 0) != 0
+            return: 11
+        i := 97
+        while: i > 0
+            tip := MapMarkFindOpen\find(state @MixKeyRed 1 0)
+            if: tip != state\latest || tip\explicitPairId != i
+                return: 12
+            MapMarkUnlink\unlink(state tip)
+            i -= 2
+        if: state\first != 0 || state\latest != 0
+            return: 13
+        if: MapMarkFindOpen\find(state @MixKeyRed 0 0) != 0
+            return: 14
+        return: 0

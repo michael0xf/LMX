@@ -251,22 +251,23 @@ MapRangeRelation:
 # 1=start in half-open range, 2=overlap, 3=active at begin. local attributes are
 # accessed through MapTag.getAttribute, never through an enclosing scope query.
 MapQueryRange:
-    document :@
-    key :@ MapNil
+    document :@MapDocumentModel
+    key :@MapKeyModel MapNil
     begin :int
     end :int
     relation :int 0
     exclude :@ MapNil
-    return: @
+    return: @[]@
     select:
         throws: copy(@MapThrows)
-        candidates :@ document\tags
+        candidates :@[]@ document\tags
         if: key != MapNil
-            candidates := key\dictionary\mentions
-        result :@ MapVector\create()
+            dictionary :@MapDictionaryModel key\dictionary
+            candidates := dictionary\mentions
+        result :@[]@ MapVector\create()
         i :int 0
         while: i < MapVector\size(candidates)
-            item :@ MapVector\get(candidates, i)
+            item :@MapItemModel MapVector\get(candidates, i)
             i += 1
             if: item = exclude || item\deleted != 0 || item\local != 0
                 continue
@@ -276,7 +277,7 @@ MapQueryRange:
                 continue
             place :int 0
             while: place < MapVector\size(result)
-                other :@ MapVector\get(result, place)
+                other :@MapItemModel MapVector\get(result, place)
                 oa :int MapCursor\position(other\cursor)
                 if: oa > a || (oa = a && other\id > item\id)
                     break

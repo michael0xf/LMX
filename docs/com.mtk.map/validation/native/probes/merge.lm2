@@ -1,0 +1,9 @@
+Item:
+    id :int 0
+Mark:
+    role :int 1
+Probe:
+    return: int
+    run:
+        value :@ (merge(@Item @Mark))
+        return: length(value) != 2

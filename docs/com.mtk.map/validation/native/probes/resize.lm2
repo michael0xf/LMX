@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        rows :[]@ []
+        sys.resize(@rows 1)
+        return: length(rows) != 1

@@ -225,7 +225,10 @@ MixTextFlow:
             arena :@KernelArena Arena\chunk_size\create(4096U)
             if: arena = 0
                 return: "limit"
-            pages := MixTextNetwork.parts\build(arena @joined[0] doc\textPages)
+            if: MixTextNetwork.raw\enabled(doc)
+                pages := MixTextNetwork.plain\page(@joined[0])
+            else:
+                pages := MixTextNetwork.parts\build(arena @joined[0] doc\textPages)
             Arena\arena\release(arena)
             if: pages = 0
                 return: "badTextPage"

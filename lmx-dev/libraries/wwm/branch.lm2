@@ -147,6 +147,10 @@ MixBranch:
                 if: profile != 0
                     c.cJSON_Delete(cells)
                     doc\textPages := MixWire.number\read(args "pageBytes" 1024)
+                    if: c.strcmp(c.cJSON_GetStringValue(profile) "text") = 0
+                        doc\textPages := 32768
+                        if: c.cJSON_AddBoolToObject(MixPresence.document\meta(doc) "plainText" 1) = 0
+                            return: MixWire.error\make("ownerFailure" 0)
                 if: problem != 0
                     return: MixWire.error\make(problem 0)
                 doc\revision := 0

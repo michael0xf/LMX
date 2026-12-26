@@ -180,95 +180,95 @@ o-types0010/01b.lm2	OPERATORS-218.tsv	66	66	так	так	нет	-		66	66	66	66	
 o-types0010/02a.lm2	OPERATORS-218.tsv	2	2	так	так	нет	-		2	2	2	2	так
 o-types0010/02b.lm2	OPERATORS-218.tsv	5	5	так	так	нет	-		5	5	5	5	так
 o-types0069/01a.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
-o-types0069/01b.lm2	OPERATORS-218.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+o-types0069/01b.lm2	OPERATORS-218.tsv	1	1	так	так	нет	-		1	1	1	1	так
 o-types0229/01a.lm2	OPERATORS-218.tsv	99	99	иначе	(ждёт)			программа исправлена в books/	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	99	(ждёт)	(ждёт)	(ждёт)
-o-types0229/01b.lm2	OPERATORS-218.tsv	99	99	так	(ждёт)				99	99	(ждёт)	(ждёт)	(ждёт)
-o-types0235/01a.lm2	OPERATORS-218.tsv	77	77	так	(ждёт)				77	77	(ждёт)	(ждёт)	(ждёт)
-o-types0235/01b.lm2	OPERATORS-218.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-q5366/01a.lm2	OPERATORS-218.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-q5366/01b.lm2	OPERATORS-218.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-q5395/01a.lm2	OPERATORS-218.tsv	50	50	так	(ждёт)				50	50	(ждёт)	(ждёт)	(ждёт)
-q5395/01b.lm2	OPERATORS-218.tsv	50	50	так	(ждёт)				50	50	(ждёт)	(ждёт)	(ждёт)
-s0056/01a.lm2	STATEMENTS.tsv	35	35	так	(ждёт)				35	35	(ждёт)	(ждёт)	(ждёт)
-s0056/01b.lm2	STATEMENTS.tsv	38	38	так	(ждёт)				38	38	(ждёт)	(ждёт)	(ждёт)
-s0056/01c.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+o-types0229/01b.lm2	OPERATORS-218.tsv	99	99	так	так	нет	-		99	99	99	99	так
+o-types0235/01a.lm2	OPERATORS-218.tsv	77	77	так	так	нет	-		77	77	77	77	так
+o-types0235/01b.lm2	OPERATORS-218.tsv	10	10	так	так	нет	-		10	10	10	10	так
+q5366/01a.lm2	OPERATORS-218.tsv	9	9	так	так	нет	-		9	9	9	9	так
+q5366/01b.lm2	OPERATORS-218.tsv	1	1	так	так	нет	-		1	1	1	1	так
+q5395/01a.lm2	OPERATORS-218.tsv	50	50	так	так	нет	-		50	50	50	50	так
+q5395/01b.lm2	OPERATORS-218.tsv	50	50	так	так	нет	-		50	50	50	50	так
+s0056/01a.lm2	STATEMENTS.tsv	35	35	так	так	нет	-		35	35	35	35	так
+s0056/01b.lm2	STATEMENTS.tsv	38	38	так	так	нет	-		38	38	38	38	так
+s0056/01c.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 s0056/01d.lm2	STATEMENTS.tsv	отказ 08 нельзя записать как готовое целое	отказ 08 нельзя записать как готовое целое	иначе	(ждёт)				собран без запуска	1	(ждёт)	(ждёт)	(ждёт)
 s0056/02a.lm2	STATEMENTS.tsv	16	16	не написано	(ждёт)				16	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0056/02b.lm2	STATEMENTS.tsv	4	4	не написано	(ждёт)				4	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0056/03a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
+s0056/03a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
 s0056/03b.lm2	STATEMENTS.tsv	отказ 08 нельзя записать как готовое целое	отказ 08 нельзя записать как готовое целое	иначе	(ждёт)				собран без запуска	1	(ждёт)	(ждёт)	(ждёт)
 s0115/01a.lm2	STATEMENTS.tsv	2	2	не написано	(ждёт)				Tool 15 A group of several parts used where one operand is expected is not written yet. n in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value	(ждёт)	(ждёт)	(ждёт)
 s0115/01b.lm2	STATEMENTS.tsv	отказ у length один аргумент, переданы два	отказ у length один аргумент, переданы два	не написано	(ждёт)				Tool 15 A frame call with this number of arguments is not written yet. n in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0115/02a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
+s0115/02a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
 s0115/02b.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				8	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0115/03a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-s0115/03b.lm2	STATEMENTS.tsv	отказ обязательный аргумент n пропущен	отказ обязательный аргумент n пропущен	так	(ждёт)				Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s0115/04a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s0115/04b.lm2	STATEMENTS.tsv	отказ адрес не отвечает требованию int	отказ адрес не отвечает требованию int	так	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place	(ждёт)	(ждёт)	(ждёт)
-s0115/05a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
+s0115/03a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
+s0115/03b.lm2	STATEMENTS.tsv	отказ обязательный аргумент n пропущен	отказ обязательный аргумент n пропущен	так	так	нет	-		Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s0115/04a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s0115/04b.lm2	STATEMENTS.tsv	отказ адрес не отвечает требованию int	отказ адрес не отвечает требованию int	так	так	нет	-		Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place	?
+s0115/05a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
 s0115/05b.lm2	STATEMENTS.tsv	отказ отсутствующему значению поля графа не отведено места для записи	отказ отсутствующему значению поля графа не отведено места для записи	не написано	(ждёт)				Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write into a place of this TYPE is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0169/01a.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-s0169/01b.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s0169/02a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s0169/02b.lm2	STATEMENTS.tsv	отказ чтение локального места без значения	отказ чтение локального места без значения	так	(ждёт)				Tool 11 the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	(ждёт)	(ждёт)	(ждёт)
+s0169/01a.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
+s0169/01b.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s0169/02a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s0169/02b.lm2	STATEMENTS.tsv	отказ чтение локального места без значения	отказ чтение локального места без значения	так	так	нет	-		Tool 11 the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	Tool 11 the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	?
 s0211/01a.lm2	STATEMENTS.tsv	3	3	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s0211/01b.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
-s0221/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+s0221/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 s0221/01b.lm2	STATEMENTS.tsv	отказ преобразование 1.5 в i32 требует явного правила числового профиля	отказ преобразование 1.5 в i32 требует явного правила числового профиля	иначе	(ждёт)				собран без запуска	1	(ждёт)	(ждёт)	(ждёт)
-s0237/02a.lm2	STATEMENTS.tsv	12	12	так	(ждёт)				12	12	(ждёт)	(ждёт)	(ждёт)
-s0237/02b.lm2	STATEMENTS.tsv	13	13	так	(ждёт)				13	13	(ждёт)	(ждёт)	(ждёт)
-s0254/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s0254/01b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
+s0237/02a.lm2	STATEMENTS.tsv	12	12	так	так	нет	-		12	12	12	12	так
+s0237/02b.lm2	STATEMENTS.tsv	13	13	так	так	нет	-		13	13	13	13	так
+s0254/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s0254/01b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
 s0273/01a.lm2	STATEMENTS.tsv	3	3	не написано	(ждёт)				Tool 11 a quoted name that is no C identifier is not written yet at the name `é`	3	(ждёт)	(ждёт)	(ждёт)
 s0273/01b.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				Tool 11 a quoted name that is no C identifier is not written yet at the name `é`	8	(ждёт)	(ждёт)	(ждёт)
-s0273/02a.lm2	STATEMENTS.tsv	11	11	так	(ждёт)				11	11	(ждёт)	(ждёт)	(ждёт)
-s0273/02b.lm2	STATEMENTS.tsv	19	19	так	(ждёт)				19	19	(ждёт)	(ждёт)	(ждёт)
-s0296/01a.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
+s0273/02a.lm2	STATEMENTS.tsv	11	11	так	так	нет	-		11	11	11	11	так
+s0273/02b.lm2	STATEMENTS.tsv	19	19	так	так	нет	-		19	19	19	19	так
+s0296/01a.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
 s0296/01b.lm2	STATEMENTS.tsv	отказ поле x не является прямым полем S	отказ поле x не является прямым полем S	не написано	(ждёт)				собран без запуска	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0377/01a.lm2	STATEMENTS.tsv	17	17	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0377/01b.lm2	STATEMENTS.tsv	2	2	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0377/02a.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0377/02b.lm2	STATEMENTS.tsv	отказ неоднозначному импортированному имени read нужен номер вхождения	отказ неоднозначному импортированному имени read нужен номер вхождения	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0387/01a.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
+s0387/01a.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
 s0387/01b.lm2	STATEMENTS.tsv	0	0	иначе	(ждёт)				TinyCC 1 bin/lmx.c:106341: error: redeclaration of 'r'	0	(ждёт)	(ждёт)	(ждёт)
 s0405/01a.lm2	STATEMENTS.tsv	7	7	не написано	(ждёт)				Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0405/01b.lm2	STATEMENTS.tsv	12	12	не написано	(ждёт)				Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0405/02a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s0405/02b.lm2	STATEMENTS.tsv	отказ чтение b без начального значения	отказ чтение b без начального значения	так	(ждёт)				Tool 11 the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	(ждёт)	(ждёт)	(ждёт)
+s0405/02a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s0405/02b.lm2	STATEMENTS.tsv	отказ чтение b без начального значения	отказ чтение b без начального значения	так	так	нет	-		Tool 11 the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	Tool 11 the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	?
 s0437/01a.lm2	STATEMENTS.tsv	7	7	не написано	(ждёт)				7	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0437/01b.lm2	STATEMENTS.tsv	отказ context требует явно указанного типа x	отказ context требует явно указанного типа x	не написано	(ждёт)				Tool 15 context_member at the name x	Tool 15 context_member at the name x	(ждёт)	(ждёт)	(ждёт)
-s0476/01a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
+s0476/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 s0476/01b.lm2	STATEMENTS.tsv	отказ для вызова i нужна вызываемая цель	отказ для вызова i нужна вызываемая цель	не написано	(ждёт)				Tool 11 the name is no method and no place that holds one i in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0476/02a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+s0476/02a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 s0476/02b.lm2	STATEMENTS.tsv	отказ у Holder нет прямого поля x	отказ у Holder нет прямого поля x	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0476/03a.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
+s0476/03a.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
 s0476/03b.lm2	STATEMENTS.tsv	отказ одноимённым методам read требуется номер вхождения	отказ одноимённым методам read требуется номер вхождения	иначе	(ждёт)				Tool 11 the name is declared more than once at this level; write (i)name read in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	4	(ждёт)	(ждёт)	(ждёт)
 s0504/01a.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				8	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0504/01b.lm2	STATEMENTS.tsv	отказ x не является вызываемой целью	отказ x не является вызываемой целью	не написано	(ждёт)				Tool 11 the name is no method and no place that holds one x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0536/01a.lm2	STATEMENTS.tsv	15	15	так	(ждёт)				15	15	(ждёт)	(ждёт)	(ждёт)
-s0536/01b.lm2	STATEMENTS.tsv	отказ у группы три значения при двух местах	отказ у группы три значения при двух местах	так	(ждёт)				Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	(ждёт)	(ждёт)	(ждёт)
+s0536/01a.lm2	STATEMENTS.tsv	15	15	так	так	нет	-		15	15	15	15	так
+s0536/01b.lm2	STATEMENTS.tsv	отказ у группы три значения при двух местах	отказ у группы три значения при двух местах	так	так	нет	-		Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	?
 s0536/02a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 A group that holds several values here is not written yet. present in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value	(ждёт)	(ждёт)	(ждёт)
-s0536/02b.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент data	отказ отсутствует обязательный аргумент data	так	(ждёт)				Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
+s0536/02b.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент data	отказ отсутствует обязательный аргумент data	так	так	нет	-		Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
 s0536/03a.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				8	нет ответа a call of a post was not made: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0536/03b.lm2	STATEMENTS.tsv	18	18	не написано	(ждёт)				18	нет ответа a call of a post was not made: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0569/01a.lm2	STATEMENTS.tsv	64	64	так	(ждёт)				64	64	(ждёт)	(ждёт)	(ждёт)
-s0569/01b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s0569/02a.lm2	STATEMENTS.tsv	18	18	так	(ждёт)				18	18	(ждёт)	(ждёт)	(ждёт)
-s0569/02b.lm2	STATEMENTS.tsv	36	36	так	(ждёт)				36	36	(ждёт)	(ждёт)	(ждёт)
-s0586/01a.lm2	STATEMENTS.tsv	24	24	так	(ждёт)				24	24	(ждёт)	(ждёт)	(ждёт)
-s0586/01b.lm2	STATEMENTS.tsv	25	25	так	(ждёт)				25	25	(ждёт)	(ждёт)	(ждёт)
+s0569/01a.lm2	STATEMENTS.tsv	64	64	так	так	нет	-		64	64	64	64	так
+s0569/01b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s0569/02a.lm2	STATEMENTS.tsv	18	18	так	так	нет	-		18	18	18	18	так
+s0569/02b.lm2	STATEMENTS.tsv	36	36	так	так	нет	-		36	36	36	36	так
+s0586/01a.lm2	STATEMENTS.tsv	24	24	так	так	нет	-		24	24	24	24	так
+s0586/01b.lm2	STATEMENTS.tsv	25	25	так	так	нет	-		25	25	25	25	так
 s0599/01a.lm2	STATEMENTS.tsv	6	6	не написано	(ждёт)				Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0599/01b.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0599/02a.lm2	STATEMENTS.tsv	15	15	так	(ждёт)				15	15	(ждёт)	(ждёт)	(ждёт)
-s0599/02b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
+s0599/02a.lm2	STATEMENTS.tsv	15	15	так	так	нет	-		15	15	15	15	так
+s0599/02b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 s0618/01a.lm2	STATEMENTS.tsv	84	84	иначе	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	(ждёт)	(ждёт)	(ждёт)
 s0618/01b.lm2	STATEMENTS.tsv	84	84	иначе	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	(ждёт)	(ждёт)	(ждёт)
 s0618/02a.lm2	STATEMENTS.tsv	6	6	не написано	(ждёт)				Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s0618/02b.lm2	STATEMENTS.tsv	отказ нет источника значения для входа T	отказ нет источника значения для входа T	не написано	(ждёт)				Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s0618/03a.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-s0618/03b.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+s0618/03a.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
+s0618/03b.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 s0618/04a.lm2	STATEMENTS.tsv	7	7	иначе	(ждёт)				Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	(ждёт)	(ждёт)	(ждёт)
-s0618/04b.lm2	STATEMENTS.tsv	отказ required для пропущенного левого операнда	отказ required для пропущенного левого операнда	так	(ждёт)				Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	(ждёт)	(ждёт)	(ждёт)
+s0618/04b.lm2	STATEMENTS.tsv	отказ required для пропущенного левого операнда	отказ required для пропущенного левого операнда	так	так	нет	-		Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	?
 s0618/05a.lm2	STATEMENTS.tsv	4	4	иначе	(ждёт)				Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	(ждёт)	(ждёт)	(ждёт)
 s0618/05b.lm2	STATEMENTS.tsv	16	16	иначе	(ждёт)				Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator	(ждёт)	(ждёт)	(ждёт)
 s0618/06a.lm2	STATEMENTS.tsv	11	11	так	(ждёт)				11	11	(ждёт)	(ждёт)	(ждёт)

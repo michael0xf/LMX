@@ -1,0 +1,51 @@
+include: "<stdint.h>"
+
+# binsearch.lm2 (cloud-sonnet-3): 16000000 searches in a sorted Array of 4096 ints, a call for each; the pair of binsearch.c
+Fill:
+    a :@[]int
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            a[i] := cast: (int) (i * 3U + 1U)
+            i := i + 1U
+        return: 0
+
+Find:
+    a :@[]int
+    n :size_t
+    key :int
+    return: long
+    run:
+        lo :long 0L
+        hi :long cast: (long) n
+        while: lo < hi
+            mid :long lo + (hi - lo) / 2L
+            v :int a[mid]
+            if: v = key
+                return: mid
+            if: v < key
+                lo := mid + 1L
+            else:
+                hi := mid
+        return: -1L
+
+Main:
+    import: @layout
+    return: int
+    run:
+        data :[4096]int
+        Fill\run(@data, 4096U)
+        seed :uint32_t 1U
+        sum :uint32_t 0U
+        q :size_t 0U
+        while: q < 16000000U
+            seed := seed * 1103515245U + 12345U
+            key :int cast: (int) ((seed >> 8U) % 12289U)
+            r :long Find\run(@data, 4096U, key)
+            sum := sum * 31U + cast: (uint32_t) r
+            q := q + 1U
+        c.printf("%u\n" sum)
+        return: 0
+Main\run()

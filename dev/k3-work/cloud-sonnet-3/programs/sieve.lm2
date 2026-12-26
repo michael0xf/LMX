@@ -1,0 +1,38 @@
+include: "<stdint.h>"
+
+# sieve.lm2 (cloud-sonnet-3): the sieve of Eratosthenes over 1000000 bytes, 400 rounds; the pair of sieve.c
+Sieve:
+    composite :@[1000000]uint8_t
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            composite[i] := 0U
+            i := i + 1U
+        count :int 0
+        p :size_t 2U
+        while: p < n
+            if: composite[p] = 0U
+                count := count + 1
+                m :size_t p * p
+                while: m < n
+                    composite[m] := 1U
+                    m := m + p
+            p := p + 1U
+        return: count
+
+Main:
+    import: @layout
+    return: int
+    run:
+        composite :[1000000]uint8_t
+        total :long 0L
+        round :int 0
+        while: round < 400
+            count :int Sieve\run(@composite, 1000000U - cast: (size_t) round)
+            total := total + cast: (long) count
+            round := round + 1
+        c.printf("%ld\n" total)
+        return: 0
+Main\run()

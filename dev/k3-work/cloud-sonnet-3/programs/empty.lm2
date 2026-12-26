@@ -1,0 +1,6 @@
+# empty.lm2 (cloud-sonnet-3): the start of a program, measured apart; the pair of empty.c
+Main:
+    return: int
+    run:
+        return: 0
+Main\run()

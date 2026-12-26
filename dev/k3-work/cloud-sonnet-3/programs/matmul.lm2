@@ -1,0 +1,62 @@
+include: "<stdint.h>"
+
+# matmul.lm2 (cloud-sonnet-3): 200x200 doubles, the plain i-j-k product, 400 rounds; the pair of matmul.c
+Fill:
+    a :@[200][200]double
+    b :@[200][200]double
+    shift :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < 200U
+            j :size_t 0U
+            while: j < 200U
+                a[i][j] := cast: (double) ((i * j + shift) % 10U)
+                b[i][j] := cast: (double) ((i + j) % 10U)
+                j := j + 1U
+            i := i + 1U
+        return: 0
+
+Mul:
+    a :@[200][200]double
+    b :@[200][200]double
+    c :@[200][200]double
+    return: int
+    run:
+        i :size_t 0U
+        while: i < 200U
+            j :size_t 0U
+            while: j < 200U
+                s :double 0.0
+                k :size_t 0U
+                while: k < 200U
+                    s := s + a[i][k] * b[k][j]
+                    k := k + 1U
+                c[i][j] := s
+                j := j + 1U
+            i := i + 1U
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        a :[200][200]double
+        b :[200][200]double
+        c :[200][200]double
+        sum :double 0.0
+        round :size_t 0U
+        while: round < 400U
+            Fill\run(@a, @b, round)
+            Mul\run(@a, @b, @c)
+            i :size_t 0U
+            while: i < 200U
+                j :size_t 0U
+                while: j < 200U
+                    sum := sum + c[i][j]
+                    j := j + 1U
+                i := i + 1U
+            round := round + 1U
+        c.printf("%.1f\n" sum)
+        return: 0
+Main\run()

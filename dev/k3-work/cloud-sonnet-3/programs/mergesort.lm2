@@ -1,0 +1,75 @@
+include: "<stdint.h>"
+
+# mergesort.lm2 (cloud-sonnet-3): top-down merge sort with one buffer, 100000 ints, 150 rounds; the pair of mergesort.c
+Fill:
+    a :@[]int
+    n :size_t
+    seed :uint32_t
+    return: uint32_t
+    run:
+        i :size_t 0U
+        while: i < n
+            seed := seed * 1103515245U + 12345U
+            a[i] := cast: (int) (seed >> 8U)
+            i := i + 1U
+        return: seed
+
+Sort:
+    a :@[]int
+    tmp :@[]int
+    lo :size_t
+    hi :size_t
+    return: int
+    run:
+        if: hi - lo < 2U
+            return: 0
+        mid :size_t lo + (hi - lo) / 2U
+        Sort\run(a, tmp, lo, mid)
+        Sort\run(a, tmp, mid, hi)
+        i :size_t lo
+        j :size_t mid
+        k :size_t lo
+        while: i < mid && j < hi
+            if: a[j] < a[i]
+                tmp[k] := a[j]
+                j := j + 1U
+            else:
+                tmp[k] := a[i]
+                i := i + 1U
+            k := k + 1U
+        while: i < mid
+            tmp[k] := a[i]
+            i := i + 1U
+            k := k + 1U
+        while: j < hi
+            tmp[k] := a[j]
+            j := j + 1U
+            k := k + 1U
+        k := lo
+        while: k < hi
+            a[k] := tmp[k]
+            k := k + 1U
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        data :[100000]int
+        tmp :[100000]int
+        seed :uint32_t 1U
+        sum :uint32_t 0U
+        round :int 0
+        while: round < 150
+            seed := Fill\run(@data, 100000U, seed)
+            Sort\run(@data, @tmp, 0U, 100000U)
+            i :size_t 0U
+            while: i < 100000U
+                if: i > 0U && data[i - 1U] > data[i]
+                    return: 1
+                sum := sum * 31U + cast: (uint32_t) data[i]
+                i := i + 1U
+            round := round + 1
+        c.printf("%u\n" sum)
+        return: 0
+Main\run()

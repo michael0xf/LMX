@@ -1,0 +1,15 @@
+группа	файл	строка	метод	что внутри блока	после блока ещё код метода	имена метода видны в блоке	объявления блока наружу	текст блока одной строкой
+внутри метода	html/operators/math.en.md	45	sqrt (внутри sqrtContext)	только return	нет	value — параметр sqrtContext, виден	в тексте правила не сказано	return: c.sqrt(value)
+внутри метода	html/operators/math.ru.md	47	sqrt (внутри sqrtContext)	только return	нет	value — параметр sqrtContext, виден	в тексте правила не сказано	return: c.sqrt(value)
+внутри метода	docs/core_catalog/core/wrapper_examples.lm2	14	sqrt (внутри sqrtContext)	только return	нет	value — параметр sqrtContext, виден	в тексте правила не сказано	return: c.sqrt(value)
+внутри метода	docs/spec/examples/expression_slices/README.md	125	run (внутри PointerNeighbor)	несколько строк: объявление и return	нет	values — объявлен в run до блока, виден	в тексте правила не сказано; p вне блока не используется	p :@int @values[1]; return: (p - 1)@
+внутри метода	docs/spec/examples/expression_slices/007_pointer_neighbor.lm3	5	run (внутри PointerNeighbor)	несколько строк: объявление и return	нет	values — объявлен в run до блока, виден	в тексте правила не сказано; p вне блока не используется	p :@int @values[1]; return: (p - 1)@
+внутри метода	docs/spec/examples/expression_slices/doc_examples/src/expression_slices__007_pointer_neighbor.lm3	5	run (внутри PointerNeighbor)	несколько строк: объявление и return	нет	values — объявлен в run до блока, виден	в тексте правила не сказано; p вне блока не используется	p :@int @values[1]; return: (p - 1)@
+вне метода	html/operators/math.en.md	34	— верхний уровень	только include	—	—	—	include: "<math.h>"
+вне метода	html/operators/math.ru.md	36	— верхний уровень	только include	—	—	—	include: "<math.h>"
+вне метода	docs/core_catalog/core/wrapper_examples.lm2	3	— верхний уровень	только include	—	—	—	include: "<math.h>"
+вне метода	docs/spec/TERNARY_AND_SLICES.en.md	143	— фрагмент примера без метода	объявления, без return	—	—	—	values :[]int [10 20 30]; p :@int @values[1]; previous :int (p - 1)@
+вне метода	docs/spec/TERNARY_AND_SLICES.ru.md	143	— фрагмент примера без метода	объявления, без return	—	—	—	values :[]int [10 20 30]; p :@int @values[1]; previous :int (p - 1)@
+вне метода	docs/spec/LMX_grammar.en.md	1219	— фрагмент исторической выписки без метода	присваивание и return	—	—	—	c.boxes[1].value: 7; return: c.boxes[1].value != 7
+вне метода	docs/spec/LMX_grammar.ru.md	1221	— фрагмент исторической выписки без метода	присваивание и return	—	—	—	c.boxes[1].value: 7; return: c.boxes[1].value != 7
+вне метода	docs/core_catalog/core/selfbuild_index.lmx	5	— данные без метода	данные: таблица сигнатур, без тела метода	—	—	—	SelfbuildSignatures: entry0001 … (данные Structure)

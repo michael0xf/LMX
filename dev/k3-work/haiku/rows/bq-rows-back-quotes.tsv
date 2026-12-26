@@ -1,0 +1,7 @@
+bq_local_plain	bq_local_plain.lm2	Probe\run	11	s0273/02a: x and the back-quoted `x` are two names; this reads the plain x (interpreter 11)
+bq_local_quoted	bq_local_quoted.lm2	Probe\run	19	s0273/02b: the back-quoted `x` reads its own value (interpreter 19)
+bq_input	bq_input.lm2	Probe\run	30	an input a and the input `a`: a + `a` = 11 + 19 (interpreter 30)
+bq_method	bq_method.lm2	Probe\run	30	methods take and `take`: 11 + 19 (interpreter 30)
+bq_field	bq_field.lm2	Probe\run	30	fields f and `f`: 11 + 19 (interpreter 30)
+c1_s0056_01d	c1_s0056_01d.lm2	Probe\run	1	book s0056/01d: 08 with length of @Doc is 1 (fable_pc ruling)
+c1_s0056_03b	c1_s0056_03b.lm2	Probe\run	1	book s0056/03b: the same (fable_pc ruling)

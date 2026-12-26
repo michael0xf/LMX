@@ -20051,6 +20051,28 @@ immutable:
                     # void pointer, so it is cast to KernelLmx * before `->length`, the same expression a pointer variable holds (`p :@Row @Row`)
                     if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_many_to_ref_lmx\structure(state operands) != 0
                         return: Walk\state_form_to_int\note(state "a bare Structure name as the operand of length" 0)
+                    # `length(x)` of a variable that is no Array and no pointer to a Structure (LMX_semantics: the interpreter refuses the same form): a bare `@`
+                    # is `void *` in C (the declaration emitter spells void where the target TYPE is missing), and `->length` on it does not compile. Only a name
+                    # that is a variable is asked (seen = 1); wanted and found are put back as they were
+                    if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom
+                        length_name :@KernelLmx Names\arena_slot\lookup(arena operands)
+                        length_wanted :@KernelLmx state\wanted
+                        length_found :@KernelLmx state\found
+                        length_unfit :int 0
+                        if: length_name != 0
+                            state\wanted := length_name
+                            state\found := 0
+                            length_seen :int Walk\state_to_int\find(state)
+                            if: length_seen = 1 && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) = 0
+                                length_pointed :@KernelLmx 0
+                                if: Walk\arena_type_to_int\pointer(arena state\found) != 0
+                                    length_pointed := Walk\arena_type_to_ref_lmx\target(arena state\found)
+                                if: length_pointed = 0 || Walk\arena_type_to_int\structure(arena length_pointed) = 0
+                                    length_unfit := 1
+                        state\wanted := length_wanted
+                        state\found := length_found
+                        if: length_unfit != 0
+                            return: Walk\state_form_to_int\note(state "a length of what is no Array and no pointer to a Structure" 0)
                     frame_operand :int (cast: (int) (Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\frame))
                     if: frame_operand != 0 && LowerOut\text_word_to_int\add(text "((cast: (@KernelLmx) ") != 0
                         return: 2

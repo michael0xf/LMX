@@ -1,0 +1,12 @@
+Pair:
+    return: int
+    take:
+        return: 11
+    `take`:
+        return: 19
+Probe:
+    return: int
+    run:
+        x :int Pair\take()
+        y :int Pair\`take`()
+        return: x + y

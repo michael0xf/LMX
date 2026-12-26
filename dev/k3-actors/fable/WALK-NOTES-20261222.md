@@ -2214,3 +2214,33 @@ kernel's table (operations.lm2 :178, priority 100) and the library's first regis
 book: Opus does not pass the two cells of :551 to mac-opus until the author has said yes, because the table stands
 in his own text. The ruling itself stands and is in the kernel's work (the refusal taken back; the library's line
 :54 becomes a row). The two cells are put to the author by me as a proposal; his word goes to Opus.
+
+## 63. A typed pointer field whose value is the NAME of a void-pointer constant: `first :@MapNodeModel MapNil` (26 Dec; Opus, found by fifth; D, mine; read, nothing run)
+
+The author's Mix, docs/com.mtk.map/src/contracts.lmx :11-14: `MapAbsent: absent :int 1`, `const: MapNil :@
+@MapAbsent`; 21 fields of Models take it, `first :@MapNodeModel MapNil` (:35); `MapNil` stands 524 times in the
+library. Reported by Opus from fifth: the builder makes a ready record with the address of MapAbsent, the writer of
+an own-start product prints `first :@MapNodeModel @MapAbsent`, the start does not admit it (another Model), the
+field is not built and the program answered wrongly in silence. I read builder.lm2 :360-365 (`aimed`); the step
+that replaces the name I did not find — ruled on the contract.
+
+Ruled: Opus's way 1 — the field stays as written, the name `MapNil`; it is resolved by the one resolver at the start
+and at the use.
+- The four conditions of 25 December license the builder to compute a written REFERENCE (`@path`). `MapNil` here is
+  no address expression: it is a read of the VALUE of another place. The base rule stands: the graph lies as written.
+- The book's one licence for a value of another place is a NUMERIC constant (ru :207 «Числовая константа под
+  `const` с уже готовой записью тоже известна построителю»), whose record prints back as the same place.
+- `aimed` says of itself: «a path that reaches another Structure than the TYPE names stay[s] the expression» it is.
+  The address of MapAbsent in a `@MapNodeModel` place is that case; reached through a constant's name it is no other.
+- The criterion over all three: a ready record only where the writer has a form that reads back as the same place.
+  Here only the name is one: `MapNil` is a void pointer, taken by any pointer place (:2981 «the address is taken
+  explicitly, without a named-signature match»); `@MapAbsent` carries a Model.
+- Not 2 (a record that tells its declaration): a second fact beside the graph. Not 3 (a search by value): two
+  constants may hold one address.
+- The price: for a `const` the translator uses the value directly (:1540), so an access pays nothing; the store of
+  the bare address into the typed field is admitted as a `@` value is today.
+A fault of its own, whatever the form: a field of the program's own text that the start does not build must be a
+refusal by words, never silence — a row.
+Open, the same root, not needed by Mix (contracts.lmx :10 «Snapshots carry presence bits. The receiving owner uses
+its own marker»; validation/native/storage_codec.lm2 :16): a pointer stored AT RUN through a bare `@` into a typed
+field of another Model, then printed by `sys.toLmx` — the writer has no form that reads back there either.

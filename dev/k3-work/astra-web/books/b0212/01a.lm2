@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total

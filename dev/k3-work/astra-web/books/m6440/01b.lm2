@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        i :int 3
+        before :int ++i
+        after :int i++
+        return: 10 * before + after

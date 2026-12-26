@@ -1,0 +1,21 @@
+rule	source	line	anchor	statement	program	input	expected	translator	interpreter	verdict	note	side	silent
+b0039	html/operators/basic.en.md	39	operator-swap	LMX evaluates and checks the entire right-hand side before the first write.	b0039/01a.lm2	Probe\run()	73	73	73	так	Обмен двумя значениями одним присваиванием.	-	-
+b0039	html/operators/basic.en.md	39	operator-swap	LMX evaluates and checks the entire right-hand side before the first write.	b0039/01b.lm2	Probe\run()	77	77	77	так	Два последовательных присваивания.	-	-
+b0057	html/operators/basic.en.md	57	operator-swap	After the swap the array contains `[4 8 5]`. The method returns 48.	b0057/01a.lm2	Probe\run()	48	48	48	так	Обмен соседних элементов.	-	-
+b0057	html/operators/basic.en.md	57	operator-swap	After the swap the array contains `[4 8 5]`. The method returns 48.	b0057/01b.lm2	Probe\run()	48	48	48	так	Уже упорядоченная пара.	-	-
+b0073	html/operators/basic.en.md	73	operator-swap	The assignment `p@ := 7` changes the value of `x`. The address in `p` stays the same.	b0073/01a.lm2	Probe\run()	77	77	77	так	Значение изменилось также при чтении по тому же адресу.	-	-
+b0073	html/operators/basic.en.md	73	operator-swap	The assignment `p@ := 7` changes the value of `x`. The address in `p` stays the same.	b0073/01b.lm2	Probe\run()	57	57	57	так	Указатель на другое место не меняет x.	-	-
+b0171	html/operators/basic.en.md	171	operator-price	LMX evaluates only the selected branch.	b0171/01a.lm2	Probe\run()	20	20	20	так	Правая ветвь оставила счётчик равным 0.	-	-
+b0171	html/operators/basic.en.md	171	operator-price	LMX evaluates only the selected branch.	b0171/01b.lm2	Probe\run()	101	101	101	так	Правая ветвь выполнилась ровно один раз.	-	-
+b0186	html/operators/basic.en.md	186	operator-guard	If the test fails, the whole expression is false and `Guard\accepts(0)` returns 0 immediately.	b0186/01a.lm2	Probe\run()	0	0	0	так	Ноль проверен счётчиком правой части, без деления.	-	-
+b0186	html/operators/basic.en.md	186	operator-guard	If the test fails, the whole expression is false and `Guard\accepts(0)` returns 0 immediately.	b0186/01b.lm2	Probe\run()	11	11	11	так	Ненулевой вход вызывает правую часть один раз.	-	-
+b0212	html/operators/basic.en.md	212	operator-loop	If the array is empty, the loop body never runs and `Total\run()` returns the initial value of `total`, which is 0.	b0212/01a.lm2	Probe\run()	15	15	15	так	Дословная форма each из справочника.	-	-
+b0212	html/operators/basic.en.md	212	operator-loop	If the array is empty, the loop body never runs and `Total\run()` returns the initial value of `total`, which is 0.	b0212/01b.lm2	Probe\run()	0	0	0	так	Пустой массив.	-	-
+q5366	html/operators/seq.en.md	5366	operator-index	Counting starts at zero.	q5366/01a.lm2	Probe\run()	9	9	9	так	Третий элемент.	-	-
+q5366	html/operators/seq.en.md	5366	operator-index	Counting starts at zero.	q5366/01b.lm2	Probe\run()	1	1	1	так	Первый элемент с индексом 0.	-	-
+q5395	html/operators/seq.en.md	5395	operator-index	`SumRange\run()` returns 50. Appending 36 to the array leaves the sum unchanged.	q5395/01a.lm2	Probe\run()	50	50	50	так	Перебор полуоткрытого интервала.	-	-
+q5395	html/operators/seq.en.md	5395	operator-index	`SumRange\run()` returns 50. Appending 36 to the array leaves the sum unchanged.	q5395/01b.lm2	Probe\run()	50	50	50	так	Добавленный элемент не посещается.	-	-
+m6394	html/operators/math.en.md	6394	operator-power	LMX groups a chain of powers from right to left.	m6394/01a.lm2	Probe\run()	51	51	51	так	512 кодируется как 51 только после точного сравнения.	-	-
+m6394	html/operators/math.en.md	6394	operator-power	LMX groups a chain of powers from right to left.	m6394/01b.lm2	Probe\run()	64	64	64	так	Явные скобки дают 64.	-	-
+m6440	html/operators/math.en.md	6440	base-updates	The expression `i++` yields the old 3 and raises `i` to 4. The expression `++i` raises 4 to 5 and yields 5.	m6440/01a.lm2	Probe\run()	35	35	35	так	Положения оператора из справочника.	-	-
+m6440	html/operators/math.en.md	6440	base-updates	The expression `i++` yields the old 3 and raises `i` to 4. The expression `++i` raises 4 to 5 and yields 5.	m6440/01b.lm2	Probe\run()	44	44	44	так	Переставили префикс и постфикс.	-	-

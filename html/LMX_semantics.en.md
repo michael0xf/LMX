@@ -1748,7 +1748,7 @@ Without a label, `break`, `continue` and `redo` select the nearest active loop, 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
 <a id="transfer-labels"></a>
-In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it. For a loop with a postcondition the name is given by the head of the body that `until` attaches.
+In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it.
 
 ```lmx
 outer: while: i < 3
@@ -1762,6 +1762,16 @@ outer: while: i < 3
 ```
 
 Here `continue: outer` ends the pass of the outer loop from inside the inner one. The label is visible from the text inside its region. The loop can also stand on the next line, one level deeper than `outer:`; the graph is the same. A declared name keeps its meaning: where `outer` is a method, the form is its call.
+
+For a loop with a postcondition the label is the head of the body. `until` is a block of its own: in the graph it and the body remain neighbouring fields of one level, as `if` and `else` do, and `until` takes the preceding Structure as the loop body when it runs.
+
+```lmx
+grow:
+    n := n * 2
+until: n > 100
+```
+
+Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop. A declared name keeps its meaning here too.
 
 <a id="lazy-conditional-example"></a>
 #### Example. Evaluating the selected branch

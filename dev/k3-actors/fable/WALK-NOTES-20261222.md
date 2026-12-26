@@ -2307,7 +2307,7 @@ How to apply in designs: an operation of the kernel carries no validation of its
 The label question (section 64) is still with him.
 
 **Section 64 ANSWERED by the author (26 Dec, my chat, word for word):** to «Принять форму Opus с этой фразой?» —
-«прими, и потом дай текст который я отправлю обоачному чату (даже забыл какому)». So the rule is the one sentence:
+«прими, и потом дай текст который я отправлю облачному чату (даже забыл какому)». So the rule is the one sentence:
 «В CODE голова, которая ничего не называет и единственным полем которой служит цикл или блок `retryable`, даёт этой
 области имя; `break`, `continue`, `redo` и `retry` с этим именем выбирают её.» Sent to Opus for the book (the
 section on transfers, both editions; the grammar :343) and the plan. The text for the cloud chat (cloud-fable-2,
@@ -2315,9 +2315,9 @@ who built `retryable`, `retry` and `redo` and asked the four questions): TO-CLOU
 this folder. Drawn by me there (D): `break: name` also leaves a named `retryable` block — the book's «another region
 that permits such an exit» has no other referent once a label names only loops and `retryable` blocks.
 
-**Section 64, `until` (26 Dec; the author, my chat, word for word):** «Про untl мы решали что это каа и else тупо
-отдельный блок, он просто 'цепляет' пред структуру» and «То есть эио чисто семантическое поведение, в графе они
-связаны только соседством как вюатомы выражения». The decision is in the journal since 7 December
+**Section 64, `until` (26 Dec; the author, my chat, word for word):** «Про until мы решали что это как и else тупо
+отдельный блок, он просто 'цепляет' пред структуру» and «То есть это чисто семантическое поведение, в графе они
+связаны только соседством как атомы выражения». The decision is in the journal since 7 December
 (LMX_blog/2026-12-07-until-like-end.md). I had left `until` outside the labels and called the kernel's `grow:` before
 `until:` «against :1713»: both WITHDRAWN. `until:` is a block of its own; in the graph it and the body are only
 neighbours; the consumer attaches the previous structure as the body. So the label of a loop with a postcondition
@@ -2334,7 +2334,7 @@ against the words of 18 December. The sentence «one single table, kept in its o
 answers.
 
 **The contradiction of 18 December and 26 December SETTLED by the author (26 Dec, my chat, word for word):** «ну так
-раз чуть поменяли то старые регения надо удаочть или править». So: the «address → name» relation of a graph built
+раз чуть поменяли то старые решения надо удалять или править». So: the «address → name» relation of a graph built
 at run lies with that graph, in its arena; the step by name reads it there. Of 18 December stands: reading and
 printing text are done by the system tools in their own L3 Threads; the kernel is divided into actors. Gone: «one
 single address->name table in its own Thread», «names through Message», «the table of names is used ONLY in

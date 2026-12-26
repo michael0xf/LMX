@@ -82,3 +82,8 @@ What is refused, and why:
 - `q :@Box @Other`, another Structure of the same shape: item 29, coder's.
 - `f :@S`, a field of a NAMED signature: not begun (`open/field_call_signed_*`). None of the 322 fields of Mix is one, as Astra-2 counted them (`f :@ @(Other\go)`).
 - a call through a field behind a pointer that stands deeper in a path, a step after such a call, an input left out, a method that takes places of an owner above: by words or, where the C would not fit, not tried yet: rows owed.
+
+## Proof RP32 (26 December, 00:55, macOS), nested-rows and field-call together over 7c4fa9e4ae
+
+Generations 2, 3 and 4 equal. The 15 rows of this part and 58 neighbours pass, no red. The kernel's own C differs from that of 219's tool in the 36 lines named above (two methods lose `lm_body`), nowhere else. The whole table and Linux: not run.
+Apply first `../nested-rows/apply.py`, then `apply.py`. The row of nested-rows is `field_call_same` (its method stands in a group inside a group); of the nearer method that shadows: `field_call_author`.

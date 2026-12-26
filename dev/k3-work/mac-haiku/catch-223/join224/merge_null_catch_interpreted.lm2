@@ -1,0 +1,41 @@
+# A merge with a null source inside a catch (mac-haiku, 26 December 2026; mac-opus's row). The merge takes the source `nothing`, a
+# null pointer: the source is a field of the merge (join 224 merged_anew, interpreter.lm2 4526–4574), and its null value is the same
+# implicit failure `interpreter` as any read through a null pointer (LMX_semantics :1849, :1852). The catch takes it: 0. Without the
+# catch it is the refusal 126, «a dereference of a null pointer». The merge's layout comes from the first source (:2579).
+Holder:
+    x :int 1
+Probe:
+    return: int
+    run:
+        r :int 0
+        nothing :@Holder 0
+        ---
+            made :@Holder merge(@Holder nothing)
+            r := 1
+            catch:
+                interpreter:
+                    r := 7
+        return: r - 7
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

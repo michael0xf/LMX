@@ -31,3 +31,11 @@
 - Both (item 7 v4, then group v4) land on the join 224 base; syntax of layout, walk and interpreter passes.
 - `join224/check_join224.sh` — the generations of the unpatched join 224 base and of the base with both patches, by the seed tool of base 223.
 - Results of the runs on base 223: `results/item7-v3-vs-base223.tsv`, `results/group-v4-vs-base223.tsv`.
+
+## Join 224, count-free item 7 and the row of a merge with a null source (26 December 2026)
+- `apply_raise5.py` — item 7 without a count: every null-dereference refusal of the interpreter is replaced, and none may be left. On the
+  join 224 base its files are byte-identical to the v4 result (21 places, the merge included).
+- `join224/merge_null_catch.lm2` and its interpreter twin — the row: a merge `merge(@Holder nothing)` whose source `nothing` is a null
+  pointer, inside a catch. Expected: 0 with the change, the refusal 126 «a dereference of a null pointer» without it.
+- `join224/check_join224.sh` — the generations over the join base by generation 1 of 224 (built from the seed of 34ffc4039 with the
+  macOS flags of its lmx.build; the seed of 223 refuses the join with code 14).

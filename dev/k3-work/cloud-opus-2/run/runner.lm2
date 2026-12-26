@@ -96,9 +96,12 @@ Runner:
             Memory\address\free(value)
             return: result
     launched:
+        # refused_out@: 1 where the runner itself ends the run (exits 64 to 67), and 0 where the program does
+        refused_out :@int
         return: int
         # the program that the words of the start name, from its text to its exit
         program:
+            refused_out@ := 1
             thread :@KernelLmx Thread\ref_lmx\current()
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
             root :@KernelLmx Thread\item_to_ref_lmx\graph(thread)
@@ -121,17 +124,21 @@ Runner:
                 turns := arena_root_to_int\turned(arena root @answer)
                 if: turns = 1
                     if: Stub\again\turn(thread) = 0
+                        refused_out@ := 0
                         return: 0
             if: turns != 0
                 return: turns
+            refused_out@ := 0
             return: answer
-    # what the host calls by its number: the run, then the end that the written `main` gives a program (kernel/stub.lm2 finish)
+    # what the host calls by its number: the run, then the end that the written `main` gives a program (kernel/stub.lm2 finish). The exit in the low byte, and 256 over it where the runner refused:
+    # a program may leave with 65 too
     resumed:
         return: int
         whole:
-            result :int Stub\finish\run(Thread\ref_lmx\current() Runner\launched\program())
+            refused :int 0
+            result :int Stub\finish\run(Thread\ref_lmx\current() Runner\launched\program(@refused))
             c.fflush(0)
-            return: result
+            return: (result & 255) + 256 * refused
     return: int
     run:
         thread :@KernelLmx Thread\ref_lmx\current()
@@ -152,5 +159,6 @@ Runner:
             c.printf("ready %zu\n" (cast: (size_t) (cast: (uintptr_t) @(Runner\resumed\whole))))
             c.fflush(c.stdout)
             c._Exit(0)
-        return: Runner\launched\program()
+        refused :int 0
+        return: Runner\launched\program(@refused)
 ---

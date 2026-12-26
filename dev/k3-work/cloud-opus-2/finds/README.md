@@ -54,3 +54,18 @@
 Интерпретатор считает верно: он держит число, а не его запись.
 
 **Правка** сдана: `../kernel/apply_wide.py`. С ней модуль и AArch64 пишут верно, проверка — `../kernel/wide_check.lm2`.
+
+## 5. Команда по адресу: первый листинг учебника не исполняется ни одной дорогой
+
+Учебник, `html/textbook/textbook.ru.md`, раздел «До первого угла»: «Первая, `walk :@`, оставляет для нас место, куда при вызове надо передать адрес готовой команды», и дальше `walk(4.0 90)`. Семантика говорит то же: `html/LMX_semantics.ru.md:3965`, `fptr :@ getFuncPtr()`, затем `fptr("hello world")`.
+
+| Программа | Объявление места | Переводчик | Интерпретатор |
+| --- | --- | --- | --- |
+| [textbook_address](textbook_address.lm2) | `walk :@` | отказ 15, «an operation whose operands only a conversion joins walk» | отказ 65, «the running program holds no machine code of a method whose address is taken as `@`: walk» |
+| [signature_procedure](signature_procedure.lm2) | `walk :@Step`, `Step :: (distance :double; turn :int)` без результата | тот же отказ 15 | отказ 65, «a place of this TYPE is not interpreted yet» |
+| [structure_called](structure_called.lm2) | `walk :@Step`, где `Step` обычная Structure с полем `return` | **пишет C, который не собирается**: `static int …_one_…(Step * walk);`, типа `Step` в C нет | исполняет, печатает 90 |
+
+- Вторая строка: `LMX_semantics.ru.md:1026` — «если его [поля `return`] нет, сигнатура описывает процедуру». С результатом та же программа идёт обеими дорогами.
+- Третья строка: `LMX_semantics.ru.md:1090` — поле `return` не превращает модель в сигнатуру. По этой фразе вызов через такое место требует отказа словами. Переводчик молча пишет негодный C, интерпретатор молча вызывает.
+
+Раскладку `:@Shape` для `Triangle` с другим порядком полей (следующий листинг учебника) проект уже знает: `../../examples/ITEM-29-MODEL-WITH-MORE-FIELDS.md`.

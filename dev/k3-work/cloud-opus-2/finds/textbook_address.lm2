@@ -1,0 +1,12 @@
+Workshop:
+    distance :double
+    turn :int
+    return: int
+    walk:
+        return: turn
+Lesson:
+    walk :@
+    return: int
+    one:
+        return: walk(4.0 90)
+c.printf("%d\n" Lesson\one(@(Workshop\walk)))

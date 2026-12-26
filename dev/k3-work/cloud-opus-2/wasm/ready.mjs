@@ -40,6 +40,7 @@ export class Ready {
         for (const [at, bytes] of this.runs) all.set(bytes, at);
         __stack_pointer.value = this.stack;
         system.memory = memory;
-        try { return __indirect_function_table.get(this.method)() & 255; } catch (e) { if (e instanceof Exit) return e.code & 255; throw e; }
+        this.refused = false; // whether the runner itself ended the run, exits 64 to 67: it adds 256 to them here (runner.lm2)
+        try { const exit = __indirect_function_table.get(this.method)(); this.refused = exit >= 256; return exit & 255; } catch (e) { if (e instanceof Exit) return e.code & 255; throw e; }
     }
 }

@@ -1,0 +1,12 @@
+Application:
+    Step :: (distance :double; turn :int)
+    Workshop:
+        distance :double
+        turn :int
+        walk:
+            c.printf("%d\n" turn)
+    Lesson:
+        walk :@Step
+        one:
+            walk(4.0 90)
+Application\Lesson\one(@(Application\Workshop\walk))

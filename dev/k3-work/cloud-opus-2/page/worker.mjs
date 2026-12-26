@@ -17,5 +17,5 @@ onmessage = async ({ data }) => {
         if (said >= MOST) { much = true; throw new Exit(0); }
     };
     try { exit = ready.run({ '/p/program.lm2': data.program }, out, new TextEncoder().encode(data.input || '')); } catch (e) { stopped = e instanceof RangeError ? 'stack' : String(e && e.message || e); }
-    postMessage({ done: 1, exit, much, stopped, ms: performance.now() - began });
+    postMessage({ done: 1, exit, refused: ready.refused, much, stopped, ms: performance.now() - began });
 };

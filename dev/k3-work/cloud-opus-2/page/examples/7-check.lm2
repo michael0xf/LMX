@@ -1,0 +1,26 @@
+# Which shape will do | Какая фигура нам годится
+Application:
+    Square:
+        corners :int 4
+        turn :int 90
+        distance :double 4.0
+    Shape:
+        corners :int
+        turn :int
+        distance :double
+    ShapeCheck:
+        candidate :@Shape
+        return: int
+        check:
+            if: candidate = 0
+                return: 0
+            if: candidate\distance <= 0.0
+                return: 0
+            if: candidate\corners < 3 || candidate\corners > 360
+                return: 0
+            if: candidate\turn < 1 || candidate\turn > 120
+                return: 0
+            return: candidate\corners * candidate\turn = 360
+# 1: the shape will do, 0: it will not | 1: фигура годится, 0: не годится
+c.printf("%d\n" Application\ShapeCheck\check(@(Application\Square)))
+c.printf("%d\n" Application\ShapeCheck\check(0))

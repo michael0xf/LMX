@@ -1,0 +1,116 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# A proposal keeps the revision and original byte range. It is never an
+# executable command. A decision is rechecked against the live owner.
+MixOffers:
+    import: @MapTypes
+    import: @MixData
+    list:
+        doc :@Doc
+        return: @c.cJSON
+        get:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            items :@c.cJSON MixWire.field\get(meta "offers")
+            if: items = 0
+                items := c.cJSON_AddArrayToObject(meta "offers")
+            return: items
+    project:
+        doc :@Doc
+        offer :@c.cJSON
+        span :@int
+        return: int
+        stale:
+            span[0] := MixWire.number\read(offer "beginByte" -1)
+            span[1] := span[0] + MixEdits.bytes\count(offer "before")
+            base :int MixWire.number\read(offer "base" -1)
+            changes :@c.cJSON MixEdits.log\rows(doc)
+            row :@c.cJSON changes\child
+            while: row != 0 && MixWire.number\read(row "revision" 0) <= base
+                row := row\next
+            overlap :int MixEdits.range\follow(row span)
+            return: overlap || c.cJSON_IsTrue(MixWire.field\get(offer "withdrawn"))
+    preview:
+        doc :@Doc
+        out :@c.cJSON
+        show:
+            items :@c.cJSON list\get(doc)
+            head :@c.cJSON items\child
+            if: head != 0
+                span :[2]int
+                stale :int project\stale(doc head @span[0])
+                view :@c.cJSON c.cJSON_AddObjectToObject(out "proposal")
+                c.cJSON_AddBoolToObject(view "stale" stale)
+                c.cJSON_AddStringToObject(view "author" MixPresence.display\name(MixWire.string\read(head "peer")))
+                c.cJSON_AddNumberToObject(view "beginByte" span[0])
+                c.cJSON_AddNumberToObject(view "endByte" span[1])
+                c.cJSON_AddNumberToObject(view "proposalId" MixWire.number\read(head "proposalId" 0))
+                c.cJSON_AddStringToObject(view "before" MixWire.string\read(head "before"))
+                c.cJSON_AddStringToObject(view "after" MixWire.string\read(head "after"))
+                c.cJSON_AddNumberToObject(out "pending" c.cJSON_GetArraySize(items))
+    propose:
+        doc :@Doc
+        peer :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        submit:
+            if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            a :int MixWire.number\read(args "beginByte" -1)
+            b :int MixWire.number\read(args "endByte" -1)
+            text :@char MixWire.string\read(args "text")
+            source :[32769]char
+            starts :[4097]int
+            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: a < 0 || b < a || b > n || MixTextFlow.boundary\valid(@source[0] a) = 0 || MixTextFlow.boundary\valid(@source[0] b) = 0
+                return: MixWire.error\make("badPosition" doc\revision)
+            items :@c.cJSON list\get(doc)
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            serial :int MixWire.number\read(meta "serial" 0)
+            if: text = 0 || c.strlen(text) > 4096U || b - a > 4096 || c.cJSON_GetArraySize(items) >= 32 || serial >= 2147483647
+                return: MixWire.error\make("limit" doc\revision)
+            serial += 1
+            offer :@c.cJSON c.cJSON_CreateObject()
+            if: offer = 0 || c.cJSON_AddNumberToObject(offer "proposalId" serial) = 0 || c.cJSON_AddNumberToObject(offer "base" doc\revision) = 0 || c.cJSON_AddNumberToObject(offer "beginByte" a) = 0 || c.cJSON_AddStringToObject(offer "peer" peer) = 0 || MixEdits.part\add(offer "before" @source[a] b - a) = 0 || c.cJSON_AddStringToObject(offer "after" text) = 0 || c.cJSON_AddItemToArray(items offer) = 0
+                c.cJSON_Delete(offer)
+                return: MixWire.error\make("limit" doc\revision)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(meta "serial")
+            if: c.cJSON_AddNumberToObject(meta "serial" serial) = 0
+                c._Exit(6)
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddNumberToObject(out "proposalId" serial)
+            return: out
+    decide:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            id :int MixWire.number\read(args "proposalId" -1)
+            items :@c.cJSON list\get(doc)
+            p :@c.cJSON items\child
+            i :int 0
+            while: p != 0 && MixWire.number\read(p "proposalId" 0) != id
+                i += 1
+                p := p\next
+            if: p = 0
+                return: MixWire.error\make("unknownProposal" doc\revision)
+            if: c.strcmp(op "reject") = 0
+                c.cJSON_DeleteItemFromArray(items i)
+                return: MixStore.book\snapshot(doc)
+            span :[2]int
+            if: project\stale(doc p @span[0])
+                return: MixWire.error\make("staleProposal" doc\revision)
+            source :[32769]char
+            starts :[4097]int
+            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: span[0] < 0 || span[1] > n || span[1] - span[0] != MixEdits.bytes\count(p "before") || c.memcmp(@source[span[0]] MixWire.string\read(p "before") (cast: (size_t) (span[1] - span[0]))) != 0
+                return: MixWire.error\make("staleProposal" doc\revision)
+            result :@c.cJSON MixEdits.change\apply(doc peer MixWire.string\read(p "peer") op @source[0] @starts[0] n @span[0] MixWire.string\read(p "after") 0)
+            if: c.cJSON_IsTrue(MixWire.field\get(result "ok"))
+                c.cJSON_DeleteItemFromArray(items i)
+            return: result

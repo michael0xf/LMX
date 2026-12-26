@@ -27,6 +27,7 @@ NcShared:
         retry :int 0
         active :int 0
         tree :int 0
+        incoming :@ 0
         ready :int 0
         actor :int 0
         mask :int 0
@@ -302,6 +303,9 @@ NcShared:
         return: int
         lost:
             NcShared\channel\stop()
+            if: State\tree = 2
+                State\phase := 0
+                return: 1
             if: State\tree
                 return: NcTree\reply\lost()
             # A snapshot retry must start from members, to recheck the role.
@@ -342,6 +346,10 @@ NcShared:
                 if: c.strlen(end) != 1U
                     return: NcShared\exchange\lost()
                 data :@c.cJSON c.cJSON_ParseWithOpts(charLine 0 1)
+                if: State\tree = 2
+                    State\phase := 0
+                    State\incoming := (cast: (@) data)
+                    return: 1
                 if: State\tree
                     return: NcTree\result\accept(data)
                 return: NcShared\reply\accept(data)

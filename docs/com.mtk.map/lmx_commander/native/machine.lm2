@@ -1,0 +1,455 @@
+include: "<port_machine.h>"
+include: "<string.h>"
+
+# Mode 11 is the list of places, 12 a remote directory. They share the
+# standard panel geometry, cursor, mouse and scrolling with local folders.
+NcMachine:
+    import: @NcWindow
+    query:
+        machine :@char
+        op :@char
+        return: @c.cJSON
+        make:
+            id :[33]char
+            req :@c.cJSON c.cJSON_CreateObject()
+            if: req = 0 || NcShared\identifier\make(@id[0]) = 0 || c.cJSON_AddStringToObject(req "id" @id[0]) = 0 || c.cJSON_AddStringToObject(req "op" op) = 0 || c.cJSON_AddStringToObject(req "machine" machine) = 0
+                c.cJSON_Delete(req)
+                return: 0
+            return: req
+    # Reuse the configured Mix companion and its anonymous pipes. Only
+    # one bounded block at a time is outstanding. Never use the shell.
+    wire:
+        req :@c.cJSON
+        return: @c.cJSON
+        call:
+            if: req = 0
+                return: 0
+            text :@char c.cJSON_PrintUnformatted(req)
+            c.cJSON_Delete(req)
+            if: text = 0
+                return: 0
+            if: c.strlen(text) > 65535U || NcShared\State\phase != 0
+                c.cJSON_free(text)
+                return: 0
+            if: NcShared\State\tree != 2
+                NcShared\view\close()
+                NcShared\State\tree := 2
+                NcShared\State\request := (cast: (@char) c.malloc(65538U))
+                NcShared\State\response := (cast: (@char) c.malloc(163841U))
+            if: NcShared\State\request = 0 || NcShared\State\response = 0
+                c.cJSON_free(text)
+                NcShared\view\close()
+                return: 0
+            c.snprintf(NcShared\State\request 65538U "%s\n" text)
+            c.cJSON_free(text)
+            NcShared\State\incoming := 0
+            NcShared\query\send(8)
+            while: NcShared\State\phase
+                if: NcShared\exchange\pump() = 0
+                    c.nm_wait()
+            reply :@c.cJSON (cast: (@c.cJSON) NcShared\State\incoming)
+            NcShared\State\incoming := 0
+            return: reply
+    pane:
+        p :@Page
+        return: @c.NmDir
+        current:
+            if: p\mode = 12
+                return: (cast: (@c.NmDir) p\machine)
+            return: 0
+    view:
+        p :@Page
+        d :@c.NmDir
+        mode :int
+        return: int
+        show:
+            if: d = 0
+                return: 0
+            if: p\mode != 11 && p\mode != 12
+                NcWindow\listing\close(p)
+                p\saved := p\focus
+                p\oldTop := p\top
+            c.nm_drop((cast: (@c.NmDir) p\machine))
+            p\machine := (cast: (@) d)
+            p\mode := mode
+            p\top := 0
+            p\focus := 0
+            p\caption := d\title
+            p\count := 1 + c.cJSON_GetArraySize(d\list)
+            return: 1
+    places:
+        p :@Page
+        return: int
+        show:
+            reply :@c.cJSON wire\call(query\make("" "fsPlaces"))
+            d :@c.NmDir c.nm_places(reply)
+            if: c.nm_ok(reply) = 0
+                State\note := "No paired machine   Check connection"
+            c.cJSON_Delete(reply)
+            return: view\show(p d 11)
+    folder:
+        p :@Page
+        route :@char
+        name :@char
+        path :@char
+        return: int
+        show:
+            d :@c.NmDir c.nm_new(route name path 0)
+            if: d = 0
+                State\note := "Invalid machine path"
+                return: 0
+            access :@c.cJSON wire\call(query\make(route "fsPlaces"))
+            if: c.nm_ok(access) = 0
+                State\note := c.nm_reason(access)
+                c.cJSON_Delete(access)
+                c.nm_drop(d)
+                return: 0
+            d\mask := NcShared\number\get(access "mask" 15)
+            c.cJSON_Delete(access)
+            if: d\mask < 1
+                State\note := "Directory listing not allowed"
+                c.nm_drop(d)
+                return: 0
+            offset :int 0
+            while: offset >= 0 && (d\mask & 1)
+                req :@c.cJSON query\make(route "fsList")
+                c.cJSON_AddStringToObject(req "path" path)
+                c.cJSON_AddNumberToObject(req "offset" offset)
+                r :@c.cJSON wire\call(req)
+                if: c.nm_ok(r) = 0
+                    State\note := c.nm_reason(r)
+                    c.cJSON_Delete(r)
+                    c.nm_drop(d)
+                    return: 0
+                offset := c.nm_page(d r offset)
+                c.cJSON_Delete(r)
+            if: offset < -1
+                c.nm_drop(d)
+                State\note := "Invalid directory listing"
+                return: 0
+            return: view\show(p d 12)
+    panel:
+        p :@Page
+        return: int
+        enter:
+            d :@c.NmDir (cast: (@c.NmDir) p\machine)
+            if: p\mode = 11
+                if: p\focus = 0
+                    return: NcWindow\directory\change(p "/")
+                row :@c.cJSON c.nm_item(d p\focus)
+                local :@char c.nm_string(row "local")
+                if: local != 0
+                    return: NcWindow\directory\change(p local)
+                return: folder\show(p c.nm_string(row "route") c.nm_string(row "name") "")
+            if: p\focus = 0 && c.strlen(d\folder) = 0U
+                return: places\show(p)
+            if: c.nm_folder(d p\focus)
+                return: folder\show(p d\route d\label c.nm_child(d p\focus))
+            return: action\start(p 3)
+        reload:
+            d :@c.NmDir pane\current(p)
+            if: d = 0
+                if: p\mode = 0
+                    return: NcWindow\listing\refresh(p)
+                return: 1
+            old :int p\focus
+            if: folder\show(p d\route d\label d\folder)
+                p\focus := old
+                return: NcWindow\shift\move(p 9)
+            return: 0
+    # Check again before staging local work. The owner also checks every
+    # block, even if the panel has stayed open since access was withdrawn.
+    rights:
+        d :@c.NmDir
+        need :int
+        return: int
+        allow:
+            if: d = 0
+                return: 1
+            reply :@c.cJSON wire\call(query\make(d\route "fsPlaces"))
+            if: c.nm_ok(reply) = 0
+                State\note := c.nm_reason(reply)
+                c.cJSON_Delete(reply)
+                return: 0
+            d\mask := NcShared\number\get(reply "mask" 15)
+            c.cJSON_Delete(reply)
+            if: (d\mask & need) = need
+                return: 1
+            State\note := "Writing files not allowed"
+            if: (need & 2) && (d\mask & 2) = 0
+                State\note := "Reading files not allowed"
+            if: need = 8
+                State\note := "Starting programs not allowed"
+            return: 0
+    action:
+        p :@Page
+        op :int
+        return: int
+        start:
+            q :@Page NcWindow\side\get(1 - State\side)
+            a :@c.NmDir pane\current(p)
+            b :@c.NmDir pane\current(q)
+            copying :int op = 5 || op = 6
+            if: p\mode = 11 || (copying && q\mode != 0 && b = 0) || (p\mode != 0 && a = 0)
+                State\note := "Open a directory first"
+                return: 1
+            if: CmdMarks\list\count(State\side) && op >= 5 && op != 7
+                State\note := "Clear marks first. Send one file at a time."
+                return: 1
+            if: op <= 4 && (State\reader != 0 || q\mode = 13)
+                State\note := "Close the other view first"
+                return: 1
+            need :int 2
+            if: op = 4 || op = 6
+                need := 6
+            if: op >= 7 || (op = 6 && a != 0 && b != 0 && c.strcmp(a\route b\route) = 0)
+                need := 4
+            if: rights\allow(a need) = 0 || (copying && rights\allow(b 4) = 0)
+                return: 1
+            if: (op = 7 || (copying && c.nm_identical(a b))) && c.strlen(State\line) = 0U
+                State\inputMode := op
+                return: 1
+            leaf :@char ""
+            if: a = 0
+                leaf := NcDirectory\row\name(p\folder p\focus)
+            c.nm_begin(op)
+            if: c.nm_prepare(a p\focus NcDirectory\location\base(p\folder) b NcDirectory\location\base(q\folder) leaf State\line State\source State\target) = 0
+                State\note := "Select an entry and a valid destination name"
+                return: 1
+            c.strcpy(State\line "")
+            if: op <= 5 || (op = 6 && c.nm_same() = 0)
+                if: (a != 0 && c.nm_folder(a p\focus)) || (a = 0 && NcDirectory\info\folder(p\folder p\focus))
+                    State\note := "Select a regular file"
+                    return: 1
+            if: op <= 4 && c.nm_reader(op = 4) = 0
+                State\note := "Cannot create private preview"
+                return: 1
+            State\group := 0
+            State\agent := 0
+            State\op := op
+            State\machineJob := 1
+            State\phase := 1
+            if: op <= 4
+                State\phase := 2
+            return: 1
+    problem:
+        r :@c.cJSON
+        return: int
+        remote:
+            c.nm_error(c.nm_reason(r))
+            c.cJSON_Delete(r)
+            return: -1
+    # A move between machines only removes the source after the receiver
+    # has confirmed publication. Retry then repeats only the removal.
+    transfer:
+        return: int
+        step:
+            j :@c.NmPlan c.nm_job()
+            src :@c.NmEnd c.nm_in()
+            dst :@c.NmEnd c.nm_out()
+            req :@c.cJSON 0
+            r :@c.cJSON 0
+            if: j\op = 7 || j\op = 8 || j\remove || (j\op = 6 && c.nm_same())
+                if: j\op = 7
+                    req := query\make(dst\route "fsMkdir")
+                    c.cJSON_AddStringToObject(req "path" dst\path)
+                else:
+                    if: src\remote = 0
+                        if: c.nm_erase_source()
+                            return: 0
+                        c.nm_error("Copied. Local source changed or cannot be removed")
+                        return: -1
+                    if: j\op = 6 && c.nm_same()
+                        req := query\make(src\route "fsRename")
+                        c.cJSON_AddStringToObject(req "to" dst\path)
+                    else:
+                        req := query\make(src\route "fsDelete")
+                    c.cJSON_AddStringToObject(req "path" src\path)
+                    c.cJSON_AddStringToObject(req "version" src\version)
+                r := wire\call(req)
+                if: c.nm_ok(r) = 0
+                    return: problem\remote(r)
+                c.cJSON_Delete(r)
+                return: 0
+            if: j\ready = 2
+                if: c.nm_publish() = 0
+                    c.nm_error("Cannot publish local file")
+                    return: -1
+                if: j\op = 6
+                    j\remove := 1
+                    return: 1
+                return: 0
+            if: j\ready = 0
+                if: NcShared\identifier\make(j\token) = 0
+                    c.nm_error("Cannot allocate transfer id")
+                    return: -1
+                if: src\remote = 0 && c.nm_source(src\path) = 0
+                    c.nm_error("Cannot open local source")
+                    return: -1
+                if: dst\remote = 0 && j\reading = 0 && c.nm_target(dst\path) = 0
+                    c.nm_error("Local destination unavailable or exists")
+                    return: -1
+                j\ready := 1
+            hex :@char 0
+            last :int 0
+            if: src\remote
+                req := query\make(src\route "fsRead")
+                c.cJSON_AddStringToObject(req "path" src\path)
+                c.cJSON_AddStringToObject(req "version" src\version)
+                c.cJSON_AddNumberToObject(req "offset" (cast: (double) j\at))
+                r := wire\call(req)
+                if: c.nm_ok(r) = 0 || c.nm_valid_chunk(r j\at src\version) = 0
+                    return: problem\remote(r)
+                hex := c.nm_string(r "hex")
+                last := c.nm_read_end(r)
+            else:
+                hex := c.nm_read(j\at)
+                if: hex = 0
+                    c.nm_error("Local source changed or cannot be read")
+                    return: -1
+            next :longlong j\at + (cast: (longlong) c.strlen(hex)) / 2
+            if: src\remote = 0
+                total :longlong c.nm_size()
+                if: total < next
+                    c.nm_error("Local source changed")
+                    return: -1
+                last := next = total
+            if: dst\remote
+                req := query\make(dst\route "fsWrite")
+                c.cJSON_AddStringToObject(req "path" dst\path)
+                c.cJSON_AddStringToObject(req "transfer" j\token)
+                c.cJSON_AddStringToObject(req "version" dst\version)
+                c.cJSON_AddNumberToObject(req "offset" (cast: (double) j\at))
+                c.cJSON_AddBoolToObject(req "final" last)
+                c.cJSON_AddStringToObject(req "hex" hex)
+                c.cJSON_Delete(r)
+                r := wire\call(req)
+                if: c.nm_finished(r next last) = 0
+                    return: problem\remote(r)
+                c.cJSON_Delete(r)
+            else:
+                ok :int c.nm_append(j\at hex)
+                c.cJSON_Delete(r)
+                if: ok = 0
+                    c.nm_error("Cannot write local file")
+                    return: -1
+                if: last
+                    j\ready := 2
+                    if: c.nm_publish() = 0
+                        c.nm_error("Cannot publish local file")
+                        return: -1
+            j\at := next
+            if: last && j\op = 6
+                j\remove := 1
+                return: 1
+            return: 1 - last
+        drive:
+            j :@c.NmPlan c.nm_job()
+            rc :int transfer\step()
+            if: rc > 0
+                return: 1
+            if: rc < 0
+                State\phase := 3
+                return: 1
+            c.nm_abandon()
+            State\machineJob := 0
+            State\phase := 0
+            if: j\reading
+                if: CmdText\file\open(j\scratch (j\reading = 2)) != 0
+                    c.nm_release()
+                    State\note := "Cannot open file"
+                    return: 1
+                c.nm_opened()
+                return: NcWindow\opened\show(j\scratch (j\reading = 2))
+            panel\reload(NcWindow\side\get(0))
+            panel\reload(NcWindow\side\get(1))
+            if: j\op = 4
+                CmdText\State\dirty := 0
+                State\note := "Saved"
+            else:
+                State\note := "Done"
+            return: 1
+    consent:
+        k :int
+        return: int
+        press:
+            j :@c.NmPlan c.nm_job()
+            if: k = 27 || k = 3
+                c.nm_abandon()
+                if: j\reading
+                    c.nm_release()
+                State\machineJob := 0
+                State\phase := 0
+                State\note := "Cancelled"
+                if: j\remove
+                    State\note := "Copied. Check source separately."
+                return: 1
+            if: k = 2000
+                text :@char NcConsole\text\key()
+                if: (State\phase = 1 && (text[0] = 'y' || text[0] = 'Y')) || (State\phase = 3 && (text[0] = 'r' || text[0] = 'R'))
+                    State\phase := 2
+            return: 1
+    terminal:
+        p :@Page
+        return: int
+        prompt:
+            d :@c.NmDir pane\current(p)
+            if: d = 0 || rights\allow(d 8) = 0
+                return: 1
+            if: NcRemoteTerm\State\mode
+                State\note := "Detach the current terminal with Alt+D first"
+                return: 1
+            State\inputMode := 13
+            c.strcpy(State\line "")
+            return: 1
+        attach:
+            d :@c.NmDir pane\current(p)
+            if: c.strlen(State\line) = 0U
+                c.strcpy(State\line "main")
+            if: d != 0 && c.nm_peer(State\line) && NcRemoteTerm.start\open(d\route State\line (p\h - 1) p\w)
+                p\mode := 13
+            else:
+                State\note := "Cannot open named terminal"
+            c.strcpy(State\line "")
+            return: 1
+        detach:
+            NcRemoteTerm\view\close()
+            p\mode := 12
+            return: 1
+    keys:
+        p :@Page
+        k :int
+        return: int
+        press:
+            if: p\mode = 13
+                if: k = 1400 || k = 1510
+                    return: terminal\detach(p)
+                if: k = 1412 || k = 1511
+                    State\side := 1 - State\side
+                    return: 1
+                if: NcRemoteTerm.key\press(k) = 0
+                    return: terminal\detach(p)
+                return: 1
+            if: c.strlen(State\line) > 0U && k != 9 && k != 27
+                State\note := "Esc clears the local command line"
+                return: 1
+            if: k = 1418
+                return: terminal\prompt(p)
+            if: k = 18
+                if: p\mode = 11
+                    return: places\show(p)
+                return: panel\reload(p)
+            if: k = 8
+                p\focus := 0
+                return: panel\enter(p)
+            if: k = 13 || k = 9 || k = 27 || k = 15 || k = 1501 || k = 1502 || (k >= 1101 && k <= 1106) || (k >= 1202 && k <= 1204) || (k >= 1003 && k <= 1008)
+                return: 0
+            return: 1
+    focus:
+        return: int
+        terminal:
+            p :@Page NcWindow\side\get(State\side)
+            return: State\shown && p\mode = 13
+        editable:
+            d :@c.NmDir pane\current(NcWindow\side\get(1 - State\side))
+            return: d != 0 && rights\allow(d 4)

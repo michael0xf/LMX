@@ -58,9 +58,8 @@ static int lmx_wwm_host(const char *text, char *out) {
     return numeric ? 0 : 1;
 }
 
-#ifndef _WIN32
 /* Keep the OS-provided sockaddr (including Darwin's length byte) until
-   freeaddrinfo. Windows uses WinHTTP to resolve the validated name. */
+   freeaddrinfo. Winsock is initialised by the caller. */
 typedef struct addrinfo LmxWwmAddress;
 
 static LmxWwmAddress *lmx_wwm_resolve(const char *host, int port) {
@@ -71,16 +70,19 @@ static LmxWwmAddress *lmx_wwm_resolve(const char *host, int port) {
     memset(&hints, 0, sizeof hints);
     hints.ai_family = AF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
+#ifdef AI_NUMERICSERV
     hints.ai_flags = AI_NUMERICSERV;
+#endif
     return getaddrinfo(host, service, &hints, &list) ? NULL : list;
 }
 
 static int lmx_wwm_destination(const LmxWwmAddress *item) {
     if (item->ai_family == AF_INET)
         return ((const struct sockaddr_in *)item->ai_addr)->sin_addr.s_addr != INADDR_ANY;
-    if (item->ai_family == AF_INET6)
-        return !IN6_IS_ADDR_UNSPECIFIED(&((const struct sockaddr_in6 *)item->ai_addr)->sin6_addr);
+    if (item->ai_family == AF_INET6) {
+        static const unsigned char zero[16];
+        return memcmp(&((const struct sockaddr_in6 *)item->ai_addr)->sin6_addr,zero,16)!=0;
+    }
     return 0;
 }
-#endif
 #endif

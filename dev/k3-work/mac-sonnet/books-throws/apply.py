@@ -48,6 +48,12 @@ lay('interpreter.lm2', '''        state_cell_to_int_const:
             untaken:
                 if: state\\running_method = 0 || state\\running_block = 0 || callee = 0
                     return: 0
+                # a piece handed to a method is written by one method and run by another: its calls are the writer's, not checked here
+                level :@KernelLmx state\\running_block
+                while: level != 0 && level != state\\running_method
+                    level := level\\parent
+                if: level = 0
+                    return: 0
                 if: state\\asked_calls = 0
                     state\\asked_calls := (cast: (@@) Memory\\count_size\\allocate(768U sizeof(@)))
                     if: state\\asked_calls = 0

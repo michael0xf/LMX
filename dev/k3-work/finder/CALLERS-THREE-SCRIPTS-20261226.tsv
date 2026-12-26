@@ -1,0 +1,624 @@
+# CALLERS-THREE-SCRIPTS-20261226 (finder, для helper): каждое упоминание tools/lmx_dev/prepare_case.sh, packages.sh, case_closure.py в отслеживаемых файлах (git grep -I). Колонка kind: по пути файла (эвристика). Строки в .patch, BASE, *.md, *.tsv помечены, они не вызывают скрипт.
+path	line	script	kind	text
+dev/daily/2026-12-24.md	22	prepare_case.sh	doc	Why this cycle's cases go at about ten a minute: daily_wsl.sh does not set LMX_CASE_WAY, so the acceptance takes the LONG way (prepare_case.
+dev/k3-actors/fable/AFTER-REMOVAL-20261222.md	70	prepare_case.sh	doc	| `tools/lmx_dev/USAGE.md:43` | «Затравочный перевод на Python вызывается только по имени (`--closure python-bootstrap`): … читаются из `boo
+dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md	241	prepare_case.sh	doc	place that writes recipes (`prepare_case.sh`, the service, `sys.compile`'s recipe) adds the kernel's libraries to
+dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md	283	prepare_case.sh	doc	`program: test` (`tools/lmx_dev/prepare_case.sh:56-57` and three more scripts): there `program:` marks where the
+dev/k3-work/astra-web/TO-OPUS.md	676	prepare_case.sh	doc	Строк «иначе» нет. Для прямой сборки низкоуровневых тестов Thread с внутренними именами нужен `packages: examples` и `Probe.run()` по образц
+dev/k3-work/astra-web/books/README.md	26	prepare_case.sh	doc	Без аргументов проверяются все программы из `STATEMENTS.tsv`. Можно указать один путь из столбца `program`. Каждая проверка создаёт два неза
+dev/k3-work/astra-web/books/README.md	28	prepare_case.sh	doc	* В первом продукте корень вызывает `Probe\run()` напрямую. Для внутренних тестов жизненного цикла Thread с импортом layout используется под
+dev/k3-work/astra-web/books/check.py	56	prepare_case.sh	other script	# prepare_case.sh copies the package modules and resolves their C rows.
+dev/k3-work/astra-web/books/check.py	59	prepare_case.sh	other script	sh tools/lmx_dev/prepare_case.sh lmx-dev/kernel-3 "$1/src" "$1/examples/probe.lm2" 'Probe\run'
+dev/k3-work/astra-web/books/check.py	62	packages.sh	other script	. tools/lmx_dev/packages.sh
+dev/k3-work/astra-web/books/check.py	75	prepare_case.sh	other script	# Like prepare_case.sh, internal Thread tests use kernel names.
+dev/k3-work/coder/README.md	146	case_closure.py	doc	`tests/graph_part{,_run}.lm2`, `tools/layout_src.sh` (both new files in `graph`), `tools/lmx_dev/case_closure.py`.
+dev/k3-work/coder/README.md	162	case_closure.py	doc	- `tools/lmx_dev/case_closure.py`: a module name with `_` (`GraphBuilt_0`) was not found.
+dev/k3-work/coder/README.md	165	case_closure.py	doc	`tools/lmx_dev/`: `tool_checks.py`, `tool_check_wsl.sh`, `prepare_case.sh`, `case_closure.py` (new), `runner.py`, `server.py`,
+dev/k3-work/coder/README.md	165	prepare_case.sh	doc	`tools/lmx_dev/`: `tool_checks.py`, `tool_check_wsl.sh`, `prepare_case.sh`, `case_closure.py` (new), `runner.py`, `server.py`,
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	103	packages.sh	acceptance	. "$HERE/packages.sh" || exit 2
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	104	prepare_case.sh	acceptance	# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	124	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	85	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	86	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	96	packages.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh	96	prepare_case.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/coder/tools/lmx_dev/tool_check_wsl.sh	2	prepare_case.sh	generations or check	# check:static and check:translate of the service: the kernel's own tool on the folder prepare_case.sh makes; nothing is compiled
+dev/k3-work/coder/tools/lmx_dev/tool_check_wsl.sh	38	prepare_case.sh	generations or check	sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
+dev/k3-work/examples/run_examples.sh	19	prepare_case.sh	trial script	if ! sh tools/lmx_dev/prepare_case.sh "$M/sources" "$W/sources" "${LMX_PROGRAMS:-$R/dev/k3-work/examples/programs}/$name.lm2" "$entry" > "$W
+dev/k3-work/examples/run_examples.sh	3	prepare_case.sh	trial script	# time, through mac's tool on the M1 (dev/k3-work/mac): prepare_case.sh, the tool translates, TinyCC builds, the program runs.
+dev/k3-work/fifth/REMOVE-THE-PART-20261223.md	19	prepare_case.sh	doc	| `acceptance_by_tool_wsl.sh` 99-107, `prepare_case.sh` 4-5, 13, 36 | the column word `imprint:` |
+dev/k3-work/fifth/SLICE4-KERNEL-TESTS-20261224.md	37	prepare_case.sh	doc	- The driver: prepare_case.sh writes `packages: <folder>` instead of `program:` for a case of tests/ with an entry, and the entry's first `\
+dev/k3-work/fifth/dot-os/BASE	1	prepare_case.sh	patch or BASE record (not a live caller)	9780a24d1 walk.lm2, acceptance_cases.tsv, prepare_case.sh
+dev/k3-work/fifth/imprint-rows.patch	14	prepare_case.sh	patch or BASE record (not a live caller)	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/fifth/imprint-rows.patch	20	prepare_case.sh	patch or BASE record (not a live caller)	--- a/tools/lmx_dev/prepare_case.sh
+dev/k3-work/fifth/imprint-rows.patch	21	prepare_case.sh	patch or BASE record (not a live caller)	+++ b/tools/lmx_dev/prepare_case.sh
+dev/k3-work/fifth/imprint-rows.patch	26	prepare_case.sh	patch or BASE record (not a live caller)	-#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/fifth/imprint-rows.patch	27	prepare_case.sh	patch or BASE record (not a live caller)	+#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry> [imprint]]
+dev/k3-work/fifth/probe/imprint-root-20261223.patch	103	prepare_case.sh	patch or BASE record (not a live caller)	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/fifth/probe/imprint-root-20261223.patch	104	prepare_case.sh	patch or BASE record (not a live caller)	--- a/tools/lmx_dev/prepare_case.sh
+dev/k3-work/fifth/probe/imprint-root-20261223.patch	105	prepare_case.sh	patch or BASE record (not a live caller)	+++ b/tools/lmx_dev/prepare_case.sh
+dev/k3-work/fifth/probe/imprint-root-20261223.patch	109	prepare_case.sh	patch or BASE record (not a live caller)	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry> [imprint]]
+dev/k3-work/fifth/root-dot/prepare_case.sh	36	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/fifth/root-dot/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/fifth/slice4-driver/BASE	1	prepare_case.sh	patch or BASE record (not a live caller)	9780a24d1 walk.lm2, acceptance_cases.tsv, prepare_case.sh
+dev/k3-work/fifth/slice4-driver/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/fifth/slice4-driver/prepare_case.sh	46	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/fifth/slice4/tools/acceptance_by_tool_wsl.sh	104	prepare_case.sh	acceptance	# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+dev/k3-work/fifth/slice4/tools/acceptance_by_tool_wsl.sh	124	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/fifth/slice4/tools/acceptance_by_tool_wsl.sh	85	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/fifth/slice4/tools/acceptance_by_tool_wsl.sh	86	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/fifth/slice4/tools/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/fifth/slice4/tools/prepare_case.sh	46	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	106	packages.sh	acceptance	. "$HERE/packages.sh" || exit 2
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	107	prepare_case.sh	acceptance	# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	140	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	88	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	89	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	99	packages.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/fifth/start2/tools/lmx_dev/acceptance_by_tool_wsl.sh	99	prepare_case.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/finder/ECHO-IN-SH.tsv	103	prepare_case.sh	doc	dev/k3-work/speed/tools/lmx_dev/prepare_case.sh	48	"echo ""prepare_case: $name declares a check of the build: prepared the LONG way; the sho
+dev/k3-work/finder/ECHO-IN-SH.tsv	54	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	68	packages=$(echo $packages $program)	no	program and package names	2
+dev/k3-work/finder/HELPER-CATALOGUE.md	11	prepare_case.sh	doc	| tools/lmx_dev/prepare_case.sh |8 |
+dev/k3-work/finder/HELPER-CATALOGUE.md	3	prepare_case.sh	doc	## 1. Ключевые слова в tools/lmx_dev (LMX_CASE_PACKAGES, LMX_PACKAGES, LMX_LIBRARIES, packages:, prepare_case, target_row, lmx_target, own_r
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	108	prepare_case.sh	doc	tools/lmx_dev/tool_checks.py:5:prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, be
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	109	case_closure.py	doc	tools/lmx_dev/tool_checks.py:27:SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.p
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	109	prepare_case.sh	doc	tools/lmx_dev/tool_checks.py:27:SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.p
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	11	prepare_case.sh	doc	tools/lmx_dev/acceptance_by_tool_wsl.sh:105:# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	110	prepare_case.sh	doc	tools/lmx_dev/tool_check_wsl.sh:2:# check:static and check:translate of the service: the kernel's own tool on the folder prepare_case.sh mak
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	114	prepare_case.sh	doc	tools/lmx_dev/tool_check_wsl.sh:46:sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	2	prepare_case.sh	doc	tools/lmx_dev/acceptance_by_tool_wsl.sh:85:PREPARE=$HERE/prepare_case.sh
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	3	prepare_case.sh	doc	tools/lmx_dev/acceptance_by_tool_wsl.sh:86:[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	84	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:4:#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	85	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:12:# PACKAGES: a case of the table whose note begins `packages: numbers;` names them in LMX_CASE_PACKAGES; eac
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	86	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:13:# whose modules (not its tests/) are copied beside the components, and the recipe says `packages:`, by both
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	87	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:33:packages=${LMX_CASE_PACKAGES:-}
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	88	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:35:    from=${LMX_PACKAGES:-$KERNEL3/../libraries}/$package
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	89	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:56:# `packages:`, beside the case's other packages, and the program is one root line that reaches the entry by
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	90	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:59:# A library's own test is library code, built by `packages:` with the library. LMX_CASE_KERNEL: the second 
+dev/k3-work/finder/HELPER-TOOLS-KEYWORDS.txt	91	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh:79:    if [ -n "$packages" ]; then printf '    packages: %s\n' "$packages"; fi &&
+dev/k3-work/finder/SCRIPTS-NOT-RUN-REFINED-20261225.tsv	260	prepare_case.sh	doc	lmx-dev/review/astra/23-Dec-2026/replay.py	py	151	lmx-dev/review/astra/23-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh
+dev/k3-work/finder/SCRIPTS-NOT-RUN-REFINED-20261225.tsv	261	prepare_case.sh	doc	lmx-dev/review/astra/24-Dec-2026/replay.py	py	242	lmx-dev/review/astra/24-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh
+dev/k3-work/finder/SCRIPTS-QUEUE-20261225.tsv	226	packages.sh	doc	tools/lmx_dev/packages.sh	sh	127	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	docs/com.mtk.map/http/app/ch
+dev/k3-work/finder/SCRIPTS-QUEUE-20261225.tsv	227	packages.sh	doc	tools/lmx_dev/prepare_case.sh	sh	120	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/packages.s
+dev/k3-work/finder/SCRIPTS-QUEUE-20261225.tsv	227	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	sh	120	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/packages.s
+dev/k3-work/finder/SCRIPTS-QUEUE-20261225.tsv	44	case_closure.py	doc	tools/lmx_dev/case_closure.py	py	62	LIVE-REST	yes		tools/lmx_dev/tool_checks.py:27	tools/lmx_dev/case_closure.py > tools/lmx_dev/tool_checks
+dev/k3-work/finder/SCRIPTS-TO-LM3-CALLS.tsv	526	case_closure.py	doc	tools/lmx_dev/case_closure.py	py	45	script x3, tool x2, docs x1 (dev/k3-work/coder/README.md, dev/k3-work/mac-numbers/tools/lmx_dev/case_clo
+dev/k3-work/finder/SCRIPTS-TO-LM3-CALLS.tsv	545	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	sh	42	script x37, other x6, docs x6, tool x3 (dev/k3-actors/fable/AFTER-REMOVAL-20261222.md, dev/k3-work/coder
+dev/k3-work/finder/SCRIPTS-TO-LM3.tsv	526	case_closure.py	doc	tools/lmx_dev/case_closure.py	45	The files of a folder	script x3, tool x2, docs x1 (dev/k3-work/coder/README.md, dev/k3-work/mac-numbers/too
+dev/k3-work/finder/SCRIPTS-TO-LM3.tsv	526	prepare_case.sh	doc	tools/lmx_dev/case_closure.py	45	The files of a folder	script x3, tool x2, docs x1 (dev/k3-work/coder/README.md, dev/k3-work/mac-numbers/too
+dev/k3-work/finder/SCRIPTS-TO-LM3.tsv	545	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	40	The folder the tool translates	script x37, other x6, docs x6, tool x3 (dev/k3-actors/fable/AFTER-REMOVAL-20
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	114	case_closure.py	doc	tools/lmx_dev/tool_checks.py	198	dev/k3-actors/fable/WALK-NOTES-20261222.md:16 ; dev/k3-work/coder/README.md:165 ; dev/k3-work/finder/HELPER
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	114	prepare_case.sh	doc	tools/lmx_dev/tool_checks.py	198	dev/k3-actors/fable/WALK-NOTES-20261222.md:16 ; dev/k3-work/coder/README.md:165 ; dev/k3-work/finder/HELPER
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	43	case_closure.py	doc	tools/lmx_dev/case_closure.py	63	dev/k3-work/coder/README.md:146 ; dev/k3-work/coder/README.md:162 ; dev/k3-work/coder/README.md:165 ; dev/k
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	43	prepare_case.sh	doc	tools/lmx_dev/case_closure.py	63	dev/k3-work/coder/README.md:146 ; dev/k3-work/coder/README.md:162 ; dev/k3-work/coder/README.md:165 ; dev/k
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	64	packages.sh	doc	tools/lmx_dev/packages.sh	128	dev/k3-work/astra-web/books/check.py:62 ; dev/k3-work/coder/tools/lmx_dev/acceptance_by_tool_wsl.sh:96 ; dev/k
+dev/k3-work/finder/TOOLS-SCRIPTS-20261225.tsv	65	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	125	dev/daily/2026-12-24.md:22 ; dev/k3-actors/fable/AFTER-REMOVAL-20261222.md:70 ; dev/k3-actors/fable/NUMBER
+dev/k3-work/finder/UNRUN-44-20261225.tsv	1	case_closure.py	doc	# UNRUN-44, main d2efcc3f6 (the 44 of the driver's rule: nothing runs them now; see REFUSED-TWICE part 2). Driver: tools/lmx_dev/case_closur
+dev/k3-work/finder/count-helpers/NOTES.md	16	case_closure.py	doc	1. platform_file and the const_table cases are refused with «not one method of the program» naming TestFile or PrinterCheck, but those files
+dev/k3-work/finder/count-helpers/NOTES.md	3	case_closure.py	doc	Base: main at 2026-12-24 (after git pull --ff-only). The table is helpers-p2.tsv; «в замыкании» is the output of tools/lmx_dev/case_closure.
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	10	case_closure.py	doc	nested_whole	(замыкание)	list_rows.lm2, nested_whole.lm2, pair.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	100	case_closure.py	doc	root_field_copy	(замыкание)	root_field_copy.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	102	case_closure.py	doc	refused_index_scalar	(замыкание)	refused_index_scalar.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	104	case_closure.py	doc	counted_calls	(замыкание)	counted_calls.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	23	case_closure.py	doc	const_table_call	(замыкание)	const_table_call.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	36	case_closure.py	doc	const_table_refused	(замыкание)	const_table_refused.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	49	case_closure.py	doc	const_table_sum	(замыкание)	const_table_sum.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	со
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	51	case_closure.py	doc	nested_count	(замыкание)	list_rows.lm2, nested_count.lm2, pair.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	53	case_closure.py	doc	book_e067	(замыкание)	book_e067.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	55	case_closure.py	doc	book_g023	(замыкание)	book_g023.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	57	case_closure.py	doc	root_int_block	(замыкание)	lmx_places.lm2, root_int_block.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	59	case_closure.py	doc	root_int_write	(замыкание)	lmx_places.lm2, root_int_write.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	61	case_closure.py	doc	at_group_input	(замыкание)	at_group_input.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	65	case_closure.py	doc	l1_platform	(замыкание)	l1_platform.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	8	case_closure.py	doc	platform_file	(замыкание)	platform_file.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	80	case_closure.py	doc	l1_unit	(замыкание)	graph_dump.lm2, l1_unit.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	96	case_closure.py	doc	definition_collision_check	(замыкание)	definition_collision_check.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.l
+dev/k3-work/finder/count-helpers/helpers-p2.tsv	98	case_closure.py	doc	root_block_length	(замыкание)	lmx_places.lm2, root_block_length.lm2	-	состав замыкания (case_closure.py)
+dev/k3-work/haiku/ASTRA-24DEC-TOOL.md	48	prepare_case.sh	doc	- Источник: вчерашние данные `lmx-dev/review/astra/23-Dec-2026/results.json`, `probes.axis.source`, 149 байт → `dev/k3-work/haiku/astra-24de
+dev/k3-work/haiku/arena-probe/out/running_answer-wrapper-table.md	4	prepare_case.sh	doc	The kernel: main at `f9373e0f9`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/haiku/arrays_check_cost/build_measure.sh	19	prepare_case.sh	build	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$PD/$f.lm2" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/arrays_check_cost/build_measure.sh	2	prepare_case.sh	build	# build_measure.sh (haiku, 23 December 2026): the ten measurement programs of this folder, one at a time: prepared as prepare_case.sh
+dev/k3-work/haiku/astra-24dec/run_case.sh	26	prepare_case.sh	trial script	LMX_CASE_WAY=short sh "$CK/tools/lmx_dev/prepare_case.sh" "$CK/lmx-dev/kernel-3" "$OUT/sources" "$OUT/inputs/probe.lm2" "$ENTRY" > "$OUT/pre
+dev/k3-work/haiku/astra-24dec/run_case.sh	5	prepare_case.sh	trial script	#   MODE probe   SOURCE ENTRY                  a probe: prepare_case.sh of the kernel with the source as the program and ENTRY as its entry 
+dev/k3-work/haiku/bell/bell_run.sh	18	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$TREE/lmx-dev/kernel-3/tests
+dev/k3-work/haiku/bell/bell_run.sh	3	prepare_case.sh	other script	# speed's platform.lm2) prepared with the tree's prepare_case.sh, translated by the tree's generation-3 tool, built for Linux (the product's
+dev/k3-work/haiku/count/run/case_long.sh	19	prepare_case.sh	other script	python3 -B /mnt/c/Nyasha_Planet/LMX/dev/k3-work/mac-haiku/acceptance/run_cases.py "$WRAP" "$R" "$FULL/tables/table-$I.md" --part "$I" "$((I 
+dev/k3-work/haiku/count/run/case_one.sh	32	prepare_case.sh	other script	python3 -B /mnt/c/Nyasha_Planet/LMX/dev/k3-work/haiku/count/run/run_cases_count.py "$WRAP" "$R" "$FULL/tables/table-$I.md" --part "$I" "$((I
+dev/k3-work/haiku/count/run/run_cases_count.py	306	prepare_case.sh	trial script	parser.add_argument("--preparer", type=Path, default=Path("tools/lmx_dev/prepare_case.sh"),
+dev/k3-work/haiku/count/run/run_cases_count.py	307	case_closure.py	trial script	help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
+dev/k3-work/haiku/count/run/run_cases_count.py	307	prepare_case.sh	trial script	help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
+dev/k3-work/haiku/count/run/run_cases_count.py	337	prepare_case.sh	trial script	prepare_case(root, args.gen_sources.resolve(), preparer, cases, row)
+dev/k3-work/haiku/count/run/run_cases_count.py	353	prepare_case.sh	trial script	"generation. Each case is prepared by that commit's `tools/lmx_dev/prepare_case.sh`."
+dev/k3-work/haiku/count/run/run_cases_count.py	60	prepare_case.sh	trial script	def prepare_case(root, gen_sources, preparer, cases, row):
+dev/k3-work/haiku/count/run/run_cases_count.py	61	prepare_case.sh	trial script	"""The folder of one case, prepared the way the acceptance prepares a case: the preparer of the commit (tools/lmx_dev/prepare_case.sh) write
+dev/k3-work/haiku/count/run/run_cases_count.py	99	prepare_case.sh	trial script	"""Removes the folder that prepare_case made for one case, and no other: a folder named by the case, of the rows of this run."""
+dev/k3-work/haiku/door/door_run.sh	20	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$PROG" > "$OUT/prepare.out" 
+dev/k3-work/haiku/door/door_run.sh	3	prepare_case.sh	other script	# entry) prepared with the tree's prepare_case.sh, translated by the tree's generation-3 tool (haiku-door), built for Linux and for Windows 
+dev/k3-work/haiku/examples_count/classify.sh	21	prepare_case.sh	trial script	sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$src" "$entry" > "$D/prep.out" 2>&1
+dev/k3-work/haiku/examples_count/classify.sh	3	prepare_case.sh	trial script	# translator on a root of the shared commit. The case is prepared as prepare_case.sh does with no entry (a program with root code);
+dev/k3-work/haiku/examples_count/classify.sh	4	prepare_case.sh	trial script	# a program with no root code is reported as not translatable (exit 20 of prepare_case). For each: the translation exit and the first
+dev/k3-work/haiku/fable_three/fable_three_run.sh	13	prepare_case.sh	other script	PREP=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/family/gen_family_types.py	130	prepare_case.sh	other script	# each program in its own folder: prepare_case.sh copies the files of the program's folder that the program's names come from,
+dev/k3-work/haiku/family/run_family.sh	13	prepare_case.sh	trial script	PREP=$CK/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/family/run_family.sh	3	prepare_case.sh	trial script	# the shared tool, run exactly as run_cells.sh runs a cell: prepare_case.sh makes the folder of the case, the shared tool
+dev/k3-work/haiku/family/run_family_tool.sh	13	prepare_case.sh	trial script	PREP=$CK/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/family/run_family_tool.sh	3	prepare_case.sh	trial script	# the shared tool, run exactly as run_cells.sh runs a cell: prepare_case.sh makes the folder of the case, the shared tool
+dev/k3-work/haiku/float_printer_diag/fp_diag_build.sh	12	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$TEST" 'FloatPrinterCheck\al
+dev/k3-work/haiku/hex_float/run_case.sh	26	prepare_case.sh	trial script	if ! sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$D/src" "$file" "$entry" > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probe_tool_record/RESULT.md	6	prepare_case.sh	doc	Every program here is prepared as the Linux acceptance prepares a case (`tools/lmx_dev/prepare_case.sh` of main), translated by the
+dev/k3-work/haiku/probe_tool_record/kernel_record_probe.sh	16	prepare_case.sh	other script	PREP=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/probe_tool_record/probe_run.sh	12	prepare_case.sh	other script	PREP=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/probes/fable_waiting/run_probe.sh	20	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$PD/$f.lm2" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probes/fable_waiting/run_probe.sh	3	prepare_case.sh	trial script	# of the shared commit. For each: the case prepared as prepare_case.sh does, the translation (exit and first words), the build with
+dev/k3-work/haiku/probes/group_int/run_group.sh	20	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$PD/$f.lm2" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probes/group_int/run_group.sh	3	prepare_case.sh	trial script	# of the shared commit. For each: the case prepared as prepare_case.sh does, the translation (exit and first words), the build with
+dev/k3-work/haiku/probes/jump_landing/README.md	11	prepare_case.sh	doc	- `run_jump.sh <root> <translator> <out folder>` — prepares the case as prepare_case.sh does (entry `Case\run`), translates it once
+dev/k3-work/haiku/probes/jump_landing/run_jump.sh	18	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$PD/setjmp_door.lm2" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probes/jump_landing/run_jump.sh	2	prepare_case.sh	trial script	# run_jump.sh (haiku, 23 December 2026): setjmp_door.lm2 through the shared translator of a root, prepared as prepare_case.sh does
+dev/k3-work/haiku/probes/jump_landing/run_variant.sh	19	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$SRC" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probes/jump_landing/run_variant.sh	3	prepare_case.sh	trial script	# translator of a root: prepared as prepare_case.sh does (entry Case\run), translated (exit and words), built with the pinned TinyCC
+dev/k3-work/haiku/probes/routes/run_routes.sh	22	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$PD/$rel" 'Case\run' > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/probes/routes/run_routes.sh	3	prepare_case.sh	trial script	# root of the shared commit: the case prepared as prepare_case.sh does (entry Case\run), the translation (exit and first words),
+dev/k3-work/haiku/refusal_smallest/run_one.sh	10	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$FILE" 'Case\run' > "$D/prep.out" 2>&1; then echo "$name PREPARE exit $?: $(he
+dev/k3-work/haiku/root-hang/probe-output/table-434.md	4	prepare_case.sh	doc	The kernel: main at `f9373e0f9`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/haiku/running_loops/README.md	19	prepare_case.sh	doc	`prepare_case.sh` (`dev/k3-work/texts/tools/lmx_dev/prepare_case.sh`), with `LMX_DEV_TOOLS` pointing at the tree's `tools/lmx_dev` (for
+dev/k3-work/haiku/running_loops/README.md	20	case_closure.py	doc	`case_closure.py`). The main copy writes `components: kernel test` and gets no check.
+dev/k3-work/haiku/running_loops/loops_one.sh	13	prepare_case.sh	other script	PREP=${PREP:-/mnt/c/Nyasha_Planet/LMX/dev/k3-work/texts/tools/lmx_dev/prepare_case.sh}
+dev/k3-work/haiku/running_loops/pair_one.sh	14	prepare_case.sh	other script	PREP=$TREE/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/running_loops/pair_one.sh	3	prepare_case.sh	other script	# with the running check (the recipe as prepare_case.sh writes it: components: kernel, program: test) and without it (one line
+dev/k3-work/haiku/running_loops/run_loops.sh	14	prepare_case.sh	trial script	PREP=${PREP:-$TREE/dev/k3-work/texts/tools/lmx_dev/prepare_case.sh}
+dev/k3-work/haiku/running_loops/run_loops.sh	6	prepare_case.sh	trial script	# The programs are prepared as `program: test`, so the running check applies to them (the texts copy of prepare_case.sh, with LMX_DEV_TOOLS
+dev/k3-work/haiku/running_loops/run_loops.sh	7	case_closure.py	trial script	# of the tree for case_closure.py). Output: <out>/times.tsv (program, round, exit, user seconds, elapsed seconds, max RSS KB).
+dev/k3-work/haiku/sljit-census/case_build.sh	11	prepare_case.sh	other script	PREPARE=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/sljit-census/census_build.sh	12	prepare_case.sh	other script	PREPARE=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/sljit-census/census_build.sh	20	prepare_case.sh	other script	# The census is a kernel test, as sljit_int is: its folder must be the kernel's tests folder (prepare_case reads that folder as kernel code,
+dev/k3-work/haiku/sljit-census/census_corpus.py	31	case_closure.py	other script	CLOSURE = TREE + "/tools/lmx_dev/case_closure.py"
+dev/k3-work/haiku/sljit-census/census_corpus.py	7	case_closure.py	other script	1. the text: a case of the acceptance is its files as the preparer takes them (tools/lmx_dev/case_closure.py: the entry's file and the
+dev/k3-work/haiku/sljit_int/results.tsv	4	prepare_case.sh	doc	run	ext2	-	-	-	-	-	not run	prescribed tree /tmp/k3-work-sonnet-424 was gone when the run reached prepare_case.sh (no kernel folder)
+dev/k3-work/haiku/sljit_int/run_case.sh	15	prepare_case.sh	trial script	PREPARE=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/sljit_int/run_case.sh	3	prepare_case.sh	trial script	# /tmp/k3-sljit-int-<tag>/tests, the case is prepared by the shared prepare_case.sh, the tool of the tree translates it, the
+dev/k3-work/haiku/sljit_int_diag/sljit_diag_build.sh	18	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$TEST" 'SljitInt\run' > "$OU
+dev/k3-work/haiku/speed/both_ways.sh	3	prepare_case.sh	other script	# twice with the same tool binary: the long way (the recipe prepare_case.sh writes: components kernel [test]) and the short way
+dev/k3-work/haiku/speed/both_ways.sh	67	prepare_case.sh	other script	if ! sh "$CO/tools/lmx_dev/prepare_case.sh" "$K3" "$D/long" "$src" "$entry" > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/success_probe/success_probe_run.sh	18	prepare_case.sh	other script	sh "$TREE/tools/lmx_dev/prepare_case.sh" "$KERNEL" "$W/prog/sources" "$HERE/success_user.lm2" 'SuccessProbe\run' > "$W/prog/prepare.out" 2>&
+dev/k3-work/haiku/success_probe/success_probe_run.sh	29	prepare_case.sh	other script	sh "$TREE/tools/lmx_dev/prepare_case.sh" "$KERNEL" "$W/interp/sources" "$W/interp/success_interp.lm2" 'SuccessInterp\run' > "$W/interp/prepa
+dev/k3-work/haiku/test_candidate/run_entry.sh	20	prepare_case.sh	trial script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$SRC" "$ENTRY" > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/test_candidate/run_entry.sh	3	prepare_case.sh	trial script	# translator of a root: prepared as prepare_case.sh does (entry Case\run), translated (exit and words), built with the pinned TinyCC
+dev/k3-work/haiku/translator-matrix/run_cells.sh	15	prepare_case.sh	trial script	PREP=$CK/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/translator-matrix/run_cells.sh	4	prepare_case.sh	trial script	# of the case (prepare_case.sh), the translation by the tool, the build by the pinned TinyCC, the run; the value the cell
+dev/k3-work/haiku/turn_keeps/keep_interp_run.sh	17	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$OUT/test/keep_interp.lm2" "
+dev/k3-work/haiku/turn_keeps/keep_interp_run.sh	3	prepare_case.sh	other script	# make_keep_interp.py), prepared with the tree's prepare_case.sh with the tree's own interpreter_check.lm2 beside it, translated by the tree
+dev/k3-work/haiku/turn_keeps/keep_run.sh	18	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$OUT/src" "$FILE" "$ENTRY" > "$OUT/prep
+dev/k3-work/haiku/turn_keeps/keep_run.sh	2	prepare_case.sh	other script	# keep_run.sh (haiku, 23 December 2026, for fifth's two root cases): one program prepared with the tree's own prepare_case.sh, translated by
+dev/k3-work/haiku/turn_lent_root/README.md	31	prepare_case.sh	doc	**Case.** Root code program: no entry; the file is the program (`prepare_case` of the tree, no entry). Acceptance row: `acceptance_row.tsv`
+dev/k3-work/haiku/win-table/not_built_translate.sh	18	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$d/src" "$TREE/lmx-dev/kernel-3/tests/$
+dev/k3-work/haiku/win-table/three_translate.sh	17	prepare_case.sh	other script	LMX_DEV_TOOLS=$TREE/tools/lmx_dev sh "$TREE/tools/lmx_dev/prepare_case.sh" "$TREE/lmx-dev/kernel-3" "$d/src" "$TREE/lmx-dev/kernel-3/tests/$
+dev/k3-work/haiku/win-table/three_translate.sh	4	prepare_case.sh	other script	# prepare_case.sh and the generation-3 tool of haiku-be50, one product folder each. The other rows are taken as they stand from opus's accep
+dev/k3-work/haiku/win32_driver/DESIGN.md	10	prepare_case.sh	doc	1. In WSL, as the Linux acceptance does: `prepare_case.sh <kernel-3> <case folder> <program .lm2> <entry>`, then the tree's
+dev/k3-work/haiku/win32_driver/win32_case.sh	21	prepare_case.sh	other script	if ! sh "$ROOT/tools/lmx_dev/prepare_case.sh" "$K3" "$D/src" "$SRC" "$ENTRY" > "$D/prep.out" 2>&1; then
+dev/k3-work/haiku/win32_table/graph_copy_second.sh	11	prepare_case.sh	other script	PREP=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/haiku/windows-rows-w10/README.md	24	packages.sh	doc	- `packages-folder-row.diff` (for Opus, who lays it in with the package): packages.sh writes ONE `folder` row, the package's own folder, bef
+dev/k3-work/haiku/windows-rows-w10/README.md	32	packages.sh	doc	- `packages-folder-row.diff` (packages.sh and its test) and the package files go in together, by Opus.
+dev/k3-work/haiku/windows-rows-w10/packages-folder-row.diff	1	packages.sh	Mac window or Mac script	--- a/tools/lmx_dev/packages.sh
+dev/k3-work/haiku/windows-rows-w10/packages-folder-row.diff	2	packages.sh	Mac window or Mac script	+++ b/tools/lmx_dev/packages.sh
+dev/k3-work/haiku/windows-rows-w10/win_packages_build.sh	17	packages.sh	Mac window or Mac script	. "$TREE/tools/lmx_dev/packages.sh"
+dev/k3-work/haiku/windows-rows-w10/win_packages_build.sh	4	packages.sh	Mac window or Mac script	# TinyCC with the win switches of the kernel recipe, and with the rows of the case's packages. The rows come from tools/lmx_dev/packages.sh 
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	21	prepare_case.sh	doc	- The win32 build took the linux packages' rows (`HAVE_SYS_MMAN_H`, `sys/mman.h`). `prepare_case.sh` writes the rows under the real `uname`;
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	78	case_closure.py	doc	1. `tools/lmx_dev/case_closure.py` (63 lines; called per case by `prepare_case.sh:56`). Folder names and text only.
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	78	prepare_case.sh	doc	1. `tools/lmx_dev/case_closure.py` (63 lines; called per case by `prepare_case.sh:56`). Folder names and text only.
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	81	packages.sh	doc	3. `tools/lmx_dev/packages.sh` (128 lines; `prepare_case.sh:37-44`, the acceptance's `packages_apply`). Reads `NAME.defines` and
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	81	prepare_case.sh	doc	3. `tools/lmx_dev/packages.sh` (128 lines; `prepare_case.sh:37-44`, the acceptance's `packages_apply`). Reads `NAME.defines` and
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	86	case_closure.py	doc	Facts that shape the port (Opus's one-start form): `prepare_case.sh` itself calls `case_closure.py` and `packages_write`; `lmx_target` and
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	86	prepare_case.sh	doc	Facts that shape the port (Opus's one-start form): `prepare_case.sh` itself calls `case_closure.py` and `packages_write`; `lmx_target` and
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	92	prepare_case.sh	doc	LMX_LIBRARIES, then the package count and the pairs). The program sits outside `kernel-3/tests`, so `prepare_case.sh` makes it a program of
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	93	prepare_case.sh	doc	its own (`program:`), not kernel code (`prepare_case.sh:67-72`). Measured:
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	94	case_closure.py	doc	- The closure: 1145 rows of the 220 table, 0 mismatches against `case_closure.py` (the closure-only program).
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	95	prepare_case.sh	doc	- The judge of the one-start preparation (`tools/lm3/case/judge_prepare.sh`, shared as ff7a908a37): the old `prepare_case.sh` against
+dev/k3-work/helper/LM3-WINDOWS-20261226.md	96	prepare_case.sh	doc	`prepare_case_new.sh` with the program `prepare-pk` (sha256 afe4ffe2…), eight parts side by side: 1145 of 1145 IDENTICAL (sources `diff -r`,
+dev/k3-work/helper/PROGRAM-COST-DATA-ROWS-20261223.md	4	prepare_case.sh	doc	приёмка: `prepare_case.sh` (все 100 модулей ядра в `kernel/`, файл теста в `test/`, рецепт `components: kernel test`,
+dev/k3-work/helper/SHARE0-START-20261224.md	8	prepare_case.sh	doc	- The acceptance case `fold_bases` (`lmx-dev/kernel-3/tests/fold_bases.lm2`), prepared by `tools/lmx_dev/prepare_case.sh` of the
+dev/k3-work/helper/acceptance-driver/acceptance_by_tool_wsl.sh	105	prepare_case.sh	acceptance	# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+dev/k3-work/helper/acceptance-driver/acceptance_by_tool_wsl.sh	125	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/helper/acceptance-driver/acceptance_by_tool_wsl.sh	85	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/helper/acceptance-driver/acceptance_by_tool_wsl.sh	86	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/helper/double-build/build.sh	14	prepare_case.sh	build	sh /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh "$K3" "$B" \
+dev/k3-work/helper/double-build/build.sh	21	prepare_case.sh	build	# the shape prepare_case gives a kernel test with an entry (its lines 62-64 and the dotted root): the test folder is read into the system ro
+dev/k3-work/helper/double-build/build.sh	4	prepare_case.sh	build	# is a test helper of tests/, not of kernel/). Prepared by prepare_case.sh, translated, compiled with TinyCC as run_list.sh does it.
+dev/k3-work/helper/limits-share/README.md	23	case_closure.py	doc	- list_rows stays: pair.lm2 uses its group ListRows (case_closure takes the file by its group names).
+dev/k3-work/helper/lm3-first/2-build.sh	23	prepare_case.sh	other script	echo "== prepare_case.sh, entry lm3.start-run"
+dev/k3-work/helper/lm3-first/2-build.sh	24	prepare_case.sh	other script	sh "$TOOLS/prepare_case.sh" "$K3" "$CASE/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2> "$CASE/prepare.err" || { echo "prepare failed:"; ca
+dev/k3-work/helper/lm3-first/2-build.sh	3	prepare_case.sh	other script	# The runner is copied beside the kernel's tests in the export. prepare_case.sh makes the case with the entry lm3\start\run,
+dev/k3-work/helper/lm3-first/2-build.sh	37	packages.sh	other script	echo "== flags (target_row.sh, packages.sh) and TinyCC"
+dev/k3-work/helper/lm3-first/2-build.sh	42	packages.sh	other script	. "$TOOLS/packages.sh" || exit 2
+dev/k3-work/helper/lm3-first/2-build.sh	5	packages.sh	other script	# from target_row.sh and packages.sh, and TinyCC compiles product/lmx.c. Everything goes into the new case folder under /tmp.
+dev/k3-work/helper/lm3-first/build-c.sh	20	packages.sh	build	# the folder of the C libraries: packages.sh reads it while prepare_case.sh writes the package rows, so it is set before that call
+dev/k3-work/helper/lm3-first/build-c.sh	20	prepare_case.sh	build	# the folder of the C libraries: packages.sh reads it while prepare_case.sh writes the package rows, so it is set before that call
+dev/k3-work/helper/lm3-first/build-c.sh	34	prepare_case.sh	build	echo "== prepare_case.sh, entry lm3.start-run, packages crypto json"
+dev/k3-work/helper/lm3-first/build-c.sh	35	prepare_case.sh	build	LMX_PACKAGES="$PKG" LMX_CASE_PACKAGES="crypto json" sh "$TOOLS/prepare_case.sh" "$K3" "$CASE/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2>
+dev/k3-work/helper/lm3-first/build-c.sh	49	packages.sh	build	echo "== flags (target_row.sh, packages.sh) and TinyCC"
+dev/k3-work/helper/lm3-first/build-c.sh	53	packages.sh	build	. "$TOOLS/packages.sh" || exit 2
+dev/k3-work/helper/lm3-first/build-test.sh	32	prepare_case.sh	build	printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages crypto"
+dev/k3-work/helper/lm3-first/build-test.sh	33	prepare_case.sh	build	LMX_PACKAGES="$PKG" LMX_CASE_PACKAGES="crypto" sh "$TOOLS/prepare_case.sh" "$K3" "$CASE/sources" "$PROGRAM" "$ENTRY" 2> "$CASE/prepare.err" 
+dev/k3-work/helper/lm3-first/build-test.sh	44	packages.sh	build	echo "== flags (target_row.sh, packages.sh) and TinyCC"
+dev/k3-work/helper/lm3-first/build-test.sh	48	packages.sh	build	. "$TOOLS/packages.sh" || exit 2
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3d.log	16	prepare_case.sh	build	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3d.log	95	packages.sh	build	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3e.log	16	prepare_case.sh	build	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3e.log	95	packages.sh	build	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3f.log	16	prepare_case.sh	build	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3g.log	16	prepare_case.sh	build	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/build-case-lm3g.log	95	packages.sh	build	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/control-sha256.log	3	prepare_case.sh	other script	== prepare_case.sh, entry SHA256Vectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/control-sha256.log	63	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	115	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	125	prepare_case.sh	other script	== prepare_case.sh, entry SHA256Vectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	185	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	195	prepare_case.sh	other script	== prepare_case.sh, entry SodiumVectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	255	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/driver-218.log	36	prepare_case.sh	other script	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/extra-218.log	3	prepare_case.sh	other script	== prepare_case.sh, entry SHA256Vectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/extra-218.log	63	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/tests-sha-sodium.log	133	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/tests-sha-sodium.log	3	prepare_case.sh	other script	== prepare_case.sh, entry SHA256Vectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/tests-sha-sodium.log	63	packages.sh	other script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/evidence/tests-sha-sodium.log	73	prepare_case.sh	other script	== prepare_case.sh, entry SodiumVectors\run, packages crypto
+dev/k3-work/helper/lm3-first/evidence/trial-out3/k3-helper-lm3-218-20261225-218.trial3-build.log	16	prepare_case.sh	trial script	== prepare_case.sh, entry lm3.start-run, packages crypto json
+dev/k3-work/helper/lm3-first/evidence/trial-out3/k3-helper-lm3-218-20261225-218.trial3-build.log	95	packages.sh	trial script	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	19	packages.sh	build	# the folder of the C libraries: packages.sh reads it while prepare_case.sh writes the package rows, so it is set before that call
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	19	prepare_case.sh	build	# the folder of the C libraries: packages.sh reads it while prepare_case.sh writes the package rows, so it is set before that call
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	31	prepare_case.sh	build	echo "== prepare_case.sh, entry lm3.start-run, packages crypto json"
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	32	prepare_case.sh	build	LMX_PACKAGES="$PKG" LMX_CASE_PACKAGES="crypto json" sh "$TOOLS/prepare_case.sh" "$K3" "$CASE/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2>
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	46	packages.sh	build	echo "== flags (target_row.sh, packages.sh) and TinyCC"
+dev/k3-work/helper/lm3-first/probes/b/build-b.sh	50	packages.sh	build	. "$TOOLS/packages.sh" || exit 2
+dev/k3-work/helper/lmx-dev/libraries/numbers/numbers.defines	2	packages.sh	other script	# lmx_decquad.c that the module includes). It was the -I of every case until packages.sh took over (read by packages.sh: the rows of
+dev/k3-work/helper/lmx-dev/libraries/sljit/sljit.defines	1	packages.sh	other script	# sljit: the SLJIT sources of third_party/sljit/sljit_src, the folder the acceptance took as -I before packages.sh (vendor/sljit has another
+dev/k3-work/helper/lmx-dev/libraries/sljit/sljit.defines	3	packages.sh	other script	# third_party/lmx_c99_compact/vendor, so the way up to third_party is ../../ (read by packages.sh: the rows of default for every machine).
+dev/k3-work/helper/lmx-dev/libraries/sqlite/sqlite.defines	2	packages.sh	other script	# It was the -I of every case until packages.sh took over (read by packages.sh: the rows of default for every machine; the include folder
+dev/k3-work/helper/own-judge/REVIEW-20261225.md	19	case_closure.py	doc	closure (`tests/*.lm2` are read by `tools/lmx_dev/case_closure.py:21`), but `packages.sh` and the copies of the packages come from the
+dev/k3-work/helper/own-judge/REVIEW-20261225.md	19	packages.sh	doc	closure (`tests/*.lm2` are read by `tools/lmx_dev/case_closure.py:21`), but `packages.sh` and the copies of the packages come from the
+dev/k3-work/helper/own-judge/REVIEW-20261225.md	20	prepare_case.sh	doc	working tree (`build.sh:29-30`; `prepare_case.sh:26`, `:41-44`), and the crypto package is not archived from the commit. `LMX_CASE_WAY`
+dev/k3-work/helper/own-judge/REVIEW-20261225.md	21	prepare_case.sh	doc	changes the case folder only (`prepare_case.sh:34`, `:76-79`, `:95`). Not settled: whether the binary alone supplies the kernel. Helper:
+dev/k3-work/helper/own-judge/battery-final/build.log	2	prepare_case.sh	build	== prepare_case.sh, entry lm3\start\run, packages crypto json
+dev/k3-work/helper/own-judge/battery-final/build.log	5	packages.sh	build	== flags (target_row.sh, packages.sh) and TinyCC
+dev/k3-work/helper/share0/stage1.sh	13	prepare_case.sh	other script	sh /tmp/k3-tree-opus-j184/tools/lmx_dev/prepare_case.sh "$KERNEL3" "$OUT/case/sources" "$KERNEL3/tests/fold_bases.lm2" 'FoldBases\run' > "$O
+dev/k3-work/helper/share0/stage1.sh	3	prepare_case.sh	other script	# kernel test, no targets, the program file one root line FoldBases\run()): prepared by prepare_case.sh of join184, translated by the join18
+dev/k3-work/helper/short-probe/prepare_case.lm2-probe.sh	34	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/helper/short-probe/prepare_case.lm2-probe.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/helper/short-probe/prepare_case.src.sh	34	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/helper/short-probe/prepare_case.src.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/helper/short-probe/prepare_case.src.sh	47	prepare_case.sh	other script	echo "prepare_case: $name declares a check of the build: prepared the LONG way; the short way does not run checks yet"
+dev/k3-work/helper/tools/lmx_dev/README.md	54	prepare_case.sh	doc	`static`/`translate` для источника под `src/` или `lmx-dev/` — один прогон инструмента ядра в WSL (`tools/lmx_dev/tool_checks.py`, `tool_che
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	103	packages.sh	acceptance	. "$HERE/packages.sh" || exit 2
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	104	prepare_case.sh	acceptance	# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	124	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	85	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	86	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	96	packages.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/helper/tools/lmx_dev/acceptance_by_tool_wsl.sh	96	prepare_case.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+dev/k3-work/helper/tools/lmx_dev/packages.sh	2	packages.sh	other script	# tools/lmx_dev/packages.sh: the C of the packages that a case names (a row of the table whose note begins `packages: NAME;`).
+dev/k3-work/helper/tools/lmx_dev/packages.sh	3	prepare_case.sh	other script	# Sourced by prepare_case.sh (packages_write: the rows of each package, into the case) and by the acceptance's one.sh (packages_apply:
+dev/k3-work/helper/tools/lmx_dev/prepare_case.sh	14	packages.sh	other script	# modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder
+dev/k3-work/helper/tools/lmx_dev/prepare_case.sh	26	packages.sh	other script	. "$here/packages.sh" || exit 2
+dev/k3-work/helper/tools/lmx_dev/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/helper/tools/lmx_dev/prepare_case.sh	53	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/helper/tools/lmx_dev/prepare_case.sh	83	packages.sh	other script	# the recipe's packages: those whose modules are in the case (a package of C alone is only rows, packages.sh)
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	100	prepare_case.sh	other script	"""sh with the arguments: the way the acceptance runs prepare_case.sh."""
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	17	packages.sh	other script	PACKAGES_SH = os.path.join(TOOLS_DIR, 'packages.sh')
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	18	prepare_case.sh	other script	PREPARE_CASE_SH = os.path.join(TOOLS_DIR, 'prepare_case.sh')
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	24	packages.sh	other script	# the row of this machine, as packages.sh takes it; a platform that names no row of its own takes default
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	282	packages.sh	other script	"""The machine row that packages.sh takes under this bash is the one sys.platform names."""
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	3	packages.sh	other script	packages.sh (packages_write, packages_apply) is run the way the tools run it: sourced by bash.
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	315	prepare_case.sh	other script	"""prepare_case.sh with the packages of a case (LMX_CASE_PACKAGES): the rows, the modules and the recipe."""
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	4	prepare_case.sh	other script	prepare_case.sh is run by sh with the packages of a case. Every folder the tests need is made by
+dev/k3-work/helper/tools/lmx_dev/tests/test_packages.py	93	packages.sh	other script	"""bash -c SCRIPT, with the arguments as $1, $2 ..., the way the tools source and call packages.sh."""
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	1	prepare_case.sh	other script	"""Unit tests for two fixes of prepare_case.sh, each with its own cases.
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	102	case_closure.py	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	102	packages.sh	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	102	prepare_case.sh	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	105	packages.sh	other script	for name in ('prepare_case.sh', 'packages.sh'):
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	105	prepare_case.sh	other script	for name in ('prepare_case.sh', 'packages.sh'):
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	108	case_closure.py	other script	self.assertIsNotNone(closure, 'case_closure.py of the checkout is not found beside this test')
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	109	case_closure.py	other script	shutil.copy(closure, self.tools / 'case_closure.py')
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	11	case_closure.py	other script	modules, case_closure.py): a shim named python3 runs the Python of this test run.
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	118	prepare_case.sh	other script	return subprocess.run([SH, fwd(self.tools / 'prepare_case.sh'), fwd(self.kernel), fwd(self.sources), fwd(case_file), entry],
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	26	case_closure.py	other script	"""case_closure.py of the checkout: the folder tools/lmx_dev of the nearest parent folder that holds it (the tools of this folder
+dev/k3-work/helper/tools/lmx_dev/tests/test_prepare_names.py	29	case_closure.py	other script	candidate = folder / 'tools' / 'lmx_dev' / 'case_closure.py'
+dev/k3-work/helper/tools/lmx_dev/tool_checks.py	27	case_closure.py	generations or check	SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+dev/k3-work/helper/tools/lmx_dev/tool_checks.py	27	prepare_case.sh	generations or check	SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+dev/k3-work/helper/tools/lmx_dev/tool_checks.py	5	prepare_case.sh	generations or check	prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, because the tool calls
+dev/k3-work/helper/walkmsg/README.md	16	prepare_case.sh	doc	- refused_rows_a, c, e: PASS with the change. refused_rows_f, g: refused by the older prepare_case in the 2716 tree (the Touch closure), not
+dev/k3-work/mac-finder/BUILD-STEP-FACTS.md	30	packages.sh	doc	| `tools/lmx_dev/packages.sh:4, 114` | комментарий: строки пакетов добавляются после `lmx_target` | приёмка: пакеты случаев |
+dev/k3-work/mac-finder/COMMIT-LINKS.tsv	16559	prepare_case.sh	doc	2	dev/k3-work/fifth/dot-os/BASE	1	9780a24d1	9780a24d1b108b77edbebf465e1182207f109eab	yes	data	9780a24d1 walk.lm2, acceptance_cases.tsv, prep
+dev/k3-work/mac-finder/COMMIT-LINKS.tsv	16572	prepare_case.sh	doc	2	dev/k3-work/fifth/slice4-driver/BASE	1	9780a24d1	9780a24d1b108b77edbebf465e1182207f109eab	yes	data	9780a24d1 walk.lm2, acceptance_cases.ts
+dev/k3-work/mac-finder/COMMIT-LINKS.tsv	38271	prepare_case.sh	doc	3	dev/k3-work/speed/README.md	66	90b9421f6	90b9421f63b003d5cd8501bbb60ffdd488b752a3	yes	md	**Cases prepared the short way** (`tools/lmx_dev/
+dev/k3-work/mac-finder/DECIMAL-ROAD.md	11	packages.sh	doc	- `tools/lmx_dev/packages.sh` не содержит ни одного слова `decimal`. Он общий: читает `NAME.defines` и `NAME.sources` пакета. Для `decimal` 
+dev/k3-work/mac-finder/DECIMAL-ROAD.md	132	packages.sh	doc	- `tools/lmx_dev/packages.sh`: слово `decimal` не встречается, пакет задаётся именем.
+dev/k3-work/mac-finder/DECIMAL-ROAD.md	3	packages.sh	doc	Для mac-numbers (слайс 1, `real` рядом с `decimal`: место, вход, результат, поле DATA, копия, буква). Только поиск: код не менялся, сборок н
+dev/k3-work/mac-finder/SCRIPTS-TO-LM3-SORTED.tsv	526	case_closure.py	doc	tools/lmx_dev/case_closure.py	TOOL	named by dev/k3-work/coder/README.md	dev/k3-work/coder/README.md	710cba5c0	2026-12-22	alive: named by 6 l
+dev/k3-work/mac-finder/SCRIPTS-TO-LM3-SORTED.tsv	545	prepare_case.sh	doc	tools/lmx_dev/prepare_case.sh	TOOL	named by dev/k3-actors/fable/AFTER-REMOVAL-20261222.md	dev/k3-actors/fable/AFTER-REMOVAL-20261222.md	7a7d
+dev/k3-work/mac-finder/UNDER-CLEANUP-20261224.tsv	213	prepare_case.sh	doc	/private/tmp/claude-501/s/431164140249/scratchpad/prepare_case.ref.sh	4	2026-12-23 18:01	не найдено	нет	нет	нигде не упомянут на main
+dev/k3-work/mac-haiku/acceptance/TABLE-d91c2a732.md	4	prepare_case.sh	doc	The kernel: main at `d91c2a732`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-f472c8b6b-8eb345393.md	4	prepare_case.sh	doc	The kernel: main at `f472c8b6b`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-item16-515365346-rows.md	4	prepare_case.sh	doc	The kernel: main at `515365346`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-0d859c8d2-wt-0006.md	4	prepare_case.sh	doc	The kernel: main at `0d859c8d2`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-0d859c8d2-wt-2327.md	4	prepare_case.sh	doc	The kernel: main at `0d859c8d2`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-0d859c8d2-wt-2341.md	4	prepare_case.sh	doc	The kernel: main at `0d859c8d2`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-2716ce893-2150.md	4	prepare_case.sh	doc	The kernel: main at `2716ce893`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-2716ce893-wt-2212.md	4	prepare_case.sh	doc	The kernel: main at `2716ce893`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-420db3690-wt-0237.md	4	prepare_case.sh	doc	The kernel: main at `420db3690`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-8355c3dd6-wt-0102.md	4	prepare_case.sh	doc	The kernel: main at `8355c3dd6`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-9839ae8fe-none-0206.md	4	prepare_case.sh	doc	The kernel: main at `9839ae8fe`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-be50a6b6c-wt-2245.md	4	prepare_case.sh	doc	The kernel: main at `be50a6b6c`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/TABLE-short-f472c8b6b-wt-2137.md	4	prepare_case.sh	doc	The kernel: main at `f472c8b6b`; generation 3 is built by `dev/k3-work/mac-sonnet/interpreter_generations.sh` from that commit's lmx-dev/ker
+dev/k3-work/mac-haiku/acceptance/dense_check.sh	41	prepare_case.sh	acceptance	sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WR/product/acceptance-run' '$RUNS' '$TABLE' --all --tsv '$
+dev/k3-work/mac-haiku/acceptance/item16_proof.sh	109	prepare_case.sh	acceptance	sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WRB/product/acceptance-run' '$RUNSB' '$TABLEB' --all --tsv
+dev/k3-work/mac-haiku/acceptance/item16_proof.sh	95	prepare_case.sh	acceptance	sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WR/product/acceptance-run' '$RUNS' '$TABLE' --all --tsv '$
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	25	packages.sh	acceptance	. "$ROOT/tools/lmx_dev/packages.sh" || exit 2
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	3	prepare_case.sh	acceptance	# (build_commit_tool.sh, tool-<tag>/b: lmx, lmx.lmx, sources/kernel, sources/tests). For each row: prepare_case.sh with the tool's own kerne
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	54	prepare_case.sh	acceptance	LMX_CASE_PACKAGES="$pk" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" < /dev/null > "$L/prepare.out" 2>&1
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	56	prepare_case.sh	acceptance	LMX_CASE_PACKAGES="$pk" sh tools/lmx_dev/prepare_case.sh "$T/sources" "$W/src" "$src" "$entry" < /dev/null > "$L/prepare.out" 2>&1
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	6	prepare_case.sh	acceptance	# The packages of a row (`packages: NAME;` in its note) are read as the acceptance reads them: prepare_case.sh copies their modules and writ
+dev/k3-work/mac-haiku/acceptance/rows_tool.sh	7	packages.sh	acceptance	# their rows (defines, include, libraries, source) beside the case's sources, by packages.sh (the checkout's own copy); packages_apply then 
+dev/k3-work/mac-haiku/acceptance/run_cases.py	289	prepare_case.sh	acceptance	parser.add_argument("--preparer", type=Path, default=Path("tools/lmx_dev/prepare_case.sh"),
+dev/k3-work/mac-haiku/acceptance/run_cases.py	290	case_closure.py	acceptance	help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
+dev/k3-work/mac-haiku/acceptance/run_cases.py	290	prepare_case.sh	acceptance	help="the preparer of the commit (prepare_case.sh; case_closure.py must be beside it)")
+dev/k3-work/mac-haiku/acceptance/run_cases.py	320	prepare_case.sh	acceptance	prepare_case(root, args.gen_sources.resolve(), preparer, cases, row)
+dev/k3-work/mac-haiku/acceptance/run_cases.py	336	prepare_case.sh	acceptance	"generation. Each case is prepared by that commit's `tools/lmx_dev/prepare_case.sh`."
+dev/k3-work/mac-haiku/acceptance/run_cases.py	58	prepare_case.sh	acceptance	def prepare_case(root, gen_sources, preparer, cases, row):
+dev/k3-work/mac-haiku/acceptance/run_cases.py	59	prepare_case.sh	acceptance	"""The folder of one case, prepared the way the acceptance prepares a case: the preparer of the commit (tools/lmx_dev/prepare_case.sh) write
+dev/k3-work/mac-haiku/acceptance/run_cases.py	82	prepare_case.sh	acceptance	"""Removes the folder that prepare_case made for one case, and no other: a folder named by the case, of the rows of this run."""
+dev/k3-work/mac-haiku/acceptance/short_table.sh	97	prepare_case.sh	acceptance	sh -c "cd '$P' && python3 -B '$R/dev/k3-work/mac-haiku/acceptance/run_cases.py' '$WR/product/acceptance-run' '$RUNS' '$OUT' --all --tsv '$RO
+dev/k3-work/mac-haiku/array-count/dup_check.py	45	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(KERNEL), str(case / "s"), str(test), parts[2]],
+dev/k3-work/mac-haiku/array-count/neighbours.py	65	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(KERNEL), str(case / "s"), str(KERNEL / "tests" / src.name), entry],
+dev/k3-work/mac-haiku/array-count/show_probe.py	42	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(KERNEL), str(case / "s"), str(test), parts[2]],
+dev/k3-work/mac-haiku/block-l2/run_case_long.py	20	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(kernel), str(out / "s"), str(kernel / "tests" / name), entry],
+dev/k3-work/mac-haiku/build-keep/c205-run/SUMMARY.txt	9	packages.sh	doc	checkout:     tools/lmx_dev/prepare_case.sh and tools/lmx_dev/packages.sh are identical at b7561ab83 and at HEAD 50bf6699d
+dev/k3-work/mac-haiku/build-keep/c205-run/SUMMARY.txt	9	prepare_case.sh	doc	checkout:     tools/lmx_dev/prepare_case.sh and tools/lmx_dev/packages.sh are identical at b7561ab83 and at HEAD 50bf6699d
+dev/k3-work/mac-haiku/catalogue/README.md	20	case_closure.py	doc	`prepare_case.sh` follows (`case_closure.py` takes the file with the program).
+dev/k3-work/mac-haiku/catalogue/README.md	20	prepare_case.sh	doc	`prepare_case.sh` follows (`case_closure.py` takes the file with the program).
+dev/k3-work/mac-haiku/catalogue/README.md	49	prepare_case.sh	doc	- `program`: `program_reference.py` runs `prepare_case.sh` (short way), adds `catalogue: "lmx.rows"` beside the recipe's
+dev/k3-work/mac-haiku/catalogue/program_reference.py	41	prepare_case.sh	Mac window or Mac script	prep = subprocess.run(["sh", str(ROOT / "tools/lmx_dev/prepare_case.sh"), str(tool / "sources"), str(sources), str(FILE), ENTRY],
+dev/k3-work/mac-haiku/catalogue/program_reference.py	44	prepare_case.sh	Mac window or Mac script	print(f"prepare_case.sh: exit {prep.returncode}: {(prep.stdout + prep.stderr).strip()[:300]}", file=sys.stderr)
+dev/k3-work/mac-haiku/catalogue/program_reference.py	5	prepare_case.sh	Mac window or Mac script	The steps are the catalogue's own path (tools/lmx_dev): prepare_case.sh makes the case's sources in the short way (the tool's own kernel
+dev/k3-work/mac-haiku/census-array-pointer/census.py	21	prepare_case.sh	Mac window or Mac script	PREPARE = ROOT / "tools/lmx_dev/prepare_case.sh"
+dev/k3-work/mac-haiku/census-array-pointer/census.py	5	prepare_case.sh	Mac window or Mac script	# the acceptance prepares a case (tools/lmx_dev/prepare_case.sh takes the modules that a file names beside it), so no unit of another
+dev/k3-work/mac-haiku/examples-batch/run_batch.sh	17	prepare_case.sh	Mac window or Mac script	PREP=${LMX_PREPARE:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+dev/k3-work/mac-haiku/examples-batch/run_batch.sh	3	prepare_case.sh	Mac window or Mac script	# dev/k3-work/examples/run_examples.sh takes for one program: prepare_case.sh, the tool translates, TinyCC builds with the same
+dev/k3-work/mac-haiku/interp-check-220/run_case.py	20	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(kernel), str(out / "s"), str(kernel / "tests" / name), entry],
+dev/k3-work/mac-haiku/iterate-segfault/run_variant.sh	3	prepare_case.sh	Mac window or Mac script	# (own_count, prepare_case, the tool, the C compiler, the run; see move-field/alone-215/alone215.sh). The program is copied
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	20	packages.sh	build	PACKAGES_SH=${PACKAGES_SH:-$ROOT/tools/lmx_dev/packages.sh}
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	21	packages.sh	build	[ -f "$PACKAGES_SH" ] || PACKAGES_SH=$ROOT/dev/k3-work/helper/tools/lmx_dev/packages.sh
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	22	packages.sh	build	[ -f "$PACKAGES_SH" ] || { echo "no packages.sh: $PACKAGES_SH" >&2; exit 2; }
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	31	packages.sh	build	# the rows of the package for this machine: defines, include and source, one a line, resolved by packages.sh
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	4	packages.sh	build	# tools/lmx_dev/packages.sh (packages_write, then packages_apply): the defines, the include folders and the sources of this machine's row of
+dev/k3-work/mac-haiku/libraries/sodium/build.sh	9	packages.sh	build	# thread test's negative control, a build without HAVE_PTHREAD). PACKAGES_SH names packages.sh; by default it is the one of the checkout, el
+dev/k3-work/mac-haiku/libraries/sodium/sodium.defines	1	packages.sh	Mac window or Mac script	# libsodium 1.0.22: the defines and the include folders of the build, one row a platform, read by tools/lmx_dev/packages.sh (build.sh takes 
+dev/k3-work/mac-haiku/library-count/run_library.py	33	prepare_case.sh	Mac window or Mac script	prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(KERNEL), str(case / "s"), str(test), "Probe\\run"],
+dev/k3-work/mac-haiku/library-count/run_library.py	6	prepare_case.sh	Mac window or Mac script	Each package's probe is copied into the KERNEL's tests folder (a build copy of kernel 218), prepared by tools/lmx_dev/prepare_case.sh with
+dev/k3-work/mac-haiku/move-field/alone-count/run.sh	4	prepare_case.sh	Mac window or Mac script	LMX_DEV_TOOLS=$P sh $P/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$G\\run" > $D/p 2>&1 || { echo "$c not prepared: $(tail -1 $D/p | cut -c
+dev/k3-work/mac-haiku/move-field/alone-count/run.sh	6	packages.sh	Mac window or Mac script	CFLAGS=; [ -d $LMX_LIBRARIES/decnumber ] && CFLAGS="-I$LMX_LIBRARIES/decnumber"; LIBS=; LMX_CSOURCES=; . $P/packages.sh; packages_apply $D/s
+dev/k3-work/mac-haiku/probes/setjmp_v3/run.sh	16	prepare_case.sh	Mac window or Mac script	if ! sh tools/lmx_dev/prepare_case.sh "$M/sources" "$W/sources" "$PROG" 'Case\run' > "$W/prep.out" 2>&1; then
+dev/k3-work/mac-haiku/probes/setjmp_v3/run.sh	3	prepare_case.sh	Mac window or Mac script	# way examples' run_examples.sh runs a program: prepare_case with the entry Case\run, the tool translates, TinyCC builds with mac_shim.h,
+dev/k3-work/mac-haiku/rows/run_rows.sh	16	prepare_case.sh	Mac window or Mac script	PREP=${LMX_PREPARE:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+dev/k3-work/mac-haiku/setjmp-probe/README.md	4	prepare_case.sh	doc	из корня checkout. Каждая программа идёт одним путём: `prepare_case.sh` с её точкой входа, инструмент из `build/mac/genA`
+dev/k3-work/mac-haiku/setjmp-probe/run.sh	18	prepare_case.sh	Mac window or Mac script	PREP=${LMX_PREPARE:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+dev/k3-work/mac-haiku/setjmp-probe/run.sh	4	prepare_case.sh	Mac window or Mac script	# with entry Case\run). Each program: prepare_case with its
+dev/k3-work/mac-haiku/tools/lmx_dev_pinned/case_closure.py	2	case_closure.py	Mac window or Mac script	taken names (comment lines are no use). usage: case_closure.py <the folder> <the first file's name>"""
+dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh	24	case_closure.py	Mac window or Mac script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name") || exit 2
+dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh	4	prepare_case.sh	Mac window or Mac script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	14	prepare_case.sh	Mac window or Mac script	NEW=${3:?the new preparer, prepare_case.sh}
+dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	16	prepare_case.sh	Mac window or Mac script	OLD=$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh
+dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	19	case_closure.py	Mac window or Mac script	test -f "$OLD" && test -f "$NEW" && test -f "$(dirname "$NEW")/case_closure.py" || { echo "no preparer (or its case_closure.py): $OLD or $NE
+dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	4	prepare_case.sh	Mac window or Mac script	# recipe by hand, so its verdict does not answer the question for main's preparer. Old side: tools/lmx_dev/prepare_case.sh of blob 8efba364
+dev/k3-work/mac-haiku/tools/recipe_proof_main.sh	7	case_closure.py	Mac window or Mac script	# case_closure.py beside it. Both get the same kernel folder, the same case file and the same entry; then the program file of both is set to
+dev/k3-work/mac-numbers/TODO.md	72	prepare_case.sh	doc	components of the build» with the path. The places that write recipes (prepare_case.sh, the service, sys.compile) add the libraries as
+dev/k3-work/mac-numbers/include/DESIGN.md	10	prepare_case.sh	doc	- `tools/lmx_dev/prepare_case.sh`: takes the folder `<case>.inc` beside a case (the sources it includes; the folder `test` is read flat, so 
+dev/k3-work/mac-numbers/include/tools/lmx_dev/prepare_case.sh	14	packages.sh	Mac window or Mac script	# modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder
+dev/k3-work/mac-numbers/include/tools/lmx_dev/prepare_case.sh	26	packages.sh	Mac window or Mac script	. "$here/packages.sh" || exit 2
+dev/k3-work/mac-numbers/include/tools/lmx_dev/prepare_case.sh	4	prepare_case.sh	Mac window or Mac script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/mac-numbers/include/tools/lmx_dev/prepare_case.sh	56	case_closure.py	Mac window or Mac script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/mac-numbers/include/tools/lmx_dev/prepare_case.sh	89	packages.sh	Mac window or Mac script	# the recipe's packages: those whose modules are in the case (a package of C alone is only rows, packages.sh)
+dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/run.sh	2	prepare_case.sh	Mac window or Mac script	# One test of the numbers library on the Mac, by the path of the acceptance: prepare_case.sh makes the folder (the test,
+dev/k3-work/mac-numbers/lmx-dev/libraries/numbers/tests/run.sh	31	prepare_case.sh	Mac window or Mac script	sh "$SCRIPTS/prepare_case.sh" "$KERNEL3" "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
+dev/k3-work/mac-numbers/number/libraries/number/number.defines	2	packages.sh	Mac window or Mac script	# lmx_decquad.c that the module includes). It was the -I of every case until packages.sh took over (read by packages.sh: the rows of
+dev/k3-work/mac-numbers/number/libraries/number/tests/run.sh	2	prepare_case.sh	Mac window or Mac script	# One test of the numbers library on the Mac, by the path of the acceptance: prepare_case.sh makes the folder (the test,
+dev/k3-work/mac-numbers/number/libraries/number/tests/run.sh	31	prepare_case.sh	Mac window or Mac script	sh "$SCRIPTS/prepare_case.sh" "$KERNEL3" "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
+dev/k3-work/mac-numbers/packages/BASE	2	prepare_case.sh	patch or BASE record (not a live caller)	Also in tool.lm2: a folder of `packages:`/`components:` may be a text in quotes (`"modules/db"`, the Structure `db`) — it crashed before; a 
+dev/k3-work/mac-numbers/packages/check_quoted.sh	3	prepare_case.sh	Mac window or Mac script	# No row of the acceptance table can ask it: prepare_case writes the `packages:` line itself. TOOL an LMX tool, ROOT a checkout with the unw
+dev/k3-work/mac-numbers/probes/run_probes.sh	31	prepare_case.sh	Mac window or Mac script	sh tools/lmx_dev/prepare_case.sh lmx-dev/kernel-3 "$F/sources" "$P/$one.lm2" "${pair#*:}\\check\\run" > "$F/prepare.out" 2>&1 ||
+dev/k3-work/mac-sonnet/book-finds/red.sh	10	prepare_case.sh	Mac window or Mac script	LMX_CASE_WAY=${WAY:-short} LMX_DEV_TOOLS=$P sh $P/prepare_case.sh $O/k $O/$1/s $O/k/tests/$1.lm2 "$2\\run" > $O/$1/p 2>&1 || { echo "$1: not
+dev/k3-work/mac/docs/com.mtk.map/http/app/check/build.sh	33	packages.sh	build	. "$ROOT/tools/lmx_dev/packages.sh"
+dev/k3-work/mac/one_step_check.sh	30	prepare_case.sh	Mac window or Mac script	sh tools/lmx_dev/prepare_case.sh "$OUT/sources" "$OUT/case/src" "$OUT/sources/tests/native_row.lm2" 'NativeRowCheck\run' > /dev/null || exit
+dev/k3-work/mac/probe/cases.sh	10	prepare_case.sh	Mac window or Mac script	sh tools/lmx_dev/prepare_case.sh "$G/sources" "$W/src" "$G/sources/tests/$f.lm2" "$m\\run" > /dev/null || { echo "$f: not prepared"; continu
+dev/k3-work/mac/probe/sums.sh	16	prepare_case.sh	Mac window or Mac script	if sh tools/lmx_dev/prepare_case.sh "$T/k" "$T/src" "$T/k/tests/sums.lm2" 'Sums\run' > /dev/null; then
+dev/k3-work/numbers/README.md	76	prepare_case.sh	doc	5. `tools/lmx_dev/prepare_case.sh <kernel-3> <folder to make> <file> <entry>` makes the folder the tool translates for one
+dev/k3-work/numbers/probes/run_place.sh	24	prepare_case.sh	trial script	sh "$C/tools/lmx_dev/prepare_case.sh" "$C/lmx-dev/kernel-3" "$F/sources" "$P/$one.lm2" "$entry" > "$F/prepare.out" 2>&1 ||
+dev/k3-work/sonnet/census/census_corpus.py	31	case_closure.py	other script	CLOSURE = TREE + "/tools/lmx_dev/case_closure.py"
+dev/k3-work/sonnet/census/census_corpus.py	7	case_closure.py	other script	1. the text: a case of the acceptance is its files as the preparer takes them (tools/lmx_dev/case_closure.py: the entry's file and the
+dev/k3-work/sonnet/census/l1/census_build.sh	12	prepare_case.sh	other script	PREPARE=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh
+dev/k3-work/sonnet/census/l1/census_build.sh	20	prepare_case.sh	other script	# The census is a kernel test, as sljit_int is: its folder must be the kernel's tests folder (prepare_case reads that folder as kernel code,
+dev/k3-work/sonnet/census/run_whole.py	116	prepare_case.sh	trial script	# the closure of a case t_X (LMX_CASE_CLOSURE of prepare_case.sh): itself, the emitter, and what X itself needs. The usual closure would tak
+dev/k3-work/sonnet/census/run_whole.py	123	case_closure.py	trial script	{ echo "$name"; echo sljit_emit.lm2; python3 -B %s/tools/lmx_dev/case_closure.py "$folder" "$orig" | grep -v -x "$orig" | grep -v '^t_'; } |
+dev/k3-work/speed/README.md	66	prepare_case.sh	doc	**Cases prepared the short way** (`tools/lmx_dev/prepare_case.sh` over mac-numbers' 90b9421f6: `LMX_CASE_WAY=short`, long by
+dev/k3-work/speed/interp/after.sh	6	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/astra.sh	4	packages.sh	other script	export HERE=$S/tree/tools/lmx_dev; . $HERE/packages.sh; . $HERE/target_row.sh; lmx_target /home/mtk/k3-tool/lmx.build /usr/lib/x86_64-linux-
+dev/k3-work/speed/interp/before.sh	6	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/beforeafter.sh	6	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/callers.sh	9	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$E\\run" >$D/p 2>&1 && cd $D/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/calls.sh	13	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/$n/tree/tools/lmx_dev/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$E\\run" >$D/p 2>&1 && cd $D/o && $G/lmx ../s/re
+dev/k3-work/speed/interp/family.sh	6	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/istp.sh	9	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/loopline.sh	5	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/interpreter_loop_line.lm2 'InterpreterLoopLine\run' >$S/p 2>&1 
+dev/k3-work/speed/interp/one.sh	9	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/own_$c.lm2 "$E\\run" >$S/p 2>&1 && cd $S && $G/lmx s/recipe.lm2
+dev/k3-work/speed/interp/one214.sh	10	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/own_$c.lm2 "$E\\run" >$S/p 2>&1 && cd $S && $G/lmx s/recipe.lm2
+dev/k3-work/speed/interp/others.sh	8	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$E\\run" >$D/p 2>&1 && cd $D/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/print.sh	7	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/i/s $K/tests/own_stepprint_p.lm2 "$E\\run" >$S/i/p 2>&1 && cd $S/i && $G/l
+dev/k3-work/speed/interp/row.sh	10	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $D/$c/s $K/tests/own_$c.lm2 "$E\\run" > $D/$c/p 2>&1 || { echo not prepared; 
+dev/k3-work/speed/interp/segv.sh	7	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $M/s $K/tests/own_$c.lm2 "$E\\run" >$M/p 2>&1 && cd $M/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/steps.sh	12	prepare_case.sh	other script	cd $S && LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/$n/i/s $K/tests/own_${n}_i.lm2 "$E\\run" >$S/$n/i/p 2>&1 && cd $S
+dev/k3-work/speed/interp/steps.sh	9	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/$n/c/s $K/tests/${n}_c.lm2 "$M\\run" >$S/$n/c/p 2>&1 && cd $S/$n/c && /tmp
+dev/k3-work/speed/interp/times.sh	10	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/own_$c.lm2 "$E\\run" >$S/p 2>&1 && cd $S && $G/lmx s/recipe.lm2
+dev/k3-work/speed/interp/turn.sh	10	prepare_case.sh	other script	LMX_CASE_WAY=short sh $M/tree/tools/lmx_dev/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$E\\run" >$D/p 2>&1 && cd $D/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/witness2_run.sh	14	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/own_$c.lm2 "$E\\run" >$S/p 2>&1 && cd $S/o && $G/lmx ../s/recip
+dev/k3-work/speed/interp/witness_run.sh	14	prepare_case.sh	other script	LMX_CASE_WAY=short sh $D/tree/tools/lmx_dev/prepare_case.sh $K $S/s $K/tests/own_$c.lm2 "$E\\run" >$S/p 2>&1 && cd $S/o && $G/lmx ../s/recip
+dev/k3-work/speed/measure.sh	30	prepare_case.sh	other script	sh "$W/tree/tools/lmx_dev/prepare_case.sh" "$K" "$S" "$K/tests/data_rows.lm2" 'DataRows\run' || exit 2
+dev/k3-work/speed/memo/translation.sh	14	prepare_case.sh	other script	LMX_CASE_WAY=long sh $D/tree/tools/lmx_dev/prepare_case.sh $D/tree/lmx-dev/kernel-3 $D/src $D/tree/lmx-dev/kernel-3/tests/data_rows.lm2 "$(a
+dev/k3-work/speed/row0.sh	16	prepare_case.sh	other script	sh "$W/tree/tools/lmx_dev/prepare_case.sh" "$K" "$W/row0/$one/src" "$K/tests/$file" "$entry" > /dev/null 2>&1 || { echo "$one: not prepared"
+dev/k3-work/speed/short.sh	17	prepare_case.sh	other script	sh "$W/tree/tools/lmx_dev/prepare_case.sh" "$K" "$C/src" "$K/tests/$file" "$entry" > /dev/null 2>&1 || { echo "$one: not prepared"; continue
+dev/k3-work/speed/short_profile.sh	17	prepare_case.sh	other script	sh "$W/tree/tools/lmx_dev/prepare_case.sh" "$K" "$P/src" "$K/tests/data_rows.lm2" 'DataRows\run' > /dev/null || exit 2
+dev/k3-work/speed/start_counts.sh	23	prepare_case.sh	other script	sh "$W/tree/tools/lmx_dev/prepare_case.sh" "$K" "$P/src" "$K/tests/data_rows.lm2" 'DataRows\run' > /dev/null || exit 2
+dev/k3-work/speed/startsmall/run.sh	6	prepare_case.sh	other script	[ -f $D/src/recipe.lm2 ] || sh $R/tools/lmx_dev/prepare_case.sh $K $D/src $K/tests/fold_bases.lm2 'FoldBases\run' >/dev/null || exit 1
+dev/k3-work/speed/tools/lmx_dev/acceptance_by_tool_wsl.sh	107	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+dev/k3-work/speed/tools/lmx_dev/acceptance_by_tool_wsl.sh	80	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+dev/k3-work/speed/tools/lmx_dev/acceptance_by_tool_wsl.sh	83	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+dev/k3-work/speed/tools/lmx_dev/prepare_case.sh	34	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+dev/k3-work/speed/tools/lmx_dev/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+dev/k3-work/speed/tools/lmx_dev/prepare_case.sh	48	prepare_case.sh	other script	echo "prepare_case: $name declares a check of the build: prepared the LONG way; the short way does not run checks yet"
+dev/k3-work/texts/closure/README.md	1	case_closure.py	doc	# The files of a case: tools/lmx_dev/case_closure.py (24 December 2026)
+dev/k3-work/texts/closure/README.md	5	case_closure.py	doc	`case_closure.py` here, for tools/: a name that the file itself declares deeper is its own, and the folder is read in the order of the names
+dev/k3-work/texts/closure/case_closure.py	2	case_closure.py	other script	taken names (comment lines and strings are no use). usage: case_closure.py <the folder> <the first file's name> [<the folder of a library, w
+dev/k3-work/texts/closure/compare.py	3	case_closure.py	other script	import sys,random,collections; sys.path.insert(0,sys.path[0]); import case_closure as c
+dev/k3-work/texts/l1-and-c/cases_by_machine.sh	9	prepare_case.sh	Mac window or Mac script	sh tools/lmx_dev/prepare_case.sh "$R/lmx-dev/kernel-3" "$W/src" "lmx-dev/kernel-3/tests/$file" "$entry" > "$W/prep.out" 2>&1 || { printf '%s
+dev/k3-work/texts/own-count/run_row.sh	4	prepare_case.sh	trial script	LMX_DEV_TOOLS=$P sh $P/prepare_case.sh $K $D/s $K/tests/own_$c.lm2 "$G\\run" > $D/p 2>&1 || { echo "$c not prepared: $(tail -1 $D/p | cut -c
+dev/k3-work/texts/own-count/run_row.sh	6	packages.sh	trial script	CFLAGS=; [ -d $LMX_LIBRARIES/decnumber ] && CFLAGS="-I$LMX_LIBRARIES/decnumber"; LIBS=; LMX_CSOURCES=; . $P/packages.sh; packages_apply $D/s
+dev/k3-work/texts/running/README.md	19	prepare_case.sh	doc	W and the weights: thread.lm2, group `poll`. The recipe of a case with `program: test`: dev/k3-work/texts/tools/lmx_dev/prepare_case.sh.
+dev/k3-work/texts/texts_acceptance.sh	37	prepare_case.sh	acceptance	-e "s|^PREPARE=.*|PREPARE=${PREPARE_OF:-$ROOT/tools/lmx_dev/prepare_case.sh}|" \
+dev/k3-work/texts/texts_acceptance.sh	8	prepare_case.sh	acceptance	# PREPARE_OF names another prepare_case.sh (the cases' own code under `program:` of the recipe, for a tool that reads it beside `components:
+dev/k3-work/texts/tools/lmx_dev/prepare_case.sh	24	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name") || exit 2
+dev/k3-work/texts/tools/lmx_dev/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+docs/com.mtk.map/http/app/check/build.sh	51	packages.sh	build	. "$ROOT/tools/lmx_dev/packages.sh"
+docs/com.mtk.map/http/app/http.defines	1	packages.sh	other script	# The flags of the http package, read by tools/lmx_dev/packages.sh: the headers of the two libraries everywhere; on Windows also what its co
+docs/com.mtk.map/http/network/pair/build.sh	18	packages.sh	build	. "$root/tools/lmx_dev/packages.sh"
+docs/com.mtk.map/http/network/share/check_files.sh	13	packages.sh	other script	. "$root/tools/lmx_dev/packages.sh"
+docs/com.mtk.map/http/network/win/build.sh	54	packages.sh	build	. "$root/tools/lmx_dev/packages.sh"
+docs/com.mtk.map/http/shared/secure/build.sh	42	packages.sh	build	. tools/lmx_dev/packages.sh
+lmx-dev/libraries/crypto/crypto.defines	1	packages.sh	other script	# libsodium 1.0.22: the defines and the include folders of the build, one row a platform, read by tools/lmx_dev/packages.sh (build.sh takes 
+lmx-dev/libraries/crypto/crypto.defines	10	packages.sh	other script	# finds it by the name the pragma of a source gives (advapi32.lib), and packages.sh writes the folder row that makes it found; wincrypt.h is
+lmx-dev/libraries/crypto/tests/kx.sh	18	packages.sh	other script	. "$root/tools/lmx_dev/packages.sh"
+lmx-dev/libraries/db/db.defines	2	packages.sh	other script	# It was the -I of every case until packages.sh took over (read by packages.sh: the rows of default for every machine; the include folder
+lmx-dev/libraries/number/number.defines	2	packages.sh	other script	# lmx_decquad.c that the module includes). It was the -I of every case until packages.sh took over (read by packages.sh: the rows of
+lmx-dev/libraries/number/tests/run.sh	2	prepare_case.sh	other script	# One test of the numbers library on the Mac, by the path of the acceptance: prepare_case.sh makes the folder (the test,
+lmx-dev/libraries/number/tests/run.sh	31	prepare_case.sh	other script	sh "$SCRIPTS/prepare_case.sh" "$KERNEL3" "$R/sources" "$FILE" "$MODULE\\run" > "$R/prepare.out" 2>&1 ||
+lmx-dev/libraries/sljit/sljit.defines	1	packages.sh	other script	# sljit: the SLJIT sources of third_party/sljit/sljit_src, the folder the acceptance took as -I before packages.sh (vendor/sljit has another
+lmx-dev/libraries/sljit/sljit.defines	3	packages.sh	other script	# third_party/lmx_c99_compact/vendor, so the way up to third_party is ../../ (read by packages.sh: the rows of default for every machine).
+lmx-dev/review/astra/23-Dec-2026/replay.py	20	prepare_case.sh	other script	PREPARE = ROOT / 'tools/lmx_dev/prepare_case.sh'
+lmx-dev/review/astra/23-Dec-2026/reproduce.md	55	prepare_case.sh	doc	Остальные имена соответствуют `probes` в JSON. Драйвер записывает исходный текст пробы во временную папку, вызывает `prepare_case.sh` с вход
+lmx-dev/review/astra/23-Dec-2026/reproduce.md	83	prepare_case.sh	doc	- `examples` содержит все имена файлов без расширения из [programs](https://github.com/michael0xf/LMX/blob/0a093927c/dev/k3-work/examples/pr
+lmx-dev/review/astra/24-Dec-2026/drafts.md	13	prepare_case.sh	doc	- [Подготовка программы](https://github.com/michael0xf/LMX/blob/87421490d/tools/lmx_dev/prepare_case.sh#L33) копирует модули пакета из `LMX_
+lmx-dev/review/astra/24-Dec-2026/replay.py	152	prepare_case.sh	other script	subprocess.run(['sh', ROOT / 'tools/lmx_dev/prepare_case.sh', ROOT / 'lmx-dev/kernel-3',
+lmx-dev/review/astra/24-Dec-2026/reproduce.md	24	prepare_case.sh	doc	Полные отпечатки в [results.json](results.json). В `table` находятся имена 29 строк `tools/lmx_dev/acceptance_cases.tsv`, ожидания и три код
+lmx-dev/review/astra/24-Dec-2026/reproduce.md	64	prepare_case.sh	doc	LMX_CASE_WAY=short sh tools/lmx_dev/prepare_case.sh "$PWD/$K" "$f/sources" \
+tools/astra_mcp/native/check.mjs	15	prepare_case.sh	other script	// Exercise the same native entry point as prepare_case.sh, with no interpreter on PATH.
+tools/astra_mcp/native/closure.lm2	228	prepare_case.sh	other script	# In prepare_case.sh the optional library is the parent of tests/.
+tools/astra_mcp/native/closure.lm2	6	prepare_case.sh	other script	# CLI helper for prepare_case.sh. The case may intentionally be invalid,
+tools/lm3/README.md	31	prepare_case.sh	doc	`PATH` first, so that the packages' rows (`prepare_case.sh` writes them) and the target row are the win ones (without it the linux rows went
+tools/lm3/build.sh	137	prepare_case.sh	build	printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages ${PKGS:-none}"
+tools/lm3/build.sh	139	prepare_case.sh	build	LMX_CASE_WAY=short LMX_PACKAGES="$T/pkg" LMX_CASE_PACKAGES="$PKGS" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$PROG" "$ENTRY" 2> "
+tools/lm3/build.sh	152	packages.sh	build	. "$TOOLS/packages.sh" || exit 2
+tools/lm3/build.sh	163	packages.sh	build	. "$TOOLS/packages.sh" || exit 2
+tools/lm3/build.sh	168	packages.sh	build	echo "== flags (target_row.sh, packages.sh) and TinyCC"
+tools/lm3/build.sh	17	packages.sh	build	# win row of lmx.build, named as Git Bash would name it (target_row.sh and packages.sh read the row from uname, so the name is set for them
+tools/lm3/build.sh	171	packages.sh	build	echo "== flags (target_row.sh, packages.sh) and $CCUSE -O1, without -Werror"
+tools/lm3/build.sh	5	packages.sh	build	#   - the commit written in COMMIT beside the tool, for the kernel tree (lmx-dev/kernel-3), the kernel's tools (tools/lmx_dev: packages.sh,
+tools/lm3/build.sh	6	case_closure.py	build	#     target_row.sh, prepare_case.sh, case_closure.py), the vendored libraries (third_party/lmx_c99_compact/vendor), the crypto package
+tools/lm3/build.sh	6	prepare_case.sh	build	#     target_row.sh, prepare_case.sh, case_closure.py), the vendored libraries (third_party/lmx_c99_compact/vendor), the crypto package
+tools/lm3/build.sh	67	prepare_case.sh	build	# The machine is Windows for every step below, from the first: prepare_case.sh writes the packages' rows (packages_write reads uname -s), an
+tools/lm3/case/case.lm2	15	case_closure.py	other script	# The folder's files come first (sorted by strcmp), then the library's as ../name (sorted), as case_closure.py's dictionary order.
+tools/lm3/case/case.lm2	278	case_closure.py	other script	# the closure: the first file, then the owners of the modules that the current file names (LIFO, as case_closure.py)
+tools/lm3/case/case.lm2	378	packages.sh	other script	# it is a file that can be read; both are 0 otherwise. The tests of packages.sh are -d and -f: a folder is no file, so the folder is asked f
+tools/lm3/case/case.lm2	401	packages.sh	other script	# (tools/lmx_dev/packages.sh) appends for one package, by its rules: the rows of NAME.defines first (defines, folder, libraries, include), t
+tools/lm3/case/case.lm2	6	case_closure.py	other script	# THE CLOSURE OF A CASE (helper, 26 December 2026): tools/lmx_dev/case_closure.py written in LMX, the module of tools/lm3/case/prepare.lm2.
+tools/lm3/case/case.lm2	7	case_closure.py	other script	# Case\closure(folder first library) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_c
+tools/lm3/case/judge_prepare.sh	34	prepare_case.sh	other script	OLD_PREP=$REPO/tools/lmx_dev/prepare_case.sh
+tools/lm3/case/judge_prepare.sh	35	prepare_case.sh	other script	NEW_PREP=$REPO/tools/lm3/case/prepare_case_new.sh
+tools/lm3/case/judge_prepare.sh	5	case_closure.py	other script	# OLD preparation (the repository's tools/lmx_dev/prepare_case.sh: python3 case_closure.py, and packages_write for the rows) and the NEW one
+tools/lm3/case/judge_prepare.sh	5	prepare_case.sh	other script	# OLD preparation (the repository's tools/lmx_dev/prepare_case.sh: python3 case_closure.py, and packages_write for the rows) and the NEW one
+tools/lm3/case/judge_prepare.sh	6	prepare_case.sh	other script	# (tools/lm3/case/prepare_case_new.sh: one call of the program LMX_PREPARE) run with the arguments and the environment that the acceptance
+tools/lm3/case/judge_prepare.sh	87	prepare_case.sh	other script	# the old preparation: the acceptance's call, `sh prepare_case.sh <KERNEL3> <sources> <KERNEL3/tests/file> <entry>`, with no LMX_DEV_TOOLS
+tools/lm3/case/judge_prepare.sh	95	packages.sh	other script	# the new preparation: the same call, with its tools folder for the packages.sh it sources and the program it runs
+tools/lm3/case/packages_check.sh	3	packages.sh	other script	# case.lm2, its module Packages) against packages_write (tools/lmx_dev/packages.sh), in WSL: on the rows of the 220 table whose note begins
+tools/lm3/case/packages_check.sh	36	packages.sh	other script	PACKAGES_SH=$(dirname "$TAB")/packages.sh
+tools/lm3/case/packages_check.sh	37	packages.sh	other script	[ -f "$PACKAGES_SH" ] || { echo "no packages.sh beside the table: $PACKAGES_SH" >&2; exit 2; }
+tools/lm3/case/packages_check.sh	7	packages.sh	other script	#   TABLE     the 220 table (acceptance_cases.tsv); packages.sh is read beside it (the same tree's tools/lmx_dev)
+tools/lm3/case/packages_check.sh	70	prepare_case.sh	other script	# the pairs file of a row: each package's folder as the caller names it (PACKAGES/NAME, not canonical, as prepare_case_new.sh sends it)
+tools/lm3/case/prepare.lm2	11	prepare_case.sh	other script	# standard output, and returns the module's code (0 on success). It lives here, not in kernel-3/tests, so prepare_case.sh makes it a program
+tools/lm3/case/prepare.lm2	5	case_closure.py	other script	# tools/lmx_dev/case_closure.py gives it (module case.lm2), and for the package rows of the case (tools/lmx_dev/packages.sh, module Packages
+tools/lm3/case/prepare.lm2	5	packages.sh	other script	# tools/lmx_dev/case_closure.py gives it (module case.lm2), and for the package rows of the case (tools/lmx_dev/packages.sh, module Packages
+tools/lm3/case/prepare.lm2	9	prepare_case.sh	other script	# package's folder (any path: the program takes it as cd folder && pwd gives it, Canon\canonical) and its name. The packages are written fir
+tools/lm3/case/prepare_case_new.sh	12	prepare_case.sh	other script	# Exit: as prepare_case.sh: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
+tools/lm3/case/prepare_case_new.sh	125	packages.sh	other script	# the recipe's packages: those whose modules are in the case (a package of C alone is only rows, packages.sh)
+tools/lm3/case/prepare_case_new.sh	2	prepare_case.sh	other script	# tools/lm3/case/prepare_case_new.sh (helper, 26 December 2026): the preparation of one case through the prepare program. It is prepare_case
+tools/lm3/case/prepare_case_new.sh	21	packages.sh	other script	[ -f "$here/prepare_case.sh" ] && [ -f "$here/packages.sh" ] || { echo "prepare_case_new.sh: no prepare_case.sh or packages.sh in $here (LMX
+tools/lm3/case/prepare_case_new.sh	21	prepare_case.sh	other script	[ -f "$here/prepare_case.sh" ] && [ -f "$here/packages.sh" ] || { echo "prepare_case_new.sh: no prepare_case.sh or packages.sh in $here (LMX
+tools/lm3/case/prepare_case_new.sh	22	packages.sh	other script	. "$here/packages.sh" || exit 2
+tools/lm3/case/prepare_case_new.sh	24	prepare_case.sh	other script	old_way() { sh "$here/prepare_case.sh" "$KERNEL3" "$SOURCES" "$FILE" "$ENTRY"; }
+tools/lm3/case/prepare_case_new.sh	3	case_closure.py	other script	# (tools/lmx_dev) with ONE call of the program (LMX_PREPARE) in place of case_closure.py and of packages_write: the program takes the closur
+tools/lm3/case/prepare_case_new.sh	4	prepare_case.sh	other script	# the case and writes the rows of its packages in one start. The arguments and the environment are those of prepare_case.sh:
+tools/lm3/case/prepare_case_new.sh	5	prepare_case.sh	other script	#   sh prepare_case_new.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+tools/lm3/case/prepare_case_new.sh	6	packages.sh	other script	#   LMX_DEV_TOOLS: the folder of packages.sh (tools/lmx_dev); LMX_PREPARE: the prepare program; LMX_CASE_PACKAGES, LMX_PACKAGES,
+tools/lm3/case/prepare_case_new.sh	7	prepare_case.sh	other script	#   LMX_LIBRARIES, LMX_CASE_WAY as prepare_case.sh has them.
+tools/lm3/case/prepare_case_new.sh	70	prepare_case.sh	other script	# the closure: the binary of LMX_CASE_CLOSURE for a case without packages, as prepare_case.sh has it; otherwise the one call of the program
+tools/lm3/case/prepare_case_new.sh	76	case_closure.py	other script	# folder and the name of each package. It appends the packages' rows to the rows file and prints the closure, as case_closure.py did.
+tools/lm3/case/prepare_case_new.sh	9	prepare_case.sh	other script	# package whose folder is not there, and a kernel folder that names packages are prepared by prepare_case.sh, the old way, and the words and
+tools/lm3/case/prepare_parity.sh	12	packages.sh	other script	#   KERNEL3  the kernel-3 folder (its tests/ and kernel/); DEVTOOLS the folder of prepare_case.sh and packages.sh (tools/lmx_dev);
+tools/lm3/case/prepare_parity.sh	12	prepare_case.sh	other script	#   KERNEL3  the kernel-3 folder (its tests/ and kernel/); DEVTOOLS the folder of prepare_case.sh and packages.sh (tools/lmx_dev);
+tools/lm3/case/prepare_parity.sh	19	prepare_case.sh	other script	NEW=$(cd "$(dirname "$0")" && pwd)/prepare_case_new.sh
+tools/lm3/case/prepare_parity.sh	22	prepare_case.sh	other script	[ -f "$NEW" ] && [ -f "$DEV/prepare_case.sh" ] || { echo "no prepare_case_new.sh or prepare_case.sh" >&2; exit 2; }
+tools/lm3/case/prepare_parity.sh	27	packages.sh	other script	# the eleven refusal fixtures: a package folder with its NAME.defines and NAME.sources (the rows packages.sh reads)
+tools/lm3/case/prepare_parity.sh	3	case_closure.py	other script	# the same inputs: the old way (tools/lmx_dev/prepare_case.sh with case_closure.py and packages_write) and the new one (prepare_case_new.sh 
+tools/lm3/case/prepare_parity.sh	3	prepare_case.sh	other script	# the same inputs: the old way (tools/lmx_dev/prepare_case.sh with case_closure.py and packages_write) and the new one (prepare_case_new.sh 
+tools/lm3/case/prepare_parity.sh	5	prepare_case.sh	other script	# the folders of the sources (diff -r) and the rows files (cmp) are equal. Refusals are the old way's by construction (prepare_case_new.sh
+tools/lm3/case/prepare_parity.sh	76	prepare_case.sh	other script	sh "$DEV/prepare_case.sh" "$KERNEL3" "$d/sources" "$file" "$entry" > "$d/out" 2> "$d/err" ); echo $? > "$d/code"
+tools/lmx_dev/README.md	54	prepare_case.sh	doc	`static`/`translate` для источника под `src/` или `lmx-dev/` — один прогон инструмента ядра в WSL (`tools/lmx_dev/tool_checks.py`, `tool_che
+tools/lmx_dev/acceptance_by_tool_wsl.sh	101	prepare_case.sh	acceptance	PREP_NEW=${LMX_PREPARE_SRC:-$HERE/../lm3/case}/prepare_case_new.sh
+tools/lmx_dev/acceptance_by_tool_wsl.sh	103	prepare_case.sh	acceptance	PREP_NOTE="old prepare_case.sh (LMX_CASE_PREPARE=old)"
+tools/lmx_dev/acceptance_by_tool_wsl.sh	105	prepare_case.sh	acceptance	PREP_NOTE="old prepare_case.sh (no prepare program beside tools/lmx_dev: $PREP_NEW)"
+tools/lmx_dev/acceptance_by_tool_wsl.sh	117	prepare_case.sh	acceptance	PREP_NOTE="old prepare_case.sh (the prepare program did not build, exit $pbrc: $(grep -m1 . "$OUT/prepare/build.log" | cut -c1-120))"
+tools/lmx_dev/acceptance_by_tool_wsl.sh	128	packages.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+tools/lmx_dev/acceptance_by_tool_wsl.sh	128	prepare_case.sh	acceptance	# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
+tools/lmx_dev/acceptance_by_tool_wsl.sh	135	packages.sh	acceptance	. "$HERE/packages.sh" || exit 2
+tools/lmx_dev/acceptance_by_tool_wsl.sh	136	prepare_case.sh	acceptance	# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
+tools/lmx_dev/acceptance_by_tool_wsl.sh	140	prepare_case.sh	acceptance	# the preparation of a case: through the prepare program (prepare_case_new.sh, LMX_PREPARE) or the old way (prepare_case.sh), as the table d
+tools/lmx_dev/acceptance_by_tool_wsl.sh	184	prepare_case.sh	acceptance	# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+tools/lmx_dev/acceptance_by_tool_wsl.sh	28	prepare_case.sh	acceptance	#        LMX_CASE_PREPARE=old keeps prepare_case.sh, and so does a table whose build fails. The first line of results.tsv says which way it 
+tools/lmx_dev/acceptance_by_tool_wsl.sh	90	prepare_case.sh	acceptance	PREPARE=$HERE/prepare_case.sh
+tools/lmx_dev/acceptance_by_tool_wsl.sh	91	prepare_case.sh	acceptance	[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+tools/lmx_dev/acceptance_by_tool_wsl.sh	97	prepare_case.sh	acceptance	# text; TinyCC compiles it: build.sh in program mode with CC=tcc), and every case is prepared by it through prepare_case_new.sh. The old way
+tools/lmx_dev/acceptance_by_tool_wsl.sh	98	case_closure.py	acceptance	# prepare_case.sh with case_closure.py, stays for a table whose build fails and for LMX_CASE_PREPARE=old. A refusal of a case is the old way
+tools/lmx_dev/acceptance_by_tool_wsl.sh	98	prepare_case.sh	acceptance	# prepare_case.sh with case_closure.py, stays for a table whose build fails and for LMX_CASE_PREPARE=old. A refusal of a case is the old way
+tools/lmx_dev/case_closure.py	2	case_closure.py	other script	taken names (comment lines and strings are no use). usage: case_closure.py <the folder> <the first file's name> [<the folder of a library, w
+tools/lmx_dev/packages.sh	2	packages.sh	other script	# tools/lmx_dev/packages.sh: the C of the packages that a case names (a row of the table whose note begins `packages: NAME;`).
+tools/lmx_dev/packages.sh	3	prepare_case.sh	other script	# Sourced by prepare_case.sh (packages_write: the rows of each package, into the case) and by the acceptance's one.sh (packages_apply:
+tools/lmx_dev/prepare_case.sh	14	packages.sh	other script	# modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder
+tools/lmx_dev/prepare_case.sh	26	packages.sh	other script	. "$here/packages.sh" || exit 2
+tools/lmx_dev/prepare_case.sh	4	prepare_case.sh	other script	#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+tools/lmx_dev/prepare_case.sh	56	case_closure.py	other script	needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+tools/lmx_dev/prepare_case.sh	89	packages.sh	other script	# the recipe's packages: those whose modules are in the case (a package of C alone is only rows, packages.sh)
+tools/lmx_dev/tests/test_packages.py	100	prepare_case.sh	other script	"""sh with the arguments: the way the acceptance runs prepare_case.sh."""
+tools/lmx_dev/tests/test_packages.py	17	packages.sh	other script	PACKAGES_SH = os.path.join(TOOLS_DIR, 'packages.sh')
+tools/lmx_dev/tests/test_packages.py	18	prepare_case.sh	other script	PREPARE_CASE_SH = os.path.join(TOOLS_DIR, 'prepare_case.sh')
+tools/lmx_dev/tests/test_packages.py	24	packages.sh	other script	# the row of this machine, as packages.sh takes it; a platform that names no row of its own takes default
+tools/lmx_dev/tests/test_packages.py	3	packages.sh	other script	packages.sh (packages_write, packages_apply) is run the way the tools run it: sourced by bash.
+tools/lmx_dev/tests/test_packages.py	300	packages.sh	other script	"""The machine row that packages.sh takes under this bash is the one sys.platform names."""
+tools/lmx_dev/tests/test_packages.py	339	prepare_case.sh	other script	"""prepare_case.sh with the packages of a case (LMX_CASE_PACKAGES): the rows, the modules and the recipe."""
+tools/lmx_dev/tests/test_packages.py	4	prepare_case.sh	other script	prepare_case.sh is run by sh with the packages of a case. Every folder the tests need is made by
+tools/lmx_dev/tests/test_packages.py	93	packages.sh	other script	"""bash -c SCRIPT, with the arguments as $1, $2 ..., the way the tools source and call packages.sh."""
+tools/lmx_dev/tests/test_prepare_names.py	1	prepare_case.sh	other script	"""Unit tests for two fixes of prepare_case.sh, each with its own cases.
+tools/lmx_dev/tests/test_prepare_names.py	102	case_closure.py	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+tools/lmx_dev/tests/test_prepare_names.py	102	packages.sh	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+tools/lmx_dev/tests/test_prepare_names.py	102	prepare_case.sh	other script	# the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+tools/lmx_dev/tests/test_prepare_names.py	105	packages.sh	other script	for name in ('prepare_case.sh', 'packages.sh'):
+tools/lmx_dev/tests/test_prepare_names.py	105	prepare_case.sh	other script	for name in ('prepare_case.sh', 'packages.sh'):
+tools/lmx_dev/tests/test_prepare_names.py	108	case_closure.py	other script	self.assertIsNotNone(closure, 'case_closure.py of the checkout is not found beside this test')
+tools/lmx_dev/tests/test_prepare_names.py	109	case_closure.py	other script	shutil.copy(closure, self.tools / 'case_closure.py')
+tools/lmx_dev/tests/test_prepare_names.py	11	case_closure.py	other script	modules, case_closure.py): a shim named python3 runs the Python of this test run.
+tools/lmx_dev/tests/test_prepare_names.py	118	prepare_case.sh	other script	return subprocess.run([SH, fwd(self.tools / 'prepare_case.sh'), fwd(self.kernel), fwd(self.sources), fwd(case_file), entry],
+tools/lmx_dev/tests/test_prepare_names.py	26	case_closure.py	other script	"""case_closure.py of the checkout: the folder tools/lmx_dev of the nearest parent folder that holds it (the tools of this folder
+tools/lmx_dev/tests/test_prepare_names.py	29	case_closure.py	other script	candidate = folder / 'tools' / 'lmx_dev' / 'case_closure.py'
+tools/lmx_dev/tool_check_wsl.sh	2	prepare_case.sh	generations or check	# check:static and check:translate of the service: the kernel's own tool on the folder prepare_case.sh makes; nothing is compiled
+tools/lmx_dev/tool_check_wsl.sh	46	prepare_case.sh	generations or check	sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
+tools/lmx_dev/tool_checks.py	27	case_closure.py	generations or check	SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+tools/lmx_dev/tool_checks.py	27	prepare_case.sh	generations or check	SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+tools/lmx_dev/tool_checks.py	5	prepare_case.sh	generations or check	prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, because the tool calls
+# counts per script (all matches incl. docs and patches): case_closure.py 90, packages.sh 124, prepare_case.sh 406
+# counts per script (excluding docs and patches): case_closure.py 50, packages.sh 112, prepare_case.sh 299

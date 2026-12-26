@@ -145,11 +145,11 @@ immutable:
             size :size_t
             return: int
             add:
-                if: L1Text\words\identifier\name(text size) != 0
-                    return: bytes\add(text size)
                 i :size_t 0U
                 while: i < size
-                    if: bytes\add(L1Text\words\hex_pair\of((cast: (int) (cast: (uchar) text[i]))) 2U) != 0
+                    piece_size :size_t 0U
+                    piece :@char L1Text\words\name_piece\of(text size i @piece_size)
+                    if: bytes\add(piece piece_size) != 0
                         return: 1
                     i := i + 1U
                 return: 0
@@ -829,8 +829,18 @@ immutable:
                     element_cell :@@ L1Graph\slot_at\address(elements i)
                     if: element_cell = 0
                         return: refusal\refuse(rule\prototype(), 0)
+                    # the C condition of a prototype whose name the table of guarded prototypes gives (kernel/target.lm2, guard_name_count):
+                    # the line stands between #if and #endif; a name with no row has no condition and is written as before
+                    element_name :@KernelLmx L1Graph\cell_name\lookup(arena element_cell)
+                    guard :@char 0
+                    if: element_name != 0
+                        guard := Target\guard_name_count\condition((cast: (@char) element_name\storage) length(element_name))
+                    if: guard != 0 && (text_put\add("#if ") != 0 || text_put\add(guard) != 0 || text_put\add("\n") != 0)
+                        return: refusal\refuse(0, element_name)
                     if: prototype_def\write(arena element_cell) != 0
                         return: 1
+                    if: guard != 0 && text_put\add("#endif\n") != 0
+                        return: refusal\refuse(0, element_name)
                     i := L1Graph\first_active\index(arena elements i + 1U)
                 return: 0
         ---

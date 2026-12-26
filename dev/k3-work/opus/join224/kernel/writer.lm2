@@ -1459,6 +1459,11 @@ immutable:
                         # computation (LMX_semantics: Literals and field names). A name that no longer spells the value of the record (a value changed since) is not
                         # written: the record is, below
                         spelled_chars :@char (cast: (@char) state\walk\name\storage)
+                        # a sign glued before a number that carries its own would read back as `--` (the step of a variable): brackets part them, `-(-2147483648L)`
+                        bracket :int 0
+                        if: state\page\used != 0U && (spelled_chars[0] = '-' || spelled_chars[0] = '+') && state\page\out[state\page\used - 1U] = spelled_chars[0]
+                            Printer\state_word\write(state\page "(")
+                            bracket := 1
                         # whether the name spells the least value of the record's signed TYPE, `-MAX-1`: its magnitude is held by no signed TYPE
                         lowest :int 0
                         if: length(state\walk\name) > 1U && spelled_chars[0] = '-'
@@ -1477,9 +1482,13 @@ immutable:
                         # machines, and the numeral of that magnitude builds no such record. The least int is its numeral
                         if: lowest != 0 && spelled_chars[length(state\walk\name) - 1U] = 'L'
                             Printer\state_value\literal(state\page state\walk\value)
+                            if: bracket != 0
+                                Printer\state_word\write(state\page ")")
                             return
                         if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0 || Writer\arena_value_name_to_int\digits(arena state\walk\value state\walk\name) != 0
                             Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
+                            if: bracket != 0
+                                Printer\state_word\write(state\page ")")
                             return
                     value_family :@KernelLmx (cast: (@KernelTypeFields) (Records\value\type_of(state\walk\value))\storage)\family
                     in_line :@KernelLmx Names\arena_address\lookup(arena (cast: (@) form\node))

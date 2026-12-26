@@ -66,6 +66,21 @@ immutable:
                         return: "lmq_q"
                     return: "lmq_x"
             ---
+            # THE C SPELLING OF BYTE at OF A QUOTED NAME, the one rule of every writer of C: the byte itself where the name is one C identifier, else its two
+            # hex digits (quoted_prefix puts lmq_x before them); piece_size takes its length
+            name_piece:
+                bytes :@char
+                count :size_t
+                at :size_t
+                piece_size :@size_t
+                return: @char
+                of:
+                    if: L1Text\words\identifier\name(bytes count) != 0
+                        piece_size@ := 1U
+                        return: bytes + at
+                    piece_size@ := 2U
+                    return: L1Text\words\hex_pair\of((cast: (int) (cast: (uchar) bytes[at])))
+            ---
             # the two hex digits of a byte, in one text of all of them: a quoted name that is no C identifier is written with these after lmq_x
             hex_pair:
                 value :int
@@ -420,7 +435,14 @@ immutable:
                             return: 1
                         if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                             return: 1
-                        return: bytes\add(name + 1U inner)
+                        at :size_t 0U
+                        while: at < inner
+                            piece_size :size_t 0U
+                            piece :@char L1Text\words\name_piece\of(name + 1U, inner, at, @piece_size)
+                            if: bytes\add(piece piece_size) != 0
+                                return: 1
+                            at := at + 1U
+                        return: 0
                     # a plain name takes the platform rule and the C99 rule, as before (spelled_prefix also gives a name that begins lmq_ its lmq_)
                     prefix :@char L1Text\words\spelled_prefix\of(name, n, 1, 0)
                     if: Memory\text\measure(prefix) = 0U

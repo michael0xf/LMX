@@ -690,6 +690,34 @@ immutable:
                     return: 0
                 return: (cast: (@KernelLmx) pointee)
         ---
+        # a method that a path `base\name()` calls without an occurrence, or an atom step names: where base holds two or more Structures of that name, the call is
+        # refused in the translator's words (LMX_semantics :1184) and no one of them is taken. The count is Interpreter structure_name_to_size_t, as the path calls count
+        state_base_method_name_to_int:
+            state :@InterpreterState
+            base :@KernelLmx
+            name :@KernelLmx
+            return: int
+            several:
+                arena :@KernelArena state\arena
+                if: base = 0 || name = 0
+                    return: Interpreter\flows\next
+                if: Interpreter\structure_name_to_size_t\times(arena base name) > 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
+                return: Interpreter\flows\next
+        ---
+        # a path step without a call (an atom) that names a method group which base holds twice is refused in the same words; an occurrence-prefixed
+        # step `(i)name` keeps its answer, and a step that is no atom is none of this rule
+        state_base_step_several_to_int:
+            state :@InterpreterState
+            base :@KernelLmx
+            step :@@
+            return: int
+            several:
+                arena :@KernelArena state\arena
+                if: base = 0 || Interpreter\state_slot_to_int\composed(state step) != 0 || Printer\arena_place\field(arena step) != Printer\field\atom
+                    return: Interpreter\flows\next
+                return: Interpreter\state_base_method_name_to_int\several(state base Names\arena_slot\lookup(arena step))
+        ---
         state_base_step_to_ref_ref:
             state :@InterpreterState
             base :@KernelLmx
@@ -1195,11 +1223,23 @@ immutable:
                                 if: passed = 0 && Interpreter\state_group_position_to_int\typed_by_input(state callee\parent target) != 0
                                     passed := Interpreter\state_slot_to_ref_byte\written_text(state valued)
                                 ---
+                                # a name key (LMX_semantics 3.4): the `[]char` operand of a sys operator is the key whole, with the bytes it has as written; a key with a zero byte is refused before the operator looks it up or registers it
+                                if: passed = 0 && of_sys != 0 && Interpreter\state_group_position_to_int\char_array(state callee\parent target) != 0
+                                    keytype :@KernelLmx Interpreter\state_group_position_to_ref_lmx\input_array(state callee\parent target)
+                                    passed := Interpreter\state_name_key_to_ref_byte\text_as_written(state valued keytype)
+                                ---
+                                if: passed != 0 && of_sys != 0 && Interpreter\state_group_position_to_int\char_array(state callee\parent target) != 0 && Interpreter\state_key_bytes_to_int\holds_zero(state (cast: (@KernelLmx) passed)) != 0
+                                    flow := Interpreter\state_rule_to_int\refuse(state "sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)")
+                                ---
                             if: flow = Interpreter\flows\next
                                 if: passed != 0
                                     Interpreter\state_value_object_to_int\handed(state state\answer passed)
                                 else:
                                     flow := Interpreter\state_slot_to_int\computed(state valued)
+                                    # a key given as a computed Array (a call's answer) is refused by its bytes as a written key is
+                                    if: flow = Interpreter\flows\next && of_sys != 0 && state\answer\type != 0 && state\answer\magnitude != 0ULL && Interpreter\state_group_position_to_int\char_array(state callee\parent target) != 0 && Interpreter\state_type_to_ref_lmx\element(state state\answer\type) = Literal\arena_spelled\system(arena "char") && Interpreter\state_key_bytes_to_int\holds_zero(state (cast: (@KernelLmx) (cast: (uintptr_t) state\answer\magnitude))) != 0
+                                        flow := Interpreter\state_rule_to_int\refuse(state "sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)")
+                                    ---
                                 ---
                             if: flow = Interpreter\flows\next && stated != 0 && Interpreter\state_group_position_to_int\typed_by_input(state callee\parent target) != 0
                                 if: state\answer\type != 0 && state\answer\type != stated
@@ -1228,6 +1268,27 @@ immutable:
                 state\top := from
                 return: flow
         ---
+        # a bare call of a method by its name, `f(x)` or `f(x)\field`: the Structure that holds the name is at the nearest level, from the group of the activation
+        # upward, that holds a Structure of it (the order of the walk, LMX_semantics :1184); where that level holds two, the call is refused in the translator's
+        # words and no one of them is taken. The count is Interpreter structure_name_to_size_t, the one that the path calls use. The code root (the level with no
+        # parent) is counted like any other level (Opus, 26 Dec 2026): the nearest level that holds the name, the root included, is the base
+        state_name_method_several_to_int:
+            state :@InterpreterState
+            name :@KernelLmx
+            return: int
+            several:
+                arena :@KernelArena state\arena
+                if: name = 0 || state\frame = 0
+                    return: Interpreter\flows\next
+                level :@KernelLmx state\frame\group
+                while: level != 0
+                    if: Interpreter\structure_name_to_size_t\times(arena level name) != 0U
+                        if: Interpreter\structure_name_to_size_t\times(arena level name) > 1U
+                            return: Interpreter\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
+                        return: Interpreter\flows\next
+                    level := level\parent
+                return: Interpreter\flows\next
+        ---
         # a call that is a step of a path, `a\f(x)\field`: the step number last of holder is a Frame with the actuals, the steps before it lead to the method. Its result into state\answer
         state_holder_last_to_int:
             state :@InterpreterState
@@ -1240,11 +1301,20 @@ immutable:
                 named :@KernelLmx Names\arena_slot\lookup(arena steps + last)
                 callee :@KernelLmx 0
                 if: last = 0U
+                    # a bare call of a method by its name, `f(x)\field`: the rule of the bare call of a word (state_name_method_several_to_int)
+                    bare_doubled :int Interpreter\state_name_method_several_to_int\several(state named)
+                    if: bare_doubled != Interpreter\flows\next
+                        return: bare_doubled
                     callee := Interpreter\state_name_to_ref_lmx\modeled(state named)
                 else:
                     base :@KernelLmx Interpreter\state_name_to_ref_lmx\begun(state Names\arena_slot\lookup(arena steps))
                     i :size_t 1U
+                    step_doubled :int Interpreter\flows\next
                     while: base != 0 && i < last
+                        # an atom step that names a method group which base holds twice is refused, not taken as the first (state_base_step_several_to_int)
+                        step_doubled := Interpreter\state_base_step_several_to_int\several(state base steps + i)
+                        if: step_doubled != Interpreter\flows\next
+                            return: step_doubled
                         base := Interpreter\state_base_step_to_ref_lmx\reached(state base steps + i)
                         i := i + 1U
                     if: base != 0
@@ -3053,8 +3123,10 @@ immutable:
                     else:
                         Interpreter\state_value_type_to_int\truncated(state value type)
                     ---
-                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena) && value\magnitude > 1ULL
-                    return: Interpreter\state_rule_to_int\refuse(state "a write into a place of this TYPE is not interpreted yet")
+                # any value made a `bool` is 1 where it is not 0 (C99 6.3.1.2)
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena) && value\magnitude != 0ULL
+                    value\magnitude := 1ULL
+                    value\negative := 0
                 width :size_t Types\item\bytes(type)
                 ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena type value\negative value\magnitude)
                 byte_value :uchar (cast: (uchar) bits)
@@ -3724,6 +3796,10 @@ immutable:
                     else:
                         Interpreter\state_value_type_to_int\truncated(state value type)
                     ---
+                # any value made a `bool` is 1 where it is not 0 (C99 6.3.1.2), never the low byte of it
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena) && value\magnitude != 0ULL
+                    value\magnitude := 1ULL
+                    value\negative := 0
                 return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type value\negative value\magnitude)
         ---
         state_type_value_to_ref_byte_handed:
@@ -5388,7 +5464,12 @@ immutable:
                     # the first name is asked of the walk, which sees what an `import` exposes and what stands in a modifier's block
                     base :@KernelLmx Interpreter\state_name_to_ref_lmx\begun(state start)
                     i :size_t 1U
+                    step_doubled :int Interpreter\flows\next
                     while: base != 0 && i + 1U < length(holder)
+                        # an atom step that names a method group which base holds twice is refused, not taken as the first (state_base_step_several_to_int)
+                        step_doubled := Interpreter\state_base_step_several_to_int\several(state base steps + i)
+                        if: step_doubled != Interpreter\flows\next
+                            return: step_doubled
                         base := Interpreter\state_base_step_to_ref_lmx\reached(state base steps + i)
                         i := i + 1U
                     actuals := (cast: (@KernelLmx) steps[length(holder) - 1U])
@@ -5450,6 +5531,10 @@ immutable:
                                     field_labels := field_signature
                                 return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals field_labels)
                 else:
+                    # a bare call of a method by its name, `f(x)`: where the level that holds the name holds two Structures of it, it is refused in the translator's words
+                    word_doubled :int Interpreter\state_name_method_several_to_int\several(state word)
+                    if: word_doubled != Interpreter\flows\next
+                        return: word_doubled
                     callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
                     if: callee != 0 && callee\parent != 0
                         own_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) callee))
@@ -6964,6 +7049,12 @@ immutable:
                 Memory\destination_source_count\copy(result state\answer sizeof(StaticValue))
                 if: result\state = Static\states\none
                     return: Interpreter\state_rule_to_int\refuse(state "a call that gives no value is used as a value")
+                # the conversion table has no route from the value to the TYPE of the result: an address, a text among them (read as the address of its first character), has no row into a number (conversion_table.lm2 :77-78; LMX_semantics :247 and :1348); the same test as an actual's and a place's
+                if: Interpreter\state_type_value_to_int_route\none(state type result) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the result")
+                # an Array as its own value (a call's answer, not read as an address) has no row into a number either: the translator's Array rule (walk.lm2 :5326)
+                if: result\type != 0 && Types\item_to_ref_lmx\numeric(type) != 0 && ((cast: (@KernelTypeFields) result\type\storage))\family = Types\arena_to_ref_lmx\characters(state\arena)
+                    return: Interpreter\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the value to the TYPE of the result")
                 # a pointer result takes what a pointer place takes (stored): a pointer of its TYPE or 0, a number as an address candidate (LMX_semantics 11.3), never an Array as
                 # the address of its first element
                 if: Interpreter\state_type_to_int\pointered(state type) != 0
@@ -6996,6 +7087,10 @@ immutable:
                     else:
                         Interpreter\state_value_type_to_int\truncated(state result type)
                     ---
+                # a `bool` result is 1 where the value is not 0 (C99 6.3.1.2), never the low byte of it
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(state\arena) && result\magnitude != 0ULL
+                    result\magnitude := 1ULL
+                    result\negative := 0
                 ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(state\arena type result\negative result\magnitude)
                 Static\arena_type_bits_result_to_int\stored(state\arena type bits result)
                 result\type := type
@@ -8479,6 +8574,13 @@ immutable:
                         ---
                     at := at + 1U
                 return: 0
+            # 1 where the input at position of group is an Array of char: its operand is then a name key of a sys operator (LMX_semantics 3.4)
+            char_array:
+                arena :@KernelArena state\arena
+                type :@KernelLmx Interpreter\state_group_position_to_ref_lmx\input_array(state group position)
+                if: type = 0 || Interpreter\state_type_to_ref_lmx\element(state type) != Literal\arena_spelled\system(arena "char")
+                    return: 0
+                return: 1
         ---
         state_group_position_to_ref_lmx:
             state :@InterpreterState
@@ -8506,6 +8608,39 @@ immutable:
                                 return: type
                             seen := seen + 1U
                         ---
+                    at := at + 1U
+                return: 0
+        ---
+        # A NAME KEY written as a text (LMX_semantics 3.4): an Array of keytype, the TYPE of the operand, that holds the bytes of the text at slot with the length the text has
+        # (not a measure to its first zero byte). 0 where the cell at slot holds no text as written
+        state_name_key_to_ref_byte:
+            state :@InterpreterState
+            slot :@@
+            keytype :@KernelLmx
+            return: @byte
+            text_as_written:
+                arena :@KernelArena state\arena
+                if: keytype = 0 || Printer\arena_place\field(arena slot) = Printer\field\atom || slot@ = 0
+                    return: 0
+                held :@byte (cast: (@byte) slot@)
+                holding :@KernelTypeFields (cast: (@KernelTypeFields) (Records\value\type_of(held))\storage)
+                if: holding\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                text :@KernelLmx (cast: (@KernelLmx) held)
+                return: Interpreter\state_type_source_count_to_ref_byte\filled(state keytype (cast: (@byte) text\storage) length(text))
+        ---
+        # the bytes of a name key (LMX_semantics 3.4): 1 where one of them is 0, which no key holds; the key's own length is counted, never a measure to its first zero byte
+        state_key_bytes_to_int:
+            state :@InterpreterState
+            key :@KernelLmx
+            return: int
+            holds_zero:
+                bytes :@char (cast: (@char) key\storage)
+                count :size_t length(key)
+                at :size_t 0U
+                while: at < count
+                    if: bytes[at] = 0
+                        return: 1
                     at := at + 1U
                 return: 0
         ---

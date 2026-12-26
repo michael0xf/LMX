@@ -815,6 +815,7 @@ immutable:
                 # their one list): a text translated while the product runs may call any of them, and only what the product carries can be called
                 # (the unit of `sys.translate`, a Structure selected out of the running program, is a text and no product: it carries nothing)
                 if: (state\code_root = 0 || state\code_root\parent = 0) && Unit\arena_root_to_int\machine(arena root) != 0
+                    state\keys_wide := 1
                     at_module :size_t 0U
                     while: Walk\size_t_to_ref_char\carried(at_module) != 0
                         word_of :@char Walk\size_t_to_ref_char\carried(at_module)
@@ -956,6 +957,7 @@ immutable:
                 # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry reads the graph, so
                 # that it may put methods on the work list, which are written before the next entry
                 while: 1 = 1
+                    state\prototype_texts := as_prototypes
                     # all is written: the methods whose address is taken and which read the graph get their entries now, which may put more on the work list
                     if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count
                         if: state\by_address_count != 0U && Unit\state_sinks_to_int\addressed(state gnodes entry_kind groups gbound) != 0
@@ -1125,6 +1127,12 @@ immutable:
                         as_prototypes[groups] := (cast: (char) left_out)
                         groups := groups + 1U
                         state\unit := sink
+                        # the TYPE words of the header are looked up from the method itself: no body of a prototype was read before it
+                        if: left_out != 0
+                            state\method := node
+                            state\group := group
+                            state\list := node
+                            state\index := 0U
                         if: Unit\state_holder_key_to_int\data(state group groupkey) != 0
                             return: 1
                     state\unit := (cast: (@LowerText) gsinks[g])
@@ -1142,6 +1150,17 @@ immutable:
                     LowerOut\text_lmx_to_int\add(made Names\arena_address\lookup(arena (cast: (@) node)))
                     state\method := node
                     state\group := group
+                    # A PROTOTYPE IS A HEADER, and the body of its method is not read: of all that a body tells, a call needs one thing, whether the method is handed the graph, and
+                    # the row by which the product calls it says that (KernelNativeRow takes). What the method calls in its turn is compiled already with it
+                    row_takes :int -1
+                    if: number_now >= state\prototyped_room
+                        wide_room :size_t number_now * 2U + 256U
+                        widened_marks :@ Walk\address_size_to_ref\wider((cast: (@) state\prototyped) state\prototyped_room wide_room)
+                        if: widened_marks = 0
+                            return: 1
+                        state\prototyped := (cast: (@char) widened_marks)
+                        state\prototyped_room := wide_room
+                    state\prototyped[number_now] := (cast: (char) left_out)
                     if: left_out != 0
                         named :@LowerText LowerOut\to_ref_text\new()
                         if: named = 0 || Walk\state_module_text_to_int\printed(state top named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0
@@ -1149,6 +1168,7 @@ immutable:
                         if: Walk\state_group_text_to_int\chain(state group named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0 || Walk\state_node_text_to_int\written(state node named) != 0
                             return: 1
                         c_name :@char L1CName\name(0, 0U, 0U, named\bytes, named\used)
+                        row_takes := NativeRows\bytes_count_to_int\takes(named\bytes named\used)
                         LowerOut\text_to_int\release(named)
                         if: c_name = 0
                             return: 1
@@ -1156,10 +1176,17 @@ immutable:
                         LowerOut\text_word_to_int\add((cast: (@LowerText) gsinks[g]) c_name)
                         LowerOut\text_char_to_int\put((cast: (@LowerText) gsinks[g]) '\n')
                         Memory\address\free(c_name)
-                    state\declarations_of := number_now
-                    outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
-                    state\declarations_of := 0U
-                    if: outcome = 0
+                    outcome :int 0
+                    if: row_takes >= 0
+                        state\writing := number_now
+                        if: (row_takes & 1) != 0 && Walk\state_to_int\reading(state) != 0
+                            return: 1
+                        state\writing := 0U
+                    else:
+                        state\declarations_of := number_now
+                        outcome := Unit\state_list_key_to_int\visit(state node made\bytes 0U)
+                        state\declarations_of := 0U
+                    if: outcome = 0 && row_takes < 0
                         state\writing := number_now
                         diagnosed :size_t length(state\refused) + length(state\unwritten)
                         outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
@@ -1195,7 +1222,7 @@ immutable:
                             member :@KernelLmx (cast: (@KernelLmx) gnodes[holed])
                             number :size_t 1U
                             while: number < state\reads_graph_room && heading = 0
-                                if: state\reads_graph[number] != 0 && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member) && (cast: (@byte) state\reach_bound[number - 1U]) = (cast: (@byte) gbound[holed])
+                                if: state\reads_graph[number] != 0 && state\prototyped[number] = as_prototypes[holed] && (cast: (@byte) ((cast: (@KernelLmx) state\reach[number - 1U])\parent)) = (cast: (@byte) member) && (cast: (@byte) state\reach_bound[number - 1U]) = (cast: (@byte) gbound[holed])
                                     heading := 1
                                 number := number + 1U
                         # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
@@ -1226,6 +1253,7 @@ immutable:
                         stood := stood + 1U
                 Memory\address\free(entry_kind)
                 Memory\address\free(as_prototypes)
+                state\prototype_texts := 0
                 LowerOut\text_to_int\release(own_paths)
                 LowerOut\text_to_int\release(kernel_paths)
                 # the groups put together by module: those outside a named branch as they stand; after them, under the group `os:`,
@@ -1545,9 +1573,144 @@ immutable:
                         return: 2
                     Memory\address\free(c_name)
                     number := number + 1U
+                if: state\keys_wide != 0 && Unit\state_to_int_keys\keyed(state) != 0
+                    return: 2
                 # the keys of the calls of C follow the names, each line begins with `!`
                 if: state\c_keys != 0 && state\c_keys\used != 0U && LowerOut\text_bytes_count_to_int\add(names state\c_keys\bytes state\c_keys\used) != 0
                     return: 2
+                return: 0
+        ---
+        # THE CALLS OF C OF THE METHODS THAT THE PRODUCT DOES NOT REACH. A Structure that is called by its machine code alone, made while the product runs, is reached by no call of
+        # the product, and its calls of C need their wrappers all the same (tests/sljit_emit.lm2, SljitForeign). Every such method outside the kernel is written as the others are,
+        # into a text that is thrown away: only the keys stay. This is the last step of the walk; a method that cannot be written says nothing here, it will say it to who translates it
+        state_to_int_keys:
+            state :@WalkState
+            return: int
+            # 0, or 1 where memory is short
+            keyed:
+                arena :@KernelArena state\arena
+                refused :@KernelLmx state\refused
+                unwritten :@KernelLmx state\unwritten
+                taken :@char state\taken
+                taken_size :size_t state\taken_size
+                compared :@KernelLmx state\compared_text
+                root :@KernelLmx 0
+                if: state\reach_count != 0U
+                    root := (cast: (@KernelLmx) state\reach[0])
+                while: root != 0 && root\parent != 0
+                    root := root\parent
+                # the text of the kernel is left out: its calls of C are its own. What stands behind it, the packages and the program, may be translated while running
+                at :size_t arena\kernel_end
+                if: at = 0U
+                    at := arena\system_end
+                if: root = 0 || at = 0U
+                    return: 0
+                state\refused := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+                state\unwritten := RuntimeRecords\arena_parent_count\create_array(arena 0 0U)
+                if: state\refused = 0 || state\unwritten = 0
+                    return: 1
+                done :size_t state\reach_count
+                state\keys_wide := 2
+                cells :@@ (cast: (@@) root\storage)
+                while: at < length(root)
+                    if: Unit\state_slot_to_int\member(state cells + at) != 0 && Unit\state_holder_to_int_methods\gathered(state (cast: (@KernelLmx) cells[at])) != 0
+                        return: 1
+                    at := at + 1U
+                while: done < state\reach_count
+                    node :@KernelLmx (cast: (@KernelLmx) state\reach[done])
+                    bound :@KernelLmx state\reach_bound[done]
+                    done := done + 1U
+                    group :@KernelLmx node\parent
+                    state\method := node
+                    # what those methods reach may be the kernel's; a group with an automatic TYPE is written for a call and has none here
+                    if: group = 0 || bound != 0 || Walk\state_node_root_to_int\kernel_cell(state node) != 0 || Walk\state_auto_to_ref_lmx\of_group(state group) != 0
+                        continue
+                    # an include: inside a module goes into the product with a method of that module alone, and without its header a wrapper is no C
+                    if: Unit\state_node_to_int_header\given(state node) = 0
+                        continue
+                    state\target := 0
+                    if: Unit\arena_lmx_to_ref_lmx\os_branch(arena node) != 0
+                        state\target := Unit\arena_lmx_to_ref_lmx\target(arena node)
+                    members :@@ (cast: (@@) group\storage)
+                    member :size_t 0U
+                    while: member < length(group) && members[member] != (cast: (@) node)
+                        member := member + 1U
+                    if: member = length(group)
+                        continue
+                    state\group := group
+                    state\unit := LowerOut\to_ref_text\new()
+                    if: state\unit = 0
+                        return: 1
+                    Unit\state_slot_key_to_int\block(state members + member "")
+                    LowerOut\text_to_int\release(state\unit)
+                    state\unit := 0
+                state\target := 0
+                state\method := 0
+                state\group := 0
+                state\callee := 0
+                state\refused := refused
+                state\unwritten := unwritten
+                state\taken := taken
+                state\taken_size := taken_size
+                state\compared_text := compared
+                return: 0
+        ---
+        state_node_to_int_header:
+            state :@WalkState
+            node :@KernelLmx
+            return: int
+            # 1 where every include: line above node, below the root, is in the product: its holder stands above a group that the unit has written
+            given:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx node\parent
+                while: holder != 0 && holder\parent != 0
+                    lines :@LowerText LowerOut\to_ref_text\new()
+                    if: lines = 0
+                        return: 0
+                    failed :int UnitDeclarations\arena_holder_out_to_int\lines(arena holder lines)
+                    has :size_t lines\used
+                    LowerOut\text_to_int\release(lines)
+                    if: failed != 0
+                        return: 0
+                    if: has != 0U
+                        met :int 0
+                        at :size_t 0U
+                        while: met = 0 && at < state\written_group_count
+                            above :@KernelLmx (cast: (@KernelLmx) state\written_groups[at])
+                            at := at + 1U
+                            while: above != 0 && above != holder
+                                above := above\parent
+                            if: above != 0
+                                met := 1
+                        if: met = 0
+                            return: 0
+                    holder := holder\parent
+                return: 1
+        ---
+        state_holder_to_int_methods:
+            state :@WalkState
+            holder :@KernelLmx
+            return: int
+            # every method below holder, in groups at any depth, is put on the work list; 0, or 1 where memory is short
+            gathered:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    # the rule of the walk of the whole tree (state_holder_key_to_int methods): a member that holds methods is a group, any other is a method
+                    if: Unit\state_slot_to_int\member(state slot) = 0
+                        continue
+                    if: Unit\state_slot_to_int\nested(state slot) != 0
+                        if: Unit\state_holder_to_int_methods\gathered(state (cast: (@KernelLmx) slot@)) != 0
+                            return: 1
+                        continue
+                    state\callee := (cast: (@KernelLmx) slot@)
+                    outcome :int Walk\state_to_int\reached(state)
+                    state\callee := 0
+                    if: outcome != 0
+                        return: 1
                 return: 0
         ---
         state_sinks_to_int:
@@ -1593,7 +1756,8 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     g := 0U
-                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) Walk\method_group_to_ref_lmx\of(state method)) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
+                    # the prototypes of a group and the bodies of it that the unit holds are two texts, each with the formals of its own functions
+                    while: g < groups && (entry_kind[g] != 0 || state\prototype_texts[g] != state\prototyped[n] || (cast: (@byte) gnodes[g]) != (cast: (@byte) Walk\method_group_to_ref_lmx\of(state method)) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
                         g := g + 1U
                     group_of[n] := g
                     if: g < groups && n < state\reads_graph_room && state\reads_graph[n] != 0

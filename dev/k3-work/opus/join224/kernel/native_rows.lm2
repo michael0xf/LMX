@@ -361,12 +361,17 @@ immutable:
             # 1 where a table of this product has a row of the path; also where the product has no row at all, and nothing is known of what is built. A method of the kernel
             # that was built with the program stands in the program's table under its own path; the paths of the program's modules begin with `lm_program__`
             known:
+                if: ((cast: (@size_t) c.lm_native_row_count))@ + ((cast: (@size_t) c.lm_program_row_count))@ = 0U
+                    return: 1
+                return: (cast: (int) (takes(bytes count) >= 0))
+            # what the C function of the method at the path takes beside its signature (KernelNativeRow takes); -1 where no row of this product has the path
+            takes:
                 kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
                 kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
                 program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
                 total :size_t kernel_count + ((cast: (@size_t) c.lm_program_row_count))@
                 if: total = 0U
-                    return: 1
+                    return: -1
                 at :size_t 0U
                 while: at < total
                     row :@c.lm_native_row kernel + at
@@ -380,8 +385,8 @@ immutable:
                     while: same < count && path[same] = bytes[same]
                         same := same + 1U
                     if: same = count && path[same] = 0
-                        return: 1
-                return: 0
+                        return: (cast: (int) row\takes)
+                return: -1
         ---
         arena_method_number:
             arena :@KernelArena
@@ -655,6 +660,9 @@ immutable:
                     cut :size_t 0U
                     while: cut < measured && one\key[cut] != ' '
                         cut := cut + 1U
+                    # a row of a call under a cast is taken only where no place of the text takes the value (below)
+                    if: one\key[0] = '('
+                        continue
                     if: (cut = 4U && Memory\left_right_count\compare(one\key "void" 4U) = 0) || measured - cut != key\used - 2U || Memory\left_right_count\compare(one\key + cut key\bytes + 1U key\used - 2U) != 0
                         continue
                     if: taken_by != 0
@@ -663,6 +671,26 @@ immutable:
                     taken_by := one
                 if: flow = Interpreter\flows\next && result[0] = '*'
                     found := taken_by
+                if: flow = Interpreter\flows\next && result[0] = '*' && found = 0
+                    # under a cast alone: where the text casts it to one TYPE, that is what the value is here too
+                    number := 0U
+                    several :int 0
+                    while: rows[number]\name != 0
+                        under_cast :@KernelCRow rows + number
+                        number := number + 1U
+                        if: under_cast\key[0] != '(' || Memory\text\measure(under_cast\name) != length(name) - 2U || Memory\left_right_count\compare(under_cast\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                            continue
+                        whole_size :size_t Memory\text\measure(under_cast\key)
+                        closed :size_t 0U
+                        while: closed < whole_size && under_cast\key[closed] != ' '
+                            closed := closed + 1U
+                        if: whole_size - closed != key\used - 2U || Memory\left_right_count\compare(under_cast\key + closed key\bytes + 1U key\used - 2U) != 0
+                            continue
+                        if: found != 0
+                            several := 1
+                        found := under_cast
+                    if: several != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "a call of C whose value the program's text takes in two TYPEs: which of them here the interpreter cannot tell")
                 if: flow = Interpreter\flows\next && found = 0 && result[0] != '*'
                     other :size_t 0U
                     alike :size_t 0U
@@ -732,11 +760,13 @@ immutable:
             # the value of a call of C that was taken, from the place its thunk wrote: the TYPE is the first word of the row's key (tail), slot unused
             c_read:
                 arena :@KernelArena state\arena
+                if: result[0] = '('
+                    result := result + 1U
                 stars :size_t 0U
                 while: tail != 0 && result[stars] = '@'
                     stars := stars + 1U
                 length_of :size_t 0U
-                while: result[stars + length_of] != ' ' && result[stars + length_of] != 0
+                while: result[stars + length_of] != ' ' && result[stars + length_of] != ')' && result[stars + length_of] != 0
                     length_of := length_of + 1U
                 base :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena result + stars length_of))
                 if: base != 0 && stars != 0U

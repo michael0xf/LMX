@@ -1,0 +1,178 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<fcntl.h>"
+include: "<sys/wait.h>"
+include: "<sys/resource.h>"
+
+# THE SEARCH FOR A TEXT WHOSE COST GROWS FASTER THAN ITS LENGTH (cloud-opus-3). A number gives a head, a unit of one to four words of the grammar, a middle, a closer and a tail; the unit (and the
+# closer) stand n times, for n = CO3_TIMES, twice and four times that. Each reading runs in a copy of the process with a limit of time and of memory, and tells its milliseconds and its greatest memory.
+Grow:
+    import: @layout
+    ShapeDoor:
+        bytes :@char
+        size :size_t
+        return: int
+    Judge :: @ShapeDoor
+    parts:
+        # five texts: head, unit, middle, closer, tail
+        parts :@@LowerText
+        times :size_t
+        return: @LowerText
+        joined:
+            made :@LowerText LowerOut\to_ref_text\new()
+            LowerOut\text_bytes_count_to_int\add(made parts[0]\bytes parts[0]\used)
+            k :size_t 0U
+            while: k < times
+                LowerOut\text_bytes_count_to_int\add(made parts[1]\bytes parts[1]\used)
+                k := k + 1U
+            LowerOut\text_bytes_count_to_int\add(made parts[2]\bytes parts[2]\used)
+            k := 0U
+            while: k < times
+                LowerOut\text_bytes_count_to_int\add(made parts[3]\bytes parts[3]\used)
+                k := k + 1U
+            LowerOut\text_bytes_count_to_int\add(made parts[4]\bytes parts[4]\used)
+            return: made
+    ---
+    random_parts:
+        seed :@ulonglong
+        parts :@@LowerText
+        # one to `most` words added to the part `at`
+        at :size_t
+        most :size_t
+        words:
+            count :size_t 1U + Spoil\pick\below(seed most)
+            while: count != 0U
+                count := count - 1U
+                kind :size_t Spoil\pick\below(seed 4U)
+                if: kind = 0U
+                    LowerOut\text_word_to_int\add(parts[at] "a")
+                    continue
+                if: kind = 1U
+                    LowerOut\text_word_to_int\add(parts[at] " ")
+                    continue
+                word :@char Spoil\word\spelled(Spoil\pick\below(seed 90U))
+                if: word = 0
+                    LowerOut\text_word_to_int\add(parts[at] "\n")
+                    continue
+                LowerOut\text_word_to_int\add(parts[at] word)
+                c.free(word)
+    ---
+    trial:
+        bytes :@char
+        size :size_t
+        judge :@Judge
+        # milliseconds and MiB
+        took :@int
+        held :@int
+        return: int
+        # 0 done; 14 the limit of time; 11 a fall (with CO3_STACK most often the end of the stack); another number: the state that wait4 gives
+        run:
+            c.fflush(c.NULL)
+            started :uint64_t Platform\uint64_t\read()
+            child :int c.fork()
+            if: child = 0
+                limit :c.rlimit_t sys.c\zero(c.rlimit_t)
+                limit\rlim_cur := 3221225472ULL
+                limit\rlim_max := 3221225472ULL
+                c.setrlimit(c.RLIMIT_AS @limit)
+                # a small stack shows at a thousand levels the recursion that a stack of 8 MiB shows at thirty thousand
+                stack :ulonglong Spoil\word_or\number("CO3_STACK" 0ULL)
+                if: stack != 0ULL
+                    limit\rlim_cur := stack * 1024ULL
+                    limit\rlim_max := stack * 1024ULL
+                    c.setrlimit(c.RLIMIT_STACK @limit)
+                null_file :int c.open("/dev/null" c.O_WRONLY)
+                c.dup2(null_file 1)
+                c.dup2(null_file 2)
+                judge(bytes size)
+                c._exit(0)
+            state :int 0
+            used :c.rusage_t sys.c\zero(c.rusage_t)
+            c.wait4(child @state 0 @used)
+            took@ := (cast: (int) (Platform\uint64_t\read() - started))
+            held@ := (cast: (int) (used\ru_maxrss / 1024))
+            return: state
+    ---
+    number:
+        number :ulonglong
+        times :size_t
+        judge :@Judge
+        return: int
+        # a line is said where the cost grows faster: GROW <number> <ms> <ms> <ms> | <MiB> <MiB> <MiB> | <ends> | the parts
+        search:
+            seed :ulonglong number * 0xD1342543DE82EF95ULL + 77ULL
+            parts :[5]@LowerText
+            k :size_t 0U
+            while: k < 5U
+                parts[k] := LowerOut\to_ref_text\new()
+                k := k + 1U
+            shape :size_t Spoil\pick\below(@seed 4U)
+            if: shape != 0U
+                LowerOut\text_word_to_int\add(parts[0] "x: a")
+            if: shape = 2U
+                Grow\random_parts\words(@seed @parts[0] 0U 2U)
+            Grow\random_parts\words(@seed @parts[0] 1U 4U)
+            if: Spoil\pick\below(@seed 2U) = 0U
+                Grow\random_parts\words(@seed @parts[0] 2U 1U)
+            if: Spoil\pick\below(@seed 2U) = 0U
+                if: Spoil\pick\below(@seed 2U) = 0U
+                    # the closers of the brackets of the unit, the last one first
+                    j :size_t parts[1]\used
+                    while: j != 0U
+                        j := j - 1U
+                        letter :char parts[1]\bytes[j]
+                        if: letter = '('
+                            LowerOut\text_word_to_int\add(parts[3] ")")
+                        if: letter = '['
+                            LowerOut\text_word_to_int\add(parts[3] "]")
+                        if: letter = '{'
+                            LowerOut\text_word_to_int\add(parts[3] "}")
+                else:
+                    Grow\random_parts\words(@seed @parts[0] 3U 2U)
+            took :[3]int
+            held :[3]int
+            ends :[3]int
+            grown :int 0
+            k := 0U
+            while: k < 3U
+                text :@LowerText Grow\parts\joined(@parts[0] (times << k))
+                took[k] := 0
+                held[k] := 0
+                ends[k] := 0
+                ends[k] := Grow\trial\run(text\bytes text\used judge @took[k] @held[k])
+                LowerOut\text_to_int\release(text)
+                k := k + 1U
+                if: ends[k - 1U] != 0
+                    grown := 1
+                    break
+            # CO3_FALLS: only what falls is told, not what is slow
+            if: Platform\name\environment("CO3_FALLS") != 0 && (grown = 0 || ends[k - 1U] = 14)
+                grown := 0
+                took[2] := 0
+                held[2] := held[0]
+            # twice the text: more than 2.8 times the time or the memory, where they are large enough to be told from noise
+            if: grown = 0 && ((took[2] > 60 && took[2] * 10 > took[1] * 28) || (held[2] - held[0] > 40 && (held[2] - held[0]) * 10 > (held[1] - held[0] + 1) * 38))
+                grown := 1
+            if: grown != 0
+                c.printf("GROW %llu %d %d %d | %d %d %d | %d %d %d |" number took[0] took[1] took[2] held[0] held[1] held[2] ends[0] ends[1] ends[2])
+                k := 0U
+                while: k < 5U
+                    c.printf(" <")
+                    j :size_t 0U
+                    while: j < parts[k]\used
+                        if: parts[k]\bytes[j] = '\n'
+                            c.printf("\\n")
+                        else:
+                            c.putchar((cast: (int) parts[k]\bytes[j]))
+                        j := j + 1U
+                    c.printf(">")
+                    k := k + 1U
+                c.printf("\n")
+                c.fflush(c.stdout)
+            k := 0U
+            while: k < 5U
+                LowerOut\text_to_int\release(parts[k])
+                k := k + 1U
+            return: grown

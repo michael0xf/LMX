@@ -10,6 +10,7 @@ include: "<signal.h>"
 #   CO3_FILES   the file with the paths of the corpus, one a line           CO3_FROM, CO3_COUNT   the numbers of the texts
 #   CO3_LIMIT   the greatest length of a name or a run (40000)              CO3_SECONDS   the time a text may take; then the process ends by SIGALRM (20)
 #   CO3_AT      the file that holds the number of the text being read       CO3_WRITE   with it the text of CO3_FROM is written there and not read
+#   CO3_TIMES   with it the numbers are those of grow.lm2: texts of one unit that stands so many times, twice and four times that
 #   CO3_SHRINK  with it the text of CO3_TEXT, or of the number CO3_FROM, is made shorter (shrink.lm2) and written there
 #   CO3_TEXT    instead of the numbers: one file, read as it is             CO3_SHOW   with it the graph is printed as sys.toLmx writes it
 # Standard output, one line for each text that is not as it should be, and the counts at the end:
@@ -17,17 +18,6 @@ include: "<signal.h>"
 # Exit: 0 every text was built into a graph or refused by words; 1 a BAD line was written; 2 no corpus or no memory.
 Door1:
     import: @layout
-    word_or:
-        name :@char
-        otherwise :ulonglong
-        return: ulonglong
-        # the number that a word of the environment holds
-        number:
-            word :@char Platform\name\environment(name)
-            if: word = 0
-                return: otherwise
-            return: c.strtoull(word 0 10)
-    ---
     paths:
         list :@char
         count :@size_t
@@ -120,6 +110,9 @@ Door1:
                 Document\document\close(refusal)
                 return: answer
             counts[1024] := counts[1024] + 1U
+            # 4: the reading alone, for grow.lm2
+            if: show = 4
+                return: 0
             written :@KernelLmx 0
             failing :@KernelLmx 0
             failed :int Writer\arena_structure_to_int\refusal(arena graph @written @failing 1)
@@ -167,8 +160,8 @@ Door1:
         return: int
         judged:
             counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
-            c.alarm((cast: (uint) Door1\word_or\number("CO3_SECONDS" 20ULL)))
-            answer :int Door1\text\passed(bytes size 0ULL counts 0)
+            c.alarm((cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door1\text\passed(bytes size 0ULL counts (cast: (int) Spoil\word_or\number("CO3_SHOW" 0ULL)))
             c.free(counts)
             return: answer
     ---
@@ -198,8 +191,8 @@ Door1:
         counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
         if: counts = 0
             return: 2
-        seconds :uint (cast: (uint) Door1\word_or\number("CO3_SECONDS" 20ULL))
-        show :int (cast: (int) Door1\word_or\number("CO3_SHOW" 0ULL))
+        seconds :uint (cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL))
+        show :int (cast: (int) Spoil\word_or\number("CO3_SHOW" 0ULL))
         one :@char Platform\name\environment("CO3_TEXT")
         size :size_t 0U
         if: one != 0
@@ -223,9 +216,17 @@ Door1:
         paths :@@char Door1\paths\read(list @files)
         if: paths = 0 || files = 0U
             return: 2
-        from :ulonglong Door1\word_or\number("CO3_FROM" 1ULL)
-        count :ulonglong Door1\word_or\number("CO3_COUNT" 1ULL)
-        limit :size_t (cast: (size_t) Door1\word_or\number("CO3_LIMIT" 40000ULL))
+        from :ulonglong Spoil\word_or\number("CO3_FROM" 1ULL)
+        count :ulonglong Spoil\word_or\number("CO3_COUNT" 1ULL)
+        limit :size_t (cast: (size_t) Spoil\word_or\number("CO3_LIMIT" 40000ULL))
+        times :size_t (cast: (size_t) Spoil\word_or\number("CO3_TIMES" 0ULL))
+        if: times != 0U
+            found :int 0
+            while: count != 0ULL
+                count := count - 1ULL
+                if: Grow\number\search(from + count, times, @(Door1\judged\judged)) != 0
+                    found := 1
+            return: found
         write :@char Platform\name\environment("CO3_WRITE")
         at_path :@char Platform\name\environment("CO3_AT")
         at_file :@ 0

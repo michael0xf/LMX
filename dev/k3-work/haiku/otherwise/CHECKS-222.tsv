@@ -54,132 +54,132 @@ g0482/01b.lm2	STATEMENTS.tsv	отказ продолжение внутри ск
 g0482/02a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 g0482/02b.lm2	STATEMENTS.tsv	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	так	так	нет	-		Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	?
 g0482/03a.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
-g0482/03b.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-g0482/04a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+g0482/03b.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+g0482/04a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 g0482/04b.lm2	STATEMENTS.tsv	отказ отдельная скобка не задаёт индекс arr	отказ отдельная скобка не задаёт индекс arr	не написано	(ждёт)				Tool 11 return: takes one value; several are written as a group arr in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0508/01a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-g0508/01b.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g0525/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g0525/01b.lm2	STATEMENTS.tsv	отказ маркер уровня не может пропускать уровень	отказ маркер уровня не может пропускать уровень	так	(ждёт)				Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step	(ждёт)	(ждёт)	(ждёт)
-g0560/02a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-g0560/02b.lm2	STATEMENTS.tsv	отказ требуется соответствующая закрывающая скобка )	отказ требуется соответствующая закрывающая скобка )	так	(ждёт)				Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket	(ждёт)	(ждёт)	(ждёт)
-g0577/01a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-g0577/01b.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-g0577/02a.lm2	STATEMENTS.tsv	16	16	так	(ждёт)				16	16	(ждёт)	(ждёт)	(ждёт)
-g0577/02b.lm2	STATEMENTS.tsv	25	25	так	(ждёт)				25	25	(ждёт)	(ждёт)	(ждёт)
-g0577/03a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g0577/03b.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-g0577/04a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
+g0508/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+g0508/01b.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g0525/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g0525/01b.lm2	STATEMENTS.tsv	отказ маркер уровня не может пропускать уровень	отказ маркер уровня не может пропускать уровень	так	так	нет	-		Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step	?
+g0560/02a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
+g0560/02b.lm2	STATEMENTS.tsv	отказ требуется соответствующая закрывающая скобка )	отказ требуется соответствующая закрывающая скобка )	так	так	нет	-		Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket	?
+g0577/01a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+g0577/01b.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
+g0577/02a.lm2	STATEMENTS.tsv	16	16	так	так	нет	-		16	16	16	16	так
+g0577/02b.lm2	STATEMENTS.tsv	25	25	так	так	нет	-		25	25	25	25	так
+g0577/03a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g0577/03b.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+g0577/04a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
 g0577/04b.lm2	STATEMENTS.tsv	отказ при завершении тела значение не возвращено	отказ при завершении тела значение не возвращено	иначе	(ждёт)				собран без запуска	нет ответа a call of a post was not made: a call that gives no value is used as a value	(ждёт)	(ждёт)	(ждёт)
-g0577/05a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
+g0577/05a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
 g0577/05b.lm2	STATEMENTS.tsv	отказ у вызова нет описания результата в DATA	отказ у вызова нет описания результата в DATA	не написано	(ждёт)				Tool 11 return: value in a method whose group describes no result return in Sum\get L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: with a value where the group describes no result is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 g0596/01a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0	(ждёт)	(ждёт)	(ждёт)
 g0596/01b.lm2	STATEMENTS.tsv	3	3	иначе	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-g0621/01a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-g0621/01b.lm2	STATEMENTS.tsv	отказ в отключённой структуре требуется парная скобка )	отказ в отключённой структуре требуется парная скобка )	так	(ждёт)				Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket	(ждёт)	(ждёт)	(ждёт)
-g0621/02a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-g0621/02b.lm2	STATEMENTS.tsv	отказ нет чистой закрывающей границы блочного комментария	отказ нет чистой закрывающей границы блочного комментария	так	(ждёт)				Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block	(ждёт)	(ждёт)	(ждёт)
-g0653/01a.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
+g0621/01a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+g0621/01b.lm2	STATEMENTS.tsv	отказ в отключённой структуре требуется парная скобка )	отказ в отключённой структуре требуется парная скобка )	так	так	нет	-		Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket	?
+g0621/02a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+g0621/02b.lm2	STATEMENTS.tsv	отказ нет чистой закрывающей границы блочного комментария	отказ нет чистой закрывающей границы блочного комментария	так	так	нет	-		Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block	?
+g0653/01a.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
 g0653/01b.lm2	STATEMENTS.tsv	отказ в Doc нет поля count	отказ в Doc нет поля count	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. count in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0653/02a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-g0653/02b.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g0653/03a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-g0653/03b.lm2	STATEMENTS.tsv	отказ фигурная скобка } без пары	отказ фигурная скобка } без пары	так	(ждёт)				Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace	(ждёт)	(ждёт)	(ждёт)
+g0653/02a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+g0653/02b.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g0653/03a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
+g0653/03b.lm2	STATEMENTS.tsv	отказ фигурная скобка } без пары	отказ фигурная скобка } без пары	так	так	нет	-		Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace	?
 g0690/01a.lm2	STATEMENTS.tsv	2	2	иначе	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-g0690/01b.lm2	STATEMENTS.tsv	отказ скобка ) без пары внутри Mix	отказ скобка ) без пары внутри Mix	так	(ждёт)				Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	(ждёт)	(ждёт)	(ждёт)
+g0690/01b.lm2	STATEMENTS.tsv	отказ скобка ) без пары внутри Mix	отказ скобка ) без пары внутри Mix	так	так	нет	-		Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	?
 g0710/01a.lm2	STATEMENTS.tsv	14	14	иначе	(ждёт)				Tool 11 the local is read before anything gives it a value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value	(ждёт)	(ждёт)	(ждёт)
-g0710/01b.lm2	STATEMENTS.tsv	отказ число значений и мест группового присваивания различно	отказ число значений и мест группового присваивания различно	так	(ждёт)				Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	(ждёт)	(ждёт)	(ждёт)
-g0710/02a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
+g0710/01b.lm2	STATEMENTS.tsv	отказ число значений и мест группового присваивания различно	отказ число значений и мест группового присваивания различно	так	так	нет	-		Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	?
+g0710/02a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 g0710/02b.lm2	STATEMENTS.tsv	отказ у сложения отсутствует числовой правый операнд	отказ у сложения отсутствует числовой правый операнд	не написано	(ждёт)				Tool 15 A group that holds several values here is not written yet. x in Probe\run	нет ответа a call of a post was not made: a group of several expressions has no one value	(ждёт)	(ждёт)	(ждёт)
-g0728/01a.lm2	STATEMENTS.tsv	21	21	так	(ждёт)				21	21	(ждёт)	(ждёт)	(ждёт)
-g0728/01b.lm2	STATEMENTS.tsv	12	12	так	(ждёт)				12	12	(ждёт)	(ждёт)	(ждёт)
-g0728/02a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+g0728/01a.lm2	STATEMENTS.tsv	21	21	так	так	нет	-		21	21	21	21	так
+g0728/01b.lm2	STATEMENTS.tsv	12	12	так	так	нет	-		12	12	12	12	так
+g0728/02a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 g0728/02b.lm2	STATEMENTS.tsv	отказ адрес места ptr имеет тип @@int вместо @int	отказ адрес места ptr имеет тип @@int вместо @int	не написано	(ждёт)				Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @int	(ждёт)	(ждёт)	(ждёт)
 g0728/03a.lm2	STATEMENTS.tsv	11	11	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 g0728/03b.lm2	STATEMENTS.tsv	10	10	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0766/01a.lm2	STATEMENTS.tsv	26	26	так	(ждёт)				26	26	(ждёт)	(ждёт)	(ждёт)
-g0766/01b.lm2	STATEMENTS.tsv	20	20	так	(ждёт)				20	20	(ждёт)	(ждёт)	(ждёт)
+g0766/01a.lm2	STATEMENTS.tsv	26	26	так	так	нет	-		26	26	26	26	так
+g0766/01b.lm2	STATEMENTS.tsv	20	20	так	так	нет	-		20	20	20	20	так
 g0771/01a.lm2	STATEMENTS.tsv	5	5	не написано	(ждёт)				TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 g0771/01b.lm2	STATEMENTS.tsv	4	4	не написано	(ждёт)				TinyCC 1 bin/lmx.c:106369: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0810/01a.lm2	STATEMENTS.tsv	85	85	так	(ждёт)				85	85	(ждёт)	(ждёт)	(ждёт)
-g0810/01b.lm2	STATEMENTS.tsv	105	105	так	(ждёт)				105	105	(ждёт)	(ждёт)	(ждёт)
-g0834/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g0834/01b.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-g0834/02a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+g0810/01a.lm2	STATEMENTS.tsv	85	85	так	так	нет	-		85	85	85	85	так
+g0810/01b.lm2	STATEMENTS.tsv	105	105	так	так	нет	-		105	105	105	105	так
+g0834/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g0834/01b.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+g0834/02a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 g0834/02b.lm2	STATEMENTS.tsv	отказ результат сложения не является адресуемым местом	отказ результат сложения не является адресуемым местом	не написано	(ждёт)				Tool 11 In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: an address of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0889/01a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-g0889/01b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-g0904/01a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-g0904/01b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+g0889/01a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+g0889/01b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
+g0904/01a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+g0904/01b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 g0941/01a.lm2	STATEMENTS.tsv	2	2	не написано	(ждёт)				Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	2	(ждёт)	(ждёт)	(ждёт)
 g0941/01b.lm2	STATEMENTS.tsv	отказ глубина указателя не может быть неуказанной	отказ глубина указателя не может быть неуказанной	не написано	(ждёт)				Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g0991/01a.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
-g0991/01b.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
+g0991/01a.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
+g0991/01b.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
 g1004/01a.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 g1004/01b.lm2	STATEMENTS.tsv	4	4	не написано	(ждёт)				TinyCC 1 bin/lmx.c:106366: error: expression expected before ':'	нет ответа a call of a post was not made: an index of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g1081/01a.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-g1081/01b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+g1081/01a.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+g1081/01b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 g1081/02a.lm2	STATEMENTS.tsv	11	11	не написано	(ждёт)				Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 g1081/02b.lm2	STATEMENTS.tsv	13	13	не написано	(ждёт)				Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g1081/03a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g1081/03b.lm2	STATEMENTS.tsv	отказ сразу после закрывающей кавычки нужна граница поля	отказ сразу после закрывающей кавычки нужна граница поля	так	(ждёт)				Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator	(ждёт)	(ждёт)	(ждёт)
+g1081/03a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g1081/03b.lm2	STATEMENTS.tsv	отказ сразу после закрывающей кавычки нужна граница поля	отказ сразу после закрывающей кавычки нужна граница поля	так	так	нет	-		Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator	?
 g1138/01a.lm2	STATEMENTS.tsv	8	8	иначе	(ждёт)				Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	(ждёт)	(ждёт)	(ждёт)
 g1138/01b.lm2	STATEMENTS.tsv	отказ для продолжения пути нужен указатель	отказ для продолжения пути нужен указатель	не написано	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare This kind of path step is not written yet. 3 in Probe\run	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	(ждёт)	(ждёт)	(ждёт)
-g1142/01a.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-g1142/01b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-g1142/02a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-g1142/02b.lm2	STATEMENTS.tsv	отказ неоднозначному имени x нужен номер вхождения	отказ неоднозначному имени x нужен номер вхождения	так	(ждёт)				Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	(ждёт)	(ждёт)	(ждёт)
-g1180/01a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
+g1142/01a.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+g1142/01b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+g1142/02a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+g1142/02b.lm2	STATEMENTS.tsv	отказ неоднозначному имени x нужен номер вхождения	отказ неоднозначному имени x нужен номер вхождения	так	так	нет	-		Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	?
+g1180/01a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
 g1180/01b.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	(ждёт)	(ждёт)	(ждёт)
-g1180/02a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g1180/02b.lm2	STATEMENTS.tsv	отказ не закрыта круглая скобка	отказ не закрыта круглая скобка	так	(ждёт)				Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	(ждёт)	(ждёт)	(ждёт)
-g1189/01a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
+g1180/02a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g1180/02b.lm2	STATEMENTS.tsv	отказ не закрыта круглая скобка	отказ не закрыта круглая скобка	так	так	нет	-		Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	?
+g1189/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 g1189/01b.lm2	STATEMENTS.tsv	отказ знаки : и = не образуют двустороннее присваивание	отказ знаки : и = не образуют двустороннее присваивание	не написано	(ждёт)				Tool 15 A statement that is a bare word is not written yet. x in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-g1189/02a.lm2	STATEMENTS.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-g1189/02b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-g1189/03a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-g1189/03b.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-g1225/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g1225/01b.lm2	STATEMENTS.tsv	отказ отсутствует граница исходной длины 4	отказ отсутствует граница исходной длины 4	так	(ждёт)				Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal	(ждёт)	(ждёт)	(ждёт)
-g1225/02a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
+g1189/02a.lm2	STATEMENTS.tsv	2	2	так	так	нет	-		2	2	2	2	так
+g1189/02b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+g1189/03a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+g1189/03b.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
+g1225/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g1225/01b.lm2	STATEMENTS.tsv	отказ отсутствует граница исходной длины 4	отказ отсутствует граница исходной длины 4	так	так	нет	-		Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal	?
+g1225/02a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
 g1225/02b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	(ждёт)	(ждёт)	(ждёт)
-g1256/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-g1256/01b.lm2	STATEMENTS.tsv	отказ == не является оператором LMX	отказ == не является оператором LMX	так	(ждёт)				Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	(ждёт)	(ждёт)	(ждёт)
-g1256/02a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-g1256/02b.lm2	STATEMENTS.tsv	отказ ::: не является оператором LMX	отказ ::: не является оператором LMX	так	(ждёт)				Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	(ждёт)	(ждёт)	(ждёт)
-m6394/01a.lm2	OPERATORS-218.tsv	51	51	так	(ждёт)				51	51	(ждёт)	(ждёт)	(ждёт)
-m6394/01b.lm2	OPERATORS-218.tsv	64	64	так	(ждёт)				64	64	(ждёт)	(ждёт)	(ждёт)
-m6440/01a.lm2	OPERATORS-218.tsv	35	35	так	(ждёт)				35	35	(ждёт)	(ждёт)	(ждёт)
-m6440/01b.lm2	OPERATORS-218.tsv	44	44	так	(ждёт)				44	44	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/01a.lm2	OPERATORS-218.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/01b.lm2	OPERATORS-218.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/02a.lm2	OPERATORS-218.tsv	13	13	так	(ждёт)				13	13	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/02b.lm2	OPERATORS-218.tsv	123	123	так	(ждёт)				123	123	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/03a.lm2	OPERATORS-218.tsv	22	22	так	(ждёт)				22	22	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/03b.lm2	OPERATORS-218.tsv	26	26	так	(ждёт)				26	26	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/04a.lm2	OPERATORS-218.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-o-basic0131/04b.lm2	OPERATORS-218.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-o-basic0345/01a.lm2	OPERATORS-218.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-o-basic0345/01b.lm2	OPERATORS-218.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-o-call0100/01a.lm2	OPERATORS-218.tsv	37	37	так	(ждёт)				37	37	(ждёт)	(ждёт)	(ждёт)
-o-call0100/01b.lm2	OPERATORS-218.tsv	39	39	так	(ждёт)				39	39	(ждёт)	(ждёт)	(ждёт)
-o-call0100/02a.lm2	OPERATORS-218.tsv	38	38	так	(ждёт)				38	38	(ждёт)	(ждёт)	(ждёт)
-o-call0100/02b.lm2	OPERATORS-218.tsv	53	53	так	(ждёт)				53	53	(ждёт)	(ждёт)	(ждёт)
-o-call0127/01a.lm2	OPERATORS-218.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-o-call0127/01b.lm2	OPERATORS-218.tsv	14	14	так	(ждёт)				14	14	(ждёт)	(ждёт)	(ждёт)
-o-call0127/02a.lm2	OPERATORS-218.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-o-call0127/02b.lm2	OPERATORS-218.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-o-sys0009/01a.lm2	OPERATORS-218.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-o-sys0009/01b.lm2	OPERATORS-218.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-o-sys0050/01a.lm2	OPERATORS-218.tsv	192	192	так	(ждёт)				192	192	(ждёт)	(ждёт)	(ждёт)
-o-sys0050/01b.lm2	OPERATORS-218.tsv	242	242	так	(ждёт)				242	242	(ждёт)	(ждёт)	(ждёт)
-o-sys0091/01a.lm2	OPERATORS-218.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-o-sys0091/01b.lm2	OPERATORS-218.tsv	42	42	так	(ждёт)				42	42	(ждёт)	(ждёт)	(ждёт)
-o-types0010/01a.lm2	OPERATORS-218.tsv	66	66	так	(ждёт)				66	66	(ждёт)	(ждёт)	(ждёт)
-o-types0010/01b.lm2	OPERATORS-218.tsv	66	66	так	(ждёт)				66	66	(ждёт)	(ждёт)	(ждёт)
-o-types0010/02a.lm2	OPERATORS-218.tsv	2	2	так	(ждёт)				2	2	(ждёт)	(ждёт)	(ждёт)
-o-types0010/02b.lm2	OPERATORS-218.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-o-types0069/01a.lm2	OPERATORS-218.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
+g1256/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+g1256/01b.lm2	STATEMENTS.tsv	отказ == не является оператором LMX	отказ == не является оператором LMX	так	так	нет	-		Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	?
+g1256/02a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+g1256/02b.lm2	STATEMENTS.tsv	отказ ::: не является оператором LMX	отказ ::: не является оператором LMX	так	так	нет	-		Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	?
+m6394/01a.lm2	OPERATORS-218.tsv	51	51	так	так	нет	-		51	51	51	51	так
+m6394/01b.lm2	OPERATORS-218.tsv	64	64	так	так	нет	-		64	64	64	64	так
+m6440/01a.lm2	OPERATORS-218.tsv	35	35	так	так	нет	-		35	35	35	35	так
+m6440/01b.lm2	OPERATORS-218.tsv	44	44	так	так	нет	-		44	44	44	44	так
+o-basic0131/01a.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
+o-basic0131/01b.lm2	OPERATORS-218.tsv	2	2	так	так	нет	-		2	2	2	2	так
+o-basic0131/02a.lm2	OPERATORS-218.tsv	13	13	так	так	нет	-		13	13	13	13	так
+o-basic0131/02b.lm2	OPERATORS-218.tsv	123	123	так	так	нет	-		123	123	123	123	так
+o-basic0131/03a.lm2	OPERATORS-218.tsv	22	22	так	так	нет	-		22	22	22	22	так
+o-basic0131/03b.lm2	OPERATORS-218.tsv	26	26	так	так	нет	-		26	26	26	26	так
+o-basic0131/04a.lm2	OPERATORS-218.tsv	7	7	так	так	нет	-		7	7	7	7	так
+o-basic0131/04b.lm2	OPERATORS-218.tsv	2	2	так	так	нет	-		2	2	2	2	так
+o-basic0345/01a.lm2	OPERATORS-218.tsv	3	3	так	так	нет	-		3	3	3	3	так
+o-basic0345/01b.lm2	OPERATORS-218.tsv	8	8	так	так	нет	-		8	8	8	8	так
+o-call0100/01a.lm2	OPERATORS-218.tsv	37	37	так	так	нет	-		37	37	37	37	так
+o-call0100/01b.lm2	OPERATORS-218.tsv	39	39	так	так	нет	-		39	39	39	39	так
+o-call0100/02a.lm2	OPERATORS-218.tsv	38	38	так	так	нет	-		38	38	38	38	так
+o-call0100/02b.lm2	OPERATORS-218.tsv	53	53	так	так	нет	-		53	53	53	53	так
+o-call0127/01a.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
+o-call0127/01b.lm2	OPERATORS-218.tsv	14	14	так	так	нет	-		14	14	14	14	так
+o-call0127/02a.lm2	OPERATORS-218.tsv	1	1	так	так	нет	-		1	1	1	1	так
+o-call0127/02b.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
+o-sys0009/01a.lm2	OPERATORS-218.tsv	6	6	так	так	нет	-		6	6	6	6	так
+o-sys0009/01b.lm2	OPERATORS-218.tsv	9	9	так	так	нет	-		9	9	9	9	так
+o-sys0050/01a.lm2	OPERATORS-218.tsv	192	192	так	так	нет	-		192	192	192	192	так
+o-sys0050/01b.lm2	OPERATORS-218.tsv	242	242	так	так	нет	-		242	242	242	242	так
+o-sys0091/01a.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
+o-sys0091/01b.lm2	OPERATORS-218.tsv	42	42	так	так	нет	-		42	42	42	42	так
+o-types0010/01a.lm2	OPERATORS-218.tsv	66	66	так	так	нет	-		66	66	66	66	так
+o-types0010/01b.lm2	OPERATORS-218.tsv	66	66	так	так	нет	-		66	66	66	66	так
+o-types0010/02a.lm2	OPERATORS-218.tsv	2	2	так	так	нет	-		2	2	2	2	так
+o-types0010/02b.lm2	OPERATORS-218.tsv	5	5	так	так	нет	-		5	5	5	5	так
+o-types0069/01a.lm2	OPERATORS-218.tsv	0	0	так	так	нет	-		0	0	0	0	так
 o-types0069/01b.lm2	OPERATORS-218.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
 o-types0229/01a.lm2	OPERATORS-218.tsv	99	99	иначе	(ждёт)			программа исправлена в books/	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	99	(ждёт)	(ждёт)	(ждёт)
 o-types0229/01b.lm2	OPERATORS-218.tsv	99	99	так	(ждёт)				99	99	(ждёт)	(ждёт)	(ждёт)

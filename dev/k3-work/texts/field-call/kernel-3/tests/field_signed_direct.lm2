@@ -1,5 +1,5 @@
-# the address is read out of the field into a local, and called there
-FieldCallCopied:
+# a field of a named signature is called by its path
+FieldSignedDirect:
     import: @layout
     Shape:
         a :int
@@ -24,6 +24,5 @@ FieldCallCopied:
         handler :@S @(addition\add)
     return: int
     run:
-        h :@S Box\handler
-        return: h(3 4)
-end: FieldCallCopied
+        return: Box\handler(3 4)
+end: FieldSignedDirect

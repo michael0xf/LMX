@@ -1,5 +1,5 @@
-# another method of the signature is stored while the program runs
-FieldCallChanged:
+# through a pointer to the Structure: read, stored, called
+FieldSignedPointer:
     import: @layout
     Shape:
         a :int
@@ -22,9 +22,13 @@ FieldCallChanged:
                 return: a - b
         ---
         handler :@S @(addition\add)
+    Data:
+        k :int 2
+        handler :@S @(Box\addition\add)
     return: int
     run:
-        before :int Box\handler(9 4)
-        Box\handler := @(Box\taking\take)
-        return: before + Box\handler(9 4)
-end: FieldCallChanged
+        p :@Data @Data
+        h :@S p\handler
+        p\handler := @(Box\taking\take)
+        return: h(3 4) + p\handler(9 4)
+end: FieldSignedPointer

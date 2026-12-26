@@ -64,5 +64,9 @@ mismatch:
             p->len,p->len?f->text+p->off:"",p->width,ink.fg,ink.bg);
         abort();
     }
+#ifdef NC_MIRROR
+    extern void nc_compare_pixels(const NcFrame *frame);
+    nc_compare_pixels(f);
+#endif
     vterm_free(nc_vt);
 }

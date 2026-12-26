@@ -8,13 +8,13 @@
 /* One frame per Commander. Offsets survive arena growth. Empty cells are
    spaces, width zero belongs to the preceding double-width character. */
 typedef struct { unsigned off; unsigned short len; unsigned char width, role, start;
-#ifdef NC_GUI
+#if defined(NC_GUI) || defined(NC_MIRROR)
     unsigned char attrs;
     unsigned fg,bg;
 #endif
 } NcCell;
 typedef struct {
-#ifdef NC_GUI
+#if defined(NC_GUI) || defined(NC_MIRROR)
     int imageX,imageY,imageWidth,imageHeight;
 #endif
     NcCell *cells;
@@ -40,7 +40,7 @@ static void nc_frame_begin(int w,int h,int light) {
         f->cells=p;
         f->capacity=n;
     }
-#ifdef NC_GUI
+#if defined(NC_GUI) || defined(NC_MIRROR)
     f->imageWidth=f->imageHeight=0;
 #endif
     f->cols=w; f->rows=h; f->light=light;
@@ -140,20 +140,20 @@ static void nc_present(const NcFrame *f) {
     nc_emit("\033[?25l",6);
     nc_sgr(40,f->light);
     nc_emit("\033[H\033[2J",7);
+    const NcCell *p=f->cells;
     for (int y=0;y<f->rows;++y) {
-        const NcCell *p=f->cells+y*f->cols;
-        int x=0;
-        while (x<f->cols) {
-            if (p[x].role==40 && !p[x].len) { ++x; continue; }
-            int first=x,role=p[x].role;
-            int len=snprintf(seq,sizeof seq,"\033[%d;%dH",y+1,x+1);
+        const NcCell *row=p,*end=row+f->cols;
+        while (p<end) {
+            if (p->role==40 && !p->len) { ++p; continue; }
+            int role=p->role;
+            int len=snprintf(seq,sizeof seq,"\033[%d;%dH",y+1,(int)(p-row)+1);
             nc_emit(seq,len);
             nc_sgr(role,f->light);
-            while (x<f->cols && p[x].role==role && (x==first || !p[x].start)) {
-                if (p[x].len) nc_emit(f->text+p[x].off,p[x].len);
+            do {
+                if (p->len) nc_emit(f->text+p->off,p->len);
                 else nc_emit(" ",1);
-                x+=p[x].width;
-            }
+                p+=p->width;
+            } while (p<end && !p->start && p->role==role);
         }
     }
     if (f->y>=0) {

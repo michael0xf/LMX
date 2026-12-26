@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:337-342: in x :int 5 and x := calculate() «A name in any of these positions does not itself call a method»: the local
+# has the name of a method of the same Structure
+Tally:
+    n :int 0
+Box:
+    tick:
+        Tally\n += 1
+    return: int
+    other:
+        tick :int 5
+        tick := tick + 1
+        return: tick
+Probe:
+    return: int
+    run:
+        if: Box\other() != 6
+            return: 1
+        if: Tally\n != 0
+            return: 2
+        return: 0

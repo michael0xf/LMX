@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:432: «Two initializers may use int: a := 1, b := 2. Supplied arguments suppress their corresponding defaults»
+Add:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        if: Add\join() != 12
+            return: 1
+        if: Add\join(5) != 52
+            return: 2
+        if: Add\join(b := 7) != 17
+            return: 3
+        if: Add\join(5 7) != 57 || Add\join() != 12
+            return: 4
+        return: 0

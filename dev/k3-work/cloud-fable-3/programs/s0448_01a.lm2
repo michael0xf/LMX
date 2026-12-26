@@ -1,0 +1,26 @@
+# LMX_semantics.en.md:448: «T's value describes the type of arg and the result. ... return: T does not mean an lmx result. An independent T2 :lmx can be declared»
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Pair:
+    T :lmx
+    T2 :lmx
+    a :T
+    b :T2
+    return: T2
+    second:
+        return: b
+Probe:
+    return: int
+    run:
+        d :double 2.5
+        n :int 7
+        if: Identity\identity(n) != 7 || Identity\identity(d) != 2.5
+            return: 1
+        r :double Pair\second(n d)
+        if: r != 2.5
+            return: 2
+        return: 0

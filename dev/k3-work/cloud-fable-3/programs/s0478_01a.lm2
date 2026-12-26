@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:478: «timeout: ms: time :int 500 gives the path timeout\ms\time: a single declaration inserts no int level»
+timeout: ms: time :int 500
+Probe:
+    return: int
+    run:
+        if: timeout\ms\time != 500
+            return: 1
+        if: length(@timeout) != 1
+            return: 2
+        return: 0

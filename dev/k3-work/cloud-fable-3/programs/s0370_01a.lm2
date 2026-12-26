@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:370: «Compare S with S(). In a value position the first reads a value or reference and the second calls S.»
+Tally:
+    n :int 0
+Count:
+    return: int
+    next:
+        Tally\n += 1
+        return: Tally\n
+Probe:
+    return: int
+    run:
+        f :@ Count\next
+        g :@ @(Count\next)
+        if: Tally\n != 0 || f != g
+            return: 1
+        if: Count\next() != 1 || Tally\n != 1
+            return: 2
+        return: 0

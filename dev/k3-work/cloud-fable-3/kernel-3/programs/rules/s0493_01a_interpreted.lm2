@@ -1,0 +1,45 @@
+# LMX_semantics.en.md:489 and the table :493-499: «Group boundaries remain intact»; :501: «A repeated Structure declaration, even an empty one, creates another occurrence»
+A0()
+A1: ()
+A2(x :int 1)
+A3: (x :int 1)
+A4: int: x := 1, y := 2
+Other:
+    z :int 1
+S1: (Other a b c)
+Root: R() R()
+Probe:
+    return: int
+    run:
+        if: length(@A0) != 0 || length(@A1) != 1
+            return: 1
+        if: length(@A2) != 1 || A2\x != 1
+            return: 2
+        if: length(@A3) != 1 || length(@A4) != 1
+            return: 3
+        if: length(@S1) != 1 || length(@Root) != 2
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

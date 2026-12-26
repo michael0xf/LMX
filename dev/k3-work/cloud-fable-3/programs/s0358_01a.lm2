@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:358: «Other grammatically valid records can remain in the graph, including unknown atoms. Storing an invalid call does not
+# prevent the graph from being constructed and inspected.»
+Junk: nosuch(1 2) zzz qq
+Probe:
+    return: int
+    run:
+        if: length(@Junk) != 3
+            return: 1
+        return: 0

@@ -1,0 +1,46 @@
+rule	line	phrase	program	expected	note
+s0331_1	331	Processing preserves these boundaries: an operation does not take neighboring fields from outside its form.	-	-	отложено: грамматика (вторая книга), там границы форм по строкам
+s0342_1	342	A name in any of these positions does not itself call a method.	s0342_01a	0	первые две строки таблицы; `::` и `catch` — главы 7 и 10
+s0345_1	345	If `f` expects a value, it receives the sum. If it expects a body to execute later, the expression can be kept.	-	-	отложено: 6.2.3 и 7.7
+s0350_1	350	**DATA** is its immediate parent, so `DATA = parent(C)`. … A target without a parent has no DATA.	-	-	отложено: глава 7 (7.2)
+s0352_1	352	Another path to the same method, even through a modifier, leaves its parent unchanged. Both paths therefore use the same declarations.	-	-	отложено: 7.2.3
+s0356_1	356	Each call owns its declared input places and CODE locals. Updating a working place preserves the source record with its head and body (Frame).	s2035_01a	0	
+s0358_1	358	Other grammatically valid records can remain in the graph, including unknown atoms. Storing an invalid call does not prevent the graph from being constructed and inspected.	s0358_01a	0	
+s0363_1	363	A path or index can read a retained form without executing it.	s0322_01a	0	
+s0365_1	365	A source-graph field and a call's working place are distinct.	s2035_01a	0	
+s0370_1	370	Compare `S` with `S()`. In a value position the first reads a value or reference and the second calls `S`.	s0370_01a	0	интерпретатор: «the running program holds no machine code of a method whose address is taken as `@`»
+s0370_2	370	To use the returned value, describe the result in DATA.	s0370_01b	отказ	
+s0372_1	372	A number or a null pointer cannot be a call target.	books:s0476/01	-	
+s0374_1	374	Before execution, L3 checks whether it supports the selected operation.	-	-	не проверено: нужен профиль L3 (`.lm3`)
+s0381_1	381	Each declaration keeps its parent, and initial values are computed only when needed.	books:s0377/01	-	
+s0383_1	383	`import(@A @B)` reads constant declarations at the root of `A` and then of `B`, including those under modifiers.	-	-	отложено: 15.3.2
+s0385_1	385	A reference to an ambiguous name requires an occurrence prefix.	books:s0377/02	-	
+s0389_1	389	A standalone anonymous CODE block runs in the current activation with nested visibility. It creates no new call.	books:s0387/01	-	
+s0402_1	402	A standalone empty group does nothing.	s0402_01a	0	
+s0402_2	402	A group on the left of assignment specifies multiple destination places.	kernel:tests/group_assign.lm2	-	строка приёмки group_assign
+s0407_1	407	In an ordinary stream, `a T b` remain three values. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current call.	s0407_01a	0	
+s0414_1	414	These are direct storage fields: `Object\count` has no intermediate type step.	s0298_01b	отказ	принято: письмо от 13:52
+s0414_2	414	Failure to fill a required place is an error.	books:s0115/03	-	
+s0426_1	426	A type group remains a dense `[2]int` under the name `int`: values are contiguous, and element names come from `address → name`.	books:s0405/01	-	мой повтор: s0300_02a, 16 байт между значениями
+s0432_1	432	The grouper separates `a`, `b` and `(c := 1)`: the value `1` belongs only to c.	books:s0405/02	-	
+s0432_2	432	Two initializers may use `int: a := 1, b := 2`. Supplied arguments suppress their corresponding defaults	s0432_01a	0	
+s0434_1	434	Assignment preserves an existing place's type.	s0227_01b	0	
+s0434_2	434	Repeated declarations do not merge: once another same-name declaration appears at the same level, selection uses an explicit occurrence number.	books:s0476/03	-	
+s0448_1	448	T's value describes the type of arg and the result. … `return: T` does not mean an `lmx` result. An independent `T2 :lmx` can be declared	s0448_01a	0	один описатель верен везде (и в блоке автора e068); с двумя переводчик: «Tool 15 call_result several T», интерпретатор верно
+s0448_2	448	`context` separately enables context binding and requires a stated type.	books:s0437/01	-	
+s0462_1	462	Here T resolves as a descriptor variable, so `T:` is a `[3]T` declaration group.	kernel:programs/book/e069.lm2	-	блок автора
+s0473_1	473	A computed description preserves its source expressions and lexical bindings.	kernel:programs/book/e070.lm2	-	блок автора
+s0478_1	478	`timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level.	s0478_01a	0	
+s0478_2	478	In CODE `i := 5` writes an existing place, while call syntax requires a callable target.	books:s0476/01	-	
+s0478_3	478	A head that names nothing and holds only a loop or a `retryable` block is a label.	-	-	отложено: глава 10; `retry` ведёт cloud-fable-2
+s0487_1	487	An ordinary nested `Model:` remains a Structure; its head alone declares no variable of type Model.	books:s0476/02	-	
+s0489_1	489	`Struct1: Struct2` stores a reference to existing Struct2 and preserves the target’s parent; it copies no fields.	s1964_01a	0	путь через ссылку: «not written yet»
+s0489_2	489	`Struct1: (Struct2 a b c)` contains one anonymous group.	s0493_01a	0	
+s0493_1	493	таблица :493-499: `A()` no fields; `A: ()` one empty anonymous Structure; `A(x :int 1)` the directly named leaf; `A: (x :int 1)` one anonymous group; `A: int: x := 1, y := 2` group `int`	s0493_01a	0	
+s0501_1	501	A repeated Structure declaration, even an empty one, creates another occurrence.	s0493_01a	0	
+s0501_2	501	Once a same-named place appears on the same level, an ambiguous reference requires `(number)name`.	books:s0476/03	-	
+s0506_1	506	`data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. … `data := p` is valid for a mutable variable.	s0506_01a	0	
+s0506_2	506	`D\x` addresses the selected D, while `\x` addresses the method's lexical environment.	-	-	отложено: 13.2
+s0517_1	517	Batch retains `put: 7`; this form calls put when Batch runs as CODE.	kernel:programs/book/e073.lm2	-	блок автора; числа книга не называет
+s0519_1	519	In CODE, `x: j` requires a callable target x.	books:s0504/01	-	
+s0524_1	524	Inputs and locals bind to the working places of the call. The source graph gains no hidden fields.	s0524_01a	0	интерпретатор верно; у переводчика `length(@(Def\bump))` даёт C с необъявленным `Def`, слов нет (в письме от 13:56; та же картина, что в письме от 13:18)

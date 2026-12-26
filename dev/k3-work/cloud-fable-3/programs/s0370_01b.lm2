@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:370, the neighbour: «To use the returned value, describe the result in DATA»: the DATA describes none, a refusal is due
+NoResult:
+    run:
+        x :int 1
+Probe:
+    return: int
+    run:
+        y :int NoResult\run()
+        return: y

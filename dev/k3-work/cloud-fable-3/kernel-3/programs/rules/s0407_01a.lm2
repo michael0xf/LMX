@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:407: «In an ordinary stream, a T b remain three values»; declaration operators «in CODE ... create local places of the current call»
+F: a T b
+Acc:
+    return: int
+    add:
+        total :int 0
+        total += 5
+        return: total
+Probe:
+    return: int
+    run:
+        if: length(@F) != 3
+            return: 1
+        if: Acc\add() != 5 || Acc\add() != 5
+            return: 2
+        return: 0

@@ -1,0 +1,11 @@
+# s0983/02a: the pointer call to a named block takes the result of its parent's `return:` (LMX_semantics :983-1006)
+D:
+    return: int
+    Inner(return: 7)
+    Call:
+        p :@ @Inner
+        return: p()
+MethodRefBook:
+    return: int
+    run:
+        return: D\Call() - 7

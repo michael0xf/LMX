@@ -1,0 +1,4 @@
+method_ref_bare	method_ref_bare.lm2	MethodRefBare\run	0	the bare name of a method after @, called through p :@ @m and through an alias, after a new store too
+method_ref_book	method_ref_book.lm2	MethodRefBook\run	0	s0983/02a: the pointer call of a named block gives 7
+method_ref_const	method_ref_const.lm2	MethodRefConst\run	refused:11 return: value in a method whose group describes no result	s0983/02b: under const there is no result description
+method_ref_other	method_ref_other.lm2	MethodRefOther\run	refused:11 the method is of another signature	a method of another signature is not stored into p :@ @m

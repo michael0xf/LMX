@@ -1,0 +1,12 @@
+# s0983/02b: Inner under `const:` has no result description, so a pointer call to it gives none: refused (LMX_semantics :1006)
+D:
+    return: int
+    const:
+        Inner(return: 7)
+    Call:
+        p :@ @Inner
+        return: p()
+MethodRefConst:
+    return: int
+    run:
+        return: D\Call()

@@ -1,0 +1,7 @@
+sig_order_refused	sig_order_refused.lm2	SigOrderRefused\run	refused:11 the method does not satisfy the signature of the place	s1110/02b: the order of TYPEs differs
+sig_count_refused	sig_count_refused.lm2	SigCountRefused\run	refused:11 the method does not satisfy the signature of the place	an input more than the signature
+sig_fewer_refused	sig_fewer_refused.lm2	SigFewerRefused\run	refused:11 the method does not satisfy the signature of the place	an input fewer
+sig_result_refused	sig_result_refused.lm2	SigResultRefused\run	refused:11 the method does not satisfy the signature of the place	another result
+sig_names_right	sig_names_right.lm2	SigNamesRight\run	0	other names of inputs stay right
+sig_one_of_two	sig_one_of_two.lm2	SigOneOfTwo\run	refused:11 the method does not satisfy the signature of the place	a signature of one input takes no method of two (:1084)
+sig_pointer_copy	sig_pointer_copy.lm2	SigPointerCopy\run	0	a copy of a pointer to a signature, declared and stored

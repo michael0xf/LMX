@@ -1,0 +1,4 @@
+at_actual_undeclared	at_actual_undeclared.lm2	AtActualUndeclared\run	refused:11 the name is not declared	an undeclared name under @ as an actual
+at_declare_undeclared	at_declare_undeclared.lm2	AtDeclareUndeclared\run	refused:11 the name is not declared	the same in a declaration
+at_store_undeclared	at_store_undeclared.lm2	AtStoreUndeclared\run	refused:11 the name is not declared	the same in a store
+at_declared_names	at_declared_names.lm2	AtDeclaredNames\run	0	declared names under @ in the three places

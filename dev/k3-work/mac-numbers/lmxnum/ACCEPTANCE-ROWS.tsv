@@ -1,0 +1,3 @@
+lmx_number_declared	lmx_number_declared.lm2	LmxNumberDeclared\run	refused:11 the conversion table has no route	the address of an int is no lmx (:1950)
+lmx_number_stored	lmx_number_stored.lm2	LmxNumberStored\run	refused:11 the conversion table has no route	the same at a store
+lmx_structure_taken	lmx_structure_taken.lm2	LmxStructureTaken\run	0	a Structure and an untyped address are taken

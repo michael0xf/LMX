@@ -143,6 +143,10 @@ static int nc_event(int timeout, char *text, int *x, int *y) {
     alt = (k->dwControlKeyState & (LEFT_ALT_PRESSED|RIGHT_ALT_PRESSED))
           && !(k->dwControlKeyState & (LEFT_CTRL_PRESSED|RIGHT_CTRL_PRESSED));
     if (k->wVirtualKeyCode == VK_TAB && (k->dwControlKeyState & SHIFT_PRESSED)) return 1111;
+    if (k->dwControlKeyState & (LEFT_CTRL_PRESSED | RIGHT_CTRL_PRESSED)) {
+        if (k->wVirtualKeyCode == VK_HOME) return 1112;
+        if (k->wVirtualKeyCode == VK_END) return 1113;
+    }
     code = nc_key(k->wVirtualKeyCode,alt);
     if (code) { high=0; return code; }
     ch = k->uChar.UnicodeChar;

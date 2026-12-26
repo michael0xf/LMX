@@ -3312,6 +3312,10 @@ NcWindow:
                 pause :int 60
                 if: State\phase = 2
                     pause := 0
+                # A partial pipe read or write should not buy another
+                # full idle tick on every chunk of a large file.
+                if: State\popup = 4 && NcShared\State\phase
+                    pause := 1
                 if: State\results && NcFind\State\running
                     pause := 0
                 k :int c.nm_take(NcConsole\Screen\keys @(NcConsole\Screen\mouseX) @(NcConsole\Screen\mouseY))
@@ -3346,7 +3350,13 @@ NcWindow:
                 if: (State\popup = 3 || State\popup = 4) && NcShared\exchange\pump()
                     if: State\popup = 4 && NcShared\State\tree = 0
                         State\popup := 0
-                    dirty := 1
+                    if: NcShared\State\phase = 34 || NcShared\State\phase = 36
+                        now :uint64_t sys.platform\uint64_t\read()
+                        if: now >= NcFiles\State\paint
+                            NcFiles\State\paint := now + 100U
+                            dirty := 1
+                    else:
+                        dirty := 1
                 if: State\popup = 4 && NcTreeDraft\State\base != 0
                     if: NcRecovery\tick\pump()
                         dirty := 1

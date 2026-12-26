@@ -686,7 +686,7 @@ NcTreeDraft:
             return: profile != 0 && (c.strcmp(profile "lmx") = 0 || c.strcmp(profile "text") = 0)
         open:
             text :@char source\read((cast: (@c.cJSON) NcTree\State\doc))
-            if: text = 0 || CmdText\memory\open(text) < 0
+            if: text = 0 || NcSearch\window\load((cast: (@c.cJSON) NcTree\State\doc) text) = 0 || CmdText\memory\open(text) < 0
                 c.free(text)
                 NcTree\State\result := "Cannot open editor"
                 return: 1
@@ -700,6 +700,7 @@ NcTreeDraft:
             return: 1
         close:
             if: State\base != 0
+                NcSearch\view\close()
                 NcImages\view\close()
                 NcRevisions\view\clear()
                 NcLive\tick\clear()
@@ -765,8 +766,15 @@ NcTreeDraft:
             if: local\read(@mine[0]) = 0 || State\latest != 0
                 return: 0
             begin :int delta\find(@mine[0])
+            if: NcSearch\State\large
+                c.free(NcSearch\State\sent)
+                NcSearch\State\sent := c.strdup(@mine[0])
+                NcSearch\State\stop := State\stop
+                if: NcSearch\State\sent = 0
+                    return: 0
             mine[State\stop] := 0
-            return: c.cJSON_AddNumberToObject(req "baseRevision" State\baseRevision) != 0 && c.cJSON_AddNumberToObject(req "beginByte" begin) != 0 && c.cJSON_AddNumberToObject(req "endByte" State\end) != 0 && c.cJSON_AddStringToObject(req "text" @mine[begin]) != 0
+            origin :int NcSearch\State\origin
+            return: c.cJSON_AddNumberToObject(req "baseRevision" State\baseRevision) != 0 && c.cJSON_AddNumberToObject(req "beginByte" (origin + begin)) != 0 && c.cJSON_AddNumberToObject(req "endByte" (origin + State\end)) != 0 && c.cJSON_AddStringToObject(req "text" @mine[begin]) != 0
     reply:
         doc :@c.cJSON
         phase :int
@@ -776,7 +784,13 @@ NcTreeDraft:
             if: text = 0
                 return: 0
             if: phase = 8
+                if: NcSearch\State\large
+                    if: NcSearch\receipt\save(doc text NcShared\number\get(doc "revision" 2147483647))
+                        return: 1
+                    c.free(text)
+                    return: 0
                 NcLive\saved\advance(text)
+                NcSearch\window\load(doc text)
                 c.free(State\base)
                 State\base := text
                 State\baseRevision := NcShared\number\get(doc "revision" 2147483647)
@@ -797,6 +811,9 @@ NcTreeDraft:
             mine :[32769]char
             merged :[32769]char
             if: State\latest = 0 || local\read(@mine[0]) = 0
+                return: 1
+            if: NcSearch\State\large || c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) NcTree\State\doc) "large"))
+                NcTree\State\result := "Overlapping changes   Draft kept"
                 return: 1
             from :int delta\find(@mine[0])
             a :int from
@@ -930,6 +947,8 @@ NcTreeDraft:
             NcLive\heading\show(s star row col)
             NcConsole\line\put(0 0 width 41 s)
             rows :int height - 4
+            if: NcSearch\State\active
+                rows -= 1
             peers :[128]int
             marks :int NcLive\roster\prepare(s @peers[0])
             NcConsole\line\put(height - 3 0 width 46 s)
@@ -939,7 +958,7 @@ NcTreeDraft:
                 excerpt\show(height - 5 width "Before" State\base first)
                 excerpt\show(height - 4 width "Owner" State\latest first)
             else:
-                if: NcLive\validity\available()
+                if: NcSearch\State\active = 0 && NcLive\validity\available()
                     rows -= 3
                     NcLive\summary\draw(width height)
             if: row < State\top
@@ -966,6 +985,8 @@ NcTreeDraft:
                 i += 1
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
+            else:
+                NcConsole\line\put(height - 2 0 width 3 "Ctrl+F Find / replace   Ctrl+Home Start   Ctrl+End End")
             help :@char "F2 Save   F3 Image   F6 History   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
             if: NcLive\State\mask = 15
                 help := "F2 Save   F3 Image   F6 History   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
@@ -986,12 +1007,19 @@ NcTreeDraft:
             if: NcLive\tick\busy()
                 help := "Waiting for owner"
             NcConsole\line\put(height - 1 0 width 46 help)
+            if: NcSearch\State\active
+                NcSearch\hit\paint(row - State\top + 1 x width)
+                return: NcSearch\screen\draw(width height)
             NcConsole\cursor\finish(row - State\top + 1 x)
             return: 1
     key:
         k :int
         return: int
         press:
+            if: NcSearch\State\active && NcLive\State\mask != 0
+                if: NcLive\tick\busy() || NcShared\State\retry
+                    return: 1
+                return: NcSearch\key\press(k)
             if: NcImages\State\mode
                 if: NcLive\tick\busy()
                     return: 1
@@ -1063,6 +1091,12 @@ NcTreeDraft:
                     State\discard := 1
                     return: 1
                 return: draft\leave()
+            if: k = 6 || k = 7
+                return: NcSearch\draft\open()
+            if: k = 1112 || k = 1
+                return: NcSearch\jump\go(0)
+            if: k = 1113 || k = 5
+                return: NcSearch\jump\go(NcSearch\State\size)
             if: k = 1003
                 return: NcImages\view\open()
             if: k = 1006
@@ -1137,4 +1171,6 @@ NcTreeDraft:
                 CmdText\control\key(code)
                 if: code >= 7 && code <= 9
                     NcRecovery\tick\edited()
+                else:
+                    return: NcSearch\draft\center()
             return: 1

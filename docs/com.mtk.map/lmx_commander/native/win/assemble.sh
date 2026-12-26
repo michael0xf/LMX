@@ -33,7 +33,7 @@ cd "$here"
 
 # A Unicode scalar fits in wchar_t on POSIX. The Windows CRT uses 16 bits.
 # Select the Win32 conversions for the same L2 glyph and search code.
-for unit in api archive console directory operations shared text tools_ui tree shared_file images live recovery documents revisions window machine machine_term machine_batch; do
+for unit in api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch; do
     target=$modules/$unit.lm2
     sed -e 's/c\.getenv(/c.nc_win_env(/g' \
         -e '/^include: "<unistd.h>"$/d' -e '/^include: "<port_linux.h>"$/d' \

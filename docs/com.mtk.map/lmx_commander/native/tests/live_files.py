@@ -56,13 +56,13 @@ def check(exe, tree, terminal=Terminal):
             target = folder / 'copy.lmx'
             assert target.read_bytes() == value.encode()
             conflict(term, target, value.encode())
-            for name, warning in (('bad.txt', 'without NUL'), ('quotes.txt', 'after JSON')):
-                press(term, F3, 'Open local file')
-                press(term, name + ENTER, warning)
-                press(term, ESC, '0   [document]')
-            print('PASS canonical export, invalid input and oversized encoded request refused')
+            press(term, F3, 'Open local file')
+            press(term, 'bad.txt' + ENTER, 'without NUL')
+            press(term, ESC, '0   [document]')
+            print('PASS canonical export and invalid input refused')
             cases = [
                 ('mixed.lmx', b'\xef\xbb\xbf' + 'ветка:\r\n\tимя: "чай"  \r\n\r\n'.encode()),
+                ('quotes.txt', b'"' * 18000),
                 ('notes.txt', ' строка  \n\tпоследняя'.encode()),
                 ('empty.txt', b''),
             ]
@@ -71,7 +71,12 @@ def check(exe, tree, terminal=Terminal):
                 press(term, F3, 'Open local file')
                 press(term, name + ENTER, f'Edit Mix {number}')
                 remote = call(port, KEY, f'peek{number}', 'snapshot', path=str(number))
-                assert remote['profile'] == 'text' and remote['cells'] == [data.decode()], remote
+                assert remote['profile'] == 'text', remote
+                if remote.get('large'):
+                    assert remote['bytes'] == len(data) and remote['beginByte'] == 0
+                    assert remote['cells'][0].encode() == data[:remote['endByte']]
+                else:
+                    assert remote['cells'] == [data.decode()], remote
                 press(term, ESC, 'F4 Edit document')
                 press(term, F5, 'Save Mix document')
                 press(term, CLEAR + 'new-' + name + ENTER, 'Saved to file')

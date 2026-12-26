@@ -26,6 +26,7 @@ def win_env(root, config):
 # independently of the user's keyboard layout. Alt is LEFT_ALT_PRESSED.
 _KEYS = {
     PLACES: (0x71, 2, 0), OWNER: (0x23, 0, 0), '\033[H': (0x24, 0, 0),
+    '\033[1;5H': (0x24, 8, 0), '\033[1;5F': (0x23, 8, 0), '\x06': (0x46, 8, 6),
     '\033[B': (0x28, 0, 0), '\t': (9, 0, 9), ENTER: (13, 0, 13),
     '\033': (27, 0, 27), '\033[A': (0x26, 0, 0),
     '\033[D': (0x25, 0, 0), '\x7f': (8, 0, 8),

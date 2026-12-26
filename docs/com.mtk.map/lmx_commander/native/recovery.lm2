@@ -75,7 +75,9 @@ NcRecovery:
             State\changed := 0
             if: CmdText\view\dirty() = 0 || op != tick\mode() || NcLive\State\submitted
                 return: 1
-            if: NcTreeDraft\State\baseRevision != NcTree\State\revision
+            # The owner rebases a large edit using its journal. Comparing
+            # two unrelated windows here would manufacture a false patch.
+            if: NcSearch\State\large = 0 && NcTreeDraft\State\baseRevision != NcTree\State\revision
                 other :@char NcTreeDraft\source\read((cast: (@c.cJSON) NcTree\State\doc))
                 if: other = 0
                     NcTree\State\result := "Cannot compare   Draft kept"

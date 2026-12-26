@@ -1,0 +1,6 @@
+P3:
+    return: int
+    run:
+        x :int 2
+        n :long 4294967296
+        return: x ** n

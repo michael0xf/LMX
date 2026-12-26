@@ -1,0 +1,6 @@
+P5:
+    return: int
+    run:
+        x :double 1.5
+        y :double x ** 4294967296
+        return: (cast: (int) (y = 1))

@@ -1,0 +1,23 @@
+Held:
+    good :int 9
+    look:
+        k :int
+        take:
+            n :int 65536
+            y :int n * n
+            Held\good := y
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("y", Held\good)
+        return: Held\good
+Counted\go()

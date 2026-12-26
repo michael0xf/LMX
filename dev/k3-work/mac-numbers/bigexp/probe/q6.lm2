@@ -1,0 +1,27 @@
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            x :int 2
+            n :int 65536
+            got :int x ** (n * n - 1)
+            Held\good := (cast: (int) got)
+            catch:
+                interpreter:
+                    Held\good := 7
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("good", Held\good)
+        return: Held\good
+Counted\go()

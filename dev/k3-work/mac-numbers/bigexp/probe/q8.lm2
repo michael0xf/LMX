@@ -1,0 +1,6 @@
+Q8:
+    return: int
+    run:
+        n :size_t 3
+        x :int 2
+        return: x ** n

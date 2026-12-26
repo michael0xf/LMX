@@ -52,7 +52,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 20. **Sol (из Codex)** ведёт перенос ядра по [своей инструкции](to_sol.md), когда запущен.
 21. **fable и opus_cloud (из списка Claude, облачные сеансы)** получают задачу от автора или Opus при запуске; постоянной роли у них нет.
 22. **mac-numbers, Sonnet xhigh (из списка Claude, на Mac автора)** пишет библиотеку чисел, которых нет в C: `decimal`, `real`, большие целые и степень `**`. [Начальная страница](dev/k3-work/mac-numbers/START.md) · [Дизайн](dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md).
-23. **speed, Sonnet high (из списка Claude, Windows)** ускоряет код на LMX по кругу: находит в нём самое медленное место, ускоряет его при том же результате, измеряет снова и берёт следующее. Слова автора, 25 декабря: «надо сначала искать самые медленные участки вообще проекта, оптимизировать их, и так далее по кругу»; «ускоряем только LMX, Python не ускоряем а переписываем на LMX». [Начальная страница](dev/k3-work/speed/START.md).
+23. **speed, Sonnet xhigh (из списка Claude, Windows)** ускоряет код на LMX по кругу: находит в нём самое медленное место, ускоряет его при том же результате, измеряет снова и берёт следующее. Слова автора, 25 декабря: «надо сначала искать самые медленные участки вообще проекта, оптимизировать их, и так далее по кругу»; «ускоряем только LMX, Python не ускоряем а переписываем на LMX». [Начальная страница](dev/k3-work/speed/START.md).
 
 <a id="haiku-false-budget"></a>
 **Агенты на Haiku не останавливаются из-за «бюджета», и остальные им в этом не верят.** Автор, 25 декабря 2026 года (дословно): «они доожны следить за всеми моделями haiku и не верить им когла они так глючат, будить их. Потому что это уже в десятый раз и работа буксует изза этого». Касается `haiku`, `helper`, `finder`, `mac-haiku` и `mac-finder`. Они принимают счётчик «total_tokens left» за предел и пишут «бюджет кончился», «контекст не свободен», «окно исчерпано». Это ошибка чтения: контекст сжимается сам, и работа продолжается (в сеансе `haiku` так было больше 225 раз). 25 декабря из-за этого `helper` простоял больше четырёх часов при заполнении 20 %.
@@ -66,7 +66,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 | --- | --- | --- |
 | 1. Fable | fable_pc | — |
 | 2. Opus | opus | mac-opus |
-| 3. Sonnet (xhigh; mac и speed high) | sonnet, fifth, coder, speed | mac, examples, mac-sonnet, mac-numbers |
+| 3. Sonnet (xhigh; mac high) | sonnet, fifth, coder, speed | mac, examples, mac-sonnet, mac-numbers |
 | 4. Haiku max ultracode | haiku, helper | mac-haiku |
 | 5. Haiku high | finder | mac-finder |
 

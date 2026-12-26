@@ -933,16 +933,17 @@ MapVectorCopyTo:
         return: MapVector\insertArray(destination, staged, 0, length(destination), length(staged))
 
 MapNumberHash:
-    vector :@
+    vector :@[]@int
     return: int
     hash:
         throws: copy(@MapThrows)
-        value :i64 0
+        value :int64_t 0
         i :int 0
         while: i < length(vector)
-            digit :i64 vector[i]@
+            digit :int64_t vector[i]@
             if: digit < (-2147483647 - 1) || digit > 2147483647
-                throw: MapFailure("Java IntArray hash requires signed32 cells")
+                why :[]char "Java IntArray hash requires signed32 cells"
+                throw: MapFailure(why)
             value := (value * 31 + digit) % 4294967296
             if: value < 0
                 value += 4294967296
@@ -1053,8 +1054,8 @@ MapIteratorToLast:
         return: iterator
 
 MapLongIndexOf:
-    vector :@
-    value :i64
+    vector :@[]@int64_t
+    value :int64_t
     return: int
     indexOf:
         throws: copy(@MapThrows)
@@ -1066,8 +1067,8 @@ MapLongIndexOf:
         return: -1
 
 MapLongRemove:
-    vector :@
-    value :i64
+    vector :@[]@int64_t
+    value :int64_t
     return: int
     remove:
         throws: copy(@MapThrows)

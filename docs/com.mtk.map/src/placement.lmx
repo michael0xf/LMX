@@ -9,29 +9,32 @@ MapWorldAnchorModel:
 MapWorldPlaceModel:
     anchor :@ MapNil
 
-MapWorldLocal:
-    scope :@
-    document :@
+MapWorldRegister:
+    scope :@MapScopeModel
+    document :@MapDocumentModel
     register:
         throws: copy(@MapThrows)
         if: scope = MapNil || document\scope != scope || document\id <= 0 || document\placement != MapNil
             throw: MapFailure("invalid document placement")
         if: scope\home = MapNil
             scope\home := merge(@MapWorldAnchorModel, ())
-        place :@ (merge(@MapWorldPlaceModel, ()))
+        place :@MapWorldPlaceModel (merge(@MapWorldPlaceModel, ()))
         place\anchor := scope\home
         document\placement := place
         MapVector\push(scope\documents, document)
-    ---
-    scope :@
+
+MapWorldBind:
+    scope :@MapScopeModel
     allocator :@
     reservation :@
     bind:
         throws: copy(@MapThrows)
         # resolveLocal checks issuer, generation and exclusive ownership.
         # The allocator may consume a durable offline reservation.
-        anchor :@ scope\home
-        if: anchor = MapNil || anchor\prefix != MapNil
+        if: scope\home = MapNil
+            throw: MapFailure("branch already bound or absent")
+        anchor :@MapWorldAnchorModel (cast: (@MapWorldAnchorModel) scope\home)
+        if: anchor\prefix != MapNil
             throw: MapFailure("branch already bound or absent")
         lease :@ allocator\resolveLocal(scope reservation)
         if: lease = MapNil || lease\generation <= 0 || lease\prefix = MapNil
@@ -39,33 +42,49 @@ MapWorldLocal:
         anchor\authority := allocator
         anchor\generation := lease\generation
         anchor\prefix := lease\prefix
-    ---
-    document :@
+
+MapWorldAddress:
+    document :@MapDocumentModel
     return: @
     address:
         throws: copy(@MapThrows)
-        place :@ document\placement
-        if: place = MapNil || place\anchor != document\scope\home
+        if: document\placement = MapNil
             throw: MapFailure("unplaced document")
-        anchor :@ place\anchor
+        scope :@MapScopeModel (cast: (@MapScopeModel) document\scope)
+        place :@MapWorldPlaceModel (cast: (@MapWorldPlaceModel) document\placement)
+        if: place\anchor = MapNil || place\anchor != scope\home
+            throw: MapFailure("unplaced document")
+        anchor :@MapWorldAnchorModel (cast: (@MapWorldAnchorModel) place\anchor)
         if: anchor\prefix = MapNil
             throw: MapFailure("private placement has no exportable address")
         # Identity survives insertions. The current index belongs to this
         # spelling only. The authority resolves the live parent prefix.
-        scope :@ document\scope
         ordinal :int MapVector\indexOf(scope\documents, document)
         if: ordinal < 0
             throw: MapFailure("detached document")
         return: anchor\authority\path(anchor\prefix anchor\generation ordinal)
-    ---
-    scope :@
+
+MapWorldChild:
+    scope :@MapScopeModel
     ordinal :int
     return: @
     local:
         throws: copy(@MapThrows)
         if: ordinal < 0 || ordinal >= MapVector\size(scope\documents)
             return: MapNil
-        child :@ MapVector\get(scope\documents ordinal)
-        if: child = MapNil || child\placement\anchor != scope\home
+        entry :@ MapVector\get(scope\documents ordinal)
+        if: entry = MapNil
+            return: MapNil
+        child :@MapDocumentModel (cast: (@MapDocumentModel) entry)
+        if: child\placement = MapNil
+            return: MapNil
+        place :@MapWorldPlaceModel (cast: (@MapWorldPlaceModel) child\placement)
+        if: place\anchor != scope\home
             return: MapNil
         return: child
+
+MapWorldLocal:
+    register :@ @(MapWorldRegister\register)
+    bind :@ @(MapWorldBind\bind)
+    address :@ @(MapWorldAddress\address)
+    local :@ @(MapWorldChild\local)

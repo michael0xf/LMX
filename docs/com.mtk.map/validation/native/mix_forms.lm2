@@ -1,0 +1,47 @@
+# One owner's scratch graph. Only real library methods are called here.
+MixForms:
+    return: int
+    check:
+        hi :int 2147483647
+        lo :int (-2147483647 - 1)
+        n :int -1
+        zero :int 0
+        tail :int 1234567
+        ints :[]@int [@hi @lo @zero @n @tail]
+        if: MapNumberHash\hash(@ints) != 311015
+            return: 1
+        minus :[]@int [@n]
+        if: MapNumberHash\hash(@minus) != -1
+            return: 2
+        small :int64_t 42
+        large :int64_t 4294967338
+        negative :int64_t -4294967338
+        longs :[]@int64_t [@small @large @negative @large]
+        if: MapLongIndexOf\indexOf(@longs large) != 1
+            return: 3
+        if: MapLongIndexOf\indexOf(@longs negative) != 2
+            return: 4
+        if: MapLongIndexOf\indexOf(@longs 43) != -1
+            return: 5
+        links :[]@ [@MapCursorModel]
+        MapNodeModel\anchors := @links
+        MapCursorModel\slot := 4
+        MapCursorModel\bias := 0
+        MapAnchorsInserted\shift(@MapNodeModel 4)
+        if: MapCursorModel\slot != 4
+            return: 6
+        MapCursorModel\bias := 1
+        MapAnchorsInserted\shift(@MapNodeModel 4)
+        if: MapCursorModel\slot != 5
+            return: 7
+        MapAnchorsErased\shift(@MapNodeModel 5)
+        if: MapCursorModel\slot != 5
+            return: 8
+        MapAnchorsErased\shift(@MapNodeModel 4)
+        if: MapCursorModel\slot != 4
+            return: 9
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 10

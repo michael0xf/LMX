@@ -276,7 +276,7 @@ MapCursorRemovePrev:
         return: value
 
 MapCursorCollectAt:
-    leaf :@
+    leaf :@MapNodeModel
     slot :int
     result :@
     return: @
@@ -284,7 +284,7 @@ MapCursorCollectAt:
         throws: copy(@MapThrows)
         i :int 0
         while: i < length(leaf\anchors)
-            anchor :@ leaf\anchors[i]
+            anchor :@MapCursorModel MapAnchorAt\read(leaf i)
             if: anchor\released = 0 && anchor\slot = slot
                 j :int 0
                 while: j < length(anchor\attributes)

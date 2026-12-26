@@ -110,3 +110,5 @@ The whole table again: RP35.
 ## Proof RP35 (26 December, 02:43): the whole table on macOS over 220 (700447ced0), nested-rows and field-call
 
 Generations equal. **1169 of 1169**: the 1145 rows of 220 and the 24 of this part. The kernel's own C differs from that of plain 220's tool in 26 lines: `L1EmitExpr\push\body` and `\push_operation\body` lose the hidden formal `lm_body` that they never read. Linux: not run.
+
+RP36, the same table by mac's script, which keeps what the judge reads (03:12): 1169 of 1169 again; own_judge: 788 products start by themselves, 250 whole, own and not PASS 0, wrong 0.

@@ -84,6 +84,25 @@ int main(int argc, char **argv) {
         fflush(f);
         return 0;
     }
+    if (!strcmp(mode, "nul") && argc > 2) {
+        /* binary output: N bytes to stdout, every third one a NUL byte, so the text the caller gets back must keep them */
+        unsigned long n = strtoul(argv[2], NULL, 10);
+        unsigned long i;
+        for (i = 0; i < n; i++) if (putc(i % 3 == 1 ? 0 : 'n', stdout) == EOF) return 3;
+        fflush(stdout);
+        return 0;
+    }
+    if (!strcmp(mode, "both") && argc > 3) {
+        /* the two streams apart: N bytes of 'o' to stdout, then M bytes of 'e' to stderr */
+        unsigned long n = strtoul(argv[2], NULL, 10);
+        unsigned long m = strtoul(argv[3], NULL, 10);
+        unsigned long i;
+        for (i = 0; i < n; i++) if (putc('o', stdout) == EOF) return 3;
+        for (i = 0; i < m; i++) if (putc('e', stderr) == EOF) return 3;
+        fflush(stdout);
+        fflush(stderr);
+        return 0;
+    }
     if (!strcmp(mode, "exit") && argc > 2) return atoi(argv[2]);
     if (!strcmp(mode, "sleep") && argc > 2) {
         sleep_ms(strtoul(argv[2], NULL, 10));

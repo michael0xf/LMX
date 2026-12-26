@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1989: «Pointer to Array and Array value: Copy elements into the target Array's existing storage»
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[3]int [7 8 9]
+        pa :@[3]int @a
+        pa := b
+        b[0] := 0
+        if: a[0] != 7 || a[2] != 9
+            return: 1
+        if: pa != @a
+            return: 2
+        return: 0

@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1994 with :1948, the neighbour: the same null as the initial value of the declaration
+Probe:
+    return: int
+    run:
+        y :lmx 0
+        if: y != 0
+            return: 1
+        return: 0

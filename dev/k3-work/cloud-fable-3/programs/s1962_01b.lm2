@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:1962, the neighbour: «adding @ does not silently replace the value's meaning»: @p is no value for a place of p's own TYPE, a refusal is due
+Probe:
+    return: int
+    run:
+        n :int 5
+        p :@int @n
+        q :@int 0
+        q := @p
+        return: 0

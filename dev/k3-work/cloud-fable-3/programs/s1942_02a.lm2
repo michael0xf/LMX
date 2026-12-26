@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1942: «Address taking binds before dereferencing, which binds before a \ transition»: @p@\x is ((@p)@)\x
+S:
+    x :int 7
+Probe:
+    return: int
+    run:
+        p :@S @S
+        if: @p@\x != 7
+            return: 1
+        return: 0

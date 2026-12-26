@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1974, the neighbour: «the reverse is not an implicit conversion»: an Array of raw addresses is not taken where lmx is due
+Probe:
+    return: int
+    run:
+        n :int 3
+        v :[1]@ [@n]
+        x :lmx v
+        return: 0

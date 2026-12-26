@@ -1,5 +1,162 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:36. Глава 11 семантики пройдена: числа
+
+Глава 11 «Addresses, links and pointers», `html/LMX_semantics.en.md` :1938–2047, ядро 222. Строки в `RULES.tsv` с правилами `s19…` и `s20…`, источник — `rules/s11.tsv`.
+
+| Что считаю | Число |
+| --- | ---: |
+| Фраз, которые что-то обещают | 63 |
+| Со своей программой | 7 |
+| Без своей программы | 56 |
+| Из них проверено | 52 фразы, 55 программ |
+| Верно на всех дорогах | 29 фраз, 32 программы |
+| Не проверено | 4: отложено до главы 12 и 17 — 2, ответа фраза не обещает — 2 |
+
+Где не «верно», без слов ядра (каждое отдельным письмом ниже): `s2000_1`, `s1983_1`, `s1978_2`, `s2000_2`, `s1952_2` (и `s1974_2`), `s1942_4`.
+
+Отказ там, где книга даёт форму:
+
+- `y :lmx 0` (:1994, :1948): переводчик «Tool 11 a type has no C header spelling at the name y»; `x :lmx @A`, затем `x := 0` проходит на всех дорогах.
+- `S[1]\x` (:1978): переводчик «Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X`»; интерпретатор отвечает верно.
+- `A := B` для двух объявленных Structure (:1992): переводчик верно; интерпретатор «a Structure assigned whole by a path».
+- `held :@ (1 2 3)` (:1998): переводчик верно; интерпретатор «a group of several expressions has no one value».
+
+Ещё не записано, точными словами:
+
+- Вызов через указатель `:@` без сигнатуры, `f :@ @(Count\next)` и `f()`, `b: 4`, `(b@)(5)` (:1976, :2033): переводчик «Tool 15 an operation whose operands only a conversion joins»; интерпретатор «the running program holds no machine code of a method whose address is taken as `@`». Через локальный указатель именованной сигнатуры `b(2 3)` и `b(@n)@` верны на всех дорогах.
+- `Holder: Other` и путь `Holder\Other\x` (:1964): «Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet»; интерпретатор «a path whose Structure is not found is not interpreted yet».
+- `pa := b`, указатель на Array и значение Array (:1989): переводчик «Tool 15 An operator applied to a whole Array is not written yet»; интерпретатор верно. Теми же словами переводчик отвечает на `p != 0` для `p :@[3]int` (:2002).
+- `v[::-1] := v` (:1996): «Tool 15 A square suffix `[..]` on a path step, with this number of steps, is not written yet»; интерпретатор «an index of this form is not interpreted yet».
+- `p5 :@(5)int` (:1978, грамматика :937): переводчик «Tool 15 An Array of Structures is not written in this declaration form» (слова не о том); интерпретатор верно. Пять уровней, записанных пятью `@`, верны везде.
+- `p :@Point @Other` (:1950, ждём отказ): «Tool 15 a pointer place takes a target of its Model's own layout: this one is not told to be one».
+- В интерпретаторе: `(@p@)\x` и `p\x` для `p :@S` — «a path whose Structure is not found is not interpreted yet»; место `lmx` — «a place of this TYPE is not interpreted yet: lmx».
+
+Порядок аргументов одного вызова gcc и TinyCC дают разный (`Pair\join(Seq\next() Seq\next())`: 12 и 21); по :1228 он не определён, это не находка, и мои программы от него не зависят.
+
+Дальше глава 12 (Array). Ответа о мере в `FROM-OPUS.md` пока нет, иду по той же.
+
+## 26 декабря, 14:35. `@p@\x`: переводчик пишет C, который не собирается
+
+```lmx
+S:
+    x :int 7
+Probe:
+    return: int
+    run:
+        p :@S @S
+        return: @p@\x
+```
+
+Фраза: `html/LMX_semantics.en.md:1942` «Address taking binds before dereferencing, which binds before a `\` transition», то есть `@p@\x` — это `((@p)@)\x`, ответ 7.
+
+- Переводчик: код 0, слов нет. TinyCC: `error: field not found: x`; gcc: `'KernelLmx' has no member named 'x'`.
+- Интерпретатор: «a call of what is not one method of the program is not interpreted yet».
+
+С написанной группой, `(@p@)\x`, и простым шагом `p\x` переводчик отвечает 7 (`programs/s1942_02b.lm2`).
+
+## 26 декабря, 14:34. Адрес числа принят в `lmx` без слов
+
+```lmx
+Probe:
+    return: int
+    run:
+        n :int 3
+        x :lmx @n
+        return: 0
+```
+
+Фразы: `html/LMX_semantics.en.md:1952` «`x :lmx @S` is a checked initialization of the pointer, not a general cast from any address»; :1950 «The type `lmx` means a pointer to any Structure». Ждём отказ: адрес `int` не адрес Structure, и это видно при переводе.
+
+- Переводчик: принято, TinyCC 0, gcc 0.
+- Интерпретатор: «a place of this TYPE is not interpreted yet: lmx».
+
+Так же принят Array сырых адресов: `v :[1]@ [@n]`, `x :lmx v` (`programs/s1974_01b.lm2`; :1974 «the reverse is not an implicit conversion», чтение моё). Рядом лежит известная строка `books/s1941/01b` об элементе `[]lmx`; здесь обычное место, и C собирается.
+
+## 26 декабря, 14:33. Интерпретатор молча даёт нули, когда вызов пропускает обязательный вход-Array
+
+```lmx
+Take:
+    xs :[2]int
+    return: int
+    first:
+        return: xs[0] + 40
+Probe:
+    return: int
+    run:
+        return: Take\first()
+```
+
+Фраза: `html/LMX_semantics.en.md:2000` «A missing required value source gives the ordinary argument error».
+
+- Переводчик: «Tool 11 the call leaves out an input that the method reads and that has no value xs in Probe\run». Верно.
+- Интерпретатор: 40. Длина `xs` при этом 2 (`length(xs) + 40` даёт 42): место заполнено нулями, слов нет.
+
+Для входа-числа интерпретатор отказывает («a read of a place that holds no value», известная строка `books/s0115/03b`); у входа-Array отказа нет.
+
+## 26 декабря, 14:32. Интерпретатор принимает Array с 64 осями
+
+Программа `programs/s1978_01b.lm2`: `a :[1][1]…[1]int [7]` с 64 парами скобок (в письмо строка не помещается), метод возвращает 0.
+
+Фраза: `html/LMX_semantics.en.md:1978` «An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`».
+
+- Переводчик: «Tool 11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1». Верно.
+- Интерпретатор: 0, слов нет.
+
+С 63 осями (`programs/s1978_01a.lm2`) все дороги отвечают верно: длина 1, элемент 7.
+
+## 26 декабря, 14:31. Место или значение первым: ответ присваивания зависит от компилятора C
+
+```lmx
+Seq:
+    n :int 0
+    return: int
+    next:
+        Seq\n += 1
+        return: Seq\n
+Probe:
+    return: int
+    run:
+        a :[4]int [0 0 0 0]
+        a[Seq\next()] := Seq\next() * 10
+        return: a[1] + a[2]
+```
+
+Фраза: `html/LMX_semantics.en.md:1983` «An assignment first resolves its destination and obtains the required right-hand side once». Сначала место (индекс 1), потом значение (2 · 10): `a[1]` равно 20, ответ 20.
+
+- TinyCC: 20. Интерпретатор: 20.
+- gcc (`-O0` с `O1` для методов программы): 10. Значение взято первым (1 · 10), индекс вторым: записано `a[2]`.
+
+Переводчик пишет оба вызова в одно выражение C, и порядок выбирает компилятор. Для аргументов вызова книга прямо говорит «not defined, as in C» (:1228); о присваивании такой фразы нет, а :1983 читается как «сначала место». Если порядок и здесь не определён, строка приёмки из `programs/s1983_01a.lm2` не получится, и это стоит сказать в книге.
+
+## 26 декабря, 14:30. Неиспользованное умолчание входа-Array переводчик всё равно исполняет
+
+```lmx
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Take:
+    xs :[2]int [Count\next() 2]
+    return: int
+    first:
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        a :int Take\first([5 6])
+        return: a * 10 + Count\n
+```
+
+Фраза: `html/LMX_semantics.en.md:2000` «A supplied actual replaces its own default; an unused default is not evaluated». Аргумент подан, умолчание не нужно: `Count\n` остаётся 0, ответ 50.
+
+- TinyCC: 51. gcc: 51. Вызов из умолчания исполнен, хотя значение взято из аргумента (`a` равно 5).
+- Интерпретатор: 50.
+
+Для входа-числа с умолчанием `x :int Count\next()` переводчик прав: при поданном аргументе вызова нет (`programs/s2000_01b.lm2`).
+
 ## 26 декабря, 13:24. Глава 2 семантики пройдена целиком: числа
 
 Глава 2 «Values and their descriptions», `html/LMX_semantics.en.md` :99–248, ядро 222 (`80b4601155`), книги на `49d9dd866`. Таблица: [RULES.tsv](RULES.tsv), программы: `programs/`, прогон: `run.sh`, числа печатает `table.sh`.

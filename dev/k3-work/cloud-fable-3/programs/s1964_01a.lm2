@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1964: «In DATA, S: Other stores a link to Other. The target keeps its original lexical parent.»
+Other:
+    x :int 4
+Holder: Other
+Probe:
+    return: int
+    run:
+        if: length(@Holder) != 1
+            return: 1
+        if: Holder\Other\x != 4
+            return: 2
+        return: 0

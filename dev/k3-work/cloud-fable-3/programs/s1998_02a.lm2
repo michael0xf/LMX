@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1998: «first write replacement :@ (copy(@Source)), then p := replacement»: the pointer takes the new group, not Source
+Source:
+    x :int 4
+Other:
+    x :int 5
+Probe:
+    return: int
+    run:
+        p :@ @Other
+        replacement :@ (copy(@Source))
+        p := replacement
+        if: p != replacement
+            return: 1
+        if: p = @Source || p = @Other
+            return: 2
+        return: 0

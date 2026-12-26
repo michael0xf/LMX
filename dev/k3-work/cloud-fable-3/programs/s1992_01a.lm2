@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1992: «A declared Structure name on either side: Its fields are assigned by position»
+A:
+    x :int 1
+    y :int 2
+B:
+    p :int 7
+    q :int 8
+Probe:
+    return: int
+    run:
+        A := B
+        if: A\x != 7 || A\y != 8
+            return: 1
+        if: B\p != 7
+            return: 2
+        return: 0

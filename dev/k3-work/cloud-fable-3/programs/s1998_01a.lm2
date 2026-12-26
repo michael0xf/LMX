@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1998: «The declaration held :@ (group), including held :@ (), creates a pointer to the written anonymous Structure»
+Probe:
+    return: int
+    run:
+        held :@ (1 2 3)
+        e :@ ()
+        if: length(held) != 3
+            return: 1
+        if: length(e) != 0
+            return: 2
+        return: 0

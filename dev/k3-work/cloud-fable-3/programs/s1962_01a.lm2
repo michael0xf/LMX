@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:1962: «A directly supplied pointer retains its value; @ptr passes the place address»
+ByValue:
+    p :@int
+    set:
+        p@ := 7
+ByPlace:
+    pp :@@int
+    other :@int
+    turn:
+        pp@ := other
+Probe:
+    return: int
+    run:
+        n :int 1
+        m :int 2
+        ptr :@int @n
+        ByValue\set(ptr)
+        if: n != 7 || ptr != @n
+            return: 1
+        ByPlace\turn(@ptr @m)
+        if: ptr != @m
+            return: 2
+        return: 0

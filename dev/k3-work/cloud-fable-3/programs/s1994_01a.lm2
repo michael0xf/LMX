@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1994: «Address zero is admitted as null»; «To write the selected scalar target, use its explicit dereferenced place, for example p@ := 16384»
+Probe:
+    return: int
+    run:
+        n :int 5
+        p :@int @n
+        p := 0
+        if: p != 0 || n != 5
+            return: 1
+        p := @n
+        p@ := 16384
+        if: n != 16384
+            return: 2
+        return: 0

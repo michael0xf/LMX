@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1976: «a callable pointer can be called»; :2031: «p :@ @method declares a pointer to the known method Structure without calling it»
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Probe:
+    return: int
+    run:
+        f :@ @(Count\next)
+        if: Count\n != 0
+            return: 1
+        if: f() != 1
+            return: 2
+        return: 0

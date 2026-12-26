@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1940: «A reference to a Structure also differs from a reference to the cell that stores that reference»; :1948: «@ptr@ is the value kept there, the address of Struct»
+A:
+    x :int 1
+Probe:
+    return: int
+    run:
+        ptr :lmx @A
+        if: (cast: (@) @ptr) = (cast: (@) ptr)
+            return: 1
+        if: @ptr@ != @A
+            return: 2
+        return: 0

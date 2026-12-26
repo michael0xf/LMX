@@ -1,0 +1,25 @@
+# LMX_semantics.en.md:2000, the neighbour: the default is used where no actual is supplied, anew at each call; and the same rule for a number
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Take:
+    xs :[2]int [Count\next() 2]
+    return: int
+    first:
+        return: xs[0]
+One:
+    x :int Count\next()
+    return: int
+    get:
+        return: x
+Probe:
+    return: int
+    run:
+        if: One\get(5) != 5 || Count\n != 0
+            return: 1
+        if: Take\first() != 1 || Take\first() != 2
+            return: 2
+        return: 0

@@ -1,0 +1,7 @@
+CType:
+    return: int
+    run:
+        value :@ (cast: (@c.cJSON) 0)
+        if: value = 0
+            return: 0
+        return: 1

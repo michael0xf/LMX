@@ -1,186 +1,180 @@
-# The index and working-tree checks from tools/check_docs.py: check_eol,
-# then check_ctrl. Run in the working tree. The argument is the path to
-# the binary listing from git ls-files --eol -z.
-DocText:
-    pair:
-        left :@char
-        right :@char
-        return: int
-        equal:
-            if: c.strcmp(left right) = 0
-                return: 1
-            return: 0
-        starts:
-            n :size_t c.strlen(right)
-            if: c.strncmp(left right n) = 0
-                return: 1
-            return: 0
-        exempt:
-            found :@char c.strstr(left right)
-            if: found != 0
-                return: 1
-            return: 0
-
-LineEndings:
-    issues :int 0
-    heading :@char 0
-    finding:
-        label :@char
-        path :@char
-        detail :@char
-        return: int
-        emit:
-            LineEndings\issues += 1
-            if: LineEndings\issues > 12
-                return: 0
-            if: LineEndings\issues = 1
-                c.printf("%s" LineEndings\heading)
-            else:
+# The records come straight from git ls-files --eol -z, in index order.
+# A record ends in NUL. Only its first TAB separates the header and path.
+DocEnding:
+    field :@char
+    name :@char
+    detail :@char
+    bad :int
+    return: int
+    report:
+        if: bad = 0
+            c.printf("%s" "CRLF or mixed line endings (LF everywhere; index and working tree): ")
+        if: bad < 12
+            if: bad > 0
                 c.printf("%s" ", ")
-            c.printf("%s" label)
-            c.printf("%s" " ")
-            c.printf("%s" path)
-            c.printf("%s" detail)
-            return: 0
-    ---
-    index:
-        first :@char
-        work :@char
-        attrs :@char
-        path :@char
-        return: int
-        check:
-            if: DocText\pair\exempt(attrs "-text") = 1
-                return: 0
-            if: DocText\pair\equal(first "i/none") = 1
-                return: 0
-            if: DocText\pair\equal(first "i/-text") = 1
-                return: LineEndings\finding\emit(first path " (git reads it as binary: a lone CR, a NUL or control bytes? a real binary needs -text in .gitattributes)")
-            if: DocText\pair\equal(first "i/lf") = 0
-                LineEndings\finding\emit(first path "")
-            if: DocText\pair\equal(work "w/crlf") = 1 || DocText\pair\equal(work "w/mixed") = 1
-                LineEndings\finding\emit(work path " (a tool or editor wrote CRLF into the working tree)")
-            if: DocText\pair\equal(work "w/-text") = 1
-                LineEndings\finding\emit(work path " (git reads the working copy as binary: a lone CR, a NUL or control bytes?)")
-            return: 0
-    ---
-    allow:
-        path :@char
-        return: int
-        byte:
-            if: DocText\pair\starts(path "third_party/lmx_c99_compact/vendor/cephes/") = 1
-                size :size_t c.strlen(path)
-                if: DocText\pair\equal(path + size - 2U ".c") = 1 || DocText\pair\equal(path + size - 2U ".h") = 1
-                    return: 12
-            if: DocText\pair\equal(path "third_party/lmx_c99_compact/vendor/libsodium/build-aux/ltmain.sh") = 1 || DocText\pair\equal(path "third_party/lmx_c99_compact/vendor/libsodium/test/default/Makefile.in") = 1
-                return: 27
-            if: DocText\pair\equal(path "third_party/lmx_c99_compact/vendor/libsodium/configure") = 1 || DocText\pair\equal(path "third_party/lmx_c99_compact/vendor/postgresql/configure") = 1
-                return: 7
-            if: DocText\pair\equal(path "lmx-dev/kernel-3/tests/mark_byte.lm2") = 1 || DocText\pair\equal(path "src/tests/mark_byte.lm2") = 1
-                return: 1
-            return: -1
-    ---
-    controls:
-        attrs :@char
-        path :@char
-        return: int
-        check:
-            if: DocText\pair\exempt(attrs "-text") = 1 || DocText\pair\starts(path "dev/mixa_sandbox/") = 1
-                return: 0
-            allowed :int LineEndings\allow\byte(path)
-            count :size_t 0U
-            data :@char Platform\path_out_count\read(path @count)
-            if: data = 0
-                return: 0
-            line :int 1
-            marked :int 0
-            i :size_t 0U
-            while: i < count
-                byte :int data[i]
-                if: byte = 10
-                    line += 1
-                    marked := 0
-                else:
-                    if: marked = 0 && byte >= 0 && byte < 32 && byte != 9 && byte != 13 && byte != allowed
-                        marked := 1
-                        LineEndings\issues += 1
-                        if: LineEndings\issues <= 12
-                            if: LineEndings\issues = 1
-                                c.printf("%s" LineEndings\heading)
-                            else:
-                                c.printf("%s" ", ")
-                            c.printf("%s" path)
-                            c.printf(":%d" line)
-                            c.printf(" byte %d" byte)
-                i += 1U
-            Memory\address\free(data)
-            return: 0
-    ---
-    listing:
-        data :@char
-        bytes :size_t
-        control :int
-        return: int
-        check:
-            i :size_t 0U
-            seen :int 0
-            while: i < bytes
-                start :size_t i
-                while: data[i] != ' '
-                    i += 1U
-                data[i] := 0
-                i += 1U
-                while: data[i] = ' '
-                    i += 1U
-                work :size_t i
-                while: data[i] != ' '
-                    i += 1U
-                data[i] := 0
-                i += 1U
-                attrs :size_t i
-                while: data[i] != 9
-                    i += 1U
-                data[i] := 0
-                i += 1U
-                path :size_t i
-                if: control = 1
-                    LineEndings\controls\check(data + attrs data + path)
-                else:
-                    LineEndings\index\check(data + start data + work data + attrs data + path)
-                while: data[i] != 0
-                    i += 1U
-                i += 1U
-                seen += 1
-            return: seen
+            c.printf("%s %s%s" field name detail)
+        return: bad + 1
 
+DocIndex:
+    head :@char
+    name :@char
+    bad :int
+    return: int
+    check:
+        tail :@char c.strchr(head 32)
+        tail[0] := 0
+        work :@char tail + 1U
+        pad :size_t c.strspn(work " ")
+        work := work + pad
+        end :@char c.strchr(work 32)
+        end[0] := 0
+        if: c.strcmp(head "i/none") = 0
+            return: bad
+        if: c.strcmp(head "i/-text") = 0
+            return: DocEnding\report(head name " (git reads it as binary: a lone CR, a NUL or control bytes? a real binary needs -text in .gitattributes)" bad)
+        if: c.strcmp(head "i/lf") != 0
+            bad := DocEnding\report(head name "" bad)
+        if: c.strcmp(work "w/crlf") = 0 || c.strcmp(work "w/mixed") = 0
+            bad := DocEnding\report(work name " (a tool or editor wrote CRLF into the working tree)" bad)
+        if: c.strcmp(work "w/-text") = 0
+            bad := DocEnding\report(work name " (git reads the working copy as binary: a lone CR, a NUL or control bytes?)" bad)
+        return: bad
+
+DocControl:
+    name :@char
+    return: int
+    exception:
+        if: c.strcmp(name "lmx-dev/kernel-3/tests/mark_byte.lm2") = 0 || c.strcmp(name "src/tests/mark_byte.lm2") = 0
+            return: 1
+        if: c.strcmp(name "third_party/lmx_c99_compact/vendor/libsodium/build-aux/ltmain.sh") = 0 || c.strcmp(name "third_party/lmx_c99_compact/vendor/libsodium/test/default/Makefile.in") = 0
+            return: 27
+        if: c.strcmp(name "third_party/lmx_c99_compact/vendor/libsodium/configure") = 0 || c.strcmp(name "third_party/lmx_c99_compact/vendor/postgresql/configure") = 0
+            return: 7
+        cephes :@char c.strstr(name "third_party/lmx_c99_compact/vendor/cephes/")
+        if: cephes = name
+            suffix :@char c.strrchr(name 46)
+            if: suffix != 0
+                if: c.strcmp(suffix ".c") = 0 || c.strcmp(suffix ".h") = 0
+                    return: 12
+        return: -1
+
+# strcspn stops at NUL too. Only the sentinel at size is outside the file.
+DocScan:
+    name :@char
+    stops :@char
+    bad :int
+    return: int
+    file:
+        size :size_t 0U
+        data :@char Platform\path_out_count\read(name @size)
+        if: data = 0
+            return: bad
+        text :@char c.realloc(data size + 1U)
+        if: text = 0
+            c.free(data)
+            return: -2
+        text[size] := 0
+        at :size_t c.strcspn(text stops)
+        if: at < size
+            allowed :int DocControl\exception(name)
+            line :int 1
+            last :int 0
+            start :@char text
+            while: at < size
+                byte :int text[at]
+                if: byte != allowed
+                    hit :@char text + at
+                    next :@char c.strchr(start 10)
+                    while: next != 0 && next < hit
+                        line := line + 1
+                        start := next + 1U
+                        next := c.strchr(start 10)
+                    start := hit + 1U
+                    if: line != last
+                        last := line
+                        if: bad = 0
+                            c.printf("%s" "control bytes in tracked text (a non-raw string ate a backslash escape?): ")
+                        if: bad < 12
+                            if: bad > 0
+                                c.printf("%s" ", ")
+                            c.printf("%s:%d byte %d" name line byte)
+                        bad := bad + 1
+                at := at + 1U
+                at := at + c.strcspn(text + at stops)
+        c.free(text)
+        return: bad
+
+DocEol:
+    path :@char
+    return: int
+    run:
+        size :size_t 0U
+        records :@char Platform\path_out_count\read(path @size)
+        if: records = 0
+            return: -2
+        stops :[32]char
+        i :int 1
+        used :int 0
+        while: i < 32
+            if: i != 9 && i != 10 && i != 13
+                stops[used] := i
+                used := used + 1
+            i := i + 1
+        stops[used] := 0
+        seen :int 0
+        bad :int 0
+        kept :size_t 0U
+        pos :size_t 0U
+        while: pos < size
+            seen := seen + 1
+            head :@char records + pos
+            pos := pos + c.strlen(head) + 1U
+            tab :@char c.strchr(head 9)
+            tab[0] := 0
+            name :@char tab + 1U
+            attr :@char c.strstr(head "attr/")
+            exempt :@char c.strstr(attr "-text")
+            if: exempt = 0
+                bad := DocIndex\check(head name bad)
+                skip :@char c.strstr(name "dev/mixa_sandbox/")
+                if: skip != name
+                    # Pack the remaining paths in the consumed part of the
+                    # listing so the index errors always have priority.
+                    length :size_t c.strlen(name) + 1U
+                    c.memmove(records + kept name length)
+                    kept := kept + length
+        if: bad > 0
+            if: bad > 12
+                c.printf(" ... %d files" bad)
+            c.puts("")
+            c.free(records)
+            return: -1
+        controls :int 0
+        pos := 0U
+        while: pos < kept
+            file :@char records + pos
+            controls := DocScan\file(file @stops[0] controls)
+            if: controls < 0
+                c.free(records)
+                return: controls
+            pos := pos + c.strlen(file) + 1U
+        c.free(records)
+        if: controls > 0
+            if: controls > 12
+                c.printf(" ... %d" controls)
+            c.puts("")
+            return: -1
+        return: seen
+
+# Standalone entry for check_docs_eol.sh. The full checker calls DocEol directly.
 CheckDocsEol:
     return: int
     run:
         path :[8193]char
         if: c.scanf("%8192s" @path[0]) != 1
             return: 2
-        count :size_t 0U
-        listing :@char Platform\path_out_count\read(@path[0] @count)
-        if: listing = 0
-            return: 2
-        LineEndings\heading := "CRLF or mixed line endings (LF everywhere; index and working tree): "
-        seen :int LineEndings\listing\check(listing count 0)
-        Memory\address\free(listing)
-        if: LineEndings\issues > 0
-            if: LineEndings\issues > 12
-                c.printf(" ... %d files" LineEndings\issues)
-            c.printf("%s\n" "")
-            return: 1
-        listing := Platform\path_out_count\read(@path[0] @count)
-        if: listing = 0
-            return: 2
-        LineEndings\heading := "control bytes in tracked text (a non-raw string ate a backslash escape?): "
-        LineEndings\listing\check(listing count 1)
-        Memory\address\free(listing)
-        if: LineEndings\issues > 0
-            if: LineEndings\issues > 12
-                c.printf(" ... %d" LineEndings\issues)
-            c.printf("%s\n" "")
-            return: 1
+        seen :int DocEol\run(@path[0])
+        if: seen < 0
+            return: 0 - seen
         c.printf("%d\n" seen)
         return: 0

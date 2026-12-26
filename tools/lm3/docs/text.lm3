@@ -1,0 +1,61 @@
+# Platform reads bytes. Preserve their count and add the sentinel needed
+# by the C string operations, even for files ending at a block boundary.
+DocText:
+    path :@char
+    size :@size_t
+    return: @char
+    read:
+        data :@char Platform\path_out_count\read(path size)
+        if: data = 0
+            return: 0
+        n :size_t size[0]
+        text :@char c.realloc(data n + 1U)
+        if: text = 0
+            c.free(data)
+            return: 0
+        text[n] := 0
+        return: text
+
+# Python read_text translates CRLF and CR. Source splitlines also recognises
+# the Unicode line boundaries. Compact the bytes in place before indexing.
+DocLines:
+    text :@char
+    source :int
+    return: int
+    normalize:
+        stops :@char (cast: (@char) "\r")
+        if: source = 1
+            stops := (cast: (@char) "\r\v\f\x1c\x1d\x1e\xc2\xe2")
+        at :size_t 0U
+        out :size_t 0U
+        while: 1
+            n :size_t c.strcspn(text + at stops)
+            if: at != out
+                c.memmove(text + out text + at n)
+            at := at + n
+            out := out + n
+            b :int text[at]
+            if: b = 0
+                text[out] := 0
+                return: 0
+            step :size_t 1U
+            if: b = 13 && text[at + 1U] = 10
+                step := 2U
+            if: b = -62
+                if: text[at + 1U] = -123
+                    step := 2U
+                else:
+                    step := 0U
+            if: b = -30
+                if: text[at + 1U] = -128 && (text[at + 2U] = -88 || text[at + 2U] = -87)
+                    step := 3U
+                else:
+                    step := 0U
+            if: step = 0U
+                text[out] := b
+                at := at + 1U
+            else:
+                text[out] := 10
+                at := at + step
+            out := out + 1U
+        return: 0

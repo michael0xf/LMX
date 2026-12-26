@@ -15,6 +15,9 @@ TCC_LIBDIR=${TCC_LIBDIR:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0}
 export LMX_LIBRARIES="${LMX_LIBRARIES:-$REPO/third_party/lmx_c99_compact/vendor}"
 [ -x "$TOOL" ] || { echo "no tool: $TOOL" >&2; exit 2; }
+for part in "$TOOL.c" "$TOOL.lmx"; do
+    [ -r "$part" ] || { echo "short build needs the kernel tool's companion file: $part" >&2; exit 2; }
+done
 COMMIT=$(cat "$(dirname "$TOOL")/COMMIT") || { echo "no COMMIT beside the tool" >&2; exit 2; }
 FULL=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$COMMIT^{commit}") || { echo "no commit $COMMIT in the repository" >&2; exit 2; }
 T=$(mktemp -d /tmp/lm3-build.XXXXXX) || exit 2

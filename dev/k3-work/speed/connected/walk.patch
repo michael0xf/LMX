@@ -1,0 +1,13 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -16862,6 +16862,10 @@
+                 member_word :@KernelLmx Names\arena_bytes_count\intern(arena chars + dot + 1U length(name) - dot - 1U)
+                 if: module_word = 0 || member_word = 0
+                     return: 0
++                # the level's index answers at once that no group of this name stands at the top, under its modifiers too: without it every dotted name, a call of C
++                # among them, walks all the cells of the top group anew
++                if: Walk\state_container_name_to_int\absent(state top module_word) != 0
++                    return: 0
+                 slot_here :@@ Walk\arena_named_to_ref_ref\found(arena top module_word)
+                 if: slot_here = 0 || Printer\arena_place\field(arena slot_here) != Printer\field\frame
+                     return: 0

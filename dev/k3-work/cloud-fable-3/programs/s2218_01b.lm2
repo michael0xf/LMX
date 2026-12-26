@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2218: for T :lmx type(point), «v :T @ColoredPoint: type(v) gives Point»
+Point:
+    x :int 1
+ColoredPoint:
+    x :int 2
+    color :int 3
+Probe:
+    return: int
+    run:
+        point :@Point @Point
+        T :lmx type(point@)
+        v :T @ColoredPoint
+        if: type(v) != T
+            return: 1
+        return: 0

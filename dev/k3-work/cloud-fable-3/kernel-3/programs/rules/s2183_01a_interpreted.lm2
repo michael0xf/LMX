@@ -1,0 +1,38 @@
+# LMX_semantics.en.md:2183-2187: «length(array) is the total element count»; «A single Array index is always linear»; row-major reduction; «coordinate [0,3] has index 3 and selects the same element as [1,0]»
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        t :[2][2][2]int [1 2 3 4 5 6 7 8]
+        if: length(m) != 6 || length(t) != 8
+            return: 1
+        if: m[4] != 5 || t[5] != 6
+            return: 2
+        if: t[1][0][1] != 6 || t[0][1][1] != 4
+            return: 3
+        if: m[0][3] != 4
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

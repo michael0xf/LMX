@@ -1,0 +1,90 @@
+rule	line	phrase	program	expected	note
+s2052_1	2052	A dynamic Array may allocate extra storage: its capacity is at least its length.	s2171_01a	0	интерпретатор: «the arena of the Thread has no TYPE in this graph» (sys в интерпретаторе, известно)
+s2056_1	2056	Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row.	s0101_01b	0	
+s2056_2	2056	For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.	books:s2023/01	-	
+s2058_1	2058	`[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records.	s1974_01a	0	
+s2058_2	2058	A value of type `lmx` can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`.	s1974_01b	отказ	принято молча; письмо от 13:31
+s2058_3	2058	Copying an lmx value retains its target address and does not copy the target's header. `@ptr`, where `ptr :lmx @Struct`, gives the variable’s place address.	s1952_01a	0	
+s2062_1	2062	A supplied actual skips the default … A missing required value source is a filling error. An explicit empty `[]` is a value.	s2000_03a	0	те же обещания, что в :2000: s2000_01a, s2000_02a
+s2066_1	2066	`arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements	s2066_01a	0	
+s2066_1	2066	`arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements	s2066_01b	отказ	сосед: два элемента в место на три
+s2068_1	2068	`[]T: [values]`: An anonymous initialized instance.	-	-	непроверяемо: безымянный экземпляр нечем назвать, пока `length(@(S[0]))` неверна (письмо от 13:17)
+s2070_1	2070	`p :@[]int`: A pointer place and its type descriptions, without constructing the pointed Array.	s2002_01a	0	
+s2072_1	2072	A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field.	-	-	отложено: глава 13 (`parent`)
+s2072_2	2072	Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.	s2072_01a	0	`t :lmx type(S\x)`: переводчик «Tool 15 the TYPE of a value that is no Array, as a value»; интерпретатор «a named block of several expressions in an operation is not interpreted yet»
+s2074_1	2074	When a call requires the type of an Array or the target type of a pointer to an Array, it uses the type descriptor	books:s2029/01	-	
+s2079_1	2079	Each `[]` or `[extent]` adds one axis, from outermost to innermost.	s2183_01a	0	
+s2089_1	2089	These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.	s2089_01a	0	
+s2089_1	2089	These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.	s2089_01b	0	сосед: координаты через выведенное протяжение
+s2089_2	2089	Written row boundaries check rectangular input and flatten it, but neither become persistent shape metadata nor specialize the type.	s2089_02a	0	
+s2093_1	2093	A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a rectangle.	s2089_02a	0	
+s2093_2	2093	Flat operations remain available; only an operation needing unknown axes diagnoses missing shape.	books:s2046/01	-	
+s2093_3	2093	One missing extent can be derived by exact division of the current length by the positive product of the known extents.	s2089_01b	0	
+s2093_4	2093	`[0][]int: []` and `[][0]int: []` are valid incomplete zero shapes, whereas `[2][0]int: []` is fully specified.	s2093_01a	0	
+s2095_1	2095	A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.	s2095_01a	отказ	неточное деление: `[][3]int [1 2 3 4 5]`
+s2095_1	2095	A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.	s2095_01b	отказ	нарушенное протяжение: `[2]int [1 2 3]`
+s2095_1	2095	A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.	s2095_01c	отказ	противоречивые строки: `[1 2; 3]`. Отказ есть, слова не о том: «A square that is not an index, here the extent [2] before a TYPE … is not written in this position yet»
+s2095_1	2095	A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.	s2095_01d	отказ	отрицательное протяжение `[-1]int`: отказ словами «out of memory while building the graph». Письмо от 13:43
+s2095_1	2095	A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.	s2095_01e	отказ	дробное протяжение `[1.5]int`: те же слова. Письмо от 13:43
+s2097_1	2097	When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`.	books:s2046/02	-	
+s2097_2	2097	A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.	s2097_01a	отказ	семь элементов
+s2097_2	2097	A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.	s2097_01b	0	сосед: присвоенный плоский Array из шести
+s2097_2	2097	A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.	s2097_01c	отказ	сосед: присвоенный плоский Array из пяти; программа останавливается словами «the failure interpreter»
+s2099_1	2099	In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.	s2099_01a	0	
+s2101_1	2101	For `[][sizes[axis]]int` the program reads an Array element. For `[][length(row)]int` it calls a method.	s2101_01a	0	
+s2103_1	2103	When the active frame needs a concrete type, the expressions are evaluated once in their original context, from left to right, before the initializer elements are checked.	s2103_01a	0	
+s2109_1	2109	`[N]T`: One axis of size N; N may be zero.	s2093_01a	0	
+s2110_1	2110	`[](N)T` for positive integer N: N axes with unspecified sizes.	s2152_01a	0	
+s2111_1	2111	`@(N)T` for positive integer N: N pointer levels.	s1978_03b	0	переводчик: «not written»
+s2112_1	2112	`[](sizes)T` … Given `sizes :[]int [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`.	books:s2046/03,s2046/04	-	
+s2118_1	2118	If `N` is a variable, both `@(N)T` and `[N]T` require a number from the frame. In `[]T` … the Array length can change.	s0239_01a	0	длина `[]T` меняется: s1996_02a
+s2120_1	2120	Thus `Struct[2]:= [a b]` writes that existing slot just like the spaced `Struct[2] := [a b]`; it is not an Array declaration.	s2120_01a	0	слитная запись `a[2]:= 9`: читатель текста «an expression that the rules of the operations refuse»
+s2120_1	2120	Thus `Struct[2]:= [a b]` writes that existing slot just like the spaced `Struct[2] := [a b]`; it is not an Array declaration.	s2120_01b	0	сосед: запись с пробелами в клетку Structure
+s2125_1	2125	An Array TYPE may omit its element type. Its implied element size is `sizeof(unsigned char)`: one C byte.	s0113_02a	0	форма, которой ядро не умеет (в списке opus)
+s2127_1	2127	The same omitted-element form supports axis requirements: `[](3)` requires three unspecified axes; `[]([2 3])` specifies extents 2 and 3.	books:s2092/01	-	
+s2129_1	2129	When copying a flat typed representation into this byte storage, its byte size and its source element count are different quantities.	-	-	непроверяемо, пока Array без типа элемента не принимается
+s2131_1	2131	For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. … If the destination has no fixed length, its length becomes the length of the source.	s1990_01a	0	длина источника: s1996_02a
+s2135_1	2135	`u := b` copies three elements. The type of `u` stays `[]int`.	s2026_01a	0	
+s2137_1	2137	`b := u` is not an error: length 3 matches `[3]int`. … With any other length the assignment fails with the implicit `interpreter` failure	books:s2092/02	-	
+s2139_1	2139	To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input.	s2139_01a	0	
+s2141_1	2141	An actual Array copy has separate backing. Reference transport and returning a reference do not hide a copy to repair lifetime.	s2141_01a	0	отдельная память копии: s1990_01a
+s2141_2	2141	Shared backing remains subject to Message ownership boundaries.	books:s2092_3	-	в STATEMENTS.tsv: непроверяемо
+s2146_1	2146	A variable’s name, initializer rows, current length and reserve add no TYPE requirements.	s2089_02a	0	длина: s0239_02a; запас: s2171_01a
+s2148_1	2148	`[n]int` remains `[n]int`, while `[e + 1]\(i + 2)@(j + 1)` preserves the entire spelling.	books:s2113/01	-	
+s2152_1	2152	таблица :2150-2158: `[]int` at lengths 2 and 3: one static TypeRef; `[][]int` and `[](2)int`: one static requirement; `[2][3]int` and `[3][2]int`: different; `[5]int` and `[]int`: fixed and unspecified	s2152_01a	0	первая строка: s0239_02a; `[2 * 3]int` и `[6]int`: s2099_01a; `[n]int` при n = 4: s0239_01a
+s2160_1	2160	The local description is not automatically interned into the shared table, even if another frame obtained equal extents	-	-	непроверяемо: фраза ответа не обещает
+s2162_1	2162	An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.	s2162_01a	0	
+s2162_1	2162	An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.	s2162_01b	отказ	сосед: n = 6; программа останавливается словами «the failure interpreter»
+s2164_1	2164	A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes.	s2164_01a	0	интерпретатор: «a place of this TYPE is not interpreted yet»
+s2164_2	2164	A flat Array of six elements has no shape of its own, but it fills a `[2][3]int` destination. One of five or seven elements does not.	s2097_01b	0	пять элементов: s2097_01c
+s2168_1	2168	When all extents are specified … The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.	s2168_01a	отказ	программа останавливается словами «sys.capacity: a fixed Array, or no Array, has no capacity»
+s2169_1	2169	Capacity is at least length; `sys.capacity` returns its current value.	books:s2113/02	-	мой повтор на 222: s2171_01a
+s2171_1	2171	`sys.reserve(S,n)` changes dynamic reserve alone. An admitted `sys.resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents.	s2171_01a	0	переводчик верно; интерпретатор: «the arena of the Thread has no TYPE in this graph»
+s2171_2	2171	It does not turn fixed storage into dynamic storage.	s2168_01b	отказ	слова: «sys.resize: a fixed Array cannot be resized, or memory is short»
+s2173_1	2173	Known or uniquely derivable dimensions come from TYPE and current length; capacity is never an access bound.	books:s2113/03,s2113/04	-	
+s2175_1	2175	A restored fixed Array still has no capacity, while a dynamic Array may use capacity equal to length or a permitted larger reserve.	-	-	отложено: 15.3.4 (`sys.fromLmx`)
+s2181_1	2181	An L3 pointer to an Array element stores the descriptor reference and an explicit index, rather than a storage address.	-	-	не проверено: нужен профиль L3 (`.lm3`), мой прогон ведёт только `.lm2`
+s2183_1	2183	`length(array)` is the total element count, not the first dimension. A single Array index is always linear. A full multidimensional coordinate is reduced in row-major order	s2183_01a	0	
+s2187_1	2187	In shape `[2,3]`, coordinate `[0,3]` has index 3 and selects the same element as `[1,0]`; index 6 fails with the implicit `interpreter` failure.	s2183_01a	0	индекс вне Array: s2191_01b
+s2187_2	2187	Index computation must not wrap an invalid mathematical result into a valid element.	books:s2148/01	-	
+s2189_1	2189	Adjacent `matrix[i][j]` indices use one flat Array and known strides. `a[i]\[j]` instead follows the selected reference before the next access.	s2189_01a	0	`rows[1]\[0]`: читатель текста «missing separator»
+s2191_1	2191	In `array[-1:]`, the number `-1` specifies the start of a slice. For a nonempty array this slice contains the last element.	s2191_01a	0	C не собирается; срезы с отрицательным началом уже в вашем списке (`examples`, 224), письма нет
+s2191_2	2191	In `array[-1]`, the same number is a scalar index, which cannot count from the end.	s2191_01b	0	интерпретатор останавливается отказом interpreter; native L2 проверок не делает (:2187), его ответ 253 не число книги
+s2193_1	2193	Negative relative pointer offsets, such as `(p - 1)@` … Reads, writes, and address-taking share the same address calculation.	s2193_01a	0	интерпретатор: «an address of this form is not interpreted yet»
+s2198_1	2198	This replaces the address stored in destination slot 0. … Subsequent named lookup reads the name associated with the new stored value address.	s2198_01a	0	
+s2204_1	2204	`S\(N)field` selects the Nth occurrence of that name.	s2204_01a	0	
+s2204_2	2204	Index brackets and an explicit call of the exact method `` `[]` `` share preparation and select the same operation.	s2204_01b	0	
+s2210_1	2210	`type(x)` returns the `lmx` value from the `type` field of the `{type value}` record.	books:s2177/01	-	
+s2210_2	2210	Constant primitive, pointer and Array types use shared descriptions.	s2210_01a	0	интерпретатор верно; переводчик «Tool 15 the TYPE of a value that is no Array, as a value»
+s2212_1	2212	In `type@(p)` the `@` touches `type`. The operation follows the entire pointer chain to the final target and returns its type. A null pointer at any step yields `nil`.	books:s2177/02,s2177/03	-	
+s2218_1	2218	`v :T @ColoredPoint`: `type(v)` gives `Point`, `type@(v)` gives `ColoredPoint`	s2218_01b	0	
+s2219_1	2219	`p :@Point @ColoredPoint`: The structural requirement is satisfied	s2218_01a	0	интерпретатор: «a place of this TYPE is not interpreted yet: @Point»
+s2220_1	2220	`p :@T @ColoredPoint`: Rejected because a pointer to the variable `T` is required	s2218_01c	отказ	до отказа не доходит: `T :lmx type(point@)` не записано
+s2224_1	2224	`types` returns a sequence of references to selected field types.	books:s2177/04	-	
+s2231_1	2231	Both queried descriptions are the same `[]int` type. Resizing or reserve does not change it. A saved TypeRef continues to refer to that immutable description even if some place is rebound later.	s2231_01a	0	интерпретатор верно; переводчик «Tool 15 The TYPE of a pointer to this, as a value, is not written yet»
+s2233_1	2233	`type` uses the selected place, including a field, cell or dense Array element.	s2210_01a	0	
+s2233_2	2233	After graph replacement a new lookup reads the replacement while an old address remains unchanged.	books:s2177/05	-	
+s2235_1	2235	`sys.descriptor(TypeRef)` returns the canonical type description itself	books:s2177/06	-	
+s2235_2	2235	Machine element types retain their C99 target-profile meaning, including plain `char` signedness.	s2235_01a	0	Linux x86-64: plain char знаковый
+s2240_1	2240	For an ordinary Structure or Array instance, `sys.descriptor` returns the addresses of the header fields `parent`, `length` and `storage`. For a shared system type description, it returns the description itself.	books:s2207/01,s2207/02	-	
+s2256_1	2256	Reserve and admitted resizing preserve an Array’s type. … Since `savedType` is declared as `lmx`, `type(savedType)` gives `lmx`.	s2231_01a	0	сохранение типа при reserve и resize: s2171_01a

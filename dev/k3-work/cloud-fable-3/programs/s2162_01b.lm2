@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:2162, the neighbour: «... and rejects it when n = 6»: the call fails
+Five:
+    xs :[5]int
+    return: int
+    last:
+        return: xs[4]
+Make:
+    n :int
+    return: int
+    run:
+        a :[n]int
+        i :int 0
+        while: i < n
+            a[i] := i + 1
+            i += 1
+        return: Five\last(a)
+Probe:
+    return: int
+    run:
+        return: Make\run(6)

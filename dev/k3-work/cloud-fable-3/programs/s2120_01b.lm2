@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:2120, the neighbour: the spaced form on a slot of a Structure; it writes the slot, it declares no Array
+S: 1 2 3
+Probe:
+    return: int
+    run:
+        S[2] := [8 9]
+        if: length(@S) != 3
+            return: 1
+        return: 0

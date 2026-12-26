@@ -16,8 +16,10 @@ function kind(a) {
     sub(/ \| Tool: .*$/, "", a)
     if (a == "0") return 0
     if (a ~ /^(TinyCC|gcc) refused/) return 4
-    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet|holds no machine code of a method whose address is taken/) return 1
-    if (a ~ /^Tool / || a ~ /^no answer/ || a ~ /a Thread stops/) return 2
+    # the program stops itself with words (abort): the failure of the book told by the running program
+    if (a ~ /^134 \(the exit, or the signal 6\) [a-z]/) return 2
+    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet|holds no machine code of a method whose address is taken|the arena of the Thread has no TYPE in this graph/) return 1
+    if (a ~ /^Tool / || a ~ /^no answer/ || a ~ /a Thread stops/ || a ~ /^0 [a-z]/) return 2
     return 3
 }
 function rank(v) { return v ~ /^иначе/ ? 5 : v ~ /^отказ/ ? 4 : v ~ /^книга/ ? 3 : v ~ /^не записано/ ? 2 : v ~ /^верно/ ? 0 : 1 }

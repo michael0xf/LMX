@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2089 and :2093, the neighbour: «six elements then determine the other extent as 2»; row 1 and column 1 give flat index 4, containing 5
+Probe:
+    return: int
+    run:
+        a :[][3]int [1 2 3 4 5 6]
+        if: a[1][1] != 5
+            return: 1
+        if: a[1][2] != 6 || a[0][2] != 3
+            return: 2
+        a[1][0] := 40
+        if: a[3] != 40
+            return: 3
+        return: 0

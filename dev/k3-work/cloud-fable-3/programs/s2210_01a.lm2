@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:2210 and :2233: «Constant primitive, pointer and Array types use shared descriptions»; type «uses the selected place, including a field, cell or dense Array element»
+S:
+    x :int 5
+Probe:
+    return: int
+    run:
+        n :int 1
+        a :[2]int [1 2]
+        d :double 1.5
+        if: type(S\x) != type(n)
+            return: 1
+        if: type(a[0]) != type(n)
+            return: 2
+        if: type(d) = type(n)
+            return: 3
+        return: 0

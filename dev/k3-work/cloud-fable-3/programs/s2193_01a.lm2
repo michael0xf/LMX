@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:2193: negative relative pointer offsets: «Reads, writes, and address-taking share the same address calculation»
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        p :@int @a[1]
+        if: (p - 1)@ != 1
+            return: 1
+        (p - 1)@ := 9
+        if: a[0] != 9
+            return: 2
+        if: @((p - 1)@) != @a[0]
+            return: 3
+        return: 0

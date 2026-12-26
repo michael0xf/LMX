@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:2099: «In [2 * 3]int ... the graph builder obtains 6 immediately and creates the same type as for [6]int»
+Probe:
+    return: int
+    run:
+        a :[2 * 3]int [1 2 3 4 5 6]
+        b :[6]int [1 2 3 4 5 6]
+        if: type(a) != type(b)
+            return: 1
+        if: length(a) != 6
+            return: 2
+        return: 0

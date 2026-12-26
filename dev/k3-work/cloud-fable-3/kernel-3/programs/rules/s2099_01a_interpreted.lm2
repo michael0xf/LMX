@@ -1,0 +1,34 @@
+# LMX_semantics.en.md:2099: «In [2 * 3]int ... the graph builder obtains 6 immediately and creates the same type as for [6]int»
+Probe:
+    return: int
+    run:
+        a :[2 * 3]int [1 2 3 4 5 6]
+        b :[6]int [1 2 3 4 5 6]
+        if: type(a) != type(b)
+            return: 1
+        if: length(a) != 6
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2141: «Reference transport and returning a reference do not hide a copy to repair lifetime»
+Same:
+    xs :@[3]int
+    return: @[3]int
+    same:
+        return: xs
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        r :@[3]int Same\same(@a)
+        r[0] := 9
+        if: a[0] != 9
+            return: 1
+        a[2] := 30
+        if: r[2] != 30
+            return: 2
+        return: 0

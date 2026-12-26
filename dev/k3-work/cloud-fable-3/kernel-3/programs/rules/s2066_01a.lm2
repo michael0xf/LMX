@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:2066-2067: arr :[]int is a dynamic place and arr :[3]int a place of three elements, both «filled under the ordinary argument rules»
+Dyn:
+    arr :[]int
+    return: int
+    count:
+        return: (cast: (int) length(arr))
+Three:
+    arr :[3]int
+    return: int
+    last:
+        return: arr[2]
+Probe:
+    return: int
+    run:
+        if: Dyn\count([1 2 3]) != 3 || Dyn\count([7]) != 1
+            return: 1
+        if: Three\last([4 5 6]) != 6
+            return: 2
+        return: 0

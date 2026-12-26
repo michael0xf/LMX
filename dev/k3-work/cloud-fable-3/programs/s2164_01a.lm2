@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:2164: «A parameter of type @[]int can point to a [2][3]int Array, which retains both axes»
+Take:
+    p :@[]int
+    return: int
+    get:
+        p[0] := 9
+        return: p[4] * 10 + (cast: (int) length(p))
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        if: Take\get(@m) != 56
+            return: 1
+        if: m[0][0] != 9 || m[1][2] != 6
+            return: 2
+        return: 0

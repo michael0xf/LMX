@@ -1,0 +1,42 @@
+# LMX_semantics.en.md:2066-2067: arr :[]int is a dynamic place and arr :[3]int a place of three elements, both «filled under the ordinary argument rules»
+Dyn:
+    arr :[]int
+    return: int
+    count:
+        return: (cast: (int) length(arr))
+Three:
+    arr :[3]int
+    return: int
+    last:
+        return: arr[2]
+Probe:
+    return: int
+    run:
+        if: Dyn\count([1 2 3]) != 3 || Dyn\count([7]) != 1
+            return: 1
+        if: Three\last([4 5 6]) != 6
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

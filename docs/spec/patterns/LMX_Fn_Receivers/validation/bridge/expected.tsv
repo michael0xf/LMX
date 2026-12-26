@@ -14,3 +14,4 @@ invoke	tool 15 an operation whose operands only a conversion joins method	lm3 1 
 indirect	tool 15 A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet. source	lm3 1 a target of this form is not interpreted yet
 dense	tool 15 an operation whose operands only a conversion joins var[]	lm3 1 a call of what is not one method of the program is not interpreted yet
 rename	tool 11 the sys operations are not written in this slice (section 7l)	lm3 1 a target of this form is not interpreted yet
+array_places	run 0	lm3 0 0

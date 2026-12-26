@@ -1,0 +1,46 @@
+# With a typed Array pointer, indexing reaches caller storage.
+DenseCell:
+    source :@[]int
+    index :int
+    return: @int
+    read:
+        return: @source[index]
+DenseStore:
+    target :@[]int
+    index :int
+    value :int
+    write:
+        target[index] := value
+RefCell:
+    source :@[]@
+    index :int
+    return: @
+    read:
+        return: source[index]
+RefStore:
+    target :@[]@
+    index :int
+    value :@
+    write:
+        target[index] := value
+Probe:
+    return: int
+    run:
+        dense :[]int [2 7]
+        cell :@int DenseCell\read(@dense 1)
+        if: cell != @dense[1] || cell@ != 7
+            return: 1
+        DenseStore\write(@dense 1 9)
+        if: dense[0] != 2 || dense[1] != 9 || cell@ != 9
+            return: 2
+        whole :int 4
+        fraction :double 9.0
+        refs :[]@ [@whole @whole]
+        old :@ RefCell\read(@refs 1)
+        if: old != @whole
+            return: 3
+        RefStore\write(@refs 1 @fraction)
+        changed :@ RefCell\read(@refs 1)
+        if: old != @whole || changed != @fraction || refs[0] != @whole
+            return: 4
+        return: 0

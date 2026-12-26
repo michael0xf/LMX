@@ -316,7 +316,7 @@ static int run(int argc,char **argv) {
         strcpy(client+1,tmp);
         for (char *p=client;*p;p++) if (*p=='\\') *p='/';
 #else
-        join(client,app,"tree" SEP "lmx");
+        join(client,app,"client" SEP "lmx");
 #endif
         set("LMX_TREE_CLIENT",client);
         join(exe,app,window?"window" SEP "lmx_commander" EXE:"terminal" SEP "lmx_commander" EXE);

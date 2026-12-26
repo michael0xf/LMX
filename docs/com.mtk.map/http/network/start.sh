@@ -166,7 +166,8 @@ base=$(cd "$(dirname "$0")" && pwd)
 unset LMX_TREE_CHANNEL LMX_TREE_AGENT_CHANNEL LMX_TREE_ROLES
 export LMX_WWM_LOCAL=1
 export LMX_TREE_PORT LMX_TREE_TOKEN LMX_MIX_PORT LMX_TREE_IP LMX_MIX_IP=127.0.0.1
-export LMX_TREE_CLIENT="$build/tree/product/lmx" LMX_MIX_CLIENT="$build/tree/product/lmx"
+export LMX_TREE_CLIENT="$build/client/lmx" LMX_MIX_CLIENT="$build/tree/product/lmx"
+if [ ! -x "$LMX_TREE_CLIENT" ]; then LMX_TREE_CLIENT=$LMX_MIX_CLIENT; fi
 unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_MIX_MODE LMX_MIX_KEYS LMX_MIX_DATA
 case "${0##*/}" in
     agent) unset LMX_MIX_PORT LMX_MIX_IP LMX_MIX_CLIENT

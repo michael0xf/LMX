@@ -98,7 +98,7 @@ AgentServer:
     start:
         return: int
         clear:
-            AgentSlots.store\clear()
+            AgentProfile.background\clear()
             c.free(AgentKeys.readKey)
             c.free(AgentKeys.writeKey)
             AgentKeys.readKey := 0
@@ -106,11 +106,9 @@ AgentServer:
             AgentKeys.rights := 0
             AgentKeys.opened := 0
             return: 0
-        open:
-            if: AgentKeys.opened
+        keys:
+            if: AgentKeys.readKey != 0 || AgentKeys.writeKey != 0
                 return: 0
-            if: http.Request\settings != 0
-                return: 6
             read :@char c.getenv("LMX_MCP_TOKEN")
             write :@char c.getenv("LMX_MCP_WRITE_TOKEN")
             if: (read = 0 && write = 0) || AgentServer.key\valid(read) = 0 || AgentServer.key\valid(write) = 0
@@ -123,8 +121,16 @@ AgentServer:
             if: (read != 0 && AgentKeys.readKey = 0) || (write != 0 && AgentKeys.writeKey = 0) || c.unsetenv("LMX_MCP_TOKEN") != 0 || c.unsetenv("LMX_MCP_WRITE_TOKEN") != 0
                 AgentServer.start\clear()
                 return: 9
+            return: 0
+        open:
+            if: AgentKeys.opened
+                return: 0
+            if: http.Request\settings != 0
+                return: 6
+            if: AgentServer.start\keys() != 0
+                return: 9
             http.Request\maximum := 73728
-            port :int http.application\listen(0, @(AgentServer.listener\handle), (cast: (@) @(AgentKeys.rights)))
+            port :int http.application\listen(0, @(AgentServer.listener\handle), 0)
             if: port = 0
                 c.fputs("Cannot listen on loopback\n" c.stderr)
                 AgentServer.start\clear()
@@ -141,15 +147,12 @@ AgentServer:
                     return: -status
             alive :int http.loop\poll()
             AgentKeys.rights := 0
-            if: AgentJobs.queue\poll(0) != 0
+            if: AgentProfile.background\tick() != 0
                 return: -7
             return: alive
         close:
-            while: AgentJobs.count > 0
-                if: AgentJobs.queue\poll(1) != 0
-                    return: 7
-                if: AgentJobs.count > 0
-                    Platform\ms\milliseconds(1U)
+            if: AgentProfile.background\drain() != 0
+                return: 7
             if: AgentKeys.opened && http.loop\close() = 0
                 return: 7
             return: AgentServer.start\clear()

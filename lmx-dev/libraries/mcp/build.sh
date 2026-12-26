@@ -7,7 +7,29 @@ set -eu
 }
 # The existing catalogue and the Commander handler stay independent of
 # the embedded listener. Only the explicit agent profile adds its modules.
-if [ "${LMX_AGENT:-0}" = 1 ]; then
+if [ "${LMX_ACTIONS:-0}" = 1 ]; then
+    [ "${LMX_AGENT:-0}" != 1 ] || { echo 'Choose one MCP profile' >&2; exit 2; }
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    trap 'exit 1' INT HUP TERM
+    work=$(cd "$work" && pwd)
+    sources=${APPLICATION_ROOT:-.}
+    set -f
+    cp "$sources/$PROGRAM" "$work/entry.lm2"
+    models=
+    for module in ${MODULES:-}; do
+        name=$(basename "$module")
+        [ ! -e "$work/$name" ] || { echo "duplicate module: $name" >&2; exit 2; }
+        cp "$sources/$module" "$work/"
+        models="$models $name"
+    done
+    sh lmx-dev/libraries/mcp/actions/stage.sh "$work"
+    PROGRAM=entry.lm2
+    APPLICATION_ROOT=$work
+    MODULES="$models actions.lm2 values.lm2 server.lm2 wire.lm2"
+    APP_PACKAGE=${APP_PACKAGE:-docs/runtime_server/native}
+    export APPLICATION_ROOT APP_PACKAGE
+elif [ "${LMX_AGENT:-0}" = 1 ]; then
     if [ "${LMX_CATALOGUE_SOURCE:-1}" != 1 ]; then
         echo "LMX_AGENT=1 requires a private build catalogue with source lines" >&2
         exit 2

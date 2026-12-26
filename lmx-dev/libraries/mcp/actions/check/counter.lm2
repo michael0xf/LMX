@@ -1,0 +1,20 @@
+include: "<cJSON.h>"
+include: "actions.lm2"
+
+AppActions:
+    value :int 0
+    table:
+        fill:
+            McpActions.add\tool("get" "AppActions.action.run" "Read the counter" "" 0)
+            McpActions.add\tool("set" "AppActions.action.run" "Set the counter" "value:i" 1)
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: c.strcmp(name "set") = 0
+                item :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "value")
+                AppActions\value := item\valueint
+            result :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddNumberToObject(result "value" AppActions\value)
+            return: result

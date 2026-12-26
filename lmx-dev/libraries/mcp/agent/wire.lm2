@@ -1,9 +1,25 @@
 include: "<cJSON.h>"
 include: "<stdlib.h>"
+include: "<stdio.h>"
 include: "<string.h>"
 
 # JSON-RPC over stateless Streamable HTTP and one whole LMX document per
 # POST. Both return the same object, encoded once for the outer protocol.
+AgentTools:
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        text:
+            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(obj key))
+    issue:
+        reason :@char
+        return: @c.cJSON
+        refuse:
+            result :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(result "error" reason)
+            return: result
+
 AgentWire:
     import: @layout
     import: @db.sqlite
@@ -113,14 +129,15 @@ AgentWire:
                     result := c.cJSON_CreateObject()
                 else:
                     if: c.strcmp(method "tools/list") = 0
-                        result := AgentTools.list\make(access)
+                        result := AgentProfile.list\make(access)
                     else:
                         if: c.strcmp(method "tools/call") != 0
                             return: AgentWire.response\send(req id -32601 "Unknown method" 0)
-                        answer :@c.cJSON AgentTools.call\run(access params)
-                        if: AgentJobs.pending != 0
+                        answer :@c.cJSON AgentProfile.call\run(access params)
+                        queued :int AgentProfile.delayed\send(req id 0)
+                        if: queued >= 0
                             c.cJSON_Delete(answer)
-                            return: AgentJobs.connection\defer(req id 0)
+                            return: queued
                         result := AgentWire.binding\result(answer)
             if: result = 0
                 return: AgentWire.response\send(req id -32603 "Internal error" 0)
@@ -133,8 +150,7 @@ AgentWire:
         return: int
         dispatch:
             req :@Request http.request\read(raw)
-            permit :@int (cast: (@int) req\userData)
-            access :int permit@
+            access :int AgentKeys.rights
             call :@KernelLmx door.field\read(arena expression "invoke")
             params :@KernelLmx 0
             method :@char MessageValues.string\copy(mcp.invocation\read(arena call @params))
@@ -142,16 +158,17 @@ AgentWire:
                 return: 0
             answer :@c.cJSON 0
             if: c.strcmp(method "tools/list") = 0 && params = 0
-                answer := AgentTools.list\make(access)
+                answer := AgentProfile.list\make(access)
             if: c.strcmp(method "tools/call") = 0 && params != 0
                 fields :@c.cJSON MessageValues.tree\object(arena params 0)
                 if: fields != 0
-                    answer := AgentTools.call\run(access fields)
+                    answer := AgentProfile.call\run(access fields)
                     c.cJSON_Delete(fields)
             c.free(method)
-            if: AgentJobs.pending != 0
+            queued :int AgentProfile.delayed\send(req 0 id)
+            if: queued >= 0
                 c.cJSON_Delete(answer)
-                return: AgentJobs.connection\defer(req 0 id)
+                return: queued
             if: answer = 0
                 return: 0
             return: AgentWire.message\send(req id answer)
@@ -170,10 +187,15 @@ AgentWire:
             c.cJSON_free(text)
             if: literal = 0
                 return: -1
-            body :@char c.sqlite3_mprintf("message:\n    correlation: \"%s\"\n    expression:\n        %s:\n            json: %s\n" id tag literal)
+            # The envelope limits id to 32 bytes. The quoted JSON is
+            # already escaped, so its byte length is the exact variable part.
+            size :size_t c.strlen(literal) + 160U
+            body :@char (cast: (@char) c.malloc(size))
+            if: body != 0
+                c.snprintf(body size "message:\n    correlation: \"%s\"\n    expression:\n        %s:\n            json: %s\n" id tag literal)
             c.free(literal)
             if: body = 0
                 return: -1
             sent :int http.reply\document(req 200 body)
-            c.sqlite3_free(body)
+            c.free(body)
             return: sent

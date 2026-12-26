@@ -1,0 +1,259 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Short declarations and full JSON schemas feed the same private, owner-local
+# registry. Only the public part of a permitted row goes on the wire.
+McpActions:
+    rows :@ 0
+    bad :int 0
+    record:
+        name :@char
+        path :@char
+        description :@char
+        input :@c.cJSON
+        edit :int
+        put:
+            rows :@c.cJSON (cast: (@c.cJSON) McpActions\rows)
+            if: name = 0 || name[0] = 0 || path = 0 || description = 0 || input = 0 || rows = 0 || c.cJSON_GetObjectItemCaseSensitive(rows name) != 0
+                McpActions\bad := 1
+                c.cJSON_Delete(input)
+                return
+            row :@c.cJSON c.cJSON_AddObjectToObject(rows name)
+            c.cJSON_AddStringToObject(row "name" name)
+            c.cJSON_AddStringToObject(row "path" path)
+            c.cJSON_AddStringToObject(row "description" description)
+            c.cJSON_AddBoolToObject(row "edit" edit)
+            c.cJSON_AddItemToObject(row "inputSchema" input)
+    fields:
+        spec :@char
+        return: @c.cJSON
+        read:
+            input :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(input "type" "object")
+            props :@c.cJSON c.cJSON_AddObjectToObject(input "properties")
+            requiredKeys :@c.cJSON c.cJSON_AddArrayToObject(input "required")
+            c.cJSON_AddBoolToObject(input "additionalProperties" 0)
+            p :@char spec
+            key :[65]char
+            while: p[0] != 0
+                size :size_t c.strspn(p "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
+                if: size = 0U || size > 64U || p[size] != ':'
+                    break
+                c.memcpy(@key[0] p size)
+                key[size] := 0
+                if: c.cJSON_GetObjectItemCaseSensitive(props @key[0]) != 0
+                    break
+                p := p + size + 1U
+                kind :@char 0
+                if: p[0] = 'i'
+                    kind := "integer"
+                if: p[0] = 's'
+                    kind := "string"
+                if: p[0] = 'b'
+                    kind := "boolean"
+                if: kind = 0
+                    c.cJSON_Delete(input)
+                    return: 0
+                item :@c.cJSON c.cJSON_AddObjectToObject(props @key[0])
+                c.cJSON_AddStringToObject(item "type" kind)
+                p := p + 1U
+                if: p[0] = '?'
+                    p := p + 1U
+                else:
+                    c.cJSON_AddItemToArray(requiredKeys c.cJSON_CreateString(@key[0]))
+                if: p[0] != 0 && p[0] != ' '
+                    break
+                p := p + c.strspn(p " ")
+            if: p[0] != 0
+                c.cJSON_Delete(input)
+                return: 0
+            return: input
+    add:
+        name :@char
+        path :@char
+        description :@char
+        fields :@char
+        edit :int
+        tool:
+            McpActions.record\put(name path description McpActions.fields\read(fields) edit)
+        schema:
+            McpActions.record\put(name path description MessageValues.raw\object(fields) edit)
+    store:
+        return: @c.cJSON
+        read:
+            if: McpActions\rows = 0
+                McpActions\rows := c.cJSON_CreateObject()
+                AppActions.table\fill()
+            if: McpActions\bad
+                return: 0
+            return: (cast: (@c.cJSON) McpActions\rows)
+    right:
+        row :@c.cJSON
+        access :int
+        return: int
+        allows:
+            if: row = 0 || access < 1
+                return: 0
+            return: access >= 2 || c.cJSON_IsFalse(c.cJSON_GetObjectItemCaseSensitive(row "edit"))
+    arguments:
+        schema :@c.cJSON
+        args :@c.cJSON
+        return: int
+        valid:
+            if: c.cJSON_IsObject(args) = 0
+                return: 0
+            props :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(schema "properties")
+            keys :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(schema "required")
+            if: c.cJSON_IsObject(props) = 0 || c.cJSON_IsArray(keys) = 0
+                return: 0
+            key :@c.cJSON keys\child
+            while: key != 0
+                if: c.cJSON_GetObjectItemCaseSensitive(args c.cJSON_GetStringValue(key)) = 0
+                    return: 0
+                key := key\next
+            arg :@c.cJSON args\child
+            while: arg != 0
+                field :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(props arg\string)
+                kind :@char AgentTools.field\text(field "type")
+                if: kind = 0 || c.cJSON_GetObjectItemCaseSensitive(args arg\string) != arg
+                    return: 0
+                ok :int 0
+                if: c.strcmp(kind "integer") = 0 && c.cJSON_IsNumber(arg) && arg\valuedouble = (cast: (double) arg\valueint)
+                    minimum :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(field "minimum")
+                    maximum :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(field "maximum")
+                    ok := (minimum = 0 || arg\valuedouble >= minimum\valuedouble) && (maximum = 0 || arg\valuedouble <= maximum\valuedouble)
+                if: c.strcmp(kind "boolean") = 0 && c.cJSON_IsBool(arg)
+                    ok := 1
+                if: c.strcmp(kind "string") = 0 && c.cJSON_IsString(arg)
+                    ok := 1
+                if: ok = 0
+                    return: 0
+                arg := arg\next
+            return: 1
+
+# A single-use ticket crosses the mailbox. Only this owner can touch the
+# borrowed arguments. Invalidate the ticket before calling application code.
+McpTurn:
+    import: @layout
+    serial :int 0
+    active :int 0
+    ready :int 0
+    name :@char 0
+    input :@ 0
+    output :@ 0
+    receive:
+        answer :int
+        ticket :int
+        take:
+            if: ticket = McpTurn\serial && answer = ticket
+                McpTurn\ready := ticket
+    call:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        send:
+            if: McpTurn\serial = 2147483647 || McpTurn\input != 0 || @(McpDelivery\turn\run) = 0
+                return: 0
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            McpTurn\serial += 1
+            ticket :int McpTurn\serial
+            McpTurn\active := ticket
+            McpTurn\name := name
+            McpTurn\input := args
+            post:
+                ask:
+                    me\McpDelivery\turn\run(ticket)
+                answer:
+                    McpTurn\receive\take(ticket)
+            Exchange\item_end\turned(me 1)
+            until :uint64_t sys.platform\uint64_t\read() + 5000U
+            while: McpTurn\ready != ticket && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            McpTurn\active := 0
+            McpTurn\name := 0
+            McpTurn\input := 0
+            result :@c.cJSON (cast: (@c.cJSON) McpTurn\output)
+            McpTurn\output := 0
+            if: Collection\arena_thread\collect(arena me) != 0 || McpTurn\ready != ticket
+                c.cJSON_Delete(result)
+                return: 0
+            return: result
+
+McpDelivery:
+    turn:
+        ticket :int
+        return: int
+        run:
+            if: ticket <= 0 || McpTurn\active != ticket || McpTurn\input = 0
+                return: 0
+            McpTurn\active := 0
+            args :@c.cJSON (cast: (@c.cJSON) McpTurn\input)
+            McpTurn\output := AppActions.action\run(McpTurn\name args)
+            return: ticket
+
+AgentProfile:
+    import: http.*
+    list:
+        access :int
+        return: @c.cJSON
+        make:
+            rows :@c.cJSON McpActions.store\read()
+            if: rows = 0
+                return: 0
+            reply :@c.cJSON c.cJSON_CreateObject()
+            tools :@c.cJSON c.cJSON_AddArrayToObject(reply "tools")
+            row :@c.cJSON rows\child
+            while: row != 0
+                if: McpActions.right\allows(row access)
+                    item :@c.cJSON c.cJSON_Duplicate(row 1)
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(item "edit")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(item "path")
+                    c.cJSON_AddItemToArray(tools item)
+                row := row\next
+            return: reply
+    call:
+        access :int
+        params :@c.cJSON
+        return: @c.cJSON
+        run:
+            name :@char AgentTools.field\text(params "name")
+            args :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(params "arguments")
+            if: name = 0 || c.cJSON_GetArraySize(params) != 1 + (args != 0)
+                return: AgentTools.issue\refuse("Invalid tool call")
+            row :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(McpActions.store\read() name)
+            if: McpActions.right\allows(row access) = 0
+                return: AgentTools.issue\refuse("Tool not available")
+            input :@c.cJSON args
+            if: input = 0
+                input := c.cJSON_CreateObject()
+            result :@c.cJSON 0
+            if: McpActions.arguments\valid(c.cJSON_GetObjectItemCaseSensitive(row "inputSchema") input)
+                result := McpTurn.call\send(name input)
+                if: result = 0
+                    result := AgentTools.issue\refuse("No answer from owner")
+            else:
+                result := AgentTools.issue\refuse("Invalid arguments")
+            if: args = 0
+                c.cJSON_Delete(input)
+            return: result
+    # No background interpreter in the application profile.
+    background:
+        return: int
+        tick:
+            return: 0
+        drain:
+            return: 0
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) McpActions\rows))
+            McpActions\rows := 0
+            McpActions\bad := 0
+            return: 0
+    delayed:
+        req :@Request
+        id :@c.cJSON
+        tag :@char
+        return: int
+        send:
+            return: -1

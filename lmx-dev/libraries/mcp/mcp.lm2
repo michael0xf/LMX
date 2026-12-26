@@ -59,3 +59,14 @@ agent:
         return: AgentServer.start\poll()
     close:
         return: AgentServer.start\close()
+
+# Mount in an existing http listener. The application's userData is untouched.
+actions:
+    raw :@
+    return: int
+    handle:
+        if: AgentServer.start\keys() != 0
+            return: http.reply\text(http.request\read(raw) 403 "Access denied")
+        status :int AgentServer.listener\handle(raw)
+        AgentKeys.rights := 0
+        return: status

@@ -3,13 +3,8 @@ include: "<string.h>"
 
 # The two wire formats share discovery, admission and execution. The caller
 # owns the cJSON result. Only the owner resolves published paths and TYPEs.
-AgentTools:
-    field:
-        obj :@c.cJSON
-        key :@char
-        return: @char
-        text:
-            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(obj key))
+AgentProfile:
+    import: http.*
     option:
         fields :@c.cJSON
         choices :@c.cJSON
@@ -62,7 +57,7 @@ AgentTools:
             c.cJSON_AddNumberToObject(member "maxLength" 256)
             c.cJSON_AddItemToArray(required c.cJSON_CreateString(key))
             if: rows != 0
-                AgentTools.allowed\paths(member rows)
+                AgentProfile.allowed\paths(member rows)
             if: c.strcmp(name "call") = 0
                 args :@c.cJSON c.cJSON_AddObjectToObject(fields "args")
                 types :@c.cJSON c.cJSON_AddArrayToObject(args "type")
@@ -70,10 +65,10 @@ AgentTools:
                 c.cJSON_AddItemToArray(types c.cJSON_CreateString("object"))
             if: c.strcmp(name "replace") = 0
                 choices :@c.cJSON c.cJSON_AddArrayToObject(schema "oneOf")
-                AgentTools.option\add(fields choices "with")
-                AgentTools.allowed\paths(c.cJSON_GetObjectItemCaseSensitive(fields "with") rows)
-                AgentTools.option\add(fields choices "text")
-                AgentTools.option\add(fields choices "reset")
+                AgentProfile.option\add(fields choices "with")
+                AgentProfile.allowed\paths(c.cJSON_GetObjectItemCaseSensitive(fields "with") rows)
+                AgentProfile.option\add(fields choices "text")
+                AgentProfile.option\add(fields choices "reset")
             if: c.strcmp(name "post") = 0
                 c.cJSON_AddStringToObject(member "const" "apply")
                 number :@c.cJSON c.cJSON_AddObjectToObject(fields "value")
@@ -93,9 +88,9 @@ AgentTools:
             methods :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "methods")
             branches :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "branches")
             if: (access & 1) != 0
-                AgentTools.entry\add(tools "find" "Find a published method by its full dotted path, its source location and published callers" methods)
-                AgentTools.entry\add(tools "graph" "Read a published branch of the LMX graph" branches)
-                AgentTools.entry\add(tools "state" "Read a published value on its owner's turn" branches)
+                AgentProfile.entry\add(tools "find" "Find a published method by its full dotted path, its source location and published callers" methods)
+                AgentProfile.entry\add(tools "graph" "Read a published branch of the LMX graph" branches)
+                AgentProfile.entry\add(tools "state" "Read a published value on its owner's turn" branches)
             # Keep inadmissible methods in discovery with their reason.
             # Do not offer them in the call or replace path enums.
             current :@c.cJSON methods\child
@@ -112,19 +107,12 @@ AgentTools:
                     c.cJSON_Delete(c.cJSON_DetachItemViaPointer(methods current))
                 current := following
             if: (access & 2) != 0
-                AgentTools.entry\add(tools "call" "Call a published method with positional or named arguments" methods)
-                AgentTools.entry\add(tools "replace" "Replace a method with another path or LMX text, or reset it" methods)
+                AgentProfile.entry\add(tools "call" "Call a published method with positional or named arguments" methods)
+                AgentProfile.entry\add(tools "replace" "Replace a method with another path or LMX text, or reset it" methods)
                 if: c.cJSON_GetObjectItemCaseSensitive(manifest "peer") != 0
-                    AgentTools.entry\add(tools "post" "Send apply with one integer to the other Thread" 0)
-                AgentTools.entry\add(tools "test" "Run the tests of a published branch" branches)
+                    AgentProfile.entry\add(tools "post" "Send apply with one integer to the other Thread" 0)
+                AgentProfile.entry\add(tools "test" "Run the tests of a published branch" branches)
             c.cJSON_Delete(manifest)
-            return: result
-    issue:
-        reason :@char
-        return: @c.cJSON
-        refuse:
-            result :@c.cJSON c.cJSON_CreateObject()
-            c.cJSON_AddStringToObject(result "error" reason)
             return: result
     arguments:
         op :@char
@@ -178,7 +166,7 @@ AgentTools:
             if: op = 0 || c.cJSON_IsObject(args) = 0 || (meta != 0 && c.cJSON_IsObject(meta) = 0) || c.cJSON_GetArraySize(params) != 2 + (meta != 0)
                 return: AgentTools.issue\refuse("Invalid parameters")
             # Resolve only names present in this principal's own list.
-            listing :@c.cJSON AgentTools.list\make(access)
+            listing :@c.cJSON AgentProfile.list\make(access)
             tools :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(listing "tools")
             allowed :int 0
             i :int 0
@@ -191,10 +179,33 @@ AgentTools:
             c.cJSON_Delete(listing)
             if: allowed = 0
                 return: AgentTools.issue\refuse("Tool not available")
-            why :@char AgentTools.arguments\error(op args)
+            why :@char AgentProfile.arguments\error(op args)
             if: why != 0
                 return: AgentTools.issue\refuse(why)
             answer :@c.cJSON AgentOwner.request\run(op args)
             if: answer = 0
                 return: AgentTools.issue\refuse("Unavailable")
             return: answer
+    # Only the interpreter profile can own deferred calls.
+    background:
+        return: int
+        tick:
+            return: AgentJobs.queue\poll(0)
+        drain:
+            while: AgentJobs.count > 0
+                if: AgentJobs.queue\poll(1) != 0
+                    return: 1
+                if: AgentJobs.count > 0
+                    Platform\ms\milliseconds(1U)
+            return: 0
+        clear:
+            return: AgentSlots.store\clear()
+    delayed:
+        req :@Request
+        id :@c.cJSON
+        tag :@char
+        return: int
+        send:
+            if: AgentJobs.pending = 0
+                return: -1
+            return: AgentJobs.connection\defer(req id tag)

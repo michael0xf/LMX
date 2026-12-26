@@ -1,0 +1,7 @@
+include: "left.lm2"
+include: "right.lm2"
+limit :int 4
+Start:
+    return: int
+    run:
+        return: left.Left\get() + right.Right\get()

@@ -7,3 +7,7 @@ include_ring	include_ring.lm2	IncludeRing\run	0	two files that include each othe
 include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	what a file includes is not seen by its includer
 include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused
 include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	REPLACES the row of include_file: the include of a source is written, and math.lm2 is not there
+include_package	include_package.lm2	IncludePackage\run	0	packages: ringpack; a package of several files, a ring among them and back to its main file
+include_package_unseen	include_package_unseen.lm2	IncludePackageUnseen\run	refused:15 A name that is not declared here is not written yet. right.Right	packages: ringpack; a file of a package is not reached by the dot from outside
+include_package_own	include_package_own.lm2	IncludePackageOwn\run	0	packages: tinypack; a file of a package by its own name
+include_package_folder	include_package_folder.lm2	IncludePackageFolder\run	refused:11 the package has no such member: tinypack.Tiny	packages: tinypack; a folder is no Structure of its files

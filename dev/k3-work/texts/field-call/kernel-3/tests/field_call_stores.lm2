@@ -1,0 +1,17 @@
+# a method of one store, with no result, called as a statement
+FieldCallStores:
+    import: @layout
+    Data:
+        k :int 1
+    group:
+        t :@char
+        n :size_t
+        of:
+            Data\k := (cast: (int) t[n])
+    Box:
+        f :@ @(group\of)
+    return: int
+    run:
+        Box\f("abc" 1U)
+        return: Data\k
+end: FieldCallStores

@@ -36,7 +36,7 @@ edit('builder.lm2',[
                     if: reached = 0
                         return: 0
                     reached_at :@ (cast: (@) reached)
-                    if: UnitDeclarations\\arena_slot_to_int\\is_method(arena @reached_at) = 0 || Builder\\arena_level_to_int\\holds_method(arena reached) != 0
+                    if: (UnitDeclarations\\arena_slot_to_int\\is_method(arena @reached_at) = 0 && Builder\\arena_level_to_int\\acts(arena reached) = 0) || Builder\\arena_level_to_int\\holds_method(arena reached) != 0
                         return: 0
                     method_at :@KernelLmx reached
                     method_record :@byte Records\\arena_description_source\\write(arena Types\\arena_to_ref_lmx\\pointer(arena) (cast: (@) @method_at))
@@ -82,6 +82,8 @@ edit('layout.lm2',[('            piece_calls :int\n','''            piece_calls 
             # the Model of the pointer that the path of the call begins with, `p\\f(args)`; 0 where the path names the field's Structure itself
             called_model :@KernelLmx
             field_methods :@@
+            # how many inputs the helper of each takes behind the word of the field
+            field_inputs :@size_t
             field_count :size_t, field_room :size_t
             field_shapes :@LowerText
 ''')])
@@ -90,6 +92,7 @@ edit('unit.lm2',[('                state\\piece_calls := 0\n','''               
                 state\\called_owner := 0
                 state\\called_model := 0
                 state\\field_methods := 0
+                state\\field_inputs := 0
                 state\\field_count := 0U
                 state\\field_room := 0U
                 state\\field_shapes := 0
@@ -225,7 +228,11 @@ edit('walk.lm2',[
                     wide :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\field_methods) state\\field_count * sizeof(@) room * sizeof(@))
                     if: wide = 0
                         return: 2
+                    counts :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\field_inputs) state\\field_count * sizeof(size_t) room * sizeof(size_t))
+                    if: counts = 0
+                        return: 2
                     state\\field_methods := (cast: (@@) wide)
+                    state\\field_inputs := (cast: (@size_t) counts)
                     state\\field_room := room
                 number@ := state\\field_count
                 state\\field_methods[state\\field_count] := (cast: (@) method)
@@ -285,6 +292,7 @@ edit('walk.lm2',[
                             if: LowerOut\\text_bytes_count_to_int\\add(inputs header\\bytes + from stop - from) != 0 || LowerOut\\text_char_to_int\\put(inputs '\\n') != 0
                                 return: 2
                     line := stop + 1U
+                state\\field_inputs[number@] := given
                 if: LowerOut\\text_word_to_int\\add(shapes ") ") != 0
                     return: 2
                 if: result_to = 0U
@@ -379,6 +387,31 @@ edit('walk.lm2',[
                     module :@KernelLmx Walk\\method_group_to_ref_lmx\\of(state written)
                     while: module != 0 && module\\parent != 0 && Walk\\arena_rooted_to_int\\module_level(arena module) = 0
                         module := module\\parent
+                    # the actuals that the call hands beside the inputs, a place of an owner above the method among them, are no part of what a field's address takes
+                    size_t: written_at := 1U, handed := 0U, open := 0U
+                    quote :char 0
+                    while: written_at < given\\used
+                        one :char given\\bytes[written_at]
+                        if: quote != 0
+                            if: one = 92
+                                written_at := written_at + 1U
+                            if: one = quote
+                                quote := 0
+                        else:
+                            if: one = 34 || one = 39
+                                quote := one
+                            if: one = '(' || one = '['
+                                open := open + 1U
+                            if: (one = ')' || one = ']') && open != 0U
+                                open := open - 1U
+                            if: handed = 0U && one != ')' && one != ' '
+                                handed := 1U
+                            if: one = ',' && open = 0U
+                                handed := handed + 1U
+                        written_at := written_at + 1U
+                    if: handed != state\\field_inputs[number]
+                        state\\wanted := Names\\arena_address\\lookup(arena (cast: (@) written))
+                        return: Walk\\state_form_to_int\\note(state "a call through a field of a method that takes a place of an owner above it" 0)
                     # the C name of the helper, by its path, as an entry's is made
                     path :@LowerText LowerOut\\to_ref_text\\new()
                     if: path = 0 || Walk\\state_module_text_to_int\\printed(state module path) != 0 || LowerOut\\text_word_to_int\\add(path "\\\\lm_field_") != 0 || LowerOut\\text_number_to_int\\write(path number) != 0 || LowerOut\\text_word_to_int\\add(path "\\\\call") != 0
@@ -649,4 +682,21 @@ edit('writer.lm2',[('''                root :@KernelLmx (state\\forms + 0U)\\nod
                             target := (cast: (@) coded_method)
                 if: Arena\\arena_address\\held_value(arena target) = 0
                     return: 2
+''')])
+# a body of stores or of calls of C alone, with no `return:`, is a method as well («A callable is an ordinary Structure selected for execution»)
+edit('builder.lm2',[('''            # 1 where a cell of level is a method: a Structure under a name (no statement block, no sign) that has a `return:` of its own
+            holds_method:
+''','''            # 1 where a cell of level is a store `x := v` or a call of C
+            acts:
+                acting :@@ (cast: (@@) level\\storage)
+                on :size_t 0U
+                while: on < length(level)
+                    if: Printer\\arena_place\\field(arena acting + on) = Printer\\field\\frame
+                        verb :@KernelLmx Names\\arena_slot\\lookup(arena acting + on)
+                        if: verb != 0 && (Printer\\arena_name_word\\equals(arena verb ":=") != 0 || CDoor\\arena_name_to_int\\door(arena verb) != 0)
+                            return: 1
+                    on := on + 1U
+                return: 0
+            # 1 where a cell of level is a method: a Structure under a name (no statement block, no sign) that has a `return:` of its own
+            holds_method:
 ''')])

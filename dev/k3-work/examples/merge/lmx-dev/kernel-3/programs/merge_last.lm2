@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# merge_last: a name in three: the last wins: 3, one field
+A:
+    x :int 1
+B:
+    x :int 2
+C:
+    x :int 3
+MERGE_LAST:
+    return: int
+    run:
+        value :@A (merge(@A @B @C))
+        return: value\x * 10 + (cast: (int) length(value))

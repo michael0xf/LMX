@@ -1,0 +1,8 @@
+merge_two	../programs/merge_two.lm2	MERGE_TWO\run	2	examples: merge of several sources in code (semantics 14.3)
+merge_three	../programs/merge_three.lm2	MERGE_THREE\run	3	examples: merge of several sources in code (semantics 14.3)
+merge_same	../programs/merge_same.lm2	MERGE_SAME\run	17	examples: merge of several sources in code (semantics 14.3)
+merge_last	../programs/merge_last.lm2	MERGE_LAST\run	31	examples: merge of several sources in code (semantics 14.3)
+merge_pointer	../programs/merge_pointer.lm2	MERGE_POINTER\run	52	examples: merge of several sources in code (semantics 14.3)
+merge_one_map	../programs/merge_one_map.lm2	MERGE_ONE_MAP\run	51	examples: merge of several sources in code (semantics 14.3)
+merge_to_model	../programs/merge_to_model.lm2	MERGE_TO_MODEL\run	64	examples: merge of several sources in code (semantics 14.3)
+merge_other_type	../programs/merge_other_type.lm2	MERGE_OTHER_TYPE\run	abort	examples: merge of several sources in code (semantics 14.3)

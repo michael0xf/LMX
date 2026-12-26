@@ -12,4 +12,6 @@ So: the result is the copy of the first source, and every source is mapped to it
 
 Not yet: a later source that carries code, and a later field of a name that two model fields or two fields of that source bear (the book does not say which replaces which): refused by words; the refusal of another TYPE is at run time in the translated program, not at translation.
 
-Not run yet (queued).
+Results (kernel 222): the translator answers the eight probes of `programs/` as written (2, 3, 17, 31, 52, 51, 64, the refusal by TYPE); generations 2 and 3 equal. Rows: `ACCEPTANCE-ROWS.tsv` (programs in `lmx-dev/kernel-3/programs/`).
+
+For fifth, apart from this patch: the interpreter does not take `length(x)` of the result of a `copy` held in `x :@` («a length of what is no Array and no pointer to a Structure is not interpreted yet»); `value :@ (copy(@Item)); return: (cast: (int) length(value))` is enough, on main without the patch too.

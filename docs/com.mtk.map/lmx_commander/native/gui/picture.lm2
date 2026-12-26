@@ -1,0 +1,48 @@
+    # Extension of NcWindow. Selection stays in the original directory.
+    photograph:
+        p :@Page
+        return: int
+        paint:
+            buf :[16384]char
+            c.snprintf(@buf[0] 16384U "View  %s" State\filename)
+            NcConsole\line\put(p\y p\x p\w 1 @buf[0])
+            State\caretY := -1
+            if: p\h >= 3
+                c.nc_picture_rect(p\x (p\y + 1) p\w (p\h - 2))
+                if: c.nc_picture_ready() = 0
+                    NcConsole\line\put(p\y + 1 p\x p\w 3 c.nc_picture_status())
+                c.snprintf(@buf[0] 16384U "%s  Enter Fit/1:1  PgUp/PgDn  F3  Esc" c.nc_picture_status())
+                NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @buf[0])
+            return: 1
+    photoKey:
+        p :@Page
+        k :int
+        return: int
+        press:
+            if: k != 1103 && k != 1104
+                c.nc_picture_move(k)
+                return: 1
+            if: p\backToTerms
+                return: 1
+            source :@Page side\get(1 - State\side)
+            step :int 1
+            if: k = 1103
+                step := -1
+            i :int source\focus + step
+            count :int NcDirectory\count\size(source\folder)
+            while: i >= 0 && i < count
+                leaf :@char NcDirectory\row\name(source\folder i)
+                if: NcDirectory\info\folder(source\folder i) = 0 && c.nc_picture_name(leaf)
+                    path :@char NcDirectory\child\join(source\folder leaf)
+                    if: NcDirectory\check\safe(path)
+                        closed :int CmdText\view\close()
+                        c.strcpy(State\filename path)
+                        if: CmdText\file\open(path 0) = 0
+                            c.nc_picture_load(CmdText\State\input CmdText\progress\size())
+                        else:
+                            c.nc_picture_load(-1 0LL)
+                        source\focus := i
+                        shift\move(source 9)
+                        return: 1
+                i += step
+            return: 1

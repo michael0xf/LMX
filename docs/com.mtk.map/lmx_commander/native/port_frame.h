@@ -14,6 +14,9 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
 #endif
 } NcCell;
 typedef struct {
+#ifdef NC_GUI
+    int imageX,imageY,imageWidth,imageHeight;
+#endif
     NcCell *cells;
     char *text;
     int cols, rows, light, x, y, failed, pos, role, previous;
@@ -37,6 +40,9 @@ static void nc_frame_begin(int w,int h,int light) {
         f->cells=p;
         f->capacity=n;
     }
+#ifdef NC_GUI
+    f->imageWidth=f->imageHeight=0;
+#endif
     f->cols=w; f->rows=h; f->light=light;
     f->x=f->y=f->previous=-1;
     f->used=0;

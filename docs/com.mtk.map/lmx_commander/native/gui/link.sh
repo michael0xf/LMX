@@ -10,14 +10,17 @@ case $target in
         {
             echo 'LIBRARY SDL3.dll'
             echo EXPORTS
-            grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$here/tests/sdl_drive.h" |
-                tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | sort -u
+            grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/picture.h" "$here/tests/sdl_drive.h" |
+                tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | grep -v '^SDL_CreateThread$' | sort -u
+            echo SDL_CreateThreadRuntime
+            echo SDL_strcasecmp
             echo SDL_free
         } > "$dir/SDL3.def"
         printf '%s\n' 'LIBRARY ncfont.dll' EXPORTS nc_font_open nc_font_close nc_font_draw > "$dir/ncfont.def"
-        set -- "$@" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui ;;
+        printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_free > "$dir/nc_image.def"
+        set -- "$@" "$dir/nc_image.def" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui ;;
     linux)
-        set -- "$@" "-L$out" -lSDL3 -lncfont '-Wl,-rpath=$ORIGIN' ;;
+        set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image '-Wl,-rpath=$ORIGIN' ;;
     mac)
-        set -- "$@" "-L$out" -lSDL3 -lncfont ;;
+        set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image ;;
 esac

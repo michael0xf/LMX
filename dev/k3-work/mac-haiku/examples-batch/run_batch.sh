@@ -14,7 +14,7 @@ M=${LMX_TOOL:?LMX_TOOL: the tool folder}
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 R=$PWD
 # pinned as in rows/run_rows.sh: the preparer of blob 8efba364 and the shim of blob 0b3f6adb
-PREP=${LMX_PREPARE:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+PREP=${LMX_PREPARE_CASE_SH:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
 SHIM=${LMX_SHIM:-$R/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/mac_shim.h}
 done_with() {
     echo "$1" > "$WORK/status"

@@ -66,10 +66,37 @@ immutable:
                     return: count = product
                 return: count % product = 0U
         ---
+        arena_description_to_int:
+            arena :@KernelArena
+            description :@KernelLmx
+            return: int
+            # 1 where the element TYPE is a Model with no pointer level (`[]Model`): the storage holds the addresses of the Array's OWN instances, whose parent is the Array
+            owns:
+                if: description = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: element = 0
+                    return: 0
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                if: element_fields\family != Types\arena_to_ref_lmx\structure(arena) || element_fields\target = 0
+                    return: 0
+                if: (cast: (@KernelLmx) (element_fields\target)@) = 0
+                    return: 0
+                return: 1
+        ---
         arena_description:
             arena :@KernelArena
             description :@KernelLmx
             return: @KernelLmx
+            # the TYPE of a cell of an Array's storage: of an Array that owns its instances, a pointer to the Model; of every other, the dense element
+            stored:
+                if: Arrays\arena_description_to_int\owns(arena description) != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                    return: Types\arena_item\pointer(arena (cast: (@KernelLmx) (fields\target)@))
+                return: dense()
             dense:
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                 target :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
@@ -91,7 +118,7 @@ immutable:
             create:
                 if: arena_description_count\admits(arena description count) = 0
                     return: 0
-                target :@KernelLmx arena_description\dense(arena description)
+                target :@KernelLmx arena_description\stored(arena description)
                 if: target = 0
                     return: 0
                 size_t:
@@ -131,7 +158,7 @@ immutable:
                 description :@KernelLmx Records\value\type_of((cast: (@byte) destination))
                 if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description length(destination)) = 0
                     return: 1
-                target :@KernelLmx arena_description\dense(arena description)
+                target :@KernelLmx arena_description\stored(arena description)
                 if: target = 0
                     return: 1
                 item_size :size_t Types\item\bytes(target)
@@ -203,7 +230,7 @@ immutable:
                 size_t: product := 0U, unknown := 0U
                 if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U
                     return: 1
-                target :@KernelLmx arena_description\dense(arena description)
+                target :@KernelLmx arena_description\stored(arena description)
                 if: target = 0
                     return: 1
                 size_t: item_size := Types\item\bytes(target), old_capacity := 0U
@@ -249,7 +276,29 @@ immutable:
                     return: 1
                 if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0
                     return: 1
+                filled :size_t length(item)
                 item\length := count
+                if: count <= filled
+                    return: 0
+                # the added cells: of an Array that owns its instances, new instances of the Model; of every other, empty (an element of a value TYPE is uninitialized, a pointer has no target)
+                if: Arrays\arena_description_to_int\owns(arena description) != 0
+                    description_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                    element_fields :@KernelTypeFields (cast: (@KernelTypeFields) ((cast: (@KernelLmx) (description_fields\target)@))\storage)
+                    model :@KernelLmx (cast: (@KernelLmx) (element_fields\target)@)
+                    slots :@@ (cast: (@@) item\storage)
+                    at :size_t filled
+                    while: at < count
+                        one :@KernelLmx Arrays\instance_owner_to_ref_lmx\made(arena model item)
+                        if: one = 0
+                            return: 1
+                        slots[at] := one
+                        at += 1U
+                    return: 0
+                stored :@KernelLmx Arrays\arena_description\stored(arena description)
+                if: stored = 0
+                    return: 1
+                width :size_t Types\item\bytes(stored)
+                Memory\destination_value_count\fill((cast: (@byte) item\storage) + filled * width, 0, (count - filled) * width)
                 return: 0
         ---
         arena_item:
@@ -324,6 +373,47 @@ immutable:
                     at := at + 1U
                 return: Arrays\offset_levels_axes_count_to_ref_lmx\array(offset levels axes count)
         ---
+        # `type(x)` of a local pointer: the shared description of its declared TYPE, no value made. The element TYPE by its offset among the system TYPEs
+        # and its levels of pointers, over it the Array's row where rank is not 0 (extents as given, (size_t) -1 an open one), over that `pointers`
+        # pointers. All interned, so equal TYPEs have one address
+        constant_type_to_ref_lmx:
+            size_t: offset levels pointers rank first second
+            return: @KernelLmx
+            described:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: arena = 0 || canonical = 0 || rank > 2U
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+                element :@KernelLmx roots\pointer
+                if: offset != length(roots\types)
+                    element := Types\system_types_offset\description(roots\types offset)
+                depth :size_t 0U
+                while: element != 0 && depth < levels
+                    element := Types\arena_item\pointer(arena element)
+                    depth += 1U
+                if: element != 0 && rank != 0U
+                    axes :@KernelLmx Graph\arena_parent_count\create(arena 0 rank)
+                    if: axes = 0
+                        return: 0
+                    cells :@@ (cast: (@@) axes\storage)
+                    at :size_t 0U
+                    while: at < rank
+                        extent :size_t first
+                        if: at != 0U
+                            extent := second
+                        if: extent = (cast: (size_t) -1)
+                            cells[at] := (cast: (@) Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena)))
+                        else:
+                            cells[at] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @extent))
+                        if: cells[at] = 0
+                            return: 0
+                        at := at + 1U
+                    element := Types\arena_element_axes\intern(arena element axes)
+                if: element != 0 && pointers != 0U
+                    element := Builder\arena_type_count\pointers(arena element pointers 0)
+                return: element
+        ---
         rank_to_ref_lmx:
             rank :size_t
             return: @KernelLmx
@@ -367,8 +457,8 @@ immutable:
                     return: 0
                 return: Records\arena_description\fresh(arena Types\arena_to_ref_lmx\absent_size(arena))
         ---
-        # an Array of Structures held by value: every element is an instance of its own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
-        # addresses of the instances, as that of `[]@Model` does
+        # `[]Model`: every element is an instance of the Array's own, the places of the Model copied with their values and their names, the Array its parent; the storage holds the
+        # addresses of the instances, and the element TYPE of the description is the Model with no pointer level
         structure_instances_axes_count_to_ref_lmx:
             structure :@KernelLmx
             axes :@KernelLmx
@@ -378,38 +468,53 @@ immutable:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
                 if: arena = 0 || structure = 0 || axes = 0
                     return: 0
-                made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(structure := structure, levels := 1U, axes := axes, count := count)
+                made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(structure := structure, levels := 0U, axes := axes, count := count)
                 if: made = 0
                     return: 0
                 elements :@@ (cast: (@@) made\storage)
-                fields :@@ (cast: (@@) structure\storage)
                 at :size_t 0U
                 while: at < count
-                    instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) made length(structure))
+                    instance :@KernelLmx Arrays\instance_owner_to_ref_lmx\made(arena structure made)
                     if: instance = 0
                         return: 0
-                    instance\length := length(structure)
-                    into :@@ (cast: (@@) instance\storage)
-                    index :size_t 0U
-                    while: index < length(structure)
-                        child :@byte (cast: (@byte) fields[index])
-                        if: child = 0
-                            into[index] := 0
-                        else:
-                            kind :@KernelLmx Records\value\type_of(child)
-                            if: Types\item\bytes(kind) = 0U
-                                into[index] := Records\arena_description\fresh(arena kind)
-                            else:
-                                into[index] := Records\arena_description_source\write(arena kind child)
-                            if: into[index] = 0
-                                return: 0
-                        named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
-                        if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
-                            return: 0
-                        index := index + 1U
                     elements[at] := instance
                     at := at + 1U
                 return: made
+        ---
+        # one instance of its own of the Model, its parent owner, its places copied with their values and their names: the declaration of an Array of instances and its growth make
+        # their elements by this one method
+        instance_owner_to_ref_lmx:
+            arena :@KernelArena
+            structure :@KernelLmx
+            owner :@KernelLmx
+            return: @KernelLmx
+            made:
+                if: arena = 0 || structure = 0 || owner = 0
+                    return: 0
+                fields :@@ (cast: (@@) structure\storage)
+                instance :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) structure)) owner length(structure))
+                if: instance = 0
+                    return: 0
+                instance\length := length(structure)
+                into :@@ (cast: (@@) instance\storage)
+                index :size_t 0U
+                while: index < length(structure)
+                    child :@byte (cast: (@byte) fields[index])
+                    if: child = 0
+                        into[index] := 0
+                    else:
+                        kind :@KernelLmx Records\value\type_of(child)
+                        if: Types\item\bytes(kind) = 0U
+                            into[index] := Records\arena_description\fresh(arena kind)
+                        else:
+                            into[index] := Records\arena_description_source\write(arena kind child)
+                        if: into[index] = 0
+                            return: 0
+                    named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+                    if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
+                        return: 0
+                    index := index + 1U
+                return: instance
         ---
         # `xs[k] := m`: the fields of the source are written into the element by position (LMX_semantics #pointer-assignment, «A declared Structure name on either side | Its fields are assigned by
         # position»). The element keeps its identity, its parent and its names; a field that is a Structure of its own takes the source's fields the same way
@@ -658,12 +763,11 @@ immutable:
                     Platform\text\abort("lmx: an assignment of an Array: the receiver cannot be resized to the source's length\n")
                 return: 0
         ---
-        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; `instances` != 0 = the elements are Structures held by value,
-        # whose fields are copied instance by instance
+        # `u := b` of two Arrays: the elements of the source are copied into the storage of the destination, as many as both have; where the destination owns its instances, their fields
+        # are copied instance by instance (the ones a growth has added are new instances of the Model already)
         elements_destination_source_to_int:
             destination :@KernelLmx
             source :@KernelLmx
-            instances :int
             # 1 where the code of a program calls: a length not admitted is then the implicit failure `interpreter`, which a guard above may take; 0 where the
             # kernel's own code calls, and then the words and the abort, as for any broken invariant (semantics :1823; no leap crosses a kernel frame)
             # where it is 1 the raise is the method's FIRST act: nothing is stored or allocated before the refusal is found (fable_pc). A resize that fails is
@@ -682,21 +786,15 @@ immutable:
                 size_t: count := length(destination), product := 0U, unknown := 0U
                 if: Arrays\arena_description_product_unknown\read(arena Records\value\type_of((cast: (@byte) destination)) @product @unknown) != 0
                     return: 1
-                if: instances != 0
+                if: Arrays\arena_description_to_int\owns(arena Records\value\type_of((cast: (@byte) destination))) != 0
                     into :@@ (cast: (@@) destination\storage)
                     from :@@ (cast: (@@) source\storage)
                     index :size_t 0U
                     while: index < count
-                        # an element the resize has added is an instance of its own, made of the source's
-                        if: unknown != 0U && index >= held_count
-                            into[index] := Arrays\duplicate_fields_owner_to_ref_lmx\made((cast: (@KernelLmx) from[index]), destination)
-                            if: into[index] = 0
-                                Platform\text\abort("lmx: an assignment of an Array: no memory for an added element\n")
-                        else:
-                            Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) into[index]) (cast: (@KernelLmx) from[index]))
+                        Arrays\structure_fields_destination_source_to_int\copy((cast: (@KernelLmx) into[index]) (cast: (@KernelLmx) from[index]))
                         index := index + 1U
                     return: 0
-                element :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) destination)))
+                element :@KernelLmx Arrays\arena_description\stored(arena Records\value\type_of((cast: (@byte) destination)))
                 if: element = 0
                     return: 1
                 if: count != 0U && destination\storage != source\storage

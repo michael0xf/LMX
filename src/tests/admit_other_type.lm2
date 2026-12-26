@@ -1,0 +1,22 @@
+# admit_other_type.lm2 (coder, 26 December 2026): a field of another TYPE is refused at the call
+include: "<stdio.h>"
+Result:
+    status :int 0
+    code :int 0
+Typed:
+    code :int 0
+    status :double 0.0
+Probe:
+    import: @layout
+    return: int
+    set:
+        result :@Result
+        return: int
+        go:
+            result\status := 1
+            return: 0
+    run:
+        n :int set\go(@Typed)
+        if: n != 0
+            return: 2
+        return: 0

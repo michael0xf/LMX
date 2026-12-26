@@ -133,6 +133,7 @@ immutable:
                     return: 0
                 Memory\address\free(head)
                 head := headed
+            Memory\address\free(checks)
             places :@char 0
             if: c_uses\tls != 0
                 places := L1Receivers\tls_unit_text(arena := arena, unit := declarations, refused_rule := refused_rule, refused_node := refused_node)

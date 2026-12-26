@@ -1,0 +1,31 @@
+# a write of the method is seen by what it calls, and the graph stays as it was (LMX_semantics 17.2)
+ViewStoreInside:
+    import: @layout
+    Box:
+        n :int 5
+        own:
+            a :int
+            return: int
+            plus:
+                return: a + n
+        ---
+        store:
+            a :int
+            return: int
+            put:
+                n := a
+                return: 0
+        ---
+        both:
+            a :int
+            return: int
+            work:
+                n := a
+                return: own\plus(1)
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        return: p\both\work(7) * 10 + p\n
+end: ViewStoreInside

@@ -1,0 +1,43 @@
+# a group inside a group
+ViewCallDeep:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        own:
+            a :int
+            return: int
+            plus:
+                return: a + n
+        ---
+        scope:
+            a :int
+            return: int
+            plus:
+                return: a + \n
+        ---
+        inner:
+            deep:
+                a :int
+                return: int
+                twice:
+                    return: a * 2
+        ---
+        two:
+            a :int
+            return: int
+            by:
+                return: addition\add(a 1)
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        return: p\inner\deep\twice(3) + 1
+end: ViewCallDeep

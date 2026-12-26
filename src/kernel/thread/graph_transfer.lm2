@@ -438,7 +438,9 @@ immutable:
                     old :@KernelLmx (cast: (@KernelLmx) source)
                     element_size :size_t sizeof(@)
                     if: family = Types\arena_to_ref_lmx\characters(source_arena)
-                        element :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
+                        element :@KernelLmx Arrays\arena_description\stored(source_arena description)
+                        if: element = 0
+                            element := (cast: (@KernelLmx) (type_fields\target)@)
                         element_size := Types\item\bytes(element)
                     # the whole storage of an Array goes: its elements and what stands past them, as the NUL of a string
                     taken :size_t length(old)
@@ -476,7 +478,9 @@ immutable:
                             return: 0
                         return: (cast: (@byte) copied)
                     else:
-                        element :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
+                        element :@KernelLmx Arrays\arena_description\stored(source_arena description)
+                        if: element = 0
+                            element := (cast: (@KernelLmx) (type_fields\target)@)
                         element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
                         if: element_fields\family = Types\arena_to_ref_lmx\structure(source_arena) || element_fields\family = Types\arena_to_ref_lmx\characters(source_arena) || element_fields\family = Types\arena_to_ref_lmx\meta(source_arena)
                             (fields\error)@ := 2
@@ -669,7 +673,7 @@ immutable:
                             if: family = Types\arena_to_ref_lmx\characters(source)
                                 element :@KernelLmx (cast: (@KernelLmx) (type_fields\target)@)
                                 element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
-                                if: element_fields\family = Types\arena_to_ref_lmx\pointer(source)
+                                if: element_fields\family = Types\arena_to_ref_lmx\pointer(source) || Arrays\arena_description_to_int\owns(source description) != 0
                                     @@:
                                         from := (cast: (@@) before\storage)
                                         into := (cast: (@@) after\storage)

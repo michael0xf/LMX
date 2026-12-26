@@ -1009,7 +1009,7 @@ OwnershipCheck:
                     if: result != 0
                         break
                     refused += 1U
-                    room += 8U
+                    room += sizeof(@)
                 if: result > 0
                     return: result
                 if: result = 0 || refused < 8U

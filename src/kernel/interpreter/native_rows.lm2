@@ -654,7 +654,7 @@ immutable:
                             flow := Interpreter\state_rule_to_int\refuse(state "a call of C did not run")
                         else:
                             # what a function of C may have changed in the graph is read again
-                            Interpreter\state_heads_to_int\dropped(state)
+                            Interpreter\state_heads_to_int\aged(state)
                             value :@StaticValue state\answer
                             Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
                             if: result[0] = '*'
@@ -822,7 +822,7 @@ immutable:
                         if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U actuals (cast: (@) answered) (cast: (@) failed) 0) != 0
                             flow := Interpreter\state_rule_to_int\refuse(state "a call of C did not run")
                         else:
-                            Interpreter\state_heads_to_int\dropped(state)
+                            Interpreter\state_heads_to_int\aged(state)
                             Memory\destination_value_count\fill(state\answer 0 sizeof(StaticValue))
                             if: size >= 4U && Memory\left_right_count\compare(key "void" 4U) = 0
                                 state\answer\state := Static\states\none

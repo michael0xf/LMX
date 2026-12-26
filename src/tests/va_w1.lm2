@@ -1,0 +1,18 @@
+Box:
+    size :int 4
+    units :@[]@int 0
+FieldTest:
+    bytes :@Box
+    return: int
+    put:
+        m :int 7
+        bytes\units[0] := @m
+        return: (bytes\units[0])@ != 7
+Probe:
+    return: int
+    run:
+        n :int 255
+        a :[]@int [@n]
+        Box\units := @a
+        x :int FieldTest\put(@Box)
+        return: x

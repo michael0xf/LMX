@@ -56,7 +56,7 @@ InterpreterSizeof:
         if: InterpreterSizeof\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(8 != 13)\n" 4ULL) = 0
             return: 5
         # case 6
-        if: InterpreterSizeof\text_expected\gives("main:\n    return: ulonglong\n    run:\n        size_t: n := 5U\n        return: sizeof(n)\n" 8ULL) = 0
+        if: InterpreterSizeof\text_expected\gives("main:\n    return: ulonglong\n    run:\n        size_t: n := 5U\n        return: sizeof(n)\n" (cast: (ulonglong) sizeof(size_t))) = 0
             return: 6
         # case 7
         if: InterpreterSizeof\text_expected\gives("main:\n    return: ulonglong\n    run:\n        return: sizeof(longlong)\n" 8ULL) = 0

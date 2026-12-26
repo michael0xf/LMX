@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# `return: int` in a called body whose group describes no result returns and gives no value (what follows does not run); with `return: int` of the
+# group it is the description; for a result `lmx` the word is the TYPE's description. The number of the case that differs, 0 where all agree
+G:
+    n :int 0
+    stops:
+        return: int
+        G\n := 9
+    calls:
+        G\n := 4
+H:
+    return: int
+    nested:
+        x :int 7
+        return: x
+Kind:
+    return: lmx
+    run:
+        return: int
+ReturnTypeWord:
+    return: int
+    run:
+        G\stops()
+        if: G\n != 0
+            return: 1
+        G\calls()
+        if: G\n != 4
+            return: 2
+        if: H\nested() != 7
+            return: 3
+        x :int 1
+        if: Kind\run() != type(x)
+            return: 4
+        return: 0

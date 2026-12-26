@@ -1,0 +1,14 @@
+# a store into a field of `int: a := 5, b := 7` before the call is read by the method; 66 before, in silence
+BlockStored:
+    import: @layout
+    Box:
+        int: a := 5, b := 7
+        read:
+            return: int
+            it:
+                return: a * 10 + b
+    return: int
+    run:
+        Box\b := 9
+        return: Box\read\it() + Box\b
+end: BlockStored

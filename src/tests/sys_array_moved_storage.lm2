@@ -1,0 +1,17 @@
+# sys_array_moved_storage.lm2 (coder, 26 December 2026): a resize that moves the storage keeps the address of the descriptor and the elements that were there (LMX_semantics, Resize)
+SysArrayMovedStorage:
+    return: int
+    run:
+        a :[]int [6 4 3]
+        between :[]int [1]
+        descriptor :@ @a
+        first :@ @a[0]
+        sys.resize(a, 4000)
+        if: @a != descriptor
+            return: 1
+        if: @a[0] = first
+            return: 2
+        if: a[0] != 6 || a[1] != 4 || a[2] != 3 || between[0] != 1
+            return: 3
+        return: 0
+    ---

@@ -1,0 +1,22 @@
+# admit_nested_order.lm2 (coder, 26 December 2026): another order is refused also where the Model is nested in the callee's group
+include: "<stdio.h>"
+Swapped:
+    code :int 0
+    status :int 0
+Probe:
+    import: @layout
+    return: int
+    set:
+        Result:
+            status :int 0
+            code :int 0
+        result :@Result
+        return: int
+        go:
+            result\status := 1
+            return: 0
+    run:
+        n :int set\go(@Swapped)
+        if: n != 0
+            return: 2
+        return: Swapped\code * 10 + Swapped\status

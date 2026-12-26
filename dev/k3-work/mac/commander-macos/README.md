@@ -7,3 +7,7 @@ Tree `f506a277f2` (git archive of docs, tools, third_party, html), tool of kerne
 3. **What to do otherwise**: the one change wanted now is in the test harness (mask `termios.PENDIN`), not in the program; openpty, getpeereid, RENAME_EXCL and the FIFO need nothing that these checks show beyond the two hangs above, which are not yet traced.
 
 NOT done: opening it by hand in Terminal (panels, F3, F5, Ctrl+O, resize, Option as Esc) — no tool of mine types into Terminal.
+
+## Platform: TinyCC on macOS and vendor miniz
+
+`miniz_zip.c:142` includes `<sys/utime.h>` in its `__TINYC__` branch; macOS has `<utime.h>`. The vendor copy stays as it is. Compiled both ways here (miniz.c, miniz_tinfl.c, miniz_zip.c): `-DMINIZ_NO_TIME` compiles (archives then keep no modification times); or, to keep the times, a header `sys/utime.h` holding `#include <utime.h>` on an `-I` folder of the Darwin port.

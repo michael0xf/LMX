@@ -1,5 +1,5 @@
 #!/bin/sh
-# The WinHTTP client and the Linux owner exchange the same LMX messages.
+# The Winsock client and the Linux owner exchange the same LMX messages.
 set -eu
 [ "$#" = 2 ] || { echo 'usage: sh win/build.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)

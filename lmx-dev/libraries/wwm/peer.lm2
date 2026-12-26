@@ -1,17 +1,16 @@
 include: "<errno.h>"
-include: "<fcntl.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<strings.h>"
 include: "<unistd.h>"
-include: "<port_wwm_addr.h>"
+include: "<port_wwm_connect.h>"
 include: "<sys/socket.h>"
 include: "<sys/select.h>"
 include: "<llhttp.h>"
 
-# Synchronous POSIX transport for a configured IP or DNS peer. One exchange
-# has one deadline, even if the other end sends one byte at a time.
+# After a connection is established, sending and receiving share one
+# deadline even if the other end sends only one byte at a time.
 MixPeer:
     import: @layout
     ready:
@@ -43,13 +42,6 @@ MixPeer:
             return: 0
     os:
         mac:
-            network:
-                fd :int
-                return: int
-                prepare:
-                    yes :int 1
-                    return: c.setsockopt(fd c.SOL_SOCKET c.SO_NOSIGPIPE @yes sizeof(int)) = 0
-                ---
             flags:
                 return: int
                 send:
@@ -57,35 +49,12 @@ MixPeer:
                 ---
             ---
         default:
-            network:
-                fd :int
-                return: int
-                prepare:
-                    return: 1
-                ---
             flags:
                 return: int
                 send:
                     return: c.MSG_NOSIGNAL
                 ---
             ---
-    socket:
-        fd :int
-        address :@c.LmxWwmAddress
-        deadline :uint64_t
-        return: int
-        connect:
-            if: MixPeer.network\prepare(fd) = 0
-                return: 0
-            if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) != 0 || c.fcntl(fd c.F_SETFL c.O_NONBLOCK) != 0
-                return: 0
-            if: c.connect(fd address\ai_addr address\ai_addrlen) = 0
-                return: 1
-            if: c.errno != c.EINPROGRESS || MixPeer.ready\wait(fd 1 deadline) = 0
-                return: 0
-            err :int 0
-            n :c.socklen_t sizeof(int)
-            return: c.getsockopt(fd c.SOL_SOCKET c.SO_ERROR @err @n) = 0 && err = 0
     write:
         fd :int
         deadline :uint64_t
@@ -140,7 +109,7 @@ MixPeer:
             if: kind = 6
                 opening := "["
                 closing := "]"
-            if: c.strspn(token "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=") != c.strlen(token)
+            if: c.strcmp(token "v1") != 0 && (MixDirectory.local\allowed(ip) = 0 || MixDirectory.valid\key(token) = 0)
                 return: 0
             n :size_t c.strlen(body)
             if: n = 0U || n > 131072U
@@ -149,36 +118,17 @@ MixPeer:
             length :int c.snprintf(@head[0] 4096U "POST /wwm HTTP/1.1\r\nHost: %s%s%s:%d\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %zu\r\nConnection: close\r\n\r\n" opening @host[0] closing port token n)
             if: length <= 0 || length >= 4096
                 return: 0
-            # Resolve afresh before each HTTP request. Never retry a send
-            # on another address after any part of that request was sent.
+            # The returned socket has already connected. No retry after a send.
+            fd :int c.lmx_wwm_connect(@host[0] port c.lmx_wwm_ms() 0)
+            if: fd < 0
+                return: 0
             now :uint64_t sys.platform\uint64_t\read()
-            if: now = 0U
-                return: 0
-            deadline :uint64_t now + 5000U
-            first :@c.LmxWwmAddress c.lmx_wwm_resolve(@host[0] port)
-            if: first = 0
-                return: 0
             result :@char 0
-            item :@c.LmxWwmAddress first
-            while: item != 0
-                now := sys.platform\uint64_t\read()
-                if: now = 0U || now >= deadline
-                    break
-                if: c.lmx_wwm_destination(item)
-                    fd :int c.socket(item\ai_family item\ai_socktype item\ai_protocol)
-                    if: fd >= 0
-                        # Leave room for the other family when available.
-                        until :uint64_t deadline
-                        if: item\ai_next != 0 && deadline - now > 1000U
-                            until := now + 1000U
-                        if: MixPeer.socket\connect(fd item until)
-                            if: MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
-                                result := MixPeer.reply\read(fd deadline)
-                            c.close(fd)
-                            break
-                        c.close(fd)
-                item := item\ai_next
-            c.freeaddrinfo(first)
+            if: now != 0U
+                deadline :uint64_t now + 5000U
+                if: MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
+                    result := MixPeer.reply\read(fd deadline)
+            c.close(fd)
             return: result
     # llhttp validates the entire frame. Accept a single HTTP/1.1 200 with
     # explicit length, no upgrade or transfer coding, and one LMX media type.

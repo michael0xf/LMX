@@ -322,6 +322,8 @@ NcLive:
         op :int
         return: @char
         request:
+            if: op = 41 || op = 42
+                return: NcImages\action\request(packet op)
             if: op = 16
                 if: c.cJSON_AddStringToObject(packet "subject" NcTree\State\input) = 0 || c.cJSON_AddStringToObject(packet "role" State\role) = 0
                     return: 0
@@ -362,6 +364,9 @@ NcLive:
                     c.cJSON_Delete(doc)
                     return: NcTree\reply\lost()
                 NcShared\State\phase := 0
+                if: op = 41 || op = 42
+                    c.cJSON_Delete(doc)
+                    return: NcImages\view\fail()
                 if: op >= 17 && op <= 19
                     return: NcRevisions\outcome\receive(doc op)
                 if: c.strcmp(why "overlap") = 0 && rev = State\expected
@@ -391,6 +396,8 @@ NcLive:
                     NcRecovery\tick\refused()
                 c.cJSON_Delete(doc)
                 return: 1
+            if: op = 41 || op = 42
+                return: NcImages\reply\receive(doc)
             if: op = 16 || op = 20
                 NcTree\State\result := "Role updated"
                 if: op = 20
@@ -651,6 +658,7 @@ NcLive:
             if: mask != 15
                 State\assigning := 0
             if: mask = 0
+                NcImages\view\close()
                 NcRevisions\view\clear()
                 NcTree\State\result := "Access revoked"
                 NcTreeDraft\State\compare := 0

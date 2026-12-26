@@ -696,6 +696,7 @@ NcTreeDraft:
             return: 1
         close:
             if: State\base != 0
+                NcImages\view\close()
                 NcRevisions\view\clear()
                 NcLive\tick\clear()
                 NcLive\tick\dismiss()
@@ -894,6 +895,10 @@ NcTreeDraft:
                 return: 1
             if: NcLive\State\assigning || NcLive\State\mask = 0
                 return: NcLive\access\draw(width height)
+            if: NcImages\State\mode = 3 && NcImages\State\revision != NcTree\State\revision
+                NcImages\view\close()
+            if: NcImages\State\mode
+                return: NcImages\screen\draw(width height)
             if: NcRevisions\State\mode
                 return: NcRevisions\screen\draw(width height)
             if: NcLive\State\overlap != 0
@@ -957,13 +962,13 @@ NcTreeDraft:
                 i += 1
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
-            help :@char "F2 Save   F6 History   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
+            help :@char "F2 Save   F3 Image   F6 History   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
             if: NcLive\State\mask = 15
-                help := "F2 Save   F6 History   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
+                help := "F2 Save   F3 Image   F6 History   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
             if: NcLive\State\mask = 1
-                help := "Read only   F6 History   Esc Back"
+                help := "Read only   F3 Image   F6 History   Esc Back"
             if: NcLive\State\mask = 9
-                help := "F2 Propose   F6 History   Esc Back"
+                help := "F2 Propose   F3 Image   F6 History   Esc Back"
                 if: NcLive\State\submitted
                     help := "Awaiting decision   Draft kept   Esc Back"
             if: NcLive\validity\available()
@@ -983,6 +988,14 @@ NcTreeDraft:
         k :int
         return: int
         press:
+            if: NcImages\State\mode
+                if: NcLive\tick\busy()
+                    return: 1
+                if: NcShared\State\retry
+                    if: k != 27
+                        return: 1
+                    NcShared\State\retry := 0
+                return: NcImages\key\press(k)
             if: (NcLive\tick\busy() || NcShared\State\retry) && NcRevisions\State\mode = 0 && State\discard = 0 && State\compare = 0 && NcLive\State\details = 0 && NcLive\State\assigning = 0
                 if: k = 1002
                     return: NcRecovery\tick\schedule()
@@ -1046,6 +1059,8 @@ NcTreeDraft:
                     State\discard := 1
                     return: 1
                 return: draft\leave()
+            if: k = 1003
+                return: NcImages\view\open()
             if: k = 1006
                 if: CmdText\view\dirty()
                     NcTree\State\result := "Save or discard draft before history"

@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# A product that carries SLJIT carries every kernel method the translator may write a call to, so that code compiled while it runs can call it by its row (Walk's
+# one list). This product calls none of the four below itself; each must have a row all the same.
+SljitCarried:
+    import: @layout
+    return: int
+    carried:
+        path :@char
+        return: int
+        is:
+            word :@char L1CName\name(0, 0U, 0U, path, Memory\text\measure(path))
+            if: word = 0
+                return: 0
+            row :@ SljitUnit\bound\row(word)
+            Memory\address\free(word)
+            return: (cast: (int) (row != 0))
+    run:
+        if: SljitCarried\carried\is("Arrays\\elements_destination_source_to_int\\copy") = 0
+            return: 1
+        if: SljitCarried\carried\is("Arrays\\structure_instances_axes_count_to_ref_lmx\\array") = 0
+            return: 2
+        if: SljitCarried\carried\is("Arrays\\source_to_ref_lmx\\copied") = 0
+            return: 3
+        if: SljitCarried\carried\is("Records\\place_source_bytes_to_ref\\taken") = 0
+            return: 4
+        return: 0

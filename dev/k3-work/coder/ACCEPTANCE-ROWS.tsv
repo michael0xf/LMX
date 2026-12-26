@@ -111,3 +111,6 @@ lit_address_root	../programs/lit_address_root.lm2	LitAddressRoot\run	0	the same 
 lit_address_model	lit_address_model.lm2	LitAddressModel\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a number is no Structure of the Model
 interpreter_lit_address	interpreter_lit_address.lm2	InterpreterLitAddress\run	0	interpreted from the text
 lit_address_default	lit_address_default.lm2	LitAddressDefault\run	0	an input whose default is the address 4
+admit_array_model	admit_array_model.lm2	AdmitArrayModel\run	0	`@[]Model` given `@xs`: read, write and length through it
+admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	`xs` without `@` to `@[]Model`
+interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements

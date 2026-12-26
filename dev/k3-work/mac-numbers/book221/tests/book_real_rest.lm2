@@ -1,0 +1,8 @@
+BookRealRest:
+    return: int
+    run:
+        r :real 10.5
+        m :real r % 3
+        if: m != 1.5
+            return: 1
+        return: 0

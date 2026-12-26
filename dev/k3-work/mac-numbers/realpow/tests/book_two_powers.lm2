@@ -1,0 +1,9 @@
+# operators/math.en.md, TwoPowers: the first term is 4 and the second is -4
+TwoPowers:
+    return: int
+    run:
+        return: (-2) ** 2 - (-2 ** 2)
+BookTwoPowers:
+    return: int
+    run:
+        return: TwoPowers\run() - 8

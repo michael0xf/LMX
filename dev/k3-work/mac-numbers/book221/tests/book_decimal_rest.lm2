@@ -1,0 +1,8 @@
+BookDecimalRest:
+    return: int
+    run:
+        d :decimal 10.5
+        r :decimal d % 3
+        if: r != 1.5
+            return: 1
+        return: 0

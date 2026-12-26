@@ -1,0 +1,6 @@
+BookRemProbe:
+    return: int
+    run:
+        y :double 7.5
+        y %= 2
+        return: (cast: (int) (y != 1.5))

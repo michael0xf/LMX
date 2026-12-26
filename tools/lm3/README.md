@@ -24,7 +24,10 @@ The fix gives identical bytes on both. Times taken at other loads do not compare
 crypto package and the cJSON package are those of the commit written in `COMMIT` beside the tool, taken with `git archive`. The crypto package
 has the SHA-256 lines from commit `7c4fa9e4a` on (`05ae3c39d` had none, and the build then took it from `LM3_REV`). The runner
 (`tools/lm3/lm3.lm2`) is taken from `LM3_REV` (default `HEAD`), so a committed runner is the one built; `LM3_TREE=1` takes the runner and the cJSON
-package from the working tree instead. The tool is shared and can be rebuilt by another agent, so the build's first line names the commits it used.
+package from the working tree instead. The tool is shared and can be rebuilt by another agent, so the build's first line names the commits it used. Where the root of `tools/lm3` has
+no `.git` of its own (a trial export), every part is copied from that folder with `tar` instead; a runner build there needs `vendor/cjson` in the
+folder (a program build does not), and the build's last line names the folder and the kernel text sha256: the sha256 of the list of the sha256 of
+each file of `lmx-dev/kernel-3`, sorted by path.
 Keep `TOOL.c`, `TOOL.lmx` and the build record `lmx.build` beside the executable (the build refuses without them). The short recipe
 uses the kernel identified by the companion C file. On kernel 218 the long recipe produced an empty program call table, so even `puts` was refused.
 The build exports the matching sources and JSON definitions to a temporary directory and removes it on exit; a win32 build puts a `uname` shim on

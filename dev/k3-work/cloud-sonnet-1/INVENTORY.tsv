@@ -1,0 +1,124 @@
+path	lines	state	who_runs	what	needs	absent
+docs/tools/build_expression_catalog.py	112	М	никто: только описи и обзор	проекция описаний операций в профили документации	F J H	JW PY
+docs/tools/normalize_lmx_closers.py	348	Ж	как команду никто; normalize_text импортируют build_c_catalog.py:596, rebuild_core.py:20, build_operation_catalog.py:12	убирает лишние закрывающие строки LMX в текстах	F W J RE H E	JW
+docs/tools/sync_lmx_documentation_metadata.py	605	М	никто: только свой README (SYNC_LMX_METADATA.md)	освежает метаданные зеркал документации	F W J RE H E	JW PY
+docs/tools/test_normalize_lmx_closers.py	124	П	вручную (NORMALIZE_LMX_CLOSERS.md:42)	проверки normalize_lmx_closers	-	PY
+tools/astra_mcp/__init__.py	1	З	пакет прежнего сервера	метка пакета	-	-
+tools/astra_mcp/backend.py	149	З	прежний server.py Astra	запуск worker'а lmx-dev отдельным процессом	P K F J H TH C WIN	-
+tools/astra_mcp/documentation_backend.py	126	З	backend.py, test_documentation.py, две пробы lmx-dev/redesign	проверка синтаксиса документов JS-разбором	P F W J RE H	-
+tools/astra_mcp/documentation_migration.py	535	Ж	lmx_declarations.py (из build_site_index)	переписывает прежние формы объявлений в тексте	RE	-
+tools/astra_mcp/entry.py	10	З	клиент MCP по README	вход прежнего сервера	F	-
+tools/astra_mcp/native/build.sh	10	Ж	docs/runtime_server/native/build.sh:20	сборка сервера Astra на LMX	CC P	-
+tools/astra_mcp/server.py	268	З	entry.py; вместо него tools/astra_mcp/native	MCP по stdio на стандартной библиотеке	J TH E	-
+tools/astra_mcp/test_documentation.py	129	П	вручную (unittest discover -s tools/astra_mcp)	проверки documentation_backend	F J RE	PY
+tools/astra_mcp/test_documentation_migration.py	34	П	вручную (тот же прогон)	проверки documentation_migration	-	PY
+tools/astra_mcp/test_protocol.py	367	П	вручную (тот же прогон)	проверки протокола прежнего сервера	P K F J H TH C	PY
+tools/astra_mcp/tool_registry.py	115	З	server.py Astra	объявления инструментов	-	-
+tools/build_docs.py	34	Ж	check_docs.py, run_docs.py, docs_audit (check_docs_edit)	собирает парные страницы грамматики из разделов и выдержек	F J RE H	JW
+tools/build_from_seed.sh	109	Ж	AGENTS.md, clean_clone_check.sh, daily_wsl.sh	инструмент из seed/linux и сверка трёх поколений	CC F	OUT
+tools/build_semantics.py	127	Ж	check_docs.py, run_docs.py, docs_audit	собирает и сверяет главы семантики из книги и снимков	F J RE H E	JW DIFF
+tools/build_site_index.py	1636	Ж	.github/workflows/pages.yml:34 на каждый push; sync_lmx_mirrors.sh	индекс поиска, ссылки, sitemap, публикация сайта	P F W J RE H Z E	JW Z F PY
+tools/check_docs.py	251	Ж	docs_audit (check_docs_edit), AGENTS-процедуры, judge_docs.py	проверка грамматики, выдержек, ссылок, байтов и концов строк	P F W J RE H TH	JW PY
+tools/claude_bridge.py	161	М	только tests/test_claude_bridge.py; steps/claude-bridge.md называет его историей	разовый разговор с Claude Code по pipe	P F W J RE E	JW
+tools/darwin_cc.sh	32	Ж	вручную на Mac (docs/short/macos-self-build.md)	обёртка компилятора для самосборки на Darwin	CC	-
+tools/docs_spec_manifest.py	27	Ж	k3_share_paths.sh:10	сверяет sha256 и размеры в ARCHIVE_MANIFEST.json	F J H E	- (уже есть lm3/docs_spec_manifest.lm3)
+tools/k3_share.sh	46	Ж	все агенты (AGENTS.md)	коммит и push папки агента в main через свой индекс	GIT F	OUT
+tools/k3_share_paths.sh	78	Ж	AGENT_RULES.md (файлы вне папки агента)	то же по точным путям	GIT F P	OUT
+tools/k3_take.sh	38	Ж	source из двух share-скриптов	переносит изменения main в общий checkout	GIT F	OUT
+tools/k3_tests/test_k3_share.sh	190	П	вручную	проверка share-скриптов на парах клонов	GIT F TH C	OUT
+tools/k3_work.sh	141	Ж	AGENT_RULES.md:234, generations_wsl.sh	малая копия дерева для прогона	GIT F W	OUT
+tools/layout_src.sh	56	Ж	daily_wsl.sh:148, AGENTS.md	раскладывает плоский kernel-3 по компонентам	F	-
+tools/lm3/build.sh	222	Ж	README lm3, daily_wsl.sh, clean_clone_check.sh	сборка программы L2 или исполнителя LM3 инструментом ядра	GIT CC F W H C	OUT
+tools/lm3/case/closure_row.sh	42	П	вручную (README lm3)	сверка замыкания случая с поставщиком Astra	F P	-
+tools/lm3/case/judge_prepare.sh	175	П	вручную, helper	сверка новой подготовки случая с прежней по всей таблице	F H	-
+tools/lm3/case/packages_check.sh	243	П	вручную, helper	сверка строк пакетов программы prepare с packages.sh	F	-
+tools/lm3/case/prepare_case_new.sh	162	Ж	acceptance_by_tool_wsl.sh:97, judge'и	подготовка случая через программу prepare	F W P	-
+tools/lm3/case/prepare_parity.sh	96	П	вручную, helper	паритет отказов двух подготовок	F	-
+tools/lm3/check.sh	24	Р	вручную после build.sh (README lm3)	четыре проверки продукта LM3	F P	-
+tools/lm3/check_docs_eol.sh	23	Р	вручную (README lm3), judge	запуск проверки концов строк	GIT F	-
+tools/lm3/clean_clone_check.sh	36	Ж	daily_wsl.sh:124	программа prepare из чистого клона	GIT CC H F	OUT
+tools/lm3/judge.sh	45	П	вручную	сверка docs_spec_manifest .py и .lm3	GIT F P	-
+tools/lm3/judge_check_docs_eol.py	108	П	вручную	сверка проверки концов строк с check_docs.py	P F C E	PY
+tools/lm3/judge_docs.py	184	П	вручную	сверка check_docs на временных деревьях git	P F J H E C	PY
+tools/lm3/own_judge_check.sh	57	П	вручную	сверка own_judge.sh и .lm3	F P	-
+tools/lm3/run_docs.py	72	Р	вручную (README lm3), speed	подаёт check_docs.lm3 книги и списки файлов	P F W J E	PY
+tools/lmx_dev/__init__.py	1	Ж	пакет службы	метка пакета	-	-
+tools/lmx_dev/__main__.py	121	Ж	entry.py (MCP и CLI)	команды службы: serve, check, spec, catalogue	J TH E	MCP
+tools/lmx_dev/acceptance_by_tool_wsl.sh	384	Ж	generations_wsl.sh, daily_wsl.sh, bootstrap.lm2	приёмка ядра инструментом по таблице случаев	CC F H TH C P	OUT
+tools/lmx_dev/bounds_check_wsl.sh	16	Р	вручную; одна проба fifth (dev/k3-work/fifth/trace/types.sh:13)	случаи под TinyCC -b	CC F C	-
+tools/lmx_dev/case_closure.py	62	Ж	prepare_case.sh	замыкание файлов случая по именам модулей	F W RE E	- (уже есть lm3/case/case.lm2)
+tools/lmx_dev/catalogue.py	928	Ж	инструменты catalogue_build и query_catalogue	каталог фактов графа в SQLite	P F W J RE H Z DB C	JW OUT
+tools/lmx_dev/daily_wsl.sh	356	Ж	суточный цикл на WSL; команды запуска в инструкциях не нашёл	pull, семя, поколения, самосборка, гейт, примеры сайта	GIT CC F H P C	OUT
+tools/lmx_dev/doc_examples.py	219	Ж	инструмент check_doc_examples	блоки lmx одной страницы в проверку синтаксиса	P F J RE H	JW OUT F
+tools/lmx_dev/doc_render_worker.py	63	Ж	docs_audit.py:129	прогоняет генераторы документов без записи (importlib, mock)	F J E	PY
+tools/lmx_dev/docs_audit.py	336	Ж	инструмент check_docs_edit	проверка правки документов: рендеры, хеши, бюджеты	P F W J RE H DIFF C	JW DIFF PY OUT
+tools/lmx_dev/door.py	317	М	только test_door.py; в инструменты службы не подключён	держит дверь запущенной программы LMX по stdin/stdout	P K RE TH C WIN	-
+tools/lmx_dev/entry.py	9	Ж	.mcp.json через start.sh	абсолютный вход службы	F	-
+tools/lmx_dev/fast_check_wsl.sh	44	Ж	AGENTS.md, AGENT_RULES.md	поколения и приёмка отвязанно от Windows	F P C	-
+tools/lmx_dev/form_gate_wsl.sh	227	Ж	daily_wsl.sh, bootstrap.lm2	гейт форм по всем исходникам	CC F W H C	OUT
+tools/lmx_dev/generations_wsl.sh	186	Ж	fast_check, daily, to_fable2_fast_build.md	три поколения ядра и неподвижная точка	GIT CC F H C	OUT
+tools/lmx_dev/graph_tools.py	44	Ж	__main__.py, worker.py	оболочка catalogue_build и query_catalogue	F	PY
+tools/lmx_dev/host.py	91	Ж	native_syntax.py, tool_checks.py	как запустить фазу на этой машине и как писать пути	F RE H E	-
+tools/lmx_dev/host.sh	56	Ж	source из трёх shell-фаз	различия систем в shell	CC H C	-
+tools/lmx_dev/incidents.py	76	Ж	__main__, server, worker	журнал отказов службы	F J	JW
+tools/lmx_dev/lock_owner.py	236	Ж	runner.py, slots.py	снимает замок мёртвого владельца (pid и время старта)	P K F J E C WIN	F
+tools/lmx_dev/native_syntax.py	451	Ж	check_file, check_doc_examples, generations_wsl.sh:32	сборка и pin нативной проверки синтаксиса	P F W J RE H	JW OUT
+tools/lmx_dev/natives_by_tool_wsl.sh	132	М	никто: проба 20 декабря, рабочая копия в dev/k3-actors/coder	нативы переводом второго поколения	CC F W H C	-
+tools/lmx_dev/new_sources.py	204	Ж	runner, doc_examples, slots	настройки, папки прогонов и статус проверок	F W J RE H	JW
+tools/lmx_dev/own_judge.sh	42	Ж	fast_check_wsl.sh:33, own_judge_check.sh	судья own или whole	F W	- (уже есть lm3/own_judge.lm3)
+tools/lmx_dev/packages.sh	127	Ж	source: prepare_case.sh, приёмка, check-скрипты docs/com.mtk.map	строки C-пакетов случая	F	- (уже есть модуль Packages в lm3/case)
+tools/lmx_dev/prepare_case.sh	126	Ж	приёмка, tool_check_wsl.sh, сборки прикладных программ	папка для перевода одного файла	F W P	- (helper переносит)
+tools/lmx_dev/process.py	325	Ж	runner, docs_audit, sandbox, slots	запуск дерева процессов с лимитами памяти и времени	P K F W E C WIN	- (пакет process; лимит памяти проверить)
+tools/lmx_dev/room_wsl.sh	5	Ж	AGENTS.md	перенаправление в очередь room_wsl_q.sh	-	-
+tools/lmx_dev/room_wsl_q.sh	105	Ж	room_wsl.sh, bootstrap.lm2	очередь запусков в WSL по памяти (flock, тикеты)	F TH C	F
+tools/lmx_dev/runner.py	176	Ж	__main__, worker	один последовательный исполнитель с расписками	F W J H C	JW
+tools/lmx_dev/sandbox.py	57	Ж	команда sandbox-build	независимая сборка приложения во втором слоте	E	PY
+tools/lmx_dev/server.py	184	Ж	__main__ serve	фасад MCP на FastMCP	J	MCP
+tools/lmx_dev/server_state.py	136	Ж	server, worker	сверяет загруженный код службы с диском	P F W J H C	PY
+tools/lmx_dev/services_check.sh	193	Р	вручную; в инструкциях и коде вызова не нашёл	сборка и проверка служб проекта инструментом	CC F TH C P	OUT
+tools/lmx_dev/site_examples.py	175	Ж	daily_wsl.sh:322, каждый день	все блоки lmx сайта одной проверкой синтаксиса	P F W J RE H E	OUT
+tools/lmx_dev/slots.py	355	Ж	new_sources, runner, doc_examples	слоты машины по памяти (каталоги-замки)	F W J RE E C	JW F
+tools/lmx_dev/spec.py	163	Ж	инструмент get_spec_rule	точные разделы Markdown с хешем	F J RE H UNI	JW UNI
+tools/lmx_dev/sqlite3_by_python.py	223	Р	services_check.sh, когда нет sqlite3	замена программы sqlite3	F DB E	-
+tools/lmx_dev/start.sh	19	Ж	.mcp.json	выбирает Python и запускает службу	P	-
+tools/lmx_dev/stdio_client.py	74	Ж	verify.py, test_services.py	малый клиент MCP для проверок	P K J TH	-
+tools/lmx_dev/syntax_build_wsl.sh	79	Ж	native_syntax.py, daily_wsl.sh	сборка нативной проверки синтаксиса	CC F H	-
+tools/lmx_dev/syntax_many_wsl.sh	27	Ж	native_syntax.py, doc_examples, site_examples	много файлов одним запуском проверки	H P	-
+tools/lmx_dev/target_row.sh	53	Ж	source из build- и check-скриптов (6 в tools, ещё в docs)	ключи и библиотеки компилятора из lmx.build	CC F	-
+tools/lmx_dev/tests/__init__.py	15	П	вручную (python -m unittest; README службы называет часть тестов)	каталог слотов для тестов	E F	PY
+tools/lmx_dev/tests/as_windows.py	21	П	вручную (python -m unittest; README службы называет часть тестов)	маршрут Windows на любой системе	-	PY
+tools/lmx_dev/tests/fake_door.py	63	П	вручную (python -m unittest; README службы называет часть тестов)	подставная программа с дверью	RE C E	PY
+tools/lmx_dev/tests/native_recorder.py	86	П	вручную (python -m unittest; README службы называет часть тестов)	подставная нативная проверка	P F RE	PY
+tools/lmx_dev/tests/slot_fixture.py	44	П	вручную (python -m unittest; README службы называет часть тестов)	управляемый ребёнок для тестов слотов	F J E C	PY
+tools/lmx_dev/tests/slots_helper.py	40	П	вручную (python -m unittest; README службы называет часть тестов)	занять и освободить слоты в тесте	F W J C	PY
+tools/lmx_dev/tests/test_catalogue.py	681	П	вручную (python -m unittest; README службы называет часть тестов)	каталог графа на подставном производителе	F J H Z DB	PY
+tools/lmx_dev/tests/test_catalogue_rows.py	250	П	вручную (python -m unittest; README службы называет часть тестов)	чтение lmx.rows	F J DB	PY
+tools/lmx_dev/tests/test_check_routes.py	129	П	вручную (python -m unittest; README службы называет часть тестов)	путь check:syntax из CLI и worker	F J TH	PY
+tools/lmx_dev/tests/test_doc_examples.py	209	П	вручную (python -m unittest; README службы называет часть тестов)	doc_examples с подставной проверкой	F J	PY
+tools/lmx_dev/tests/test_docs_audit.py	177	П	вручную (python -m unittest; README службы называет часть тестов)	находки docs_audit на настоящих рендерах	P F J H	PY
+tools/lmx_dev/tests/test_door.py	174	П	вручную (python -m unittest; README службы называет часть тестов)	протокол двери	F E WIN	PY
+tools/lmx_dev/tests/test_echo_words.py	51	П	вручную (python -m unittest; README службы называет часть тестов)	слова инструмента через printf, не echo	P	PY
+tools/lmx_dev/tests/test_host.py	109	П	вручную (python -m unittest; README службы называет часть тестов)	host.py и host.sh	P F	PY
+tools/lmx_dev/tests/test_machine_lock.py	93	П	вручную (python -m unittest; README службы называет часть тестов)	замок машины и его владелец	P F J C	PY
+tools/lmx_dev/tests/test_native_syntax.py	438	П	вручную (python -m unittest; README службы называет часть тестов)	native_syntax	P F J	PY
+tools/lmx_dev/tests/test_packages.py	409	П	вручную (python -m unittest; README службы называет часть тестов)	packages.sh и пакеты prepare_case	P F RE E	PY
+tools/lmx_dev/tests/test_prepare_names.py	195	П	вручную (python -m unittest; README службы называет часть тестов)	две правки имён в prepare_case.sh	P F E	PY
+tools/lmx_dev/tests/test_process_memory.py	42	П	вручную (python -m unittest; README службы называет часть тестов)	замер памяти для лимита	F C TH	PY
+tools/lmx_dev/tests/test_project_entry.py	21	П	вручную (python -m unittest; README службы называет часть тестов)	.mcp.json и его копия	F J	PY
+tools/lmx_dev/tests/test_run_pruning.py	75	П	вручную (python -m unittest; README службы называет часть тестов)	хранение последних прогонов	F J	PY
+tools/lmx_dev/tests/test_server_state.py	154	П	вручную (python -m unittest; README службы называет часть тестов)	ServerState	F J H	PY
+tools/lmx_dev/tests/test_services.py	205	П	вручную (python -m unittest; README службы называет часть тестов)	process, runner, spec и клиент MCP	P F TH C	PY
+tools/lmx_dev/tests/test_slots.py	416	П	вручную (python -m unittest; README службы называет часть тестов)	слоты машины	P K F J C	PY
+tools/lmx_dev/tests/test_subprocess_stdin.py	54	П	вручную (python -m unittest; README службы называет часть тестов)	git-вызовы не берут stdin службы	P F	PY
+tools/lmx_dev/tests/test_tool_checks.py	156	П	вручную (python -m unittest; README службы называет часть тестов)	маршрут static/translate	F J	PY
+tools/lmx_dev/tests/test_worker.py	99	П	вручную (python -m unittest; README службы называет часть тестов)	worker и его отмена	F J TH	PY
+tools/lmx_dev/tool_check_wsl.sh	64	Ж	tool_checks.py	check static и translate инструментом	CC F W H	-
+tools/lmx_dev/tool_checks.py	197	Ж	runner	маршрут и вердикт static и translate	F W RE E C	OUT
+tools/lmx_dev/unit_reach.py	332	М	никто: рабочая копия в dev/k3-actors/coder/first-native	что единица инструмента достаёт в ядре	F W RE E	-
+tools/lmx_dev/verify.py	57	Ж	вручную (USAGE.md:84) после правки документации	сверка байтов и хешей правил через stdio MCP	F J H TH E	-
+tools/lmx_dev/win32_check.sh	44	Ж	acceptance_by_tool_wsl.sh:365, daily_wsl.sh:287	win32-ветки компилируются кросс-TinyCC	CC F	-
+tools/lmx_dev/worker.py	144	Ж	server.py на каждый вызов	один вызов инструмента в свежем процессе	F W J H TH E C	MCP
+tools/lmx_dev/worker_client.py	95	Ж	server.py	запуск и отмена worker'а	P K F J TH	OUT
+tools/run_parser.py	151	М	только tests/test_parser_pending.py; нужного printTree в checkout нет	гоняет P0-контракты парсера	P F J RE H E	JW
+tools/sync_case_guard.py	87	Ж	sync_lmx_mirrors.sh:46	защита от переименования только регистром на Mac	P F E	OUT
+tools/sync_lmx_mirrors.sh	557	Ж	вручную владельцем (публикация зеркал)	копирует и публикует LMX на GitLab и Bitbucket	GIT F W P	OUT

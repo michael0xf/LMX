@@ -10,9 +10,13 @@
 # too, but counted apart: they are not part of the verdict. The times are the wall-clock of each run (date +%s%N).
 #
 # Usage, inside WSL Ubuntu, through the room queue:
-#   LMX_PREPARE=/tmp/lm3-tools/own/prepare219 bash judge_prepare.sh <run tag> [all|nopkg]
+#   LMX_PREPARE=/tmp/lm3-tools/own/prepare-pk bash judge_prepare.sh <run tag> [all|nopkg]
 #   nopkg: only the rows that the acceptance gives no packages (the note does not begin `packages: NAME;`, so LMX_CASE_PACKAGES is empty).
 #   LIMIT=n in the environment: only the first n judged rows (a smoke run).
+#   PART=k PARTS=n in the environment: only the rows whose place in the table (counted from 1, data rows only) is k modulo n, so that n
+#   parts run side by side, each with its own run tag (the eight-part run of 26 December 2026: PART=k PARTS=8 for k = 1..8, with its own
+#   SUMMARY and DIFFER). TABLE=file in the environment: another table in place of the checkout's acceptance_cases.tsv.
+#   LMX_PREPARE must be the program with the package rows (prepare-pk); the new side runs with LMX_CASE_CLOSURE unset, so every row uses it.
 #   SUMMARY, DIFFER, OUT: the outputs (default /tmp/judge-prep/summary.txt, /tmp/judge-prep/differ.txt, /tmp/judge-prep).
 # Outputs: the summary, the differing rows, and /tmp/judge-prep/rows-<tag>.tsv (one line a row: n, name, file, packages, exit old, exit new,
 # diff -r status, rows-file status, identical, messages equal, ms old, ms new).
@@ -24,7 +28,7 @@ MODE=${2:-all}
 case "$TAG" in ''|*[!A-Za-z0-9_-]*) echo "the run tag takes letters, digits, _ and - only" >&2; exit 2 ;; esac
 case "$MODE" in all|nopkg) ;; *) echo "the mode is all or nopkg, not $MODE" >&2; exit 2 ;; esac
 CHECKOUT=${CHECKOUT:-/tmp/k3-tree-opus-j220}
-TABLE=$CHECKOUT/tools/lmx_dev/acceptance_cases.tsv
+TABLE=${TABLE:-$CHECKOUT/tools/lmx_dev/acceptance_cases.tsv}
 KERNEL3=$CHECKOUT/lmx-dev/kernel-3
 REPO=${REPO:-/mnt/c/Nyasha_Planet/LMX}
 OLD_PREP=$REPO/tools/lmx_dev/prepare_case.sh
@@ -40,6 +44,10 @@ OLD_ROOT=/tmp/k3-coder-judge-prep-old/$TAG
 NEW_ROOT=/tmp/k3-coder-judge-prep-new/$TAG
 KEEP=10
 LIMIT=${LIMIT:-0}
+# PART=k PARTS=n: only the rows whose place in the table (counted from 1) is k modulo n, so that n parts run side by side (the rows are the same)
+PARTS=${PARTS:-1}
+PART=${PART:-1}
+allidx=0
 # the acceptance's environment for its preparation: the C libraries of the checkout, unless the caller names them
 export LMX_LIBRARIES=${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}
 [ -f "$TABLE" ] && [ -d "$KERNEL3/tests" ] || { echo "no table $TABLE or no $KERNEL3/tests" >&2; exit 2; }
@@ -59,6 +67,8 @@ sum_new=0
 while IFS= read -r row; do
     row=${row%"$CR"}
     [ -n "$row" ] || continue
+    allidx=$((allidx + 1))
+    [ $(( (allidx - 1) % PARTS )) -eq $((PART - 1)) ] || continue
     IFS="$TAB" read -r name file entry expected note <<ROW
 $row
 ROW

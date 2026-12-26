@@ -57,4 +57,8 @@ InterpreterThrows:
         if: InterpreterThrows\text_expected\gives("Step:\n    run:\n        throws: Lost\n        return\nProbe:\n    return: int\n    run:\n        k :int 0\n        while: k < 100\n            Step\\run()\n            k++\n        return: k\n        catch:\n            Lost:\n                return: 1\n" 100) = 0
             c.printf("case 5\n")
             failed := 5
+        # 6: a call in a piece handed to a method: the writer's catch takes it
+        if: InterpreterThrows\text_expected\gives("Calls:\n    fail:\n        code :int\n        run:\n            throws: Bad\n            if: code > 0\n                throw: Bad()\n    give:\n        @: piece\n        twice:\n            piece()\n            piece()\nProbe:\n    return: int\n    run:\n        i :int 0\n        Calls\\give\\twice((i += 1, Calls\\fail\\run(i - 1)))\n        catch:\n            Bad:\n                return: 10 + i\n        return: 0\n" 12) = 0
+            c.printf("case 6\n")
+            failed := 6
         return: failed

@@ -73,6 +73,24 @@ lay('interpreter.lm2', '''                walking :@WalkState Interpreter\\state
                                         return: 1
                                 at_cell := at_cell + 1U
                             level := level\\parent
+                # the walk is asked only where a `const:` block stands on the way up: without one no name here is const, and its look through a
+                # method's code does not take every form of it (a held declaration run by the method)
+                seen_const :int 0
+                up :@KernelLmx state\\running_block
+                while: up != 0 && seen_const = 0
+                    ups :@@ (cast: (@@) up\\storage)
+                    u :size_t 0U
+                    while: u < length(up)
+                        if: Printer\\arena_place\\field(state\\arena ups + u) = Printer\\field\\frame
+                            headed :@KernelLmx Names\\arena_slot\\lookup(state\\arena ups + u)
+                            if: headed != 0 && Printer\\arena_name_word\\equals(state\\arena headed "const") != 0
+                                seen_const := 1
+                        u := u + 1U
+                    up := up\\parent
+                if: seen_const = 0
+                    state\\bound_cells[at + at] := (cast: (@) cell)
+                    state\\bound_cells[at + at + 1U] := 0
+                    return: 0
                 walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
                 if: walking = 0
                     return: 0

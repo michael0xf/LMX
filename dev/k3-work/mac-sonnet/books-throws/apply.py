@@ -23,7 +23,7 @@ lay('interpreter.lm2', '''                state\\bound_cells := 0
                 state\\asked_calls := 0
 ''')
 lay('interpreter.lm2', '''                    flow := Interpreter\\state_group_method_from_count_to_int\\entered(state callee\\parent callee from inputs present)
-''', '''                    if: Interpreter\\state_callee_to_int_faults\\untaken(state callee) != 0
+''', '''                    if: Interpreter\\state_callee_to_int_faults\\untaken(state callee actuals) != 0
                         flow := Interpreter\\state_rule_to_int\\refuse(state "a failure of the method called is neither caught nor declared in the throws of the caller")
                     if: flow = Interpreter\\flows\\next
                         flow := Interpreter\\state_group_method_from_count_to_int\\entered(state callee\\parent callee from inputs present)
@@ -43,14 +43,16 @@ lay('interpreter.lm2', '''        state_cell_to_int_const:
 ''', '''        state_callee_to_int_faults:
             state :@InterpreterState
             callee :@KernelLmx
+            actuals :@KernelLmx
             return: int
             # 1 where a failure the callee declares is taken by no handler of the running block and is not in the running method's `throws:` (LMX_semantics 10.3.2)
             untaken:
                 if: state\\running_method = 0 || state\\running_block = 0 || callee = 0
                     return: 0
-                # a piece handed to a method is written by one method and run by another: its calls are the writer's, not checked here
-                level :@KernelLmx state\\running_block
-                while: level != 0 && level != state\\running_method
+                # a piece handed to a method is written by one method and run by another: its calls are the writer's and do not stand in the running
+                # block; they are not checked here
+                level :@KernelLmx actuals
+                while: level != 0 && level != state\\running_block
                     level := level\\parent
                 if: level = 0
                     return: 0

@@ -194,7 +194,7 @@ NcRevisions:
             if: NcLive\tick\busy()
                 help := "Waiting for owner"
             if: NcShared\State\retry
-                help := "No reply   R Retry"
+                help := "Offline   Retrying"
             NcConsole\line\put(0 0 width 41 @title[0])
             NcConsole\line\put(height - 2 0 width 5 info)
             NcConsole\line\put(height - 1 0 width 46 help)

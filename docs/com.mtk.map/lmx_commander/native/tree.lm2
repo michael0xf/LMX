@@ -243,7 +243,8 @@ NcTree:
         return: int
         lost:
             if: NcShared\State\phase = 10 || NcShared\State\phase = 11
-                NcLive\State\offline := 1
+                if: NcTreeDraft\State\base != 0
+                    NcRecovery\tick\missed()
                 return: NcLive\tick\finish()
             if: NcShared\State\phase = 7
                 NcShared\State\phase := 0
@@ -251,8 +252,9 @@ NcTree:
                 return: 1
             NcShared\State\retry := NcShared\State\phase
             NcShared\State\phase := 0
-            if: NcTreeDraft\State\base = 0
-                view\clear()
+            if: NcTreeDraft\State\base != 0
+                return: NcRecovery\tick\lost()
+            view\clear()
             State\result := "No reply   R Retry"
             return: 1
         refresh:
@@ -307,15 +309,17 @@ NcTree:
                     NcShared\State\phase := 0
                     c.cJSON_Delete(doc)
                     return: query\send(9)
-                if: phase >= 8 && why != 0 && c.strcmp(why "denied") = 0
+                if: phase >= 8
+                    if: why = 0 || c.strcmp(why "offline") = 0 || c.strcmp(why "outcomeUnknown") = 0
+                        c.cJSON_Delete(doc)
+                        return: reply\lost()
+                    State\result := "Not saved   Check LMX text and access"
+                    if: c.strcmp(why "denied") = 0
+                        State\result := "Access denied   Draft kept"
                     c.cJSON_Delete(doc)
                     NcShared\State\phase := 0
-                    NcLive\State\next := 0U
-                    State\result := "Access denied   Draft kept"
-                    return: 1
+                    return: NcRecovery\tick\refused()
                 issue\show(why)
-                if: phase >= 8
-                    State\result := "Not saved   Check LMX text and access"
                 c.cJSON_Delete(doc)
                 return: 1
             if: phase = 5
@@ -743,13 +747,13 @@ NcTreeDraft:
                 State\base := text
                 State\baseRevision := NcShared\number\get(doc "revision" 2147483647)
                 NcLive\State\next := 0U
-                CmdText\State\dirty := 0
-                NcTree\State\result := "Saved"
+                NcRecovery\tick\saved()
             else:
                 c.free(State\latest)
                 State\latest := text
                 State\latestRevision := NcShared\number\get(doc "revision" 2147483647)
                 NcTree\State\result := "Conflict   F5 Merge   Draft kept"
+                NcRecovery\tick\compare()
             return: 1
     # Merge only two disjoint replacements. In doubt leave both versions
     # intact. The next F2 still has to pass the owner's revision check.
@@ -950,6 +954,13 @@ NcTreeDraft:
         k :int
         return: int
         press:
+            if: (NcLive\tick\busy() || NcShared\State\retry) && NcRevisions\State\mode = 0 && State\discard = 0 && State\compare = 0 && NcLive\State\details = 0 && NcLive\State\assigning = 0
+                if: k = 1002
+                    return: NcRecovery\tick\schedule()
+                if: k != 27 && NcRecovery\tick\mode()
+                    if: k = 2000 || k = 8 || k = 13 || (k >= 1101 && k <= 1110)
+                        return: editing\press(k)
+                    return: 1
             if: NcLive\tick\busy()
                 return: 1
             if: NcLive\State\overlap != 0
@@ -965,12 +976,8 @@ NcTreeDraft:
                 return: 1
             if: NcLive\State\mask = 0 && k != 27
                 return: 1
-            # Keep the exact pending retry ahead of proposal shortcuts.
+            # The pending request keeps its exact id. Its retry is automatic.
             if: NcShared\State\retry && k != 27
-                if: k = 2000
-                    choice :@char NcConsole\text\key()
-                    if: choice[0] = 'r' || choice[0] = 'R'
-                        return: NcTree\reply\refresh()
                 return: 1
             if: NcRevisions\State\mode && NcShared\State\retry = 0
                 return: NcRevisions\key\press(k)
@@ -1042,17 +1049,26 @@ NcTreeDraft:
                     return: mergeDraft\apply()
                 if: NcTree\State\cursor = 0
                     return: 1
+                if: NcLive\State\offline
+                    return: NcRecovery\tick\schedule()
                 if: NcLive\State\mask = 9
                     if: NcLive\State\submitted
                         NcTree\State\result := "Already proposed   Draft kept"
                         return: 1
                     return: NcTree\query\send(20)
                 return: NcTree\query\send(8)
-            if: State\latest = 0
+            return: editing\press(k)
+    editing:
+        k :int
+        return: int
+        press:
+            if: State\latest = 0 && NcShared\State\retry = 0
                 NcTree\State\result := 0
             if: k = 2000
                 if: CmdText\edit\insert(NcConsole\text\key()) < 0
                     NcTree\State\result := "Cannot insert"
+                else:
+                    NcRecovery\tick\edited()
                 return: 1
             code :int 0
             if: k = 1107 || k = 1108
@@ -1071,4 +1087,6 @@ NcTreeDraft:
                 code := 9
             if: code != 0
                 CmdText\control\key(code)
+                if: code >= 7 && code <= 9
+                    NcRecovery\tick\edited()
             return: 1

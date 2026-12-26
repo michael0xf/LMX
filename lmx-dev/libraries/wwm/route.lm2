@@ -311,7 +311,7 @@ MixRoute:
                 route := ""
             # A mount is live metadata. Never cache it under an edit id.
             operation :@char MixWire.string\read(args "op")
-            if: s\secured && operation != 0 && c.strcmp(operation "resolve") = 0
+            if: operation != 0 && (c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
                 return: MixRoute.action\run(s job peer route base)
             old :@char MixReceipts.request\lookup(s peer job\id job\input)
             if: old != 0

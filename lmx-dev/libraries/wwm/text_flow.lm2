@@ -159,6 +159,7 @@ MixTextFlow:
                 if: at < 0
                     MapCursorMove\move((cast: (@Anchor) h\anchor) slots[n])
                 h\offset := offsets[n]
+                h\caret := MixTextFlow\shift\map(h\caret begin end added 1)
             return: 0
     splice:
         doc :@Doc

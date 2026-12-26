@@ -19,7 +19,7 @@ COMMIT=$(cat "$(dirname "$TOOL")/COMMIT") || { echo "no COMMIT beside the tool" 
 FULL=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$COMMIT^{commit}") || { echo "no commit $COMMIT in the repository" >&2; exit 2; }
 T=$(mktemp -d /tmp/lm3-build.XXXXXX) || exit 2
 trap 'rm -rf "$T"' EXIT
-git -c "safe.directory=*" -C "$REPO" archive "$FULL" -- . ':(exclude)dev' ':(exclude)html/search-index' ':(exclude)lmx-dev/old' | tar -x -C "$T" || exit 2
+git -c "safe.directory=*" -C "$REPO" archive "$FULL" -- lmx-dev/kernel-3 lmx-dev/libraries/door/json/values.lm2 | tar -x -C "$T" || exit 2
 K3=$T/lmx-dev/kernel-3
 [ -d "$K3/kernel" ] && [ -d "$K3/tests" ] || { echo "no kernel-3 in commit $FULL" >&2; exit 2; }
 mkdir -p "$T/pkg/crypto" "$T/pkg/json" "$T/case/product" || exit 2
@@ -29,7 +29,8 @@ cp "$HERE/lm3.lm2" "$K3/tests/lm3.lm2" || exit 2
 echo "== kernel commit $FULL, tool $TOOL"
 
 printf '%s\n' "== prepare_case.sh, entry lm3\\start\\run, packages crypto json"
-LMX_PACKAGES="$T/pkg" LMX_CASE_PACKAGES="crypto json" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
+# A whole-unit build treats the runner as kernel code and emits an empty C-door table.
+LMX_CASE_WAY=short LMX_PACKAGES="$T/pkg" LMX_CASE_PACKAGES="crypto json" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$K3/tests/lm3.lm2" 'lm3\start\run' 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
 
 echo "== tool, four arguments"
 ( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )

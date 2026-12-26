@@ -20,8 +20,8 @@ lm3:
         cell :@ 0
     doors:
         return: int
-        # NEVER RUN (the entry is start\run). The doors are the C calls that the scripts may make. Each group is a method that start calls once in a
-        # guard that never passes, so that the compiled program holds the row of every call (kernel/native_rows.lm2). A row is the name of the function
+        # NEVER RUN (the entry is start\run). The doors are the C calls that the scripts may make. Start takes the address of each method so the compiled
+        # program holds the row of every C call (kernel/native_rows.lm2). A row is the name of the function
         # with the classes of its actuals and of its result, so a door must be written in the form a script uses: an Array given to C as @x[0], a
         # result declared :@ when its C TYPE is not char (a cJSON pointer), :@char for char pointers.
         # files: the reads and writes of a script's files, and the close of a stream
@@ -57,6 +57,8 @@ lm3:
             tlen :size_t 0U
             tfound :@char c.strstr(tstr "ll")
             tlen := c.strlen(tstr)
+            if: c.strcmp(tstr tother) = 0 || c.strncmp(tstr tother tn) = 0
+                return: 1
             if: c.memcmp(tstr tother tn) != 0
                 return: 1
             tbuf :[16]char
@@ -168,8 +170,9 @@ lm3:
             a :@char (cast: (@char) c.malloc(8193U))
             if: a = 0
                 return: 2
-            # never run: a is not 0 here (the test above returned), so the && stops before the call; the sum makes the translator write each door group
-            if: a = 0 && lm3\doors\files() + lm3\doors\memory() + lm3\doors\text() + lm3\doors\hash() + lm3\doors\json() != 0
+            # Keep each door body and its C rows by taking the method address.
+            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0
+                c.free(a)
                 return: 4
             if: c.scanf("%8192s" a) != 1
                 c.free(a)

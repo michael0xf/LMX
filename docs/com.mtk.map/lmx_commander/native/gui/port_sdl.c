@@ -335,6 +335,7 @@ static void nc_repaint(void) {
 }
 #ifdef NC_SDL_TEST
 #include "../tests/sdl_drive.h"
+#include "editor_test.h"
 #endif
 int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (nc_collect_picture(0)) return 1201;
@@ -342,7 +343,8 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     if (next) return next;
     SDL_Event e;
 #ifdef NC_SDL_TEST
-    nc_test_drive();
+    if (getenv("LMX_SDL_EDITOR")) nc_test_shared();
+    else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
     switch (e.type) {

@@ -1,0 +1,7 @@
+QuotedPair:
+    f :int 11
+    `f` :int 19
+Probe:
+    return: int
+    run:
+        return: QuotedPair\f + QuotedPair\`f`

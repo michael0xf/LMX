@@ -1,0 +1,8 @@
+include: "ping.lm2"
+Pong:
+    n :int
+    return: int
+    step:
+        if: n = 0
+            return: 0
+        return: 1 + ping.Ping\step(n - 1)

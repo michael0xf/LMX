@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# record_under_import.lm2 (coder, 25 December 2026): a field whose TYPE names a Structure of the root takes its record under an `import:` that does not bring that
+# name (the builder reads the operands of the import and goes on up; dev/k3-actors/fable, item 26). Without the record the field is read as it is written and is not null
+RecordModel:
+    v :int 7
+RecordHolder:
+    import: @layout
+    p :@RecordModel 0
+RecordUnderImport:
+    import: @layout
+    return: int
+    run:
+        if: RecordHolder\p != 0
+            return: 1
+        RecordHolder\p := @RecordModel
+        if: RecordHolder\p = 0
+            return: 2
+        if: RecordHolder\p\v != 7
+            return: 3
+        return: 0
+    ---

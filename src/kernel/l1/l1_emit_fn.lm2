@@ -353,6 +353,10 @@ immutable:
                             refusal\refuse(rule\unit_member(), fnode)
                             return: 1
                     else:
+                        # a method inside `const:` or `immutable:` is a method like any other: the block's own members are pushed
+                        if: L1EmitDecl\modifier\kind(arena member) != 0
+                            if: L1EmitFn\pushing\children(unit (cast: (@KernelLmx) member@)) != 0
+                                return: 1
                         if: L1EmitDecl\code_child\check(arena member) != 0 && (L1Headers\heads\same(arena member_name "prototype" 9U) = 0 || holds_method\check(arena member) != 0)
                             value :@KernelLmx member@
                             if: stacked\push(unit := unit, value := value) != 0

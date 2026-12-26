@@ -520,6 +520,7 @@ immutable:
             return: @KernelLmx
             # the text of an answer: made as a graph and written by the one writer of the language, so that the reader reads it back
             document:
+                said :@char words
                 # a decimal is written by the way back of its encoder (Printer); an infinity and what is no number have no spelling that reads back
                 if: record != 0
                     if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(record)) != 0
@@ -528,13 +529,13 @@ immutable:
                             return: 0
                         if: Numbers\record_text_to_int\spelled(record spelling) = 0
                             record := 0
-                            words := "a decimal that is an infinity or no number has no text"
+                            said := "a decimal that is an infinity or no number has no text"
                         Memory\address\free(spelling)
                     ---
                 count :size_t 0U
                 if: record != 0
                     count := count + 1U
-                if: words != 0
+                if: said != 0
                     count := count + 1U
                 if: line != 0U
                     count := count + 2U
@@ -572,8 +573,8 @@ immutable:
                     if: Names\arena_address\lookup(arena (cast: (@) record)) = 0 && Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
                         return: 0
                     at := at + 1U
-                if: words != 0
-                    slots[at] := (cast: (@) Literal\arena_bytes_count\text(arena words Memory\text\measure(words)))
+                if: said != 0
+                    slots[at] := (cast: (@) Literal\arena_bytes_count\text(arena said Memory\text\measure(said)))
                     if: slots[at] = 0 || Names\arena_slot_bytes_count\bind(arena slots + at, "refused", 7U) != 0
                         return: 0
                     at := at + 1U

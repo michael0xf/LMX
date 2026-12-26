@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# deferred_read_once: one run, then the read: 1 (astra s1242/05b)
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    step :@
+    return: int
+    read:
+        p :@ parent(step)
+        step()
+        # один вызов
+        if: p != parent(step)
+            return: 99
+        return: item
+DEFERRED_READ_ONCE:
+    import: @layout
+    return: int
+    run:
+        return: Keep\read(item :int Source\next())

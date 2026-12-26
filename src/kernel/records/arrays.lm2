@@ -520,6 +520,11 @@ immutable:
         admitted_destination_source_to_int:
             destination :@KernelLmx
             source :@KernelLmx
+            # 1 where the code of a program calls: a length not admitted is then the implicit failure `interpreter`, which a guard above may take; 0 where the
+            # kernel's own code calls, and then the words and the abort, as for any broken invariant (semantics :1823; no leap crosses a kernel frame)
+            # where it is 1 the raise is the method's FIRST act: nothing is stored or allocated before the refusal is found (fable_pc). A resize that fails is
+            # no memory or a broken invariant, never the failure of the language
+            raises :int
             return: int
             asked:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -528,6 +533,8 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) Records\value\type_of((cast: (@byte) destination))\storage)
                 if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) length(source)) = 0
                     c.fprintf(c.stderr "lmx: an assignment of an Array: the source has %lu elements\n" (cast: (ulong) length(source)))
+                    if: raises != 0
+                        Thread\raise_to_int\failed("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n", 1)
                     Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
                 return: 0
         ---
@@ -549,6 +556,11 @@ immutable:
         sized_destination_source_to_int:
             destination :@KernelLmx
             source :@KernelLmx
+            # 1 where the code of a program calls: a length not admitted is then the implicit failure `interpreter`, which a guard above may take; 0 where the
+            # kernel's own code calls, and then the words and the abort, as for any broken invariant (semantics :1823; no leap crosses a kernel frame)
+            # where it is 1 the raise is the method's FIRST act: nothing is stored or allocated before the refusal is found (fable_pc). A resize that fails is
+            # no memory or a broken invariant, never the failure of the language
+            raises :int
             return: int
             sized:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -563,6 +575,8 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                 if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) given) = 0
                     c.fprintf(c.stderr "lmx: an assignment of an Array: the source has %lu elements, the receiver's written extents make %lu\n" (cast: (ulong) given) (cast: (ulong) product))
+                    if: raises != 0
+                        Thread\raise_to_int\failed("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n", 1)
                     Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
                 if: unknown != 0U
                     if: given != length(destination) && Arrays\arena_item_count\resize(arena destination given) != 0
@@ -584,6 +598,11 @@ immutable:
         sized_count_destination_to_int:
             destination :@KernelLmx
             count :size_t
+            # 1 where the code of a program calls: a length not admitted is then the implicit failure `interpreter`, which a guard above may take; 0 where the
+            # kernel's own code calls, and then the words and the abort, as for any broken invariant (semantics :1823; no leap crosses a kernel frame)
+            # where it is 1 the raise is the method's FIRST act: nothing is stored or allocated before the refusal is found (fable_pc). A resize that fails is
+            # no memory or a broken invariant, never the failure of the language
+            raises :int
             return: int
             sized:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -595,6 +614,8 @@ immutable:
                     return: 1
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
                 if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) count) = 0
+                    if: raises != 0
+                        Thread\raise_to_int\failed("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n", 1)
                     Platform\text\abort("lmx: the failure interpreter: an Array assignment of a length the receiver does not admit\n")
                 if: unknown != 0U && count != length(destination) && Arrays\arena_item_count\resize(arena destination count) != 0
                     Platform\text\abort("lmx: an assignment of an Array: the receiver cannot be resized to the source's length\n")
@@ -606,6 +627,11 @@ immutable:
             destination :@KernelLmx
             source :@KernelLmx
             instances :int
+            # 1 where the code of a program calls: a length not admitted is then the implicit failure `interpreter`, which a guard above may take; 0 where the
+            # kernel's own code calls, and then the words and the abort, as for any broken invariant (semantics :1823; no leap crosses a kernel frame)
+            # where it is 1 the raise is the method's FIRST act: nothing is stored or allocated before the refusal is found (fable_pc). A resize that fails is
+            # no memory or a broken invariant, never the failure of the language
+            raises :int
             return: int
             copy:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -614,7 +640,7 @@ immutable:
                 if: destination = source
                     return: 0
                 held_count :size_t length(destination)
-                if: Arrays\sized_destination_source_to_int\sized(destination, source) != 0
+                if: Arrays\sized_destination_source_to_int\sized(destination, source, raises) != 0
                     return: 1
                 size_t: count := length(destination), product := 0U, unknown := 0U
                 if: Arrays\arena_description_product_unknown\read(arena Records\value\type_of((cast: (@byte) destination)) @product @unknown) != 0

@@ -1,0 +1,24 @@
+# a header line declares two names of a package's TYPE (`bigint: first second`, as `int: a b`): each is known after it
+BigintBlock:
+    return: int
+    run:
+        bigint: first second
+        first := 54
+        second := 24
+        if: first - second != 30
+            return: 1
+        bigint: third
+        third := first * second
+        if: third != 1296
+            return: 2
+        decimal: d e
+        d := 3
+        e := 4
+        if: d * e != 12
+            return: 3
+        real: r w
+        r := 2
+        w := 3
+        if: r + w != 5
+            return: 4
+        return: 0

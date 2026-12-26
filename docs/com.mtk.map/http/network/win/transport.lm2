@@ -8,4 +8,14 @@ MixPeer:
         body :@char
         return: @char
         send:
+            if: ip = 0 || MixDirectory.local\allowed(ip) = 0
+                return: 0
+            return: MixPeer.transport\send(ip port token body)
+    transport:
+        ip :@char
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
             return: c.lmx_tree_http(ip port token body)

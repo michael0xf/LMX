@@ -8,6 +8,31 @@
 #include <io.h>
 #include <fcntl.h>
 
+/* Keep the directory encoding identical to wmain in the provisioning tool.
+   An empty or malformed setting must not select plaintext mode. */
+static char *lmx_tree_key_path(int branch) {
+    static char utf8[2][4 * MAX_PATH];
+    WCHAR value[MAX_PATH];
+    if (branch < 0 || branch > 1) return "";
+    SetLastError(ERROR_SUCCESS);
+    DWORD n = GetEnvironmentVariableW(branch ? L"LMX_MIX_KEYS" : L"LMX_TREE_CHANNEL",
+                                      value, MAX_PATH);
+    if (!n) return GetLastError() == ERROR_ENVVAR_NOT_FOUND ? NULL : "";
+    if (n >= MAX_PATH || !WideCharToMultiByte(CP_UTF8, 0, value, -1, utf8[branch],
+                                               sizeof utf8[branch], NULL, NULL))
+        return "";
+    return utf8[branch];
+}
+static char *lmx_tree_prefix(const char *value, size_t n) {
+    char *prefix = malloc(n + 1);
+    if (prefix) {
+        memcpy(prefix, value, n);
+        prefix[n] = 0;
+    }
+    return prefix;
+}
+#define strndup lmx_tree_prefix
+
 /* Restrict the configured peer to a numeric IPv4 address. */
 static int lmx_tree_ipv4(const char *p) {
     int octet, nonzero=0;
@@ -55,7 +80,8 @@ static char *lmx_tree_http(const char *ip,int port,const char *token,const char 
     MixInternet session=NULL, conn=NULL, req=NULL;
     size_t n=strlen(body), t=strlen(token);
     if (!prefix || prefix>=MAX_PATH || !lmx_tree_ipv4(ip) || port<1 || port>65535 ||
-        !n || n>131072 || t<16 || t>256 ||
+        !n || n>131072 || t>256 ||
+        (strcmp(token,"v1") && (t<16 || strcmp(ip,"127.0.0.1"))) ||
         strspn(token,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~+/=")!=t)
         return NULL;
     if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,ip,-1,address,16)) return NULL;

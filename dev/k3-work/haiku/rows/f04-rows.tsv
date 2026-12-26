@@ -1,0 +1,16 @@
+f04_k3_g0834_02b	c1f04_g0834_02b.lm2	Probe\run	refused:11 In @(expression), the prefix requests the address of the whole expression's result	F04 K3: address of a sum is no place; the book sentence as a rule (exit 11)
+f04_k2_s2113_02a	c1f04_s2113_02a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.capacity has no TYPE in this slice (exit 15)
+f04_k2_s2113_04a	c1f04_s2113_04a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor
+f04_k2_s2207_01a	c1f04_s2207_01a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor then sys.resize
+adm_var_at	adm_var_at.lm2	Probe\run	1	admission, call input, int variable into @
+adm_var_atint	adm_var_atint.lm2	Probe\run	1	admission, call input, int variable into @int
+adm_lit_at	adm_lit_at.lm2	Probe\run	1	admission, call input, literal into @
+adm_lit_atint	adm_lit_atint.lm2	Probe\run	1	admission, call input, literal into @int
+adm_zero_at	adm_zero_at.lm2	Probe\run	1	admission, call input, 0 into @
+adm_assign_at_var	adm_assign_at_var.lm2	Probe\run	1	admission, assignment, int variable into @
+adm_assign_atint_var	adm_assign_atint_var.lm2	Probe\run	1	admission, assignment, int variable into @int
+adm_init_at_var	adm_init_at_var.lm2	Probe\run	1	admission, initializer, int variable into @
+adm_init_atint_var	adm_init_atint_var.lm2	Probe\run	1	admission, initializer, int variable into @int
+adm_assign_at_lit	adm_assign_at_lit.lm2	Probe\run	1	admission, assignment, literal 4 into @
+adm_init_at_lit	adm_init_at_lit.lm2	Probe\run	1	admission, initializer, literal 4 into @
+f04_k1_s1406_01a	c1f04_s1406_01a.lm2	Probe\run	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet in Check\positive	F04 K1: the Structure comes from the call (exit 15)

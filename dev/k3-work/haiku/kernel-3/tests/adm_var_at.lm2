@@ -1,0 +1,10 @@
+F:
+    x :@
+    return: int
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        n :int 4
+        return: F\run(n)

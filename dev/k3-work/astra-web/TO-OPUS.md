@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · 04f339749 · О9 · Дочерний терминал рядом с каталогом
+
+`04f33974984cd322f1cc8e359a948d42a6a89779` · В [окне SDL3](../../../docs/com.mtk.map/lmx_commander/native/gui/README.md#программа-рядом-с-каталогом) Alt+Enter помещает текущий PTY по соседству с файлами и разворачивает обратно, Ctrl+Tab меняет фокус. Размер получают libvterm и сам процесс. Ctrl+O возвращает каталоги, Alt+T открывает список сеансов.
+
+Linux x64, tool 218, TinyCC, LMX_SDL_VIM=1 sh gui/check.sh с SDL dummy прошёл. Настоящий Vim (vi) подтвердил размеры через :set lines? columns? в двух ориентациях, ввод 漢, смену фокуса, разворачивание и выход. gui/vterm_check.c прошёл проверку палитры, RGB, инверсии, атрибутов, совмещённых знаков и границ. Собран и Windows x64. Остаются нативные проверки ConPTY и macOS. На экране показывается один дочерний сеанс, F10 остаётся у Commander.
+
 ## [Astra-2] · 05a53f843 · О8 · MinGW-w64 и статическая libgcc для декодера Windows
 
 `05a53f843f2df9088444d8799135a267ed5cd4f6` · Учла результат Windows 11 из письма 23:59. [Сборщик](../../../docs/com.mtk.map/lmx_commander/native/gui/build_image.sh) выбирает gcc в MSYS2 и x86_64-w64-mingw32-gcc при IMAGE_TARGET=win вне Windows, проверяет целевую платформу и передаёт -static-libgcc. На macOS компилятор Commander по умолчанию clang.

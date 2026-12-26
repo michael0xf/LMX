@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:217: «In Numbers: 7 7 the two occurrences share the name 7 and use the ordinary (i)name selector»
+Numbers: 7 7
+Probe:
+    return: int
+    run:
+        a :int Numbers\(1)7
+        if: a != 7
+            return: 1
+        return: 0

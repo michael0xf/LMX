@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:119-124, the neighbour of the neighbour: the same two lengths with the element itself as the operand
+F1(())
+F3((a b))
+Probe:
+    return: int
+    run:
+        if: length(F1[0]) != 0
+            return: 1
+        if: length(F3[0]) != 2
+            return: 2
+        return: 0

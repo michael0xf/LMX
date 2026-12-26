@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:227, the neighbour: «accepting an in-range loss of precision, requires an explicit numeric-profile rule»: 16777217 is in the range of float and is not held exactly
+Probe:
+    return: int
+    run:
+        whole :int 16777217
+        f :float whole
+        return: 0

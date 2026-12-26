@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:184 with :227, the neighbour: 0.1L is a ldouble; «a later conversion follows the usual admission rules», and double does not hold it exactly
+Probe:
+    return: int
+    run:
+        d :double 0.1L
+        return: 0

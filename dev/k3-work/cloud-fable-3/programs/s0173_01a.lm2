@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:173: the arithmetic of double is that of C99 double; here it is done when the program runs
+Probe:
+    return: int
+    run:
+        a :double 0.1
+        b :double 0.2
+        c :double (a + b)
+        if: c = 0.3
+            return: 1
+        if: c != 0.30000000000000004
+            return: 2
+        big :double 9007199254740992.0
+        next :double (big + 1.0)
+        if: next != big
+            return: 3
+        return: 0

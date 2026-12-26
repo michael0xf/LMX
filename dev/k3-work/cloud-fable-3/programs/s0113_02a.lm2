@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:113 (and :2125): «Untyped [] has implied element size sizeof(unsigned char), one C byte»
+Probe:
+    return: int
+    run:
+        raw :[] [1 2 3]
+        d :ptrdiff_t ((cast: (@char) @raw[1]) - (cast: (@char) @raw[0]))
+        if: d != 1
+            return: 1
+        if: length(raw) != 3
+            return: 2
+        return: 0

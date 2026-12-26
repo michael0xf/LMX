@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:164: «unit is an empty Structure»
+Probe:
+    return: int
+    run:
+        if: length(@unit) != 0
+            return: 1
+        return: 0

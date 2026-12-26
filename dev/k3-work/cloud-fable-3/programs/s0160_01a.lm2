@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:160 with operators/types.en.md (bool is «the C representation of _Bool»; _Bool has «0/1 conversion rules») against
+# LMX_semantics.en.md:227 («keeps the low bits»): 256 into a bool is 1 by the first and 0 by the second. Here 1 is expected.
+Probe:
+    return: int
+    run:
+        v :int 256
+        two :int 2
+        b :bool v
+        c :bool two
+        if: b != 1
+            return: 1
+        if: c != 1
+            return: 2
+        return: 0

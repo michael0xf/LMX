@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:209, the neighbour: the same under || and &&, whose right side is not needed
+Probe:
+    return: int
+    run:
+        zero :int 0
+        a :int (zero = 0 || 1 / 0 > 0)
+        b :int (zero != 0 && 1 / 0 > 0)
+        if: a != 1
+            return: 1
+        if: b != 0
+            return: 2
+        return: 0

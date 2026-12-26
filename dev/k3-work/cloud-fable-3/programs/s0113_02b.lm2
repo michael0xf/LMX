@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:113 (and :2125), the neighbour: an untyped Array with a written extent and no value
+Probe:
+    return: int
+    run:
+        raw :[4]
+        if: length(raw) != 4
+            return: 1
+        return: 0

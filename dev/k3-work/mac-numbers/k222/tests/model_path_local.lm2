@@ -1,0 +1,15 @@
+# A local pointer to a Model named by a path, `u :@MixR\Ledger`, is held as every pointer to a Model is: it was written as a C type `Ledger *` that no C has.
+MixR:
+    Ledger:
+        slots :@@char 0
+        end :size_t 7U
+    ---
+    make:
+        return: int
+        go:
+            return: 0
+ModelPathLocal:
+    return: int
+    run:
+        u :@MixR\Ledger @(MixR\Ledger)
+        return: (cast: (int) u\end) - 7

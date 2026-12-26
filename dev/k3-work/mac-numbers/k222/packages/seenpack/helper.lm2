@@ -1,0 +1,14 @@
+# what a package includes stands on the system's side as the package does: the kernel's names are seen bare here
+Copies:
+    Pair:
+        a :int 7
+        b :int 0
+    ---
+    made:
+        return: int
+        one:
+            model :@KernelLmx (cast: (@KernelLmx) @Pair)
+            state :@Pair (cast: (@Pair) Arrays.duplicate_fields_to_ref_lmx\made(model))
+            if: state = 0
+                return: 0
+            return: state\a

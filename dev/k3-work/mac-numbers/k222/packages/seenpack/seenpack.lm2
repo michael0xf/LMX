@@ -1,0 +1,5 @@
+include: "helper.lm2"
+Start:
+    return: int
+    run:
+        return: helper.Copies\made\one() - 7

@@ -1,0 +1,12 @@
+include: "ww_type.inc/dir.lm2"
+WwTypeC:
+    return: int
+    group:
+        v :@Service
+        return: int
+        sum:
+            return: v\port - 7
+    import: @dir.Dir
+    run:
+        s :@Service @(dir.Dir\Service)
+        return: group\sum(s)

@@ -1,0 +1,6 @@
+Doc:
+    value : 08
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

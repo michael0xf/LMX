@@ -1684,3 +1684,25 @@ place` asks `Names\arena_slot\lookup` for EVERY used place of every frame on the
    invalidate: the proof reads what is there now.
 7. THE PROOF OWED before it is the only road: the full search deciding and the kept find beside it over the whole
    acceptance and the LM3 docs check, 0 different answers; a row for each line of 5; the seconds before and after.
+
+**The author on WHERE validation happens (26 Dec, my chat, word for word):** «Подумай над тем где происходят
+валидации. По-моему это test. Даже нативный код может ено исполнять. Что думаешь?»
+The book behind it: 9.1.5 «Сохранённая форма `test:` … выполняется при соответствующей проверке `satisfies` или на
+этапе тестирования сборки»; 9.1.4 «При AOT этап `test` … запускается интерпретатором, который вызывает нативные
+методы там, где они есть»; «Проверка, которую пишет сама программа (`satisfies`, `required`, `test`), — её
+собственный код»; the row «Скомпилированный L2 | … Его запускает явный вызов в пользовательском коде».
+My opinion given to him (D, mine; not yet answered; nothing changed in the books on it):
+- agreed: whether a value that came at run FITS is `satisfies` with its `test`s — at the build's test phase and
+  where the program calls it, from native code too; never the access;
+- the access keeps only what no value can be had without: the field by the address of its name, and the read
+  chosen by the address of its TYPE (the same, or a route of the actor's table). That is the choice of the
+  operation, not a validation;
+- the access fails only where no value can be produced at all (no field, no route); it checks nothing about values
+  and runs no `test`;
+- to mend in what is in main: my sentence in «Предел автоматических проверок» presents the choice of the read as a
+  check — take it out; say instead where fitness is checked;
+- follows for the plan: `satisfies` as a callable in native code, on the same find (the later slice of
+  STRUCTURE-AND-MODEL-20261225.md, point 5).
+Left to his word: whether even the comparison of the TYPE's address leaves the access (a read in the stated TYPE,
+unchecked). My reason to keep it: it chooses the conversion, so without it an `int` field read into a `longlong`
+place gives another number in native code than in the interpreter, in silence.

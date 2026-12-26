@@ -468,7 +468,7 @@ A description separates its semantic contract from architecture binding. The con
 
 Ordinary description fields include `cell`, `semantic`, flags such as `numeric`/`integer`/`floating`/`reference`/`opaque`, `width`, `signed`, `range`, `spelling` and `convert` keys. The profile chooses field names. A range declaration is contract data; satisfaction is established through the [single admission mechanism](#admission), not by the field's presence alone.
 
-The numeric contract chain is flag → nonnegative integer → integer → rational → profile-precision number → complex number. Nonnegative integers include zero. Machine `double` is not the set of all real numbers. Atoms, addresses and opaque resources are separate contracts, not rungs of this numeric chain. `unit` is an empty Structure; `void` denotes no cell content.
+The numeric contract chain is flag → nonnegative integer → integer → rational → profile-precision number → complex number. Nonnegative integers include zero. Machine `double` is not the set of all real numbers. Atoms, addresses and opaque resources are separate contracts, not rungs of this numeric chain. The unit value, a value with no content of its own, is an empty Structure, written `()`; `void` means no cell content.
 
 <a id="double-type"></a>
 `double` is the primitive type of a floating-point number; by contract it is a profile-precision number. A place is declared under the common rule ([declaring a place](#receiver-args-only)): `x :double 1.5` declares a place with the requirement `double` and the value `1.5`, and `x :double` without a value is typed absence. The same type is written at the head of a formal and of a method result declaration and takes part in the common type forms, for example `margin :[3]double [1.5 2.5 3.5]`.

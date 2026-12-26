@@ -11,6 +11,6 @@ if [ -f "$f1" ]; then
 fi
 f2="$O/adm_var_warn/tool.out"
 if [ -f "$f2" ]; then
-  if grep -q "warning: a number that is no literal comes to a pointer place and is taken as an address" "$f2"; then echo "W2 ok"; else echo "W2 missing"; rc=1; fi
+  if grep -q "warning: a number that is no literal comes to a pointer place and is taken as an address" "$f2" && grep -q ": p in run" "$f2"; then echo "W2 ok"; else echo "W2 missing (the words or the place p)"; rc=1; fi
 fi
 exit $rc

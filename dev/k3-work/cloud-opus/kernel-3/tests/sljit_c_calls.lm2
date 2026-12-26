@@ -1,0 +1,148 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<ctype.h>"
+
+# CALLS OF C FROM A UNIT (tests/sljit_emit.lm2, SljitForeign): the product holds a wrapper for each call of C of its own text, found by the name and the key of the TYPEs. The
+# module Own makes the calls, the same text is translated while running, and the machine code calls the same wrappers: the answers of the two are compared. A call that the
+# text of the product does not make is refused by its key.
+Own:
+    texts:
+        first :@char
+        second :@char
+        return: int
+        length:
+            size :size_t c.strlen(first)
+            other_size :size_t 0U
+            other_size := c.strlen(second)
+            return: (cast: (int) size) * 100 + (cast: (int) other_size)
+        same:
+            if: c.strcmp(first second) = 0
+                return: 1
+            return: 0
+        other:
+            return: (cast: (int) (c.strcmp(first second) != 0))
+        inside:
+            met :@char c.strstr(first second)
+            if: met = 0
+                return: -1
+            return: (cast: (int) (met - first))
+    numbers:
+        x :int
+        return: int
+        # an int, a double, a float and a char go as C promotes them
+        written:
+            held :@ c.malloc(96U)
+            room :@char (cast: (@char) held)
+            if: room = 0
+                return: -1
+            y :double (cast: (double) x) / 1024.0
+            narrow :float (cast: (float) y)
+            letter :char 'z'
+            wide :longlong (cast: (longlong) x) * 4294967297LL
+            taken :int c.snprintf(room 96U "%d %.3f %.2f %c %lld" x y narrow letter wide)
+            sum :int 0
+            i :int 0
+            while: i < taken
+                sum := sum * 31 + (cast: (int) room[i])
+                sum := sum & 16777215
+                i := i + 1
+            c.free(room)
+            return: sum
+        raised:
+            return: c.toupper(x)
+        nothing:
+            c.srand(7U)
+            return: c.abs(x)
+    ---
+SljitCCalls:
+    import: @layout
+    ShapeTexts:
+        first :@char
+        second :@char
+        return: int
+    Texts :: @ShapeTexts
+    ShapeCounted:
+        x :int
+        return: int
+    Counted :: @ShapeCounted
+    machine:
+        lowered :@KernelLmx
+        path :@char
+        return: @
+        code:
+            fault :int 0
+            made :@ SljitUnit\compile\made(lowered, path, @fault)
+            if: made = 0 || fault != 0
+                Platform\text_code\line(path fault)
+                return: 0
+            return: made
+    ---
+    lowered_of:
+        source :@char
+        return: @KernelLmx
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: length(answer\errors) != 0U || answer\l1 = 0
+                return: 0
+            return: sys.fromLmx(arena answer\l1)
+    ---
+    return: int
+    run:
+        lowered :@KernelLmx lowered_of\read("include: \"<stddef.h>\"\ninclude: \"<stdio.h>\"\ninclude: \"<string.h>\"\ninclude: \"<stdlib.h>\"\ninclude: \"<ctype.h>\"\nProbe:\n    texts:\n        first :@char\n        second :@char\n        return: int\n        length:\n            size :size_t c.strlen(first)\n            other_size :size_t 0U\n            other_size := c.strlen(second)\n            return: (cast: (int) size) * 100 + (cast: (int) other_size)\n        same:\n            if: c.strcmp(first second) = 0\n                return: 1\n            return: 0\n        other:\n            return: (cast: (int) (c.strcmp(first second) != 0))\n        inside:\n            met :@char c.strstr(first second)\n            if: met = 0\n                return: -1\n            return: (cast: (int) (met - first))\n    numbers:\n        x :int\n        return: int\n        # an int, a double, a float and a char go as C promotes them\n        written:\n            held :@ c.malloc(96U)\n            room :@char (cast: (@char) held)\n            if: room = 0\n                return: -1\n            y :double (cast: (double) x) / 1024.0\n            narrow :float (cast: (float) y)\n            letter :char 'z'\n            wide :longlong (cast: (longlong) x) * 4294967297LL\n            taken :int c.snprintf(room 96U \"%d %.3f %.2f %c %lld\" x y narrow letter wide)\n            sum :int 0\n            i :int 0\n            while: i < taken\n                sum := sum * 31 + (cast: (int) room[i])\n                sum := sum & 16777215\n                i := i + 1\n            c.free(room)\n            return: sum\n        raised:\n            return: c.toupper(x)\n        nothing:\n            c.srand(7U)\n            return: c.abs(x)\n    ---\nProbe\\texts\\length(\"a\" \"a\")\nProbe\\texts\\same(\"a\" \"a\")\nProbe\\texts\\other(\"a\" \"a\")\nProbe\\texts\\inside(\"a\" \"a\")\nProbe\\numbers\\written(1)\nProbe\\numbers\\raised(1)\nProbe\\numbers\\nothing(1)\n")
+        if: lowered = 0
+            return: 1
+        wrong :int 0
+        first :[4]@char ["" "abc" "xabcabc" "abd"]
+        second :[4]@char ["abc" "abc" "abc" "b"]
+        texts_length :@Texts machine\code(lowered "Probe\\texts\\length")
+        texts_same :@Texts machine\code(lowered "Probe\\texts\\same")
+        texts_other :@Texts machine\code(lowered "Probe\\texts\\other")
+        texts_inside :@Texts machine\code(lowered "Probe\\texts\\inside")
+        if: texts_length = 0 || texts_same = 0 || texts_other = 0 || texts_inside = 0
+            return: 2
+        i :int 0
+        while: i < 4
+            a :@char first[i]
+            b :@char second[i]
+            wrong += (cast: (int) (texts_length(a b) != Own\texts\length(a b)))
+            wrong += (cast: (int) (texts_same(a b) != Own\texts\same(a b)))
+            wrong += (cast: (int) (texts_other(a b) != Own\texts\other(a b)))
+            wrong += (cast: (int) (texts_inside(a b) != Own\texts\inside(a b)))
+            i := i + 1
+        if: texts_length("abcd" "xy") != 402 || texts_same("q" "q") != 1 || texts_other("q" "q") != 0 || texts_inside("hello" "l") != 2
+            return: 3
+        numbers_written :@Counted machine\code(lowered "Probe\\numbers\\written")
+        numbers_raised :@Counted machine\code(lowered "Probe\\numbers\\raised")
+        numbers_nothing :@Counted machine\code(lowered "Probe\\numbers\\nothing")
+        if: numbers_written = 0 || numbers_raised = 0 || numbers_nothing = 0
+            return: 4
+        xs :[5]int [0 97 -97 2147483647 -2147483647]
+        i := 0
+        while: i < 5
+            wrong += (cast: (int) (numbers_written(xs[i]) != Own\numbers\written(xs[i])))
+            wrong += (cast: (int) (numbers_nothing(xs[i]) != Own\numbers\nothing(xs[i])))
+            i := i + 1
+        wrong += (cast: (int) (numbers_raised(97) != 65))
+        wrong += (cast: (int) (Own\numbers\raised(97) != 65))
+        if: wrong != 0
+            Platform\text_code\line("calls of C that differ from C" wrong)
+            return: 5
+        # this text calls strncmp, which nothing here does
+        stranger :@KernelLmx lowered_of\read("include: \"<stddef.h>\"\ninclude: \"<stdio.h>\"\ninclude: \"<string.h>\"\ninclude: \"<stdlib.h>\"\ninclude: \"<ctype.h>\"\nOther:\n    asked:\n        x :int\n        return: int\n        far:\n            return: c.strncmp(\"a\" \"b\" 1U)\n    ---\nOther\\asked\\far(1)\n")
+        if: stranger = 0
+            return: 6
+        fault :int 0
+        refused :@ SljitUnit\compile\made(stranger, "Other\\asked\\far", @fault)
+        if: refused != 0 || fault != 15
+            return: 7
+        return: 0

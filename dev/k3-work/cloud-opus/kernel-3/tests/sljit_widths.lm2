@@ -741,7 +741,7 @@ SljitWidths:
             return: 112
         method_counted :@KernelLmx SljitWidths\node_word\named(live_counted "counted")
         fault := 0
-        code_counted :@ SljitEmit\method\compile(group_counted, SljitWidths\node_word\named(group_counted "counted"), @fault)
+        code_counted :@ SljitUnit\compile\made(lowered, "Probe\\g_counted\\counted", @fault)
         if: code_counted = 0 || fault != 0 || method_counted = 0
             c.printf("counted: not written, %d\n" fault)
             wrong += 1

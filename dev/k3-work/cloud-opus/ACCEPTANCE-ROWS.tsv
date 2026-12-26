@@ -5,3 +5,5 @@ sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the plac
 translate_bodies	translate_bodies.lm2	TranslateBodies\run	0	packages: sljit; sys.translate: a method of the kernel that the product was built without goes into the unit with its body, and the machine code calls it there
 translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an answer of a post in a Structure that stands in no tree of the Thread is refused in words
 translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translate: a method of the selected Structure and a method of the kernel of one path, both reached, are refused in words
+sljit_c_calls	sljit_c_calls.lm2	SljitCCalls\run	0	packages: sljit; SLJIT: a call of C from a unit goes through the wrapper of its key in the product, C and machine code alike; a call of another key is refused
+sljit_loop_stop	sljit_loop_stop.lm2	SljitLoopStop\run	0	packages: sljit; SLJIT: a loop of a translated Structure is left once its Thread is asked to stop

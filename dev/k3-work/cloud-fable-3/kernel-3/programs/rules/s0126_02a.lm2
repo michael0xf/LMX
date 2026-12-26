@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:126: «Removing wrappers leaves the source graph ... unchanged»: the value is 5, the Structure G keeps its one group
+G: (((1)))
+Probe:
+    return: int
+    run:
+        x :int (((5)))
+        if: x != 5
+            return: 1
+        if: length(@G) != 1
+            return: 2
+        return: 0

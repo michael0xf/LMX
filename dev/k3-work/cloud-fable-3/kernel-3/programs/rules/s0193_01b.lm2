@@ -1,0 +1,24 @@
+# LMX_semantics.en.md:193, the neighbour: the same expressions over places, so they are computed when the program runs
+Probe:
+    return: int
+    run:
+        u :uint 4294967295U
+        m :int -1
+        z :uint 0U
+        seven :int 7
+        two :int 2
+        big :ulonglong 18446744073709551615ULL
+        a :longlong (u + 1U)
+        b :int (m < z)
+        c :double (seven / two)
+        d :int (-seven / two)
+        e :int (-seven % 3)
+        h :double (5 / two * 2.0)
+        i :ulonglong (big + 1ULL)
+        if: a != 0 || b != 0 || c != 3.0
+            return: 1
+        if: d != -3 || e != -1
+            return: 2
+        if: h != 4.0 || i != 0
+            return: 3
+        return: 0

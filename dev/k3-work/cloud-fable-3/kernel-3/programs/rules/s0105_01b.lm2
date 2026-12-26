@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:105, the neighbour: «A reference keeps the identity of its target»; «@Struct is the address of the Structure»
+A:
+    x :int 1
+B:
+    x :int 1
+Probe:
+    return: int
+    run:
+        n :int 3
+        p :@int @n
+        q :@int p
+        q@ := 5
+        if: p@ != 5 || n != 5
+            return: 1
+        first :lmx @A
+        again :lmx @A
+        other :lmx @B
+        if: first != again
+            return: 2
+        if: first = other
+            return: 3
+        return: 0

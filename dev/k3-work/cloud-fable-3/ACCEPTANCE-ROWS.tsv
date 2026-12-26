@@ -1,0 +1,150 @@
+rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
+rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0101_01b	../programs/rules/s0101_01b.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
+rule_s0101_01b_interpreted	../programs/rules/s0101_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0105_01b	../programs/rules/s0105_01b.lm2	Probe\run	0	LMX_semantics.en.md:105: A reference keeps the identity of its target. … `@Struct` is the address of the Structure.
+rule_s0105_01b_interpreted	../programs/rules/s0105_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0105_01a	../programs/rules/s0105_01a.lm2	Probe\run	0	LMX_semantics.en.md:105: A variable of type `lmx` is a typed pointer to any Structure, `ptr :lmx @Struct`, and not a link: it has a place of its own, and `@ptr` is the address…
+rule_s0105_01a_interpreted	../programs/rules/s0105_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0142_01a	../programs/rules/s0142_01a.lm2	Probe\run	0	LMX_semantics.en.md:109: For primitives, pointers and Arrays this description is canonical. Equivalent requirements in one context share an immutable descriptor.
+rule_s0142_01a_interpreted	../programs/rules/s0142_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0113_01a	../programs/rules/s0113_01a.lm2	Probe\run	0	LMX_semantics.en.md:113: An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.
+rule_s0113_01a_interpreted	../programs/rules/s0113_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0113_01b	../programs/rules/s0113_01b.lm2	Probe\run	0	LMX_semantics.en.md:113: An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.
+rule_s0113_01b_interpreted	../programs/rules/s0113_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0119_01a	../programs/rules/s0119_01a.lm2	Probe\run	0	LMX_semantics.en.md:119: `f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.
+rule_s0119_01a_interpreted	../programs/rules/s0119_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0126_02a	../programs/rules/s0126_02a.lm2	Probe\run	0	LMX_semantics.en.md:126: Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.
+rule_s0126_02a_interpreted	../programs/rules/s0126_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0126_02b	../programs/rules/s0126_02b.lm2	Probe\run	0	LMX_semantics.en.md:126: Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.
+rule_s0126_02b_interpreted	../programs/rules/s0126_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0128_03a	../programs/rules/s0128_03a.lm2	Probe\run	0	LMX_semantics.en.md:128: Reusing a value does not repeat its side effects.
+rule_s0128_03a_interpreted	../programs/rules/s0128_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0128_03b	../programs/rules/s0128_03b.lm2	Probe\run	0	LMX_semantics.en.md:128: Reusing a value does not repeat its side effects.
+rule_s0128_03b_interpreted	../programs/rules/s0128_03b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0151_01a	../programs/rules/s0151_01a.lm2	Probe\run	0	LMX_semantics.en.md:151: An explicit ready field address such as `@(S\x)` can identify that payload address. Bare `S\x` normally supplies a value.
+rule_s0151_01a_interpreted	../programs/rules/s0151_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0173_01a	../programs/rules/s0173_01a.lm2	Probe\run	0	LMX_semantics.en.md:173: Its representation and machine arithmetic are those of C99 `double` on the target platform.
+rule_s0173_01a_interpreted	../programs/rules/s0173_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_01a	../programs/rules/s0184_01a.lm2	Probe\run	0	LMX_semantics.en.md:184: In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.
+rule_s0184_01a_interpreted	../programs/rules/s0184_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_01b	../programs/rules/s0184_01b.lm2	Probe\run	0	LMX_semantics.en.md:184: In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.
+rule_s0184_01b_interpreted	../programs/rules/s0184_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_02a	../programs/rules/s0184_02a.lm2	Probe\run	0	LMX_semantics.en.md:184: A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.
+rule_s0184_02a_interpreted	../programs/rules/s0184_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_01a	../programs/rules/s0186_01a.lm2	Probe\run	0	LMX_semantics.en.md:186: In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements dire…
+rule_s0186_01a_interpreted	../programs/rules/s0186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_01b	../programs/rules/s0186_01b.lm2	Probe\run	0	LMX_semantics.en.md:186: In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements dire…
+rule_s0186_01b_interpreted	../programs/rules/s0186_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_02a	../programs/rules/s0186_02a.lm2	Probe\run	0	LMX_semantics.en.md:186: This rule applies to the written initializer; an already computed numeric value retains its own type.
+rule_s0186_02a_interpreted	../programs/rules/s0186_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_02b	../programs/rules/s0186_02b.lm2	Probe\run	0	LMX_semantics.en.md:186: This rule applies to the written initializer; an already computed numeric value retains its own type.
+rule_s0186_02b_interpreted	../programs/rules/s0186_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0191_01a	../programs/rules/s0191_01a.lm2	Probe\run	0	LMX_semantics.en.md:191: For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … includ…
+rule_s0191_01a_interpreted	../programs/rules/s0191_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0191_01b	../programs/rules/s0191_01b.lm2	Probe\run	0	LMX_semantics.en.md:191: For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … includ…
+rule_s0191_01b_interpreted	../programs/rules/s0191_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0193_01a	../programs/rules/s0193_01a.lm2	Probe\run	0	LMX_semantics.en.md:193: The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.
+rule_s0193_01a_interpreted	../programs/rules/s0193_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0193_01b	../programs/rules/s0193_01b.lm2	Probe\run	0	LMX_semantics.en.md:193: The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.
+rule_s0193_01b_interpreted	../programs/rules/s0193_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0195_01a	../programs/rules/s0195_01a.lm2	Probe\run	0	LMX_semantics.en.md:195: For an unsuffixed number the numeric type table selects a type that can represent its value exactly.
+rule_s0195_01a_interpreted	../programs/rules/s0195_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0195_01b	../programs/rules/s0195_01b.lm2	Probe\run	0	LMX_semantics.en.md:195: For an unsuffixed number the numeric type table selects a type that can represent its value exactly.
+rule_s0195_01b_interpreted	../programs/rules/s0195_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0197_01a	../programs/rules/s0197_01a.lm2	Probe\run	0	LMX_semantics.en.md:197: The inferred type is converted to the required type where necessary.
+rule_s0197_01a_interpreted	../programs/rules/s0197_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0197_01b	../programs/rules/s0197_01b.lm2	Probe\run	0	LMX_semantics.en.md:197: The inferred type is converted to the required type where necessary.
+rule_s0197_01b_interpreted	../programs/rules/s0197_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0207_02a	../programs/rules/s0207_02a.lm2	Probe\run	0	LMX_semantics.en.md:207: For example, `f() + (2 + 2)` retains the call and addition of `4`.
+rule_s0207_02a_interpreted	../programs/rules/s0207_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_01a	../programs/rules/s0209_01a.lm2	Probe\run	0	LMX_semantics.en.md:209: Grouping alone executes no user code and makes no write to a destination.
+rule_s0209_01a_interpreted	../programs/rules/s0209_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_02a	../programs/rules/s0209_02a.lm2	Probe\run	0	LMX_semantics.en.md:209: Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined resu…
+rule_s0209_02a_interpreted	../programs/rules/s0209_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_02b	../programs/rules/s0209_02b.lm2	Probe\run	0	LMX_semantics.en.md:209: Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined resu…
+rule_s0209_02b_interpreted	../programs/rules/s0209_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0215_01a	../programs/rules/s0215_01a.lm2	Probe\run	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…
+rule_s0215_01a_interpreted	../programs/rules/s0215_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0215_01b	../programs/rules/s0215_01b.lm2	Probe\run	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…
+rule_s0215_01b_interpreted	../programs/rules/s0215_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0219_01a	../programs/rules/s0219_01a.lm2	Probe\run	0	LMX_semantics.en.md:219: Thus `2 + 2` gives the name `4`. … For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`.
+rule_s0219_01a_interpreted	../programs/rules/s0219_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_01a	../programs/rules/s0227_01a.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_01a_interpreted	../programs/rules/s0227_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_01b	../programs/rules/s0227_01b.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_01b_interpreted	../programs/rules/s0227_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_02a	../programs/rules/s0227_02a.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_02a_interpreted	../programs/rules/s0227_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_02b	../programs/rules/s0227_02b.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_02b_interpreted	../programs/rules/s0227_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_03a	../programs/rules/s0227_03a.lm2	Probe\run	0	LMX_semantics.en.md:227: … or accepting an in-range loss of precision, requires an explicit numeric-profile rule.
+rule_s0227_03a_interpreted	../programs/rules/s0227_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_01a	../programs/rules/s0239_01a.lm2	Probe\run	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.
+rule_s0239_01a_interpreted	../programs/rules/s0239_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_01b	../programs/rules/s0239_01b.lm2	Probe\run	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.
+rule_s0239_01b_interpreted	../programs/rules/s0239_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_02a	../programs/rules/s0239_02a.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02a_interpreted	../programs/rules/s0239_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_02b	../programs/rules/s0239_02b.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02b_interpreted	../programs/rules/s0239_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0245_01a	../programs/rules/s0245_01a.lm2	Probe\run	0	LMX_semantics.en.md:245: `T :lmx` declares an ordinary call input. Several inputs and the result may use its value as a type. Each call supplies its own `T`.
+rule_s0245_01a_interpreted	../programs/rules/s0245_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0247_03a	../programs/rules/s0247_03a.lm2	Probe\run	0	LMX_semantics.en.md:247: the result is converted separately to the receiving place’s type
+rule_s0247_03a_interpreted	../programs/rules/s0247_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0247_03b	../programs/rules/s0247_03b.lm2	Probe\run	0	LMX_semantics.en.md:247: the result is converted separately to the receiving place’s type
+rule_s0247_03b_interpreted	../programs/rules/s0247_03b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
+rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.
+rule_s1942_01a_interpreted	../programs/rules/s1942_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1950_01a	../programs/rules/s1950_01a.lm2	Probe\run	0	LMX_semantics.en.md:1950: a single `@` is a void pointer
+rule_s1950_01a_interpreted	../programs/rules/s1950_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1952_01a	../programs/rules/s1952_01a.lm2	Probe\run	0	LMX_semantics.en.md:1952: Copying the value copies that address and keeps the target's parent; no second header of the target and no extra level of indirection appear.
+rule_s1952_01a_interpreted	../programs/rules/s1952_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1962_01a	../programs/rules/s1962_01a.lm2	Probe\run	0	LMX_semantics.en.md:1962: A directly supplied pointer retains its value; `@ptr` passes the place address, and `@ptr@` returns the pointer stored there.
+rule_s1962_01a_interpreted	../programs/rules/s1962_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1968_01a	../programs/rules/s1968_01a.lm2	Probe\run	0	LMX_semantics.en.md:1968: An empty or multi-field group remains one occurrence. Adjacent expressions stay separate. The link target and the source graph remain intact.
+rule_s1968_01a_interpreted	../programs/rules/s1968_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1970_01a	../programs/rules/s1970_01a.lm2	Probe\run	0	LMX_semantics.en.md:1970: A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer.
+rule_s1970_01a_interpreted	../programs/rules/s1970_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1974_01a	../programs/rules/s1974_01a.lm2	Probe\run	0	LMX_semantics.en.md:1974: `[]int` stores integers, `[]@` raw void-pointer addresses, and `[]lmx` link values. … A `[]@` element need not point to an arena record.
+rule_s1974_01a_interpreted	../programs/rules/s1974_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1976_01a	../programs/rules/s1976_01a.lm2	Probe\run	0	LMX_semantics.en.md:1976: an Array pointer can be indexed … Access through the pointer preserves the target's type and group or Array boundaries.
+rule_s1976_01a_interpreted	../programs/rules/s1976_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1976_02b	../programs/rules/s1976_02b.lm2	Probe\run	0	LMX_semantics.en.md:1976: a callable pointer can be called
+rule_s1976_02b_interpreted	../programs/rules/s1976_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1978_03a	../programs/rules/s1978_03a.lm2	Probe\run	0	LMX_semantics.en.md:1978: The language does not limit pointer depth.
+rule_s1978_03a_interpreted	../programs/rules/s1978_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1978_01a	../programs/rules/s1978_01a.lm2	Probe\run	0	LMX_semantics.en.md:1978: An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`
+rule_s1978_01a_interpreted	../programs/rules/s1978_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1983_01b	../programs/rules/s1983_01b.lm2	Probe\run	0	LMX_semantics.en.md:1983: An assignment first resolves its destination and obtains the required right-hand side once.
+rule_s1983_01b_interpreted	../programs/rules/s1983_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1990_01a	../programs/rules/s1990_01a.lm2	Probe\run	0	LMX_semantics.en.md:1990: Array place and Array value: Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer.
+rule_s1990_01a_interpreted	../programs/rules/s1990_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1990_01b	../programs/rules/s1990_01b.lm2	Probe\run	0	LMX_semantics.en.md:1990: Array place and Array value: Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer.
+rule_s1990_01b_interpreted	../programs/rules/s1990_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_01b	../programs/rules/s1994_01b.lm2	Probe\run	0	LMX_semantics.en.md:1994: For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell.
+rule_s1994_01b_interpreted	../programs/rules/s1994_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_01a	../programs/rules/s1994_01a.lm2	Probe\run	0	LMX_semantics.en.md:1994: Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use it…
+rule_s1994_01a_interpreted	../programs/rules/s1994_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_02a	../programs/rules/s1994_02a.lm2	Probe\run	0	LMX_semantics.en.md:1994: Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use it…
+rule_s1994_02a_interpreted	../programs/rules/s1994_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1996_02a	../programs/rules/s1996_02a.lm2	Probe\run	0	LMX_semantics.en.md:1996: An Array without a fixed length gets the length of the source.
+rule_s1996_02a_interpreted	../programs/rules/s1996_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1996_03a	../programs/rules/s1996_03a.lm2	Probe\run	0	LMX_semantics.en.md:1996: The call owns its input place. Passing a pointer allows a shared target.
+rule_s1996_03a_interpreted	../programs/rules/s1996_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1998_02a	../programs/rules/s1998_02a.lm2	Probe\run	0	LMX_semantics.en.md:1998: To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`.
+rule_s1998_02a_interpreted	../programs/rules/s1998_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2000_03a	../programs/rules/s2000_03a.lm2	Probe\run	0	LMX_semantics.en.md:2000: An explicitly empty Array is a value
+rule_s2000_03a_interpreted	../programs/rules/s2000_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2026_01a	../programs/rules/s2026_01a.lm2	Probe\run	0	LMX_semantics.en.md:2026: `destination` retains its `[]int` type, length 3 and original descriptor. `reference` points to the existing `source` of type `[3]int`.
+rule_s2026_01a_interpreted	../programs/rules/s2026_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2033_01b	../programs/rules/s2033_01b.lm2	Probe\run	0	LMX_semantics.en.md:2033: `b(args)@` reads the call’s result.
+rule_s2033_01b_interpreted	../programs/rules/s2033_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2035_01a	../programs/rules/s2035_01a.lm2	Probe\run	0	LMX_semantics.en.md:2035: For an owned input or CODE local, `@x` addresses the working place of `x`. Writing it leaves the initial source unchanged.
+rule_s2035_01a_interpreted	../programs/rules/s2035_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2037_01a	../programs/rules/s2037_01a.lm2	Probe\run	0	LMX_semantics.en.md:2037: Storage for any returned local value is provided automatically. This covers the address of a local variable and the address of a computed result.
+rule_s2037_01a_interpreted	../programs/rules/s2037_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2037_01b	../programs/rules/s2037_01b.lm2	Probe\run	0	LMX_semantics.en.md:2047: References to the same returned place retain their shared target.
+rule_s2037_01b_interpreted	../programs/rules/s2037_01b_interpreted.lm2	-	0	the same in the interpreter

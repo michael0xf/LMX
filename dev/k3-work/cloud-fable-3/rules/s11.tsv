@@ -3,7 +3,7 @@ s1940_1	1940	A reference to a Structure also differs from a reference to the cel
 s1942_1	1942	Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.	s1942_01a	0	для lmx: s0105_01a
 s1942_2	1942	For a directly named Structure, `@Struct` gives the Structure’s address.	s0105_01b	0	
 s1942_3	1942	`@ptr@` gives ptr’s value and `@int_value@` gives int_value’s value	books:s2232/02	-	та же фраза стоит в :2279
-s1942_4	1942	Address taking binds before dereferencing, which binds before a `\` transition.	s1942_02a	0	`@p@\x`: переводчик пишет C, который не собирается («field not found: x»); слов нет. Письмо от 14:24
+s1942_4	1942	Address taking binds before dereferencing, which binds before a `\` transition.	s1942_02a	0	`@p@\x`: переводчик пишет C, который не собирается («field not found: x»); слов нет. Письмо от 13:32
 s1942_4	1942	Address taking binds before dereferencing, which binds before a `\` transition.	s1942_02b	0	сосед: `(@p@)\x` и `p\x`
 s1946_1	1946	A link has no cell of its own. So `@Struct` is the address of the Structure itself.	s0105_01b	0	
 s1948_1	1948	It has a place of its own: `@ptr` is the address of that place, and `@ptr@` is the value kept there, the address of `Struct`.	s1940_01a	0	
@@ -11,7 +11,7 @@ s1950_1	1950	The type `lmx` means a pointer to any Structure.	s0105_01a	0
 s1950_2	1950	`@Point` points only to a `Point`	s1950_01b	отказ	отказ есть, словами «not told to be one» с кодом 15
 s1950_3	1950	a single `@` is a void pointer	s1950_01a	0	
 s1952_1	1952	Copying the value copies that address and keeps the target's parent; no second header of the target and no extra level of indirection appear.	s1952_01a	0	
-s1952_2	1952	`x :lmx @S` is a checked initialization of the pointer, not a general cast from any address.	s1952_01b	отказ	адрес `int` в `lmx` переводчик принимает молча. Письмо от 14:23
+s1952_2	1952	`x :lmx @S` is a checked initialization of the pointer, not a general cast from any address.	s1952_01b	отказ	адрес `int` в `lmx` переводчик принимает молча. Письмо от 13:31
 s1958_1	1958	A link (the bare `Struct`), or an expression returning `lmx`: … the Structure's contents are grouped within their own region	books:programs/book_grammar815_width	-	пример грамматики :815 стоит в приёмке
 s1962_1	1962	A directly supplied pointer retains its value; `@ptr` passes the place address, and `@ptr@` returns the pointer stored there.	s1962_01a	0	
 s1962_2	1962	`p := ptr` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.	s1962_01b	отказ	
@@ -28,9 +28,9 @@ s1976_2	1976	a callable pointer can be called	s1976_02b	0	сосед: локал
 s1978_1	1978	The language does not limit pointer depth.	s1978_03a	0	
 s1978_1	1978	The language does not limit pointer depth.	s1978_03b	0	сосед: глубина числом, `@(5)int` (грамматика :937)
 s1978_2	1978	An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`	s1978_01a	0	63 оси
-s1978_2	1978	An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`	s1978_01b	отказ	сосед: 64 оси. Переводчик отказывает словами книги, интерпретатор принимает. Письмо от 14:22
+s1978_2	1978	An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`	s1978_01b	отказ	сосед: 64 оси. Переводчик отказывает словами книги, интерпретатор принимает. Письмо от 13:29
 s1978_3	1978	A graph path such as `S[i]\[j]\[k]` follows successive objects.	s1978_02a	0	`S[1]\x`: интерпретатор отвечает верно, переводчик отказывает (11) и советует объявить место с моделью
-s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01a	0	`a[Seq\next()] := Seq\next() * 10`: TinyCC и интерпретатор сначала берут место, gcc сначала значение. Письмо от 14:21
+s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01a	0	`a[Seq\next()] := Seq\next() * 10`: TinyCC и интерпретатор сначала берут место, gcc сначала значение. Письмо от 13:28
 s1983_1	1983	An assignment first resolves its destination and obtains the required right-hand side once.	s1983_01b	0	сосед: `+=` берёт место один раз
 s1987_1	1987	Pointer place and pointer value, including `@Struct`: Store the admitted address in the pointer place.	s1942_01a	0	
 s1989_1	1989	Pointer to Array and Array value: Copy elements into the target Array's existing storage.	s1989_01a	0	интерпретатор верно; переводчик «An operator applied to a whole Array is not written yet»
@@ -47,9 +47,9 @@ s1996_3	1996	An Array without a fixed length gets the length of the source.	s199
 s1996_4	1996	The call owns its input place. Passing a pointer allows a shared target.	s1996_03a	0	
 s1998_1	1998	The declaration `held :@ (group)`, including `held :@ ()`, creates a pointer to the written anonymous Structure.	s1998_01a	0	
 s1998_2	1998	To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`.	s1998_02a	0	
-s2000_1	2000	A supplied actual replaces its own default; an unused default is not evaluated.	s2000_01a	0	умолчание входа-Array с вызовом внутри: переводчик исполняет его и при поданном аргументе. Письмо от 14:20
+s2000_1	2000	A supplied actual replaces its own default; an unused default is not evaluated.	s2000_01a	0	умолчание входа-Array с вызовом внутри: переводчик исполняет его и при поданном аргументе. Письмо от 13:27
 s2000_1	2000	A supplied actual replaces its own default; an unused default is not evaluated.	s2000_01b	0	сосед: умолчание используется, когда аргумента нет; то же правило для числа
-s2000_2	2000	A missing required value source gives the ordinary argument error.	s2000_02a	отказ	вход-Array без умолчания и без аргумента: переводчик отказывает верно, интерпретатор даёт Array из нулей. Письмо от 14:22
+s2000_2	2000	A missing required value source gives the ordinary argument error.	s2000_02a	отказ	вход-Array без умолчания и без аргумента: переводчик отказывает верно, интерпретатор даёт Array из нулей. Письмо от 13:30
 s2000_3	2000	An explicitly empty Array is a value	s2000_03a	0	
 s2000_4	2000	A computed type first receives a description in the frame’s local type descriptor.	s0239_01a	0	
 s2002_1	2002	Declaring a pointer creates its place and required type descriptions, not a target Array instance.	s2002_01a	0	интерпретатор верно; у переводчика сравнение указателя на Array с нулём «not written yet»

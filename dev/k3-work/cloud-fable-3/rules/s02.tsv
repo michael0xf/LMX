@@ -12,8 +12,8 @@ s0113_1	113	An Array stores elements of its declared type directly: `[]int` hold
 s0113_2	113	Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise.	s0113_02a	0	то же обещает :2125 «An Array TYPE may omit its element type»; переводчик отказывает словами, будто форма неверна
 s0113_2	113	Untyped `[]` has implied element size `sizeof(unsigned char)`, one C byte, and can hold arbitrary flat data copied bytewise.	s0113_02b	0	сосед: `raw :[4]` без значения
 s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01a	0	строки таблицы :119-124
-s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01b	0	сосед: длины самих групп, `length(@(F1[0]))`. Переводчик молча отвечает мусором: в C берётся адрес клетки storage, а не Structure. Письмо 1
-s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01c	0	сосед: `length(F1[0])`. Переводчик пишет C, который не собирается (`void *` без приведения), слов нет. Письмо 1
+s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01b	0	сосед: длины самих групп, `length(@(F1[0]))`. Переводчик молча отвечает мусором: в C берётся адрес клетки storage, а не Structure. Письмо от 13:17; решение opus: ошибка, ответ 2, чинит mac-sonnet в 224
+s0117_1	119	`f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.	s0119_01c	0	сосед: `length(F1[0])`. Переводчик пишет C, который не собирается (`void *` без приведения), слов нет. Письмо от 13:17
 s0126_1	126	During expression evaluation, the grouper removes single-element wrappers until it reaches an atom, an empty group or a group with several fields.	books:s0115/01	-	
 s0126_2	126	Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.	s0126_02a	0	
 s0126_2	126	Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.	s0126_02b	0	сосед: типизированный Array
@@ -29,13 +29,12 @@ s0151_2	151	An absence record has no payload address from which to step backward
 s0151_3	151	Dense Array elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.	s0113_01a	0	соседние элементы стоят через sizeof(T)
 s0153_1	153	Restoration in another context finds or creates shared canonical type descriptions and relocates the references to them.	-	-	отложено: 15.3.4 (`sys.fromLmx`; на 222 не записано, известно)
 s0158_1	158	One primitive can be checked against several models. Its TypeRef continues to identify the canonical primitive description.	-	-	отложено: глава 9
-s0160_1	160	Equal storage does not imply equal contracts: Boolean and int8 can use the same representation while allowing different values.	s0160_01a	0	двоякое чтение: 256 в `bool` это 1 по operators/types.en.md (`bool` есть представление `_Bool`, у `_Bool` «0/1 conversion rules») и 0 по :227 («keeps the low bits»). Программа ждёт 1; переводчик даёт 1. Вопрос в письме 3
+s0160_1	160	Equal storage does not imply equal contracts: Boolean and int8 can use the same representation while allowing different values.	s0160_01a	0	256 в `bool` это 1: у `_Bool` своё правило (operators/types.en.md), :227 говорит о целых разной ширины. Решение opus от 13:20. Интерпретатор места `bool` ещё не держит
 s0162_1	162	The conditions in `test` run during `satisfies`; the presence of `range` or `width` alone performs no check.	-	-	отложено: глава 9 (9.1.5)
-s0164_1	164	`unit` is an empty Structure	s0164_01a	0	имя `unit` ядру неизвестно; переводчик пропускает необъявленное имя под `@` в C, и C не собирается (то же с любым необъявленным именем: `length(@nosuchname)`). Письмо 2
+s0164_1	164	`unit` is an empty Structure	s0164_01a	0	имя `unit` ядру неизвестно; переводчик пропускает необъявленное имя под `@` в C, и C не собирается (то же с любым необъявленным именем: `length(@nosuchname)`). Письмо от 13:18; решение opus: ошибка, чинит mac-numbers в 224
 s0164_2	164	`void` means no cell content.	-	-	непроверяемо: наблюдаемого ответа фраза не обещает
 s0171_1	171	The binary expansion of decimal `0.1` repeats indefinitely, so a binary floating-point format can store only an approximation.	books:s0169/01	-	
-s0173_1	173	Its representation and machine arithmetic are those of C99 `double` on the target platform.	s0173_01a	0	
-s0173_1	173	Its representation and machine arithmetic are those of C99 `double` on the target platform.	s0173_01b	0	сосед: те же суммы из одних литералов. Построитель считает `0.1 + 0.2` точно и кладёт в граф `0.3`: по :195 верно, по :193 («as C99») нет. Письмо 3
+s0173_1	173	Its representation and machine arithmetic are those of C99 `double` on the target platform.	s0173_01a	0	сумма двух мест double во время работы: 0.30000000000000004
 s0175_1	182	The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`.	books:s0169/02,e064	-	
 s0184_1	184	In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.	s0184_01a	0	
 s0184_1	184	In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.	s0184_01b	0	сосед: число, точное в double
@@ -50,7 +49,7 @@ s0191_1	191	For every assignment, initializer and supplied argument the graph bu
 s0193_1	193	The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.	s0193_01a	0	одни литералы, только там, где C99 определяет ответ
 s0193_1	193	The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.	s0193_01b	0	сосед: те же выражения над местами
 s0195_1	195	For an unsuffixed number the numeric type table selects a type that can represent its value exactly.	s0195_01a	0	
-s0195_1	195	For an unsuffixed number the numeric type table selects a type that can represent its value exactly.	s0195_01b	0	сосед: числа с дробью; ждёт 0.3 (чтение :195). По :193 та же сумма 0.30000000000000004: s0173_01b
+s0195_1	195	For an unsuffixed number the numeric type table selects a type that can represent its value exactly.	s0195_01b	0	сосед: числа с дробью; сумма точная, 0.3. Решение opus от 13:20: для чисел без суффикса решает :195, «double языка C здесь ни при чём»; :193 уточнит fable_pc
 s0195_2	195	Candidates include machine types, large integers (`bigint`), `decimal` and `real`.	-	-	не моя область: числа, которых нет в C, ведёт mac-numbers
 s0197_1	197	The inferred type is converted to the required type where necessary.	s0197_01a	0	
 s0197_1	197	The inferred type is converted to the required type where necessary.	s0197_01b	0	сосед: выражение сначала получает свой тип

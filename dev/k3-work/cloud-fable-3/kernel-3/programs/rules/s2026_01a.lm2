@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2024-2026: the author's ArrayCopyProbe without its throws line: (8 99 99); «destination retains its []int type, length 3»
+Probe:
+    return: int
+    run:
+        destination :[]int [1 2 3]
+        other :[]int [0]
+        source :[3]int [8 13 21]
+        destination := source
+        reference :@[]int @source
+        reference[0] := 99
+        if: destination[0] != 8 || source[0] != 99 || reference[0] != 99
+            return: 1
+        if: length(destination) != 3
+            return: 2
+        if: type(destination) != type(other)
+            return: 3
+        return: 0

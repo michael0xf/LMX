@@ -1,0 +1,38 @@
+# LMX_semantics.en.md:197, the neighbour: the expression has its own type first (an int), and the place then takes it
+Probe:
+    return: int
+    run:
+        d :double (7 / 2)
+        f :float (1 / 3 * 3)
+        w :longlong (-1)
+        u :ulonglong (-1)
+        if: d != 3.0
+            return: 1
+        if: f != 0.0f
+            return: 2
+        if: w != -1 || u != 18446744073709551615ULL
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

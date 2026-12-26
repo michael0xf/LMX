@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:1970: «A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer.»
+Probe:
+    return: int
+    run:
+        n :int 6
+        p :@int @n
+        pp :@@int @p
+        m :[2][3]int [1 2 3 4 5 6]
+        pm :@[2][3]int @m
+        if: pp@@ != 6
+            return: 1
+        if: pm[1][2] != 6 || pm[0][1] != 2
+            return: 2
+        pm[1][0] := 40
+        if: m[1][0] != 40
+            return: 3
+        return: 0

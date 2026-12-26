@@ -61,7 +61,7 @@ FNR == 1 { next }
         class = "mine"
         if (!((chapter, $4) in counted)) { counted[chapter, $4] = 1; programs[chapter]++; if (v ~ /^верно/) rightp[chapter]++ }
     }
-    print rule, book, $2, $3, program, $5, c, g, i, v, $6
+    print rule, book, $2, $3, program, $5, c, g, i, v, ($6 == "" ? "-" : $6)
     if (!((chapter, rule) in seen)) { seen[chapter, rule] = 1; order[chapter, ++n[chapter]] = rule; kindof[chapter, rule] = class; worst[chapter, rule] = "верно" }
     if (class == "mine" && rank(v) > rank(worst[chapter, rule])) worst[chapter, rule] = v
     if (class == "none") worst[chapter, rule] = v

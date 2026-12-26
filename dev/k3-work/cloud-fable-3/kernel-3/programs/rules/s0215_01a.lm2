@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:215: «When a direct initializer has a known destination type, the builder reads the original spelling ... and creates
+# the destination's value record». The numeral lies just under the middle of two floats: read as a float it is the lower one; read as a
+# double first it is the middle exactly, and the double then goes to the upper float.
+Probe:
+    return: int
+    run:
+        x :float 1.00000017881393432617187499
+        lower :float 1.00000011920928955078125
+        upper :float 1.0000002384185791015625
+        if: x = upper
+            return: 1
+        if: x != lower
+            return: 2
+        return: 0

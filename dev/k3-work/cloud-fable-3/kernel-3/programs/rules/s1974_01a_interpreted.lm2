@@ -1,0 +1,40 @@
+# LMX_semantics.en.md:1974: «[]@ raw void-pointer addresses, and []lmx link values»; «A []@ element need not point to an arena record»
+A:
+    x :int 1
+B:
+    x :int 2
+Probe:
+    return: int
+    run:
+        n :int 3
+        m :int 4
+        v :[2]@ [@n @m]
+        l :[2]lmx [@A @B]
+        if: v[0] != @n || v[1] != @m
+            return: 1
+        if: l[0] != @A || l[1] != @B
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

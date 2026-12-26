@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:186: in `a :[2][2]double [2 0; 0 4]` the literals initialize double elements directly
+Probe:
+    return: int
+    run:
+        a :[2][2]double [2 0; 0 4]
+        if: a[0][0] / 4 != 0.5
+            return: 1
+        if: a[1][1] / 8 != 0.5
+            return: 2
+        if: a[0][1] != 0.0
+            return: 3
+        return: 0

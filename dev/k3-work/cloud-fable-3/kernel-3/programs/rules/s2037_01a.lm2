@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:2037: «Storage for any returned local value is provided automatically. This covers the address of a local variable»
+Local:
+    return: @int
+    make:
+        v :int 6
+        return: @v
+Noise:
+    return: int
+    fill:
+        a :[64]int
+        i :int 0
+        while: i < 64
+            a[i] := 77
+            i += 1
+        return: a[63]
+Probe:
+    return: int
+    run:
+        p :@int Local\make()
+        x :int Noise\fill()
+        if: p@ != 6
+            return: 1
+        return: 0

@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:151: «An explicit ready field address such as @(S\x) can identify that payload address. Bare S\x normally supplies a value.»
+S:
+    x :int 5
+Probe:
+    return: int
+    run:
+        p :@int @(S\x)
+        if: p@ != 5
+            return: 1
+        p@ := 9
+        if: S\x != 9
+            return: 2
+        return: 0

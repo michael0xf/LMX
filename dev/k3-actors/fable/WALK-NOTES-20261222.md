@@ -2244,3 +2244,36 @@ refusal by words, never silence — a row.
 Open, the same root, not needed by Mix (contracts.lmx :10 «Snapshots carry presence bits. The receiving owner uses
 its own marker»; validation/native/storage_codec.lm2 :16): a pointer stored AT RUN through a bare `@` into a typed
 field of another Model, then printed by `sys.toLmx` — the writer has no form that reads back there either.
+
+## 64. A label on a block or a loop (26 Dec; the author asked «Что предложишь?»; cloud-fable-2 and Opus the same hour; D, mine; a PROPOSAL, not yet answered; read, nothing run)
+
+The gap: the book says how a jump names a label and what it may select, not how a label is put on a region.
+html/LMX_semantics.en.md :1744-1746 «Without a label … the nearest active loop … A visible label can select an outer
+region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can
+also leave another region that permits such an exit. A transfer with no valid target is an error»; :1893 «The form
+`retry: label` specifies which block to restart»; grammar :343 «`if:`, `int:`, `[]:` and `outerLoop:` use the same
+structural rule regardless of the head spelling». The older source (provenance/semantics-sources/l1.txt 19.12,
+19.16, :10573; it yields to the book): `outerLoop:` with `for:` inside and `break: outerLoop`; `loadAttempt:` with
+`retryable:` inside and `retry: loadAttempt` in a handler; «the exact grammar rule … is not specified». The kernel:
+a block whose name names nothing else (`grow:` before `until:`) is written already, `until:` takes it as its body.
+cloud-fable-2's letter: dev/k3-work/cloud-fable-2/TO-OPUS.md (26 Dec 11:58); his and Opus's view: the label is the
+head of a named block, it selects the region of the wanted kind that stands FIRST in it.
+
+Proposed to the author, four sentences, no new form:
+1. A label is the NAME OF A BLOCK, the ordinary head-and-body writing (grammar :343): `outer:` with the loop under
+   it, or on one line, `outer: for: …`.
+2. A jump names the label as its one argument: `break: outer`, `continue: outer`, `redo: outer`, `retry: attempt`.
+3. What it selects: `continue` and `redo` — the loop, `retry` — the `retryable` block, that stands DIRECTLY in the
+   named block (its member); a block that `until:` closes is itself the body of that loop. Two such regions in one
+   block — ambiguous, refused; none — no valid target, refused (:1746). `break: name` leaves the named block itself:
+   that is the «other region that permits such an exit».
+4. Visible from the text inside its block, in the same method; the nearest enclosing block of that name.
+What rule 3 gives beyond the unlabelled jump: the jump need not stand inside the region, only inside the labelled
+block — a handler beside `retryable:` can restart it (the older source's own example).
+Where I differ from cloud-fable-2 and Opus: not «the first» of the wanted kind (two is ambiguous, and ambiguity is
+refused), and `break: name` leaves the block, not a region chosen in it.
+
+**The author's thought on `test`, to be worded (26 Dec, word for word):** «Только я вообще без контекста satisfies
+спрашивал. Дело в том что test никто не запрещает выполнять просто для валидаций (это у меня такая абстрактная
+мысль которую надо доформулировать)». And to my proposal for the book (take my sentence out of «Предел
+автоматических проверок», say where fitness is checked): «сделай, да».

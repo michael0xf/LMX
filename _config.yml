@@ -82,6 +82,10 @@ include:
   - '[l]mx-commander-*.png'
   # HTTP examples used by Commander and the microservice guide.
   - '[h]ttp'
+  # The page on the key exchange (html/operators/crypto--key-exchange) opens the relay page and the source of the keys.
+  - '[n]etwork'
+  - '[R]ELAY.md'
+  - '[s]ecure'
   - '[o]rders'
   - '[m]apping.sql'
   - '[a]pp'

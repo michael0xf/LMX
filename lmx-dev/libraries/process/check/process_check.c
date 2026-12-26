@@ -5,6 +5,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#ifndef _WIN32
+#include <sys/stat.h>   /* mkdir */
+#include <sys/types.h>
+#include <signal.h>
+#include <time.h>
+#include <unistd.h>
+#endif
 #include "../process.c"
 
 static const char *child;
@@ -126,10 +133,19 @@ static void t_env(void) {
 static void t_cwd(void) {
     lmx_command_result r;
     const char *argv[2];
-    char want[4200];
+    char want[4400];
     int rc;
     argv[0] = child; argv[1] = "cwd";
+#ifndef _WIN32
+    {
+        /* on macOS /tmp is a link to /private/tmp, and the child's getcwd answers the real path */
+        char *real = realpath(scratch, NULL);
+        snprintf(want, sizeof want, "%s\n", real ? real : scratch);
+        free(real);
+    }
+#else
     snprintf(want, sizeof want, "%s\n", scratch);
+#endif
     rc = run_spec(argv, 2, NULL, 0, NULL, 0, scratch, NULL, 0, 0, 10000, 0, &r);
     CHECK(rc == 0 && r.status == LMX_CMD_EXITED && out_is(&r, want),
           "folder: the child starts in a folder whose name has Cyrillic letters and a space");
@@ -218,21 +234,23 @@ static int gone(long pid) {
 }
 #else
 static int gone(long pid) {
-    char path[64], buf[512];
-    FILE *f;
     int i;
     for (i = 0; i < 30; ++i) {
         if (kill((pid_t)pid, 0) != 0 && errno == ESRCH) return 1;
 #ifdef __linux__
-        snprintf(path, sizeof path, "/proc/%ld/stat", pid);
-        f = fopen(path, "r");
-        if (!f) return 1;
-        if (fgets(buf, sizeof buf, f)) {
-            char *p = strrchr(buf, ')');
-            fclose(f);
-            if (p && p[2] == 'Z') return 1;
-        } else {
-            fclose(f);
+        {
+            char path[64], buf[512];
+            FILE *f;
+            snprintf(path, sizeof path, "/proc/%ld/stat", pid);
+            f = fopen(path, "r");
+            if (!f) return 1;
+            if (fgets(buf, sizeof buf, f)) {
+                char *p = strrchr(buf, ')');
+                fclose(f);
+                if (p && p[2] == 'Z') return 1;
+            } else {
+                fclose(f);
+            }
         }
 #endif
         {

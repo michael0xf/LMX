@@ -1,0 +1,10 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+tcc version 0.9.28rc 2026-12-23 mob@f3a7f68d (AArch64 Darwin)
+-> /dev/null
+<- /private/tmp/cmd.LRxbSMrf/version.o
+tool: text: 4988728 bytes taken as stored, 334322 written
+~/nyahska_planet/git/LMX/build/mac/cmdr/tree/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.c:142: error: include file 'sys/utime.h' not found
+exit 1

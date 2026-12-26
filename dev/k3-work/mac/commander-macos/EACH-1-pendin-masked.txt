@@ -1,0 +1,28 @@
+PASS PTY terminal
+FAIL PTY terminals (1)  > 
+FAIL PTY terminal_edges (1) Traceback (most recent call last): subprocess.TimeoutExpired: Command '[PosixPath('/private/tmp/cmd.4mWMC1WG/normal/lmx_commander')]' timed out after 4 seconds 
+PASS PTY screens
+PASS PTY source
+PASS PTY editor
+PASS PTY collection
+PASS PTY actions
+PASS PTY recovery
+FAIL PTY api (1) Traceback (most recent call last): subprocess.TimeoutExpired: Command '[PosixPath('/private/tmp/cmd.4mWMC1WG/normal/lmx_commander')]' timed out after 4 seconds 
+PASS PTY viewer
+PASS PTY trail
+PASS PTY nested
+PASS PTY notes
+PASS PTY find
+FAIL PTY records (1) Traceback (most recent call last): AssertionError: ("+/demo/Left/one's file.txt", None, b"48;2;6;36;92;38;2;210;251;255m  2  one's file.txt                            [19;49H[48;2;6;36;92;38;2
+PASS PTY archive
+PASS PTY theme
+PASS PTY names
+PASS PTY apps
+PASS L2 paths
+PASS L2 window
+PASS L2 source
+PASS L2 operations
+PASS L2 marks
+PASS L2 text
+PASS L2 sessions
+PASS L2 tools

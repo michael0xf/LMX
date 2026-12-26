@@ -18,6 +18,8 @@ cd "$(git rev-parse --show-toplevel)" || exit 2
 . tools/k3_take.sh || { echo "no tools/k3_take.sh"; exit 2; }
 refused=
 for p in "$@"; do
+  # a PATH is a name of the tree, from the root of the checkout: another writing of it (absolute, ./, .., \) is not found in H and in origin/main, and the disk would be laid over the work of another
+  case ${p#-} in /*|?:*|./*|../*|*/./*|*/../*|*/..|*/.|.|..|*//*|*\\*) echo "REFUSED, nothing is done: $p is not a plain path from the root of the checkout (dev/k3-work/<agent>/file)"; refused=1; continue ;; esac
   case $p in -?*) ;; *) [ -e "$p" ] || [ -L "$p" ] || { echo "REFUSED, nothing is done: $p is not on disk (give -$p to commit its deletion)"; refused=1; } ;; esac
 done
 [ -z "$refused" ] || exit 2

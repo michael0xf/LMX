@@ -1,0 +1,184 @@
+include: "<port_pair.h>"
+include: "<sodium.h>"
+
+# Only this foreground tool can pair machines. Its short authentication
+# string is compared locally. It is never a session key or a network field.
+MachinePair:
+    import: @layout
+    import: @crypto.sodium
+    State:
+        fresh :int 0
+        local :@byte 0
+        peer :@byte 0
+        transcript :@byte 0
+        secret :@byte 0
+        rx :@byte 0
+        tx :@byte 0
+    ---
+    identity:
+        return: int
+        load:
+            State\fresh := c.pair_absent()
+            if: State\fresh
+                return: crypto.sodium\pair\generate(State\local State\secret) = 0
+            if: PairFiles.start\open(0) = 0 || PairFiles.file\read("secret" State\secret) = 0 || PairFiles.file\read("public" State\local) = 0
+                return: 0
+            expected :[32]byte
+            return: c.crypto_scalarmult_base(@expected[0] State\secret) = 0 && c.sodium_memcmp(@expected[0] State\local 32U) = 0
+        check:
+            if: c.sodium_memcmp(State\peer State\local 32U) = 0
+                return: 0
+            if: State\fresh
+                return: 1
+            old :[32]byte
+            if: PairFiles.file\read(c.pair_slot @old[0]) && c.sodium_memcmp(@old[0] State\peer 32U) != 0
+                c.fputs("Peer changed. Existing pin retained.\n" c.stderr)
+                return: 0
+            if: c.pair_owner
+                if: PairFiles.file\read("1.pub" @old[0]) && c.sodium_memcmp(@old[0] State\local 32U) != 0
+                    return: 0
+                name :[6]char
+                i :int 2
+                while: i <= 5
+                    c.snprintf(@name[0] 6U "%d.pub" i)
+                    if: c.strcmp(@name[0] c.pair_slot) != 0 && PairFiles.file\read(@name[0] @old[0]) && c.sodium_memcmp(@old[0] State\peer 32U) = 0
+                        c.fputs("Peer already occupies another slot.\n" c.stderr)
+                        return: 0
+                    i += 1
+            return: 1
+        prepare:
+            if: State\fresh
+                if: PairFiles.start\open(1) = 0 || PairFiles.file\create("secret" State\secret) = 0 || PairFiles.file\create("public" State\local) = 0
+                    return: 0
+            if: c.pair_owner && pin\keep("1.pub" State\local) = 0
+                return: 0
+            return: 1
+    pin:
+        name :@char
+        key :@byte
+        return: int
+        keep:
+            old :[32]byte
+            if: PairFiles.file\read(name @old[0])
+                return: c.sodium_memcmp(@old[0] key 32U) = 0
+            return: PairFiles.file\create(name key)
+    exchange:
+        return: int
+        run:
+            # Transcript = protocol label, owner(pk, random), client(pk, random).
+            # Both sides commit to a fresh offer before either opens it.
+            mine :[32]byte
+            theirs :[32]byte
+            c.randombytes_buf(State\local + 32U 32U)
+            if: c.crypto_generichash(@mine[0] 32U State\local 64U 0 0U) != 0
+                return: 0
+            if: c.pair_transfer(@mine[0] 32 1 15000) = 0 || c.pair_transfer(@theirs[0] 32 0 15000) = 0 || c.sodium_memcmp(@mine[0] @theirs[0] 32U) = 0
+                return: 0
+            if: c.pair_transfer(State\local 64 1 15000) = 0 || c.pair_transfer(State\peer 64 0 15000) = 0
+                return: 0
+            actual :[32]byte
+            if: c.crypto_generichash(@actual[0] 32U State\peer 64U 0 0U) != 0 || c.sodium_memcmp(@actual[0] @theirs[0] 32U) != 0 || identity\check() = 0
+                return: 0
+            if: c.pair_owner
+                return: crypto.sodium\session\server(State\rx State\tx State\local State\secret State\peer) = 0
+            return: crypto.sodium\session\client(State\rx State\tx State\local State\secret State\peer) = 0
+    # Each authenticated reply names its own phase. Mix uses distinct keys
+    # per direction. The associated data binds both offers and the version.
+    proof:
+        phase :char
+        timeout :int
+        return: int
+        send:
+            wire :[41]byte
+            if: MixSodium.field\seal(State\tx @wire[0] (cast: (@byte) @phase) 1U State\transcript 140U @wire[24] 17U) = 0
+                return: 0
+            return: c.pair_transfer(@wire[0] 41 1 timeout)
+        receive:
+            wire :[41]byte
+            plain :[1]byte
+            if: c.pair_transfer(@wire[0] 41 0 timeout) = 0
+                return: 0
+            return: MixSodium.field\open(State\rx @wire[0] @wire[24] 17U State\transcript 140U @plain[0] 1U) && plain[0] = (cast: (byte) phase)
+    operator:
+        return: int
+        approve:
+            fingerprint :[16]byte
+            text :[33]char
+            if: c.crypto_generichash(@fingerprint[0] 16U State\peer 32U 0 0U) != 0
+                return: 0
+            c.sodium_bin2hex(@text[0] 33U @fingerprint[0] 16U)
+            c.printf("Peer fingerprint %s, local slot %s\n" @text[0] c.pair_slot)
+            # Both machines derive the same 48-bit display from the owner's
+            # transmit key and the complete ordered, fresh transcript.
+            channel :@byte State\rx
+            if: c.pair_owner
+                channel := State\tx
+            if: c.crypto_generichash(@fingerprint[0] 16U State\transcript 140U channel 32U) != 0
+                return: 0
+            c.sodium_bin2hex(@text[0] 33U @fingerprint[0] 6U)
+            answer :[32]char
+            if: c.pair_owner
+                c.printf("Pair code %s\nTell the other operator the code in person or by voice.\n" @text[0])
+                if: c.fflush(c.stdout) != 0 || proof\receive('C' 120000) = 0
+                    return: 0
+                c.puts("Confirm independently that the other operator saw a match. Type YES to pin.")
+            else:
+                c.puts("Enter the code from the owner:")
+                if: c.pair_answer(@answer[0]) = 0 || c.strlen(@answer[0]) != 12U || c.sodium_memcmp(@answer[0] @text[0] 12U) != 0
+                    c.fputs("Code mismatch or cancellation.\n" c.stderr)
+                    return: 0
+                c.puts("Code matches. Tell the owner independently. Type YES to pin.")
+            if: c.pair_answer(@answer[0]) = 0 || c.strcmp(@answer[0] "YES") != 0
+                return: 0
+            if: c.pair_owner
+                return: proof\send('O' 120000)
+            return: proof\send('C' 120000) && proof\receive('O' 120000)
+    session:
+        return: int
+        run:
+            if: identity\load() = 0
+                c.fputs("Use a new key directory or a valid private Mix key pair.\n" c.stderr)
+                return: 0
+            if: c.pair_connect() = 0 || exchange\run() = 0
+                return: 0
+            if: proof\send('K' 15000) = 0 || proof\receive('K' 15000) = 0 || operator\approve() = 0
+                return: 0
+            # Persist both identities before recording either peer. If
+            # one directory is unavailable, a retry can reuse local keys.
+            if: identity\prepare() = 0 || proof\send('D' 120000) = 0 || proof\receive('D' 120000) = 0
+                c.fputs("Key directories not confirmed. Pair again with the same keys.\n" c.stderr)
+                return: 0
+            if: pin\keep(c.pair_slot State\peer) = 0
+                c.fputs("Local save failed. Check the key directory. No file is replaced.\n" c.stderr)
+                return: 0
+            if: proof\send('S' 120000) = 0 || proof\receive('S' 120000) = 0
+                c.fputs("Local pin saved. Remote save not confirmed. Pair again with the same keys.\n" c.stderr)
+                return: 0
+            c.puts("Both machines pinned.")
+            return: 1
+    start:
+        return: int
+        run:
+            if: MixSodium.start\ready() = 0
+                return: 1
+            data :[140]byte
+            State\transcript := @data[0]
+            c.memcpy(State\transcript "LMX/PAIR/001" 12U)
+            State\local := @data[76]
+            State\peer := @data[12]
+            if: c.pair_owner
+                State\local := @data[12]
+                State\peer := @data[76]
+            block :@byte (cast: (@byte) c.sodium_malloc(96U))
+            if: block = 0
+                return: 1
+            State\secret := block
+            State\rx := block + 32U
+            State\tx := block + 64U
+            ok :int session\run()
+            c.sodium_free(block)
+            PairFiles.finish\close()
+            if: ok = 0
+                c.fputs("Pairing incomplete.\n" c.stderr)
+                return: 1
+            return: 0

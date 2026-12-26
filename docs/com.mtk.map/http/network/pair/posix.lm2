@@ -1,0 +1,28 @@
+include: "<port_pair.h>"
+
+# Use exactly the same file checks as the owner which opens this directory.
+PairFiles:
+    State:
+        dir :int -1
+    ---
+    start:
+        create :int
+        return: int
+        open:
+            if: create && c.mkdir(c.pair_path 0700) != 0
+                return: 0
+            State\dir := MixPins.trust\directory(c.pair_path)
+            return: State\dir >= 0
+    file:
+        name :@char
+        data :@byte
+        return: int
+        read:
+            return: MixPins.file\read(State\dir name data)
+        create:
+            return: MixPins.file\create(State\dir name data) && c.fsync(State\dir) = 0
+    finish:
+        close:
+            if: State\dir >= 0
+                c.close(State\dir)
+                State\dir := -1

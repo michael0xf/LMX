@@ -1,0 +1,25 @@
+include: "<port_pair.h>"
+
+# DPAPI, protected ACL and directory-relative exclusive creates.
+PairFiles:
+    State:
+        dir :@ 0
+    ---
+    start:
+        create :int
+        return: int
+        open:
+            State\dir := c.lmx_pins_open(c.pair_path create)
+            return: State\dir != 0
+    file:
+        name :@char
+        data :@byte
+        return: int
+        read:
+            return: c.lmx_pins_read(State\dir name data)
+        create:
+            return: c.lmx_pins_create(State\dir name data)
+    finish:
+        close:
+            c.lmx_pins_close(State\dir)
+            State\dir := 0

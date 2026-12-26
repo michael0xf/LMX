@@ -69,5 +69,21 @@ InterpreterBlockValues:
         if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\nM:\n    return: int\n    run:\n        q :@int @(Box\\b)\n        q@ := 9\n        return: Box\\a * 10 + Box\\b\n" 59U) = 0
             wrong := wrong + 128
             c.printf("7: the address\n")
+        # 8: a block of the own group of the method
+        if: InterpreterBlockValues\text_expected\gives("Own:\n    int: total := 4, more := 7\n    return: int\n    sum:\n        total := total + 1\n        return: total * 10 + more\nM:\n    return: int\n    run:\n        return: Own\\sum()\n" 57U) = 0
+            wrong := wrong + 256
+            c.printf("8: a block of the own group of the method\n")
+        # 9: an own block of double and size_t
+        if: InterpreterBlockValues\text_expected\gives("Own:\n    double: d := 2.5\n    size_t: n := 5\n    return: int\n    sum:\n        return: (cast: (int) (d * 10.0)) + (cast: (int) n)\nM:\n    return: int\n    run:\n        return: Own\\sum()\n" 30U) = 0
+            wrong := wrong + 512
+            c.printf("9: an own block of double and size_t\n")
+        # 10: an own block, a group below it adds
+        if: InterpreterBlockValues\text_expected\gives("Own:\n    int: total := 0\n    return: int\n    events:\n        value :int\n        put:\n            total += value\n    sum:\n        events\\put(3)\n        events\\put(8)\n        return: total\nM:\n    return: int\n    run:\n        return: Own\\sum()\n" 11U) = 0
+            wrong := wrong + 1024
+            c.printf("10: an own block, a group below it adds\n")
+        # 11: an own block given by name
+        if: InterpreterBlockValues\text_expected\gives("Own:\n    int: total := 4, more := 7\n    return: int\n    sum:\n        return: total * 10 + more\nM:\n    return: int\n    run:\n        return: Own\\sum(more := 1)\n" 41U) = 0
+            wrong := wrong + 2048
+            c.printf("11: an own block given by name\n")
         return: (cast: (int) (wrong != 0))
 end: InterpreterBlockValues

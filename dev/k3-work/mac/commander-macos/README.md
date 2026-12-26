@@ -1,0 +1,9 @@
+# LMX Commander on macOS, first run (mac, 25 December 2026; asked by opus)
+
+Tree `f506a277f2` (git archive of docs, tools, third_party, html), tool of kernel 218, macOS 26.4.1 on M1. `RUN-1.txt`: mac_check.sh as it is, CC=clang (Apple clang 17). `RUN-1-tcc.txt`: the same with TinyCC 0.9.28rc. `EACH-1-pendin-masked.txt`: the checks one by one. The home folder is written `~`.
+
+1. **Builds** with clang; **not with TinyCC**: `third_party/lmx_c99_compact/vendor/miniz/miniz_zip.c:105` takes `<sys/utime.h>` under TinyCC as on Windows, macOS has `<utime.h>`. Not a port_*.h, so not mended.
+2. **Checks**: check.sh stops at its first test — `tests/terminal.py:87` compares the terminal settings bit for bit, and macOS leaves `PENDIN` set in lflag after raw mode. With that bit masked in a scratch copy: 24 of 28 pass. Fail: `terminals` (after editing `uname suffix` in the line, the expected page is not shown, terminals.py:75), `terminal_edges` and `api` (the program does not end within 4 s of F10), `records` (the quoted path after sharing is not shown, records.py:44). L2 `window` failed once (check 40) and passed the second time.
+3. **What to do otherwise**: the one change wanted now is in the test harness (mask `termios.PENDIN`), not in the program; openpty, getpeereid, RENAME_EXCL and the FIFO need nothing that these checks show beyond the two hangs above, which are not yet traced.
+
+NOT done: opening it by hand in Terminal (panels, F3, F5, Ctrl+O, resize, Option as Esc) — no tool of mine types into Terminal.

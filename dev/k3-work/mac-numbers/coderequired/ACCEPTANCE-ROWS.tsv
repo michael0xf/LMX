@@ -1,0 +1,4 @@
+code_required_unreached	code_required_unreached.lm2	CodeRequiredUnreached\run	0	a CODE required: that no run reaches asks nothing
+code_required_given	code_required_given.lm2	CodeRequiredGiven\run	0	the actual is supplied
+code_required_missing	code_required_missing.lm2	CodeRequiredMissing\run	abort	nothing supplied, the line reached: the program stops
+code_required_interpreted	code_required_interpreted.lm2	-	0	the same in the interpreter

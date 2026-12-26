@@ -1,0 +1,11 @@
+# the line reached, the actual supplied: it passes, and the value is the actual (explicit zero too)
+Use:
+    a :int 5
+    return: int
+    read:
+        required: a
+        return: a
+CodeRequiredGiven:
+    return: int
+    run:
+        return: Use\read(9) - 9 + Use\read(0)

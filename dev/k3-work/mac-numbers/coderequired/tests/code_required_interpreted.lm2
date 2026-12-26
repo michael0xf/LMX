@@ -1,0 +1,34 @@
+# the same in the interpreter, the calls made by a letter alone: a line unreached asks nothing, a supplied actual passes
+Use:
+    a :int 5
+    return: int
+    read:
+        if: 0
+            required: a
+        return: 7
+    must:
+        required: a
+        return: a
+Held:
+    got :int 0
+    look:
+        k :int
+        take:
+            x :int Use\read()
+            y :int Use\must(3)
+            Held\got := x * 10 + y
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("got", Held\got)
+        return: (cast: (int) (Held\got != 73))
+Counted\go()

@@ -45,6 +45,26 @@ MixTextNetwork:
                     return: 0
                 i += 1
             return: out
+    # An imported file is one UTF-8 byte string. A newline is data here,
+    # including the last one. No language reader or line ending conversion.
+    raw:
+        doc :@Doc
+        return: int
+        enabled:
+            return: c.cJSON_IsTrue(MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "plainText"))
+    plain:
+        value :@char
+        return: @c.cJSON
+        page:
+            if: value = 0 || c.strlen(value) > 32768U
+                return: 0
+            list :@c.cJSON c.cJSON_CreateArray()
+            part :@c.cJSON c.cJSON_CreateString(value)
+            if: list = 0 || part = 0 || c.cJSON_AddItemToArray(list part) = 0
+                c.cJSON_Delete(list)
+                c.cJSON_Delete(part)
+                return: 0
+            return: list
     initial:
         args :@c.cJSON
         return: @c.cJSON
@@ -52,6 +72,8 @@ MixTextNetwork:
             profile :@char MixWire.string\read(args "profile")
             text :@char MixWire.string\read(args "text")
             target :int MixWire.number\read(args "pageBytes" 1024)
+            if: profile != 0 && c.strcmp(profile "text") = 0
+                return: MixTextNetwork.plain\page(text)
             if: profile = 0 || c.strcmp(profile "lmx") != 0 || text = 0 || target < 1 || target > 32768
                 return: 0
             arena :@KernelArena Arena\chunk_size\create(4096U)
@@ -97,7 +119,9 @@ MixTextNetwork:
             arena :@KernelArena Arena\chunk_size\create(4096U)
             if: arena = 0
                 return: 0
-            ok :int MixTextNetwork\local\accept(arena doc at text)
+            ok :int 1
+            if: MixTextNetwork.raw\enabled(doc) = 0
+                ok := MixTextNetwork\local\accept(arena doc at text)
             Arena\arena\release(arena)
             return: ok
     # Keep the page and both faces of each cursor in place. Removing

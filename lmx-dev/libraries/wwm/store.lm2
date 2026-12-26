@@ -195,7 +195,10 @@ MixStore:
             c.cJSON_AddBoolToObject(result "ok" 1)
             c.cJSON_AddNumberToObject(result "revision" doc\revision)
             if: doc\textPages
-                c.cJSON_AddStringToObject(result "profile" "lmx")
+                if: MixTextNetwork.raw\enabled(doc)
+                    c.cJSON_AddStringToObject(result "profile" "text")
+                else:
+                    c.cJSON_AddStringToObject(result "profile" "lmx")
                 if: MixJournal\State\legacy = 0
                     c.cJSON_AddNumberToObject(result "pageBytes" doc\textPages)
             out :@c.cJSON c.cJSON_AddArrayToObject(result "cells")

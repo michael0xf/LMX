@@ -559,7 +559,7 @@ Reduce:
         # reduce.sh sends the reduced program through every road once more
         roads[0] := '\0'
         if: tool_stopped = 0
-            if: c.strstr(@said[0] " c=bad") != 0 || c.strstr(@said[0] " i=bad") != 0 || c.strstr(@said[0] "c.out") != 0 || c.strstr(@said[0] "tcc") != 0
+            if: c.strstr(@said[0] " c=bad") != 0 || c.strstr(@said[0] " i=bad") != 0 || c.strstr(@said[0] " i=refused") != 0 || c.strstr(@said[0] "c.out") != 0 || c.strstr(@said[0] "tcc") != 0
                 c.strcat(@roads[0] "c i")
             else:
                 if: c.strstr(@said[0] " j=bad") != 0 || c.strstr(@said[0] " j:") != 0

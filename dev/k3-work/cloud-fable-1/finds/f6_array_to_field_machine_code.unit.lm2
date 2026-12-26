@@ -1,0 +1,21 @@
+Box:
+    xs :[]int [1 2 3]
+    ys :[]int [7 8 9]
+    n :int 5
+F6:
+    return: int
+    run:
+        q :@Box @Box
+        a :[]int [7 8 9]
+        q\xs := a
+        return: q\xs[0] + q\xs[1] * 10 + q\xs[2] * 100 + q\n * 1000
+P0:
+    return: longlong
+    run:
+        return: (cast: (longlong) (F6\run()))
+Pall:
+    return: int
+    run:
+        P0\run()
+        return: 0
+Pall\run()

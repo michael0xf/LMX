@@ -1012,7 +1012,8 @@ EmUnit:
             t := t + 1
         Put\text("        return: 0\nPall\\run()\n")
 
-# the text gathered so far goes to a file; with a head, the line `<unit> <bytes> <entries>` goes before it (the form jit.lm2 reads)
+# the text gathered so far goes to a file; with a head, the line `<unit> <bytes> <entries> <chain>` goes before it (the form jit.lm2 reads).
+# chain is 1 from step 2 on: the calls change the fields of the root, so each call stands on the calls before it
 Save:
     path :@char
     unit :int
@@ -1022,7 +1023,7 @@ Save:
         if: f = 0
             return: 2
         if: unit >= 0
-            c.fprintf(f "%d %llu %d\n" unit (cast: (ulonglong) (G\len)) G\tn)
+            c.fprintf(f "%d %llu %d %d\n" unit (cast: (ulonglong) (G\len)) G\tn (cast: (int) (G\stage >= 2)))
         c.fwrite(G\out 1U G\len f)
         c.fclose(f)
         G\len := 0U

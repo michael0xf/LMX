@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+Box:
+    xs :[]int [1 2 3]
+    ys :[]int [7 8 9]
+    n :int 5
+F5:
+    return: int
+    run:
+        q :@Box @Box
+        q\xs := q\ys
+        c.printf("%d\n" q\xs[0] + q\xs[1] * 10 + q\xs[2] * 100 + q\n * 1000)
+        return: 0
+F5\run()

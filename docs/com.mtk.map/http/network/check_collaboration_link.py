@@ -6,7 +6,7 @@ RSS uses /proc on Linux and optional psutil elsewhere.
 """
 import argparse
 from collections import Counter
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 import json
 import os
 from pathlib import Path
@@ -65,7 +65,8 @@ def process(exe, env, stderr=None):
 
 
 class Run:
-    def __init__(self, exe, folder, owner, seed, steps, seconds):
+    def __init__(self, exe, folder, owner, seed, steps, seconds, age=0):
+        self.age = age
         self.exe = exe
         self.owner = owner
         self.seed = seed
@@ -81,12 +82,13 @@ class Run:
         self.samples = []
         self.started = monotonic()
         keys, data = folder / 'keys', folder / 'data'
-        if os.name != 'nt':
+        if not age and os.name != 'nt':
             for directory in (keys, data):
                 directory.mkdir(mode=0o700)
         journal = dict(LMX_TREE_JOURNAL_KEYS=str(keys), LMX_TREE_JOURNAL_DATA=str(data))
-        run([exe], env=dict(system_env(), LMX_TREE_MODE='journal-init', **journal),
-            check=True, timeout=30)
+        if not age:
+            run([exe], env=dict(system_env(), LMX_TREE_MODE='journal-init', **journal),
+                check=True, timeout=30)
         self.env = dict(system_env(), **journal, LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                         LMX_WWM_LOCAL='1', LMX_WWM_SERVICE='root', LMX_WWM_TOKEN=TOKENS['root'],
                         LMX_WWM_PEERS=','.join(f'{k}={TOKENS[k]}' for k in ACTORS),
@@ -98,8 +100,8 @@ class Run:
         if self.seconds and rss is None:
             raise RuntimeError('RSS unavailable. Install psutil for --seconds on this platform.')
         self.samples.append((elapsed, self.epoch, rss, self.receipts))
-        print(f't={elapsed:.1f}s {phase} epoch={self.epoch} rev={len(self.history)} '
-              f'rss_KiB={rss} requests={self.serial} receipts={self.receipts}/4096', flush=True)
+        print(f't={elapsed:.1f}s {phase} epoch={self.epoch} rev={self.age + len(self.history)} '
+              f'rss_KiB={rss} requests={self.serial} durable_ops={self.receipts}', flush=True)
         return rss
 
     def start(self):
@@ -128,16 +130,22 @@ class Run:
 
     def connect(self, stack):
         port = self.start()
-        created = call(port, TOKENS['root'], 'initial', 'create', profile='lmx',
-                       pageBytes=55, text=self.text())
-        same(created, self.text(), 0)
-        self.path = created['path']
+        self.original = self.text()
+        if self.age:
+            self.path = '0'
+            current = call(port, TOKENS['root'], 'aged', 'snapshot', path=self.path)
+            same(current, self.text(), self.age)
+        else:
+            created = call(port, TOKENS['root'], 'initial', 'create', profile='lmx',
+                           pageBytes=55, text=self.text())
+            same(created, self.text(), 0)
+            self.path = created['path']
         # The grant is in the document, not in the startup options. It must
         # survive every restart while both agents retain distinct permissions.
         grant = call(port, TOKENS['root'], 'grant', 'setRole', path=self.path,
                      subject='agent2', role='suggest')
         assert grant['ok'] and grant['mask'] == 9, grant
-        self.receipts = 2
+        self.receipts = 1 if self.age else 2
         self.wire = stack.enter_context(relay(port, seed=self.seed, random_faults=True))
         for who in ACTORS:
             mode = 'agent' if who in AGENTS else 'panel'
@@ -147,7 +155,7 @@ class Run:
             self.clients[who] = stack.enter_context(process(client_exe(self.exe), settings))
         for who in EDITORS:
             opened = self.ask(who, 'open')
-            same(opened, self.text(), 0)
+            same(opened, self.text(), self.age)
             self.cursors[who] = opened['cursor']
         self.verify()
         self.rights()
@@ -161,7 +169,7 @@ class Run:
     def ask(self, who, op, **fields):
         """Retain the exact input until the owner confirms it, even across a restart."""
         self.serial += 1
-        key = f'c{self.serial}'
+        key = f'Wsoak_{self.serial:012d}'
         if who in self.cursors:
             fields['cursor'] = self.cursors[who]
         else:
@@ -192,12 +200,12 @@ class Run:
                               self.child.poll(), self.wire.stats))
 
     def rights(self):
-        frame = self.ask('alice', 'presence', baseRevision=len(self.history), caret=0)
+        frame = self.ask('alice', 'presence', baseRevision=self.age+len(self.history), caret=0)
         masks = {row['name']: row['mask'] for row in frame['people']}
         assert masks == dict(alice=3, bob=3, agent=3, agent2=9), frame
 
     def verify(self):
-        text, rev = self.text(), len(self.history)
+        text, rev = self.text(), self.age+len(self.history)
         size = len(text.encode())
         for who in ACTORS:
             if who in EDITORS:
@@ -206,7 +214,7 @@ class Run:
             else:
                 notice = self.ask(who, 'watch', since=max(0, rev-1))
                 assert notice['revision'] == rev and notice['changed'] is bool(rev), notice
-                if rev:
+                if self.history:
                     assert notice['lastAuthor'] == self.history[-1][0], notice
             part = self.ask(who, 'fragment', beginByte=0, endByte=size)
             assert part['revision'] == rev and part['bytes'] == size, part
@@ -216,13 +224,13 @@ class Run:
     def change(self, number, who, restart):
         index = self.random.randrange(4)
         new = f'{who}{number:04d}' + self.random.choice('xyаб') * self.random.randint(1, 14)
-        patch = dict(baseRevision=number-1, text=new, **span(self.text(), self.values[index]))
+        patch = dict(baseRevision=self.age+number-1, text=new, **span(self.text(), self.values[index]))
         signer = who
         if who == 'agent2':
             offered = self.ask(who, 'propose', **patch)
             signer = self.random.choice(EDITORS)
             op = 'accept'
-            params = dict(baseRevision=number-1, proposalId=offered['proposalId'])
+            params = dict(baseRevision=self.age+number-1, proposalId=offered['proposalId'])
         else:
             op = 'patch' if who in AGENTS else 'edit'
             params = patch
@@ -233,7 +241,7 @@ class Run:
             self.wire.fail_next('drop_and_pause', op)
         confirmed = self.wire.stats['same_receipt']
         result = self.ask(signer, op, **params)
-        assert result['revision'] == number, (number, who, result)
+        assert result['revision'] == self.age+number, (number, who, result)
         if restart:
             assert self.wire.stats['same_receipt'] > confirmed
         self.counts[op] += 1
@@ -251,14 +259,20 @@ class Run:
         n = len(self.history)
         for skip in range(0, n+1, 100):
             page = self.ask('alice', 'revisions', skip=skip, limit=100)
-            assert page['revision'] == n
+            assert page['revision'] == self.age+n
             rows = page['revisions']
-            assert len(rows) == min(100, n + 1 - skip), (skip, rows)
+            assert len(rows) == min(100, self.age + n + 1 - skip), (skip, rows)
             for i, row in enumerate(rows):
                 rev = n - skip - i
-                assert row['revision'] == rev, row
-                if rev:
+                assert row['revision'] == self.age + rev, row
+                if rev > 0:
                     assert (row['author'], row['editor']) == self.history[rev-1], row
+                elif self.age + rev:
+                    assert row['author'] == row['editor'] == 'agent', row
+        if self.age:
+            first = self.ask('agent', 'version', revision=0)
+            assert first['text'] == self.original, first
+            print(f'PASS same document aged={self.age} through {self.age+n}, revision 0 intact', flush=True)
 
     def soak_tail(self, quiet):
         # Keep the last owner alive. Reads and heartbeats continue after writes
@@ -304,7 +318,7 @@ class Run:
             sleep(max(0, self.started + self.seconds - quiet - monotonic()))
             self.soak_tail(quiet)
         assert self.counts['restart'] == len(stops)
-        assert self.receipts == 4 + steps + self.counts['agent2']
+        assert self.receipts == 4 - bool(self.age) + steps + self.counts['agent2']
         assert self.wire.stats['duplicate_write'] and self.wire.stats['same_receipt']
         assert not self.wire.lost and not self.wire.forced
         print(f'PASS seed={self.seed} edits={steps} trace={self.trace:08x} '
@@ -315,6 +329,8 @@ class Run:
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('tree', type=Path)
+    cli.add_argument('--aged', type=Path, help='disposable copy of the T2 100000-edit journal, modified in place')
+    cli.add_argument('--age', type=int, default=100000, help='number of T2 revisions, even')
     cli.add_argument('--seed', type=int, default=35)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument('--steps', type=int)
@@ -326,12 +342,13 @@ def main():
         cli.error('use at least 10 seconds')
     seconds = args.seconds or 0
     steps = args.steps if args.steps is not None else (min(2400, max(8, seconds)) if seconds else 1000)
-    if not 8 <= steps <= 2400:
-        cli.error('use 8 to 2400 edits (4096 durable receipts per owner)')
+    if not 8 <= steps <= 100000:
+        cli.error('use 8 to 100000 edits')
     print(f'C1 seed={args.seed} steps={steps} minimum seconds={seconds}', flush=True)
-    with TemporaryDirectory() as folder, ExitStack() as stack:
+    fixture = nullcontext(args.aged.resolve()) if args.aged else TemporaryDirectory()
+    with fixture as folder, ExitStack() as stack:
         owner = stack.enter_context(ExitStack())
-        test = Run(args.tree.resolve(), Path(folder), owner, args.seed, steps, seconds)
+        test = Run(args.tree.resolve(), Path(folder), owner, args.seed, steps, seconds, args.age if args.aged else 0)
         test.connect(stack)
         test.play()
 

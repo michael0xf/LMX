@@ -124,9 +124,8 @@ MixJournal:
         load:
             if: State\reader = 0
                 return: 1
-            # One header, up to 1024 docs and 256 live cursors. Receipts
-            # and the following operations share the 4096 ledger slots.
-            if: s\parent != 0 || State\writer = 0 || State\rows < 0 || State\rows > 5377
+            # Receipt count no longer bounds the number of committed operations.
+            if: s\parent != 0 || State\writer = 0 || State\rows < 0
                 return: 0
             State\replay := 1
             i :int 0

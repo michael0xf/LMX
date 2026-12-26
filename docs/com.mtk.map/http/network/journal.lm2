@@ -1,3 +1,5 @@
+include: "<port_vault.h>"
+include: "<sodium/utils.h>"
 include: "<share/port_policy.h>"
 include: "<share/port_share.h>"
 include: "<stdio.h>"
@@ -22,6 +24,7 @@ TreeJournal:
             if: MixVault.start\open(keys data) = 0
                 return: 0
             MixJournal.setup\set(@(MixVault.log\append) @(MixVault.row\next) MixVault.scan\count())
+            MixHistory.setup\set(@(TreeJournal.page\store) @(TreeJournal.page\load))
             every :int 256
             config :@char c.getenv("LMX_TREE_COMPACT")
             if: config != 0
@@ -30,7 +33,7 @@ TreeJournal:
                 every := c.atoi(config)
                 if: every > 4096
                     return: 0
-            return: MixCheckpoint.setup\enable(@(MixVault.generation\begin) @(MixVault.generation\commit) every)
+            return: MixCheckpoint.setup\enable(@(MixVault.generation\begin) @(TreeJournal.switchFiles\commit) every)
     # A receipt changes on every file block, independently of document
     # revisions. Its private section shares the owner's journal directory.
     transfers:
@@ -43,3 +46,72 @@ TreeJournal:
                 return: 1
             c.fputs("Cannot open the transfer journal.\n" c.stderr)
             return: 0
+    # Immutable pages. The authenticated parent stores the exact nonce and
+    # length. A crash before the vault switch can leave an unreferenced
+    # file, never a reference to a partially written page.
+    page:
+        data :@char
+        return: @char
+        store:
+            size :size_t c.strlen(data)
+            if: size < 1U || size > 536870912U
+                return: 0
+            nonce :[24]byte
+            cipher :@byte (cast: (@byte) c.malloc(size + 16U))
+            file :[64]char
+            name :@char @file[0]
+            context :@byte (cast: (@byte) "wwm:page:1")
+            dir :int MixVault\State\data
+            ok :int MixSodium\field\seal(MixVault\State\key @nonce[0] (cast: (@byte) data) size context 10U cipher (size + 16U))
+            if: ok
+                c.sodium_bin2hex(name 49U @nonce[0] 24U)
+                c.snprintf(name + 48 16U ".%09d" (cast: (int) size))
+                fd :int c.mv_open(dir name 1 0)
+                ok := fd >= 0
+                if: ok
+                    ok := MixVault.bytes\write(fd cipher (cast: (int) size + 16U)) && c.mv_sync(fd) = 0 && c.mv_named(dir fd name)
+                    ok := c.mv_close(fd) = 0 && ok && c.mv_sync_dir(dir) = 0
+            c.free(cipher)
+            if: ok
+                return: c.strdup(name)
+            return: 0
+        load:
+            if: data = 0 || c.strlen(data) != 58U || data[48] != '.' || c.strspn(data + 49 "0123456789") != 9U
+                return: 0
+            n :int c.atoi(data + 49)
+            nonce :[24]byte
+            if: n <= 0 || n > 536870912 || c.sodium_hex2bin(@nonce[0] 24U data 48U 0 0 0) != 0
+                return: 0
+            fd :int c.mv_open(MixVault\State\data data 0 n + 16)
+            if: fd < 0
+                return: 0
+            size :size_t (cast: (size_t) n)
+            cipher :@byte (cast: (@byte) c.malloc(size + 16U))
+            ok :int cipher != 0 && MixVault.bytes\read(fd cipher n + 16)
+            ok := c.mv_close(fd) = 0 && ok
+            out :@char (cast: (@char) c.malloc(size + 1U))
+            context :@byte (cast: (@byte) "wwm:page:1")
+            ok := ok && MixSodium\field\open(MixVault\State\key @nonce[0] cipher (size + 16U) context 10U (cast: (@byte) out) size)
+            c.free(cipher)
+            if: ok
+                out[n] := 0
+                return: out
+            c.free(out)
+            return: 0
+    switchFiles:
+        return: int
+        commit:
+            if: MixVault.generation\commit() = 0
+                return: 0
+            # Only after publication may we retire the previous snapshot.
+            # A failed unlink merely leaves an unreachable encrypted file.
+            old :@c.cJSON (cast: (@c.cJSON) MixHistory\State\current)
+            MixHistory\State\current := MixHistory\State\pending
+            MixHistory\State\pending := 0
+            if: old != 0
+                ref :@c.cJSON old\child
+                while: ref != 0
+                    c.mv_discard(MixVault\State\data ref\valuestring)
+                    ref := ref\next
+                c.cJSON_Delete(old)
+            return: 1

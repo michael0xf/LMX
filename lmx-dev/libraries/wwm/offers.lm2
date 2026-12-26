@@ -25,11 +25,7 @@ MixOffers:
             span[0] := MixWire.number\read(offer "beginByte" -1)
             span[1] := span[0] + MixEdits.bytes\count(offer "before")
             base :int MixWire.number\read(offer "base" -1)
-            changes :@c.cJSON MixEdits.log\rows(doc)
-            row :@c.cJSON changes\child
-            while: row != 0 && MixWire.number\read(row "revision" 0) <= base
-                row := row\next
-            overlap :int MixEdits.range\follow(row span)
+            overlap :int MixHistory.span\project(doc base span)
             return: overlap || c.cJSON_IsTrue(MixWire.field\get(offer "withdrawn")) || MixAccess.gate\allowed(doc MixWire.string\read(offer "peer") "propose") = 0
     preview:
         doc :@Doc

@@ -1,0 +1,316 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# The authenticated checkpoint holds the newest page reference. Each page
+# owns its predecessor's reference. Reading never changes the live log.
+MixHistory:
+    import: @MapTypes
+    import: @layout
+    Transfer:
+        data :@char
+        return: @char
+    Access :: @Transfer
+    State:
+        writer :@ 0
+        scratch :@ 0
+        current :@ 0
+        pending :@ 0
+        reader :@ 0
+    ---
+    setup:
+        writer :@Access
+        reader :@Access
+        set:
+            State\writer := (cast: (@) writer)
+            State\reader := (cast: (@) reader)
+    blob:
+        data :@char
+        return: @char
+        put:
+            if: State\writer = 0
+                return: 0
+            writer :@Access (cast: (@Access) State\writer)
+            return: writer(data)
+        get:
+            if: State\reader = 0
+                return: 0
+            reader :@Access (cast: (@Access) State\reader)
+            return: reader(data)
+    page:
+        meta :@c.cJSON
+        return: @c.cJSON
+        open:
+            ref :@char MixWire.string\read(meta "older")
+            if: ref = 0
+                return: 0
+            raw :@char blob\get(ref)
+            if: raw = 0
+                return: 0
+            part :@c.cJSON c.cJSON_Parse(raw)
+            c.free(raw)
+            if: c.cJSON_IsArray(MixWire.field\get(part "edits")) = 0
+                c.cJSON_Delete(part)
+                return: 0
+            return: part
+    archive:
+        doc :@Doc
+        return: int
+        save:
+            meta :@c.cJSON (cast: (@c.cJSON) doc\collaboration)
+            if: meta = 0 || State\writer = 0
+                return: 1
+            edits :@c.cJSON MixWire.field\get(meta "edits")
+            remaining :int c.cJSON_GetArraySize(edits)
+            count :int MixWire.number\read(meta "archived" 0)
+            while: remaining >= 128
+                part :@c.cJSON c.cJSON_CreateObject()
+                rows :@c.cJSON c.cJSON_AddArrayToObject(part "edits")
+                prev :@char MixWire.string\read(meta "older")
+                if: rows = 0 || (prev != 0 && c.cJSON_AddStringToObject(part "older" prev) = 0)
+                    c.cJSON_Delete(part)
+                    return: 0
+                i :int 0
+                while: i < 64
+                    row :@c.cJSON c.cJSON_DetachItemFromArray(edits 0)
+                    if: row = 0 || link\push(doc row) = 0 || c.cJSON_AddItemToArray(rows row) = 0
+                        c.cJSON_Delete(part)
+                        return: 0
+                    i += 1
+                raw :@char c.cJSON_PrintUnformatted(part)
+                c.cJSON_Delete(part)
+                if: raw = 0
+                    return: 0
+                ref :@char blob\put(raw)
+                c.cJSON_free(raw)
+                if: ref = 0
+                    return: 0
+                count += i
+                remaining -= i
+                c.cJSON_DeleteItemFromObjectCaseSensitive(meta "older")
+                c.cJSON_DeleteItemFromObjectCaseSensitive(meta "archived")
+                ok :int c.cJSON_AddStringToObject(meta "older" ref) != 0 && c.cJSON_AddNumberToObject(meta "archived" count) != 0
+                c.free(ref)
+                if: ok = 0
+                    return: 0
+            return: 1
+    # Tail metadata belongs to the document. Only the cursor's decoded
+    # page is temporary, even when reading the very first revision.
+    count:
+        doc :@Doc
+        return: int
+        all:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            return: MixWire.number\read(meta "archived" 0) + c.cJSON_GetArraySize(MixEdits.log\rows(doc))
+    cursor:
+        doc :@Doc
+        holder :@@
+        skip :int
+        return: @c.cJSON
+        seek:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            rows :@c.cJSON MixEdits.log\rows(doc)
+            n :int c.cJSON_GetArraySize(rows)
+            while: skip >= n
+                skip -= n
+                part :@c.cJSON page\open(meta)
+                if: part = 0
+                    return: 0
+                c.cJSON_Delete((cast: (@c.cJSON) holder[0]))
+                holder[0] := (cast: (@) part)
+                meta := part
+                rows := MixWire.field\get(part "edits")
+                n := c.cJSON_GetArraySize(rows)
+                if: n != 64
+                    return: 0
+            return: c.cJSON_GetArrayItem(rows n - skip - 1)
+    advance:
+        doc :@Doc
+        holder :@@
+        row :@c.cJSON
+        return: @c.cJSON
+        prior:
+            meta :@c.cJSON (cast: (@c.cJSON) holder[0])
+            if: meta = 0
+                meta := MixPresence.document\meta(doc)
+            rows :@c.cJSON MixWire.field\get(meta "edits")
+            if: rows\child != row
+                return: row\prev
+            part :@c.cJSON page\open(meta)
+            c.cJSON_Delete((cast: (@c.cJSON) holder[0]))
+            holder[0] := (cast: (@) part)
+            if: part = 0
+                return: 0
+            rows := MixWire.field\get(part "edits")
+            if: c.cJSON_GetArraySize(rows) != 64
+                return: 0
+            head :@c.cJSON rows\child
+            return: head\prev
+    # Project a still-pending suggestion or personal undo across page
+    # boundaries. Walk back collecting only references, then replay the
+    # required splices oldest first. The usual path reads no pages.
+    span:
+        doc :@Doc
+        base :int
+        span :@int
+        return: int
+        project:
+            edits :@c.cJSON MixEdits.log\rows(doc)
+            n :int c.cJSON_GetArraySize(edits)
+            issue :int 0
+            if: base < doc\revision - n
+                refs :@c.cJSON c.cJSON_CreateArray()
+                if: refs = 0
+                    return: -1
+                issue := disk\follow(doc base span refs n)
+                c.cJSON_Delete(refs)
+                if: issue < 0
+                    return: -1
+            row :@c.cJSON edits\child
+            while: row != 0 && MixWire.number\read(row "revision" 0) <= base
+                row := row\next
+            return: MixEdits.range\follow(row span) || issue
+    disk:
+        doc :@Doc
+        base :int
+        span :@int
+        refs :@c.cJSON
+        n :int
+        return: int
+        follow:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            remaining :int doc\revision - n - base
+            pageData :@c.cJSON 0
+            if: remaining > MixWire.number\read(meta "archived" 0)
+                return: -1
+            while: remaining > 0
+                ref :@char MixWire.string\read(meta "older")
+                if: ref = 0 || c.cJSON_AddItemToArray(refs c.cJSON_CreateString(ref)) = 0
+                    c.cJSON_Delete(pageData)
+                    return: -1
+                next :@c.cJSON page\open(meta)
+                c.cJSON_Delete(pageData)
+                if: next = 0
+                    return: -1
+                pageData := next
+                meta := next
+                remaining -= 64
+            issue :int 0
+            head :@c.cJSON refs\child
+            link :@c.cJSON head\prev
+            while: link != 0
+                rows :@c.cJSON MixWire.field\get(pageData "edits")
+                if: c.cJSON_GetArraySize(rows) != 64
+                    c.cJSON_Delete(pageData)
+                    return: -1
+                row :@c.cJSON rows\child
+                while: row != 0 && MixWire.number\read(row "revision" 0) <= base
+                    row := row\next
+                if: MixEdits.range\follow(row span)
+                    issue := 1
+                c.cJSON_Delete(pageData)
+                if: link = head
+                    break
+                link := link\prev
+                raw :@char blob\get(link\valuestring)
+                if: raw = 0
+                    return: -1
+                pageData := c.cJSON_Parse(raw)
+                c.free(raw)
+                if: pageData = 0
+                    return: -1
+            return: issue
+    # Stack links are installed exactly when an unspent row leaves RAM.
+    # Popping an immutable row only moves its peer's checkpointed head.
+    # Redo has its own head and is discarded by a fresh edit of that peer.
+    heads:
+        doc :@Doc
+        peer :@char
+        create :int
+        return: @c.cJSON
+        get:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            users :@c.cJSON MixWire.field\get(meta "stacks")
+            if: users = 0 && create
+                users := c.cJSON_AddObjectToObject(meta "stacks")
+            user :@c.cJSON MixWire.field\get(users peer)
+            if: user = 0 && create
+                user := c.cJSON_AddObjectToObject(users peer)
+            return: user
+    label:
+        redo :int
+        return: @char
+        key:
+            if: redo
+                return: "redo"
+            return: "undo"
+    link:
+        doc :@Doc
+        row :@c.cJSON
+        return: int
+        push:
+            if: MixWire.field\get(row "spent") != 0
+                return: 1
+            who :@char MixWire.string\read(row "peer")
+            if: who = 0
+                return: 0
+            user :@c.cJSON heads\get(doc who 1)
+            key :@char label\key(c.cJSON_IsTrue(MixWire.field\get(row "inverse")))
+            previous :int MixWire.number\read(user key -1)
+            if: user = 0 || c.cJSON_AddNumberToObject(row "previous" previous) = 0
+                return: 0
+            c.cJSON_DeleteItemFromObjectCaseSensitive(user key)
+            return: c.cJSON_AddNumberToObject(user key MixWire.number\read(row "revision" -1)) != 0
+    stack:
+        doc :@Doc
+        peer :@char
+        target :@c.cJSON
+        commit:
+            if: target = 0
+                user :@c.cJSON heads\get(doc peer 0)
+                if: user != 0
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(user "redo")
+            else:
+                if: MixWire.field\get(target "previous") != 0
+                    saved :@c.cJSON heads\get(doc peer 0)
+                    key :@char label\key(c.cJSON_IsTrue(MixWire.field\get(target "inverse")))
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(saved key)
+                    if: c.cJSON_AddNumberToObject(saved key MixWire.number\read(target "previous" -1)) = 0
+                        c._Exit(6)
+    stackTop:
+        doc :@Doc
+        peer :@char
+        redo :int
+        return: @c.cJSON
+        find:
+            user :@c.cJSON heads\get(doc peer 0)
+            rev :int MixWire.number\read(user label\key(redo) -1)
+            if: rev < 0
+                return: 0
+            part :@c.cJSON 0
+            row :@c.cJSON cursor\seek(doc (cast: (@@) @part) doc\revision - rev)
+            c.cJSON_Delete((cast: (@c.cJSON) State\scratch))
+            State\scratch := (cast: (@) part)
+            if: row = 0 || MixWire.number\read(row "revision" -1) != rev || MixWire.field\get(row "previous") = 0
+                if: part = 0
+                    part := c.cJSON_CreateObject()
+                    State\scratch := (cast: (@) part)
+                return: part
+            return: row
+    # Only oversized checkpoint rows are superseded. History page files
+    # remain reachable through the predecessor chain, never on these lists.
+    snapshot:
+        ref :@char
+        writing :int
+        return: int
+        remember:
+            items :@c.cJSON (cast: (@c.cJSON) State\current)
+            if: writing
+                items := (cast: (@c.cJSON) State\pending)
+            if: items = 0
+                items := c.cJSON_CreateArray()
+                if: writing
+                    State\pending := (cast: (@) items)
+                else:
+                    State\current := (cast: (@) items)
+            return: items != 0 && c.cJSON_AddItemToArray(items c.cJSON_CreateString(ref))

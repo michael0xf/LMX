@@ -7,6 +7,7 @@ here=$(cd "$(dirname "$0")" && pwd -P)
 mkdir "$3"
 out=$(cd "$3" && pwd -P)
 mkdir "$out/Left" "$out/Right" "$out/bin"
+printf "%s\n" mix-probe > "$out/probe.txt"
 cp "$here"/../../layout.lmx "$here"/../../menus.lmx "$out/Left/"
 cp "$here"/../../example.lmx "$out/Right/"
 # Reuse the exact two-pixel decoder fixtures, including one truncated PNG.

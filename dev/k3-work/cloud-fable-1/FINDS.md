@@ -4,8 +4,19 @@
 
 | № | Дата | Ядро | Что расходится | Путь, который ошибся | Программа | Письмо |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 26.12.2026 | 222 | Локальный массив, объявленный значением массива-поля (`r :[]int Box\xs`), в скомпилированной программе читает мусор: ответ меняется от запуска к запуску. Ожидается 30201, интерпретатор даёт 30201. | `c`, `gc` (переводчик) | [finds/f1_local_array_from_field.lm2](finds/f1_local_array_from_field.lm2) | 26.12, 12:25 |
+| 2 | 26.12.2026 | 222 | Индекс после пути в скобках, `(Box\xs)[0]`: переводчик пишет C, который не собирают ни TinyCC, ни gcc («invalid operands to binary * (have 'KernelLmx' and 'int')»). Без скобок, `Box\xs[0]`, он отказывает словами «This kind of path step is not written yet». | переводчик | [finds/f2_index_of_bracketed_path.lm2](finds/f2_index_of_bracketed_path.lm2) | 26.12, 12:25 |
+| 3 | 26.12.2026 | 222 | Интерпретатор отказывает в присваивании массива-поля локальному массиву того же типа, `r := Box\xs`: «the conversion table has no route from the TYPE of the value to the TYPE of the place». Книга: «`u := b` copies three elements». | `i`, `gi` (интерпретатор) | [finds/f3_array_assign_from_field_interpreted.lm2](finds/f3_array_assign_from_field_interpreted.lm2) | 26.12, 12:25 |
 
-Пока пусто.
+Находки 1–3 сделаны пробами руками при подготовке второй ступени, начального числа у них нет. Генератор второй ступени обязан находить их сам.
+
+## Повторены известные ошибки 222 (письмо opus от 26.12, 11:09)
+
+| Ошибка | Что показала проба |
+| --- | --- |
+| `Box\xs := x`, оба `[]int` | Путь `c`: поле не изменилось (30201 вместо 211308). Интерпретатор даёт 211308. |
+| `q\xs := x` через `q :@Box`, источник из 16 элементов, поле из трёх | Путь `c`: `q\xs[5]` читает 89, то есть скопировано всё; программа затем падает с Segmentation fault. |
+| `length(Grid\columns)` | Путь `c`: 2 (число полей `Grid`) вместо 5. Интерпретатор отказывает словами «a length of what is no Array and no pointer to a Structure is not interpreted yet». |
 
 ## Прогоны без расхождений
 

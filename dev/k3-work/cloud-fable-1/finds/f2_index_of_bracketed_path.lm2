@@ -1,0 +1,11 @@
+include: "<stdio.h>"
+Box:
+    a :int 5
+    xs :[]int [1 2 3]
+    b :int 7
+F2:
+    return: int
+    run:
+        c.printf("%d\n" (Box\xs)[0] + (Box\xs)[1] * 100)
+        return: 0
+F2\run()

@@ -1,0 +1,12 @@
+include: "<stdio.h>"
+Box:
+    a :int 5
+    xs :[]int [1 2 3]
+    b :int 7
+F1:
+    return: int
+    run:
+        r :[]int Box\xs
+        c.printf("%d\n" r[0] + r[1] * 100 + r[2] * 10000)
+        return: 0
+F1\run()

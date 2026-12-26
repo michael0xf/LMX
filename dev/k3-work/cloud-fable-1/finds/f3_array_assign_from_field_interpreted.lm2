@@ -1,0 +1,30 @@
+include: "<stdio.h>"
+Box:
+    a :int 5
+    xs :[]int [1 2 3]
+    b :int 7
+Out:
+    r :int 0
+    done :int 0
+Ask:
+    k :int
+    take:
+        r :[]int [0 0 0]
+        r := Box\xs
+        Out\r := r[0] + r[1] * 100 + r[2] * 10000
+        Out\done := 1
+F3:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        F3\turns := F3\turns + 1
+        if: F3\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: F3\turns < 400 && Out\done = 0
+            sys.endturn()
+        c.printf("%d\n" Out\r)
+        return: 0
+F3\go()

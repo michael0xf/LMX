@@ -7,6 +7,17 @@ include: "<string.h>"
 # the random numbers is one ulonglong of the caller.
 Spoil:
     import: @layout
+    word_or:
+        name :@char
+        otherwise :ulonglong
+        return: ulonglong
+        # the number that a word of the environment holds
+        number:
+            word :@char Platform\name\environment(name)
+            if: word = 0
+                return: otherwise
+            return: c.strtoull(word 0 10)
+    ---
     # splitmix64 (public domain, Sebastiano Vigna), all of it in ulonglong, where every operation wraps
     random:
         seed :@ulonglong

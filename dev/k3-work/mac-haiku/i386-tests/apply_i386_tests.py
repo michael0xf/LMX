@@ -38,6 +38,7 @@ EDITS = [
      "                    room += sizeof(@)\n"),
     ("T6", "stack_left.lm2",
      "            if: top - low < 1000U\n",
+     "            # the language promises that the call stack is used, not how much: one return address a level is the least a machine can do\n"
      "            if: top - low < 20U * sizeof(@)\n"),
 ]
 

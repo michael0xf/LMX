@@ -1,0 +1,293 @@
+--- a/docs/spec/L1_spec_en.md
++++ b/docs/spec/L1_spec_en.md
+@@ -73,7 +73,7 @@
+ <a id="interpretable-tree"></a>
+ ### 3.1. Tree projection
+ 
+-Lowering preserves the graph for the walker and `sys.toLmx`. A graph field can be selected by position or through the common name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
++Lowering preserves the graph for the walker and `sys.toLmx`. A graph field can be selected by position or through the arena's name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
+ 
+ An unresolved numeric atom retains its typed spelling, including any suffix, and its own name in the clean graph; it is not made into a ready `double` in advance. When a place's TYPE is known, the spelling fills its value directly at that TYPE's precision: `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. A ready value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules without being reparsed from its spelling. A built-in computation can give its ready result a canonical name, such as `4` for `2 + 2`. In `Numbers: 7 7`, `(i)name` selects duplicate names; `7` and `0x7` remain distinct names.
+ 
+--- a/docs/spec/LMX_semantics.en.md
++++ b/docs/spec/LMX_semantics.en.md
+@@ -384,7 +384,7 @@
+ 
+ An empty string key, a name consisting of two backticks and the absence of a name are distinct cases. NUL in a name is rejected before lookup or publication. Details and examples appear under [identifiers and string keys](reference/field-name-keys.md#key-bytes).
+ 
+-A system method can obtain a name from a known value address through the common value-address-to-name table. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
++A system method can obtain a name from a known value address through the value-address-to-name table of the arena that holds the value. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
+ 
+ A pointer variable and its target have distinct value addresses. In `ptr :@Struct @Struct`, the pointer variable's value address carries the name `ptr`, while the target body's address carries the name `Struct`. Two separately named pointer variables may hold the same target address. Two Structure storage slots holding the same value address observe that value's same name. The table retrieves the name directly from the known value address; selecting one occurrence among repeated references still requires the containing Structure and, when ambiguous, an occurrence number. A named dense pointer element likewise uses its own element address for its name, not the address of its pointee.
+ 
+@@ -413,9 +413,9 @@
+ <a id="primitive-declaration-is-the-element"></a>
+ ### Paths to single values and declaration groups
+ 
+-A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the common `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
++A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the arena's `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
+ 
+-The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
++The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+ 
+ The complete computation in `x :int f()` is retained. Reading its source record through an [explicit path](#path-reads-no-execution) does not itself run `f()`. An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails; a formal record without a default is not a finished value.
+ 
+@@ -447,7 +447,7 @@
+ 
+ Identical spellings use one shared string with a stable address. This string is **canonical**; finding or adding the shared string is called **interning**. Interning takes place at parsing, loading, `sys.fromLmx` and external-region attachment boundaries. Within one context, names can be compared by these string addresses.
+ 
+-The common name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
++The arena's name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
+ 
+ All names—heads, fields, arguments, paths, failures and operators—share one representation without separate numeric codes. Graph copying transfers the names of copied addresses and interns their spellings in the receiving context. Anonymous values need no synthetic names.
+ 
+@@ -486,7 +486,7 @@
+ 
+ A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and composition, without hidden search over argument readings. Suitability checking does not execute it; a conversion action performs the selected call. Same-named ordinary Structure definitions remain separate and require explicit occurrence selection; same-level declarations remain separate; when several candidates share a name, an explicit `(i)` is required and bare-name selection is ambiguous. Within one merge a later admitted model-field replacement writes the corresponding model slot. A table's explicit row-selection policy is separate from lexical declarations. [Tables](#registries).
+ 
+-The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
++The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
+ 
+ <a id="conversion-context"></a>
+ ## 6. Shared types and primitive conversions
+--- a/docs/spec/LMX_semantics.ru.md
++++ b/docs/spec/LMX_semantics.ru.md
+@@ -385,7 +385,7 @@
+ 
+ Пустой строковый ключ, имя из двух обратных кавычек и отсутствие имени — разные случаи. Байт NUL в имени отвергается до поиска или публикации. Подробности и примеры собраны в разделе [идентификаторов и строковых ключей](reference/field-name-keys.md#key-bytes).
+ 
+-Системный метод может получить имя по известному адресу значения из общей таблицы «адрес значения → имя». Если дан слот storage графа, сначала читается хранимый в нём адрес значения. Для обратного поиска нужно указать область, поскольку одно имя встречается в разных местах дерева. При компиляции граф заносится в каталог, где поиск возвращает все совпадения. [Каталог графа](#edit-api-catalogue).
++Системный метод может получить имя по известному адресу значения из таблицы «адрес значения → имя» той арены, где лежит значение. Если дан слот storage графа, сначала читается хранимый в нём адрес значения. Для обратного поиска нужно указать область, поскольку одно имя встречается в разных местах дерева. При компиляции граф заносится в каталог, где поиск возвращает все совпадения. [Каталог графа](#edit-api-catalogue).
+ 
+ Указательная переменная и её цель имеют разные адреса значений. В `ptr :@Struct @Struct` адрес value переменной связан с именем `ptr`, а адрес тела цели — с именем `Struct`. Две отдельно именованные указательные переменные могут хранить один адрес цели. Два слота storage Structure, содержащие один адрес значения, наблюдают одно и то же имя этого значения. Таблица получает имя непосредственно по известному адресу значения; для выбора одного вхождения среди повторных ссылок по-прежнему нужны содержащая Structure и, при неоднозначности, номер вхождения. Именованный плотный указательный элемент также использует для имени собственный адрес элемента, а не адрес цели указателя.
+ 
+@@ -414,9 +414,9 @@
+ <a id="primitive-declaration-is-the-element"></a>
+ ### Путь к одиночному значению и к группе объявлений
+ 
+-Одиночное `S: x :int 10` сохраняет именованную запись `{int 10}` непосредственно под S; путь к значению — `S\x`. Имя `x` находится в общей таблице `address → name`. В `storage` S находится указатель на значение; промежуточного поля `int` нет.
++Одиночное `S: x :int 10` сохраняет именованную запись `{int 10}` непосредственно под S; путь к значению — `S\x`. Имя `x` находится в таблице `address → name` арены. В `storage` S находится указатель на значение; промежуточного поля `int` нет.
+ 
+-Группа `S: int: x := 10, y := 20` сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же общей таблицы. Пути — `S\int\x` и `S\int\y`. Повторные группы типа выбираются как обычные повторные поля, например `S\(1)int\x`.
++Группа `S: int: x := 10, y := 20` сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же таблицы. Пути — `S\int\x` и `S\int\y`. Повторные группы типа выбираются как обычные повторные поля, например `S\(1)int\x`.
+ 
+ У `x :int f()` сохраняется целое вычисление. Чтение исходной записи через [явный путь](#path-reads-no-execution) само не запускает `f()`. При заполнении места вызова фактический аргумент подавляет умолчание. Если обязательное место не удаётся заполнить по общим правилам, вызов ошибочен; запись формала без умолчания не является готовым значением.
+ 
+@@ -448,7 +448,7 @@
+ 
+ Одинаковые написания используют одну общую строку со стабильным адресом. Такая строка называется **канонической**, а поиск или добавление общей строки — **интернированием**. Оно выполняется при разборе, загрузке, `sys.fromLmx` и присоединении внешних областей. В одном контексте имена можно сравнивать по адресам этих строк.
+ 
+-Общая таблица имён связывает адрес значения с каноническим написанием простого имени или с частями составной головы. Она же хранит имена [числовых литералов](#primitive-graph-values). При смене адреса значения в storage выбирается имя новой цели; отдельного имени слота для переноса или сохранения нет. Обходчик узнаёт простую голову по её каноническому указателю, составная голова разрешается общим механизмом выражений. Транслятор получает тот же граф.
++Таблица имён арены связывает адрес значения с каноническим написанием простого имени или с частями составной головы. Она же хранит имена [числовых литералов](#primitive-graph-values). При смене адреса значения в storage выбирается имя новой цели; отдельного имени слота для переноса или сохранения нет. Обходчик узнаёт простую голову по её каноническому указателю, составная голова разрешается общим механизмом выражений. Транслятор получает тот же граф.
+ 
+ Все имена — голов, полей, аргументов, путей, отказов и операторов — имеют одно представление без отдельных числовых кодов. При копировании графа переносятся имена скопированных адресов, а написания интернируются в принимающем контексте. Анонимным значениям искусственные имена не нужны.
+ 
+@@ -487,7 +487,7 @@
+ 
+ Преобразователь — явно выбранное принимающее выражение. Ключ поступает из явных описаний и композиции без скрытого перебора чтений аргументов. Проверка пригодности не исполняет его; действие преобразования выполняет выбранный вызов. Граф хранит одноимённые вхождения по порядку. Их можно выбрать явным индексом. Повторные объявления переменных на одном уровне остаются раздельными; если имя встречается в рассматриваемом наборе несколько раз, при выборе требуется `(i)`, а имя без номера неоднозначно. Внутри одного merge поздняя допущенная замена поля модели записывает соответствующий слот модели. Явная политика выбора строк таблицы отличается от правил лексических объявлений. [Таблицы](#registries).
+ 
+-Встроенное преобразование между целыми типами сохраняет младшие разряды значения и не отказывает, как в JVM: `u16(255) → u8` даёт 255, а `u16(256) → u8` даёт 0. Преобразователь программы может проверить диапазон и отказать. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
++Встроенное преобразование между целыми типами сохраняет младшие разряды значения и не отказывает, как в JVM: `u16(255) → u8` даёт 255, а `u16(256) → u8` даёт 0. Преобразование в `bool` к ним не относится: ноль даёт 0, любое другое значение — 1. Преобразователь программы может проверить диапазон и отказать. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
+ 
+ <a id="conversion-context"></a>
+ ## 6. Общие типы и преобразования примитивов
+--- a/docs/spec/LMX_semantics_guide.en.md
++++ b/docs/spec/LMX_semantics_guide.en.md
+@@ -35,7 +35,7 @@
+ 
+ Assume `show` takes one `int`. `Sample\step` already holds `{int 4}`. Inside `run` the second four is ready too. The call to `show` and addition involving the variable `step` await execution. In `step := 2 + 2` the builder would prepare the right operand and the write to `step` would occur when execution reached the assignment.
+ 
+-In `Numbers: 7 0x7` the numbers are equal but their names differ. The common name table associates `7` with the first slot and `0x7` with the second. This makes a number accessible by position and by name. In `Numbers: 7 7` an occurrence index distinguishes the two. The declared field `step` keeps its own name. [Graph leaves](LMX_semantics.en.md#primitive-graph-values).
++In `Numbers: 7 0x7` the numbers are equal but their names differ. The arena's name table associates `7` with the first slot and `0x7` with the second. This makes a number accessible by position and by name. In `Numbers: 7 7` an occurrence index distinguishes the two. The declared field `step` keeps its own name. [Graph leaves](LMX_semantics.en.md#primitive-graph-values).
+ 
+ During a call, its local values and bindings form a **namespace**. Computations and result acceptance use these places. Explicit operations change the source graph; a new activation does not create a hidden copy of it. An explicit `copy` or `merge` result remains an ordinary program value.
+ 
+@@ -137,7 +137,7 @@
+ int: a := 1, b := 2
+ ```
+ 
+-The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the common `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
++The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+ 
+ ```lmx
+ Counter:
+--- a/docs/spec/LMX_semantics_guide.ru.md
++++ b/docs/spec/LMX_semantics_guide.ru.md
+@@ -35,7 +35,7 @@
+ 
+ Пусть `show` принимает один `int`. В `Sample\step` уже лежит `{int 4}`. В теле `run` готова вторая четвёрка. Сам вызов `show` и сложение с переменной `step` ждут исполнения. В `step := 2 + 2` построитель подготовил бы правую часть, а запись в `step` выполнилась бы при достижении присваивания.
+ 
+-У `Numbers: 7 0x7` значения численно равны, а имена разные. В общей таблице имён первому слоту соответствует `7`, второму — `0x7`. Так число доступно и по позиции, и по имени. Для повтора `Numbers: 7 7` применяют номер вхождения. У именованного поля `step` сохраняется собственное имя. [Как устроены листья графа](LMX_semantics.ru.md#primitive-graph-values).
++У `Numbers: 7 0x7` значения численно равны, а имена разные. В таблице имён арены первому слоту соответствует `7`, второму — `0x7`. Так число доступно и по позиции, и по имени. Для повтора `Numbers: 7 7` применяют номер вхождения. У именованного поля `step` сохраняется собственное имя. [Как устроены листья графа](LMX_semantics.ru.md#primitive-graph-values).
+ 
+ Во время вызова его локальные значения и связывания образуют **пространство имён**, или namespace. Вычисления и приём результатов работают с этими местами. Исходный граф меняется явными операциями; новая активация не создаёт его скрытую копию. Явный результат `copy` или `merge` остаётся обычным значением программы.
+ 
+@@ -137,7 +137,7 @@
+ int: a := 1, b := 2
+ ```
+ 
+-Первая запись объявляет одно место x. Вторая оставляет две переменные в группе типа int. В графе x является прямым именованным полем, а группа int — плотным `[2]int`, где a и b названы через общую таблицу `address → name`. При исполнении имена группы доступны кадру по обычным правилам видимости.
++Первая запись объявляет одно место x. Вторая оставляет две переменные в группе типа int. В графе x является прямым именованным полем, а группа int — плотным `[2]int`, где a и b названы через таблицу `address → name` арены. При исполнении имена группы доступны кадру по обычным правилам видимости.
+ 
+ ```lmx
+ Counter:
+@@ -554,7 +554,7 @@
+ selected :int S\(i)field
+ ```
+ 
+-В `S` два непосредственных поля `field`, между ними литерал `7`. `S\(0)field` даёт 10, `S\(i)field` при `i = 1` — 20. В `S\(nextIndex())field` номер вхождения вычисляется один раз. Литералы тоже имеют имена в общей таблице address → name; их наличие не меняет счёт одноимённых field.
++В `S` два непосредственных поля `field`, между ними литерал `7`. `S\(0)field` даёт 10, `S\(i)field` при `i = 1` — 20. В `S\(nextIndex())field` номер вхождения вычисляется один раз. Литералы тоже имеют имена в таблице address → name арены; их наличие не меняет счёт одноимённых field.
+ 
+ ```lmx
+ D :@ (
+--- a/docs/spec/TYPE_DECLARATION_FORMS.md
++++ b/docs/spec/TYPE_DECLARATION_FORMS.md
+@@ -8,7 +8,7 @@
+ int: a := 1, b := 2
+ ```
+ 
+-A grouped primitive declaration is a dense named array: `int: a := 1, b := 2` is `[2]int` with contiguous values, and names in the common `address → name` table. Paths retain the group, for example `S\int\a`. `T: a := 1, b := 2` follows the same rule after resolving `T`.
++A grouped primitive declaration is a dense named array: `int: a := 1, b := 2` is `[2]int` with contiguous values, and names in the arena's `address → name` table. Paths retain the group, for example `S\int\a`. `T: a := 1, b := 2` follows the same rule after resolving `T`.
+ 
+ Ordinary user Structures do not declare variables of their own type. Use `lmx` and typed pointers for structural values. Direct children of `case` are branch Structures even when their heads are primitive type names. Repeated declarations are allowed; once a same-level name repeats, use `(number)name` for an unambiguous occurrence.
+ 
+@@ -131,7 +131,7 @@
+ <a id="initializer-literals"></a>
+ ### Numeric literals in a typed initializer
+ 
+-An unresolved numeric operand remains a typed spelling in the clean graph, including any suffix; it is not preconverted to a machine `double`. A free numeral keeps its full spelling as its name, so `7` and `0x7` remain distinct. The common `address → name` table associates completed value addresses with names, not parent storage slots. When a receiving place is known, its TYPE directly determines how the source spelling fills its value: `x :ldouble 0.1` is read at `ldouble` precision, without an intermediate `double` or second rounding. The suffixes in `0.1f` and `0.1L` remain present and select `float` or `ldouble` when obtaining a value. A ready numeric value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules. Known built-in expressions still fold: standalone `2 + 2` is a value named `4`; in `x :int (2 + 2)` the initialized place `x` keeps its name. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
++An unresolved numeric operand remains a typed spelling in the clean graph, including any suffix; it is not preconverted to a machine `double`. A free numeral keeps its full spelling as its name, so `7` and `0x7` remain distinct. The arena's `address → name` table associates completed value addresses with names, not parent storage slots. When a receiving place is known, its TYPE directly determines how the source spelling fills its value: `x :ldouble 0.1` is read at `ldouble` precision, without an intermediate `double` or second rounding. The suffixes in `0.1f` and `0.1L` remain present and select `float` or `ldouble` when obtaining a value. A ready numeric value keeps its actual TYPE and follows ordinary admission and explicit-conversion rules. Known built-in expressions still fold: standalone `2 + 2` is a value named `4`; in `x :int (2 + 2)` the initialized place `x` keeps its name. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
+ 
+ In a typed Array initializer, the complete left requirement supplies the element type.
+ 
+--- a/docs/spec/kernel-implementation.en.md
++++ b/docs/spec/kernel-implementation.en.md
+@@ -191,7 +191,7 @@
+ 
+ There are three storage cases.
+ 
+-1. A word carrying only a name needs a single TypeRef. A declaration without a value also has `sizeof(value) = 0`, but every such atom still receives its own record address; equal absence types do not share one named record. The common value-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
++1. A word carrying only a name needs a single TypeRef. A declaration without a value also has `sizeof(value) = 0`, but every such atom still receives its own record address; equal absence types do not share one named record. The arena's value-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
+ 2. A finished primitive in a declaration, assignment or argument occupies `value`. The leaf in `i :int 5` has name `i` and record `{int 5}`. A number that remains an unresolved operand retains its typed spelling and exact name; it is not replaced in advance by a ready `double`. When the receiving place is known, the builder fills its `value` directly at the place's TYPE precision: `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. The suffixes `0.1f` and `0.1L` are retained; a ready value is not reread from text and keeps its actual TYPE.
+ 3. LMX Structures themselves, of every kind, custom ones and arrays included; the contents of `value` depend
+    on the `type` field of the `{type value}` record and how the arena is organized, as described above.
+@@ -841,7 +841,7 @@
+ 
+ ### 5.1. Address to name
+ 
+-The common `{address, name}` table associates value addresses with canonical name strings. For a Structure field, the key is the value address stored in its slot, not the address of the slot. A named dense element, including a pointer element of `[]@`, uses its own element address, not its pointee. This covers direct declarations, grouped dense declarations, source descriptions without a value and numeric literals without a second name table. Ordinary writes to a named value keep its address and name. Replacing a raw pointer in Structure storage instead selects another value and that value's name. Copying the stored address shares the existing name; a builder or deep-copy operation explicitly binds the name when it creates a new record. Releasing one alias does not remove the name of a value that remains live.
++The arena's `{address, name}` table associates value addresses with canonical name strings. For a Structure field, the key is the value address stored in its slot, not the address of the slot. A named dense element, including a pointer element of `[]@`, uses its own element address, not its pointee. This covers direct declarations, grouped dense declarations, source descriptions without a value and numeric literals without a second name table. Ordinary writes to a named value keep its address and name. Replacing a raw pointer in Structure storage instead selects another value and that value's name. Copying the stored address shares the existing name; a builder or deep-copy operation explicitly binds the name when it creates a new record. Releasing one alias does not remove the name of a value that remains live.
+ 
+ <a id="names-not-at-execution"></a>
+ The value-address-to-name table supports name resolution, field selection and graph output. The interpreter compares canonical name pointers. Once a name is resolved, data access needs only addresses and indexes. Where the translator knows the Structure, native L2 performs no name lookup; a step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. A system method retrieves the name for a known address. Searching the compilation catalogue by name returns all matching occurrences.
+--- a/docs/spec/kernel-implementation.ru.md
++++ b/docs/spec/kernel-implementation.ru.md
+@@ -179,7 +179,7 @@
+ 
+ В графе есть три случая хранения.
+ 
+-1. Слово, у которого есть только имя, обходится одним TypeRef. У объявления без значения тоже `sizeof(value) = 0`, но каждому такому атому выделяется отдельный адрес записи; одинаковый тип отсутствия не объединяет именованные записи. Все имена хранятся в общей таблице «адрес значения → имя». Повторные написания используют один канонический адрес строки. Скобки и разделители имён не получают.
++1. Слово, у которого есть только имя, обходится одним TypeRef. У объявления без значения тоже `sizeof(value) = 0`, но каждому такому атому выделяется отдельный адрес записи; одинаковый тип отсутствия не объединяет именованные записи. Все имена хранятся в таблице «адрес значения → имя» арены. Повторные написания используют один канонический адрес строки. Скобки и разделители имён не получают.
+ 2. Готовый примитив в объявлении, присваивании или аргументе хранится в `value`. Лист `i :int 5` имеет имя `i` и запись `{int 5}`. Число, оставшееся неразрешённым операндом, сохраняет типизированное написание и точное имя; его не заменяют заранее готовым значением `double`. Если принимающее место уже известно, построитель напрямую заполняет его `value` по TYPE места: `x :ldouble 0.1` получает значение с точностью `ldouble`, без промежуточного `double` и второго округления. Суффиксы `0.1f` и `0.1L` сохраняются; готовое значение не перечитывается из строки и сохраняет фактический TYPE.
+ 3. Сами Structure LMX всех видов, в том числе пользовательские и массивы; конкретное содержимое `value`
+    определяется полем `type` записи `{type value}` и способом устройства арены, как описано выше.
+@@ -805,7 +805,7 @@
+ 
+ ### 5.1. От адреса к имени
+ 
+-Общая таблица `{address, name}` связывает адреса значений с каноническими строками имён. Для поля Structure ключом служит адрес значения, хранимый в слоте, а не адрес слота. Именованный плотный элемент, включая указательный элемент `[]@`, использует собственный адрес элемента, а не адрес его цели. Это охватывает одиночные и групповые объявления, исходные описания без значения и числовые литералы без второй таблицы имён. Обычная запись в именованное значение сохраняет его адрес и имя. Сырая замена указателя в storage Structure выбирает другое значение и его имя. Копирование хранимого адреса разделяет существующее имя; построитель или глубокое копирование явно связывает имя при создании новой записи. Удаление одной ссылки не удаляет имя остающегося живым значения.
++Таблица `{address, name}` арены связывает адреса значений с каноническими строками имён. Для поля Structure ключом служит адрес значения, хранимый в слоте, а не адрес слота. Именованный плотный элемент, включая указательный элемент `[]@`, использует собственный адрес элемента, а не адрес его цели. Это охватывает одиночные и групповые объявления, исходные описания без значения и числовые литералы без второй таблицы имён. Обычная запись в именованное значение сохраняет его адрес и имя. Сырая замена указателя в storage Structure выбирает другое значение и его имя. Копирование хранимого адреса разделяет существующее имя; построитель или глубокое копирование явно связывает имя при создании новой записи. Удаление одной ссылки не удаляет имя остающегося живым значения.
+ 
+ <a id="names-not-at-execution"></a>
+ Таблица `{адрес значения → имя}` позволяет разрешать имена, выбирать поля и выводить граф как текст. Интерпретатор сопоставляет канонические адреса имён. После разрешения имени для доступа к данным достаточно адреса и индекса. Там, где Structure известна транслятору, нативный L2 имён не ищет; шаг по имени через место, Structure которого становится известна только при исполнении, находит поле один раз, сравнивая адреса имён, и дальше использует найденный адрес. Системный метод получает имя по известному адресу. Поиск в каталоге компиляции по имени возвращает все совпадения.
+--- a/docs/spec/reference/field-name-keys.md
++++ b/docs/spec/reference/field-name-keys.md
+@@ -29,7 +29,7 @@
+ 
+ Путь `S\x` читает `11`, а `` S\`x` `` читает `22`. Если записать `33` во второе поле, первое сохраняет `11`. Для такого различения достаточно существующего представления имени в графе.
+ 
+-Для допустимых имён действует одно сравнение по длине и байтам, с сохранением регистра и без нормализации Unicode. Общая таблица `address → name` связывает именуемый адрес с этими байтами. При подготовке кода имя разрешается в адрес; нативный L2 не выполняет повторного поиска имени при обычном обращении. Отдельный постоянный индекс имён или таблица позиций литералов не вводится. Идентификатору не нужен признак «был в кавычках». Встроенные, пользовательские и импортированные имена проходят через ту же границу.
++Для допустимых имён действует одно сравнение по длине и байтам, с сохранением регистра и без нормализации Unicode. Таблица `address → name` арены связывает именуемый адрес с этими байтами. При подготовке кода имя разрешается в адрес; нативный L2 не выполняет повторного поиска имени при обычном обращении. Отдельный постоянный индекс имён или таблица позиций литералов не вводится. Идентификатору не нужен признак «был в кавычках». Встроенные, пользовательские и импортированные имена проходят через ту же границу.
+ 
+ ## Где используется ключ
+ 
+--- a/provenance/semantics-book.md
++++ b/provenance/semantics-book.md
+@@ -642,7 +642,7 @@
+ 
+ Пустой строковый ключ, имя из двух обратных кавычек и отсутствие имени — разные случаи. Байт NUL в имени отвергается до поиска или публикации. Подробности и примеры собраны в разделе [идентификаторов и строковых ключей](reference/field-name-keys.md#key-bytes).
+ 
+-Системный метод может получить имя по известному адресу значения из общей таблицы «адрес значения → имя». Если дан слот storage графа, сначала читается хранимый в нём адрес значения. Для обратного поиска нужно указать область, поскольку одно имя встречается в разных местах дерева. При компиляции граф заносится в каталог, где поиск возвращает все совпадения. [Каталог графа](#edit-api-catalogue).
++Системный метод может получить имя по известному адресу значения из таблицы «адрес значения → имя» той арены, где лежит значение. Если дан слот storage графа, сначала читается хранимый в нём адрес значения. Для обратного поиска нужно указать область, поскольку одно имя встречается в разных местах дерева. При компиляции граф заносится в каталог, где поиск возвращает все совпадения. [Каталог графа](#edit-api-catalogue).
+ 
+ Указательная переменная и её цель имеют разные адреса значений. В `ptr :@Struct @Struct` адрес value переменной связан с именем `ptr`, а адрес тела цели — с именем `Struct`. Две отдельно именованные указательные переменные могут хранить один адрес цели. Два слота storage Structure, содержащие один адрес значения, наблюдают одно и то же имя этого значения. Таблица получает имя непосредственно по известному адресу значения; для выбора одного вхождения среди повторных ссылок по-прежнему нужны содержащая Structure и, при неоднозначности, номер вхождения. Именованный плотный указательный элемент также использует для имени собственный адрес элемента, а не адрес цели указателя.
+ 
+@@ -671,9 +671,9 @@
+ <a id="primitive-declaration-is-the-element"></a>
+ ### Путь к одиночному значению и к группе объявлений
+ 
+-Одиночное `S: x :int 10` сохраняет именованную запись `{int 10}` непосредственно под S; путь к значению — `S\x`. Имя `x` находится в общей таблице `address → name`. В `storage` S находится указатель на значение; промежуточного поля `int` нет.
++Одиночное `S: x :int 10` сохраняет именованную запись `{int 10}` непосредственно под S; путь к значению — `S\x`. Имя `x` находится в таблице `address → name` арены. В `storage` S находится указатель на значение; промежуточного поля `int` нет.
+ 
+-Группа `S: int: x := 10, y := 20` сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же общей таблицы. Пути — `S\int\x` и `S\int\y`. Повторные группы типа выбираются как обычные повторные поля, например `S\(1)int\x`.
++Группа `S: int: x := 10, y := 20` сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же таблицы. Пути — `S\int\x` и `S\int\y`. Повторные группы типа выбираются как обычные повторные поля, например `S\(1)int\x`.
+ 
+ У `x :int f()` сохраняется целое вычисление. Чтение исходной записи через [явный путь](#path-reads-no-execution) само не запускает `f()`. При заполнении места вызова фактический аргумент подавляет умолчание. Если обязательное место не удаётся заполнить по общим правилам, вызов ошибочен; запись формала без умолчания не является готовым значением.
+ 
+@@ -705,7 +705,7 @@
+ 
+ Одинаковые написания используют одну общую строку со стабильным адресом. Такая строка называется **канонической**, а поиск или добавление общей строки — **интернированием**. Оно выполняется при разборе, загрузке, `sys.fromLmx` и присоединении внешних областей. В одном контексте имена можно сравнивать по адресам этих строк.
+ 
+-Общая таблица имён связывает адрес значения с каноническим написанием простого имени или с частями составной головы. Она же хранит имена [числовых литералов](#primitive-graph-values). При смене адреса значения в storage выбирается имя новой цели; отдельного имени слота для переноса или сохранения нет. Обходчик узнаёт простую голову по её каноническому указателю, составная голова разрешается общим механизмом выражений. Транслятор получает тот же граф.
++Таблица имён арены связывает адрес значения с каноническим написанием простого имени или с частями составной головы. Она же хранит имена [числовых литералов](#primitive-graph-values). При смене адреса значения в storage выбирается имя новой цели; отдельного имени слота для переноса или сохранения нет. Обходчик узнаёт простую голову по её каноническому указателю, составная голова разрешается общим механизмом выражений. Транслятор получает тот же граф.
+ 
+ Все имена — голов, полей, аргументов, путей, отказов и операторов — имеют одно представление без отдельных числовых кодов. При копировании графа переносятся имена скопированных адресов, а написания интернируются в принимающем контексте. Анонимным значениям искусственные имена не нужны.
+ 
+@@ -724,7 +724,7 @@
+ 
+ An empty string key, a name consisting of two backticks and the absence of a name are distinct cases. NUL in a name is rejected before lookup or publication. Details and examples appear under [identifiers and string keys](reference/field-name-keys.md#key-bytes).
+ 
+-A system method can obtain a name from a known value address through the common value-address-to-name table. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
++A system method can obtain a name from a known value address through the value-address-to-name table of the arena that holds the value. Given a graph storage slot, it first reads the value address stored there. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
+ 
+ A pointer variable and its target have distinct value addresses. In `ptr :@Struct @Struct`, the pointer variable's value address carries the name `ptr`, while the target body's address carries the name `Struct`. Two separately named pointer variables may hold the same target address. Two Structure storage slots holding the same value address observe that value's same name. The table retrieves the name directly from the known value address; selecting one occurrence among repeated references still requires the containing Structure and, when ambiguous, an occurrence number. A named dense pointer element likewise uses its own element address for its name, not the address of its pointee.
+ 
+@@ -753,9 +753,9 @@
+ <a id="primitive-declaration-is-the-element"></a>
+ ### Paths to single values and declaration groups
+ 
+-A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the common `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
++A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the arena's `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
+ 
+-The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
++The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+ 
+ The complete computation in `x :int f()` is retained. Reading its source record through an [explicit path](#path-reads-no-execution) does not itself run `f()`. An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails; a formal record without a default is not a finished value.
+ 
+@@ -787,7 +787,7 @@
+ 
+ Identical spellings use one shared string with a stable address. This string is **canonical**; finding or adding the shared string is called **interning**. Interning takes place at parsing, loading, `sys.fromLmx` and external-region attachment boundaries. Within one context, names can be compared by these string addresses.
+ 
+-The common name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
++The arena's name table binds a value address to the canonical spelling of a simple name or to the parts of a composite head. It also holds the names of [numeric literals](#primitive-graph-values). Replacing a value address in graph storage selects the name associated with the new target; it does not transfer or preserve a separate slot name. The interpreter recognizes a simple head by its canonical pointer and uses ordinary expression resolution for a compound head. The translator receives the same graph.
+ 
+ All names—heads, fields, arguments, paths, failures and operators—share one representation without separate numeric codes. Graph copying transfers the names of copied addresses and interns their spellings in the receiving context. Anonymous values need no synthetic names.
+ 
+@@ -825,7 +825,7 @@
+ 
+ Преобразователь — явно выбранное принимающее выражение. Ключ поступает из явных описаний и композиции без скрытого перебора чтений аргументов. Проверка пригодности не исполняет его; действие преобразования выполняет выбранный вызов. Граф хранит одноимённые вхождения по порядку. Их можно выбрать явным индексом. Повторные объявления переменных на одном уровне остаются раздельными; если имя встречается в рассматриваемом наборе несколько раз, при выборе требуется `(i)`, а имя без номера неоднозначно. Внутри одного merge поздняя допущенная замена поля модели записывает соответствующий слот модели. Явная политика выбора строк таблицы отличается от правил лексических объявлений. [Таблицы](#registries).
+ 
+-Встроенное преобразование между целыми типами сохраняет младшие разряды значения и не отказывает, как в JVM: `u16(255) → u8` даёт 255, а `u16(256) → u8` даёт 0. Преобразователь программы может проверить диапазон и отказать. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
++Встроенное преобразование между целыми типами сохраняет младшие разряды значения и не отказывает, как в JVM: `u16(255) → u8` даёт 255, а `u16(256) → u8` даёт 0. Преобразование в `bool` к ним не относится: ноль даёт 0, любое другое значение — 1. Преобразователь программы может проверить диапазон и отказать. Округление `1.5 → i32` и потеря точности внутри диапазона требуют отдельного правила численного профиля. Доказанная включённость диапазонов может исключать избыточную машинную операцию, сохраняя семантическое требование. Ошибки формата, диапазона и поведения преобразователя не заменяются положительным ответом `satisfies`.
+ [EN]
+ An application description is passed as an argument or reference. A Structure has no second common descriptor. Names such as `class` and `class.range` belong to profile data.
+ 
+@@ -855,7 +855,7 @@
+ 
+ A converter is an explicitly selected receiving expression. Its key comes from explicit descriptions and composition, without hidden search over argument readings. Suitability checking does not execute it; a conversion action performs the selected call. Same-named ordinary Structure definitions remain separate and require explicit occurrence selection; same-level declarations remain separate; when several candidates share a name, an explicit `(i)` is required and bare-name selection is ambiguous. Within one merge a later admitted model-field replacement writes the corresponding model slot. A table's explicit row-selection policy is separate from lexical declarations. [Tables](#registries).
+ 
+-The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
++The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(256) → u8` gives 0. A conversion to `bool` is not of this kind: zero gives 0 and any other value gives 1. A converter that the program supplies can check the range and refuse. Rounding `1.5 → i32` and in-range precision loss require explicit numeric-profile rules. Proven range inclusion may eliminate a redundant machine operation while preserving the semantic requirement. Format, range and converter-behavior failures are not replaced by a positive `satisfies` result.
+ 
+ @@ conversion-context | Общие типы и преобразования примитивов | Shared types and primitive conversions | 2.2.3; 2.2.4; 7; 19.16
+ [RU]

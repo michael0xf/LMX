@@ -1,0 +1,11 @@
+# a longlong field beside an int place would lose: the words name the field and both TYPEs
+BareBesideNarrower:
+    return: int
+    run:
+        text :[]char "Row:\n    n :int 7\n    d :double 2.5\n    s :short 300\n    u :uint8_t 200\n    big :longlong 4294967301\n    In:\n        k :int 9\n"
+        doc :@ sys.fromLmx(text)
+        m :int 5
+        if: doc\Row\big > m
+            return: 1
+        return: 0
+end: BareBesideNarrower

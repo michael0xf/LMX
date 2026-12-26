@@ -1,0 +1,7 @@
+bare_beside_integer	../programs/bare_beside_integer.lm2	BareBesideInteger\run	11	an int field found by name beside an integer literal, on either side: 1 + 2 + 8, and not below 7
+bare_beside_floating	../programs/bare_beside_floating.lm2	BareBesideFloating\run	15	a double field beside 2.4, 2.5 and 3, an unsigned byte beside 199
+bare_beside_typed	../programs/bare_beside_typed.lm2	BareBesideTyped\run	112	beside a long place the int field widens: above 5, and 5 + 7
+bare_beside_narrower	../programs/bare_beside_narrower.lm2	BareBesideNarrower\run	abort	a longlong field beside an int place would lose: the words name the field and both TYPEs
+bare_beside_bare	../programs/bare_beside_bare.lm2	BareBesideBare\run	refused:15	two values found by name in one operation: nothing states a TYPE
+bare_beside_zero	../programs/bare_beside_zero.lm2	BareBesideZero\run	1	a Structure found by name is an address and not 0
+bare_input_positive	../programs/bare_input_positive.lm2	BareInputPositive\run	1	s1406/01a of the book check: `item\n > 0` through an input `:@`

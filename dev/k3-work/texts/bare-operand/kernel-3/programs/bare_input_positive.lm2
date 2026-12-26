@@ -1,0 +1,13 @@
+# s1406/01a of the book check: `item\n > 0` through an input `:@`
+Measure:
+    n :int 3
+Check:
+    item :@
+    return: int
+    positive:
+        return: item\n > 0
+BareInputPositive:
+    return: int
+    run:
+        return: Check\positive(@Measure)
+end: BareInputPositive

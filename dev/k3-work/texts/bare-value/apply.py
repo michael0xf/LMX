@@ -7,6 +7,29 @@ def edit(f,pairs):
         if t.count(a)!=1: sys.exit('%s: %d times: %s'%(f,t.count(a),a[:120]))
         t=t.replace(a,b)
     open(D+f,'w',encoding='utf-8').write(t)
+# every integer TYPE has its rank, so the table has a route between any two of them (opus, 26 December): schar, uchar, ushort, longlong, ulonglong, intptr_t and uintptr_t had none
+edit('types.lm2',[(r"""                spelled_numeric\mark("schar" roots\signed_class 0)
+""",r"""                spelled_numeric\mark("schar" roots\signed_class 16)
+"""),
+(r"""                spelled_numeric\mark("longlong" roots\signed_class 0)
+""",r"""                spelled_numeric\mark("longlong" roots\signed_class 128)
+"""),
+(r"""                spelled_numeric\mark("intptr_t" roots\signed_class 0)
+""",r"""                spelled_numeric\mark("intptr_t" roots\signed_class 127)
+"""),
+(r"""                spelled_numeric\mark("uchar" roots\unsigned_class 0)
+""",r"""                spelled_numeric\mark("uchar" roots\unsigned_class 16)
+"""),
+(r"""                spelled_numeric\mark("ushort" roots\unsigned_class 0)
+""",r"""                spelled_numeric\mark("ushort" roots\unsigned_class 32)
+"""),
+(r"""                spelled_numeric\mark("ulonglong" roots\unsigned_class 0)
+""",r"""                spelled_numeric\mark("ulonglong" roots\unsigned_class 128)
+"""),
+(r"""                spelled_numeric\mark("uintptr_t" roots\unsigned_class 0)
+""",r"""                spelled_numeric\mark("uintptr_t" roots\unsigned_class 127)
+""")])
+edit('conversion_table.lm2',[('no rank decides it, those of no rank (schar, uchar, ushort, longlong, ulonglong) pass too','no rank decides it')])
 edit('layout.lm2',[(r"""            still_slot :@@, still_names :@@
 """,r"""            # the paths by name whose value goes to a place of a stated TYPE (LMX_semantics 9.1.4): their Structures, those TYPEs, and the number of the locals that take a converted value
             stated_holders :@@, stated_types :@@
@@ -32,12 +55,10 @@ edit('names.lm2',[(r"""        arena_structure_name_occurrence:
                     from := Records\value\type_of((cast: (@byte) slot_of@))
                 if: from != 0 && from = into
                     return: slot_of@
-                # the table of the arena decides; between integers it is silent of (a TYPE without a rank, longlong) the conversion is built in (2.6)
+                # the table of the arena that runs decides, and nothing beside it
                 routed :int 0
                 if: from != 0 && into != 0
                     routed := ConversionTable\admits\allowed(arena from into)
-                    if: routed = 0 && ConversionTable\row\find(arena from into) = 0 && ConversionTable\arithmetic_class\of(arena from) = 1 && ConversionTable\arithmetic_class\of(arena into) = 1
-                        routed := 1
                 if: routed != 0
                     if: Names\arena_from_value_into_place\converted(arena from slot_of@ into place) = 0
                         return: place

@@ -242,6 +242,10 @@ NcConsole:
                 if: k >= 64 && k <= 126 && (n != 2 || k != '[')
                     break
             seq[n] := 0
+            if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '3' && (k = 'P' || k = 'Q')
+                return: 1501 + k - 'P'
+            if: n = 6 && seq[1] = '1' && (seq[2] = '1' || seq[2] = '2') && seq[3] = ';' && seq[4] = '3' && k = '~'
+                return: 1501 + seq[2] - '1'
             if: n > 3 && seq[1] = '<' && k = 'M'
                 return: NcConsole\mouse\decode(@seq[0])
             # SS3 F1 to F4 and both cursor key variants.
@@ -306,6 +310,8 @@ NcConsole:
                     return: 27
                 if: k = '[' || k = 'O'
                     return: NcConsole\escape\decode(k)
+                if: k = 13
+                    return: 1510
                 alt := 1
             if: k = 127
                 return: 8

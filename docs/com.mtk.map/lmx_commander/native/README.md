@@ -1,6 +1,6 @@
 # LMX Commander в терминале
 
-[Окно SDL3](gui/README.md) · [Commander в собственном окне](GRAPHICS.md) · [Системные интерфейсы](PORTS.md) · [macOS](MAC.md) · [Windows x64](WINDOWS.md) · [Дерево Mix](TREE.md)
+[Окно SDL3](gui/README.md) · [Commander в собственном окне](GRAPHICS.md) · [Системные интерфейсы](PORTS.md) · [macOS](MAC.md) · [Windows x64](WINDOWS.md) · [Дерево Mix](TREE.md) · [Вторая машина в соседней панели](MACHINES.md)
 
 ## Сборка в Linux x86-64
 

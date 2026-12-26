@@ -1,0 +1,304 @@
+include: "<vterm.h>"
+include: "<cJSON.h>"
+include: "<port_machine_term.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# One live view. Closing the view never closes the owner's named program.
+NcRemoteTerm:
+    State:
+        vt :@ 0
+        machine :@char 0
+        name :@char 0
+        instance :@char 0
+        pending :@char 0
+        used :int 0
+        rows :int 0
+        cols :int 0
+        input :uint64_t 0U
+        offset :uint64_t 0U
+        due :uint64_t 0U
+        caretY :int -1
+        caretX :int -1
+        # 1 active, 2 transport lost, 3 ended, 4 rejected.
+        mode :int 0
+        gap :int 0
+        reason :@char 0
+    ---
+    fit:
+        rows :int
+        cols :int
+        return: int
+        resize:
+            rows := NcSessions.geometry\clamp(rows 256)
+            cols := NcSessions.geometry\clamp(cols 512)
+            if: rows = State\rows && cols = State\cols && State\vt != 0
+                return: 1
+            vt :@c.VTerm MixaVTerm.size\fit((cast: (@c.VTerm) State\vt) rows cols)
+            if: vt = 0
+                return: 0
+            State\vt := (cast: (@) vt)
+            State\rows := rows
+            State\cols := cols
+            State\due := 0U
+            return: 1
+    view:
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+        focused :int 0
+        paint:
+            State\caretY := -1
+            State\caretX := -1
+            if: State\mode = 0 || h < 1 || w < 1
+                return
+            if: fit\resize((h - 1) w) = 0
+                NcConsole.line\put(y x w 5 "Cannot resize terminal")
+                return
+            caption :[320]char
+            host :@char State\machine
+            if: host[0] = 0
+                host := "Root"
+            role :int 1 - focused
+            c.snprintf(@caption[0] 320U "%s / %s   Alt+D Detach   Alt+Q Close   Alt+P Focus" State\name host)
+            if: State\gap
+                c.snprintf(@caption[0] 320U "%s / %s   Earlier output omitted" State\name host)
+            if: State\mode = 2
+                c.snprintf(@caption[0] 320U "Offline  Enter Retry  Esc Detach  %s" State\name)
+                role := 5
+            if: State\mode = 3
+                c.snprintf(@caption[0] 320U "Exited  Alt+Q Close  %s" State\name)
+            if: State\mode = 4
+                reason :@char State\reason
+                if: reason = 0
+                    reason := "Cannot open terminal"
+                c.snprintf(@caption[0] 320U "%s   Esc Back" reason)
+                role := 5
+            NcConsole.line\put(y x w role @caption[0])
+            vt :@c.VTerm (cast: (@c.VTerm) State\vt)
+            buf :[16384]char
+            row :int 0
+            while: row < h - 1
+                if: row >= State\rows
+                    NcConsole.line\put((y + 1 + row) x w 3 "")
+                else:
+                    if: c.nc_rt_row(vt row (y + 1 + row) x w) = 0
+                        got :size_t MixaVTerm.line\read(vt row State\cols @buf[0] 16383U)
+                        if: got > 16383U
+                            got := 0U
+                        buf[got] := 0
+                        NcConsole.line\put((y + 1 + row) x w 3 @buf[0])
+                row += 1
+            if: focused && State\mode = 1
+                col :int 0
+                MixaVTerm.cursor\read(vt @row @col)
+                if: row >= 0 && row < h - 1 && col >= 0 && col < w
+                    State\caretY := y + 1 + row
+                    State\caretX := x + col
+        close:
+            MixaVTerm.release\close((cast: (@c.VTerm) State\vt))
+            c.free(State\name)
+            c.free(State\machine)
+            c.free(State\instance)
+            c.free(State\pending)
+            c.free(State\reason)
+            State\name := 0
+            State\machine := 0
+            State\instance := 0
+            State\pending := 0
+            State\reason := 0
+            State\vt := 0
+            State\mode := 0
+            State\used := 0
+            State\gap := 0
+            State\offset := 0U
+            State\input := 0U
+            State\caretY := -1
+            State\caretX := -1
+    # On a reconnect the owner may already have accepted part of pending.
+    # Only remove the number of bytes confirmed by this exact instance.
+    answer:
+        msg :@c.cJSON
+        return: int
+        take:
+            id :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(msg "instance"))
+            if: id = 0 || c.strlen(id) != 32U || c.strspn(id "0123456789abcdef") != 32U
+                return: -1
+            if: State\instance != 0 && c.strcmp(State\instance id) != 0
+                return: -1
+            ack :uint64_t 0U
+            start :uint64_t 0U
+            next :uint64_t 0U
+            if: c.nc_rt_number(msg "input" @ack) = 0 || c.nc_rt_number(msg "offset" @start) = 0 || c.nc_rt_number(msg "next" @next) = 0
+                return: -1
+            gap :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(msg "gap"))
+            alive :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(msg "alive"))
+            more :int c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(msg "more"))
+            block :[8192]char
+            n :int c.nc_rt_output(msg @block[0])
+            if: n < 0 || next != start + (cast: (uint64_t) n) || start < State\offset || (start != State\offset && gap = 0)
+                return: -1
+            if: State\instance = 0
+                State\instance := c.strdup(id)
+                if: State\instance = 0
+                    return: -1
+            else:
+                if: ack < State\input || ack > State\input + (cast: (uint64_t) State\used)
+                    return: -1
+                accepted :int (cast: (int) (ack - State\input))
+                State\used -= accepted
+                if: accepted > 0
+                    c.memmove(State\pending State\pending + accepted (cast: (size_t) State\used))
+            State\input := ack
+            vt :@c.VTerm (cast: (@c.VTerm) State\vt)
+            if: gap
+                c.vterm_screen_reset(c.vterm_obtain_screen(vt) 1)
+                State\gap := 1
+            if: n > 0 && MixaVTerm.transfer\received(vt @block[0] (cast: (size_t) n)) != (cast: (size_t) n)
+                return: -1
+            State\offset := next
+            changed :int State\mode != 1 || n > 0
+            State\mode := 1
+            if: alive = 0 && more = 0
+                State\mode := 3
+                return: 1
+            if: more || State\used > 0
+                State\due := 0U
+            return: changed
+    transfer:
+        op :@char
+        return: int
+        send:
+            row :@c.cJSON NcMachine.query\make(State\machine op)
+            if: row = 0
+                State\mode := 2
+                return: 1
+            ok :int c.cJSON_AddStringToObject(row "name" State\name) != 0
+            if: State\instance != 0
+                ok := ok && c.cJSON_AddStringToObject(row "instance" State\instance) != 0
+            ok := ok && c.cJSON_AddNumberToObject(row "rows" State\rows) != 0 && c.cJSON_AddNumberToObject(row "cols" State\cols) != 0 && c.cJSON_AddNumberToObject(row "offset" (cast: (double) State\offset)) != 0
+            if: c.strcmp(op "termPoll") = 0 && State\used > 0
+                count :int State\used
+                if: count > 4096
+                    count := 4096
+                ok := ok && c.cJSON_AddNumberToObject(row "input" (cast: (double) State\input)) != 0 && c.nc_rt_input(row State\pending count)
+            if: ok = 0
+                c.cJSON_Delete(row)
+                State\mode := 2
+                return: 1
+            msg :@c.cJSON NcMachine.wire\call(row)
+            if: msg = 0
+                State\mode := 2
+                return: 1
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(msg "ok")) = 0
+                error :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(msg "error"))
+                State\mode := 2
+                if: error != 0 && c.strcmp(error "outcomeUnknown") != 0 && c.strcmp(error "offline") != 0 && c.strcmp(error "noRoute") != 0
+                    c.free(State\reason)
+                    State\reason := c.strdup(error)
+                    State\mode := 4
+                c.cJSON_Delete(msg)
+                return: 1
+            if: c.strcmp(op "termClose") = 0
+                c.cJSON_Delete(msg)
+                return: 0
+            redraw :int answer\take(msg)
+            c.cJSON_Delete(msg)
+            if: redraw < 0
+                State\mode := 4
+                c.free(State\reason)
+                State\reason := c.strdup("Terminal changed")
+                return: 1
+            return: redraw
+    start:
+        machine :@char
+        name :@char
+        rows :int
+        cols :int
+        return: int
+        open:
+            view\close()
+            if: machine = 0 || name = 0
+                return: 0
+            State\machine := c.strdup(machine)
+            State\name := c.strdup(name)
+            State\pending := (cast: (@char) c.malloc(65536U))
+            if: State\machine = 0 || State\name = 0 || State\pending = 0 || fit\resize(rows cols) = 0
+                view\close()
+                return: 0
+            opened :int transfer\send("termOpen")
+            return: 1
+    tick:
+        return: int
+        pump:
+            if: State\mode != 1
+                return: 0
+            now :uint64_t sys.platform\uint64_t\read()
+            if: now < State\due
+                return: 0
+            room :size_t (cast: (size_t) (65536 - State\used))
+            if: room > 0U
+                got :size_t MixaVTerm.transfer\outgoing((cast: (@c.VTerm) State\vt) State\pending + State\used room)
+                State\used += (cast: (int) got)
+            State\due := now + 60U
+            return: transfer\send("termPoll")
+    key:
+        k :int
+        return: int
+        press:
+            if: State\mode = 0
+                return: 0
+            if: k = 1413 && State\instance != 0
+                if: transfer\send("termClose") = 0
+                    view\close()
+                    return: 0
+                return: 1
+            if: State\mode != 1
+                if: k = 27
+                    view\close()
+                    return: 0
+                if: State\mode = 2 && k = 13
+                    resumed :int transfer\send("termOpen")
+                return: 1
+            if: State\used > 65408
+                return: 1
+            State\due := 0U
+            if: k = 2000
+                text :@char NcConsole.text\key()
+                len :size_t c.strlen(text)
+                if: len <= 4U
+                    c.memcpy(State\pending + State\used text len)
+                    State\used += (cast: (int) len)
+                return: 1
+            code :int 0
+            flags :int 0
+            if: k = 13
+                code := 1
+            if: k = 9 || k = 1111
+                code := 2
+                if: k = 1111
+                    flags := 1
+            if: k = 8
+                code := 3
+            if: k = 27
+                code := 4
+            if: k >= 1101 && k <= 1110
+                code := k - 1096
+                if: k >= 1103 && k <= 1104
+                    code := k - 1090
+                if: k >= 1105 && k <= 1106
+                    code := k - 1094
+                if: k >= 1107
+                    code := k - 1100
+            if: k >= 1001 && k <= 1009
+                code := 256 + k - 1000
+            if: code != 0
+                MixaVTerm.keyboard\send((cast: (@c.VTerm) State\vt) code 0 flags)
+            else:
+                if: k > 0 && k < 32
+                    buf :@char State\pending
+                    buf[State\used] := (cast: (char) k)
+                    State\used += 1
+            return: 1

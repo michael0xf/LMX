@@ -4,7 +4,7 @@
         return: int
         paint:
             buf :[16384]char
-            c.snprintf(@buf[0] 16384U "View  %s" State\filename)
+            c.snprintf(@buf[0] 16384U "View  %s" c.nm_display(State\filename))
             NcConsole\line\put(p\y p\x p\w 1 @buf[0])
             State\caretY := -1
             if: p\h >= 3
@@ -22,7 +22,7 @@
             if: k != 1103 && k != 1104
                 c.nc_picture_move(k)
                 return: 1
-            if: p\backToTerms
+            if: p\backToTerms || c.nm_viewing()
                 return: 1
             source :@Page side\get(1 - State\side)
             step :int 1

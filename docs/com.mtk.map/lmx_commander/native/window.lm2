@@ -1,3 +1,4 @@
+include: "<port_machine.h>"
 include: "<port_linux.h>"
 include: "<port_directory.h>"
 
@@ -7,6 +8,10 @@ NcWindow:
         folder :@ 0
         sample :@ 0
         resumeNotes :int 0
+        machine :@ 0
+        resumeMachine :int 0
+        localFocus :int 0
+        localTop :int 0
         archive :@@char 0
         trailKeys :@@char 0
         trailPositions :@int 0
@@ -75,6 +80,7 @@ NcWindow:
         quit :int 0
         phase :int 0
         pathPan :int -1
+        machineJob :int 0
         across :int 0
         skipIndex :int 0
         group :int 0
@@ -979,12 +985,23 @@ NcWindow:
             if: NcDirectory\check\safe(path) = 0 || CmdText\file\open(path edit) != 0
                 State\note := "Cannot open file"
                 return: 1
+            return: opened\show(path edit)
+    opened:
+        path :@char
+        edit :int
+        return: int
+        show:
             State\side := 1 - State\side
             r :@Page side\get(State\side)
+            if: r\mode = 11 || r\mode = 12
+                r\resumeMachine := r\mode
+                r\localFocus := r\saved
+                r\localTop := r\oldTop
             r\resumeNotes := (r\mode = 7)
             if: r\resumeNotes
                 trailPage\remember(r)
-            returned :int listing\close(r)
+            if: r\resumeMachine = 0
+                returned :int listing\close(r)
             State\reader := r
             State\editable := edit
             c.strcpy(State\filename path)
@@ -1129,7 +1146,7 @@ NcWindow:
         p :@Page
         return: int
         remember:
-            if: State\editable = 0
+            if: State\editable = 0 && c.nm_viewing() = 0
                 c.free(p\lastRead)
                 p\lastRead := c.strdup(State\filename)
                 p\lastRow := CmdText\view\line()
@@ -1138,7 +1155,8 @@ NcWindow:
             return: 1
         restore:
             State\detached := 0
-            NcFind\view\remember(p State\filename)
+            if: c.nm_viewing() = 0
+                NcFind\view\remember(p State\filename)
             c.strcpy(State\query "")
             if: State\editable || p\lastRead = 0 || c.strcmp(p\lastRead State\filename) != 0
                 return: 0
@@ -1335,7 +1353,7 @@ NcWindow:
                 mode := "Edit"
                 if: CmdText\view\dirty()
                     mode := "Edit *"
-            c.snprintf(s 16384U "%s  %s" mode State\filename)
+            c.snprintf(s 16384U "%s  %s" mode c.nm_display(State\filename))
             NcConsole\line\put(p\y p\x p\w 1 s)
             if: State\detached = 0
                 if: row < p\top
@@ -1383,12 +1401,23 @@ NcWindow:
             history\remember(p)
             coloring\clear()
             released :int CmdText\view\close()
+            c.nm_forgot()
             State\reader := 0
             State\full := 0
             State\editable := 0
             if: p\backToTerms
                 return: terminals\show(p)
             ok :int listing\close(p)
+            if: p\resumeMachine
+                d :@c.NmDir (cast: (@c.NmDir) p\machine)
+                p\mode := p\resumeMachine
+                p\resumeMachine := 0
+                p\focus := p\saved
+                p\top := p\oldTop
+                p\saved := p\localFocus
+                p\oldTop := p\localTop
+                p\count := 1 + c.cJSON_GetArraySize(d\list)
+                p\caption := d\title
             if: p\resumeNotes
                 p\resumeNotes := 0
                 notebook\show(p)
@@ -1399,7 +1428,7 @@ NcWindow:
     manuscript:
         return: int
         review:
-            c.strcpy(State\source State\filename)
+            c.strcpy(State\source c.nm_display(State\filename))
             c.strcpy(State\target "")
             State\agent := 0
             State\op := 4
@@ -1418,6 +1447,14 @@ NcWindow:
                 return: 1
             if: c.strlen(State\target) > 0U
                 c.strcpy(State\filename State\target)
+            if: c.nm_viewing()
+                CmdText\State\dirty := 1
+                if: c.nm_saving(State\filename) = 0
+                    State\note := "Cannot prepare remote save"
+                    return: 1
+                State\machineJob := 1
+                State\phase := 2
+                return: 1
             NcFind\view\remember(State\reader State\filename)
             State\note := "Saved"
             return: operation\refresh()
@@ -1441,6 +1478,8 @@ NcWindow:
                 State\full := 1 - State\full
                 return: 1
             if: k = 1004 && State\editable = 0
+                if: c.nm_viewing() && NcMachine.focus\editable() = 0
+                    return: 1
                 if: CmdText\io\verify() < 0
                     State\note := "File changed. Close and reopen it."
                     return: 1
@@ -1459,6 +1498,8 @@ NcWindow:
                 State\inputMode := 3
                 return: 1
             if: k = 1002 && State\editable
+                if: c.nm_viewing() && NcMachine.focus\editable() = 0
+                    return: 1
                 return: manuscript\review()
             if: k = 2000 && State\editable
                 if: CmdText\edit\insert(NcConsole\text\key()) < 0
@@ -1522,6 +1563,15 @@ NcWindow:
                     NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel   Up/Down Inspect")
                 if: NcConsole\measure\length(State\source) > w || NcConsole\measure\length(State\target) > w
                     NcConsole\line\put(y + 3 0 w 4 "Y Confirm  Esc Cancel  Left/Right Scroll")
+            if: State\machineJob
+                job :@c.NmPlan c.nm_job()
+                if: State\phase = 2
+                    NcConsole\line\put(y + 3 0 w 1 c.nm_status())
+                if: State\phase = 3
+                    NcConsole\line\put(y 0 w 5 job\message)
+                    NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
             if: State\phase = 2
                 c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
                 if: State\group
@@ -1561,6 +1611,8 @@ NcWindow:
                 i += 1
             return: 1
         step:
+            if: State\machineJob
+                return: NcMachine.transfer\drive()
             if: State\op = 4
                 return: manuscript\step()
             if: State\group
@@ -1606,6 +1658,8 @@ NcWindow:
                     State\pathPan := -1
                 return: 1
             State\pathPan := -1
+            if: State\machineJob
+                return: NcMachine.consent\press(k)
             if: State\group
                 return: grouped\press(k)
             if: State\phase = 4
@@ -1633,7 +1687,8 @@ NcWindow:
                 if: State\op = 9
                     State\phase := 0
                     return: reader\close((cast: (@Page) State\reader))
-                plan\accept()
+                if: c.nm_viewing() = 0
+                    plan\accept()
                 State\phase := 2
                 if: State\op = 4
                     if: c.strlen(State\target) = 0U
@@ -1642,7 +1697,7 @@ NcWindow:
                         alternate :int CmdText\destination\choose(State\target)
                     return: manuscript\step()
             if: State\phase = 3 && State\op = 4
-                if: text[0] = 'a' || text[0] = 'A'
+                if: (text[0] = 'a' || text[0] = 'A') && c.nm_viewing() = 0
                     stopped :int CmdText\view\cancel()
                     State\phase := 0
                     State\inputMode := 4
@@ -2310,6 +2365,9 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: p\mode = 13
+                NcRemoteTerm.view\paint(p\x p\y p\w p\h (p = side\get(State\side)))
+                return: 1
             if: State\inputMode = 12 && Names\shown && Names\owner = p
                 return: names\paint(p)
             if: p\mode = 7
@@ -2333,14 +2391,20 @@ NcWindow:
             if: p\answer != 0 && p\menu != 0 && p\menu = data\payload(State\menus "CALC_RESULT")
                 c.snprintf(@resultTitle[0] 256U "%s  %s" title p\answer)
                 title := @resultTitle[0]
-            trailPage\remember(p)
-            heading\paint(p title selected)
+            if: p\mode >= 11
+                NcConsole\line\put(p\y p\x p\w selected title)
+            else:
+                trailPage\remember(p)
+                heading\paint(p title selected)
             i :int p\top
             buf :[4128]char
             while: i < p\count && i - p\top < p\h - 2
                 style :int 0
-                if: p\mode = 1
-                    terminalRow\paint(i @buf[0])
+                if: p\mode = 1 || p\mode >= 11
+                    if: p\mode = 1
+                        terminalRow\paint(i @buf[0])
+                    else:
+                        c.nm_row((cast: (@c.NmDir) p\machine) i @buf[0])
                 else:
                     if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10
                         representation\paint(p i @buf[0])
@@ -2364,6 +2428,10 @@ NcWindow:
             count :int CmdMarks\list\count((p = State\right))
             if: p\mode = 8
                 c.snprintf(@buf[0] 512U "ZIP   %d entries   List only   Esc Back" p\count)
+            if: p\mode = 11
+                c.strcpy(@buf[0] "Enter Open   Ctrl+R Refresh   Esc Back")
+            if: p\mode = 12
+                c.strcpy(@buf[0] "Alt+V Terminal   Ctrl+R Refresh   Esc Back")
             if: p\mode = 7
                 c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" Pad\count)
             if: p\mode = 5
@@ -2483,6 +2551,8 @@ NcWindow:
                 NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
                 if: State\inputMode = 3
                     NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Tab All   Esc Cancel")
+                if: State\inputMode = 13
+                    NcConsole\line\put(prompt + 1 0 w 4 "Terminal name   Enter Open (main)   Esc Cancel")
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0
@@ -2490,6 +2560,9 @@ NcWindow:
             if: State\note != 0
                 NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
+            if: State\popup = 0 && State\shown && focused\mode = 13
+                NcConsole\cursor\finish(NcRemoteTerm\State\caretY NcRemoteTerm\State\caretX)
+                return: 1
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
@@ -2700,10 +2773,23 @@ NcWindow:
         key :@char
         return: int
         choose:
+            peerPage :@Page side\get(1 - State\side)
+            if: key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
+                if: p\mode >= 11 || (peerPage\mode >= 11 && (key[1] = '5' || key[1] = '6'))
+                    return: NcMachine.action\start(p (key[1] - '0'))
+                if: peerPage\mode = 13 && key[1] <= '4'
+                    State\note := "Detach the other terminal first"
+                    return: 1
+            if: p\mode >= 11
+                State\note := "Esc returns to local files"
+                return: 1
             if: p\mode = 1 && c.strcmp(key "F9") = 0
                 p\backToTerms := 1
             if: p\backToTerms && c.strcmp(key "F9") != 0 && c.strcmp(key "LEFTMENU") != 0 && c.strcmp(key "RIGHTMENU") != 0 && c.strcmp(key "SORT") != 0 && c.strcmp(key "SORTNAME") != 0 && c.strcmp(key "SORTORIGINAL") != 0
                 p\backToTerms := 0
+            if: NcRemoteTerm\State\mode && c.strcmp(key "SHARED") = 0
+                State\note := "Detach the remote terminal with Alt+D first"
+                return: 1
             if: shared\choose(key)
                 return: 1
             if: (p\mode = 7 || p\mode = 9 || p\mode = 10) && key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
@@ -2792,6 +2878,8 @@ NcWindow:
         p :@Page
         return: int
         open:
+            if: p\mode >= 11
+                return: NcMachine.panel\enter(p)
             if: p\mode = 8
                 State\note := "ZIP list only   Esc Back"
                 return: 1
@@ -2836,6 +2924,8 @@ NcWindow:
                 p :@Page side\get(i)
                 if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
+                    if: p\mode = 13
+                        return: 1
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
                         return: 1
@@ -2870,6 +2960,10 @@ NcWindow:
                 return: consent\press(k)
             if: State\inputMode = 12
                 return: nameKey\press(k)
+            current :@Page side\get(State\side)
+            if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11
+                if: NcMachine.keys\press(current k)
+                    return: 1
             if: State\shown && State\popup != 2 && State\inputMode = 0 && State\reader = 0 && (k = 7 || k = 14 || k = 16)
                 ownerList :@Page side\get(State\side)
                 if: State\popup
@@ -2884,6 +2978,8 @@ NcWindow:
                 return: noteKey\press(k)
             if: State\inputMode = 3
                 if: k = 9
+                    if: c.nm_viewing()
+                        return: locate\next(1)
                     return: findAll\start()
                 if: k = 7 || k = 1102 || k = 14
                     return: locate\next(1)
@@ -2898,8 +2994,14 @@ NcWindow:
                     typed :int State\inputMode
                     State\inputMode := 0
                     owner :@Page side\get(State\side)
+                    if: typed = 13
+                        return: NcMachine.terminal\attach(owner)
                     if: typed = 10
                         return: provider\result(owner)
+                    if: owner\mode = 12 && typed >= 5 && typed <= 7
+                        if: c.strlen(State\line) = 0U
+                            return: 1
+                        return: NcMachine.action\start(owner typed)
                     if: typed = 3
                         return: locate\next(1)
                     if: typed = 4
@@ -2930,10 +3032,17 @@ NcWindow:
                     if: outcome = 3
                         return: action\choose(nested "F2")
                     return: 1
-            if: c.nc_drives && (k = 1501 || k = 1502) && State\inputMode = 0 && State\shown && State\reader = 0
-                State\side := k - 1501
-                return: directory\change(side\get(State\side) "/")
-            if: k = 1398 && State\shown && State\inputMode = 0
+            if: (k = 1501 || k = 1502) && State\inputMode = 0 && State\shown && State\reader = 0
+                targetPane :@Page side\get(k - 1501)
+                if: targetPane\mode = 13 || c.strlen(State\line) != 0U
+                    return: 1
+                if: c.getenv("LMX_TREE_CLIENT") != 0
+                    State\side := k - 1501
+                    return: NcMachine.places\show(targetPane)
+                if: c.nc_drives
+                    State\side := k - 1501
+                    return: directory\change(targetPane "/")
+            if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0
                 return: editing\press(k)
@@ -2952,6 +3061,9 @@ NcWindow:
                 return: browse\move(p -1)
             if: k = 6 && State\shown
                 return: browse\move(p 1)
+            if: (k = 1410 || k = 1419) && NcRemoteTerm\State\mode
+                State\note := "Detach the remote terminal with Alt+D first"
+                return: 1
             if: k = 1410 && State\shown && State\inputMode = 0
                 State\popup := 4
                 return: NcTree\panel\open()
@@ -3056,6 +3168,9 @@ NcWindow:
                     i += 1
                 return: 0
             host :@Page side\get(State\side)
+            other :@Page side\get(1 - State\side)
+            if: host\mode >= 11 || other\mode >= 11
+                return: -2
             if: host\mode = 6 && NcEmbed\owner\active(host\sample)
                 return: -2
             if: State\popup || State\reader != 0 || State\phase != 0 || State\inputMode != 0 || State\shown = 0 || c.strlen(State\line) != 0U
@@ -3114,6 +3229,8 @@ NcWindow:
                 k :int NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
+                    if: State\note != 0
+                        dirty := 1
                 else:
                     if: State\phase = 2
                         dirty := operation\step()
@@ -3121,6 +3238,8 @@ NcWindow:
                     dirty := NcFind\drive\step()
                 left :@Page side\get(0)
                 right :@Page side\get(1)
+                if: NcRemoteTerm.tick\pump()
+                    dirty := 1
                 if: NcEmbed\owner\pump(left\sample)
                     dirty := 1
                 if: NcEmbed\owner\pump(right\sample)
@@ -3145,6 +3264,12 @@ NcWindow:
                 closed :int CmdText\view\close()
             if: State\phase != 0
                 aborted :int CmdFiles\drive\cancel()
+            NcRemoteTerm.view\close()
+            c.nm_release()
+            first :@Page side\get(0)
+            second :@Page side\get(1)
+            c.nm_drop((cast: (@c.NmDir) first\machine))
+            c.nm_drop((cast: (@c.NmDir) second\machine))
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             NcTree\panel\close()

@@ -6,7 +6,7 @@
             keys[0] := 0
             editing :int NcWindow\State\editable && NcWindow\State\reader != 0 && NcWindow\State\inputMode = 0 && NcWindow\State\phase = 0
             panels :int NcWindow\State\shown && NcWindow\State\full = 0 && NcWindow\State\popup = 0 && NcWindow\State\phase = 0
-            if: NcWindow\State\active > 0
+            if: NcWindow\State\active > 0 || NcMachine.focus\terminal()
                 editing := 2
             c.nc_gui_modes(editing panels)
             k :int c.nc_gui_event(wait keys @(Screen\mouseX) @(Screen\mouseY))

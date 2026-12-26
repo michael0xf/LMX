@@ -1,0 +1,16 @@
+# The bare form `(k)v` (LMX_semantics :904, :2275): two same-name fields of one Structure, written in its own method by `++`, `--`
+# and `+=` (item 10 of mac-opus's list). Expected: step returns 2115 (field 1 becomes 21, field 0 becomes 15); the Probe returns 0.
+Pair:
+    field :int 10
+    field :int 20
+    step:
+        return: int
+        (1)field++
+        (0)field += 5
+        return: (1)field * 100 + (0)field
+Probe:
+    return: int
+    run:
+        if: Pair\step() != 2115
+            return: 1
+        return: 0

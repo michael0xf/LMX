@@ -1,0 +1,17 @@
+# Row p4 (item 10): (k)v++ inside the frame that declares both fields under const. The rule: a bare occurrence written under const is
+# refused, whatever the operator. Expected: refused on both roads with the same words as p2. Today (base 224) it may be accepted:
+# that is the gap item 10 closes.
+Pair:
+    const:
+        field :int 10
+        field :int 20
+    return: int
+    step:
+        (1)field++
+        return: (1)field
+Probe:
+    return: int
+    run:
+        if: Pair\step() != 21
+            return: 1
+        return: 0

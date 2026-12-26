@@ -1,6 +1,6 @@
 # A composite occurrence (`S\(k)field`, LMX_semantics :2275, :2336; the shape of group_occurrence_written.lm2) written by ++, -- and
 # += (LMX_semantics :2479: a compound assignment stores under the rules of :=). Item 10 of mac-opus's list. 0 where all are right.
-OccIncr:
+Probe:
     import: @layout
     return: int
     run:

@@ -4,7 +4,7 @@ Cfg:
     const:
         field :int 10
         field :int 20
-OccConst:
+Probe:
     import: @layout
     return: int
     run:

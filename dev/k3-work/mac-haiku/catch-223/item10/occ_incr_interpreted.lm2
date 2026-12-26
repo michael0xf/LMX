@@ -1,0 +1,45 @@
+# A composite occurrence (`S\(k)field`, LMX_semantics :2275, :2336; the shape of group_occurrence_written.lm2) written by ++, -- and
+# += (LMX_semantics :2479: a compound assignment stores under the rules of :=). Item 10 of mac-opus's list. 0 where all are right.
+Probe:
+    import: @layout
+    return: int
+    run:
+        S :@ (
+            field :int 10
+            7
+            field :int 20
+            7
+        )
+        S\(1)field++
+        if: S\(1)field != 21 || S\(0)field != 10
+            return: 1
+        S\(1)field--
+        if: S\(1)field != 20
+            return: 2
+        S\(0)field += 5
+        if: S\(0)field != 15 || S\(1)field != 20
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

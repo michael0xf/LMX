@@ -1,0 +1,12 @@
+# Row p8 (item 10): an explicit path through const, D\const\value := 8 (LMX_semantics :2453). Expected: allowed on both roads; Probe returns 0.
+D:
+    const:
+        value :int 1
+    return: int
+Probe:
+    return: int
+    run:
+        D\const\value := 8
+        if: D\const\value != 8
+            return: 1
+        return: 0

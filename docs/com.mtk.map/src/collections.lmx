@@ -13,30 +13,31 @@ MapSizeSum:
         return: left + right
 
 MapVectorCreate:
-    return: @
+    return: @[]@
     create:
         throws: copy(@MapThrows)
         return: (copy(()))
 
 MapVectorSize:
-    vector :@
+    vector :@[]@
     return: int
     size:
         throws: copy(@MapThrows)
         return: length(vector)
 
 MapVectorGet:
-    vector :@
+    vector :@[]@
     index :int
     return: @
     get:
         throws: copy(@MapThrows)
         if: index < 0 || index >= length(vector)
-            throw: MapFailure("vector index")
+            why :[]char "vector index"
+            throw: MapFailure(why)
         return: vector[index]
 
 MapVectorSet:
-    vector :@
+    vector :@[]@
     index :int
     value :@
     return: @
@@ -47,7 +48,7 @@ MapVectorSet:
         return: previous
 
 MapVectorInsert:
-    vector :@
+    vector :@[]@
     index :int
     value :@
     return: int
@@ -66,7 +67,7 @@ MapVectorInsert:
         return: index
 
 MapVectorPush:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     push:
@@ -74,7 +75,7 @@ MapVectorPush:
         return: MapVector\insert(vector, length(vector), value)
 
 MapVectorRemove:
-    vector :@
+    vector :@[]@
     index :int
     return: @
     remove:
@@ -89,7 +90,7 @@ MapVectorRemove:
         return: previous
 
 MapVectorIndexOf:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     indexOf:
@@ -102,7 +103,7 @@ MapVectorIndexOf:
         return: -1
 
 MapVectorContains:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     contains:
@@ -110,15 +111,15 @@ MapVectorContains:
         return: MapVector\indexOf(vector, value) >= 0
 
 MapVectorRange:
-    vector :@
+    vector :@[]@
     begin :int
     end :int
-    return: @
+    return: @[]@
     range:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > length(vector)
             throw: MapFailure("vector range")
-        out :@ (copy(()))
+        out :@[]@ (copy(()))
         sys.resize(out, end - begin)
         i :int begin
         while: i < end
@@ -127,22 +128,22 @@ MapVectorRange:
         return: out
 
 MapVectorCopy:
-    vector :@
-    return: @
+    vector :@[]@
+    return: @[]@
     copy:
         throws: copy(@MapThrows)
         return: MapVector\range(vector, 0, length(vector))
 
 MapVectorClear:
-    vector :@
-    return: @
+    vector :@[]@
+    return: @[]@
     clear:
         throws: copy(@MapThrows)
         sys.resize(vector, 0)
         return: vector
 
 MapVectorErase:
-    vector :@
+    vector :@[]@
     begin :int
     end :int
     return: int
@@ -160,8 +161,8 @@ MapVectorErase:
         return: removed
 
 MapVectorCopyFrom:
-    vector :@
-    source :@
+    vector :@[]@
+    source :@[]@
     offset :int
     at :int
     count :int
@@ -172,7 +173,7 @@ MapVectorCopyFrom:
             throw: MapFailure("copy range")
         if: count = 0
             return: 0
-        staged :@ MapVector\range(source, offset, offset + count)
+        staged :@[]@ MapVector\range(source, offset, offset + count)
         end :int MapSize\sum(at, count)
         oldSize :int length(vector)
         if: end > oldSize
@@ -188,8 +189,8 @@ MapVectorCopyFrom:
         return: count
 
 MapVectorInsertArray:
-    vector :@
-    source :@
+    vector :@[]@
+    source :@[]@
     offset :int
     at :int
     count :int
@@ -198,7 +199,7 @@ MapVectorInsertArray:
         throws: copy(@MapThrows)
         if: offset < 0 || count < 0 || offset > length(source) || count > length(source) - offset || at < 0 || at > length(vector)
             throw: MapFailure("insert array range")
-        staged :@ MapVector\range(source, offset, offset + count)
+        staged :@[]@ MapVector\range(source, offset, offset + count)
         oldSize :int length(vector)
         newSize :int MapSize\sum(oldSize, count)
         sys.resize(vector, newSize)
@@ -213,7 +214,7 @@ MapVectorInsertArray:
         return: count
 
 MapVectorMove:
-    vector :@
+    vector :@[]@
     index :int
     destination :int
     return: int
@@ -226,10 +227,10 @@ MapVectorMove:
         return: destination
 
 MapVectorSwap:
-    vector :@
+    vector :@[]@
     left :int
     right :int
-    return: @
+    return: @[]@
     swap:
         throws: copy(@MapThrows)
         a :@ MapVector\get(vector, left)
@@ -239,7 +240,7 @@ MapVectorSwap:
         return: vector
 
 MapVectorPop:
-    vector :@
+    vector :@[]@
     return: @
     pop:
         throws: copy(@MapThrows)
@@ -248,7 +249,7 @@ MapVectorPop:
         return: MapVector\remove(vector, length(vector) - 1)
 
 MapVectorFirst:
-    vector :@
+    vector :@[]@
     return: @
     first:
         throws: copy(@MapThrows)
@@ -257,7 +258,7 @@ MapVectorFirst:
         return: vector[0]
 
 MapVectorLast:
-    vector :@
+    vector :@[]@
     return: @
     last:
         throws: copy(@MapThrows)
@@ -266,7 +267,7 @@ MapVectorLast:
         return: vector[length(vector) - 1]
 
 MapVectorRemoveValue:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     removeValue:
@@ -277,7 +278,7 @@ MapVectorRemoveValue:
         return: at
 
 MapVectorUnique:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     unique:
@@ -288,7 +289,7 @@ MapVectorUnique:
         return: MapVector\push(vector, value)
 
 MapOrderedLowerBound:
-    vector :@
+    vector :@[]@int
     value :int
     return: int
     lowerBound:
@@ -305,7 +306,7 @@ MapOrderedLowerBound:
         return: low
 
 MapOrderedUpperBound:
-    vector :@
+    vector :@[]@int
     value :int
     return: int
     upperBound:
@@ -322,7 +323,7 @@ MapOrderedUpperBound:
         return: low
 
 MapOrderedIndexOf:
-    vector :@
+    vector :@[]@int
     value :int
     return: int
     indexOf:
@@ -335,7 +336,7 @@ MapOrderedIndexOf:
         return: -1
 
 MapOrderedInsert:
-    vector :@
+    vector :@[]@int
     value :int
     unique :int 0
     return: int
@@ -350,7 +351,7 @@ MapOrderedInsert:
         return: at
 
 MapOrderedEraseRange:
-    vector :@
+    vector :@[]@int
     first :int
     last :int
     return: int
@@ -363,7 +364,7 @@ MapOrderedEraseRange:
         return: MapVector\erase(vector, begin, end)
 
 MapOrderedReplace:
-    vector :@
+    vector :@[]@int
     index :int
     value :int
     unique :int 0
@@ -580,7 +581,7 @@ MapSize:
 
 
 MapVectorCompact:
-    vector :@
+    vector :@[]@
     return: int
     compact:
         throws: copy(@MapThrows)
@@ -664,9 +665,9 @@ MapIterator:
     previous :@ @(MapIteratorPrevious\previous)
 
 MapVectorReserve:
-    vector :@
+    vector :@[]@
     count :int
-    return: @
+    return: @[]@
     reserve:
         throws: copy(@MapThrows)
         if: count < length(vector)
@@ -675,14 +676,14 @@ MapVectorReserve:
         return: vector
 
 MapVectorCapacity:
-    vector :@
+    vector :@[]@
     return: int
     capacity:
         throws: copy(@MapThrows)
         return: sys.capacity(vector)
 
 MapVectorOptional:
-    vector :@
+    vector :@[]@
     index :int
     return: @
     optional:
@@ -692,9 +693,9 @@ MapVectorOptional:
         return: vector[index]
 
 MapVectorEnsureSlot:
-    vector :@
+    vector :@[]@
     index :int
-    return: @
+    return: @[]@
     ensureSlot:
         throws: copy(@MapThrows)
         if: index < 0
@@ -711,8 +712,8 @@ MapVectorEnsureSlot:
         return: vector
 
 MapNumberIndexOf:
-    vector :@
-    value :@
+    vector :@[]@int
+    value :@int
     return: int
     indexOf:
         throws: copy(@MapThrows)
@@ -724,8 +725,8 @@ MapNumberIndexOf:
         return: -1
 
 MapNumberUnique:
-    vector :@
-    value :@
+    vector :@[]@int
+    value :@int
     return: int
     unique:
         throws: copy(@MapThrows)
@@ -735,8 +736,8 @@ MapNumberUnique:
         return: MapVector\push(vector, value)
 
 MapNumberRemove:
-    vector :@
-    value :@
+    vector :@[]@int
+    value :@int
     return: int
     remove:
         throws: copy(@MapThrows)
@@ -902,7 +903,7 @@ MapIndex:
 
 
 MapVectorAddElement:
-    vector :@
+    vector :@[]@
     value :@
     return: int
     addElement:
@@ -911,7 +912,7 @@ MapVectorAddElement:
         return: length(vector)
 
 MapVectorSetExtended:
-    vector :@
+    vector :@[]@
     index :int
     value :@
     return: @
@@ -921,13 +922,13 @@ MapVectorSetExtended:
         return: MapVector\set(vector, index, value)
 
 MapVectorCopyTo:
-    source :@
-    destination :@
+    source :@[]@
+    destination :@[]@
     append :int 0
     return: int
     copyTo:
         throws: copy(@MapThrows)
-        staged :@ MapVector\copy(source)
+        staged :@[]@ MapVector\copy(source)
         if: append = 0
             MapVector\clear(destination)
         return: MapVector\insertArray(destination, staged, 0, length(destination), length(staged))
@@ -1286,7 +1287,7 @@ MapVectorOffset:
 # A content comparator is an ordinary CODE reference with parameters left/right
 # and int result. It must not mutate the searched collection during this call.
 MapVectorIndexBy:
-    vector :@
+    vector :@[]@
     value :@
     equal :@
     return: int

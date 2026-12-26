@@ -9,7 +9,8 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir -p "$work/src/examples" "$work/out"
-for name in contracts collections bytes placement storage cursor values dictionary; do
+for name in contracts collections bytes placement storage cursor values dictionary \
+    tags scope anchors persistence_marks api io factory bunch_metadata concurrency transfer; do
     cat "$here/../../src/$name.lmx"
     printf '\n'
 done >"$work/src/examples/mix.lm2"
@@ -24,4 +25,5 @@ lmx_target "$flags" "${ATOMIC:-}"
 compiler=${CC:-tcc}
 "$compiler" $CFLAGS -std=c99 -o "$work/out/lmx" "$work/out/lmx.c" $LIBS
 "$work/out/lmx"
-echo 'PASS Mix integer hash, signed 64-bit lookup, left and right cursor bias, erase'
+echo 'PASS Mix vector identity and bounds, ordered integers, byte views, ASCII and UTF-8 text'
+echo 'PASS Mix integer hash, signed 64-bit lookup, document length, left and right cursor bias, erase'

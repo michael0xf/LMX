@@ -30,10 +30,10 @@ MapScopeModel:
 MapDocumentModel:
     id :int 0
     p0Source :int 0
-    scope :@ MapNil
+    scope :@MapScopeModel MapNil
     root :@ MapNil
-    first :@ MapNil
-    last :@ MapNil
+    first :@MapNodeModel MapNil
+    last :@MapNodeModel MapNil
     count :int 0
     pageCapacity :int 32
     revision :int 0
@@ -57,13 +57,13 @@ MapNodeModel:
     kind :int 0
     capacity :int 32
     index :int 0
-    document :@ MapNil
-    parent :@ MapNil
-    slots :@ MapNil
+    document :@MapDocumentModel MapNil
+    parent :@MapNodeModel MapNil
+    slots :@[]@ MapNil
     # newNode installs a fresh vector before exposing the page.
     anchors :@[]@ 0
-    prev :@ MapNil
-    next :@ MapNil
+    prev :@MapNodeModel MapNil
+    next :@MapNodeModel MapNil
 
 MapCellModel:
     id :int 0
@@ -76,19 +76,19 @@ MapCellModel:
 # parserNode/tag/attributes are ordinary graph links, not a hidden parser cache.
 MapCursorModel:
     id :int 0
-    document :@ MapNil
-    leaf :@ MapNil
+    document :@MapDocumentModel MapNil
+    leaf :@MapNodeModel MapNil
     slot :int 0
     bias :int 1
     released :int 0
     registered :int 0
-    scope :@ MapNil
+    scope :@MapSpanModel MapNil
     parserNode :@ MapNil
     tag :@ MapNil
     attributes :@ MapNil
 
 MapLocationModel:
-    leaf :@ MapNil
+    leaf :@MapNodeModel MapNil
     slot :int 0
 
 MapBunchModel:
@@ -144,7 +144,8 @@ MapIteratorModel:
 # escaped-code-unit format; it is NOT standard UTF-16. utf16=0 is UTF-8.
 # This model does not expose a host Java byte[] or StringBuffer.
 MapBytesModel:
-    units :@ MapNil
+    # view installs the backing vector before exposing a byte range.
+    units :@[]@int 0
     begin :int 0
     count :int 0
     utf16 :int 0
@@ -153,9 +154,9 @@ MapBytesModel:
 # head/tail remain ordinary parent cursors; ID is independent of current offset.
 MapSpanModel:
     id :int 0
-    document :@ MapNil
-    head :@ MapNil
-    tail :@ MapNil
+    document :@MapDocumentModel MapNil
+    head :@MapCursorModel MapNil
+    tail :@MapCursorModel MapNil
     createdRevision :int 0
     parsedRevision :int -1
     p0Root :@ MapNil

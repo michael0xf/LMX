@@ -7,7 +7,7 @@ MapEditRequest:
     baseRevision :int
     begin :int
     end :int
-    values :@
+    values :@[]@
 
 MapEditReceipt:
     documentId :int 0
@@ -98,12 +98,12 @@ MapOwnerPublish:
         return: events
 
 MapOwnerApply:
-    owner :@
-    request :@
-    return: @
+    owner :@MapDocumentMessage
+    request :@MapEditRequest
+    return: @MapEditReceipt
     apply:
         throws: copy(@MapThrows)
-        document :@ owner\document
+        document :@MapDocumentModel owner\document
         if: owner\healthy = 0 || document\txDepth != 0
             throw: MapFailure("owner recovery required")
         if: request\baseRevision != document\revision
@@ -111,10 +111,10 @@ MapOwnerApply:
         count :int MapTree\length(document)
         if: request\begin < 0 || request\end < request\begin || request\end > count
             throw: MapFailure("edit range")
-        values :@ MapStorage\admitValues(document, request\values)
-        scope :@ document\scope
+        values :@[]@ MapStorage\admitValues(document, request\values)
+        scope :@MapScopeModel document\scope
         MapSize\sum(MapTree\length(document) - (request\end - request\begin), MapVector\size(values), scope\limit)
-        receipt :@ (merge(@MapEditReceipt, ()))
+        receipt :@MapEditReceipt (merge(@MapEditReceipt, ()))
         # Failure after mutation is NOT rollback. A failed owner remains marked
         # unhealthy and retains its pending/event state for explicit recovery.
         owner\healthy := 0
@@ -199,14 +199,14 @@ MapOwnerReplay:
 # This template is launched by the existing LMX Message runtime. Naming a
 # Structure "...Message" does not by itself create a Thread or another scheduler.
 MapDocumentMessage:
-    document :@ 0
+    document :@MapDocumentModel 0
     subscribers :@ 0
     pendingTransfers :@ 0
     envelope :@
     requestId :int
     tagId :int
     healthy :int 1
-    request :@
+    request :@MapEditRequest
     receipt :@
     target :@
     since :int
@@ -241,11 +241,11 @@ MapDocumentMessage:
         return: MapSnapshot\export(\document, end := MapTree\length(\document))
 
 MapDocumentMessageCreate:
-    document :@
-    return: @
+    document :@MapDocumentModel
+    return: @MapDocumentMessage
     create:
         throws: copy(@MapThrows)
-        owner :@ (merge(@MapDocumentMessage, ()))
+        owner :@MapDocumentMessage (merge(@MapDocumentMessage, ()))
         owner\document := document
         owner\subscribers := MapVector\create()
         owner\pendingTransfers := MapTable\create()

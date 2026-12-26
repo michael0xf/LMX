@@ -2,39 +2,39 @@
 # Creating/moving an anchor is bookkeeping, not a source edit notification.
 
 MapCursorCreate:
-    document :@
+    document :@MapDocumentModel
     position :int
     bias :int 1
-    return: @
+    return: @MapCursorModel
     create:
         throws: copy(@MapThrows)
-        location :@ MapStorage\locate(document, position, 1)
-        cursor :@ MapCursor\prepare(document, location\leaf, location\slot, bias)
+        location :@MapLocationModel MapStorage\locate(document, position, 1)
+        cursor :@MapCursorModel MapCursor\prepare(document, location\leaf, location\slot, bias)
         MapStorage\moveAnchor(cursor, location\leaf, location\slot)
         return: cursor
 
 MapCursorCheck:
-    cursor :@
-    return: @
+    cursor :@MapCursorModel
+    return: @MapCursorModel
     check:
         throws: copy(@MapThrows)
         if: cursor\released != 0 || cursor\registered = 0 || cursor\leaf = MapNil
             throw: MapFailure("released cursor")
-        leaf :@ cursor\leaf
+        leaf :@MapNodeModel cursor\leaf
         if: cursor\slot < 0 || cursor\slot > length(leaf\slots) || leaf\document != cursor\document
             throw: MapFailure("cursor placement")
         return: cursor
 
 MapCursorPosition:
-    cursor :@
+    cursor :@MapCursorModel
     return: int
     position:
         throws: copy(@MapThrows)
         MapCursor\check(cursor)
         position :int cursor\slot
-        document :@ cursor\document
-        scope :@ document\scope
-        leaf :@ cursor\leaf
+        document :@MapDocumentModel cursor\document
+        scope :@MapScopeModel document\scope
+        leaf :@MapNodeModel cursor\leaf
         leaf := leaf\prev
         while: leaf != MapNil
             position := MapSize\sum(position, length(leaf\slots), scope\limit)
@@ -42,7 +42,7 @@ MapCursorPosition:
         return: position
 
 MapCursorAddress:
-    cursor :@
+    cursor :@MapCursorModel
     return: int
     address:
         throws: copy(@MapThrows)
@@ -59,29 +59,29 @@ MapCursorPath:
         return: MapTree\path(cursor\leaf, cursor\slot)
 
 MapCursorMove:
-    cursor :@
+    cursor :@MapCursorModel
     position :int
-    return: @
+    return: @MapCursorModel
     move:
         throws: copy(@MapThrows)
         MapCursor\check(cursor)
-        bounds :@ cursor\scope
+        bounds :@MapSpanModel cursor\scope
         if: bounds != MapNil
             first :int MapCursor\position(bounds\head)
             last :int MapCursor\position(bounds\tail)
             if: position < first || position > last
                 throw: MapFailure("cursor escaped child document")
         ---
-        location :@ MapStorage\locate(cursor\document, position, 1)
+        location :@MapLocationModel MapStorage\locate(cursor\document, position, 1)
         return: MapStorage\moveAnchor(cursor, location\leaf, location\slot)
 
 MapCursorRelease:
-    cursor :@
-    return: @
+    cursor :@MapCursorModel
+    return: @MapCursorModel
     release:
         throws: copy(@MapThrows)
         if: cursor\released = 0
-            leaf :@ cursor\leaf
+            leaf :@MapNodeModel cursor\leaf
             if: leaf != MapNil
                 MapVector\removeValue(leaf\anchors, cursor)
             cursor\leaf := MapNil
@@ -576,18 +576,18 @@ MapSpan:
 # Preparation owns only local, unregistered records. If a later allocation
 # fails, no leaf retains an orphan cursor. IDs may have gaps after a failure.
 MapCursorPrepare:
-    document :@
-    leaf :@
+    document :@MapDocumentModel
+    leaf :@MapNodeModel
     slot :int
     bias :int 1
-    return: @
+    return: @MapCursorModel
     prepare:
         throws: copy(@MapThrows)
         if: bias != 0 && bias != 1
             throw: MapFailure("cursor affinity")
         if: leaf\document != document || slot < 0 || slot > length(leaf\slots)
             throw: MapFailure("cursor placement")
-        cursor :@ (merge(@MapCursorModel, ()))
+        cursor :@MapCursorModel (merge(@MapCursorModel, ()))
         cursor\id := MapTree\allocateId(document)
         cursor\document := document
         cursor\leaf := leaf

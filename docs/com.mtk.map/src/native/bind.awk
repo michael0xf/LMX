@@ -4,12 +4,6 @@
 BEGIN {
     split("MapThrows MapSizeSum MapTreeAllocateId MapTreeLength MapStorageLocate MapStorageMoveAnchor MapStorageBoundary MapAnchorAt MapAnchorsSplit MapStorageDropEmpty MapAnchorsInserted MapAnchorsErased MapCursorPrepare MapCursorCreate MapCursorMove MapCursorCheck MapCursorPosition MapCursorAddress MapCursorRelease MapOwnerApply", a)
     for (i in a) want[a[i]]=1
-    split("document Doc scope Doc leaf Page sibling Page destination Page next Page previous Page tail Page left Page right Page cursor Anchor bounds Bounds owner Doc request Edit values Edit location Place last Place receipt Receipt",a)
-    for (i=1;i<=length(a);i+=2) type[a[i]]=a[i+1]
-    result["MapStorageLocate"]="Place"
-    result["MapStorageBoundary"]="Page"
-    result["MapStorageDropEmpty"]="Page"
-    result["MapOwnerApply"]="Receipt"
 }
 /^[^ #]/ {
     block=$1; sub(/:$/, "", block)
@@ -23,11 +17,11 @@ BEGIN {
 }
 !take || /^ *#/ || NF==0 { next }
 {
-    if ($2==":@") {
-        if (!($1 in type)) { print "missing type: " $0 > "/dev/stderr"; exit 3 }
-        sub(/:@/,":@" type[$1])
+    # The library declares every type. Refuse to infer one from a
+    # variable name: e.g. "scope" on a document and on a cursor differ.
+    if ($2==":@" || ($1=="return:" && $2=="@")) {
+        print "missing type: " $0 > "/dev/stderr"; exit 3
     }
-    if ($1=="return:" && $2=="@") sub(/@$/, "@" ((block in result)?result[block]:"Anchor"))
     if ($1=="throw:") { sub(/MapFailure\(/,"MapFailure((cast: (@char) "); sub(/$/,")") }
     gsub(/MapNil/,"0")
     sub(/\(merge\(@MapLocationModel, \(\)\)\)/,"document\\place")
@@ -45,6 +39,13 @@ BEGIN {
     sub(/MapVector\\removeValue\(previous\\anchors,/,"MapRemove\\removeValue(previous,")
     sub(/MapVector\\removeValue\(leaf\\anchors,/,"MapRemove\\removeValue(leaf,")
     gsub(/length\(destination\\slots\)/,"destination\\used")
+    gsub(/@Map(DocumentModel|ScopeModel|DocumentMessage)/, "@Doc")
+    gsub(/@MapLocationModel/, "@Place")
+    gsub(/@MapSpanModel/, "@Bounds")
+    gsub(/@MapEditRequest/, "@Edit")
+    gsub(/@MapEditReceipt/, "@Receipt")
+    # In this ABI admitValues returns the prepared edit, including its item buffer.
+    if (block=="MapOwnerApply" && $3 ~ /^MapStorage\\admitValues\(/) sub(/:@\[\]@/, ":@Edit")
     gsub(/@MapNodeModel/, "@Page")
     gsub(/@MapCursorModel/, "@Anchor")
     if (block=="MapAnchorAt") sub(/:lmx/, ":@@")

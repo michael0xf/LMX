@@ -2,6 +2,15 @@
 MixForms:
     return: int
     check:
+        status :int MixVectorCases\check()
+        if: status != 0
+            return: status
+        status := MixOrdered\check()
+        if: status != 0
+            return: status
+        status := MixByteCases\check()
+        if: status != 0
+            return: status
         hi :int 2147483647
         lo :int (-2147483647 - 1)
         n :int -1
@@ -45,3 +54,158 @@ MixForms:
             reason :[]char
             MapFailure:
                 return: 10
+
+# get must raise MapFailure on an invalid position, even in an empty vector.
+MixVectorReject:
+    vector :@[]@
+    index :int
+    return: int
+    check:
+        unexpected :@ MapVectorGet\get(vector index)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+
+MixVectorCases:
+    return: int
+    check:
+        # Different records with equal integer contents must stay distinct.
+        a :int 17
+        b :int 17
+        c :int 0
+        missing :int 17
+        left :@ @a
+        equal :@ @b
+        right :@ @c
+        absent :@ @missing
+        cells :[]@ [@a @b @a @c]
+        vector :@[]@ @cells
+        size :int MapVectorSize\size(vector)
+        if: size != 4
+            return: 11
+        if: MapVectorGet\get(vector 0) != left
+            return: 12
+        if: MapVectorGet\get(vector 1) != equal
+            return: 12
+        if: MapVectorGet\get(vector 2) != left
+            return: 13
+        if: MapVectorGet\get(vector 3) != right
+            return: 13
+        if: MapVectorIndexOf\indexOf(vector left) != 0
+            return: 14
+        if: MapVectorIndexOf\indexOf(vector equal) != 1
+            return: 14
+        if: MapVectorIndexOf\indexOf(vector right) != 3
+            return: 15
+        if: MapVectorIndexOf\indexOf(vector absent) != -1
+            return: 15
+        below :int -1
+        if: MixVectorReject\check(vector below) = 0
+            return: 17
+        if: MixVectorReject\check(vector size) = 0
+            return: 17
+        single :[]@ [@c]
+        if: MapVectorSize\size(@single) != 1
+            return: 18
+        if: MapVectorGet\get(@single 0) != right
+            return: 18
+        empty :[]@ []
+        if: MapVectorSize\size(@empty) != 0
+            return: 20
+        if: MapVectorIndexOf\indexOf(@empty left) != -1
+            return: 20
+        if: MixVectorReject\check(@empty 0) = 0
+            return: 22
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 23
+
+MixOrdered:
+    return: int
+    check:
+        a :int -8
+        b :int 2
+        c :int 2
+        d :int 30
+        needle :int 2
+        absent :int 3
+        ints :[]@int [@a @b @c @d]
+        if: MapNumberIndexOf\indexOf(@ints @needle) != 1
+            return: 30
+        if: MapNumberIndexOf\indexOf(@ints @absent) != -1
+            return: 31
+        if: MapOrderedLowerBound\lowerBound(@ints 2) != 1
+            return: 32
+        if: MapOrderedUpperBound\upperBound(@ints 2) != 3
+            return: 33
+        if: MapOrderedLowerBound\lowerBound(@ints -9) != 0
+            return: 34
+        if: MapOrderedUpperBound\upperBound(@ints 30) != 4
+            return: 35
+        if: MapOrderedLowerBound\lowerBound(@ints 3) != 3
+            return: 36
+        if: MapOrderedUpperBound\upperBound(@ints 3) != 3
+            return: 37
+        MapDocumentModel\count := 46
+        if: MapTreeLength\length(@MapDocumentModel) != 46
+            return: 38
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 39
+
+MixByteReject:
+    index :int
+    return: int
+    check:
+        unexpected :int MapBytesGet\get(@MapBytesModel index)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+
+MixByteCases:
+    return: int
+    check:
+        a :int 8
+        b :int 0
+        c :int 255
+        data :[]@int [@a @b @c @a]
+        MapBytesModel\units := @data
+        MapBytesModel\begin := 1
+        MapBytesModel\count := 2
+        if: MapBytesGet\get(@MapBytesModel 0) != 0
+            return: 40
+        if: MapBytesGet\get(@MapBytesModel 1) != 255
+            return: 41
+        if: MixByteReject\check(-1) = 0 || MixByteReject\check(2) = 0
+            return: 42
+        i :int 0
+        while: i < 256
+            expected :int i
+            if: i >= 65 && i <= 90
+                expected += 32
+            if: MapBytesFoldAscii\foldAscii(i) != expected
+                return: 43
+            i += 1
+        aName :[]char "лево"
+        bName :[]char "лево"
+        cName :[]char "лето"
+        prefix :[]char "ле"
+        if: MapTextEqual\equal(@aName @bName) != 1
+            return: 44
+        if: MapTextEqual\equal(@aName @cName) != 0
+            return: 45
+        if: MapTextEqual\equal(@aName @prefix) != 0
+            return: 46
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 47

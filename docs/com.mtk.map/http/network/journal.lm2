@@ -1,0 +1,23 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# Reuse the vault's durable commit boundary with directories dedicated
+# to this root. This journal has no identity or state from sealed branches.
+TreeJournal:
+    import: @layout
+    start:
+        init :int
+        return: int
+        run:
+            keys :@char c.getenv("LMX_TREE_JOURNAL_KEYS")
+            data :@char c.getenv("LMX_TREE_JOURNAL_DATA")
+            if: keys = 0 && data = 0
+                return: init = 0
+            if: keys = 0 || data = 0
+                return: 0
+            if: init
+                return: MixVault.start\create(keys data)
+            if: MixVault.start\open(keys data) = 0
+                return: 0
+            MixJournal.setup\set(@(MixVault.log\append) @(MixVault.row\next) MixVault.scan\count())
+            return: 1

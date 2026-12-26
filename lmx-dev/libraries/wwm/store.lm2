@@ -34,6 +34,7 @@ MixData:
         finish :int 0
         sequence :int 0
         turns :int 0
+        recorded :int 0
     ---
 
 MixStore:

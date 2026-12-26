@@ -262,8 +262,17 @@ TreeClient:
                     return: 3
             if: mode = 0
                 return: MixShared.start\run()
+            if: c.strcmp(mode "journal-init") = 0
+                c.umask(63U)
+                return: 1 - TreeJournal.start\run(1)
             if: c.strcmp(mode "node") = 0
-                return: wwm.start\run()
+                c.umask(63U)
+                if: TreeJournal.start\run(0) = 0
+                    c.fputs("Cannot open the Mix root journal.\n" c.stderr)
+                    return: 6
+                status :int wwm.start\run()
+                MixVault.finish\close()
+                return: status
             if: setup\load(mode) = 0
                 return: 2
             if: c.strcmp(mode "layout") = 0

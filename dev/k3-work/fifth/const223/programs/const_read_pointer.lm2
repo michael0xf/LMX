@@ -1,0 +1,14 @@
+# a constant pointer of the root read by a method, as the author's library holds `MapNil`: compared, and the first value of a local `:@`
+Mark:
+    slot :int 0
+const: Nil :@ @Mark
+ConstReadPointer:
+    import: @layout
+    return: int
+    run:
+        p :@ Nil
+        if: p != Nil
+            return: 1
+        if: Nil = 0
+            return: 2
+        return: 0

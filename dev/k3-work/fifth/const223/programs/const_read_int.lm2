@@ -1,0 +1,7 @@
+# a constant of the root read by a method (fifth, 26 December)
+const: N :int 5
+ConstReadInt:
+    import: @layout
+    return: int
+    run:
+        return: N - 5

@@ -1,0 +1,3 @@
+base: main 18faae8e54 (221) with typed-head/apply_typed.py and word223/apply_word223.py, i.e. 223. apply_const.py over kernel/.
+Rows: ACCEPTANCE-ROWS.tsv, programs/ (into lmx-dev/kernel-3/programs/).
+Over 222 (80b4601155) with word223: generations equal, const_read_int, const_read_pointer, const_read_member PASS, 171 rows of the families PASS (26 December, 11:14).

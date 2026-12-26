@@ -1,0 +1,28 @@
+# the author's way (docs/com.mtk.map): one `const MapNil` of its own Model, taken into fields of any pointer TYPE, of fields `@` too, and equal everywhere
+MapAbsent:
+    absent :int 1
+const: MapNil :@ @MapAbsent
+Node:
+    id :int 0
+Scope:
+    id :int 0
+Holder:
+    root :@ MapNil
+    first :@Node MapNil
+    scope :@Scope MapNil
+ConstFieldMark:
+    import: @layout
+    return: int
+    run:
+        h :@Holder @Holder
+        if: h\root != MapNil
+            return: 1
+        if: h\first != MapNil
+            return: 2
+        if: h\scope != MapNil
+            return: 3
+        p :@Node MapNil
+        q :@Scope MapNil
+        if: p != MapNil || q != MapNil
+            return: 4
+        return: 0

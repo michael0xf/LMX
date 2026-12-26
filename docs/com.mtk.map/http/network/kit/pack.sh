@@ -26,7 +26,7 @@ application() {
 }
 application "$src/pair" mix-pair pair
 application "$src/net/tree/product" lmx tree
-if [ "$TARGET" = win ]; then application "$src/net/client" lmx client; fi
+application "$src/net/client" lmx client
 application "$src/terminal" lmx_commander terminal
 mkdir "$tmp/licenses"
 for name in libsodium llhttp dyad cjson miniaudio miniz libvterm; do

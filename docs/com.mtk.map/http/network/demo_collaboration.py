@@ -138,11 +138,12 @@ def prompt(agent):
 
 
 def demo(commander, tree):
-    client = tree
+    parent = tree.parent.parent if tree.parent.name.lower() == 'product' else tree.parent
+    client = parent.parent / 'client' / ('lmx.exe' if WINDOWS else 'lmx')
+    if not WINDOWS and (parent.name.lower() != 'tree' or not client.is_file()):
+        client = tree
     base = dict(LMX_WWM_LOCAL='1')
     if WINDOWS:
-        parent = tree.parent.parent if tree.parent.name.lower() == 'product' else tree.parent
-        client = parent.parent / 'client' / 'lmx.exe'
         base.update(SystemRoot=os.environ['SystemRoot'], PATH=str(Path(os.environ['SystemRoot']) / 'System32'))
     else:
         base.update(PATH='/usr/bin:/bin', LC_ALL='C.UTF-8')

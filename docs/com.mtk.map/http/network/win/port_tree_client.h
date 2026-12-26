@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <wchar.h>
 #include <port_wwm_http.h>
+#ifdef _WIN32
 #include <windows.h>
 #include <io.h>
 #include <fcntl.h>
@@ -34,6 +35,12 @@ static char *lmx_tree_prefix(const char *value, size_t n) {
 }
 #define strndup lmx_tree_prefix
 
+#else
+static char *lmx_tree_key_path(int branch) {
+    return getenv(branch ? "LMX_MIX_KEYS" : "LMX_TREE_CHANNEL");
+}
+#endif
+
 static char *lmx_tree_http(const char *ip,int port,const char *token,const char *body) {
     char host[256];
     int kind=lmx_wwm_host(ip,host);
@@ -49,6 +56,10 @@ static char *lmx_tree_http(const char *ip,int port,const char *token,const char 
 }
 
 static int lmx_tree_binary(void) {
+#ifndef _WIN32
+    return 1;
+#else
     return _setmode(_fileno(stdin),_O_BINARY)>=0 && _setmode(_fileno(stdout),_O_BINARY)>=0;
+#endif
 }
 #endif

@@ -29,6 +29,7 @@ if [ "$TARGET" = win ]; then
     sh "$network/win/owners.sh" "$tool" "$work/net"
 else
     sh "$network/build.sh" "$tool" "$work/net" tree
+    sh "$network/client.sh" "$tool" "$work/net/client"
 fi
 sh "$cmd/build.sh" "$tool" "$work/terminal"
 if [ "$#" = 3 ]; then

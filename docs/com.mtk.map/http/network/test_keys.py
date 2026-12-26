@@ -1,7 +1,7 @@
 """Temporary WWM test identities, never a user's key store.
 
-Pass the tree executable to each test. Windows builds keep the client and
-test_network_keys.exe in the sibling client directory. When testing a release
+Pass the tree executable to each test. Full builds keep the panel and agent in the sibling client directory.
+Owner-only POSIX tests may also use the original combined executable. When testing a release
 kit (no test tools), set LMX_TEST_NETWORK_KEYS to the absolute path of the
 fixture from the matching test build.
 """
@@ -22,13 +22,13 @@ def system_env():
 
 def client_exe(exe):
     exe = Path(exe).resolve()
-    if WINDOWS:
-        # tree/product/lmx.exe in a build, tree/lmx.exe in the portable kit.
-        folder = exe.parent
-        if folder.name.lower() == 'product':
-            folder = folder.parent
-        if folder.name.lower() == 'tree':
-            return folder.parent / 'client' / 'lmx.exe'
+    folder = exe.parent
+    if folder.name.lower() == 'product':
+        folder = folder.parent
+    if folder.name.lower() == 'tree':
+        client = folder.parent / 'client' / ('lmx.exe' if WINDOWS else 'lmx')
+        if WINDOWS or client.is_file():
+            return client
     return exe
 
 

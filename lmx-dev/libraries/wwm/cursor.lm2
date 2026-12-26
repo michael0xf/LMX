@@ -88,6 +88,8 @@ MixCursor:
                 if: h != 0 && c.strcmp(op "close") = 0 && MixAccess.ticket\mask(doc peer) = 0
                     MixCursor.release\close(h)
                     return: MixReader.reply\make(0)
+                if: c.strcmp(op "imageGet") = 0 || c.strcmp(op "imagePut") = 0
+                    return: MixImages.request\run(doc args op peer)
                 if: c.strcmp(op "revisions") = 0
                     return: MixVersions.page\get(doc args)
                 if: c.strcmp(op "version") = 0 || c.strcmp(op "restore") = 0

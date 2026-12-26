@@ -182,6 +182,11 @@ MixCheckpoint:
                     # has outgrown one record, retain the committed log
                     # and defer compaction before opening a generation.
                     if: here\collaboration != 0
+                        # Two hex digits per byte. Avoid serializing megabytes
+                        # just to find that this generation must be deferred.
+                        if: MixImages.space\used((cast: (@c.cJSON) here\collaboration)) > 100000
+                            Policy\delta := 0
+                            return: 1
                         packed :@char c.cJSON_PrintUnformatted((cast: (@c.cJSON) here\collaboration))
                         tooLarge :int packed = 0 || c.strlen(packed) > 200000U
                         c.cJSON_free(packed)

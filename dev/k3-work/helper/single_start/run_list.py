@@ -18,7 +18,8 @@ MEASURE, printed to stderr when the run ends: the wall time of the run; the peak
 below its value at the start; and Private_Dirty of each child at its last sample, as min, median and max. A child is a tool of the
 single road (depth 1) or a forked case of the list road (depth 2, under the tool). The processes are sampled every 0.2 s.
 
-Exit: 0 when every case exits 0; 1 when a case fails; 2 when the arguments, the list or the road cannot be used.
+Exit (opus, 26 December): 0 when every case ran to its end, whatever its code (a refusal is an answer; the codes are in the stream); 1 when a
+case was ended by the limit (124) or by a signal (128 and up), or the driver failed; 2 when the arguments, the list or the road cannot be used.
 """
 import os
 import subprocess
@@ -75,7 +76,8 @@ def run_single(cases, tool, seconds, places):
         for job in as_completed(jobs):
             code, took = job.result()
             print("case %s exit %d %.2f" % (jobs[job], code, took), flush=True)
-            if code != 0:
+            # opus, 26 December: a refusal is an answer, so only the limit (124) or a signal (128 and up) makes the run fail
+            if code == 124 or code > 128:
                 worst = 1
     return worst
 

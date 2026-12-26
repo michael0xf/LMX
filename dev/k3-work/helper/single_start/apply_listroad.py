@@ -6,7 +6,10 @@
 # (1 to 9; default 2). The parent keeps `places` children at once, each child is a fork: its words go to NAME.words beside its product folder, and it translates its case as the single
 # start does, then exits with the code of the translation. The parent prints one line per case, when the case ends:
 #   case NAME exit N S.HH
-# A case that the limit ends (SIGALRM) is 124; another signal is 128+signal; a case that could not start is 3.
+# A case that the limit ends (SIGALRM) is 124; another signal is 128+signal; a case that could not start is 125.
+# The exit of the start (opus, 26 December): 0 when every case ran to its end, whatever its code (a refusal is an answer; the codes are in the
+# stream); 1 when the parent failed, or a child died by a signal or the limit, or could not start its case; 2, 3 or 4 when the start was
+# refused before any case ran (launch values, memory, the list).
 # The parent flushes its output before each fork (the children must not print the parent's buffered text twice).
 # The single start (five launch values) is not changed. Usage: python3 -I apply_listroad.py TREE
 # Refused when the tree has the list road already.
@@ -26,7 +29,8 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
         # cases, one per line: NAME TAB recipe TAB sources folder TAB program TAB product folder. Its launch values are the name, the list file
         # and the seconds a case may take (0: none). The parent keeps `places` children at once. Each child is a fork: it sends its words to
         # NAME.words beside its product folder, takes the limit of the case, and translates the case as the single start does. The parent
-        # prints one line per case, when the case ends: `case NAME exit N S.HH`. The result of the start is 0 when every case exits 0.
+        # prints one line per case, when the case ends: `case NAME exit N S.HH`. The result of the start: 0 when every case ran to its end
+        # (its code is in the line), 1 when the parent failed or a child died by a signal or the limit or could not start its case.
         list_road:
             arena :@KernelArena
             arguments :@KernelLmx
@@ -112,9 +116,12 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                         continue
                     # a place is free: when the places are full, the next child that ends is collected first
                     while: running >= places && lost = 0
-                        if: list_collect\run(slot_pid slot_name slot_start places) = 0
+                        collected :int list_collect\run(slot_pid slot_name slot_start places)
+                        if: collected = 0
                             lost := 1
                         else:
+                            if: collected = 2
+                                failed := 1
                             running := running - 1U
                     if: lost != 0
                         failed := 1
@@ -130,21 +137,21 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                     if: child = 0
                         words_fd :int c.open(words_path 577 420)
                         if: words_fd < 0
-                            c.exit(3)
+                            c.exit(125)
                         c.dup2(words_fd 1)
                         c.dup2(words_fd 2)
                         c.close(words_fd)
                         if: limit > 0U
                             c.alarm((cast: (uint32_t) limit))
                         own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
-                        result :int 3
+                        result :int 125
                         if: own != 0
                             result := arena_recipe_sources_program_product\translate(own recipe_text sources_text program_text product_text)
                         c.exit(result)
                     Memory\address\free(words_path)
                     if: child < 0
                         failed := 1
-                        list_report\run(name_text 3 started)
+                        list_report\run(name_text 125 started)
                         Memory\address\free(name_text)
                         continue
                     slot :size_t 0U
@@ -155,9 +162,12 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                     slot_start[slot] := started
                     running := running + 1U
                 while: running > 0U && lost = 0
-                    if: list_collect\run(slot_pid slot_name slot_start places) = 0
+                    collected :int list_collect\run(slot_pid slot_name slot_start places)
+                    if: collected = 0
                         lost := 1
                     else:
+                        if: collected = 2
+                            failed := 1
                         running := running - 1U
                 if: lost != 0
                     failed := 1
@@ -214,6 +224,18 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                     return: 124
                 return: 128 + sig
         ---
+        # the status of a child is bad when a signal ended it (the limit included) or it could not start its case (its exit is 125): 1, else 0
+        list_died:
+            status :int
+            return: int
+            run:
+                sig :int status - (status / 128) * 128
+                if: sig != 0
+                    return: 1
+                if: (status / 256) - ((status / 256) / 256) * 256 = 125
+                    return: 1
+                return: 0
+        ---
         # the line of a case: `case NAME exit N S.HH`, its seconds from the clock of the start of the case (0 where memory is short)
         list_report:
             name :@char
@@ -260,9 +282,12 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                     index := index + 1U
                 if: index >= places
                     return: 0
+                died :int list_died\run(status)
                 list_report\run((cast: (@char) slot_name[index]) list_code\run(status) slot_start[index])
                 Memory\address\free((cast: (@char) slot_name[index]))
                 slot_pid[index] := 0U
+                if: died != 0
+                    return: 2
                 return: 1
         ---
 '''

@@ -1,0 +1,100 @@
+У2. Весь снимок и разрезы на живом документе
+Linux x86-64, seed 21c040046 (ядро 222), один процесс за раз.
+Из корня проекта, TOOL указывает на исполняемый файл lmx.
+
+CC=tcc sh docs/com.mtk.map/validation/native/check_snapshot.sh "$TOOL"
+CC=gcc sh docs/com.mtk.map/validation/native/check_snapshot.sh "$TOOL"
+
+Время в миллисекундах процессорного времени за обе половины вместе.
+Каждая серия начинается с одного разогрева, далее идут девять замеров.
+Вне замера остаются правки, сканирование, запись файлов и импорт.
+Документ один, метки двигаются при каждой правке. На каждом измерении
+проверены форма живого документа, номер редакции и обе границы.
+Квитанции проверяющего недоступны при разрезе. Основной журнал владельца
+и перезапуск после ста тысяч правок измерялись в Т2 отдельно.
+
+TinyCC
+tool: text: 5324382 bytes taken as stored, 89944 written
+graph age=1000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=1000 two_sides_ms=7.839
+age=1000 two_sides_ms=11.408
+age=1000 two_sides_ms=7.354
+age=1000 two_sides_ms=7.081
+age=1000 two_sides_ms=8.890
+age=1000 two_sides_ms=10.045
+age=1000 two_sides_ms=10.151
+age=1000 two_sides_ms=10.319
+age=1000 two_sides_ms=10.492
+graph age=10000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=10000 two_sides_ms=11.418
+age=10000 two_sides_ms=23.993
+age=10000 two_sides_ms=10.122
+age=10000 two_sides_ms=10.515
+age=10000 two_sides_ms=10.203
+age=10000 two_sides_ms=9.659
+age=10000 two_sides_ms=10.082
+age=10000 two_sides_ms=7.663
+age=10000 two_sides_ms=7.554
+graph age=100000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=100000 two_sides_ms=7.506
+age=100000 two_sides_ms=8.776
+age=100000 two_sides_ms=8.671
+age=100000 two_sides_ms=7.704
+age=100000 two_sides_ms=8.044
+age=100000 two_sides_ms=8.040
+age=100000 two_sides_ms=10.503
+age=100000 two_sides_ms=9.405
+age=100000 two_sides_ms=9.360
+PASS refused crossing, separated pair, child scope and Item reference, restored empty cuts
+whole.lmx 85468 bytes
+left.lmx 41810 bytes
+right.lmx 43456 bytes
+age=1000 median_cpu_ms=10.045
+age=10000 median_cpu_ms=10.122
+age=100000 median_cpu_ms=8.671
+PASS whole.lmx: 4096 cells, 54 tags, 108 marks, byte-exact read, restore and rescan
+PASS left.lmx: 2048 cells, 27 tags, 52 marks, byte-exact read, restore and rescan
+PASS right.lmx: 2048 cells, 27 tags, 56 marks, byte-exact read, restore and rescan
+
+GCC
+tool: text: 5324382 bytes taken as stored, 89944 written
+graph age=1000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=1000 two_sides_ms=7.487
+age=1000 two_sides_ms=10.654
+age=1000 two_sides_ms=6.790
+age=1000 two_sides_ms=6.986
+age=1000 two_sides_ms=6.785
+age=1000 two_sides_ms=6.899
+age=1000 two_sides_ms=6.841
+age=1000 two_sides_ms=7.367
+age=1000 two_sides_ms=7.267
+graph age=10000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=10000 two_sides_ms=11.207
+age=10000 two_sides_ms=23.137
+age=10000 two_sides_ms=9.942
+age=10000 two_sides_ms=8.774
+age=10000 two_sides_ms=7.060
+age=10000 two_sides_ms=6.998
+age=10000 two_sides_ms=7.902
+age=10000 two_sides_ms=7.161
+age=10000 two_sides_ms=7.758
+graph age=100000 cells=4096 leaves=255 cursors=218 scanned=4097
+age=100000 two_sides_ms=7.325
+age=100000 two_sides_ms=7.689
+age=100000 two_sides_ms=7.319
+age=100000 two_sides_ms=7.267
+age=100000 two_sides_ms=7.264
+age=100000 two_sides_ms=7.516
+age=100000 two_sides_ms=7.375
+age=100000 two_sides_ms=9.130
+age=100000 two_sides_ms=8.979
+PASS refused crossing, separated pair, child scope and Item reference, restored empty cuts
+whole.lmx 85468 bytes
+left.lmx 41810 bytes
+right.lmx 43456 bytes
+age=1000 median_cpu_ms=6.986
+age=10000 median_cpu_ms=7.902
+age=100000 median_cpu_ms=7.375
+PASS whole.lmx: 4096 cells, 54 tags, 108 marks, byte-exact read, restore and rescan
+PASS left.lmx: 2048 cells, 27 tags, 52 marks, byte-exact read, restore and rescan
+PASS right.lmx: 2048 cells, 27 tags, 56 marks, byte-exact read, restore and rescan

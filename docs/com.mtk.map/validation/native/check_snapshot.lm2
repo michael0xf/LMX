@@ -1,0 +1,399 @@
+include: "<stdio.h>"
+include: "<time.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Live edits are ordinary MapOwnerApply calls. The external history oracle
+# is deliberately not reachable by a scan, cut or export.
+MixFull:
+    import: @MapTypes
+    import: @layout
+    build:
+        doc :@Doc
+        marks:
+            throws: copy(@MapThrows)
+            red :[]char "красный"
+            blue :[]char "blue"
+            label :[]char "полезная нагрузка"
+            x :@ MapNames.key\intern(doc @red)
+            y :@ MapNames.key\intern(doc @blue)
+            pos :int 0
+            while: pos <= 2048
+                i :int 1
+                while: i <= 25
+                    # Explicit pairs cross rather than nest. At position
+                    # 16 the cursor may be on either side of a page split.
+                    id :int pos + i
+                    mark :@MapInk MapLive.point\mark(doc (pos + i % 15 + 2) 1 x x i id)
+                    mark\payload := (cast: (@) @label)
+                    MapLive.point\mark(doc (pos + 18 + i % 15) 2 y y i id)
+                    i += 1
+                pos += 2048
+            # Reverse registration order at a point. Source order wins.
+            MapLive.point\mark(doc 2048 2 y x 202 0)
+            MapLive.point\mark(doc 2048 1 x x 201 0)
+            MapLive.point\mark(doc 42 2 y y 1 301)
+            MapLive.point\mark(doc 43 1 x x 2 302)
+            MapLive.point\mark(doc 4096 3 y 0 5 0)
+            host :@MapInk MapLive.point\mark(doc 4082 3 x 0 6 0)
+            nested :@MapBoundScope MapLive.scope\create(doc 4083 4088)
+            host\childDocument := nested
+            nested\anchor := host
+            a :@MapInk MapLive.point\mark(doc 4083 1 x x 7 0)
+            b :@MapInk MapLive.point\mark(doc 4087 2 y 0 8 0)
+            a\scope := nested
+            b\scope := nested
+            sub :@MapMarkScanModel MapMarkScan\scan(doc nested)
+            if: MixRows.list\size(sub\intervals) != 1 || sub\scannedPositions != 6 || a\partner != b
+                throw: MapFailure((cast: (@char) "nested scan"))
+            round :int 0
+            while: round < 2
+                scan :@MapMarkScanModel MapMarkScan\scan(doc 0)
+                if: MixRows.list\size(scan\intervals) != 51 || scan\scannedPositions != 4097 || a\partner != b
+                    throw: MapFailure((cast: (@char) "scan intervals"))
+                if: MixRows.list\size(scan\unclosed) != 1 || MixRows.list\size(scan\unmatchedCloses) != 1
+                    throw: MapFailure((cast: (@char) "unpaired marks"))
+                if: MixRows.list\size(doc\tags) != 52 || MixRows.list\size(doc\entries) != 108
+                    throw: MapFailure((cast: (@char) "scan counts"))
+                round += 1
+            plain :@MapInk MapLive.interval\tag(doc y 2034 2048 0 0 1)
+            ref :@MapInk MapLive.attribute\create(plain x 2 2035 1)
+            later :@MapInk MapLive.interval\tag(doc x 2036 2040 0 0 1)
+            MapLive.data\setValue(ref later 2)
+            steps :@MapLinkModel MixRows.model\make(@(MapTypes\MapLinkModel))
+            steps\steps := MixRows.new\create()
+            step :@MapSavedLinkStep MixRows.model\make(@(MapTypes\MapSavedLinkStep))
+            step\mode := 3
+            step\name := y
+            MixRows.entry\push(steps\steps step)
+            MapLive.data\setValue(later steps 1)
+    invalid:
+        doc :@Doc
+        at :int
+        expected :@char
+        return: int
+        checked:
+            rev :int doc\revision
+            size :int MixRows.list\size(doc\tags)
+            MapCutExport\export(doc at 0)
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    if: c.strcmp(expected reason) != 0
+                        c.printf("cut %d: %s\n" at reason)
+                        return: 0
+                    return: rev = doc\revision && MixRows.list\size(doc\tags) = size
+    measure:
+        doc :@Doc
+        age :int
+        cuts:
+            throws: copy(@MapThrows)
+            scan :@MapMarkScanModel MapMarkScan\scan(doc 0)
+            if: scan\scannedPositions != 4097 || MixRows.list\size(scan\intervals) != 51
+                throw: MapFailure((cast: (@char) "aged scan"))
+            if: MixFull.invalid\checked(doc 16 "cut crosses an annotated interval") = 0
+                throw: MapFailure((cast: (@char) "crossing cut"))
+            if: MixFull.invalid\checked(doc 32 "cut separates paired anchors") = 0
+                throw: MapFailure((cast: (@char) "closing point"))
+            if: MixFull.invalid\checked(doc 4083 "cut separates anchor from child document") = 0
+                throw: MapFailure((cast: (@char) "scope owner"))
+            MapCutExport\export(doc 4088 0)
+            # Check the size of the live graph independently of the ledger.
+            leaf :@Page doc\first
+            cells :int 0
+            pages :int 0
+            cursors :int 0
+            while: leaf != 0
+                cells += leaf\used
+                pages += 1
+                cursors += MapLinks.lengthOf\count(leaf)
+                leaf := leaf\next
+            if: cells != 4096 || MixRows.list\size(doc\tags) != 54 || MixRows.list\size(doc\entries) != 108
+                throw: MapFailure((cast: (@char) "aged graph size"))
+            c.printf("graph age=%d cells=%d leaves=%d cursors=%d scanned=%d\n" age cells pages cursors scan\scannedPositions)
+            # Standalone final points survive. Only the right side owns
+            # the point on an actual cut, even when its body is empty.
+            head :@MapSavedDocument MapCutExport\export(doc 0 0)
+            tail :@MapSavedDocument MapCutExport\export(doc 4096 1)
+            if: MixRows.list\size(head\body) != 0 || MixRows.list\size(head\anchors) != 0 || MixRows.list\size(tail\body) != 0 || MixRows.list\size(tail\anchors) != 1
+                throw: MapFailure((cast: (@char) "edge cut"))
+            last :@MapSavedAnchor MixRows.at\get(tail\anchors 0)
+            if: last\position != 0 || last\role != 3
+                throw: MapFailure((cast: (@char) "final point"))
+            i :int 0
+            while: i < 10
+                start :double (cast: (double) c.clock())
+                left :@MapSavedDocument MapCutExport\export(doc 2048 0)
+                right :@MapSavedDocument MapCutExport\export(doc 2048 1)
+                elapsed :double ((cast: (double) c.clock()) - start) * 1000.0 / (cast: (double) c.CLOCKS_PER_SEC)
+                if: i != 0
+                    c.printf("age=%d two_sides_ms=%.3f\n" age elapsed)
+                if: left\revision != doc\revision || right\revision != doc\revision || doc\revision != age + 1
+                    throw: MapFailure((cast: (@char) "cut changed revision"))
+                if: MixRows.list\size(left\body) != 2048 || MixRows.list\size(right\body) != 2048
+                    throw: MapFailure((cast: (@char) "cut body"))
+                if: MixRows.list\size(left\anchors) != 52 || MixRows.list\size(right\anchors) != 56
+                    throw: MapFailure((cast: (@char) "cut marks"))
+                i += 1
+    age:
+        doc :@Doc
+        run:
+            throws: copy(@MapThrows)
+            cells :[4096]@
+            text :[]char "я"
+            alt :[]char "z"
+            a :@ (cast: (@) @text)
+            b :@ (cast: (@) @alt)
+            i :int 0
+            while: i < 4096
+                cells[i] := a
+                if: i % 3 = 1
+                    cells[i] := b
+                i += 1
+            request :@Edit @(MapTypes\Edit)
+            request\items := @cells[0]
+            request\values := request
+            request\n := 4096
+            MapOwnerApply\apply(doc request)
+            MixFull.build\marks(doc)
+            request\begin := 0
+            watched :@MapInk MixRows.at\get(doc\entries 0)
+            if: MapCursorPosition\position(watched\cursor) != 3
+                throw: MapFailure((cast: (@char) "initial position"))
+            # Store actual acknowledgements separately from the live graph.
+            log :@int (cast: (@int) c.calloc(100000U sizeof(int)))
+            if: log = 0
+                throw: MapFailure((cast: (@char) "test ledger"))
+            i := 0
+            while: i < 100000
+                request\baseRevision := doc\revision
+                # Erase and put back the initial cell, moving all marks.
+                request\end := 1 - i % 2
+                request\n := i % 2
+                receipt :@Receipt MapOwnerApply\apply(doc request)
+                log[i] := receipt\revision
+                pos :int MapCursorPosition\position(watched\cursor)
+                if: log[i] != i + 2 || pos != 2 + i % 2 || doc\count != 4095 + i % 2
+                    throw: MapFailure((cast: (@char) "edit sequence"))
+                i += 1
+                if: i = 1000 || i = 10000 || i = 100000
+                    MixFull.measure\cuts(doc i)
+            i := 0
+            while: i < 100000
+                if: log[i] != i + 2
+                    throw: MapFailure((cast: (@char) "history changed"))
+                i += 1
+            c.free(log)
+            # Replace a local reference with a reference across the boundary.
+            # A successful cut here would leave a dangling ID in one half.
+            host :@MapInk MixRows.at\get(doc\tags 0)
+            j :int 0
+            while: MixRows.list\size(host\attributes) = 0
+                j += 1
+                host := MixRows.at\get(doc\tags j)
+            ref :@MapInk MixRows.at\get(host\attributes 0)
+            saved :@ ref\value
+            right :@MapInk MixRows.at\get(doc\entries 50)
+            MapLive.data\setValue(ref right\span 2)
+            if: MixFull.invalid\checked(doc 2048 "cut crosses an Item reference") = 0
+                throw: MapFailure((cast: (@char) "dangling reference"))
+            MapLive.data\setValue(ref saved 2)
+    save:
+        snap :@MapSavedDocument
+        path :@char
+        write:
+            throws: copy(@MapThrows)
+            wire :@KernelLmx MapWire.write\text(snap)
+            if: wire = 0
+                throw: MapFailure((cast: (@char) "no wire text"))
+            out :@c.FILE c.fopen(path "wb")
+            if: out = 0
+                throw: MapFailure((cast: (@char) "cannot open test file"))
+            n :size_t c.fwrite(wire\storage 1U length(wire) out)
+            if: c.fclose(out) != 0 || n != length(wire)
+                throw: MapFailure((cast: (@char) "short write"))
+            c.printf("%s %d bytes\n" path (cast: (int) n))
+    inspect:
+        doc :@Doc
+        size :int
+        tags :int
+        marks :int
+        offset :int
+        check:
+            throws: copy(@MapThrows)
+            if: doc\count != size || MixRows.list\size(doc\tags) != tags || MixRows.list\size(doc\entries) != marks
+                throw: MapFailure((cast: (@char) "restored sizes"))
+            i :int 0
+            while: i < size
+                cell :@KernelLmx MapPages.location\get(doc i)
+                if: (i + offset) % 3 = 1
+                    if: length(cell) != 1U || c.memcmp(cell\storage "z" 1U) != 0
+                        throw: MapFailure((cast: (@char) "body at z"))
+                else:
+                    if: length(cell) != 2U || c.memcmp(cell\storage "я" 2U) != 0
+                        throw: MapFailure((cast: (@char) "body at я"))
+                i += 1
+            points :int 0
+            paired :int 0
+            children :int 0
+            ends :int 0
+            i := 0
+            while: i < marks
+                mark :@MapInk MixRows.at\get(doc\entries i)
+                at :int MapCursorPosition\position(mark\cursor)
+                if: mark\document != doc || at < 0 || at > size
+                    throw: MapFailure((cast: (@char) "restored mark"))
+                if: mark\partner != 0
+                    span :@MapInk mark\span
+                    if: mark\partner\partner != mark || span = 0 || span != mark\partner\span || mark\pairId != span\id
+                        throw: MapFailure((cast: (@char) "backlinks"))
+                    if: mark\role = 1
+                        paired += 1
+                        last :int MapCursorPosition\position(mark\partner\cursor)
+                        firstPos :int MapCursorPosition\position(span\cursor)
+                        lastPos :int MapCursorPosition\position(span\tail)
+                        if: span\beginVar != mark || span\endVar != mark\partner || at != firstPos || last != lastPos
+                            throw: MapFailure((cast: (@char) "paired interval"))
+                        if: mark\explicitPairId > 0
+                            id :int mark\explicitPairId
+                            base :int 0
+                            if: id > 2048
+                                base := 2048
+                            n :int id - base
+                            if: at + offset != base + n % 15 + 2 || last + offset != base + 18 + n % 15
+                                throw: MapFailure((cast: (@char) "wrong pair coordinates"))
+                            label :@KernelLmx mark\payload
+                            if: label = 0 || c.strcmp((cast: (@char) label\storage) "полезная нагрузка") != 0 || mark\partner\explicitPairId != id
+                                throw: MapFailure((cast: (@char) "payload or explicit pair"))
+                        ---
+                        if: at = last
+                            points += 1
+                            if: at + offset != 2048 || mark\sourceOrdinal != 201
+                                throw: MapFailure((cast: (@char) "point order"))
+                ---
+                if: mark\childDocument != 0
+                    child :@MapBoundScope mark\childDocument
+                    first :int MapCursorPosition\position(child\head)
+                    last :int MapCursorPosition\position(child\tail)
+                    if: child\anchor != mark || child\document != doc || first + offset != 4083 || last + offset != 4088
+                        throw: MapFailure((cast: (@char) "child scope"))
+                    children += 1
+                if: at + offset = 4096
+                    ends += 1
+                i += 1
+            right :int offset + size = 4096
+            left :int offset = 0
+            if: children != right || points != right || ends != right || paired != left * 25 + right * 27
+                throw: MapFailure((cast: (@char) "ownership of boundary points"))
+            refs :int 0
+            i := 0
+            while: i < tags
+                tag :@MapInk MixRows.at\get(doc\tags i)
+                if: MixRows.list\size(tag\attributes) != 0
+                    refs += 1
+                    attr :@MapInk MixRows.at\get(tag\attributes 0)
+                    target :@MapInk attr\value
+                    if: attr\tag != tag || attr\valueKind != 2 || target\valueKind != 1 || target\document != doc
+                        throw: MapFailure((cast: (@char) "forward reference"))
+                    link :@MapLinkModel target\value
+                    step :@MapSavedLinkStep MixRows.at\get(link\steps 0)
+                    if: step\mode != 3 || step\name != tag\key
+                        throw: MapFailure((cast: (@char) "interned link key"))
+                    if: MapCursorPosition\position(tag\tail) != 2048
+                        throw: MapFailure((cast: (@char) "half-open end"))
+                i += 1
+            if: refs != left
+                throw: MapFailure((cast: (@char) "lost attribute"))
+    edge:
+        snap :@MapSavedDocument
+        points :int
+        check:
+            throws: copy(@MapThrows)
+            wire :@KernelLmx MapWire.write\text(snap)
+            copyOf :@MapSavedDocument MapWire.input\parse(wire)
+            fresh :@Doc MapLive.book\create()
+            MapSnapshotImport\load(fresh 0 copyOf 0)
+            MapMarkScan\scan(fresh 0)
+            if: fresh\count != 0 || MixRows.list\size(fresh\tags) != 0 || MixRows.list\size(fresh\entries) != points
+                throw: MapFailure((cast: (@char) "empty body after import"))
+            if: points = 1
+                end :@MapInk MixRows.at\get(fresh\entries 0)
+                pos :int MapCursorPosition\position(end\cursor)
+                if: end\role != 3 || pos != 0
+                    throw: MapFailure((cast: (@char) "point on empty body"))
+    reject:
+        doc :@Doc
+        snap :@MapSavedDocument
+        return: int
+        broken:
+            rev :int doc\revision
+            MapSnapshotImport\load(doc 0 snap 0)
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    if: c.strcmp(reason "snapshot external partner") != 0
+                        return: 0
+                    return: doc\revision = rev && doc\count = 0 && MixRows.list\size(doc\entries) = 0 && MixRows.list\size(doc\tags) = 0
+    receive:
+        path :@char
+        size :int
+        tags :int
+        marks :int
+        offset :int
+        read:
+            throws: copy(@MapThrows)
+            file :@c.FILE c.fopen(path "rb")
+            if: file = 0
+                throw: MapFailure((cast: (@char) "missing test snapshot"))
+            bytes :@char (cast: (@char) c.malloc(262144U))
+            n :size_t c.fread(bytes 1U 262144U file)
+            if: c.fclose(file) != 0 || n = 0U || n = 262144U
+                throw: MapFailure((cast: (@char) "test read"))
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            wire :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes n))
+            c.free(bytes)
+            snap :@MapSavedDocument MapWire.input\parse(wire)
+            if: snap\revision != 100001
+                throw: MapFailure((cast: (@char) "history baseline"))
+            again :@KernelLmx MapWire.write\text(snap)
+            if: again = 0 || length(again) != n || c.memcmp(again\storage wire\storage n) != 0
+                throw: MapFailure((cast: (@char) "wire round trip"))
+            doc :@Doc MapLive.book\create()
+            first :@MapSavedAnchor MixRows.at\get(snap\anchors 0)
+            partner :int first\partnerId
+            first\partnerId := 2147483647
+            if: MixFull.reject\broken(doc snap) = 0
+                throw: MapFailure((cast: (@char) "bad snapshot reached destination"))
+            first\partnerId := partner
+            MapSnapshotImport\load(doc 0 snap 0)
+            MixFull.inspect\check(doc size tags marks offset)
+            MapMarkScan\scan(doc 0)
+            MixFull.inspect\check(doc size tags marks offset)
+            c.printf("PASS %s: %d cells, %d tags, %d marks, byte-exact read, restore and rescan\n" path size tags marks)
+    start:
+        return: int
+        run:
+            if: c.getenv("MIX_SNAPSHOT_RECEIVER") != 0
+                MixFull.receive\read("whole.lmx" 4096 54 108 0)
+                MixFull.receive\read("left.lmx" 2048 27 52 0)
+                MixFull.receive\read("right.lmx" 2048 27 56 2048)
+            ---
+            else:
+                doc :@Doc MapLive.book\create()
+                MixFull.age\run(doc)
+                MixFull.inspect\check(doc 4096 54 108 0)
+                MixFull.edge\check(MapCutExport\export(doc 0 0) 0)
+                MixFull.edge\check(MapCutExport\export(doc 4096 1) 1)
+                c.printf("PASS refused crossing, separated pair, child scope and Item reference, restored empty cuts\n")
+                MixFull.save\write(MapSnapshotExport\export(doc 0 4096 1) "whole.lmx")
+                MixFull.save\write(MapCutExport\export(doc 2048 0) "left.lmx")
+                MixFull.save\write(MapCutExport\export(doc 2048 1) "right.lmx")
+            MapPages.storage\close()
+            return: 0
+            catch:
+                reason :@char
+                MapFailure:
+                    c.printf("MapFailure: %s\n" reason)
+                    return: 1

@@ -1,0 +1,411 @@
+include: "<string.h>"
+# Owner-local growable lists of references. Re-read storage after each resize.
+MixRows:
+    import: @layout
+    model:
+        source :@KernelLmx
+        return: @
+        make:
+            return: Arrays.duplicate_fields_to_ref_lmx\made(source)
+    new:
+        return: @
+        create:
+            rows :[]@ []
+            return: (cast: (@) @rows)
+    list:
+        rows :@KernelLmx
+        return: int
+        size:
+            if: rows = 0
+                return: 0
+            return: (cast: (int) length(rows))
+    at:
+        rows :@KernelLmx
+        i :int
+        return: @
+        get:
+            throws: copy(@MapThrows)
+            if: i < 0 || i >= MixRows.list\size(rows)
+                throw: MapFailure((cast: (@char) "row index"))
+            data :@@ (cast: (@@) rows\storage)
+            return: data[i]
+    slot:
+        rows :@KernelLmx
+        i :int
+        value :@
+        insert:
+            throws: copy(@MapThrows)
+            n :int MixRows.list\size(rows)
+            if: i < 0 || i > n || rows = 0
+                throw: MapFailure((cast: (@char) "row insertion"))
+            sys.resize(rows (cast: (size_t) (n + 1)))
+            data :@@ (cast: (@@) rows\storage)
+            while: n > i
+                data[n] := data[n - 1]
+                n -= 1
+            data[i] := value
+    entry:
+        rows :@KernelLmx
+        value :@
+        push:
+            throws: copy(@MapThrows)
+            MixRows.slot\insert(rows MixRows.list\size(rows) value)
+    lookup:
+        rows :@KernelLmx
+        value :@
+        return: int
+        indexOf:
+            n :int MixRows.list\size(rows)
+            if: n = 0
+                return: -1
+            data :@@ (cast: (@@) rows\storage)
+            i :int 0
+            while: i < n
+                if: data[i] = value
+                    return: i
+                i += 1
+            return: -1
+    discard:
+        rows :@KernelLmx
+        value :@
+        remove:
+            i :int MixRows.lookup\indexOf(rows value)
+            if: i < 0
+                return
+            data :@@ (cast: (@@) rows\storage)
+            last :int MixRows.list\size(rows) - 1
+            while: i < last
+                data[i] := data[i + 1]
+                i += 1
+            data[i] := 0
+            sys.resize(rows (cast: (size_t) last))
+MapBoundScope:
+    import: @MapTypes
+    id :int 0
+    document :@Doc 0
+    head :@Anchor 0
+    tail :@Anchor 0
+    anchor :@MapInk 0
+# A single layout includes the common Item fields and both extensions.
+MapInk:
+    import: @MapTypes
+    id :int 0
+    kind :int 0
+    document :@Doc 0
+    cursor :@Anchor 0
+    tail :@Anchor 0
+    scope :@MapBoundScope 0
+    key :@ 0
+    value :@ 0
+    valueKind :int 0
+    local :int 0
+    deleted :int 0
+    tag :@MapInk 0
+    attributes :@ 0
+    beginBias :int 0
+    endBias :int 1
+    beginVar :@MapInk 0
+    endVar :@MapInk 0
+    role :int 0
+    headKey :@ 0
+    closeKey :@ 0
+    payload :@ 0
+    childDocument :@MapBoundScope 0
+    scanPosition :int 0
+    sourceOrdinal :int 0
+    explicitPairId :int 0
+    pairId :int 0
+    partner :@MapInk 0
+    span :@MapInk 0
+    rawByteOffset :int 0
+    sourceTokenChar :int 0
+    coordinateKind :int 0
+MapLive:
+    import: @MapTypes
+    cell:
+        leaf :@Page
+        slot :int
+        return: @
+        read:
+            values :@@ leaf\slots
+            return: values[slot]
+    book:
+        return: @Doc
+        create:
+            throws: copy(@MapThrows)
+            d :@Doc MapPages.book\create()
+            if: d = 0
+                throw: MapFailure((cast: (@char) "page limit"))
+            d\limit := 2147483647
+            d\entries := MixRows.new\create()
+            d\tags := MixRows.new\create()
+            d\keys := MixRows.new\create()
+            return: d
+    at:
+        doc :@Doc
+        position :int
+        bias :int
+        return: @Anchor
+        cursor:
+            throws: copy(@MapThrows)
+            if: MapPages.prepare\cursor(doc) = 0
+                throw: MapFailure((cast: (@char) "cursor allocation"))
+            return: MapCursorCreate\create(doc position bias)
+    drop:
+        at :@Anchor
+        release:
+            throws: copy(@MapThrows)
+            MapCursorRelease\release(at)
+            MapPages.retire\release(at)
+    point:
+        doc :@Doc
+        pos :int
+        role :int
+        head :@
+        close :@
+        ordinal :int
+        pair :int
+        return: @MapInk
+        mark:
+            throws: copy(@MapThrows)
+            if: role < 1 || role > 3
+                throw: MapFailure((cast: (@char) "mark role"))
+            mark :@MapInk MixRows.model\make(@(MapTypes\MapInk))
+            mark\id := MapTreeAllocateId\allocateId(doc)
+            mark\document := doc
+            mark\kind := 3
+            mark\role := role
+            mark\headKey := head
+            mark\key := head
+            mark\closeKey := close
+            mark\sourceOrdinal := ordinal
+            mark\explicitPairId := pair
+            mark\cursor := MapLive.at\cursor(doc pos 1)
+            mark\tail := mark\cursor
+            mark\cursor\attributes := MixRows.new\create()
+            MixRows.entry\push(mark\cursor\attributes mark)
+            MixRows.entry\push(doc\entries mark)
+            return: mark
+    interval:
+        doc :@Doc
+        key :@
+        begin :int
+        end :int
+        value :@
+        left :int
+        right :int
+        return: @MapInk
+        tag:
+            throws: copy(@MapThrows)
+            if: begin < 0 || end < begin || end > doc\count
+                throw: MapFailure((cast: (@char) "tag range"))
+            tag :@MapInk MixRows.model\make(@(MapTypes\MapInk))
+            tag\id := MapTreeAllocateId\allocateId(doc)
+            tag\document := doc
+            tag\kind := 1
+            tag\key := key
+            tag\value := value
+            tag\tag := tag
+            tag\beginBias := left
+            tag\endBias := right
+            tag\attributes := MixRows.new\create()
+            tag\cursor := MapLive.at\cursor(doc begin left)
+            tag\tail := tag\cursor
+            if: end > begin
+                tag\tail := MapLive.at\cursor(doc end right)
+            MixRows.entry\push(doc\tags tag)
+            return: tag
+    span:
+        tag :@MapInk
+        remove:
+            throws: copy(@MapThrows)
+            if: tag\deleted = 0
+                tag\deleted := 1
+                MapLive.drop\release(tag\cursor)
+                if: tag\tail != tag\cursor
+                    MapLive.drop\release(tag\tail)
+                MixRows.discard\remove(tag\document\tags tag)
+    bounds:
+        scope :@MapBoundScope
+        check:
+            throws: copy(@MapThrows)
+            if: MapCursorPosition\position(scope\head) > MapCursorPosition\position(scope\tail)
+                throw: MapFailure((cast: (@char) "scope boundaries"))
+    annotations:
+        page :@Page
+        slot :int
+        result :@
+        collect:
+            throws: copy(@MapThrows)
+            i :int 0
+            while: i < MapLinks.lengthOf\count(page)
+                anchor :@Anchor MapAnchorAt\read(page i)
+                if: anchor\released = 0 && anchor\slot = slot
+                    j :int 0
+                    while: j < MixRows.list\size(anchor\attributes)
+                        value :@ MixRows.at\get(anchor\attributes j)
+                        if: MixRows.lookup\indexOf(result value) < 0
+                            MixRows.entry\push(result value)
+                        j += 1
+                ---
+                i += 1
+    reference:
+        item :@MapInk
+        return: int
+        id:
+            return: item\id
+    linked:
+        item :@MapInk
+        return: @Anchor
+        cursor:
+            return: item\cursor
+    link:
+        value :@MapLinkModel
+        return: @
+        steps:
+            return: value\steps
+    data:
+        item :@MapInk
+        value :@
+        kind :int
+        setValue:
+            item\value := value
+            item\valueKind := kind
+    attribute:
+        tag :@MapInk
+        key :@
+        kind :int
+        position :int
+        local :int
+        return: @MapInk
+        create:
+            throws: copy(@MapThrows)
+            item :@MapInk MixRows.model\make(@(MapTypes\MapInk))
+            item\id := MapTreeAllocateId\allocateId(tag\document)
+            item\kind := kind
+            item\document := tag\document
+            item\tag := tag
+            item\key := key
+            item\local := local
+            item\cursor := MapLive.at\cursor(tag\document position 1)
+            item\tail := item\cursor
+            MixRows.entry\push(tag\attributes item)
+            return: item
+    scope:
+        doc :@Doc
+        begin :int
+        end :int
+        return: @MapBoundScope
+        create:
+            throws: copy(@MapThrows)
+            scope :@MapBoundScope MixRows.model\make(@(MapTypes\MapBoundScope))
+            scope\id := MapTreeAllocateId\allocateId(doc)
+            scope\document := doc
+            scope\head := MapLive.at\cursor(doc begin 0)
+            scope\tail := MapLive.at\cursor(doc end 1)
+            return: scope
+    restore:
+        doc :@Doc
+        pos :int
+        role :int
+        head :@
+        close :@
+        value :@
+        child :@MapBoundScope
+        ordinal :int
+        pair :int
+        offset :int
+        source :int
+        kind :int
+        scope :@MapBoundScope
+        return: @MapInk
+        create:
+            throws: copy(@MapThrows)
+            mark :@MapInk MapLive.point\mark(doc pos role head close ordinal pair)
+            mark\childDocument := child
+            mark\payload := value
+            mark\value := value
+            mark\rawByteOffset := offset
+            mark\sourceTokenChar := source
+            mark\coordinateKind := kind
+            mark\scope := scope
+            return: mark
+MapNames:
+    import: @MapTypes
+    import: @layout
+    key:
+        doc :@Doc
+        word :@KernelLmx
+        return: @
+        intern:
+            throws: copy(@MapThrows)
+            if: word = 0
+                return: 0
+            i :int 0
+            while: i < MixRows.list\size(doc\keys)
+                known :@KernelLmx MixRows.at\get(doc\keys i)
+                if: length(known) = length(word) && c.memcmp(known\storage word\storage length(word)) = 0
+                    return: known
+                i += 1
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            fresh :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena (cast: (@char) word\storage) length(word)))
+            MixRows.entry\push(doc\keys fresh)
+            return: fresh
+    defaultKey:
+        doc :@Doc
+        return: @
+        get:
+            throws: copy(@MapThrows)
+            text :[]char "mark"
+            return: MapNames.key\intern(doc @text)
+# Sender identities map to local objects only after validation.
+MapIds:
+    import: @layout
+    import: @MapTypes
+    table:
+        return: @MapTableModel
+        create:
+            table :@MapTableModel MixRows.model\make(@(MapTypes\MapTableModel))
+            table\keys := MixRows.new\create()
+            table\values := MixRows.new\create()
+            return: table
+    number:
+        value :int
+        return: @MapId
+        make:
+            item :@MapId MixRows.model\make(@(MapTypes\MapId))
+            item\number := value
+            return: item
+    add:
+        table :@MapTableModel
+        key :int
+        value :@
+        putInt:
+            throws: copy(@MapThrows)
+            MixRows.entry\push(table\keys MapIds.number\make(key))
+            MixRows.entry\push(table\values value)
+    get:
+        table :@MapTableModel
+        key :int
+        return: @
+        getInt:
+            if: key = 0 || table = 0
+                return: 0
+            keys :@KernelLmx table\keys
+            values :@KernelLmx table\values
+            data :@@ (cast: (@@) keys\storage)
+            items :@@ (cast: (@@) values\storage)
+            i :size_t 0U
+            while: i < length(keys)
+                item :@MapId (cast: (@MapId) data[i])
+                if: item\number = key
+                    return: items[i]
+                i += 1U
+            return: 0
+MapTableModel:
+    keys :@ 0
+    values :@ 0
+MapId:
+    number :int 0
+MapLinkModel:
+    steps :@ 0

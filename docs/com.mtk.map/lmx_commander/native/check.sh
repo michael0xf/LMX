@@ -20,14 +20,15 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
 sh "$here/build.sh" "$tool" "$work/normal"
-for test in terminal terminals terminal_edges source editor api find theme; do
+for test in terminal terminal_edges source api; do
     echo "PTY $test"
     python3 -B "$here/tests/$test.py" "$work/normal/lmx_commander" "$@"
 done
-CHECK_FRAMES="${1:-}" sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \
-    screens collection actions recovery viewer trail nested notes records archive names long_prompt
 LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
-python3 -B "$here/tests/apps.py" "$work/silent/lmx_commander" "$@"
+CHECK_SILENT="$work/silent/lmx_commander" CHECK_FRAMES="${1:-}" \
+    sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \
+    screens collection actions recovery viewer trail nested notes records archive names long_prompt \
+    terminals editor find theme apps
 for test in paths window source operations marks text sessions tools; do
     echo "L2 $test"
     sh "$here/tests/$test.sh" "$tool"

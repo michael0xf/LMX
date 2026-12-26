@@ -37,7 +37,7 @@
 
 Сохранились результаты разных серий. [Контроллер](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L230) прошёл 85 проверок с имитацией устройства и 30 с [выводом через Win32](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_native_selftest.lm1). Для [сборки списка из каталога и запуска MP3](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_mp3_selftest.lm1) записано [35 проверок без ошибок](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L534). У отдельного порта `audio_mp3` в [сводке L2](../../../dev/mixa_sandbox/lmx_commander/STATUS.txt#L56) свой результат 36/36.
 
-[Проверка Tools](native/tests/tools.sh) сверяет воспроизведение каталога и переходы в [playlist.lm2](playlist.lm2). [Проверка окна](native/tests/apps.py) работает через PTY с тестовым выходом miniaudio. [Отдельная проверка Chromium](../validation/temporary/player_check.py) воспроизводит два файла в браузере, меняет позицию, ставит воспроизведение на паузу и дожидается конца каталога.
+[Проверка Tools](native/tests/tools.sh) сверяет воспроизведение каталога и переходы в [playlist.lm2](playlist.lm2). [Проверка окна](native/tests/apps.lm2) работает через PTY с тестовым выходом miniaudio. [Отдельная проверка Chromium](../validation/temporary/player_check.py) воспроизводит два файла в браузере, меняет позицию, ставит воспроизведение на паузу и дожидается конца каталога.
 
 ## Коллекция принадлежит стороне
 

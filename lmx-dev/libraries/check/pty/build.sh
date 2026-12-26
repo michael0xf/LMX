@@ -27,7 +27,7 @@ printf '%s\n' "$program" > "$out/program.lm2"
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 set --
 if [ -n "$zip" ]; then
-    set -- -Idocs/core_catalog/examples -I"$zip" -I"$base/lmx_commander/native" "$zip"/miniz*.c
+    set -- -Idocs/core_catalog/examples -I"$zip" "$zip"/miniz*.c
 fi
-"${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
+"${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$base/lmx_commander/native" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
     -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$@" $LIBS

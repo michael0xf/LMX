@@ -18,12 +18,17 @@ Panels:
                 return: 0
             return: 1
         open:
+            return: Panels.environment\start(0)
+    environment:
+        extra :@char
+        return: int
+        start:
             home :[4096]char
             c.strcpy(@home[0] "HOME=")
             if: c.getcwd(@home[5] 4091U) = 0
                 c.perror("CHECK_WORK")
                 return: 0
-            env :@@char (cast: (@@char) c.calloc(8U sizeof(@)))
+            env :@@char (cast: (@@char) c.calloc(9U sizeof(@)))
             if: env = 0
                 return: 0
             env[0] := @home[0]
@@ -33,6 +38,7 @@ Panels:
             env[4] := "LESSHISTFILE=-"
             env[5] := "LMX_LEFT=Left"
             env[6] := "LMX_RIGHT=Right"
+            env[7] := extra
             pid :int PseudoTerminal.child\connect(c.getenv("CHECK_EXE") env)
             if: pid < 0
                 PseudoTerminal.failure\report("Cannot start Commander, check the absolute path CHECK_EXE" c.strerror(c.errno))

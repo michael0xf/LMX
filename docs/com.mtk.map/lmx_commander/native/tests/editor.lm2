@@ -1,0 +1,100 @@
+include: "<port_operations.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+
+EditorCheck:
+    conflict:
+        return: int
+        sameSize:
+            if: c.mkdir("again" 448) != 0 || c.chdir("again") != 0 || c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0
+                c.perror("editor conflict fixture")
+                return: 1
+            path :@char "Left/one.txt"
+            old :c.CmdFsStat
+            now :c.CmdFsStat
+            if: Panels.file\put(path "first") = 0 || c.stat(path @old) != 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "one.txt")
+            check.screen\step("\033[B\033OS" "Edit  ")
+            check.screen\step("mine" "Edit *")
+            file :@c.FILE c.fopen(path "r+b")
+            if: file = 0
+                PseudoTerminal.failure\report("Cannot overwrite the open document" path)
+                return: check.terminal\close()
+            n :size_t c.fwrite("other" 1U 5U file)
+            if: c.fclose(file) != 0 || n != 5U || c.stat(path @now) != 0
+                PseudoTerminal.failure\report("Cannot observe the external edit" path)
+                return: check.terminal\close()
+            before :c.timespec old\st_ctim
+            after :c.timespec now\st_ctim
+            Panels.expect\that(old\st_ino = now\st_ino && old\st_size = now\st_size "Inode or size changed unexpectedly" path)
+            Panels.expect\that(before\tv_sec != after\tv_sec || before\tv_nsec != after\tv_nsec "The filesystem did not change ctime" path)
+            check.screen\step("\033OQ" "SAVE")
+            check.screen\step("Y" "Conflict")
+            Panels.expect\that(Panels.file\same(path "other") "Conflicting write replaced the external edit" path)
+            check.screen\step("\033" "Edit *")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("y" "/demo/Right")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            path :@char "Left/order.lmx"
+            alternative :@char "Left/alternative.lmx"
+            old :@char "order:\r\n    id: \"A17\"\r\n    city: \"Киев\"\r\n"
+            saved :[128]char
+            c.snprintf(@saved[0] 128U "# Тест\r\n%s" old)
+            if: Panels.test\prepare() = 0 || Panels.file\put(path old) = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "order.lmx")
+            check.screen\step("\033[B\033OR" "Киев")
+            PseudoTerminal.picture\save("view.txt")
+            body :@char ScreenRows.page\copy(20)
+            if: body = 0
+                return: check.terminal\close()
+            panel :@char c.strstr(body "/demo/Left")
+            title :@char c.strstr(body "View  /demo/Left")
+            Panels.expect\that(panel != 0 && title != 0 && panel < title "Expected the viewer on the opposite side" path)
+            c.free(body)
+            ScreenRows.content\only(0 "order:" "3  city")
+            check.screen\step("\007" "Find text")
+            check.screen\step("Киев\r" "3:12")
+            check.screen\step("\033OR" "Киев")
+            check.line\lacks(0 "/demo/Right")
+            check.screen\step("\033OR" "Киев")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033OS" "Edit  ")
+            check.screen\step("# Тест\r" "2:1")
+            PseudoTerminal.picture\save("edit.txt")
+            check.screen\step("\033OQ" "SAVE")
+            Panels.expect\that(Panels.file\same(path old) "Premature write before confirmation" path)
+            check.screen\step("\033" "Cancelled")
+            check.screen\step("\033OQ" "SAVE")
+            check.screen\step("Y" "Saved")
+            Panels.expect\that(Panels.file\same(path @saved[0]) "The saved UTF-8 or CRLF text differs" path)
+            check.screen\step("x" "Edit *")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("y" "/demo/Right")
+            Panels.expect\that(Panels.file\same(path @saved[0]) "A discarded edit reached disk" path)
+            check.screen\step("\033OS" "Edit  ")
+            check.screen\step("NEW" "Edit *")
+            if: check.terminal\failed() || c.rename(path "Left/snapshot") != 0 || Panels.file\put(path "changed externally\n") = 0
+                PseudoTerminal.failure\report("Cannot replace the open document" path)
+                return: check.terminal\close()
+            check.screen\step("\033OQ" "SAVE")
+            check.screen\step("Y" "Conflict")
+            check.screen\step("r" "Conflict")
+            check.screen\step("a" "Destination")
+            check.screen\step("alternative.lmx\r" "alternative.lmx")
+            Panels.expect\that(c.access(alternative c.F_OK) != 0 "Premature Save As" alternative)
+            check.screen\step("Y" "Saved")
+            copy :[160]char
+            c.snprintf(@copy[0] 160U "NEW%s" @saved[0])
+            Panels.expect\that(Panels.file\same(path "changed externally\n") "Replaced external edit" path)
+            Panels.expect\that(Panels.file\same(alternative @copy[0]) "Unexpected Save As contents" alternative)
+            check.screen\step("\033" "/demo/Right")
+            if: check.terminal\close()
+                return: 1
+            return: conflict\sameSize()

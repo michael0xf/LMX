@@ -171,14 +171,45 @@ PseudoTerminal:
             if: MixaVTerm\transfer\received((cast: (@c.VTerm) Device\screen) @bytes[0] size) != size
                 return: -1
             return: 1
+    # One rectangle per column keeps the empty second cell of a wide glyph
+    # in a fixed-width snapshot. Whole-row reads omit that cell.
+    cells:
+        row :int
+        bytes :@char
+        return: size_t
+        read:
+            rect :c.VTermRect sys.c\zero(c.VTermRect)
+            rect\start_row := row
+            rect\end_row := row + 1
+            screen :@c.VTermScreen c.vterm_obtain_screen((cast: (@c.VTerm) Device\screen))
+            used :size_t 0U
+            while: rect\start_col < Device\columns && used < 24576U
+                rect\end_col := rect\start_col + 1
+                n :size_t c.vterm_screen_get_text(screen (bytes + used) (24576U - used) rect)
+                if: n = 0U
+                    bytes[used] := 32
+                    n := 1U
+                used += n
+                rect\start_col += 1
+            return: used
     # The test directory appears in panel headers. Substitute it only in
     # the comparison copy of the rendered line, keeping the second panel fixed.
     frame:
         i :int
         line :@char
         render:
+            rowText\build(i line 0)
+    rowText:
+        i :int
+        line :@char
+        fixed :int
+        build:
             raw :[24577]char
-            n :size_t MixaVTerm\line\read((cast: (@c.VTerm) Device\screen) (i - 1) Device\columns @raw[0] 24576U)
+            n :size_t 0U
+            if: fixed
+                n := cells\read((i - 1) @raw[0])
+            else:
+                n := MixaVTerm\line\read((cast: (@c.VTerm) Device\screen) (i - 1) Device\columns @raw[0] 24576U)
             line[0] := 0
             if: n > 24576U
                 failure\report("A terminal row is too long" "libvterm")
@@ -258,7 +289,7 @@ PseudoTerminal:
                 last -= 1
             i :int 1
             while: i <= last
-                frame\render(i @line[0])
+                rowText\build(i @line[0] 1)
                 if: c.fprintf(out "%s\n" @line[0]) < 0
                     failure\report("Cannot write the frame" @name[0])
                     break

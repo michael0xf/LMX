@@ -1,0 +1,97 @@
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+FindCheck:
+    blank:
+        left :int
+        word :@char
+        verify:
+            line :[32769]char
+            i :int 1
+            while: i <= 20 && check.terminal\failed() = 0
+                at :@char @line[0]
+                if: left
+                    ScreenRows.prefix\read(i 47 at)
+                else:
+                    PseudoTerminal.frame\render(i at)
+                    n :int 48
+                    while: n > 0 && at[0] != 0
+                        at += 1
+                        while: (at[0] & 192) = 128
+                            at += 1
+                        n -= 1
+                state :@char 0
+                token :@char c.strtok_r(at " " @state)
+                if: token != 0 && c.strcmp(token word) = 0 && c.strtok_r(0 " " @state) = 0
+                    PseudoTerminal.failure\report("Spurious line number in the opposite panel" word)
+                i += 1
+    start:
+        return: int
+        run:
+            a :@char "Left/a.txt"
+            b :@char "Right/b.txt"
+            data :@char "TEST test\r\n\nряд 0\nряд 1\nряд 2\nряд 3\nряд 4\nряд 5\nряд 6\nряд 7\nряд 8\nряд 9\nряд 10\nряд 11\nряд 12\nряд 13\nряд 14\nряд 15\nряд 16\nряд 17\nряд 18\nряд 19\nряд 20\nряд 21\nряд 22\nряд 23\nряд 24\nряд 25\nряд 26\nряд 27\nряд 28\nряд 29\n"
+            if: Panels.test\prepare() = 0 || Panels.file\put(a data) = 0 || Panels.file\put(b "intro\nметка тест\nTEST\n") = 0 || Panels.file\put("Left/empty.txt" "") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "a.txt")
+            check.screen\step("\033[B\033OR" "TEST test")
+            check.screen\step("\007РяД 22\r" "25:1 ")
+            check.screen\step("\007\t" "1 matches")
+            check.line\has(0 "2.a.txt:25  ряд 22")
+            check.screen\step("\r" "25:1 ")
+            check.screen\step("\033b" "Bookmark saved")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033[B\033OR" "View  ")
+            blank\verify(0 "1")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\t\033[B\033OR" "метка тест")
+            blank\verify(1 "4")
+            check.screen\step("\007TeSt\t" "3 matches")
+            Panels.expect\that(check.occurrences\count(0 "2.a.txt:1  TEST test") = 2 "Expected two matches on one line" a)
+            check.line\has(0 "1.b.txt:3")
+            check.screen\step("\033" "1:1 ")
+            check.screen\step("\007\t\033[F\r" "1:6 ")
+            ScreenRows.content\both(0 "TEST test" "/demo/Right")
+            check.screen\step("\007\r" "1:1 ")
+            check.screen\step("\033OS!" "!TEST test")
+            check.screen\step("\007!test\t" "1 matches")
+            check.screen\step("\r" "1:1 ")
+            check.screen\step("\007метка\t\r" "Save changes")
+            check.screen\step("\033" "!TEST test")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("Y" "/demo/Left")
+            Panels.expect\that(Panels.file\same(a data) "Unsaved changes reached disk" a)
+            check.screen\step("\033t\033[B\033[B\r" "TEST test")
+            check.screen\step("\007\r" "Find text")
+            check.screen\step("\033" "TEST test")
+            check.screen\step("\007метка\t" "1 matches")
+            Panels.expect\that(c.rename(b "Right/old") = 0 && Panels.file\put(b "new") "Cannot replace search target" b)
+            check.screen\step("\r" "File changed")
+            check.screen\step("\033" "TEST test")
+            check.screen\step("\007\t" "1 files changed or missing")
+            check.screen\step("\033" "TEST test")
+            if: check.terminal\close() || c.mkdir("edge" 448) != 0 || c.chdir("edge") != 0 || c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0
+                return: 1
+            # The needles straddle the 64 KiB read and pump boundaries.
+            bytes :@char (cast: (@char) c.malloc(524292U))
+            if: bytes = 0
+                return: 1
+            c.memset(bytes 120 524292U)
+            c.memcpy(bytes + 65532 "\nxYzAbc\n" 8U)
+            c.memcpy(bytes + 524284 "\nxYzAbc\n" 8U)
+            ready :int check.file\write("Left/large.txt" bytes 524292U)
+            c.free(bytes)
+            if: ready = 0 || Panels.file\put("Left/other.txt" "other") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "large.txt")
+            check.screen\step("\033[B\033OR" "View  ")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033[B\033OR" "other")
+            check.screen\step("\007XYZabc\t" "2 matches")
+            ScreenRows.content\both(0 "large.txt:2  xYzAbc" "large.txt:4  xYzAbc")
+            check.screen\step("\033[F\r" "4:1 ")
+            ScreenRows.content\both(0 "large.txt" "xYzAbc")
+            check.screen\step("\007xyzabc\t" "2 matches")
+            return: check.terminal\close()

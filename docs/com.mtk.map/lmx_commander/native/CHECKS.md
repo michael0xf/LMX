@@ -71,14 +71,14 @@ NC_MIRROR_RUNTIME="$OUT" sh "$N/check.sh" "$TOOL"
 | Группа | Проверки в [tests](tests/) | Наблюдаемый результат |
 |---|---|---|
 | `paths` | `paths.sh` | Reader и Builder читают документы. Сравниваются индексы переменной длины, соседние ветви, выбор владельца и решение о доставке. |
-| `viewer` | [viewer.lm2](tests/viewer.lm2), `find.py`, [names.lm2](tests/names.lm2), `editor.py`, [trail.lm2](tests/trail.lm2), `text.sh`, [actions.lm2](tests/actions.lm2) | Просмотр напротив, независимая прокрутка, найденная строка, правка в памяти, подтверждение сохранения, повторное открытие, смена ветви и конфликт при подмене файла. |
-| `window_check` | `window.sh`, `terminal.py`, [nested.lm2](tests/nested.lm2), `theme.py` | Граф документа и метрики шрифтов, две вложенные области со своими журналами, перенос строки ввода и курсора, переключение оформления. |
+| `viewer` | [viewer.lm2](tests/viewer.lm2), [find.lm2](tests/find.lm2), [names.lm2](tests/names.lm2), [editor.lm2](tests/editor.lm2), [trail.lm2](tests/trail.lm2), `text.sh`, [actions.lm2](tests/actions.lm2) | Просмотр напротив, независимая прокрутка, найденная строка, правка в памяти, подтверждение сохранения, повторное открытие, смена ветви и конфликт при подмене файла. |
+| `window_check` | `window.sh`, `terminal.py`, [nested.lm2](tests/nested.lm2), [theme.lm2](tests/theme.lm2) | Граф документа и метрики шрифтов, две вложенные области со своими журналами, перенос строки ввода и курсора, переключение оформления. |
 | `source_view` | `source.sh`, `source.py` | BOM, CRLF, Unicode, роли Reader, диагностика, совпадение с цветами сайта и обычный текст без подсветки. |
 | `collections` | [collection.lm2](tests/collection.lm2), [notes.lm2](tests/notes.lm2), [records.lm2](tests/records.lm2) | Смена панелей, снятие и возврат отметок, переход к другому занятию, повтор после конфликта, копирование сюда и напротив, перенос и удаление. |
 | `relative_paths` | `marks.sh`, `operations.sh`, [recovery.lm2](tests/recovery.lm2) | Путь от выбранного предка, исключения, совпадающие имена, обратный порядок отметок, ссылки, повтор, отмена, отказ от перезаписи и перенос между томами. |
-| `tools` | `tools.sh`, `apps.py`, [archive.lm2](tests/archive.lm2) | Значки и подписи без исполнения Exec, калькулятор и продолжение расчёта, проигрывание каталога, просмотр имён в ZIP. |
-| `screens` | [screens.lm2](tests/screens.lm2), `terminal.py`, `theme.py` | Широкий, квадратный и вертикальный экраны, 2 × 5 кнопок, явный выбор стороны, общие окна и развёрнутый просмотр. |
-| `terminals` | `terminals.py`, [actions.lm2](tests/actions.lm2), `terminal_edges.py`, `sessions.sh` | Общий список, порядок и сортировка, закладки, префикс команды, stdin и вывод, два PTY, возврат из процесса и устойчивые номера сеансов. |
+| `tools` | `tools.sh`, [apps.lm2](tests/apps.lm2), [archive.lm2](tests/archive.lm2) | Значки и подписи без исполнения Exec, калькулятор и продолжение расчёта, проигрывание каталога, просмотр имён в ZIP. |
+| `screens` | [screens.lm2](tests/screens.lm2), `terminal.py`, [theme.lm2](tests/theme.lm2) | Широкий, квадратный и вертикальный экраны, 2 × 5 кнопок, явный выбор стороны, общие окна и развёрнутый просмотр. |
+| `terminals` | [terminals.lm2](tests/terminals.lm2), [actions.lm2](tests/actions.lm2), `terminal_edges.py`, `sessions.sh` | Общий список, порядок и сортировка, закладки, префикс команды, stdin и вывод, два PTY, возврат из процесса и устойчивые номера сеансов. |
 | `vt_screen` | `sessions.sh`, `terminal_edges.py` | Размеры 6 × 28 в модели и 9 × 28 в дочернем PTY, разрыв UTF-8 и CSI, ответ с позицией курсора и возврат основного экрана. |
 
 ## Что различается

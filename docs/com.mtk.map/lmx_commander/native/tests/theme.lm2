@@ -1,0 +1,90 @@
+include: "<string.h>"
+
+ThemeCheck:
+    palette:
+        light :int
+        verify:
+            if: light
+                PseudoTerminal.style\has("\033[48;2;220;248;255;38;2;8;29;71m")
+                PseudoTerminal.style\has("\033[48;2;146;223;235;38;2;2;20;59m")
+                PseudoTerminal.style\has("\033[48;2;146;223;235;38;2;8;29;71m")
+            else:
+                PseudoTerminal.style\has("\033[48;2;6;36;92;38;2;210;251;255m")
+                PseudoTerminal.style\has("\033[48;2;71;209;221;38;2;2;20;59m")
+                PseudoTerminal.style\has("\033[48;2;22;72;134;38;2;210;251;255m")
+    menu:
+        options:
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\033[B\r" "Настройки")
+            check.line\lacks(0 "Left.txt")
+            check.line\lacks(0 "Right.txt")
+        appearance:
+            menu\options()
+            check.screen\step("\033[B\r" "Сбросить оформление")
+    active:
+        name :@char
+        verify:
+            if: check.occurrences\count(0 "▶") != 1
+                PseudoTerminal.failure\report("Expected a single selection marker" name)
+                return
+            line :[32769]char
+            i :int 1
+            while: i <= 22
+                PseudoTerminal.frame\render(i @line[0])
+                mark :@char c.strstr(@line[0] "▶")
+                if: mark != 0 && c.strstr(mark name) != 0
+                    return
+                i += 1
+            PseudoTerminal.failure\report("Marker is not on the active row" name)
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "") = 0 || Panels.file\put("Right/Right.txt" "") = 0 || Panels.test\open() = 0
+                return: 1
+            PseudoTerminal.raw\watch()
+            check.window\resize(144 22)
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033[B" "Left.txt")
+            beforeFont :@char ScreenRows.page\copy(22)
+            beforePalette :@char ScreenRows.page\copy(22)
+            palette\verify(0)
+            check.line\lacks(0 "▶")
+            menu\options()
+            check.screen\step("\r" "эмулятор терминала")
+            ScreenRows.content\both(0 "20 px" "MS Gothic")
+            check.line\has(0 "monospace")
+            check.screen\step("\007\033" "Left.txt")
+            ScreenRows.snapshot\same(22 beforeFont)
+            menu\options()
+            check.screen\step("\033[B\033[B\033[B\033[B\033[B\033[B\r" "Справка")
+            ScreenRows.content\both(0 "Help" "Copy")
+            check.line\has(0 "Quit")
+            check.screen\step("\033" "Left.txt")
+            menu\appearance()
+            check.screen\step("\033[B\r" "Светлая палитра")
+            ScreenRows.content\only(0 "обычный" "Right.txt")
+            check.screen\step("\033" "Left.txt")
+            ScreenRows.snapshot\same(22 beforePalette)
+            palette\verify(1)
+            menu\appearance()
+            check.screen\step("\033[B\033[B\r" "крупный")
+            check.line\has(0 "Светлая палитра")
+            check.screen\step("\r" "Left.txt")
+            active\verify("Left.txt")
+            palette\verify(1)
+            check.screen\step("\t\033[B" "Right.txt")
+            active\verify("Right.txt")
+            menu\appearance()
+            check.screen\step("\033[B\033[B\033[B\033[B\r" "Синяя палитра")
+            check.line\has(0 "обычный")
+            check.screen\step("\033" "Right.txt")
+            check.line\lacks(0 "▶")
+            palette\verify(0)
+            menu\options()
+            check.screen\step("\033[B\033[B\033[B\033[B\r" "Служба устройства не подключена")
+            ScreenRows.content\both(0 "Left.txt" "Right.txt")
+            menu\options()
+            check.screen\step("\033[B\033[B\r" "Отзыв прав")
+            check.screen\step("\033[B\033[B\r" "Владелец Mix")
+            menu\options()
+            check.screen\step("\033[F\r" "Документ Mix")
+            return: check.terminal\close()

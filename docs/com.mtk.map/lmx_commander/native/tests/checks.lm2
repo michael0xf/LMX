@@ -35,5 +35,15 @@ TerminalChecks:
                 return: TrailCheck.start\run()
             if: c.strcmp(name "archive") = 0
                 return: ArchiveCheck.start\run()
+            if: c.strcmp(name "terminals") = 0
+                return: TerminalsCheck.start\run()
+            if: c.strcmp(name "editor") = 0
+                return: EditorCheck.start\run()
+            if: c.strcmp(name "find") = 0
+                return: FindCheck.start\run()
+            if: c.strcmp(name "theme") = 0
+                return: ThemeCheck.start\run()
+            if: c.strcmp(name "apps") = 0
+                return: AppsCheck.start\run()
             c.fprintf(c.stderr "Unknown Commander terminal test '%s'\n" name)
             return: 2

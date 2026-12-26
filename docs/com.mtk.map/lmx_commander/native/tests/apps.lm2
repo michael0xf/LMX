@@ -1,0 +1,74 @@
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+
+AppsCheck:
+    panel:
+        side :@char
+        other :@char
+        save :int
+        run:
+            check.screen\step("\033y" "Калькулятор")
+            check.screen\step("\r" "Пример  [orange]")
+            if: save
+                PseudoTerminal.picture\save("applications.txt")
+            Panels.expect\that((check.occurrences\count(0 "Пример") = 1) "Hidden launcher or symlink appeared" side)
+            check.line\has(0 other)
+            check.screen\step("\033[F\r" "viewer.desktop")
+            check.line\lacks(0 "touch ran")
+            Panels.expect\that((c.access("ran" c.F_OK) != 0) "Opening a launcher executed it" side)
+            check.screen\step("\033" side)
+            check.screen\step("\033y" "Калькулятор")
+            check.screen\step("\033[B\r" "Enter Calculate")
+            check.screen\step("0.1+0.2\r" "Результат  0.3")
+            if: save
+                PseudoTerminal.picture\save("calculator.txt")
+            check.line\has(0 other)
+            check.screen\step("\r" "? 0.3")
+            check.screen\step("+2\r" "Результат  2.3")
+            check.screen\step("\033[B\r" "? 0.3+2")
+            check.screen\step("\033" "Результат  2.3")
+            check.screen\step("\033" side)
+            check.screen\step("\033y" "Калькулятор")
+            check.screen\step("\033[B\033[B\r" "Enter Play")
+            check.screen\step("\r" "0:00/0:06")
+            check.line\has(0 other)
+            check.screen\step(" " "= 2.mp3")
+            if: save
+                PseudoTerminal.picture\save("player.txt")
+            i :int 1
+            while: i <= 20 && check.occurrences\count(i "= 2.mp3") = 0
+                i += 1
+            ScreenRows.content\both(i "[" "*")
+            check.line\has(i "/0:06")
+            check.screen\step("\033[C" "0:01/0:06")
+            check.screen\step("\033[B\r" "> 10.MP3")
+            check.screen\step("\030" "Enter Play")
+            check.screen\step("\033" side)
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || c.mkdir("Applications" 448) != 0 || c.symlink("viewer.desktop" "Applications/blocked.desktop") != 0
+                return: 1
+            entry :@char "[Desktop Entry]\nType=Application\nName=Example\nName[ru]=Пример\nIcon=orange\nExec=touch ran\nHidden=true\n"
+            visible :size_t (c.strlen(entry) - c.strlen("Hidden=true\n"))
+            if: check.file\write("Applications/viewer.desktop" entry visible) = 0 || Panels.file\put("Applications/hidden.desktop" entry) = 0
+                return: 1
+            silence :[23920]char
+            c.memset(@silence[0] 0 23920U)
+            i :int 0
+            while: i < 23920
+                c.memcpy(@silence[i] "\377\373\020\304" 4U)
+                i += 104
+            if: Panels.file\put("Left/Left.txt" "") = 0 || check.file\write("Left/2.mp3" @silence[0] 23920U) = 0 || check.file\write("Left/10.MP3" @silence[0] 23920U) = 0
+                return: 1
+            if: Panels.file\put("Right/Right.txt" "") = 0 || check.file\write("Right/2.mp3" @silence[0] 23920U) = 0 || check.file\write("Right/10.MP3" @silence[0] 23920U) = 0
+                return: 1
+            if: Panels.environment\start("LMX_APPLICATIONS=Applications") = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            panel\run("Left.txt" "Right.txt" 1)
+            check.screen\step("\t" "Right.txt")
+            panel\run("Right.txt" "Left.txt" 0)
+            Panels.expect\that((c.access("ran" c.F_OK) != 0) "Desktop command was executed" "ran")
+            return: check.terminal\close()

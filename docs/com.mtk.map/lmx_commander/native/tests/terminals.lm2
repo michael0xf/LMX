@@ -1,0 +1,105 @@
+include: "<check_pty.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+TerminalsCheck:
+    order:
+        first :@char
+        second :@char
+        verify:
+            page :@char ScreenRows.page\copy(24)
+            if: page = 0
+                return
+            a :@char c.strstr(page first)
+            b :@char c.strstr(page second)
+            Panels.expect\that((a != 0 && b != 0 && a < b) "Unexpected bookmark order before" second)
+            c.free(page)
+    count:
+        return: int
+        reply:
+            row :[32769]char
+            i :int 1
+            while: i <= 22 && check.terminal\failed() = 0
+                PseudoTerminal.frame\render(i @row[0])
+                if: c.strcmp(@row[0] "> Строка") = 0
+                    PseudoTerminal.frame\render((i + 1) @row[0])
+                    at :size_t c.strspn(@row[0] " \t")
+                    if: c.strcmp(@row[at] "1") = 0
+                        PseudoTerminal.frame\render((i + 2) @row[0])
+                        if: c.strcmp(@row[0] "[exit 0]") = 0
+                            return: 1
+                i += 1
+            return: 0
+    start:
+        return: int
+        run:
+            source :@char "include: \"test\"\n"
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/demo.txt" source) = 0 || Panels.file\put("Right/demo.txt" source) = 0
+                return: 1
+            system :c.CheckUname sys.c\zero(c.CheckUname)
+            if: c.uname(@system) != 0 || Panels.test\open() = 0
+                return: 1
+            right :@char "★ /demo/Right"
+            file :@char "★ /demo/Left/demo.txt"
+            check.window\resize(160 24)
+            check.screen\step("" "demo.txt")
+            check.screen\step("\t\033b\033b" "Bookmark saved")
+            check.screen\step("\t\033[B\033OR" "include:")
+            check.screen\step("\033b" "Bookmark saved")
+            check.screen\step("\033" "demo.txt")
+            check.screen\step("\033t" "★")
+            Panels.expect\that((check.occurrences\count(0 "★") = 2) "Expected two distinct bookmarks" right)
+            order\verify(right file)
+            check.screen\step("\033[<0;2;1M" "Сортировка")
+            check.screen\step("\033[B\033[B\033[B\r" "Исходный порядок")
+            check.screen\step("\r" "★")
+            order\verify(file right)
+            check.screen\step("\033[20~\r" "Сортировка")
+            check.screen\step("\033[B\033[B\033[B\r" "Исходный порядок")
+            check.screen\step("\033[B\r" "★")
+            order\verify(right file)
+            check.screen\step("\025" "★")
+            order\verify("/demo/Right" "Terminals   Alt+B")
+            check.screen\step("\033" "demo.txt")
+            check.screen\step("\033t\033[B\033[B\033[B\r" "include:")
+            check.screen\step("\033" "★")
+            order\verify(right file)
+            check.screen\step("\033[H\r" "demo.txt")
+            check.window\resize(66 40)
+            check.screen\step("" "Bottom")
+            check.screen\step("\033t" "  2  Bottom")
+            check.line\has(0 "  1  Top")
+            check.screen\step("\033" "demo.txt")
+            check.window\resize(160 24)
+            check.screen\step("" "demo.txt")
+            check.screen\step("\t\033t\033[B\033[B\r" "/demo/Right")
+            Panels.expect\that((check.occurrences\count(0 "/demo/Right") = 2) "Expected the same directory on both sides" right)
+            check.line\lacks(0 "★")
+            check.screen\step("\017" ">")
+            check.screen\step("uname suffix\033[D\033[D\033[D\033[D\033[D\033[D\033[D\r" "[exit 0]")
+            check.line\has(0 system\sysname)
+            ScreenRows.content\only(0 ">  suffix" "> uname suffix")
+            check.screen\step("\033" ">")
+            check.screen\step("wc -l\r" "> wc -l")
+            check.screen\step("Строка\r" "> Строка")
+            PseudoTerminal.repeated\wait("\004" "[exit 0]" 2)
+            Panels.expect\that((check.occurrences\count(0 "[exit 0]") = 2 && count\reply()) "Expected exactly one input line" "wc -l")
+            check.screen\step("pty cat\r" "cat")
+            PseudoTerminal.repeated\wait("Привет\r" "Привет" 2)
+            Panels.expect\that((check.occurrences\count(0 "Привет") = 2) "Expected echo and output" "cat")
+            check.screen\step("\017" "demo.txt")
+            check.screen\step("\033[Bpty less\r" "include:")
+            check.screen\step("\033t" "PTY #2")
+            ScreenRows.order\check(24 "PTY #1" "PTY #2" right)
+            check.screen\step("\033[B\033[B\r" "Привет")
+            check.screen\step("\033t\033[B\033[B\033[B\r" "include:")
+            check.screen\step("q" "Alt+B Bookmark")
+            check.screen\step("\033t" "PTY #1")
+            check.line\lacks(0 "PTY #2")
+            check.screen\step("\033[B\033[B\r" "Привет")
+            check.screen\step("\004" "Alt+B Bookmark")
+            check.screen\step("\033t\033[B\033[B\033[3~" file)
+            check.line\lacks(0 "PTY #")
+            check.line\lacks(0 right)
+            Panels.expect\that((check.occurrences\count(0 "★") = 1) "Expected just the file bookmark" file)
+            return: check.terminal\close()

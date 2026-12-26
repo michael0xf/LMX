@@ -1,0 +1,35 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+include: "<sys/types.h>"
+Probe2:
+    return: int
+    run:
+        pid :int c.getpid()
+        if: pid <= 0
+            return: 2
+        rc :int c.setenv("K3_PROBE" "value" 1)
+        if: rc != 0
+            return: 3
+        home :@char c.getenv("K3_PROBE")
+        if: home = 0
+            return: 4
+        if: c.strcmp(home "value") != 0
+            return: 5
+        c.unsetenv("K3_PROBE")
+        if: c.getenv("K3_PROBE") != 0
+            return: 6
+        rc := c.chdir(".")
+        if: rc != 0
+            return: 7
+        rc := c.mkdir(".probe-lock" 511)
+        if: rc != 0
+            return: 8
+        rc := c.rmdir(".probe-lock")
+        if: rc != 0
+            return: 9
+        c.sleep(1U)
+        c.printf("p2 pid %d ok\n" pid)
+        return: 0

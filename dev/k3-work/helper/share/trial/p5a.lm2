@@ -1,0 +1,24 @@
+Pk:
+    buf :[256]char
+    len :size_t 0U
+Put:
+    pk :@Pk
+    text :[]char
+    return: int
+    lit:
+        i :size_t 0U
+        while: i < length(text)
+            pk\buf[pk\len + i] := text[i]
+            i := i + 1U
+        pk\len := pk\len + length(text)
+        return: 0
+Probe5a:
+    return: int
+    run:
+        rc :int Put\lit(pk := @Pk text := "abc")
+        if: rc != 0
+            return: 2
+        rc := Put\lit(pk := @Pk text := "de")
+        if: Pk\len != 5U
+            return: 3
+        return: 0

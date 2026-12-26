@@ -1,0 +1,10 @@
+include: "<stdio.h>"
+Probe3:
+    return: int
+    run:
+        piece :[]char "abcdef"
+        sys.resize(piece 6U)
+        if: length(piece) != 6U
+            return: 2
+        c.printf("p3 len=%lu\n" (cast: (ulong) length(piece)))
+        return: 0

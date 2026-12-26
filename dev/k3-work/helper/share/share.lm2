@@ -1,0 +1,1166 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<dirent.h>"
+include: "<sys/types.h>"
+include: "<sys/stat.h>"
+include: "<process.h>"
+
+# The share program (helper, 26 December 2026). One program for the two shares of CATALOGUE.md: the folder share
+# (tools/k3_share.sh, steps S1 to S14) and the paths share (tools/k3_share_paths.sh, steps P1 to P14), with the take
+# (tools/k3_take.sh, steps T1 to T6) inside both. Nothing is run by a shell and nothing by Python.
+# Inputs (the launcher sets them; an LMX program has no argv of its own):
+#   K3S_KIND     folder | paths
+#   K3S_AGENT    folder: the agent (dev/k3-work/AGENT)
+#   K3S_MESSAGE  folder: the message text; paths: the file of the message (MESSAGE-FILE)
+#   K3S_PATHS    paths: the PATH arguments, one a line; a line that starts with - and has one more character is a deletion
+#   K3_WHO       paths: the author (default: git's user.name), as in the script
+# Git is started through the C core of the process package (lmx_command_call, process.c): the same child start, with the
+# environment (GIT_INDEX_FILE), the folder (the top of the checkout) and the standard input (the commit message) given by the caller.
+# process.command\run itself needs the texts version of process.lm2 (sys operations, kernel 222): not translated on kernel 221.
+# Every buffer is a C allocation of this run; the program is short-lived and the buffers are not freed one by one.
+
+Ctx:
+    argbuf :@char 0
+    argn :size_t 0U
+    argc :size_t 0U
+    envbuf :@char 0
+    envn :size_t 0U
+    envc :size_t 0U
+    inbuf :@char 0
+    inn :size_t 0U
+    inuse :int 0
+    status :int 0
+    code :int 0
+    out :@char 0
+    out_len :size_t 0U
+    err :@char 0
+    err_len :size_t 0U
+    reason :@char 0
+    lock :@char 0
+    tmp :@char 0
+    held :int 0
+    clash :@char 0
+    clashn :size_t 0U
+    tk :@char 0
+    tkn :size_t 0U
+    outl :@char 0
+    outln :size_t 0U
+    adds :@char 0
+    addsn :size_t 0U
+    dels :@char 0
+    delsn :size_t 0U
+
+# one argument, a text literal, appended to the argument buffer with its NUL
+PutLit:
+    ctx :@Ctx
+    text :[]char
+    return: int
+    run:
+        n :size_t length(text)
+        buf :@char ctx\argbuf
+        i :size_t 0U
+        while: i < n
+            buf[ctx\argn + i] := text[i]
+            i := i + 1U
+        buf[ctx\argn + n] := 0
+        ctx\argn := ctx\argn + n + 1U
+        ctx\argc := ctx\argc + 1U
+        return: 0
+
+# one argument, n bytes of a C text, appended with its NUL
+PutRaw:
+    ctx :@Ctx
+    src :@char
+    n :size_t
+    return: int
+    run:
+        buf :@char ctx\argbuf
+        i :size_t 0U
+        while: i < n
+            buf[ctx\argn + i] := src[i]
+            i := i + 1U
+        buf[ctx\argn + n] := 0
+        ctx\argn := ctx\argn + n + 1U
+        ctx\argc := ctx\argc + 1U
+        return: 0
+
+# one environment pair NAME VALUE for the next start; the pairs are cleared by Exec
+PutEnv:
+    ctx :@Ctx
+    name :[]char
+    value :@char
+    return: int
+    run:
+        buf :@char ctx\envbuf
+        n :size_t length(name)
+        i :size_t 0U
+        while: i < n
+            buf[ctx\envn + i] := name[i]
+            i := i + 1U
+        buf[ctx\envn + n] := 0
+        ctx\envn := ctx\envn + n + 1U
+        m :size_t c.strlen(value)
+        j :size_t 0U
+        while: j < m
+            buf[ctx\envn + j] := value[j]
+            j := j + 1U
+        buf[ctx\envn + m] := 0
+        ctx\envn := ctx\envn + m + 1U
+        ctx\envc := ctx\envc + 1U
+        return: 0
+
+# the wrapper g of the shares: git -c gc.auto=0 -c maintenance.auto=false -c core.safecrlf=false -c core.quotePath=false
+PreG:
+    ctx :@Ctx
+    return: int
+    run:
+        PutLit\run(ctx := ctx text := "git")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "gc.auto=0")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "maintenance.auto=false")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "core.safecrlf=false")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "core.quotePath=false")
+        return: 0
+
+# the wrapper i of the shares (the temporary index is named by GIT_INDEX_FILE): git -c gc.auto=0 -c core.safecrlf=false
+PreI:
+    ctx :@Ctx
+    return: int
+    run:
+        PutLit\run(ctx := ctx text := "git")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "gc.auto=0")
+        PutLit\run(ctx := ctx text := "-c")
+        PutLit\run(ctx := ctx text := "core.safecrlf=false")
+        return: 0
+
+# plain git
+PreP:
+    ctx :@Ctx
+    return: int
+    run:
+        PutLit\run(ctx := ctx text := "git")
+        return: 0
+
+# starts git with the packed arguments, the packed environment and the standard input; the result is kept in ctx;
+# the packing is cleared. Returns 0 when the call ran, -1 when it did not start at all.
+Exec:
+    ctx :@Ctx
+    return: int
+    run:
+        c_status :int 0
+        c_code :int 0
+        c_out :@char 0
+        c_out_len :size_t 0U
+        c_err :@char 0
+        c_err_len :size_t 0U
+        c_reason :@char (cast: (@char) c.malloc(512U))
+        if: c_reason = 0
+            return: -1
+        c_reason[0U] := 0
+        c.free(ctx\out)
+        c.free(ctx\err)
+        c.free(ctx\reason)
+        rc :int c.lmx_command_call(ctx\argc ctx\argbuf ctx\argn ctx\envc ctx\envbuf ctx\envn 0U 0 0U 0 ctx\inbuf ctx\inn ctx\inuse 0U 0U @c_status @c_code @c_out @c_out_len @c_err @c_err_len c_reason 512U)
+        ctx\status := c_status
+        ctx\code := c_code
+        ctx\out := c_out
+        ctx\out_len := c_out_len
+        ctx\err := c_err
+        ctx\err_len := c_err_len
+        ctx\reason := c_reason
+        ctx\argn := 0U
+        ctx\argc := 0U
+        ctx\envn := 0U
+        ctx\envc := 0U
+        ctx\inuse := 0
+        if: rc != 0
+            return: -1
+        return: 0
+
+# the git's stderr of the last call, as the script lets it through
+ErrOut:
+    ctx :@Ctx
+    return: int
+    run:
+        if: ctx\err_len != 0U
+            c.fprintf(c.stderr "%.*s" (cast: (int) ctx\err_len) ctx\err)
+        return: 0
+
+# the length of the first line of a C text (up to its newline, or n)
+Line:
+    src :@char
+    n :size_t
+    return: size_t
+    run:
+        k :size_t 0U
+        while: k < n && src[k] != '\n'
+            k := k + 1U
+        return: k
+
+# a copy of n bytes of a C text with its NUL (the copy is kept by the caller)
+Dup:
+    src :@char
+    n :size_t
+    return: @char
+    run:
+        p :@char (cast: (@char) c.malloc(n + 1U))
+        i :size_t 0U
+        while: i < n
+            p[i] := src[i]
+            i := i + 1U
+        p[n] := 0
+        return: p
+
+# "a:b" for a rev-parse spec
+Spec:
+    a :@char
+    b :@char
+    return: @char
+    run:
+        r :@char (cast: (@char) c.malloc(c.strlen(a) + c.strlen(b) + 2U))
+        c.sprintf(r "%s:%s" a b)
+        return: r
+
+# the kind of a path on disk: 0 absent, 1 a regular file, 2 another thing (a link, a folder, other)
+Kind:
+    path :@char
+    return: int
+    run:
+        b :@char (cast: (@char) c.malloc(4096U))
+        n :int c.readlink(path b 4095U)
+        if: n >= 0
+            return: 2
+        if: c.access(path 0) != 0
+            return: 0
+        d :@char c.opendir(path)
+        if: d != 0
+            c.closedir(d)
+            return: 2
+        return: 1
+
+# git hash-object of a file: raw 0 is --path=FILE (the blob git stores), raw 1 is --no-filters (the bytes as they are); the
+# id of the first line, or 0 when git failed
+HashObj:
+    ctx :@Ctx
+    path :@char
+    raw :int
+    return: @char
+    run:
+        hp :@char (cast: (@char) c.malloc(c.strlen(path) + 16U))
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "hash-object")
+        if: raw = 0
+            c.sprintf(hp "--path=%s" path)
+            PutRaw\run(ctx := ctx src := hp n := c.strlen(hp))
+        if: raw != 0
+            PutLit\run(ctx := ctx text := "--no-filters")
+        PutRaw\run(ctx := ctx src := path n := c.strlen(path))
+        rc :int Exec\run(ctx := ctx)
+        if: rc != 0 || ctx\status != 1 || ctx\code != 0
+            return: 0
+        k :size_t Line\run(src := ctx\out n := ctx\out_len)
+        return: Dup\run(src := ctx\out n := k)
+
+# what the disk holds for a path, as the take compares it: "absent", "other", or the id (norm 0: --path, raw 1: --no-filters)
+Here:
+    ctx :@Ctx
+    path :@char
+    raw :int
+    return: @char
+    run:
+        kind :int Kind\run(path := path)
+        if: kind = 0
+            return: c.strdup("absent")
+        if: kind = 2
+            return: c.strdup("other")
+        return: HashObj\run(ctx := ctx path := path raw := raw)
+
+# two C texts equal (0 counts as the empty text)
+Same:
+    a :@char
+    b :@char
+    return: int
+    run:
+        la :size_t 0U
+        lb :size_t 0U
+        if: a != 0
+            la := c.strlen(a)
+        if: b != 0
+            lb := c.strlen(b)
+        if: la != lb
+            return: 0
+        if: la = 0U
+            return: 1
+        if: c.strncmp(a b la) = 0
+            return: 1
+        return: 0
+
+# git rev-parse -q --verify SPEC: the id of the first line, or 0 when git does not know the spec
+RevVerify:
+    ctx :@Ctx
+    spec :@char
+    return: @char
+    run:
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "-q")
+        PutLit\run(ctx := ctx text := "--verify")
+        PutRaw\run(ctx := ctx src := spec n := c.strlen(spec))
+        rc :int Exec\run(ctx := ctx)
+        if: rc != 0 || ctx\status != 1 || ctx\code != 0
+            return: 0
+        k :size_t Line\run(src := ctx\out n := ctx\out_len)
+        return: Dup\run(src := ctx\out n := k)
+
+# the first line of a git call that prints one line (plain git), or 0 when git failed
+FirstLine:
+    ctx :@Ctx
+    rc :int
+    return: @char
+    run:
+        if: rc != 0 || ctx\status != 1 || ctx\code != 0
+            return: 0
+        k :size_t Line\run(src := ctx\out n := ctx\out_len)
+        return: Dup\run(src := ctx\out n := k)
+
+# the lock of the shares: mkdir with a wait of one second, 60 retries (STOP 3 after that)
+Lock:
+    ctx :@Ctx
+    return: int
+    run:
+        n :int 0
+        while: 1
+            if: c.mkdir(ctx\lock 511) = 0
+                ctx\held := 1
+                return: 0
+            n := n + 1
+            if: n > 60
+                return: 3
+            c.sleep(1U)
+        return: 0
+
+# a line of a list (which: 0 clash, 1 take, 2 out of the take, 3 paths to add, 4 paths to delete)
+ListAdd:
+    ctx :@Ctx
+    which :int
+    s :@char
+    n :size_t
+    return: int
+    run:
+        b :@char ctx\clash
+        cnt :size_t ctx\clashn
+        if: which = 1
+            b := ctx\tk
+            cnt := ctx\tkn
+        if: which = 2
+            b := ctx\outl
+            cnt := ctx\outln
+        if: which = 3
+            b := ctx\adds
+            cnt := ctx\addsn
+        if: which = 4
+            b := ctx\dels
+            cnt := ctx\delsn
+        i :size_t 0U
+        while: i < n
+            b[cnt + i] := s[i]
+            i := i + 1U
+        b[cnt + n] := '\n'
+        cnt := cnt + n + 1U
+        if: which = 0
+            ctx\clashn := cnt
+        if: which = 1
+            ctx\tkn := cnt
+        if: which = 2
+            ctx\outln := cnt
+        if: which = 3
+            ctx\addsn := cnt
+        if: which = 4
+            ctx\delsn := cnt
+        return: 0
+
+# the lines of a list, each with two spaces before it (the STOP lists of the scripts)
+ListPrint:
+    b :@char
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            k :size_t Line\run(src := b + i n := n - i)
+            c.printf("  %.*s\n" (cast: (int) k) (b + i))
+            i := i + k + 1U
+        return: 0
+
+# the take, one changed file f (T2): 1 take it, 0 nothing, the other cases are printed here
+TakeOne:
+    ctx :@Ctx
+    f :@char
+    oldref :@char
+    newref :@char
+    return: int
+    run:
+        if: f[0] = '"'
+            c.printf("left as it is, git quotes its name (control character): %s\n" f)
+            return: 0
+        ospec :@char Spec\run(a := oldref b := f)
+        o :@char RevVerify\run(ctx := ctx spec := ospec)
+        if: o = 0
+            o := c.strdup("absent")
+        nspec :@char Spec\run(a := newref b := f)
+        nv :@char RevVerify\run(ctx := ctx spec := nspec)
+        if: nv = 0
+            nv := c.strdup("absent")
+        nm :@char Here\run(ctx := ctx path := f raw := 0)
+        if: Same\run(a := nm b := nv) = 1
+            return: 0
+        rw :@char Here\run(ctx := ctx path := f raw := 1)
+        if: Same\run(a := rw b := o) = 1
+            return: 1
+        c.printf("left as it is, changed or missing here: %s\n" f)
+        return: 0
+
+# k3_take OLDREF NEWREF (T1 to T6): the checkout moves from OLDREF to NEWREF and takes what main changed, where the disk
+# still holds OLDREF's version byte for byte (or holds nothing where OLDREF had nothing); returns 1 where the reset failed
+Take:
+    ctx :@Ctx
+    oldref :@char
+    newref :@char
+    return: int
+    run:
+        PreG\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "diff")
+        PutLit\run(ctx := ctx text := "--no-renames")
+        PutLit\run(ctx := ctx text := "--name-only")
+        PutRaw\run(ctx := ctx src := oldref n := c.strlen(oldref))
+        PutRaw\run(ctx := ctx src := newref n := c.strlen(newref))
+        rc :int Exec\run(ctx := ctx)
+        cl :@char Dup\run(src := ctx\out n := ctx\out_len)
+        cln :size_t ctx\out_len
+        ctx\tkn := 0U
+        ctx\outln := 0U
+        i :size_t 0U
+        while: i < cln
+            k :size_t Line\run(src := cl + i n := cln - i)
+            f :@char Dup\run(src := cl + i n := k)
+            r :int TakeOne\run(ctx := ctx f := f oldref := oldref newref := newref)
+            if: r = 1
+                ListAdd\run(ctx := ctx which := 1 s := f n := k)
+            i := i + k + 1U
+        PreG\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "reset")
+        PutLit\run(ctx := ctx text := "-q")
+        PutLit\run(ctx := ctx text := "--mixed")
+        PutRaw\run(ctx := ctx src := newref n := c.strlen(newref))
+        rc2 :int Exec\run(ctx := ctx)
+        if: rc2 != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 1
+        tkb :@char ctx\tk
+        tkn :size_t ctx\tkn
+        j :size_t 0U
+        while: j < tkn
+            k2 :size_t Line\run(src := tkb + j n := tkn - j)
+            f2 :@char Dup\run(src := tkb + j n := k2)
+            ns :@char Spec\run(a := newref b := f2)
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "cat-file")
+            PutLit\run(ctx := ctx text := "-e")
+            PutRaw\run(ctx := ctx src := ns n := c.strlen(ns))
+            rc3 :int Exec\run(ctx := ctx)
+            if: rc3 = 0 && ctx\status = 1 && ctx\code = 0
+                ListAdd\run(ctx := ctx which := 2 s := f2 n := k2)
+            if: rc3 != 0 || ctx\status != 1 || ctx\code != 0
+                c.unlink(f2)
+            j := j + k2 + 1U
+        if: ctx\outln != 0U
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "checkout-index")
+            PutLit\run(ctx := ctx text := "-q")
+            PutLit\run(ctx := ctx text := "-f")
+            PutLit\run(ctx := ctx text := "-u")
+            PutLit\run(ctx := ctx text := "--")
+            ob :@char ctx\outl
+            on :size_t ctx\outln
+            q :size_t 0U
+            while: q < on
+                k4 :size_t Line\run(src := ob + q n := on - q)
+                PutRaw\run(ctx := ctx src := ob + q n := k4)
+                q := q + k4 + 1U
+            rc4 :int Exec\run(ctx := ctx)
+            if: rc4 != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                c.printf("could not write some files of main, see above\n")
+        return: 0
+
+# the folder share, one file of the folder that main changed since HEAD (S11.6): 0 nothing or taken, 1 changed here and on main, 2 failed
+FolderOne:
+    ctx :@Ctx
+    f :@char
+    o :@char
+    return: int
+    run:
+        W :@char 0
+        if: Kind\run(path := f) = 1
+            W := HashObj\run(ctx := ctx path := f raw := 0)
+        ospec :@char Spec\run(a := o b := f)
+        Ov :@char RevVerify\run(ctx := ctx spec := ospec)
+        if: Same\run(a := W b := Ov) = 1
+            return: 0
+        hspec :@char Spec\run(a := c.strdup("HEAD") b := f)
+        Hv :@char RevVerify\run(ctx := ctx spec := hspec)
+        if: Same\run(a := W b := Hv) != 1
+            return: 1
+        ls :int 0
+        ospec2 :@char Spec\run(a := o b := f)
+        PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := ctx\tmp)
+        PreG\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "cat-file")
+        PutLit\run(ctx := ctx text := "-e")
+        PutRaw\run(ctx := ctx src := ospec2 n := c.strlen(ospec2))
+        rc5 :int Exec\run(ctx := ctx)
+        if: rc5 = 0 && ctx\status = 1 && ctx\code = 0
+            ls := 1
+        if: ls = 1
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "ls-tree")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            PutLit\run(ctx := ctx text := "--")
+            PutRaw\run(ctx := ctx src := f n := c.strlen(f))
+            rc6 :int Exec\run(ctx := ctx)
+            if: rc6 != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 2
+            op :@char ctx\out
+            lk :size_t Line\run(src := op n := ctx\out_len)
+            sp1 :size_t 0U
+            while: sp1 < lk && op[sp1] != ' '
+                sp1 := sp1 + 1U
+            sp2 :size_t 0U
+            sp2 := sp1 + 1U
+            while: sp2 < lk && op[sp2] != ' '
+                sp2 := sp2 + 1U
+            if: sp2 + 41U > lk
+                return: 2
+            mode :@char Dup\run(src := op n := sp1)
+            sha :@char Dup\run(src := op + sp2 + 1U n := 40U)
+            ci :@char (cast: (@char) c.malloc(c.strlen(mode) + 48U + c.strlen(f)))
+            c.sprintf(ci "%s,%s,%s" mode sha f)
+            PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := ctx\tmp)
+            PreI\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "update-index")
+            PutLit\run(ctx := ctx text := "--add")
+            PutLit\run(ctx := ctx text := "--cacheinfo")
+            PutRaw\run(ctx := ctx src := ci n := c.strlen(ci))
+            rc7 :int Exec\run(ctx := ctx)
+            if: rc7 != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 2
+            return: 0
+        PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := ctx\tmp)
+        PreI\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "update-index")
+        PutLit\run(ctx := ctx text := "--force-remove")
+        PutLit\run(ctx := ctx text := "--")
+        PutRaw\run(ctx := ctx src := f n := c.strlen(f))
+        rc8 :int Exec\run(ctx := ctx)
+        if: rc8 != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 2
+        return: 0
+
+# the folder share (tools/k3_share.sh AGENT "message"; S2 to S14)
+FolderBody:
+    ctx :@Ctx
+    agent :@char
+    msg :@char
+    return: int
+    run:
+        if: agent = 0 || msg = 0
+            c.printf("usage: tools/k3_share.sh AGENT \"message\"\n")
+            return: 2
+        if: c.strlen(agent) = 0U || c.strlen(msg) = 0U
+            c.printf("usage: tools/k3_share.sh AGENT \"message\"\n")
+            return: 2
+        dpath :@char (cast: (@char) c.malloc(c.strlen(agent) + 32U))
+        c.sprintf(dpath "dev/k3-work/%s" agent)
+        # S4: cd "$(git rev-parse --show-toplevel)"
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--show-toplevel")
+        rc :int Exec\run(ctx := ctx)
+        if: rc != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 2
+        tl :size_t Line\run(src := ctx\out n := ctx\out_len)
+        top :@char Dup\run(src := ctx\out n := tl)
+        c.chdir(top)
+        # S5: [ -d "$D" ]
+        dd :@char c.opendir(dpath)
+        if: dd = 0
+            c.printf("no folder %s\n" dpath)
+            return: 2
+        c.closedir(dd)
+        # S7: G and the lock and the temporary index of this run
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--git-dir")
+        rc2 :int Exec\run(ctx := ctx)
+        if: rc2 != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 2
+        gl :size_t Line\run(src := ctx\out n := ctx\out_len)
+        gdir :@char Dup\run(src := ctx\out n := gl)
+        lockp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
+        c.sprintf(lockp "%s/k3-share.lock" gdir)
+        ctx\lock := lockp
+        tmpp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
+        c.sprintf(tmpp "%s/k3-share.%d" gdir c.getpid())
+        ctx\tmp := tmpp
+        # S8: the lock
+        lk :int Lock\run(ctx := ctx)
+        if: lk != 0
+            c.printf("STOP: %s is held; remove it if nobody runs this\n" lockp)
+            return: lk
+        # S11: at most five attempts
+        cc :@char 0
+        attempt :int 0
+        while: attempt < 5
+            attempt := attempt + 1
+            # S11.1: g fetch -q origin main
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "fetch")
+            PutLit\run(ctx := ctx text := "-q")
+            PutLit\run(ctx := ctx text := "origin")
+            PutLit\run(ctx := ctx text := "main")
+            rf :int Exec\run(ctx := ctx)
+            if: rf != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 4
+            # S11.2: O=$(git rev-parse origin/main)
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "rev-parse")
+            PutLit\run(ctx := ctx text := "origin/main")
+            ro :int Exec\run(ctx := ctx)
+            o :@char FirstLine\run(ctx := ctx rc := ro)
+            if: o = 0
+                o := c.strdup("")
+            # S11.3: git merge-base --is-ancestor HEAD $O
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "merge-base")
+            PutLit\run(ctx := ctx text := "--is-ancestor")
+            PutLit\run(ctx := ctx text := "HEAD")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            rm :int Exec\run(ctx := ctx)
+            if: rm != 0 || ctx\status != 1 || ctx\code != 0
+                PreP\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "log")
+                PutLit\run(ctx := ctx text := "--oneline")
+                PutLit\run(ctx := ctx text := "-1")
+                rl :int Exec\run(ctx := ctx)
+                ll :size_t Line\run(src := ctx\out n := ctx\out_len)
+                c.printf("STOP: the shared checkout has a commit that is not on main: %.*s\n" (cast: (int) ll) ctx\out)
+                return: 5
+            # S11.4: read-tree O and add -A -- D into the temporary index
+            PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+            PreI\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "read-tree")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            rr :int Exec\run(ctx := ctx)
+            if: rr != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+            PreI\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "add")
+            PutLit\run(ctx := ctx text := "-A")
+            PutLit\run(ctx := ctx text := "--")
+            PutRaw\run(ctx := ctx src := dpath n := c.strlen(dpath))
+            ra :int Exec\run(ctx := ctx)
+            if: ra != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            # S11.5: g diff --no-renames --name-only HEAD $O -- $D
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "diff")
+            PutLit\run(ctx := ctx text := "--no-renames")
+            PutLit\run(ctx := ctx text := "--name-only")
+            PutLit\run(ctx := ctx text := "HEAD")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            PutLit\run(ctx := ctx text := "--")
+            PutRaw\run(ctx := ctx src := dpath n := c.strlen(dpath))
+            rd :int Exec\run(ctx := ctx)
+            th :@char Dup\run(src := ctx\out n := ctx\out_len)
+            thn :size_t ctx\out_len
+            ctx\clashn := 0U
+            # S11.6: each file that main changed in the folder
+            i :size_t 0U
+            while: i < thn
+                k :size_t Line\run(src := th + i n := thn - i)
+                f :@char Dup\run(src := th + i n := k)
+                r :int FolderOne\run(ctx := ctx f := f o := o)
+                if: r = 1
+                    ListAdd\run(ctx := ctx which := 0 s := f n := k)
+                if: r = 2
+                    return: 6
+                i := i + k + 1U
+            # S11.7: STOP 8
+            if: ctx\clashn != 0U
+                c.printf("STOP: changed here AND on main, nothing is pushed; merge these first:\n")
+                ListPrint\run(b := ctx\clash n := ctx\clashn)
+                return: 8
+            # S11.8: X=$(i write-tree)
+            PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+            PreI\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "write-tree")
+            rw :int Exec\run(ctx := ctx)
+            if: rw != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            xl :size_t Line\run(src := ctx\out n := ctx\out_len)
+            X :@char Dup\run(src := ctx\out n := xl)
+            # S11.9: nothing new?
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "rev-parse")
+            ot :@char (cast: (@char) c.malloc(c.strlen(o) + 16U))
+            c.sprintf(ot "%s^{tree}" o)
+            PutRaw\run(ctx := ctx src := ot n := c.strlen(ot))
+            ro2 :int Exec\run(ctx := ctx)
+            if: Same\run(a := X b := FirstLine\run(ctx := ctx rc := ro2)) = 1
+                c.printf("nothing new in %s\n" dpath)
+                cc := o
+                break
+            # S11.10: git -c user.name=AGENT commit-tree X -p O, the message "[AGENT] MESSAGE" on the standard input
+            nm :@char (cast: (@char) c.malloc(c.strlen(agent) + 16U))
+            c.sprintf(nm "user.name=%s" agent)
+            msgb :@char (cast: (@char) c.malloc(c.strlen(agent) + c.strlen(msg) + 8U))
+            c.sprintf(msgb "[%s] %s\n" agent msg)
+            ctx\inbuf := msgb
+            ctx\inn := c.strlen(msgb)
+            ctx\inuse := 1
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "-c")
+            PutRaw\run(ctx := ctx src := nm n := c.strlen(nm))
+            PutLit\run(ctx := ctx text := "commit-tree")
+            PutRaw\run(ctx := ctx src := X n := c.strlen(X))
+            PutLit\run(ctx := ctx text := "-p")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            rc9 :int Exec\run(ctx := ctx)
+            if: rc9 != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            K :@char FirstLine\run(ctx := ctx rc := rc9)
+            # S11.11: g push -q origin K:refs/heads/main 2>/dev/null
+            ps :@char Spec\run(a := K b := "refs/heads/main")
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "push")
+            PutLit\run(ctx := ctx text := "-q")
+            PutLit\run(ctx := ctx text := "origin")
+            PutRaw\run(ctx := ctx src := ps n := c.strlen(ps))
+            rp :int Exec\run(ctx := ctx)
+            if: rp = 0 && ctx\status = 1 && ctx\code = 0
+                cc := K
+                PreG\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "fetch")
+                PutLit\run(ctx := ctx text := "-q")
+                PutLit\run(ctx := ctx text := "origin")
+                PutLit\run(ctx := ctx text := "main")
+                rq :int Exec\run(ctx := ctx)
+                break
+            c.sleep(1U)
+        # S12: STOP 7
+        if: cc = 0
+            c.printf("STOP: main moved five times, nothing is pushed\n")
+            return: 7
+        # S13: k3_take "$(git rev-parse HEAD)" "$C"
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "HEAD")
+        rh :int Exec\run(ctx := ctx)
+        H :@char FirstLine\run(ctx := ctx rc := rh)
+        if: Take\run(ctx := ctx oldref := H newref := cc) != 0
+            return: 9
+        # S14: ON MAIN <short C>
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--short")
+        PutRaw\run(ctx := ctx src := cc n := c.strlen(cc))
+        rs :int Exec\run(ctx := ctx)
+        SH :@char FirstLine\run(ctx := ctx rc := rs)
+        c.printf("ON MAIN %s\n" SH)
+        return: 0
+
+# the paths share (tools/k3_share_paths.sh MESSAGE-FILE PATH...; P2 to P14)
+PathsBody:
+    ctx :@Ctx
+    msgfile :@char
+    paths :@char
+    who :@char
+    return: int
+    run:
+        usage :int 0
+        if: msgfile = 0 || paths = 0
+            usage := 1
+        if: usage = 0 && (c.strlen(msgfile) = 0U || c.strlen(paths) = 0U)
+            usage := 1
+        if: usage = 0
+            mk :int Kind\run(path := msgfile)
+            if: mk != 1
+                usage := 1
+        if: usage != 0
+            c.printf("usage: tools/k3_share_paths.sh MESSAGE-FILE PATH... (-PATH: a wanted deletion)\n")
+            return: 2
+        # P3: M is the absolute path of the message file
+        mabs :@char c.realpath(msgfile 0)
+        if: mabs = 0
+            c.printf("usage: tools/k3_share_paths.sh MESSAGE-FILE PATH... (-PATH: a wanted deletion)\n")
+            return: 2
+        # P4: cd "$(git rev-parse --show-toplevel)"
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--show-toplevel")
+        rc :int Exec\run(ctx := ctx)
+        if: rc != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 2
+        tl :size_t Line\run(src := ctx\out n := ctx\out_len)
+        top :@char Dup\run(src := ctx\out n := tl)
+        c.chdir(top)
+        # P6: each PATH is on disk, or is a deletion; split into adds and deletions (P9)
+        ctx\addsn := 0U
+        ctx\delsn := 0U
+        refused :int 0
+        pl :size_t c.strlen(paths)
+        i :size_t 0U
+        while: i < pl
+            k :size_t Line\run(src := paths + i n := pl - i)
+            p :@char Dup\run(src := paths + i n := k)
+            i := i + k + 1U
+            if: k = 0U
+                continue
+            if: p[0] = '-' && k >= 2U
+                ListAdd\run(ctx := ctx which := 4 s := p + 1U n := k - 1U)
+            else:
+                kp :int Kind\run(path := p)
+                if: kp = 0
+                    c.printf("REFUSED, nothing is done: %s is not on disk (give -%s to commit its deletion)\n" p p)
+                    refused := 1
+                ListAdd\run(ctx := ctx which := 3 s := p n := k)
+        if: refused != 0
+            return: 2
+        # P7: G, the lock and the temporary index; the lock (STOP 3)
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--git-dir")
+        rg :int Exec\run(ctx := ctx)
+        if: rg != 0 || ctx\status != 1 || ctx\code != 0
+            ErrOut\run(ctx := ctx)
+            return: 2
+        gl :size_t Line\run(src := ctx\out n := ctx\out_len)
+        gdir :@char Dup\run(src := ctx\out n := gl)
+        lockp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
+        c.sprintf(lockp "%s/k3-share.lock" gdir)
+        ctx\lock := lockp
+        tmpp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
+        c.sprintf(tmpp "%s/k3-share.%d" gdir c.getpid())
+        ctx\tmp := tmpp
+        lk :int Lock\run(ctx := ctx)
+        if: lk != 0
+            c.printf("STOP: %s is held; remove it if nobody runs this\n" lockp)
+            return: lk
+        # P8: H=$(git rev-parse HEAD)
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "HEAD")
+        rh :int Exec\run(ctx := ctx)
+        H :@char FirstLine\run(ctx := ctx rc := rh)
+        absent :@char c.strdup("absent")
+        # P10 (Q1): a named path under docs/spec makes the script run the manifest check; this program does not start Python (see P11.7)
+        spec :int SpecCheck\run(b := ctx\adds n := ctx\addsn)
+        if: SpecCheck\run(b := ctx\dels n := ctx\delsn) = 1
+            spec := 1
+        cc :@char 0
+        attempt :int 0
+        while: attempt < 5
+            attempt := attempt + 1
+            # P11.1: g fetch (STOP 4), O=$(git rev-parse origin/main), the ancestor check (STOP 5)
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "fetch")
+            PutLit\run(ctx := ctx text := "-q")
+            PutLit\run(ctx := ctx text := "origin")
+            PutLit\run(ctx := ctx text := "main")
+            rf :int Exec\run(ctx := ctx)
+            if: rf != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 4
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "rev-parse")
+            PutLit\run(ctx := ctx text := "origin/main")
+            ro :int Exec\run(ctx := ctx)
+            o :@char FirstLine\run(ctx := ctx rc := ro)
+            if: o = 0
+                o := c.strdup("")
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "merge-base")
+            PutLit\run(ctx := ctx text := "--is-ancestor")
+            PutLit\run(ctx := ctx text := "HEAD")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            rm :int Exec\run(ctx := ctx)
+            if: rm != 0 || ctx\status != 1 || ctx\code != 0
+                PreP\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "log")
+                PutLit\run(ctx := ctx text := "--oneline")
+                PutLit\run(ctx := ctx text := "-1")
+                rl :int Exec\run(ctx := ctx)
+                ll :size_t Line\run(src := ctx\out n := ctx\out_len)
+                c.printf("STOP: the shared checkout has a commit that is not on main: %.*s\n" (cast: (int) ll) ctx\out)
+                return: 5
+            # P11.2: i read-tree O, four tries; a failure prints index try R failed and waits two seconds (exit 6 after four)
+            okr :int 0
+            tr :int 1
+            while: tr <= 4 && okr = 0
+                PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+                PreI\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "read-tree")
+                PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+                rr2 :int Exec\run(ctx := ctx)
+                if: rr2 = 0 && ctx\status = 1 && ctx\code = 0
+                    okr := 1
+                if: okr = 0
+                    ErrOut\run(ctx := ctx)
+                    c.printf("index try %d failed\n" tr)
+                    c.sleep(2U)
+                tr := tr + 1
+            if: okr = 0
+                return: 6
+            # P11.3: each named add (the disk state of the path is staged when main has what HEAD has)
+            ctx\clashn := 0U
+            ab :@char ctx\adds
+            an :size_t ctx\addsn
+            i2 :size_t 0U
+            while: i2 < an
+                k2 :size_t Line\run(src := ab + i2 n := an - i2)
+                p2 :@char Dup\run(src := ab + i2 n := k2)
+                hsp :@char Spec\run(a := H b := p2)
+                hv :@char RevVerify\run(ctx := ctx spec := hsp)
+                if: hv = 0
+                    hv := c.strdup("absent")
+                msp :@char Spec\run(a := o b := p2)
+                mv :@char RevVerify\run(ctx := ctx spec := msp)
+                if: mv = 0
+                    mv := c.strdup("absent")
+                if: Same\run(a := mv b := hv) = 1
+                    PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+                    PreI\run(ctx := ctx)
+                    PutLit\run(ctx := ctx text := "--literal-pathspecs")
+                    PutLit\run(ctx := ctx text := "add")
+                    PutLit\run(ctx := ctx text := "-A")
+                    PutLit\run(ctx := ctx text := "--")
+                    PutRaw\run(ctx := ctx src := p2 n := k2)
+                    ra2 :int Exec\run(ctx := ctx)
+                    if: ra2 != 0 || ctx\status != 1 || ctx\code != 0
+                        ErrOut\run(ctx := ctx)
+                        return: 6
+                if: Same\run(a := mv b := hv) != 1
+                    nmv :@char Here\run(ctx := ctx path := p2 raw := 0)
+                    if: Same\run(a := nmv b := mv) != 1
+                        rwv :@char Here\run(ctx := ctx path := p2 raw := 1)
+                        if: Same\run(a := rwv b := hv) != 1
+                            ListAdd\run(ctx := ctx which := 0 s := p2 n := k2)
+                i2 := i2 + k2 + 1U
+            # P11.4: each wanted deletion
+            db :@char ctx\dels
+            dn :size_t ctx\delsn
+            j2 :size_t 0U
+            while: j2 < dn
+                k3 :size_t Line\run(src := db + j2 n := dn - j2)
+                p3 :@char Dup\run(src := db + j2 n := k3)
+                hsp3 :@char Spec\run(a := H b := p3)
+                hv3 :@char RevVerify\run(ctx := ctx spec := hsp3)
+                if: hv3 = 0
+                    hv3 := c.strdup("absent")
+                msp3 :@char Spec\run(a := o b := p3)
+                mv3 :@char RevVerify\run(ctx := ctx spec := msp3)
+                if: mv3 = 0
+                    mv3 := c.strdup("absent")
+                if: Same\run(a := hv3 b := absent) = 1 && Same\run(a := mv3 b := absent) = 1
+                    c.printf("REFUSED, nothing is done: -%s is not on main, nothing to delete\n" p3)
+                    return: 2
+                if: Same\run(a := mv3 b := absent) != 1
+                    if: Same\run(a := mv3 b := hv3) = 1
+                        PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+                        PreI\run(ctx := ctx)
+                        PutLit\run(ctx := ctx text := "update-index")
+                        PutLit\run(ctx := ctx text := "--force-remove")
+                        PutLit\run(ctx := ctx text := "--")
+                        PutRaw\run(ctx := ctx src := p3 n := k3)
+                        ru :int Exec\run(ctx := ctx)
+                        if: ru != 0 || ctx\status != 1 || ctx\code != 0
+                            ErrOut\run(ctx := ctx)
+                            return: 6
+                    if: Same\run(a := mv3 b := hv3) != 1
+                        ListAdd\run(ctx := ctx which := 0 s := p3 n := k3)
+                j2 := j2 + k3 + 1U
+            # P11.5: STOP 8
+            if: ctx\clashn != 0U
+                c.printf("STOP: changed here AND on main, nothing is pushed; merge these first:\n")
+                ListPrint\run(b := ctx\clash n := ctx\clashn)
+                return: 8
+            # P11.6: X=$(i write-tree); nothing new in the named paths
+            PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := tmpp)
+            PreI\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "write-tree")
+            rw2 :int Exec\run(ctx := ctx)
+            if: rw2 != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            xl2 :size_t Line\run(src := ctx\out n := ctx\out_len)
+            X2 :@char Dup\run(src := ctx\out n := xl2)
+            PreP\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "rev-parse")
+            ot2 :@char (cast: (@char) c.malloc(c.strlen(o) + 16U))
+            c.sprintf(ot2 "%s^{tree}" o)
+            PutRaw\run(ctx := ctx src := ot2 n := c.strlen(ot2))
+            rot :int Exec\run(ctx := ctx)
+            if: Same\run(a := X2 b := FirstLine\run(ctx := ctx rc := rot)) = 1
+                c.printf("nothing new in the named paths\n")
+                cc := o
+                break
+            # P11.7: the manifest check of docs/spec (Q1 to Q4) would start tools/docs_spec_manifest.py: not in this program
+            if: spec = 1
+                c.printf("STOP: the manifest of docs/spec is not checked by this program (tools/docs_spec_manifest.py is not started); nothing is pushed\n")
+                return: 7
+            # P11.8: g -c user.name=${K3_WHO:-$(git config user.name)} commit-tree X -p O -F M
+            wname :@char who
+            if: wname = 0 || c.strlen(wname) = 0U
+                PreP\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "config")
+                PutLit\run(ctx := ctx text := "user.name")
+                rcn :int Exec\run(ctx := ctx)
+                wname := FirstLine\run(ctx := ctx rc := rcn)
+            if: wname = 0
+                wname := c.strdup("")
+            nm2 :@char (cast: (@char) c.malloc(c.strlen(wname) + 16U))
+            c.sprintf(nm2 "user.name=%s" wname)
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "-c")
+            PutRaw\run(ctx := ctx src := nm2 n := c.strlen(nm2))
+            PutLit\run(ctx := ctx text := "commit-tree")
+            PutRaw\run(ctx := ctx src := X2 n := c.strlen(X2))
+            PutLit\run(ctx := ctx text := "-p")
+            PutRaw\run(ctx := ctx src := o n := c.strlen(o))
+            PutLit\run(ctx := ctx text := "-F")
+            PutRaw\run(ctx := ctx src := mabs n := c.strlen(mabs))
+            rk :int Exec\run(ctx := ctx)
+            if: rk != 0 || ctx\status != 1 || ctx\code != 0
+                ErrOut\run(ctx := ctx)
+                return: 6
+            K2 :@char FirstLine\run(ctx := ctx rc := rk)
+            # P11.9: g push -q origin K:refs/heads/main 2>/dev/null
+            ps2 :@char (cast: (@char) c.malloc(c.strlen(K2) + 32U))
+            c.sprintf(ps2 "%s:refs/heads/main" K2)
+            PreG\run(ctx := ctx)
+            PutLit\run(ctx := ctx text := "push")
+            PutLit\run(ctx := ctx text := "-q")
+            PutLit\run(ctx := ctx text := "origin")
+            PutRaw\run(ctx := ctx src := ps2 n := c.strlen(ps2))
+            rp2 :int Exec\run(ctx := ctx)
+            if: rp2 = 0 && ctx\status = 1 && ctx\code = 0
+                cc := K2
+                PreG\run(ctx := ctx)
+                PutLit\run(ctx := ctx text := "fetch")
+                PutLit\run(ctx := ctx text := "-q")
+                PutLit\run(ctx := ctx text := "origin")
+                PutLit\run(ctx := ctx text := "main")
+                rq2 :int Exec\run(ctx := ctx)
+                break
+            c.sleep(1U)
+        # P12: STOP 7
+        if: cc = 0
+            c.printf("STOP: main moved five times, nothing is pushed\n")
+            return: 7
+        # P13: k3_take "$H" "$C"
+        if: Take\run(ctx := ctx oldref := H newref := cc) != 0
+            return: 9
+        # P14: ON MAIN <short C>
+        PreP\run(ctx := ctx)
+        PutLit\run(ctx := ctx text := "rev-parse")
+        PutLit\run(ctx := ctx text := "--short")
+        PutRaw\run(ctx := ctx src := cc n := c.strlen(cc))
+        rs2 :int Exec\run(ctx := ctx)
+        SH2 :@char FirstLine\run(ctx := ctx rc := rs2)
+        c.printf("ON MAIN %s\n" SH2)
+        return: 0
+
+# the docs/spec test of Q1 on a list (a line that is docs/spec, or starts with docs/spec/)
+SpecCheck:
+    b :@char
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            k :size_t Line\run(src := b + i n := n - i)
+            if: k = 9U && c.strncmp(b + i "docs/spec" 9U) = 0
+                return: 1
+            if: k >= 10U && c.strncmp(b + i "docs/spec/" 10U) = 0
+                return: 1
+            i := i + k + 1U
+        return: 0
+
+# the buffers of one run (the program is short-lived: they are released with the process)
+InitCtx:
+    ctx :@Ctx
+    return: int
+    run:
+        ctx\argbuf := (cast: (@char) c.malloc(1048576U))
+        ctx\envbuf := (cast: (@char) c.malloc(65536U))
+        ctx\inbuf := (cast: (@char) c.malloc(1048576U))
+        ctx\clash := (cast: (@char) c.malloc(1048576U))
+        ctx\tk := (cast: (@char) c.malloc(1048576U))
+        ctx\outl := (cast: (@char) c.malloc(1048576U))
+        ctx\adds := (cast: (@char) c.malloc(1048576U))
+        ctx\dels := (cast: (@char) c.malloc(1048576U))
+        if: ctx\argbuf = 0 || ctx\envbuf = 0 || ctx\inbuf = 0 || ctx\clash = 0 || ctx\tk = 0 || ctx\outl = 0 || ctx\adds = 0 || ctx\dels = 0
+            return: 1
+        return: 0
+
+# the release of the EXIT trap of the scripts: the temporary index first, then the lock (only one that this run took)
+Release:
+    ctx :@Ctx
+    return: int
+    run:
+        if: ctx\tmp != 0
+            c.unlink(ctx\tmp)
+        if: ctx\held != 0
+            c.rmdir(ctx\lock)
+        return: 0
+
+# the entry: the inputs of the launcher (K3S_KIND, K3S_AGENT, K3S_MESSAGE, K3S_PATHS, K3_WHO); the exit code of the share
+Share:
+    return: int
+    run:
+        kind :@char c.getenv("K3S_KIND")
+        code :int 2
+        ini :int InitCtx\run(ctx := @Ctx)
+        if: ini != 0
+            c.printf("the share could not get its buffers\n")
+            return: 6
+        if: kind = 0
+            c.printf("usage: set K3S_KIND to folder or paths\n")
+            code := 2
+        if: kind != 0 && c.strcmp(kind "folder") = 0
+            code := FolderBody\run(ctx := @Ctx agent := c.getenv("K3S_AGENT") msg := c.getenv("K3S_MESSAGE"))
+        if: kind != 0 && c.strcmp(kind "folder") != 0 && c.strcmp(kind "paths") = 0
+            code := PathsBody\run(ctx := @Ctx msgfile := c.getenv("K3S_MESSAGE") paths := c.getenv("K3S_PATHS") who := c.getenv("K3_WHO"))
+        if: kind != 0 && c.strcmp(kind "folder") != 0 && c.strcmp(kind "paths") != 0
+            c.printf("usage: set K3S_KIND to folder or paths\n")
+            code := 2
+        rel :int Release\run(ctx := @Ctx)
+        return: code

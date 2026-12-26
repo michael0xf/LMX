@@ -1,0 +1,30 @@
+Probe5c:
+    return: int
+    run:
+        count :int 0
+        i :size_t 0U
+        while: i < 5U
+            if: i = 2U
+                i := i + 1U
+                continue
+            else:
+                count := count + 1
+            i := i + 1U
+        if: count != 4
+            return: 2
+        k :int 0
+        while: 1
+            k := k + 1
+            if: k >= 3
+                break
+        if: k != 3
+            return: 3
+        p :@char c.getenv("PATH")
+        if: p = 0
+            return: 4
+        q :size_t 0U
+        while: p[q] != 0
+            q := q + 1U
+        if: q = 0U
+            return: 5
+        return: 0

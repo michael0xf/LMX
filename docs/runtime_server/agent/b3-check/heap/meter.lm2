@@ -1,0 +1,38 @@
+include: "<malloc.h>"
+include: "<stdio.h>"
+include: "<dyad.h>"
+AgentMeter:
+    import: @layout
+    chain:
+        head :@KernelChunk
+        return: int
+        sample:
+            chunk :@KernelChunk head
+            used :size_t 0U
+            cap :size_t 0U
+            n :int 0
+            while: chunk != 0
+                used += chunk\used
+                cap += chunk\capacity
+                n += 1
+                chunk := chunk\next
+            c.fprintf(c.stderr " %d/%zu/%zu" n used cap)
+            return: 0
+    reading:
+        label :@char
+        return: int
+        snapshot:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            ticket :int AgentOwner.serial
+            if: ticket > 2 && ticket % 100 != 0
+                return: 0
+            c.fprintf(c.stderr "iter=%d %s streams=%d alloc=%zu" ticket label c.dyad_getStreamCount() arena\allocated)
+            chain\sample(arena\first)
+            chain\sample(arena\eternal_first)
+            if: arena\scratch != 0
+                chain\sample(arena\scratch\first)
+                chain\sample(arena\scratch\eternal_first)
+            c.fprintf(c.stderr "\n")
+            c.malloc_stats()
+            return: 0

@@ -1,0 +1,70 @@
+program	path	answer_218	answer_219	verdict_218	verdict_219	change
+s1242/02a.lm2	translator	Tool 15 A declaration written as a value in this position is not written yet. other in Probe\run	1	не написано	так	объявление передано без исполнения неиспользуемого входа
+s1242/03a.lm2	translator	Tool 15 A form operand is not written yet in this position. b in Probe\run	0	не написано	так	объявление передано без исполнения неиспользуемого входа
+s1242/03b.lm2	translator	Tool 15 A declaration written as a value in this position is not written yet. other in Probe\run	1	не написано	так	объявление передано без исполнения неиспользуемого входа
+s2823/06a.lm2	interpreter	9	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s0115/03b.lm2	interpreter	нет ответа a call of a post was not made: a read of a place that holds no value	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s0115/04b.lm2	interpreter	128	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place	иначе	так	отказ по типу при записи адреса в int
+s1913/04a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+s1913/04b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+s3874/01a.lm2	interpreter	5	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s3874/02a.lm2	interpreter	12	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s3874/04a.lm2	interpreter	5	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s3874/06b.lm2	interpreter	5	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s3874/08a.lm2	interpreter	7	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s2092/02d.lm2	translator	LMX signal 6 lmx: an assignment of an Array: the source has 3 elements, the receiver's written extents make 2 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	42 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	иначе	так	обработчик в самом методе вернул 42, предупреждение сохранено
+s2177/01a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. numbers in Probe\run	1	не написано	так	сравнение типов даёт ожидаемое число
+s2177/01b.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. p in Probe\run	1	иначе	иначе	тип указателя на массив совпал с типом массива, ожидался 0
+s2177/06a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	не написано	не написано	после type отказ на операции sys.descriptor
+s2177/06b.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	не написано	не написано	после type отказ на операции sys.descriptor
+s2207/02a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	не написано	не написано	после type отказ на операции sys.descriptor
+s2207/02b.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	не написано	не написано	после type отказ на операции sys.descriptor
+s2402/01b.lm2	translator	TinyCC 1 bin/lmx.c:101559: error: lvalue expected	Tool 11 the name selects no place: a number or an address is no place x in Probe\run	иначе	так	вместо ошибки TinyCC Tool отказывает, поскольку слева нет места для записи
+s2575/01b.lm2	translator	TinyCC 1 bin/lmx.c:101577: error: too few arguments to function	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	иначе	не написано	вместо ошибки TinyCC явный отказ Tool, значение из DATA доступно лишь в письме
+s1636/02a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. edit in Probe\run	8	не написано	так	метод изменил вложенное поле n и вернул 8
+s1636/02a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	8	не написано	так	метод изменил вложенное поле n и вернул 8
+s1636/02b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. edit in Probe\run	собран без запуска	не написано	иначе	оба пути приняли запись в поле с собственным const, в письме получено 8
+s1636/02b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	8	не написано	иначе	оба пути приняли запись в поле с собственным const, в письме получено 8
+s1675/01a.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. read in Probe\run	3	не написано	так	метод видит поле внутренней структуры
+s1675/01a.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	3	не написано	так	метод видит поле внутренней структуры
+s1675/01b.lm2	translator	Tool 15 A call of a method reached through a path is not written yet. read in Probe\run	собран без запуска	не написано	иначе	оба пути приняли обращение к внешнему n через independent, в письме получено 9
+s1675/01b.lm2	interpreter	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	9	не написано	иначе	оба пути приняли обращение к внешнему n через independent, в письме получено 9
+s0536/02b.lm2	interpreter	1	нет ответа a call of a post was not made: the call does not supply a required input	иначе	так	отказ из-за пропуска обязательного входа
+s0618/03a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. weight in Select\testType	0	не написано	так	сравнение типов даёт ожидаемое число
+s0618/03b.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. weight in Select\testType	1	не написано	так	сравнение типов даёт ожидаемое число
+s3320/03b.lm2	translator	TinyCC 1 bin/lmx.c:101559: error: struct or union expected	TinyCC 1 bin/lmx.c:102102: error: struct or union expected	иначе	иначе	изменился только номер строки C, ошибка TinyCC на length(collected) сохранилась
+s2255/04a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. x in Probe\run	6	не написано	так	получено ожидаемое значение при проверке типа
+s0911/01a.lm2	translator	TinyCC 1 bin/lmx.c:101577: error: too few arguments to function	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	иначе	не написано	вместо ошибки TinyCC явный отказ Tool, значение из DATA доступно лишь в письме
+s0911/01b.lm2	translator	TinyCC 1 bin/lmx.c:101577: error: too few arguments to function	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	иначе	не написано	вместо ошибки TinyCC явный отказ Tool, значение из DATA доступно лишь в письме
+s1140/03a.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	1	не написано	так	сравнение типов даёт ожидаемое число
+s1140/03b.lm2	translator	Tool 15 The TYPE of this call's result is not written yet in this position. a in Probe\run	0	не написано	так	сравнение типов даёт ожидаемое число
+g0193/03a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0193/03b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	4	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0217/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0286/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0350/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0350/01b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0350/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0350/02b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0376/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0376/01b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0482/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0482/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0482/03a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	4	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0482/03b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0525/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0560/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0596/01b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	иначе	с комментарием получилось 3 вместо 2, нужно проверить подсчёт полей
+g0653/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0653/02b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0653/03a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g0690/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	иначе	строка с Mix даёт 2 вместо 1, счёт полей не доказывает состав строки
+g1081/03a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g1180/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g1180/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g1225/01a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+g1225/02a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+s0056/03a.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	иначе	иначе	3 вместо 1 из-за пробела перед двоеточием в пробе, см. s0056/01c
+s0056/03b.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	собран без запуска	иначе	иначе	объявление с 08 принято вопреки ожиданию, та же программа в s0056/01d
+s0056/01c.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	иначе	так	длина структуры совпала с ожиданием, ушла ошибка TinyCC
+s0056/01d.lm2	translator	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	собран без запуска	иначе	иначе	объявление с 08 принято вопреки ожиданию, та же программа в s0056/03b

@@ -1,54 +1,47 @@
 # dyad: `select_add`, the bound of the non-Windows branch (mac-haiku, 26 December 2026)
 
 ## Finding
-`third_party/lmx_c99_compact/vendor/dyad/src/dyad.c`, `select_add`, the branch that is not Windows (line 237):
+`third_party/lmx_c99_compact/vendor/dyad/src/dyad.c`, `select_add`, the branch that is not Windows:
 
-    while (s->capacity * FD_SETSIZE < fd) {     # now
-    while (s->capacity * FD_SETSIZE <= fd) {    # needed
+    while (s->capacity * FD_SETSIZE < fd) {     # as vendored
+    while (s->capacity * FD_SETSIZE <= fd) {    # the fix
 
 `select_grow` gives each set `capacity * sizeof(fd_set)` bytes, that is `capacity * FD_SETSIZE` bits. A descriptor equal to
-`capacity * FD_SETSIZE` (for example 1024 with capacity 1) does not grow the set, and the bit is written past its end
-(`p[fd / 32] |= …` at byte 128 of a 128-byte block). The Windows branch already has `+ 1` and is not touched.
-`select_has` is guarded by `maxfd`, which `select_add` updates only after the bound, so no second change is needed.
+`capacity * FD_SETSIZE` (1024 at capacity 1) does not grow the set, and the bit is written past its end. The Windows branch
+has its own bound and is not changed. `select_has` is guarded by `maxfd`, which `select_add` updates only after the bound.
 (Finding 13 of `dev/k3-work/cloud-opus-3/FINDS.md`.)
 
-## Check (repeatable)
-`sh dev/k3-work/mac-haiku/dyad/run.sh WORKDIR` (WORKDIR outside the repository). It copies dyad.c from the repository into
-WORKDIR, makes two test copies (the "after" copy has the one-line change), routes dyad's allocation to a guard-page block
-(`probe/guard.c`) and turns its `free` off in the test copies only, and fills descriptors 0..1022 (`probe/fdfill.c`) so that
-dyad's own `dyad_init` takes 1023 and the listening socket gets 1024 (`probe/dyad-probe.c`, which prints the socket number).
+## The mechanism (mac-opus chose it: option B)
+The vendored folder stays as it came. One script of the systems package prepares the pinned source for every builder:
 
-Result on this Mac (Apple clang 17, macOS 25):
+- `third_party/lmx_c99_compact/extensions/systems/prepare_dyad.sh SOURCE_DIR OUT_DIR`: checks the sha256 of the vendored
+  `dyad.c` (pinned `e18636c8…`), applies the one patch `dyad-select-add.patch` to a copy, checks the result (pinned `dd3c9a49…`),
+  and only then writes `OUT_DIR/dyad.c`. A different sum is refused with words and nothing is written.
+- Called by: `extensions/systems/CMakeLists.txt` (the branch that is not Windows, at configure time, into the build folder);
+  `docs/com.mtk.map/http/app/check/build.sh` (the one source row that names the vendored `dyad.c` is changed to the prepared
+  copy in the build folder; any other naming is refused); the gcc line of `docs/com.mtk.map/http/app/README.md` (the script is
+  called before it).
+- `http.sources` says in its header that everything is byte for byte except `dyad/src/dyad.c`, and names the patch.
+- Not covered: the Windows cross build (`dev/k3-work/haiku/http-win`, `build-http.sh` and `diag2-http.sh`) takes the vendored
+  `dyad.c`; it is not changed here, as mac-opus asked.
 
-| variant | listening socket | `dyad_update` | exit |
-|---|---|---|---|
-| original `<` | 1024 | write past the guard page, Bus error | 138 |
-| with `<=` (`select-add-le.patch`) | 1024 | returned | 0 |
-
-Not usable here: AddressSanitizer (even a hello-world hangs at startup in this environment) and Guard Malloc (a one-byte
-overflow control exits 0). Hence the test-only guard allocator.
-
-## The repository's rule for this code (why the fix is not committed to the vendor tree)
-`third_party/lmx_c99_compact` keeps upstream sources unmodified: `cmake/RuntimeExtras.cmake` ("Original vendor sources are
-not patched"), `cmake/STC.cmake` and `cmake/MbedTLS.cmake` ("unmodified"), `cmake/KLIB.cmake` ("stay unmodified"). Our edits
-to foreign code are applied at configure time instead, as in `extensions/scientific_netcdf/prepare_netcdf.cmake`: the input
-file's SHA256 is checked, the replacement is made on a copy, and the result is written. The component record for dyad
-(`SOURCES.json`, `systems:dyad`) holds the sha256 of the upstream archive only, and there is no record of local changes.
-An in-place edit of `vendor/dyad/src/dyad.c` therefore breaks the rule. Options, for the owner to choose:
-
-- **B (recommended):** a prepare step for `systems:dyad` like `prepare_netcdf.cmake`: input sha256 of `dyad.c` pinned, the
-  one-line replacement, output checked. The patch is `select-add-le.patch`.
-- **A:** in-place edit with a comment `/* LMX: select_add bound, see dev/k3-work/mac-haiku/dyad/README.md */` and a record
-  in this README and in the component record. Breaks the rule above.
-
-Nothing in the repository's vendor tree was changed by this check.
+## Checks (26 December 2026, Mac, Apple clang 17, macOS 25)
+1. Script: the vendored file gives the prepared file with the pinned sum; a changed copy is refused with words, exit 2, and no
+   output folder; no arguments give the usage.
+2. Probe (`sh run.sh WORKDIR`; "after" is the file the script writes; test-only guard allocation and `free` off in the copies):
+   the listening socket is 1024; before the fix `dyad_update` gives SIGBUS (138); after the fix it returns (0).
+   Not usable here: AddressSanitizer (even a hello-world hangs at startup) and Guard Malloc (a one-byte overflow control exits 0).
+3. CMake: a wrapper project that includes only the systems folder (stub `lmx_c99_target` and stub `LMX::mbedcrypto`/`LMX::zlib`,
+   since LibSSH2 needs them) configures, and `cmake --build --target lmx_sys_dyad` compiles `dyad-prepared/dyad.c`; the vendored
+   file is unchanged. The whole top-level project does not configure here (`extensions/scientific_hdf5` needs HDF5), which is not
+   this change.
+4. http check: `CC=clang sh docs/com.mtk.map/http/app/check/build.sh TOOL OUT` (see the result below).
 
 ## Not changed (observed)
-- `1 << (fd % DYAD_UNSIGNED_BIT)` shifts a signed `int` (line 241, 263): undefined in C when the bit is 31. Unsigned `1u`
-  would be correct.
-- After the bound, `select()` still gets `nfds` above `FD_SETSIZE` for descriptors above 1023; the probe did not hit an
-  error here, but the limit of `select` is the library's own.
+- `1 << (fd % DYAD_UNSIGNED_BIT)` shifts a signed `int` (lines 241 and 263): undefined in C when the bit is 31; `1u` would be right.
+- For descriptors above 1023, `select()` still receives `nfds` above `FD_SETSIZE`; the probe gave no error, but that limit is
+  `select`'s own.
 
-## Files
-- `select-add-le.patch` — the one-line change, against the repository file at 26 December 2026.
-- `run.sh` — the repeatable check above; `probe/` — its sources (no binaries).
+## Files in this folder
+- `run.sh`, `probe/` — the reproduction (sources only; no binaries). The patch is not copied here: the one patch is
+  `third_party/lmx_c99_compact/extensions/systems/dyad-select-add.patch`.

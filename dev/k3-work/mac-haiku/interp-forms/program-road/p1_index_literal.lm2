@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+main:
+    return: int
+    run:
+        xs :[3]int [1 2 3]
+        r :int 0
+        r := xs[5]
+        catch:
+            interpreter:
+                r := 7
+        return: r - 7

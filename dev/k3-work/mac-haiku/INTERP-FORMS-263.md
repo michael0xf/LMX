@@ -87,3 +87,39 @@ Base product (before): the catch rows that catch the failure fail with «an oper
 - Earlier statement that rows 7 and 8 passed came from `run_case_long.py`, which cuts the program output at 800 characters;
   `block-l2/run_case_full.py` keeps the whole output in `program.out`. Use it for counts.
 - Base is now 223 (`b194e2387`, opus): the patch was made on 222 (`80b4601155`) and must be redone on 223.
+
+## Measured flows, items 6, 7 and 10 (26 December 2026, late): what the runs show
+Full output of the eight-row interpreter check (kernel 222; base = clean, patched = items 6-7 patch in a scratch copy):
+
+| row (harness `one`) | base flow | patched flow | catch taken? |
+|---|---|---|---|
+| division `r := 1 / x` (x = 0) | 2 (refused) | 1 (returned) | no |
+| `/=` by zero | 2 (refused) | 1 (returned) | no |
+| null read `r := z@` | 2 (refused) | 1 (returned) | no |
+| null write `z@ := 1` | 2 (refused) | 1 (returned) | no |
+| index `r := xs[5]` (literal) | 1 (returned, value not 0) | 1 (returned, value not 0) | no |
+| program `r:`, division in a called method | 2 (refused) | 1 (returned, caught in main) | yes |
+| group catch `int: code extra` (program) | 2 (refused) | 2 (refused) | no |
+| two single declarations (control) | pass | pass | - |
+
+Reading: on base the division and null rows are refusals (flow 2), which never enter the catch loop. On the patch they return
+normally (flow 1): the raised `thrown` is lost on the way from the operation to the statement loop, although the var@ branch
+passes it on (interpreter.lm2, operated: var@ block, `if: flow != Interpreter\flows\next` then return). The index row returns
+normally on base too, so the value -7 belongs to the interpreter in this shape, not only to the native binary.
+
+Program road (`program-road/`, `make_program_rows.py`): the six implicit failures as main-rooted programs, the shape of the
+cloud-fable-3 probe s1852_01b (which the record gives 0 on the interpreter). Run on both kernels, and p1 (literal index) on the
+translator road for the native answer. Results to be recorded here.
+
+Decisions from mac-opus (26 December): the book is the contract (1849-1852); the acceptance rows that wait for refusal words
+stay (no handler there); the thrown flow must not be lost before the catch loop, one cause, not one fix per operation; (1)v++
+and the group members go with their const check and their defaults (1861: a default works as in an explicit call, for a single
+declaration and for a group member `int: code := 5, extra`).
+
+Group (item 6): the grouped DATA `int: code extra` is a Frame (printer.lm2 frame :int 13), not Printer\field\group (group :int 5);
+the place loop in walk.lm2 (state_container_number_to_ref_ref\place) tests only declaration and record, so the Frame is skipped.
+The branch in apply_catch_items.py tests the group kind, which is why it never fired.
+
+(1)v++ (item 10): the place test walk.lm2 ~14788 refuses a composite occurrence cell; `+=` takes the same route (infix rule
+~16040), so the cause is shared. Constness is checked for bare names only (walk.lm2 ~8981 translator, interpreter.lm2 ~2374
+interpreter), so a fix that opens (k)v must bring a const check for composites first.

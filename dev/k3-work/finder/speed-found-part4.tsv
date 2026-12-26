@@ -1,0 +1,11 @@
+number	place	quote
+135	html/LMX_grammar.en.md:598	A blank physical line closes all open blocks to the current document root and resets the level counter to 0.
+136	none found: searched "infix" and "prefix" in the three books	—
+140	html/LMX_semantics.en.md:2418 (nearby: a name may be undeclared; the rule that an undeclared name is an error only at call: none found)	The name may be undeclared.
+144	html/LMX_semantics.en.md:1989 (table row: pointer to Array and Array value)	Copy elements into the target Array's existing storage.
+146	none found: searched "declaration" with "description" in the three books	—
+157	html/LMX_semantics.en.md:986 (nearby: DATA is walked before CODE; the wait-for-DATA rule itself: none found)	DATA traversal discovers declarations at their lexical level.
+161	html/LMX_semantics.en.md:298 (nearby: the name table is the arena's)	The name `x` is in the arena's `address → name` table.
+167	html/LMX_semantics.en.md:506 (nearby: the general rule for choosing DATA)	The name does not automatically denote the current call's DATA.
+168	html/LMX_semantics.en.md:1653	`const` protects a binding in a frame or namespace.
+176	html/LMX_semantics.en.md:1974 (nearby: the [] @ and lmx array kinds)	Arrays store elements of their declared type directly.

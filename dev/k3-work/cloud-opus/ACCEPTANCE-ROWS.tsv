@@ -1,0 +1,2 @@
+translate_spelled	translate_spelled.lm2	TranslateSpelled\run	0	packages: sljit; sys.translate while running: a record that only the header of a reached method spells is declared in the unit
+sljit_said	sljit_said.lm2	SljitSaid\run	0	packages: sljit; SLJIT: a form that is not written is refused by its name and the method, one row for each method

@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2496: «A bare name of a declared Structure on either side stands for its group». Сосед: Structure с одним полем получает одно значение; и группа мест получает Structure.
+Point:
+    x :int 1
+Pair:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        Point := 5
+        if: Point\x != 5
+            return: 1
+        a :int 0
+        b :int 0
+        (a b) := Pair
+        if: a != 7 || b != 8
+            return: 2
+        return: 0

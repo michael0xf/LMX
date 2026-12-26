@@ -220,6 +220,8 @@ rule_s1598_01a	../programs/rules/s1598_01a.lm2	Probe\run	0	LMX_semantics.en.md:1
 rule_s1598_01a_interpreted	../programs/rules/s1598_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1608_01a	../programs/rules/s1608_01a.lm2	Probe\run	0	LMX_semantics.en.md:1608: Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.
 rule_s1608_01a_interpreted	../programs/rules/s1608_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1653_02a	../programs/rules/s1653_02a.lm2	Probe\run	0	LMX_semantics.en.md:1653: A declared Structure name has a constant binding without `const`.
+rule_s1653_02a_interpreted	../programs/rules/s1653_02a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1655_01a	../programs/rules/s1655_01a.lm2	Probe\run	0	LMX_semantics.en.md:1655: For a pointer, `const` prevents pointer replacement; `immutable` protects its target.
 rule_s1655_01a_interpreted	../programs/rules/s1655_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1690_01a	../programs/rules/s1690_01a.lm2	Probe\run	0	LMX_semantics.en.md:1690: With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.
@@ -348,3 +350,19 @@ rule_s2422_01a	../programs/rules/s2422_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2422_01a_interpreted	../programs/rules/s2422_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2426_01b	../programs/rules/s2426_01b.lm2	Probe\run	0	LMX_semantics.en.md:2426: The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.
 rule_s2426_01b_interpreted	../programs/rules/s2426_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2458_01a	../programs/rules/s2458_01a.lm2	Probe\run	0	LMX_semantics.en.md:2448: Initialized named graph field `S\x` — Change the value in that existing typed source record
+rule_s2458_01a_interpreted	../programs/rules/s2458_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2451_01a	../programs/rules/s2451_01a.lm2	Probe\run	0	LMX_semantics.en.md:2451: For example, with `slots :@[]@ @S`, `slots[n] := replacementAddress` changes the held address.
+rule_s2451_01a_interpreted	../programs/rules/s2451_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2456_01a	../programs/rules/s2456_01a.lm2	Probe\run	0	LMX_semantics.en.md:2456: Executing local `novalue := 5` fills the frame place and leaves the source absence record unchanged.
+rule_s2456_01a_interpreted	../programs/rules/s2456_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2472_01a	../programs/rules/s2472_01a.lm2	Probe\run	0	LMX_semantics.en.md:2468: Prefix and suffix updates resolve one complete PLACE once, retain its prior typed value, perform the selected step and make one admitted store. A fiel…
+rule_s2472_01a_interpreted	../programs/rules/s2472_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2479_01a	../programs/rules/s2479_01a.lm2	Probe\run	0	LMX_semantics.en.md:2479: Each computes with the old value and RHS, then stores to the same destination under `:=`'s rules. `a += b` has the value behavior of `a := a + b`, but…
+rule_s2479_01a_interpreted	../programs/rules/s2479_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2481_01a	../programs/rules/s2481_01a.lm2	Probe\run	0	LMX_semantics.en.md:2481: The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647`…
+rule_s2481_01a_interpreted	../programs/rules/s2481_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_semantics.en.md:2484: It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. … Matching is positional, independen…
+rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2496_01a	../programs/rules/s2496_01a.lm2	Probe\run	0	LMX_semantics.en.md:2496: A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. … T…
+rule_s2496_01a_interpreted	../programs/rules/s2496_01a_interpreted.lm2	-	0	the same in the interpreter

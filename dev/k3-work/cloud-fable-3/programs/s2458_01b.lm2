@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2458: «For i :int f() the path S\i reaches the retained computation. It has no ready integer payload to update.»
+Src:
+    return: int
+    f:
+        return: 4
+S:
+    i :int Src\f()
+Probe:
+    return: int
+    run:
+        S\i := 3
+        return: 0

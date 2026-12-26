@@ -183,7 +183,7 @@ s1598_01a	0	0	0	222 80b4601155
 s1608_01a	0	0	0	222 80b4601155
 s1653_01a	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) a in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) a in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	222 80b4601155
 s1653_01b	0	0	0	222 80b4601155
-s1653_02a	4	4	no answer a call of a post was not made: a write to what is no place of an activation is not interpreted yet	222 80b4601155
+s1653_02a	0	0	0	222 80b4601155
 s1655_01a	0	0	0	222 80b4601155
 s1655_01b	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	222 80b4601155
 s1659_01a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
@@ -330,3 +330,17 @@ s2374_01a	0	0	0	222 80b4601155
 s2422_01a	0	0	0	222 80b4601155
 s2426_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	0	222 80b4601155
 s2426_01b	0	0	0	222 80b4601155
+s2451_01a	0	0	0	222 80b4601155
+s2456_01a	0	0	0	222 80b4601155
+s2456_01b	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a write into a place of this TYPE is not interpreted yet	222 80b4601155
+s2458_01a	0	0	0	222 80b4601155
+s2458_01b	Tool 15 the field is a declaration that is not one record i in Probe\run	Tool 15 the field is a declaration that is not one record i in Probe\run	no answer a call of a post was not made: a path that names no one value is not interpreted yet	222 80b4601155
+s2472_01a	0	0	0	222 80b4601155
+s2472_02a	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	Tool 15 A call of a method reached through a path is not written yet. `++var` in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s2479_01a	0	0	0	222 80b4601155
+s2481_01a	0	0	0	222 80b4601155
+s2484_01a	0	0	0	222 80b4601155
+s2484_01b	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)	222 80b4601155
+s2496_01a	0	0	0	222 80b4601155
+s2496_01b	0	0	no answer a call of a post was not made: a write to what is no place of an activation is not interpreted yet	222 80b4601155
+s2496_01c	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk r	no answer a call of a post was not made: the two Structures have different numbers of fields	222 80b4601155

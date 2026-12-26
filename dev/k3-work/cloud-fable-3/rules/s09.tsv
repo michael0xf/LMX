@@ -41,7 +41,7 @@ s1649_1	1649	For each modifier the arena stores only marked addresses, meaning t
 s1649_2	1649	`const` and `case` apply only to direct children of their group.	books:s1636/02	-	
 s1653_1	1653	`const` protects a binding in a frame or namespace.	s1653_01a	отказ	
 s1653_1	1653	`const` protects a binding in a frame or namespace.	s1653_01b	0	сосед: постоянные только читаются
-s1653_2	1653	A declared Structure name has a constant binding without `const`.	s1653_02a	отказ	`Point := 5`: переводчик пишет 5 в первое поле Structure, ответ 4. Письмо от 14:27
+s1653_2	1653	A declared Structure name has a constant binding without `const`.	s1653_02a	0	после `A := B` имя стоит за ту же Structure (адрес тот же), изменились поля. Письмо о `Point := 5` отозвано 14:41: по :2496 это запись в поле
 s1655_1	1655	For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	s1655_01a	0	
 s1655_1	1655	For a pointer, `const` prevents pointer replacement; `immutable` protects its target.	s1655_01b	отказ	сосед: замена постоянного указателя
 s1655_2	1655	The modifier remains in the graph, for example on the path `D\const\Inner`.	books:s1646/01	-	

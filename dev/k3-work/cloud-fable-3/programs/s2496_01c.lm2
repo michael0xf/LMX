@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2496: «A := B assigns the fields of B to the fields of A by position»; :2484: «checks count, shape and admission before the first store». Сосед: у A два поля, у C три.
+A:
+    x :int 1
+    y :int 2
+C:
+    x :int 7
+    y :int 8
+    z :int 9
+Probe:
+    return: int
+    run:
+        A := C
+        return: A\x

@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2472: «++x — Canonical method `++var`(x) — New stored value»; :2473: «x++ — `var++`(x) — Prior value»
+Probe:
+    return: int
+    run:
+        x :int 5
+        if: `++var`(x) != 6
+            return: 1
+        if: `var++`(x) != 6
+            return: 2
+        if: x != 7
+            return: 3
+        return: 0

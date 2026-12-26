@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2458: «Given i :int -1 in the graph, S\i := 0 updates the record.»
+S:
+    i :int -1
+    return: int
+    read:
+        return: \i
+Probe:
+    return: int
+    run:
+        if: S\i != -1
+            return: 1
+        S\i := 0
+        if: S\i != 0
+            return: 2
+        if: S\read(9) != 0
+            return: 3
+        return: 0

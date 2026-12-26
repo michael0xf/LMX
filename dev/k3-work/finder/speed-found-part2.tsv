@@ -1,0 +1,16 @@
+number	place	quote
+68	html/LMX_semantics.en.md:166 (nearby: a method decodes a text into a graph value)	"Text, images, decimal notation and machine words become graph values when the appropriate method recognizes or decodes them."
+68	later LMX_blog entry by name (not read): none found	—
+69	none found: searched the three books for length of a literal and for the open item on the value layer; nearby only: html/LMX_semantics.en.md:291 (a system operation selects an object by a string name, not the same)	—
+75	none found: searched "generated", "declar", "header" in the three books; nearby only: html/LMX_grammar.en.md:1113	"C headers keep their usual syntax."
+76	html/LMX_semantics.en.md:2953 (registries and tables are ordinary data Structures)	"[Tables and registries](LMX_semantics_guide.en.md#tables-and-registries) are ordinary data Structures."
+76	later LMX_blog entry by name (not read): 2026-12-06-kernel-redesign.md	—
+79	html/LMX_semantics.en.md:2953 (same as above; "tree in the style of adapters, not a table of roles": none found)	"[Tables and registries](LMX_semantics_guide.en.md#tables-and-registries) are ordinary data Structures."
+79	later LMX_blog entry by name (not read): 2026-12-06-kernel-redesign.md	—
+81	none found: searched "header" in the three books; nearby only: html/LMX_grammar.en.md:1113 (same as row 75)	"C headers keep their usual syntax."
+82	none found: searched "contradict" and the rule about the norm being older than the package; nearby only (arrays): html/LMX_semantics.en.md:2095	"A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid."
+83	html/LMX_semantics.en.md:2534 (nearby: copy takes the address of each source slot, not the whole copy)	"Copy transfers the address held in each source slot."
+83	html/LMX_grammar.en.md:1162 (example of copy in a group assignment; the rule "Name is not a whole copy": none found)	"(a b) := (copy(@Pair))"
+84	none found: searched "composition" in the three books; nearby only: html/LMX_grammar.en.md:1556	"| newline/source-level composition"
+84	later LMX_blog entry by name (not read): 2026-12-07-forms-in-the-clean-graph.md	—
+85	none found: searched "refus" and "declar"; nearby only (dynamic write refused): html/LMX_semantics.en.md:3783	"If the caller declares plain `x :int 5`, the selected place can still be read, but a direct dynamic write is refused."

@@ -1,0 +1,33 @@
+rule	line	phrase	program	expected	note
+g0013_1	13	Returning to the indentation of a parent closes the intervening blocks, even if there are several. This rule works for both data and code.	books:g0011/02	-	
+g0015_1	15	For instance, `return` describes a method result in DATA and returns it in CODE.	books:g0011/01	-	
+g0030_1	30	Stored data uses the same indentation rule. The following root has three fields headed by `Document`, `end` and `return`. The last two contain `heading` and `"label"` respectively	g0030_01a	0	интерпретатор верно; C не собирается: «'Holder' undeclared». Письмо от 14:58
+g0030_1	30	Stored data uses the same indentation rule. The following root has three fields headed by `Document`, `end` and `return`. The last two contain `heading` and `"label"` respectively	g0030_01b	0	сосед: без поля `return`; верно
+g0070_1	70	The `rows` body contains a sequence of fields, with five written on each line. Alignment makes the table easier to read; extra spaces do not create empty fields. The anonymous group `(serial "id")` combines two fields into one field of the `columns` Structure.	g0070_01a	0	переводчик принимает данные таблицы за код: «Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns»
+g0106_1	106	`{end: blue}` ends only the `blue` range; the other ranges remain open.	-	-	непроверяемо: в STATEMENTS.tsv так же
+g0128_1	128	Each field position is a separate **occurrence**, even when its name or value is repeated. Anonymous fields also have their own positions.	g0128_01a	0	
+g0130_1	130	In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored separately from the body fields.	g0130_01a	0	
+g0136_1	136	`i :int 5` creates a named `{type value}` leaf, reached as `S\i`. `int: a := 1, b := 2` creates a dense `[2]int` whose named values are reached through `S\int\a`.	s0298_01a	0	
+g0146_1	146	For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in program code.	g0146_01a	0	
+g0146_2	146	A name restriction applies concretely: only to a Structure compiled along the call tree, and only where the name actually prevents its compilation.	books:g0144/01,g0144/02,g0144/03	-	
+g0150_1	150	A dot inside a word remains part of the name.	books:g0144/04	-	
+g0152_1	152	Attached prefix `@x` takes an address; attached postfix `x@` dereferences. Both are unary Structures.	g0152_01a	0	
+g0156_1	156	In executable code, variable and Structure names **without backticks** start with an ASCII letter or underscore. Subsequent characters may also be digits. The compiler checks this form	g0156_01a	0	
+g0156_1	156	In executable code, variable and Structure names **without backticks** start with an ASCII letter or underscore. Subsequent characters may also be digits. The compiler checks this form	g0156_01b	отказ	сосед: локальная переменная `цена`
+g0166_1	166	Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.	g0166_01a	0	интерпретатор верно; переводчик: «Tool 11 a quoted name that is no C identifier is not written yet»
+g0175_1	175	Thus bare `x` and exact `` `x` `` are different names, and two backticks alone form a two-byte name.	g0175_01a	0	переводчик верно; интерпретатор: «the address of what is no place of an activation is not interpreted yet»
+g0186_1	186	Names are compared with their case and original Unicode form preserved. … The structural grammar has no reserved names: `node` is parsed in the same way as `field`.	g0186_01a	0	
+g0195_1	195	After grouping, `2 + 2` yields one number `4`.	books:g0193/01	-	
+g0197_1	197	Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding suffixes and exponents.	g0200_01a	0	целые
+g0197_1	197	Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding suffixes and exponents.	g0201_01a	0	с плавающей точкой, в переменных double
+g0204_1	204	A binary operation requires a separator on both sides … `1 + 2` is valid, whereas `1+2` violates the spelling rule	books:g0193/02	-	
+g0206_1	206	The pair `.(` begins a depth modifier, so the first number in `1.(2)+3` is `1`, while the first number in `1.+2` is `1.`.	-	-	отложено: модификатор глубины не написан
+g0210_1	210	Each of `08`, `0x` and `1e` remains intact in the graph. Compilation reports an error when a number is required.	books:g0193/03	-	
+g0219_1	219	`""` is a string literal with empty contents; it occupies one field, like any other literal.	g0219_01a	0	
+g0231_1	231	An octal escape consumes at most three digits; `\x` consumes the following hexadecimal digits under the C rule. … A character constant has a numeric value	g0225_01a	0	
+g0233_1	233	A backslash immediately followed by a physical line ending splices that ending out of the value.	g0236_01a	0	
+g0240_1	240	A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields.	g0240_01a	0	
+g0249_1	249	The entire opening run sets N; exactly N matching quotes close the text. … An interior run of M quotes of the chosen kind, where M > N, loses one quote	books:g0247/01	-	
+g0270_1	270	Both forms allow quotes of the other kind to be written freely (и пример из трёх строк :280)	g0273_01a	0	
+g0288_1	288	A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters … After `x:` the text forms its body.	g0299_01a	0	
+g0299_1	299	A word of M delimiter characters, where M > N, loses one character, leaving M − 1.	-	-	не проверено: значение блочного текста программой не читал, только число полей

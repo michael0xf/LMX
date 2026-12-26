@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:146: «For example, цена, $sum and file.txt are each one name. Data fields can use these names independently of the restrictions on names in program code.»
+D:
+    цена :int 11
+    $sum :int 17
+    file.txt :int 23
+Probe:
+    return: int
+    run:
+        if: length(@D) != 3
+            return: 1
+        if: D\цена != 11 || D\$sum != 17
+            return: 2
+        if: D\file.txt != 23
+            return: 3
+        return: 0

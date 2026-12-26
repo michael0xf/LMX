@@ -1,3 +1,23 @@
+g0030_01a	TinyCC refused bin/lmx.c:108171: error: 'Holder' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0030_01a/d/bin/lmxg.c:108172:27: error: 'Holder' undeclared (first use in this function)	0	222 80b4601155
+g0030_01b	0	0	0	222 80b4601155
+g0070_01a	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	Tool 15 A statement that is a bare word is not written yet. serial in Holder\table\columns A statement that is a literal is not written yet. 1 in Holder\table\rows A call of a method reached through a path is not written yet. co	0	222 80b4601155
+g0128_01a	0	0	0	222 80b4601155
+g0130_01a	0	0	0	222 80b4601155
+g0146_01a	0	0	0	222 80b4601155
+g0152_01a	0	0	0	222 80b4601155
+g0156_01a	0	0	0	222 80b4601155
+g0156_01b	5	5	5	222 80b4601155
+g0166_01a	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	Tool 11 a quoted name that is no C identifier is not written yet at the name `exact name`	0	222 80b4601155
+g0175_01a	0	0	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	222 80b4601155
+g0186_01a	0	0	0	222 80b4601155
+g0200_01a	0	0	0	222 80b4601155
+g0201_01a	0	0	0	222 80b4601155
+g0219_01a	0	0	0	222 80b4601155
+g0225_01a	0	0	0	222 80b4601155
+g0236_01a	0	0	0	222 80b4601155
+g0240_01a	0	0	0	222 80b4601155
+g0273_01a	0	0	0	222 80b4601155
+g0299_01a	0	0	0	222 80b4601155
 s0101_01a	0	0	0	222 80b4601155
 s0101_01b	0	0	0	222 80b4601155
 s0105_01a	0	0	0	222 80b4601155

@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:70: «The rows body contains a sequence of fields, with five written on each line. Alignment makes the table easier to read; extra spaces do not create empty fields. The anonymous group (serial "id") combines two fields into one field of the columns Structure.»
+Holder:
+    table:
+        columns: (serial "id") region           crop    (real "tons") (decimal "moisture")
+        rows:
+                 1             "north field"    wheat   12             14
+                 2             "south field"    corn    8              19
+                 3             "east ridge"     barley  10             16
+Probe:
+    return: int
+    run:
+        if: length(@(Holder\table\columns)) != 5
+            return: 1
+        if: length(@(Holder\table\rows)) != 15
+            return: 2
+        if: length(@(Holder\table)) != 2
+            return: 3
+        return: 0

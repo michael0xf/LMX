@@ -1,0 +1,6 @@
+# LMX_grammar.en.md:156: «The compiler checks this form: [A-Za-z_][A-Za-z0-9_]*». Сосед: локальная переменная исполняемого кода с именем не из ASCII.
+Probe:
+    return: int
+    run:
+        цена :int 5
+        return: цена

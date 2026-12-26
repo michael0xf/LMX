@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:30: «The following root has three fields headed by Document, end and return. The last two contain heading and "label" respectively»
+Holder:
+    Document:
+        section:
+            leaf: 1
+    end: heading
+    return: "label"
+Probe:
+    return: int
+    run:
+        if: length(@Holder) != 3
+            return: 1
+        if: length(@(Holder\Document)) != 1
+            return: 2
+        return: 0

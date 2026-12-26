@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:240: «Adjacent ordinary string literals are separated by a space and remain distinct fields.»
+S:
+    str: "a" "b" "c" ",d"
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@(S\str))) - 4

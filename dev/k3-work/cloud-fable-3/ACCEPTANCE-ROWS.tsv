@@ -1,3 +1,35 @@
+rule_g0030_01b	../programs/rules/g0030_01b.lm2	Probe\run	0	LMX_grammar.en.md:30: Stored data uses the same indentation rule. The following root has three fields headed by `Document`, `end` and `return`. The last two contain `headin…
+rule_g0030_01b_interpreted	../programs/rules/g0030_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_g0128_01a	../programs/rules/g0128_01a.lm2	Probe\run	0	LMX_grammar.en.md:128: Each field position is a separate **occurrence**, even when its name or value is repeated. Anonymous fields also have their own positions.
+rule_g0128_01a_interpreted	../programs/rules/g0128_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0130_01a	../programs/rules/g0130_01a.lm2	Probe\run	0	LMX_grammar.en.md:130: In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored separately from the body fields.
+rule_g0130_01a_interpreted	../programs/rules/g0130_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0298_01a	../programs/rules/s0298_01a.lm2	Probe\run	0	LMX_grammar.en.md:136: `i :int 5` creates a named `{type value}` leaf, reached as `S\i`. `int: a := 1, b := 2` creates a dense `[2]int` whose named values are reached throug…
+rule_s0298_01a_interpreted	../programs/rules/s0298_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0146_01a	../programs/rules/g0146_01a.lm2	Probe\run	0	LMX_grammar.en.md:146: For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in progra…
+rule_g0146_01a_interpreted	../programs/rules/g0146_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0152_01a	../programs/rules/g0152_01a.lm2	Probe\run	0	LMX_grammar.en.md:152: Attached prefix `@x` takes an address; attached postfix `x@` dereferences. Both are unary Structures.
+rule_g0152_01a_interpreted	../programs/rules/g0152_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0156_01a	../programs/rules/g0156_01a.lm2	Probe\run	0	LMX_grammar.en.md:156: In executable code, variable and Structure names **without backticks** start with an ASCII letter or underscore. Subsequent characters may also be dig…
+rule_g0156_01a_interpreted	../programs/rules/g0156_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0186_01a	../programs/rules/g0186_01a.lm2	Probe\run	0	LMX_grammar.en.md:186: Names are compared with their case and original Unicode form preserved. … The structural grammar has no reserved names: `node` is parsed in the same…
+rule_g0186_01a_interpreted	../programs/rules/g0186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0200_01a	../programs/rules/g0200_01a.lm2	Probe\run	0	LMX_grammar.en.md:197: Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding …
+rule_g0200_01a_interpreted	../programs/rules/g0200_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0201_01a	../programs/rules/g0201_01a.lm2	Probe\run	0	LMX_grammar.en.md:197: Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding …
+rule_g0201_01a_interpreted	../programs/rules/g0201_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0219_01a	../programs/rules/g0219_01a.lm2	Probe\run	0	LMX_grammar.en.md:219: `""` is a string literal with empty contents; it occupies one field, like any other literal.
+rule_g0219_01a_interpreted	../programs/rules/g0219_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0225_01a	../programs/rules/g0225_01a.lm2	Probe\run	0	LMX_grammar.en.md:231: An octal escape consumes at most three digits; `\x` consumes the following hexadecimal digits under the C rule. … A character constant has a numeric…
+rule_g0225_01a_interpreted	../programs/rules/g0225_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0236_01a	../programs/rules/g0236_01a.lm2	Probe\run	0	LMX_grammar.en.md:233: A backslash immediately followed by a physical line ending splices that ending out of the value.
+rule_g0236_01a_interpreted	../programs/rules/g0236_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0240_01a	../programs/rules/g0240_01a.lm2	Probe\run	0	LMX_grammar.en.md:240: A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields.
+rule_g0240_01a_interpreted	../programs/rules/g0240_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0273_01a	../programs/rules/g0273_01a.lm2	Probe\run	0	LMX_grammar.en.md:270: Both forms allow quotes of the other kind to be written freely (и пример из трёх строк :280)
+rule_g0273_01a_interpreted	../programs/rules/g0273_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0299_01a	../programs/rules/g0299_01a.lm2	Probe\run	0	LMX_grammar.en.md:288: A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters … After `x:` the text forms its body.
+rule_g0299_01a_interpreted	../programs/rules/g0299_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
 rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01b	../programs/rules/s0101_01b.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
@@ -100,8 +132,6 @@ rule_s0265_01a	../programs/rules/s0265_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s0265_01a_interpreted	../programs/rules/s0265_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0275_03a	../programs/rules/s0275_03a.lm2	Probe\run	0	LMX_semantics.en.md:275: Case and Unicode bytes are preserved. … The token `` `a+b` `` is one five-byte name.
 rule_s0275_03a_interpreted	../programs/rules/s0275_03a_interpreted.lm2	-	0	the same in the interpreter
-rule_s0298_01a	../programs/rules/s0298_01a.lm2	Probe\run	0	LMX_semantics.en.md:298: A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`.
-rule_s0298_01a_interpreted	../programs/rules/s0298_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0300_02b	../programs/rules/s0300_02b.lm2	Probe\run	0	LMX_semantics.en.md:300: Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
 rule_s0300_02b_interpreted	../programs/rules/s0300_02b_interpreted.lm2	-	0	the same in the interpreter
 rule_s0304_01a	../programs/rules/s0304_01a.lm2	Probe\run	0	LMX_semantics.en.md:304: Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures.

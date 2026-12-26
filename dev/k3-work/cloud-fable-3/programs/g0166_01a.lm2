@@ -1,0 +1,8 @@
+# LMX_grammar.en.md:166: «Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code. Spaces, operation signs and line breaks inside the backticks belong to the name.»
+Probe:
+    return: int
+    run:
+        `exact name` :int 5
+        `++counter` :int 2
+        `exact name` := `exact name` + `++counter`
+        return: `exact name` - 7

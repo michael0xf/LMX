@@ -1,0 +1,16 @@
+# LMX_grammar.en.md:197: «decimal and hexadecimal floating constants; and the corresponding suffixes and exponents» — .5 1. 1e9 0x1.8p+2 0x1p-4; :206: «Thus .5 means one half.»
+Probe:
+    return: int
+    run:
+        half :double .5
+        one :double 1.
+        if: half + half != one
+            return: 1
+        six :double 0x1.8p+2
+        three :double 3.0
+        if: six != three + three
+            return: 2
+        big :double 1e9
+        if: big / 1000000.0 != 1000.0
+            return: 3
+        return: 0

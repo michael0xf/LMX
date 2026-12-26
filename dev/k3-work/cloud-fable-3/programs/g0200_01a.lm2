@@ -1,0 +1,14 @@
+# LMX_grammar.en.md:197: «Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers … and the corresponding suffixes» — 0 123 0123 0x7B 123u 123UL 123ll 0xffULL
+Probe:
+    return: int
+    run:
+        a :int 0123
+        b :int 0x7B
+        c :size_t 123u
+        if: a != 83 || b != 123 || c != 123
+            return: 1
+        d :size_t 123UL
+        e :size_t 0xffULL
+        if: d != 123 || e != 255
+            return: 2
+        return: 0

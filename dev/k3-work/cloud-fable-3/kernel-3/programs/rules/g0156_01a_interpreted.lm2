@@ -1,0 +1,30 @@
+# LMX_grammar.en.md:156: «In executable code, variable and Structure names without backticks start with an ASCII letter or underscore. Subsequent characters may also be digits. The compiler checks this form»
+Probe:
+    return: int
+    run:
+        _a1 :int 5
+        A_2b :int 6
+        return: _a1 + A_2b - 11
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

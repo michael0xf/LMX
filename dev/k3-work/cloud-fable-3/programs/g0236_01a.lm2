@@ -1,0 +1,11 @@
+# LMX_grammar.en.md:233: «A backslash immediately followed by a physical line ending splices that ending out of the value. Any spaces on the next line remain literal contents.»
+Probe:
+    return: int
+    run:
+        t :[]char "physical\
+line break"
+        if: length(t) != 18
+            return: 1
+        if: t[7] != 'l' || t[8] != 'l'
+            return: 2
+        return: 0

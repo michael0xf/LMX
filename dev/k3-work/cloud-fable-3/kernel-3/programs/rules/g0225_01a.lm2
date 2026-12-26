@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:231: «An octal escape consumes at most three digits; \x consumes the following hexadecimal digits under the C rule. … A character constant has a numeric value»
+Probe:
+    return: int
+    run:
+        t :[]char "\101\x41\n\"\\"
+        if: length(t) != 5
+            return: 1
+        if: t[0] != 'A' || t[1] != 'A' || (cast: (int) t[2]) != 10
+            return: 2
+        if: (cast: (int) t[3]) != 34 || (cast: (int) t[4]) != 92
+            return: 3
+        if: (cast: (int) 'a') != 97
+            return: 4
+        u :[]char "\1011"
+        if: length(u) != 2 || u[1] != '1'
+            return: 5
+        return: 0

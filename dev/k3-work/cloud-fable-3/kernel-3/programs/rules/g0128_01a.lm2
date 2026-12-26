@@ -1,0 +1,12 @@
+# LMX_grammar.en.md:128: «Each field position is a separate occurrence, even when its name or value is repeated. Anonymous fields also have their own positions.»
+S:
+    7
+    7
+    x: 1
+    x: 1
+    (1 2)
+    (1 2)
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@S)) - 6

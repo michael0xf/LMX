@@ -161,7 +161,7 @@ A description distinguishes **meaning** from **machine representation**. Meaning
 
 A profile describes these properties with fields such as `cell`, `semantic`, `numeric`, `integer`, `floating`, `reference`, `opaque`, `width`, `signed`, `range`, `spelling`, and `convert`. The profile chooses the names. The conditions in `test` run during `satisfies`; the presence of `range` or `width` alone performs no check.
 
-The numeric contract chain is flag → nonnegative integer → integer → rational → profile-precision number → complex number. Nonnegative integers include zero. Addresses, atoms, and opaque resources have separate contracts. `unit` is an empty Structure; `void` means no cell content. A machine floating-point type does not represent the mathematical set of all real numbers.
+The numeric contract chain is flag → nonnegative integer → integer → rational → profile-precision number → complex number. Nonnegative integers include zero. Addresses, atoms, and opaque resources have separate contracts. The unit value, a value with no content of its own, is an empty Structure, written `()`; `void` means no cell content. A machine floating-point type does not represent the mathematical set of all real numbers.
 
 Text, images, decimal notation and machine words become graph values when the appropriate method recognizes or decodes them. A format name specifies a representation without adding a fundamental value category.
 

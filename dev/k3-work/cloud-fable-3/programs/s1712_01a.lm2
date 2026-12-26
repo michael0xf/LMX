@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:1712: «for — Initialize once; then repeat condition, body, and step in that order.»
+Log:
+    v :int 0
+Steps:
+    i :int
+    return: int
+    init:
+        Log\v := Log\v * 10 + 1
+        return: 0
+    cond:
+        Log\v := Log\v * 10 + 2
+        return: i < 2
+    step:
+        Log\v := Log\v * 10 + 4
+        return: 1
+Probe:
+    return: int
+    run:
+        for: (i :int Steps\init(0)) (Steps\cond(i)) (i += Steps\step(0))
+            Log\v := Log\v * 10 + 3
+        if: Log\v != 12342342
+            return: 1
+        return: 0

@@ -1,0 +1,58 @@
+rule	line	phrase	program	expected	note
+s1703_1	1703	In DATA, a written `if`, `for`, or similar form is a stored Structure. A path such as `D\if` reads that record; execution occurs when a consumer uses it as CODE.	-	-	не проверено: чтение записи управляющей формы по пути числа не даёт
+s1707_1	1707	`if` — Evaluate the condition once; execute the body when true. … in `if: (@(x) = p)`, `@(x)` is an address.	s1707_01a	0	
+s1708_1	1708	`else` — Belongs to the immediately preceding sibling `if` and executes when its condition was false. An intervening statement breaks the pair.	s1708_01a	0	
+s1708_1	1708	`else` — Belongs to the immediately preceding sibling `if` and executes when its condition was false. An intervening statement breaks the pair.	s1708_01b	отказ	сосед: оператор между if и else. Слова переводчика не о том: «a head is names joined by the path step … at the name else»; интерпретатор: «an else: with no if: before it is not interpreted yet»
+s1709_1	1709	`match` — Select a branch under the expressed pattern contract. … There is no implicit fallthrough.	-	-	отложено: эта книга записи `match` не показывает
+s1710_1	1710	`while` — Check before each iteration; the body may execute zero times.	s1710_01a	0	
+s1711_1	1711	A body closed by `until` — Execute the body, then repeat while the postcondition is false. It executes at least once.	s1711_01a	0	
+s1712_1	1712	`for` — Initialize once; then repeat condition, body, and step in that order.	s1712_01a	0	
+s1713_1	1713	`each` — Consume container elements or an explicitly selected iterator.	books:s1696/01	-	
+s1715_1	1715	A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it.	-	-	не проверено
+s1717_1	1717	An iterator produces an element with `yield` and completes through declared `throw: Stop`.	-	-	не моя область: `yield` у cloud-fable-2
+s1732_1	1732	`Total\run()` returns **15**. The round group only bounds the first field on one line; the same fields written each on a line of its own are the same loop.	books:s1696/01,s1696/02	-	
+s1738_1	1738	Whole loop — Finish: `break`	s1738_01a	0	
+s1742_1	1742	After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `while` and `until` test their conditions.	s1742_01a	0	
+s1742_1	1742	After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `while` and `until` test their conditions.	s1742_01b	0	сосед: тело с until
+s1744_1	1744	With `redo`, execution returns to the start of the same body.	books:s1696/03	-	`redo` у cloud-fable-2
+s1746_1	1746	Without a label, `break`, `continue` and `redo` select the nearest active loop	s1738_01a	0	
+s1746_2	1746	A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers.	books:s1696/04	-	`retry` у cloud-fable-2
+s1748_1	1748	A visible label can select an outer region.	s1754_01b	0	метка цикла: «Tool 15 A call of a method reached through a path is not written yet. outer»
+s1748_2	1748	A transfer with no valid target is an error.	s1748_01a	отказ	`break` вне цикла: интерпретатор отказывает верно; C переводчика не собирается («cannot break»). Письмо от 14:33
+s1748_2	1748	A transfer with no valid target is an error.	s1748_01b	отказ	сосед: `continue` вне цикла, то же
+s1764_1	1764	Here `continue: outer` ends the pass of the outer loop from inside the inner one.	s1754_01a	0	метка цикла не написана
+s1774_1	1774	Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop.	s1769_01a	0	`break: grow` из вложенного цикла: интерпретатор заканчивает только внутренний цикл, ответ 230; переводчик «не написано». Письмо от 14:33
+s1774_1	1774	Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop.	s1769_01b	0	сосед: `continue: grow` из вложенного цикла, интерпретатор отвечает 250
+s1774_1	1774	Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop.	s1769_01c	0	сосед: `break: grow` прямо в теле; интерпретатор верно
+s1795_1	1795	With the condition set to `1`, `LazyConditional\run()` returns **42**. The call to `Unselected\fail()` remains in the graph but never runs.	books:s1746/02	-	
+s1795_2	1795	Changing `1` to `0` selects the right branch and propagates the declared failure `NotChosen` to the caller.	books:s1746/01	-	
+s1802_1	1802	`finally` registers an action in the current scope and defers it until the scope exits. … Each scope runs its actions in reverse order of registration.	s1802_01a	0	`finally`: «Tool 15 A call of a method reached through a path is not written yet. finally»
+s1802_2	1802	When a transfer leaves several nested scopes, the innermost one runs its actions first.	s1802_01b	0	`finally` не написан
+s1804_1	1804	This rule applies to normal completion, `return`, `throw`, `break`, `continue`, `redo`, `retry`, diagnostic termination, stopping and cancellation.	s1802_01b	0	`finally` не написан
+s1806_1	1806	An exit that ends an activation first evaluates and retains its result or payload once, then runs applicable cleanups, transfers the value or control, and finishes the activation.	s1806_01a	0	`finally` не написан
+s1808_1	1808	Frame values are not written back or reloaded during this process.	-	-	непроверяемо
+s1813_1	1813	For each declared name a caller provides a `catch` or declares outward propagation in its own `throws`; otherwise the call is rejected.	books:s1785/01	-	
+s1826_1	1826	A consumer writes `throws: copy(@SharedFailures)`. The copied fields become its failure description	books:s1785/01	-	
+s1830_1	1830	Every selected operation exposes its finite list of recoverable failures at `target\throws`, including operators and system methods.	-	-	не проверено: `sys.resize\throws`
+s1834_1	1834	In `throw: Name(arguments)`, arguments are the data accompanying the failure, or its **payload**. … The selected catch container receives the payload in its DATA with the same argument mapping and checks used by an ordinary call.	s1834_01a	0	
+s1834_1	1834	In `throw: Name(arguments)`, arguments are the data accompanying the failure, or its **payload**. … The selected catch container receives the payload in its DATA with the same argument mapping and checks used by an ordinary call.	s1834_01b	отказ	сосед: значений два, мест у catch нет
+s1836_1	1836	A delivered failure selects only the corresponding body; normal completion then continues after the entire catch container.	books:s1801/01	-	
+s1840_1	1840	A handler before a call continues into the following region, so that call can be reached again as a new activation. A handler after a call continues beyond itself.	s1840_01a	0	
+s1843_1	1843	A handler can follow the call it covers. It also covers calls nested inside `if` bodies, loops and anonymous blocks.	s1843_01a	0	
+s1845_1	1845	At one level an automatically delivered failure with a given name must have a single matching handler, even across several `catch` containers.	books:s1801/02	-	
+s1847_1	1847	During failure delivery, throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler.	s1847_01a	0	
+s1849_1	1849	An unhandled implicit failure reaches the executing Message's root and stops that object's execution (`running = 0`).	books:s1516/02	-	
+s1852_1	1852	When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`.	s1852_01a	0	чтение через нулевой указатель: `catch: interpreter:` его не получает. Письмо от 14:33
+s1852_1	1852	When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`.	s1852_01b	0	сосед: индекс за границей Array; обработчик срабатывает
+s1852_1	1852	When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`.	s1852_01c	0	сосед: целое деление на ноль; обработчик отказ не получает
+s1854_1	1854	A statically known incompatibility in a call's data is diagnosed when that call is compiled. Program `catch` does not intercept these diagnostics.	s1230_01b	отказ	
+s1859_1	1859	A catch container is ordinary DATA for its named CODE children. Declare shared inputs once directly inside it	s1834_02a	0	места объявлены группой `int: code extra`: обе дороги отвечают «a failure carries more values than its catch has places». Письмо от 14:33
+s1863_1	1863	If `C` contains the intended catch, `C\catch\Name(args)` explicitly calls its named CODE. Each such call has its own inputs and locals.	s1863_01a	0	
+s1867_1	1867	Failure delivery … enters the selected handler point without adding an ordinary call activation, preserving the surrounding `return`, `break`, and `continue` targets.	s1316_01a	0	`break` в обработчике заканчивает цикл
+s1906_1	1906	Each zero-valued call reaches its block's RetryGreeting handler. That handler changes the relevant local and continues to the following call	kernel:programs/book/e098.lm2	-	блок автора
+s1908_1	1908	Adjacent catch containers can be combined only while preserving handler scope, shared DATA meaning, payload mapping, and continuation.	books:s1826/01,s1826/02	-	
+s1912_1	1912	`sys.assert` checks an invariant.	s1912_01a	0	«Tool 11 the sys operations are not written in this slice (section 7l)»
+s1912_2	1912	A false condition produces `AssertionViolation`, which is diagnostic rather than a recoverable `throw`. Ordinary catch cannot handle it	s1912_01b	отказ	`sys.assert` не написан
+s1916_1	1916	`error` alone does not imply a throw, assertion, return, or termination.	-	-	не проверено: книга не показывает записи `log` и `error`
+s1921_1	1921	Under the common transfer rule, `retry` restarts the block. (раздел 10.4 до :1931)	books:s1888/01,s1888/02,s1888/03	-	область cloud-fable-2
+s1933_1	1933	`yield` returns a produced value while suspending its activation.	books:s1888/04	-	область cloud-fable-2

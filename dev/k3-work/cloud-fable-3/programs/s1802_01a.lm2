@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1802: «finally registers an action in the current scope and defers it until the scope exits. … Each scope runs its actions in reverse order of registration.»
+Log:
+    v :int 0
+M:
+    work:
+        finally: Log\v := Log\v * 10 + 1
+        finally: Log\v := Log\v * 10 + 2
+        Log\v := Log\v * 10 + 3
+Probe:
+    return: int
+    run:
+        M\work()
+        return: Log\v - 321

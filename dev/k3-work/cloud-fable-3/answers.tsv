@@ -191,6 +191,37 @@ s1659_01b	Tool 15 A call of a method reached through a path is not written yet. 
 s1659_02a	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	Tool 15 A call of a method reached through a path is not written yet. immutable in Probe\run	no answer a call of a post was not made: more arguments than the method has inputs	222 80b4601155
 s1690_01a	0	0	0	222 80b4601155
 s1690_01b	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) b in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) b in D\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	222 80b4601155
+s1707_01a	0	0	0	222 80b4601155
+s1708_01a	0	0	0	222 80b4601155
+s1708_01b	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	Tool 11 a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else	no answer a call of a post was not made: an else: with no if: before it is not interpreted yet	222 80b4601155
+s1710_01a	0	0	0	222 80b4601155
+s1711_01a	0	0	0	222 80b4601155
+s1712_01a	0	0	0	222 80b4601155
+s1738_01a	0	0	0	222 80b4601155
+s1742_01a	0	0	0	222 80b4601155
+s1742_01b	0	0	0	222 80b4601155
+s1748_01a	TinyCC refused bin/lmx.c:108173: error: cannot break	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01a/d/bin/lmxg.c:108174:5: error: break statement not within loop or switch	no answer a call of a post was not made: a break or a continue that stands in no loop	222 80b4601155
+s1748_01b	TinyCC refused bin/lmx.c:108173: error: cannot continue	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1748_01b/d/bin/lmxg.c:108174:5: error: continue statement not within a loop	no answer a call of a post was not made: a break or a continue that stands in no loop	222 80b4601155
+s1754_01a	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1754_01b	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	Tool 15 A call of a method reached through a path is not written yet. outer in Probe\run	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1769_01a	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	230	222 80b4601155
+s1769_01b	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	Tool 15 A call of a method reached through a path is not written yet. continue in Probe\run	250	222 80b4601155
+s1769_01c	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	Tool 15 A call of a method reached through a path is not written yet. break in Probe\run	0	222 80b4601155
+s1802_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1802_01b	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1806_01a	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	Tool 15 A call of a method reached through a path is not written yet. finally in M\work	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1834_01a	0	0	0	222 80b4601155
+s1834_01b	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a failure carries more values than its catch has places	222 80b4601155
+s1834_02a	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 a failure carries more values than its catch has places Bad in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a failure carries more values than its catch has places	222 80b4601155
+s1840_01a	0	0	0	222 80b4601155
+s1843_01a	0	0	0	222 80b4601155
+s1847_01a	0	0	0	222 80b4601155
+s1852_01a	139 (the exit, or the signal 11)	139 (the exit, or the signal 11)	no answer a call of a post was not made: a dereference of a null pointer	222 80b4601155
+s1852_01b	249	249	0	222 80b4601155
+s1852_01c	136 (the exit, or the signal 8)	136 (the exit, or the signal 8)	no answer a call of a post was not made: an operation with no value	222 80b4601155
+s1863_01a	0	0	0	222 80b4601155
+s1912_01a	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
+s1912_01b	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	Tool 11 the sys operations are not written in this slice (section 7l) at the name \	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155
 s1940_01a	0	0	0	222 80b4601155
 s1942_01a	0	0	0	222 80b4601155
 s1942_02a	TinyCC refused bin/lmx.c:108172: error: field not found: x	gcc refused /home/user/lmx/build/cloud-fable-3/run/s1942_02a/d/bin/lmxg.c:108173:19: error: 'KernelLmx' has no member named 'x'	no answer a call of a post was not made: a call of what is not one method of the program is not interpreted yet	222 80b4601155

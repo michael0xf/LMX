@@ -1,0 +1,36 @@
+# LMX_semantics.en.md:1834: «In throw: Name(arguments), arguments are the data accompanying the failure, or its payload. … The selected catch container receives the payload in its DATA with the same argument mapping and checks used by an ordinary call.»
+Tally:
+    after :int 0
+M:
+    v :int
+    return: int
+    check:
+        throws: Bad
+        if: v < 0
+            throw: Bad(v * 2, 3)
+        Tally\after += 1
+        return: v
+Probe:
+    return: int
+    run:
+        r :int 0
+        ---
+            r := M\check(-4)
+            catch:
+                code :int
+                extra :int
+                Bad:
+                    r := code * 10 + extra
+        if: r != -77
+            return: 1
+        if: Tally\after != 0
+            return: 2
+        r := M\check(6)
+        catch:
+            code :int
+            extra :int
+            Bad:
+                r := 50
+        if: r != 6
+            return: 3
+        return: 0

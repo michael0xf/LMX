@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1774: «Here redo: grow starts the body again, continue: grow goes to the postcondition, and break: grow ends the loop.» break: grow из вложенного цикла.
+Probe:
+    return: int
+    run:
+        n :int 1
+        grow:
+            n := n * 2
+            k :int 0
+            while: k < 5
+                k += 1
+                break: grow
+            n := 1000
+        until: n > 100
+        return: n - 2

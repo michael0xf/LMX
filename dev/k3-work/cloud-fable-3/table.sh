@@ -22,7 +22,7 @@ function kind(a) {
     if (a ~ /^134 \(the exit, or the signal 6\) [a-z]/) return 2
     # the same by an exit of its own: `16 required: no actual supplied the input a`
     if (a ~ /^[1-9][0-9]* [a-z]/) return 2
-    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|is not written in this|does not hold yet|holds no machine code of a method whose address is taken|the arena of the Thread has no TYPE in this graph/) return 1
+    if (a ~ /^Tool 15/ || a ~ /not written yet|not interpreted yet|(is|are) not written in this|does not hold yet|holds no machine code of a method whose address is taken|the arena of the Thread has no TYPE in this graph/) return 1
     if (a ~ /^Tool / || a ~ /^no answer/ || a ~ /a Thread stops/ || a ~ /^0 [a-z]/) return 2
     return 3
 }

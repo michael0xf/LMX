@@ -224,6 +224,32 @@ rule_s1655_01a	../programs/rules/s1655_01a.lm2	Probe\run	0	LMX_semantics.en.md:1
 rule_s1655_01a_interpreted	../programs/rules/s1655_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1690_01a	../programs/rules/s1690_01a.lm2	Probe\run	0	LMX_semantics.en.md:1690: With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.
 rule_s1690_01a_interpreted	../programs/rules/s1690_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1707_01a	../programs/rules/s1707_01a.lm2	Probe\run	0	LMX_semantics.en.md:1707: `if` — Evaluate the condition once; execute the body when true. … in `if: (@(x) = p)`, `@(x)` is an address.
+rule_s1707_01a_interpreted	../programs/rules/s1707_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1708_01a	../programs/rules/s1708_01a.lm2	Probe\run	0	LMX_semantics.en.md:1708: `else` — Belongs to the immediately preceding sibling `if` and executes when its condition was false. An intervening statement breaks the pair.
+rule_s1708_01a_interpreted	../programs/rules/s1708_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1710_01a	../programs/rules/s1710_01a.lm2	Probe\run	0	LMX_semantics.en.md:1710: `while` — Check before each iteration; the body may execute zero times.
+rule_s1710_01a_interpreted	../programs/rules/s1710_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1711_01a	../programs/rules/s1711_01a.lm2	Probe\run	0	LMX_semantics.en.md:1711: A body closed by `until` — Execute the body, then repeat while the postcondition is false. It executes at least once.
+rule_s1711_01a_interpreted	../programs/rules/s1711_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1712_01a	../programs/rules/s1712_01a.lm2	Probe\run	0	LMX_semantics.en.md:1712: `for` — Initialize once; then repeat condition, body, and step in that order.
+rule_s1712_01a_interpreted	../programs/rules/s1712_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1738_01a	../programs/rules/s1738_01a.lm2	Probe\run	0	LMX_semantics.en.md:1738: Whole loop — Finish: `break`
+rule_s1738_01a_interpreted	../programs/rules/s1738_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1742_01a	../programs/rules/s1742_01a.lm2	Probe\run	0	LMX_semantics.en.md:1742: After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `w…
+rule_s1742_01a_interpreted	../programs/rules/s1742_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1742_01b	../programs/rules/s1742_01b.lm2	Probe\run	0	LMX_semantics.en.md:1742: After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `w…
+rule_s1742_01b_interpreted	../programs/rules/s1742_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1834_01a	../programs/rules/s1834_01a.lm2	Probe\run	0	LMX_semantics.en.md:1834: In `throw: Name(arguments)`, arguments are the data accompanying the failure, or its **payload**. … The selected catch container receives the payloa…
+rule_s1834_01a_interpreted	../programs/rules/s1834_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1840_01a	../programs/rules/s1840_01a.lm2	Probe\run	0	LMX_semantics.en.md:1840: A handler before a call continues into the following region, so that call can be reached again as a new activation. A handler after a call continues b…
+rule_s1840_01a_interpreted	../programs/rules/s1840_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1843_01a	../programs/rules/s1843_01a.lm2	Probe\run	0	LMX_semantics.en.md:1843: A handler can follow the call it covers. It also covers calls nested inside `if` bodies, loops and anonymous blocks.
+rule_s1843_01a_interpreted	../programs/rules/s1843_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1847_01a	../programs/rules/s1847_01a.lm2	Probe\run	0	LMX_semantics.en.md:1847: During failure delivery, throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that …
+rule_s1847_01a_interpreted	../programs/rules/s1847_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1863_01a	../programs/rules/s1863_01a.lm2	Probe\run	0	LMX_semantics.en.md:1863: If `C` contains the intended catch, `C\catch\Name(args)` explicitly calls its named CODE. Each such call has its own inputs and locals.
+rule_s1863_01a_interpreted	../programs/rules/s1863_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

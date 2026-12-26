@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:1802: «When a transfer leaves several nested scopes, the innermost one runs its actions first.»
+Log:
+    v :int 0
+M:
+    return: int
+    work:
+        finally: Log\v := Log\v * 10 + 1
+        i :int 0
+        while: i < 3
+            finally: Log\v := Log\v * 10 + 2
+            i += 1
+            if: i = 1
+                return: 7
+        return: 8
+Probe:
+    return: int
+    run:
+        if: M\work() != 7
+            return: 1
+        return: Log\v - 21

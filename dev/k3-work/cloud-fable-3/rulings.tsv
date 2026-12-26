@@ -3,3 +3,6 @@ s2191_01b	верно: интерпретатор отказывает (interpret
 s1530_01a	верно: интерпретатор отказывает (a dereference of a null pointer); native L2 не проверяет (:1528)
 s1530_01b	верно: интерпретатор отказывает (an operation with no value); native L2 не проверяет (:1528)
 s1530_01c	верно: интерпретатор отказывает (the stack of the interpreter's Thread is at its end); native L2 не проверяет (:1528)
+s1852_01a	отказ: интерпретатор не доставляет отказ в catch (a dereference of a null pointer); native L2 не проверяет (:1528)
+s1852_01b	верно: интерпретатор доставляет отказ interpreter в catch; native L2 индекс не проверяет (:2187)
+s1852_01c	отказ: интерпретатор не доставляет отказ в catch (an operation with no value); native L2 не проверяет (:1528)

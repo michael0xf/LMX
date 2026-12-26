@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:1859: «A catch container is ordinary DATA for its named CODE children. Declare shared inputs once directly inside it»; :1834: «with the same argument mapping and checks used by an ordinary call». Места catch объявлены группой int: code extra.
+M:
+    v :int
+    return: int
+    check:
+        throws: Bad
+        if: v < 0
+            throw: Bad(v * 2, 3)
+        return: v
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := M\check(-4)
+        catch:
+            int: code extra
+            Bad:
+                r := code * 10 + extra
+        return: r + 77

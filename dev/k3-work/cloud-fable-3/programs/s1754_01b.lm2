@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:1748: «A visible label can select an outer region.»; :1764: «The loop can also stand on the next line, one level deeper than outer:; the graph is the same.» break: outer.
+Probe:
+    return: int
+    run:
+        i :int 0
+        n :int 0
+        outer:
+            while: i < 3
+                i += 1
+                j :int 0
+                while: j < 3
+                    j += 1
+                    if: i = 2
+                        break: outer
+                    n += 1
+        if: n != 3
+            return: 1
+        if: i != 2
+            return: 2
+        return: 0

@@ -1,5 +1,113 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 14:34. Глава 10 пройдена: 49 фраз, четыре находки письмами ниже
+
+Глава 10 (:1695–1935): 49 фраз, у 15 своя программа, 34 без неё, проверено 27 (33 программы), верны на всех дорогах 14. Раздел 10.4 (`retry`, `redo`, `yield`) оставлен `cloud-fable-2`, его фразы записаны со ссылкой на готовые программы.
+
+- Верно: `if` (условие один раз), `else`, `while` (ноль проходов), тело с `until` (хотя бы один проход), порядок `for` (начало, условие, тело, шаг — по журналу 12342342), `break` и `continue` в `while`, `for`, `each` и в теле с `until`, данные отказа в места `catch`, обработчик до вызова и после него, вызов внутри `if` и цикла под одним `catch`, повторный `throw` того же имени из обработчика, явный вызов `C\work\catch\Bad(4)`.
+- Не написано: `finally` (четыре программы, одно слово: «Tool 15 A call of a method reached through a path is not written yet. finally»), метка цикла `outer: while:`, `sys.assert` («the sys operations are not written in this slice (section 7l)»).
+- `else` после постороннего оператора отвергается на обеих дорогах, но слова переводчика не о том: «a head is names joined by the path step, or a dereference before a name; a name is not followed by a name at the name else».
+
+Строки приёмки: 334 и 35; новые проверены `acceptance_by_tool_wsl.sh`.
+
+Главы 2–12 книги семантики пройдены. Дальше глава 13 и следующие.
+
+## 26 декабря, 14:33. `break` и `continue` вне цикла: C не собирается
+
+```lmx
+Probe:
+    return: int
+    run:
+        n :int 0
+        if: n = 0
+            break
+        return: n
+```
+
+Фраза: `html/LMX_semantics.en.md:1748` «A transfer with no valid target is an error». Ждём отказ словами.
+
+- TinyCC: «error: cannot break». gcc: «error: break statement not within loop or switch». Переводчик записал в C голый `break;`.
+- Интерпретатор: «a break or a continue that stands in no loop» — верно.
+
+То же с `continue` (`programs/s1748_01b.lm2`): «cannot continue».
+
+## 26 декабря, 14:33. Интерпретатор не видит метку в `break: grow` и `continue: grow` из вложенного цикла
+
+```lmx
+Probe:
+    return: int
+    run:
+        n :int 1
+        grow:
+            n := n * 2
+            k :int 0
+            while: k < 5
+                k += 1
+                break: grow
+            n := 1000
+        until: n > 100
+        return: n - 2
+```
+
+Фраза: `html/LMX_semantics.en.md:1774` «Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop». Ждём 0: `break: grow` заканчивает цикл `grow`, `n` остаётся 2.
+
+- Интерпретатор: 230, то есть `n = 1000`: закончен только внутренний `while`.
+- Переводчик: «Tool 15 A call of a method reached through a path is not written yet. break».
+
+Сосед с `continue: grow` на том же месте (`programs/s1769_01b.lm2`): ждём 7 проходов тела, интерпретатор делает один (ответ 250). Когда `break: grow` стоит прямо в теле `grow`, без вложенного цикла, интерпретатор отвечает верно (`programs/s1769_01c.lm2`).
+
+## 26 декабря, 14:33. `catch: interpreter:` не получает чтение через нулевой указатель и деление на ноль
+
+```lmx
+Probe:
+    return: int
+    run:
+        p :@int 0
+        r :int 0
+        r := p@
+        catch:
+            interpreter:
+                r := 7
+        return: r - 7
+```
+
+Фразы: `html/LMX_semantics.en.md:1852` «When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`» и :1849 «They use the same named handler mechanism, but catching them is optional». Ждём 0 в интерпретаторе.
+
+- Интерпретатор: «a call of a post was not made: a dereference of a null pointer»; обработчик не исполнен.
+- native L2 падает по сигналу, как и сказано в :1528.
+
+Индекс за границей Array тот же обработчик получает: `r := xs[5]` под `catch: interpreter:` отвечает 0 (`programs/s1852_01b.lm2`). Целое деление на ноль не получает: «an operation with no value» (`programs/s1852_01c.lm2`).
+
+## 26 декабря, 14:33. Места `catch`, объявленные группой `int: code extra`, не считаются: отказ на обеих дорогах
+
+```lmx
+M:
+    v :int
+    return: int
+    check:
+        throws: Bad
+        if: v < 0
+            throw: Bad(v * 2, 3)
+        return: v
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := M\check(-4)
+        catch:
+            int: code extra
+            Bad:
+                r := code * 10 + extra
+        return: r + 77
+```
+
+Фразы: `html/LMX_semantics.en.md:1859` «A catch container is ordinary DATA for its named CODE children. Declare shared inputs once directly inside it» и :1834 «The selected catch container receives the payload in its DATA with the same argument mapping and checks used by an ordinary call». Ждём 0.
+
+- Переводчик: «Tool 11 a failure carries more values than its catch has places Bad in Probe\run».
+- Интерпретатор: «a failure carries more values than its catch has places».
+
+С двумя одиночными объявлениями `code :int` и `extra :int` обе дороги отвечают верно (`programs/s1834_01a.lm2`). У обычного вызова группа `int: a b` даёт два входа.
+
 ## 26 декабря, 14:27. Глава 9 пройдена: 50 фраз, одна находка письмом ниже
 
 Глава 9 (:1407–1692): 50 фраз, у 21 своя программа, 29 без неё, проверено 19 (21 программа), верны на всех дорогах 13. Не проверены 10: `copy`/`merge` и `test` отложены, кеш `satisfies` и метки модификаторов программе не видны, для трёх фраз книга не называет числа.

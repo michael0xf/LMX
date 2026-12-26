@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1852: «When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name interpreter.»; :1849: «They use the same named handler mechanism, but catching them is optional.»
+Probe:
+    return: int
+    run:
+        p :@int 0
+        r :int 0
+        r := p@
+        catch:
+            interpreter:
+                r := 7
+        return: r - 7

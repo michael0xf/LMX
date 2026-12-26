@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:1708: «else — Belongs to the immediately preceding sibling if … An intervening statement breaks the pair.» Сосед: между if и else стоит оператор.
+Probe:
+    return: int
+    run:
+        r :int 0
+        v :int 0
+        if: v > 0
+            r := 1
+        v := 3
+        else:
+            r := 2
+        return: r

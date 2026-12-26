@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:1863: «If C contains the intended catch, C\catch\Name(args) explicitly calls its named CODE. Each such call has its own inputs and locals.»
+Tally:
+    seen :int 0
+C:
+    return: int
+    work:
+        r :int 0
+        catch:
+            code :int
+            Bad:
+                Tally\seen := Tally\seen + code
+        return: r
+Probe:
+    return: int
+    run:
+        C\work()
+        if: Tally\seen != 0
+            return: 1
+        C\work\catch\Bad(4)
+        if: Tally\seen != 4
+            return: 2
+        return: 0

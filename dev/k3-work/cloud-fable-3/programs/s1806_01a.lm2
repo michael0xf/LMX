@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1806: «An exit that ends an activation first evaluates and retains its result or payload once, then runs applicable cleanups, transfers the value or control, and finishes the activation.»
+Log:
+    v :int 5
+M:
+    return: int
+    work:
+        finally: Log\v := 9
+        return: Log\v
+Probe:
+    return: int
+    run:
+        if: M\work() != 5
+            return: 1
+        if: Log\v != 9
+            return: 2
+        return: 0

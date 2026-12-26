@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:1748: «Both continue and redo require a loop … A transfer with no valid target is an error.» continue вне цикла.
+Probe:
+    return: int
+    run:
+        n :int 0
+        if: n = 0
+            continue
+        return: n

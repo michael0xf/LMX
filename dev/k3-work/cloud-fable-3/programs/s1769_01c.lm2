@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1774: «break: grow ends the loop». Сосед: break: grow стоит прямо в теле, без вложенного цикла.
+Probe:
+    return: int
+    run:
+        n :int 1
+        grow:
+            n := n * 2
+            if: n = 8
+                break: grow
+        until: n > 100
+        return: n - 8

@@ -1,0 +1,25 @@
+# LMX_semantics.en.md:1843: «A handler can follow the call it covers. It also covers calls nested inside if bodies, loops and anonymous blocks.»
+G:
+    value :int
+    return: int
+    checked:
+        throws: Bad
+        if: value = 0
+            throw: Bad()
+        return: value
+Probe:
+    return: int
+    run:
+        r :int 0
+        hits :int 0
+        i :int 0
+        while: i < 3
+            i += 1
+            if: i > 0
+                r := r + G\checked(i - 2)
+        catch:
+            Bad:
+                hits += 1
+        if: hits != 1
+            return: 1
+        return: 0

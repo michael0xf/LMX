@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:1834: «The selected catch container receives the payload in its DATA with the same argument mapping and checks used by an ordinary call.» Сосед: отказ несёт два значения, у catch нет мест.
+M:
+    v :int
+    return: int
+    check:
+        throws: Bad
+        if: v < 0
+            throw: Bad(v * 2, 3)
+        return: v
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := M\check(-4)
+        catch:
+            Bad:
+                r := 50
+        return: r

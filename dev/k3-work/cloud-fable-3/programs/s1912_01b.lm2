@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1912: «A false condition produces AssertionViolation, which is diagnostic rather than a recoverable throw. Ordinary catch cannot handle it, and it is not added to throws.»
+Probe:
+    return: int
+    run:
+        n :int 3
+        r :int 0
+        sys.assert(n = 4)
+        catch:
+            AssertionViolation:
+                r := 0
+        return: r

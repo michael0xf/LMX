@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:1912: «sys.assert checks an invariant.» Верное условие: исполнение идёт дальше.
+Probe:
+    return: int
+    run:
+        n :int 3
+        sys.assert(n = 3)
+        return: n - 3

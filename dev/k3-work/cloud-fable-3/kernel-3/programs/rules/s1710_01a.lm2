@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:1710: «while — Check before each iteration; the body may execute zero times.»
+Count:
+    calls :int 0
+    return: int
+    below:
+        Count\calls += 1
+        return: Count\calls <= 3
+Probe:
+    return: int
+    run:
+        n :int 0
+        while: 0
+            n := n + 100
+        if: n != 0
+            return: 1
+        while: Count\below()
+            n := n + 1
+        if: n != 3
+            return: 2
+        if: Count\calls != 4
+            return: 3
+        return: 0

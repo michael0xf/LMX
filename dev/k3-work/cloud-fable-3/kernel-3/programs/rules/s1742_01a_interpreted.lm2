@@ -1,0 +1,50 @@
+# LMX_semantics.en.md:1742: «After continue the loop proceeds as if execution had reached the end of the body. Thus for runs its step, each requests the next element, and while and until test their conditions.»
+Probe:
+    return: int
+    run:
+        n :int 0
+        for: (k :int 0) (k < 5) (k += 1)
+            if: k = 2
+                continue
+            n += 1
+        if: n != 4
+            return: 1
+        numbers :[]int [3 5 7]
+        each: (item :int) numbers
+            if: item = 5
+                continue
+            n += item
+        if: n != 14
+            return: 2
+        i :int 0
+        while: i < 4
+            i += 1
+            if: i = 2
+                continue
+            n += 100
+        if: n != 314
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

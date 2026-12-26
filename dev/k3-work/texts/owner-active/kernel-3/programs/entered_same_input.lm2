@@ -1,0 +1,31 @@
+# two calls below one call that entered the owner share its place, though the method between has an input of that name (17.2): 45 till then, both ways
+SameInputBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        base :int
+        return: int
+        asked:
+            first :int inner\raise(base)
+            return: first * 0 + inner\raise(base)
+        single:
+            got :int inner\raise(1)
+            return: got * 2 + base
+        deeper:
+            return: asked() + base
+    chain:
+        base :int
+        return: int
+        through:
+            a :int outer\asked(base)
+            return: a + inner\raise(1)
+EnteredSameInput:
+    return: int
+    run:
+        return: SameInputBox\outer\asked(5)
+end: EnteredSameInput

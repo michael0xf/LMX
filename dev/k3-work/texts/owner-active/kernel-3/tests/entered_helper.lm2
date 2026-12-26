@@ -1,0 +1,27 @@
+# an unrelated helper stands between the holder of `base` and the method that writes it. Due 12 (interpreted so); compiled code has no record of the active place yet and refuses by words (it gave 46)
+HelperBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        asked:
+            base := 1
+            return: HelperAside\pass\on(by) + base
+HelperAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: HelperBox\inner\raise(x)
+EnteredHelper:
+    import: @layout
+    return: int
+    run:
+        return: HelperBox\outer\asked(5)
+end: EnteredHelper

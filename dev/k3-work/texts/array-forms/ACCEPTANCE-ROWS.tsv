@@ -1,0 +1,14 @@
+array_list_field	../programs/array_list_field.lm2	ArrayListField\run	74	`S\xs := [4 5 6 7]`: the elements and the length; the fields beside it stay
+array_list_behind	../programs/array_list_behind.lm2	ArrayListBehind\run	94	the same through a pointer, into `[]int` and into `[3]int`
+array_list_empty	../programs/array_list_empty.lm2	ArrayListEmpty\run	40	`S\xs := []`: no elements are left
+array_list_computed	../programs/array_list_computed.lm2	ArrayListComputed\run	37	a list of computed values, a field of another Array among them
+array_list_self	../programs/array_list_self.lm2	ArrayListSelf\run	31	a list made of the elements of the very field: they are read before the first store
+array_list_pointer	../programs/array_list_pointer.lm2	ArrayListPointer\run	82	a list into a field that points to an Array: into the Array it points to
+array_list_shape	../programs/array_list_shape.lm2	ArrayListShape\run	refused:11	a list of two into `[3]int`: refused by words
+array_address_view	../programs/array_address_view.lm2	ArrayAddressView\run	83	`u :@[]int @(S\xs)`
+array_address_actual	../programs/array_address_actual.lm2	ArrayAddressActual\run	105	`@(S\xs)` as an actual for `@[]int`: the callee writes the field
+array_address_stored	../programs/array_address_stored.lm2	ArrayAddressStored\run	33	`S\units := @(S\xs)`
+array_pointer_compared	../programs/array_pointer_compared.lm2	ArrayPointerCompared\run	7	`S\units = 0`, `!= 0`, `= @a`
+array_place_compared	../programs/array_place_compared.lm2	ArrayPlaceCompared\run	3	the same of a local pointer place
+array_address_elements	../programs/array_address_elements.lm2	ArrayAddressElements\run	refused:11	`u :@[]double @(S\xs)` of an Array of int: refused, both TYPEs told
+interpreter_array_forms	interpreter_array_forms.lm2	InterpreterArrayForms\run	0	the eleven that run, in the interpreter

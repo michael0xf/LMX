@@ -1,0 +1,18 @@
+# owner-active: the place of an owner that is active (plan item 33; mac-opus / texts, 26 December; over 222, 80b4601155, after ../front-observer, ../signature-call, ../array-places, ../array-pointers)
+
+LMX_semantics 17.2: «The active frame of `outer` supplies the place». Three programs of ../entries/open answered otherwise in silence.
+
+## Step 1: a method that has an input of the owner's name
+`outer: base :int` calls `inner\raise`, which writes the `base` of the owner above both. Each call took a copy: 45, both ways, for 50. The place is handed ON: a hidden formal `lm_base` beside the method's own `base`; the interpreter keeps it in the frame under that very name. So all calls below one call that entered the owner share one place; two calls from outside do not. Nothing is paid at run, and nothing changes in a program that has no such method: the kernel has none.
+`state_owner_to_int_hidden\taken` is the one question of the header, the call and the address.
+
+## Step 2: refused by words
+A call from outside the owner takes a copy. Where a method of the owner reaches the caller by direct calls, the owner can be active, and the copy is a wrong number: `entered_helper`, 46 for 12. Compiled code finds no active place yet, so it refuses. The question goes over the graph of direct calls (`state_owner_group_to_int_active\reached`), and only where a copy would be made: in the kernel two places, both free.
+A call through a pointer is not seen by it.
+
+## Open
+- The record of the active places of an owner in the Thread: then `entered_helper` gives 12 and `../entries/open/entry_own_through` 67 (it gives 66 today, in silence; at translation it cannot be told from a body of another Thread, `running`).
+- The place of a ROOT that a method reads and writes: coder's, on top of this (the root as an owner whose place is a hidden formal).
+
+## Checks
+Generations equal (RP53, macOS, C 11fd19fa286abff8), five parts over 222. Asked by a kernel of one step: the four programs of step 1 (50, 87, 101, 95) compiled and in the interpreter; entered_helper refused by words; running, own_input_kept, owner_entered and immutable_frame_copy as before.

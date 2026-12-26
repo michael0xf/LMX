@@ -1,0 +1,32 @@
+# a list made of the elements of the very field: they are read before the first store
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Writer:
+    b :@Box
+    return: int
+    list:
+        b\xs := [4 5 6 7 8]
+        b\fixed := [7 8 9]
+        return: b\xs[4] * 10 + b\fixed[2]
+Sum:
+    a :@[]int
+    return: int
+    of:
+        a[0] := 50
+        return: a[0] + a[1] + (cast: (int) length(a))
+ArrayListSelf:
+    return: int
+    run:
+        Box\xs := [Box\xs[2] Box\xs[1] Box\xs[0] 9]
+        return: Box\xs[0] * 10 + Box\xs[2]
+end: ArrayListSelf

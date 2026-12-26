@@ -47,6 +47,7 @@ NcTree:
         close:
             NcFiles\view\clear()
             State\editOnOpen := 0
+            NcDocuments\view\clear()
             NcTreeDraft\draft\close()
             NcShared\view\close()
             view\release()
@@ -221,9 +222,11 @@ NcTree:
             if: c.strlen(State\path) = 0U
                 return: 1
             c.strcpy(State\nextPath State\path)
+            return: route\upFromTarget()
+        upFromTarget:
             dot :@char c.strrchr(State\nextPath 46)
             if: dot = 0
-                State\nextFocus := c.atoi(State\path)
+                State\nextFocus := c.atoi(State\nextPath)
                 c.strcpy(State\nextPath "")
             else:
                 State\nextFocus := c.atoi(dot + 1U)
@@ -255,7 +258,7 @@ NcTree:
             NcShared\State\phase := 0
             if: NcTreeDraft\State\base != 0
                 return: NcRecovery\tick\lost()
-            if: NcFiles\State\mode = 0
+            if: NcDocuments\State\mode = 0 && NcFiles\State\mode = 0
                 view\clear()
             State\result := "No reply   R Retry"
             return: 1
@@ -295,6 +298,8 @@ NcTree:
         return: int
         accept:
             phase :int NcShared\State\phase
+            if: phase >= 21 && phase <= 26
+                return: NcDocuments\outcome\receive(doc phase)
             if: phase >= 31 && phase <= 39
                 return: NcFiles\outcome\receive(doc phase)
             if: phase >= 12
@@ -436,6 +441,8 @@ NcTree:
                 NcConsole\line\put(2 0 width 5 "Resize   Esc Back")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
+            if: NcDocuments\State\mode
+                return: NcDocuments\screen\draw(width height)
             if: doc != 0
                 if: State\history
                     who :int NcShared\number\get(doc "author" 5)
@@ -447,7 +454,7 @@ NcTree:
                         c.snprintf(buf 8448U "Owner %s   Revision %d" owner State\revision)
                     else:
                         c.snprintf(buf 8448U "Owner %s   Revision %d   Rights %d" owner State\revision State\mask)
-                    footer := "Enter Open   F3 Open file   F5 Save file   Backspace Up   R Refresh   Esc Close"
+                    footer := "Enter Open   Backspace Up   R Refresh   Esc Close"
                 NcConsole\line\put(1 0 width 46 buf)
                 if: State\history = 0 && State\cursor != 0
                     c.snprintf(buf 8448U "Cursor %d   M Move   I Insert" State\position)
@@ -460,6 +467,8 @@ NcTree:
                     NcConsole\line\put(2 0 width 3 buf)
                 if: kind\business()
                     NcConsole\line\put(2 0 width 3 "C Create   number SKU quantity")
+                if: State\history = 0 && State\sealed = 0 && kind\business() = 0 && NcTreeDraft\draft\available() = 0
+                    footer := "F3 Open file  F4 Edit  F5 Save file  F6 Rename  F7 New  F8 Share  F9 Participants  Esc Close"
                 i :int State\focus - (height - 7)
                 if: i < 0
                     i := 0
@@ -480,7 +489,10 @@ NcTree:
                         title :@char field\text(item "owner")
                         if: title = 0
                             title := "document"
-                        c.snprintf(buf 8448U "%d   [%s]" i title)
+                        caption :@char field\text(item "title")
+                        if: caption = 0
+                            caption := ""
+                        c.snprintf(buf 8448U "%d   [%s]   %s" i title caption)
                     else:
                         value :@char c.cJSON_PrintUnformatted(item)
                         if: value = 0
@@ -554,6 +566,8 @@ NcTree:
                 return: NcFiles\key\press(k)
             if: NcTreeDraft\State\base != 0
                 return: NcTreeDraft\key\press(k)
+            if: NcDocuments\State\mode
+                return: NcDocuments\key\press(k)
             if: State\mode
                 return: keyboard\prompt(k)
             if: k = 27
@@ -597,6 +611,8 @@ NcTree:
                 if: k = 1004
                     return: NcTreeDraft\draft\open()
                 return: 1
+            if: k >= 1006 && k <= 1009 && State\sealed = 0 && kind\business() = 0
+                return: NcDocuments\dialog\open(k)
             if: k = 1004
                 row :@c.cJSON c.cJSON_GetArrayItem(data\cells() State\focus)
                 if: row != 0 && c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "document"))

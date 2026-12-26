@@ -1,0 +1,8 @@
+Read:
+    return: int
+    place:
+        return: q
+q :int 5
+c.printf("%d\n" Read\place())
+q := 9
+c.printf("%d %d\n" q Read\place())

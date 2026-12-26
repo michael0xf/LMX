@@ -6,7 +6,8 @@
 set -u
 if [ "${1:-}" != --one ]; then
     RUNNER=$1 CASES=$2 ROWS=$3 OUT=$4 JOBS=${5:-4}; here=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$here/../../../.." && pwd)
-    export RUNNER CASES OUT REPO TOOL="${TOOL:-/home/mtk/k3-tool/lmx}"; mkdir -p "$OUT"
+    export RUNNER CASES OUT REPO TOOL="${TOOL:-/home/mtk/k3-tool/lmx}"; mkdir -p "$OUT"; full() { (cd "$(dirname "$1")" && printf %s/%s "$(pwd)" "$(basename "$1")"); }
+    RUNNER=$(full "$RUNNER") CASES=$(full "$CASES") OUT=$(full "$OUT"); [ -x "$RUNNER" ] && [ -d "$CASES" ] || { echo "no runner or no cases" >&2; exit 2; }
     cut -f1,4 "$ROWS" | grep -v '^#' | tr '\t\n' '\0\0' | xargs -0 -P "$JOBS" -n 2 sh "$0" --one
     cat "$OUT"/*.line > "$OUT/both.tsv"; cut -f3 "$OUT/both.tsv" | sort | uniq -c
     exit 0
@@ -25,6 +26,7 @@ else
     if timeout 120 "$R/usr/bin/tcc" -B"$R/usr/lib/x86_64-linux-gnu/tcc" $CFLAGS -o "$o/lmx" "$o/lmx.c" $LMX_CSOURCES $LIBS > "$o/cc" 2>&1
     then ( cd "$REPO" && timeout 20 "$o/lmx" < /dev/null > "$o/t" 2>&1 ); t="$? $(said "$o/t")"; else t="refused cc: $(said "$o/cc")"; fi
 fi
+[ -f "$p/program.lm2" ] || { echo "$name: no program" >&2; exit 0; }
 ( cd "$REPO" && timeout 30 "$RUNNER" "$p/recipe.lm2" "$p" "$p/program.lm2" < /dev/null > "$o/r" 2>&1 ); ran=$?; r="$ran $(said "$o/r")"
 case "$r" in *"the program stops: the interpreter does not run this:"*|64\ *) no=1 ;; *) no=0 ;; esac
 case "$t" in refused*) [ $no = 1 ] && v=NEITHER || v=TRANSLATOR ;; *) if [ $no = 1 ]; then v=INTERPRETER; elif [ "$t" = "$r" ]; then v=SAME; else v=DIFF; fi ;; esac

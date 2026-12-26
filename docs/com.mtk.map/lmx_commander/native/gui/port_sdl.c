@@ -92,7 +92,18 @@ int nc_gui_open(int height) {
     ui.initial=height>=8 && height<=48?height:20;
     SDL_SetMainReady();
     if (SDL_Init(SDL_INIT_VIDEO)) {
-        ui.window=SDL_CreateWindow("LMX Commander",1152,720,
+        /* A window is measured in pixels on Windows and X11: without the display's content scale it opens
+           half as large on a 200 % screen. On macOS the scale is 1 here. It never exceeds the usable area. */
+        SDL_DisplayID display=SDL_GetPrimaryDisplay();
+        float scale=SDL_GetDisplayContentScale(display);
+        SDL_Rect usable;
+        if (!(scale>=1)) scale=1;
+        int width=(int)(1152*scale),height_px=(int)(720*scale);
+        if (SDL_GetDisplayUsableBounds(display,&usable)) {
+            if (width>usable.w) width=usable.w;
+            if (height_px>usable.h) height_px=usable.h;
+        }
+        ui.window=SDL_CreateWindow("LMX Commander",width,height_px,
             SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
         if (ui.window && nc_typeface(ui.initial) && nc_size() && SDL_StartTextInput(ui.window)) {
             ui.split=500;

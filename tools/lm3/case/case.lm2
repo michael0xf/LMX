@@ -1,0 +1,795 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<ctype.h>"
+include: "<unistd.h>"
+# THE CLOSURE OF A CASE (helper, 26 December 2026): tools/lmx_dev/case_closure.py written in LMX, the module of tools/lm3/case/prepare.lm2.
+# Case\closure(folder first library) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order:
+# text mode (CRLF and a lone CR are LF); a line whose first non-blank character is # is dropped (blanks here: space and tab); the kept lines are joined by LF;
+# a string literal on one line becomes "" (one match at a time; a backslash escapes the byte after it); a head is a line of spaces, a name, a colon and blanks;
+# a module is a head with an upper-case first letter whose heads above are all modifiers (const context required immutable independent uninit), the other
+# heads are inner; a name is an identifier not preceded by an identifier character and directly followed by a backslash; the closure starts at the first
+# file, pops a stack LIFO, and takes the owner (the first file) of each module the current file names, when the module is no inner head of the current file
+# and no taken file defines it, in the order of the modules' first definitions.
+# All text of the case is kept in one buffer (bytes_all); names and heads are offsets into it, so no array of pointers is used.
+# The folder's files come first (sorted by strcmp), then the library's as ../name (sorted), as case_closure.py's dictionary order.
+Case:
+    folder :@char
+    first :@char
+    library :@char
+    return: int
+    closure:
+        one :size_t 1U
+        zero :size_t 0U
+        two :size_t 2U
+        maxfiles :size_t 4096U
+        keycap :size_t 1048576U
+        codecap :size_t 33554432U
+        wcap :size_t 1048576U
+        reccap :size_t 4194304U
+        htcap :size_t 2097152U
+        stcap :size_t 4096U
+        keys :@char c.malloc(keycap)
+        keyoff :@size_t c.calloc(maxfiles 8U)
+        codeoff :@size_t c.calloc(maxfiles 8U)
+        codelen :@size_t c.calloc(maxfiles 8U)
+        rbeg :@size_t c.calloc(maxfiles 8U)
+        rend :@size_t c.calloc(maxfiles 8U)
+        seen :@size_t c.calloc(maxfiles 8U)
+        stk :@size_t c.calloc(maxfiles 8U)
+        outl :@size_t c.calloc(maxfiles 8U)
+        bytes_all :@char c.malloc(codecap)
+        wpos :@size_t c.calloc(wcap 8U)
+        wlen :@size_t c.calloc(wcap 8U)
+        isdef :@size_t c.calloc(wcap 8U)
+        seenw :@size_t c.calloc(wcap 8U)
+        innerst :@size_t c.calloc(wcap 8U)
+        namest :@size_t c.calloc(wcap 8U)
+        defw :@size_t c.calloc(wcap 8U)
+        defown :@size_t c.calloc(wcap 8U)
+        rword :@size_t c.calloc(reccap 8U)
+        rown :@size_t c.calloc(reccap 8U)
+        htab :@size_t c.calloc(htcap 8U)
+        stind :@size_t c.calloc(stcap 8U)
+        stmod :@size_t c.calloc(stcap 8U)
+        path :[8192]char
+        if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0
+            return: 2
+        # the names: the folder's *.lm2 as they are, then the library's as ../name; each group is sorted by strcmp (insertion sort)
+        nkeys :size_t zero
+        kbl :size_t zero
+        nfold :size_t zero
+        dir :@ sys.platform\path\open_directory(folder)
+        if: dir != 0
+            nm :@char sys.platform\directory_to_ref_char\next_name(dir)
+            while: nm != 0
+                nl :size_t c.strlen(nm)
+                if: nl >= 4U && nm[nl - 4U] = '.' && nm[nl - 3U] = 'l' && nm[nl - 2U] = 'm' && nm[nl - 1U] = '2' && nkeys < maxfiles && kbl + nl + one < keycap
+                    c.memcpy(keys + kbl nm nl + one)
+                    keyoff[nkeys] := kbl
+                    kbl := kbl + nl + one
+                    nkeys := nkeys + one
+                nm := sys.platform\directory_to_ref_char\next_name(dir)
+            sys.platform\directory\close(dir)
+        nfold := nkeys
+        sa :size_t one
+        while: sa < nfold
+            hold :size_t keyoff[sa]
+            sj :size_t sa
+            while: sj > zero && c.strcmp(keys + keyoff[sj - one] keys + hold) > 0
+                keyoff[sj] := keyoff[sj - one]
+                sj := sj - one
+            keyoff[sj] := hold
+            sa := sa + one
+        if: library[0] != '\0'
+            ldir :@ sys.platform\path\open_directory(library)
+            if: ldir != 0
+                lm :@char sys.platform\directory_to_ref_char\next_name(ldir)
+                while: lm != 0
+                    ll :size_t c.strlen(lm)
+                    if: ll >= 4U && lm[ll - 4U] = '.' && lm[ll - 3U] = 'l' && lm[ll - 2U] = 'm' && lm[ll - 1U] = '2' && nkeys < maxfiles && kbl + ll + 4U < keycap
+                        c.snprintf(keys + kbl keycap - kbl "../%s" lm)
+                        keyoff[nkeys] := kbl
+                        kbl := kbl + ll + 4U
+                        nkeys := nkeys + one
+                    lm := sys.platform\directory_to_ref_char\next_name(ldir)
+                sys.platform\directory\close(ldir)
+            sb :size_t nfold + one
+            while: sb < nkeys
+                holdb :size_t keyoff[sb]
+                sc :size_t sb
+                while: sc > nfold && c.strcmp(keys + keyoff[sc - one] keys + holdb) > 0
+                    keyoff[sc] := keyoff[sc - one]
+                    sc := sc - one
+                keyoff[sc] := holdb
+                sb := sb + one
+        if: nkeys = zero
+            c.printf("%s\n" first)
+            return: 0
+        # the text of every file: text mode, the comment lines dropped, the string literals as "", appended to bytes_all (codeoff, codelen)
+        alen :size_t zero
+        k :size_t zero
+        while: k < nkeys
+            if: k < nfold
+                c.snprintf(@path[0] 8192U "%s/%s" folder (keys + keyoff[k]))
+            else:
+                c.snprintf(@path[0] 8192U "%s/%s" library (keys + keyoff[k] + 3U))
+            rc :size_t zero
+            raw :@char sys.platform\path_out_count\read(@path[0] @rc)
+            if: raw = 0
+                rc := zero
+            if: alen + rc + two > codecap
+                c.puts("case: the text is too large")
+                return: 2
+            codeoff[k] := alen
+            at :size_t zero
+            started :size_t zero
+            more :size_t one
+            while: more = one
+                le :size_t at
+                while: le < rc && raw[le] != '\n' && raw[le] != '\r'
+                    le := le + one
+                qq :size_t at
+                while: qq < le && (raw[qq] = ' ' || raw[qq] = '\t')
+                    qq := qq + one
+                if: !(qq < le && raw[qq] = '#')
+                    if: started = one
+                        bytes_all[alen] := '\n'
+                        alen := alen + one
+                    started := one
+                    pp :size_t at
+                    while: pp < le
+                        if: raw[pp] = '"'
+                            ee :size_t pp + one
+                            okq :size_t zero
+                            brk :size_t pp
+                            while: ee < le
+                                if: raw[ee] = '"'
+                                    okq := one
+                                    brk := ee
+                                    ee := le
+                                else:
+                                    if: raw[ee] = '\\' && ee + one < le
+                                        ee := ee + two
+                                    else:
+                                        if: raw[ee] = '\\'
+                                            ee := le
+                                        else:
+                                            ee := ee + one
+                            if: okq = one
+                                bytes_all[alen] := '"'
+                                bytes_all[alen + one] := '"'
+                                alen := alen + two
+                                pp := brk + one
+                            else:
+                                bytes_all[alen] := '"'
+                                alen := alen + one
+                                pp := pp + one
+                        else:
+                            bytes_all[alen] := raw[pp]
+                            alen := alen + one
+                            pp := pp + one
+                if: le >= rc
+                    more := zero
+                else:
+                    if: raw[le] = '\r' && le + one < rc && raw[le + one] = '\n'
+                        at := le + two
+                    else:
+                        at := le + one
+            codelen[k] := alen - codeoff[k]
+            k := k + one
+        # pass 1: the heads of each file, in order; a record per head (its word and whether it is an own module); the modules in order of definition
+        nwords :size_t zero
+        nrec :size_t zero
+        ndefs :size_t zero
+        k := zero
+        while: k < nkeys
+            fs :size_t codeoff[k]
+            fe :size_t fs + codelen[k]
+            rbeg[k] := nrec
+            sp :size_t zero
+            ls :size_t fs
+            more2 :size_t one
+            while: more2 = one
+                le2 :size_t ls
+                while: le2 < fe && bytes_all[le2] != '\n'
+                    le2 := le2 + one
+                ind :size_t zero
+                while: ls + ind < le2 && bytes_all[ls + ind] = ' '
+                    ind := ind + one
+                ws :size_t ls + ind
+                we :size_t ws
+                ok2 :size_t zero
+                if: ws < le2 && ((bytes_all[ws] >= 'A' && bytes_all[ws] <= 'Z') || (bytes_all[ws] >= 'a' && bytes_all[ws] <= 'z') || bytes_all[ws] = '_')
+                    while: we < le2 && ((bytes_all[we] >= 'A' && bytes_all[we] <= 'Z') || (bytes_all[we] >= 'a' && bytes_all[we] <= 'z') || (bytes_all[we] >= '0' && bytes_all[we] <= '9') || bytes_all[we] = '_')
+                        we := we + one
+                    if: we < le2 && bytes_all[we] = ':'
+                        tl :size_t we + one
+                        while: tl < le2 && (bytes_all[tl] = ' ' || bytes_all[tl] = '\t')
+                            tl := tl + one
+                        if: tl = le2
+                            ok2 := one
+                if: ok2 = one
+                    if: nwords >= wcap || nrec >= reccap || sp >= stcap
+                        c.puts("case: too many heads")
+                        return: 2
+                    while: sp > zero && stind[sp - one] >= ind
+                        sp := sp - one
+                    wl :size_t we - ws
+                    mod :size_t zero
+                    if: (wl = 5U && c.memcmp(bytes_all + ws "const" 5U) = 0) || (wl = 7U && c.memcmp(bytes_all + ws "context" 7U) = 0) || (wl = 8U && c.memcmp(bytes_all + ws "required" 8U) = 0) || (wl = 9U && c.memcmp(bytes_all + ws "immutable" 9U) = 0) || (wl = 11U && c.memcmp(bytes_all + ws "independent" 11U) = 0) || (wl = 6U && c.memcmp(bytes_all + ws "uninit" 6U) = 0)
+                        mod := one
+                    hsh :size_t zero
+                    hi :size_t zero
+                    while: hi < wl
+                        hsh := hsh * 31U + (cast: (size_t) bytes_all[ws + hi])
+                        hi := hi + one
+                    slot :size_t hsh & (htcap - one)
+                    found :size_t zero
+                    probe :size_t one
+                    while: probe = one
+                        if: htab[slot] = zero
+                            probe := zero
+                        else:
+                            cand :size_t htab[slot] - one
+                            if: wlen[cand] = wl && c.memcmp(bytes_all + wpos[cand] bytes_all + ws wl) = 0
+                                found := cand + one
+                                probe := zero
+                            else:
+                                slot := (slot + one) & (htcap - one)
+                    if: found = zero
+                        wpos[nwords] := ws
+                        wlen[nwords] := wl
+                        htab[slot] := nwords + one
+                        nwords := nwords + one
+                        found := nwords
+                    w :size_t found - one
+                    upper :size_t zero
+                    if: bytes_all[ws] >= 'A' && bytes_all[ws] <= 'Z'
+                        upper := one
+                    allmod :size_t one
+                    si :size_t zero
+                    while: si < sp
+                        if: stmod[si] = zero
+                            allmod := zero
+                        si := si + one
+                    if: upper = one && allmod = one
+                        if: isdef[w] = zero
+                            isdef[w] := one
+                            defw[ndefs] := w
+                            defown[ndefs] := k
+                            ndefs := ndefs + one
+                        rword[nrec] := w
+                        rown[nrec] := one
+                        nrec := nrec + one
+                    else:
+                        rword[nrec] := w
+                        rown[nrec] := zero
+                        nrec := nrec + one
+                    stind[sp] := ind
+                    stmod[sp] := mod
+                    sp := sp + one
+                if: le2 >= fe
+                    more2 := zero
+                else:
+                    ls := le2 + one
+            rend[k] := nrec
+            k := k + one
+        # the closure: the first file, then the owners of the modules that the current file names (LIFO, as case_closure.py)
+        fk :size_t nkeys
+        fi :size_t zero
+        while: fi < nkeys
+            if: c.strcmp(keys + keyoff[fi] first) = 0
+                fk := fi
+            fi := fi + one
+        if: fk = nkeys
+            c.printf("%s\n" first)
+            return: 0
+        nout :size_t zero
+        sp3 :size_t zero
+        seen[fk] := one
+        outl[nout] := fk
+        nout := nout + one
+        stk[sp3] := fk
+        sp3 := sp3 + one
+        r :size_t rbeg[fk]
+        while: r < rend[fk]
+            if: rown[r] = one
+                seenw[rword[r]] := one
+            r := r + one
+        cur :size_t zero
+        cs :size_t zero
+        ce :size_t zero
+        q :size_t zero
+        e2 :size_t zero
+        d :size_t zero
+        while: sp3 > zero
+            sp3 := sp3 - one
+            cur := stk[sp3]
+            r := rbeg[cur]
+            while: r < rend[cur]
+                if: rown[r] = zero
+                    innerst[rword[r]] := cur + one
+                r := r + one
+            cs := codeoff[cur]
+            ce := cs + codelen[cur]
+            q := cs
+            while: q < ce
+                if: ((bytes_all[q] >= 'A' && bytes_all[q] <= 'Z') || (bytes_all[q] >= 'a' && bytes_all[q] <= 'z') || bytes_all[q] = '_') && (q = cs || !((bytes_all[q - one] >= 'A' && bytes_all[q - one] <= 'Z') || (bytes_all[q - one] >= 'a' && bytes_all[q - one] <= 'z') || (bytes_all[q - one] >= '0' && bytes_all[q - one] <= '9') || bytes_all[q - one] = '_'))
+                    e2 := q
+                    while: e2 < ce && ((bytes_all[e2] >= 'A' && bytes_all[e2] <= 'Z') || (bytes_all[e2] >= 'a' && bytes_all[e2] <= 'z') || (bytes_all[e2] >= '0' && bytes_all[e2] <= '9') || bytes_all[e2] = '_')
+                        e2 := e2 + one
+                    if: e2 < ce && bytes_all[e2] = '\\'
+                        nlen :size_t e2 - q
+                        hh :size_t zero
+                        hk :size_t zero
+                        while: hk < nlen
+                            hh := hh * 31U + (cast: (size_t) bytes_all[q + hk])
+                            hk := hk + one
+                        sl :size_t hh & (htcap - one)
+                        pr :size_t one
+                        while: pr = one
+                            if: htab[sl] = zero
+                                pr := zero
+                            else:
+                                cd :size_t htab[sl] - one
+                                if: wlen[cd] = nlen && c.memcmp(bytes_all + wpos[cd] bytes_all + q nlen) = 0
+                                    namest[cd] := cur + one
+                                    pr := zero
+                                else:
+                                    sl := (sl + one) & (htcap - one)
+                    q := e2
+                else:
+                    q := q + one
+            d := zero
+            while: d < ndefs
+                dw :size_t defw[d]
+                if: namest[dw] = cur + one && innerst[dw] != cur + one && seenw[dw] = zero
+                    dk :size_t defown[d]
+                    if: seen[dk] = zero
+                        seen[dk] := one
+                        outl[nout] := dk
+                        nout := nout + one
+                        stk[sp3] := dk
+                        sp3 := sp3 + one
+                        r := rbeg[dk]
+                        while: r < rend[dk]
+                            if: rown[r] = one
+                                seenw[rword[r]] := one
+                            r := r + one
+                d := d + one
+        # the answer: the taken files, sorted by strcmp, one a line
+        ob :size_t one
+        while: ob < nout
+            hv2 :size_t outl[ob]
+            jb :size_t ob
+            while: jb > zero && c.strcmp((keys + keyoff[outl[jb - one]]) (keys + keyoff[hv2])) > 0
+                outl[jb] := outl[jb - one]
+                jb := jb - one
+            outl[jb] := hv2
+            ob := ob + one
+        pb :size_t zero
+        while: pb < nout
+            c.printf("%s\n" (keys + keyoff[outl[pb]]))
+            pb := pb + one
+        return: 0
+
+# THE PATHS OF THE PACKAGES (helper A, 26 December 2026): Files\is_dir(path) is 1 where the path is a folder, and Files\is_file(path) is 1 where
+# it is a file that can be read; both are 0 otherwise. The tests of packages.sh are -d and -f: a folder is no file, so the folder is asked first
+# (on Linux a read of a folder gives an empty file, and the folder test would not show it).
+Files:
+    fpath :@char
+    return: int
+    is_dir:
+        dir :@ sys.platform\path\open_directory(fpath)
+        if: dir = 0
+            return: 0
+        sys.platform\directory\close(dir)
+        return: 1
+    is_file:
+        other :@ sys.platform\path\open_directory(fpath)
+        if: other != 0
+            sys.platform\directory\close(other)
+            return: 0
+        rc :size_t 0U
+        raw :@char sys.platform\path_out_count\read(fpath @rc)
+        if: raw = 0
+            return: 0
+        return: 1
+
+# THE ROWS OF A PACKAGE (helper A, 26 December 2026): Packages\write(pkgdir pkgname rows machine libdir) appends the rows that packages_write
+# (tools/lmx_dev/packages.sh) appends for one package, by its rules: the rows of NAME.defines first (defines, folder, libraries, include), then
+# those of NAME.sources (source), one a line, as kind, a TAB and the value. pkgdir is the package's folder as the caller takes it (cd folder
+# && pwd); rows is the rows file, appended to (an empty word for none); machine is linux, mac, win or default; libdir is the folder of the C
+# libraries (LMX_LIBRARIES), empty when unset. The rows are gathered in a buffer and appended at the end, so a refusal appends none of the
+# package's rows (packages_write appends them as it goes); the words of the refusal go to standard error and the result is 2. Whitespace is
+# isspace (the C locale), and every carriage return is removed from both files first (tr -d '\r').
+Packages:
+    pkgdir :@char
+    pkgname :@char
+    rows :@char
+    machine :@char
+    libdir :@char
+    return: int
+    write:
+        zero :size_t 0U
+        one :size_t 1U
+        two :size_t 2U
+        three :size_t 3U
+        four :size_t 4U
+        cap :size_t 16384U
+        ocap :size_t 1048576U
+        maxrows :size_t 4096U
+        place :@char c.malloc(cap)
+        tmp :@char c.malloc(cap)
+        obuf :@char c.malloc(ocap)
+        rowm :@size_t c.calloc(maxrows 8U)
+        rowk :@size_t c.calloc(maxrows 8U)
+        rowv :@size_t c.calloc(maxrows 8U)
+        rowe :@size_t c.calloc(maxrows 8U)
+        if: place = 0 || tmp = 0 || obuf = 0 || rowm = 0 || rowk = 0 || rowv = 0 || rowe = 0
+            c.fprintf(c.stderr "packages: no memory for the rows of %s\n" pkgname)
+            return: 2
+        olen :size_t zero
+        isdir :int Files\is_dir(pkgdir)
+        if: isdir = 0
+            c.fprintf(c.stderr "packages: no folder %s\n" pkgdir)
+            return: 2
+        # the machine's code: default 0, win 1, mac 2, linux 3; any other word is 4, so that no row of the file is its row
+        mcode :size_t four
+        if: c.strcmp(machine "default") = 0
+            mcode := zero
+        if: c.strcmp(machine "win") = 0
+            mcode := one
+        if: c.strcmp(machine "mac") = 0
+            mcode := two
+        if: c.strcmp(machine "linux") = 0
+            mcode := three
+        # NAME.defines: every line is a comment, a blank, or a row kind of name.kind=value; a row it cannot read is a refusal
+        pn :int c.snprintf(place cap "%s/%s.defines" pkgdir pkgname)
+        if: pn < 0 || (cast: (size_t) pn) >= cap
+            c.fprintf(c.stderr "packages: the path of %s.defines is too long\n" pkgname)
+            return: 2
+        isdef :int Files\is_file(place)
+        if: isdef != 0
+            rc :size_t zero
+            raw :@char sys.platform\path_out_count\read(place @rc)
+            if: raw = 0
+                c.fprintf(c.stderr "packages: %s.defines cannot be read\n" pkgname)
+                return: 2
+            clean :@char c.malloc(rc + one)
+            if: clean = 0
+                c.fprintf(c.stderr "packages: no memory for %s.defines\n" pkgname)
+                return: 2
+            cl :size_t zero
+            k :size_t zero
+            while: k < rc
+                if: raw[k] != '\r'
+                    clean[cl] := raw[k]
+                    cl := cl + one
+                k := k + one
+            clean[cl] := '\0'
+            rn :size_t zero
+            ls :size_t zero
+            while: ls < cl
+                le :size_t ls
+                while: le < cl && clean[le] != '\n'
+                    le := le + one
+                s :size_t ls
+                while: s < le && c.isspace((cast: (int) clean[s])) != 0
+                    s := s + one
+                if: s < le && clean[s] != '#'
+                    pdot :size_t s
+                    while: pdot < le && clean[pdot] != '.'
+                        pdot := pdot + one
+                    qeq :size_t pdot
+                    while: qeq < le && clean[qeq] != '='
+                        qeq := qeq + one
+                    bad :size_t zero
+                    rmc :size_t four
+                    rkc :size_t three
+                    if: pdot >= le || qeq >= le
+                        bad := one
+                    if: bad = zero
+                        pl :size_t pdot - s
+                        if: pl >= cap
+                            bad := one
+                        else:
+                            c.memcpy(tmp clean + s pl)
+                            tmp[pl] := '\0'
+                            if: c.strcmp(tmp "default") = 0
+                                rmc := zero
+                            if: c.strcmp(tmp "win") = 0
+                                rmc := one
+                            if: c.strcmp(tmp "mac") = 0
+                                rmc := two
+                            if: c.strcmp(tmp "linux") = 0
+                                rmc := three
+                            if: rmc = four
+                                bad := one
+                    if: bad = zero
+                        kl :size_t qeq - pdot - one
+                        if: kl >= cap
+                            bad := one
+                        else:
+                            c.memcpy(tmp clean + pdot + one kl)
+                            tmp[kl] := '\0'
+                            if: c.strcmp(tmp "defines") = 0
+                                rkc := zero
+                            if: c.strcmp(tmp "libraries") = 0
+                                rkc := one
+                            if: c.strcmp(tmp "include") = 0
+                                rkc := two
+                            if: rkc = three
+                                bad := one
+                    if: bad != zero
+                        ll :size_t le - s
+                        c.fprintf(c.stderr "packages: %s.defines: a row it cannot read: %.*s\n" pkgname (cast: (int) ll) clean + s)
+                        return: 2
+                    if: rn >= maxrows
+                        c.fprintf(c.stderr "packages: %s.defines has more rows than the case takes\n" pkgname)
+                        return: 2
+                    vs :size_t qeq + one
+                    ve :size_t le
+                    while: ve > vs && c.isspace((cast: (int) clean[ve - one])) != 0
+                        ve := ve - one
+                    rowm[rn] := rmc
+                    rowk[rn] := rkc
+                    rowv[rn] := vs
+                    rowe[rn] := ve
+                    rn := rn + one
+                ls := le + one
+            # the chosen row: the machine's, when the file has one of its rows; else default's
+            chosen :size_t zero
+            k2 :size_t zero
+            while: k2 < rn
+                if: mcode != zero && rowm[k2] = mcode
+                    chosen := mcode
+                k2 := k2 + one
+            # defines: one row of the chosen machine at most; its value is written when it is not empty
+            dc :size_t zero
+            dh :size_t zero
+            k2 := zero
+            while: k2 < rn
+                if: rowm[k2] = chosen && rowk[k2] = zero
+                    dc := dc + one
+                    dh := k2
+                k2 := k2 + one
+            if: dc > one
+                c.fprintf(c.stderr "packages: %s.defines has more than one defines row for one machine\n" pkgname)
+                return: 2
+            if: dc = one && rowe[dh] > rowv[dh]
+                dr :int c.snprintf(obuf + olen ocap - olen "defines\t%.*s\n" (cast: (int) (rowe[dh] - rowv[dh])) clean + rowv[dh])
+                if: dr < 0 || (cast: (size_t) dr) >= ocap - olen
+                    c.fprintf(c.stderr "packages: the rows of %s are too many\n" pkgname)
+                    return: 2
+                olen := olen + (cast: (size_t) dr)
+            # libraries: one row of the chosen machine at most; each name is a file-less name, and the folder row comes once, before the
+            # first name that has its .def beside the package
+            lc :size_t zero
+            lh :size_t zero
+            k2 := zero
+            while: k2 < rn
+                if: rowm[k2] = chosen && rowk[k2] = one
+                    lc := lc + one
+                    lh := k2
+                k2 := k2 + one
+            if: lc > one
+                c.fprintf(c.stderr "packages: %s.defines has more than one libraries row for one machine\n" pkgname)
+                return: 2
+            if: lc = one && rowe[lh] > rowv[lh]
+                folder_row :size_t zero
+                w :size_t rowv[lh]
+                wlim :size_t rowe[lh]
+                while: w < wlim
+                    if: c.isspace((cast: (int) clean[w])) != 0
+                        w := w + one
+                    else:
+                        we3 :size_t w
+                        while: we3 < wlim && c.isspace((cast: (int) clean[we3])) = 0
+                            we3 := we3 + one
+                        wl :size_t we3 - w
+                        q :size_t w
+                        while: q < we3
+                            if: clean[q] = '/' || clean[q] = '\\'
+                                c.fprintf(c.stderr "packages: a library is a name, not a path: %.*s\n" (cast: (int) wl) clean + w)
+                                return: 2
+                            q := q + one
+                        dn :int c.snprintf(place cap "%s/%.*s.def" pkgdir (cast: (int) wl) clean + w)
+                        if: dn < 0 || (cast: (size_t) dn) >= cap
+                            c.fprintf(c.stderr "packages: a library path of %s is too long\n" pkgname)
+                            return: 2
+                        isdl :int Files\is_file(place)
+                        if: isdl != 0 && folder_row = zero
+                            fr :int c.snprintf(obuf + olen ocap - olen "folder\t%s\n" pkgdir)
+                            if: fr < 0 || (cast: (size_t) fr) >= ocap - olen
+                                c.fprintf(c.stderr "packages: the rows of %s are too many\n" pkgname)
+                                return: 2
+                            olen := olen + (cast: (size_t) fr)
+                            folder_row := one
+                        lr :int c.snprintf(obuf + olen ocap - olen "libraries\t%.*s\n" (cast: (int) wl) clean + w)
+                        if: lr < 0 || (cast: (size_t) lr) >= ocap - olen
+                            c.fprintf(c.stderr "packages: the rows of %s are too many\n" pkgname)
+                            return: 2
+                        olen := olen + (cast: (size_t) lr)
+                        w := we3
+            # includes: the rows of default, and those of the chosen row, in the file's order; a value seen before is not taken again
+            k2 := zero
+            while: k2 < rn
+                if: rowk[k2] = two && (rowm[k2] = zero || rowm[k2] = chosen)
+                    dup :size_t zero
+                    kl2 :size_t rowe[k2] - rowv[k2]
+                    k3 :size_t zero
+                    while: k3 < k2
+                        if: rowk[k3] = two && (rowm[k3] = zero || rowm[k3] = chosen)
+                            kl3 :size_t rowe[k3] - rowv[k3]
+                            if: kl3 = kl2 && c.memcmp(clean + rowv[k3] clean + rowv[k2] kl2) = 0
+                                dup := one
+                        k3 := k3 + one
+                    if: dup = zero
+                        w5 :size_t rowv[k2]
+                        wlim5 :size_t rowe[k2]
+                        while: w5 < wlim5
+                            if: c.isspace((cast: (int) clean[w5])) != 0
+                                w5 := w5 + one
+                            else:
+                                we5 :size_t w5
+                                while: we5 < wlim5 && c.isspace((cast: (int) clean[we5])) = 0
+                                    we5 := we5 + one
+                                wl5 :size_t we5 - w5
+                                pe :int 0
+                                if: clean[w5] = '.' && wl5 >= two && clean[w5 + one] = '/'
+                                    pe := c.snprintf(place cap "%s/%.*s" pkgdir (cast: (int) (wl5 - two)) clean + w5 + two)
+                                else:
+                                    if: libdir[0] = '\0'
+                                        c.fprintf(c.stderr "packages: %s.defines names %.*s, and LMX_LIBRARIES is not set\n" pkgname (cast: (int) wl5) clean + w5)
+                                        return: 2
+                                    pe := c.snprintf(place cap "%s/%.*s" libdir (cast: (int) wl5) clean + w5)
+                                if: pe < 0 || (cast: (size_t) pe) >= cap
+                                    c.fprintf(c.stderr "packages: a path of %s is too long\n" pkgname)
+                                    return: 2
+                                isdi :int Files\is_dir(place)
+                                if: isdi = 0
+                                    c.fprintf(c.stderr "packages: %s.defines names the folder %s, which is not there\n" pkgname place)
+                                    return: 2
+                                ip :int c.snprintf(obuf + olen ocap - olen "include\t%s\n" place)
+                                if: ip < 0 || (cast: (size_t) ip) >= ocap - olen
+                                    c.fprintf(c.stderr "packages: the rows of %s are too many\n" pkgname)
+                                    return: 2
+                                olen := olen + (cast: (size_t) ip)
+                                w5 := we5
+                k2 := k2 + one
+        # NAME.sources: one C file a line; a comment (after the blanks) and a blank line are nothing; the words are files of the package
+        # or, with no ./, of the folder of the C libraries
+        sn :int c.snprintf(place cap "%s/%s.sources" pkgdir pkgname)
+        if: sn < 0 || (cast: (size_t) sn) >= cap
+            c.fprintf(c.stderr "packages: the path of %s.sources is too long\n" pkgname)
+            return: 2
+        issrc :int Files\is_file(place)
+        if: issrc != 0
+            rc2 :size_t zero
+            raw2 :@char sys.platform\path_out_count\read(place @rc2)
+            if: raw2 = 0
+                c.fprintf(c.stderr "packages: %s.sources cannot be read\n" pkgname)
+                return: 2
+            clean2 :@char c.malloc(rc2 + one)
+            if: clean2 = 0
+                c.fprintf(c.stderr "packages: no memory for %s.sources\n" pkgname)
+                return: 2
+            cl2 :size_t zero
+            k4 :size_t zero
+            while: k4 < rc2
+                if: raw2[k4] != '\r'
+                    clean2[cl2] := raw2[k4]
+                    cl2 := cl2 + one
+                k4 := k4 + one
+            clean2[cl2] := '\0'
+            ls2 :size_t zero
+            while: ls2 < cl2
+                le2 :size_t ls2
+                while: le2 < cl2 && clean2[le2] != '\n'
+                    le2 := le2 + one
+                s2 :size_t ls2
+                while: s2 < le2 && c.isspace((cast: (int) clean2[s2])) != 0
+                    s2 := s2 + one
+                e2 :size_t le2
+                while: e2 > s2 && c.isspace((cast: (int) clean2[e2 - one])) != 0
+                    e2 := e2 - one
+                if: s2 < e2 && clean2[s2] != '#'
+                    w2 :size_t s2
+                    while: w2 < e2
+                        if: c.isspace((cast: (int) clean2[w2])) != 0
+                            w2 := w2 + one
+                        else:
+                            we4 :size_t w2
+                            while: we4 < e2 && c.isspace((cast: (int) clean2[we4])) = 0
+                                we4 := we4 + one
+                            wl2 :size_t we4 - w2
+                            ps2 :int 0
+                            if: clean2[w2] = '.' && wl2 >= two && clean2[w2 + one] = '/'
+                                ps2 := c.snprintf(place cap "%s/%.*s" pkgdir (cast: (int) (wl2 - two)) clean2 + w2 + two)
+                            else:
+                                if: libdir[0] = '\0'
+                                    c.fprintf(c.stderr "packages: %s.sources names %.*s, and LMX_LIBRARIES is not set\n" pkgname (cast: (int) wl2) clean2 + w2)
+                                    return: 2
+                                ps2 := c.snprintf(place cap "%s/%.*s" libdir (cast: (int) wl2) clean2 + w2)
+                            if: ps2 < 0 || (cast: (size_t) ps2) >= cap
+                                c.fprintf(c.stderr "packages: a path of %s is too long\n" pkgname)
+                                return: 2
+                            isf2 :int Files\is_file(place)
+                            if: isf2 = 0
+                                c.fprintf(c.stderr "packages: %s.sources names the file %s, which is not there\n" pkgname place)
+                                return: 2
+                            sr :int c.snprintf(obuf + olen ocap - olen "source\t%s\n" place)
+                            if: sr < 0 || (cast: (size_t) sr) >= ocap - olen
+                                c.fprintf(c.stderr "packages: the rows of %s are too many\n" pkgname)
+                                return: 2
+                            olen := olen + (cast: (size_t) sr)
+                            w2 := we4
+                ls2 := le2 + one
+        # the rows are appended to the rows file, which the caller names (the rows of a package with none is no file)
+        if: olen > zero
+            if: rows[0] = '\0'
+                c.fprintf(c.stderr "packages: %s has rows, and the case gives no rows file (-)\n" pkgname)
+                return: 2
+            out :@ c.fopen(rows "a")
+            if: out = 0
+                c.fprintf(c.stderr "packages: the rows file %s cannot be opened for appending\n" rows)
+                return: 2
+            c.fwrite(obuf one olen out)
+            c.fclose(out)
+        return: 0
+
+# THE FOLDER OF A PACKAGE, AS cd folder && pwd GIVES IT (helper A, 26 December 2026): Canon\canonical(cpath) returns the absolute path that
+# packages_write takes for the folder: a relative one is joined to the working folder, and its . and .. parts, its repeated slashes and its
+# trailing slash are removed in the text, as the logical pwd of a cd does (a symbolic link is not followed). The folder need not exist (the
+# caller tests it); the result is 0 where the working folder cannot be read.
+Canon:
+    cpath :@char
+    return: @char
+    canonical:
+        zero :size_t 0U
+        one :size_t 1U
+        two :size_t 2U
+        cap :size_t 16384U
+        full :@char c.malloc(cap)
+        out :@char c.malloc(cap)
+        cwd :@char c.malloc(cap)
+        if: full = 0 || out = 0 || cwd = 0
+            return: 0
+        if: cpath[0] = '/'
+            c.snprintf(full cap "%s" cpath)
+        else:
+            if: c.getcwd(cwd cap) = 0
+                return: 0
+            c.snprintf(full cap "%s/%s" cwd cpath)
+        fl :size_t c.strlen(full)
+        ol :size_t zero
+        p :size_t zero
+        while: p < fl
+            if: full[p] = '/'
+                p := p + one
+            else:
+                e :size_t p
+                while: e < fl && full[e] != '/'
+                    e := e + one
+                clen :size_t e - p
+                skip :size_t zero
+                if: clen = zero || (clen = one && full[p] = '.')
+                    skip := one
+                if: skip = zero && clen = two && full[p] = '.' && full[p + one] = '.'
+                    while: ol > zero && out[ol - one] != '/'
+                        ol := ol - one
+                    if: ol > zero
+                        ol := ol - one
+                    skip := one
+                if: skip = zero
+                    out[ol] := '/'
+                    c.memcpy(out + ol + one full + p clen)
+                    ol := ol + one + clen
+                p := e
+        if: ol = zero
+            out[0] := '/'
+            ol := one
+        out[ol] := '\0'
+        return: out

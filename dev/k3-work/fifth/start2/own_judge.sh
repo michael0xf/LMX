@@ -24,6 +24,8 @@ asked=0; wrong=0
 if [ -f "$cases" ]; then
     while IFS="$(printf '\t')" read -r name file entry expected note; do
         note=$(printf '%s' "$note" | tr -d '\r')
+        # a row that builds with packages says them first (the driver reads them there): the class is asked behind them
+        case $note in "packages: "*";"*) note=${note#*;}; note=${note# } ;; esac
         case $note in whole:*) want=whole ;; own:*) want=own ;; *) continue ;; esac
         awk -F'\t' -v n="$name" '$1 == n { found = 1 } END { exit !found }' "$out/results.tsv" || continue
         asked=$((asked + 1))

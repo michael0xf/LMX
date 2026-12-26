@@ -1,0 +1,7 @@
+    privateBranch:
+        args :@c.cJSON
+        id :@char
+        mount :@c.cJSON
+        return: @c.cJSON
+        invoke:
+            return: MixWire.error\make("denied" 0)

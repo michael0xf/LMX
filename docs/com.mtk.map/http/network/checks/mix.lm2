@@ -108,6 +108,14 @@ MixTest:
                 return: 0
             env :@c.cJSON c.cJSON_CreateObject()
             State\owner := env
+            branch :@char string\get(fixture "branch")
+            if: branch != 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+                c.cJSON_AddStringToObject(env "LMX_WWM_BIND" "127.0.0.1")
+                c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" branch)
+                c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("root"))
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "root=EEEEEEEEEEEEEEEEEEEEEEEE")
+                return: owner\start()
             stream :@char string\get(fixture "stream")
             if: stream != 0
                 if: c.strlen(stream) >= 24U || stream[0] = 0
@@ -192,6 +200,10 @@ MixTest:
                     return: 0
                 return: check.dialog\json(1 msg 60000)
             tokenValue :@char token\get(actor)
+            status :int 200
+            if: c.strcmp(actor "invalid") = 0
+                tokenValue := "AAAAAAAAAAAAAAAAAAAAAAAAx"
+                status := 403
             if: tokenValue = 0
                 return: 0
             params :@c.cJSON c.cJSON_Duplicate(msg 1)
@@ -212,10 +224,19 @@ MixTest:
             port :int State\port
             if: c.strcmp(actor "desk") = 0
                 port := State\desk
-            result :@char check.http\post(port "/wwm" tokenValue "application/lmx" body 200)
+            result :@char check.http\post(port "/wwm" tokenValue "application/lmx" body status)
             c.free(body)
             if: result = 0
                 return: 0
+            if: status = 403
+                visible :int c.strstr(result "cells") != 0
+                c.free(result)
+                if: visible
+                    c.fprintf(c.stderr "A denied request exposed cells.\n")
+                    return: 0
+                refusal :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddNumberToObject(refusal "status" status)
+                return: refusal
             answer :@c.cJSON packet\decode(result id)
             c.free(result)
             return: answer

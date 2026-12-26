@@ -7,7 +7,31 @@ from subprocess import DEVNULL, PIPE, Popen, TimeoutExpired, run
 from tempfile import TemporaryDirectory, TemporaryFile
 import sys
 
-from business.check import call
+from http.client import HTTPConnection
+import json
+
+
+def call(port, token, key, op, *, denied=False, **fields):
+    args = json.dumps(dict(op=op, **fields), separators=(',', ':'))
+    literal = json.dumps(args).replace('{', r'\173')
+    message = (f'message:\n    id: "{key}"\n    expression:\n'
+               f'        wwm:\n            paramsJson: {literal}\n')
+    link = HTTPConnection('127.0.0.1', port, timeout=15)
+    try:
+        link.request('POST', '/wwm', message, {'Content-Type': 'application/lmx',
+                                               'Authorization': 'Bearer ' + token})
+        reply = link.getresponse()
+        body = reply.read().decode()
+        if denied:
+            assert reply.status == 403 and 'cells' not in body
+            return
+        assert reply.status == 200, (op, reply.status, body)
+        prefix = (f'message:\n    correlation: "{key}"\n    expression:\n'
+                  f'        result:\n            json: ')
+        assert body.startswith(prefix)
+        return json.loads(json.loads(body[len(prefix):].replace(r'\173', '{')))
+    finally:
+        link.close()
 
 
 @contextmanager

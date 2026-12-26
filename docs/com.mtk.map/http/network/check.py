@@ -9,7 +9,7 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
-from business.check import call
+from check_restart import call
 from test_keys import client_exe
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared/secure/tests'))
 from network import Cluster as Secure

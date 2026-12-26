@@ -1,0 +1,8 @@
+include: "<check_pty.h>"
+
+ConnectProbe:
+    start:
+        return: int
+        run:
+            addr :c.CheckLocalAddress sys.c\zero(c.CheckLocalAddress)
+            return: c.connect(-1 (cast: (@c.CheckAddress) @addr) sizeof(addr))

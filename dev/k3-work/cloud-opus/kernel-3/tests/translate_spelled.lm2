@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# A selected Structure that calls the kernel: the prototypes of the methods it reaches spell records of the layout (`asked :@CellAsked` of Graph\cell_asked), and the
+# unit declares every record that it spells. On 222 the unit left out those that only a header spelled, and its own reader refused the type word.
+TranslateSpelled:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    import: @layout\n    placed:\n        slot :@@\n        return: int\n        kind:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: Printer\\arena_place\\field(arena slot)\n    ---\nProbe\\placed\\kind(0)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U
+            items :@@ (cast: (@@) answer\errors\storage)
+            row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+            Platform\text\line(Tool\word\text(row\rule))
+            return: 3
+        if: answer\l1 = 0
+            return: 4
+        return: 0

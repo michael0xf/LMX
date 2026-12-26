@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# A form that the machine code generator does not write is refused by its name and the method's (fault 15), and every method of the unit that holds one is told: `both`
+# holds such a form after its call, `second` holds another, `third` holds none.
+SljitSaid:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@LowerText LowerOut\to_ref_text\new()
+        said :@LowerText LowerOut\to_ref_text\new()
+        if: source = 0 || said = 0
+            return: 1
+        second :@char L1CName\name(0, 0U, 0U, "Probe\\g\\second", 14U)
+        third :@char L1CName\name(0, 0U, 0U, "Probe\\g\\third", 13U)
+        LowerOut\text_word_to_int\add(source "Probe:\n    g:\n        a :int\n        return: int\n        both:\n            b :int ")
+        LowerOut\text_word_to_int\add(source second)
+        LowerOut\text_word_to_int\add(source "(a) + ")
+        LowerOut\text_word_to_int\add(source third)
+        LowerOut\text_word_to_int\add(source "(a)\n            strange: b\n            return: b\n        second:\n            return: unheard(a)\n        third:\n            return: a\n")
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source\bytes source\used))
+        lowered :@KernelLmx sys.fromLmx(arena text)
+        if: lowered = 0
+            return: 2
+        fault :int 0
+        code :@ SljitUnit\compile_words\made(lowered "Probe\\g\\both" @fault said)
+        if: code != 0 || fault != 15
+            return: 3
+        LowerOut\text_char_to_int\put(said 0)
+        if: c.strcmp(said\bytes "a form is not written yet: strange in Probe\\g\\both\na form is not written yet: unheard in Probe\\g\\second\n") != 0
+            Platform\text\line(said\bytes)
+            return: 4
+        LowerOut\text_to_int\release(said)
+        LowerOut\text_to_int\release(source)
+        return: 0

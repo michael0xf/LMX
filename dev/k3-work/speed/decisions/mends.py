@@ -44,3 +44,6 @@ for a, anchor in (("choose-takes-the-sequence-of-full-types", "choose-type-branc
 book("names-are-restricted-only-where-compiled", G % "identifiers" + ".")
 items["choose-takes-the-sequence-of-full-types"] = items["choose-takes-the-sequence-of-full-types"].rstrip() + "\n**В договоре.** docs/spec/CORE.md:19.\n"
 foot["gone"].append(("type-with-expressions-is-a-template", "решение от 12 декабря отменено редизайном 14 декабря (01-LMX-rules.ru.md:134: замена выражений в голове на `e0`, `e1`, `n0` отменена; грамматика :951); запись `2026-12-12-type-counts-template-structure.md` — пункт `pointer-depth-is-always-known`"))
+# the third letter: the contract places of the two graph items
+items["graph-tool-serves-the-kernel-start"] = items["graph-tool-serves-the-kernel-start"].replace("**В договоре.** нет.", "**В договоре.** docs/spec/CORE.md:821; docs/spec/kernel-implementation.en.md:153.")
+items["builder-computes-static-addresses"] = items["builder-computes-static-addresses"].rstrip() + "\n**В договоре.** нет.\n"

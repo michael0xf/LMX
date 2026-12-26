@@ -12,7 +12,6 @@ SumRange:
             i += 1
         return: total
 BOOK_SEQ5383_SUMRANGE:
-    import: @layout
     return: int
     run:
         return: SumRange\run()

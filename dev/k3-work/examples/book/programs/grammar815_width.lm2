@@ -10,7 +10,6 @@ Calculation:
     run:
         return: 2 * Area + 5
 Probe:
-    import: @layout
     return: int
     run:
         return: Calculation\run()

@@ -7,7 +7,6 @@ SumContext:
     sum:
         return: lhs + rhs
 BOOK_GUIDE487_SUMCONTEXT:
-    import: @layout
     return: int
     run:
         return: SumContext\sum(2, 3)

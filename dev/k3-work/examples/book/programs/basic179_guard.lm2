@@ -5,7 +5,6 @@ Guard:
     accepts:
         return: d != 0 && 12 / d > 2
 Probe:
-    import: @layout
     return: int
     run:
         return: Guard\accepts(0)

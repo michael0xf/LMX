@@ -10,7 +10,6 @@ Shared:
         read(8)
         return: x
 BOOK_GUIDE657_SHARED:
-    import: @layout
     return: int
     run:
         return: Shared\update()

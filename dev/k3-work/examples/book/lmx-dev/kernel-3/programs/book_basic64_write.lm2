@@ -9,7 +9,6 @@ Write:
         p@ := 7
         return: x
 BOOK_BASIC64_WRITE:
-    import: @layout
     return: int
     run:
         return: Write\run()

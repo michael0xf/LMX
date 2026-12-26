@@ -8,7 +8,6 @@ OneBranch:
         value :int (n = 0 ? 7 : 42 / n)
         return: value
 BOOK_GUIDE293_ONEBRANCH:
-    import: @layout
     return: int
     run:
         return: OneBranch\run()

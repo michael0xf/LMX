@@ -6,7 +6,6 @@ FrameOffset:
         elapsed :int 125
         return: elapsed % period
 Probe:
-    import: @layout
     return: int
     run:
         return: FrameOffset\run()

@@ -7,7 +7,6 @@ Producer:
     make:
         return: @S
 Probe:
-    import: @layout
     return: int
     run:
         return: 10 * Producer\make()

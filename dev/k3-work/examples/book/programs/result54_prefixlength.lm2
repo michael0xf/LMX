@@ -8,7 +8,6 @@ PrefixLength:
             i += 1
         return: i
 Probe:
-    import: @layout
     return: int
     run:
         return: PrefixLength\run()

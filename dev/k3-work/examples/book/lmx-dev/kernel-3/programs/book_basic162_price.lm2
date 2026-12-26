@@ -7,7 +7,6 @@ Price:
         member :int 1
         return: (member = 1) ? 2 : 10
 BOOK_BASIC162_PRICE:
-    import: @layout
     return: int
     run:
         return: Price\run()

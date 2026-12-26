@@ -5,7 +5,6 @@ A:
 B:
     y :int 7
 Probe:
-    import: @layout
     return: int
     run:
         value :@A (merge(@A @B))

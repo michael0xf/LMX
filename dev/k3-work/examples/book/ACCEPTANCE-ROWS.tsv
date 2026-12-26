@@ -1,20 +1,20 @@
-book_call132_default	book_call132_default.lm2	BOOK_CALL132_DEFAULT\run	14	examples: the block of the book, the answer its text tells
-book_g0596_01b	book_g0596_01b.lm2	BOOK_G0596_01B\run	3	examples: all cells count in length (the author, 26 December)
-book_g0690_01a	book_g0690_01a.lm2	BOOK_G0690_01A\run	2	examples: all cells count in length (the author, 26 December)
-book_grammar815_width	book_grammar815_width.lm2	BOOK_GRAMMAR815_WIDTH\run	85	examples: the block of the book, the answer its text tells
-book_guide1066_pointrefs	book_guide1066_pointrefs.lm2	BOOK_GUIDE1066_POINTREFS\run	85	examples: the block of the book, the answer its text tells
-book_guide1324_headerprobe	book_guide1324_headerprobe.lm2	BOOK_GUIDE1324_HEADERPROBE\run	2	examples: the block of the book, the answer its text tells
-book_guide293_onebranch	book_guide293_onebranch.lm2	BOOK_GUIDE293_ONEBRANCH\run	7	examples: the block of the book, the answer its text tells
-book_guide323_windowpixel	book_guide323_windowpixel.lm2	BOOK_GUIDE323_WINDOWPIXEL\run	1	examples: the block of the book, the answer its text tells
-book_guide462_advanceindex	book_guide462_advanceindex.lm2	BOOK_GUIDE462_ADVANCEINDEX\run	123	examples: the block of the book, the answer its text tells
-book_guide487_sumcontext	book_guide487_sumcontext.lm2	BOOK_GUIDE487_SUMCONTEXT\run	5	examples: the block of the book, the answer its text tells
-book_guide610_decimalpair	book_guide610_decimalpair.lm2	BOOK_GUIDE610_DECIMALPAIR\run	74	examples: the block of the book, the answer its text tells
-book_guide657_shared	book_guide657_shared.lm2	BOOK_GUIDE657_SHARED\run	1	examples: the block of the book, the answer its text tells
-book_guide721_codegraph	book_guide721_codegraph.lm2	BOOK_GUIDE721_CODEGRAPH\run	95	examples: the block of the book, the answer its text tells
-book_image24_dispatchsize	book_image24_dispatchsize.lm2	BOOK_IMAGE24_DISPATCHSIZE\run	16	examples: the block of the book, the answer its text tells
-book_math6381_frameoffset	book_math6381_frameoffset.lm2	BOOK_MATH6381_FRAMEOFFSET\run	5	examples: the block of the book, the answer its text tells
-book_math6431_advance	book_math6431_advance.lm2	BOOK_MATH6431_ADVANCE\run	35	examples: the block of the book, the answer its text tells
-book_result54_prefixlength	book_result54_prefixlength.lm2	BOOK_RESULT54_PREFIXLENGTH\run	1	examples: the block of the book, the answer its text tells
-book_seq5369_find	book_seq5369_find.lm2	BOOK_SEQ5369_FIND\run	9	examples: the block of the book, the answer its text tells
-book_seq5383_sumrange	book_seq5383_sumrange.lm2	BOOK_SEQ5383_SUMRANGE\run	50	examples: the block of the book, the answer its text tells
-book_sys98_countervalue	book_sys98_countervalue.lm2	BOOK_SYS98_COUNTERVALUE\run	1	examples: the block of the book, the answer its text tells
+book_call132_default	../programs/book_call132_default.lm2	BOOK_CALL132_DEFAULT\run	14	examples: the block of the book, the answer its text tells
+book_g0596_01b	../programs/book_g0596_01b.lm2	BOOK_G0596_01B\run	3	examples: all cells count in length (the author, 26 December)
+book_g0690_01a	../programs/book_g0690_01a.lm2	BOOK_G0690_01A\run	2	examples: all cells count in length (the author, 26 December)
+book_grammar815_width	../programs/book_grammar815_width.lm2	BOOK_GRAMMAR815_WIDTH\run	85	examples: the block of the book, the answer its text tells
+book_guide1066_pointrefs	../programs/book_guide1066_pointrefs.lm2	BOOK_GUIDE1066_POINTREFS\run	85	examples: the block of the book, the answer its text tells
+book_guide1324_headerprobe	../programs/book_guide1324_headerprobe.lm2	BOOK_GUIDE1324_HEADERPROBE\run	2	examples: the block of the book, the answer its text tells
+book_guide293_onebranch	../programs/book_guide293_onebranch.lm2	BOOK_GUIDE293_ONEBRANCH\run	7	examples: the block of the book, the answer its text tells
+book_guide323_windowpixel	../programs/book_guide323_windowpixel.lm2	BOOK_GUIDE323_WINDOWPIXEL\run	1	examples: the block of the book, the answer its text tells
+book_guide462_advanceindex	../programs/book_guide462_advanceindex.lm2	BOOK_GUIDE462_ADVANCEINDEX\run	123	examples: the block of the book, the answer its text tells
+book_guide487_sumcontext	../programs/book_guide487_sumcontext.lm2	BOOK_GUIDE487_SUMCONTEXT\run	5	examples: the block of the book, the answer its text tells
+book_guide610_decimalpair	../programs/book_guide610_decimalpair.lm2	BOOK_GUIDE610_DECIMALPAIR\run	74	examples: the block of the book, the answer its text tells
+book_guide657_shared	../programs/book_guide657_shared.lm2	BOOK_GUIDE657_SHARED\run	1	examples: the block of the book, the answer its text tells
+book_guide721_codegraph	../programs/book_guide721_codegraph.lm2	BOOK_GUIDE721_CODEGRAPH\run	95	examples: the block of the book, the answer its text tells
+book_image24_dispatchsize	../programs/book_image24_dispatchsize.lm2	BOOK_IMAGE24_DISPATCHSIZE\run	16	examples: the block of the book, the answer its text tells
+book_math6381_frameoffset	../programs/book_math6381_frameoffset.lm2	BOOK_MATH6381_FRAMEOFFSET\run	5	examples: the block of the book, the answer its text tells
+book_math6431_advance	../programs/book_math6431_advance.lm2	BOOK_MATH6431_ADVANCE\run	35	examples: the block of the book, the answer its text tells
+book_result54_prefixlength	../programs/book_result54_prefixlength.lm2	BOOK_RESULT54_PREFIXLENGTH\run	1	examples: the block of the book, the answer its text tells
+book_seq5369_find	../programs/book_seq5369_find.lm2	BOOK_SEQ5369_FIND\run	9	examples: the block of the book, the answer its text tells
+book_seq5383_sumrange	../programs/book_seq5383_sumrange.lm2	BOOK_SEQ5383_SUMRANGE\run	50	examples: the block of the book, the answer its text tells
+book_sys98_countervalue	../programs/book_sys98_countervalue.lm2	BOOK_SYS98_COUNTERVALUE\run	1	examples: the block of the book, the answer its text tells

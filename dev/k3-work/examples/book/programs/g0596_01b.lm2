@@ -4,7 +4,6 @@ Doc:
     # продолжение
     second: 2
 Probe:
-    import: @layout
     return: int
     run:
         return: (cast: (int) length(@Doc))

@@ -11,7 +11,6 @@ PointRefs:
         p@ := 5
         return: q@ * 10 + p@
 Probe:
-    import: @layout
     return: int
     run:
         return: PointRefs\run()

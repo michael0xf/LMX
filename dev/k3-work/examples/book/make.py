@@ -59,6 +59,6 @@ SAID = {'sem1476_coordinateprobe': 4797}
 for name, (blocks, answer, run) in PROGRAMS.items():
     where = ' and '.join('%s:%d' % b for b in blocks)
     body = '\n'.join(block(*b) for b in blocks)
-    text = '# book_%s: %s, the answer of the text is %s\n%s\nProbe:\n    import: @layout\n    return: int\n    run:\n%s\n' % (name, where, SAID.get(name, answer), body, '\n'.join('        ' + l for l in run))
+    text = '# book_%s: %s, the answer of the text is %s\n%s\nProbe:\n    return: int\n    run:\n%s\n' % (name, where, SAID.get(name, answer), body, '\n'.join('        ' + l for l in run))
     (here / 'programs' / (name + '.lm2')).write_text(text)
     print(name)

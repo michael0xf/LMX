@@ -7,7 +7,6 @@ Guard:
     accepts:
         return: d != 0 && 12 / d > 2
 BOOK_BASIC179_GUARD:
-    import: @layout
     return: int
     run:
         return: Guard\accepts(0)

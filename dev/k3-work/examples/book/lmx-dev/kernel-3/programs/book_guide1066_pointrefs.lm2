@@ -13,7 +13,6 @@ PointRefs:
         p@ := 5
         return: q@ * 10 + p@
 BOOK_GUIDE1066_POINTREFS:
-    import: @layout
     return: int
     run:
         return: PointRefs\run()

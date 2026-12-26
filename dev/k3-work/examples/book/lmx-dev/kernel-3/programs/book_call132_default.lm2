@@ -13,7 +13,6 @@ ScaleBy:
     run:
         return: Default\multiply(7) + Default\multiply(factor := 0, value := 7)
 BOOK_CALL132_DEFAULT:
-    import: @layout
     return: int
     run:
         return: ScaleBy\run()

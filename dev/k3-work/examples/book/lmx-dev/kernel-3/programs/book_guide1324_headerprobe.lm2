@@ -10,7 +10,6 @@ HeaderProbe:
     count:
         return: length(@Data)
 BOOK_GUIDE1324_HEADERPROBE:
-    import: @layout
     return: int
     run:
         return: HeaderProbe\count()

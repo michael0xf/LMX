@@ -8,7 +8,6 @@ Shared:
         read(8)
         return: x
 Probe:
-    import: @layout
     return: int
     run:
         return: Shared\update()

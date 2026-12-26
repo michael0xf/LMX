@@ -6,7 +6,6 @@ CounterValue:
     read:
         return: present ? count : 42
 Probe:
-    import: @layout
     return: int
     run:
         zero :int CounterValue\read(1 0)

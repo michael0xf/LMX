@@ -4,7 +4,6 @@ Item:
 Mark:
     role :int 1
 Probe:
-    import: @layout
     return: int
     run:
         p :@Item @Item

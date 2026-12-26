@@ -1,4 +1,4 @@
-book_basic162_price	book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	2	examples: the block of the book, the answer its text tells
-book_basic179_guard	book_basic179_guard.lm2	BOOK_BASIC179_GUARD\run	0	examples: the block of the book, the answer its text tells
-book_basic64_write	book_basic64_write.lm2	BOOK_BASIC64_WRITE\run	7	examples: the block of the book, the answer its text tells
+book_basic162_price	../programs/book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	2	examples: the block of the book, the answer its text tells
+book_basic179_guard	../programs/book_basic179_guard.lm2	BOOK_BASIC179_GUARD\run	0	examples: the block of the book, the answer its text tells
+book_basic64_write	../programs/book_basic64_write.lm2	BOOK_BASIC64_WRITE\run	7	examples: the block of the book, the answer its text tells
 interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter

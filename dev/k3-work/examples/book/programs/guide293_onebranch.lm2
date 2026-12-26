@@ -6,7 +6,6 @@ OneBranch:
         value :int (n = 0 ? 7 : 42 / n)
         return: value
 Probe:
-    import: @layout
     return: int
     run:
         return: OneBranch\run()

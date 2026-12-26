@@ -5,7 +5,6 @@ Find:
         squares :[]int [1 4 9 16 25]
         return: squares[2]
 Probe:
-    import: @layout
     return: int
     run:
         return: Find\run()

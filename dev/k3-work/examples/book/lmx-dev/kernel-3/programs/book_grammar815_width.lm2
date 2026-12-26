@@ -12,7 +12,6 @@ Calculation:
     run:
         return: 2 * Area + 5
 BOOK_GRAMMAR815_WIDTH:
-    import: @layout
     return: int
     run:
         return: Calculation\run()

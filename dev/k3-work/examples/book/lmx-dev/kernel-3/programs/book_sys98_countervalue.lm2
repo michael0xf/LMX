@@ -8,7 +8,6 @@ CounterValue:
     read:
         return: present ? count : 42
 BOOK_SYS98_COUNTERVALUE:
-    import: @layout
     return: int
     run:
         zero :int CounterValue\read(1 0)

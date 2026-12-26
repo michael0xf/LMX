@@ -9,7 +9,6 @@ CodeGraph:
         sourceValue :int readSource()
         return: local * 10 + sourceValue
 Probe:
-    import: @layout
     return: int
     run:
         return: CodeGraph\run()

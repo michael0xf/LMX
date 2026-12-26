@@ -1,0 +1,12 @@
+# `bool` goes into every integer TYPE, those of no rank too (find 8)
+BoolFromUnranked:
+    return: int
+    run:
+        b :bool 1
+        a :schar b
+        c :uchar b
+        d :ushort b
+        e :longlong b
+        f :ulonglong b
+        g :bool f
+        return: (cast: (int) (a + c + d + e + f + g)) - 6

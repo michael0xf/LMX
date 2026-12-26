@@ -207,6 +207,16 @@ once('''                    if: Walk\\state_model_text_to_int\\alike(state into 
                     if: Walk\\state_model_text_to_int\\alike(state into 0 from) != 0
                         return: 0
 ''')
+# a place of a bare `@` that holds a method has that method for its shape: its signature is that of the method's group (a signature written after `::` stands for itself)
+once('''                if: shape = 0 || Walk\\state_group_to_int\\declares_result(state shape) = 0
+                    return: 0
+''', '''                if: shape = 0 || Walk\\state_group_to_int\\declares_result(state shape) = 0
+                    return: 0
+                if: shape\\parent != 0 && Walk\\state_group_to_int\\declares_result(state shape\\parent) != 0
+                    above_name :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) shape\\parent))
+                    if: above_name = 0 || Printer\\arena_name_word\\equals(arena above_name "::") = 0
+                        shape := shape\\parent
+''')
 p.write_bytes(t.replace("\n", ends).encode("utf-8"))
 if (here / "ACCEPTANCE-ROWS.tsv").exists():
     shutil.copytree(here / "tests", tree / "lmx-dev/kernel-3/tests", dirs_exist_ok=True)

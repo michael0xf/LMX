@@ -1,0 +1,20 @@
+# the failure in a method below the caller's `catch: interpreter`: by the book the caller's catch takes it (0); until the leap across calls (part b) the Thread stops
+include: "<stddef.h>"
+
+ArrayCalleeRefused:
+    import: @layout
+    inner:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    return: int
+    run:
+        x :int inner\poke()
+        catch:
+            interpreter:
+                return: 0
+        return: 1
+end: ArrayCalleeRefused

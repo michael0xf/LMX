@@ -1,0 +1,15 @@
+# Astra's book check s2575/01b (LMX_semantics.en.md :2584): a call through a pointer to a signature with its input left out.
+# The book answers 9 (the held method's own default); that answer stays open until the target is known at the call. Until then the
+# translator refuses with exit 15 and the sentence that says what is true: this form is not written yet. The translator wrote a C call
+# with too few arguments and TinyCC refused it. Book program as it stands in dev/k3-work/astra-web/books/s2575/01b.lm2.
+Template :: (x :int 5; return: int)
+Source:
+    n :int 9
+    return: int
+    take:
+        return: n
+Probe:
+    return: int
+    run:
+        f :@Template @(Source\take)
+        return: f()

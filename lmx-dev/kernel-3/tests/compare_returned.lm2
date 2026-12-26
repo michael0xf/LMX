@@ -1,0 +1,19 @@
+# the same read, the value handed back: a reach, the product is whole
+include: "<stddef.h>"
+
+CompareReturned:
+    import: @layout
+    taken:
+        fields :@ThreadFields
+        return: @KernelLmx
+        held:
+            return: (cast: (@KernelLmx) (fields\graph)@)
+    return: int
+    run:
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        if: fields = 0
+            return: 2
+        if: taken\held(fields) = 0
+            return: 1
+        return: 0
+end: CompareReturned

@@ -1,0 +1,14 @@
+# `import: @K\G`: an address two steps deep; what G holds stands bare. (A method of a PACKAGE called bare after such an import is not written by the translator: «call_method».)
+ImportAtDeepK:
+    return: int
+    G:
+        return: int
+        H:
+            return: int
+            m:
+                return: 7
+ImportAtDeep:
+    import: @ImportAtDeepK\G
+    return: int
+    run:
+        return: H\m() - 7

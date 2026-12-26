@@ -623,7 +623,7 @@ sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: db; 
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
 bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: number sljit; a method declares x :bigint 5 (step 3)
 bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE n in BigintIntoInt\run	a data field of type bigint read into an int place: the conversion table has no route
-bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	not written yet: a view is taken of a Structure or an Array 0 (the admission through the conversion table is not reached)
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:11	the conversion table has no route from a bigint to a pointer
 type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
 atoms_in_graph	atoms_in_graph.lm2	Atoms\run	0	every atom and literal of the reader's material is found in the graph the Builder makes, counted by field and spelled text; the exceptions are only comment, fence and closing mark (dev/k3-work/helper/atoms-in-graph/README.md)
@@ -1017,4 +1017,68 @@ getter_through	getter_through.lm2	GetterThrough\run	0	whole: the getter through 
 getter_handed	getter_handed.lm2	GetterHanded\run	0	whole: the address of the getter is handed on
 named_graph_struct	named_graph_struct.lm2	NamedGraphStruct\run	0	own: a method named graph returns a Structure of the program
 array_dynamic_fits	array_dynamic_fits.lm2	ArrayDynamicFits\run	7	a dynamic Array of matching length into a fixed place; one warning
-array_dynamic_refused	array_dynamic_refused.lm2	ArrayDynamicRefused\run	abort	the same with another length; 42 by the catch once task 1 is laid
+array_dynamic_refused	array_dynamic_refused.lm2	ArrayDynamicRefused\run	42	the same with another length: the catch of the method takes `interpreter`
+import_at_sys	import_at_sys.lm2	ImportAtSys\run	0	import: @sys.platform opens the members of sys\platform
+import_at_db	import_at_db.lm2	ImportAtDb\run	0	packages: db; import: @db.sqlite
+import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	import: @K\G, an address two steps deep
+import_at_nearer	import_at_nearer.lm2	ImportAtNearer\run	0	a nearer source is imported before the one at the root
+import_at_root	import_at_root.lm2	ImportAtRoot\run	0	the source at the root where no nearer one is
+import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above on the same level supplies the source
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	an import written below has not acted: its names do not supply a source above it
+import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	the two sources of one line are read before the import acts
+interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
+required_caught	required_caught.lm2	RequiredCaught\run	42	`required:` not supplied, under the catch of the method
+array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	known:134	below a caller's catch: 0 by the book; part (b) is the leap across calls
+interpreter_twice_bracketed	interpreter_twice_bracketed.lm2	TwiceBracketed\run	0	mac: a path from an expression in two or three pairs of brackets
+sljit_sizes	sljit_sizes.lm2	SljitSizes\run	0	packages: sljit; SLJIT: sizeof of system TYPEs, pointers and kernel records, C, interpreter and SLJIT
+import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	an outer level's import supplies the source of an inner one
+import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name
+declaration_actual_02a	declaration_actual_02a.lm2	DECLARATION_ACTUAL_02A\run	1	examples: the declaration to an input the method runs; a second one it never runs
+declaration_actual_03a	declaration_actual_03a.lm2	DECLARATION_ACTUAL_03A\run	0	examples: the first declaration is not run until the method runs it
+declaration_actual_03b	declaration_actual_03b.lm2	DECLARATION_ACTUAL_03B\run	1	examples: run, it counts the producer once
+interpreter_declaration_actual	interpreter_declaration_actual.lm2	InterpreterDeclarationActual\run	0	examples: the same texts asked of the interpreter
+interpreter_store_table	interpreter_store_table.lm2	InterpreterStoreTable\run	0	a store into a place asks the conversion table, as the translator does
+interpreter_required	interpreter_required.lm2	InterpreterRequired\run	0	a required input that no actual supplies is refused at the call, before the body
+compare_only	compare_only.lm2	CompareOnly\run	0	own: a holder read used in comparisons alone
+compare_returned	compare_returned.lm2	CompareReturned\run	0	whole: the value of the holder read is handed back
+compare_stepped	compare_stepped.lm2	CompareStepped\run	0	whole: the root read is kept and stepped through
+signature_array_result	signature_array_result.lm2	Probe\run	0	two signatures with an Array result and throws, as fields of a Structure (the report of docs/com.mtk.map): the typedef was written with bytes past any text
+signature_array_result_plain	signature_array_result_plain.lm2	Probe\run	0	the same without throws
+signature_array_result_wrapped	signature_array_result_wrapped.lm2	Lib\Probe\run	0	the same inside a module
+signature_array_result_call	signature_array_result_call.lm2	Lib\Probe\run	0	a call through a signature whose result is an Array
+book_s2402_01b	book_s2402_01b.lm2	Probe\run	refused:11 the name selects no place	s2402/01b (LMX_semantics :2404): 1 := 3 is refused by the rule of the literal left side, not C that TinyCC refuses
+book_s1913_04a	book_s1913_04a.lm2	Probe\run	2	s1913/04a (LMX_semantics :1937): length(@Row) of "() (3 4)" is 2
+book_s1913_04b	book_s1913_04b.lm2	Probe\run	3	s1913/04b (LMX_semantics :1937): length(@Row) of "() 3 4" is 3
+book_s2575_01b	book_s2575_01b.lm2	Probe\run	refused:15 an input left out of a call through a pointer to a signature	s2575/01b (LMX_semantics :2584): a call through a pointer to a signature with its input left out is not written yet; the book answer 9 stays open
+book_length_bare	book_length_bare.lm2	Probe\run	refused:15 a bare Structure name as the operand of length	LMX_semantics 11.1: a bare Structure name denotes its group; the length of the group is not written yet
+book_length_g0193_03a	book_length_g0193_03a.lm2	Probe\run	3	C1 (struct or union expected): book statement of g0193/03a.lm2, expected 3
+book_length_g0193_03b	book_length_g0193_03b.lm2	Probe\run	4	C1 (struct or union expected): book statement of g0193/03b.lm2, expected 4
+book_length_g0217_01a	book_length_g0217_01a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0217/01a.lm2, expected 2
+book_length_g0286_01a	book_length_g0286_01a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0286/01a.lm2, expected 1
+book_length_g0350_01a	book_length_g0350_01a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0350/01a.lm2, expected 1
+book_length_g0350_01b	book_length_g0350_01b.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0350/01b.lm2, expected 2
+book_length_g0350_02a	book_length_g0350_02a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0350/02a.lm2, expected 2
+book_length_g0350_02b	book_length_g0350_02b.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0350/02b.lm2, expected 1
+book_length_g0376_01a	book_length_g0376_01a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0376/01a.lm2, expected 2
+book_length_g0376_01b	book_length_g0376_01b.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0376/01b.lm2, expected 1
+book_length_g0482_01a	book_length_g0482_01a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0482/01a.lm2, expected 1
+book_length_g0482_02a	book_length_g0482_02a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0482/02a.lm2, expected 1
+book_length_g0482_03a	book_length_g0482_03a.lm2	Probe\run	4	C1 (struct or union expected): book statement of g0482/03a.lm2, expected 4
+book_length_g0482_03b	book_length_g0482_03b.lm2	Probe\run	3	C1 (struct or union expected): book statement of g0482/03b.lm2, expected 3
+book_length_g0525_01a	book_length_g0525_01a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0525/01a.lm2, expected 1
+book_length_g0560_02a	book_length_g0560_02a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0560/02a.lm2, expected 2
+book_length_g0653_02a	book_length_g0653_02a.lm2	Probe\run	3	C1 (struct or union expected): book statement of g0653/02a.lm2, expected 3
+book_length_g0653_02b	book_length_g0653_02b.lm2	Probe\run	1	C1 (struct or union expected): book statement of g0653/02b.lm2, expected 1
+book_length_g0653_03a	book_length_g0653_03a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g0653/03a.lm2, expected 2
+book_length_g1081_03a	book_length_g1081_03a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g1081/03a.lm2, expected 1
+book_length_g1180_01a	book_length_g1180_01a.lm2	Probe\run	2	C1 (struct or union expected): book statement of g1180/01a.lm2, expected 2
+book_length_g1180_02a	book_length_g1180_02a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g1180/02a.lm2, expected 1
+book_length_g1225_01a	book_length_g1225_01a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g1225/01a.lm2, expected 1
+book_length_g1225_02a	book_length_g1225_02a.lm2	Probe\run	1	C1 (struct or union expected): book statement of g1225/02a.lm2, expected 1
+book_length_s0056_01c	book_length_s0056_01c.lm2	Probe\run	1	C1 (struct or union expected): book statement of s0056/01c.lm2, expected 1
+type_of_places	type_of_places.lm2	Probe\run	0	type(x) as a value of Arrays and scalars in a program with no import of the kernel's layout
+reader_heads_on_a_line	reader_heads_on_a_line.lm2	HeadsOnALine\run	0	mac: the block below a line of several heads is the innermost head's; marker, sibling, decrease; each written text reads back
+reader_heads_code	reader_heads_code.lm2	HeadsCode\run	0	mac: the same in a program that is compiled: a field under two heads, and else: if: with its block
+import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	a group of the module's own below the import line is not its source
+import_at_child_above	import_at_child_above.lm2	ImportAtChildAbove\run	0	the same group above the line is the source: it is nearer
+interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	both, by the interpreter

@@ -1,0 +1,14 @@
+# the same group declared ABOVE the line is nearer than the root's and is the source
+ImportChildLib:
+    return: int
+    which:
+        return: 3
+ImportAtChildAbove:
+    return: int
+    ImportChildLib:
+        return: int
+        which:
+            return: 4
+    import: @ImportChildLib
+    run:
+        return: which() - 4

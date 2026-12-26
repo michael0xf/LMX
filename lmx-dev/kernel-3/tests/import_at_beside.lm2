@@ -1,0 +1,16 @@
+# one line with both: its arguments are read before the import acts
+ImportOrderLib:
+    return: int
+    inner:
+        return: int
+        which:
+            return: 3
+ImportAtBeside:
+    return: int
+    user:
+        import: @ImportOrderLib @inner
+        return: int
+        run:
+            return: which() - 3
+    run:
+        return: user\run()

@@ -1,0 +1,15 @@
+# The same, the inner `import` written in the body of a method
+ImportOuterLib:
+    return: int
+    Part:
+        return: int
+        which:
+            return: 3
+        OuterShape:
+            y :int 7
+ImportAtOuterBody:
+    import: @ImportOuterLib
+    return: int
+    run:
+        import: @Part
+        return: which() - 3

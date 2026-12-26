@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:752, the neighbour: «A step of zero is invalid», a refusal is due
+Probe:
+    return: int
+    run:
+        a :[5]int [1 2 3 4 5]
+        s :[]int a[::0]
+        return: 0

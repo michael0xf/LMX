@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:704: «An input @: receives a Structure holding the written expression, and the method runs it by calling that input»
+Tally:
+    n :int 0
+Twice:
+    body :@
+    run:
+        body()
+        body()
+Probe:
+    return: int
+    run:
+        Twice\run([Tally\n += 1])
+        if: Tally\n != 2
+            return: 1
+        Twice\run([Tally\n := Tally\n * 3])
+        if: Tally\n != 18
+            return: 2
+        return: 0

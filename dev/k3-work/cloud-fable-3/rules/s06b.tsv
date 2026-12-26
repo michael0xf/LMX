@@ -1,0 +1,40 @@
+rule	line	phrase	program	expected	note
+s0621_1	621	User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.	books:s0618/01	-	
+s0623_1	623	Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations.	-	-	отложено: запись пользовательских операций ядро ещё не умеет (books/s0618: «не написано»)
+s0638_1	638	Operator notation alone requires no duplicate body or signature.	books:s0618/01	-	
+s0640_1	640	The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions.	books:s0618/06	-	
+s0642_1	642	If another input in the same DATA uses `T` as its type, as in `left :T`, `T: left right`, `items :[]T` or `p :@T`, the method receives the type descriptor automatically. This also works for an ordinary call.	s0642_01a	0	`items :[]T` и `p :@T`: переводчик «Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet», интерпретатор «a place of this TYPE is not interpreted yet». `arg :T` и `T: left right` верны: s0448_01a, s0245_01a
+s0642_2	642	With `return: T` alone, `T` remains an ordinary input.	books:s0618/02	-	
+s0644_1	644	Only arguments supplied to inputs of type `T` determine `T`. An input of a separate type converts its argument to that type and takes no part in inference.	books:s0618/03,s0618/07	-	
+s0644_2	644	If all inputs of type `T` are omitted, specify the type explicitly, for example `T := type(x)`.	s0644_01a	0	интерпретатор верно; переводчик «Tool 15 call_result named T»
+s0646_1	646	Pass an explicit operation depth as the last ordinary argument `depth := val`. Its expression is evaluated once in the original frame.	-	-	отложено: модификатор глубины не записан (books/s0710)
+s0648_1	648	In an admitted registered form, an omitted side receives `nil` and remains unsupplied for `required`	books:s0618/04	-	
+s0650_1	650	`` `acceleration`8 `` yields 4, `` 8`acceleration` `` yields 16, and `` 8 `acceleration` 3 `` yields 16.	books:s0618/05	-	
+s0663_1	663	Single-element wrappers are removed until an atom or an empty or multi-field group is reached	books:s0652/01	-	
+s0667_1	667	For `S: 2 + 3`, `10 * S` groups as `10 * (2 + 3)` and yields 50. Likewise, `1 + 2 + S + 4` yields 12.	books:s0652/02,s0652/03	-	
+s0676_1	676	When evaluating `1 + 2 + S1 S2 + 4`, the expression on the left requires a numeric value from S1, but its internal `+` has no right operand.	books:s0652/04	-	
+s0680_1	680	The producer runs on demand and is not called in an unused branch.	s0680_01a	0	
+s0685_1	685	`linear` evaluates the expression left to right at its own level, without priority comparisons.	books:s0682/01,s0682/02	-	
+s0691_1	691	The values are 14 and 20 respectively.	kernel:programs/book/e076.lm2	-	блок автора
+s0700_1	700	Replacing `4` with a variable makes the result depend on its value in the frame.	books:s0697/01	-	
+s0702_1	702	It obtains a VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. … This leaves the other arguments unevaluated.	-	-	вопрос: по :247 аргумент преобразуется до исполнения тела, по :533 и :702 ненужный вход не вычисляется. Проба: метод не читает вход `x :int`, аргумент `Count\next()`; обе дороги исполняют вызов один раз
+s0704_1	704	An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values.	s0704_01a	0	
+s0706_1	706	For example, `x :int f()` describes an int input without calling f.	s2000_01b	0	интерпретатор: «a place of this TYPE is not interpreted yet»
+s0713_1	713	**Depth belongs to one operation or call.** In `1 + .(2) myFunc(a b)` it goes to `myFunc`. … A method without a `depth` input rejects this call.	-	-	отложено: модификатор глубины не записан (books/s0710)
+s0723_1	723	An absent modifier retains the selected method’s default.	books:s0710/01	-	
+s0725_1	725	The traversed axis extents of Arrays must match; the receiving method checks the remaining cell shapes.	books:s0710/02	-	
+s0730_1	730	`sys.priority(name)` accepts one LMX string and returns the ready priority of the available built-in or structurally discovered user operation.	books:s0726/01	-	
+s0732_1	732	Two equal strings give the same answer even when stored at different addresses.	s0732_01a	0	интерпретатор: «the arena of the Thread has no TYPE in this graph»
+s0734_1	734	`sys.priority(sys.name(foo))` reads the priority of the accessible operation foo without calling it, evaluating operands or changing definitions.	-	-	отложено: запись пользовательских операций ядро ещё не умеет
+s0742_1	742	Ordinary expressions on arrays (Array) apply scalar operations element by element. The array contracts for `a * b + e`, comparison `=` and assignment `:=` each apply.	s0742_01a	0	начальное значение-выражение переводчик отбрасывает, Array остаётся из нулей. Письмо от 14:03
+s0742_1	742	Ordinary expressions on arrays (Array) apply scalar operations element by element. The array contracts for `a * b + e`, comparison `=` and assignment `:=` each apply.	s0742_01b	0	сосед: начальное значение — сам Array в одних скобках, `(a)`. Та же причина; `d :[]int (a)` при чтении роняет программу. Письмо от 14:03
+s0744_1	744	For slice assignment with `.:`, the destination shape is fixed. Align the source axes from the right.	books:s0739/01	-	
+s0750_1	750	In the slice notation `source[start:stop:step]` … The start bound is inclusive and the stop bound is exclusive. Omitting a bound leaves that side unrestricted.	s0750_01a	0	C не собирается; срезы в вашем списке известного (`examples`, 224), письма нет
+s0752_1	752	With no start bound, a forward slice therefore begins at the first element and a reverse slice at the last. The default step is `1`. A step of zero is invalid.	s0750_01b	0	переводчик: «Tool 11 a character, string, hexadecimal, octal or floating literal is not written in this slice» (слова не о том)
+s0752_1	752	With no start bound, a forward slice therefore begins at the first element and a reverse slice at the last. The default step is `1`. A step of zero is invalid.	s0750_01c	отказ	сосед: шаг ноль; отказ теми же словами не о том
+s0754_1	754	A negative bound always counts from the last element of the array. … In `source[:-1:-1]` … the slice is empty.	s0750_01b	0	
+s0756_1	756	Reading a slice (VALUE) copies the selected elements into a new Array.	s0756_01a	0	C не собирается (срезы)
+s0762_1	762	`scanl` returns the seed and every accumulated value; a numeric inclusive scan has its own selected contract.	books:s0739/02	-	
+s0764_1	764	`replaceRange` returns the changed target; `splice` returns the removed elements in a separate shallow container.	books:s0739/03	-	
+s0769_1	769	A square operation distinguishes an absent axis list from an explicitly empty list `()`. (таблица :771-779 и раздел 6.4.2)	books:s0785/01,s0785/02,s0785/03,s0785/04,s0785/05	-	матричные операции: все пять пар «не написано»
+s0880_1	880	An explicitly pure expression profile accepts only operations declared pure.	books:s0876_1	-	в STATEMENTS.tsv: непроверяемо

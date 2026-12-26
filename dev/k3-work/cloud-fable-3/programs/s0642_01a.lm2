@@ -1,0 +1,25 @@
+# LMX_semantics.en.md:642: a method with T :lmx receives the type automatically where another input uses T, «as in left :T, T: left right, items :[]T or p :@T»
+First:
+    T :lmx
+    items :[]T
+    return: T
+    first:
+        return: items[0]
+Deref:
+    T :lmx
+    p :@T
+    return: T
+    get:
+        return: p@
+Probe:
+    return: int
+    run:
+        ints :[]int [7 8]
+        reals :[]double [2.5 1.5]
+        d :double 4.5
+        n :int 3
+        if: First\first(ints) != 7 || First\first(reals) != 2.5
+            return: 1
+        if: Deref\get(@n) != 3 || Deref\get(@d) != 4.5
+            return: 2
+        return: 0

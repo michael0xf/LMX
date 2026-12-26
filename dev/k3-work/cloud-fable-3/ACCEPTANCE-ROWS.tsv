@@ -134,6 +134,10 @@ rule_s0575_01a	../programs/rules/s0575_01a.lm2	Probe\run	0	LMX_semantics.en.md:5
 rule_s0575_01a_interpreted	../programs/rules/s0575_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0602_01a	../programs/rules/s0602_01a.lm2	Probe\run	0	LMX_semantics.en.md:602: When `v := expression` forms the entire argument, the call supplies input `v` by name.
 rule_s0602_01a_interpreted	../programs/rules/s0602_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0680_01a	../programs/rules/s0680_01a.lm2	Probe\run	0	LMX_semantics.en.md:680: The producer runs on demand and is not called in an unused branch.
+rule_s0680_01a_interpreted	../programs/rules/s0680_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0704_01a	../programs/rules/s0704_01a.lm2	Probe\run	0	LMX_semantics.en.md:704: An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values.
+rule_s0704_01a_interpreted	../programs/rules/s0704_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

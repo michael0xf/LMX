@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:742: «Ordinary expressions on arrays (Array) apply scalar operations element by element. The array contracts for a * b + e, comparison = and assignment := each apply.»
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[3]int [4 5 6]
+        e :[3]int [1 1 1]
+        c :[3]int (a * b + e)
+        if: c[0] != 5 || c[1] != 11 || c[2] != 19
+            return: 1
+        same :[3]int (a = [1 5 3])
+        if: same[0] != 1 || same[1] != 0 || same[2] != 1
+            return: 2
+        return: 0

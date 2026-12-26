@@ -62,8 +62,7 @@ MixJournal:
                 if: c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddStringToObject(row "peer" s\peer) != 0 && c.cJSON_AddStringToObject(row "id" job\id) != 0 && c.cJSON_AddStringToObject(row "input" job\input) != 0 && c.cJSON_AddStringToObject(row "result" result) != 0
                     payload :@char c.cJSON_PrintUnformatted(row)
                     if: payload != 0
-                        writer :@RecordWriter (cast: (@RecordWriter) State\writer)
-                        ok := writer(payload)
+                        ok := io\write(payload)
                         c.cJSON_free(payload)
             else:
                 c.cJSON_Delete(args)
@@ -98,27 +97,47 @@ MixJournal:
             ok :int job\recorded && reply != 0 && c.strcmp(reply expected) = 0
             c.free(reply)
             return: ok
+    io:
+        payload :@char
+        return: int
+        write:
+            writer :@RecordWriter (cast: (@RecordWriter) State\writer)
+            return: writer(payload)
+    input:
+        return: @c.cJSON
+        read:
+            reader :@RecordReader (cast: (@RecordReader) State\reader)
+            text :@char reader()
+            if: text = 0
+                return: 0
+            item :@c.cJSON MessageValues.raw\object(text)
+            c.free(text)
+            return: item
     restore:
         s :@Service
         return: int
         load:
             if: State\reader = 0
                 return: 1
-            if: s\parent != 0 || State\writer = 0 || State\rows < 0 || State\rows > 4096
+            # One header, up to 1024 docs and 256 live cursors. Receipts
+            # and the following operations share the 4096 ledger slots.
+            if: s\parent != 0 || State\writer = 0 || State\rows < 0 || State\rows > 5377
                 return: 0
-            reader :@RecordReader (cast: (@RecordReader) State\reader)
             State\replay := 1
             i :int 0
             while: i < State\rows
-                text :@char reader()
-                if: text = 0
+                item :@c.cJSON input\read()
+                if: item = 0
                     return: 0
-                item :@c.cJSON MessageValues.raw\object(text)
-                c.free(text)
-                ok :int item != 0 && row\apply(s item)
+                ok :int 0
+                if: i = 0 && MixWire.field\get(item "checkpoint") != 0
+                    i := MixCheckpoint.restore\load(s item State\rows)
+                    ok := i > 0
+                else:
+                    ok := row\apply(s item)
+                    i += 1
                 c.cJSON_Delete(item)
                 if: ok = 0
                     return: 0
-                i += 1
             State\replay := 0
-            return: 1
+            return: MixCheckpoint.turn\flush(s)

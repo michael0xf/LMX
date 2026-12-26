@@ -29,7 +29,7 @@ def owner(exe, env):
             child.wait(timeout=10)
 
 
-def check(exe, path):
+def check(exe, path, compact):
     admin, alice, bob, upstream = ('A' * 24, 'E' * 24, 'B' * 24, 'N' * 24)
     env = dict(LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1')
     if os.name == 'nt':
@@ -47,6 +47,8 @@ def check(exe, path):
         run([exe], env=dict(env, LMX_TREE_MODE='journal-init'), check=True, timeout=30)
         again = run([exe], env=dict(env, LMX_TREE_MODE='journal-init'), capture_output=True, timeout=30)
         assert again.returncode != 0 and not again.stdout
+        if compact:
+            env['LMX_TREE_COMPACT'] = '5'
         with owner(exe, env) as root:
             other = run([exe], env=env, capture_output=True, timeout=30)
             assert other.returncode == 6 and not other.stdout, other
@@ -64,7 +66,9 @@ def check(exe, path):
             assert call(root, admin, 'addLocal', 'create', cells=['nested'])['path'] == '2'
             nested = call(root, alice, 'openLocal', 'open', path='2')['cursor']
         # Emulate bytes written after the last committed journal record.
-        log = data / 'vault.log'
+        log = data / ('vault.alt' if compact else 'vault.log')
+        if compact:
+            assert not (data / 'vault.log').exists()
         size = log.stat().st_size
         assert size > 0 and b'nested' not in log.read_bytes()
         if os.name != 'nt':
@@ -91,6 +95,35 @@ def check(exe, path):
             assert call(root, alice, 'detached', 'snapshot', cursor=remote)['error'] == 'noRoute'
             assert call(root, admin, 'again', 'attach', slot=1, target='desk')['ok']
             assert call(root, alice, 'routedAgain', 'snapshot', cursor=remote)['path'] == '1'
+        if compact:
+            # Second generation switch and no remaining tail. A closed
+            # cursor must not be resurrected or its id recycled.
+            assert not log.exists()
+            log = data / 'vault.log'
+            with owner(exe, env) as root:
+                assert call(root, alice, 'writeRoot', 'edit', **patch) == result
+                assert call(root, bob, 'checkClosed', 'snapshot', cursor=b)['error'] == 'unknownCursor'
+                assert call(root, alice, 'afterBoth', 'snapshot', cursor=nested)['cells'] == ['nested']
+                assert call(root, alice, 'remoteAfterBoth', 'snapshot', cursor=remote)['path'] == '1'
+                after = call(root, bob, 'later', 'open', position=0, bias='left')['cursor']
+                assert after not in (local, b, nested)
+                change = dict(cursor=local, baseRevision=5, remove=0, cells=[{'document': True}, None])
+                more = call(root, alice, 'againEdit', 'edit', **change)
+                assert more['ok'], more
+            env['LMX_TREE_COMPACT'] = '1'
+            # The old tail triggers one checkpoint before listening.
+            with owner(exe, env) as root:
+                assert call(root, alice, 'againEdit', 'edit', **change) == more
+                assert not log.exists()
+            log = data / 'vault.alt'
+            env['LMX_TREE_COMPACT'] = '0'
+            with owner(exe, env) as root:
+                snap = call(root, bob, 'leftBias', 'snapshot', cursor=after)
+                assert snap['position'] == 0 and snap['cells'][:2] == change['cells'], snap
+                assert call(root, alice, 'rightBias', 'snapshot', cursor=local)['position'] == 2
+                assert call(root, alice, 'shiftedLocal', 'snapshot', cursor=nested)['path'] == '4'
+                assert call(root, alice, 'shiftedRemote', 'snapshot', cursor=remote)['path'] == '3'
+            print('PASS live snapshots in both slots, tail, receipts, cursor bias and startup compaction')
         before = log.read_bytes()
         log.write_bytes(before[:-1])
         lost = run([exe], env=env, capture_output=True, timeout=30)
@@ -102,5 +135,6 @@ def check(exe, path):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('enable assertions')
-    with TemporaryDirectory() as scratch:
-        check(Path(sys.argv[1]).resolve(), Path(scratch))
+    for compact in (False, True):
+        with TemporaryDirectory() as scratch:
+            check(Path(sys.argv[1]).resolve(), Path(scratch), compact)

@@ -1,0 +1,3 @@
+type_of_pointer	type_of_pointer.lm2	TypeOfPointer\run	0	type of a local pointer is the shared description of its declared TYPE
+interpreter_type_pointer	interpreter_type_pointer.lm2	InterpreterTypePointer\run	0	the same in the interpreter
+refused_type_pointer_array	refused_type_pointer_array.lm2	TypePointerArray\run	0	CHANGES the 221 row: was refused:15, now answers 0

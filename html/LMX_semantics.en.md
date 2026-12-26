@@ -903,7 +903,7 @@ Distinct same-name declarations retain separate places in DATA and CODE. A frame
 
 With DATA `int: a b`, CODE `fresh :int 5` introduces a separate local fresh. With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous. `return: int` describes the result type. Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.
 
-A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
+A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached. The initial value of a declared place is not such an atom: `a :int b` holds an expression with a variable, which is evaluated when the value is needed, with the DATA of the call complete, so `b` may be declared below.
 
 <a id="reference-atoms"></a>
 A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors. An explicit path starting from an already available object can reach a later field of that object; the path's first segment must already be available. An unresolved word does not retroactively become a reference because a matching declaration later appears.

@@ -1,0 +1,18 @@
+LIBRARY advapi32.dll
+EXPORTS
+OpenProcessToken
+GetTokenInformation
+InitializeSecurityDescriptor
+InitializeAcl
+AddAccessAllowedAce
+SetSecurityDescriptorOwner
+SetSecurityDescriptorDacl
+SetSecurityDescriptorControl
+GetSecurityInfo
+GetSecurityDescriptorControl
+GetAce
+EqualSid
+IsValidAcl
+IsValidSid
+SetSecurityInfo
+CreateWellKnownSid

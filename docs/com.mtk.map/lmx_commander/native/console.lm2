@@ -157,11 +157,15 @@ NcConsole:
         w :int
         text :@char
         pan :int
+        seen :int
+        return: int
         show:
             length :int measure\length(text)
             if: length <= w || w < 4
                 line\put(y 0 w 3 text)
-                return
+                if: length <= w
+                    return: length
+                return: seen
             limit :int length - w + 2
             if: pan < 0 || pan > limit
                 pan := limit
@@ -173,8 +177,14 @@ NcConsole:
             if: skipped > 0
                 line\put(y 0 1 4 "<")
             line\put(y 1 (w - 2) 3 tail)
-            if: skipped < limit
+            # Count only contiguous, actually displayed cells. End may
+            # have jumped past unseen text, and a wide glyph may not fit.
+            edge :int skipped + glyphs\cells(tail (w - 2) 0)
+            if: edge < length
                 line\put(y (w - 1) 1 4 ">")
+            if: skipped <= seen && edge > seen
+                return: edge
+            return: seen
     measure:
         text :@char
         return: int

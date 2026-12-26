@@ -16,7 +16,7 @@ case_run() {
     name=$1
     src=$2
     entry=$3
-    python3 -B dev/k3-work/texts/window/window.py run --jobs 1 --minutes 20 --mib 400 "mac-haiku: R10 check $name" -- python3 -B "$D/block-l2/run_case_long.py" "$K" "$T" "$src" "$entry" "$O-$name" > "$O-$name.log" 2>&1
+    python3 -B dev/k3-work/texts/window/window.py run --jobs 1 --minutes ${MIN:-5} --mib 400 "mac-haiku: R10 check $name" -- python3 -B "$D/block-l2/run_case_long.py" "$K" "$T" "$src" "$entry" "$O-$name" > "$O-$name.log" 2>&1
     echo "$name: $(grep -E '^program exit' "$O-$name.log" | tail -n 1)"
 }
 

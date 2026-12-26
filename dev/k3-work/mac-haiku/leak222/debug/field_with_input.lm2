@@ -1,0 +1,15 @@
+Nester:
+    @: piece
+    inner :int 0
+    nest:
+        piece()
+        Nester\inner := 7
+        piece()
+Probe:
+    return: int
+    run:
+        total :int 100
+        Nester\nest:
+            total++
+        return: 50 + Nester\inner
+end: Probe

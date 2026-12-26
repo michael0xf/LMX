@@ -1,0 +1,8 @@
+Holder:
+    inner :int 0
+Probe:
+    return: int
+    run:
+        Holder\inner := 7
+        return: 50 + Holder\inner
+end: Probe

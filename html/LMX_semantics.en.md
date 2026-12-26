@@ -1712,7 +1712,7 @@ Calls execute within a Message. A **turn** is one scheduled unit of its executio
 | `for` | Initialize once; then repeat condition, body, and step in that order. |
 | `each` | Consume container elements or an explicitly selected iterator. |
 
-Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules. A [label](#transfer-labels) names a loop that states its own condition at the head, and does not apply to a body closed by `until`.
+Range shorthands and other control families keep their own explicit contracts. An anonymous `until` body runs in the current activation. A named Structure with an `until` postcondition describes a callable whose body is that loop: construction in DATA stores it; an ordinary call executes it. The same headed form in CODE calls its head and supplies actual arguments under the common call rules. A [label](#transfer-labels) names a `while`, `for` or `each` loop or a `retryable` block; it does not apply to a body closed by `until`.
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 

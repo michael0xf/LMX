@@ -23428,7 +23428,9 @@ immutable:
                     if: named != 0 && length(named) = count && Memory\left_right_count\compare((cast: (@char) named\storage) bytes count) = 0
                         if: at < state\arena\kernel_end
                             return: 0
-                        found := 1
+                        # a root Structure of the program (fable_pc): a record or an alias of that name is none
+                        if: Printer\arena_place\field(arena cells + at) = Printer\field\frame
+                            found := 1
                     at := at + 1U
                 return: found
         ---

@@ -152,7 +152,7 @@ Rows:
         count :int
         return: int
         run:
-            # the environment block of the mini text: an entry ends at |, the zero unit of the end of the last entry and the empty entry follow
+            # the environment block: its characters are taken as they are (no mini text here: _ stays _), an entry ends at |, the zero unit of the end of the last entry and the empty entry follow
             length_of :size_t sys.memory\text\measure(text)
             buffer :@char (cast: (@char) sys.memory\count_size\allocate((length_of + 3U) * 2U, 1U))
             if: buffer = 0
@@ -163,7 +163,7 @@ Rows:
                 if: text[at] = 124
                     code := 0
                 else:
-                    code := Rows\mini\of_code((cast: (int) text[at]))
+                    code := (cast: (int) text[at])
                 sys.platform\wide_put\put(buffer at code)
                 at := at + 1U
             sys.platform\wide_put\put(buffer length_of 0)

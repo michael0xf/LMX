@@ -852,7 +852,7 @@ immutable:
                         Memory\address\free(out)
                         return: text
                     ---
-                # what the system did with the name: 0 done, else the errno of the failure; a link is refused on Windows with ENOSYS (see make_link);
+                # what the system did with the name: 0 done, else the errno of the failure; a link is refused on Windows with ENOSYS (see path_link);
                 # kind_of: 0 nothing at the path (no such file or folder, a dangling link), 1 a regular file,
                 # 2 a folder, 3 neither (a device name is 3 without being opened: NUL, CON and the others; a pipe or a device). A link is
                 # followed to its target. A failure is minus its errno (the kinds are 0 to 3)
@@ -889,10 +889,6 @@ immutable:
                         if: status = 0
                             return: 0
                         return: failure
-                    make_link:
-                        target :@char
-                        folder :int
-                        return: c.ENOSYS
                     kind_of:
                         if: Platform\reserved_name\device(path) != 0
                             return: 3
@@ -926,6 +922,14 @@ immutable:
                         if: handle_type = c.FILE_TYPE_DISK
                             return: 1
                         return: 3
+                    ---
+                path_link:
+                    path :@char
+                    target :@char
+                    folder :int
+                    return: int
+                    make:
+                        return: c.ENOSYS
                     ---
                 directory:
                     directory :@
@@ -1310,12 +1314,6 @@ immutable:
                         if: c.unlink(path) = 0
                             return: 0
                         return: c.errno
-                    make_link:
-                        target :@char
-                        folder :int
-                        if: c.symlink(target path) = 0
-                            return: 0
-                        return: c.errno
                     # 0 nothing at the path (stat fails with ENOENT or ENOTDIR), 1 a regular file, 2 a folder, 3 any other thing (a device, a pipe,
                     # a socket); any other failure gives minus its error number (kinds are 0 to 3). stat, not lstat: a link is judged by what it leads to, so a link to a
                     # file is 1 and a link to nothing is 0 (ENOENT); a link itself is never 3 here
@@ -1331,6 +1329,16 @@ immutable:
                         if: c.S_ISDIR(info\st_mode) != 0
                             return: 2
                         return: 3
+                    ---
+                path_link:
+                    path :@char
+                    target :@char
+                    folder :int
+                    return: int
+                    make:
+                        if: c.symlink(target path) = 0
+                            return: 0
+                        return: c.errno
                     ---
                 directory:
                     directory :@

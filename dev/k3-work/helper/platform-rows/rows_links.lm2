@@ -28,7 +28,7 @@ Rows:
         made :int sys.platform\path_to_int\make_folder(target)
         if: made != 0
             code := code + 32
-        linked :int sys.platform\path_to_int\make_link(link target 1)
+        linked :int sys.platform\path_link\make(link target 1)
         if: linked != 0
             c.printf("SKIP: the system refused the folder link (errno %d): the rows of the folder link are not run\n" linked)
         else:
@@ -49,7 +49,7 @@ Rows:
                 link_gone := sys.platform\path_to_int\remove_folder(link)
             if: link_gone != 0
                 code := code + 16
-        dangling_made :int sys.platform\path_to_int\make_link(dangling missing 0)
+        dangling_made :int sys.platform\path_link\make(dangling missing 0)
         if: dangling_made != 0
             c.printf("SKIP: the system refused the dangling link (errno %d): the rows of the dangling link are not run\n" dangling_made)
         else:

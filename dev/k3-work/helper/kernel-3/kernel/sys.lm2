@@ -75,10 +75,13 @@ immutable:
                     return: Platform\path_to_int\remove_file(path)
                 kind_of:
                     return: Platform\path_to_int\kind_of(path)
-                make_link:
-                    target :@char
-                    folder :int
-                    return: Platform\path_to_int\make_link(path target folder)
+            path_link:
+                path :@char
+                target :@char
+                folder :int
+                return: int
+                make:
+                    return: Platform\path_link\make(path target folder)
             path_to_char:
                 path :@char
                 return: @char

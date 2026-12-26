@@ -1,0 +1,11 @@
+include: "<string.h>"
+Box:
+    independent: Part:
+        return: int
+        read:
+            x :int (cast: (int) c.strlen("abcd"))
+            return: x
+Probe:
+    return: int
+    run:
+        return: Box\independent\Part\read()

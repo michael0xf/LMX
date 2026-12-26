@@ -22,12 +22,20 @@ cp -R lmx-dev/kernel-3/. "$OUT/sources/" || exit 2
 [ -z "${EXTRA:-}" ] || cp -R "$EXTRA/." "$OUT/sources/" || exit 2
 [ ! -d "$MINE/kernel-3" ] || cp -R "$MINE/kernel-3/." "$OUT/sources/" || exit 2
 
+# the tool itself is built by `clang -O1` where there is a clang: it translates about 2.6 times faster than as TinyCC builds it, and writes the
+# same C (mac-opus, 26 December 2026); TinyCC is the spare, and builds the products of the cases, which test it (mac_acceptance.sh)
+CLANG=${CLANG-$(command -v clang || true)}
+compile() {  # <the C> <the binary> [<the compiler's own arguments>]
+    c=$1; to=$2; shift 2
+    if [ -n "$CLANG" ]; then "$CLANG" -std=gnu99 -O1 -w -D_GNU_SOURCE "$@" -o "$to" "$c" -lpthread -lm
+    else "$TCC" -pthread -D_GNU_SOURCE "$@" -o "$to" "$c"; fi
+}
 build() {  # <the C> <the binary>; macOS has no libatomic: the atomic functions are in TinyCC's own libtcc1
     # the shim is for a C written before `mac:` (an older seed): the C that has the branch needs none
     if grep -q -E '^#(el)?if defined\(__APPLE__\)' "$1"; then   # the directive, not the table's own text
-        "$TCC" -pthread -D_GNU_SOURCE -o "$2" "$1" || { echo "not built: $1"; exit 2; }
+        compile "$1" "$2" || { echo "not built: $1"; exit 2; }
     else
-        "$TCC" -pthread -D_GNU_SOURCE -include "$SHIM" -o "$2" "$1" || { echo "not built: $1"; exit 2; }
+        compile "$1" "$2" -include "$SHIM" || { echo "not built: $1"; exit 2; }
     fi
 }
 translate() {  # <the tool> <the folder of the product> <what> [<the sources; all of them>]

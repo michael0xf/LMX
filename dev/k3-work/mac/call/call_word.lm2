@@ -1,0 +1,12 @@
+Arguments:
+    x :int 6
+Step:
+    x :int 3
+    y :int 4
+    return: int
+    join:
+        return: 10 * x + y
+Probe:
+    return: int
+    run:
+        return: call(@(Step\join))

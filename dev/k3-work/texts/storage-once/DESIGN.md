@@ -1,0 +1,23 @@
+# The address of an Array's elements is read once (mac-opus, 26 December 2026)
+
+For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Nothing is written in the kernel yet; to be read by `opus`, and by `speed` for the place where the two works meet.
+
+**What is slow.** `a[i]` is written `((T *)(a->storage))[i]`. A compiler of C reads `a->storage` again at each turn, because a call in the loop, or a store of a byte, may have changed it, and it does not vectorize. By the figures of `cloud-sonnet-3` (222, clang): the sieve 1.62 of C, 1.31 with the address read once, 0.99 with the count for `running` taken away too; the merge sort 1.81, 1.09, 0.94.
+
+**What can change the address.** Only what moves the elements: `sys.resize`, `sys.reserve`, an assignment of a whole Array whose length may change, and any call that may do one of these to the same Array under another name. A place that holds the address of an Array (`a :@[]T`) can also be given another Array.
+
+**The rule.** The translator writes a local `lm_sN := (cast: (@T) a\storage)` and uses it for `a[i]` where nothing between the two can move the elements:
+
+1. A local Array of written extents, `buf :[1000]int`: once, after the Array is made. Its length cannot change.
+2. An input or a local of any other Array: once before a loop, where the loop, with all loops inside it, holds no call of a method, no assignment of a whole Array, and no store into the name `a` itself. A call of C (`c.name`) counts as a call.
+3. Everywhere else the text stays as it is.
+
+The question of case 2 is asked of the outermost loop first, so nested loops take the address once.
+
+**Where it meets the count for `running`.** The call `Thread\work_to_int\again` stands in every loop today and gives a turn to nobody else's code in this Thread, so it does not move elements; but a compiler of C does not know that, and the local keeps the address over it. If `speed` writes loops in pieces, the address is read once before the pieces, not in each of them.
+
+**What it must not break.** An element stored through the local is seen by the next read by any other name: it is the same memory. No `restrict` is promised: two inputs may be one Array.
+
+**Rows.** The sieve and the merge sort as programs with their answers; one Array given under two names; a loop with `sys.resize` inside, whose text must stay as before; an Array assigned a longer one between two loops; a place `a :@[]T` given another Array inside the loop; nested loops.
+
+**Measure.** The six pairs of `cloud-sonnet-3`, before and after, on one machine.

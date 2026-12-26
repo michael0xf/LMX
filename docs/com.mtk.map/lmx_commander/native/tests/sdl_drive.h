@@ -158,7 +158,14 @@ static void nc_test_drive(void) {
         nc_test_key(SDLK_EQUALS,SDL_KMOD_CTRL); break;
     case 8:
         nc_test_assert(ui.height==ui.initial+1,"zoom");
-        nc_test_assert(SDL_SetWindowSize(ui.window,600,880),"resize");
+        { /* the same number of cells on a dense screen, within the area it has */
+            float scale=SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
+            SDL_Rect usable;
+            if (!(scale>=1)) scale=1;
+            int tall=(int)(880*scale);
+            if (SDL_GetDisplayUsableBounds(SDL_GetPrimaryDisplay(),&usable) && tall>usable.h) tall=usable.h;
+            nc_test_assert(SDL_SetWindowSize(ui.window,(int)(600*scale),tall),"resize");
+        }
         SDL_SyncWindow(ui.window);
         e.type=SDL_EVENT_WINDOW_RESIZED;
         nc_test_assert(SDL_PushEvent(&e),"resize event"); break;

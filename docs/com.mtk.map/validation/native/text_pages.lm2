@@ -146,13 +146,22 @@ MixPageCheck:
             other :@char "middle  :[]char \"different spacing\""
             if: MixTextOwner\edit\replace(doc cursor current other Memory\text\measure(other)) != 0
                 return: 29
-            # On 220 an empty []char initializer loses its quotes in
-            # canonical output. Do not silently change the page offsets.
-            empty :@char "middle :[]char \"\""
-            if: MixTextOwner\edit\replace(doc cursor current empty Memory\text\measure(empty)) != 0
-                return: 30
             if: middle\graph != original || oldSlots != middle\slots || doc\revision != current || doc\txDepth != 0
                 return: 24
+            # An empty []char keeps its quotes in canonical output (kernel 224;
+            # up to 223 they were lost): the edit is taken, the page equals a full parse.
+            empty :@char "middle :[]char \"\""
+            if: MixTextOwner\edit\replace(doc cursor current empty Memory\text\measure(empty)) = 0
+                return: 30
+            lines[1] := (cast: (@) empty)
+            whole :@KernelArena Arena\chunk_size\create(4096U)
+            if: whole = 0 || Types\arena_to_int\start(whole) != 0
+                return: 8
+            emptied :int MixPageCheck\compare\full(doc @pages[0] @lines[0] whole)
+            if: Arena\arena\release(whole) != 0
+                return: 9
+            if: emptied != 0
+                return: emptied
             i := 0
             while: i < 3
                 if: MixTextPage\block\close((cast: (@Block) pages[i])) = 0

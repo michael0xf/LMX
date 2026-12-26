@@ -1,0 +1,12 @@
+program	what	translator	interpreter
+g0710/plain.lm2	(a b c) := (1 2 3) without the wrappers; expected 14	Tool 11 the local is read before anything gives it a value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s2113/head.lm2	fields :[]@[]char alone; expected 0	Tool 9 examples/probe.lm2:4: missing separator	Tool 9 examples/probe.lm2:4: missing separator
+s2499/03a.lm2	corrected s2499/03a (out :@Original …); expected 9	9	9
+s0896/03b.lm2	book program unchanged; expected 5	5 · Tool every method is walked, for: the graph has no text to compare	5 · Tool every method is walked, for: the graph has no text to compare
+fixed o-types0229/01a.lm2 (books)	@source; expected 99	99	99
+fixed s3020/01a.lm2 (books)	canonical; expected 11	11	11
+fixed s3020/01b.lm2 (books)	canonical; expected 10	10	10
+native s2148/01b (DIRECT, all stages)	the native value (not run before)	19	—
+original o-types0229/01a (no @), before the books merge	99 expected; the no-@ call	Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	99
+s3020/01a.lm2	fixed s3020/01a (books) — canonical; expected 11	11	11
+s3020/01b.lm2	fixed s3020/01b (books) — canonical; expected 10	10	10

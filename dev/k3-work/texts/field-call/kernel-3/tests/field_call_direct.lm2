@@ -1,5 +1,5 @@
 # a field that holds the address of a method is called by its path
-FieldCallDirectBare:
+FieldCallDirect:
     import: @layout
     Box:
         n :int 5
@@ -20,4 +20,4 @@ FieldCallDirectBare:
     return: int
     run:
         return: Box\handler(3 4)
-end: FieldCallDirectBare
+end: FieldCallDirect

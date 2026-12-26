@@ -1,5 +1,5 @@
 # another method of the signature is stored while the program runs
-FieldCallChangedBare:
+FieldCallChanged:
     import: @layout
     Box:
         n :int 5
@@ -22,4 +22,4 @@ FieldCallChangedBare:
         before :int Box\handler(9 4)
         Box\handler := @(Box\taking\take)
         return: before + Box\handler(9 4)
-end: FieldCallChangedBare
+end: FieldCallChanged

@@ -1,5 +1,5 @@
 # the labels are those of the signature
-FieldCallNamedBare:
+FieldCallNamed:
     import: @layout
     Box:
         n :int 5
@@ -20,4 +20,4 @@ FieldCallNamedBare:
     return: int
     run:
         return: Box\handler(b := 3 a := 4)
-end: FieldCallNamedBare
+end: FieldCallNamed

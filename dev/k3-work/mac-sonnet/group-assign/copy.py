@@ -1,4 +1,4 @@
-# copy.py KERNELFOLDER, over 222 with ./apply.py. NOT PROVEN yet. walk.lm2, interpreter.lm2.
+# copy.py KERNELFOLDER, over 222 with ./apply.py. walk.lm2, interpreter.lm2.
 # `(a b) := (copy(@Pair))` (LMX_grammar :1162): the single wrappers come off and the copied Structure gives its fields by their positions, as a returned
 # group does; the count is that of the Model and is checked before the first store. A returned Array on the right is not written here.
 import sys, os

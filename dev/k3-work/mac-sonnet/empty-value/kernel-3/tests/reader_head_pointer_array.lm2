@@ -1,0 +1,70 @@
+include: "<stddef.h>"
+
+# THE HEAD `[]@[]char` IS ONE HEAD (LMX_grammar :913, `[n]@[m]T`; books s2113/01a): it was «missing separator». Read, written and read back; 0 where all is so.
+# The translator does not yet build an Array of pointers to Arrays (it says so by its own words)
+HeadPointerArray:
+    import: @layout
+    text:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        of:
+            first :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: first = 0 || first\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena first\root) != 0
+                return: 0
+            written :@KernelLmx 0
+            failing :@KernelLmx 0
+            if: Writer\arena_structure_to_int\refusal(arena first\root @written @failing) != 0
+                return: 0
+            return: written
+    ---
+    same:
+        one :@KernelLmx
+        two :@KernelLmx
+        return: int
+        as:
+            if: one = 0 || two = 0 || length(one) != length(two)
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) one\storage) (cast: (@char) two\storage) length(one)) = 0))
+    ---
+    pair:
+        arena :@KernelArena
+        one :@char
+        two :@char
+        equal :int
+        return: int
+        gives:
+            first :@KernelLmx HeadPointerArray\text\of(arena one)
+            second :@KernelLmx HeadPointerArray\text\of(arena two)
+            if: first = 0 || second = 0
+                return: 0
+            if: HeadPointerArray\same\as(first second) != equal
+                Platform\text_count\line((cast: (@char) first\storage) length(first))
+                Platform\text_count\line((cast: (@char) second\storage) length(second))
+                return: 0
+            # the written text reads back to itself
+            back :@char (cast: (@char) Memory\count_size\allocate(length(first) + 1U 1U))
+            if: back = 0
+                return: 0
+            Memory\destination_source_count\copy(back first\storage length(first))
+            again :@KernelLmx HeadPointerArray\text\of(arena back)
+            kept :int HeadPointerArray\same\as(first again)
+            Memory\address\free(back)
+            return: kept
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        bad :int 0
+        if: HeadPointerArray\pair\gives(arena "fields :[]@[]char []\n" "fields :[]@[]char []\n" 1) = 0
+            bad := bad + 1
+        if: HeadPointerArray\pair\gives(arena "two :[2]@[]char\n" "two :[2]@[]char\n" 1) = 0
+            bad := bad + 2
+        if: HeadPointerArray\pair\gives(arena "grid :[3]@[2]int\n" "grid :[3]@[2]int\n" 1) = 0
+            bad := bad + 4
+        if: HeadPointerArray\pair\gives(arena "f:\n    fields :[]@[]char []\n    return: length(fields)\n" "f:\n    fields :[]@[]char []\n    return: length(fields)\n" 1) = 0
+            bad := bad + 8
+        return: bad
+end: HeadPointerArray

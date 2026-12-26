@@ -1,0 +1,17 @@
+# a typed field of another Model than its constant's target stays refused: the graph's text writes the settled field as `@X`, and `@X` does not read back
+# into a place of another Model (opus, 26 December: the text has to keep the constant's name first). This row holds that no product is silently wrong.
+MapAbsent:
+    absent :int 1
+const: MapNil :@ @MapAbsent
+Node:
+    id :int 0
+Holder:
+    first :@Node MapNil
+ConstFieldForeign:
+    import: @layout
+    return: int
+    run:
+        h :@Holder @Holder
+        if: h\first != MapNil
+            return: 1
+        return: 0

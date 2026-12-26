@@ -18,8 +18,6 @@ once("""                # the value: the Frame `@` over one name, or over the pa
 """, """                # the value may be the name of a constant of the root that holds an address: what it holds is then taken, as written there
                 value :@@ cells + 2U
                 stored :@KernelLmx 0
-                # 1 where that constant's TYPE is a single `@`: it tells no Model, so none is compared and the field's own head names it (LMX_semantics :1920)
-                untyped :int 0
                 if: Printer\\arena_place\\field(arena cells + 2U) = Printer\\field\\atom && structure\\parent != 0
                     named_value :@KernelLmx Names\\arena_slot\\lookup(arena cells + 2U)
                     if: named_value != 0
@@ -29,13 +27,9 @@ once("""                # the value: the Frame `@` over one name, or over the pa
                                 if: Records\\value\\type_of((cast: (@byte) home@)) = Types\\arena_to_ref_lmx\\pointer(arena)
                                     held_data :@@ (cast: (@@) home@)
                                     stored := (cast: (@KernelLmx) held_data@)
-                                    untyped := 1
                             else:
                                 settled :@KernelLmx (cast: (@KernelLmx) home@)
                                 value := (cast: (@@) settled\\storage) + 2U
-                                typed_word :@KernelLmx Names\\arena_slot\\lookup(arena (cast: (@@) settled\\storage) + 1U)
-                                if: typed_word != 0 && Printer\\arena_name_word\\equals(arena typed_word "@") != 0
-                                    untyped := 1
                 # the value: the Frame `@` over one name, or over the path of several steps `@(a\\b)`
                 if: stored = 0 && (Printer\\arena_place\\field(arena value) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena value) "@") = 0)
                     return: 0
@@ -128,11 +122,7 @@ once("""        char_to_int:
         char_to_int:
             first :char
 """)
-once("""                if: told_type != 1 || reached = 0 || reached != named_type
-                    return: 0
-""", """                if: told_type != 1 || reached = 0 || named_type = 0 || (reached != named_type && untyped = 0)
-                    return: 0
-""")
-once("""sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0""", """sizeof(KernelLmx) sys.alignof(KernelLmx) named_type 0 0 0 0""")
+# a typed field keeps the comparison of its Model with the target's: the graph's text writes the settled field as `@X` and the start of a product reads
+# that text, so a field of another Model (`first :@Node MapNil`) would not be settled again; it stays refused until the text keeps the name
 io.open(p, "w", encoding="utf-8", newline="").write(s.replace("\n", nl))
 print("ok builder: a field takes the address a constant of the root holds")

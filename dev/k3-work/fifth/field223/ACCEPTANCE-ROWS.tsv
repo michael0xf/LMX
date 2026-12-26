@@ -1,1 +1,2 @@
-const_field_mark	../programs/const_field_mark.lm2	ConstFieldMark\run	0	one constant pointer of its own Model as the first value of fields and locals of two other Models
+const_field_mark	../programs/const_field_mark.lm2	ConstFieldMark\run	0	a constant pointer as the first value of a field `@`, of a typed field of its Model and of a local
+const_field_foreign	../programs/const_field_foreign.lm2	ConstFieldForeign\run	refused:15 the field is a declaration that is not one record first in ConstFieldForeign\run	a typed field of another Model than its constant: refused until the text keeps the name

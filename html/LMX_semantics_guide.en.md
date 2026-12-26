@@ -36,7 +36,7 @@ x :int 5
 int: a := 1, b := 2
 ```
 
-The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the common `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
 
 ```lmx
 Counter:
@@ -266,7 +266,7 @@ y :int makeValue()
 
 In executable code, `mark` runs first and `y` then receives the result of `makeValue`. If `y :int makeValue()` describes a method input, the call to `makeValue` waits until the initial value of `y` is needed. Supplying an explicit argument sets `y` directly, so there is no reason to call `makeValue`.
 
-What changes if we write `y :int (2 * 3)`? The builder computes the product and stores `{int 6}` under the name `y`. In `send(2 * 3)` the argument has value 6 and name `6`. A free literal `0x6` keeps its own spelling `0x6`. In all three cases the [common name table](LMX_semantics.en.md#primitive-graph-values) gives the name for the value address.
+What changes if we write `y :int (2 * 3)`? The builder computes the product and stores `{int 6}` under the name `y`. In `send(2 * 3)` the argument has value 6 and name `6`. A free literal `0x6` keeps its own spelling `0x6`. In all three cases the [arena's name table](LMX_semantics.en.md#primitive-graph-values) gives the name for the value address.
 
 What matters is where the value comes from. For numbers combined by built-in operations, the graph needs only the result. If a variable, a call or a user-defined operator is needed, the graph retains [the computation itself](LMX_semantics.en.md#primitive-declaration-is-the-element).
 

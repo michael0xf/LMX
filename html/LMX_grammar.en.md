@@ -133,7 +133,7 @@ Models, expressions, queries and configurations follow these same rules. See [th
 
 The field stream is LMX `storage`, an array of pointers. It can contain expressions and data; it is not itself one expression. Unary and binary operations are Structures headed by their operator, with one and two operands respectively.
 
-An ordinary user Structure does not declare variables of its own type. `i :int 5` creates a named `{type value}` leaf, reached as `S\i`. `int: a := 1, b := 2` creates a dense `[2]int` whose named values are reached through `S\int\a`. A descriptor variable supports `T :lmx` followed by `a :T b` or a group `T: a := 1, b := 2`. Published storage places use single declarations; other series of several variables retain their group. Names come from the common `address → name` table.
+An ordinary user Structure does not declare variables of its own type. `i :int 5` creates a named `{type value}` leaf, reached as `S\i`. `int: a := 1, b := 2` creates a dense `[2]int` whose named values are reached through `S\int\a`. A descriptor variable supports `T :lmx` followed by `a :T b` or a group `T: a := 1, b := 2`. Published storage places use single declarations; other series of several variables retain their group. Names come from the arena's `address → name` table.
 
 <a id="atoms"></a>
 <a id="identifiers"></a>

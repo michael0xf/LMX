@@ -104,7 +104,7 @@ NcRecovery:
         # The save receipt describes only the submitted text. Do not clear
         # the dirty flag on a newer draft, even if typing finished first.
         saved:
-            mine :[32769]char
+            mine :@char NcTree\Scratch\first
             follow :int State\automatic || State\queued
             State\automatic := 0
             State\queued := 0

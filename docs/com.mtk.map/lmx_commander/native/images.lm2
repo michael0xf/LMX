@@ -36,8 +36,7 @@ NcImages:
             view\close()
             State\row := CmdText\view\line()
             State\revision := NcTree\State\revision
-            line :[32769]char
-            text :@char @line[0]
+            text :@char NcTree\Scratch\first
             if: CmdText\row\read(State\row text 32769) != 1
                 return: view\fail()
             if: c.strncmp(text "# image " 8U) = 0
@@ -85,9 +84,9 @@ NcImages:
                 prefix := "\n"
                 if: CmdText\octet\get(CmdText\State\offset) = 13
                     prefix := "\r\n"
-            line :[512]char
-            n :int c.snprintf(@line[0] 512U "%s# image %d %d %s" prefix State\id State\bytes NcTree\State\input)
-            if: CmdText\progress\size() + n > 32768 || CmdText\edit\insert(@line[0]) < 0
+            line :@char NcTree\Scratch\label
+            n :int c.snprintf(line 512U "%s# image %d %d %s" prefix State\id State\bytes NcTree\State\input)
+            if: CmdText\progress\size() + n > 32768 || CmdText\edit\insert(line) < 0
                 return: view\fail()
             NcRecovery\tick\edited()
             NcTree\State\result := "Image inserted   F2 Save"
@@ -186,7 +185,7 @@ NcImages:
             if: op = 42
                 return: "imageGet"
             count :int block\size()
-            hex :[16385]char
+            hex :@char NcTree\Scratch\first
             digits :@char "0123456789abcdef"
             input :@char State\data + State\part * 8192
             i :int 0
@@ -198,11 +197,11 @@ NcImages:
             hex[2 * count] := 0
             c.cJSON_AddNumberToObject(packet "bytes" State\bytes)
             c.cJSON_AddStringToObject(packet "name" NcTree\State\input)
-            c.cJSON_AddStringToObject(packet "hex" @hex[0])
+            c.cJSON_AddStringToObject(packet "hex" hex)
             if: (State\part + 1) * 8192 >= State\bytes
-                crc :[9]char
-                checksum\compute(@crc[0])
-                c.cJSON_AddStringToObject(packet "crc32" @crc[0])
+                crc :@char NcTree\Scratch\label
+                checksum\compute(crc)
+                c.cJSON_AddStringToObject(packet "crc32" crc)
             return: "imagePut"
     reply:
         doc :@c.cJSON
@@ -237,9 +236,9 @@ NcImages:
             ok :int State\data != 0 && reply\copy(doc)
             if: ok && (State\part + 1) * 8192 >= State\bytes
                 expected :@char NcTree\field\text(doc "crc32")
-                crc :[9]char
-                checksum\compute(@crc[0])
-                ok := expected != 0 && c.strcmp(expected @crc[0]) = 0
+                crc :@char NcTree\Scratch\label
+                checksum\compute(crc)
+                ok := expected != 0 && c.strcmp(expected crc) = 0
             c.cJSON_Delete(doc)
             if: ok = 0
                 return: view\fail()
@@ -257,7 +256,7 @@ NcImages:
         h :int
         return: int
         draw:
-            title :[512]char
+            title :@char NcTree\Scratch\label
             name :@char NcTree\State\input
             if: State\mode = 1
                 NcConsole\line\put(0 0 w 41 "Insert image   File in active local panel   Up to 4 MiB")
@@ -268,26 +267,26 @@ NcImages:
                 NcConsole\cursor\finish(2 NcConsole\measure\length(name))
                 return: 1
             if: State\mode != 3
-                c.snprintf(@title[0] 512U "Image %s   %d / %d bytes" name (State\part * 8192) State\bytes)
-                NcConsole\line\put(0 0 w 41 @title[0])
+                c.snprintf(title 512U "Image %s   %d / %d bytes" name (State\part * 8192) State\bytes)
+                NcConsole\line\put(0 0 w 41 title)
                 if: NcLive\State\offline
                     NcConsole\line\put(2 0 w 5 "Offline   Retrying same request")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
             # Keep the surrounding lines in view. Expand only the image row.
-            text :[32769]char
+            text :@char NcTree\Scratch\first
             row :int State\row
             start :int row - h / 3
             if: start < 0
                 start := 0
             y :int 0
             while: start < row
-                if: CmdText\row\read(start @text[0] 32769) = 1
-                    NcConsole\line\put(y 0 w 0 @text[0])
+                if: CmdText\row\read(start text 32769) = 1
+                    NcConsole\line\put(y 0 w 0 text)
                 y += 1
                 start += 1
-            c.snprintf(@title[0] 512U "Image %s   %d bytes   %s" name State\bytes c.nc_image_state())
-            NcConsole\line\put(y 0 w 41 @title[0])
+            c.snprintf(title 512U "Image %s   %d bytes   %s" name State\bytes c.nc_image_state())
+            NcConsole\line\put(y 0 w 41 title)
             y += 1
             if: c.nc_image_window()
                 rows :int (h - y - 1) * 2 / 3
@@ -295,9 +294,9 @@ NcImages:
                 y += rows
             start += 1
             while: y < h - 1
-                if: CmdText\row\read(start @text[0] 32769) != 1
+                if: CmdText\row\read(start text 32769) != 1
                     break
-                NcConsole\line\put(y 0 w 0 @text[0])
+                NcConsole\line\put(y 0 w 0 text)
                 start += 1
                 y += 1
             NcConsole\line\put(h - 1 0 w 46 "F3 or Esc Back")

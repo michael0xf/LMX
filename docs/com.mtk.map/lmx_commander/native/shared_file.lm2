@@ -93,7 +93,7 @@ NcFiles:
             view\open()
             if: State\mode = 0
                 return: 1
-            doc :[8193]char
+            doc :@char NcTree\Scratch\first
             if: NcTreeDraft\draft\available()
                 c.strcpy(@doc[0] NcTree\State\path)
             else:
@@ -240,7 +240,7 @@ NcFiles:
                 return: 1
             # Compare disk and owner incrementally. Keep just the first
             # differing block, including an extra disk tail at EOF.
-            current :[12289]char
+            current :@char NcTree\Scratch\second
             count :int n
             if: count = 0
                 count := 12288
@@ -275,7 +275,7 @@ NcFiles:
         req :@c.cJSON
         return: int
         add:
-            data :[4097]char
+            data :@char NcTree\Scratch\first
             if: block\read(@data[0] State\size) != State\size || stream\unchanged() = 0
                 return: 0
             state :c.mbstate_t sys.c\zero(c.mbstate_t)
@@ -311,13 +311,13 @@ NcFiles:
             if: op = 35
                 if: stream\unchanged() = 0
                     return: 0
-                crc :[9]char
+                crc :@char NcTree\Scratch\label
                 c.snprintf(@crc[0] 9U "%08x" State\crc)
                 c.cJSON_AddStringToObject(req "op" "importFinish")
                 c.cJSON_AddStringToObject(req "crc32" @crc[0])
                 return: 1
-            raw :[12289]char
-            hex :[24577]char
+            raw :@char NcTree\Scratch\first
+            hex :@char NcTree\Scratch\second
             n :int stream\size()
             if: block\read(@raw[0] n) != n
                 return: 0
@@ -342,7 +342,7 @@ NcFiles:
         op :int
         return: int
         send:
-            id :[33]char
+            id :@char NcTree\Scratch\id
             if: NcShared\identifier\next(@id[0]) = 0
                 return: error\show("Cannot prepare request")
             req :@c.cJSON c.cJSON_CreateObject()
@@ -388,7 +388,7 @@ NcFiles:
                     return: 0
                 if: data = 0 || c.strlen(data) != (cast: (size_t) (n * 2))
                     return: 0
-                raw :[12289]char
+                raw :@char NcTree\Scratch\first
                 digits :@char "0123456789abcdef"
                 i :int 0
                 while: i < n
@@ -447,7 +447,7 @@ NcFiles:
             if: phase = 35 || phase = 37
                 if: phase = 35
                     sum :@char NcTree\field\text(doc "crc32")
-                    expected :[9]char
+                    expected :@char NcTree\Scratch\label
                     c.snprintf(@expected[0] 9U "%08x" State\crc)
                     if: NcShared\number\get(doc "bytes" State\size) != State\size || sum = 0 || c.strcmp(sum @expected[0]) != 0
                         c.cJSON_Delete(doc)
@@ -510,7 +510,7 @@ NcFiles:
             label :@char "On disk"
             if: State\exists = 0
                 label := "Removed from disk"
-            labelText :[128]char
+            labelText :@char NcTree\Scratch\label
             c.snprintf(@labelText[0] 128U "File changed or already exists   Block at byte %d" State\first)
             NcConsole\line\put(0 0 width 41 @labelText[0])
             NcConsole\path\show(1 width State\path -1 0)
@@ -548,7 +548,7 @@ NcFiles:
             if: NcShared\State\phase
                 help := "Waiting for owner"
                 if: NcShared\State\phase = 34 || NcShared\State\phase = 36
-                    status :[128]char
+                    status :@char NcTree\Scratch\label
                     c.snprintf(@status[0] 128U "Transfer %d / %d bytes   Esc Cancel" State\offset State\size)
                     NcConsole\line\put(height - 2 0 width 3 @status[0])
             if: NcShared\State\retry

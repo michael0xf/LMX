@@ -94,7 +94,7 @@ NcLive:
             pos :int (cast: (int) CmdText\State\offset)
             State\sent := pos
             if: CmdText\view\dirty()
-                mine :[32769]char
+                mine :@char NcTree\Scratch\first
                 if: NcTreeDraft\local\read(@mine[0]) = 0
                     return: 0
                 start :int NcTreeDraft\delta\find(@mine[0])
@@ -141,7 +141,7 @@ NcLive:
                 c.free(text)
                 return: 0
             if: CmdText\view\dirty()
-                mine :[32769]char
+                mine :@char NcTree\Scratch\first
                 if: State\submitted && NcTreeDraft\State\latest = 0 && NcTreeDraft\local\read(@mine[0]) && c.strcmp(text @mine[0]) = 0
                     change\install(text (cast: (int) CmdText\State\offset) rev)
                     State\submitted := 0
@@ -259,7 +259,7 @@ NcLive:
             if: list = 0
                 c.strcpy(out "Connecting")
                 return: 0
-            text :[32769]char
+            text :@char NcTree\Scratch\second
             if: NcTreeDraft\local\read(@text[0]) = 0
                 return: 0
             size :int (cast: (int) c.strlen(@text[0]))

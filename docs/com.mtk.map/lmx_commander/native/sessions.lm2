@@ -573,6 +573,14 @@ NcSessions:
             x :int 0
             MixaVTerm\cursor\read((cast: (@c.VTerm) record\vt) @y @x)
             return: y
+    # Session reads and rendering run serially. Both consume bytes
+    # before returning, so one buffer per book is sufficient.
+    buffer:
+        return: @char
+        get:
+            if: NcSessions\Book\scratch = 0
+                NcSessions\Book\scratch := (cast: (@char) c.malloc(16384U))
+            return: NcSessions\Book\scratch
     screen:
         id :int
         row :int
@@ -581,12 +589,9 @@ NcSessions:
             record :@Job NcSessions\slots\find(id)
             if: record = 0 || record\vt = 0 || row < 0 || row >= record\height
                 return: ""
-            out :@char NcSessions\Book\scratch
+            out :@char buffer\get()
             if: out = 0
-                out := (cast: (@char) c.malloc(16384U))
-                if: out = 0
-                    return: ""
-                NcSessions\Book\scratch := out
+                return: ""
             got :size_t MixaVTerm\line\read((cast: (@c.VTerm) record\vt) row record\width out 16383U)
             if: got > 16383U
                 return: ""
@@ -622,9 +627,13 @@ NcSessions:
                 return: NcSessions\Book\lengthOfLog + 1
             return: NcSessions\Book\lengthOfLog
         pump:
+            if: NcSessions\Book\count = 0
+                return: 0
             modified :int 0
             slot :int 0
-            chunk :[8192]char
+            chunk :@char buffer\get()
+            if: chunk = 0
+                return: 0
             while: slot < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(slot)
                 NcSessions\channel\flush(record)
@@ -633,13 +642,13 @@ NcSessions:
                 more :int 8
                 n :int 0
                 while: more > 0
-                    n := NcSessions\transfer\read(record\output @chunk[0] 8192)
+                    n := NcSessions\transfer\read(record\output chunk 8192)
                     if: n <= 0
                         break
                     if: record\vt = 0
-                        NcSessions\output\receive(@chunk[0] n)
+                        NcSessions\output\receive(chunk n)
                     else:
-                        MixaVTerm\transfer\received((cast: (@c.VTerm) record\vt) @chunk[0] (cast: (size_t) n))
+                        MixaVTerm\transfer\received((cast: (@c.VTerm) record\vt) chunk (cast: (size_t) n))
                         NcSessions\channel\replies(record)
                     more -= 1
                     modified := 1

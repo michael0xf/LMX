@@ -8,6 +8,14 @@ include: "<wchar.h>"
 # The address names a document while navigating. Only the owner's cursor
 # identifies the place for writing. No received text is ever executed.
 NcTree:
+    # One request and one draw at a time. The event loop owns these
+    # workspaces. No JSON object, open draft or retry borrows their bytes.
+    Scratch:
+        first :@char 0
+        second :@char 0
+        id :@char 0
+        label :@char 0
+        peers :@int 0
     State:
         path :@char 0
         nextPath :@char 0
@@ -104,7 +112,7 @@ NcTree:
         req :@c.cJSON
         return: int
         add:
-            line :[512]char
+            line :@char NcTree\Scratch\first
             id :@char c.strcpy(@line[0] State\input)
             sku :@char c.strchr(id 32)
             if: sku = 0 || sku = id
@@ -132,7 +140,7 @@ NcTree:
             if: NcShared\State\phase = 10 && op != 10
                 NcLive\State\pending := op
                 return: 1
-            id :[33]char
+            id :@char NcTree\Scratch\id
             req :@c.cJSON c.cJSON_CreateObject()
             if: req = 0 || NcShared\identifier\next(@id[0]) = 0
                 c.cJSON_Delete(req)
@@ -432,7 +440,7 @@ NcTree:
                 return: NcFiles\screen\draw(width height)
             if: NcTreeDraft\State\base != 0
                 return: NcTreeDraft\screen\draw(width height)
-            s :[8448]char
+            s :@char NcTree\Scratch\first
             buf :@char @s[0]
             path :@char State\path
             if: path = 0 || path[0] = 0
@@ -762,7 +770,7 @@ NcTreeDraft:
         req :@c.cJSON
         return: int
         add:
-            mine :[32769]char
+            mine :@char NcTree\Scratch\first
             if: local\read(@mine[0]) = 0 || State\latest != 0
                 return: 0
             begin :int delta\find(@mine[0])
@@ -808,8 +816,8 @@ NcTreeDraft:
     mergeDraft:
         return: int
         apply:
-            mine :[32769]char
-            merged :[32769]char
+            mine :@char NcTree\Scratch\first
+            merged :@char NcTree\Scratch\second
             if: State\latest = 0 || local\read(@mine[0]) = 0
                 return: 1
             if: NcSearch\State\large || c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) NcTree\State\doc) "large"))
@@ -937,7 +945,7 @@ NcTreeDraft:
                 NcConsole\line\put(height - 1 0 width 46 "F3 Switch   Up/Down Scroll   Esc Draft")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
-            buf :[32769]char
+            buf :@char NcTree\Scratch\first
             s :@char @buf[0]
             row :int CmdText\view\line()
             col :int CmdText\view\column()
@@ -949,7 +957,7 @@ NcTreeDraft:
             rows :int height - 4
             if: NcSearch\State\active
                 rows -= 1
-            peers :[128]int
+            peers :@int NcTree\Scratch\peers
             marks :int NcLive\roster\prepare(s @peers[0])
             NcConsole\line\put(height - 3 0 width 46 s)
             if: State\latest != 0

@@ -1,0 +1,1358 @@
+absent_places	0	PASS	0	2881	
+absent_step	refused:11 the place has no value to be written in AbsentStep\run	TRANSLATOR			
+absent_store	refused:11 the place has no value to be written in AbsentStore\run	TRANSLATOR			
+ac_assign_five	refused:11 the Array does not take that shape: its written extents and the source's differ	TRANSLATOR			
+ac_assign_six	5	PASS	5	3887	
+ac_first_note_first	refused:15 a block of a TYPE as a value int	TRANSLATOR			
+ac_first_unwritten_first	refused:11 the name is not declared missing_name	TRANSLATOR			
+ac_five_for_six	refused:11 the Array does not take that shape: its written extents and the source's differ values	TRANSLATOR			
+ac_nested_written	5	PASS	5	3981	
+ac_open_three_five	refused:11 the Array does not take that shape: its written extents and the source's differ values	TRANSLATOR			
+ac_seven_for_six	refused:11 the Array does not take that shape: its written extents and the source's differ values	TRANSLATOR			
+ac_six_for_six	5	PASS	5	3449	
+ac_stale_block	refused:15 a block of a TYPE as a value int	TRANSLATOR			
+ac_stale_block_control	refused:15 a block of a TYPE as a value int	TRANSLATOR			
+ac_stale_control	refused:11 the name is not declared missing_name	TRANSLATOR			
+ac_stale_note	refused:11 the name is not declared missing_name	TRANSLATOR			
+ac_three_correct	15	PASS	15	3957	
+ac_three_correct_then_refused	refused:11 the Array does not take that shape: its written extents and the source's differ values	TRANSLATOR			
+ac_two_refusals_first_wins	refused:11 the Array does not take that shape: its written extents and the source's differ first	TRANSLATOR			
+address_handed	7	REFUSED	65	4508	the running program holds no machine code of a method whose address is taken as `@`: bump
+adm_assign_at_lit	1	PASS	1	3028	
+adm_init_at_lit	1	PASS	1	2937	
+adm_lit_at	1	PASS	1	3197	
+adm_lit_atint	1	PASS	1	3024	
+adm_zero_at	1	PASS	1	3707	
+admit_alias_shape	0	REFUSED	65	3006	a place of this TYPE is not interpreted yet: @S
+admit_more_after	0	PASS	0	2513	
+admit_nested_order	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_nested_type	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_other_order	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_other_type	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_package_none	refused:11 the call leaves out an input	TRANSLATOR			
+admit_package_order	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_package_type	refused:15 a pointer place takes a target	TRANSLATOR			
+admit_same_fields_field	0	REFUSED	65	2275	a pointer place takes a pointer of its TYPE or 0
+admit_same_fields_initial	0	REFUSED	65	2410	a place of this TYPE is not interpreted yet: @Model
+admit_same_fields_return	0	REFUSED	65	3498	a pointer place takes a pointer of its TYPE or 0
+admit_same_layout	0	REFUSED	65	2732	a length of what is no Array and no pointer to a Structure is not interpreted yet
+admit_untyped_address	0	REFUSED	65	1367	a call of a function of C that the program's own text does not call this way: c.calloc: * uint size_t
+array_assign	0	PASS	0	1555	
+array_block_copy	0	PASS	0	1545	
+array_callee_refused	0	PASS	0	2508	
+array_computed	0	PASS	0	2206	
+array_count_interpreter	0	PASS	0	3697	
+array_declared_from_array	0	PASS	0	1677	
+array_dynamic_fits	7	PASS	7	2322	
+array_dynamic_refused	42	PASS	42	2540	
+array_fill	0	PASS	0	1412	
+array_flat_six	0	PASS	0	1844	
+array_grown	0	PASS	0	1827	
+array_input	0	PASS	0	1241	
+array_links_copy	0	REFUSED	65	2957	a named block that has no value stands where a value is due
+array_list_self	0	PASS	0	1615	
+array_listed_structures	0	PASS	0	1776	
+array_literal	0	PASS	0	1745	
+array_literal_call_and	refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run	TRANSLATOR			
+array_literal_call_loop	refused:15 an Array actual that is no named Array in ArrayLiteralCallLoop\run	TRANSLATOR			
+array_longlong_from_long	0	PASS	0	1331	
+array_of_model_pointers	0	PASS	0	1541	
+array_of_structures	0	PASS	0	1950	
+array_other_type	0	PASS	0	1882	
+array_pointer	0	PASS	0	3062	
+array_pointer_null	16	REFUSED	65	1547	a dereference of a null pointer
+array_pointer_refused	refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run	TRANSLATOR			
+array_resized	0	PASS	0	1310	
+array_result	0	PASS	0	1228	
+array_run_length_same	0	PASS	0	1837	
+array_run_length_short	134	DIFF	66	1217	| the program stops: a failure that nobody caught: interpreter |
+array_shape_parted	0	PASS	0	1221	
+array_three_axes	0	PASS	0	1321	
+array_two_axes_index	0	PASS	0	1729	
+arrays	0	PASS	0	2210	
+arrays_control	1	PASS	1	1763	
+arrays_family	0	PASS	0	1825	
+arrays_growth_int_m07	0	PASS	0	1600	
+arrays_growth_pointer_m14	0	PASS	0	1911	
+arrays_growth_structure_m20	0	PASS	0	1964	
+at_group_input	0	REFUSED	65	1686	the running program holds no machine code of a method whose address is taken as `@`: go
+at_limit_declared	134	DIFF	67	1270	| the program stops: no memory |
+atoms_in_graph	0	PASS	0	31489	
+automatic_common	0	PASS	0	1905	
+axes_63_declared	0	PASS	0	1421	
+axes_64_declared	refused:11 an Array has more axes than a size can count in LimAxes64\run	TRANSLATOR			
+b4_array_input_emitter	0	PASS	0	1478	
+bare_at_store	0	PASS	0	2905	
+bare_call	refused:11 the name is not declared Platform in BareCall\run	TRANSLATOR			
+bare_none	refused:11 a step through a bare `@` with no written value of a known model	TRANSLATOR			
+bare_other	1	DIFF	2	3883	| |
+bare_path	refused:11 the name is not declared Exchange in BarePath\run	TRANSLATOR			
+bare_step	4	PASS	4	2915	
+bare_thread_path	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	TRANSLATOR			
+bare_type	refused:11 the TYPE of the place names nothing Exchange in BareType\run	TRANSLATOR			
+base	0	PASS	0	3027	
+bell	0	PASS	0	1480	
+big_numeral_without_place	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	TRANSLATOR			
+bigint_add_sub	0	REFUSED	65	1769	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_block	0	REFUSED	65	4196	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_compare	0	REFUSED	65	1764	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_divide	0	REFUSED	65	1984	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_element_interpreted	134	DIFF	1	52381	| | a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.bigint good 0
+bigint_element_read	134	REFUSED	65	2228	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_int_beside	0	REFUSED	65	1837	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_integers	0	REFUSED	65	1836	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_into_int	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE n in BigintIntoInt\run	TRANSLATOR			
+bigint_into_pointer	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	TRANSLATOR			
+bigint_method_local	0	PASS	0	1717	
+bigint_methods	0	REFUSED	65	1847	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_mul	0	REFUSED	65	1907	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_power	0	REFUSED	65	1783	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_print	0	PASS	0	1699	
+bigint_signs	0	REFUSED	65	1757	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_unary_place	0	REFUSED	65	1836	the library of this method is not among the components of the build (packages: number): number.bigint
+block_address	59	PASS	59	3192	
+block_defaults	0	PASS	0	2269	
+block_e064	0	PASS	0	1389	
+block_e065	0	PASS	0	1739	
+block_e066	0	PASS	0	1915	
+block_e067	0	PASS	0	1620	
+block_e068	0	PASS	0	1576	
+block_e069	0	PASS	0	1626	
+block_e070	0	PASS	0	1730	
+block_e071	0	PASS	0	1635	
+block_e072	0	PASS	0	1681	
+block_e073	0	PASS	0	1891	
+block_e074	0	REFUSED	65	4868	a name that no place of the method has is not interpreted yet
+block_e075	0	PASS	0	1756	
+block_e076	0	PASS	0	1705	
+block_e079_path	0	PASS	0	1480	
+block_e082	0	REFUSED	65	1597	a statement of this form is not interpreted yet
+block_e083	0	REFUSED	65	1741	a statement of this form is not interpreted yet
+block_e084	0	REFUSED	65	1642	a statement of this form is not interpreted yet
+block_e085	0	REFUSED	65	1514	a statement of this form is not interpreted yet
+block_e087	0	REFUSED	65	1764	a statement of this form is not interpreted yet
+block_e088	0	REFUSED	65	1922	a statement of this form is not interpreted yet
+block_e089	0	PASS	0	1381	
+block_e090	0	PASS	0	1279	
+block_e091	0	PASS	0	1585	
+block_e091_iterate	0	PASS	0	1588	
+block_e092	0	PASS	0	1600	
+block_e095	0	PASS	0	2098	
+block_e096	0	PASS	0	1735	
+block_e097	0	PASS	0	2029	
+block_e098	0	PASS	0	1658	
+block_e100	0	PASS	0	2110	
+block_e101	0	PASS	0	1671	
+block_e102	0	PASS	0	2074	
+block_e103	0	PASS	0	2059	
+block_e105	0	PASS	0	1955	
+block_e106	0	PASS	0	2416	
+block_e107	0	PASS	0	2422	
+block_e109	0	PASS	0	1632	
+block_e110	0	PASS	0	2471	
+block_e111	0	PASS	0	2329	
+block_e115	0	REFUSED	65	4844	a name that no place of the method has is not interpreted yet
+block_e116	0	PASS	0	1843	
+block_e117	0	PASS	0	1611	
+block_e118	0	PASS	0	1317	
+block_e119	0	PASS	0	1317	
+block_e120	0	PASS	0	1758	
+block_e121	0	PASS	0	1805	
+block_e123	0	PASS	0	1266	
+block_e124	0	PASS	0	1318	
+block_folded	17	PASS	17	2440	
+block_g007	0	PASS	0	1149	
+block_g008	0	PASS	0	1198	
+block_g009	0	PASS	0	1488	
+block_g011	0	PASS	0	1292	
+block_g012	0	PASS	0	1442	
+block_g013	0	PASS	0	1363	
+block_g014	0	PASS	0	1677	
+block_g015	0	PASS	0	1260	
+block_g016	0	PASS	0	1402	
+block_g023	0	PASS	0	1558	
+block_g024	0	PASS	0	1763	
+block_g030	0	PASS	0	1723	
+block_g031	0	PASS	0	1743	
+block_g032	0	PASS	0	1326	
+block_g034	0	PASS	0	1457	
+block_g044	0	PASS	0	1431	
+block_g047	0	REFUSED	65	1319	a declaration of this form is not interpreted yet
+block_g049	0	REFUSED	65	1629	a call of what is not one method of the program is not interpreted yet
+block_g060	0	PASS	0	1389	
+block_g061	0	REFUSED	65	1433	a call of a function of C that the program's own text does not call this way: c.sqrt: * int
+block_g062	0	PASS	0	1869	
+block_g063	0	PASS	0	1518	
+block_long	27	PASS	27	2517	
+block_own_call	66	PASS	66	2923	
+block_p_e067_remaining	0	PASS	0	1906	
+block_p_e072_alone	0	PASS	0	1904	
+block_p_e076_normal	0	PASS	0	1906	
+block_p_e079_path	0	PASS	0	1655	
+block_p_e080_nocall	0	PASS	0	1540	
+block_p_e081_alone	0	PASS	0	1347	
+block_p_e081_noconst	0	PASS	0	1369	
+block_p_e092_checked	0	PASS	0	1667	
+block_p_e099_elements	0	PASS	0	1472	
+block_p_e099_nothrows	0	PASS	0	1332	
+block_p_e101_alone	0	PASS	0	1395	
+block_p_e103_names	0	PASS	0	2264	
+block_p_e106_alone	0	PASS	0	1729	
+block_p_e109_alone	0	PASS	0	2032	
+block_p_e112_alone	0	PASS	0	3327	
+block_p_e115_alone	0	PASS	0	4411	
+block_p_e124_f	0	PASS	0	4960	
+block_p_g008_char	0	PASS	0	4086	
+block_p_g042_call	0	PASS	0	4669	
+block_p_g044_value	0	PASS	0	6142	
+block_p_g047_values	0	PASS	0	6069	
+block_path	0	PASS	0	4532	
+block_plain	64	PASS	64	2616	
+block_pointer_call	68	PASS	68	3198	
+block_pointer_field	69	PASS	69	2479	
+block_signs	97	PASS	97	2864	
+block_stored	68	PASS	68	2698	
+block_strings	120	PASS	120	2516	
+block_text	0	DIFF	5	2998	| | s := "ab") far: return(int) it( x :ldouble 0.0L, y :ldouble 0.0L, y := 18446744073709551616.0, if: x >= 18446744073709551616.0 (return(1)), return: 0 )
+block_wide	132	PASS	132	2545	
+book_call132_default	14	PASS	14	2427	
+book_e067	0	PASS	0	2118	
+book_e085	0	REFUSED	65	1572	a statement of this form is not interpreted yet
+book_e087	0	REFUSED	65	2004	a statement of this form is not interpreted yet
+book_e105	0	PASS	0	1530	
+book_e120	0	PASS	0	2089	
+book_e121	0	PASS	0	2619	
+book_example_103	0	PASS	0	1817	
+book_g023	0	PASS	0	2330	
+book_g0596_01b	3	PASS	3	3218	
+book_g0690_01a	2	PASS	2	2503	
+book_grammar815_width	85	PASS	85	3494	
+book_guide1066_pointrefs	85	PASS	85	2866	
+book_guide1324_headerprobe	2	PASS	2	3424	
+book_guide293_onebranch	7	PASS	7	3131	
+book_guide323_windowpixel	1	PASS	1	2999	
+book_guide462_advanceindex	123	PASS	123	2712	
+book_guide487_sumcontext	5	PASS	5	2596	
+book_guide610_decimalpair	74	PASS	74	2403	
+book_guide657_shared	1	PASS	1	3112	
+book_guide721_codegraph	95	PASS	95	2433	
+book_image24_dispatchsize	16	PASS	16	2372	
+book_length_bare	refused:15 a bare Structure name as the operand of length	TRANSLATOR			
+book_length_g0193_03a	3	PASS	3	2274	
+book_length_g0193_03b	4	PASS	4	3007	
+book_length_g0217_01a	2	PASS	2	2527	
+book_length_g0286_01a	1	PASS	1	2751	
+book_length_g0350_01a	1	PASS	1	3184	
+book_length_g0350_01b	2	PASS	2	2961	
+book_length_g0350_02a	2	PASS	2	3768	
+book_length_g0350_02b	1	PASS	1	3177	
+book_length_g0376_01a	2	PASS	2	3826	
+book_length_g0376_01b	1	PASS	1	2899	
+book_length_g0482_01a	1	PASS	1	3766	
+book_length_g0482_02a	1	PASS	1	2935	
+book_length_g0482_03a	4	PASS	4	2994	
+book_length_g0482_03b	3	PASS	3	3393	
+book_length_g0525_01a	1	PASS	1	2953	
+book_length_g0560_02a	2	PASS	2	3057	
+book_length_g0653_02a	3	PASS	3	3014	
+book_length_g0653_02b	1	PASS	1	2989	
+book_length_g0653_03a	2	PASS	2	3018	
+book_length_g1081_03a	1	PASS	1	2909	
+book_length_g1180_01a	2	PASS	2	2920	
+book_length_g1180_02a	1	PASS	1	2758	
+book_length_g1225_01a	1	PASS	1	2766	
+book_length_g1225_02a	1	PASS	1	2697	
+book_length_s0056_01c	1	PASS	1	2782	
+book_math6381_frameoffset	5	PASS	5	3590	
+book_math6431_advance	35	PASS	35	2321	
+book_result54_prefixlength	1	PASS	1	3036	
+book_s0056_01d	1	PASS	1	2575	
+book_s0056_03b	1	PASS	1	2430	
+book_s1913_04a	2	PASS	2	2721	
+book_s1913_04b	3	PASS	3	2960	
+book_s2402_01b	refused:11 the name selects no place	TRANSLATOR			
+book_s2575_01b	refused:15 an input left out of a call through a pointer to a signature	TRANSLATOR			
+book_seq5369_find	9	PASS	9	2418	
+book_seq5383_sumrange	50	PASS	50	1934	
+book_sys98_countervalue	1	PASS	1	2035	
+branch_copy	0	PASS	0	1400	
+bug1_exact	0	PASS	0	2949	
+bug1_exact_size	0	PASS	0	3483	
+bug1_local_pointer	255	PASS	255	3145	
+builder_continue	0	PASS	0	1565	
+builder_pair	0	PASS	0	1381	
+built_graph	0	PASS	0	2888	
+c4_unit_reader_refused	0	PASS	0	1425	
+c_call_atomic_load_4	0	DIFF	1	1982	| | a call of a function of C that the program's own text does not call this way: c.__atomic_load_4: * @ int
+c_call_atomic_store_4	0	DIFF	1	2341	| | a call of a function of C that the program's own text does not call this way: c.__atomic_store_4: void @ uint int
+c_call_compare_strcmp	0	DIFF	1	2313	| | a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0
+c_call_compare_strstr	0	DIFF	1	2478	| | a call of a function of C that the program's own text does not call this way: c.strstr: int @ @ = 0
+c_call_fflush	0	PASS	0	2439	
+c_call_one_actual	7	REFUSED	65	4140	a call of a function of C that the program's own text does not call this way: c.labs: * int
+c_call_platforms	0	REFUSED	65	2506	a call of a function of C that the program's own text does not call this way: c.get_nprocs: *
+c_call_printf_char	0	PASS	0	3208	
+c_call_printf_double	0	DIFF	1	2250	| | 2.5 1.5 1.5 a call of a function of C that the program's own text does not call this way: c.printf: * @ double
+c_call_printf_int	0	PASS	0	2931	
+c_call_snprintf	0	DIFF	1	2474	| | a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ int
+c_call_strcmp	0	PASS	0	2751	
+c_call_strstr	0	DIFF	1	2387	| | a call of a function of C that the program's own text does not call this way: c.strstr: * @ @
+c_call_taken_assigned	0	PASS	0	2091	
+c_call_taken_input	0	PASS	0	2235	
+c_call_taken_pointee	0	DIFF	1	2331	| | a call of a function of C that the program's own text does not call this way: c.strstr: * @ @
+c_call_taken_returned	0	PASS	0	2318	
+c_fraction_written	0	REFUSED	65	2544	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ double double int
+c_macro_pointer	0	REFUSED	65	3151	a place of this TYPE is not interpreted yet: c.fd_set
+c_name_value	0	REFUSED	65	4168	a name of C that has no row of its value is not interpreted yet
+c_nested_call	0	REFUSED	65	2937	a call of a function of C that the program's own text does not call this way: c.abs: * c.atoi( @ )
+c_pointer_result	0	REFUSED	65	3456	a call of a function of C that the program's own text does not call this way: c.tmpfile: *
+c_rows_forms	0	REFUSED	65	1112	a call of a function of C that the program's own text does not call this way: c.fprintf: void c.stderr @ int
+c_signed_call	0	REFUSED	65	3346	a call of a function of C that the program's own text does not call this way: c.dlsym: * c.RTLD_DEFAULT @
+c_type_place	0	REFUSED	65	1914	a place of this TYPE is not interpreted yet: c.pthread_mutex_t
+c_type_result	0	REFUSED	65	1128	a method whose group describes no integer result is not interpreted yet
+c_words	0	PASS	0	2859	
+call_result	0	PASS	0	1757	
+call_result_more	0	REFUSED	65	1275	a place of this TYPE is not interpreted yet: int
+callback	0	REFUSED	65	2039	the running program holds no machine code of a method whose address is taken as `@`: run
+callback_foreign	16	REFUSED	65	4378	a place of this TYPE is not interpreted yet: c.pthread_t
+callback_graph	0	REFUSED	65	4084	the running program holds no machine code of a method whose address is taken as `@`: order
+callback_plain	7	REFUSED	65	4794	a place of this TYPE is not interpreted yet: c.pthread_t
+called_reads	0	REFUSED	65	2128	a declared value is named before it is computed at the call
+cast_address_width	0	PASS	0	1991	
+cast_places	0	PASS	0	1634	
+cast_string_braces	0	PASS	0	3419	
+catalogue_calls_start	0	REFUSED	65	2285	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+catalogue_text	0	PASS	0	2424	
+catch_after_call	0	PASS	0	1740	
+catch_after_call_control	0	PASS	0	1483	
+catch_before_call	0	PASS	0	1345	
+catch_before_call_control	0	PASS	0	1560	
+catch_break	0	PASS	0	1718	
+catch_break_control	0	PASS	0	1877	
+catch_nested_blocks	0	PASS	0	1320	
+catch_nested_blocks_control	0	PASS	0	1534	
+catch_rethrow	0	PASS	0	1727	
+catch_rethrow_control	0	PASS	0	1752	
+catch_returns	0	PASS	0	3524	
+cell_store	0	PASS	0	3573	
+change_parent_written	0	PASS	0	1738	
+char_array_text	0	PASS	0	1754	
+child	0	PASS	0	2269	
+choose_kept_type	0	PASS	0	1654	
+choose_operation	0	PASS	0	1319	
+choose_type	0	PASS	0	1472	
+choose_uint_or_ulong	0	PASS	0	1278	
+climbed_parent	0	PASS	0	1490	
+collect_current	0	PASS	0	2348	
+collect_waits	0	PASS	0	4409	
+collision_assertions	0	REFUSED	65	1360	the running program holds no machine code of a method whose address is taken as `@`: serve
+common_table	0	PASS	0	2192	
+compare_only	0	PASS	0	3111	
+compare_returned	0	PASS	0	3038	
+compare_stepped	0	PASS	0	2885	
+computed_default	0	PASS	0	2004	
+computed_step	0	PASS	0	3561	
+conditional	0	PASS	0	1514	
+const_binding	0	PASS	0	4056	
+const_table_call	0	REFUSED	65	1534	the running program holds no machine code of a method whose address is taken as `@`: serve
+const_table_refused	15	REFUSED	65	1343	the running program holds no machine code of a method whose address is taken as `@`: serve
+const_table_sum	0	REFUSED	65	1256	the running program holds no machine code of a method whose address is taken as `@`: serve
+context_by_address	refused:15 The address of a place of the caller's context is not written yet.	TRANSLATOR			
+context_callback_same_name	7	REFUSED	65	3366	the running program holds no machine code of a method whose address is taken as `@`: go
+context_chain	0	PASS	0	1881	
+context_chain_line	21	PASS	21	2380	
+context_chain_through	9	PASS	9	2456	
+context_forward	0	PASS	0	2991	
+context_input	0	PASS	0	1775	
+context_middle	0	PASS	0	2406	
+context_missing_unused	7	PASS	7	2421	
+context_missing_used	16	REFUSED	65	2368	a read of a place that holds no value
+context_two_in_group	21	PASS	21	2236	
+context_type	0	PASS	0	1878	
+context_type_block	0	PASS	0	1789	
+control_calls_c04	0	PASS	0	1701	
+control_calls_c20	0	PASS	0	1968	
+control_calls_c21	0	PASS	0	1962	
+control_calls_c23	0	PASS	0	1696	
+control_calls_c24	0	PASS	0	1823	
+control_calls_control	1	PASS	1	1615	
+control_calls_family	0	PASS	0	1769	
+conversion_memory	0	PASS	0	1358	
+conversion_rule	0	PASS	0	1783	
+conversions	0	PASS	0	2754	
+copy_address	0	PASS	0	1366	
+copy_length	2	PASS	2	3940	
+copy_length_bare	2	REFUSED	65	3865	a length of what is no Array and no pointer to a Structure is not interpreted yet
+copy_merge_frame	0	PASS	0	1683	
+copy_path_block	0	THREADS	67	2517	the program stops: no memory |
+copy_path_inside	0	THREADS	67	1729	the program stops: no memory |
+copy_path_outside	2	THREADS	67	2271	the program stops: no memory |
+copy_path_stored	0	THREADS	67	2552	the program stops: no memory |
+copy_shared	0	PASS	0	3905	
+copy_write	6	PASS	6	2968	
+counted_calls	0	PASS	0	2381	
+data_rows	0	PASS	0	1795	
+deadline_expiry	abort	REFUSED	65	1852	the running program holds no machine code of a method whose address is taken as `@`: watch
+decimal_add	0	REFUSED	65	2221	a place of this TYPE is not interpreted yet: c.decContext
+decimal_bare_operands	0	REFUSED	65	3999	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_beside_int	0	REFUSED	65	2385	a place of this TYPE is not interpreted yet: c.decContext
+decimal_case_array	0	REFUSED	65	2489	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_compare	0	REFUSED	65	4119	a place of this TYPE is not interpreted yet: c.decContext
+decimal_compare_signs	0	REFUSED	65	3106	a place of this TYPE is not interpreted yet: c.decContext
+decimal_field	0	REFUSED	65	3828	a place of this TYPE is not interpreted yet: c.decContext
+decimal_field_minus	0	REFUSED	65	2098	a place of this TYPE is not interpreted yet: c.decContext
+decimal_fold_quantum	0	REFUSED	65	1856	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_from_double_refused	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE d in DecimalFromDoubleRefused\run	TRANSLATOR			
+decimal_from_int	0	REFUSED	65	2517	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_input	0	REFUSED	65	2310	a place of this TYPE is not interpreted yet: c.decContext
+decimal_int_sign	0	REFUSED	65	2684	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_local	0	REFUSED	65	1891	a place of this TYPE is not interpreted yet: c.decContext
+decimal_ops	0	REFUSED	65	3596	a place of this TYPE is not interpreted yet: c.decContext
+decimal_place_refused	refused:11 a decimal is not taken by a place of the TYPE int in DecimalPlaceRefused\run	TRANSLATOR			
+decimal_places	0	REFUSED	65	2363	a place of this TYPE is not interpreted yet: c.decContext
+decimal_point_numerals	0	REFUSED	65	3449	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_print	0	PASS	0	3014	
+decimal_result	0	REFUSED	65	2787	a place of this TYPE is not interpreted yet: c.decContext
+decimal_signs	0	REFUSED	65	2319	a place of this TYPE is not interpreted yet: c.decContext
+decimal_sum	refused:11 the library of this method is not among the components of the build (packages: number) in NumbersDecimalSum\check\run	TRANSLATOR			
+decimal_text	0	REFUSED	65	4398	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_type_array	0	REFUSED	65	1953	a place of this TYPE is not interpreted yet: c.decContext
+decimal_type_keep	0	REFUSED	65	2475	a place of this TYPE is not interpreted yet: c.decContext
+decimal_values	0	REFUSED	65	2586	a place of this TYPE is not interpreted yet: c.decContext
+decimal_written_refused	refused:11 34 significant digits at most in DecimalWrittenRefused\run	TRANSLATOR			
+decl_zero_method	134	REFUSED	65	2694	a dereference of a null pointer
+declaration_actual_02a	1	PASS	1	2583	
+declaration_actual_03a	0	PASS	0	2510	
+declaration_actual_03b	1	PASS	1	2938	
+deep_pointer	0	PASS	0	1893	
+default_named_one	19	PASS	19	2515	
+default_of_sibling	0	PASS	0	1738	
+deferred_iterator	123	PASS	123	3462	
+deferred_loop	4	PASS	4	3505	
+deferred_loop_first	1	PASS	1	3886	
+deferred_once_twin	1	PASS	1	3684	
+deferred_other_name	refused:11 The call of read hands a declaration of other	TRANSLATOR			
+deferred_read	refused:15 The parent of what an input holds in Keep\read	TRANSLATOR			
+deferred_read_held	2	PASS	2	2381	
+deferred_read_once	refused:15 The parent of what an input holds in Keep\read	TRANSLATOR			
+deferred_read_once_held	1	PASS	1	2338	
+deferred_recursion	12	PASS	12	2405	
+definition_collision_check	0	REFUSED	65	1842	the running program holds no machine code of a method whose address is taken as `@`: serve
+deliver_letter	0	PASS	0	1380	
+disabled_places	0	PASS	0	1696	
+dl_07_dyn_longer	0	PASS	0	1569	
+dl_08_dyn_shorter	0	PASS	0	1795	
+dl_09_dyn_empty	0	PASS	0	1766	
+dl_10_2d_open_six	0	PASS	0	1471	
+dl_12_2d_same	0	PASS	0	1627	
+dl_13_2d_flat_six	0	PASS	0	1707	
+dl_17_dyn_assign_two	0	PASS	0	1628	
+dl_18_dyn_assign_five	0	PASS	0	1585	
+doc_examples	0	PASS	0	13888	
+door_input	0	PASS	0	1485	
+door_road	abort	REFUSED	65	2562	a path of one step is not interpreted yet
+door_text	0	PASS	0	1314	
+door_turns	0	PASS	0	7247	
+dot_call	0	PASS	0	1752	
+dot_import	0	PASS	0	1736	
+dot_os_member	7	PASS	7	1722	
+dot_own_thread	0	REFUSED	65	2153	a call of what is not one method of the program is not interpreted yet
+dot_package	0	PASS	0	2798	
+double_control	1	PASS	1	1660	
+double_family	0	PASS	0	1813	
+double_pow	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	TRANSLATOR			
+each_by_value	refused:15 `each` over an Array of Structures held by value in EachByValue\run	TRANSLATOR			
+each_forms	0	PASS	0	1188	
+elem_model_assign	0	PASS	0	2434	
+elem_pointer_grow	abort	REFUSED	65	2602	a dereference of a null pointer
+element_copy	0	PASS	0	1720	
+element_list	0	PASS	0	1623	
+end_without_value	0	PASS	0	1822	
+endturn_deep	0	PASS	0	1531	
+endturn_not_reached	9	PASS	9	1478	
+endturn_past_catch	0	PASS	0	1990	
+enter_array_probe	0	PASS	0	1272	
+enter_probe	0	PASS	0	1570	
+exchange	0	PASS	0	2075	
+exchange_loop	0	REFUSED	65	1520	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor	0	REFUSED	65	2636	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor_close_deferred	0	REFUSED	65	1981	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor_mail	0	REFUSED	65	1965	the running program holds no machine code of a method whose address is taken as `@`: serve
+extents	0	DIFF	3	2564	| | s8_shift_by_the_width_of_an_int_is_an_extent red: the Builder gives another TYPE: [0]int red extent cases: 1
+f04_k1_s1406_01a	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet in Check\positive	TRANSLATOR			
+f04_k2_s2113_02a	1	REFUSED	65	3835	the arena of the Thread has no TYPE in this graph
+f04_k2_s2113_04a	refused:15 the sys operations are not written in this slice	TRANSLATOR			
+f04_k2_s2207_01a	refused:15 the sys operations are not written in this slice	TRANSLATOR			
+f04_k3_g0834_02b	refused:11 In @(expression), the prefix requests the address of the whole expression's result	TRANSLATOR			
+family_types	0	PASS	0	2476	
+family_types_control	1	PASS	1	2752	
+field_call_author	31	PASS	31	2911	
+field_call_changed	99	PASS	99	3139	
+field_call_direct	34	PASS	34	3047	
+field_call_empty	abort	REFUSED	65	2495	a call through a field that holds no method
+field_call_handed	70	PASS	70	2809	
+field_call_named	43	PASS	43	3050	
+field_call_number	refused:11 the name is no method and no place that holds one	TRANSLATOR			
+field_call_omitted	37	PASS	37	2921	
+field_call_owner	refused:15 a call through a field of a method that takes a place of an owner above it	TRANSLATOR			
+field_call_pointer	44	PASS	44	2660	
+field_call_reads	38	PASS	38	3646	
+field_call_same	31	REFUSED	65	3124	the running program holds no machine code of a method whose address is taken as `@`: of
+field_call_stores	98	PASS	98	2629	
+field_call_text	0	PASS	0	2258	
+field_later_data	0	PASS	0	2413	
+field_later_method	7	PASS	7	2484	
+field_later_own_name	7	PASS	7	2404	
+field_later_signed	10	PASS	10	2404	
+field_later_typed	7	PASS	7	2546	
+field_name_of_target	7	PASS	7	2390	
+field_name_twice	12	PASS	12	2372	
+field_signed_changed	99	PASS	99	4000	
+field_signed_copied	34	PASS	34	2897	
+field_signed_direct	34	PASS	34	3780	
+field_signed_fixed	99	REFUSED	65	3230	the running program holds no machine code of a method whose address is taken as `@`: add
+field_signed_named	43	PASS	43	2878	
+field_signed_omitted	refused:15 an input left out of a call through a pointer to a signature	TRANSLATOR			
+field_signed_other	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	TRANSLATOR			
+field_signed_pointer	39	PASS	39	3589	
+field_unwritten	0	PASS	0	2667	
+field_unwritten_address	34	PASS	34	2807	
+field_unwritten_beside	34	PASS	34	2756	
+field_unwritten_called	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet	TRANSLATOR			
+field_unwritten_reaches	47	PASS	47	3346	
+float_midpoint	0	REFUSED	65	1869	a call of a function of C that the program's own text does not call this way: c.strtof: * @ c.NULL
+float_printer	0	REFUSED	65	1655	a call of a function of C that the program's own text does not call this way: c.memcpy: void @ @ size_t
+fold	0	PASS	0	2519	
+fold_bases	0	PASS	0	1738	
+fold_quotient	0	PASS	0	1674	
+fold_random	0	REFUSED	65	2317	the running program holds no machine code of a method whose address is taken as `@`: serve
+fold_random_gen	0	PASS	0	15000	
+folded_field	0	PASS	0	2000	
+forms	0	REFUSED	65	2347	the running program holds no machine code of a method whose address is taken as `@`: serve
+from_lmx_after_refusal	0	PASS	0	3035	
+getter_call	0	PASS	0	2431	
+getter_handed	0	PASS	0	2490	
+getter_through	0	PASS	0	2287	
+graph_copy_bytes	two:graph_copy_run.lm2:GraphCopyRun\run:0	PASS	0	4324	
+graph_tables	0	PASS	0	2286	
+graph_tool_types	0	REFUSED	65	3397	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+group_arrays	0	PASS	0	1951	
+group_arrays_mixed	0	PASS	0	1571	
+group_assign	0	PASS	0	1513	
+group_elements	0	PASS	0	1871	
+group_fill	0	PASS	0	1434	
+group_occurrence	0	PASS	0	1640	
+group_occurrence_written	0	PASS	0	1841	
+group_pointer	0	PASS	0	1708	
+group_pointer_sljit	0	PASS	0	2473	
+group_pointer_takes_array	0	PASS	0	1444	
+group_return_not_written	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	TRANSLATOR			
+group_run_length	134	DIFF	66	1859	| the program stops: a failure that nobody caught: interpreter |
+group_structure	0	PASS	0	1585	
+held_bytes	0	PASS	0	1228	
+hex_reader	0	REFUSED	65	1744	a call of a function of C that the program's own text does not call this way: c.memcpy: void @ @ size_t
+holder_field	0	PASS	0	1515	
+immutable_frame_copy	83	PASS	83	1428	
+immutable_read	0	PASS	0	1450	
+implicit_declaration	cc:refused	TRANSLATOR			
+import_at_above	0	PASS	0	2468	
+import_at_below	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	TRANSLATOR			
+import_at_beside	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	TRANSLATOR			
+import_at_child_above	0	PASS	0	2834	
+import_at_child_below	0	PASS	0	2908	
+import_at_db	0	REFUSED	65	3391	a name of C that has no row of its value is not interpreted yet
+import_at_deep	0	PASS	0	2381	
+import_at_nearer	0	PASS	0	2508	
+import_at_outer	0	PASS	0	2486	
+import_at_outer_type	0	PASS	0	2500	
+import_at_root	0	PASS	0	2604	
+import_at_sys	0	PASS	0	2493	
+in_07_2d_same	0	PASS	0	1423	
+in_08_2d_flat_six	0	PASS	0	1435	
+in_15_open_2d_from_six	0	PASS	0	1654	
+include_alias	0	REFUSED	65	4110	a call of what is not one method of the program is not interpreted yet
+include_bare	refused:15 A name that is not declared here is not written yet. parts	TRANSLATOR			
+include_dot	0	REFUSED	65	5253	a path whose Structure is not found is not interpreted yet
+include_file	refused:9 tool: an include names a file that is not there:	TRANSLATOR			
+include_import	0	PASS	0	5214	
+include_input	0	PASS	0	5607	
+include_inside	0	REFUSED	65	2701	a call of a function of C that the program's own text does not call this way: c.isdigit: int int = 0
+include_package	0	REFUSED	65	5738	a call of what is not one method of the program is not interpreted yet
+include_package_folder	refused:11 the package has no such member: tinypack.Tiny	TRANSLATOR			
+include_package_own	0	REFUSED	65	6947	a call of what is not one method of the program is not interpreted yet
+include_package_system	0	REFUSED	65	5120	a call of what is not one method of the program is not interpreted yet
+include_package_unseen	refused:15 A name that is not declared here is not written yet. right.Right	TRANSLATOR			
+include_ring	0	REFUSED	65	7142	a call of what is not one method of the program is not interpreted yet
+include_third	0	REFUSED	65	5247	a call of what is not one method of the program is not interpreted yet
+include_two	refused:9 tool: two included files of one name:	TRANSLATOR			
+include_unreached	0	PASS	0	2401	
+include_unseen	refused:15 A name that is not declared here is not written yet. hidden.value	TRANSLATOR			
+index_kept	7	PASS	7	3865	
+index_of_a_call	refused:15 An index of what a call gives is not written yet.	TRANSLATOR			
+index_paths	0	PASS	0	1738	
+int_control	1	PASS	1	1835	
+int_family	0	PASS	0	1726	
+int_pow	0	PASS	0	1856	
+interpreter_admit_more_after	0	PASS	0	2406	
+interpreter_admit_nested_order	1	PASS	1	1934	
+interpreter_admit_order	1	PASS	1	2196	
+interpreter_admit_type	1	PASS	1	2341	
+interpreter_alias	0	PASS	0	1195	
+interpreter_alias_chain	0	PASS	0	2367	
+interpreter_ambiguous_input	0	PASS	0	3434	
+interpreter_bare	0	PASS	0	1206	
+interpreter_bare_store	0	PASS	0	3612	
+interpreter_bigint	0	REFUSED	65	1421	the library of this method is not among the components of the build (packages: number): number.bigint
+interpreter_block_values	0	PASS	0	2386	
+interpreter_books	0	DIFF	7	2872	| | case 7
+interpreter_called_pointer	0	PASS	0	5747	
+interpreter_cell_next_turn	0	PASS	0	3615	
+interpreter_check	0	THREADS	1	14788	| cks of the build were not run: the interpreter's Thread did not start another verdict 3 tool: the checks of the build were not run: the interpreter's Thread did not start interpreter check: failed 3
+interpreter_compose	0	PASS	0	3167	
+interpreter_computed_step	0	PASS	0	3709	
+interpreter_const	0	PASS	0	2654	
+interpreter_const_body	0	PASS	0	3670	
+interpreter_context	0	DIFF	14	1392	| | the place of a caller beyond the machine code that began this run is not interpreted yet
+interpreter_context_next_turn	0	PASS	0	3369	
+interpreter_context_type	0	DIFF	10	2321	| | the place of a caller beyond the machine code that began this run is not interpreted yet case 10
+interpreter_control_words	0	PASS	0	1982	
+interpreter_copy	0	PASS	0	2507	
+interpreter_decimal	0	THREADS	67	2592	the program stops: no memory | call of a post was not made: the Thread that was asked has ended a call of a post was not made: the Thread that was asked has ended a call of a post was not made: the Thread that was asked has ended
+interpreter_decimal_no_package	0	PASS	0	2486	
+interpreter_decimal_refused	0	DIFF	1	3707	| | post was not made: no row for this sign and these TYPEs: decimal a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.decimal
+interpreter_declaration_actual	0	PASS	0	2494	
+interpreter_deferred	0	PASS	0	2645	
+interpreter_elem_model_assign	0	PASS	0	2999	
+interpreter_elem_model_grow	0	PASS	0	2194	
+interpreter_elem_pointer_grow	1	PASS	1	2276	
+interpreter_element_type	0	PASS	0	1997	
+interpreter_field_call	0	PASS	0	2699	
+interpreter_field_signed	0	PASS	0	3182	
+interpreter_field_unwritten	0	PASS	0	3155	
+interpreter_fill	0	PASS	0	2253	
+interpreter_forest	0	PASS	0	3439	
+interpreter_forms	0	PASS	0	2090	
+interpreter_groups	0	PASS	0	3536	
+interpreter_handed	0	DIFF	6	1796	| |
+interpreter_heads	0	PASS	0	1766	
+interpreter_import_child	0	PASS	0	2284	
+interpreter_import_order	0	PASS	0	2358	
+interpreter_index	0	REFUSED	65	1583	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_inputs	0	PASS	0	1329	
+interpreter_kept	0	REFUSED	65	1229	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_label	0	PASS	0	3637	
+interpreter_lent	0	PASS	0	2546	
+interpreter_live	0	PASS	0	1294	
+interpreter_loops_in_row	0	PASS	0	4270	
+interpreter_method	0	PASS	0	1972	
+interpreter_method_replaced	0	DIFF	5	3395	| |
+interpreter_named_blocks	0	PASS	0	4477	
+interpreter_named_blocks_read	0	PASS	0	4077	
+interpreter_no_value	0	PASS	0	2279	
+interpreter_number	0	PASS	0	1224	
+interpreter_number_steps	0	TIME		60000	
+interpreter_one_line	0	PASS	0	2327	
+interpreter_over_text	0	PASS	0	3111	
+interpreter_owner	0	REFUSED	65	1153	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_owner_entered	0	PASS	0	3125	
+interpreter_parent	0	REFUSED	65	1192	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_path	0	PASS	0	2224	
+interpreter_pointers	0	REFUSED	65	1290	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong
+interpreter_power	0	DIFF	1	50727	| | a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.power good 0
+interpreter_random_s1	0	PASS	0	1799	
+interpreter_random_s2	0	PASS	0	1780	
+interpreter_random_s3	0	PASS	0	1568	
+interpreter_reach	0	REFUSED	65	1271	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_records	0	REFUSED	65	1105	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_repeated_default	0	PASS	0	2729	
+interpreter_repeated_inputs	0	PASS	0	2227	
+interpreter_repeated_names	0	PASS	0	3017	
+interpreter_repeated_owner	0	PASS	0	2243	
+interpreter_required	0	PASS	0	2887	
+interpreter_return_type_word	0	PASS	0	2687	
+interpreter_sign_type	0	PASS	0	1892	
+interpreter_signatures	0	PASS	0	1354	
+interpreter_sizeof	0	PASS	0	2053	
+interpreter_sizes	0	PASS	0	1410	
+interpreter_slot_replaced	0	DIFF	5	2840	| |
+interpreter_slot_view	0	PASS	0	2719	
+interpreter_standing	0	DIFF	2	1268	| |
+interpreter_steps	0	REFUSED	65	2158	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_stopped	0	PASS	0	1705	
+interpreter_store_table	0	PASS	0	3121	
+interpreter_suffix_type	0	PASS	0	1872	
+interpreter_sys	0	PASS	0	2862	
+interpreter_sys_array	0	PASS	0	2195	
+interpreter_sys_array_fixed	1	PASS	1	2256	
+interpreter_sys_name	0	PASS	0	2681	
+interpreter_through	0	REFUSED	65	1199	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_throws	0	PASS	0	2086	
+interpreter_told	0	PASS	0	2127	
+interpreter_turns_hold	0	PASS	0	1531	
+interpreter_twice_bracketed	0	PASS	0	2312	
+interpreter_type_pointer	0	PASS	0	2739	
+interpreter_view_call	0	PASS	0	2272	
+interpreter_whole	0	PASS	0	1824	
+interpreter_wide_operands	0	PASS	0	1620	
+interpreter_zero	0	REFUSED	65	1250	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+iterate_book	0	PASS	0	2651	
+iterate_named	0	PASS	0	1305	
+iterate_square	0	PASS	0	1326	
+iterate_twice	0	PASS	0	3424	
+join_index	0	REFUSED	65	1810	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ int int int int int int
+keep_bare	1	PASS	1	1650	
+keep_count	3	PASS	3	2064	
+keep_outer	1	PASS	1	1518	
+kernel_lines	0	TIME		60000	
+kw_bare	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBare\run	TRANSLATOR			
+kw_bare_compound	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	TRANSLATOR			
+kw_dot	refused:11 the place is immutable: nothing writes it in KwDot\run	TRANSLATOR			
+kw_dot_compound	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	TRANSLATOR			
+l1_emit_decl	0	REFUSED	65	2137	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_expr	0	REFUSED	65	2503	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_fn	0	REFUSED	65	2289	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_header	0	REFUSED	65	1950	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_stmt	0	REFUSED	65	2986	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_graph	0	REFUSED	65	1542	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_platform	0	PASS	0	1717	
+l1_receivers	0	REFUSED	65	1912	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_state	0	REFUSED	65	2679	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_text	0	REFUSED	65	2151	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_two_routes	0	REFUSED	65	2006	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_unit	0	REFUSED	65	1776	the running program holds no machine code of a method whose address is taken as `@`: serve
+l2_block_author_sqrt	3	PASS	3	2595	
+l2_block_code_after	44	PASS	44	2373	
+l2_block_declares	63	PASS	63	3312	
+l2_block_else_after	refused:11 an else: with no if: before it is not written yet	TRANSLATOR			
+l2_block_l1_refused	refused:15 A call of a method reached through a path is not written yet.	TRANSLATOR			
+l2_block_only_return	42	PASS	42	3877	
+l2_block_prototype	refused:11 an L2: block in a registry (layout, tls, prototype) is not written yet	TRANSLATOR			
+l2_block_return_under_if	12	PASS	12	2837	
+l2_block_root_include	5	PASS	5	3810	
+l2_block_throws	7	PASS	7	3851	
+l2_block_until_after	refused:11 until closes no block	TRANSLATOR			
+l2_gap_cfield	0	PASS	0	2162	
+l2_gap_element	0	REFUSED	65	2547	a place of this TYPE is not interpreted yet: c.dirent
+l2_gap_field	0	REFUSED	65	2327	a place of this TYPE is not interpreted yet: c.div_t
+l2_gap_index	0	REFUSED	65	2157	a place of this TYPE is not interpreted yet: c.cc_t
+l2_gap_run	0	PASS	0	2068	
+l2_gap_sizeof	0	PASS	0	2317	
+label_brackets	1	PASS	1	3918	
+label_line	refused:15 A declaration written as a value in this position is not written yet.	TRANSLATOR			
+label_vertical	1	PASS	1	3849	
+layout_alias	0	PASS	0	1412	
+layout_import	0	PASS	0	1900	
+layout_scalar	0	PASS	0	1330	
+layout_scalar_wrong	cc:refused	TRANSLATOR			
+leap_expression	17	PASS	17	2789	
+leap_hidden	7	PASS	7	3800	
+leap_loop_refused	refused:15 a call that can fail in the condition of a loop	TRANSLATOR			
+leap_nested	22	PASS	22	2732	
+leap_outward	43	PASS	43	3154	
+leap_required	42	REFUSED	65	2798	required: no actual of this call supplied the input
+leap_two_frames	90	PASS	90	2778	
+leap_uncaught	abort	DIFF	66	2863	| the program stops: a failure that nobody caught: interpreter |
+left_out_by_address	0	REFUSED	65	3320	the running program holds no machine code of a method whose address is taken as `@`: order
+left_out_from_frame	0	PASS	0	1426	
+left_out_unread	0	PASS	0	1733	
+length_of_path	0	REFUSED	65	2528	a named block that has no value stands where a value is due
+letter_graph	0	PASS	0	2619	
+level_wide	0	PASS	0	1689	
+lexer	0	TIME		60000	
+lexical_path	0	PASS	0	1496	
+linear_grouping	0	PASS	0	1921	
+linear_own	0	PASS	0	1783	
+literal_typed	0	PASS	0	1538	
+lmx_field	0	PASS	0	1946	
+lmx_places	0	PASS	0	1347	
+local_array_init	0	PASS	0	2223	
+local_decimal	0	PASS	0	2053	
+long_numerals	0	PASS	0	1733	
+losses	0	PASS	0	1886	
+losses_return_element	0	PASS	0	1581	
+losses_return_expression	0	PASS	0	1327	
+losses_return_input	0	PASS	0	1729	
+losses_return_local	0	PASS	0	1353	
+losses_return_local_array	0	PASS	0	1384	
+losses_type_groups	0	PASS	0	1447	
+made_reach	0	THREADS	1	2318	|
+mail	0	REFUSED	65	1758	the running program holds no machine code of a method whose address is taken as `@`: run
+mail_admit_ends	0	PASS	0	1456	
+mail_admit_posts	0	PASS	0	1317	
+mail_admit_skips	0	PASS	0	1895	
+mail_admit_takes	0	PASS	0	1360	
+mail_own_word	0	PASS	0	1340	
+mark_byte	0	PASS	0	1922	
+mcp_message	0	REFUSED	65	4083	a call of a function of C that the program's own text does not call this way: c.memchr: int @ 0 size_t != 0
+member_bare	21	PASS	21	2746	
+member_bare_typed	5	PASS	5	2615	
+member_typed	5	PASS	5	3008	
+memory	0	PASS	0	2318	
+memory_returned	0	REFUSED	65	2130	a call of a function of C that the program's own text does not call this way: c.getrusage: void c.RUSAGE_SELF @
+merge_model	56	PASS	56	3158	
+merge_shared	251	PASS	251	3933	
+merge_twice	156	PASS	156	3231	
+model_input	0	THREADS	67	1548	the program stops: no memory |
+model_path_local	0	PASS	0	2584	
+modified_name	0	PASS	0	1601	
+modified_row_direct	0	PASS	0	1669	
+move_field_01	0	PASS	0	2902	
+move_field_02	0	PASS	0	3306	
+move_field_03	0	PASS	0	3909	
+move_field_04	0	PASS	0	3012	
+move_field_05	0	PASS	0	2546	
+move_field_06	0	PASS	0	3273	
+move_field_07	16	REFUSED	65	4095	a move of a field held twice in its former parent
+move_field_08	16	REFUSED	65	3723	a move of a field into itself or into a descendant
+move_field_09	16	REFUSED	65	2174	a move of a field into itself or into a descendant
+move_field_10	16	REFUSED	65	3028	a move of a field past the length of its new parent
+move_field_11	16	REFUSED	65	4679	a move of a field past the length of its new parent
+move_field_12	16	REFUSED	65	3026	a dereference of a null pointer
+move_field_13	0	PASS	0	3134	
+move_field_14	refused:11 moveField takes three arguments: the Structure, its new Parent and the index	TRANSLATOR			
+move_field_15	0	PASS	0	2259	
+move_field_16	0	PASS	0	3075	
+move_field_17	0	PASS	0	3553	
+name_identity	0	PASS	0	2406	
+name_quoted_field	30	PASS	30	2662	
+name_quoted_input	30	PASS	30	2245	
+name_quoted_local_plain	11	PASS	11	3096	
+name_quoted_local_quoted	19	PASS	19	2840	
+name_quoted_method	30	PASS	30	2655	
+named_blocks	0	REFUSED	65	5080	a sizeof of a written number with a fraction is not interpreted yet
+named_blocks_read	0	PASS	0	4077	
+named_graph	0	PASS	0	3139	
+named_graph_struct	0	PASS	0	2488	
+named_lookup	0	PASS	0	1821	
+named_through	0	PASS	0	2985	
+names	0	PASS	0	2308	
+names_index	0	PASS	0	17149	
+native_row	0	REFUSED	65	1373	the running program holds no machine code of a method whose address is taken as `@`: run
+native_rows_call	0	REFUSED	65	1750	the library of this method is not among the components of the build (packages: number): number.decimal
+native_rows_check	0	PASS	0	1501	
+nested_count	refused:11 the two Structures have different numbers of fields in NestedCount\run	TRANSLATOR			
+nested_same_name	0	PASS	0	1518	
+nested_whole	0	PASS	0	1430	
+nil_explicit	refused:15 A name that is not declared here is not written yet. nil in NilExplicit\run	TRANSLATOR			
+nil_not_written	0	REFUSED	65	2404	a name that no place of the method has is not interpreted yet
+nil_omitted_again	refused:9 missing separator	TRANSLATOR			
+nil_zero	0	REFUSED	65	4707	a name that no place of the method has is not interpreted yet
+not_ready	0	PASS	0	2139	
+not_ready_later	16	REFUSED	65	2711	a declared value is named before it is computed at the call
+number_in_record	0	PASS	0	1432	
+number_to_pointer	0	PASS	0	1315	
+numbers_pairs	0	REFUSED	65	2956	the running program holds no machine code of a method whose address is taken as `@`: serve
+occurrences	0	PASS	0	2197	
+omitted_under_shadow	0	PASS	0	1393	
+operator_branches	0	REFUSED	65	3525	a place of this TYPE is not interpreted yet: c.decContext
+orphan_carry	0	REFUSED	65	1522	the running program holds no machine code of a method whose address is taken as `@`: serve
+orphan_print_after_adopt	0	REFUSED	65	1380	the running program holds no machine code of a method whose address is taken as `@`: serve
+os_native_rows	0	PASS	0	1363	
+over_limit_declared	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverLimit\run	TRANSLATOR			
+overflow_declared	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverflow\run	TRANSLATOR			
+own_input_kept	87	PASS	87	3606	
+own_input_shared	0	PASS	0	3753	
+own_iterate_book	0	REFUSED	65	3228	a call of a function of C that the program's own text does not call this way: c.printf: void @ int int ulonglong int
+own_name_hides	0	REFUSED	65	4809	the running program holds no machine code of a method whose address is taken as `@`: order
+own_service	0	PASS	0	2108	
+own_thread	0	REFUSED	65	1987	a call of what is not one method of the program is not interpreted yet
+owner_entered	0	PASS	0	3903	
+owner_given	0	PASS	0	1721	
+owner_lent	0	PASS	0	1155	
+ownership	0	REFUSED	65	2365	the running program holds no machine code of a method whose address is taken as `@`: run
+p0_right_tail	0	PASS	0	1420	
+p0_square_terminal	0	PASS	0	1399	
+p6_address_dump	0	PASS	0	1442	
+package_deep_row	0	PASS	0	4154	
+package_dot_shadow	0	PASS	0	4542	
+package_file_bare	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	TRANSLATOR			
+package_file_root	0	PASS	0	5573	
+package_file_text	0	REFUSED	65	5263	a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0
+package_rows	0	REFUSED	65	6512	a call of a function of C that the program's own text does not call this way: c.strchr: * @ int
+pair	0	REFUSED	65	4959	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+parser_parallel	0	PASS	0	2085	
+parser_random	0	REFUSED	65	1242	the running program holds no machine code of a method whose address is taken as `@`: serve
+parser_service	0	REFUSED	65	1345	the running program holds no machine code of a method whose address is taken as `@`: serve
+parser_set	0	TIME		60000	
+parser_stream	0	PASS	0	4722	
+path_group_address	0	PASS	0	1330	
+path_into_literals	0	PASS	0	2291	
+path_store	0	PASS	0	1394	
+path_through_root	0	PASS	0	1799	
+path_written_head	0	PASS	0	1053	
+physical	0	PASS	0	4944	
+piece_call	0	PASS	0	1628	
+places	0	PASS	0	1334	
+places_context	0	PASS	0	2167	
+places_graph	0	PASS	0	2669	
+platform_file	0	PASS	0	1584	
+platform_names	0	PASS	0	1572	
+platforms_asked	0	PASS	0	1492	
+platforms_operation	0	DIFF	2	1244	| |
+platforms_same	0	DIFF	5	1074	| |
+point_numerals	0	REFUSED	65	3549	an operation of this sign is not interpreted yet
+pointer_control	1	PASS	1	1807	
+pointer_deref_field	0	PASS	0	1405	
+pointer_family	0	PASS	0	1759	
+pointer_field	0	PASS	0	1455	
+pointer_field_initial	0	PASS	0	3664	
+pointer_field_zero	0	PASS	0	1386	
+pointer_model	0	PASS	0	2021	
+pointer_part	0	REFUSED	65	1525	a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0
+pointer_path_nested	0	REFUSED	65	2303	a call of a function of C that the program's own text does not call this way: c.strstr: int @ @ = 0
+pointer_path_other_refused	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	TRANSLATOR			
+pointer_return	0	PASS	0	2383	
+post_actual_fails	0	THREADS	67	1969	the program stops: no memory |
+post_address_refused	refused:11 an address of this Thread is nothing in another in PostAddress\turn	TRANSLATOR			
+post_bare_number	0	PASS	0	4550	
+post_catch	0	THREADS	67	2157	the program stops: no memory |
+post_catch_values	0	THREADS	67	1607	the program stops: no memory |
+post_ends_native	0	THREADS	67	3118	the program stops: no memory |
+post_ends_turn	0	THREADS	67	2632	the program stops: no memory |
+post_form	0	PASS	0	1446	
+post_graphs	0	THREADS	67	2442	the program stops: no memory |
+post_interpreted	0	THREADS	67	2049	the program stops: no memory |
+post_made_inside	0	THREADS	67	2116	the program stops: no memory |
+post_main	0	THREADS	67	1681	the program stops: no memory |
+post_main_fails	0	THREADS	67	30119	the program stops: no memory |
+post_named	0	THREADS	1	1942	|
+post_native_made	0	THREADS	67	1530	the program stops: no memory |
+post_nine	0	THREADS	67	1869	the program stops: no memory |
+post_open_wait	0	THREADS	67	2044	the program stops: no memory |
+post_refused	refused:11 answer: leads to a method that is not there in PostRefused\run	TRANSLATOR			
+post_result	0	THREADS	67	1699	the program stops: no memory |
+post_several	0	THREADS	67	2012	the program stops: no memory |
+post_timeout	0	THREADS	67	2460	the program stops: no memory |
+post_undelivered	0	THREADS	67	1891	the program stops: no memory |
+post_values	0	THREADS	67	1883	the program stops: no memory |
+postfix_update	0	PASS	0	2341	
+power_check	0	PASS	0	2788	
+power_exponent_refused	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	TRANSLATOR			
+power_fold	0	REFUSED	65	2424	the library of this method is not among the components of the build (packages: number): number.power
+power_fold_constants	0	PASS	0	1778	
+power_real	0	REFUSED	65	2470	the library of this method is not among the components of the build (packages: number): number.power
+power_signs	0	REFUSED	65	2202	the library of this method is not among the components of the build (packages: number): number.power
+prefix_address_path	0	PASS	0	1508	
+printer	0	DIFF	44	29538	| | the Reader refuses, code 20: 2 a source the Reader refuses, code 31: 3 a source the Reader refuses, code 27: 3 a source the Reader refuses, code 8: 1 a source the Reader refuses, code 30: 3
+prototype_result	0	REFUSED	65	1428	a call of a function of C that the program's own text does not call this way: c.__atomic_fetch_add_8: * @ uint 0
+r10_meter_200	0	PASS	0	3696	
+r10_meter_2000	0	PASS	0	19679	
+r10_row1_piece_twice	0	PASS	0	2313	
+r10_row2_inner_run	0	PASS	0	3206	
+r10_row3_every_exit	0	PASS	0	2221	
+reader_check	0	TIME		60000	
+reader_heads_code	0	PASS	0	2604	
+reader_heads_on_a_line	0	PASS	0	2695	
+real_decimal_refused	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	TRANSLATOR			
+real_no_package	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	TRANSLATOR			
+real_places	0	REFUSED	65	5343	the library of this method is not among the components of the build (packages: number): number.real
+real_signs	0	REFUSED	65	5520	the library of this method is not among the components of the build (packages: number): number.real
+real_suffix_refused	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	TRANSLATOR			
+recipe	0	REFUSED	65	1286	the running program holds no machine code of a method whose address is taken as `@`: serve
+record_under_import	0	PASS	0	3334	
+refused_address_kept	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	TRANSLATOR			
+refused_address_to_c	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	TRANSLATOR			
+refused_automatic_operation	refused:11 an input of the automatic TYPE in RefusedAutomaticOperation\run	TRANSLATOR			
+refused_block_path	refused:15 a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	TRANSLATOR			
+refused_call_scalar	refused:11 the name is no method and no place that holds one in RefusedCall\counted\take	TRANSLATOR			
+refused_callback_hidden	refused:15 A reference to a method that is hidden here is not written yet. order	TRANSLATOR			
+refused_choose_operation	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	TRANSLATOR			
+refused_code_address	refused:15 an operation whose operands only a conversion joins piece in Work\call	TRANSLATOR			
+refused_computed_after_call	refused:15 a computed step after a step that runs	TRANSLATOR			
+refused_computed_no_pointer	refused:11 a computed step of a path gives no pointer	TRANSLATOR			
+refused_const_inside	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) value	TRANSLATOR			
+refused_const_outside	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) value	TRANSLATOR			
+refused_const_pointer	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) p	TRANSLATOR			
+refused_context_generic	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	TRANSLATOR			
+refused_context_middle	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Middle\through	TRANSLATOR			
+refused_context_write	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	TRANSLATOR			
+refused_dot_package_method	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	TRANSLATOR			
+refused_dot_package_value	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	TRANSLATOR			
+refused_eq	refused:9 `==` is no operator of LMX	TRANSLATOR			
+refused_index_scalar	refused:11 the item indexed is a scalar in RefusedIndex\run	TRANSLATOR			
+refused_iterate_line	refused:11 the call names an input the method does not have total in numbers\demo	TRANSLATOR			
+refused_iterate_seven	refused:11 the call names an input the method does not have total in numbers\demo	TRANSLATOR			
+refused_name_words	0	PASS	0	3138	
+refused_named_block_empty	refused:11 a named block that has no value stands where a value is due R4 in RefusedBlockEmpty\run	TRANSLATOR			
+refused_named_block_place	refused:15 a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	TRANSLATOR			
+refused_named_block_ring	refused:11 a named block that comes back to itself has no value R3 in RefusedBlockRing\run	TRANSLATOR			
+refused_named_block_several	refused:15 a named block of several expressions in an operation R1 in RefusedBlockSeveral\run	TRANSLATOR			
+refused_named_block_side	refused:11 the operation has no right operand + in RefusedBlockSide\run	TRANSLATOR			
+refused_named_group	refused:11 the call names an input the method does not have in RefusedNamedGroup\run	TRANSLATOR			
+refused_named_line	refused:11 the call names an input the method does not have in RefusedNamedLine\run	TRANSLATOR			
+refused_no_common_type	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	TRANSLATOR			
+refused_no_left	refused:11 the operation has no left operand in RefusedLeft\run	TRANSLATOR			
+refused_no_left_statement	refused:11 the operation has no left operand in RefusedStatement\run	TRANSLATOR			
+refused_no_result	0	PASS	0	3285	
+refused_no_right	refused:11 the operation has no right operand in RefusedRight\run	TRANSLATOR			
+refused_path_address_record	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressRecord\run	TRANSLATOR			
+refused_path_address_structure	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressStructure\run	TRANSLATOR			
+refused_pointer_long	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in RefusedPointerLong\run	TRANSLATOR			
+refused_return_type	refused:11 a return of a TYPE word is no value	TRANSLATOR			
+refused_return_values	refused:11 return: takes one value in RefusedReturn\run	TRANSLATOR			
+refused_rows_a	0	PASS	0	2748	
+refused_rows_b	0	PASS	0	3381	
+refused_rows_c	0	PASS	0	4879	
+refused_rows_d	0	PASS	0	2931	
+refused_rows_e	0	PASS	0	3819	
+refused_rows_f	0	PASS	0	6037	
+refused_rows_g	0	PASS	0	4160	
+refused_test_in_code	refused:16 the check of the build positive returned 0: the build stops	TRANSLATOR			
+refused_test_no_input	refused:17 more arguments than the method has inputs	TRANSLATOR			
+refused_test_of_requirement	refused:16 the check of the build positive returned 0: the build stops	TRANSLATOR			
+refused_test_override	refused:16 the check of the build positive returned 0: the build stops	TRANSLATOR			
+refused_test_requirement_minus	refused:16 the check of the build positive returned -1: the build stops	TRANSLATOR			
+refused_test_requirement_two	refused:16 the check of the build positive returned 2: the build stops	TRANSLATOR			
+refused_test_returns_minus	refused:16 the check of the build positive returned -1: the build stops	TRANSLATOR			
+refused_test_returns_two	refused:16 the check of the build positive returned 2: the build stops	TRANSLATOR			
+refused_test_second	refused:16 the check of the build second returned 2: the build stops	TRANSLATOR			
+refused_test_throws	refused:16 the check of the build positive threw Halt: the build stops	TRANSLATOR			
+refused_test_two_calls	refused:16 the check of the build positive returned 0: the build stops	TRANSLATOR			
+refused_test_zero	refused:16 the check of the build positive returned 0: the build stops	TRANSLATOR			
+refused_two_values	refused:11 a single declaration has one value in RefusedTwo\run	TRANSLATOR			
+refused_type_names_nothing	refused:11 the TYPE of the place names nothing in RefusedType\run	TRANSLATOR			
+refused_type_pointer_array	0	PASS	0	3861	
+registration_walk	0	PASS	0	2172	
+registry_mixed	refused:15 a registry that holds a method beside a declaration line in immutable\prototype	TRANSLATOR			
+repair_graph	0	PASS	0	1563	
+repeated_default_both	58	PASS	58	2689	
+repeated_default_one	72	PASS	72	2733	
+repeated_default_running	32	PASS	32	2766	
+repeated_default_written	52	PASS	52	3103	
+repeated_input_bare_named	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	TRANSLATOR			
+repeated_input_bare_read	refused:11 the name is declared more than once at this level; write (i)name in Model\read	TRANSLATOR			
+repeated_input_named	34	PASS	34	3170	
+repeated_input_position	34	PASS	34	3560	
+repeated_input_write	13	PASS	13	2581	
+repeated_local	19	PASS	19	4320	
+repeated_local_bare_read	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_READ\run	TRANSLATOR			
+repeated_local_bare_write	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	TRANSLATOR			
+repeated_local_inner	28	PASS	28	3733	
+repeated_local_no_such	refused:11 the occurrence selects no field of that name	TRANSLATOR			
+repeated_local_three	39	PASS	39	3717	
+repeated_owner_bare	refused:11 the name is declared more than once at this level; write (i)name x in Model\low\run	TRANSLATOR			
+repeated_owner_deep	85	PASS	85	2253	
+repeated_owner_given	34	PASS	34	2481	
+repeated_owner_read	58	PASS	58	2465	
+repeated_owner_write	59	PASS	59	2512	
+required_caught	42	REFUSED	65	2665	required: no actual of this call supplied the input
+required_missing	16	REFUSED	65	1440	required: no actual of this call supplied the input
+required_supplied	12	PASS	12	1838	
+return_of_address	0	PASS	0	1724	
+return_string_braces	0	REFUSED	65	2539	a return: of this form is not interpreted yet
+return_type_word	0	PASS	0	2795	
+returned_cell	0	PASS	0	1627	
+returned_local	0	PASS	0	1253	
+returned_value	0	PASS	0	1794	
+ring_descendant	16	REFUSED	65	1545	a change of the parent that would make a Structure its own ancestor
+ring_goes	0	PASS	0	1541	
+ring_of_one	16	REFUSED	65	1906	a change of the parent that would make a Structure its own ancestor
+ring_of_one_book	16	REFUSED	65	1627	a change of the parent that would make a Structure its own ancestor
+ring_of_two	16	REFUSED	65	1451	a change of the parent that would make a Structure its own ancestor
+root_arrays	24	PASS	24	897	
+root_bare_data	0	PASS	0	2638	
+root_bare_path	0	PASS	0	3589	
+root_block_length	refused:15 a block of a TYPE as a value int in RootBlockLength\run	TRANSLATOR			
+root_book_e072	0	PASS	0	1774	
+root_book_p_e099	0	PASS	0	1222	
+root_call	0	REFUSED	65	2198	a statement of this form is not interpreted yet
+root_call_write	refused:15 the field is a declaration that is not one record	TRANSLATOR			
+root_cast_forms	0	PASS	0	1663	
+root_climb	0	PASS	0	3767	
+root_dot_seven	7	PASS	7	1417	
+root_e099	refused:15 throws expression (a call that can fail inside a larger expression)	TRANSLATOR			
+root_each	7	PASS	7	1002	
+root_field_copy	0	PASS	0	1225	
+root_field_index	0	REFUSED	65	1205	a call of what is not one method of the program is not interpreted yet
+root_for	7	PASS	7	943	
+root_for_forms	0	PASS	0	1689	
+root_group_count	refused:11 the two sides of a group assignment have different numbers of places	TRANSLATOR			
+root_group_next	0	PASS	0	1065	
+root_group_swap	0	PASS	0	1226	
+root_group_three	0	PASS	0	1303	
+root_group_twice	0	PASS	0	1798	
+root_hidden	0	PASS	0	1375	
+root_int_block	0	PASS	0	2000	
+root_int_write	0	PASS	0	2043	
+root_kernel_name	0	REFUSED	65	2355	a statement of this form is not interpreted yet
+root_lines	57	PASS	57	1120	
+root_list_call	0	PASS	0	1489	
+root_locals	56	PASS	56	999	
+root_loops	53	PASS	53	996	
+root_once	0	PASS	0	2509	
+root_parent_call	0	PASS	0	3159	
+root_place_formal	refused:11 a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx	TRANSLATOR			
+root_place_local	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	TRANSLATOR			
+root_read	0	PASS	0	1425	
+root_return	0	PASS	0	880	
+root_running	0	PASS	0	5248	
+root_service	8	REFUSED	65	1892	a call of what is not one method of the program is not interpreted yet
+root_slot	0	PASS	0	2831	
+root_through	0	PASS	0	1867	
+root_through_own	0	PASS	0	1986	
+root_turns	35	PASS	35	1237	
+root_turns_three	3	PASS	3	1783	
+root_unresolved_dot	refused:11 the name is not declared sys.noSuchTable in Try\run	TRANSLATOR			
+root_unresolved_dot_known	refused:11 the name is not declared sys.operators in Try\run	TRANSLATOR			
+root_until	7	PASS	7	1005	
+root_until_call	refused:11 until closes no block bump in RootCall\run	TRANSLATOR			
+root_until_fence	0	PASS	0	1610	
+root_until_forms	0	PASS	0	1808	
+root_until_method	0	PASS	0	1806	
+root_until_none	refused:11 until closes no block in RootNone\run	TRANSLATOR			
+root_write	0	PASS	0	1649	
+routed_actuals	0	PASS	0	2275	
+routed_places	0	PASS	0	1677	
+rows_interpreted	0	REFUSED	65	2182	a name of C that has no row of its value is not interpreted yet
+running	0	REFUSED	65	1882	the running program holds no machine code of a method whose address is taken as `@`: owner_read
+running_answer	0	PASS	0	12547	
+running_continue	0	REFUSED	65	1514	a call of what is not one method of the program is not interpreted yet
+running_endless	0	REFUSED	65	1391	a call of what is not one method of the program is not interpreted yet
+running_message	0	PASS	0	2026	
+running_nested	0	REFUSED	65	1378	a call of what is not one method of the program is not interpreted yet
+running_operation	0	REFUSED	65	1277	a call of what is not one method of the program is not interpreted yet
+satisfies_static_s1081_02a	0	PASS	0	3552	
+satisfies_static_s1081_02b	0	PASS	0	3537	
+satisfies_static_s1414_01a	0	PASS	0	3707	
+satisfies_static_s1414_01b	0	PASS	0	3601	
+satisfies_static_s1419_01a	0	PASS	0	3705	
+satisfies_static_s1419_01b	0	PASS	0	3706	
+service_text	0	REFUSED	65	1631	the running program holds no machine code of a method whose address is taken as `@`: serve
+shape_input	0	PASS	0	2297	
+shared_ref_1	0	PASS	0	2021	
+shared_ref_2	0	PASS	0	2332	
+shared_ref_3	0	PASS	0	1868	
+shared_ref_4	0	PASS	0	2108	
+shared_ref_5	0	PASS	0	2108	
+signature_aliases	0	PASS	0	2018	
+signature_array_result	0	PASS	0	2675	
+signature_array_result_call	0	PASS	0	2461	
+signature_array_result_plain	0	PASS	0	2899	
+signature_array_result_wrapped	0	PASS	0	2872	
+signature_inline	0	PASS	0	1113	
+signature_literal	0	PASS	0	1795	
+signed_numbers	0	PASS	0	1493	
+signs_table	0	PASS	0	1638	
+sized_literals	0	PASS	0	1581	
+sizeof_array	0	PASS	0	1459	
+sizeof_pointed	0	PASS	0	1536	
+sizeof_told	0	PASS	0	3954	
+skip_read	abort	PASS	134	2564	unreachable
+sljit_addresses	0	REFUSED	65	2901	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_calls	0	REFUSED	65	5259	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_carried	0	REFUSED	65	3208	a name of C that has no row of its value is not interpreted yet
+sljit_fields	0	REFUSED	65	4533	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_int	0	REFUSED	65	2224	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_many	0	REFUSED	65	4544	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_named	0	REFUSED	65	6241	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_native	0	REFUSED	65	4021	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_number	0	REFUSED	65	3131	the library of this method is not among the components of the build (packages: number): number.bigint
+sljit_pointers	0	REFUSED	65	5656	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_procedures	0	REFUSED	65	4025	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_sizes	0	REFUSED	65	2970	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_wide	0	REFUSED	65	2939	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_widths	0	REFUSED	65	6897	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sodium_vectors	0	REFUSED	65	1746	a call of a function of C that the program's own text does not call this way: c.sodium_init: *
+splice_check	0	PASS	0	1385	
+sqlite_backup_busy	0	REFUSED	65	1338	a call of a function of C that the program's own text does not call this way: c.remove: void @
+sqlite_examples	0	REFUSED	65	1396	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_methods	0	REFUSED	65	2476	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_purchases	0	REFUSED	65	1633	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_two_threads	0	REFUSED	65	1786	a place of this TYPE is not interpreted yet: @c.sqlite3
+square_forms	0	REFUSED	65	1429	a declaration of this form is not interpreted yet
+squares	0	PASS	0	1459	
+stack_left	0	PASS	0	1516	
+stale_actual	14	PASS	14	2112	
+stale_bump	221	PASS	221	2729	
+stale_computed	refused:15 a declared value that names another input, to be computed in the method's frame n in StaleComputed\run	TRANSLATOR			
+stale_int	7	PASS	7	2744	
+stale_interp	0	PASS	0	2673	
+stale_loop	6	PASS	6	2672	
+stale_twice	41	PASS	41	2019	
+stale_zero	0	PASS	0	3418	
+start_by_path	path:0	PASS	0	1872	
+static_rules	0	PASS	0	1508	
+step_names_modifier	0	PASS	0	1355	
+stored_no_operand	0	PASS	0	2868	
+struct_occurrence	0	PASS	0	2092	
+success_local	5	PASS	5	1607	
+success_write	0	PASS	0	1532	
+sys_array_fixed	abort	REFUSED	65	2525	the arena of the Thread has no TYPE in this graph
+sys_array_grow	0	REFUSED	65	2414	the arena of the Thread has no TYPE in this graph
+sys_array_moved_storage	0	REFUSED	65	2703	the arena of the Thread has no TYPE in this graph
+sys_name_cyrillic	6	PASS	6	2086	
+sys_name_declared	5	PASS	5	2433	
+sys_name_written	3	PASS	3	2374	
+sys_priority	0	PASS	0	2600	
+sys_thread	0	THREADS	1	1878	|
+sys_thread_two	7	THREADS	1	1758	|
+target_branches	0	PASS	0	1759	
+terra_arena_page_index	0	PASS	0	1310	
+test_data_group	0	PASS	0	3069	
+test_expression	refused:15 test in CheckExpression\run	TRANSLATOR			
+test_in_code	3	PASS	3	1852	
+test_in_data	3	PASS	3	1308	
+test_of_requirement	3	PASS	3	1510	
+test_override_rev	3	PASS	3	1975	
+test_uncalled	0	PASS	0	3105	
+test_unknown_candidate	3	PASS	3	1424	
+test_unreadable	refused:15 test in CheckUnreadable\run	TRANSLATOR			
+thread	0	REFUSED	65	1586	the running program holds no machine code of a method whose address is taken as `@`: answer
+thread_graph	0	PASS	0	2464	
+thread_leave	0	PASS	0	2590	
+thread_methods	0	PASS	0	1264	
+thread_names	0	THREADS	1	1710	|
+thread_stack	0	DIFF	1	1424	| |
+through_kernel	0	PASS	0	2233	
+throws_chain	0	PASS	0	1197	
+throws_copy_operator	21	PASS	21	1543	
+throws_depth	0	PASS	0	1491	
+throws_depth_control	0	PASS	0	1314	
+throws_in_argument	0	PASS	0	1750	
+throws_in_argument_control	0	PASS	0	1128	
+throws_in_condition	0	PASS	0	1394	
+throws_in_condition_control	0	PASS	0	1314	
+throws_in_sum	0	PASS	0	1609	
+throws_in_sum_control	0	PASS	0	1706	
+throws_in_two	0	PASS	0	1738	
+throws_in_two_control	0	PASS	0	1727	
+throws_propagate	0	PASS	0	1169	
+throws_propagate_control	0	PASS	0	1457	
+throws_value	0	PASS	0	1701	
+throws_value_before_exit	0	PASS	0	1545	
+throws_value_before_exit_control	0	PASS	0	1867	
+throws_value_control	0	PASS	0	1475	
+throws_value_depth	0	PASS	0	1717	
+throws_value_depth_control	0	PASS	0	1510	
+throws_value_rethrow	0	PASS	0	1406	
+throws_value_rethrow_control	0	PASS	0	1479	
+throws_value_rethrow_control_nested	0	PASS	0	1339	
+throws_value_rethrow_nested	0	PASS	0	1887	
+throws_value_shared	0	PASS	0	1713	
+throws_value_shared_control	0	PASS	0	1821	
+throws_value_taken	0	PASS	0	1547	
+throws_value_taken_control	0	PASS	0	1734	
+throws_value_two	0	PASS	0	1714	
+throws_value_two_control	0	PASS	0	1601	
+throws_values	0	PASS	0	1726	
+to_lmx_forward	0	REFUSED	65	2180	a call of a function of C that the program's own text does not call this way: c.fputs: void @ c.stderr
+to_lmx_fresh	0	PASS	0	1949	
+to_lmx_nested_later	0	REFUSED	65	1819	a call of a function of C that the program's own text does not call this way: c.fputs: void @ c.stderr
+to_lmx_nested_refused	0	PASS	0	3236	
+top_level_rows	0	REFUSED	65	2128	a name of C that has no row of its value is not interpreted yet
+translate_asked	0	PASS	0	5808	
+translate_not_ready	0	PASS	0	2602	
+translate_own_initial	0	PASS	0	3014	
+translate_said	0	REFUSED	65	3521	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+translate_said_number	0	REFUSED	65	3630	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+turn_lent	0	REFUSED	65	1216	the running program holds no machine code of a method whose address is taken as `@`: serve
+turn_lent_ground	0	REFUSED	65	1463	the running program holds no machine code of a method whose address is taken as `@`: serve
+turn_lent_root	0	REFUSED	65	1383	the running program holds no machine code of a method whose address is taken as `@`: run
+two_threads	0	THREADS	1	2477	|
+type_array_element	0	PASS	0	1734	
+type_array_formal	0	PASS	0	2073	
+type_block_of_structure	0	PASS	0	1231	
+type_body_reads	0	PASS	0	1977	
+type_formal_argument	0	PASS	0	1843	
+type_formal_condition	0	PASS	0	1694	
+type_formal_local	0	PASS	0	1979	
+type_from_actual	0	REFUSED	65	3869	a written number with a fraction is decimal, which the interpreter does not hold yet
+type_given_back	0	PASS	0	2595	
+type_of_array	0	PASS	0	2204	
+type_of_name	0	PASS	0	1742	
+type_of_places	0	PASS	0	2802	
+type_of_pointer	0	PASS	0	2678	
+type_of_primitive	0	PASS	0	1498	
+type_of_value	0	PASS	0	1907	
+type_return_and_named	0	PASS	0	1983	
+type_word_input	0	REFUSED	65	1955	a return of a TYPE word is no value
+type_word_names	0	PASS	0	2017	
+type_word_places	0	PASS	0	1896	
+type_written	0	PASS	0	1848	
+typed_head_group	0	REFUSED	65	3272	an expression of this form is not interpreted yet
+typed_head_letters	0	PASS	0	2189	
+types_arenas	0	PASS	0	4115	
+unread_default	0	PASS	0	1528	
+unset_locals_63	0	PASS	0	1705	
+unset_locals_64	0	PASS	0	1628	
+unset_locals_65	0	PASS	0	1724	
+unset_locals_96	0	PASS	0	1181	
+unset_shadowed	0	PASS	0	1785	
+unset_then_written	0	PASS	0	1721	
+unset_void_written	0	PASS	0	1281	
+va_w1	0	PASS	0	3499	
+va_y1	0	PASS	0	3518	
+va_y2	0	PASS	0	2551	
+valued_path_read	0	PASS	0	1534	
+view_call	34	PASS	34	3549	
+view_call_deep	7	PASS	7	4046	
+view_call_handed	52	PASS	52	3989	
+view_call_named	49	PASS	49	3798	
+view_call_own	8	PASS	8	2890	
+view_call_scope	8	PASS	8	1896	
+view_call_sibling	31	PASS	31	3863	
+view_copied	0	PASS	0	2278	
+view_graph_store	0	REFUSED	65	2342	a call of what is not one method of the program is not interpreted yet
+view_group_place	refused:15 a place of a group of methods behind a pointer to its Structure	TRANSLATOR			
+view_handed	56	PASS	56	3230	
+view_left_copy	19	REFUSED	65	3069	a call of what is not one method of the program is not interpreted yet
+view_left_out	38	PASS	38	2811	
+view_merged	0	PASS	0	3380	
+view_method_named	refused:15 a place of a group of methods behind a pointer to its Structure	TRANSLATOR			
+view_other_method	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	TRANSLATOR			
+view_own_copy	75	REFUSED	65	3538	a call of what is not one method of the program is not interpreted yet
+view_own_deep	135	PASS	135	3982	
+view_own_handed	6	PASS	6	2846	
+view_own_nested	16	PASS	16	2790	
+view_own_store	65	PASS	65	2323	
+view_reads	56	PASS	56	2693	
+view_same_group	86	REFUSED	65	2313	a call of what is not one method of the program is not interpreted yet
+view_sibling_copy	161	REFUSED	65	2275	a call of what is not one method of the program is not interpreted yet
+view_sibling_left	19	REFUSED	65	3409	a call of what is not one method of the program is not interpreted yet
+view_slots	0	PASS	0	1812	
+view_slots_translated	0	PASS	0	2348	
+view_store_inside	85	PASS	85	3944	
+view_stores	88	PASS	88	2676	
+walk_check	0	TIME		60000	
+walk_random_c1	0	PASS	0	1399	
+walk_random_c1_branch_control	1	PASS	1	1407	
+walk_random_c1_negative_control	1	PASS	1	2261	
+walk_random_c2	0	PASS	0	1806	
+walk_random_c2_branch_control	1	PASS	1	1317	
+walk_random_c2_negative_control	1	PASS	1	2198	
+walk_random_c3	0	PASS	0	1806	
+walk_random_c3_branch_control	1	PASS	1	1347	
+walk_random_c3_negative_control	1	PASS	1	1522	
+walk_random_gen	0	REFUSED	65	2058	the running program holds no machine code of a method whose address is taken as `@`: serve
+walk_random_gen3	0	PASS	0	1610	
+walk_random_s1	0	PASS	0	1359	
+walk_random_s1_branch_control	1	PASS	1	1592	
+walk_random_s1_negative_control	1	PASS	1	1341	
+walk_random_s2	0	PASS	0	1636	
+walk_random_s2_branch_control	1	PASS	1	1383	
+walk_random_s2_negative_control	1	PASS	1	2239	
+walk_random_s3	0	PASS	0	1350	
+walk_random_s3_branch_control	1	PASS	1	1657	
+walk_random_s3_negative_control	1	PASS	1	1974	
+walk_v3_hand9	0	PASS	0	1549	
+walk_v3_hand9_negative_control	1	PASS	1	1825	
+walk_v3_p1_decl_paren	0	PASS	0	1417	
+walk_v3_p1_decl_paren_negative_control	1	PASS	1	1631	
+walk_v3_p1_explicit	0	PASS	0	1543	
+walk_v3_p1_explicit_negative_control	1	PASS	1	1523	
+walk_v3_p5_slots	0	PASS	0	1706	
+walk_v3_p5_slots_negative_control	1	PASS	1	1757	
+walk_v3_refused_p2_pointer	0	PASS	0	1574	
+walk_v3_s1	0	PASS	0	1406	
+walk_v3_s1_negative_control	1	PASS	1	1499	
+walk_v3_s2	0	PASS	0	1398	
+walk_v3_s2_negative_control	1	PASS	1	1531	
+walk_v3_s3	0	PASS	0	1529	
+walk_v3_s3_negative_control	1	PASS	1	1524	
+watchdog_deferred	0	REFUSED	65	1718	the running program holds no machine code of a method whose address is taken as `@`: watch
+watchdog_past	abort	REFUSED	65	2003	the running program holds no machine code of a method whose address is taken as `@`: watch
+writer_marks	0	REFUSED	65	1266	a call of a function of C that the program's own text does not call this way: c.memcmp: int @ @ uint != 0
+zero_first_declared	0	PASS	0	1435	
+zero_first_value	0	PASS	0	1459	
+zero_last_declared	0	PASS	0	1856	
+zero_last_value	0	PASS	0	1850	
+zeroed_object	0	REFUSED	65	1549	a place of this TYPE is not interpreted yet: c.pthread_mutex_t

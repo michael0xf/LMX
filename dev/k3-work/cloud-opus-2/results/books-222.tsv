@@ -1,0 +1,764 @@
+b0039_01a	73	SAME	73 	73 
+b0039_01b	77	SAME	77 	77 
+b0057_01a	48	SAME	48 	48 
+b0057_01b	48	SAME	48 	48 
+b0073_01a	77	SAME	77 	77 
+b0073_01b	57	SAME	57 	57 
+b0171_01a	20	SAME	20 	20 
+b0171_01b	101	SAME	101 	101 
+b0186_01a	0	SAME	0 	0 
+b0186_01b	11	SAME	11 	11 
+b0212_01a	15	SAME	15 	15 
+b0212_01b	0	SAME	0 	0 
+g0011_01a	5	SAME	5 	5 
+g0011_01b	отказ результат 5 не отвечает требованию @int	TRANSLATOR	refused 11: the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	5 
+g0011_02a	0	SAME	0 	0 
+g0011_02b	3	SAME	3 	3 
+g0144_01a	8	SAME	8 	8 
+g0144_01b	5	SAME	5 	5 
+g0144_02a	11	SAME	11 	11 
+g0144_02b	17	SAME	17 	17 
+g0144_03a	6	SAME	6 	6 
+g0144_03b	отказ у внутреннего + в S1 нет правого операнда	NEITHER	refused 11: the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a value that is no number is not interpreted yet 
+g0144_04a	3	SAME	3 	3 
+g0144_04b	7	SAME	7 	7 
+g0164_01a	9	NEITHER	refused 15: A statement that is a literal is not written yet. 9 in Names\`x y` 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+g0164_01b	4	NEITHER	refused 15: A statement that is a literal is not written yet. 4 in Names\`x` 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+g0193_01a	4	SAME	4 	4 
+g0193_01b	5	SAME	5 	5 
+g0193_02a	3	SAME	3 	3 
+g0193_02b	отказ для двоичной операции нужны разделители с обеих сторон	NEITHER	refused 9: g0193_02b/p/examples/probe.lm2:4: an expression that the rules of the operations refuse 	64 g0193_02b/p/examples/probe.lm2:4: an expression that the rules of the operations refuse 
+g0193_03a	3	SAME	3 	3 
+g0193_03b	4	SAME	4 	4 
+g0217_01a	2	SAME	2 	2 
+g0217_01b	отказ после закрывающей кавычки требуется граница поля	NEITHER	refused 9: g0217_01b/p/examples/probe.lm2:1: missing separator 	64 g0217_01b/p/examples/probe.lm2:1: missing separator 
+g0247_01a	0	SAME	0 	0 
+g0247_01b	1	SAME	1 	1 
+g0286_01a	1	SAME	1 	1 
+g0286_01b	отказ нет закрывающей границы блочного текста в нулевой колонке	NEITHER	refused 9: g0286_01b/p/examples/probe.lm2:2: unterminated block string literal 	64 g0286_01b/p/examples/probe.lm2:2: unterminated block string literal 
+g0330_01a	137	SAME	137 	137 
+g0330_01b	137	SAME	137 	137 
+g0350_01a	1	SAME	1 	1 
+g0350_01b	2	SAME	2 	2 
+g0350_02a	2	SAME	2 	2 
+g0350_02b	1	SAME	1 	1 
+g0376_01a	2	SAME	2 	2 
+g0376_01b	1	SAME	1 	1 
+g0376_02a	14	SAME	14 	14 
+g0376_02b	отказ две группы вместо трёх числовых аргументов	NEITHER	refused 15: A group of several parts used where one operand is expected is not written yet. 4 in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+g0427_01a	6	SAME	6 	6 
+g0427_01b	отказ отступ не возвращается ни к одному из установленных уровней	NEITHER	refused 9: g0427_01b/p/examples/probe.lm2:4: unindent does not match any outer indentation level 	64 g0427_01b/p/examples/probe.lm2:4: unindent does not match any outer indentation level 
+g0482_01a	1	SAME	1 	1 
+g0482_01b	отказ продолжение внутри скобок должно быть глубже открывающей строки	NEITHER	refused 9: g0482_01b/p/examples/probe.lm2:1: unclosed parenthesized form 	64 g0482_01b/p/examples/probe.lm2:1: unclosed parenthesized form 
+g0482_02a	1	SAME	1 	1 
+g0482_02b	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	NEITHER	refused 9: g0482_02b/p/examples/probe.lm2:1: unclosed parenthesized form 	64 g0482_02b/p/examples/probe.lm2:1: unclosed parenthesized form 
+g0482_03a	4	SAME	4 	4 
+g0482_03b	3	SAME	3 	3 
+g0482_04a	9	SAME	9 	9 
+g0482_04b	отказ отдельная скобка не задаёт индекс arr	NEITHER	refused 11: return: takes one value; several are written as a group arr in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a return: of this form is not interpreted yet 
+g0508_01a	5	SAME	5 	5 
+g0508_01b	1	SAME	1 	1 
+g0525_01a	1	SAME	1 	1 
+g0525_01b	отказ маркер уровня не может пропускать уровень	NEITHER	refused 9: g0525_01b/p/examples/probe.lm2:2: source level increase must be one step 	64 g0525_01b/p/examples/probe.lm2:2: source level increase must be one step 
+g0560_02a	2	SAME	2 	2 
+g0560_02b	отказ требуется соответствующая закрывающая скобка )	NEITHER	refused 9: g0560_02b/p/examples/probe.lm2:1: unmatched closing bracket 	64 g0560_02b/p/examples/probe.lm2:1: unmatched closing bracket 
+g0577_01a	8	SAME	8 	8 
+g0577_01b	2	SAME	2 	2 
+g0577_02a	16	SAME	16 	16 
+g0577_02b	25	SAME	25 	25 
+g0577_03a	1	SAME	1 	1 
+g0577_03b	3	SAME	3 	3 
+g0577_04a	6	SAME	6 	6 
+g0577_04b	отказ при завершении тела значение не возвращено	INTERPRETER	99 	65 the program stops: the interpreter does not run this: a call that gives no value is used as a value 
+g0577_05a	3	SAME	3 	3 
+g0577_05b	отказ у вызова нет описания результата в DATA	NEITHER	refused 11: return: value in a method whose group describes no result return in Sum\get L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a return: with a value where the group describes no result is not interpreted yet 
+g0596_01a	1	NEITHER	refused 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+g0596_01b	2	SAME	3 	3 
+g0621_01a	6	SAME	6 	6 
+g0621_01b	отказ в отключённой структуре требуется парная скобка )	NEITHER	refused 9: g0621_01b/p/examples/probe.lm2:5: unmatched closing bracket 	64 g0621_01b/p/examples/probe.lm2:5: unmatched closing bracket 
+g0621_02a	8	SAME	8 	8 
+g0621_02b	отказ нет чистой закрывающей границы блочного комментария	NEITHER	refused 9: g0621_02b/p/examples/probe.lm2:1: unterminated raw comment block 	64 g0621_02b/p/examples/probe.lm2:1: unterminated raw comment block 
+g0653_01a	7	SAME	7 	7 
+g0653_01b	отказ в Doc нет поля count	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. count in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+g0653_02a	3	SAME	3 	3 
+g0653_02b	1	SAME	1 	1 
+g0653_03a	2	SAME	2 	2 
+g0653_03b	отказ фигурная скобка } без пары	NEITHER	refused 9: g0653_03b/p/examples/probe.lm2:1: unmatched closing brace 	64 g0653_03b/p/examples/probe.lm2:1: unmatched closing brace 
+g0690_01a	1	SAME	2 	2 
+g0690_01b	отказ скобка ) без пары внутри Mix	NEITHER	refused 9: g0690_01b/p/examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark 	64 g0690_01b/p/examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark 
+g0710_01a	14	NEITHER	refused 11: the local is read before anything gives it a value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+g0710_01b	отказ число значений и мест группового присваивания различно	NEITHER	refused 11: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 
+g0710_02a	5	SAME	5 	5 
+g0710_02b	отказ у сложения отсутствует числовой правый операнд	NEITHER	refused 15: A group that holds several values here is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+g0728_01a	21	SAME	21 	21 
+g0728_01b	12	SAME	12 	12 
+g0728_02a	9	SAME	9 	9 
+g0728_02b	отказ адрес места ptr имеет тип @@int вместо @int	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @int 
+g0728_03a	11	NEITHER	refused 15: A call of a method reached through a path is not written yet. var[] in Probe\run 	65 the program stops: the interpreter does not run this: the address of what a path does not reach is not interpreted yet 
+g0728_03b	10	NEITHER	refused 15: A call of a method reached through a path is not written yet. var[] in Probe\run 	65 the program stops: the interpreter does not run this: the address of what a path does not reach is not interpreted yet 
+g0766_01a	26	SAME	26 	26 
+g0766_01b	20	SAME	20 	20 
+g0771_01a	5	NEITHER	refused cc: g0771_01a/lmx.c:108201: error: identifier expected 	65 the program stops: the interpreter does not run this: an index of this form is not interpreted yet 
+g0771_01b	4	NEITHER	refused cc: g0771_01b/lmx.c:108201: error: identifier expected 	65 the program stops: the interpreter does not run this: an index of this form is not interpreted yet 
+g0810_01a	85	SAME	85 	85 
+g0810_01b	105	SAME	105 	105 
+g0834_01a	1	SAME	1 	1 
+g0834_01b	6	SAME	6 	6 
+g0834_02a	9	SAME	9 	9 
+g0834_02b	отказ результат сложения не является адресуемым местом	NEITHER	refused 11: In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: an address of this form is not interpreted yet 
+g0889_01a	3	SAME	3 	3 
+g0889_01b	0	SAME	0 	0 
+g0904_01a	9	SAME	9 	9 
+g0904_01b	9	SAME	9 	9 
+g0941_01a	2	TRANSLATOR	refused 15: An Array of Structures is not written in this declaration form. p in Probe\run 	2 
+g0941_01b	отказ глубина указателя не может быть неуказанной	NEITHER	refused 15: An Array of Structures is not written in this declaration form. p in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+g0991_01a	4	SAME	4 	4 
+g0991_01b	2	SAME	2 	2 
+g1004_01a	8	NEITHER	refused cc: g1004_01a/lmx.c:108198: error: identifier expected 	65 the program stops: the interpreter does not run this: an index of this form is not interpreted yet 
+g1004_01b	4	NEITHER	refused cc: g1004_01b/lmx.c:108198: error: identifier expected 	65 the program stops: the interpreter does not run this: an index of this form is not interpreted yet 
+g1081_01a	7	SAME	7 	7 
+g1081_01b	9	SAME	9 	9 
+g1081_02a	11	NEITHER	refused 15: This word of the language is not written yet. dispatch in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+g1081_02b	13	NEITHER	refused 15: This word of the language is not written yet. dispatch in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+g1081_03a	1	SAME	1 	1 
+g1081_03b	отказ сразу после закрывающей кавычки нужна граница поля	NEITHER	refused 9: g1081_03b/p/examples/probe.lm2:1: missing separator 	64 g1081_03b/p/examples/probe.lm2:1: missing separator 
+g1138_01a	8	TRANSLATOR	refused 13: every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written 	8 
+g1138_01b	отказ для продолжения пути нужен указатель	NEITHER	refused 15: every method is walked, for: the graph has no text to compare This kind of path step is not written yet. 3 in Probe\run 	65 the program stops: the interpreter does not run this: a path whose Structure is not found is not interpreted yet 
+g1142_01a	7	SAME	7 	7 
+g1142_01b	8	SAME	8 	8 
+g1142_02a	5	SAME	5 	5 
+g1142_02b	отказ неоднозначному имени x нужен номер вхождения	NEITHER	refused 11: the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a name declared more than once at one level is ambiguous without an occurrence (B5) 
+g1180_01a	2	SAME	2 	2 
+g1180_01b	1	NEITHER	refused 15: A statement that is a literal is not written yet. in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+g1180_02a	1	SAME	1 	1 
+g1180_02b	отказ не закрыта круглая скобка	NEITHER	refused 9: g1180_02b/p/examples/probe.lm2:1: unclosed parenthesized form 	64 g1180_02b/p/examples/probe.lm2:1: unclosed parenthesized form 
+g1189_01a	5	SAME	5 	5 
+g1189_01b	отказ знаки : и = не образуют двустороннее присваивание	NEITHER	refused 15: A statement that is a bare word is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+g1189_02a	2	SAME	2 	2 
+g1189_02b	5	SAME	5 	5 
+g1189_03a	6	SAME	6 	6 
+g1189_03b	10	SAME	10 	10 
+g1225_01a	1	SAME	1 	1 
+g1225_01b	отказ отсутствует граница исходной длины 4	NEITHER	refused 9: g1225_01b/p/examples/probe.lm2:2: unterminated block string literal 	64 g1225_01b/p/examples/probe.lm2:2: unterminated block string literal 
+g1225_02a	1	SAME	1 	1 
+g1225_02b	0	NEITHER	refused 15: A statement that is a literal is not written yet. in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+g1256_01a	1	SAME	1 	1 
+g1256_01b	отказ == не является оператором LMX	NEITHER	refused 9: g1256_01b/p/examples/probe.lm2:5: `==` is no operator of LMX 	64 g1256_01b/p/examples/probe.lm2:5: `==` is no operator of LMX 
+g1256_02a	9	INTERPRETER	9 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+g1256_02b	отказ ::: не является оператором LMX	NEITHER	refused 9: g1256_02b/p/examples/probe.lm2:1: `:::` is no operator of LMX 	64 g1256_02b/p/examples/probe.lm2:1: `:::` is no operator of LMX 
+m6394_01a	51	SAME	51 	51 
+m6394_01b	64	INTERPRETER	64 	64 
+m6440_01a	35	SAME	35 	35 
+m6440_01b	44	SAME	44 	44 
+o-basic0131_01a	0	SAME	0 	0 
+o-basic0131_01b	2	SAME	2 	2 
+o-basic0131_02a	13	SAME	13 	13 
+o-basic0131_02b	123	SAME	123 	123 
+o-basic0131_03a	22	SAME	22 	22 
+o-basic0131_03b	26	SAME	26 	26 
+o-basic0131_04a	7	SAME	7 	7 
+o-basic0131_04b	2	SAME	2 	2 
+o-basic0345_01a	3	SAME	3 	3 
+o-basic0345_01b	8	SAME	8 	8 
+o-call0100_01a	37	SAME	37 	37 
+o-call0100_01b	39	SAME	39 	39 
+o-call0100_02a	38	SAME	38 	38 
+o-call0100_02b	53	SAME	53 	53 
+o-call0127_01a	0	SAME	0 	0 
+o-call0127_01b	14	SAME	14 	14 
+o-call0127_02a	1	SAME	1 	1 
+o-call0127_02b	0	SAME	0 	0 
+o-sys0009_01a	6	SAME	6 	6 
+o-sys0009_01b	9	SAME	9 	9 
+o-sys0050_01a	192	SAME	192 	192 
+o-sys0050_01b	242	SAME	242 	242 
+o-sys0091_01a	0	SAME	0 	0 
+o-sys0091_01b	42	SAME	42 	42 
+o-types0010_01a	66	SAME	66 	66 
+o-types0010_01b	66	SAME	66 	66 
+o-types0010_02a	2	SAME	2 	2 
+o-types0010_02b	5	SAME	5 	5 
+o-types0069_01a	0	SAME	0 	0 
+o-types0069_01b	1	SAME	1 	1 
+o-types0229_01a	99	SAME	99 	99 
+o-types0229_01b	99	SAME	99 	99 
+o-types0235_01a	77	SAME	77 	77 
+o-types0235_01b	10	SAME	10 	10 
+q5366_01a	9	SAME	9 	9 
+q5366_01b	1	SAME	1 	1 
+q5395_01a	50	SAME	50 	50 
+q5395_01b	50	SAME	50 	50 
+s0056_01a	35	SAME	35 	35 
+s0056_01b	38	SAME	38 	38 
+s0056_01c	1	SAME	1 	1 
+s0056_01d	отказ 08 нельзя записать как готовое целое	SAME	1 	1 
+s0056_02a	16	INTERPRETER	16 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0056_02b	4	INTERPRETER	4 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0056_03a	3	SAME	3 	3 
+s0056_03b	отказ 08 нельзя записать как готовое целое	SAME	1 	1 
+s0115_01a	2	NEITHER	refused 15: A group of several parts used where one operand is expected is not written yet. n in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+s0115_01b	отказ у length один аргумент, переданы два	NEITHER	refused 15: A frame call with this number of arguments is not written yet. n in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0115_02a	2	SAME	2 	2 
+s0115_02b	8	INTERPRETER	8 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s0115_03a	2	SAME	2 	2 
+s0115_03b	отказ обязательный аргумент n пропущен	NEITHER	refused 11: the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s0115_04a	6	SAME	6 	6 
+s0115_04b	отказ адрес не отвечает требованию int	NEITHER	refused 11: the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the conversion table has no route from the TYPE of the value to the TYPE of the place 
+s0115_05a	8	SAME	8 	8 
+s0115_05b	отказ отсутствующему значению поля графа не отведено места для записи	NEITHER	refused 11: the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a write into a place of this TYPE is not interpreted yet 
+s0169_01a	0	SAME	0 	0 
+s0169_01b	1	SAME	1 	1 
+s0169_02a	1	SAME	1 	1 
+s0169_02b	отказ чтение локального места без значения	NEITHER	refused 11: the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s0211_01a	3	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0211_01b	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0221_01a	1	SAME	1 	1 
+s0221_01b	отказ преобразование 1.5 в i32 требует явного правила числового профиля	SAME	1 	1 
+s0237_02a	12	SAME	12 	12 
+s0237_02b	13	SAME	13 	13 
+s0254_01a	1	SAME	1 	1 
+s0254_01b	0	SAME	0 	0 
+s0273_01a	3	TRANSLATOR	refused 11: a quoted name that is no C identifier is not written yet at the name `é` 	3 
+s0273_01b	8	TRANSLATOR	refused 11: a quoted name that is no C identifier is not written yet at the name `é` 	8 
+s0273_02a	11	SAME	11 	11 
+s0273_02b	19	SAME	19 	19 
+s0296_01a	10	SAME	10 	10 
+s0296_01b	отказ поле x не является прямым полем S	SAME	10 	10 
+s0377_01a	17	NEITHER	refused 15: A call of a method reached through a path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0377_01b	2	NEITHER	refused 15: A call of a method reached through a path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0377_02a	9	NEITHER	refused 15: A call of a method reached through a path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0377_02b	отказ неоднозначному импортированному имени read нужен номер вхождения	NEITHER	refused 15: A call of a method reached through a path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0387_01a	4	SAME	4 	4 
+s0387_01b	0	TRANSLATOR	refused cc: s0387_01b/lmx.c:108173: error: redeclaration of 'r' 	0 
+s0405_01a	7	NEITHER	refused 15: This kind of path step is not written yet. int in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s0405_01b	12	NEITHER	refused 15: This kind of path step is not written yet. int in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s0405_02a	6	SAME	6 	6 
+s0405_02b	отказ чтение b без начального значения	NEITHER	refused 11: the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s0437_01a	7	INTERPRETER	7 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0437_01b	отказ context требует явно указанного типа x	NEITHER	refused 15: context_member at the name x 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0476_01a	5	SAME	5 	5 
+s0476_01b	отказ для вызова i нужна вызываемая цель	NEITHER	refused 11: the name is no method and no place that holds one i in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0476_02a	9	SAME	9 	9 
+s0476_02b	отказ у Holder нет прямого поля x	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s0476_03a	4	SAME	4 	4 
+s0476_03b	отказ одноимённым методам read требуется номер вхождения	TRANSLATOR	refused 11: the name is declared more than once at this level; write (i)name read in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	4 
+s0504_01a	8	INTERPRETER	8 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0504_01b	отказ x не является вызываемой целью	NEITHER	refused 11: the name is no method and no place that holds one x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0536_01a	15	SAME	15 	15 
+s0536_01b	отказ у группы три значения при двух местах	NEITHER	refused 11: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 
+s0536_02a	1	NEITHER	refused 15: A group that holds several values here is not written yet. present in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+s0536_02b	отказ отсутствует обязательный аргумент data	NEITHER	refused 11: the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s0536_03a	8	INTERPRETER	8 	65 the program stops: the interpreter does not run this: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet 
+s0536_03b	18	INTERPRETER	18 	65 the program stops: the interpreter does not run this: a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet 
+s0569_01a	64	NEITHER	refused 11: the library of this method is not among the components of the build (packages: number): number.power ** in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	64 
+s0569_01b	8	TRANSLATOR	refused 11: the library of this method is not among the components of the build (packages: number): number.power ** in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	8 
+s0569_02a	18	TRANSLATOR	refused 11: the library of this method is not among the components of the build (packages: number): number.power ** in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	18 
+s0569_02b	36	TRANSLATOR	refused 11: the library of this method is not among the components of the build (packages: number): number.power ** in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	36 
+s0586_01a	24	SAME	24 	24 
+s0586_01b	25	SAME	25 	25 
+s0599_01a	6	NEITHER	refused 15: A declaration written as a value in this position is not written yet. v in Probe\run 	65 the program stops: the interpreter does not run this: an expression of this form is not interpreted yet 
+s0599_01b	9	NEITHER	refused 15: A declaration written as a value in this position is not written yet. v in Probe\run 	65 the program stops: the interpreter does not run this: an expression of this form is not interpreted yet 
+s0599_02a	15	SAME	15 	15 
+s0599_02b	5	SAME	5 	5 
+s0618_01a	84	NEITHER	refused 15: every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: more arguments than the method has inputs 
+s0618_01b	84	NEITHER	refused 15: every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: more arguments than the method has inputs 
+s0618_02a	6	NEITHER	refused 15: Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run 	65 the program stops: the interpreter does not run this: a method whose group describes no integer result is not interpreted yet 
+s0618_02b	отказ нет источника значения для входа T	NEITHER	refused 15: Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run 	65 the program stops: the interpreter does not run this: a method whose group describes no integer result is not interpreted yet 
+s0618_03a	0	SAME	0 	0 
+s0618_03b	1	SAME	1 	1 
+s0618_04a	7	NEITHER	refused 9: s0618_04a/p/examples/probe.lm2:20: missing separator 	64 s0618_04a/p/examples/probe.lm2:20: missing separator 
+s0618_04b	отказ required для пропущенного левого операнда	NEITHER	refused 9: s0618_04b/p/examples/probe.lm2:20: missing separator 	64 s0618_04b/p/examples/probe.lm2:20: missing separator 
+s0618_05a	4	NEITHER	refused 9: s0618_05a/p/examples/probe.lm2:20: missing separator 	64 s0618_05a/p/examples/probe.lm2:20: missing separator 
+s0618_05b	16	NEITHER	refused 9: s0618_05b/p/examples/probe.lm2:20: missing separator 	64 s0618_05b/p/examples/probe.lm2:20: missing separator 
+s0618_06a	11	SAME	11 	11 
+s0618_06b	10	SAME	10 	10 
+s0618_07a	10	SAME	10 	10 
+s0618_07b	11	SAME	11 	11 
+s0652_01a	3	NEITHER	refused 15: A group of several parts used where one operand is expected is not written yet. count in Probe\run a length of what is no Array and no pointer to a Structure items in Group\count 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s0652_01b	0	NEITHER	refused 15: A group that holds several values here is not written yet. count in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+s0652_02a	50	SAME	50 	50 
+s0652_02b	23	SAME	23 	23 
+s0652_03a	12	SAME	12 	12 
+s0652_03b	14	SAME	14 	14 
+s0652_04a	отказ у внутреннего + нет правого операнда	NEITHER	refused 11: the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a value that is no number is not interpreted yet 
+s0652_04b	15	SAME	15 	15 
+s0682_01a	20	SAME	20 	20 
+s0682_01b	14	SAME	14 	14 
+s0682_02a	30	SAME	30 	30 
+s0682_02b	42	SAME	42 	42 
+s0697_01a	14	SAME	14 	14 
+s0697_01b	17	SAME	17 	17 
+s0710_01a	19	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s0710_01b	отказ двусторонняя операция [*] не принимает скаляры	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a value that is no number is not interpreted yet 
+s0710_02a	32	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a value that is no number is not interpreted yet 
+s0710_02b	отказ размеры осей обхода не совпадают	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a value that is no number is not interpreted yet 
+s0726_01a	1	INTERPRETER	1 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s0726_01b	0	INTERPRETER	0 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s0739_01a	7	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s0739_01b	отказ размер источника не равен ни единице, ни размеру назначения	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s0739_02a	19	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0739_02b	31	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0739_03a	35	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0739_03b	12	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0785_01a	12	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_01b	отказ не совпадают размеры осей пакета матриц	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_02a	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+s0785_02b	отказ вырожденная матрица коэффициентов B	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_03a	3	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0785_03b	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0785_04a	41	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_04b	87	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_05a	1	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0785_05b	0	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s0896_01a	3	TRANSLATOR	refused 15: throws payload (a place of a catch for the values of a failure) return in Probe\run 	3 
+s0896_01b	7	TRANSLATOR	refused 15: throws payload (a place of a catch for the values of a failure) return in Probe\run 	7 
+s0896_03a	5	SAME	5 	5 
+s0896_03b	отказ имя later ещё не видно	SAME	5 	5 
+s0911_01a	2	NEITHER	refused 15: an input left out of a call through a pointer to a signature x in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s0911_01b	3	NEITHER	refused 15: an input left out of a call through a pointer to a signature x in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s0911_02a	19	SAME	19 	19 
+s0911_02b	9	SAME	9 	9 
+s0924_01a	8	SAME	8 	8 
+s0924_01b	5	SAME	5 	5 
+s0924_02a	19	SAME	19 	19 
+s0924_02b	92	SAME	92 	92 
+s0947_01a	64	NEITHER	refused 15: This word of the language is not written yet. call in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0947_01b	36	NEITHER	refused 15: This word of the language is not written yet. call in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s0983_01a	8	SAME	8 	8 
+s0983_01b	отказ в D нет непосредственного поля n	NEITHER	refused 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name n in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s0983_02a	7	NEITHER	refused 11: a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the running program holds no machine code of a method whose address is taken as `@`: Inner 
+s0983_02b	отказ у фактического родителя const нет описания результата	NEITHER	refused 11: a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the running program holds no machine code of a method whose address is taken as `@`: Inner 
+s1011_01a	6	SAME	6 	6 
+s1011_01b	10	SAME	10 	10 
+s1023_01a	6	INTERPRETER	6 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1023_01b	отказ сигнатура процедуры не допускает результата int	NEITHER	refused 11: the TYPE of the place names nothing Contract in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1023_02a	7	INTERPRETER	7 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1023_02b	17	INTERPRETER	17 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1023_03a	5	INTERPRETER	5 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1023_03b	6	INTERPRETER	6 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1081_01a	6	NEITHER	refused 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1081_01b	отказ различаются размеры массива у цели указателя сигнатуры	NEITHER	refused 11: a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1081_02a	1	SAME	1 	1 
+s1081_02b	0	SAME	0 	0 
+s1110_01a	3	INTERPRETER	3 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1110_01b	отказ в сигнатуре нет публичной метки n	NEITHER	refused 15: A name that is not declared here is not written yet. n in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1110_02a	3	INTERPRETER	3 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1110_02b	отказ порядок типов входов не совпадает с сигнатурой	NEITHER	refused cc: s1110_02b/lmx.c:108217: error: assignment from incompatible pointer type 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1140_01a	42	INTERPRETER	42 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1140_01b	42	NEITHER	refused 15: a local that points to a Structure of the source fn in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1140_02a	39	INTERPRETER	39 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1140_02b	отказ p0 не является публичной меткой входа	NEITHER	refused 11: the name is not declared p0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1140_03a	1	SAME	1 	1 
+s1140_03b	0	SAME	0 	0 
+s1140_04a	1	NEITHER	refused 15: This operator sign in an expression is not written yet. -> in Probe\run 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s1140_04b	отказ нет обязательного аргумента y	NEITHER	refused 15: This operator sign in an expression is not written yet. -> in Probe\run 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s1140_05a	1	NEITHER	refused 15: This operator sign in an expression is not written yet. -> in Probe\run 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s1140_05b	0	NEITHER	refused 15: This operator sign in an expression is not written yet. -> in Probe\run 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s1180_01a	19	INTERPRETER	19 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1180_01b	отказ после нарушения порядка все аргументы должны быть именованными	NEITHER	refused 11: an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1180_02a	19	INTERPRETER	19 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1180_02b	отказ после нарушения порядка требуется имя c	NEITHER	refused 11: an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1198_01a	24	NEITHER	refused 15: A group of several parts used where one operand is expected is not written yet. 4 in Probe\run a length of what is no Array and no pointer to a Structure tail in Receive\count 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s1198_01b	4	NEITHER	refused 15: A group that holds several values here is not written yet. count in Probe\run 	65 the program stops: the interpreter does not run this: a group of several expressions has no one value 
+s1223_01a	7	SAME	7 	7 
+s1223_01b	отказ чтение неинициализированного входа n	NEITHER	refused 11: the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s1242_01a	1	SAME	1 	1 
+s1242_01b	0	SAME	0 	0 
+s1242_02a	1	SAME	1 	1 
+s1242_02b	0	SAME	0 	0 
+s1242_03a	0	SAME	0 	0 
+s1242_03b	1	SAME	1 	1 
+s1242_04a	3	NEITHER	refused 15: A declaration written as a value in this position is not written yet. a in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1242_04b	отказ неизвестная публичная метка a	NEITHER	refused 15: A name that is not declared here is not written yet. a in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1242_05a	2	TRANSLATOR	refused 15: The parent of what an input holds is not written yet. step in Keep\read 	2 
+s1242_05b	1	TRANSLATOR	refused 15: The parent of what an input holds is not written yet. step in Keep\read 	1 
+s1242_06a	4	SAME	4 	4 
+s1242_06b	1	SAME	1 	1 
+s1268_01a	12	SAME	12 	12 
+s1268_01b	6	SAME	6 	6 
+s1268_02a	6	SAME	6 	6 
+s1268_02b	отказ неизвестный именованный аргумент total	NEITHER	refused 11: the call names an input the method does not have total in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast 	65 the program stops: the interpreter does not run this: the call names an input the method does not have 
+s1349_01a	13	SAME	13 	13 
+s1349_01b	18	SAME	18 	18 
+s1366_01a	18	SAME	18 	18 
+s1366_01b	3	SAME	3 	3 
+s1384_01a	2	SAME	2 	2 
+s1384_01b	5	SAME	5 	5 
+s1406_01a	1	TRANSLATOR	refused 15: a field read through a bare pointer, whose Structure is not named at the place, is not written yet item in Check\positive 	1 
+s1406_01b	0	TRANSLATOR	refused 15: a field read through a bare pointer, whose Structure is not named at the place, is not written yet item in Check\positive 	0 
+s1414_01a	1	TRANSLATOR	refused 15: a field with no value behind a pointer x in Use\read 	1 
+s1414_01b	0	TRANSLATOR	refused 15: a field with no value behind a pointer x in Use\read 	0 
+s1419_01a	1	TRANSLATOR	refused 15: a field with no value behind a pointer x in Use\read 	1 
+s1419_01b	0	TRANSLATOR	refused 15: a field with no value behind a pointer x in Use\read 	0 
+s1430_01a	8	NEITHER	refused 15: a field with no value behind a pointer x in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @A 
+s1430_01b	отказ отсутствует требуемое поле x	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @A 
+s1430_02a	1	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_02b	0	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_03a	1	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Read\apply 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_03b	0	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Read\apply 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_04a	32	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_04b	отказ отсутствует используемое поле y	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one view in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_05a	7	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1430_05b	отказ отсутствует вложенное поле position\x	NEITHER	refused 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @Model 
+s1516_02a	24	SAME	24 	24 
+s1516_02b	отказ interpreter при выходе за границы массива	DIFF	0 	66 the program stops: a failure that nobody caught: interpreter 
+s1548_01a	0	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s1548_01b	11	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s1548_02a	1	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s1548_02b	0	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s1548_03a	0	TRANSLATOR	refused 15: A statement that is a bare word is not written yet. op in Stored\test 	0 
+s1548_03b	1	TRANSLATOR	refused 15: A statement that is a bare word is not written yet. op in Stored\test 	1 
+s1596_01a	отказ чтение неинициализированного примитивного входа n	NEITHER	refused 11: the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s1596_01b	0	SAME	0 	0 
+s1636_02a	8	SAME	8 	8 
+s1636_02b	отказ запись в постоянную привязку n	NEITHER	refused 11: the binding is const: nothing writes it by name (LMX_semantics :1648) n in const\Data\edit L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the binding is const: nothing writes it by name (LMX_semantics :1648) 
+s1646_01a	3	SAME	3 	3 
+s1646_01b	отказ поле Inner отсутствует непосредственно в D	TRANSLATOR	refused 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	3 
+s1652_01a	0	NEITHER	refused 11: the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: more arguments than the method has inputs 
+s1652_01b	3	NEITHER	refused 11: the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: more arguments than the method has inputs 
+s1675_01a	3	SAME	3 	3 
+s1675_01b	отказ внешнее имя n недоступно без родительской связи	SAME	9 	9 
+s1696_01a	15	SAME	15 	15 
+s1696_01b	16	SAME	16 	16 
+s1696_02a	15	SAME	15 	15 
+s1696_02b	15	SAME	15 	15 
+s1696_03a	22	NEITHER	refused 15: A statement that is a bare word is not written yet. redo in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1696_03b	21	SAME	21 	21 
+s1696_04a	2	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1696_04b	отказ у retry нет блока retryable	NEITHER	refused 15: A statement that is a bare word is not written yet. retry in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s1746_01a	42	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1746_01b	отказ необработанный NotChosen	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1746_02a	0	SAME	0 	0 
+s1746_02b	1	SAME	1 	1 
+s1785_01a	4	SAME	4 	4 
+s1785_01b	отказ для Invalid нет catch и объявления throws	NEITHER	refused 11: a failure of the method called is neither caught nor declared in the throws of the caller Invalid in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1801_01a	11	SAME	11 	11 
+s1801_01b	12	SAME	12 	12 
+s1801_02a	3	SAME	3 	3 
+s1801_02b	отказ два обработчика Lost на одном уровне	NEITHER	refused 11: a second handler of one failure at the level of one block Lost in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a second handler of one failure at the level of one block 
+s1826_01a	21	SAME	21 	21 
+s1826_01b	11	SAME	11 	11 
+s1826_02a	5	SAME	5 	5 
+s1826_02b	отказ чтение неинициализированного поля detail	NEITHER	refused 11: a handler reads a place of its catch that the failure gives no value to detail in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s1888_01a	12	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_01b	22	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_02a	34	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_02b	37	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_03a	17	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_03b	19	NEITHER	refused 15: This word of the language is not written yet. retryable in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_04a	7	NEITHER	refused 15: This word of the language is not written yet. yield in Produce\next 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1888_04b	42	TRANSLATOR	refused 15: This word of the language is not written yet. yield in Produce\next 	42 
+s1913_01a	1	NEITHER	refused 15: a length of what is no Array and no pointer to a Structure Text in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1913_01b	2	NEITHER	refused 15: a length of what is no Array and no pointer to a Structure Point in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s1913_02a	2	SAME	2 	2 
+s1913_02b	7	SAME	7 	7 
+s1913_03a	17	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s1913_03b	11	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s1913_04a	2	SAME	2 	2 
+s1913_04b	3	SAME	3 	3 
+s1941_01a	1	SAME	1 	1 
+s1941_01b	отказ элемент lmx требует адреса структуры в арене	NEITHER	refused cc: s1941_01b/lmx.c:108183: error: assignment from incompatible pointer type 	65 the program stops: the interpreter does not run this: a pointer place takes a pointer of its TYPE or 0 
+s1950_01a	3	SAME	3 	3 
+s1950_01b	отказ несовпадение фиксированных длин массивов	TRANSLATOR	refused 11: the Array does not take that shape: its written extents and the source's differ b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	66 the program stops: a failure that nobody caught: interpreter 
+s1976_01a	1	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1976_01b	0	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1976_02a	99	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1976_02b	8	NEITHER	refused 15: throws entry (a call that can fail in the code of the root) run in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a failure of the method called is neither caught nor declared in the throws of the caller 
+s1998_01a	4	SAME	4 	4 
+s1998_01b	5	SAME	5 	5 
+s1998_02a	8	SAME	8 	8 
+s1998_02b	7	SAME	7 	7 
+s2023_01a	3	SAME	3 	3 
+s2023_01b	4	SAME	4 	4 
+s2029_01a	1	NEITHER	refused 15: a counted step that is called a in Check\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2029_01b	0	NEITHER	refused 15: a counted step that is called a in Check\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2046_01a	5	SAME	5 	5 
+s2046_01b	отказ неизвестны размеры осей	NEITHER	refused 15: An index with an outside value (not a size) is not written yet. 1 in Probe\run 	65 the program stops: the interpreter does not run this: an index of an Array whose inner extent is open is not interpreted yet 
+s2046_02a	5	SAME	5 	5 
+s2046_02b	отказ interpreter при нарушении заданного размера массива	NEITHER	refused 11: the Array does not take that shape: its written extents and the source's differ values in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the Array does not take that shape: its written extents and the source's differ 
+s2046_03a	33	NEITHER	refused 15: An Array of Structures is not written in this declaration form. a in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+s2046_03b	30	NEITHER	refused 15: An Array of Structures is not written in this declaration form. a in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+s2046_04a	0	SAME	0 	0 
+s2046_04b	отказ число осей должно быть положительным	NEITHER	refused 15: An Array of Structures is not written in this declaration form. a in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+s2092_01a	6	NEITHER	refused 15: An Array of Structures is not written in this declaration form. a in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+s2092_01b	отказ нарушены заданные размеры массива	NEITHER	refused 15: An Array of Structures is not written in this declaration form. a in Probe\run 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet 
+s2092_02a	2	SAME	2 	2 
+s2092_02b	отказ interpreter при разных длинах во время присваивания	DIFF	134 lmx: an assignment of an Array: the source has 2 elements, the receiver's written extents make 3 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit 	66 the program stops: a failure that nobody caught: interpreter 
+s2092_02c	7	SAME	7 	7 
+s2092_02d	42	SAME	42 	42 
+s2113_01a	0	NEITHER	refused 9: s2113_01a/p/examples/probe.lm2:4: missing separator 	64 s2113_01a/p/examples/probe.lm2:4: missing separator 
+s2113_01b	0	SAME	0 	0 
+s2113_02a	1	INTERPRETER	1 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2113_02b	отказ у массива фиксированного размера нет capacity	INTERPRETER	134 sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays) 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2113_03a	3	INTERPRETER	3 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2113_03b	отказ interpreter при выходе за границы массива	INTERPRETER	0 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2113_04a	3	NEITHER	refused 15: the sys operations are not written in this slice header in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2113_04b	отказ interpreter при выходе за границы массива	NEITHER	refused 15: the sys operations are not written in this slice header in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2148_01a	19	SAME	19 	19 
+s2148_01b	отказ interpreter при выходе линейного индекса за границы массива	DIFF	19 	66 the program stops: a failure that nobody caught: interpreter 
+s2177_01a	1	SAME	1 	1 
+s2177_01b	0	SAME	0 	0 
+s2177_02a	1	NEITHER	refused 15: a counted step that is called p in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_02b	0	SAME	0 	0 
+s2177_03a	1	NEITHER	refused 15: a counted step that is called p in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_03b	0	NEITHER	refused 15: a counted step that is called p in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_04a	1	NEITHER	refused 15: This word of the language is not written yet. types in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_04b	0	NEITHER	refused 15: This word of the language is not written yet. types in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_05a	17	TRANSLATOR	refused 15: the TYPE of a value that is no Array, as a value value in Probe\run 	17 
+s2177_05b	7	TRANSLATOR	refused 15: the TYPE of a value that is no Array, as a value value in Probe\run 	7 
+s2177_06a	1	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2177_06b	0	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2207_01a	2	NEITHER	refused 15: the sys operations are not written in this slice d in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2207_01b	1	NEITHER	refused 15: the sys operations are not written in this slice d in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2207_02a	1	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2207_02b	0	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2232_01a	5	SAME	5 	5 
+s2232_01b	8	SAME	8 	8 
+s2232_02a	11	SAME	11 	11 
+s2232_02b	7	SAME	7 	7 
+s2232_03a	8	SAME	8 	8 
+s2232_03b	отказ неоднозначное имя n требует номера вхождения	NEITHER	refused 11: the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a name declared more than once at one level is ambiguous without an occurrence (B5) 
+s2255_01a	9	SAME	9 	9 
+s2255_01b	4	SAME	4 	4 
+s2255_02a	9	SAME	9 	9 
+s2255_02b	4	SAME	4 	4 
+s2255_03a	9	SAME	9 	9 
+s2255_03b	отказ у выбранной ветви нет метода black	NEITHER	refused 15: A call of a method reached through a path is not written yet. black in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2255_04a	6	SAME	6 	6 
+s2255_04b	9	SAME	9 	9 
+s2293_01a	10	SAME	10 	10 
+s2293_01b	20	SAME	20 	20 
+s2311_01a	4	TRANSLATOR	refused cc: s2311_01a/lmx.c:108171: error: redeclaration of 'value' 	4 
+s2311_01b	отказ неоднозначное имя value без номера вхождения	NEITHER	refused 11: the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a name declared more than once at one level is ambiguous without an occurrence (B5) 
+s2311_01c	4	SAME	4 	4 
+s2311_01d	9	SAME	9 	9 
+s2327_01a	1	INTERPRETER	1 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2327_01b	отказ у фиксированного массива нет capacity	INTERPRETER	134 sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays) 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s2344_01a	2	NEITHER	refused 15: the sys operations are not written in this slice d in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2344_01b	3	NEITHER	refused 15: the sys operations are not written in this slice d in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2344_02a	3	NEITHER	refused 15: a length of what is no Array and no pointer to a Structure a in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2344_02b	отказ у дескриптора нет поля capacity	NEITHER	refused 15: the sys operations are not written in this slice d in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2353_01a	0	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2353_01b	1	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2353_02a	5	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2353_02b	2	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2360_01a	1	TRANSLATOR	refused 15: A call whose lexical parent is needed here is not written yet. A\Item in Probe\run 	1 
+s2360_01b	0	TRANSLATOR	refused 15: A call whose lexical parent is needed here is not written yet. A\Item in Probe\run 	0 
+s2370_03a	1	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2370_03b	отказ несколько вхождений одной ссылки	NEITHER	refused 11: the sys operations are not written in this slice (section 7l) at the name \ 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2370_05a	3	SAME	3 	3 
+s2370_05b	6	SAME	6 	6 
+s2383_01a	97	SAME	97 	97 
+s2383_01b	98	SAME	98 	98 
+s2402_01a	3	SAME	3 	3 
+s2402_01b	отказ слева от присваивания нет доступного для записи места	NEITHER	refused 11: the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a write to what is no place of an activation is not interpreted yet 
+s2402_02a	77	INTERPRETER	77 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s2402_02b	0	INTERPRETER	0 	65 the program stops: the interpreter does not run this: an operation of this sign is not interpreted yet 
+s2408_02a	8	SAME	8 	8 
+s2408_02b	отказ запись через привязку const	NEITHER	refused 11: the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast 	65 the program stops: the interpreter does not run this: the binding is const: nothing writes it by name (LMX_semantics :1648) 
+s2408_03a	отказ изменение immutable	NEITHER	refused 11: the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: more arguments than the method has inputs 
+s2408_03b	8	SAME	8 	8 
+s2433_01a	1	SAME	1 	1 
+s2433_01b	9	TRANSLATOR	refused 11: the library of this method is not among the components of the build (packages: number): number.power ** in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	9 
+s2433_02a	41	SAME	41 	41 
+s2433_02b	14	SAME	14 	14 
+s2433_03a	8	SAME	8 	8 
+s2433_03b	отказ interpreter при разных длинах во время присваивания	DIFF	134 lmx: an assignment of an Array: the source has 1 elements, the receiver's written extents make 2 lmx: the failure interpreter: an Array assignment of a length the receiver does not admit 	66 the program stops: a failure that nobody caught: interpreter 
+s2433_04a	8	NEITHER	refused 15: An operator applied to a whole Array is not written yet. y in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s2433_04b	отказ правая ось 2 не совпадает с 3 и не равна единице	NEITHER	refused 15: An operator applied to a whole Array is not written yet. y in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s2499_01a	6	SAME	6 	6 
+s2499_01b	5	SAME	5 	5 
+s2499_02a	7	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s2499_02b	8	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s2499_03a	9	TRANSLATOR	refused 11: a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in thi	9 
+s2499_03b	8	SAME	8 	8 
+s2499_04a	1	SAME	1 	1 
+s2499_04b	0	SAME	0 	0 
+s2542_01a	9	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s2542_01b	5	NEITHER	refused 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run 	65 the program stops: the interpreter does not run this: a path that names no one value is not interpreted yet 
+s2560_01a	1	NEITHER	refused 15: every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s2560_01b	0	NEITHER	refused 15: every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s2560_01c	1	NEITHER	refused 15: every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s2560_01d	0	NEITHER	refused 15: every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s2575_01a	0	INTERPRETER	0 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s2575_01b	9	NEITHER	refused 15: an input left out of a call through a pointer to a signature x in Probe\run 	65 the program stops: the interpreter does not run this: a statement of this form is not interpreted yet 
+s2599_01a	13	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2599_01b	15	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2607_02a	43	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2607_02b	40	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2607_03a	13	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2607_03b	23	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2643_01a	23	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2643_01b	отказ после заполнения префикса входов нет	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2643_02a	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2643_02b	отказ у optional только левый операнд	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_01a	7	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_01b	9	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_02a	4	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_02b	8	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_03a	0	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2772_03b	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2781_01a	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2781_01b	0	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2781_02a	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2781_02b	0	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2790_01a	23	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2790_01b	53	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2790_03a	3	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2790_03b	4	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_01a	13	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_01b	5	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_02a	6	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_02b	отказ нет входа x в остаточной сигнатуре	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_03a	90	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_03b	120	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_04a	10	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_04b	7	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2823_06a	отказ отсутствует обязательный аргумент x	NEITHER	refused 11: the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s2823_06b	9	SAME	9 	9 
+s2889_01a	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2889_01b	1	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2889_03a	12	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2889_03b	42	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2898_01a	37	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2898_01b	отказ захвачено больше аргументов, чем принимает цель	NEITHER	refused 15: throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2922_01a	1	INTERPRETER	1 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s2922_01b	0	INTERPRETER	1 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s2922_01c	36	INTERPRETER	22 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s2922_01d	35	INTERPRETER	22 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s2922_02a	10	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s2922_02b	11	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s2933_01a	9	NEITHER	refused 15: A call of a method reached through a path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2933_01b	отказ имя limit не введено в пространство вызывающего	NEITHER	refused 15: The end of this path is not written yet. import in Probe\run 	65 the program stops: the interpreter does not run this: a name that no place of the method has is not interpreted yet 
+s2933_02a	15	INTERPRETER	15 	65 the program stops: the interpreter does not run this: a name that no place of the method has is not interpreted yet 
+s2933_02b	отказ изменяемое поле counter не импортировано	NEITHER	refused 15: A name that is not declared here is not written yet. counter in Probe\run 	65 the program stops: the interpreter does not run this: a name that no place of the method has is not interpreted yet 
+s2986_01a	2	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s2986_01b	2	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a call of what is not one method of the program is not interpreted yet 
+s3001_01a	7	NEITHER	refused 15: the sys operations are not written in this slice doc in Probe\run 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3001_01b	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 15: the sys operations are not written in this slice doc in Probe\run 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3020_01a	неверная программа (нет canonical_chunk_size), см. 01c	SAME	11 	11 
+s3020_01b	неверная программа (нет canonical_chunk_size), см. 01d	SAME	10 	10 
+s3020_01c	11	SAME	11 	11 
+s3020_01d	10	SAME	10 	10 
+s3054_01a	1	SAME	1 	1 
+s3054_01b	0	SAME	0 	0 
+s3054_02a	6	SAME	6 	6 
+s3054_02b	8	SAME	8 	8 
+s3085_01a	1	SAME	1 	1 
+s3085_01b	0	SAME	0 	0 
+s3085_02a	9	NEITHER	refused 11: a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s3085_02b	3	NEITHER	refused 11: a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a merge of two sources in code is not interpreted yet 
+s3097_01a	1	SAME	1 	1 
+s3097_01b	0	SAME	0 	0 
+s3097_02a	1	SAME	1 	1 
+s3097_02b	0	SAME	0 	0 
+s3129_01a	1	SAME	1 	1 
+s3129_01b	0	SAME	0 	0 
+s3129_02a	1	SAME	1 	1 
+s3129_02b	0	SAME	0 	0 
+s3129_03a	1	SAME	1 	1 
+s3129_03b	0	SAME	0 	0 
+s3129_04a	1	SAME	1 	1 
+s3129_04b	0	SAME	0 	0 
+s3129_05a	0	SAME	0 	0 
+s3129_05b	1	SAME	1 	1 
+s3145_01a	1	NEITHER	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	65 the program stops: the interpreter does not run this: this form of satisfies is not interpreted yet 
+s3145_01b	0	TRANSLATOR	refused 15: This form of satisfies is not written yet. satisfies in Probe\run 	0 
+s3215_01a	7	NEITHER	refused 15: the field is a declaration that is not one record value in Probe\run 	65 the program stops: the interpreter does not run this: a named block of several expressions in an operation is not interpreted yet 
+s3215_01b	7	SAME	7 	7 
+s3261_01a	11	SAME	11 	11 
+s3261_01b	10	SAME	10 	10 
+s3261_02a	73	SAME	73 	73 
+s3261_02b	33	SAME	33 	33 
+s3283_01a	8	SAME	8 	8 
+s3283_01b	6	SAME	6 	6 
+s3320_01a	58	SAME	58 	58 
+s3320_01b	55	SAME	55 	55 
+s3320_02a	2	NEITHER	refused cc: s3320_02a/lmx.c:108214: error: struct or union expected 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3320_02b	1	NEITHER	refused cc: s3320_02b/lmx.c:108214: error: struct or union expected 	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3320_03a	2	INTERPRETER	2 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s3320_03b	1	INTERPRETER	2 	65 the program stops: the interpreter does not run this: a length of what is no Array and no pointer to a Structure is not interpreted yet 
+s3371_01a	9	SAME	9 	9 
+s3371_01b	2	SAME	2 	2 
+s3387_01a	1	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused the sys operations are not written in this slice	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3387_01b	0	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused the sys operations are not written in this slice	65 the program stops: the interpreter does not run this: the arena of the Thread has no TYPE in this graph 
+s3527_01a	22	INTERPRETER	22 	65 the program stops: the interpreter does not run this: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint 
+s3527_01b	11	INTERPRETER	11 	65 the program stops: the interpreter does not run this: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint 
+s3585_01a	2	SAME	2 	2 
+s3585_01b	9	SAME	9 	9 
+s3585_02a	1	SAME	1 	1 
+s3585_02b	0	SAME	0 	0 
+s3611_01a	10	SAME	10 	10 
+s3611_01b	10	SAME	10 	10 
+s3611_02a	5	SAME	5 	5 
+s3611_02b	10	SAME	10 	10 
+s3611_03a	5	SAME	5 	5 
+s3611_03b	отказ required, x заполнен из активного вызова без явного аргумента	INTERPRETER	16 required: no actual supplied the input x 	65 the program stops: the interpreter does not run this: required: no actual of this call supplied the input 
+s3611_04a	1	NEITHER	refused 11: a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @ 
+s3611_04b	8	NEITHER	refused 11: a named block that has no value stands where a value is due Example in Example\sample the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast 	65 the program stops: the interpreter does not run this: a place of this TYPE is not interpreted yet: @ 
+s3660_01a	3	SAME	3 	3 
+s3660_01b	8	SAME	8 	8 
+s3675_01a	6	SAME	6 	6 
+s3675_01b	6	SAME	6 	6 
+s3675_02a	9	SAME	9 	9 
+s3675_02b	отказ прямая запись в место вызывающего без context	NEITHER	refused 11: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) 
+s3696_01a	4	SAME	4 	4 
+s3696_01b	отказ нет источника типа T и значения x для типизированного чтения	NEITHER	refused 11: no argument fills an input of the automatic TYPE and the call does not name it T in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: an input whose TYPE comes with its value is given none 
+s3696_02a	6	SAME	6 	6 
+s3696_02b	12	SAME	12 	12 
+s3696_03a	5	SAME	5 	5 
+s3696_03b	5	SAME	5 	5 
+s3696_04a	отказ uninit:int при чтении x как int	NEITHER	refused 11: the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s3696_04b	6	SAME	6 	6 
+s3731_01a	5	SAME	5 	5 
+s3731_01b	отказ прямая запись в место вызывающего без context	NEITHER	refused 11: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) 
+s3756_01a	22	SAME	22 	22 
+s3756_01b	29	SAME	29 	29 
+s3772_01a	10	SAME	10 	10 
+s3772_01b	21	SAME	21 	21 
+s3814_01a	5	SAME	5 	5 
+s3814_01b	9	SAME	9 	9 
+s3814_02a	5	SAME	5 	5 
+s3814_02b	9	SAME	9 	9 
+s3814_03a	3	SAME	3 	3 
+s3814_03b	7	SAME	7 	7 
+s3834_01a	9	SAME	9 	9 
+s3834_01b	4	SAME	4 	4 
+s3834_02a	6	SAME	6 	6 
+s3834_02b	5	SAME	5 	5 
+s3834_03a	отказ прямая запись в место вызывающего без context	NEITHER	refused 11: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) 
+s3834_03b	8	SAME	8 	8 
+s3834_04a	3	SAME	3 	3 
+s3834_04b	8	SAME	8 	8 
+s3855_01a	9	SAME	9 	9 
+s3855_01b	12	SAME	12 	12 
+s3874_01a	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 11: the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s3874_01b	5	SAME	5 	5 
+s3874_02a	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 11: the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s3874_02b	10	SAME	10 	10 
+s3874_03a	отказ required, в этом вызове не передан явный аргумент a	INTERPRETER	16 required: no actual supplied the input a 	65 the program stops: the interpreter does not run this: required: no actual of this call supplied the input 
+s3874_03b	9	SAME	9 	9 
+s3874_04a	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 11: the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s3874_04b	5	SAME	5 	5 
+s3874_05a	7	SAME	7 	7 
+s3874_05b	7	SAME	7 	7 
+s3874_06a	0	SAME	0 	0 
+s3874_06b	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 11: the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s3874_07a	7	SAME	7 	7 
+s3874_07b	отказ required, в этом вызове не передан явный аргумент a	INTERPRETER	16 required: no actual supplied the input a 	65 the program stops: the interpreter does not run this: required: no actual of this call supplied the input 
+s3874_08a	отказ required, в этом вызове не передан явный аргумент a	NEITHER	refused 11: the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: the call does not supply a required input 
+s3874_08b	7	SAME	7 	7 
+s3874_09a	отказ required, в этом вызове не передан явный аргумент a	INTERPRETER	16 required: no actual supplied the input a 	65 the program stops: the interpreter does not run this: required: no actual of this call supplied the input 
+s3874_09b	8	SAME	8 	8 
+s3874_10a	17	SAME	17 	17 
+s3874_10b	отказ uninit:int при чтении x как int	NEITHER	refused 11: the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a read of a place that holds no value 
+s3921_01a	11	SAME	11 	11 
+s3921_01b	12	SAME	12 	12 
+s3921_02a	5	SAME	5 	5 
+s3921_02b	9	SAME	9 	9 
+s3921_03a	0	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE description in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a named block of several expressions in an operation is not interpreted yet 
+s3921_03b	1	SAME	1 	1 
+s3921_04a	1	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a path through a call that gives no pointer to a record of C is not interpreted yet 
+s3921_04b	0	NEITHER	refused 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE record in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused 	65 the program stops: the interpreter does not run this: a named block of several expressions in an operation is not interpreted yet 
+s4001_01a	6	SAME	6 	6 
+s4001_01b	10	SAME	10 	10 

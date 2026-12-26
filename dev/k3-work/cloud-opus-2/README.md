@@ -20,6 +20,7 @@
 | [`run/linux.sh`](run/linux.sh) | Повторяет на Linux строки таблицы, не прошедшие в модуле. |
 | [`kernel/`](kernel) | Правки ядра скриптами: `apply_signature.py`, `apply_wide.py`, и проверка чисел `wide_check.lm2`. |
 | [`finds/`](finds/README.md) | Находки с программами. |
+| [`results/`](results) | Ответы на ядре 222: книга двумя дорогами, таблица приёмки в модуле и её повтор на Linux. |
 | [`page/`](page) | Страница: `page.html`, `page.mjs`, `worker.mjs`, примеры и `build.mjs`, который собирает всё в один файл. `check.mjs` проверяет её в Chromium, `time.mjs` меряет время до первого ответа. |
 
 ## Сборка

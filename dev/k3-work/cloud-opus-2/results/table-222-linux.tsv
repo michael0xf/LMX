@@ -1,0 +1,309 @@
+address_handed	7	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: bump
+admit_alias_shape	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @S
+admit_same_fields_field	0	REFUSED	65	SAME	65	a pointer place takes a pointer of its TYPE or 0
+admit_same_fields_initial	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @Model
+admit_same_fields_return	0	REFUSED	65	SAME	65	a pointer place takes a pointer of its TYPE or 0
+admit_same_layout	0	REFUSED	65	SAME	65	a length of what is no Array and no pointer to a Structure is not interpreted yet
+admit_untyped_address	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.calloc: * uint size_t
+array_links_copy	0	REFUSED	65	SAME	65	a named block that has no value stands where a value is due
+array_pointer_null	16	REFUSED	65	SAME	65	a dereference of a null pointer
+array_run_length_short	134	DIFF	66	SAME	66	the program stops: a failure that nobody caught: interpreter 
+at_group_input	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: go
+at_limit_declared	134	DIFF	67	SAME	67	the program stops: no memory 
+bare_other	1	DIFF	2	SAME	2	
+bigint_add_sub	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_block	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_compare	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_divide	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_element_interpreted	134	DIFF	1	SAME	1	a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.bigint good 0 
+bigint_element_read	134	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_int_beside	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_integers	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_methods	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_mul	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_power	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_signs	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+bigint_unary_place	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+block_e074	0	REFUSED	65	SAME	65	a name that no place of the method has is not interpreted yet
+block_e082	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e083	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e084	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e085	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e087	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e088	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+block_e115	0	REFUSED	65	SAME	65	a name that no place of the method has is not interpreted yet
+block_g047	0	REFUSED	65	SAME	65	a declaration of this form is not interpreted yet
+block_g049	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+block_g061	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sqrt: * int
+block_text	0	DIFF	5	OTHER	0	
+book_e085	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+book_e087	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+c_call_atomic_load_4	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.__atomic_load_4: * @ int 
+c_call_atomic_store_4	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.__atomic_store_4: void @ uint int 
+c_call_compare_strcmp	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0 
+c_call_compare_strstr	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.strstr: int @ @ = 0 
+c_call_one_actual	7	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.labs: * int
+c_call_platforms	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.get_nprocs: *
+c_call_printf_double	0	DIFF	1	SAME	1	2.5 1.5 1.5 a call of a function of C that the program's own text does not call this way: c.printf: * @ double 
+c_call_snprintf	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ int 
+c_call_strstr	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.strstr: * @ @ 
+c_call_taken_pointee	0	DIFF	1	SAME	1	a call of a function of C that the program's own text does not call this way: c.strstr: * @ @ 
+c_fraction_written	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ double double int
+c_macro_pointer	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.fd_set
+c_name_value	0	REFUSED	65	SAME	65	a name of C that has no row of its value is not interpreted yet
+c_nested_call	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.abs: * c.atoi( @ )
+c_pointer_result	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.tmpfile: *
+c_rows_forms	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fprintf: void c.stderr @ int
+c_signed_call	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.dlsym: * c.RTLD_DEFAULT @
+c_type_place	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.pthread_mutex_t
+c_type_result	0	REFUSED	65	SAME	65	a method whose group describes no integer result is not interpreted yet
+call_result_more	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: int
+callback	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: run
+callback_foreign	16	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.pthread_t
+callback_graph	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: order
+callback_plain	7	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.pthread_t
+called_reads	0	REFUSED	65	SAME	65	a declared value is named before it is computed at the call
+catalogue_calls_start	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+collision_assertions	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+const_table_call	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+const_table_refused	15	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+const_table_sum	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+context_callback_same_name	7	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: go
+context_missing_used	16	REFUSED	65	SAME	65	a read of a place that holds no value
+copy_length_bare	2	REFUSED	65	SAME	65	a length of what is no Array and no pointer to a Structure is not interpreted yet
+copy_path_block	0	THREADS	67	OTHER	0	
+copy_path_inside	0	THREADS	67	OTHER	0	
+copy_path_outside	2	THREADS	67	OTHER	2	a call of a post was not made: a name that no place of the method has is not interpreted yet 
+copy_path_stored	0	THREADS	67	OTHER	0	
+deadline_expiry	abort	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: watch
+decimal_add	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_bare_operands	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_beside_int	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_case_array	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_compare	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_compare_signs	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_field	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_field_minus	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_fold_quantum	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_from_int	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_input	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_int_sign	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.decimal
+decimal_local	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_ops	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_places	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_point_numerals	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_result	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_signs	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_text	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.decQuadToString: void @ @
+decimal_type_array	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_type_keep	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decimal_values	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+decl_zero_method	134	REFUSED	65	SAME	65	a dereference of a null pointer
+definition_collision_check	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+door_road	abort	REFUSED	65	SAME	65	a path of one step is not interpreted yet
+dot_own_thread	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+elem_pointer_grow	abort	REFUSED	65	SAME	65	a dereference of a null pointer
+exchange_loop	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor_close_deferred	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+executor_mail	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+extents	0	DIFF	3	OTHER	0	extents: PASS 
+f04_k2_s2113_02a	1	REFUSED	65	SAME	65	the arena of the Thread has no TYPE in this graph
+field_call_empty	abort	REFUSED	65	SAME	65	a call through a field that holds no method
+field_call_same	31	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: of
+field_signed_fixed	99	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: add
+float_midpoint	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.strtof: * @ c.NULL
+float_printer	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.memcpy: void @ @ size_t
+fold_random	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+forms	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+graph_tool_types	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+group_run_length	134	DIFF	66	SAME	66	the program stops: a failure that nobody caught: interpreter 
+hex_reader	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.memcpy: void @ @ size_t
+import_at_db	0	REFUSED	65	SAME	65	a name of C that has no row of its value is not interpreted yet
+include_alias	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+include_dot	0	REFUSED	65	SAME	65	a path whose Structure is not found is not interpreted yet
+include_inside	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.isdigit: int int = 0
+include_package	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+include_package_own	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+include_package_system	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+include_ring	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+include_third	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+interpreter_bigint	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+interpreter_books	0	DIFF	7	OTHER	0	
+interpreter_check	0	THREADS	1	OTHER	0	tool: the check of the build positive returned 0: the build stops interpreter check: failed  0 
+interpreter_context	0	DIFF	14	SAME	14	the place of a caller beyond the machine code that began this run is not interpreted yet 
+interpreter_context_type	0	DIFF	10	SAME	10	the place of a caller beyond the machine code that began this run is not interpreted yet case 10 
+interpreter_decimal	0	THREADS	67	OTHER	1	a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.decimal a call of a post was not made: the library of this method is not a
+interpreter_decimal_refused	0	DIFF	1	SAME	1	a call of a post was not made: no row for this sign and these TYPEs: decimal a call of a post was not made: no row for this sign and these TYPEs: decimal a call of a post was not made: the library of 
+interpreter_handed	0	DIFF	6	SAME	6	
+interpreter_index	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_kept	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_method_replaced	0	DIFF	5	SAME	5	
+interpreter_number_steps	0	TIME		OTHER	1	a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.decimal a call of a post was not made: the library of this method is not a
+interpreter_owner	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_parent	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_pointers	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong
+interpreter_power	0	DIFF	1	SAME	1	a call of a post was not made: the library of this method is not among the components of the build (packages: number): number.power good 0 
+interpreter_reach	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_records	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_slot_replaced	0	DIFF	5	SAME	5	
+interpreter_standing	0	DIFF	2	SAME	2	
+interpreter_steps	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_through	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+interpreter_zero	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ ulonglong ulonglong
+join_index	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.snprintf: void @ uint @ int int int int int int
+kernel_lines	0	TIME		OTHER	124	
+l1_emit_decl	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_expr	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_fn	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_header	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_emit_stmt	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_graph	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_receivers	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_state	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_text	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_two_routes	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l1_unit	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+l2_gap_element	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.dirent
+l2_gap_field	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.div_t
+l2_gap_index	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.cc_t
+leap_required	42	REFUSED	65	SAME	65	required: no actual of this call supplied the input
+leap_uncaught	abort	DIFF	66	SAME	66	the program stops: a failure that nobody caught: interpreter 
+left_out_by_address	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: order
+length_of_path	0	REFUSED	65	SAME	65	a named block that has no value stands where a value is due
+lexer	0	TIME		OTHER	124	
+made_reach	0	THREADS	1	OTHER	0	
+mail	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: run
+mcp_message	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.memchr: int @ 0 size_t != 0
+memory_returned	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.getrusage: void c.RUSAGE_SELF @
+model_input	0	THREADS	67	OTHER	0	a call of a post was not made: a place of this TYPE is not interpreted yet 
+move_field_07	16	REFUSED	65	SAME	65	a move of a field held twice in its former parent
+move_field_08	16	REFUSED	65	SAME	65	a move of a field into itself or into a descendant
+move_field_09	16	REFUSED	65	SAME	65	a move of a field into itself or into a descendant
+move_field_10	16	REFUSED	65	SAME	65	a move of a field past the length of its new parent
+move_field_11	16	REFUSED	65	SAME	65	a move of a field past the length of its new parent
+move_field_12	16	REFUSED	65	SAME	65	a dereference of a null pointer
+named_blocks	0	REFUSED	65	SAME	65	a sizeof of a written number with a fraction is not interpreted yet
+native_row	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: run
+native_rows_call	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.decimal
+nil_not_written	0	REFUSED	65	SAME	65	a name that no place of the method has is not interpreted yet
+nil_zero	0	REFUSED	65	SAME	65	a name that no place of the method has is not interpreted yet
+not_ready_later	16	REFUSED	65	SAME	65	a declared value is named before it is computed at the call
+numbers_pairs	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+operator_branches	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.decContext
+orphan_carry	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+orphan_print_after_adopt	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+own_iterate_book	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.printf: void @ int int ulonglong int
+own_name_hides	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: order
+own_thread	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+ownership	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: run
+package_file_text	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0
+package_rows	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.strchr: * @ int
+pair	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fflush: void c.NULL
+parser_random	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+parser_service	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+parser_set	0	TIME		OTHER	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+platforms_operation	0	DIFF	2	OTHER	0	
+platforms_same	0	DIFF	5	OTHER	0	
+point_numerals	0	REFUSED	65	SAME	65	an operation of this sign is not interpreted yet
+pointer_part	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.strcmp: int @ @ != 0
+pointer_path_nested	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.strstr: int @ @ = 0
+post_actual_fails	0	THREADS	67	OTHER	0	
+post_catch	0	THREADS	67	OTHER	0	a Thread stops: broken\read, called by a letter, failed, and nobody catches it: interpreter interpreter a call of a post was not made: the Thread that was asked has ended a call of a post was not made
+post_catch_values	0	THREADS	67	OTHER	0	
+post_ends_native	0	THREADS	67	OTHER	0	turns 4 own 0 made 0 
+post_ends_turn	0	THREADS	67	OTHER	0	turns 4 own 0 made 0 
+post_graphs	0	THREADS	67	OTHER	0	
+post_interpreted	0	THREADS	67	OTHER	0	a call of a post was not made: a letter calls a method that is not there 
+post_made_inside	0	THREADS	67	OTHER	0	
+post_main	0	THREADS	67	OTHER	0	
+post_main_fails	0	THREADS	67	OTHER	0	a Thread stops: its main algorithm did not come to its end: a failure of the method called is neither caught nor declared in the throws of the caller a call of a post was not made: its Thread has ende
+post_named	0	THREADS	1	OTHER	0	
+post_native_made	0	THREADS	67	OTHER	0	a call of a post was not made: a path whose Structure is not found is not interpreted yet 
+post_nine	0	THREADS	67	OTHER	0	
+post_open_wait	0	THREADS	67	OTHER	0	
+post_result	0	THREADS	67	OTHER	0	a call of a post was not made: its result is an address, which is nothing in another Thread 
+post_several	0	THREADS	67	OTHER	0	a call of a post was not made: a letter calls a method that is not there a call of a post was not made: a letter calls a method that is not there 
+post_timeout	0	THREADS	67	OTHER	0	a Thread stops: broken\read, called by a letter, failed, and nobody catches it: interpreter a call of a post was begun and its Thread stopped, for a failure that nobody catches: interpreter 
+post_undelivered	0	THREADS	67	OTHER	0	a call of a post was not made: its Thread has ended, or is neither this one, nor its maker, nor one it made a call of a post was not made: a letter calls a method that is not there 
+post_values	0	THREADS	67	OTHER	0	a call of a post was not made: a letter calls a method that is not there 
+power_fold	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.power
+power_real	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.power
+power_signs	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.power
+printer	0	DIFF	44	OTHER	0	kernel printer: PASS 
+prototype_result	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.__atomic_fetch_add_8: * @ uint 0
+reader_check	0	TIME		OTHER	124	own case at byte 65065 own case at byte 65190 own case a 
+real_places	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.real
+real_signs	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.real
+recipe	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+required_caught	42	REFUSED	65	SAME	65	required: no actual of this call supplied the input
+required_missing	16	REFUSED	65	SAME	65	required: no actual of this call supplied the input
+return_string_braces	0	REFUSED	65	SAME	65	a return: of this form is not interpreted yet
+ring_descendant	16	REFUSED	65	SAME	65	a change of the parent that would make a Structure its own ancestor
+ring_of_one	16	REFUSED	65	SAME	65	a change of the parent that would make a Structure its own ancestor
+ring_of_one_book	16	REFUSED	65	SAME	65	a change of the parent that would make a Structure its own ancestor
+ring_of_two	16	REFUSED	65	SAME	65	a change of the parent that would make a Structure its own ancestor
+root_call	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+root_field_index	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+root_kernel_name	0	REFUSED	65	SAME	65	a statement of this form is not interpreted yet
+root_service	8	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+rows_interpreted	0	REFUSED	65	SAME	65	a name of C that has no row of its value is not interpreted yet
+running	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: owner_read
+running_continue	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+running_endless	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+running_nested	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+running_operation	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+service_text	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+sljit_addresses	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_calls	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_carried	0	REFUSED	65	SAME	65	a name of C that has no row of its value is not interpreted yet
+sljit_fields	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_int	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_many	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_named	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_native	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_number	0	REFUSED	65	SAME	65	the library of this method is not among the components of the build (packages: number): number.bigint
+sljit_pointers	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_procedures	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_sizes	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_wide	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sljit_widths	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+sodium_vectors	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sodium_init: *
+sqlite_backup_busy	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.remove: void @
+sqlite_examples	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_methods	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_purchases	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @c.sqlite3
+sqlite_two_threads	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: @c.sqlite3
+square_forms	0	REFUSED	65	SAME	65	a declaration of this form is not interpreted yet
+sys_array_fixed	abort	REFUSED	65	SAME	65	the arena of the Thread has no TYPE in this graph
+sys_array_grow	0	REFUSED	65	SAME	65	the arena of the Thread has no TYPE in this graph
+sys_array_moved_storage	0	REFUSED	65	SAME	65	the arena of the Thread has no TYPE in this graph
+sys_thread	0	THREADS	1	OTHER	0	
+sys_thread_two	7	THREADS	1	OTHER	7	
+thread	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: answer
+thread_names	0	THREADS	1	OTHER	65	a place of this TYPE is not interpreted yet: @Thread
+thread_stack	0	DIFF	1	OTHER	65	the running program holds no machine code of a method whose address is taken as `@`: begin
+to_lmx_forward	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fputs: void @ c.stderr
+to_lmx_nested_later	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.fputs: void @ c.stderr
+top_level_rows	0	REFUSED	65	SAME	65	a name of C that has no row of its value is not interpreted yet
+translate_said	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+translate_said_number	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.sljit_create_compiler: * 0
+turn_lent	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+turn_lent_ground	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+turn_lent_root	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: run
+two_threads	0	THREADS	1	OTHER	0	
+type_from_actual	0	REFUSED	65	SAME	65	a written number with a fraction is decimal, which the interpreter does not hold yet
+type_word_input	0	REFUSED	65	SAME	65	a return of a TYPE word is no value
+typed_head_group	0	REFUSED	65	SAME	65	an expression of this form is not interpreted yet
+view_graph_store	0	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+view_left_copy	19	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+view_own_copy	75	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+view_same_group	86	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+view_sibling_copy	161	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+view_sibling_left	19	REFUSED	65	SAME	65	a call of what is not one method of the program is not interpreted yet
+walk_check	0	TIME		OTHER	124	
+walk_random_gen	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: serve
+watchdog_deferred	0	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: watch
+watchdog_past	abort	REFUSED	65	SAME	65	the running program holds no machine code of a method whose address is taken as `@`: watch
+writer_marks	0	REFUSED	65	SAME	65	a call of a function of C that the program's own text does not call this way: c.memcmp: int @ @ uint != 0
+zeroed_object	0	REFUSED	65	SAME	65	a place of this TYPE is not interpreted yet: c.pthread_mutex_t

@@ -18,4 +18,8 @@ A receiver that reads a name its call declares, and that it does not see otherwi
 
 Checked on macOS: generations 2 and 3 equal, 118 rows pass, the C of the unpatched kernel differs only by the mark. Linux not run.
 
-Not written: `parent(step)` of a held declaration (`05a`, `05b`); the call through a reference with a signature (form 4); a receiver that passes `step` on to a method that reads the name; the refusal of a declaration of another name names the method that reads, not the call (condition 3 of fable's page).
+Not written: `parent(step)` of a held declaration (`05a`, `05b`); the call through a reference with a signature (form 4); a receiver that passes `step` on to a method that reads the name; (the refusal of another name is mended, below).
+
+### The refusal at the call (opus, 26 December), and over the join of 221
+
+A declaration of another name handed to a method that reads an undeclared one is refused as a rule (11): «The call of read hands a declaration of other, and the method reads a name that is declared nowhere: item in run». `apply_held.py` is laid the same over 220 and over `opus/join221/kernel.patch` with mac-sonnet's three parts (one anchor of the call step moved there). Over 220: 118 rows, generations equal. Over the join: `deferred_*`, `piece_call`, `interpreter_deferred`, `interpreter_throws` and the rows of the three parts, 16 of 16 (one row has no words and is right by its number), generations equal. The row `interpreter_throws` stands in `mac-sonnet/books-throws/`, not yet in the table. macOS; Linux not run.

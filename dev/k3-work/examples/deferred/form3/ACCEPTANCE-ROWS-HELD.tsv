@@ -3,4 +3,4 @@ deferred_read_held	deferred_read_held.lm2	DEFERRED_READ_HELD\run	2	examples: 7.7
 deferred_read_once_held	deferred_read_once_held.lm2	DEFERRED_READ_ONCE_HELD\run	1	examples: 7.7, 05b without parent(step)
 deferred_read	deferred_read.lm2	DEFERRED_READ\run	refused:15 The parent of what an input holds in Keep\read	examples: 7.7, 05a: parent(step) is not written yet
 deferred_read_once	deferred_read_once.lm2	DEFERRED_READ_ONCE\run	refused:15 The parent of what an input holds in Keep\read	examples: 7.7, 05b: parent(step) is not written yet
-deferred_other_name	deferred_other_name.lm2	DEFERRED_OTHER_NAME\run	refused:15 A name that is not declared here	examples: 7.7 form 3, the receiver reads item, the call declares other
+deferred_other_name	deferred_other_name.lm2	DEFERRED_OTHER_NAME\run	refused:11 The call of read hands a declaration of other	examples: 7.7 form 3, the receiver reads item, the call declares other; the refusal names the call

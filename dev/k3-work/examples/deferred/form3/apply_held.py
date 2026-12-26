@@ -29,6 +29,14 @@ lay("layout.lm2", """            piece_receiver :@KernelLmx
             held_name :@KernelLmx
             held_type :@KernelLmx
             held_word :@KernelLmx
+            # the calls that hand a declaration their method does not read: the method, the declared name, the caller. A name the method does not declare is then told at the call
+            foreign_callees :@@
+            foreign_names :@@
+            foreign_callers :@@
+            foreign_count :size_t, foreign_room :size_t
+            foreign_said :@char
+            foreign_said_name :@KernelLmx
+            foreign_said_caller :@KernelLmx
 """)
 
 lay("walk.lm2", """        state_slot_to_ref_ref_piece:
@@ -123,6 +131,69 @@ lay("walk.lm2", """        state_slot_to_ref_ref_piece:
                     at := at + 1U
                 return: 0
         ---
+        state_foreign_call_to_int:
+            state :@WalkState
+            callee :@KernelLmx
+            call :@KernelLmx
+            return: int
+            # remember the call where it hands a declaration that callee does not read; 1 where memory is short
+            noted:
+                arena :@KernelArena state\\arena
+                if: callee = 0 || call = 0 || state\\method = 0
+                    return: 0
+                cells :@@ (cast: (@@) call\\storage)
+                at :size_t 0U
+                while: at < length(call)
+                    written :@@ cells + at
+                    if: Printer\\arena_place\\field(arena written) = Printer\\field\\frame
+                        label :@KernelLmx Names\\arena_slot\\lookup(arena written)
+                        outer :@KernelLmx (cast: (@KernelLmx) written@)
+                        if: label != 0 && Printer\\arena_name_word\\equals(arena label ":=") != 0 && length(outer) = 2U
+                            written := (cast: (@@) outer\\storage) + 1U
+                    decl :@@ Walk\\state_slot_to_ref_ref_piece\\declaration(state written)
+                    if: decl != 0 && Names\\arena_slot\\lookup(arena decl) != 0
+                        if: state\\foreign_count >= state\\foreign_room
+                            wide :size_t state\\foreign_room * 2U + 8U
+                            more0 :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\foreign_callees) state\\foreign_count * sizeof(@) wide * sizeof(@))
+                            more1 :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\foreign_names) state\\foreign_count * sizeof(@) wide * sizeof(@))
+                            more2 :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\foreign_callers) state\\foreign_count * sizeof(@) wide * sizeof(@))
+                            if: more0 = 0 || more1 = 0 || more2 = 0
+                                return: 1
+                            state\\foreign_callees := (cast: (@@) more0)
+                            state\\foreign_names := (cast: (@@) more1)
+                            state\\foreign_callers := (cast: (@@) more2)
+                            state\\foreign_room := wide
+                        state\\foreign_callees[state\\foreign_count] := (cast: (@) callee)
+                        state\\foreign_names[state\\foreign_count] := (cast: (@) Names\\arena_slot\\lookup(arena decl))
+                        state\\foreign_callers[state\\foreign_count] := (cast: (@) state\\method)
+                        state\\foreign_count := state\\foreign_count + 1U
+                        return: 0
+                    at := at + 1U
+                return: 0
+        ---
+        state_foreign_name_to_int:
+            state :@WalkState
+            name :@KernelLmx
+            return: int
+            # 1 where the name that the method being written does not declare is refused at a call that hands it a declaration of another name
+            said:
+                arena :@KernelArena state\\arena
+                at :size_t 0U
+                while: at < state\\foreign_count
+                    if: state\\foreign_callees[at] = (cast: (@) state\\method) && state\\foreign_names[at] != (cast: (@) name)
+                        text :@LowerText LowerOut\\to_ref_text\\new()
+                        if: text = 0
+                            return: 0
+                        if: LowerOut\\text_word_to_int\\add(text "The call of ") != 0 || LowerOut\\text_lmx_to_int\\add(text Names\\arena_address\\lookup(arena (cast: (@) state\\method))) != 0 || LowerOut\\text_word_to_int\\add(text " hands a declaration of ") != 0 || LowerOut\\text_lmx_to_int\\add(text (cast: (@KernelLmx) state\\foreign_names[at])) != 0 || LowerOut\\text_word_to_int\\add(text ", and the method reads a name that is declared nowhere:") != 0 || LowerOut\\text_char_to_int\\put(text '\\0') != 0
+                            return: 0
+                        # the walk tries a method again after a refusal: the words are kept and take the place of the note where the method is given up
+                        state\\foreign_said := (cast: (@char) text\\bytes)
+                        state\\foreign_said_name := name
+                        state\\foreign_said_caller := (cast: (@KernelLmx) state\\foreign_callers[at])
+                        return: 0
+                    at := at + 1U
+                return: 0
+        ---
         state_held_key_to_int:
             state :@WalkState
             key :@KernelLmx
@@ -157,14 +228,16 @@ lay("walk.lm2", """        state_slot_to_ref_ref_piece:
 """)
 
 # the call step fixes the variant before the name is written
-lay("walk.lm2", """                state\\callee := callee
-                state\\call_bound := bound
-""", """                state\\callee := callee
-                state\\call_bound := bound
+lay("walk.lm2", """                state\\call_bound := bound
+                if: through != 0
+""", """                state\\call_bound := bound
                 state\\call_held := 0
                 if: through = 0
                     state\\call_held := Walk\\state_held_call_to_ref_lmx\\key(state callee invoked)
                     state\\call_held_callee := callee
+                    if: state\\call_held = 0 && Walk\\state_foreign_call_to_int\\noted(state callee invoked) != 0
+                        return: 2
+                if: through != 0
 """)
 
 lay("walk.lm2", """                if: generic != 0
@@ -284,6 +357,22 @@ lay("walk.lm2", """            queried:
                     return: Walk\\state_form_to_int\\note(state "call_parent" "The parent of what an input holds is not written yet.")
 """)
 
+lay("walk.lm2", """                    if: Walk\\state_word_to_int\\undeclared(state name) != 0
+                        return: Walk\\state_rule_to_int\\refuse(state "the name is not declared")
+                    # the scope sign""", """                    if: seen = 0 && Walk\\state_foreign_name_to_int\\said(state name) != 0
+                        return: 1
+                    if: Walk\\state_word_to_int\\undeclared(state name) != 0
+                        return: Walk\\state_rule_to_int\\refuse(state "the name is not declared")
+                    # the scope sign""")
+
+lay("walk.lm2", """                            if: Walk\\state_word_to_int\\undeclared(state label) != 0
+                                return: Walk\\state_rule_to_int\\refuse(state "the name is not declared")
+""", """                            if: Walk\\state_foreign_name_to_int\\said(state label) != 0
+                                return: 1
+                            if: Walk\\state_word_to_int\\undeclared(state label) != 0
+                                return: Walk\\state_rule_to_int\\refuse(state "the name is not declared")
+""")
+
 walk = texts["walk.lm2"]
 start = walk.index("            bind_write:")
 line = walk.index("\n", start) + 1
@@ -308,6 +397,23 @@ lay("unit.lm2", """                    state\\auto_name := 0
                     state\\held_method := 0
                     state\\held_name := 0
                     if: outcome != 0
+""")
+# a statement refused for a name its call declares another of is told at the call, a rule's refusal
+lay("unit.lm2", """                line :@LowerText LowerOut\\to_ref_text\\new()
+                if: line = 0
+                    return: 1
+                if: outcome = 0
+                    LowerOut\\text_word_to_int\\add(line "M|")
+""", """                if: outcome != 0 && outcome != 2 && state\\foreign_said != 0 && state\\form_name = state\\foreign_said_name
+                    state\\form := state\\foreign_said
+                    state\\form_sentence := 0
+                    state\\ruled := 1
+                    state\\method := state\\foreign_said_caller
+                line :@LowerText LowerOut\\to_ref_text\\new()
+                if: line = 0
+                    return: 1
+                if: outcome = 0
+                    LowerOut\\text_word_to_int\\add(line "M|")
 """)
 lay("unit.lm2", """                    if: Walk\\state_holder_size_text_size_to_int\\context_taken(state holder 0U state\\unit 8U) != 0
                         Unit\\arena_refused_word_node_to_int\\note(state\\arena Unit\\state_to_ref_array\\list(state) state\\form state\\wanted)

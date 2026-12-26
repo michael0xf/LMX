@@ -6,7 +6,7 @@ if [ "$#" != 1 ] || [ "$(uname -s)" != Darwin ]; then
     exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd -P)
-export CC=${CC:-tcc} LMX_TEST_UTF8=en_US.UTF-8
+export CC=${CC:-clang} LMX_TEST_UTF8=en_US.UTF-8
 # Keep test paths short enough for sockaddr_un and avoid symlink ancestors.
 export TMPDIR=/private/tmp
 work=$(mktemp -d "$TMPDIR/cmd.XXXXXXXX")

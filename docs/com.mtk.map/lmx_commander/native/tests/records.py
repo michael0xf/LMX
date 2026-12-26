@@ -27,6 +27,7 @@ def run(exe):
             return tty.wait(text)
 
         try:
+            tty.fit_path(Path('Left') / name, 96, 20)
             tty.wait(name)
             send(DOWN + F5, 'Y Confirm')
             send(ESC, 'Cancelled')

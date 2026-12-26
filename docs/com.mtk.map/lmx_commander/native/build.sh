@@ -57,7 +57,7 @@ if [ "$target" = win ] && [ "$host" != win ]; then
 fi
 lmx_target "$row" "${ATOMIC:-}"
 case $target in
-    mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE" ;;
+    mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE -I$here/mac" ;;
     linux) LIBS="-ldl $LIBS" ;;
 esac
 vendor=$root/third_party/lmx_c99_compact/vendor

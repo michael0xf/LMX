@@ -20,9 +20,11 @@ class Terminal:
     def __init__(self, exe, tmp, **env):
         self.master, self.slave = pty.openpty()
         self.raw = b''
+        self.updated = False
         self.resize(96, 20)
-        self.before = termios.tcgetattr(self.slave)
-        self.tmp = tmp
+        self.before = self.settings()
+        # Commander displays the physical path, including /private on macOS.
+        self.tmp = Path(tmp).resolve()
         self.app = subprocess.Popen([exe], cwd=tmp, stdin=self.slave, stdout=self.slave,
                                     stderr=self.slave, start_new_session=True,
                                     env=dict(HOME=str(tmp), PATH='/usr/bin:/bin', TERM='xterm-256color',
@@ -30,9 +32,24 @@ class Terminal:
                                              LESSHISTFILE='-', LMX_LEFT='Left',
                                              LMX_RIGHT='Right', **env))
 
+    def settings(self):
+        attrs = termios.tcgetattr(self.slave)
+        if sys.platform == 'darwin':
+            # Darwin may mark pending input for reprocessing after raw mode.
+            # Compare every other bit of c_lflag and all other fields.
+            attrs[3] &= ~termios.PENDIN
+        return attrs
+
     def resize(self, w, h):
         self.w, self.h = w, h
         fcntl.ioctl(self.slave, termios.TIOCSWINSZ, struct.pack('HHHH', h, w, 0, 0))
+
+    def fit_path(self, relative, w, h):
+        # Leave room in each panel for the row number, mark and actual
+        # path. The /demo substitution happens only after rendering.
+        path = str(self.tmp / relative)
+        cells = sum(2 if unicodedata.east_asian_width(ch) in ('F', 'W') else 1 for ch in path)
+        self.resize(max(w, 2 * (cells + 10)), h)
 
     def frame(self):
         text = self.raw.rsplit(b'\x1b[2J', 1)[-1].decode('utf8', 'replace')
@@ -60,19 +77,25 @@ class Terminal:
     def send(self, keys):
         os.write(self.master, keys.encode('utf8'))
 
+    def read_output(self, timeout):
+        # A redraw can fill a small PTY while the harness waits for a file
+        # or process exit. Keep that output for the next screen assertion.
+        if not select.select([self.master], [], [], timeout)[0]:
+            return False
+        self.raw = (self.raw + os.read(self.master, 65536))[-500000:]
+        self.updated = True
+        return True
+
     def wait(self, text='', timeout=None, *, occurrences=1):
         # The first frame includes loading the graph on a busy build host.
         if timeout is None:
             timeout = 7 if self.raw else 30
         end = time.monotonic() + timeout
-        got = False
         while time.monotonic() < end:
-            if select.select([self.master], [], [], .08)[0]:
-                self.raw = (self.raw + os.read(self.master, 65536))[-500000:]
-                got = True
-            elif got:
+            if not self.read_output(.08) and self.updated:
                 frame = self.frame()
                 if frame.count(text) >= occurrences:
+                    self.updated = False
                     return frame
             if self.app.poll() is not None:
                 break
@@ -82,9 +105,14 @@ class Terminal:
         try:
             if self.app.poll() is None:
                 self.send('\033[21~')
-                self.app.wait(timeout=4)
+                end = time.monotonic() + 4
+                while self.app.poll() is None:
+                    if time.monotonic() >= end:
+                        raise subprocess.TimeoutExpired(self.app.args, 4)
+                    self.read_output(.02)
             assert self.app.returncode == 0, self.app.returncode
-            assert termios.tcgetattr(self.slave) == self.before
+            after = self.settings()
+            assert after == self.before, (self.before, after)
         finally:
             if self.app.poll() is None:
                 self.app.kill()

@@ -19,7 +19,7 @@ def workspace(root):
 def until(path, tty):
     end = time.monotonic() + 7
     while not path.exists() and time.monotonic() < end and tty.app.poll() is None:
-        time.sleep(.01)
+        tty.read_output(.01)
     assert path.exists(), (path.name, tty.app.poll(), tty.frame())
 
 
@@ -91,7 +91,7 @@ def switcher(exe):
             return tty.wait(text)
 
         try:
-            tty.resize(160, 24)
+            tty.fit_path('Right', 160, 24)
             page = tty.wait('Left.txt')
             assert page.splitlines()[0].split()[2:5] == ['Commands', 'Terminals', 'Tools'], page
             menu = press(f9, 'Меню')

@@ -21,6 +21,7 @@ MixJournal:
         reader :@ 0
         rows :int 0
         replay :int 0
+        legacy :int 0
     ---
     setup:
         writer :@RecordWriter
@@ -58,7 +59,7 @@ MixJournal:
                 return: 0
             ok :int 0
             args :@c.cJSON c.cJSON_Duplicate((cast: (@c.cJSON) job\parameters) 1)
-            if: args != 0 && c.cJSON_AddItemToObject(row "params" args) != 0
+            if: args != 0 && c.cJSON_AddNumberToObject(row "layout" 2) != 0 && c.cJSON_AddItemToObject(row "params" args) != 0
                 if: c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddStringToObject(row "peer" s\peer) != 0 && c.cJSON_AddStringToObject(row "id" job\id) != 0 && c.cJSON_AddStringToObject(row "input" job\input) != 0 && c.cJSON_AddStringToObject(row "result" result) != 0
                     payload :@char c.cJSON_PrintUnformatted(row)
                     if: payload != 0
@@ -89,7 +90,9 @@ MixJournal:
             job\id := id
             job\input := input
             job\parameters := (cast: (@) args)
+            State\legacy := MixWire.field\get(item "layout") = 0
             reply :@char MixRoute.request\serve(s job)
+            State\legacy := 0
             job\id := 0
             job\input := 0
             job\parameters := 0

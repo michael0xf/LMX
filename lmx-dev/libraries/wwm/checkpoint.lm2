@@ -102,7 +102,7 @@ MixCheckpoint:
             row :@c.cJSON c.cJSON_CreateObject()
             if: row = 0 || c.cJSON_AddNumberToObject(row "revision" doc\revision) = 0
                 return: output\write(row 0)
-            if: doc\textPages && c.cJSON_AddStringToObject(row "profile" "lmx") = 0
+            if: doc\textPages && (c.cJSON_AddStringToObject(row "profile" "lmx") = 0 || c.cJSON_AddNumberToObject(row "pageBytes" doc\textPages) = 0)
                 return: output\write(row 0)
             cells :@c.cJSON c.cJSON_AddArrayToObject(row "cells")
             if: cells = 0
@@ -126,6 +126,8 @@ MixCheckpoint:
             at :int MapCursorPosition\position(a)
             row :@c.cJSON c.cJSON_CreateObject()
             ok :int n >= 0 && row != 0 && c.cJSON_AddNumberToObject(row "doc" n) != 0 && c.cJSON_AddNumberToObject(row "at" at) != 0 && c.cJSON_AddNumberToObject(row "bias" a\bias) != 0
+            if: ok && h\offset != 0
+                ok := c.cJSON_AddNumberToObject(row "offset" h\offset) != 0
             return: output\write(row (ok && c.cJSON_AddStringToObject(row "peer" h\peer) != 0 && c.cJSON_AddStringToObject(row "key" h\key) != 0))
             catch:
                 reason :@char
@@ -233,7 +235,9 @@ MixCheckpoint:
                 profile :@char MixWire.string\read(row "profile")
                 if: profile = 0 || c.strcmp(profile "lmx") != 0 || n = 0 || cells\child = 0
                     return: 0
-                doc\textPages := 1
+                doc\textPages := MixWire.number\read(row "pageBytes" 1024)
+                if: doc\textPages < 1 || doc\textPages > 32768
+                    return: 0
             items :[4096]@
             i :int 0
             node :@c.cJSON cells\child
@@ -297,6 +301,9 @@ MixCheckpoint:
                 return: 0
             h :@Handle MixCursor.open\acquire(doc peer "" at bias)
             if: h = 0
+                return: 0
+            h\offset := MixWire.number\read(row "offset" 0)
+            if: MixTextFlow.point\valid(doc at h\offset) = 0
                 return: 0
             c.free(h\key)
             h\key := c.strdup(key)

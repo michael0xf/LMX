@@ -1384,3 +1384,85 @@ first segment in a value under `@` and in a TYPE head, at the root of a file and
 LMX_Fn_Receivers and the examples of html/ and docs/spec. Then either :908 is about direct atoms and a value under
 `@` is computed when its DATA is complete (:905, first sentence), or his rule and his library disagree, which is
 his to settle. Until the count the narrowing stays for direct atoms and TYPE heads only.
+
+**RULED by the count (26 Dec; finder's dev/k3-work/finder/FORWARD-NAMES-20261226.tsv, c623714c88; Opus opened the
+author's places, I read the front page myself): a value under `@` sees its level whole. The narrowing «the builder
+follows the book (α, β, γ)» comes off the plan.**
+- The author's own page, html/language.en.md :17-35 (committed under his name on 25 December, 5b8f7db8ce): in the
+  group `events`, `@:` / `first := @remember` / `second := @accumulate`, with `remember:` and `accumulate:` BELOW in
+  the same group; «The call `observer\demo()` returns `11`». A bare later name under `@`, in DATA.
+- His rule of 29 November (LMX_blog/2026-11-29-lexical-name-visibility.md) speaks of «непосредственные
+  ссылки-атомы» of the clean graph: the links the build stores. A value under `@` is an expression kept in the
+  graph and computed when the value is needed (:917), its DATA complete (:905, first sentence); names are looked up
+  then, every level whole, the nearest level first. The builder's early computation (his allowance of 25 December)
+  must give the same: «later targets completed at the end of the build», a bare later name included.
+- finder's numbers of a forward first segment: under `@` — Mix 264, LMX_Fn_Receivers 169, the libraries 104,
+  docs/spec 343, his books 8 (the front page in both editions and four lines that are lists of forms); in a TYPE
+  head — Mix 11, LMX_Fn_Receivers 44, the libraries 34, docs/spec 75, his books none.
+**Withdrawn, all mine:** the expectation of 25 December «a direct DATA atom with its target lower is REFUSED by the
+resolution» wherever the name stands under `@` or is called; the rewriting of the three tests to `:@Root\B`; the
+«nearly free» (the count α 0, β 1, γ 2 was of the kernel and our table, not of his libraries); and the alarm of the
+night before for the Writer — with levels whole the NEARER declaration wins by ordinary shadowing, so no later
+reader takes an earlier upper one.
+**The Writer's one rule:** the shortest form that the resolver, asked from the cell, reads as the target: the bare
+name; a path from a named ancestor where a nearer declaration of the name hides the target; the occurrence where
+one level has two of the name; else a refusal by words. What 221 prints is right.
+**TYPE heads:** no narrowing ordered. The same reason holds (a head that must be a TYPE is no word that may later
+become a reference), no sentence treats them apart, and nothing is at fault today.
+**What is left of :908:** a bare WORD in DATA that names nothing read so far stays a word and does not become a
+reference when a declaration of the name appears below. A row. And a row owed: the front-page program as it stands,
+11, by both roads; no test has it.
+
+## A step by name into a graph built while running: `doc :@ sys.fromLmx(text)`, `doc\Use\read()`, `length(doc\Row)` (26 Dec; Opus, asked by fifth; D, mine; read, nothing run)
+
+Five programs of astra-web wait (books s2986, s3001/01a, s3320/02a and 02b, s3387). The line
+`restored :@ sys.fromLmx(text)` is the author's own (html/operators/sys.en.md :116); the steps after it are Astra's.
+
+**The sentences that decide** (html/LMX_semantics.en.md):
+- 9.1.4, Native L2 (:1540): «The translator resolves names, applies declaration modifiers and checks known
+  requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs
+  no runtime name lookup, modifier handling or automatic checks.» «Field names remain graph data.»
+- 9.1.4, the table: «Compiled L2 | No subsequent automatic `satisfies` call. User code invokes it explicitly.»
+  «L2 and L3 interpretation | Check when an operation is reached». «Compiled L3 | Check once at compilation what is
+  known there, and the rest when the operation runs».
+- 9.1.1: «A computed access that is not yet known is checked once the required data is available.» 9.1.2:
+  «Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses without
+  another name lookup.»
+- 15.3.4 (:3008): the result of `sys.fromLmx` «can immediately be inspected, composed, edited and interpreted …
+  Interpretation uses this value immediately, while `sys.compile` and `endturn` perform their separate operations
+  when explicitly called».
+- :2383: «Slot-address name lookup and name registration are ordinary kernel methods written in LMX. A graph path
+  reaches each method.»
+- The author's library finds a field by its name while running by an EXPLICIT call that scans the names:
+  `findField(source label occurrence)`, `hasField`, `getField` (docs/spec/patterns/LMX_Fn_Receivers
+  CORE_STANDARD_OBJECTS.md :25-26, :111; src/coreStandardObjects.lmx, FxFindField).
+- The author, 18 December: the table of names is used only in fromLmx and toLmx; «не суйте в каждый актор всё ядро».
+
+**Ruled, by the mode, as the book's own table divides it:**
+1. NATIVE L2 never looks a name up while running, so the translator writes no hidden call «the field of this name
+   here». A step by name through a place whose Structure the translator does not know is refused at translation,
+   by words that name the two ways out: the place names its Model (`doc :@Document …`: the step goes by the
+   Model's layout; native L2 does not check the admission, the program may write `satisfies`), or the program
+   finds the field itself by an explicit call (`getField`). This is section 57 of WALK-NOTES («no written value of
+   a known model … refused at translation by words that name the way out»), unchanged. Nothing of names goes into
+   a program that starts by its own text.
+2. The INTERPRETER takes the step by the name when it reaches it (interpreter.lm2 :683; its words for a missing
+   field stand at :953). A graph read from text is «interpreted immediately»: the five programs are rows of the
+   interpreter with their expected values.
+3. COMPILED L3, when it is written: the match of the fields the consumer uses, by name, ONCE where the value is
+   admitted to the place, the addresses kept (9.1.1, 9.1.2) — tier 3 of STRUCTURE-AND-MODEL-20261225.md; never a
+   lookup at each step.
+4. A method reached in such a graph has no machine code: a call of it is interpreted («Interpretation uses this
+   value immediately»); compiled code that holds its address in a place calls it by the test of the word ruled on
+   25 December (CALL-THROUGH-A-FIELD-20261225.md: inside the rows' entries — the call; a node — the interpreter).
+5. No such field: in the interpreter the failure at the step, with the name; in native L2 there is no such step —
+   `getField` raises its own failure, and a Model at the place is not checked (C's behaviour) unless the program
+   writes `satisfies`.
+6. `:@` or `:lmx`: both hold the result (`:@` is the author's own spelling; :1920 `lmx` is «a pointer to any
+   Structure»); neither names a Structure, so for a step by name they are alike. No program is asked to write
+   `:lmx`. Opus's ruling of the morning (s2499/03a, a step through a bare `@` with no known Model refused) stands
+   for the native road; on the interpreter's road such a step is taken by the name.
+
+So the two roads differ for these programs, and by the book's table they may: the same text is refused by the
+translator and answered by the interpreter. Open, not ruled: what of the kernel the library's `findField` needs in
+a native program (the names of a Structure's fields as values) — with the library's pilot.

@@ -1,0 +1,13 @@
+copy_computed	../programs/copy_computed.lm2	COPY_COMPUTED\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional	../programs/copy_conditional.lm2	COPY_CONDITIONAL\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional_other	../programs/copy_conditional_other.lm2	COPY_CONDITIONAL_OTHER\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_empty	../programs/copy_empty.lm2	COPY_EMPTY\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_mid	../programs/copy_mid.lm2	COPY_MID\run	227	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_negative	../programs/copy_negative.lm2	COPY_NEGATIVE\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_outside	../programs/copy_outside.lm2	COPY_OUTSIDE\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_own	../programs/copy_own.lm2	COPY_OWN\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_reverse	../programs/copy_reverse.lm2	COPY_REVERSE\run	82	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_step	../programs/copy_step.lm2	COPY_STEP\run	62	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_zero_step	../programs/copy_zero_step.lm2	COPY_ZERO_STEP\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+slice_declared	../programs/slice_declared.lm2	SLICE_DECLARED\run	8	examples: a slice given as the value of an Array is a new Array
+slice_row	../programs/slice_row.lm2	SLICE_ROW\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	examples: a slice or an index as the value of an Array is refused by words, no C

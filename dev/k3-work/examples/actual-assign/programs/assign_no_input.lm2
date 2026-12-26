@@ -1,0 +1,13 @@
+# no such input of the callee: the caller's own name is written: 60 + 9 and w = 2: 692
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+Probe:
+    return: int
+    run:
+        w :int 5
+        a :int F\sum(1 + (w := 2) + 3)
+        return: a * 10 + w

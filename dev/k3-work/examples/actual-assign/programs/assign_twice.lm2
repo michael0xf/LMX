@@ -1,0 +1,11 @@
+# one input twice: refused
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+Probe:
+    return: int
+    run:
+        return: F\sum(1 + (v := 2), v := 3)

@@ -99,18 +99,45 @@ lay("walk.lm2", """                if: square != 0
                                 LowerOut\\text_to_int\\release(element_text)
                                 return: 2
                             if: bound_cell != 0
-                                bound_said :int Walk\\state_slot_indent_text_to_int\\expression(state bound_cell indent text)
+                                bound_said :int Walk\\state_slot_text_to_int\\node(state bound_cell text)
                                 if: bound_said != 0
                                     LowerOut\\text_to_int\\release(element_text)
                                     return: bound_said
                             else:
-                                if: LowerOut\\text_word_to_int\\add(text (bound_at = 2 ? "1" : "0")) != 0
+                                # a step not written is 1, a bound not written is read as 0 and not used (the flags say so)
+                                absent :char '0'
+                                if: bound_at = 2
+                                    absent := '1'
+                                if: LowerOut\\text_char_to_int\\put(text absent) != 0
                                     LowerOut\\text_to_int\\release(element_text)
                                     return: 2
                             if: LowerOut\\text_char_to_int\\put(text '\\n') != 0
                                 LowerOut\\text_to_int\\release(element_text)
                                 return: 2
                             bound_at := bound_at + 1
+                        counting :@KernelLmx Walk\\state_text_text_text_to_ref_lmx\\library(state "Arrays" "slice_source_flags_bounds_to_size_t" "count")
+                        if: counting = 0
+                            LowerOut\\text_to_int\\release(element_text)
+                            return: Walk\\state_form_to_int\\note(state "array_library_array" "Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).")
+                        if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || LowerOut\\text_word_to_int\\add(text "lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text slice_serial) != 0 || LowerOut\\text_word_to_int\\add(text "n :size_t ") != 0
+                            LowerOut\\text_to_int\\release(element_text)
+                            return: 2
+                        state\\callee := counting
+                        if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0 || LowerOut\\text_name_to_int\\add(text slice_source) != 0 || LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_number_to_int\\write(text (cast: (size_t) slice_flags)) != 0
+                            LowerOut\\text_to_int\\release(element_text)
+                            return: 2
+                        state\\callee := 0
+                        count_letter :int 0
+                        while: count_letter < 3
+                            if: LowerOut\\text_word_to_int\\add(text ", lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text slice_serial) != 0 || LowerOut\\text_char_to_int\\put(text (count_letter = 0 ? 'a' : (count_letter = 1 ? 'b' : 'k'))) != 0
+                                LowerOut\\text_to_int\\release(element_text)
+                                return: 2
+                            count_letter := count_letter + 1
+                        if: LowerOut\\text_word_to_int\\add(text ")\\n") != 0
+                            LowerOut\\text_to_int\\release(element_text)
+                            return: 2
+                # the written list that follows is read only where the square is still one
+                if: square != 0
 """)
 
 # a slice is no written text and no plain source: the two readings of the declaration's third part are passed over
@@ -125,36 +152,40 @@ lay("walk.lm2", """                source_cell :@@ 0
                 if: sliced = 0 && square = 0 && Printer\\arena_place\\field(arena slot) = Printer\\field\\declaration
 """)
 
-# the count of an open extent: what the bounds select
-lay("walk.lm2", """                    if: source_cell != 0 && count = 0U && unknown != 0U
-                        counted := Walk\\state_slot_indent_text_to_int\\expression(state source_cell indent text)
-                        if: counted = 0 && LowerOut\\text_word_to_int\\add(text "\\\\length") != 0
-                            counted := 2
-                    else:
-""", """                    if: sliced != 0 && (count != 0U || unknown = 0U)
-                        LowerOut\\text_to_int\\release(element_text)
-                        return: Walk\\state_form_to_int\\note(state "slice_value" "A slice given to an Array of a written extent is not written yet.")
-                    if: sliced != 0
-                        counting :@KernelLmx Walk\\state_text_text_text_to_ref_lmx\\library(state "Arrays" "slice_source_flags_bounds_to_size_t" "count")
-                        if: counting = 0
-                            LowerOut\\text_to_int\\release(element_text)
-                            return: Walk\\state_form_to_int\\note(state "array_library_array" "Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).")
-                        state\\callee := counting
-                        if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0 || LowerOut\\text_name_to_int\\add(text slice_source) != 0 || LowerOut\\text_word_to_int\\add(text ", ") != 0 || LowerOut\\text_number_to_int\\write(text (cast: (size_t) slice_flags)) != 0
-                            counted := 2
-                        state\\callee := 0
-                        letter_at :int 0
-                        while: counted = 0 && letter_at < 3
-                            if: LowerOut\\text_word_to_int\\add(text ", lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text slice_serial) != 0 || LowerOut\\text_char_to_int\\put(text (letter_at = 0 ? 'a' : (letter_at = 1 ? 'b' : 'k'))) != 0
-                                counted := 2
-                            letter_at := letter_at + 1
-                        if: counted = 0 && LowerOut\\text_char_to_int\\put(text ')') != 0
-                            counted := 2
-                    if: sliced = 0 && source_cell != 0 && count = 0U && unknown != 0U
-                        counted := Walk\\state_slot_indent_text_to_int\\expression(state source_cell indent text)
-                        if: counted = 0 && LowerOut\\text_word_to_int\\add(text "\\\\length") != 0
-                            counted := 2
-                    if: sliced = 0 && (source_cell = 0 || count != 0U || unknown = 0U)
+# a slice goes only into an open Array
+lay("walk.lm2", """                state\\array_serial := state\\array_serial + 1U
+                serial :size_t state\\array_serial
+                # the axes, then the Array
+""", """                if: sliced != 0 && (count != 0U || unknown = 0U)
+                    LowerOut\\text_to_int\\release(element_text)
+                    return: Walk\\state_form_to_int\\note(state "slice_value" "A slice given to an Array of a written extent is not written yet.")
+                state\\array_serial := state\\array_serial + 1U
+                serial :size_t state\\array_serial
+                # the axes, then the Array
+""")
+
+# the count the Array is made with: the temporary of the slice, else the written number
+lay("walk.lm2", """LowerOut\\text_number_to_int\\write(text count) != 0 || LowerOut\\text_word_to_int\\add(text "U)\\n") != 0""", """Walk\\state_slice_count_text_to_int\\written(state slice_serial count text) != 0""")
+
+lay("walk.lm2", """        state_element_text_to_int:
+            state :@WalkState
+""", """        state_slice_count_text_to_int:
+            state :@WalkState
+            slice :size_t
+            count :size_t
+            text :@LowerText
+            return: int
+            written:
+                if: slice != 0U
+                    if: LowerOut\\text_word_to_int\\add(text "lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text slice) != 0 || LowerOut\\text_word_to_int\\add(text "n)\\n") != 0
+                        return: 2
+                    return: 0
+                if: LowerOut\\text_number_to_int\\write(text count) != 0 || LowerOut\\text_word_to_int\\add(text "U)\\n") != 0
+                    return: 2
+                return: 0
+        ---
+        state_element_text_to_int:
+            state :@WalkState
 """)
 
 # the elements: the selected ones, in the order of traversal
@@ -179,7 +210,7 @@ lay("walk.lm2", """                if: source_cell != 0
                             LowerOut\\text_to_int\\release(element_text)
                             return: 2
                         copy_letter := copy_letter + 1
-                    if: Walk\\state_raising_to_int\\argument(state text) != 0 || LowerOut\\text_word_to_int\\add(text ")\\n") != 0
+                    if: LowerOut\\text_word_to_int\\add(text ")\\n") != 0
                         LowerOut\\text_to_int\\release(element_text)
                         return: 2
                 if: sliced = 0 && source_cell != 0
@@ -258,6 +289,10 @@ lay("arrays.lm2", """        duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx
             owner :@KernelLmx
 """)
+
+# the declaration of a slice holds no written record of values, and no written list of a char Array
+lay("walk.lm2", """                by_record :int (cast: (int) (square = 0 && written_literal = 0""", """                by_record :int (cast: (int) (sliced = 0 && square = 0 && written_literal = 0""")
+lay("walk.lm2", """                if: square = 0 && written_literal != 0 && element = Types\\arena_to_ref_lmx\\character(arena)""", """                if: sliced = 0 && square = 0 && written_literal != 0 && element = Types\\arena_to_ref_lmx\\character(arena)""")
 
 for name, text in texts.items():
     open(folder / name, "w", newline="").write(text)

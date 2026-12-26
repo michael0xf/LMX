@@ -1,0 +1,19 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Directory and branch owners share the normal WWM message and HTTP paths.
+WindowsTree:
+    start:
+        return: int
+        run:
+            mode :@char c.getenv("LMX_TREE_MODE")
+            if: mode = 0 || c.strcmp(mode "node") != 0
+                return: 2
+            # Never ignore a request for a persistent journal.
+            if: c.getenv("LMX_TREE_JOURNAL_KEYS") != 0 || c.getenv("LMX_TREE_JOURNAL_DATA") != 0
+                return: 6
+            if: TreePort.process\start() = 0
+                return: 3
+            rc :int TreeOwner.listener\start()
+            MixLink.endpoints\close()
+            return: rc

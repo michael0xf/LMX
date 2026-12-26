@@ -9,7 +9,6 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
-import panels
 from business.check import call
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared/secure/tests'))
 from network import Cluster as Secure
@@ -218,6 +217,7 @@ class Cluster:
 
 
 def main():
+    import panels  # PTYs are needed only for the local Commander scenario.
     if not __debug__:
         raise SystemExit('Assertions required')
     build = Path(sys.argv[1]).resolve()

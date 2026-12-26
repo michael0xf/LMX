@@ -1,5 +1,7 @@
 # Правка Mix с Windows через два узла Linux
 
+[Сборка владельцев и автоматическая проверка на Windows](OWNERS.md)
+
 Клиент на Windows подключается к корню `root` на Linux. Корень пересылает
 сообщения владельцу документа `desk` на второй машине Linux. Владелец
 разрешает правку по ключу клиента. Самому корню он разрешает только
@@ -76,12 +78,15 @@ mix-keytool.exe pin "%KEYS%" to-desk.pub DESK_HEX
 
 На **обоих узлах Linux** определите в том же Bash функцию. Она преобразует
 полученные цифры в 32 байта, записывает их в файл `candidate` с правами
-0600 и вызывает штатную проверку ключа. Для преобразования нужна `xxd`.
+0600 и вызывает штатную проверку ключа.
 
 ```sh
 mix_pin_hex() {
     [[ $2 =~ ^[0-9A-Fa-f]{64}$ ]] || return 1
-    printf '%s' "$2" | xxd -r -p > "$keys/candidate" &&
+    local i
+    for ((i=0; i<64; i+=2)); do
+        printf '%b' "\\x${2:i:2}" || return 1
+    done > "$keys/candidate" &&
     chmod 600 "$keys/candidate" &&
     LMX_MIX_MODE=pin LMX_MIX_KEYS="$keys" LMX_MIX_SLOT="$1" "$app"
 }

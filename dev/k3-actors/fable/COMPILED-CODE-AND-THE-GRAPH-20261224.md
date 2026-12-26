@@ -1706,3 +1706,26 @@ My opinion given to him (D, mine; not yet answered; nothing changed in the books
 Left to his word: whether even the comparison of the TYPE's address leaves the access (a read in the stated TYPE,
 unchecked). My reason to keep it: it chooses the conversion, so without it an `int` field read into a `longlong`
 place gives another number in native code than in the interpreter, in silence.
+
+## The documents after 26 December, checked; and one ruling of mine corrected (26 Dec; D, mine; read in the local checkout, MCP asked; nothing run)
+
+**Checked.** html/LMX_semantics.ru.md and .en.md hold every sentence changed today (the precedence cell; 9.1.4 —
+the step by name, the value read, the actor's table, «fitness is `test`»; 9.1.5 — the paragraph and «or by a
+separate call»; the label sentence, the clause at «call syntax requires a callable target», the block on `until`),
+and none of the three removed sentences. html/LMX_grammar has the label beside `outerLoop:`.
+docs/spec/LMX_semantics.en.md, .ru.md and provenance/semantics-book.md hold of today only the first sentence of the
+step by name: they lack the paragraph on a value read (after «Native L2») and the labels (after «A visible label
+can select an outer region»). MCP: `service_status` not stale; `get_spec_rule native-l2-addresses` answers the
+contract's paragraph without the new one; `transfer-labels` is not found. Sent to mac-opus.
+
+**Corrected: compiled code does not call the interpreter.** The contract, docs/spec/LMX_semantics.en.md :101: «The
+mode of a Thread is chosen at `endturn`, not per call; the interpreter calls native methods and native code does
+not call the interpreter»; :3373 «The interpreter is a separate L3 Thread»; the author, 18 December (kept in the
+journal): the interpreter is a separate actor and the compiled part must know nothing of it. Against it stood two
+texts of mine: CALL-THROUGH-A-FIELD-20261225.md («a node goes to the interpreter by the existing bridge») and
+today's point 4 and slice 4 («s3001/01a natively 7, a call of a method with no machine code»). Both WITHDRAWN in
+that part. A compiled call that meets a method with no machine code (a node — read from text at run, or not
+compiled) is refused by words that name the two ways: `sys.compile` and `endturn`, after which the next entry has
+machine code (17.5), or the Thread runs interpreted, its mode chosen at `endturn`. Never a jump into a node, never
+a call of the interpreter. Nothing of such a bridge was built (texts/field-call/README.md: «Not yet: … the test
+for a node»). So s3001/01a: the interpreter 7, compiled code the refusal by words.

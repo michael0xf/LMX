@@ -1,7 +1,8 @@
 include: "<stddef.h>"
 
-# Structures of one letter at the root, one for each letter that an aligned pointer's low byte can be. The emitter in the product holds TYPE cells that
-# are descriptions; a kernel that reads such a cell as a name finds one of these Structures and refuses the unit (fifth, 26 December).
+# Structures of one letter at the root, one for each letter that an aligned pointer's low byte can be, and declarations whose TYPE is a path to an alias
+# (`@Hooks\Hook`): Builder head_known gives such a TYPE back as a Structure of one cell. A kernel that reads that Structure as a name finds one of the
+# letters and refuses the unit; which letter, and at which declaration, changes with the length of the paths of a run (fifth, 26 December).
 H:
     a :int 1
 P:
@@ -15,11 +16,44 @@ p:
 x:
     a :int 1
 
+Hooks:
+    shape:
+        int: v
+        return: int
+    Hook :: @(Hooks\shape)
+    twice:
+        int: v
+        return: int
+        run:
+            return: v * 2
 TypedHeadLetters:
     import: @layout
     return: int
     run:
-        fault :int 0
-        if: fault != 0
-            code :@ SljitUnit\compile\made(0 "x" @fault)
+        h0 :@Hooks\Hook @(Hooks\twice\run)
+        h1 :@Hooks\Hook @(Hooks\twice\run)
+        h2 :@Hooks\Hook @(Hooks\twice\run)
+        h3 :@Hooks\Hook @(Hooks\twice\run)
+        h4 :@Hooks\Hook @(Hooks\twice\run)
+        h5 :@Hooks\Hook @(Hooks\twice\run)
+        h6 :@Hooks\Hook @(Hooks\twice\run)
+        h7 :@Hooks\Hook @(Hooks\twice\run)
+        h8 :@Hooks\Hook @(Hooks\twice\run)
+        h9 :@Hooks\Hook @(Hooks\twice\run)
+        h10 :@Hooks\Hook @(Hooks\twice\run)
+        h11 :@Hooks\Hook @(Hooks\twice\run)
+        h12 :@Hooks\Hook @(Hooks\twice\run)
+        h13 :@Hooks\Hook @(Hooks\twice\run)
+        h14 :@Hooks\Hook @(Hooks\twice\run)
+        h15 :@Hooks\Hook @(Hooks\twice\run)
+        h16 :@Hooks\Hook @(Hooks\twice\run)
+        h17 :@Hooks\Hook @(Hooks\twice\run)
+        h18 :@Hooks\Hook @(Hooks\twice\run)
+        h19 :@Hooks\Hook @(Hooks\twice\run)
+        h20 :@Hooks\Hook @(Hooks\twice\run)
+        h21 :@Hooks\Hook @(Hooks\twice\run)
+        h22 :@Hooks\Hook @(Hooks\twice\run)
+        h23 :@Hooks\Hook @(Hooks\twice\run)
+        if: h0(21) != 42 || h23(1) != 2
+            return: 1
         return: 0

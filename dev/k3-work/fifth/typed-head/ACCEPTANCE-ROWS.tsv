@@ -1,3 +1,4 @@
-typed_head_letters	typed_head_letters.lm2	TypedHeadLetters\run	0	packages: sljit; one-letter Structures beside TYPE cells that are descriptions: the bytes of such a cell are no name
+typed_head_letters	typed_head_letters.lm2	TypedHeadLetters\run	0	a TYPE that is a path to an alias, among Structures of one letter: it is no name
+typed_head_translate	typed_head_translate.lm2	TypedHeadTranslate\run	0	the same text through sys.translate
 typed_head_group	typed_head_group.lm2	TypedHeadGroup\run	0	packages: sljit; a written group S, a write through it, the emitter in the product
 group_pointer_sljit	group_pointer.lm2	GroupPointer\run	0	packages: sljit; a pointer to a written group with machine code in the product

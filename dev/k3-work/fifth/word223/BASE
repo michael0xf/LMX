@@ -1,0 +1,1 @@
+base: main 18faae8e54 (221) with typed-head/apply_typed.py, i.e. 222 when it lands. apply_word223.py over kernel/. Built 26 December: generations equal; typed_head_letters, typed_head_translate, typed_head_group, group_pointer_sljit, named_blocks PASS (x86-64). The i386 run of named_blocks is helper's.

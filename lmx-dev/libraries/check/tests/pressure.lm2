@@ -1,0 +1,92 @@
+include: "<check_pty.h>"
+include: "<errno.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/wait.h>"
+
+Pressure:
+    transfer:
+        fd :int
+        data :@char
+        left :size_t
+        return: int
+        all:
+            while: left > 0U
+                n :int 0
+                if: fd = 0
+                    n := (cast: (int) c.read(fd data left))
+                else:
+                    n := (cast: (int) c.write(fd data left))
+                if: n < 0 && c.errno = c.EINTR
+                    continue
+                if: n <= 0
+                    return: 0
+                data := data + n
+                left -= (cast: (size_t) n)
+            return: 1
+    endpoint:
+        blocked :int
+        return: int
+        run:
+            before :c.CheckModes sys.c\zero(c.CheckModes)
+            mode :c.CheckModes sys.c\zero(c.CheckModes)
+            if: c.tcgetattr(0 @before) < 0 || c.tcgetattr(0 @mode) < 0
+                return: 1
+            c.cfmakeraw(@mode)
+            if: c.tcsetattr(0 c.TCSANOW @mode) < 0 || transfer\all(1 "READY" 5U) = 0
+                return: 2
+            if: blocked
+                c.sleep(20U)
+                return: 3
+            data :[98304]char
+            if: transfer\all(0 @data[0] 1U) = 0 || data[0] != 'a'
+                return: 9
+            c.memset(@data[0] 'x' 98304U)
+            if: transfer\all(1 @data[0] 98304U) = 0 || transfer\all(0 @data[0] 98303U) = 0
+                return: 4
+            i :int 0
+            while: i < 98303
+                if: data[i] != 'a'
+                    return: 5
+                i += 1
+            if: transfer\all(1 "\r\nTAIL" 6U) = 0 || transfer\all(0 @data[0] 5U) = 0 || c.memcmp(@data[0] "\033[21~" 5U) != 0
+                return: 6
+            return: c.tcsetattr(0 c.TCSANOW @before) != 0
+    scenario:
+        blocked :int
+        return: int
+        run:
+            env :[2]@char
+            env[0] := "PRESSURE=ok"
+            if: blocked
+                env[0] := "PRESSURE=blocked"
+            env[1] := 0
+            pid :int PseudoTerminal.child\connect(c.getenv("SELF") @env[0])
+            if: pid <= 0
+                return: 20
+            PseudoTerminal.raw\watch()
+            check.screen\step("" "READY")
+            keys :[98305]char
+            c.memset(@keys[0] 'a' 98304U)
+            keys[98304] := 0
+            begin :size_t Clock\size_t\now()
+            check.screen\step(@keys[0] "TAIL")
+            if: blocked = 0
+                PseudoTerminal.style\ends("\r\nTAIL")
+            rc :int check.terminal\close()
+            duration :size_t (Clock\size_t\now() - begin)
+            c.printf("blocked=%d rc=%d duration=%zu ms\n" blocked rc duration)
+            if: c.waitpid(pid 0 c.WNOHANG) != -1 || c.errno != c.ECHILD
+                return: 21
+            if: blocked
+                return: rc != 1 || duration < 6990U || duration > 8100U
+            return: rc
+    test:
+        return: int
+        run:
+            mode :@char c.getenv("PRESSURE")
+            if: mode != 0
+                return: endpoint\run((c.strcmp(mode "blocked") = 0))
+            return: scenario\run(0) || scenario\run(1)

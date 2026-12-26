@@ -82,6 +82,8 @@ PseudoTerminal:
             fd :int Device\master
             if: fd < 3 || c.grantpt(fd) < 0 || c.unlockpt(fd) < 0
                 return: -1
+            if: c.fcntl(fd c.F_SETFL c.O_NONBLOCK) < 0
+                return: -1
             path :@char c.ptsname(fd)
             if: path = 0
                 return: -1
@@ -107,10 +109,29 @@ PseudoTerminal:
     input:
         keys :@char
         send:
-            if: Device\rc
-                return
-            n :size_t c.strlen(keys)
-            if: n > 0U && c.write(Device\master keys n) != (cast: (int) n)
+            output\send(keys (Clock\size_t\now() + 7000U))
+    # Writing and waiting for the reply share one deadline. If both queues
+    # fill, keep feeding the screen while waiting for room for the next keys.
+    output:
+        keys :@char
+        end :size_t
+        send:
+            left :size_t c.strlen(keys)
+            while: Device\rc = 0 && left > 0U
+                now :size_t Clock\size_t\now()
+                if: Clock\deadline_now_to_int\passed(end now)
+                    failure\report("Timed out sending keystrokes" "PTY")
+                    return
+                n :int (cast: (int) c.write(Device\master keys left))
+                if: n > 0
+                    keys := keys + n
+                    left -= (cast: (size_t) n)
+                    continue
+                if: n < 0 && c.errno = c.EINTR
+                    continue
+                if: n < 0 && (c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                    if: events\poll((cast: (int) (end - now)) 1) >= 0
+                        continue
                 failure\report("Cannot send the keystrokes" c.strerror(c.errno))
     # Retain the last 500000 bytes only for tests which inspect the exact
     # styling sequence, as opposed to the characters decoded by libvterm.
@@ -168,16 +189,30 @@ PseudoTerminal:
         ms :int
         return: int
         poll:
+            return: events\poll(ms 0)
+    events:
+        ms :int
+        writing :int
+        return: int
+        poll:
             event :c.CheckEvent sys.c\zero(c.CheckEvent)
             event\fd := Device\master
             event\events := c.POLLIN
+            if: writing
+                event\events := c.POLLIN | c.POLLOUT
             ready :int c.poll(@event 1U ms)
             if: ready < 0 && c.errno = c.EINTR
                 return: 2
             if: ready <= 0
                 return: ready
+            if: (event\revents & c.POLLIN) = 0
+                if: event\revents & c.POLLOUT
+                    return: 2
+                return: -1
             bytes :[16384]char
             n :int (cast: (int) c.read(Device\master @bytes[0] 16384U))
+            if: n < 0 && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
+                return: 2
             if: n <= 0
                 return: -1
             size :size_t (cast: (size_t) n)
@@ -374,11 +409,11 @@ PseudoTerminal:
             if: Device\rc
                 return
             Device\steps += 1
-            input\send(keys)
             ms :size_t 7000U
             if: Device\steps = 1
                 ms := 30000U
             end :size_t (Clock\size_t\now() + ms)
+            output\send(keys end)
             while: Device\rc = 0 && Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
                 update :int read\poll(80)
                 if: update < 0
@@ -409,9 +444,9 @@ PseudoTerminal:
             return: c.memcmp(saved\c_cc now\c_cc c.NCCS) = 0
         close:
             if: Device\pid > 0 && Device\rc = 0
-                input\send("\033[21~")
                 end :size_t (Clock\size_t\now() + 4000U)
-                while: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
+                output\send("\033[21~" end)
+                while: Device\rc = 0 && Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
                     status :int 0
                     if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid
                         Device\pid := -1

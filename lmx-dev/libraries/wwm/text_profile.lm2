@@ -18,7 +18,12 @@ MixTextNetwork:
             if: size > 32768U || Types\arena_to_int\start(arena) != 0
                 return: 0
             starts :[1024]size_t
-            n :int MixTextPlan\layout\split(arena bytes size (cast: (size_t) target) @starts[0] 1024)
+            step :size_t 1U
+            if: MixJournal\State\legacy
+                step := (cast: (size_t) target)
+            n :int MixTextPlan\layout\split(arena bytes size step @starts[0] 1024)
+            if: n > 1 && MixJournal\State\legacy = 0
+                n := MixTextFlow.pack\join(@starts[0] n size (cast: (size_t) target))
             if: n = 0
                 return: 0
             out :@c.cJSON c.cJSON_CreateArray()

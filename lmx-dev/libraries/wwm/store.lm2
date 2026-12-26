@@ -18,6 +18,7 @@ MixData:
         peer :@char 0
         key :@char 0
         anchor :@ 0
+        offset :int 0
         older :@Handle 0
     State:
         all :@Value 0
@@ -115,6 +116,19 @@ MixStore:
             if: doc\textPages
                 if: remove != 1 || n != 1 || MixTextNetwork.edit\valid(doc at cells) = 0
                     return: "badTextPage"
+                if: MixJournal\State\legacy = 0
+                    return: MixTextFlow.page\replace(doc at cells)
+            return: MixStore.batch\write(doc revision at remove cells doc\textPages)
+    batch:
+        doc :@Doc
+        revision :int
+        at :int
+        remove :int
+        cells :@c.cJSON
+        inplace :int
+        return: @char
+        write:
+            n :int c.cJSON_GetArraySize(cells)
             if: n > doc\limit - (doc\count - remove)
                 return: "limit"
             old :[4096]@
@@ -153,7 +167,7 @@ MixStore:
                     break
                 source := source\next
             if: problem = 0
-                if: doc\textPages
+                if: inplace
                     fresh :@Value (cast: (@Value) items[0])
                     ok :int MixTextNetwork.update\publish(doc (cast: (@Value) old[0]) fresh)
                     MixStore.recycle\drop(fresh)
@@ -179,6 +193,8 @@ MixStore:
             c.cJSON_AddNumberToObject(result "revision" doc\revision)
             if: doc\textPages
                 c.cJSON_AddStringToObject(result "profile" "lmx")
+                if: MixJournal\State\legacy = 0
+                    c.cJSON_AddNumberToObject(result "pageBytes" doc\textPages)
             out :@c.cJSON c.cJSON_AddArrayToObject(result "cells")
             leaf :@Page doc\first
             while: leaf != 0

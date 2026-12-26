@@ -1,0 +1,249 @@
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Page boundaries are not text positions. An editor owns a page anchor and
+# a UTF-8 byte offset. Translate through the actual splice, never through
+# the remove/insert sequence used by MapTree to publish the new layout.
+MixTextFlow:
+    import: @layout
+    import: @MapTypes
+    import: @MixData
+    pack:
+        starts :@size_t
+        count :int
+        size :size_t
+        limit :size_t
+        return: int
+        join:
+            used :int 1
+            i :int 1
+            while: i < count
+                end :size_t size
+                if: i + 1 < count
+                    end := starts[i + 1] - 1U
+                if: end - starts[used - 1] > limit
+                    starts[used] := starts[i]
+                    used += 1
+                i += 1
+            return: used
+    boundary:
+        text :@char
+        pos :int
+        return: int
+        valid:
+            if: pos < 0 || (cast: (size_t) pos) > c.strlen(text)
+                return: 0
+            return: (text[pos] & 192) != 128 && (pos = 0 || text[pos] != '\n' || text[pos - 1] != '\r')
+    point:
+        doc :@Doc
+        at :int
+        offset :int
+        return: int
+        valid:
+            if: offset = 0
+                return: 1
+            if: doc\textPages = 0 || at < 0 || at >= doc\count
+                return: 0
+            cell :@Value MixStore.slot\read(doc at)
+            node :@c.cJSON c.cJSON_Parse(cell\text)
+            text :@char c.cJSON_GetStringValue(node)
+            ok :int text != 0 && MixTextFlow\boundary\valid(text offset)
+            c.cJSON_Delete(node)
+            return: ok
+    source:
+        doc :@Doc
+        text :@char
+        starts :@int
+        return: int
+        load:
+            n :int 0
+            i :int 0
+            while: i < doc\count
+                cell :@Value MixStore.slot\read(doc i)
+                if: cell = 0 || cell\text = 0
+                    return: -1
+                node :@c.cJSON c.cJSON_Parse(cell\text)
+                part :@char c.cJSON_GetStringValue(node)
+                if: part = 0 || c.strlen(part) + (cast: (size_t) n) >= 32768U
+                    c.cJSON_Delete(node)
+                    return: -1
+                if: i > 0
+                    text[n] := '\n'
+                    n += 1
+                starts[i] := n
+                c.strcpy(text + n part)
+                n += (cast: (int) c.strlen(part))
+                c.cJSON_Delete(node)
+                i += 1
+            starts[i] := n
+            return: n
+    # Empty ranges use insertion bias. An endpoint after the removed
+    # range still belongs to the untouched suffix.
+    shift:
+        pos :int
+        begin :int
+        end :int
+        added :int
+        bias :int
+        return: int
+        map:
+            if: pos < begin
+                return: pos
+            if: pos > end || (pos = end && end > begin)
+                return: pos - (end - begin) + added
+            if: bias
+                return: begin + added
+            return: begin
+    publish:
+        doc :@Doc
+        starts :@int
+        begin :int
+        end :int
+        added :int
+        cells :@c.cJSON
+        at :int
+        return: @char
+        apply:
+            throws: copy(@MapThrows)
+            after :[4097]int
+            count :int doc\count
+            if: at < 0
+                count := c.cJSON_GetArraySize(cells)
+                part :@c.cJSON cells\child
+                bytePos :int 0
+                i :int 0
+                while: part != 0
+                    after[i] := bytePos
+                    bytePos += 1 + (cast: (int) c.strlen(c.cJSON_GetStringValue(part)))
+                    part := part\next
+                    i += 1
+            else:
+                i :int 0
+                while: i < count
+                    after[i] := starts[i]
+                    if: i > at
+                        after[i] += added - (end - begin)
+                    i += 1
+            refs :[256]@
+            slots :[256]int
+            offsets :[256]int
+            n :int 0
+            h :@Handle MixData\State\handles
+            while: h != 0
+                anchor :@Anchor (cast: (@Anchor) h\anchor)
+                if: anchor != 0 && anchor\document = doc
+                    old :int MapCursorPosition\position(anchor)
+                    slot :int count
+                    offset :int 0
+                    if: old < doc\count
+                        absolute :int MixTextFlow\shift\map(starts[old] + h\offset begin end added anchor\bias)
+                        slot := 0
+                        while: slot + 1 < count && after[slot + 1] <= absolute
+                            slot += 1
+                        offset := absolute - after[slot]
+                    refs[n] := (cast: (@) h)
+                    slots[n] := slot
+                    offsets[n] := offset
+                    n += 1
+                h := h\older
+            problem :@char 0
+            if: at < 0
+                problem := MixStore.batch\write(doc doc\revision 0 doc\count cells 0)
+            else:
+                problem := MixStore.batch\write(doc doc\revision at 1 cells 1)
+            if: problem != 0
+                return: problem
+            while: n > 0
+                n -= 1
+                h := (cast: (@Handle) refs[n])
+                if: at < 0
+                    MapCursorMove\move((cast: (@Anchor) h\anchor) slots[n])
+                h\offset := offsets[n]
+            return: 0
+    splice:
+        doc :@Doc
+        starts :@int
+        old :@char
+        size :int
+        begin :int
+        end :int
+        text :@char
+        at :int
+        cells :@c.cJSON
+        return: @char
+        write:
+            pages :@c.cJSON 0
+            if: begin < 0 || end < begin || end > size || text = 0 || c.strlen(text) > 32768U
+                return: "badEdit"
+            if: MixTextFlow\boundary\valid(old begin) = 0 || MixTextFlow\boundary\valid(old end) = 0
+                return: "badPosition"
+            added :int (cast: (int) c.strlen(text))
+            if: size - (end - begin) + added > 32768
+                return: "limit"
+            if: end - begin = added && c.memcmp(old + begin text (cast: (size_t) added)) = 0
+                return: 0
+            # For whole-page replacements only, locate the minimal change.
+            while: at >= 0 && begin < end && added > 0 && old[begin] = text[0]
+                begin += 1
+                text := text + 1U
+                added -= 1
+            while: at >= 0 && (old[begin] & 192) = 128
+                begin -= 1
+                text := text - 1U
+                added += 1
+            last :int end
+            while: at >= 0 && end > begin && added > 0 && old[end - 1] = text[added - 1]
+                end -= 1
+                added -= 1
+            while: end < last && (old[end] & 192) = 128
+                end += 1
+                added += 1
+            if: at >= 0
+                delta :int added - (end - begin)
+                left :int starts[at]
+                right :int size
+                if: at + 1 < doc\count
+                    right := starts[at + 1] - 1
+                resize :int right - left + delta > doc\textPages && c.strchr(c.cJSON_GetStringValue(cells\child) 10) != 0
+                if: at > 0 && right - starts[at - 1] + delta <= doc\textPages
+                    resize := 1
+                if: at + 1 < doc\count
+                    nextEnd :int size
+                    if: at + 2 < doc\count
+                        nextEnd := starts[at + 2] - 1
+                    if: nextEnd - left + delta <= doc\textPages
+                        resize := 1
+                if: resize = 0
+                    return: MixTextFlow\publish\apply(doc starts begin end added cells at)
+            joined :[32769]char
+            c.memcpy(@joined[0] old (cast: (size_t) begin))
+            c.memcpy(@joined[begin] text (cast: (size_t) added))
+            c.strcpy(@joined[begin + added] old + end)
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: "limit"
+            pages := MixTextNetwork.parts\build(arena @joined[0] doc\textPages)
+            Arena\arena\release(arena)
+            if: pages = 0
+                return: "badTextPage"
+            result :@char MixTextFlow\publish\apply(doc starts begin end added pages -1)
+            c.cJSON_Delete(pages)
+            return: result
+            catch:
+                reason :@char
+                MapFailure:
+                    c.cJSON_Delete(pages)
+                    return: "ownerFailure"
+    page:
+        doc :@Doc
+        at :int
+        cells :@c.cJSON
+        return: @char
+        replace:
+            old :[32769]char
+            starts :[4097]int
+            size :int MixTextFlow\source\load(doc @old[0] @starts[0])
+            end :int size
+            if: at + 1 < doc\count
+                end := starts[at + 1] - 1
+            return: MixTextFlow\splice\write(doc @starts[0] @old[0] size starts[at] end c.cJSON_GetStringValue(cells\child) at cells)

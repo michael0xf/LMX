@@ -146,7 +146,7 @@ MixBranch:
                 problem :@char MixStore.edit\replace(doc 0 0 0 cells)
                 if: profile != 0
                     c.cJSON_Delete(cells)
-                    doc\textPages := 1
+                    doc\textPages := MixWire.number\read(args "pageBytes" 1024)
                 if: problem != 0
                     return: MixWire.error\make(problem 0)
                 doc\revision := 0

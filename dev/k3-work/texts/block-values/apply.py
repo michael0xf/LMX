@@ -402,3 +402,12 @@ edit('interpreter.lm2',[(r'''                            found := cells + at
                     ---
                 pointed_to :@byte 0
 ''')])
+# … and such a value stands in the inputs of a method, `int: total := 0` of its own group: a record of a TYPE is loaded, as a named one is
+edit('interpreter.lm2',[(r'''                        if: literal\family = Types\arena_to_ref_lmx\characters(arena)
+                            return: Interpreter\state_record_value_to_int\loaded(state held answer)
+                        Fold\list_slot_value_to_int\known(state\list slot answer)
+''',r'''                        of_held :@KernelLmx Records\value\type_of(held)
+                        if: literal\family = Types\arena_to_ref_lmx\characters(arena) || Types\arena_type_to_ref_lmx\system_name(arena of_held) != 0 || (literal\family = Types\arena_to_ref_lmx\pointer(arena) && of_held != Types\arena_to_ref_lmx\literal_spelling(arena))
+                            return: Interpreter\state_record_value_to_int\loaded(state held answer)
+                        Fold\list_slot_value_to_int\known(state\list slot answer)
+''')])

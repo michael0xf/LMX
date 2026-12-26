@@ -26,3 +26,8 @@ Asked on this part and on plain 221: read, element by a path, store, behind a po
 
 The kernel's own C changes: places of its own blocks get the TYPE of their block (`size_t lm_d3 = 0U` for `int lm_d3 = 0`).
 Generations equal (RP48, C 8f480e0463d31bef). The whole table runs.
+
+## A fault of c9b473806e, found by the front page
+A method whose OWN group holds `int: total := 0` was refused by the interpreter, though plain 221 interprets it: the value is a record with no name now, and the evaluation of an input took only a numeral. Mended (interpreter.lm2); four programs more in interpreter_block_values. My first eight had the block in the owner above, none in the method's own group. (RP48 above was made without this edit.)
+Open, as on 221: a block headed by `@` or `@char` in the method's own group, in the interpreter: refused by words; ../front-observer does it.
+With this edit too: generations equal (RP49, macOS, C 1e314d51a94007b1). The whole table runs.

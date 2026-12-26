@@ -1620,6 +1620,10 @@ SljitEmit:
             if: name = 0
                 return: 15
             if: field = Printer\field\atom
+                # `return` alone ends a procedure, wherever it stands
+                if: other = 0 && Printer\arena_name_word\equals(arena name "return") != 0 && (cast: (@KernelLmx) s[1]) = Literal\arena_spelled\system(arena "void")
+                    c.sljit_emit_return_void(s[0])
+                    return: 0
                 if: n[2] = 0U || other != 0
                     return: 15
                 if: Printer\arena_name_word\equals(arena name "continue") != 0
@@ -1685,6 +1689,9 @@ SljitEmit:
                 n[0] := saved
                 return: done
             if: Printer\arena_name_word\equals(arena name "return") != 0
+                if: carried = 0U && (cast: (@KernelLmx) s[1]) = Literal\arena_spelled\system(arena "void")
+                    c.sljit_emit_return_void(s[0])
+                    return: 0
                 if: carried != 1U
                     return: 15
                 result :@KernelLmx (cast: (@KernelLmx) s[1])
@@ -1921,7 +1928,8 @@ SljitEmit:
                     formal := WalkText\arena_slot_to_lmx\recorded(arena cells + at)
                 if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration
                     node :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
-                    if: node != 0 && length(node) = 2U
+                    # a declaration with a default stands as a formal too: the caller gives it, or says it is absent
+                    if: node != 0 && (length(node) = 2U || length(node) = 3U)
                         stated := 1
                         formal := SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
                 if: stated != 0
@@ -1934,7 +1942,9 @@ SljitEmit:
             result :@KernelLmx SljitEmit\node_word\named(group "return")
             result_type :@KernelLmx 0
             @@: typed := 0, spare := 0
-            if: result != 0 && SljitEmit\node_cells\carried(result @typed @spare) = 1U
+            if: result = 0
+                return: Literal\arena_spelled\system(arena "void")
+            if: SljitEmit\node_cells\carried(result @typed @spare) = 1U
                 result_type := SljitEmit\written_type\read(typed)
             if: SljitEmit\admitted\kind(n result_type) = 0
                 return: 0
@@ -1957,7 +1967,10 @@ SljitEmit:
             s[1] := (cast: (@) result_type)
             compiler :@ s[0]
             inputs :int (cast: (int) count)
-            types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
+            nothing :int (cast: (int) (result_type = Literal\arena_spelled\system(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) "void")))
+            types :int 0
+            if: nothing = 0
+                types := c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
             taking :int 0
             while: taking < inputs
                 code_of :int SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
@@ -1983,6 +1996,9 @@ SljitEmit:
             if: written != 0
                 return: written
             # a body that runs to its end gives 0: the walk has refused a method with a result that may end without a value
+            if: nothing != 0
+                c.sljit_emit_return_void(compiler)
+                return: 0
             c.sljit_emit_return(compiler, SljitEmit\move\returned(SljitEmit\kind\held(result_type)), c.SLJIT_IMM, 0)
             return: 0
     ---
@@ -3360,7 +3376,16 @@ SljitUnit:
                 if: child_path = 0
                     return: 0
                 hit :int 0
-                if: method_group != 0 && SljitUnit\grouped\is(child) = 0
+                # a procedure's group says no result: its method is known by the label of the whole path alone
+                if: by_label != 0
+                    whole :@char L1CName\name(0, 0U, 0U, child_path, Memory\text\measure(child_path))
+                    if: whole != 0
+                        hit := (cast: (int) (c.strcmp(whole label) = 0))
+                        Memory\address\free(whole)
+                    if: hit != 0
+                        group_out@ := node
+                        body_out@ := child
+                if: hit = 0 && method_group != 0 && SljitUnit\grouped\is(child) = 0
                     if: by_label != 0
                         named :@char L1CName\name(0, 0U, 0U, child_path, Memory\text\measure(child_path))
                         if: named != 0
@@ -3372,7 +3397,8 @@ SljitUnit:
                         group_out@ := node
                         body_out@ := child
                 else:
-                    hit := SljitUnit\search\down(child child_path label by_label group_out body_out)
+                    if: hit = 0
+                        hit := SljitUnit\search\down(child child_path label by_label group_out body_out)
                 Memory\address\free(child_path)
                 if: hit != 0
                     return: 1
@@ -3602,7 +3628,9 @@ SljitUnit:
                 given := given + 1
             if: given != inputs
                 return: 15
-            arguments :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
+            arguments :int 0
+            if: result_type != Literal\arena_spelled\system(arena "void")
+                arguments := c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
             taking :int 0
             while: taking < inputs
                 formal_type :@KernelLmx (cast: (@KernelLmx) types[taking])

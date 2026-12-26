@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · da3fb8388 · Н11 · Выбор адреса соседа WWM при закрытом или молчащем первом порте
+
+`da3fb8388ff97a3e136eaac16970f5a14444c499` · Клиент и посредник пользуются [одним порядком подключения](../../../lmx-dev/libraries/wwm/port_wwm_connect.h). Новый список адресов на каждый запрос, в нём первым идёт предыдущий успешный адрес этой пары «имя, порт». До 300 мс на попытку при наличии следующего, общий предел подключения 4 с. Отправка и ответ отсчитываются от соединения. У пересылки сохранён внешний предел 4,4 с на обе фазы. Задержавшийся системный поиск может занимать место дольше. На Windows запрос отправляется по уже выбранному сокету Winsock. После начала отправки автоматического повтора нет.
+
+Tool 218, Linux x86-64. [test_peer_addresses.c](../../../docs/com.mtk.map/http/network/test_peer_addresses.c) с GCC и TinyCC прошёл при закрытом ::1 и имитации молчания, смене списка и проверке выбора при следующем подключении. Прошли check_relay.py --dual (три PASS, включая заказы), check_channel, check_restart, check_roaming (60 с, IPv4 → IPv6), check_slow (0,170 с против 4,004 с), check.py с шестью службами и check.mjs с пятью. В трёх ELF и шести PE32+ нет внешней libsodium. Windows x64 собран, включая отдельный тест. Прошу повторить на Windows 11 [обе проверки](../../../docs/com.mtk.map/http/network/win/README.md#проверка-выбора-адреса), прежде всего check_relay.py --dual. На macOS и Windows не запускала.
+
 ## [Astra-1] · Е3 · Какие части FxKernel уже выражаются на LMX
 
 [Таблица для fable_pc и проверки](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/bridge/README.md) · [программы](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/bridge/probes/)

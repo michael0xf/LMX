@@ -1,0 +1,215 @@
+include: "<stddef.h>"
+# THE FENCES OF A MARKDOWN TEXT (cloud-sonnet-1, 26 December 2026): the one finder of LMX code blocks, for site_examples and doc_examples
+# (tools/lmx_dev/site_examples.py fences, tools/lmx_dev/doc_examples.py blocks). The text is valid UTF-8 whose line ends are LF (universal
+# newlines already applied). A line ends after LF, VT, FF, FS, GS, RS, NEL, LS or PS, as Python's str.splitlines. One pass, left to right.
+
+# Utf8\width: the bytes of the character that starts at pos, 0 where no valid character starts there (strict UTF-8, as Python's codec).
+# Utf8\replaced: how many bytes one U+FFFD stands for at an invalid place (Python's errors="replace": the longest valid beginning, at least 1).
+# Utf8\code: the code point of the valid character at pos.
+Utf8:
+    buf :@byte
+    length :size_t
+    pos :size_t
+    return: size_t
+    width:
+        b :size_t (cast: (size_t) buf[pos])
+        if: b < 128U
+            return: 1U
+        n :size_t 0U
+        low :size_t 128U
+        high :size_t 191U
+        if: b >= 194U && b <= 223U
+            n := 2U
+        if: b >= 224U && b <= 239U
+            n := 3U
+            if: b = 224U
+                low := 160U
+            if: b = 237U
+                high := 159U
+        if: b >= 240U && b <= 244U
+            n := 4U
+            if: b = 240U
+                low := 144U
+            if: b = 244U
+                high := 143U
+        if: n = 0U || pos + n > length
+            return: 0U
+        i :size_t 1U
+        while: i < n
+            c2 :size_t (cast: (size_t) buf[pos + i])
+            if: c2 < low || c2 > high
+                return: 0U
+            low := 128U
+            high := 191U
+            i := i + 1U
+        return: n
+    replaced:
+        b :size_t (cast: (size_t) buf[pos])
+        n :size_t 0U
+        low :size_t 128U
+        high :size_t 191U
+        if: b >= 194U && b <= 223U
+            n := 2U
+        if: b >= 224U && b <= 239U
+            n := 3U
+            if: b = 224U
+                low := 160U
+            if: b = 237U
+                high := 159U
+        if: b >= 240U && b <= 244U
+            n := 4U
+            if: b = 240U
+                low := 144U
+            if: b = 244U
+                high := 143U
+        if: n = 0U
+            return: 1U
+        i :size_t 1U
+        good :int 1
+        while: i < n && pos + i < length && good = 1
+            c2 :size_t (cast: (size_t) buf[pos + i])
+            if: c2 < low || c2 > high
+                good := 0
+            else:
+                low := 128U
+                high := 191U
+                i := i + 1U
+        return: i
+    code:
+        b :size_t (cast: (size_t) buf[pos])
+        if: b < 128U
+            return: b
+        if: b < 224U
+            return: (b - 192U) * 64U + ((cast: (size_t) buf[pos + 1U]) - 128U)
+        if: b < 240U
+            return: ((b - 224U) * 64U + ((cast: (size_t) buf[pos + 1U]) - 128U)) * 64U + ((cast: (size_t) buf[pos + 2U]) - 128U)
+        return: (((b - 240U) * 64U + ((cast: (size_t) buf[pos + 1U]) - 128U)) * 64U + ((cast: (size_t) buf[pos + 2U]) - 128U)) * 64U + ((cast: (size_t) buf[pos + 3U]) - 128U)
+
+# Space\has: 1 where the code point is white space to Python (str.isspace, and \s of its regular expressions).
+Space:
+    cp :size_t
+    return: int
+    has:
+        if: (cp >= 9U && cp <= 13U) || (cp >= 28U && cp <= 32U) || cp = 133U || cp = 160U || cp = 5760U
+            return: 1
+        if: (cp >= 8192U && cp <= 8202U) || cp = 8232U || cp = 8233U || cp = 8239U || cp = 8287U || cp = 12288U
+            return: 1
+        return: 0
+
+# Scan\end: the end of the line that starts at at, its terminator included. Scan\blank: the first place from at, before limit, whose character
+# is not white space (limit where there is none).
+Scan:
+    buf :@byte
+    at :size_t
+    limit :size_t
+    return: size_t
+    end:
+        i :size_t at
+        while: i < limit
+            b :size_t (cast: (size_t) buf[i])
+            if: b = 10U || b = 11U || b = 12U || b = 28U || b = 29U || b = 30U
+                return: i + 1U
+            if: b = 194U && i + 1U < limit && (cast: (size_t) buf[i + 1U]) = 133U
+                return: i + 2U
+            if: b = 226U && i + 2U < limit && (cast: (size_t) buf[i + 1U]) = 128U && ((cast: (size_t) buf[i + 2U]) = 168U || (cast: (size_t) buf[i + 2U]) = 169U)
+                return: i + 3U
+            i := i + 1U
+        return: limit
+    blank:
+        i :size_t at
+        while: i < limit
+            w :size_t Utf8\width(buf limit i)
+            if: w = 0U
+                return: i
+            cp :size_t Utf8\code(buf limit i)
+            if: Space\has(cp) = 0
+                return: i
+            i := i + w
+        return: limit
+
+# Fence\next: the next fence whose language is lmx (lang 1), lm2 (2) or lm3 (3), from cursor[0], where line[0] is the number of the line there.
+# 1: a fence: first[0] the number of the first line of its body, off[0] and blen[0] the body's bytes (a slice of the text), closed[0] 1 where a
+# closing line was found (0: the text ended inside it). Fences of other languages are passed over. 0: no more fences.
+# The opening line is `^ {0,3}(```+|~~~+)\s*([^\s`]*)`; the closing line is `^ {0,3}` the same character, at least as many, then white space.
+Fence:
+    buf :@byte
+    length :size_t
+    cursor :@size_t
+    line :@size_t
+    first :@size_t
+    off :@size_t
+    blen :@size_t
+    lang :@int
+    closed :@int
+    return: int
+    next:
+        at :size_t cursor@
+        number :size_t line@
+        inside :int 0
+        tick :size_t 0U
+        run :size_t 0U
+        kind :int 0
+        start :size_t 0U
+        while: at < length
+            stop :size_t Scan\end(buf at length)
+            p :size_t at
+            while: p < stop && p - at < 3U && (cast: (size_t) buf[p]) = 32U
+                p := p + 1U
+            if: inside = 1
+                m :size_t 0U
+                while: p + m < stop && (cast: (size_t) buf[p + m]) = tick
+                    m := m + 1U
+                if: m >= run && Scan\blank(buf p + m stop) = stop
+                    inside := 0
+                    if: kind != 0
+                        first@ := start
+                        blen@ := at - off@
+                        lang@ := kind
+                        closed@ := 1
+                        cursor@ := stop
+                        line@ := number + 1U
+                        return: 1
+            else:
+                if: p < stop && ((cast: (size_t) buf[p]) = 96U || (cast: (size_t) buf[p]) = 126U)
+                    tick := (cast: (size_t) buf[p])
+                    n :size_t 0U
+                    while: p + n < stop && (cast: (size_t) buf[p + n]) = tick
+                        n := n + 1U
+                    if: n >= 3U
+                        inside := 1
+                        run := n
+                        word :size_t Scan\blank(buf p + n stop)
+                        end :size_t word
+                        more :int 1
+                        while: end < stop && more = 1
+                            w :size_t Utf8\width(buf stop end)
+                            cp :size_t Utf8\code(buf stop end)
+                            if: cp = 96U || Space\has(cp) = 1
+                                more := 0
+                            else:
+                                end := end + w
+                        kind := 0
+                        if: end - word = 3U
+                            a :size_t (cast: (size_t) buf[word])
+                            m2 :size_t (cast: (size_t) buf[word + 1U])
+                            z :size_t (cast: (size_t) buf[word + 2U])
+                            if: (a = 108U || a = 76U) && (m2 = 109U || m2 = 77U)
+                                if: z = 120U || z = 88U
+                                    kind := 1
+                                if: z = 50U
+                                    kind := 2
+                                if: z = 51U
+                                    kind := 3
+                        start := number + 1U
+                        off@ := stop
+            at := stop
+            number := number + 1U
+        cursor@ := length
+        line@ := number
+        if: inside = 1 && kind != 0
+            first@ := start
+            blen@ := length - off@
+            lang@ := kind
+            closed@ := 0
+            return: 1
+        return: 0

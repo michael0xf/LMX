@@ -1,0 +1,779 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sodium.h>"
+include: "<cJSON.h>"
+include: "<process.h>"
+# THE EXAMPLES OF THE SITE (cloud-sonnet-1, 26 December 2026): tools/lmx_dev/site_examples.py written in LMX. Every lmx block of html/**/*.en.md,
+# and of every html/**/*.ru.md that has no .en.md twin, goes as one file to the native syntax checker, in one start; one line for the site, then
+# one line for each refused block. Same output and exit codes: 0 counted, 2 not run, 1 where the old script dies with a traceback (a page that is
+# not UTF-8, a checker that cannot be started). The arguments of the old script come on standard input, one a line:
+#   1. the checkout (--clone)                          2. the checker (--binary), - for /opt/apps/lmx-syntax/syntax_check_kernel3
+#   3. the pin of the checker (--pin), or -            4. the SHA-256 the checker must have (--expect-sha256), or -
+#   5. N, the number of --pages (0: every page)        6. N lines, the pages, relative to the checkout
+
+# Line\read: one line of standard input without its end, into text (cap bytes). 0 where the input is over.
+Line:
+    text :@char
+    cap :size_t
+    return: int
+    read:
+        if: c.fgets(text (cast: (int) cap) c.stdin) = 0
+            text[0] := '\0'
+            return: 0
+        n :size_t c.strlen(text)
+        while: n > 0U && (text[n - 1U] = '\n' || text[n - 1U] = '\r')
+            n := n - 1U
+            text[n] := '\0'
+        return: 1
+
+# Way\normal: the text that str(pathlib.PurePosixPath(src)) gives, in new memory: repeated slashes and `.` parts go, the last slash goes,
+# the empty path is `.`. Way\join: PurePosixPath(base) / name, normal. Way\is_file and Way\is_dir: a folder is what opens as one.
+Way:
+    src :@char
+    name :@char
+    return: @char
+    normal:
+        n :size_t c.strlen(src)
+        out :@char c.malloc(n + 3U)
+        if: out = 0
+            c.exit(1)
+        o :size_t 0U
+        i :size_t 0U
+        if: n > 0U && src[0] = '/'
+            out[o] := '/'
+            o := o + 1U
+            if: n > 1U && src[1U] = '/' && !(n > 2U && src[2U] = '/')
+                out[o] := '/'
+                o := o + 1U
+        root :size_t o
+        while: i < n
+            while: i < n && src[i] = '/'
+                i := i + 1U
+            j :size_t i
+            while: j < n && src[j] != '/'
+                j := j + 1U
+            if: j > i && !(j - i = 1U && src[i] = '.')
+                if: o > root
+                    out[o] := '/'
+                    o := o + 1U
+                c.memcpy(out + o src + i j - i)
+                o := o + (j - i)
+            i := j
+        if: o = 0U
+            out[0] := '.'
+            o := 1U
+        out[o] := '\0'
+        return: out
+    join:
+        if: name[0] = '/'
+            return: Way\normal(name name)
+        a :size_t c.strlen(src)
+        b :size_t c.strlen(name)
+        both :@char c.malloc(a + b + 2U)
+        if: both = 0
+            c.exit(1)
+        c.memcpy(both src a)
+        both[a] := '/'
+        c.memcpy(both + a + 1U name b + 1U)
+        made :@char Way\normal(both both)
+        c.free(both)
+        return: made
+
+Kind:
+    place :@char
+    return: int
+    is_dir:
+        dir :@ sys.platform\path\open_directory(place)
+        if: dir = 0
+            return: 0
+        sys.platform\directory\close(dir)
+        return: 1
+    is_file:
+        if: Kind\is_dir(place) = 1
+            return: 0
+        if: c.access(place c.F_OK) != 0
+            return: 0
+        return: 1
+    is_link:
+        one :[2]char
+        if: c.readlink(place @one[0] 1U) < 0
+            return: 0
+        return: 1
+
+# Text\grow: the buffer block of cap[0] bytes, or a larger one, so that need bytes fit. The program ends where the memory is over.
+Text:
+    block :@char
+    cap :@size_t
+    need :size_t
+    return: @char
+    grow:
+        if: need <= cap@ && block != 0
+            return: block
+        size :size_t cap@
+        if: size < 256U
+            size := 256U
+        while: size < need
+            size := size * 2U
+        made :@char c.realloc(block size)
+        if: made = 0
+            c.fputs("examples of the site: no memory\n" c.stderr)
+            c.exit(1)
+        cap@ := size
+        return: made
+
+# Clean\utf8: the bytes src[0..n) with each invalid place replaced by U+FFFD, written to dst (3 * n bytes fit); the length written.
+# Clean\words: the same text with each run of white space one space and none at either end (" ".join(text.split())), in place; the new length.
+Clean:
+    src :@byte
+    n :size_t
+    dst :@char
+    return: size_t
+    utf8:
+        i :size_t 0U
+        o :size_t 0U
+        while: i < n
+            w :size_t Utf8\width(src n i)
+            if: w = 0U
+                dst[o] := (cast: (char) 239)
+                dst[o + 1U] := (cast: (char) 191)
+                dst[o + 2U] := (cast: (char) 189)
+                o := o + 3U
+                i := i + Utf8\replaced(src n i)
+            else:
+                c.memcpy(dst + o src + i w)
+                o := o + w
+                i := i + w
+        return: o
+    words:
+        i :size_t 0U
+        o :size_t 0U
+        gap :int 0
+        while: i < n
+            w :size_t Utf8\width(src n i)
+            if: w = 0U
+                w := 1U
+            space :int 0
+            if: Utf8\width(src n i) != 0U
+                space := Space\has(Utf8\code(src n i))
+            if: space = 1
+                if: o > 0U
+                    gap := 1
+            else:
+                if: gap = 1
+                    dst[o] := ' '
+                    o := o + 1U
+                    gap := 0
+                c.memmove(dst + o src + i w)
+                o := o + w
+            i := i + w
+        return: o
+
+# Not\run: «examples of the site: not run (REASON)», the reason's white space joined, and the code 2 of the caller.
+Not:
+    reason :@char
+    return: int
+    run:
+        n :size_t c.strlen(reason)
+        copy :@char c.malloc(n + 1U)
+        if: copy = 0
+            c.exit(1)
+        c.memcpy(copy reason n + 1U)
+        m :size_t Clean\words((cast: (@byte) copy) n copy)
+        copy[m] := '\0'
+        c.printf("examples of the site: not run (%s)\n" copy)
+        c.free(copy)
+        return: 2
+
+# Sort\names: the n names of items in the order of strcmp, by merging; spare holds n pointers.
+Sort:
+    items :@@char
+    spare :@@char
+    n :size_t
+    names:
+        width :size_t 1U
+        while: width < n
+            low :size_t 0U
+            while: low < n
+                mid :size_t low + width
+                if: mid > n
+                    mid := n
+                high :size_t low + 2U * width
+                if: high > n
+                    high := n
+                a :size_t low
+                b :size_t mid
+                o :size_t low
+                while: o < high
+                    take :int 0
+                    if: a < mid
+                        take := 1
+                        if: b < high && c.strcmp(items[b] items[a]) < 0
+                            take := 0
+                    if: take = 1
+                        spare[o] := items[a]
+                        a := a + 1U
+                    else:
+                        spare[o] := items[b]
+                        b := b + 1U
+                    o := o + 1U
+                low := high
+            i :size_t 0U
+            while: i < n
+                items[i] := spare[i]
+                i := i + 1U
+            width := width * 2U
+
+Site:
+    return: int
+    run:
+        zero :size_t 0U
+        cap :size_t 8192U
+        clone_word :@char c.malloc(cap)
+        binary_word :@char c.malloc(cap)
+        pin_word :@char c.malloc(cap)
+        sha_word :@char c.malloc(cap)
+        count_word :@char c.malloc(cap)
+        if: clone_word = 0 || binary_word = 0 || pin_word = 0 || sha_word = 0 || count_word = 0
+            return: 1
+        if: Line\read(clone_word cap) = 0 || Line\read(binary_word cap) = 0 || Line\read(pin_word cap) = 0 || Line\read(sha_word cap) = 0 || Line\read(count_word cap) = 0
+            c.fputs("site_examples: standard input must hold five lines (see the head of site.lm2)\n" c.stderr)
+            return: 2
+        if: c.strcmp(pin_word "-") != 0 && c.strcmp(sha_word "-") != 0
+            c.fputs("site_examples: --pin and --expect-sha256 are not given together\n" c.stderr)
+            return: 2
+        only :long c.atol(count_word)
+        # the checkout, resolved as far as it exists
+        checkout :@char c.realpath(clone_word 0)
+        if: checkout = 0
+            checkout := Way\normal(clone_word clone_word)
+        binary :@char 0
+        if: c.strcmp(binary_word "-") = 0
+            binary := Way\normal("/opt/apps/lmx-syntax/syntax_check_kernel3" checkout)
+        else:
+            binary := Way\normal(binary_word checkout)
+        bcap :size_t cap
+        message :@char c.malloc(cap)
+        if: message = 0
+            return: 1
+        if: Kind\is_file(binary) = 0
+            message := Text\grow(message @bcap c.strlen(binary) + 64U)
+            c.snprintf(message bcap "no native syntax checker at %s" binary)
+            return: Not\run(message)
+        size :size_t zero
+        image :@char sys.platform\path_out_count\read(binary @size)
+        if: image = 0
+            c.fprintf(c.stderr "site_examples: cannot read %s\n" binary)
+            return: 1
+        digest :@byte c.malloc(32U)
+        got :@char c.malloc(65U)
+        if: digest = 0 || got = 0
+            return: 1
+        c.crypto_hash_sha256(digest (cast: (@byte) image) size)
+        c.sodium_bin2hex(got 65U digest 32U)
+        sys.memory\address\free(image)
+        want :@char 0
+        if: c.strcmp(sha_word "-") != 0
+            want := sha_word
+        if: c.strcmp(pin_word "-") != 0
+            pin :@char Way\normal(pin_word checkout)
+            message := Text\grow(message @bcap c.strlen(pin) + 160U)
+            if: Kind\is_file(pin) = 0
+                c.snprintf(message bcap "no pin of the checker at %s" pin)
+                return: Not\run(message)
+            psize :size_t zero
+            ptext :@char sys.platform\path_out_count\read(pin @psize)
+            if: ptext = 0
+                c.fprintf(c.stderr "site_examples: cannot read %s\n" pin)
+                return: 1
+            # the file's bytes carry no closing zero (Platform gives exactly the count), and cJSON reads a C text
+            ztext :@char c.malloc(psize + 1U)
+            if: ztext = 0
+                return: 1
+            c.memcpy(ztext ptext psize)
+            ztext[psize] := '\0'
+            root :@ 0
+            if: c.strlen(ztext) = psize
+                root := c.cJSON_ParseWithOpts(ztext 0 1)
+            if: root = 0
+                c.snprintf(message bcap "the pin %s does not hold binarySha256: invalid JSON" pin)
+                return: Not\run(message)
+            if: c.cJSON_IsObject(root) = 0
+                c.fputs("site_examples: the pin is no JSON object\n" c.stderr)
+                return: 1
+            item :@ c.cJSON_GetObjectItemCaseSensitive(root "binarySha256")
+            if: item = 0
+                c.snprintf(message bcap "the pin %s does not hold binarySha256: 'binarySha256'" pin)
+                return: Not\run(message)
+            if: c.cJSON_IsString(item) = 0
+                c.fputs("site_examples: binarySha256 of the pin is no text\n" c.stderr)
+                return: 1
+            want := c.cJSON_GetStringValue(item)
+        if: want != 0
+            wn :size_t c.strlen(want)
+            same :int 0
+            if: wn = 64U
+                same := 1
+                wi :size_t zero
+                while: wi < wn
+                    ch :char want[wi]
+                    if: ch >= 'A' && ch <= 'Z'
+                        ch := (cast: (char) (ch + 32))
+                    if: ch != got[wi]
+                        same := 0
+                    wi := wi + 1U
+            if: same = 0
+                message := Text\grow(message @bcap wn + 160U)
+                c.snprintf(message bcap "binary sha256 %s differs from the pinned %s" got want)
+                return: Not\run(message)
+        # the pages
+        pcap :size_t 1024U
+        pages :@@char (cast: (@@char) c.malloc(pcap * sizeof(@char)))
+        npages :size_t zero
+        if: pages = 0
+            return: 1
+        if: only > 0
+            k :long 0
+            name :@char c.malloc(cap)
+            while: k < only
+                if: Line\read(name cap) = 0
+                    c.fputs("site_examples: a page line is not there\n" c.stderr)
+                    return: 2
+                if: npages = pcap
+                    pcap := pcap * 2U
+                    pages := (cast: (@@char) c.realloc(pages pcap * sizeof(@char)))
+                    if: pages = 0
+                        return: 1
+                pages[npages] := Way\join(checkout name)
+                npages := npages + 1U
+                k := k + 1
+        else:
+            dcap :size_t 256U
+            dirs :@@char (cast: (@@char) c.malloc(dcap * sizeof(@char)))
+            ndirs :size_t zero
+            if: dirs = 0
+                return: 1
+            dirs[0] := Way\join(checkout "html")
+            ndirs := 1U
+            while: ndirs > 0U
+                ndirs := ndirs - 1U
+                here :@char dirs[ndirs]
+                folder :@ sys.platform\path\open_directory(here)
+                if: folder != 0
+                    entry :@char sys.platform\directory_to_ref_char\next_name(folder)
+                    while: entry != 0
+                        if: c.strcmp(entry ".") != 0 && c.strcmp(entry "..") != 0
+                            full :@char Way\join(here entry)
+                            taken :int 0
+                            keep :int 0
+                            fl :size_t c.strlen(entry)
+                            if: fl >= 6U && c.strcmp(entry + fl - 6U ".en.md") = 0
+                                keep := 1
+                            if: fl >= 6U && c.strcmp(entry + fl - 6U ".ru.md") = 0
+                                xl :size_t c.strlen(full)
+                                twin :@char c.malloc(xl + 1U)
+                                if: twin = 0
+                                    return: 1
+                                c.memcpy(twin full xl + 1U)
+                                c.memcpy(twin + xl - 6U ".en.md" 6U)
+                                if: Kind\is_file(twin) = 0
+                                    keep := 1
+                                c.free(twin)
+                            if: keep = 1
+                                if: npages = pcap
+                                    pcap := pcap * 2U
+                                    pages := (cast: (@@char) c.realloc(pages pcap * sizeof(@char)))
+                                    if: pages = 0
+                                        return: 1
+                                pages[npages] := full
+                                npages := npages + 1U
+                                taken := 1
+                            if: Kind\is_dir(full) = 1 && Kind\is_link(full) = 0
+                                if: ndirs = dcap
+                                    dcap := dcap * 2U
+                                    dirs := (cast: (@@char) c.realloc(dirs dcap * sizeof(@char)))
+                                    if: dirs = 0
+                                        return: 1
+                                dirs[ndirs] := full
+                                ndirs := ndirs + 1U
+                                taken := 1
+                            if: taken = 0
+                                c.free(full)
+                        entry := sys.platform\directory_to_ref_char\next_name(folder)
+                    sys.platform\directory\close(folder)
+            if: npages > 1U
+                spare :@@char (cast: (@@char) c.malloc(npages * sizeof(@char)))
+                if: spare = 0
+                    return: 1
+                Sort\names(pages spare npages)
+                c.free(spare)
+        # the blocks: each one a file of a fresh folder under /tmp, and one argument of the checker
+        work :@char c.malloc(64U)
+        if: work = 0
+            return: 1
+        c.snprintf(work 64U "%s" "/tmp/k3-coder-site.XXXXXX")
+        made :int 0
+        acap :size_t zero
+        argv :@char 0
+        alen :size_t zero
+        ncap :size_t zero
+        names :@char 0
+        nlen :size_t zero
+        rcap :size_t zero
+        nameat :@size_t 0
+        begin :@size_t 0
+        nblocks :size_t zero
+        clen :size_t c.strlen(checkout)
+        fail :int 0
+        k2 :size_t zero
+        while: k2 < npages && fail = 0
+            page :@char pages[k2]
+            rel :@char 0
+            if: c.strncmp(page checkout clen) = 0 && page[clen] = '/'
+                rel := page + clen + 1U
+            else:
+                if: clen = 1U && page[0] = '/'
+                    rel := page + 1U
+            if: Kind\is_file(page) = 0
+                shown :@char page
+                if: rel != 0
+                    shown := rel
+                message := Text\grow(message @bcap c.strlen(shown) + 32U)
+                c.snprintf(message bcap "no page %s" shown)
+                fail := Not\run(message)
+            else:
+                tsize :size_t zero
+                text :@char sys.platform\path_out_count\read(page @tsize)
+                if: text = 0
+                    c.fprintf(c.stderr "site_examples: cannot read %s\n" page)
+                    fail := 1
+                else:
+                    bytes :@byte (cast: (@byte) text)
+                    from :size_t zero
+                    if: tsize >= 3U && (cast: (size_t) bytes[0]) = 239U && (cast: (size_t) bytes[1U]) = 187U && (cast: (size_t) bytes[2U]) = 191U
+                        from := 3U
+                    # strict UTF-8, then the universal newlines of text mode (CR LF and a lone CR are LF)
+                    r :size_t from
+                    o :size_t zero
+                    while: r < tsize && fail = 0
+                        w :size_t Utf8\width(bytes tsize r)
+                        if: w = 0U
+                            c.fprintf(c.stderr "site_examples: %s is not UTF-8 at byte %zu\n" page r)
+                            fail := 1
+                        else:
+                            if: (cast: (size_t) bytes[r]) = 13U
+                                bytes[o] := (cast: (byte) 10)
+                                o := o + 1U
+                                r := r + 1U
+                                if: r < tsize && (cast: (size_t) bytes[r]) = 10U
+                                    r := r + 1U
+                            else:
+                                c.memmove(bytes + o bytes + r w)
+                                o := o + w
+                                r := r + w
+                    if: fail = 0 && rel = 0
+                        c.fprintf(c.stderr "site_examples: %s is not under the checkout\n" page)
+                        fail := 1
+                    if: fail = 0
+                        cursor :size_t zero
+                        line :size_t 1U
+                        first :size_t zero
+                        off :size_t zero
+                        blen :size_t zero
+                        lang :int 0
+                        closed :int 0
+                        named :int 0
+                        here_name :size_t zero
+                        while: fail = 0 && Fence\next(bytes o @cursor @line @first @off @blen @lang @closed) = 1
+                            if: lang = 1 && closed = 1
+                                if: named = 0
+                                    named := 1
+                                    here_name := nlen
+                                    rl :size_t c.strlen(rel)
+                                    names := Text\grow(names @ncap nlen + rl + 1U)
+                                    c.memcpy(names + nlen rel rl + 1U)
+                                    nlen := nlen + rl + 1U
+                                if: nblocks = rcap
+                                    rcap := rcap * 2U + 64U
+                                    nameat := (cast: (@size_t) c.realloc(nameat rcap * sizeof(size_t)))
+                                    begin := (cast: (@size_t) c.realloc(begin rcap * sizeof(size_t)))
+                                    if: nameat = 0 || begin = 0
+                                        return: 1
+                                nameat[nblocks] := here_name
+                                begin[nblocks] := first
+                                nblocks := nblocks + 1U
+                                if: made = 0
+                                    if: c.mkdtemp(work) = 0
+                                        c.fputs("site_examples: no folder under /tmp\n" c.stderr)
+                                        fail := 1
+                                    else:
+                                        made := 1
+                                if: fail = 0
+                                    path :[96]char
+                                    c.snprintf(@path[0] 96U "%s/f%06zu.lm2" work nblocks)
+                                    out :@c.FILE c.fopen(@path[0] "wb")
+                                    if: out = 0
+                                        c.fputs("site_examples: cannot write a block\n" c.stderr)
+                                        fail := 1
+                                    else:
+                                        if: c.fwrite(bytes + off 1U blen out) != blen || c.fclose(out) != 0
+                                            c.fputs("site_examples: cannot write a block\n" c.stderr)
+                                            fail := 1
+                                        pl :size_t c.strlen(@path[0])
+                                        argv := Text\grow(argv @acap alen + pl + 1U)
+                                        c.memcpy(argv + alen @path[0] pl + 1U)
+                                        alen := alen + pl + 1U
+                    sys.memory\address\free(text)
+            k2 := k2 + 1U
+        # one start of the checker over every block
+        status :int 0
+        code :int 0
+        outp :@char 0
+        outn :size_t zero
+        errp :@char 0
+        errn :size_t zero
+        reason :@char c.malloc(512U)
+        if: reason = 0
+            return: 1
+        reason[0] := '\0'
+        if: fail = 0 && nblocks > 0U
+            bl :size_t c.strlen(binary)
+            packed :@char c.malloc(bl + 1U + alen)
+            if: packed = 0
+                return: 1
+            c.memcpy(packed binary bl + 1U)
+            c.memcpy(packed + bl + 1U argv alen)
+            called :int c.lmx_command_call(nblocks + 1U packed bl + 1U + alen 0U 0 0U 0U 0 0U 0 0 0U 0 0U 0U @status @code @outp @outn @errp @errn reason 512U)
+            if: called != 0 || status = 5
+                c.fprintf(c.stderr "site_examples: the checker was not started: %s\n" reason)
+                fail := 1
+            c.free(packed)
+        if: made = 1
+            gone :size_t 1U
+            while: gone <= nblocks
+                old :[96]char
+                c.snprintf(@old[0] 96U "%s/f%06zu.lm2" work gone)
+                c.unlink(@old[0])
+                gone := gone + 1U
+            c.rmdir(work)
+        if: fail != 0
+            return: fail
+        if: nblocks = 0U
+            c.puts("examples of the site: 0 blocks, accepted 0, not written yet 0, refused 0")
+            return: 0
+        # what the checker said: «### NUMBER CODE», then the lines of that file; the first LINE:COLUMN: MESSAGE of them is kept
+        codes :@int (cast: (@int) c.calloc(nblocks + 1U sizeof(int)))
+        dline :@size_t (cast: (@size_t) c.calloc(nblocks + 1U sizeof(size_t)))
+        dat :@size_t (cast: (@size_t) c.calloc(nblocks + 1U sizeof(size_t)))
+        dlen :@size_t (cast: (@size_t) c.calloc(nblocks + 1U sizeof(size_t)))
+        dhas :@int (cast: (@int) c.calloc(nblocks + 1U sizeof(int)))
+        if: codes = 0 || dline = 0 || dat = 0 || dlen = 0 || dhas = 0
+            return: 1
+        results :size_t zero
+        ordered :int 1
+        ls :size_t zero
+        while: ls < outn
+            le :size_t ls
+            while: le < outn && outp[le] != '\n'
+                le := le + 1U
+            head :int 0
+            if: le - ls >= 7U && c.strncmp(outp + ls "### " 4U) = 0
+                p :size_t ls + 4U
+                number :size_t zero
+                nd :size_t zero
+                while: p < le && outp[p] >= '0' && outp[p] <= '9'
+                    number := number * 10U + (cast: (size_t) (outp[p] - '0'))
+                    nd := nd + 1U
+                    p := p + 1U
+                if: nd > 0U && p < le && outp[p] = ' '
+                    p := p + 1U
+                    sign :int 1
+                    if: p < le && outp[p] = '-'
+                        sign := -1
+                        p := p + 1U
+                    value :int 0
+                    cd :size_t zero
+                    while: p < le && outp[p] >= '0' && outp[p] <= '9'
+                        value := value * 10 + (outp[p] - '0')
+                        cd := cd + 1U
+                        p := p + 1U
+                    if: cd > 0U && p = le
+                        head := 1
+                        if: results >= nblocks || number != results + 1U
+                            ordered := 0
+                        if: results < nblocks
+                            codes[results] := sign * value
+                        results := results + 1U
+            if: head = 0 && results > 0U && results <= nblocks
+                e :size_t le
+                while: e > ls && outp[e - 1U] = '\r'
+                    e := e - 1U
+                slot :size_t results - 1U
+                if: dhas[slot] = 0 && !(e - ls >= 10U && c.strncmp(outp + ls "producer: " 10U) = 0)
+                    q :size_t ls
+                    first_number :size_t zero
+                    fd :size_t zero
+                    while: q < e && outp[q] >= '0' && outp[q] <= '9'
+                        first_number := first_number * 10U + (cast: (size_t) (outp[q] - '0'))
+                        fd := fd + 1U
+                        q := q + 1U
+                    if: fd > 0U && q < e && outp[q] = ':'
+                        q := q + 1U
+                        sd :size_t zero
+                        while: q < e && outp[q] >= '0' && outp[q] <= '9'
+                            sd := sd + 1U
+                            q := q + 1U
+                        if: sd > 0U && q + 1U < e && outp[q] = ':' && outp[q + 1U] = ' '
+                            dhas[slot] := 1
+                            dline[slot] := first_number
+                            dat[slot] := q + 2U
+                            dlen[slot] := e - (q + 2U)
+                        else:
+                            if: sd > 0U && q + 1U = e && outp[q] = ':'
+                                dhas[slot] := 0
+            ls := le + 1U
+        if: ordered = 0 || results != nblocks
+            said :@char errp
+            sn :size_t errn
+            if: errn = 0U
+                said := outp
+                sn := outn
+            clean :@char c.malloc(3U * sn + 1U)
+            if: clean = 0
+                return: 1
+            cn :size_t zero
+            if: sn > 0U
+                cn := Clean\utf8((cast: (@byte) said) sn clean)
+            # strip(), then the last 200 characters
+            a :size_t Scan\blank((cast: (@byte) clean) zero cn)
+            b :size_t a
+            q2 :size_t a
+            while: q2 < cn
+                w2 :size_t Utf8\width((cast: (@byte) clean) cn q2)
+                if: Space\has(Utf8\code((cast: (@byte) clean) cn q2)) = 0
+                    b := q2 + w2
+                q2 := q2 + w2
+            chars :size_t zero
+            q3 :size_t b
+            while: q3 > a && chars < 200U
+                q3 := q3 - 1U
+                while: q3 > a && ((cast: (size_t) clean[q3]) & 192U) = 128U
+                    q3 := q3 - 1U
+                chars := chars + 1U
+            tl :size_t b - q3
+            message := Text\grow(message @bcap tl + 160U)
+            returned :int code
+            if: status = 2
+                returned := -code
+            head_len :int c.snprintf(message bcap "the checker answered for %zu of %zu blocks, exit %d: " results nblocks returned)
+            c.memcpy(message + head_len clean + q3 tl)
+            message[(cast: (size_t) head_len) + tl] := '\0'
+            return: Not\run(message)
+        accepted :size_t zero
+        waiting :size_t zero
+        unavailable :size_t zero
+        nrefused :size_t zero
+        fcap :size_t zero
+        forms :@char 0
+        flen :size_t zero
+        nforms :size_t zero
+        fat :@size_t (cast: (@size_t) c.malloc(nblocks * sizeof(size_t)))
+        fcount :@size_t (cast: (@size_t) c.malloc(nblocks * sizeof(size_t)))
+        ucap :size_t zero
+        refused :@char 0
+        ulen :size_t zero
+        if: fat = 0 || fcount = 0
+            return: 1
+        i :size_t zero
+        while: i < nblocks
+            if: codes[i] = 0
+                accepted := accepted + 1U
+            else:
+                if: codes[i] = 2 || codes[i] = 3
+                    mn :size_t zero
+                    if: dhas[i] = 1
+                        mn := dlen[i]
+                    msg :@char c.malloc(3U * mn + 64U)
+                    if: msg = 0
+                        return: 1
+                    ml :size_t zero
+                    if: dhas[i] = 1
+                        if: mn > 0U
+                            ml := Clean\utf8((cast: (@byte) (outp + dat[i])) mn msg)
+                        msg[ml] := '\0'
+                    if: codes[i] = 2
+                        if: dhas[i] = 0
+                            c.snprintf(msg 64U "%s" "refused")
+                            ml := c.strlen(msg)
+                        at_line :size_t 1U
+                        if: dhas[i] = 1
+                            at_line := dline[i]
+                        nm :@char names + nameat[i]
+                        need :size_t ulen + c.strlen(nm) + ml + 64U
+                        refused := Text\grow(refused @ucap need)
+                        wrote :int c.snprintf(refused + ulen ucap - ulen "refused: %s:%ld: " nm ((cast: (long) begin[i]) + (cast: (long) at_line) - 1))
+                        ulen := ulen + (cast: (size_t) wrote)
+                        c.memcpy(refused + ulen msg ml)
+                        ulen := ulen + ml
+                        refused[ulen] := '\n'
+                        ulen := ulen + 1U
+                        nrefused := nrefused + 1U
+                    else:
+                        waiting := waiting + 1U
+                        if: dhas[i] = 0
+                            c.snprintf(msg 64U "%s" "form not written yet: unnamed form")
+                            ml := c.strlen(msg)
+                        skip :size_t zero
+                        if: ml >= 22U && c.strncmp(msg "form not written yet: " 22U) = 0
+                            skip := 22U
+                        kl :size_t ml - skip
+                        found :size_t nforms
+                        j :size_t zero
+                        while: j < nforms
+                            if: c.strlen(forms + fat[j]) = kl && c.memcmp(forms + fat[j] msg + skip kl) = 0
+                                found := j
+                            j := j + 1U
+                        if: found = nforms
+                            forms := Text\grow(forms @fcap flen + kl + 1U)
+                            c.memcpy(forms + flen msg + skip kl)
+                            forms[flen + kl] := '\0'
+                            fat[nforms] := flen
+                            fcount[nforms] := zero
+                            flen := flen + kl + 1U
+                            nforms := nforms + 1U
+                        fcount[found] := fcount[found] + 1U
+                    c.free(msg)
+                else:
+                    unavailable := unavailable + 1U
+            i := i + 1U
+        c.printf("examples of the site: %zu blocks, accepted %zu, not written yet %zu" nblocks accepted waiting)
+        if: nforms > 0U
+            c.fputs(" (by form: " c.stdout)
+            # the most frequent first, equal counts in the order of the form's bytes
+            done :size_t zero
+            while: done < nforms
+                best :size_t done
+                j2 :size_t done + 1U
+                while: j2 < nforms
+                    if: fcount[j2] > fcount[best] || (fcount[j2] = fcount[best] && c.strcmp(forms + fat[j2] forms + fat[best]) < 0)
+                        best := j2
+                    j2 := j2 + 1U
+                swap_at :size_t fat[done]
+                swap_count :size_t fcount[done]
+                fat[done] := fat[best]
+                fcount[done] := fcount[best]
+                fat[best] := swap_at
+                fcount[best] := swap_count
+                if: done > 0U
+                    c.fputs("; " c.stdout)
+                c.printf("%zu \"%s\"" fcount[done] (forms + fat[done]))
+                done := done + 1U
+            c.fputs(")" c.stdout)
+        c.printf(", refused %zu" nrefused)
+        if: unavailable > 0U
+            c.printf(", unavailable %zu" unavailable)
+        c.fputs("\n" c.stdout)
+        if: ulen > 0U
+            c.fwrite(refused 1U ulen c.stdout)
+        return: 0

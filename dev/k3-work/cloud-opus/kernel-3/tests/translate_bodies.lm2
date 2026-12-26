@@ -1,0 +1,51 @@
+# A selected Structure calls methods of the kernel that the running product was built without: the unit carries their bodies (kernel/unit.lm2, written), and the
+# machine code calls them there. The product must lack them, or the test says nothing: it asks its own tables first.
+TranslateBodies:
+    import: @layout
+    ShapeAsked:
+        x :int
+        return: int
+    Asked :: @ShapeAsked
+    lacks:
+        path :@char
+        return: int
+        one:
+            known :int NativeRows\bytes_count_to_int\known(path Memory\text\measure(path))
+            if: known != 0
+                Platform\text\line("the product holds this method, and the test asks nothing; choose another")
+                Platform\text\line(path)
+            return: known
+    ---
+    return: int
+    run:
+        if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\passed") != 0 || lacks\one("Clock\\size_t\\half") != 0 || lacks\one("Arena\\arena_address\\held_address") != 0
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n            return: (cast: (int) Clock\\deadline_now_to_size_t\\milliseconds((cast: (size_t) x) 3U))\n        held:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: x + Arena\\arena_address\\held_address(arena (cast: (@byte) arena\\root))\n    ---\nProbe\\asked\\left(1)\nProbe\\asked\\held(1)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        fault :int 0
+        # three methods, each calling the next
+        left :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\left", @fault)
+        if: left = 0 || fault != 0
+            return: 6
+        if: left(10) != 7 || left(3) != 0 || left(1) != 0
+            return: 7
+        # one that calls a method the product has
+        held :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\held", @fault)
+        if: held = 0 || fault != 0
+            return: 8
+        if: held(41) != 41 + Arena\arena_address_count\held(arena (cast: (@byte) arena\root) 1U)
+            return: 9
+        return: 0

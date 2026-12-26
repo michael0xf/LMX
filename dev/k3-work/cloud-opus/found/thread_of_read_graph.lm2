@@ -1,0 +1,40 @@
+# A FAULT OF THE KERNEL, found on 222 (80b4601155) with no machine code anywhere: a Thread is made of a branch of a graph that was read from a text while running, and a post
+# is sent to it. Exit 139: Thread\arena_lexical_result\lm_entry (kernel/thread.lm2) takes its places from Calls\lexical_graph\root of the Thread, by their places in the
+# graph of the product, and the root here is the graph of the text. Expected: 0. The row: thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	
+ReadThread:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    got :int 0
+    seen:
+        value :int
+        note:
+            ReadThread\got := value
+    return: int
+    turn:
+        ReadThread\turns := ReadThread\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: ReadThread\turns = 1
+            source :@char "A:\n    n :int 5\nWorker:\n    one:\n        x :int\n        return: int\n        add:\n            return: x + 1\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0 || length(graph) < 2U
+                return: 1
+            cells :@@ (cast: (@@) graph\storage)
+            branch :@KernelLmx (cast: (@KernelLmx) cells[1])
+            ReadThread\worker := sys.thread(branch)
+            asked :@ ReadThread\worker
+            if: asked = 0
+                return: 2
+            post:
+                ask:
+                    asked\one\add(6)
+                answer:
+                    ReadThread\seen\note
+        if: ReadThread\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: ReadThread\got != 7
+            return: 3
+        return: 0
+end: ReadThread

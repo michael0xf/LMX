@@ -1,0 +1,27 @@
+# A selected Structure with a module of the kernel's name (`Memory`), and a method of the kernel in the unit that calls the kernel's own `Memory`: a C name is made from the
+# path alone, so the two are one in the text of the unit, and the kernel's method would call the Structure's. sys.translate refuses the pair in words.
+TranslateSamePath:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Memory:\n    count_size:\n        count :size_t\n        size :size_t\n        return: @\n        allocate:\n            return: 0\nProbe:\n    import: @layout\n    return: int\n    run:\n        mine :@ Memory\\count_size\\allocate(1U 1U)\n        made :@ sys\\memory\\count_size\\allocate(1U 1U)\n        return: (cast: (int) (mine = 0)) * 10 + (cast: (int) (made != 0))\nProbe\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) = 0U
+            Platform\text\line("both methods of one path are in the unit")
+            return: 4
+        items :@@ (cast: (@@) answer\errors\storage)
+        row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+        said :@char Tool\word\text(row\rule)
+        expected :@char "a method of the translated Structure has the path of a method of the kernel"
+        if: Memory\text\measure(said) >= Memory\text\measure(expected) && Memory\left_right_count\compare(said expected Memory\text\measure(expected)) = 0
+            return: 0
+        Platform\text\line(said)
+        return: 5

@@ -294,6 +294,8 @@ MixRoute:
         return: @char
         serve:
             job\recorded := 0
+            if: MixJournal\State\replay = 0
+                MixJournal\State\stamp := MixPresence.clock\now()
             args :@c.cJSON (cast: (@c.cJSON) job\parameters)
             peer :@char s\peer
             via :@char MixWire.string\read(args "_via")

@@ -1,0 +1,18 @@
+FxType:
+    import: @layout
+    T :lmx
+    value :T
+    return: lmx
+    get:
+        return: type(value)
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :int 3
+        b :int
+        c :double 3.0
+        first :lmx FxType\get(a)
+        second :lmx type(b)
+        third :lmx FxType\get(c)
+        return: first = second && first != third

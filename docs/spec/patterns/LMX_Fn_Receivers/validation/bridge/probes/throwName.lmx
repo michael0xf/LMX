@@ -1,0 +1,13 @@
+Relay:
+    name :[]char
+    raise:
+        throws: Stop
+        throw: name()
+Probe:
+    return: int
+    run:
+        Relay\raise("Stop")
+        catch:
+            Stop:
+                return: 1
+        return: 0

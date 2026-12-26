@@ -1,0 +1,33 @@
+Sample:
+    x :int 7
+    y :double 8.0
+FxCells:
+    import: @layout
+    source :@
+    return: int
+    count:
+        node :lmx (cast: (lmx) source)
+        return: (cast: (int) length(node))
+FxParent:
+    import: @layout
+    source :@
+    return: lmx
+    get:
+        node :lmx (cast: (lmx) source)
+        return: parent(node)
+FxCell:
+    source :@
+    index :int
+    return: @
+    get:
+        node :lmx (cast: (lmx) source)
+        return: node[index]
+Probe:
+    return: int
+    run:
+        n :int FxCells\count(@Sample)
+        if: n < 2
+            return: 0
+        first :@ FxCell\get(@Sample 0)
+        second :@ FxCell\get(@Sample 1)
+        return: 10 * n + (FxParent\get(@Sample) != 0) * (first != second)

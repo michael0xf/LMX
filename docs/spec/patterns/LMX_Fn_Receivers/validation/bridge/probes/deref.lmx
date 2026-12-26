@@ -1,0 +1,8 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :int 7
+        p :@ @a
+        t :lmx type(p@)
+        return: t != 0

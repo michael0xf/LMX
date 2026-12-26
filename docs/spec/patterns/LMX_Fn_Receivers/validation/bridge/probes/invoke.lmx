@@ -1,0 +1,12 @@
+Sample:
+    x :int
+    y :int
+    return: int
+    add:
+        return: x + y
+Probe:
+    import: @layout
+    return: int
+    run:
+        method :@ @(Sample\add)
+        return: method(5 7)

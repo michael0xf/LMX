@@ -1,0 +1,10 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        x :int 4
+        y :int 9
+        a :[]@ [@x @y]
+        source :@[]@ @a
+        source@[0] := @y
+        return: a[0] = @y

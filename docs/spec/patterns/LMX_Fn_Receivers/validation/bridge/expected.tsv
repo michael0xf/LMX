@@ -1,0 +1,16 @@
+# name	Tool 218 + TinyCC	LM3 218
+graph	run 21	lm3 0 21
+types	run 1	lm3 0 1
+word	run 4	lm3 0 4
+shape	run 0	lm3 0 0
+refs	run 1	lm3 0 1
+depth	run 1	lm3 0 1
+declaration	tool 15 A name whose TYPE is not known here is not written yet. y	lm3 1 a place of this TYPE is not interpreted yet: T
+throwName	tool 11 throw: of a failure that the throws of the method does not declare name	lm3 1 a failure that no caller handles left the method that was started
+owner	cc 1 error: assignment from incompatible pointer type	lm3 0 4
+deref	tool 15 the TYPE of a value that is no Array, as a value p	lm3 0 1
+observe	tool 15 A call of a method reached through a path is not written yet. satisfies	lm3 1 a call of what is not one method of the program is not interpreted yet
+invoke	tool 15 an operation whose operands only a conversion joins method	lm3 1 the running program holds no machine code of a method whose address is taken as `@`: add
+indirect	tool 15 A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet. source	lm3 1 a target of this form is not interpreted yet
+dense	tool 15 an operation whose operands only a conversion joins var[]	lm3 1 a call of what is not one method of the program is not interpreted yet
+rename	tool 11 the sys operations are not written in this slice (section 7l)	lm3 1 a target of this form is not interpreted yet

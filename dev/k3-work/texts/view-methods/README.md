@@ -18,3 +18,9 @@ To be looked at first: how `differs` walks a cell that is a group; whether a hid
 ## Step 1 (26 December, by a kernel of one step; no generations yet)
 
 `of_type` answers a Structure that holds groups of methods beside its data; a method, a group with inputs and a `return:`, and a signature are none, as before. `differs`: a cell that is a method, or holds one, is equal to itself only. view_reads 56, view_stores 88, view_handed 56, view_other_method: words. The other side, a CANDIDATE with code where the Model has none, is tier 1, coder's.
+
+## Step 3, its exact part, over 220 (26 December, by a kernel of one step)
+
+`p\addition\add(3 4)` where the method takes nothing of the Structure it stands in: the Model's function is called directly, which is exact for whatever the place may hold (tiers 0 and 1). view_call 34, _named 49, _deep 7, _handed 52. A method that needs a place of its Structure (by its bare name, by a leading `\`, or through another method of the Structure): 15 by words, never the Model's place. A place or a method's address behind the pointer: 15 by words.
+How it is told: the text of the method names no callable of the Structures from its group up to the Model and has no path with a leading `\` (`apart`), and the call hands no actual beside its inputs, its mask and the places of its failures (`taken`): a hidden place would be one more.
+Next: the PLACES of the occurrence, read through p and handed as the hidden actuals; then the interpreter; copy and merge.

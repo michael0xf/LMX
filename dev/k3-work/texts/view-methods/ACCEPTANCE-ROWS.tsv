@@ -2,3 +2,12 @@ view_reads	view_reads.lm2	ViewReads\run	56	fields before and after a group of me
 view_stores	view_stores.lm2	ViewStores\run	88	a store through the pointer
 view_handed	view_handed.lm2	ViewHanded\run	56	the pointer is an input
 view_other_method	view_other_method.lm2	ViewOtherMethod\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a method of another body is another layout
+view_call	view_call.lm2	ViewCall\run	34	a method inside the Structure that a pointer points at
+view_call_named	view_call_named.lm2	ViewCallNamed\run	49	named actuals, and a field beside the call
+view_call_deep	view_call_deep.lm2	ViewCallDeep\run	7	a group inside a group
+view_call_handed	view_call_handed.lm2	ViewCallHanded\run	52	the pointer is an input, the actual is read through it
+view_call_own	view_call_own.lm2	ViewCallOwn\run	refused:15 a method behind a pointer that uses its own Structure	the method reads a place of its Structure by its name: the place of the Structure behind the pointer, not handed yet
+view_call_scope	view_call_scope.lm2	ViewCallScope\run	refused:15 a method behind a pointer that uses its own Structure	the same by a leading backslash
+view_call_sibling	view_call_sibling.lm2	ViewCallSibling\run	refused:15 a method behind a pointer that uses its own Structure	the method calls another method of its Structure
+view_group_place	view_group_place.lm2	ViewGroupPlace\run	refused:15 a place of a group of methods behind a pointer to its Structure	an input of a group behind the pointer is no place to read
+view_method_named	view_method_named.lm2	ViewMethodNamed\run	refused:15 a place of a group of methods behind a pointer to its Structure	the address of a method behind the pointer

@@ -1,0 +1,12 @@
+Box:
+    value :int
+    return: int
+    get:
+        L2:
+            t :int
+            t := value * 3
+            return: t
+Probe:
+    return: int
+    run:
+        return: Box\get(21)

@@ -1,0 +1,7 @@
+prototype:
+    L2:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: 5

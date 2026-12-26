@@ -590,11 +590,11 @@ MapBytesParseLittleEndian:
         return: result
 
 MapBytesHash:
-    bytes :@
+    bytes :@MapBytesModel
     return: int
     hash:
         throws: copy(@MapThrows)
-        value :i64 0
+        value :int64_t 0
         i :int 0
         while: i < bytes\count
             digit :int MapBytes\getSigned(bytes, i)

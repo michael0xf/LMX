@@ -332,15 +332,25 @@ MapStorageMoveAnchor:
         cursor\registered := 1
         return: cursor
 
+# Only moveAnchor publishes cursors in this vector. Read a live link,
+# not a copy of the vector. The caller already checked the index.
+MapAnchorAt:
+    leaf :@MapNodeModel
+    i :int
+    return: @MapCursorModel
+    read:
+        links :lmx leaf\anchors
+        return: (cast: (@MapCursorModel) links[i])
+
 MapAnchorsSplit:
-    leaf :@
+    leaf :@MapNodeModel
     sibling :@
     at :int
     move:
         throws: copy(@MapThrows)
         i :int 0
         while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
+            cursor :@MapCursorModel MapAnchorAt\read(leaf i)
             if: cursor\slot > at || (cursor\slot = at && cursor\bias != 0)
                 MapStorage\moveAnchor(cursor, sibling, cursor\slot - at)
             else:
@@ -373,7 +383,7 @@ MapStorageSplitLeaf:
 
 MapStorageBoundary:
     left :@
-    right :@
+    right :@MapNodeModel
     return: @
     boundary:
         throws: copy(@MapThrows)
@@ -381,7 +391,7 @@ MapStorageBoundary:
             return: right
         i :int 0
         while: i < length(right\anchors)
-            cursor :@ right\anchors[i]
+            cursor :@MapCursorModel MapAnchorAt\read(right i)
             if: cursor\slot = 0 && cursor\bias = 0
                 MapStorage\moveAnchor(cursor, left, length(left\slots))
             else:
@@ -390,7 +400,7 @@ MapStorageBoundary:
         return: right
 
 MapStorageDropEmpty:
-    leaf :@
+    leaf :@MapNodeModel
     return: @
     dropEmpty:
         throws: copy(@MapThrows)
@@ -406,7 +416,7 @@ MapStorageDropEmpty:
         if: destination = MapNil
             return: leaf
         while: length(leaf\anchors) > 0
-            MapStorage\moveAnchor(leaf\anchors[0], destination, slot)
+            MapStorage\moveAnchor(MapAnchorAt\read(leaf 0), destination, slot)
         previous :@ leaf\prev
         next :@ leaf\next
         if: previous != MapNil
@@ -548,23 +558,23 @@ MapTreeAcknowledge:
         return: amount
 
 MapAnchorsInserted:
-    leaf :@
+    leaf :@MapNodeModel
     slot :int
     shift:
         i :int 0
         while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
+            cursor :@MapCursorModel MapAnchorAt\read(leaf i)
             if: cursor\slot > slot || (cursor\slot = slot && cursor\bias != 0)
                 cursor\slot += 1
             i += 1
 
 MapAnchorsErased:
-    leaf :@
+    leaf :@MapNodeModel
     slot :int
     shift:
         i :int 0
         while: i < length(leaf\anchors)
-            cursor :@ leaf\anchors[i]
+            cursor :@MapCursorModel MapAnchorAt\read(leaf i)
             if: cursor\slot > slot
                 cursor\slot -= 1
             i += 1
@@ -743,12 +753,14 @@ MapTreeSplitBunch:
         right\prev := MapNil
         current :@ right
         while: current != MapNil
-            current\document := target
+            page :@MapNodeModel (cast: (@MapNodeModel) current)
+            page\document := target
             i :int 0
-            while: i < length(current\anchors)
-                current\anchors[i]\document := target
+            while: i < length(page\anchors)
+                cursor :@MapCursorModel MapAnchorAt\read(page i)
+                cursor\document := target
                 i += 1
-            current := current\next
+            current := page\next
         MapStorage\record(document, 3, position, position + moved, position, MapVector\create(), MapVector\create())
         MapTree\commit(document)
         return: target

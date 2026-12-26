@@ -9,7 +9,10 @@ MapValueSame:
         throws: copy(@MapThrows)
         if: left = right
             return: 1
-        if: left = MapNil || right = MapNil || type@(left) != type@(right)
+        # Reference identity above also covers two absent values.
+        if: left = MapNil || right = MapNil
+            return: 0
+        if: type@(left) != type@(right)
             return: 0
         text :[]char ""
         if: type@(left) = type(text)

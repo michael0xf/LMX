@@ -6,7 +6,12 @@
 MapThrows:
     MapFailure
 
-const: MapNil :@ (independent(immutable((absent :int 1))))
+# One marker per owner. Only its identity matters, never the integer inside.
+# Snapshots carry presence bits. The receiving owner uses its own marker.
+MapAbsent:
+    absent :int 1
+
+const: MapNil :@ @MapAbsent
 
 # Each call owns its value formal. Returning its address retains that local
 # record by the ordinary return/lifetime rule; no record operator is needed.
@@ -55,7 +60,8 @@ MapNodeModel:
     document :@ MapNil
     parent :@ MapNil
     slots :@ MapNil
-    anchors :@ MapNil
+    # newNode installs a fresh vector before exposing the page.
+    anchors :@[]@ 0
     prev :@ MapNil
     next :@ MapNil
 

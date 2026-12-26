@@ -350,11 +350,3 @@ MapTreeErase:
             MapStorageDropEmpty\dropEmpty(leaf)
             doc\dirty := 1
             n -= 1
-MapAnchorAt:
-    import: @MapTypes
-    leaf :@Page
-    i :int
-    return: @Anchor
-    read:
-        links :@@ leaf\anchors
-        return: (cast: (@Anchor) links[i])

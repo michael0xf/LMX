@@ -41,14 +41,16 @@ MapTagCutPrepare:
         throws: copy(@MapThrows)
         if: position < 0 || position > MapTree\length(document) || document\txDepth != 0
             throw: MapFailure("metadata cut position")
-        page :@ document\first
-        while: page != MapNil
+        current :@ document\first
+        while: current != MapNil
+            page :@MapNodeModel (cast: (@MapNodeModel) current)
             c :int 0
             while: c < MapVector\size(page\anchors)
-                if: page\anchors[c]\parserNode != MapNil
+                cursor :@MapCursorModel MapAnchorAt\read(page c)
+                if: cursor\parserNode != MapNil
                     throw: MapFailure("detach/rebuild P0 binding before cutting document ownership")
                 c += 1
-            page := page\next
+            current := page\next
         plan :@ (merge(@MapCutAdmission, ()))
         plan\documentId := document\id
         plan\revision := document\revision

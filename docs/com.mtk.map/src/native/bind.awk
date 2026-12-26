@@ -2,7 +2,7 @@
 # Input is the library itself. No cursor or editing algorithm lives here.
 # Pointers, lengths and preallocated records are the ABI of pages.lm2.
 BEGIN {
-    split("MapThrows MapSizeSum MapTreeAllocateId MapTreeLength MapStorageLocate MapStorageMoveAnchor MapStorageBoundary MapAnchorsSplit MapStorageDropEmpty MapAnchorsInserted MapAnchorsErased MapCursorPrepare MapCursorCreate MapCursorMove MapCursorCheck MapCursorPosition MapCursorAddress MapCursorRelease MapOwnerApply", a)
+    split("MapThrows MapSizeSum MapTreeAllocateId MapTreeLength MapStorageLocate MapStorageMoveAnchor MapStorageBoundary MapAnchorAt MapAnchorsSplit MapStorageDropEmpty MapAnchorsInserted MapAnchorsErased MapCursorPrepare MapCursorCreate MapCursorMove MapCursorCheck MapCursorPosition MapCursorAddress MapCursorRelease MapOwnerApply", a)
     for (i in a) want[a[i]]=1
     split("document Doc scope Doc leaf Page sibling Page destination Page next Page previous Page tail Page left Page right Page cursor Anchor bounds Bounds owner Doc request Edit values Edit location Place last Place receipt Receipt",a)
     for (i=1;i<=length(a);i+=2) type[a[i]]=a[i+1]
@@ -45,9 +45,9 @@ BEGIN {
     sub(/MapVector\\removeValue\(previous\\anchors,/,"MapRemove\\removeValue(previous,")
     sub(/MapVector\\removeValue\(leaf\\anchors,/,"MapRemove\\removeValue(leaf,")
     gsub(/length\(destination\\slots\)/,"destination\\used")
-    gsub(/leaf\\anchors\[i\]/,"MapAnchorAt\\read(leaf i)")
-    gsub(/right\\anchors\[i\]/,"MapAnchorAt\\read(right i)")
-    gsub(/leaf\\anchors\[0\]/,"MapAnchorAt\\read(leaf 0)")
+    gsub(/@MapNodeModel/, "@Page")
+    gsub(/@MapCursorModel/, "@Anchor")
+    if (block=="MapAnchorAt") sub(/:lmx/, ":@@")
     # Direct calls replace the generic facade's untyped method references.
     while (match($0, /Map(Cursor|Vector|Storage|Tree|Size|Tag)\\[a-z][a-zA-Z]*\(/)) {
         text=substr($0,RSTART,RLENGTH)

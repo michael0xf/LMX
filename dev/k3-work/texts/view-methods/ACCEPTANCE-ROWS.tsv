@@ -15,3 +15,4 @@ view_own_store	view_own_store.lm2	ViewOwnStore\run	87	a store of the method into
 view_own_deep	view_own_deep.lm2	ViewOwnDeep\run	135	places of two owners, from a group inside a group
 view_own_nested	view_own_nested.lm2	ViewOwnNested\run	16	calls behind a pointer among the actuals of one another
 view_own_handed	view_own_handed.lm2	ViewOwnHanded\run	6	the pointer is an input, the place was changed before the call
+view_own_copy	view_own_copy.lm2	ViewOwnCopy\run	15	the prototype and a copy of it through one method: the fields are those of the Structure the pointer holds

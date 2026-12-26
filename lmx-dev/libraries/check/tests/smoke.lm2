@@ -39,6 +39,14 @@ LiveSmoke:
                 return: 9
             if: check.send\line(0 "") = 0 || LiveSmoke.expect\line(0 "") = 0 || check.child\finish(0) = 0
                 return: 10
+            # More than a normal pipe's capacity, below the argument size limit.
+            body :[98305]char
+            c.memset(@body[0] 'x' 98304U)
+            body[98304] := 0
+            if: c.cJSON_AddStringToObject(env "TAIL" @body[0]) = 0
+                return: 12
+            if: check.program\start(0 "/usr/bin/env" env) = 0 || check.child\finish(0) = 0
+                return: 13
             c.cJSON_Delete(env)
             return: 0
         check:

@@ -183,6 +183,7 @@ ProcessLive:
             deadline :uint64_t sys.platform\uint64_t\read() + 15000U
             pid :int Slots\pid[slot]
             status :int 0
+            tail :[32768]char
             while: 1
                 rc :int c.waitpid(pid @status c.WNOHANG)
                 if: rc = pid
@@ -197,6 +198,10 @@ ProcessLive:
                 now :uint64_t sys.platform\uint64_t\read()
                 if: now = 0U || now >= deadline
                     break
+                # After finish no caller reads this channel. Drain one nonblocking
+                # chunk per turn so the final flush cannot stall on a full pipe.
+                if: c.read(Slots\output[slot] @tail[0] 32768U) > 0
+                    continue
                 c.poll(0 0U 10)
             ProcessLive.child\kill(slot)
             return: ProcessLive.fail\report(slot "child did not finish within 15 seconds")

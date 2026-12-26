@@ -1,0 +1,3 @@
+admit_array_model	admit_array_model.lm2	AdmitArrayModel\run	0	`@[]Model` given `@xs`: read, write and length through it
+admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	`xs` without `@` to `@[]Model`
+interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements

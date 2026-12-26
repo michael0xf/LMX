@@ -9,9 +9,18 @@ def sub(old,new):
     global s
     assert s.count(old)==1,(s.count(old),old[:80])
     s=s.replace(old,new)
-sub('''            holds_data:
+# the older version of this script asked the question where the path is typed, before the count of the fields of a Structure assigned whole (opus): it goes
+older="""                # a path that ends at a Structure of data is no value, as its single name is none; its address is written `@(A\\B)` (`@A\\B` is `(@A)\\B`, the Structure itself)
+                if: outcome = 0 && out\\container != 0 && state\\flat != 0 && Walk\\state_holder_to_int\\declared_data(state out\\container) != 0
+                    outcome := Walk\\state_rule_to_int\\refuse(state "a named block that has no value stands where a value is due; for the address of a Structure write @(path)")
+                    out\\container := 0
+"""
+if older in s:
+    sub(older,'')
+if 'declared_data:' not in s:
+    sub("""            holds_data:
                 cells :@@ (cast: (@@) holder\\storage)
-''','''            declared_data:
+""","""            declared_data:
                 # every cell declares a field: no statement, so no method
                 declared_cells :@@ (cast: (@@) holder\\storage)
                 declared_at :size_t 0U
@@ -27,16 +36,14 @@ sub('''            holds_data:
                 return: fields_found
             holds_data:
                 cells :@@ (cast: (@@) holder\\storage)
-''')
-sub('''                current :@KernelLmx state\\pathtype
-                if: outcome = 0 && out\\container != 0
-                    # a path that names a method''','''                # a path that ends at a Structure of data is no value, as its single name is none; its address is written `@(A\\B)` (`@A\\B` is `(@A)\\B`, the Structure itself)
-                if: outcome = 0 && out\\container != 0 && state\\flat != 0 && Walk\\state_holder_to_int\\declared_data(state out\\container) != 0
-                    outcome := Walk\\state_rule_to_int\\refuse(state "a named block that has no value stands where a value is due; for the address of a Structure write @(path)")
-                    out\\container := 0
-                current :@KernelLmx state\\pathtype
-                if: outcome = 0 && out\\container != 0
-                    # a path that names a method''')
+""")
+# a path that would be written as the address of a C function and names a Structure of data is refused where it is written (`@A\\B` is `(@A)\\B`, the Structure itself; its address is `@(A\\B)`)
+if 'graph_cell\\method_ref) != 0' not in s:
+    mark="""                    if: graph_outcome = 0 && graph_cell\\method_ref != 0 && graph_cell\\method_hidden != 0 && Walk\\state_slot_to_int_handed\\on(state slot) = 0
+"""
+    sub(mark,"""                    if: graph_outcome = 0 && graph_cell\\method_ref != 0 && Walk\\state_holder_to_int\\declared_data(state graph_cell\\method_ref) != 0
+                        return: Walk\\state_rule_to_int\\refuse(state "a named block that has no value stands where a value is due; for the address of a Structure write @(path)")
+"""+mark)
 p.write_bytes(s.replace('\n',nl).encode('utf-8'))
 print('applied pathvalue')
 # the programs and the rows

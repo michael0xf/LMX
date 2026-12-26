@@ -474,3 +474,123 @@ edit('interpreter.lm2',[('''        # the machine code of a method of the source
                     return: 0
                 return: row\\entry
 ''')])
+# STEP 5: THE INTERPRETER
+edit('builder.lm2',[('''                    arena\\aimed_methods := (cast: (@) link)
+                    slot@ := (cast: (@) method_record)
+''','''                    arena\\aimed_methods := (cast: (@) link)
+                    slot@ := (cast: (@) method_record)
+                    # the method written in the declaration stays known by the field's record, whatever is stored there later: its inputs give the labels of a call (CALL-THROUGH-A-FIELD-20261225.md)
+                    written_in :@KernelLmx Graph\\arena_parent_count\\create(arena 0 1U)
+                    field_name :@KernelLmx Names\\arena_bytes_count\\intern(arena "field" 5U)
+                    if: written_in = 0 || field_name = 0
+                        return: 1
+                    written_cells :@@ (cast: (@@) written_in\\storage)
+                    written_cells[0] := (cast: (@) Records\\arena_description_source\\write(arena Types\\arena_to_ref_lmx\\pointer(arena) (cast: (@) @method_at)))
+                    if: written_cells[0] = 0 || Names\\arena_slot_record\\rename(arena written_cells field_name) != 0 || Tables\\arena_key_value\\native(arena (cast: (@) method_record) written_in) != 0
+                        return: 1
+''')])
+edit('native_rows.lm2',[('''        address_to_int:
+            address :@
+            return: int
+            # A CALL THROUGH A FIELD''','''        arena_address_to_ref_lmx:
+            arena :@KernelArena
+            address :@
+            return: @KernelLmx
+            # the method written in the declaration of the field whose record stands at address; 0 where it is no such record
+            declared:
+                row :@KernelLmx Tables\\arena_key\\native(arena address)
+                if: row = 0 || Records\\value\\type_of((cast: (@byte) row)) != Types\\arena_to_ref_lmx\\structure(arena) || length(row) != 1U
+                    return: 0
+                cells :@@ (cast: (@@) row\\storage)
+                label :@KernelLmx Names\\arena_slot\\lookup(arena cells)
+                if: label = 0 || Printer\\arena_name_word\\equals(arena label "field") = 0
+                    return: 0
+                return: (cast: (@KernelLmx) ((cast: (@@) cells[0]))[0])
+            # the method whose machine code stands at address: the row that holds it, and the method that this row is bound to; 0 where the program has no such row
+            coded:
+                kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+                total :size_t kernel_count + ((cast: (@size_t) c.lm_program_row_count))@
+                at :size_t 0U
+                found :size_t total
+                while: at < total && found = total
+                    row :@c.lm_native_row kernel + at
+                    if: at >= kernel_count
+                        row := program + (at - kernel_count)
+                    if: (cast: (@) row\\entry) = address || (cast: (@) row\\address) = address
+                        found := at
+                    at := at + 1U
+                if: found = total || arena = 0 || arena\\root = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
+                bound :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
+                while: bound != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) bound\\storage)
+                    held :@KernelLmx (cast: (@KernelLmx) fields\\value)
+                    if: held != 0 && length(held) = 1U && held\\storage != 0
+                        cells :@@ (cast: (@@) held\\storage)
+                        label :@KernelLmx Names\\arena_slot\\lookup(arena cells)
+                        if: label != 0 && Printer\\arena_name_word\\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
+                            return: (cast: (@KernelLmx) (fields\\key)@)
+                    bound := (cast: (@KernelLmx) (fields\\next)@)
+                return: 0
+        ---
+        address_to_int:
+            address :@
+            return: int
+            # A CALL THROUGH A FIELD''')])
+edit('interpreter.lm2',[('''                    if: base != 0 && counted_call = 0
+                        callee := Interpreter\\state_base_name_to_ref_lmx\\stepped(state base Names\\arena_slot\\lookup(arena steps + length(holder) - 1U))
+''','''                    if: base != 0 && counted_call = 0
+                        callee := Interpreter\\state_base_name_to_ref_lmx\\stepped(state base Names\\arena_slot\\lookup(arena steps + length(holder) - 1U))
+                    # A FIELD THAT HOLDS THE ADDRESS OF A METHOD, `Model\\f(args)`: what it holds now is called, the labels are those of the method written in its declaration
+                    # (CALL-THROUGH-A-FIELD-20261225.md). The address is the machine code of the method, or its node where the program has none
+                    if: callee = 0 && base != 0 && counted_call = 0
+                        field_name :@KernelLmx Names\\arena_slot\\lookup(arena steps + length(holder) - 1U)
+                        field_cells :@@ (cast: (@@) base\\storage)
+                        field_at :size_t 0U
+                        place :@@ 0
+                        while: field_at < length(base) && place = 0
+                            if: Names\\arena_slot\\lookup(arena field_cells + field_at) = field_name && Printer\\arena_place\\field(arena field_cells + field_at) = Printer\\field\\record
+                                place := field_cells + field_at
+                            field_at := field_at + 1U
+                        if: place != 0 && Records\\value\\type_of((cast: (@byte) place@)) = Types\\arena_to_ref_lmx\\pointer(arena)
+                            address :@byte (cast: (@byte) ((cast: (@@) place@))[0])
+                            declared :@KernelLmx NativeRows\\arena_address_to_ref_lmx\\declared(arena place@)
+                            if: address = 0
+                                return: Interpreter\\state_rule_to_int\\refuse(state "a call through a field that holds no method")
+                            if: Arena\\arena_address\\held_value(arena address) != 0
+                                if: Records\\value\\type_of(address) = Types\\arena_to_ref_lmx\\structure(arena)
+                                    callee := (cast: (@KernelLmx) address)
+                            else:
+                                if: declared != 0 && Interpreter\\arena_method_to_ref\\fielded(arena declared) = (cast: (@) address)
+                                    callee := declared
+                                else:
+                                    callee := NativeRows\\arena_address_to_ref_lmx\\coded(arena (cast: (@) address))
+                                    if: callee = 0
+                                        return: Interpreter\\state_rule_to_int\\refuse(state "a call through a field of machine code that is no method of this program is not interpreted yet")
+                            if: callee != 0 && callee\\parent != 0
+                                field_labels :@KernelLmx 0
+                                if: declared != 0
+                                    field_labels := declared\\parent
+                                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state callee actuals field_labels)
+''')])
+edit('interpreter.lm2',[('''                    address :uintptr_t (cast: (uintptr_t) value\\magnitude)
+                    lost :longlong Interpreter\\state_type_value_to_longlong\\bare(state type value)
+                    if: lost = -1LL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+''','''                    address :uintptr_t (cast: (uintptr_t) value\\magnitude)
+                    # a field declared with the address of a method takes another one: its machine code, or its node where the program has none, which a call through the field asks for
+                    if: address != 0U && NativeRows\\arena_address_to_ref_lmx\\declared(arena (cast: (@) record)) != 0
+                        given_method :@byte (cast: (@byte) address)
+                        if: Arena\\arena_address\\held_value(arena given_method) != 0 && Records\\value\\type_of(given_method) = Types\\arena_to_ref_lmx\\structure(arena)
+                            its_code :@ Interpreter\\arena_method_to_ref\\fielded(arena (cast: (@KernelLmx) given_method))
+                            if: its_code != 0
+                                address := (cast: (uintptr_t) its_code)
+                            Memory\\destination_source_count\\copy(record, (cast: (@byte) @address), sizeof(@))
+                            return: Interpreter\\flows\\next
+                    lost :longlong Interpreter\\state_type_value_to_longlong\\bare(state type value)
+                    if: lost = -1LL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
+''')])

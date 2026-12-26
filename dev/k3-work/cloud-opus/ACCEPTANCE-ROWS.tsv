@@ -1,3 +1,7 @@
 translate_spelled	translate_spelled.lm2	TranslateSpelled\run	0	packages: sljit; sys.translate while running: a record that only the header of a reached method spells is declared in the unit
 sljit_said	sljit_said.lm2	SljitSaid\run	0	packages: sljit; SLJIT: a form that is not written is refused by its name and the method, one row for each method
 sljit_unit_ops	sljit_unit_ops.lm2	SljitUnitOps\run	0	packages: sljit; sys.translate: reals, conversions, division, shifts by a value and pointer sums, C and machine code bit for bit over every pair of edges
+sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the place of every field of every record of the kernel, counted for a unit, is the one C gives it
+translate_bodies	translate_bodies.lm2	TranslateBodies\run	0	packages: sljit; sys.translate: a method of the kernel that the product was built without goes into the unit with its body, and the machine code calls it there
+translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an answer of a post in a Structure that stands in no tree of the Thread is refused in words
+translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translate: a method of the selected Structure and a method of the kernel of one path, both reached, are refused in words

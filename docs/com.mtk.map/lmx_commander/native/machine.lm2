@@ -16,6 +16,97 @@ NcMachine:
                 c.cJSON_Delete(req)
                 return: 0
             return: req
+    # The operation keeps its original side and both of its paths.
+    # Paint the user's focus independently. Never dispatch another wire
+    # call or mutate an outstanding plan from inside the pipe pump.
+    wait:
+        return: int
+        draw:
+            side :int State\side
+            if: State\waitSide >= 0
+                State\side := State\waitSide
+            result :int NcWindow.surface\draw()
+            State\side := side
+            return: result
+        finish:
+            changed :int 0
+            State\waitSince := 0U
+            if: State\interrupted
+                if: State\machineJob
+                    consent\press(27)
+                State\interrupted := 0
+                State\note := "Cancelled. Check both panels with Ctrl+R."
+                changed := 1
+            # A confirmation always needs a fresh key after its prompt.
+            if: State\phase = 1 || State\phase = 3
+                c.nm_discard_keys()
+            if: State\waitSide >= 0 && State\phase = 0
+                if: State\reader = 0 && State\inputMode = 0
+                    State\side := State\waitSide
+                State\waitSide := -1
+                changed := 1
+            return: changed
+    waiting:
+        k :int
+        return: int
+        press:
+            if: k < 0 || k = 27 || k = 3
+                if: k < 0
+                    State\quit := 1
+                c.nm_discard_keys()
+                State\interrupted := 1
+                if: NcShared\State\phase
+                    NcShared.exchange\lost()
+                return: 1
+            if: k = 1201
+                NcSessions.fit\resize(NcConsole.device\height() - 1 NcConsole.device\width())
+                return: 1
+            if: State\shown && State\reader = 0 && State\popup = 0 && State\inputMode = 0
+                if: k = 9 || k = 1412
+                    c.nm_discard_keys()
+                    if: State\waitSide < 0
+                        State\waitSide := State\side
+                    State\waitSide := 1 - State\waitSide
+                    return: 1
+                other :int 1 - State\side
+                if: State\polling
+                    second :@Page NcWindow.side\get(1)
+                    other := (second\mode != 13)
+                    if: State\waitSide < 0
+                        State\waitSide := State\side
+                peer :@Page NcWindow.side\get(other)
+                if: k = 1202 && State\full = 0
+                    x :int NcConsole.device\mouseX()
+                    y :int NcConsole.device\mouseY()
+                    if: x >= peer\x && x < peer\x + peer\w && y >= peer\y && y < peer\y + peer\h
+                        c.nm_discard_keys()
+                        State\waitSide := other
+                        n :int y - peer\y - 1 + peer\top
+                        if: peer\mode != 13 && n >= peer\top && n < peer\count && y < peer\y + peer\h - 1
+                            peer\focus := n
+                    return: 1
+                if: State\waitSide = other
+                    if: k >= 1101 && k <= 1106
+                        return: NcWindow.shift\move(peer k - 1100)
+                    if: k = 1203 || k = 1204
+                        return: NcWindow.shift\move(peer k - 1196)
+                    if: peer\mode = 0 && peer\menu = 0
+                        if: k = 8
+                            return: NcWindow.directory\change(peer NcDirectory.child\join(peer\folder ".."))
+                        if: k = 13 && peer\focus >= 0 && NcDirectory.info\folder(peer\folder peer\focus)
+                            return: NcWindow.entry\open(peer)
+                        if: k = 18
+                            return: NcWindow.listing\refresh(peer)
+                        if: k = 1109
+                            saved :int State\side
+                            State\side := State\waitSide
+                            NcWindow.collection\toggle(peer)
+                            State\side := saved
+                            return: 1
+                    return: 0
+            if: State\phase = 0
+                c.nm_defer(k NcConsole\Screen\keys NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
+            return: 0
     # Reuse the configured Mix companion and its anonymous pipes. Only
     # one bounded block at a time is outstanding. Never use the shell.
     wire:
@@ -23,6 +114,9 @@ NcMachine:
         return: @c.cJSON
         call:
             if: req = 0
+                return: 0
+            if: State\interrupted
+                c.cJSON_Delete(req)
                 return: 0
             text :@char c.cJSON_PrintUnformatted(req)
             c.cJSON_Delete(req)
@@ -44,9 +138,26 @@ NcMachine:
             c.cJSON_free(text)
             NcShared\State\incoming := 0
             NcShared\query\send(8)
+            if: State\waitSince = 0U
+                State\waitSince := sys.platform\uint64_t\read()
+            shown :int 0
+            note :@char State\note
             while: NcShared\State\phase
-                if: NcShared\exchange\pump() = 0
+                if: NcShared\exchange\pump()
+                    break
+                # Coalesce fast replies. A long multi-page listing has
+                # one grace interval, not one per page.
+                if: sys.platform\uint64_t\read() - State\waitSince < 75U
                     c.nm_wait()
+                    continue
+                if: shown = 0
+                    State\note := "Waiting for machine   Tab Other panel   Esc Cancel"
+                    wait\draw()
+                    shown := 1
+                k :int NcConsole.event\read(8)
+                if: k != 0 && waiting\press(k) && State\interrupted = 0
+                    wait\draw()
+            State\note := note
             reply :@c.cJSON (cast: (@c.cJSON) NcShared\State\incoming)
             NcShared\State\incoming := 0
             return: reply
@@ -84,6 +195,9 @@ NcMachine:
         return: int
         show:
             reply :@c.cJSON wire\call(query\make("" "fsPlaces"))
+            if: State\interrupted
+                c.cJSON_Delete(reply)
+                return: 0
             d :@c.NmDir c.nm_places(reply)
             if: c.nm_ok(reply) = 0
                 State\note := "No paired machine   Check connection"
@@ -115,7 +229,7 @@ NcMachine:
             offset :int 0
             while: offset >= 0 && (d\mask & 1)
                 req :@c.cJSON query\make(route "fsList")
-                c.cJSON_AddStringToObject(req "path" path)
+                c.cJSON_AddStringToObject(req "path" d\folder)
                 c.cJSON_AddNumberToObject(req "offset" offset)
                 r :@c.cJSON wire\call(req)
                 if: c.nm_ok(r) = 0
@@ -218,6 +332,11 @@ NcMachine:
                 need := 6
             if: op >= 7 || (op = 6 && a != 0 && b != 0 && c.strcmp(a\route b\route) = 0)
                 need := 4
+            # Folder navigation in the other pane must not redirect F5/F6.
+            destination :[8192]char
+            if: c.snprintf(@destination[0] 8192U "%s" NcDirectory.location\base(q\folder)) >= 8192
+                State\note := "Destination path too long"
+                return: 1
             if: rights\allow(a need) = 0 || (copying && rights\allow(b 4) = 0)
                 return: 1
             if: (op = 7 || (copying && marked = 0 && c.nm_identical(a b))) && c.strlen(State\line) = 0U
@@ -227,7 +346,7 @@ NcMachine:
             if: a = 0
                 leaf := NcDirectory\row\name(p\folder p\focus)
             c.nm_begin(op)
-            if: (copying = 0 || marked = 0) && c.nm_prepare(a p\focus NcDirectory\location\base(p\folder) b NcDirectory\location\base(q\folder) leaf State\line State\source State\target) = 0
+            if: (copying = 0 || marked = 0) && c.nm_prepare(a p\focus NcDirectory\location\base(p\folder) b @destination[0] leaf State\line State\source State\target) = 0
                 State\note := "Select an entry and a valid destination name"
                 return: 1
             directory :int (a != 0 && c.nm_folder(a p\focus)) || (a = 0 && NcDirectory\info\folder(p\folder p\focus))
@@ -235,7 +354,7 @@ NcMachine:
                 State\note := "Select a regular file"
                 return: 1
             if: copying && (marked || (directory && (op = 5 || c.nm_same() = 0)))
-                if: NcBatch.plan\prepare(p q op marked) = 0
+                if: NcBatch.plan\prepare(p q op marked @destination[0]) = 0
                     c.nb_clear()
                     if: State\note = 0
                         State\note := "Cannot prepare group. Check names and source entries."

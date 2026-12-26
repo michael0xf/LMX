@@ -1,8 +1,13 @@
 /* tests/machine_sdl.py supplies a real, independent WWM owner. Wait for
  * the next frame after each asynchronous action, not a fixed time delay. */
 static void nc_test_machine(void) {
-    static int stage,tries;
-    if (++tries>110) {
+    static int stage;
+    /* A pending request pumps SDL faster than an idle panel. Bound the
+       wait by elapsed time regardless of frame count or network speed. */
+    static Uint64 deadline;
+    Uint64 now=SDL_GetTicks();
+    if (!deadline) deadline=now+30000;
+    if (now>=deadline) {
         fprintf(stderr,"SDL machine stage %d\n",stage);
         nc_test_assert(0,"remote panel did not reach the expected frame");
     }
@@ -83,5 +88,5 @@ static void nc_test_machine(void) {
         nc_test_assert(0,"remote F10");
     }
     ++stage;
-    tries=0;
+    deadline=0;
 }

@@ -123,11 +123,12 @@ NcBatch:
         q :@Page
         op :int
         marked :int
+        destination :@char
         return: int
         prepare:
             a :@c.NmDir NcMachine.pane\current(p)
             b :@c.NmDir NcMachine.pane\current(q)
-            if: c.nb_start(a b NcDirectory.location\base(q\folder) op State\side marked) = 0
+            if: c.nb_start(a b destination op State\side marked) = 0
                 return: 0
             if: marked
                 if: c.strlen(State\line) > 0U || c.nm_identical(a b)

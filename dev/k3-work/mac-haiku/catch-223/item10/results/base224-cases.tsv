@@ -1,0 +1,26 @@
+case	probe (twin)	translator	interpreter
+item10_p1_pairs	1	refused 15: an operation whose operands only a conversion joins var++ | in Pair\step | tool: exit 15 | 	exit 0
+item10_p2_const_assign	1	refused 11: the binding is const: nothing writes it by name (LMX_semantics :1648) value | in Frame\bump | L1Unit prints th	exit 126
+item10_p3_const_incr	1	refused 11: the binding is const: nothing writes it by name (LMX_semantics :1648) value | in Frame\bump | L1Unit prints th	exit 126
+item10_p4_const_pair_incr	1	refused 15: an operation whose operands only a conversion joins var++ | in Pair\step | tool: exit 15 | 	exit 0
+item10_p5_const_pair_decr	1	refused 15: an operation whose operands only a conversion joins var-- | in Pair\step | tool: exit 15 | 	exit 0
+item10_p6_const_pair_plus	1	refused 15: an operation whose operands only a conversion joins += | in Pair\step | tool: exit 15 | 	exit 0
+item10_p7_explicit_incr	1	exit 0	exit 0
+item10_p8_explicit_assign	1	exit 0	exit 0
+item10_p9_expr_composite	1	refused 15: an operation whose operands only a conversion joins var++ | in Pair\step | tool: exit 15 | 	exit 0
+item10_p10_expr_bare	1	exit 0	exit 126
+item10_p11_double_paren	1	refused 11: the left side of an assignment is a place (E8; CORE 5: an operation consumes each occurrence as a value, a pla	exit 126
+postfix_update	0	exit 0	-
+path_store	0	exit 0	-
+pointer_field_store	0	exit 38	-
+array_path_store	0	exit 128	-
+block_path	0	refused 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not gr	-
+named_blocks	0	exit 0	-
+const_binding	0	refused 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not gr	-
+group_occurrence_written	0	exit 0	-
+default_named_one	0	exit 19	-
+decimal_places	0	refused 11: the library of this method is not among the components of the build (packages: number): number.decimal += | in	-
+real_signs	0	refused 11: the library of this method is not among the components of the build (packages: number): number.real 1 | in Rea	-
+walk_random_s3	0	exit 0	-
+interpreter_random_s2	0	refused 11: the call leaves out an input that the method reads and that has no value x | in the root of the file: the code	-
+interpreter_random_s3	0	refused 11: the call leaves out an input that the method reads and that has no value y | in the root of the file: the code	-

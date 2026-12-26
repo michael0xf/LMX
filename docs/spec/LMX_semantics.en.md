@@ -92,6 +92,8 @@ A check that the program itself writes (`satisfies`, `required`, `test`) is its 
 <a id="native-l2-addresses"></a>
 **Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. It performs no modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
 
+A value read through a step by name that finds its field at runtime has the type that its position in the expression states: the receiving place or the other operand. The field's record holds the address of its type, and that address is compared with the stated type once, when the field is found. When the types are the same, each read is an ordinary load. When they differ, the conversion is selected when the field is found, from the conversion table of the actor running the code: each actor has its own table, and it can change. A receiving place takes any route the table permits; the value is converted to the other operand's type only when it widens to that type without loss. The selected route holds while the table is unchanged. Without a route the access fails and names the field and both types. A literal or `nil` next to such a read takes the field's type. When nothing states a type, the translator refuses and the program writes the type. Whether a value that arrives at runtime is fit is checked by `test`, not by the access: in the build's test phase, during `satisfies`, and wherever the program runs the check itself, native code included.
+
 An explicit graph read or write in the program becomes the corresponding memory operation. Native L2 tracks neither reads nor writes. Field names remain graph data. An updated implementation takes effect after [explicit compilation](#explicit-compilation) and `endturn`.
 
 Both levels share the wrappers; the interpreter does not introduce a second set of checks. For example, an [array index](#structure-index) is checked against the current length. An L3 element pointer holds a reference to the array descriptor and an explicit index, so moving the storage does not require rewriting all such pointers. Adjacent indices are reduced to one linear index and one check. Details appear under [address operations](L2_spec_en.md#lowlevel-address).
@@ -2665,6 +2667,32 @@ With `redo`, execution returns to the start of the same body. The step, element 
 Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
+
+<a id="transfer-labels"></a>
+In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it.
+
+```lmx
+outer: while: i < 3
+    i += 1
+    j :int 0
+    while: j < 3
+        j += 1
+        if: j = 2
+            continue: outer
+        n += 1
+```
+
+Here `continue: outer` ends the pass of the outer loop from inside the inner one. The label is visible from the text inside its region. The loop can also stand on the next line, one level deeper than `outer:`; the graph is the same. A declared name keeps its meaning: where `outer` is a method, the form is its call.
+
+For a loop with a postcondition the label is the head of the body. `until` is a block of its own: in the graph it and the body remain neighbouring fields of one level, as `if` and `else` do, and `until` takes the preceding Structure as the loop body when it runs.
+
+```lmx
+grow:
+    n := n * 2
+until: n > 100
+```
+
+Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop. A declared name keeps its meaning here too.
 
 <a id="exits"></a>
 ## 14. Exits and finally

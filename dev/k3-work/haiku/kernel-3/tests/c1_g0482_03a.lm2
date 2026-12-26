@@ -1,0 +1,10 @@
+Doc(
+    a
+    b
+        c
+    d
+)
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

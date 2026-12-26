@@ -1,0 +1,21 @@
+word	word_of_the_language	book_line	quote	source
+Thread	no (a concept: an L3 Thread runs a turn)	semantics:94	An L3 Thread runs a turn in one mode, native or interpreted	finder, a2e50250e (= main head 25 Dec)
+Message	no (a concept)	semantics:1694	Calls execute within a Message.	finder, a2e50250e
+context	yes (a modifier)	semantics:985	A modifier such as `const`, `context`, `required`, `immutable` or `independent`	finder, a2e50250e
+moveField	yes (a built-in method)	semantics:2364	The `moveField` method moves an existing Structure	finder, a2e50250e
+parent	yes (a built-in field)	semantics:51, :2025	The lexical parent (`parent`) of a nested Structure	finder, a2e50250e
+type	yes (a built-in field and function)	semantics:109, :1153	In `{type value}`, `type` holds a TypeRef; `type(x)` returns the `lmx` value	finder, a2e50250e
+layout	no as a word (only a package name)	grammar:1087	Examples include `math.cephes\sqrt`, `sys.c\layout`	finder, a2e50250e
+foreign	no	semantics:3556	A foreign symbol is requested explicitly	finder, a2e50250e
+scalar	no (ordinary prose)	semantics:741	Ordinary expressions on arrays (Array) apply scalar operations element by element.	finder, a2e50250e
+row	no (an example name)	grammar:923	[length(row)] contains a Frame headed by `length`, with body `row`	finder, a2e50250e
+address	no (ordinary prose)	semantics:256	retains its physical address	finder, a2e50250e
+success	yes (a system field of Message)	semantics:3131	For an executing Message, only user code sets `success`	finder, a2e50250e
+ms	no (an example name)	semantics:478	`timeout: ms: time :int 500` gives the path `timeout\ms\time`	finder, a2e50250e
+time	no (an example name)	semantics:478	same example	finder, a2e50250e
+changeParent	yes (a built-in name)	semantics:2362	`sys.changeParent(@Struct, @Parent)` receives references	finder, a2e50250e
+alignof	not found in the book	-	-	finder, a2e50250e (the kernel uses sys.alignof; the book has no line)
+zero	no (ordinary prose)	-	-	finder, a2e50250e
+callback	no (ordinary prose)	semantics:2692	Apply a callback to each element	finder, a2e50250e
+int	yes (a built-in type name)	grammar:345	In `i :int 5` the head is `int`	finder, a2e50250e; checked by haiku at a2e50250e
+long	no as a type (ordinary prose)	semantics:1187	as long as (ordinary word); no `:long` type line in the grammar	finder, a2e50250e; grammar checked by haiku

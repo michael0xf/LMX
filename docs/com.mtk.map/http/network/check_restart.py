@@ -1,7 +1,8 @@
 """Recover a root, its links, cursors and receipts after hard process stops."""
 from contextlib import contextmanager
 from pathlib import Path
-from selectors import DefaultSelector, EVENT_READ
+import os
+from threading import Timer
 from subprocess import DEVNULL, PIPE, Popen, run
 from tempfile import TemporaryDirectory
 import sys
@@ -13,10 +14,13 @@ from business.check import call
 def owner(exe, env):
     with Popen([exe], env=env, stdin=DEVNULL, stdout=PIPE) as child:
         try:
-            with DefaultSelector() as ready:
-                ready.register(child.stdout, EVENT_READ)
-                assert ready.select(60), 'owner did not announce its port'
-            line = child.stdout.readline()
+            # Windows selectors cannot wait on an anonymous pipe.
+            timeout = Timer(60, child.kill)
+            timeout.start()
+            try:
+                line = child.stdout.readline()
+            finally:
+                timeout.cancel()
             assert line, ('owner stopped during startup', child.wait())
             yield int(line)
         finally:
@@ -28,17 +32,25 @@ def owner(exe, env):
 def check(exe, path):
     admin, alice, bob, upstream = ('A' * 24, 'E' * 24, 'B' * 24, 'N' * 24)
     env = dict(LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1')
+    if os.name == 'nt':
+        env['SystemRoot'] = os.environ['SystemRoot']
     with owner(exe, dict(env, LMX_WWM_SERVICE='desk', LMX_WWM_TOKEN=upstream,
                          LMX_WWM_PEERS='root=' + alice)) as desk:
         keys, data = path / 'keys', path / 'data'
-        for folder in (keys, data):
-            folder.mkdir(mode=0o700)
+        if os.name != 'nt':
+            for folder in (keys, data):
+                folder.mkdir(mode=0o700)
         env.update(LMX_WWM_SERVICE='root', LMX_WWM_TOKEN=admin,
                    LMX_WWM_PEERS=f'alice={alice},bob={bob}',
                    LMX_WWM_LINKS=f'desk=127.0.0.1:{desk}/{alice}',
                    LMX_TREE_JOURNAL_KEYS=str(keys), LMX_TREE_JOURNAL_DATA=str(data))
         run([exe], env=dict(env, LMX_TREE_MODE='journal-init'), check=True, timeout=30)
+        again = run([exe], env=dict(env, LMX_TREE_MODE='journal-init'), capture_output=True, timeout=30)
+        assert again.returncode != 0 and not again.stdout
         with owner(exe, env) as root:
+            other = run([exe], env=env, capture_output=True, timeout=30)
+            assert other.returncode == 6 and not other.stdout, other
+            print('PASS repeated initialization refused and second writer excluded')
             assert call(root, admin, 'attach', 'attach', target='desk')['path'] == '0'
             r = call(root, alice, 'openRemote', 'open', path='0')
             assert r['ok']
@@ -52,9 +64,17 @@ def check(exe, path):
             assert call(root, admin, 'addLocal', 'create', cells=['nested'])['path'] == '2'
             nested = call(root, alice, 'openLocal', 'open', path='2')['cursor']
         # Emulate bytes written after the last committed journal record.
-        with (data / 'vault.log').open('ab') as out:
+        log = data / 'vault.log'
+        size = log.stat().st_size
+        assert size > 0 and b'nested' not in log.read_bytes()
+        if os.name != 'nt':
+            (keys / 'vault.next').write_bytes(b'partial marker')
+        with log.open('ab') as out:
             out.write(b'uncommitted tail')
         with owner(exe, env) as root:
+            assert not (keys / 'vault.next').exists()
+            if os.name != 'nt':
+                assert log.stat().st_size == size
             assert call(root, alice, 'writeRoot', 'edit', **patch) == result
             assert call(root, alice, 'writeRoot', 'edit', **dict(patch, cells=['other']))['error'] == 'idConflict'
             snap = call(root, bob, 'watch', 'snapshot', cursor=b)
@@ -71,6 +91,11 @@ def check(exe, path):
             assert call(root, alice, 'detached', 'snapshot', cursor=remote)['error'] == 'noRoute'
             assert call(root, admin, 'again', 'attach', slot=1, target='desk')['ok']
             assert call(root, alice, 'routedAgain', 'snapshot', cursor=remote)['path'] == '1'
+        before = log.read_bytes()
+        log.write_bytes(before[:-1])
+        lost = run([exe], env=env, capture_output=True, timeout=30)
+        assert lost.returncode == 6 and not lost.stdout and log.read_bytes() == before[:-1], lost
+        print('PASS committed tail loss refused before opening port')
     print('PASS root restart, exact retry, local and remote cursors, torn tail and detach')
 
 

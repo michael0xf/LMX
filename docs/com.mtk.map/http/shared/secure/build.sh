@@ -1,6 +1,13 @@
 #!/bin/sh
 # sh build.sh TOOL NEW_DIRECTORY [standalone check program and its extra modules]
 set -eu
+# macOS 11 and 12 lack the standalone realpath utility.
+if ! command -v realpath >/dev/null; then
+    realpath() {
+        if [ -d "$1" ]; then (cd "$1" && pwd -P)
+        else echo "$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")"; fi
+    }
+fi
 [ "$#" -ge 2 ] || exit 2
 tool=$(realpath "$1")
 here=$(cd "$(dirname "$0")" && pwd)
@@ -40,6 +47,7 @@ fi
 flags=$out/product/lmx.build
 if [ ! -f "$flags" ]; then flags=$tool.build; fi
 lmx_target "$flags" "${ATOMIC:-}"
+if [ "$(uname -s)" = Darwin ]; then CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE"; fi
 : > "$out/rows"
 set +e
 packages_write "$app" http "$out/rows" || exit 2
@@ -61,6 +69,6 @@ for src in $LMX_CSOURCES; do
     objects="$objects $obj"
 done
 "$CC" $CFLAGS -std=c99 \
-    -I"$root/docs/com.mtk.map/lmx_commander/native" -o "$out/product/lmx" \
+    -I"$here" -I"$root/docs/com.mtk.map/lmx_commander/native" -o "$out/product/lmx" \
     "$out/product/lmx.c" $objects $LIBS
 echo "built $out/product/lmx"

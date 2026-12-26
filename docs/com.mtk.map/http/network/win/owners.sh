@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build Windows clients, the in-memory WWM owner, orders and stock together.
+# Build Windows clients, the WWM owner, orders and stock together.
 set -eu
 [ "$#" = 2 ] || { echo 'usage: sh win/owners.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
@@ -35,6 +35,8 @@ for kind in tree orders stock; do
     if [ "$kind" = tree ]; then
         sed -n '/^TreeOwner:/,/^TreeProxy:/ { /^TreeProxy:/!p; }' "$network/tree.lm2" > "$src/tree.lm2"
         cp "$here/owner.lm2" "$src/"
+        cp "$network/../shared/secure/vault.lm2" "$src/"
+        sed -e 's/c.getenv("LMX_TREE_JOURNAL_KEYS")/c.mv_env(0)/g' -e 's/c.getenv("LMX_TREE_JOURNAL_DATA")/c.mv_env(1)/g' "$network/journal.lm2" > "$src/journal.lm2"
         printf '%s\n' 'WindowsTree.start\run()' > "$src/program.lm2"
     else
         extra="door db service"

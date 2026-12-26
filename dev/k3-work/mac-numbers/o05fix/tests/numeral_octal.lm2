@@ -1,0 +1,6 @@
+# a numeral that C99 does not read, where a number is required
+NumeralOctal:
+    return: int
+    run:
+        x :int 08
+        return: x

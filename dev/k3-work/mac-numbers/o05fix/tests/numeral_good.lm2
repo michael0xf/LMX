@@ -1,0 +1,7 @@
+# a valid octal numeral stays a number
+NumeralOctalGood:
+    return: int
+    run:
+        x :int 010
+        y :int 0x1f
+        return: x + y - 39

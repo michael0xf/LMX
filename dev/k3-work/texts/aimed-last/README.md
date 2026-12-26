@@ -16,7 +16,7 @@ Rows, six, by a kernel of one step: field_unwritten 0 (the old tool refuses it),
 
 Generations equal; 219 of 220: these six rows, field-call's 24, the neighbours, every row of the interpreter. The one red was the expectation of field_unwritten_called: the refusal is the rule's, 11, and the row said 15; with 11 and its words it passes (asked alone). Not run: the whole table, Linux, Mix.
 
-## The second round (26 December, 05:00 to 05:40): Mix, `docs/com.mtk.map/validation/native`
+## The second round (26 December, 05:00 to 05:28): Mix, `docs/com.mtk.map/validation/native`
 
 By a kernel of one step on macOS (CC=clang) all four checks pass: check_text, check_pages, check_forms (43 s with the C compiler), check_storage (43 s). What stopped them:
 1. **A target that stands later** (`held :@ @Later`, `get :@ @(Later\get)`): the Writer had no path for it from inside another Structure. The Builder finds a name of DATA by the lexical levels, back and forward alike (`lexical`), so the Writer asks the Builder from that very cell: where it answers the same Structure, the program's own path is written and is read back equal; else the refusal stays. The same question decides two more cases of Mix: an input and the method of one group with one name (`text :[]char` and `text:`), and a field that bears the name of its target.

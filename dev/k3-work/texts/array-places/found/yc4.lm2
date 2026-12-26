@@ -1,0 +1,9 @@
+Yc4:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+    return: int
+    run:
+        return: (Box\xs)[1]
+end: Yc4

@@ -1,0 +1,10 @@
+Yc1:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+    return: int
+    run:
+        p :@Box @Box
+        return: p\xs[1]
+end: Yc1

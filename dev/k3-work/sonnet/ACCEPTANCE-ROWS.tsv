@@ -1,8 +1,2 @@
-sljit_sizes	sljit_sizes.lm2	SljitSizes\run	0	packages: sljit; SLJIT: sizeof of system TYPEs, pointers and kernel records, C, interpreter and SLJIT
-signature_array_result	signature_array_result.lm2	Probe\run	0	two signatures with an Array result and throws, as fields of a Structure (the report of docs/com.mtk.map): the typedef was written with bytes past any text
-signature_array_result_plain	signature_array_result_plain.lm2	Probe\run	0	the same without throws
-signature_array_result_wrapped	signature_array_result_wrapped.lm2	Lib\Probe\run	0	the same inside a module
-signature_array_result_call	signature_array_result_call.lm2	Lib\Probe\run	0	a call through a signature whose result is an Array
-type_of_places	type_of_places.lm2	Probe\run	0	type(x) as a value of Arrays and scalars in a program with no import of the kernel's layout
 sljit_carried	sljit_carried.lm2	SljitCarried\run	0	packages: sljit; SLJIT: a product that carries it carries the kernel methods the translator calls
 sljit_procedures	sljit_procedures.lm2	SljitProcedures\run	0	packages: sljit; SLJIT: a procedure in a unit and a formal with a default, C, interpreter and SLJIT

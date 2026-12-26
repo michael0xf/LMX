@@ -15,3 +15,12 @@ Rows, six, by a kernel of one step: field_unwritten 0 (the old tool refuses it),
 ## Proof RP41 (26 December, 05:00), macOS, the draft of 8b3d2dcbf3 with this part
 
 Generations equal; 219 of 220: these six rows, field-call's 24, the neighbours, every row of the interpreter. The one red was the expectation of field_unwritten_called: the refusal is the rule's, 11, and the row said 15; with 11 and its words it passes (asked alone). Not run: the whole table, Linux, Mix.
+
+## The second round (26 December, 05:00 to 05:40): Mix, `docs/com.mtk.map/validation/native`
+
+By a kernel of one step on macOS (CC=clang) all four checks pass: check_text, check_pages, check_forms (43 s with the C compiler), check_storage (43 s). What stopped them:
+1. **A target that stands later** (`held :@ @Later`, `get :@ @(Later\get)`): the Writer had no path for it from inside another Structure. The Builder finds a name of DATA by the lexical levels, back and forward alike (`lexical`), so the Writer asks the Builder from that very cell: where it answers the same Structure, the program's own path is written and is read back equal; else the refusal stays. The same question decides two more cases of Mix: an input and the method of one group with one name (`text :[]char` and `text:`), and a field that bears the name of its target.
+2. **A refusal with no words** crashed at a second place, the expressions of a declaration (Unit root); guarded too.
+3. **The time**: 252 s for check_storage, 35 s now, as by kernel 220. Not the diagnosis: the methods of the library are really written now, and three questions of the walk were asked anew each time over the whole graph: the number of a group (`ctx_info`, a list looked through), the values that a group's failures carry (`gathered`, over all that its methods call), whether a word is declared anywhere (`declared_anywhere`). Each answer is kept for the walk of the unit. The product's C is the same but for the kernel's own new lines.
+Rows: field_later_* and field_name_*, seven.
+`lm_shape_N`, «a declaration spells a type word that is no system TYPE», does not come here in the program of the letter (field with the method's own name, Later before or after, called or not).

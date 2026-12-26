@@ -1,0 +1,16 @@
+# a field of a signature: the method and the signature both stand later
+Api:
+    f :@S @(Later\get)
+Later:
+    a :int
+    return: int
+    get:
+        return: a + 7
+S:
+    a :int
+    return: int
+FieldLaterSigned:
+    return: int
+    run:
+        return: Api\f(3)
+end: FieldLaterSigned

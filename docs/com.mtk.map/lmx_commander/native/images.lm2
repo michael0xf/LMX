@@ -1,0 +1,290 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<port_operations.h>"
+include: "<port_images.h>"
+
+# A local filename can come only from the Insert dialog. The text marker
+# contains no path. F3 on an existing marker reads the owner's image by id.
+NcImages:
+    State:
+        mode :int 0
+        bytes :int 0
+        data :@char 0
+        id :int 0
+        part :int 0
+        row :int 0
+        revision :int 0
+    ---
+    view:
+        return: int
+        close:
+            if: State\mode = 3 && c.nc_image_window()
+                c.nc_image_end()
+            c.free(State\data)
+            State\data := 0
+            State\part := 0
+            State\id := 0
+            State\mode := 0
+            return: 1
+        fail:
+            NcTree\State\result := "Cannot open image"
+            return: view\close()
+        open:
+            view\close()
+            State\row := CmdText\view\line()
+            State\revision := NcTree\State\revision
+            line :[32769]char
+            text :@char @line[0]
+            if: CmdText\row\read(State\row text 32769) != 1
+                return: view\fail()
+            if: c.strncmp(text "# image " 8U) = 0
+                if: marker\read(text + 8) = 0
+                    return: view\fail()
+                if: c.nc_image_window() = 0
+                    State\mode := 3
+                    return: 1
+                State\data := (cast: (@char) c.malloc((cast: (size_t) State\bytes)))
+                if: State\data = 0
+                    return: view\fail()
+                State\mode := 42
+                return: NcTree\query\send(42)
+            if: (NcLive\State\mask & 2) = 0
+                NcTree\State\result := "Select an image line to view"
+                return: 1
+            c.strcpy(NcTree\State\input "")
+            State\mode := 1
+            return: 1
+    marker:
+        text :@char
+        return: int
+        read:
+            n :size_t c.strspn(text "0123456789")
+            if: n < 1U || n > 3U || text[n] != 32
+                return: 0
+            State\id := c.atoi(text)
+            text += n + 1U
+            n := c.strspn(text "0123456789")
+            if: n < 1U || n > 7U || text[n] != 32
+                return: 0
+            State\bytes := c.atoi(text)
+            text += n + 1U
+            if: State\id < 1 || State\id > 256 || State\bytes < 1 || State\bytes > 4194304 || text[0] = 0 || c.strlen(text) > 255U || NcDirectory\check\safe(text) = 0
+                return: 0
+            c.strcpy(NcTree\State\input text)
+            return: 1
+    link:
+        return: int
+        insert:
+            if: CmdText\control\key(6) < 0
+                return: view\fail()
+            prefix :@char ""
+            if: CmdText\view\column() != 0
+                prefix := "\n"
+                if: CmdText\octet\get(CmdText\State\offset) = 13
+                    prefix := "\r\n"
+            line :[512]char
+            n :int c.snprintf(@line[0] 512U "%s# image %d %d %s" prefix State\id State\bytes NcTree\State\input)
+            if: CmdText\progress\size() + n > 32768 || CmdText\edit\insert(@line[0]) < 0
+                return: view\fail()
+            NcRecovery\tick\edited()
+            NcTree\State\result := "Image inserted   F2 Save"
+            return: view\close()
+    # Read a regular local file through the same pinned descriptors as
+    # the text editor. Snapshot all its bytes before starting the upload.
+    file:
+        p :@CmdFiles.Path
+        name :@char
+        return: int
+        load:
+            panel :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+            if: panel = 0 || panel\folder = 0 || panel\mode != 0 || NcDirectory\check\safe(name) = 0
+                return: 0
+            if: name[0] = 0 || c.strpbrk(name "/\\:{}") != 0
+                return: 0
+            ext :@char c.strrchr(name 46)
+            if: ext = 0 || (c.strcasecmp(ext ".bmp") != 0 && c.strcasecmp(ext ".png") != 0 && c.strcasecmp(ext ".jpg") != 0 && c.strcasecmp(ext ".jpeg") != 0 && c.strcasecmp(ext ".gif") != 0 && c.strcasecmp(ext ".webp") != 0)
+                return: 0
+            full :@char NcDirectory\child\join(panel\folder name)
+            if: full = 0 || full[0] = 0 || CmdFiles\resolve\pin(p 0 full) < 0 || CmdFiles\path\stat(p) != 1
+                return: 0
+            info :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+            if: info\st_size <= 0 || info\st_size > 4194304
+                return: 0
+            State\bytes := (cast: (int) info\st_size)
+            State\data := (cast: (@char) c.malloc((cast: (size_t) State\bytes)))
+            if: State\data = 0
+                return: 0
+            stream :@CmdFiles.Stream CmdFiles\streams\make()
+            if: stream = 0
+                return: 0
+            used :int 0
+            if: CmdFiles\io\input(p stream) = 0
+                while: used < State\bytes
+                    count :int CmdFiles\slice\read(stream State\data + used State\bytes - used)
+                    if: count <= 0
+                        break
+                    used += count
+            CmdFiles\io\release(p stream)
+            return: used = State\bytes
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27 || (k = 1003 && State\mode = 3)
+                return: view\close()
+            if: State\mode != 1
+                return: 1
+            name :@char NcTree\State\input
+            n :int (cast: (int) c.strlen(name))
+            if: k = 8 && n > 0
+                n -= 1
+                while: n > 0 && (name[n] & 192) = 128
+                    n -= 1
+                name[n] := 0
+            if: k = 2000
+                more :@char NcConsole\text\key()
+                if: c.strlen(more) + (cast: (size_t) n) < 256U && NcDirectory\check\safe(more)
+                    c.strcat(name more)
+            if: k != 13
+                return: 1
+            if: (NcLive\State\mask & 2) = 0 || CmdText\progress\size() + n + 32 > 32768
+                return: view\fail()
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            if: p = 0
+                return: view\fail()
+            ok :int file\load(p name)
+            CmdFiles\frame\close(p)
+            if: ok = 0
+                return: view\fail()
+            State\mode := 41
+            return: NcTree\query\send(41)
+    # 8192 raw bytes fit a 32766-byte request even with the longest path.
+    block:
+        return: int
+        size:
+            count :int State\bytes - State\part * 8192
+            if: count > 8192
+                return: 8192
+            return: count
+    action:
+        packet :@c.cJSON
+        op :int
+        return: @char
+        request:
+            if: op != State\mode || State\data = 0
+                return: 0
+            c.cJSON_AddNumberToObject(packet "imageId" State\id)
+            c.cJSON_AddNumberToObject(packet "part" State\part)
+            if: op = 42
+                return: "imageGet"
+            count :int block\size()
+            hex :[16385]char
+            digits :@char "0123456789abcdef"
+            input :@char State\data + State\part * 8192
+            i :int 0
+            while: i < count
+                val :int input[i] & 255
+                hex[2 * i] := digits[val / 16]
+                hex[2 * i + 1] := digits[val & 15]
+                i += 1
+            hex[2 * count] := 0
+            c.cJSON_AddNumberToObject(packet "bytes" State\bytes)
+            c.cJSON_AddStringToObject(packet "name" NcTree\State\input)
+            c.cJSON_AddStringToObject(packet "hex" @hex[0])
+            return: "imagePut"
+    reply:
+        doc :@c.cJSON
+        return: int
+        copy:
+            name :@char NcTree\field\text(doc "name")
+            id :int NcShared\number\get(doc "imageId" 256)
+            if: name = 0 || c.strcmp(name NcTree\State\input) != 0 || id < 1 || (State\id && State\id != id)
+                return: 0
+            if: NcShared\number\get(doc "part" 511) != State\part || NcShared\number\get(doc "bytes" 4194304) != State\bytes
+                return: 0
+            State\id := id
+            if: State\mode = 41
+                return: 1
+            count :int block\size()
+            input :@char NcTree\field\text(doc "hex")
+            if: input = 0 || c.strlen(input) != (cast: (size_t) (count * 2))
+                return: 0
+            out :@char State\data + State\part * 8192
+            digits :@char "0123456789abcdef"
+            i :int 0
+            while: i < count
+                first :@char c.strchr(digits input[2 * i])
+                second :@char c.strchr(digits input[2 * i + 1])
+                if: first = 0 || second = 0
+                    return: 0
+                out[i] := (cast: (char) ((first - digits) * 16 + (second - digits)))
+                i += 1
+            return: 1
+        receive:
+            NcShared\State\phase := 0
+            ok :int State\data != 0 && reply\copy(doc)
+            c.cJSON_Delete(doc)
+            if: ok = 0
+                return: view\fail()
+            State\part += 1
+            if: State\part * 8192 < State\bytes
+                return: NcTree\query\send(State\mode)
+            if: State\mode = 41
+                return: link\insert()
+            c.nc_image_begin(State\data State\bytes)
+            State\data := 0
+            State\mode := 3
+            return: 1
+    screen:
+        w :int
+        h :int
+        return: int
+        draw:
+            title :[512]char
+            name :@char NcTree\State\input
+            if: State\mode = 1
+                NcConsole\line\put(0 0 w 41 "Insert image   File in active local panel   Up to 4 MiB")
+                panel :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+                NcConsole\line\put(1 0 w 0 NcDirectory\location\base(panel\folder))
+                NcConsole\line\put(2 0 w 3 name)
+                NcConsole\line\put(h - 1 0 w 46 "Enter Upload   Esc Cancel")
+                NcConsole\cursor\finish(2 NcConsole\measure\length(name))
+                return: 1
+            if: State\mode != 3
+                c.snprintf(@title[0] 512U "Image %s   %d / %d bytes" name (State\part * 8192) State\bytes)
+                NcConsole\line\put(0 0 w 41 @title[0])
+                if: NcLive\State\offline
+                    NcConsole\line\put(2 0 w 5 "Offline   Retrying same request")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            # Keep the surrounding lines in view. Expand only the image row.
+            text :[32769]char
+            row :int State\row
+            start :int row - h / 3
+            if: start < 0
+                start := 0
+            y :int 0
+            while: start < row
+                if: CmdText\row\read(start @text[0] 32769) = 1
+                    NcConsole\line\put(y 0 w 0 @text[0])
+                y += 1
+                start += 1
+            c.snprintf(@title[0] 512U "Image %s   %d bytes   %s" name State\bytes c.nc_image_state())
+            NcConsole\line\put(y 0 w 41 @title[0])
+            y += 1
+            if: c.nc_image_window()
+                rows :int (h - y - 1) * 2 / 3
+                c.nc_image_place(0 y w rows)
+                y += rows
+            start += 1
+            while: y < h - 1
+                if: CmdText\row\read(start @text[0] 32769) != 1
+                    break
+                NcConsole\line\put(y 0 w 0 @text[0])
+                start += 1
+                y += 1
+            NcConsole\line\put(h - 1 0 w 46 "F3 or Esc Back")
+            NcConsole\cursor\finish(-1 0)
+            return: 1

@@ -27,6 +27,18 @@ static void nc_test_shared(void) {
     nc_test_assert(n && n<sizeof command && !ferror(in) && fclose(in)==0,"read SDL event");
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
+    else if (!strcmp(command,"image")) {
+        const NcFrame *f=ui.frame;
+        SDL_Surface *s=SDL_GetWindowSurface(ui.window);
+        nc_test_assert(s && f->imageY==2 && f->imageWidth>0 && f->imageHeight>0,
+                       "image between two document lines");
+        int x=(f->imageX+f->imageWidth/2)*ui.cw,y=(f->imageY+f->imageHeight/2)*ui.ch;
+        Uint8 r,g,b;
+        nc_test_assert(SDL_ReadSurfacePixel(s,x-ui.cw,y,&r,&g,&b,NULL)
+                       && r==255 && g==0 && b==5,"Mix BMP red half");
+        nc_test_assert(SDL_ReadSurfacePixel(s,x+ui.cw,y,&r,&g,&b,NULL)
+                       && r==12 && g==230 && b==50,"Mix BMP green half");
+    }
     else if (!strncmp(command,"mark ",5)) {
         /* Header occupies row zero. The fixture uses unscrolled, single-cell
            text, with the other caret in the blank just after the line. */

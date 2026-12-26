@@ -17,6 +17,7 @@
 typedef struct {
     int fd,bytes,w,h;
     unsigned *pixels;
+    unsigned char *memory;
 } NcRaster;
 static struct {
     SDL_Thread *worker;
@@ -37,14 +38,18 @@ int nc_picture_active(void) { return photo.active; }
 void nc_picture_close(void) {
     if (photo.shown.pixels) nc_image_free(photo.shown.pixels);
     photo.shown=(NcRaster){0};
-    if (photo.waiting) nc_drop_fd(photo.queued.fd);
+    if (photo.waiting) {
+        if (photo.queued.fd>=0) nc_drop_fd(photo.queued.fd);
+        free(photo.queued.memory);
+    }
     photo.obsolete=1;
     photo.active=photo.waiting=photo.actual=photo.dx=photo.dy=0;
 }
 static int SDLCALL nc_decode_task(void *ptr) {
     NcRaster *r=ptr;
-    int done=0;
-    unsigned char *input=malloc((size_t)r->bytes);
+    int done=r->memory?r->bytes:0;
+    unsigned char *input=r->memory?r->memory:malloc((size_t)r->bytes);
+    r->memory=NULL;
     while (input && done<r->bytes) {
 #ifdef _WIN32
         int n=_read(r->fd,input+done,r->bytes-done);
@@ -55,7 +60,7 @@ static int SDLCALL nc_decode_task(void *ptr) {
         if (n<=0) break;
         done+=n;
     }
-    nc_drop_fd(r->fd);
+    if (r->fd>=0) nc_drop_fd(r->fd);
     int ok=done==r->bytes && nc_image_decode(input,done,&r->pixels,&r->w,&r->h);
     free(input);
     return ok;
@@ -66,7 +71,8 @@ static void nc_begin_task(void) {
     photo.waiting=photo.obsolete=0;
     photo.worker=SDL_CreateThread(nc_decode_task,"Commander image",&photo.running);
     if (!photo.worker) {
-        nc_drop_fd(photo.running.fd);
+        if (photo.running.fd>=0) nc_drop_fd(photo.running.fd);
+        free(photo.running.memory);
         strcpy(photo.message,"Cannot start decoder");
     }
 }
@@ -86,6 +92,16 @@ static int nc_collect_picture(int quit) {
     nc_begin_task();
     return photo.active;
 }
+/* Take ownership of a complete, bounded Mix attachment. No filename is
+   opened here. The same worker and decoder handle F3 for both sources. */
+void nc_picture_memory(void *data,int bytes) {
+    nc_picture_close();
+    photo.active=1;
+    photo.queued=(NcRaster){-1,bytes,0,0,NULL,data};
+    photo.waiting=1;
+    strcpy(photo.message,"Reading image...");
+    nc_begin_task();
+}
 void nc_picture_load(int fd,long long size) {
     nc_picture_close();
     photo.active=1;
@@ -100,7 +116,7 @@ void nc_picture_load(int fd,long long size) {
     int copy=fcntl(fd,F_DUPFD_CLOEXEC,0);
 #endif
     if (copy<0) { strcpy(photo.message,"Cannot retain image input"); return; }
-    photo.queued=(NcRaster){copy,(int)size,0,0,NULL};
+    photo.queued=(NcRaster){copy,(int)size,0,0,NULL,NULL};
     photo.waiting=1;
     strcpy(photo.message,"Reading image...");
     nc_begin_task();

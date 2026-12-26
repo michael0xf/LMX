@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2204: «S\(N)field selects the Nth occurrence of that name»
+S:
+    n :int 4
+    n :int 13
+Probe:
+    return: int
+    run:
+        if: S\(1)n != 13
+            return: 1
+        if: S\(0)n != 4
+            return: 2
+        S\(1)n := 14
+        if: S\(0)n != 4 || S\(1)n != 14
+            return: 3
+        return: 0

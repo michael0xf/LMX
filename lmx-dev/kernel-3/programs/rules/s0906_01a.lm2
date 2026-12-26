@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:906: «A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.»
+S:
+    return: int
+    first:
+        return: second() + 1
+    second:
+        return: 4
+Probe:
+    return: int
+    run:
+        return: S\first() - 5

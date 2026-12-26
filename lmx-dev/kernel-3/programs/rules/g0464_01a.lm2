@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:470: «The consecutive levels 0 → 1 → 2 put 3 inside twice. This has the same ownership as r: twice: 3 or r: twice(3).»; :479: «The marker at level 1 completes the empty twice Frame. The following level 2 creates an anonymous Structure containing 3 alongside it; both fields belong to r.»
+r:
+. twice:
+. . 3
+---
+q: twice:
+. ---
+. . 3
+---
+Probe:
+    return: int
+    run:
+        if: length(@r) != 1 || length(@(r\twice)) != 1
+            return: 1
+        if: length(@q) != 2 || length(@(q\twice)) != 0
+            return: 2
+        return: 0

@@ -1,0 +1,35 @@
+# An answer of a post is named from the root of the Thread. A text that was read while running and is translated stands in no tree of it, so the same names there would
+# be those of another program (here Heard\a\note of the running one): sys.translate refuses the answer in words.
+Heard:
+    a:
+        note:
+            return
+TranslateAnswer:
+    import: @layout
+    return: int
+    run:
+        Heard\a\note()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Heard:\n    a:\n        note:\n            return\nProbe:\n    return: int\n    turn:\n        asked :@ sys.thread(@Heard)\n        post:\n            ask:\n                asked\\a\\note()\n            answer:\n                Heard\\a\\note\n        return: 0\nProbe\\turn()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) = 0U
+            Platform\text\line("the answer was translated: it would go to the running program")
+            return: 3
+        items :@@ (cast: (@@) answer\errors\storage)
+        row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+        said :@char Tool\word\text(row\rule)
+        expected :@char "post (an answer is named from the root of the Thread"
+        from :size_t 0U
+        while: said[from] != '\0'
+            if: Memory\left_right_count\compare(said + from expected Memory\text\measure(expected)) = 0
+                return: 0
+            from := from + 1U
+        Platform\text\line(said)
+        return: 4

@@ -1,0 +1,44 @@
+# LMX_semantics.en.md:1653: «A declared Structure name has a constant binding without const.»; :2437: «Structure names remain bound while pointers may be rebound.» После A := B имя A стоит за ту же Structure, изменились только её поля.
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        before :@ @A
+        p :@int @(A\x)
+        A := B
+        if: @A != before
+            return: 1
+        if: p@ != 7
+            return: 2
+        p := @(B\y)
+        if: p@ != 8
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

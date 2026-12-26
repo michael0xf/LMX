@@ -104,9 +104,12 @@ immutable:
                 @KernelLmx: written := Records\value\type_of(literal), string := (cast: (@KernelLmx) literal)
                 if: Arrays\arena_description\dense(arena type) != Arrays\arena_description\dense(arena written) || Arrays\arena_description_count\admits(arena type length(string)) = 0
                     return: 0
-                if: written = type
-                    return: literal
-                return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage))
+                made :@KernelLmx string
+                if: written != type
+                    made := Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage)
+                if: made != 0 && length(string) = 0U && Arrays\arena_array_to_int\written_empty(arena made) != 0
+                    return: 0
+                return: (cast: (@byte) made)
         ---
         # the exact value of a decimal record, where it is whole, without rounding
         arena_exact_whole:
@@ -199,6 +202,8 @@ immutable:
                     return: 0
                 made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena type 0 count 0)
                 if: made = 0 || Admission\arena_type_square_made\walked(arena type square made) != count
+                    return: 0
+                if: count = 0U && Arrays\arena_array_to_int\written_empty(arena made) != 0
                     return: 0
                 return: (cast: (@byte) made)
         ---

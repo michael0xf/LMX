@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:779: «In flag ? a : b the condition flag selects one of two expressions, a or b. … A separate colon divides the alternatives. It pairs with the nearest unmatched ? at the same level.»
+Probe:
+    return: int
+    run:
+        flag :int 1
+        a :int 4
+        b :int 9
+        if: (flag ? a : b) != 4
+            return: 1
+        flag := 0
+        if: (flag ? a : b) != 9
+            return: 2
+        if: (flag ? a : (a ? 1 : 2)) != 1
+            return: 3
+        return: 0

@@ -1,0 +1,7 @@
+# values[1:4] is [4 6 8]: 483
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[1:4]
+        return: part[0] * 100 + part[2] * 10 + (cast: (int) length(part))

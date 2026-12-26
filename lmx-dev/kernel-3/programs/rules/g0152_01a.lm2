@@ -1,0 +1,12 @@
+# LMX_grammar.en.md:152: «Attached prefix @x takes an address; attached postfix x@ dereferences. Both are unary Structures. … In TYPE, @int describes a typed pointer.»
+Probe:
+    return: int
+    run:
+        x :int 7
+        p :@int @x
+        if: p@ != 7
+            return: 1
+        p@ := 9
+        if: x != 9
+            return: 2
+        return: 0

@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:186: «Names are compared with their case and original Unicode form preserved.»; :188: «The structural grammar has no reserved names: node is parsed in the same way as field.»
+D:
+    Abc :int 1
+    abc :int 2
+    node :int 3
+    up :int 4
+    field :int 5
+Probe:
+    return: int
+    run:
+        if: D\Abc != 1 || D\abc != 2
+            return: 1
+        if: D\node != 3 || D\up != 4 || D\field != 5
+            return: 2
+        return: 0

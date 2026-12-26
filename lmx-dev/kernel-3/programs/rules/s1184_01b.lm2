@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1184: «An ambiguous target name needs an occurrence prefix … Argument count and types do not choose among same-name targets.» Сосед: имя без номера.
+S:
+    return: int
+    func:
+        return: 4
+    func:
+        return: 9
+Probe:
+    return: int
+    run:
+        return: S\func()

@@ -1,0 +1,29 @@
+# LMX_semantics.en.md:1847: «During failure delivery, throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler.»
+Tally:
+    inner :int 0
+G:
+    return: int
+    fail:
+        throws: Bad
+        throw: Bad()
+    relay:
+        throws: Bad
+        G\fail()
+        catch:
+            Bad:
+                Tally\inner += 1
+                throw: Bad()
+        return: 1
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := G\relay()
+        catch:
+            Bad:
+                r := 50
+        if: r != 50
+            return: 1
+        if: Tally\inner != 1
+            return: 2
+        return: 0

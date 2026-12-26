@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:913: «The prefixes and the base form a single head.» Сосед: без пробела.
+Probe:
+    return: int
+    run:
+        a :int 1
+        ps :[1]@int [@a]
+        return: ps[0]@ - 1

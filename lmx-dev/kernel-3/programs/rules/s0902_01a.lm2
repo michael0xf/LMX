@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:902: «Executing one original declaration again is ordinary repeated execution.»
+Count:
+    calls :int 0
+    return: int
+    next:
+        Count\calls += 1
+        return: Count\calls
+Probe:
+    return: int
+    run:
+        i :int 0
+        sum :int 0
+        while: i < 3
+            t :int Count\next()
+            sum += t
+            i += 1
+        if: Count\calls != 3
+            return: 1
+        if: sum != 6
+            return: 2
+        return: 0

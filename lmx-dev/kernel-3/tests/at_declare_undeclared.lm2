@@ -1,0 +1,5 @@
+AtDeclareUndeclared:
+    return: int
+    run:
+        p :@ @nosuchname
+        return: 0

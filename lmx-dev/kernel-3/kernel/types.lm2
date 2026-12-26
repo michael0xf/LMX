@@ -1538,8 +1538,8 @@ immutable:
             name:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\name
-            # the form of a WRITTEN number, beside hex, octal and quoted: his `{typeDecimal value}`, «как написано число»
-            # (LMX_blog/2026-11-30-data-and-assignment.md), never the TYPE `decimal` that a place is declared with
+            # the form of a WRITTEN number, beside hex, octal and quoted: his `{typeDecimal value}`, «как написано число»,
+            # never the TYPE `decimal` that a place is declared with
             written_decimal:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\written_decimal

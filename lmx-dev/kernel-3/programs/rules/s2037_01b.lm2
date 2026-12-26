@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2047, the neighbour: «References to the same returned place retain their shared target»; two calls give two places
+Local:
+    return: @int
+    make:
+        v :int 6
+        return: @v
+Probe:
+    return: int
+    run:
+        p :@int Local\make()
+        q :@int p
+        other :@int Local\make()
+        q@ += 1
+        if: p@ != 7
+            return: 1
+        if: other@ != 6 || other = p
+            return: 2
+        return: 0

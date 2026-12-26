@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:184: in `x :ldouble 0.1` the initializer is read directly at ldouble precision (so it is not the double 0.1 made wider)
+Probe:
+    return: int
+    run:
+        x :ldouble 0.1
+        d :double 0.1
+        wide :ldouble d
+        if: x = wide
+            return: 1
+        y :ldouble 0.1L
+        if: x != y
+            return: 2
+        return: 0

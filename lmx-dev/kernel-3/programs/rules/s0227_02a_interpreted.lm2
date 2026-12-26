@@ -1,0 +1,47 @@
+# LMX_semantics.en.md:227: the low bits are kept, as on the JVM, also where the receiving type is signed or wider and unsigned
+Probe:
+    return: int
+    run:
+        big :int 128
+        wide :int 65535
+        long :longlong 4294967297LL
+        minus :int -1
+        a :int8_t big
+        b :int16_t wide
+        c :int32_t long
+        d :uint8_t minus
+        e :uint64_t minus
+        if: a != -128
+            return: 1
+        if: b != -1
+            return: 2
+        if: c != 1
+            return: 3
+        if: d != 255
+            return: 4
+        if: e != 18446744073709551615ULL
+            return: 5
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

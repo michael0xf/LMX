@@ -1,0 +1,13 @@
+# a field of a Structure in parentheses, declared from and assigned
+Box:
+    xs :[]int [1 2 3]
+    of :[3]int [4 5 6]
+ArrayGroupField:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        b :[]int [4 5 6]
+        c :[]int (Box\xs)
+        Box\of := (Box\xs)
+        return: c[0] + c[1] * 10 + Box\of[2] * 40
+end: ArrayGroupField

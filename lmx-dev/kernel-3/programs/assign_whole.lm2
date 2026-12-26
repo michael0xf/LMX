@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# the exit code is the value modulo 256
+# the whole actual, as before: 62
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+ASSIGN_WHOLE:
+    return: int
+    run:
+        v :int 5
+        a :int F\sum(6, v := 2)
+        return: a + v - 5

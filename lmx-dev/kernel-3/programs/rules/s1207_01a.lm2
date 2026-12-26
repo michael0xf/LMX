@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:1207: «f(a b) — Two written occurrences»; :1208: «f((1), (2)) — Two arguments: 1 and 2»
+F:
+    int: a b
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        x :int 3
+        y :int 4
+        if: F\join(x y) != 34
+            return: 1
+        if: F\join((1), (2)) != 12
+            return: 2
+        if: F\join((x) y) != 34
+            return: 3
+        return: 0

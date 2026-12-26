@@ -1,0 +1,9 @@
+# the same in an assignment, by the same words
+ListElementAssigned:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        owned :[]int [1]
+        owned := [copy(values)]
+        return: owned[0]
+end: ListElementAssigned

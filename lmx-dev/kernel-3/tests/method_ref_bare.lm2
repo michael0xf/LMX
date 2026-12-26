@@ -1,0 +1,27 @@
+# the bare name of a method after `@` is its address (LMX_semantics :1003, :2001): called through `p :@ @m`, the new one after `p := @other`, through a signature's alias too, a named block as well
+Sig:
+    return: int
+SigA :: @Sig
+G:
+    return: int
+    one:
+        return: 1
+    two:
+        return: 2
+    Inner(return: 7)
+    go:
+        p :@ @one
+        a :int p()
+        p := @two
+        b :int p()
+        q :@SigA @one
+        c :int q()
+        q := @two
+        d :int q()
+        r :@ @Inner
+        e :int r()
+        return: a * 10000 + b * 1000 + c * 100 + d * 10 + e - 12127
+MethodRefBare:
+    return: int
+    run:
+        return: G\go()

@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:2171, the neighbour: sys.resize «does not turn fixed storage into dynamic storage»: a refusal is due
+Probe:
+    return: int
+    run:
+        f :[3]int [1 2 3]
+        sys.resize(f 5)
+        return: (cast: (int) length(f))

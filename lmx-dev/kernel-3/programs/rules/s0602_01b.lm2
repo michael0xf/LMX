@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:604, the neighbour: «f((v := e)) is f(v := e), and it is an error if f has no input v», a refusal is due
+F:
+    x :int
+    return: int
+    get:
+        return: x
+Probe:
+    return: int
+    run:
+        return: F\get((v := 3))

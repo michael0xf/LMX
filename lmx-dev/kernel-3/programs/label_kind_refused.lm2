@@ -1,0 +1,11 @@
+# A TRANSFER OF A KIND THAT THE REGION OF ITS NAME DOES NOT TAKE (html/LMX_semantics #transfer-labels, #branches: «Both `continue` and `redo` require a loop, and `retry` requires
+# a `retryable` block … A transfer with no valid target is an error»): the refusal names the label
+LabelKindRefused:
+    return: int
+    run:
+        i :int 0
+        attempt: retryable:
+            i += 1
+            while: i < 3
+                continue: attempt
+        return: i

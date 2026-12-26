@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1210: «f((v := e)) — The same as f(v := e): input v, by name»
+F:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        if: F\join((b := 5)) != 15
+            return: 1
+        if: F\join((b := 5), (a := 6)) != 65
+            return: 2
+        return: 0

@@ -1,0 +1,37 @@
+# LMX_grammar.en.md:130: «In print(1 2 3), print is the head and the body contains three fields. The head is stored separately from the body fields.»
+S:
+    print(1 2 3)
+    show(4, 5)
+Probe:
+    return: int
+    run:
+        if: length(@S) != 2
+            return: 1
+        if: length(@(S\print)) != 3
+            return: 2
+        if: length(@(S\show)) != 2
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

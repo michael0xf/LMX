@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
 # An input that a call leaves out takes the value of the active frame of the caller, a method of the same group, though the
-# graph place has no value (the author, LMX_blog/2026-12-05-required-explicit-actual.md: «f() # f получило a=1»). Returns 0, or
+# graph place has no value (the author, : «f # f получило a=1»). Returns 0, or
 # the number of the check.
 Holder:
     int: a

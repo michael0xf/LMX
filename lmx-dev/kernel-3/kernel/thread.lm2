@@ -37,6 +37,8 @@ immutable:
                 own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                 if: own = 0
                     return: 0
+                # a Thread the program makes reads the methods of the kernel in the graph of the product, as its maker does (Calls product_graph)
+                own\program_graph := arena\program_graph
                 graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena own structure 0)
                 if: graph = 0
                     Ownership\arena\release(own)

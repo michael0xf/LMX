@@ -1,0 +1,32 @@
+# LMX_semantics.en.md:3159: «Outgoing letters remain staged during a turn. A successful boundary publishes them in staging order»
+Box:
+    turns :int 0
+    log :int 0
+    early :int 0
+Mark:
+    d :int
+    hit:
+        Box\log := Box\log * 10 + d
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Mark\hit(1)
+            post:
+                ask:
+                    me\Mark\hit(2)
+            post:
+                ask:
+                    me\Mark\hit(3)
+            Box\early := Box\log
+        if: Box\turns < 12
+            sys.endturn()
+        if: Box\early != 0
+            return: 1
+        if: Box\log != 123
+            return: 2
+        return: 0

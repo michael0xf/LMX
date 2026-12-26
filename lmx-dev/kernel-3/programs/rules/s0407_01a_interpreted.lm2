@@ -1,0 +1,39 @@
+# LMX_semantics.en.md:407: «In an ordinary stream, a T b remain three values»; declaration operators «in CODE ... create local places of the current call»
+F: a T b
+Acc:
+    return: int
+    add:
+        total :int 0
+        total += 5
+        return: total
+Probe:
+    return: int
+    run:
+        if: length(@F) != 3
+            return: 1
+        if: Acc\add() != 5 || Acc\add() != 5
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

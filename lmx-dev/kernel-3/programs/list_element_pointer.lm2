@@ -1,0 +1,9 @@
+# a pointer as an element of int: the same
+ListElementPointer:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        p :@int @values[0]
+        owned :[]int [p]
+        return: owned[0]
+end: ListElementPointer

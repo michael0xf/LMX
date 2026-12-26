@@ -1,0 +1,9 @@
+# LMX_grammar.en.md:30: «Stored data uses the same indentation rule.» Сосед: в Structure есть поле end: heading, поля return нет.
+Holder:
+    Document:
+        leaf: 1
+    end: heading
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Holder)) - 2

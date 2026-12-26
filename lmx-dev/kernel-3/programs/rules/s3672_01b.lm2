@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:3684: «Adding x :int to inner1 would shadow the outer declaration and bring the result of outer back to 5.»
+Example:
+    x :int 1
+    return: int
+    inner1:
+        x :int
+        return: int
+        change:
+            x := 10
+            return: x
+    outer:
+        x := 5
+        inner1\change()
+        return: x
+Probe:
+    return: int
+    run:
+        if: Example\outer() != 5
+            return: 1
+        if: Example\x != 1
+            return: 2
+        return: 0

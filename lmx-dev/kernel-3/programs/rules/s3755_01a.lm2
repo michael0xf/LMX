@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:3755: «With context: x :int 7, the own default takes priority; an explicit actual can replace it.»
+Callee:
+    context: x :int 7
+    return: int
+    get:
+        return: x
+Other:
+    context: x :int
+    return: int
+    get:
+        return: x
+Probe:
+    return: int
+    run:
+        x :int 5
+        if: Callee\get() != 7
+            return: 1
+        if: Callee\get(3) != 3
+            return: 2
+        if: Other\get() != 5
+            return: 3
+        return: 0

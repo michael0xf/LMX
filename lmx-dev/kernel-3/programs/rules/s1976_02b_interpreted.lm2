@@ -1,0 +1,37 @@
+# LMX_semantics.en.md:1976, the neighbour: the pointer is a local of a named signature (the form of programs/root_call.lm2, there at the root)
+SumSignature :: (int: a b; return: int)
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a + b
+Probe:
+    return: int
+    run:
+        b :@SumSignature @(SumContext\sum)
+        if: b(2 3) != 5
+            return: 1
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

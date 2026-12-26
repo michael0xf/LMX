@@ -674,6 +674,10 @@ immutable:
                     if: words = 2U
                         result := word
                         result_size := word_size
+                        # `(int)`: a call under a cast to that TYPE (walk.lm2 c_cast); its wrapper is that of a place of the TYPE
+                        if: word_size > 2U && word[0] = '('
+                            result := word + 1U
+                            result_size := word_size - 2U
                         continue
                     if: tail = 0U && (word[0] = '=' || word[0] = '!' || word[0] = '<' || word[0] = '>')
                         tail := (cast: (size_t) (word - line))

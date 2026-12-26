@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# merge_three: three sources append in their order: 3
+MergeA:
+    a :int 1
+MergeB:
+    b :int 2
+MergeC:
+    c :int 3
+MERGE_THREE:
+    return: int
+    run:
+        value :@ (merge(@MergeA @MergeB @MergeC))
+        return: (cast: (int) length(value))

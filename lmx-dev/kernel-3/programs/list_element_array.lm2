@@ -1,0 +1,8 @@
+# `[values]`, a whole Array as an element of int: the same
+ListElementArray:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        owned :[]int [values]
+        return: owned[0]
+end: ListElementArray

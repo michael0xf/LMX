@@ -1,0 +1,56 @@
+# LMX_semantics.en.md:2468: «Prefix and suffix updates resolve one complete PLACE once, retain its prior typed value, perform the selected step and make one admitted store.»; таблица :2472-2475
+Count:
+    calls :int 0
+    return: int
+    next:
+        Count\calls += 1
+        return: 1
+Probe:
+    return: int
+    run:
+        x :int 5
+        if: ++x != 6
+            return: 1
+        if: x++ != 6
+            return: 2
+        if: x != 7
+            return: 3
+        if: --x != 6
+            return: 4
+        if: x-- != 6
+            return: 5
+        if: x != 5
+            return: 6
+        xs :[3]int [10 20 30]
+        if: xs[Count\next()]++ != 20
+            return: 7
+        if: Count\calls != 1 || xs[1] != 21
+            return: 8
+        if: ++xs[Count\next()] != 22
+            return: 9
+        if: Count\calls != 2
+            return: 10
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

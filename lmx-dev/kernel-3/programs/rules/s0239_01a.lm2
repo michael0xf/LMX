@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:239: «[n]int once n has a value»: each call finds or makes the description of its own extent
+Make:
+    n :int
+    return: int
+    count:
+        a :[n]int
+        return: (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        if: Make\count(3) != 3
+            return: 1
+        if: Make\count(4) != 4
+            return: 2
+        return: 0

@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:2456: «S\novalue := 5 cannot write a missing payload or change its absence type to int and is rejected by the translator and interpreter.»
+S:
+    novalue :int
+Probe:
+    return: int
+    run:
+        S\novalue := 5
+        return: 0

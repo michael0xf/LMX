@@ -1,0 +1,39 @@
+# LMX_semantics.en.md:3222: «Declared throw — The associated ordinary catch receives its name and payload.»; :3241: «If the source throws axisOutOfBound, catch receives that declared payload; no color result or delivery failure is invented.»
+Box:
+    turns :int 0
+    got :int 0
+    caught :int 0
+Calc:
+    v :int
+    return: int
+    check:
+        throws: Bad
+        if: v < 0
+            throw: Bad(v * 2)
+        return: v
+Take:
+    value :int
+    put:
+        Box\got := Box\got + value
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Calc\check(-4)
+                answer:
+                    Take\put
+                catch:
+                    code :int
+                    Bad:
+                        Box\caught := code
+        if: Box\turns < 12
+            sys.endturn()
+        if: Box\caught != -8
+            return: 1
+        if: Box\got != 0
+            return: 2
+        return: 0

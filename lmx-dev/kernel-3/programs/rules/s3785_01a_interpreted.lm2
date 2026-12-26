@@ -1,0 +1,44 @@
+# LMX_semantics.en.md:3785: «@x addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately»
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+Caller:
+    return: int
+    run:
+        context: x :int 5
+        p :@int @x
+        Context\Worker\work()
+        if: x != 9
+            return: 1
+        if: p@ != 9
+            return: 2
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Caller\run()
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

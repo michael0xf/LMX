@@ -384,7 +384,7 @@ SljitInt:
         group_sumto :@KernelLmx SljitInt\node_word\named(probe "g_sumto")
         if: group_sumto = 0
             return: 20
-        code_sumto :@ SljitEmit\method\compile(group_sumto, SljitInt\node_word\named(group_sumto "sumto"), @fault)
+        code_sumto :@ SljitUnit\compile\made(lowered, "Probe\\g_sumto\\sumto", @fault)
         if: code_sumto = 0 || fault != 0
             return: 21
         group_branch :@KernelLmx SljitInt\node_word\named(probe "g_branch")
@@ -402,7 +402,7 @@ SljitInt:
         group_early :@KernelLmx SljitInt\node_word\named(probe "g_early")
         if: group_early = 0
             return: 26
-        code_early :@ SljitEmit\method\compile(group_early, SljitInt\node_word\named(group_early "early"), @fault)
+        code_early :@ SljitUnit\compile\made(lowered, "Probe\\g_early\\early", @fault)
         if: code_early = 0 || fault != 0
             return: 27
         group_circuit :@KernelLmx SljitInt\node_word\named(probe "g_circuit")

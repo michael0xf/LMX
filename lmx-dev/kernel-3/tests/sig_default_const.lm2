@@ -1,0 +1,18 @@
+# const inputs with different values, and a text value that holds spaces
+SigDefaultConst:
+    callee_data:
+        const: x :int 5
+        y :@char "a b"
+        return: int
+    ---
+    Template :: @(SigDefaultConst\callee_data)
+    Source:
+        const: n :int 9
+        m :@char "c d e"
+        return: int
+        run:
+            return: n
+    return: int
+    run:
+        f :@Template @(Source\run)
+        return: f(3 "x y") - 3

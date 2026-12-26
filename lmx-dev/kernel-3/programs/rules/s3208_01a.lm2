@@ -1,0 +1,41 @@
+# LMX_semantics.en.md:3208: «Each ask executes its selected callable once. Its one source result is sent to every explicitly prepared answer destination»; :3239: «One getPixel request with three answer destinations means one source execution, one original reply, and three result deliveries.»
+Box:
+    turns :int 0
+    calls :int 0
+    a :int 0
+    b :int 0
+    c :int 0
+Calc:
+    v :int
+    return: int
+    twice:
+        Box\calls += 1
+        return: v * 2
+Take:
+    value :int
+    first:
+        Box\a := Box\a + value
+    second:
+        Box\b := Box\b + value
+    third:
+        Box\c := Box\c + value
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Calc\twice(21)
+                answer:
+                    Take\first
+                    Take\second
+                    Take\third
+        if: Box\turns < 12
+            sys.endturn()
+        if: Box\calls != 1
+            return: 1
+        if: Box\a != 42 || Box\b != 42 || Box\c != 42
+            return: 2
+        return: 0

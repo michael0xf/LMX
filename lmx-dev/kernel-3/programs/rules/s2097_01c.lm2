@@ -1,0 +1,8 @@
+# LMX_semantics.en.md:2097 and :2164, the neighbour: a flat Array of five elements does not fill [2][3]int: the assignment fails
+Probe:
+    return: int
+    run:
+        m :[2][3]int [0 0 0 0 0 0]
+        flat :[]int [1 2 3 4 5]
+        m := flat
+        return: 0

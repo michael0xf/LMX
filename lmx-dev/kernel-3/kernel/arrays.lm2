@@ -139,6 +139,8 @@ immutable:
                 if: item = 0
                     return: 0
                 item\length := count
+                if: count = 0U && source != 0 && Arrays\arena_array_to_int\written_empty(arena item) != 0
+                    return: 0
                 if: count != 0U && source != 0
                     if: Records\arena_description_place_source_count\put(arena target item\storage source count) != 0
                         return: 0
@@ -148,12 +150,45 @@ immutable:
                 ---
                 return: item
         ---
+        # an Array written empty (`""`, `[]`, an empty one assigned) is a value, one never filled is none. Both have length 0; the written one has storage
+        # of its own, so whoever asks whether an Array is empty asks its length, never its storage
+        arena_array_to_int:
+            arena :@KernelArena
+            item :@KernelLmx
+            return: int
+            written_empty:
+                if: item = 0
+                    return: 1
+                if: item\storage != 0
+                    return: 0
+                held :@byte (cast: (@byte) item)
+                kind :@KernelLmx Records\value\type_of(held)
+                target :@KernelLmx arena_description\stored(arena kind)
+                if: target = 0
+                    return: 1
+                width :size_t Types\item\bytes(target)
+                backing :@byte Arena\arena_count_alignment_owner_behind\allocate(arena width Types\item\alignment(target) item 0U)
+                if: backing = 0
+                    return: 1
+                Memory\destination_value_count\fill(backing 0 width)
+                item\storage := backing
+                return: 0
+        ---
+        present_ref_lmx:
+            item :@KernelLmx
+            return: @KernelLmx
+            written:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: Arrays\arena_array_to_int\written_empty(arena item) != 0
+                    return: 0
+                return: item
+        ---
         arena_destination_source:
             arena :@KernelArena
             @KernelLmx: destination source
             return: int
             assign:
-                if: arena = 0 || destination = 0 || source = 0 || length(destination) != length(source) || Arena\arena_address\held_value(arena, (cast: (@byte) destination)) = 0
+                if: arena = 0 || destination = 0 || source = 0 || length(destination) != length(source) || Arena\arena_address\held_record(arena, (cast: (@byte) destination)) = 0
                     return: 1
                 description :@KernelLmx Records\value\type_of((cast: (@byte) destination))
                 if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description length(destination)) = 0
@@ -224,7 +259,7 @@ immutable:
             return: int
             reserve:
                 # sys\reserve(S, n): the capacity of a dynamic Array becomes at least count; its length and its elements stay
-                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                if: arena = 0 || item = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) item)) = 0
                     return: 1
                 description :@KernelLmx Records\value\type_of((cast: (@byte) item))
                 size_t: product := 0U, unknown := 0U
@@ -259,7 +294,7 @@ immutable:
                 item\storage := backing
                 return: 0
             resize:
-                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                if: arena = 0 || item = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) item)) = 0
                     return: 1
                 description :@KernelLmx Records\value\type_of((cast: (@byte) item))
                 size_t: product := 0U, unknown := 0U
@@ -321,7 +356,7 @@ immutable:
             size_t: capacity count
             return: int
             put:
-                if: arena = 0 || item = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) item)) = 0
+                if: arena = 0 || item = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) item)) = 0
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 previous :@@ roots\reserves
@@ -395,7 +430,7 @@ immutable:
                 if: element != 0 && rank != 0U
                     axes :@KernelLmx Graph\arena_parent_count\create(arena 0 rank)
                     if: axes = 0
-                        return: 0
+                        Platform\no_local_memory\end()
                     cells :@@ (cast: (@@) axes\storage)
                     at :size_t 0U
                     while: at < rank
@@ -544,7 +579,8 @@ immutable:
                     index := index + 1U
                 return: 0
         ---
-        # a new Array of the description of source with its elements: the value of a group assignment held before the first store (html #group-assign); 0 where memory is short
+        # a new Array of the description of source with its elements: the value of a group assignment held before the first store (html #group-assign); 0 where source is 0.
+        # The compiled program calls it and cannot go on without the place: where memory is short it ends here, by words
         duplicate_source_to_ref_lmx:
             source :@KernelLmx
             return: @KernelLmx
@@ -552,7 +588,10 @@ immutable:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
                 if: arena = 0 || source = 0
                     return: 0
-                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+                if: made = 0
+                    Platform\no_local_memory\end()
+                return: made
         ---
         # a new Structure of the shape of source with the values and the names it holds, its inner Structures duplicated too, its parent owner; 0 where memory is short
         # `copy` and `merge` called in CODE (semantics 14.3; dev/k3-actors/fable/LANGUAGE-METHODS-BY-NAME-20261225.md, section 2): the value is a new Structure in
@@ -592,6 +631,121 @@ immutable:
                     Platform\text\abort("lmx: merge: the copy could not be made\n")
                 return: made
         ---
+        # the sources of one merge of several, gathered in their order into a list of the Thread's own
+        merge_sources_count_to_ref_lmx:
+            count :size_t
+            return: @KernelLmx
+            open:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                list :@KernelLmx 0
+                if: arena != 0
+                    list := Graph\arena_parent_count\create(arena 0 count)
+                if: list = 0
+                    Platform\text\abort("lmx: merge: there is no memory for its sources\n")
+                return: list
+        ---
+        merge_sources_at_to_ref_lmx:
+            list :@KernelLmx
+            at :size_t
+            source :@KernelLmx
+            return: @KernelLmx
+            set:
+                if: source = 0
+                    Platform\text\abort("lmx: merge: there is nothing to copy from\n")
+                cells :@@ (cast: (@@) list\storage)
+                cells[at] := (cast: (@) source)
+                return: list
+        ---
+        merged_list_why_to_ref_lmx:
+            list :@KernelLmx
+            why :@int
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                return: GraphTransfer\source_destination_graph_list\merged(arena arena list why)
+        ---
+        merged_list_to_ref_lmx:
+            list :@KernelLmx
+            return: @KernelLmx
+            made:
+                why :int 0
+                made :@KernelLmx Arrays\merged_list_why_to_ref_lmx\made(list @why)
+                if: made = 0
+                    if: why = 1
+                        Platform\text\abort("lmx: merge: a later source gives a name another TYPE\n")
+                    if: why = 2
+                        Platform\text\abort("lmx: merge: a later source that carries code is not written yet\n")
+                    if: why = 4
+                        Platform\text\abort("lmx: merge: a name that two fields of the model or of one source bear is not written yet\n")
+                    Platform\text\abort("lmx: merge: the copy could not be made\n")
+                return: made
+        ---
+        # the elements a slice selects of an Array (LMX_semantics :752-758): flags 1 a start is written, 2 a stop; a bound below zero counts from the last element; a forward start and a stop may be the
+        # length, a reverse start is an element
+        slice_source_flags_bounds_to_size_t:
+            source :@KernelLmx
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            return: size_t
+            first:
+                have :longlong (cast: (longlong) length(source))
+                if: step = 0LL
+                    Platform\text\abort("lmx: a slice step of zero\n")
+                from :longlong 0LL
+                if: step < 0LL
+                    from := have - 1LL
+                if: flags % 2 != 0
+                    from := start
+                    if: from < 0LL
+                        from := from + have
+                    if: from < 0LL || from > have || (step < 0LL && from = have)
+                        Platform\text\abort("lmx: a slice bound is outside the Array\n")
+                return: (cast: (size_t) from)
+            ---
+            count:
+                have :longlong (cast: (longlong) length(source))
+                from :longlong (cast: (longlong) Arrays\slice_source_flags_bounds_to_size_t\first(source flags start stop step))
+                to :longlong have
+                if: step < 0LL
+                    to := -1LL
+                if: flags >= 2
+                    to := stop
+                    if: to < 0LL
+                        to := to + have
+                    if: to < 0LL || to > have
+                        Platform\text\abort("lmx: a slice bound is outside the Array\n")
+                selected :longlong 0LL
+                if: step > 0LL && to > from
+                    selected := (to - from + step - 1LL) / step
+                if: step < 0LL && from > to
+                    selected := (from - to - step - 1LL) / (0LL - step)
+                return: (cast: (size_t) selected)
+        ---
+        slice_destination_source_width_flags_bounds_to_int:
+            destination :@KernelLmx
+            source :@KernelLmx
+            width :size_t
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            return: int
+            copied:
+                taken :size_t Arrays\slice_source_flags_bounds_to_size_t\count(source flags start stop step)
+                from :longlong (cast: (longlong) Arrays\slice_source_flags_bounds_to_size_t\first(source flags start stop step))
+                into :@byte (cast: (@byte) destination\storage)
+                of :@byte (cast: (@byte) source\storage)
+                done :size_t 0U
+                while: done < taken
+                    Memory\destination_source_count\copy(into + done * width, of + (cast: (size_t) from) * width, width)
+                    from := from + step
+                    done := done + 1U
+                return: 0
+        ---
         duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx
             owner :@KernelLmx
@@ -630,7 +784,10 @@ immutable:
             source :@KernelLmx
             return: @KernelLmx
             made:
-                return: Arrays\duplicate_fields_owner_to_ref_lmx\made(source, source)
+                made :@KernelLmx Arrays\duplicate_fields_owner_to_ref_lmx\made(source, source)
+                if: made = 0 && source != 0
+                    Platform\no_local_memory\end()
+                return: made
         ---
         # DOES A RECEIVER OF THESE EXTENTS TAKE THIS COUNT of elements (the one comparison of the translator, the compiled program and the interpreter): all extents written, exactly their product;
         # some open beside written ones, a count the written ones divide; none written, any. 1 yes, 0 no
@@ -799,6 +956,8 @@ immutable:
                     return: 1
                 if: count != 0U && destination\storage != source\storage
                     Memory\destination_source_count\copy((cast: (@byte) destination\storage) (cast: (@byte) source\storage) count * Types\item\bytes(element))
+                if: count = 0U && source\storage != 0 && Arrays\arena_array_to_int\written_empty(arena destination) != 0
+                    return: 1
                 return: 0
         ---
         # a new Array of the shape and elements of the source, in the arena of the current Thread: an Array input of an open extent takes the extent of the actual
@@ -806,10 +965,7 @@ immutable:
             source :@KernelLmx
             return: @KernelLmx
             copied:
-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-                if: arena = 0 || source = 0
-                    return: 0
-                return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
+                return: Arrays\duplicate_source_to_ref_lmx\made(source)
         ---
         structure_levels_axes_count_to_ref_lmx:
             structure :@KernelLmx
@@ -833,6 +989,52 @@ immutable:
                     if: element = 0
                         return: 0
                     depth += 1U
+                description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+                if: description = 0
+                    return: 0
+                return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+        ---
+        # as offset_levels_axes_count_to_ref_lmx, for an element that points to an Array of one axis: the inner element is the system TYPE at `offset`
+        # (the plain pointer where `offset` is past the last) with `inner` pointers, its axis of `extent` elements, or open where `extent` is (size_t) -1
+        nested_levels_axes_count_to_ref_lmx:
+            size_t: offset inner extent levels
+            axes :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            array:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: arena = 0 || canonical = 0 || axes = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+                element :@KernelLmx roots\pointer
+                if: offset != length(roots\types)
+                    element := Types\system_types_offset\description(roots\types offset)
+                    if: element = 0
+                        return: 0
+                depth :size_t 0U
+                while: depth < inner
+                    element := Types\arena_item\pointer(arena element)
+                    if: element = 0
+                        return: 0
+                    depth += 1U
+                narrow :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+                if: narrow = 0
+                    return: 0
+                slots :@@ (cast: (@@) narrow\storage)
+                if: extent = (cast: (size_t) -1)
+                    slots[0] := Arrays\to_ref_byte\open()
+                else:
+                    slots[0] := Arrays\extent_to_ref_byte\known(extent)
+                if: slots[0] = 0
+                    return: 0
+                element := Types\arena_element_axes\intern(arena element narrow)
+                depth := 0U
+                while: element != 0 && depth < levels
+                    element := Types\arena_item\pointer(arena element)
+                    depth += 1U
+                if: element = 0
+                    return: 0
                 description :@KernelLmx Types\arena_element_axes\intern(arena element axes)
                 if: description = 0
                     return: 0

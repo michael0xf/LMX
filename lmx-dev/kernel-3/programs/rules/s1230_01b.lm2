@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1230: «An incompatible argument fails.»
+F:
+    x :int 4
+    return: int
+    get:
+        return: x
+Probe:
+    return: int
+    run:
+        return: F\get("text")

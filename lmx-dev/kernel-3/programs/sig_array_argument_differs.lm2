@@ -1,0 +1,16 @@
+Contract :: (a :@[2]int; return: int)
+Actual:
+    p :@[3]int
+    return: int
+    read:
+        return: p[0]
+Uses:
+    f :@Contract
+    return: int
+    go:
+        a :[2]int [6 7]
+        return: f(@a)
+Probe:
+    return: int
+    run:
+        return: Uses\go(@(Actual\read))

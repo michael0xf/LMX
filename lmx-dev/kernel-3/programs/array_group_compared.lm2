@@ -1,0 +1,9 @@
+# `c :[3]int (a = b)`: the same
+ArrayGroupCompared:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        b :[]int [4 5 6]
+        c :[3]int (a = b)
+        return: c[0] + c[1] * 10 + c[2] * 40
+end: ArrayGroupCompared

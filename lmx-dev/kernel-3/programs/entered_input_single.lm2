@@ -1,0 +1,31 @@
+# the input itself is not touched
+SameInputBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        base :int
+        return: int
+        asked:
+            first :int inner\raise(base)
+            return: first * 0 + inner\raise(base)
+        single:
+            got :int inner\raise(1)
+            return: got * 2 + base
+        deeper:
+            return: asked() + base
+    chain:
+        base :int
+        return: int
+        through:
+            a :int outer\asked(base)
+            return: a + inner\raise(1)
+EnteredInputSingle:
+    return: int
+    run:
+        return: SameInputBox\outer\single(5)
+end: EnteredInputSingle

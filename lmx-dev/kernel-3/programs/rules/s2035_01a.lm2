@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2035: «For an owned input or CODE local, @x addresses the working place of x. Writing it leaves the initial source unchanged.»
+Def:
+    x :int 5
+    return: int
+    bump:
+        p :@int @x
+        p@ := p@ + 4
+        return: x
+Probe:
+    return: int
+    run:
+        if: Def\bump() != 9
+            return: 1
+        if: Def\bump() != 9
+            return: 2
+        if: Def\x != 5
+            return: 3
+        return: 0

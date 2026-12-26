@@ -1,0 +1,26 @@
+# LMX_semantics.en.md:1598: «An Array formal receives copied elements; a pointer formal retains a shared target, an alias.»
+ByCopy:
+    a :[3]int
+    return: int
+    bump:
+        a[0] := a[0] + 100
+        return: a[0]
+ByAlias:
+    p :@int
+    return: int
+    bump:
+        p@ := p@ + 100
+        return: p@
+Probe:
+    return: int
+    run:
+        xs :[3]int [1 2 3]
+        if: ByCopy\bump(xs) != 101
+            return: 1
+        if: xs[0] != 1
+            return: 2
+        if: ByAlias\bump(@(xs[1])) != 102
+            return: 3
+        if: xs[1] != 102
+            return: 4
+        return: 0

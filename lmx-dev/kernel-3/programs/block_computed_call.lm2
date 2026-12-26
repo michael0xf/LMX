@@ -1,0 +1,12 @@
+# `S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number
+F:
+    return: int
+    g:
+        return: 3
+S:
+    int: x := F\g(), y := 20
+BlockComputedCall:
+    return: int
+    run:
+        return: S\int\x
+end: BlockComputedCall

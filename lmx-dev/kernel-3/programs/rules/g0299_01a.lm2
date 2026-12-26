@@ -1,0 +1,16 @@
+# LMX_grammar.en.md:288: «The fence lines are excluded from the value, and so is the line break before the closing fence»; :310: «After x: the text forms its body.»
+Doc:
+    x:
+===
+line one
+line two
+===
+    y: 5
+Probe:
+    return: int
+    run:
+        if: length(@Doc) != 2
+            return: 1
+        if: length(@(Doc\x)) != 1
+            return: 2
+        return: 0

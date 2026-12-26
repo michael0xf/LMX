@@ -260,15 +260,24 @@ SljitFields:
             wrong += seen_addressed
             c.sljit_free_code(code_addressed, 0)
         fault := 0
-        open_code :@ SljitUnit\compile\made(lowered, "Probe\\g_unlisted\\unlisted", @fault)
-        if: open_code != 0 || fault != 15
-            c.printf("the open case is written now: fault %d; give it its own answers\n" fault)
+        code_unlisted :@ SljitUnit\compile\made(lowered, "Probe\\g_unlisted\\unlisted", @fault)
+        if: code_unlisted = 0 || fault != 0
+            c.printf("unlisted: not written, %d\n" fault)
             wrong += 1
-        if: Probe\g_unlisted\unlisted(2, 3) != 23
-            wrong += 1
+        else:
+            f_unlisted :@S0 code_unlisted
+            i_unlisted :int 0
+            while: i_unlisted < edges
+                x :int SljitFields\edge\at(i_unlisted)
+                y :int SljitFields\edge\at(edges - 1 - i_unlisted)
+                if: Probe\g_unlisted\unlisted(x y) != f_unlisted(x y)
+                    c.printf("unlisted(%d %d) differs from C\n" x y)
+                    wrong += 1
+                i_unlisted += 1
+            c.sljit_free_code(code_unlisted, 0)
         if: wrong != 0
             c.printf("sljit fields: %d methods wrong\n" wrong)
             return: 1
-        c.printf("sljit fields: 3 methods, C = interpreter = SLJIT over every pair of edges\n")
+        c.printf("sljit fields: 3 methods, C = interpreter = SLJIT over every pair of edges; one more, C = SLJIT\n")
         return: 0
 end: SljitFields

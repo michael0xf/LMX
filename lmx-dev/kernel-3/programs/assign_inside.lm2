@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# the exit code is the value modulo 256
+# f(1 + (v := 2) + 3): x = 6, v = 2 of the call: a = 62, the caller keeps v = 5: 625
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+ASSIGN_INSIDE:
+    return: int
+    run:
+        v :int 5
+        a :int F\sum(1 + (v := 2) + 3)
+        return: a * 10 + v

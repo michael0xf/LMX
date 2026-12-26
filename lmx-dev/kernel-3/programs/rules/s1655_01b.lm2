@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:1655: «For a pointer, const prevents pointer replacement». Сосед: замена самого указателя.
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        const: p :@int @a
+        p := @b
+        return: p@

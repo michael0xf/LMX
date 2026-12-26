@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2033: «Pointer levels are not removed merely to fit an argument type»: @@int where @int is due, a refusal is due
+Read:
+    p :@int
+    return: int
+    get:
+        return: p@
+Probe:
+    return: int
+    run:
+        n :int 5
+        p :@int @n
+        return: Read\get(@p)

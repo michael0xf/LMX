@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:944: «In the body, return: x would be ambiguous.»
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: x
+Probe:
+    return: int
+    run:
+        return: Model\read(5, 8)

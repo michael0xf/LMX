@@ -1,0 +1,38 @@
+# LMX_semantics.en.md:1968: «The link target and the source graph remain intact»: the blocks of the grammar's example are read twice
+Width: 8 + 2
+Height: 3 + 1
+Area: Width * Height
+Probe:
+    return: int
+    run:
+        before :size_t length(@Area)
+        first :int (2 * Area + 5)
+        second :int (2 * Area + 5)
+        if: first != 85 || second != 85
+            return: 1
+        if: length(@Area) != before
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

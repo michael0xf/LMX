@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:1708: «else — Belongs to the immediately preceding sibling if and executes when its condition was false.»
+Pick:
+    v :int
+    return: int
+    of:
+        r :int 0
+        if: v > 0
+            r := 1
+        else:
+            r := 2
+        return: r
+Probe:
+    return: int
+    run:
+        if: Pick\of(5) != 1
+            return: 1
+        if: Pick\of(0) != 2
+            return: 2
+        return: 0

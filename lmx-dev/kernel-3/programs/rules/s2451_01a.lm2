@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:2451: «For example, with slots :@[]@ @S, slots[n] := replacementAddress changes the held address.»
+S:
+    a :int 1
+    b :int 2
+Other:
+    c :int 9
+Probe:
+    return: int
+    run:
+        slots :@[]@ @S
+        before :@ slots[1]
+        slots[0] := @(Other\c)
+        if: slots[0] != @(Other\c)
+            return: 1
+        if: slots[1] != before
+            return: 2
+        if: Other\c != 9
+            return: 3
+        return: 0

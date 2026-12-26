@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:128: «Reusing a value does not repeat its side effects»: the input is read twice, the argument is computed once
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Twice:
+    x :int
+    return: int
+    sum:
+        return: x + x
+Probe:
+    return: int
+    run:
+        r :int Twice\sum(Count\next())
+        if: r != 2
+            return: 1
+        if: Count\n != 1
+            return: 2
+        return: 0

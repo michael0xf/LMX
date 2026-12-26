@@ -1,0 +1,6 @@
+# LMX_grammar.en.md:503: «In m[i][j] the second index selects an element of m[i]. Indexing across the space in f(a) [i] or m[i] [j] is an error.»
+Probe:
+    return: int
+    run:
+        m :[2][2]int [[1 2] [3 4]]
+        return: m[1] [0]

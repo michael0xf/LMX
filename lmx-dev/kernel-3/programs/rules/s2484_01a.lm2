@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:2484: «It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. … Matching is positional, independent of field names»
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        (a b) := (b a)
+        if: a != 2 || b != 1
+            return: 1
+        c :int 0
+        (a b c) := (b + 10, a + 20, a + b)
+        if: a != 11 || b != 22 || c != 3
+            return: 2
+        return: 0

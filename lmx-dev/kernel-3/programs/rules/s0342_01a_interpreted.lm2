@@ -1,0 +1,43 @@
+# LMX_semantics.en.md:337-342: in x :int 5 and x := calculate() «A name in any of these positions does not itself call a method»: the local
+# has the name of a method of the same Structure
+Tally:
+    n :int 0
+Box:
+    tick:
+        Tally\n += 1
+    return: int
+    other:
+        tick :int 5
+        tick := tick + 1
+        return: tick
+Probe:
+    return: int
+    run:
+        if: Box\other() != 6
+            return: 1
+        if: Tally\n != 0
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

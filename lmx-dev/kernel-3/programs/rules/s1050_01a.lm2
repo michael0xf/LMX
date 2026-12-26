@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:1053: «Here @SumData passes a reference to the whole Structure containing the description: two int inputs and an int result.»
+SumData:
+    int: a b
+    return: int
+SumSignature :: @SumData
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        p :@SumSignature @(SumContext\sum)
+        return: p(2 3) - 23

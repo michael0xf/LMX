@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2456: «Executing local novalue := 5 fills the frame place and leaves the source absence record unchanged.»
+S:
+    novalue :int
+    return: int
+    fill:
+        novalue := 5
+        return: novalue
+Probe:
+    return: int
+    run:
+        if: S\fill() != 5
+            return: 1
+        if: S\fill(3) != 5
+            return: 2
+        return: 0

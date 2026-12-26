@@ -1,0 +1,53 @@
+# LMX_semantics.en.md:1608: «Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.»
+Sig :: (n :int; return: int)
+Tally:
+    calls :int 0
+Src:
+    n :int
+    return: int
+    next:
+        Tally\calls += 1
+        return: n + 4
+Use:
+    f :@Sig
+    times :int
+    return: int
+    apply:
+        if: times = 0
+            return: 0
+        return: f(times)
+Probe:
+    return: int
+    run:
+        if: Use\apply(@(Src\next), 0) != 0
+            return: 1
+        if: Tally\calls != 0
+            return: 2
+        if: Use\apply(@(Src\next), 3) != 7
+            return: 3
+        if: Tally\calls != 1
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

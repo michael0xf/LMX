@@ -1,0 +1,9 @@
+# LMX_semantics.en.md:304: «Modifiers and control forms retain their written nesting, so paths through context: or if: include those Structures»
+K:
+    const: n :int 3
+Probe:
+    return: int
+    run:
+        if: K\const\n != 3
+            return: 1
+        return: 0

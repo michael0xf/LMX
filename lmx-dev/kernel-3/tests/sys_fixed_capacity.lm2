@@ -1,0 +1,8 @@
+# sys_fixed_capacity.lm2 (coder, 26 December 2026): sys.capacity of an Array of written extents is refused
+SysFixedCapacity:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        return: (cast: (int) (sys.capacity(a) >= length(a)))
+end: SysFixedCapacity

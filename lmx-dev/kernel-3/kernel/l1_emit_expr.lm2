@@ -81,9 +81,6 @@ immutable:
             cast_value:
                 return: "a cast value that is a compound expression needs its tree from P4 (section 7l.2)"
             ---
-            quoted:
-                return: "a quoted name that is no C identifier is not written yet"
-            ---
             reserved:
                 return: "an identifier is a reserved word of C99"
             ---
@@ -162,6 +159,21 @@ immutable:
                     Memory\destination_source_count\copy(out + used text size)
                 used := used + size
                 out[used] := 0
+                return: 0
+        ---
+        # the bytes of a quoted name: as they are where they are one C identifier, else two hex digits of every byte (after lmq_x, quoted_prefix)
+        name_bytes:
+            text :@char
+            size :size_t
+            return: int
+            add:
+                i :size_t 0U
+                while: i < size
+                    piece_size :size_t 0U
+                    piece :@char L1Text\words\name_piece\of(text size i @piece_size)
+                    if: bytes\add(piece piece_size) != 0
+                        return: 1
+                    i := i + 1U
                 return: 0
         ---
         word:
@@ -406,10 +418,8 @@ immutable:
                             # a quoted name is written by its trace or by the spelling of its word (quoted_prefix); no C identifier is refused
                             size_t: inner_count := word_size - 2U
                             prefix :@char L1Text\words\quoted_prefix\of(word_text + 1U, inner_count, 1)
-                            if: prefix = 0
-                                return: refusal\refuse(rule\quoted(), 0)
                             bytes\add(prefix Memory\text\measure(prefix))
-                            bytes\add(word_text + 1U inner_count)
+                            name_bytes\add(word_text + 1U inner_count)
                         else:
                             prefix :@char L1Text\words\spelled_prefix\of(word_text, word_size, 1, 1)
                             bytes\add(prefix Memory\text\measure(prefix))
@@ -455,9 +465,7 @@ immutable:
                 if: n >= 2U && chars[0] = '`' && chars[n - 1U] = '`'
                     size_t: callee_inner := n - 2U
                     callee_quoted :@char L1Text\words\quoted_prefix\of(chars + 1U, callee_inner, 0)
-                    if: callee_quoted = 0
-                        return: refusal\refuse(rule\quoted(), 0)
-                    return: word\add(callee_quoted) != 0 || bytes\add(chars + 1U callee_inner) != 0
+                    return: word\add(callee_quoted) != 0 || name_bytes\add(chars + 1U callee_inner) != 0
                 callee_prefix :@char L1Text\words\spelled_prefix\of(chars, n, 1, 0)
                 return: word\add(callee_prefix) != 0 || bytes\add(chars n) != 0
         ---
@@ -1187,10 +1195,8 @@ immutable:
                                     amp_start := 2U
                                     amp_count := n - 4U
                                     amp_prefix :@char L1Text\words\quoted_prefix\of(chars + amp_start, amp_count, 1)
-                                    if: amp_prefix = 0
-                                        return: refusal\refuse(rule\quoted(), 0)
                                     word\add(amp_prefix)
-                                    bytes\add(chars + amp_start amp_count)
+                                    name_bytes\add(chars + amp_start amp_count)
                                 else:
                                     amp_prefix :@char L1Text\words\spelled_prefix\of(chars + amp_start, amp_count, 1, 1)
                                     word\add(amp_prefix)
@@ -1209,10 +1215,8 @@ immutable:
                                     if: base_start = 1U
                                         # a quoted base is written by its trace (quoted_prefix), its backquotes taken away
                                         index_prefix :@char L1Text\words\quoted_prefix\of(chars + base_start, base_count, 1)
-                                        if: index_prefix = 0
-                                            return: refusal\refuse(rule\quoted(), 0)
                                         word\add(index_prefix)
-                                        bytes\add(chars + base_start base_count)
+                                        name_bytes\add(chars + base_start base_count)
                                     else:
                                         index_prefix :@char L1Text\words\spelled_prefix\of(chars + base_start, base_count, 1, 1)
                                         word\add(index_prefix)
@@ -1275,10 +1279,8 @@ immutable:
                             if: base_size >= 2U && base_text[0] = '`' && base_text[base_size - 1U] = '`'
                                 size_t: record_inner := base_size - 2U
                                 record_quoted :@char L1Text\words\quoted_prefix\of(base_text + 1U, record_inner, 0)
-                                if: record_quoted = 0
-                                    return: refusal\refuse(rule\quoted(), name)
                                 word\add(record_quoted)
-                                bytes\add(base_text + 1U record_inner)
+                                name_bytes\add(base_text + 1U record_inner)
                             else:
                                 record_prefix :@char L1Text\words\spelled_prefix\of(base_text, base_size, 1, 0)
                                 word\add(record_prefix)

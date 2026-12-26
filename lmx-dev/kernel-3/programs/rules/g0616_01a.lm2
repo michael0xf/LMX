@@ -1,0 +1,11 @@
+# LMX_grammar.en.md:616: «A line containing #, level dots or other text is not blank.»; :623: «The preceding source is parsed normally.»
+Root:
+    a :int 1 # one
+# a comment-only line is not a blank line
+    b :int 2
+Probe:
+    return: int
+    run:
+        if: Root\a != 1 || Root\b != 2
+            return: 1
+        return: 0

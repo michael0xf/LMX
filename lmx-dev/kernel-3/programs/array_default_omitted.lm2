@@ -1,0 +1,17 @@
+# array_default_omitted.lm2 (coder, 26 December 2026): the default of an Array input is computed once where nothing is given
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Take:
+    xs :[2]int [Count\next() 2]
+    return: int
+    first:
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        a :int Take\first()
+        return: a * 10 + Count\n

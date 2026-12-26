@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:156: «In executable code, variable and Structure names without backticks start with an ASCII letter or underscore. Subsequent characters may also be digits. The compiler checks this form»
+Probe:
+    return: int
+    run:
+        _a1 :int 5
+        A_2b :int 6
+        return: _a1 + A_2b - 11

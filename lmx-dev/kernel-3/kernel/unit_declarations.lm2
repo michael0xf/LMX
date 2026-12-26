@@ -286,6 +286,98 @@ immutable:
                 return: 0
             ---
         ---
+        # THE RECORDS THAT THE TEXT OF A UNIT SPELLS, on whatever road each name was written (a header, a place, a cast, `sizeof`), are noted for its declarations (WalkText note): the unit of
+        # a selected Structure declares the records it spells and no others, and its reader and the C compiler refuse a TYPE word that nothing declares. The words of the text are looked
+        # for among the names of the records of the layouts. 0, or 1 where memory is short
+        arena_groups_count_text_to_int:
+            arena :@KernelArena
+            groups :@@
+            count :size_t
+            text :@LowerText
+            return: int
+            spelled:
+                if: arena\spelled_names = 0 || text = 0
+                    return: 0
+                # an open table of the names, twice as wide as they are many
+                many :size_t 0U
+                item :size_t 0U
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
+                    item := item + 1U
+                    if: UnitDeclarations\arena_slot_to_int_layout\records(arena here) != 0
+                        many := many + length((cast: (@KernelLmx) here@))
+                room :size_t 64U
+                while: room < many * 2U + 1U
+                    room := room * 2U
+                table :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(room sizeof(@)))
+                if: table = 0
+                    return: 1
+                item := 0U
+                while: item < count
+                    here :@@ (cast: (@@) groups[item])
+                    item := item + 1U
+                    if: UnitDeclarations\arena_slot_to_int_layout\records(arena here) = 0
+                        continue
+                    layout :@KernelLmx (cast: (@KernelLmx) here@)
+                    records :@@ (cast: (@@) layout\storage)
+                    at :size_t 0U
+                    while: at < length(layout)
+                        if: Printer\arena_place\field(arena records + at) = Printer\field\frame
+                            called :@KernelLmx Names\arena_slot\lookup(arena records + at)
+                            if: called != 0 && length(called) != 0U
+                                place :size_t UnitDeclarations\bytes_count_to_size_t\sum((cast: (@char) called\storage) length(called)) & (room - 1U)
+                                while: table[place] != 0 && table[place] != called
+                                    place := (place + 1U) & (room - 1U)
+                                table[place] := called
+                        at := at + 1U
+                outcome :int 0
+                bytes :@char text\bytes
+                from :size_t 0U
+                while: outcome = 0 && from < text\used
+                    if: UnitDeclarations\bytes_count_to_size_t\word(bytes + from 1U) = 0U
+                        from := from + 1U
+                        continue
+                    size :size_t UnitDeclarations\bytes_count_to_size_t\word(bytes + from text\used - from)
+                    place :size_t UnitDeclarations\bytes_count_to_size_t\sum(bytes + from size) & (room - 1U)
+                    while: table[place] != 0
+                        if: length(table[place]) = size && Memory\left_right_count\compare((cast: (@char) (table[place])\storage) bytes + from size) = 0
+                            if: WalkText\arena_bytes_length_to_int\note(arena bytes + from size) != 0
+                                outcome := 1
+                            break
+                        place := (place + 1U) & (room - 1U)
+                    from := from + size
+                Memory\address\free((cast: (@) table))
+                return: outcome
+        ---
+        bytes_count_to_size_t:
+            bytes :@char
+            count :size_t
+            return: size_t
+            # how many of the bytes, from the first, are of a word: letters, digits and `_`
+            word:
+                at :size_t 0U
+                while: at < count && ((bytes[at] >= 'a' && bytes[at] <= 'z') || (bytes[at] >= 'A' && bytes[at] <= 'Z') || (bytes[at] >= '0' && bytes[at] <= '9') || bytes[at] = '_')
+                    at := at + 1U
+                return: at
+            sum:
+                total :size_t count
+                at :size_t 0U
+                while: at < count
+                    total := total * 31U + (cast: (size_t) (cast: (uchar) bytes[at]))
+                    at := at + 1U
+                return: total ^ (total >> 7U)
+        ---
+        arena_slot_to_int_layout:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # 1 where the group at slot is a layout whose records the declarations write
+            records:
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                return: (cast: (int) (name != 0 && Printer\arena_name_word\equals(arena name "layout") != 0 && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) slot@)) = 0))
+        ---
         # in includes and registries top is the root, and groups and count are its groups (Walk\arena_rooted_to_ref_ref\groups)
         arena_module_groups_count_target_out_to_int:
             arena :@KernelArena

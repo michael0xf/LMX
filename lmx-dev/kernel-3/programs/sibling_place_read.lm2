@@ -1,0 +1,18 @@
+# the same through two siblings, with a value written between the calls: each call from outside reads the places as they stand then
+Client:
+    n :int 7
+    m :int 30
+    return: int
+    execute:
+        return: n + m
+    middle:
+        return: execute()
+    demo:
+        return: middle()
+SiblingPlaceRead:
+    return: int
+    run:
+        Client\n := 9
+        a :int Client\demo()
+        Client\m := 1
+        return: a + Client\demo()

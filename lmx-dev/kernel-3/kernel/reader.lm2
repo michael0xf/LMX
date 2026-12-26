@@ -275,6 +275,9 @@ immutable:
                     return: drop()
                 made :@KernelLmx Reader\state_list_to_ref_lmx\made(state list)
                 if: made = 0
+                    if: list\ops != 0
+                        Operations\list_to_int\release(list\ops)
+                        list\ops := 0
                     return: 1
                 # a Mix mark is noted among the roots of the list below, where it is written: the operations pass it over, as they pass a comment, so no place of an
                 # operand and no last operand changes
@@ -306,6 +309,8 @@ immutable:
             drop:
                 # the place of the list is the empty operand of a sign that waits (`x := a +` and a marker after it): the operand stays empty, and the operation is kept with it
                 if: list\pholder != 0
+                    Operations\list_to_int\release(list\ops)
+                    list\ops := 0
                     return: 0
                 ops :@OperationList list\below\ops
                 at :size_t list\pindex
@@ -1470,7 +1475,7 @@ immutable:
                             fenced := 1
                 # a run of three or more = or * that begins a line: at column zero (elsewhere it is read by the signs) a block text (LMX_grammar 1.4.3: «Both fences start at column zero») or a raw comment that does
                 # not close; a semicolon that begins a line goes on with the line above it
-                if: (state\text[first] = '=' || state\text[first] = '*') && first + 2U < stop && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
+                if: first + 2U < stop && (state\text[first] = '=' || state\text[first] = '*') && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                     if: dotted = 0U && indent = 0U
                         return: Reader\state_run_first_to_int\fenced_line(state run first)
                 # a line of Mix marks alone is queued to the next ordinary item (grammar 2.8.1: "Marks on separate, unindented lines belong to the next ordinary item. If a blank
@@ -1537,7 +1542,7 @@ immutable:
                 if: marks_only = 0
                     state\block_level := 0U
                 # a separator that begins the line follows the last field above it (grammar 2.3, FABLE-SEMICOLON-LINE-1216): comment lines before it change nothing (they close only)
-                separated :int (state\text[first] = ';' || state\text[first] = ',')
+                separated :int (cast: (int) (first < stop && (state\text[first] = ';' || state\text[first] = ',')))
                 placing :int fenced
                 if: placing = 0 && separated != 0
                     placing := 2
@@ -2077,7 +2082,7 @@ immutable:
                     return: Reader\state_code_at_message\refuse(state 18 at + 1U "missing separator")
                 # a [ glued to the closer that closes this list: the item that the closer completes is complete, and the [ begins its index (grammar 2.5 :503, :745), so the
                 # list is reopened as that index, and not closed here (state_list_to_int\reopen)
-                if: list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
+                if: list\square != 1 && list\modifier = 0 && (state\text[at] = ')' || state\text[at] = ']') && at + 1U < stop && state\text[at + 1U] = '['
                     return: Reader\state_list_index_to_int\reopen(state list at)
                 # a ( glued to it is the call of that item, whatever the item is (LMX_semantics :2148 «Direct `choose(T)(args)` invokes the selected target»): the list is
                 # reopened as that call, the item its head; only a colon asks for a head (:1006)
@@ -3344,6 +3349,7 @@ immutable:
                 base@ := 0U
                 i :size_t at
                 previous :int 0
+                between :int 0
                 while: i < stop
                     if: text[i] = '['
                         square_shut :size_t Reader\state_at_stop_to_size_t\closer(state i stop)
@@ -3358,10 +3364,7 @@ immutable:
                         while: i + n < stop && text[i + n] = '@'
                             n := n + 1U
                         if: previous != 0 && i + n < stop && text[i + n] = '['
-                            squares@ := 0U
-                            marks@ := 0U
-                            groups@ := 0U
-                            return: at
+                            between := 1
                         marks@ := marks@ + 1U
                         previous := 2
                         i := i + n
@@ -3393,6 +3396,11 @@ immutable:
                     if: named < stop && (text[named] = '(' || text[named] = '@')
                         named := Reader\state_at_stop_to_size_t\computed_end(state i stop)
                     i := named
+                if: between != 0 && base@ = 0U
+                    squares@ := 0U
+                    marks@ := 0U
+                    groups@ := 0U
+                    return: at
                 return: i
         ---
         state_at_past_to_ref_byte:

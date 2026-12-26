@@ -1,0 +1,24 @@
+# LMX_semantics.en.md:1016: «An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.»
+Example:
+    x :int 1
+    return: int
+    change:
+        x := x + 10
+        return: x
+    outer:
+        x := 5
+        if: change() != 15
+            return: 1
+        if: x != 5
+            return: 2
+        if: change(7) != 17
+            return: 3
+        if: x != 5
+            return: 4
+        if: Example\x != 1
+            return: 5
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Example\outer()

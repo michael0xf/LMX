@@ -1,0 +1,10 @@
+# sys_fixed_dynamic.lm2 (coder, 26 December 2026): a dynamic Array still resizes, reserves and has a capacity
+SysFixedDynamic:
+    import: @layout
+    return: int
+    run:
+        a :[]int [1 2 3]
+        sys.resize(a, 5)
+        sys.reserve(a, 9)
+        return: (cast: (int) (sys.capacity(a) < 9U || length(a) != 5U))
+end: SysFixedDynamic

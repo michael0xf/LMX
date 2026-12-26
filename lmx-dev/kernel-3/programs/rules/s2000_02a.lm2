@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:2000: «A missing required value source gives the ordinary argument error»: the Array input has no default and the call supplies nothing
+Take:
+    xs :[2]int
+    return: int
+    first:
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        return: Take\first()

@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:207: «f() + (2 + 2) retains the call and addition of 4»: the call is made once, when the program runs
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Probe:
+    return: int
+    run:
+        r :int (Count\next() + (2 + 2))
+        if: r != 5
+            return: 1
+        if: Count\n != 1
+            return: 2
+        return: 0

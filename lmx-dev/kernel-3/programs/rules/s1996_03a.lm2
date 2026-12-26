@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:1996: «The call owns its input place. Passing a pointer allows a shared target.»
+Own:
+    xs :[3]int
+    return: int
+    set:
+        xs[0] := 9
+        return: xs[0]
+Shared:
+    xs :@[3]int
+    return: int
+    set:
+        xs[0] := 9
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        if: Own\set(a) != 9 || a[0] != 1
+            return: 1
+        if: Shared\set(@a) != 9 || a[0] != 9
+            return: 2
+        return: 0

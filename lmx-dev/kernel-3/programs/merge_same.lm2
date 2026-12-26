@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# merge_same: a name in both: the later replaces the field of the model, at its place: 17
+MergeA:
+    x :int 1
+    y :int 2
+MergeB:
+    y :int 7
+MERGE_SAME:
+    return: int
+    run:
+        value :@MergeA (merge(@MergeA @MergeB))
+        return: value\x * 10 + value\y

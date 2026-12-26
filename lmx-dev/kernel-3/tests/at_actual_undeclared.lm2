@@ -1,0 +1,4 @@
+AtActualUndeclared:
+    return: int
+    run:
+        return: (cast: (int) length(@nosuchname))

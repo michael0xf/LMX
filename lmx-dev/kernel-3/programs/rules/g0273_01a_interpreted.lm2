@@ -1,0 +1,41 @@
+# LMX_grammar.en.md:270: «Both forms allow quotes of the other kind to be written freely»; :280: пример из трёх строк с N = 3
+Probe:
+    return: int
+    run:
+        a :[]char """''''text"""
+        if: length(a) != 8
+            return: 1
+        b :[]char '''text""'''
+        if: length(b) != 6
+            return: 2
+        c :[]char """line one
+line two # not a comment
+line three: not a Frame"""
+        if: length(c) != 57
+            return: 3
+        if: (cast: (int) c[8]) != 10
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

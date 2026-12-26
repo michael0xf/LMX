@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:920: «A free name may select an already reached place in an active lexical DATA or CODE owner; no hidden snapshot of locals is created.»
+Twice:
+    body :@
+    go:
+        body()
+        body()
+Probe:
+    return: int
+    run:
+        total :int 0
+        step :int 3
+        Twice\go([total += step])
+        if: total != 6
+            return: 1
+        step := 10
+        Twice\go([total += step])
+        if: total != 26
+            return: 2
+        return: 0

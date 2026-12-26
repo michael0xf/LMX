@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:105: a variable of type lmx «has a place of its own, and @ptr is the address of that place»
+A:
+    x :int 1
+B:
+    x :int 2
+Probe:
+    return: int
+    run:
+        ptr :lmx @A
+        pp :@lmx @ptr
+        if: ptr != @A
+            return: 1
+        pp@ := @B
+        if: ptr != @B
+            return: 2
+        return: 0

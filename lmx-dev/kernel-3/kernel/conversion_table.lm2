@@ -183,6 +183,11 @@ immutable:
                 to_class :int ConversionTable\arithmetic_class\of(arena to)
                 if: from_class < 0 || to_class < 0
                     return: -1
+                # a `bool` asks only whether a value is 0 and is 0 or 1 as a number: no rank decides it, those of no rank (schar, uchar, ushort, longlong, ulonglong) pass too
+                if: from_class = 0 || to_class = 0
+                    if: from_class = 0 && to_class = 0
+                        return: 0
+                    return: 6
                 from_rank :int ConversionTable\arithmetic_rank\of(arena from)
                 to_rank :int ConversionTable\arithmetic_rank\of(arena to)
                 if: from_rank = 0 || to_rank = 0

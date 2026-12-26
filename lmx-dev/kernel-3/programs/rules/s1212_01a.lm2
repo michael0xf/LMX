@@ -1,0 +1,25 @@
+# LMX_semantics.en.md:1212: «f(@S) — One pointer to the whole Structure S»; :1214: «f(arg := @S) — S supplied whole to the selected named input»; :1018: «transport itself performs neither an implicit merge nor C aggregate copying»
+Point:
+    x :int 3
+    y :int 4
+Use:
+    k :int 1
+    p :@Point
+    return: int
+    sum:
+        return: k * 100 + p\x * 10 + p\y
+    bump:
+        p\x := p\x + 1
+        return: p\x
+Probe:
+    return: int
+    run:
+        if: Use\sum(1, @Point) != 134
+            return: 1
+        if: Use\sum(p := @Point) != 134
+            return: 2
+        if: Use\bump(1, @Point) != 4
+            return: 3
+        if: Point\x != 4
+            return: 4
+        return: 0

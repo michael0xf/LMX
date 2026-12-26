@@ -1,0 +1,11 @@
+# address_of_group_with_method.lm2 (coder, 26 December 2026): the same without the result line
+Calc:
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        p :@ @Calc
+        if: p = 0
+            return: 1
+        return: 0

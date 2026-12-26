@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1240: «In CODE, it checks that same fact for the current call when execution reaches the statement.» Сосед: исполнение дошло до required: a, а аргумент не подан.
+F:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+Probe:
+    return: int
+    run:
+        return: F\g()

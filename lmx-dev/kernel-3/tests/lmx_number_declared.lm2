@@ -1,0 +1,6 @@
+LmxNumberDeclared:
+    return: int
+    run:
+        n :int 3
+        x :lmx @n
+        return: 0

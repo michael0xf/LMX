@@ -1,0 +1,12 @@
+# `x := 2 + 3` is a number of the graph
+F:
+    return: int
+    g:
+        return: 3
+S:
+    int: x := 2 + 3, y := 20
+BlockComputedClosed:
+    return: int
+    run:
+        return: S\int\x
+end: BlockComputedClosed

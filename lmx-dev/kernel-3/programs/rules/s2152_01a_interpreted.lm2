@@ -1,0 +1,40 @@
+# LMX_semantics.en.md:2150-2156, the table: [][]int and [](2)int are one requirement; [2][3]int and [3][2]int differ; [5]int and []int differ
+Probe:
+    return: int
+    run:
+        a :[](2)int [1 2 3 4]
+        b :[][]int [1 2 3 4]
+        m :[2][3]int [1 2 3 4 5 6]
+        n :[3][2]int [1 2 3 4 5 6]
+        f :[5]int [1 2 3 4 5]
+        d :[]int [1 2 3 4 5]
+        if: type(a) != type(b)
+            return: 1
+        if: type(m) = type(n)
+            return: 2
+        if: type(f) = type(d)
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:2097 and :2164: «An assigned flat Array follows the same rule»: a flat Array of six elements fills a [2][3]int destination
+Probe:
+    return: int
+    run:
+        m :[2][3]int [0 0 0 0 0 0]
+        flat :[]int [1 2 3 4 5 6]
+        m := flat
+        if: m[1][2] != 6 || m[0][1] != 2
+            return: 1
+        return: 0

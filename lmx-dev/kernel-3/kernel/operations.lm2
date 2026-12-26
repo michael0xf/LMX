@@ -112,6 +112,8 @@ immutable:
                 list\ask_count := 0U
                 list\ask_room := 0U
                 list\part := 0U
+                list\grown := 0
+                list\grown_room := 0U
                 return: list
         ---
         arena_to_ref_sign:
@@ -656,13 +658,28 @@ immutable:
                     above := above\parent
                 return: 0
             # the step of a path goes on the path the last operand is: the path grows by a position, in a Structure of its own that takes its place, and the empty
-            # operand waits at the new position. Paths are short, and the one it replaces is left to the arena
+            # operand waits at the new position; the one it replaces is left to the arena. A text from outside may hold a path of any length: a long one gets room for twice its
+            # positions, and grows in place while the room lasts
             extend:
                 path :@KernelLmx (cast: (@KernelLmx) list\last)
                 count :size_t length(path)
-                grown :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\step count + 1U)
+                if: path = list\grown && count < list\grown_room
+                    held :@@ (cast: (@@) path\storage)
+                    held[count] := 0
+                    path\length := count + 1U
+                    list\last := 0
+                    list\waiting := path
+                    list\slot := count
+                    return: 0
+                room :size_t count + 1U
+                if: count >= 8U
+                    room := count * 2U
+                grown :@KernelLmx Operations\list_name_count_to_ref_lmx\make(list list\step room)
                 if: grown = 0
                     return: -1
+                grown\length := count + 1U
+                list\grown := grown
+                list\grown_room := room
                 if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(list\arena path 0U grown 0U count) != 0
                     return: -1
                 slots :@@ (cast: (@@) grown\storage)

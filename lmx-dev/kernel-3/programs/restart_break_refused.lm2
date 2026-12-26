@@ -1,0 +1,10 @@
+# `break` WITH NO LOOP AROUND IT (html/LMX_semantics #branches: «`break`, `continue` and `redo` select the nearest active loop … A transfer with no valid target is an error»):
+# refused by the translator's own words, not by the C compiler
+RestartBreakRefused:
+    return: int
+    run:
+        tries :int 0
+        if: tries = 0
+            tries += 1
+            break
+        return: tries

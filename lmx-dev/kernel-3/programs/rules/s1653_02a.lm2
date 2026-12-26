@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:1653: «A declared Structure name has a constant binding without const.»; :2437: «Structure names remain bound while pointers may be rebound.» После A := B имя A стоит за ту же Structure, изменились только её поля.
+A:
+    x :int 1
+    y :int 2
+B:
+    x :int 7
+    y :int 8
+Probe:
+    return: int
+    run:
+        before :@ @A
+        p :@int @(A\x)
+        A := B
+        if: @A != before
+            return: 1
+        if: p@ != 7
+            return: 2
+        p := @(B\y)
+        if: p@ != 8
+            return: 3
+        return: 0

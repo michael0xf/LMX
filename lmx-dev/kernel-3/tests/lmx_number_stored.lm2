@@ -1,0 +1,9 @@
+Box:
+    int: a := 5
+LmxNumberStored:
+    return: int
+    run:
+        n :int 3
+        x :lmx @Box
+        x := @n
+        return: 0

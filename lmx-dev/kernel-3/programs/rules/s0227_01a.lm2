@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:227: u16(255) -> u8 gives 255, u16(256) -> u8 gives 0; here at an initializer
+Probe:
+    return: int
+    run:
+        a :uint16_t 255
+        b :uint16_t 256
+        x :uint8_t a
+        y :uint8_t b
+        if: x != 255
+            return: 1
+        if: y != 0
+            return: 2
+        return: 0

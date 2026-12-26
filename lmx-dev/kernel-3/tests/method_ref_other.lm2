@@ -1,0 +1,18 @@
+# a place of `p :@ @m` takes a method of the signature of m only (LMX_semantics :2001): the store of another is refused
+H:
+    n :int
+    return: int
+    three:
+        return: n
+G:
+    return: int
+    one:
+        return: 1
+    go:
+        p :@ @one
+        p := @(H\three)
+        return: p()
+MethodRefOther:
+    return: int
+    run:
+        return: G\go()

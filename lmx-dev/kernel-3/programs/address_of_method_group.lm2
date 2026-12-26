@@ -1,0 +1,12 @@
+# address_of_method_group.lm2 (coder, 26 December 2026): `@X` of a Structure that declares a result and holds a method is its address (LMX_semantics :2279)
+Calc:
+    return: int
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        p :@ @Calc
+        if: p = 0
+            return: 1
+        return: 0

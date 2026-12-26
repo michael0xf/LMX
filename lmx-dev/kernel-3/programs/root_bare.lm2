@@ -1,0 +1,8 @@
+func:
+    return: 4
+func:
+    return: 9
+Probe:
+    return: int
+    run:
+        return: func()

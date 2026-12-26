@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:2279: «Thus @ptr@ returns the original pointer value, and @int_value@ the original integer value. The base, index and each call are evaluated once.»
+Count:
+    calls :int 0
+    return: int
+    next:
+        Count\calls += 1
+        return: 1
+Probe:
+    return: int
+    run:
+        n :int 7
+        p :@int @n
+        if: @n@ != 7
+            return: 1
+        if: @p@ != p
+            return: 2
+        xs :[3]int [10 20 30]
+        xs[Count\next()] += 5
+        if: Count\calls != 1
+            return: 3
+        if: xs[1] != 25
+            return: 4
+        return: 0

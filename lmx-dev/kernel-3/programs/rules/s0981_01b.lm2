@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:981: «Equal initial values do not make those the same place.» Сосед: аргумент не подан, вход начинается с того же 5.
+D:
+    x :int 5
+    return: int
+    read:
+        if: x != 5
+            return: 1
+        x := 7
+        if: D\x != 5
+            return: 2
+        D\x := 6
+        if: x != 7
+            return: 3
+        return: 0
+Probe:
+    return: int
+    run:
+        return: D\read()

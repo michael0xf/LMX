@@ -1,0 +1,43 @@
+# LMX_semantics.en.md:914: «A bare name and an explicit path to the same C use the same DATA»
+Step:
+    x :int 5
+    return: int
+    add:
+        return: x + 1
+    both:
+        if: add() != 6
+            return: 1
+        if: Step\add() != 6
+            return: 2
+        if: add(x := 2) != 3
+            return: 3
+        if: Step\add(x := 2) != 3
+            return: 4
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Step\both()
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

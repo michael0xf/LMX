@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1230: «An admitted explicit argument sets the input value; its original initializer is skipped.» Сосед: тот же вызов, вход k читается без if:.
+Example:
+    x :int 1
+    k :int
+    return: int
+    own:
+        return: x - k
+    outer:
+        return: own(k := x)
+Probe:
+    return: int
+    run:
+        return: Example\outer(1)

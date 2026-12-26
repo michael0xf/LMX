@@ -1,0 +1,22 @@
+# `length(p)` where `p :@`: the length of the record at that address, read at run (LMX_Fn_Receivers is written so; work_plan item 37)
+Items:
+    a :int 1
+    b :int 2
+    c :int 3
+LengthBare:
+    import: @layout
+    Count:
+        source :@
+        return: int
+        of:
+            return: (cast: (int) length(source))
+    ---
+    return: int
+    run:
+        if: Count\of(@Items) != 3
+            return: 1
+        text :[]char "Row:\n    a :int 1\n    b :int 2"
+        doc :@ sys.fromLmx(text)
+        if: Count\of(doc) != 1
+            return: 2
+        return: 0

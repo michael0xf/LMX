@@ -43,6 +43,57 @@ immutable:
                 return: 0
             ---
         ---
+        # THE TABLE OF GUARDED PROTOTYPES: one row is the name of a prototype whose line the header writes under a C condition
+        # (`#if` and `#endif` stand round it, L1EmitDecl prototypes). A name is listed once; 0 is returned past the last row. It is a table
+        # of its own, not a row of row_column: those rows are the branches of `os:`, and the walks count and write every one of them
+        # (walk.lm2 state_to_int, native_thunks.lm2, unit.lm2, unit_declarations.lm2). gcc holds these five names as built-ins with their
+        # own types, so a declaration of ours beside SQLite __atomic_load_n is refused (-Werror=discarded-qualifiers); TinyCC defines no
+        # __GNUC__, and clang has no sized built-in of these names: both keep the declarations (kernel/atomic_doors.lm2)
+        guard_row_column:
+            row :size_t
+            column :int
+            return: @char
+            # column 0 is the name of the prototype, column 1 the condition it is printed under; 0 past the last row
+            cell:
+                if: row = 0U
+                    if: column = 0
+                        return: "__atomic_load_4"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
+                if: row = 1U
+                    if: column = 0
+                        return: "__atomic_load_8"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
+                if: row = 2U
+                    if: column = 0
+                        return: "__atomic_store_4"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
+                if: row = 3U
+                    if: column = 0
+                        return: "__atomic_store_8"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
+                if: row = 4U
+                    if: column = 0
+                        return: "__atomic_exchange_4"
+                    return: "!defined(__GNUC__) || defined(__clang__) || defined(__TINYC__)"
+                return: 0
+            ---
+        ---
+        # the condition of the prototype named; 0 where the table has no such row
+        guard_name_count:
+            name :@char
+            count :size_t
+            return: @char
+            condition:
+                row :size_t 0U
+                at :@char Target\guard_row_column\cell(row 0)
+                while: at != 0
+                    if: count = Memory\text\measure(at) && Memory\left_right_count\compare(name at count) = 0
+                        return: Target\guard_row_column\cell(row 1)
+                    row := row + 1U
+                    at := Target\guard_row_column\cell(row 0)
+                return: 0
+            ---
+        ---
         os:
             win:
                 target:

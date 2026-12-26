@@ -1,0 +1,8 @@
+# LMX_grammar.en.md:1115: «S\ (number)field and S\(number) field violate adjacency.»
+S:
+    v :int 3
+    v :int 5
+Probe:
+    return: int
+    run:
+        return: S\(1) v

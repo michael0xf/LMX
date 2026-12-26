@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:944: «Using (0)x := … twice is duplicate supply to one position.»
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+Probe:
+    return: int
+    run:
+        return: Model\read((0)x := 5, (0)x := 8)

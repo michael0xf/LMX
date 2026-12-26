@@ -377,7 +377,7 @@ dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	nested rows
 dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested rows and a written list
 in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list
 decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: number) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
-array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
+array_list_self	../programs/array_list_self.lm2	ArrayListSelf\run	31	a list made of the elements of the very field: they are read before the first store
 sljit_int	sljit_int.lm2	SljitInt\run	0	packages: sljit; SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
 door_text	door_text.lm2	DoorTextCheck\run	0	the text door: documents given to a running program and its answers
@@ -1243,7 +1243,7 @@ deferred_read	deferred_read.lm2	DEFERRED_READ\run	2	examples: 7.7, 05a, parent(s
 deferred_read_once	deferred_read_once.lm2	DEFERRED_READ_ONCE\run	1	examples: 7.7, 05b, parent(step) of the held declaration
 deferred_other_name	deferred_other_name.lm2	DEFERRED_OTHER_NAME\run	refused:11 The call of read hands a declaration of other	examples: 7.7 form 3, the receiver reads item, the call declares other; the refusal names the call
 sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	sys.resize, sys.reserve and sys.capacity on a dynamic Array
-sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuses sys.resize with words
+sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	a fixed Array refuses sys.resize with words
 interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
 interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
 sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	a resize that moves the storage keeps the descriptor address and the elements
@@ -1456,7 +1456,7 @@ cname_data_sibling	../programs/cname_data_sibling.lm2	Probe\run	4	a call of a me
 cname_block_hides	../programs/cname_block_hides.lm2	Probe\run	0	a block declares a name again: the inner place hides the outer one (s0387)
 tolmx_text	../programs/tolmx_text.lm2	ToLmxText\run	0	the text of a Structure held in a []char and read
 fromlmx_typed	../programs/fromlmx_typed.lm2	FromLmxTyped\run	0	the result of sys.fromLmx taken into a typed place and read
-fromlmx_step_refused	../programs/fromlmx_step_refused.lm2	FromLmxStep\run	refused:15 the sys operations are not written in this slice text in FromLmxStep\run	a step by name into an unknown Structure, under length
+fromlmx_step_refused	../programs/fromlmx_step_refused.lm2	FromLmxStep\run	2	a step by name into the graph built while running, and its length
 interpreted_twice	../programs/interpreted_twice.lm2	BookDriver\start	126	a doubled name of a call by a path: the posted method is refused and no answer comes
 interpreted_priority	../programs/interpreted_priority.lm2	BookDriver\start	1	sys.priority in a posted method: the arena of the Thread is given
 array_local_assigned	../programs/array_local_assigned.lm2	ArrayLocalAssigned\run	88	a local Array takes a longer one and its length
@@ -1478,3 +1478,715 @@ width_wide_33	width_wide_33.lm2	Wide\run	0	the 33 names of astra-1's wide progra
 width_wide_32	width_wide_32.lm2	Wide\run	0	the 32 names of astra-1's wide program (the case of its width note, 32 names): Outer's n0 to n31, Inner\take reads n31; expects 0 on 64 bits and on i386
 lit_address_default	lit_address_default.lm2	LitAddressDefault\run	0	an input whose default is the address 4
 thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	a Thread of a branch of a graph read from a text while running, and a post to it
+entered_same_input	../programs/entered_same_input.lm2	EnteredSameInput\run	50	two calls below one call that entered the owner share its place, though the method between has an input of that name (17.2): 45 till then, both ways
+entered_input_single	../programs/entered_input_single.lm2	EnteredInputSingle\run	87	the input itself is not touched
+entered_input_chain	../programs/entered_input_chain.lm2	EnteredInputChain\run	101	through two such methods: 50, then 51
+entered_input_twice	../programs/entered_input_twice.lm2	EnteredInputTwice\run	95	two calls from outside do not share: 50 and 45
+interpreter_entered_input	interpreter_entered_input.lm2	InterpreterEnteredInput\run	0	the same four, in the interpreter
+entered_helper	entered_helper.lm2	EnteredHelper\run	refused:15 a call from outside a group whose place is needed, from a method that the group itself can have called	a helper of another group between the owner and its method: 46 for 12 till then, in silence
+array_list_field	../programs/array_list_field.lm2	ArrayListField\run	74	`S\xs := [4 5 6 7]`: the elements and the length; the fields beside it stay
+array_list_behind	../programs/array_list_behind.lm2	ArrayListBehind\run	94	the same through a pointer, into `[]int` and into `[3]int`
+array_list_empty	../programs/array_list_empty.lm2	ArrayListEmpty\run	40	`S\xs := []`: no elements are left
+array_list_computed	../programs/array_list_computed.lm2	ArrayListComputed\run	37	a list of computed values, a field of another Array among them
+array_list_pointer	../programs/array_list_pointer.lm2	ArrayListPointer\run	82	a list into a field that points to an Array: into the Array it points to
+array_list_shape	../programs/array_list_shape.lm2	ArrayListShape\run	refused:11	a list of two into `[3]int`: refused by words
+array_address_view	../programs/array_address_view.lm2	ArrayAddressView\run	83	`u :@[]int @(S\xs)`
+array_address_actual	../programs/array_address_actual.lm2	ArrayAddressActual\run	105	`@(S\xs)` as an actual for `@[]int`: the callee writes the field
+array_address_stored	../programs/array_address_stored.lm2	ArrayAddressStored\run	33	`S\units := @(S\xs)`
+array_pointer_compared	../programs/array_pointer_compared.lm2	ArrayPointerCompared\run	7	`S\units = 0`, `!= 0`, `= @a`
+array_place_compared	../programs/array_place_compared.lm2	ArrayPlaceCompared\run	3	the same of a local pointer place
+array_address_elements	../programs/array_address_elements.lm2	ArrayAddressElements\run	refused:11	`u :@[]double @(S\xs)` of an Array of int: refused, both TYPEs told
+interpreter_array_forms	interpreter_array_forms.lm2	InterpreterArrayForms\run	0	the eleven that run, in the interpreter
+quoted_local	quoted_local.lm2	Probe\run	11	a name in backquotes that is no C identifier is written into C as lmq_x and its bytes: two locals
+quoted_field	quoted_field.lm2	Probe\run	5	the same: a Structure and its field
+quoted_call	quoted_call.lm2	Probe\run	3	the same: a group, a method of it, its input
+quoted_array	quoted_array.lm2	Probe\run	5	the same: an Array, an element and the address of one
+length_lmx	length_lmx.lm2	Probe\run	23	length of a place of TYPE lmx asks the Structure it holds (s1913)
+group_assign_unset	group_assign_unset.lm2	GroupAssignUnset\run	0	a group assignment gives every place of its left its value, a place never written among them
+interpreter_group_assign_unset	interpreter_group_assign_unset.lm2	InterpreterGroupAssignUnset\run	0	the same in the interpreter; a right side that reads no value is refused
+group_assign_copy	group_assign_copy.lm2	GroupAssignCopy\run	0	(with copy.py) a copied Structure on the right gives its fields by position
+interpreter_group_assign_copy	interpreter_group_assign_copy.lm2	InterpreterGroupAssignCopy\run	0	(with copy.py) the same in the interpreter
+record_begin	record_begin.lm2	RecordBegin\run	0	pointers into the data of Arrays are written without a TYPE being read before them
+interpreter_record_begin	interpreter_record_begin.lm2	InterpreterRecordBegin\run	0	the same in the interpreter
+merge_two	../programs/merge_two.lm2	MERGE_TWO\run	2	examples: merge of several sources in code (semantics 14.3)
+merge_three	../programs/merge_three.lm2	MERGE_THREE\run	3	examples: merge of several sources in code (semantics 14.3)
+merge_same	../programs/merge_same.lm2	MERGE_SAME\run	17	examples: merge of several sources in code (semantics 14.3)
+merge_last	../programs/merge_last.lm2	MERGE_LAST\run	31	examples: merge of several sources in code (semantics 14.3)
+merge_pointer	../programs/merge_pointer.lm2	MERGE_POINTER\run	52	examples: merge of several sources in code (semantics 14.3)
+merge_one_map	../programs/merge_one_map.lm2	MERGE_ONE_MAP\run	51	examples: merge of several sources in code (semantics 14.3)
+merge_to_model	../programs/merge_to_model.lm2	MERGE_TO_MODEL\run	64	examples: merge of several sources in code (semantics 14.3)
+merge_other_type	../programs/merge_other_type.lm2	MERGE_OTHER_TYPE\run	abort	examples: merge of several sources in code (semantics 14.3)
+slice_declared	../programs/slice_declared.lm2	SLICE_DECLARED\run	8	examples: a slice given as the value of an Array is a new Array
+slice_row	../programs/slice_row.lm2	SLICE_ROW\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	examples: a slice or an index as the value of an Array is refused by words, no C
+step_find	step_find.lm2	StepFind\run	0	the search of a step by name, on a graph built while running
+step_find_missing	step_find_missing.lm2	StepFindMissing\run	134	a name the Structure does not have fails at the access
+label_loops	../programs/label_loops.lm2	LabelLoops\run	0	a head that names a loop: continue, break and redo with its name from an inner loop; one name nested twice takes the nearest; the head on a line of its own; the same name over two loops in a row
+label_loops_interpreted	../programs/label_loops_interpreted.lm2	-	0	the same in the interpreter
+label_blocks	../programs/label_blocks.lm2	LabelBlocks\run	0	a head that names a retryable block: retry with its name from a block and from a loop inside, break with its name leaves the block
+label_blocks_interpreted	../programs/label_blocks_interpreted.lm2	-	0	the same in the interpreter
+label_until	../programs/label_until.lm2	LabelUntil\run	0	the body of a loop with a postcondition is named by its own head: redo, continue and break with that name; a body whose head has one loop for its field gives the name to that loop, and a head over the body names the outer loop
+label_until_interpreted	../programs/label_until_interpreted.lm2	-	0	the same in the interpreter
+label_kind_refused	../programs/label_kind_refused.lm2	LabelKindRefused\run	refused:11 continue and redo require a loop, and the region of this name is a retryable block (LMX_semantics #transfer-labels) attempt in LabelKindRefused\run	continue with the name of a retryable block is refused, the label named
+label_fields_refused	../programs/label_fields_refused.lm2	LabelFieldsRefused\run	refused:15 A call of a method reached through a path is not written yet. outer in LabelFieldsRefused\run	a head that names nothing with two fields is no label: the call of a name that nothing declares, refused as before
+label_absent_refused	../programs/label_absent_refused.lm2	LabelAbsentRefused\run	refused:11 no loop and no retryable block of this name stands around it (LMX_semantics #transfer-labels) inner in LabelAbsentRefused\run	a transfer with a name that no region around it bears is refused, the label named
+label_declared_refused	../programs/label_declared_refused.lm2	LabelDeclaredRefused\run	refused:11 the call gives more actuals than the method has inputs outer in LabelDeclaredRefused\run	a declared name keeps its meaning: the record over the loop is the call of the method and is refused as that call
+label_taken_refused	../programs/label_taken_refused.lm2	LabelTakenRefused\run	refused:11 a labelled transfer, redo and retry in a piece are not written in this slice break in LabelTakenRefused\run	a declared method that takes a body, over a loop: the record is its call, and the transfer with its name is refused as one in a handed body
+label_refused_interpreted	../programs/label_refused_interpreted.lm2	-	0	the refusals of transfers with a name in the interpreter, and of a retry that leaves a body handed to a method; the letter after them is served
+restart_piece	../programs/restart_piece.lm2	RestartPiece\run	0	redo and retry in a body handed to a method, where their loop and their block stand in that body
+restart_piece_interpreted	../programs/restart_piece_interpreted.lm2	-	0	the same in the interpreter
+restart_break_refused	../programs/restart_break_refused.lm2	RestartBreakRefused\run	refused:11 break and continue require a loop around them (LMX_semantics #branches) break in RestartBreakRefused\run	break with no loop around it is refused by the translator in words
+sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the place of every field of every record of the kernel, counted for a unit, is the one C gives it
+translate_bodies	translate_bodies.lm2	TranslateBodies\run	0	packages: sljit; sys.translate: a method of the kernel that the product was built without goes into the unit with its body, and the machine code calls it there
+translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an answer of a post in a Structure that stands in no tree of the Thread is refused in words
+translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translate: a method of the selected Structure and a method of the kernel of one path, both reached, are refused in words
+sljit_c_calls	sljit_c_calls.lm2	SljitCCalls\run	0	packages: sljit; SLJIT: a call of C from a unit goes through the wrapper of its key in the product, C and machine code alike; a call of another key is refused
+sljit_loop_stop	sljit_loop_stop.lm2	SljitLoopStop\run	0	packages: sljit; SLJIT: a loop of a translated Structure is left once its Thread is asked to stop
+admit_array_model	admit_array_model.lm2	AdmitArrayModel\run	0	`@[]Model` given `@xs`: read, write and length through it
+admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	`xs` without `@` to `@[]Model`
+interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements
+rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
+rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0101_01b	../programs/rules/s0101_01b.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
+rule_s0101_01b_interpreted	../programs/rules/s0101_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0105_01b	../programs/rules/s0105_01b.lm2	Probe\run	0	LMX_semantics.en.md:105: A reference keeps the identity of its target. … `@Struct` is the address of the Structure.
+rule_s0105_01b_interpreted	../programs/rules/s0105_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0105_01a	../programs/rules/s0105_01a.lm2	Probe\run	0	LMX_semantics.en.md:105: A variable of type `lmx` is a typed pointer to any Structure, `ptr :lmx @Struct`, and not a link: it has a place of its own, and `@ptr` is the address…
+rule_s0105_01a_interpreted	../programs/rules/s0105_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0142_01a	../programs/rules/s0142_01a.lm2	Probe\run	0	LMX_semantics.en.md:109: For primitives, pointers and Arrays this description is canonical. Equivalent requirements in one context share an immutable descriptor.
+rule_s0142_01a_interpreted	../programs/rules/s0142_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0113_01a	../programs/rules/s0113_01a.lm2	Probe\run	0	LMX_semantics.en.md:113: An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.
+rule_s0113_01a_interpreted	../programs/rules/s0113_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0113_01b	../programs/rules/s0113_01b.lm2	Probe\run	0	LMX_semantics.en.md:113: An Array stores elements of its declared type directly: `[]int` holds `int` values and `[]char` holds `char` values.
+rule_s0113_01b_interpreted	../programs/rules/s0113_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0119_01a	../programs/rules/s0119_01a.lm2	Probe\run	0	LMX_semantics.en.md:119: `f()` Empty. `f(())` One empty group. `f(a b)` Two occurrences. `f((a b))` One group containing two occurrences.
+rule_s0119_01a_interpreted	../programs/rules/s0119_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0126_02a	../programs/rules/s0126_02a.lm2	Probe\run	0	LMX_semantics.en.md:126: Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.
+rule_s0126_02a_interpreted	../programs/rules/s0126_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0126_02b	../programs/rules/s0126_02b.lm2	Probe\run	0	LMX_semantics.en.md:126: Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.
+rule_s0126_02b_interpreted	../programs/rules/s0126_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0128_03a	../programs/rules/s0128_03a.lm2	Probe\run	0	LMX_semantics.en.md:128: Reusing a value does not repeat its side effects.
+rule_s0128_03a_interpreted	../programs/rules/s0128_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0128_03b	../programs/rules/s0128_03b.lm2	Probe\run	0	LMX_semantics.en.md:128: Reusing a value does not repeat its side effects.
+rule_s0128_03b_interpreted	../programs/rules/s0128_03b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0151_01a	../programs/rules/s0151_01a.lm2	Probe\run	0	LMX_semantics.en.md:151: An explicit ready field address such as `@(S\x)` can identify that payload address. Bare `S\x` normally supplies a value.
+rule_s0151_01a_interpreted	../programs/rules/s0151_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0173_01a	../programs/rules/s0173_01a.lm2	Probe\run	0	LMX_semantics.en.md:173: Its representation and machine arithmetic are those of C99 `double` on the target platform.
+rule_s0173_01a_interpreted	../programs/rules/s0173_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_01a	../programs/rules/s0184_01a.lm2	Probe\run	0	LMX_semantics.en.md:184: In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.
+rule_s0184_01a_interpreted	../programs/rules/s0184_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_01b	../programs/rules/s0184_01b.lm2	Probe\run	0	LMX_semantics.en.md:184: In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision.
+rule_s0184_01b_interpreted	../programs/rules/s0184_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0184_02a	../programs/rules/s0184_02a.lm2	Probe\run	0	LMX_semantics.en.md:184: A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.
+rule_s0184_02a_interpreted	../programs/rules/s0184_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_01a	../programs/rules/s0186_01a.lm2	Probe\run	0	LMX_semantics.en.md:186: In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements dire…
+rule_s0186_01a_interpreted	../programs/rules/s0186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_01b	../programs/rules/s0186_01b.lm2	Probe\run	0	LMX_semantics.en.md:186: In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements dire…
+rule_s0186_01b_interpreted	../programs/rules/s0186_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_02a	../programs/rules/s0186_02a.lm2	Probe\run	0	LMX_semantics.en.md:186: This rule applies to the written initializer; an already computed numeric value retains its own type.
+rule_s0186_02a_interpreted	../programs/rules/s0186_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0186_02b	../programs/rules/s0186_02b.lm2	Probe\run	0	LMX_semantics.en.md:186: This rule applies to the written initializer; an already computed numeric value retains its own type.
+rule_s0186_02b_interpreted	../programs/rules/s0186_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0191_01a	../programs/rules/s0191_01a.lm2	Probe\run	0	LMX_semantics.en.md:191: For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … includ…
+rule_s0191_01a_interpreted	../programs/rules/s0191_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0191_01b	../programs/rules/s0191_01b.lm2	Probe\run	0	LMX_semantics.en.md:191: For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records. … includ…
+rule_s0191_01b_interpreted	../programs/rules/s0191_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0193_01a	../programs/rules/s0193_01a.lm2	Probe\run	0	LMX_semantics.en.md:193: The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.
+rule_s0193_01a_interpreted	../programs/rules/s0193_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0193_01b	../programs/rules/s0193_01b.lm2	Probe\run	0	LMX_semantics.en.md:193: The result agrees with translating the expression and compiling the generated code as C99. The expression itself determines the result type.
+rule_s0193_01b_interpreted	../programs/rules/s0193_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0195_01a	../programs/rules/s0195_01a.lm2	Probe\run	0	LMX_semantics.en.md:195: For an unsuffixed number the numeric type table selects a type that can represent its value exactly.
+rule_s0195_01a_interpreted	../programs/rules/s0195_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0195_01b	../programs/rules/s0195_01b.lm2	Probe\run	0	LMX_semantics.en.md:195: For an unsuffixed number the numeric type table selects a type that can represent its value exactly.
+rule_s0195_01b_interpreted	../programs/rules/s0195_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0197_01a	../programs/rules/s0197_01a.lm2	Probe\run	0	LMX_semantics.en.md:197: The inferred type is converted to the required type where necessary.
+rule_s0197_01a_interpreted	../programs/rules/s0197_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0197_01b	../programs/rules/s0197_01b.lm2	Probe\run	0	LMX_semantics.en.md:197: The inferred type is converted to the required type where necessary.
+rule_s0197_01b_interpreted	../programs/rules/s0197_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0207_02a	../programs/rules/s0207_02a.lm2	Probe\run	0	LMX_semantics.en.md:207: For example, `f() + (2 + 2)` retains the call and addition of `4`.
+rule_s0207_02a_interpreted	../programs/rules/s0207_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_01a	../programs/rules/s0209_01a.lm2	Probe\run	0	LMX_semantics.en.md:209: Grouping alone executes no user code and makes no write to a destination.
+rule_s0209_01a_interpreted	../programs/rules/s0209_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_02a	../programs/rules/s0209_02a.lm2	Probe\run	0	LMX_semantics.en.md:209: Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined resu…
+rule_s0209_02a_interpreted	../programs/rules/s0209_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0209_02b	../programs/rules/s0209_02b.lm2	Probe\run	0	LMX_semantics.en.md:209: Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined resu…
+rule_s0209_02b_interpreted	../programs/rules/s0209_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0215_01a	../programs/rules/s0215_01a.lm2	Probe\run	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…
+rule_s0215_01a_interpreted	../programs/rules/s0215_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0215_01b	../programs/rules/s0215_01b.lm2	Probe\run	0	LMX_semantics.en.md:215: When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination'…
+rule_s0215_01b_interpreted	../programs/rules/s0215_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0219_01a	../programs/rules/s0219_01a.lm2	Probe\run	0	LMX_semantics.en.md:219: Thus `2 + 2` gives the name `4`. … For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`.
+rule_s0219_01a_interpreted	../programs/rules/s0219_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_01a	../programs/rules/s0227_01a.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_01a_interpreted	../programs/rules/s0227_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_01b	../programs/rules/s0227_01b.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_01b_interpreted	../programs/rules/s0227_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_02a	../programs/rules/s0227_02a.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_02a_interpreted	../programs/rules/s0227_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_02b	../programs/rules/s0227_02b.lm2	Probe\run	0	LMX_semantics.en.md:227: The built-in conversion between integer types keeps the low bits of the value and does not fail, as on the JVM: `u16(255) → u8` gives 255, and `u16(…
+rule_s0227_02b_interpreted	../programs/rules/s0227_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0227_03a	../programs/rules/s0227_03a.lm2	Probe\run	0	LMX_semantics.en.md:227: … or accepting an in-range loss of precision, requires an explicit numeric-profile rule.
+rule_s0227_03a_interpreted	../programs/rules/s0227_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_01a	../programs/rules/s0239_01a.lm2	Probe\run	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.
+rule_s0239_01a_interpreted	../programs/rules/s0239_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_01b	../programs/rules/s0239_01b.lm2	Probe\run	0	LMX_semantics.en.md:239: When a new requirement becomes known, for example `[n]int` once `n` has a value, the same mechanism finds or creates its complete type description.
+rule_s0239_01b_interpreted	../programs/rules/s0239_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_02a	../programs/rules/s0239_02a.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02a_interpreted	../programs/rules/s0239_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0239_02b	../programs/rules/s0239_02b.lm2	Probe\run	0	LMX_semantics.en.md:239: Instances of `[]int` share a type. Each instance has its own `storage` and length.
+rule_s0239_02b_interpreted	../programs/rules/s0239_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0245_01a	../programs/rules/s0245_01a.lm2	Probe\run	0	LMX_semantics.en.md:245: `T :lmx` declares an ordinary call input. Several inputs and the result may use its value as a type. Each call supplies its own `T`.
+rule_s0245_01a_interpreted	../programs/rules/s0245_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0247_03a	../programs/rules/s0247_03a.lm2	Probe\run	0	LMX_semantics.en.md:247: the result is converted separately to the receiving place’s type
+rule_s0247_03a_interpreted	../programs/rules/s0247_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0247_03b	../programs/rules/s0247_03b.lm2	Probe\run	0	LMX_semantics.en.md:247: the result is converted separately to the receiving place’s type
+rule_s0247_03b_interpreted	../programs/rules/s0247_03b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
+rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.
+rule_s1942_01a_interpreted	../programs/rules/s1942_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1950_01a	../programs/rules/s1950_01a.lm2	Probe\run	0	LMX_semantics.en.md:1950: a single `@` is a void pointer
+rule_s1950_01a_interpreted	../programs/rules/s1950_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1952_01a	../programs/rules/s1952_01a.lm2	Probe\run	0	LMX_semantics.en.md:1952: Copying the value copies that address and keeps the target's parent; no second header of the target and no extra level of indirection appear.
+rule_s1952_01a_interpreted	../programs/rules/s1952_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1962_01a	../programs/rules/s1962_01a.lm2	Probe\run	0	LMX_semantics.en.md:1962: A directly supplied pointer retains its value; `@ptr` passes the place address, and `@ptr@` returns the pointer stored there.
+rule_s1962_01a_interpreted	../programs/rules/s1962_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1968_01a	../programs/rules/s1968_01a.lm2	Probe\run	0	LMX_semantics.en.md:1968: An empty or multi-field group remains one occurrence. Adjacent expressions stay separate. The link target and the source graph remain intact.
+rule_s1968_01a_interpreted	../programs/rules/s1968_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1970_01a	../programs/rules/s1970_01a.lm2	Probe\run	0	LMX_semantics.en.md:1970: A pointer to a pointer has depth two. A matrix has rank two whether it is accessed directly or through a pointer.
+rule_s1970_01a_interpreted	../programs/rules/s1970_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1974_01a	../programs/rules/s1974_01a.lm2	Probe\run	0	LMX_semantics.en.md:1974: `[]int` stores integers, `[]@` raw void-pointer addresses, and `[]lmx` link values. … A `[]@` element need not point to an arena record.
+rule_s1974_01a_interpreted	../programs/rules/s1974_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1976_01a	../programs/rules/s1976_01a.lm2	Probe\run	0	LMX_semantics.en.md:1976: an Array pointer can be indexed … Access through the pointer preserves the target's type and group or Array boundaries.
+rule_s1976_01a_interpreted	../programs/rules/s1976_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1976_02b	../programs/rules/s1976_02b.lm2	Probe\run	0	LMX_semantics.en.md:1976: a callable pointer can be called
+rule_s1976_02b_interpreted	../programs/rules/s1976_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1978_03a	../programs/rules/s1978_03a.lm2	Probe\run	0	LMX_semantics.en.md:1978: The language does not limit pointer depth.
+rule_s1978_03a_interpreted	../programs/rules/s1978_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1978_01a	../programs/rules/s1978_01a.lm2	Probe\run	0	LMX_semantics.en.md:1978: An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`
+rule_s1978_01a_interpreted	../programs/rules/s1978_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1983_01b	../programs/rules/s1983_01b.lm2	Probe\run	0	LMX_semantics.en.md:1983: An assignment first resolves its destination and obtains the required right-hand side once.
+rule_s1983_01b_interpreted	../programs/rules/s1983_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1990_01a	../programs/rules/s1990_01a.lm2	Probe\run	0	LMX_semantics.en.md:1990: Array place and Array value: Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer.
+rule_s1990_01a_interpreted	../programs/rules/s1990_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1990_01b	../programs/rules/s1990_01b.lm2	Probe\run	0	LMX_semantics.en.md:1990: Array place and Array value: Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer.
+rule_s1990_01b_interpreted	../programs/rules/s1990_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_01b	../programs/rules/s1994_01b.lm2	Probe\run	0	LMX_semantics.en.md:1994: For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell.
+rule_s1994_01b_interpreted	../programs/rules/s1994_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_01a	../programs/rules/s1994_01a.lm2	Probe\run	0	LMX_semantics.en.md:1994: Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use it…
+rule_s1994_01a_interpreted	../programs/rules/s1994_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1994_02a	../programs/rules/s1994_02a.lm2	Probe\run	0	LMX_semantics.en.md:1994: Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use it…
+rule_s1994_02a_interpreted	../programs/rules/s1994_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1996_02a	../programs/rules/s1996_02a.lm2	Probe\run	0	LMX_semantics.en.md:1996: An Array without a fixed length gets the length of the source.
+rule_s1996_02a_interpreted	../programs/rules/s1996_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1996_03a	../programs/rules/s1996_03a.lm2	Probe\run	0	LMX_semantics.en.md:1996: The call owns its input place. Passing a pointer allows a shared target.
+rule_s1996_03a_interpreted	../programs/rules/s1996_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1998_02a	../programs/rules/s1998_02a.lm2	Probe\run	0	LMX_semantics.en.md:1998: To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`.
+rule_s1998_02a_interpreted	../programs/rules/s1998_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2000_03a	../programs/rules/s2000_03a.lm2	Probe\run	0	LMX_semantics.en.md:2000: An explicitly empty Array is a value
+rule_s2000_03a_interpreted	../programs/rules/s2000_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2026_01a	../programs/rules/s2026_01a.lm2	Probe\run	0	LMX_semantics.en.md:2026: `destination` retains its `[]int` type, length 3 and original descriptor. `reference` points to the existing `source` of type `[3]int`.
+rule_s2026_01a_interpreted	../programs/rules/s2026_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2033_01b	../programs/rules/s2033_01b.lm2	Probe\run	0	LMX_semantics.en.md:2033: `b(args)@` reads the call’s result.
+rule_s2033_01b_interpreted	../programs/rules/s2033_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2035_01a	../programs/rules/s2035_01a.lm2	Probe\run	0	LMX_semantics.en.md:356: Each call owns its declared input places and CODE locals. Updating a working place preserves the source record with its head and body (Frame).
+rule_s2035_01a_interpreted	../programs/rules/s2035_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2037_01a	../programs/rules/s2037_01a.lm2	Probe\run	0	LMX_semantics.en.md:2037: Storage for any returned local value is provided automatically. This covers the address of a local variable and the address of a computed result.
+rule_s2037_01a_interpreted	../programs/rules/s2037_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2037_01b	../programs/rules/s2037_01b.lm2	Probe\run	0	LMX_semantics.en.md:2047: References to the same returned place retain their shared target.
+rule_s2037_01b_interpreted	../programs/rules/s2037_01b_interpreted.lm2	-	0	the same in the interpreter
+reader_doors	reader_doors.lm2	ReaderDoors\run	0	broken texts through the reader: refused by words or read whole; a path of 7 to 40 steps
+array_copy_no_memory	array_copy_no_memory.lm2	ArrayCopyNoMemory\run	abort	the copy of an Array that finds no place in the arena ends by words
+empty_value	empty_value.lm2	EmptyValue\run	0	a written empty value is written back, an Array never filled is not; read back, copied, assigned (with assigned.py)
+interpreter_empty_value	interpreter_empty_value.lm2	InterpreterEmptyValue\run	0	the same in the interpreter
+reader_head_pointer_array	reader_head_pointer_array.lm2	HeadPointerArray\run	0	the head []@[]char is one head: read, written, read back (books s2113/01a)
+array_of_array_pointers	array_of_array_pointers.lm2	ArrayOfArrayPointers\run	0	Arrays of pointers to Arrays: empty, of a count, one element pointed at a text
+interpreter_array_of_array_pointers	interpreter_array_of_array_pointers.lm2	InterpreterArrayOfArrayPointers\run	0	the empty and counted ones in the interpreter
+rule_s0256_02a	../programs/rules/s0256_02a.lm2	Probe\run	0	LMX_semantics.en.md:256: Storage can grow by adding regions without moving existing records. Array element storage may be resized separately from its stable descriptor.
+rule_s0256_02a_interpreted	../programs/rules/s0256_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0265_01a	../programs/rules/s0265_01a.lm2	Probe\run	0	LMX_semantics.en.md:265: `f(1)` records Structure f containing one atom, 1. The record is not marked as a call or declaration: its use depends on its semantic role.
+rule_s0265_01a_interpreted	../programs/rules/s0265_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0275_03a	../programs/rules/s0275_03a.lm2	Probe\run	0	LMX_semantics.en.md:275: Case and Unicode bytes are preserved. … The token `` `a+b` `` is one five-byte name.
+rule_s0275_03a_interpreted	../programs/rules/s0275_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0298_01a	../programs/rules/s0298_01a.lm2	Probe\run	0	LMX_grammar.en.md:136: `i :int 5` creates a named `{type value}` leaf, reached as `S\i`. `int: a := 1, b := 2` creates a dense `[2]int` whose named values are reached throug…
+rule_s0298_01a_interpreted	../programs/rules/s0298_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0300_02b	../programs/rules/s0300_02b.lm2	Probe\run	0	LMX_semantics.en.md:300: Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+rule_s0300_02b_interpreted	../programs/rules/s0300_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0304_01a	../programs/rules/s0304_01a.lm2	Probe\run	0	LMX_semantics.en.md:304: Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures.
+rule_s0304_01a_interpreted	../programs/rules/s0304_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0313_01a	../programs/rules/s0313_01a.lm2	Probe\run	0	LMX_semantics.en.md:313: `(1; 2)` and the body of `f(1; 2)` each contain two unnamed one-element Structures.
+rule_s0313_01a_interpreted	../programs/rules/s0313_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0320_01a	../programs/rules/s0320_01a.lm2	Probe\run	0	LMX_semantics.en.md:320: Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain…
+rule_s0320_01a_interpreted	../programs/rules/s0320_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0322_01a	../programs/rules/s0322_01a.lm2	Probe\run	0	LMX_semantics.en.md:322: Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes worki…
+rule_s0322_01a_interpreted	../programs/rules/s0322_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0342_01a	../programs/rules/s0342_01a.lm2	Probe\run	0	LMX_semantics.en.md:342: A name in any of these positions does not itself call a method.
+rule_s0342_01a_interpreted	../programs/rules/s0342_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0358_01a	../programs/rules/s0358_01a.lm2	Probe\run	0	LMX_semantics.en.md:358: Other grammatically valid records can remain in the graph, including unknown atoms. Storing an invalid call does not prevent the graph from being cons…
+rule_s0358_01a_interpreted	../programs/rules/s0358_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0402_01a	../programs/rules/s0402_01a.lm2	Probe\run	0	LMX_semantics.en.md:402: A standalone empty group does nothing.
+rule_s0402_01a_interpreted	../programs/rules/s0402_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0407_01a	../programs/rules/s0407_01a.lm2	Probe\run	0	LMX_semantics.en.md:407: In an ordinary stream, `a T b` remain three values. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current …
+rule_s0407_01a_interpreted	../programs/rules/s0407_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0432_01a	../programs/rules/s0432_01a.lm2	Probe\run	0	LMX_semantics.en.md:432: Two initializers may use `int: a := 1, b := 2`. Supplied arguments suppress their corresponding defaults
+rule_s0432_01a_interpreted	../programs/rules/s0432_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0478_01a	../programs/rules/s0478_01a.lm2	Probe\run	0	LMX_semantics.en.md:478: `timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level.
+rule_s0478_01a_interpreted	../programs/rules/s0478_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0493_01a	../programs/rules/s0493_01a.lm2	Probe\run	0	LMX_semantics.en.md:489: `Struct1: (Struct2 a b c)` contains one anonymous group.
+rule_s0493_01a_interpreted	../programs/rules/s0493_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0506_01a	../programs/rules/s0506_01a.lm2	Probe\run	0	LMX_semantics.en.md:506: `data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. … `data := p` is valid for a mutable variable.
+rule_s0506_01a_interpreted	../programs/rules/s0506_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0575_01a	../programs/rules/s0575_01a.lm2	Probe\run	0	LMX_semantics.en.md:575: таблица :575-582: `-2 ** 2` gives −4; `(-2) ** 2` 4; `2 ** 3 ** 2` 512; `2 * 3 ** 2` 18; `2 ** 3 * 4` 32
+rule_s0575_01a_interpreted	../programs/rules/s0575_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0602_01a	../programs/rules/s0602_01a.lm2	Probe\run	0	LMX_semantics.en.md:602: When `v := expression` forms the entire argument, the call supplies input `v` by name.
+rule_s0602_01a_interpreted	../programs/rules/s0602_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0680_01a	../programs/rules/s0680_01a.lm2	Probe\run	0	LMX_semantics.en.md:680: The producer runs on demand and is not called in an unused branch.
+rule_s0680_01a_interpreted	../programs/rules/s0680_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0704_01a	../programs/rules/s0704_01a.lm2	Probe\run	0	LMX_semantics.en.md:704: An input `@:` receives a Structure holding the written expression, and the method runs it by calling that input. An input `[]int` receives the values.
+rule_s0704_01a_interpreted	../programs/rules/s0704_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0900_01a	../programs/rules/s0900_01a.lm2	Probe\run	0	LMX_semantics.en.md:900: It remains available in its scope and to a lexically nested call while the owning frame is active. A nested call’s own same-named declaration shadow…
+rule_s0900_01a_interpreted	../programs/rules/s0900_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0902_01a	../programs/rules/s0902_01a.lm2	Probe\run	0	LMX_semantics.en.md:902: Executing one original declaration again is ordinary repeated execution.
+rule_s0902_01a_interpreted	../programs/rules/s0902_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0906_01a	../programs/rules/s0906_01a.lm2	Probe\run	0	LMX_semantics.en.md:906: A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.
+rule_s0906_01a_interpreted	../programs/rules/s0906_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0909_01a	../programs/rules/s0909_01a.lm2	Probe\run	0	LMX_semantics.en.md:909: A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors.
+rule_s0909_01a_interpreted	../programs/rules/s0909_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0914_01a	../programs/rules/s0914_01a.lm2	Probe\run	0	LMX_semantics.en.md:914: A bare name and an explicit path to the same C use the same DATA
+rule_s0914_01a_interpreted	../programs/rules/s0914_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0920_01a	../programs/rules/s0920_01a.lm2	Probe\run	0	LMX_semantics.en.md:920: A free name may select an already reached place in an active lexical DATA or CODE owner; no hidden snapshot of locals is created.
+rule_s0920_01a_interpreted	../programs/rules/s0920_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0940_01a	../programs/rules/s0940_01a.lm2	Probe\run	0	LMX_semantics.en.md:942: `Model\read((0)x := 5, (1)x := 8)` — Supply both values to explicitly selected named positions.
+rule_s0940_01a_interpreted	../programs/rules/s0940_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_02a	../programs/rules/s0981_02a.lm2	Probe\run	0	LMX_semantics.en.md:981: A whole-value read of a callable invokes nothing.
+rule_s0981_02a_interpreted	../programs/rules/s0981_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_01a	../programs/rules/s0981_01a.lm2	Probe\run	0	LMX_semantics.en.md:981: A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same…
+rule_s0981_01a_interpreted	../programs/rules/s0981_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0981_01b	../programs/rules/s0981_01b.lm2	Probe\run	0	LMX_semantics.en.md:981: A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same…
+rule_s0981_01b_interpreted	../programs/rules/s0981_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1008_01a	../programs/rules/s1008_01a.lm2	Probe\run	0	LMX_semantics.en.md:1008: Without const, Inner is a direct child of D. Its DATA then contains `return: int`, so `D\Call()` can obtain 7 from `Inner()`.
+rule_s1008_01a_interpreted	../programs/rules/s1008_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1016_01a	../programs/rules/s1016_01a.lm2	Probe\run	0	LMX_semantics.en.md:1016: An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.
+rule_s1016_01a_interpreted	../programs/rules/s1016_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1212_01a	../programs/rules/s1212_01a.lm2	Probe\run	0	LMX_semantics.en.md:1018: A nonprimitive formal uses a reference requirement such as `p :@Model` and ordinary admission; transport itself performs neither an implicit merge nor…
+rule_s1212_01a_interpreted	../programs/rules/s1212_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1041_01a	../programs/rules/s1041_01a.lm2	Probe\run	0	LMX_semantics.en.md:1041: WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this s…
+rule_s1041_01a_interpreted	../programs/rules/s1041_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1050_01a	../programs/rules/s1050_01a.lm2	Probe\run	0	LMX_semantics.en.md:1053: Here `@SumData` passes a reference to the whole Structure containing the description: two int inputs and an int result.
+rule_s1050_01a_interpreted	../programs/rules/s1050_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1084_01a	../programs/rules/s1084_01a.lm2	Probe\run	0	LMX_semantics.en.md:1084: It then compares input count and order, their type requirements, and the presence and type of the result. An optional or defaulted input still occupie…
+rule_s1084_01a_interpreted	../programs/rules/s1084_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1134_01a	../programs/rules/s1134_01a.lm2	Probe\run	0	LMX_semantics.en.md:1086: Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names.
+rule_s1134_01a_interpreted	../programs/rules/s1134_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1128_01a	../programs/rules/s1128_01a.lm2	Probe\run	0	LMX_semantics.en.md:1128: Each expression runs once.
+rule_s1128_01a_interpreted	../programs/rules/s1128_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1184_01a	../programs/rules/s1184_01a.lm2	Probe\run	0	LMX_semantics.en.md:1184: An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.
+rule_s1184_01a_interpreted	../programs/rules/s1184_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1186_01a	../programs/rules/s1186_01a.lm2	Probe\run	0	LMX_semantics.en.md:1186: Variable declarations in the target DATA order its own inputs. Nested Structure definitions add no inputs.
+rule_s1186_01a_interpreted	../programs/rules/s1186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1190_01a	../programs/rules/s1190_01a.lm2	Probe\run	0	LMX_semantics.en.md:1190: The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input.
+rule_s1190_01a_interpreted	../programs/rules/s1190_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1207_01a	../programs/rules/s1207_01a.lm2	Probe\run	0	LMX_semantics.en.md:1201: The grouper processes each actual expression within its own region and removes single-element wrappers.
+rule_s1207_01a_interpreted	../programs/rules/s1207_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1210_01a	../programs/rules/s1210_01a.lm2	Probe\run	0	LMX_semantics.en.md:1210: `f((v := e))` — The same as `f(v := e)`: input `v`, by name
+rule_s1210_01a_interpreted	../programs/rules/s1210_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1228_01a	../programs/rules/s1228_01a.lm2	Probe\run	0	LMX_semantics.en.md:1228: A failed argument stops the call and prevents body entry.
+rule_s1228_01a_interpreted	../programs/rules/s1228_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1230_01a	../programs/rules/s1230_01a.lm2	Probe\run	0	LMX_semantics.en.md:1230: An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.
+rule_s1230_01a_interpreted	../programs/rules/s1230_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1232_01a	../programs/rules/s1232_01a.lm2	Probe\run	0	LMX_semantics.en.md:1232: A value from an active lexical frame is available even if the source declaration lacks an initializer.
+rule_s1232_01a_interpreted	../programs/rules/s1232_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1234_01a	../programs/rules/s1234_01a.lm2	Probe\run	0	LMX_semantics.en.md:1234: For example, `i :int (2 * 3)` already holds `6` by the time of the call.
+rule_s1234_01a_interpreted	../programs/rules/s1234_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1236_01a	../programs/rules/s1236_01a.lm2	Probe\run	0	LMX_semantics.en.md:1236: The caller’s locals do not override this source.
+rule_s1236_01a_interpreted	../programs/rules/s1236_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1238_01b	../programs/rules/s1238_01b.lm2	Probe\run	0	LMX_semantics.en.md:1238: For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included
+rule_s1238_01b_interpreted	../programs/rules/s1238_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1240_01a	../programs/rules/s1240_01a.lm2	Probe\run	0	LMX_semantics.en.md:1240: In CODE, it checks that same fact for the current call when execution reaches the statement.
+rule_s1240_01a_interpreted	../programs/rules/s1240_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1316_01a	../programs/rules/s1316_01a.lm2	Probe\run	0	LMX_semantics.en.md:1314: The named equivalent supplies the same two arguments
+rule_s1316_01a_interpreted	../programs/rules/s1316_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1230_02b	../programs/rules/s1230_02b.lm2	Probe\run	0	LMX_semantics.en.md:1230: An admitted explicit argument sets the input value; its original initializer is skipped. Zero and explicit nil count as supplied values.
+rule_s1230_02b_interpreted	../programs/rules/s1230_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1338_01a	../programs/rules/s1338_01a.lm2	Probe\run	0	LMX_semantics.en.md:1338: For example, `if` takes a condition and uses everything that follows as its body. There is no search for named arguments. The same applies to modifier…
+rule_s1338_01a_interpreted	../programs/rules/s1338_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1348_01a	../programs/rules/s1348_01a.lm2	Probe\run	0	LMX_semantics.en.md:1348: A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.
+rule_s1348_01a_interpreted	../programs/rules/s1348_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1352_01a	../programs/rules/s1352_01a.lm2	Probe\run	0	LMX_semantics.en.md:1352: Each activation obtains its own result when `return: value` executes in CODE.
+rule_s1352_01a_interpreted	../programs/rules/s1352_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1352_01b	../programs/rules/s1352_01b.lm2	Probe\run	0	LMX_semantics.en.md:1352: Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return value.
+rule_s1352_01b_interpreted	../programs/rules/s1352_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1364_01a	../programs/rules/s1364_01a.lm2	Probe\run	0	LMX_semantics.en.md:1364: Even when numbers agree, an input’s own address differs from the outer owner’s place address. A transparent binding directly accesses the selected…
+rule_s1364_01a_interpreted	../programs/rules/s1364_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1514_01a	../programs/rules/s1514_01a.lm2	Probe\run	0	LMX_semantics.en.md:1514: Writes keep their own rules: `S\x := value` preserves the declared field's type, `x := value` writes a working place
+rule_s1514_01a_interpreted	../programs/rules/s1514_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1653_01b	../programs/rules/s1653_01b.lm2	Probe\run	0	LMX_semantics.en.md:1541: For `const: a :int 5` it can use `5` directly in a computation.
+rule_s1653_01b_interpreted	../programs/rules/s1653_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1598_01a	../programs/rules/s1598_01a.lm2	Probe\run	0	LMX_semantics.en.md:1598: An Array formal receives copied elements; a pointer formal retains a shared target, an alias.
+rule_s1598_01a_interpreted	../programs/rules/s1598_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1608_01a	../programs/rules/s1608_01a.lm2	Probe\run	0	LMX_semantics.en.md:1608: Pass a reference to the method. Checking particular arguments belongs to its later call; passing the reference does not execute the method.
+rule_s1608_01a_interpreted	../programs/rules/s1608_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1655_01a	../programs/rules/s1655_01a.lm2	Probe\run	0	LMX_semantics.en.md:1655: For a pointer, `const` prevents pointer replacement; `immutable` protects its target.
+rule_s1655_01a_interpreted	../programs/rules/s1655_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1690_01a	../programs/rules/s1690_01a.lm2	Probe\run	0	LMX_semantics.en.md:1690: With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.
+rule_s1690_01a_interpreted	../programs/rules/s1690_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1983_01a	../programs/rules/s1983_01a.lm2	Probe\run	0	LMX_semantics.en.md:1983: An assignment first resolves its destination and obtains the required right-hand side once.
+rule_s1983_01a_interpreted	../programs/rules/s1983_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2066_01a	../programs/rules/s2066_01a.lm2	Probe\run	0	LMX_semantics.en.md:2066: `arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements
+rule_s2066_01a_interpreted	../programs/rules/s2066_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2183_01a	../programs/rules/s2183_01a.lm2	Probe\run	0	LMX_semantics.en.md:2079: Each `[]` or `[extent]` adds one axis, from outermost to innermost.
+rule_s2183_01a_interpreted	../programs/rules/s2183_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_01a	../programs/rules/s2089_01a.lm2	Probe\run	0	LMX_semantics.en.md:2089: These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.
+rule_s2089_01a_interpreted	../programs/rules/s2089_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_01b	../programs/rules/s2089_01b.lm2	Probe\run	0	LMX_semantics.en.md:2089: These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.
+rule_s2089_01b_interpreted	../programs/rules/s2089_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_02a	../programs/rules/s2089_02a.lm2	Probe\run	0	LMX_semantics.en.md:2089: Written row boundaries check rectangular input and flatten it, but neither become persistent shape metadata nor specialize the type.
+rule_s2089_02a_interpreted	../programs/rules/s2089_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2093_01a	../programs/rules/s2093_01a.lm2	Probe\run	0	LMX_semantics.en.md:2093: `[0][]int: []` and `[][0]int: []` are valid incomplete zero shapes, whereas `[2][0]int: []` is fully specified.
+rule_s2093_01a_interpreted	../programs/rules/s2093_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2097_01b	../programs/rules/s2097_01b.lm2	Probe\run	0	LMX_semantics.en.md:2097: A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.
+rule_s2097_01b_interpreted	../programs/rules/s2097_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2099_01a	../programs/rules/s2099_01a.lm2	Probe\run	0	LMX_semantics.en.md:2099: In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
+rule_s2099_01a_interpreted	../programs/rules/s2099_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2152_01a	../programs/rules/s2152_01a.lm2	Probe\run	0	LMX_semantics.en.md:2110: `[](N)T` for positive integer N: N axes with unspecified sizes.
+rule_s2152_01a_interpreted	../programs/rules/s2152_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2139_01a	../programs/rules/s2139_01a.lm2	Probe\run	0	LMX_semantics.en.md:2139: To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input.
+rule_s2139_01a_interpreted	../programs/rules/s2139_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2141_01a	../programs/rules/s2141_01a.lm2	Probe\run	0	LMX_semantics.en.md:2141: An actual Array copy has separate backing. Reference transport and returning a reference do not hide a copy to repair lifetime.
+rule_s2141_01a_interpreted	../programs/rules/s2141_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2162_01a	../programs/rules/s2162_01a.lm2	Probe\run	0	LMX_semantics.en.md:2162: An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
+rule_s2162_01a_interpreted	../programs/rules/s2162_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2204_01a	../programs/rules/s2204_01a.lm2	Probe\run	0	LMX_semantics.en.md:2204: `S\(N)field` selects the Nth occurrence of that name.
+rule_s2204_01a_interpreted	../programs/rules/s2204_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2235_01a	../programs/rules/s2235_01a.lm2	Probe\run	0	LMX_semantics.en.md:2235: Machine element types retain their C99 target-profile meaning, including plain `char` signedness.
+rule_s2235_01a_interpreted	../programs/rules/s2235_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0151_01b	../programs/rules/s0151_01b.lm2	Probe\run	refused:11 the place has no value to be read: it is declared without one (LMX_semantics :3522) y in Probe\run	LMX_semantics.en.md:151: An absence record has no payload address from which to step backward.
+rule_s0293_01a	../programs/rules/s0293_01a.lm2	Probe\run	abort	LMX_semantics.en.md:293: A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration.; it stops with the words: sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)
+rule_s0370_01b	../programs/rules/s0370_01b.lm2	Probe\run	refused:11 a call that gives no value is used as a value run in Probe\run	LMX_semantics.en.md:370: To use the returned value, describe the result in DATA.
+rule_s0566_01a	../programs/rules/s0566_01a.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE x in Probe\run	LMX_semantics.en.md:566: LMX has no C comma operator; `=` means comparison and `:=` means assignment.
+rule_s0602_01b	../programs/rules/s0602_01b.lm2	Probe\run	refused:11 the call names an input the method does not have v in Probe\run	LMX_semantics.en.md:604: Parentheses around one expression do not change it: `f((v := e))` is `f(v := e)`, and it is an error if `f` has no input `v`.
+rule_s0904_01b	../programs/rules/s0904_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name x in Model\read	LMX_semantics.en.md:904: With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, w…
+rule_s0944_01a	../programs/rules/s0944_01a.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name x in Model\read	LMX_semantics.en.md:944: In the body, `return: x` would be ambiguous.
+rule_s0944_01b	../programs/rules/s0944_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name x in Probe\run	LMX_semantics.en.md:944: In `Model\read(x := 5)`, the receiving name is ambiguous.
+rule_s0944_01c	../programs/rules/s0944_01c.lm2	Probe\run	refused:11 the call gives one input twice in Probe\run	LMX_semantics.en.md:944: Using `(0)x := …` twice is duplicate supply to one position.
+rule_s1184_01b	../programs/rules/s1184_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run	LMX_semantics.en.md:1184: An ambiguous target name needs an occurrence prefix, as in `S\(1)func()`. Argument count and types do not choose among same-name targets.
+rule_s1194_01a	../programs/rules/s1194_01a.lm2	Probe\run	refused:11 the call gives one input twice in Probe\run	LMX_semantics.en.md:1194: If the first input of `f` is `a`, the call `f(1, a := 2)` fails.
+rule_s1194_01b	../programs/rules/s1194_01b.lm2	Probe\run	refused:11 the call names an input the method does not have x in Probe\run	LMX_semantics.en.md:1194: An unknown label or an extra argument also causes an error.
+rule_s1194_01c	../programs/rules/s1194_01c.lm2	Probe\run	refused:11 the call gives more actuals than the method has inputs 3 in Probe\run	LMX_semantics.en.md:1194: An unknown label or an extra argument also causes an error.
+rule_s1230_01b	../programs/rules/s1230_01b.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input x in Probe\run	LMX_semantics.en.md:1230: An incompatible argument fails.
+rule_s1238_01a	../programs/rules/s1238_01a.lm2	Probe\run	refused:11 the call does not supply a required input a in Probe\run	LMX_semantics.en.md:1238: For a direct call the translator refuses a call that does not supply a `required` input, at every level, native L2 included
+rule_s1240_01b	../programs/rules/s1240_01b.lm2	Probe\run	16	LMX_semantics.en.md:1240: In CODE, it checks that same fact for the current call when execution reaches the statement.; it stops with the words: required: no actual supplied the input a
+rule_s1259_01a	../programs/rules/s1259_01a.lm2	Probe\run	refused:11 the call gives more actuals than the method has inputs get in Probe\run	LMX_semantics.en.md:1259: For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer.
+rule_s1348_01b	../programs/rules/s1348_01b.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get	LMX_semantics.en.md:1348: A reached `return: value` evaluates the value, follows the type-checking rules, and ends the call.
+rule_s1531_01a	../programs/rules/s1531_01a.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) a in Probe\run	LMX_semantics.en.md:1531: The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when th…
+rule_s1653_01a	../programs/rules/s1653_01a.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) a in D\edit	LMX_semantics.en.md:1645: `const` — Prevents writes to a binding
+rule_s1655_01b	../programs/rules/s1655_01b.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) p in Probe\run	LMX_semantics.en.md:1655: For a pointer, `const` prevents pointer replacement; `immutable` protects its target.
+rule_s1690_01b	../programs/rules/s1690_01b.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) b in D\edit	LMX_semantics.en.md:1690: With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations.
+rule_s1962_01b	../programs/rules/s1962_01b.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place q in Probe\run	LMX_semantics.en.md:1962: `p := ptr` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
+rule_s1978_01b	../programs/rules/s1978_01b.lm2	Probe\run	refused:11 an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0 in Probe\run	LMX_semantics.en.md:1978: An Array has at most `sizeof(size_t) * CHAR_BIT - 1` axes: 63 with a 64-bit `size_t`
+rule_s2000_02a	../programs/rules/s2000_02a.lm2	Probe\run	refused:11 the call leaves out an input that the method reads and that has no value xs in Probe\run	LMX_semantics.en.md:2000: A missing required value source gives the ordinary argument error.
+rule_s2033_02a	../programs/rules/s2033_02a.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input p in Probe\run	LMX_semantics.en.md:2033: Pointer levels are not removed merely to fit an argument type.
+rule_s2066_01b	../programs/rules/s2066_01b.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ lm_v1 in Probe\run	LMX_semantics.en.md:2066: `arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements
+rule_s2095_01a	../programs/rules/s2095_01a.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ a in Probe\run	LMX_semantics.en.md:2095: A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.
+rule_s2095_01b	../programs/rules/s2095_01b.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ a in Probe\run	LMX_semantics.en.md:2095: A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid.
+rule_s2097_01a	../programs/rules/s2097_01a.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ a in Probe\run	LMX_semantics.en.md:2097: A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.
+rule_s2097_01c	../programs/rules/s2097_01c.lm2	Probe\run	abort	LMX_semantics.en.md:2097: A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.; it stops with the words: lmx: an assignment of an Array: the source has 5 elements, the receiver's written extents make 6 lmx: the failure interp
+rule_s2162_01b	../programs/rules/s2162_01b.lm2	Probe\run	abort	LMX_semantics.en.md:2162: An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.; it stops with the words: lmx: an assignment of an Array: the source has 6 elements, the receiver's written extents make 5 lmx: the failure interp
+rule_s2168_01a	../programs/rules/s2168_01a.lm2	Probe\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	LMX_semantics.en.md:2168: When all extents are specified … The length is immutable. The instance has no capacity, so `sys.capacity` and `sys.reserve` do not apply.; it stops with the words: sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)
+rule_s2168_01b	../programs/rules/s2168_01b.lm2	Probe\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	LMX_semantics.en.md:2171: It does not turn fixed storage into dynamic storage.; it stops with the words: sys.resize: a fixed Array cannot be resized, or memory is short
+sys_fixed_capacity	sys_fixed_capacity.lm2	SysFixedCapacity\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.capacity` of an Array of written extents is refused
+sys_fixed_reserve	sys_fixed_reserve.lm2	SysFixedReserve\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.reserve` of an Array of written extents is refused
+sys_fixed_resize	sys_fixed_resize.lm2	SysFixedResize\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	`sys.resize` of an Array of written extents is refused
+sys_fixed_dynamic	sys_fixed_dynamic.lm2	SysFixedDynamic\run	0	a dynamic Array still resizes, reserves and has a capacity
+sig_array_pointer	../programs/sig_array_pointer.lm2	Probe\run	6	a pointer to an Array among the inputs of a signature (s1081)
+sig_array_value	../programs/sig_array_value.lm2	Probe\run	6	an Array by value among the inputs of a signature, the same TYPE
+sig_array_pointer_differs	../programs/sig_array_pointer_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the dimensions at the target of a pointer differ (7.5)
+sig_array_value_differs	../programs/sig_array_value_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	[2] against [3] by value
+sig_array_argument_differs	../programs/sig_array_argument_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method passed as an argument to an input of the signature
+sig_array_assigned_differs	../programs/sig_array_assigned_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method assigned to a place of the signature
+array_group_fixed	../programs/array_group_fixed.lm2	ArrayGroupFixed\run	141	`c :[3]int (a)` is `c :[3]int a`
+array_group_open	../programs/array_group_open.lm2	ArrayGroupOpen\run	141	`c :[]int (a)` takes the length and the elements
+array_group_twice	../programs/array_group_twice.lm2	ArrayGroupTwice\run	141	`c :[3]int ((a))`
+array_group_field	../programs/array_group_field.lm2	ArrayGroupField\run	141	a field of a Structure in parentheses, declared from and assigned
+array_group_call	../programs/array_group_call.lm2	ArrayGroupCall\run	141	a call in parentheses
+array_group_text	../programs/array_group_text.lm2	ArrayGroupText\run	102	`c :[]char ("abc")`: the text and its length
+array_group_loop	../programs/array_group_loop.lm2	ArrayGroupLoop\run	9	a declaration in a loop takes the elements anew each time
+array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[3]int (a * b)`: refused by words, not zeros
+array_group_scalar	../programs/array_group_scalar.lm2	ArrayGroupScalar\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[]int (a + 1)`: the same
+array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[3]int (a = b)`: the same
+interpreter_array_group	interpreter_array_group.lm2	InterpreterArrayGroup\run	0	the seven that run, in the interpreter
+hostile_texts	hostile_texts.lm2	HostileTexts\run	0	broken texts: the code of the refusal of each, its place and words; the number of the first one that answers otherwise
+hostile_texts_mended	hostile_texts_mended.lm2	HostileTextsMended\run	0	finds 1 and 4 of cloud-opus-3: [*][] is refused, [+][7] loses no value, heads glued forty levels deep are read; on 222 it falls
+thread_bare	../programs/thread_bare.lm2	Made\one	0	Thread and sys.thread without import: the names of the language
+array_default_given	../programs/array_default_given.lm2	Probe\run	50	a given Array argument leaves its default uncomputed
+array_default_omitted	../programs/array_default_omitted.lm2	Probe\run	11	an omitted Array input takes its default, computed once
+lit_field_address	lit_field_address.lm2	LitFieldAddress\run	0	a group field holding `@R`, read by a method
+lit_default_at	lit_default_at.lm2	LitDefaultAt\run	0	an input whose default is `@X`
+platform_rows	../programs/platform/rows.lm2	Rows\run	0	folders and files of the system by path: made, written, asked, removed
+platform_rows_space	../programs/platform/rows_space.lm2	Rows\run	0	the same with a Cyrillic name and a space
+platform_rows_repeat	../programs/platform/rows_repeat.lm2	Rows\run	0	a folder made twice, a folder that is not empty: the numbers of the system
+platform_rows_links	../programs/platform/rows_links.lm2	Rows\run	0	links: a folder link and a dangling one
+rule_g0503_01a	../programs/rules/g0503_01a.lm2	Probe\run	refused:11 return: takes one value; several are written as a group run in Probe\run	LMX_grammar.en.md:503: Indexing across the space in `f(a) [i]` or `m[i] [j]` is an error.
+rule_g0913_01a	../programs/rules/g0913_01a.lm2	Probe\run	refused:11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run	LMX_grammar.en.md:913: The prefixes and the base form a single head. Write them **with no spaces between them** … Spaces in `[] @int` and `[n] @(N)T` split the head, so th…
+rule_g1115_01a	../programs/rules/g1115_01a.lm2	Probe\run	refused:11 return: takes one value; several are written as a group v in Probe\run	LMX_grammar.en.md:1115: A repeated name is selected by a zero-based occurrence: `S\(number)field`. … `S\ (number)field` and `S\(number) field` violate adjacency.
+rule_s1834_01b	../programs/rules/s1834_01b.lm2	Probe\run	refused:11 a failure carries more values than its catch has places Bad in Probe\run	LMX_semantics.en.md:1834: In `throw: Name(arguments)`, arguments are the data accompanying the failure, or its **payload**. … The selected catch container receives the payloa…
+rule_s2339_01b	../programs/rules/s2339_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name i in M\run	LMX_semantics.en.md:2339: After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` give…
+rule_s2456_01b	../programs/rules/s2456_01b.lm2	Probe\run	refused:11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) novalue in Probe\run	LMX_semantics.en.md:2456: `S\novalue := 5` cannot write a missing payload or change its absence type to int and is rejected by the translator and interpreter.
+rule_s2484_01b	../programs/rules/s2484_01b.lm2	Probe\run	refused:11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) a in Probe\run	LMX_semantics.en.md:2484: It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. … Matching is positional, independen…
+rule_s2496_01c	../programs/rules/s2496_01c.lm2	Probe\run	refused:11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) x in Probe\run	LMX_semantics.en.md:2496: A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. … T…
+rule_s3016_01a	../programs/rules/s3016_01a.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name limit in Use\run	LMX_semantics.en.md:3016: Repeated named fields remain distinct occurrences. An ambiguous reference needs a prefix. Import has no merge-overlay rule.
+rule_s3863_01a	../programs/rules/s3863_01a.lm2	Probe\run	refused:11 the local is read before anything gives it a value missing in Worker\work	LMX_semantics.en.md:3863: The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary …
+rule_g0030_01b	../programs/rules/g0030_01b.lm2	Probe\run	0	LMX_grammar.en.md:30: Stored data uses the same indentation rule. The following root has three fields headed by `Document`, `end` and `return`. The last two contain `headin…
+rule_g0030_01b_interpreted	../programs/rules/g0030_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_g0128_01a	../programs/rules/g0128_01a.lm2	Probe\run	0	LMX_grammar.en.md:128: Each field position is a separate **occurrence**, even when its name or value is repeated. Anonymous fields also have their own positions.
+rule_g0128_01a_interpreted	../programs/rules/g0128_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0130_01a	../programs/rules/g0130_01a.lm2	Probe\run	0	LMX_grammar.en.md:130: In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored separately from the body fields.
+rule_g0130_01a_interpreted	../programs/rules/g0130_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0146_01a	../programs/rules/g0146_01a.lm2	Probe\run	0	LMX_grammar.en.md:146: For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in progra…
+rule_g0146_01a_interpreted	../programs/rules/g0146_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0152_01a	../programs/rules/g0152_01a.lm2	Probe\run	0	LMX_grammar.en.md:152: Attached prefix `@x` takes an address; attached postfix `x@` dereferences. Both are unary Structures.
+rule_g0152_01a_interpreted	../programs/rules/g0152_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0156_01a	../programs/rules/g0156_01a.lm2	Probe\run	0	LMX_grammar.en.md:156: In executable code, variable and Structure names **without backticks** start with an ASCII letter or underscore. Subsequent characters may also be dig…
+rule_g0156_01a_interpreted	../programs/rules/g0156_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0186_01a	../programs/rules/g0186_01a.lm2	Probe\run	0	LMX_grammar.en.md:186: Names are compared with their case and original Unicode form preserved. … The structural grammar has no reserved names: `node` is parsed in the same…
+rule_g0186_01a_interpreted	../programs/rules/g0186_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0200_01a	../programs/rules/g0200_01a.lm2	Probe\run	0	LMX_grammar.en.md:197: Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding …
+rule_g0200_01a_interpreted	../programs/rules/g0200_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0201_01a	../programs/rules/g0201_01a.lm2	Probe\run	0	LMX_grammar.en.md:197: Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding …
+rule_g0201_01a_interpreted	../programs/rules/g0201_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0219_01a	../programs/rules/g0219_01a.lm2	Probe\run	0	LMX_grammar.en.md:219: `""` is a string literal with empty contents; it occupies one field, like any other literal.
+rule_g0219_01a_interpreted	../programs/rules/g0219_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0225_01a	../programs/rules/g0225_01a.lm2	Probe\run	0	LMX_grammar.en.md:231: An octal escape consumes at most three digits; `\x` consumes the following hexadecimal digits under the C rule. … A character constant has a numeric…
+rule_g0225_01a_interpreted	../programs/rules/g0225_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0236_01a	../programs/rules/g0236_01a.lm2	Probe\run	0	LMX_grammar.en.md:233: A backslash immediately followed by a physical line ending splices that ending out of the value.
+rule_g0236_01a_interpreted	../programs/rules/g0236_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0240_01a	../programs/rules/g0240_01a.lm2	Probe\run	0	LMX_grammar.en.md:240: A closing ordinary quote must be followed by a field boundary. Adjacent ordinary string literals are separated by a space and remain distinct fields.
+rule_g0240_01a_interpreted	../programs/rules/g0240_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0273_01a	../programs/rules/g0273_01a.lm2	Probe\run	0	LMX_grammar.en.md:270: Both forms allow quotes of the other kind to be written freely (и пример из трёх строк :280)
+rule_g0273_01a_interpreted	../programs/rules/g0273_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0299_01a	../programs/rules/g0299_01a.lm2	Probe\run	0	LMX_grammar.en.md:288: A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters … After `x:` the text forms its body.
+rule_g0299_01a_interpreted	../programs/rules/g0299_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0408_01a	../programs/rules/g0408_01a.lm2	Probe\run	0	LMX_grammar.en.md:408: Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`.
+rule_g0408_01a_interpreted	../programs/rules/g0408_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0414_01a	../programs/rules/g0414_01a.lm2	Probe\run	0	LMX_grammar.en.md:414: таблица «What a comma changes» (:414–420)
+rule_g0414_01a_interpreted	../programs/rules/g0414_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0436_01a	../programs/rules/g0436_01a.lm2	Probe\run	0	LMX_grammar.en.md:431: In dotted notation, leading dots set the level; spaces and tabs between them do not change it. … A dedent returns to one of the established levels.
+rule_g0436_01a_interpreted	../programs/rules/g0436_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0459_01a	../programs/rules/g0459_01a.lm2	Probe\run	0	LMX_grammar.en.md:459: A deeper line after a scalar opens an anonymous Structure field.
+rule_g0459_01a_interpreted	../programs/rules/g0459_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0464_01a	../programs/rules/g0464_01a.lm2	Probe\run	0	LMX_grammar.en.md:470: The consecutive levels 0 → 1 → 2 put `3` inside `twice`. … The marker at level 1 completes the empty `twice` Frame. The following level 2 create…
+rule_g0464_01a_interpreted	../programs/rules/g0464_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0565_01a	../programs/rules/g0565_01a.lm2	Probe\run	0	LMX_grammar.en.md:562: In `end: head`, the parser retains an ordinary Frame at the level of that line. … `D` has three sibling fields headed by `Point`, `end` and `int`.
+rule_g0565_01a_interpreted	../programs/rules/g0565_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0598_01a	../programs/rules/g0598_01a.lm2	Probe\run	0	LMX_grammar.en.md:598: A blank physical line closes all open blocks to the current document root and resets the level counter to 0. … `Root` and `Next` are separate root f…
+rule_g0598_01a_interpreted	../programs/rules/g0598_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0616_01a	../programs/rules/g0616_01a.lm2	Probe\run	0	LMX_grammar.en.md:616: A line containing `#`, level dots or other text is not blank.
+rule_g0616_01a_interpreted	../programs/rules/g0616_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0741_01c	../programs/rules/g0741_01c.lm2	Probe\run	0	LMX_grammar.en.md:730: A unary operation always adjoins its operand … `1 +2` contains a separate `1` and unary `+2`, not addition.
+rule_g0741_01c_interpreted	../programs/rules/g0741_01c_interpreted.lm2	-	0	the same in the interpreter
+rule_g0745_01a	../programs/rules/g0745_01a.lm2	Probe\run	0	LMX_grammar.en.md:745: Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element … To address the complete path result, wr…
+rule_g0745_01a_interpreted	../programs/rules/g0745_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0779_01a	../programs/rules/g0779_01a.lm2	Probe\run	0	LMX_grammar.en.md:779: In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. … It pairs with the nearest unmatched `?` at the same level.
+rule_g0779_01a_interpreted	../programs/rules/g0779_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0848_01a	../programs/rules/g0848_01a.lm2	Probe\run	0	LMX_grammar.en.md:848: A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` he…
+rule_g0848_01a_interpreted	../programs/rules/g0848_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0913_01b	../programs/rules/g0913_01b.lm2	Probe\run	0	LMX_grammar.en.md:913: The prefixes and the base form a single head. Write them **with no spaces between them** … Spaces in `[] @int` and `[n] @(N)T` split the head, so th…
+rule_g0913_01b_interpreted	../programs/rules/g0913_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_g0945_01a	../programs/rules/g0945_01a.lm2	Probe\run	0	LMX_grammar.en.md:945: A **constant count** is known when the graph is built. The extent in `[2 * 3]int` is 6. … If `n` is a variable, it gives the extent in `[n]T`
+rule_g0945_01a_interpreted	../programs/rules/g0945_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0960_01a	../programs/rules/g0960_01a.lm2	Probe\run	0	LMX_grammar.en.md:964: In both cases the outer square region contains three groups of two fields. A comma within a segment separates its fields, while a semicolon completes …
+rule_g0960_01a_interpreted	../programs/rules/g0960_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0969_01a	../programs/rules/g0969_01a.lm2	Probe\run	0	LMX_grammar.en.md:973: Each line gives `Struct` a body containing three anonymous Structures of lengths 3, 3 and 4.
+rule_g0969_01a_interpreted	../programs/rules/g0969_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_grammar.en.md:1161: `(a b c) := (c a b)`, `Pair := Other` (раздел 6.3)
+rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g1229_01a	../programs/rules/g1229_01a.lm2	Probe\run	0	LMX_grammar.en.md:1229: Parentheses and `#` inside raw text remain contents; a four-quote run contributes three quotes without closing the literal
+rule_g1229_01a_interpreted	../programs/rules/g1229_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g1239_01a	../programs/rules/g1239_01a.lm2	Probe\run	0	LMX_grammar.en.md:1239: A block fence closes only with its original length. … All text between the fences forms one field of `doc`.
+rule_g1239_01a_interpreted	../programs/rules/g1239_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0906_01b	../programs/rules/s0906_01b.lm2	Probe\run	0	LMX_semantics.en.md:906: This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its …
+rule_s0906_01b_interpreted	../programs/rules/s0906_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1653_02a	../programs/rules/s1653_02a.lm2	Probe\run	0	LMX_semantics.en.md:1653: A declared Structure name has a constant binding without `const`.
+rule_s1653_02a_interpreted	../programs/rules/s1653_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1707_01a	../programs/rules/s1707_01a.lm2	Probe\run	0	LMX_semantics.en.md:1707: `if` — Evaluate the condition once; execute the body when true. … in `if: (@(x) = p)`, `@(x)` is an address.
+rule_s1707_01a_interpreted	../programs/rules/s1707_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1708_01a	../programs/rules/s1708_01a.lm2	Probe\run	0	LMX_semantics.en.md:1708: `else` — Belongs to the immediately preceding sibling `if` and executes when its condition was false. An intervening statement breaks the pair.
+rule_s1708_01a_interpreted	../programs/rules/s1708_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1710_01a	../programs/rules/s1710_01a.lm2	Probe\run	0	LMX_semantics.en.md:1710: `while` — Check before each iteration; the body may execute zero times.
+rule_s1710_01a_interpreted	../programs/rules/s1710_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1711_01a	../programs/rules/s1711_01a.lm2	Probe\run	0	LMX_semantics.en.md:1711: A body closed by `until` — Execute the body, then repeat while the postcondition is false. It executes at least once.
+rule_s1711_01a_interpreted	../programs/rules/s1711_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1712_01a	../programs/rules/s1712_01a.lm2	Probe\run	0	LMX_semantics.en.md:1712: `for` — Initialize once; then repeat condition, body, and step in that order.
+rule_s1712_01a_interpreted	../programs/rules/s1712_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1738_01a	../programs/rules/s1738_01a.lm2	Probe\run	0	LMX_semantics.en.md:1738: Whole loop — Finish: `break`
+rule_s1738_01a_interpreted	../programs/rules/s1738_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1742_01a	../programs/rules/s1742_01a.lm2	Probe\run	0	LMX_semantics.en.md:1742: After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `w…
+rule_s1742_01a_interpreted	../programs/rules/s1742_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1742_01b	../programs/rules/s1742_01b.lm2	Probe\run	0	LMX_semantics.en.md:1742: After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `w…
+rule_s1742_01b_interpreted	../programs/rules/s1742_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s1834_01a	../programs/rules/s1834_01a.lm2	Probe\run	0	LMX_semantics.en.md:1834: In `throw: Name(arguments)`, arguments are the data accompanying the failure, or its **payload**. … The selected catch container receives the payloa…
+rule_s1834_01a_interpreted	../programs/rules/s1834_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1840_01a	../programs/rules/s1840_01a.lm2	Probe\run	0	LMX_semantics.en.md:1840: A handler before a call continues into the following region, so that call can be reached again as a new activation. A handler after a call continues b…
+rule_s1840_01a_interpreted	../programs/rules/s1840_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1843_01a	../programs/rules/s1843_01a.lm2	Probe\run	0	LMX_semantics.en.md:1843: A handler can follow the call it covers. It also covers calls nested inside `if` bodies, loops and anonymous blocks.
+rule_s1843_01a_interpreted	../programs/rules/s1843_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1847_01a	../programs/rules/s1847_01a.lm2	Probe\run	0	LMX_semantics.en.md:1847: During failure delivery, throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that …
+rule_s1847_01a_interpreted	../programs/rules/s1847_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s1863_01a	../programs/rules/s1863_01a.lm2	Probe\run	0	LMX_semantics.en.md:1863: If `C` contains the intended catch, `C\catch\Name(args)` explicitly calls its named CODE. Each such call has its own inputs and locals.
+rule_s1863_01a_interpreted	../programs/rules/s1863_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2348_01a	../programs/rules/s2348_01a.lm2	Probe\run	0	LMX_semantics.en.md:2261: Local assignment and a graph-path write can therefore address different places.
+rule_s2348_01a_interpreted	../programs/rules/s2348_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2271_01a	../programs/rules/s2271_01a.lm2	Probe\run	0	LMX_semantics.en.md:2271: An ordinary `object\choose` transition still selects the literal field named `choose`.
+rule_s2271_01a_interpreted	../programs/rules/s2271_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2275_01a	../programs/rules/s2275_01a.lm2	Probe\run	0	LMX_semantics.en.md:2275: The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the…
+rule_s2275_01a_interpreted	../programs/rules/s2275_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2279_01a	../programs/rules/s2279_01a.lm2	Probe\run	0	LMX_semantics.en.md:2279: Thus `@ptr@` returns the original pointer value, and `@int_value@` the original integer value. The base, index and each call are evaluated once.
+rule_s2279_01a_interpreted	../programs/rules/s2279_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2374_01a	../programs/rules/s2374_01a.lm2	Probe\run	0	LMX_semantics.en.md:2365: `length(S)` — Immediate field or element count.
+rule_s2374_01a_interpreted	../programs/rules/s2374_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2372_01a	../programs/rules/s2372_01a.lm2	Probe\run	0	LMX_semantics.en.md:2372: `length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.
+rule_s2372_01a_interpreted	../programs/rules/s2372_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2422_01a	../programs/rules/s2422_01a.lm2	Probe\run	0	LMX_semantics.en.md:2418: The name may be undeclared. The query reads no variable value, executes no initializer and calls no same-named entity. (и таблица :2422-2424)
+rule_s2422_01a_interpreted	../programs/rules/s2422_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2426_01b	../programs/rules/s2426_01b.lm2	Probe\run	0	LMX_semantics.en.md:2426: The result is one Array actual in both `f(sys.name(foo))` and `f(a := sys.name(foo))`; its characters do not expand into actuals.
+rule_s2426_01b_interpreted	../programs/rules/s2426_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2279_02b	../programs/rules/s2279_02b.lm2	Probe\run	0	LMX_semantics.en.md:2279: Prefix `@` takes the address of a variable's place, or the address of a directly named Structure itself.
+rule_s2279_02b_interpreted	../programs/rules/s2279_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2458_01a	../programs/rules/s2458_01a.lm2	Probe\run	0	LMX_semantics.en.md:2448: Initialized named graph field `S\x` — Change the value in that existing typed source record
+rule_s2458_01a_interpreted	../programs/rules/s2458_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2451_01a	../programs/rules/s2451_01a.lm2	Probe\run	0	LMX_semantics.en.md:2451: For example, with `slots :@[]@ @S`, `slots[n] := replacementAddress` changes the held address.
+rule_s2451_01a_interpreted	../programs/rules/s2451_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2456_01a	../programs/rules/s2456_01a.lm2	Probe\run	0	LMX_semantics.en.md:2456: Executing local `novalue := 5` fills the frame place and leaves the source absence record unchanged.
+rule_s2456_01a_interpreted	../programs/rules/s2456_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2472_01a	../programs/rules/s2472_01a.lm2	Probe\run	0	LMX_semantics.en.md:2468: Prefix and suffix updates resolve one complete PLACE once, retain its prior typed value, perform the selected step and make one admitted store. A fiel…
+rule_s2472_01a_interpreted	../programs/rules/s2472_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2479_01a	../programs/rules/s2479_01a.lm2	Probe\run	0	LMX_semantics.en.md:2479: Each computes with the old value and RHS, then stores to the same destination under `:=`'s rules. `a += b` has the value behavior of `a := a + b`, but…
+rule_s2479_01a_interpreted	../programs/rules/s2479_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2481_01a	../programs/rules/s2481_01a.lm2	Probe\run	0	LMX_semantics.en.md:2481: The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647`…
+rule_s2481_01a_interpreted	../programs/rules/s2481_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2496_01a	../programs/rules/s2496_01a.lm2	Probe\run	0	LMX_semantics.en.md:2496: A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. … T…
+rule_s2496_01a_interpreted	../programs/rules/s2496_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2989_01a	../programs/rules/s2989_01a.lm2	Probe\run	0	LMX_semantics.en.md:2989: Import keeps each declaration's identity, contents, and physical parent. An imported method therefore uses its original DATA and lexical context.
+rule_s2989_01a_interpreted	../programs/rules/s2989_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3159_01a	../programs/rules/s3159_01a.lm2	Probe\run	0	LMX_semantics.en.md:3066: An executing Message has FIFO mail and at most one active turn.
+rule_s3155_01a	../programs/rules/s3155_01a.lm2	Probe\run	0	LMX_semantics.en.md:3155: To mutate one value safely, send its owner the complete operation. From zero, requests `add(2)` and `add(5)` produce 7 in either admitted order.
+rule_s3198_01b	../programs/rules/s3198_01b.lm2	Probe\run	0	LMX_semantics.en.md:3198: `answer` — Prepared destinations for the calls' results.
+rule_s3208_01a	../programs/rules/s3208_01a.lm2	Probe\run	0	LMX_semantics.en.md:3208: Each ask executes its selected callable once. Its one source result is sent to every explicitly prepared answer destination; each recipient then perfo…
+rule_s3208_01b	../programs/rules/s3208_01b.lm2	Probe\run	0	LMX_semantics.en.md:3208: Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap.
+rule_s3210_01a	../programs/rules/s3210_01a.lm2	Probe\run	0	LMX_semantics.en.md:3210: A no-result callable produces no synthetic reply or application ACK.
+rule_s3222_01a	../programs/rules/s3222_01a.lm2	Probe\run	0	LMX_semantics.en.md:3222: Declared throw — The associated ordinary catch receives its name and payload.
+rule_s3672_01a	../programs/rules/s3672_01a.lm2	Probe\run	0	LMX_semantics.en.md:3684: Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `…
+rule_s3672_01a_interpreted	../programs/rules/s3672_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3672_01b	../programs/rules/s3672_01b.lm2	Probe\run	0	LMX_semantics.en.md:3684: Adding `x :int` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
+rule_s3672_01b_interpreted	../programs/rules/s3672_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s3755_01a	../programs/rules/s3755_01a.lm2	Probe\run	0	LMX_semantics.en.md:3755: With plain `x :int`, the caller does not fill the input implicitly. With `context: x :int 7`, the own default takes priority; an explicit actual can r…
+rule_s3755_01a_interpreted	../programs/rules/s3755_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3785_01a	../programs/rules/s3785_01a.lm2	Probe\run	0	LMX_semantics.en.md:3785: `@x` addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately
+rule_s3785_01a_interpreted	../programs/rules/s3785_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s3863_01b	../programs/rules/s3863_01b.lm2	Probe\run	0	LMX_semantics.en.md:3863: `missing :int 9` permits the use and leaves outer x at 5.
+rule_s3863_01b_interpreted	../programs/rules/s3863_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s3956_01a	../programs/rules/s3956_01a.lm2	Probe\run	0	LMX_semantics.en.md:3956: The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` preced…
+rule_s3956_01a_interpreted	../programs/rules/s3956_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s4045_01a	../programs/rules/s4045_01a.lm2	Probe\run	0	LMX_semantics.en.md:4045: `sys.endturn()` exits to the current turn's ordinary boundary. … The call does not return to its site and stores no continuation to resume there. …
+rule_s0732_01a	../programs/rules/s0732_01a.lm2	Probe\run	0	LMX_semantics.en.md:732: Two equal strings give the same answer even when stored at different addresses.
+rule_s0732_01a_interpreted	../programs/rules/s0732_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0904_01a	../programs/rules/s0904_01a.lm2	Probe\run	0	LMX_semantics.en.md:904: With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, w…
+rule_s0904_01a_interpreted	../programs/rules/s0904_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2171_01a	../programs/rules/s2171_01a.lm2	Probe\run	0	LMX_semantics.en.md:2052: A dynamic Array may allocate extra storage: its capacity is at least its length.
+rule_s2171_01a_interpreted	../programs/rules/s2171_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2339_01a	../programs/rules/s2339_01a.lm2	Probe\run	0	LMX_semantics.en.md:2339: After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` give…
+rule_s2339_01a_interpreted	../programs/rules/s2339_01a_interpreted.lm2	-	0	the same in the interpreter
+copy_computed	../programs/copy_computed.lm2	Probe\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional	../programs/copy_conditional.lm2	Probe\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional_other	../programs/copy_conditional_other.lm2	Probe\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_empty	../programs/copy_empty.lm2	Probe\run	5	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_mid	../programs/copy_mid.lm2	Probe\run	227	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_negative	../programs/copy_negative.lm2	Probe\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_outside	../programs/copy_outside.lm2	Probe\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_own	../programs/copy_own.lm2	Probe\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_reverse	../programs/copy_reverse.lm2	Probe\run	82	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_step	../programs/copy_step.lm2	Probe\run	62	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_zero_step	../programs/copy_zero_step.lm2	Probe\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+block_computed_call	../programs/block_computed_call.lm2	BlockComputedCall\run	refused:15	`S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number
+block_computed_sum	../programs/block_computed_sum.lm2	BlockComputedSum\run	refused:15	the same of an operation over a place
+block_computed_behind	../programs/block_computed_behind.lm2	BlockComputedBehind\run	refused:15	the same behind a pointer
+block_computed_method	../programs/block_computed_method.lm2	BlockComputedMethod\run	23	a method of the owner computes the value and reads it
+block_computed_closed	../programs/block_computed_closed.lm2	BlockComputedClosed\run	5	`x := 2 + 3` is a number of the graph
+list_element_copy	../programs/list_element_copy.lm2	ListElementCopy\run	refused:11	`[copy(values)]` in a list of int: refused; it put an address into the cell
+list_element_array	../programs/list_element_array.lm2	ListElementArray\run	refused:11	`[values]`, a whole Array as an element of int: the same
+list_element_pointer	../programs/list_element_pointer.lm2	ListElementPointer\run	refused:11	a pointer as an element of int: the same
+list_element_assigned	../programs/list_element_assigned.lm2	ListElementAssigned\run	refused:11	the same in an assignment, by the same words
+list_element_numbers	../programs/list_element_numbers.lm2	ListElementNumbers\run	107	elements that a conversion joins stay: uchar, double, long, bool
+list_element_floats	../programs/list_element_floats.lm2	ListElementFloats\run	6	float, size_t, a written extent
+process_outputs	../programs/process_outputs.lm2	-	0	packages: process; out, err and reason of a child: both at once, megabytes, what had come at the time limit, empty, a zero byte, the limit, a program that is not there, a grandchild that holds a pipe
+sljit_c_wrappers	sljit_c_wrappers.lm2	SljitCWrappers\run	0	packages: sljit; SLJIT: a call of C of a method that the product does not reach, and one under a cast, have their wrappers; the interpreter reads the reached ones as before
+sljit_bool	sljit_bool.lm2	SljitBool\run	0	packages: sljit; SLJIT: bool as a place, an input, a result, an element and an operand; a conversion to it asks whether the value is 0, C and machine code alike
+method_ref_bare	method_ref_bare.lm2	MethodRefBare\run	0	the bare name of a method after @, called through p :@ @m and through an alias, after a new store too
+method_ref_book	method_ref_book.lm2	MethodRefBook\run	0	s0983/02a: the pointer call of a named block gives 7
+method_ref_const	method_ref_const.lm2	MethodRefConst\run	refused:11 return: value in a method whose group describes no result	s0983/02b: under const there is no result description
+method_ref_other	method_ref_other.lm2	MethodRefOther\run	refused:11 the method is of another signature	a method of another signature is not stored into p :@ @m
+cname_data_times	../programs/cname_data_times.lm2	Probe\run	0	(1)x is the local, (0)x the input of the same method (found by cloud-fable-3, semantics :904)
+cname_self_block	../programs/cname_self_block.lm2	Probe\run	4	the value of a new v in a block reads the outer v (finding 9, :904)
+cname_self_if	../programs/cname_self_if.lm2	Probe\run	5	the same in the body of an if:
+cname_self_level	../programs/cname_self_level.lm2	Probe\run	5	a second place of the same level, its value from the first
+return_group_refused	../programs/return_group_refused.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	a group is no number result
+step_length	../programs/step_length.lm2	StepLength\run	2	length of a Structure found by name in a graph built while running
+step_two	../programs/step_two.lm2	StepTwo\run	0	two steps by name; the address held and compared
+step_absent	../programs/step_absent.lm2	StepAbsent\run	134	a missing field fails at the access
+length_bare	../programs/length_bare.lm2	LengthBare\run	0	length of the record behind a bare pointer input, a Structure of the graph and one built while running
+path_field_and_method	../programs/path_field_and_method.lm2	PathFieldAndMethod\run	refused:11 the name is declared more than once at this level; write (i)name in PathFieldAndMethod\run	a path by the name of a field and a method is refused
+address_of_method_group	../programs/address_of_method_group.lm2	Probe\run	0	`@X` of a Structure with a result and a method
+address_of_group_with_method	../programs/address_of_group_with_method.lm2	Probe\run	0	`@X` of a Structure with a method
+bool_result_interpreted	bool_result_interpreted.lm2	-	0	a bool result by a letter is 0 or 1
+bool_from_unranked	bool_from_unranked.lm2	BoolFromUnranked\run	0	bool into schar, uchar, ushort, longlong, ulonglong
+minus_of_minus_interpreted	minus_of_minus_interpreted.lm2	-	0	-(-2147483648L) by a letter
+sig_order_refused	sig_order_refused.lm2	SigOrderRefused\run	refused:11 the method does not satisfy the signature of the place	s1110/02b: the order of TYPEs differs
+sig_count_refused	sig_count_refused.lm2	SigCountRefused\run	refused:11 the method does not satisfy the signature of the place	an input more than the signature
+sig_fewer_refused	sig_fewer_refused.lm2	SigFewerRefused\run	refused:11 the method does not satisfy the signature of the place	an input fewer
+sig_result_refused	sig_result_refused.lm2	SigResultRefused\run	refused:11 the method does not satisfy the signature of the place	another result
+sig_names_right	sig_names_right.lm2	SigNamesRight\run	0	other names of inputs stay right
+sig_one_of_two	sig_one_of_two.lm2	SigOneOfTwo\run	refused:11 the method does not satisfy the signature of the place	a signature of one input takes no method of two (:1084)
+sig_pointer_copy	sig_pointer_copy.lm2	SigPointerCopy\run	0	a copy of a pointer to a signature, declared and stored
+at_actual_undeclared	at_actual_undeclared.lm2	AtActualUndeclared\run	refused:11 the name is not declared	an undeclared name under @ as an actual
+at_declare_undeclared	at_declare_undeclared.lm2	AtDeclareUndeclared\run	refused:11 the name is not declared	the same in a declaration
+at_store_undeclared	at_store_undeclared.lm2	AtStoreUndeclared\run	refused:11 the name is not declared	the same in a store
+at_declared_names	at_declared_names.lm2	AtDeclaredNames\run	0	declared names under @ in the three places
+lmx_number_declared	lmx_number_declared.lm2	LmxNumberDeclared\run	refused:11 the conversion table has no route	the address of an int is no lmx (:1950)
+lmx_number_stored	lmx_number_stored.lm2	LmxNumberStored\run	refused:11 the conversion table has no route	the same at a store
+lmx_structure_taken	lmx_structure_taken.lm2	LmxStructureTaken\run	0	a Structure and an untyped address are taken
+len_sys_name	../programs/len_sys_name.lm2	Probe\run	0	sys.name passed to a []char field: its length (3) is used; 0 on both roads
+sys_name_byte	../programs/sys_name_byte.lm2	Probe\run	refused:15 A call of a method reached through a path is not written yet. byte in Probe\run	translator refuses this form by its words; the interpreter gives 99 (an interpreter-road row)
+same_name	../programs/same_name.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	one name declared twice at one level: refused by words on both roads
+same_name_occurrence	../programs/same_name_occurrence.lm2	Probe\run	9	an occurrence prefix chooses one of two same names: 9
+same_name_occurrence0	../programs/same_name_occurrence0.lm2	Probe\run	4	occurrence 0 of a name declared twice: 4
+same_name_step	../programs/same_name_step.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	a step through a path to a name declared twice: refused by words
+same_name_bare	../programs/same_name_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in S\run L1Unit prints the unit as the walk left it, without the methods the walk refused	a bare call of a name declared twice in one group: refused by words
+same_name_single	../programs/same_name_single.lm2	Probe\run	4	one name, a bare call inside its group: 4
+root_bare	../programs/root_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the methods the walk refused	two root methods of one name, bare call: refused by words (the root counts as any level)
+root_shadow	../programs/root_shadow.lm2	Probe\run	9	a group method shadows the root method of the same name: 9
+text_int	../programs/text_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result in M\get L1Unit prints the unit as the walk left it, without the methods the walk refused	no route in the conversion table from the value's TYPE to the result's TYPE: refused by words
+s0293_01a	../programs/s0293_01a.lm2	Probe\run	abort	sys.priority of a name that is no operation: the translator aborts (signal 6); the interpreter refuses by the same words
+s0293_01b	../programs/s0293_01b.lm2	Probe\run	100	sys.priority of + is 100 (the table of operators)
+assign_inside	../programs/assign_inside.lm2	ASSIGN_INSIDE\run	113	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_inside_no_local	../programs/assign_inside_no_local.lm2	ASSIGN_INSIDE_NO_LOCAL\run	62	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_named_part	../programs/assign_named_part.lm2	ASSIGN_NAMED_PART\run	32	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_no_input	../programs/assign_no_input.lm2	ASSIGN_NO_INPUT\run	180	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_whole	../programs/assign_whole.lm2	ASSIGN_WHOLE\run	62	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_twice	../programs/assign_twice.lm2	ASSIGN_TWICE\run	refused:11 the call gives one input twice	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_guarded	../programs/assign_guarded.lm2	ASSIGN_GUARDED\run	refused:15 a named input assigned where C decides whether it is computed	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+char_group_text	char_group_text.lm2	CharGroupText\run	0	a written text as the value of a member of a group under []char: or [5]char:
+group_value	../programs/group_value.lm2	GROUP_VALUE\run	refused:15 An operator applied to a whole Array is not written yet	examples: an Array declared from a value in parentheses is refused by words, never left zeros
+empty_named_list	../programs/empty_named_list.lm2	EMPTY_NAMED_LIST\run	7	examples: an empty list of failures: the root calls it as any other
+empty_operator_list	../programs/empty_operator_list.lm2	EMPTY_OPERATOR_LIST\run	42	examples: an empty list of failures: the root calls it as any other
+sibling_field_call	../programs/sibling_field_call.lm2	SiblingFieldCall\run	5	a method called by its sibling hands on a field it does not name
+sibling_place_read	../programs/sibling_place_read.lm2	SiblingPlaceRead\run	49	through two siblings, a place written between the calls is read as it stands
+sibling_place	../programs/sibling_place.lm2	SiblingPlace\run	9	a method that calls its sibling hands on the place as it stands, not the declared value
+sibling_place_recursive	../programs/sibling_place_recursive.lm2	SiblingPlaceRecursive\run	9	the need carried through a method that calls itself
+sibling_place_pointer	../programs/sibling_place_pointer.lm2	SiblingPlacePointer\run	9	the same behind a pointer to a method
+sig_in_group	sig_in_group.lm2	SigInGroup\run	0	a signature in a group by a path, the right method
+sig_in_group_wrong	sig_in_group_wrong.lm2	SigInGroupWrong\run	refused:11 the method does not satisfy the signature of the place	another TYPE of the input
+sig_in_group_modified	sig_in_group_modified.lm2	SigInGroupModified\run	0	a header with const: and a block of one TYPE stands for itself
+sig_default_signature	sig_default_signature.lm2	SigDefaultSignature\run	0	a value in the signature and none in the method
+sig_default_method	sig_default_method.lm2	SigDefaultMethod\run	0	a value in the method and none in the signature
+sig_default_const	sig_default_const.lm2	SigDefaultConst\run	0	const inputs and a text value with spaces
+sig_default_store	sig_default_store.lm2	SigDefaultStore\run	0	a store of a method that differs in its value only
+sig_return_pointer	sig_return_pointer.lm2	SigReturnPointer\run	0	a header with a pointer result stays a header

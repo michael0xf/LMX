@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:2089: written row boundaries «neither become persistent shape metadata nor specialize the type»; :2093: «A flat [][]int: [1 2 3 4 5 6] is valid without guessing a rectangle»
+Probe:
+    return: int
+    run:
+        b :[][]int [1 2 3; 4 5 6]
+        f :[][]int [1 2 3 4 5 6]
+        if: type(b) != type(f)
+            return: 1
+        if: f[4] != 5 || length(f) != 6
+            return: 2
+        return: 0

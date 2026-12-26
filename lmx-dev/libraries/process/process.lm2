@@ -11,11 +11,20 @@ include: "<process.h>"
 # has no methods.
 # ROOT (26 December): Result is declared at the root of this file; a caller in another program writes process.Result. On kernel 221 a call into
 # this package accepts a caller of another order or another TYPE (check rows pkg_order and pkg_type), while the root refuses them inside its own
-# program; so callers keep the Model's order and TYPEs until the mend. NOT YET: the texts out, err, reason are not in this Model: a pointer field of a Model is a declaration to the walk (kernel
-# walk.lm2:23461-23462) and is refused when written through `result\out`. Until that form is known the result carries status and code only.
+# program; so callers keep the Model's order and TYPEs until the mend. out and err are what the child wrote to its two streams, out_len and err_len their
+# bytes; a zero stands after each, so a text without zeros is a C text. reason is the words of a status other than 1 and 2, empty for those two. Both
+# streams are read while the child runs; what had come stands there also where the time limit or the limit of bytes ended the child.
+# THREE LIMITS. 1. limit 0 bounds no stream, and with timeout 0 too such a command can take all the memory. 2. A grandchild that holds a pipe
+# (sh -c 'sleep 1000 &') holds the call till the time limit even when the child itself has ended: the status is 3. 3. The texts are in the arena of
+# the running Thread until the end of the turn; the caller frees nothing.
 Result:
     status :int 0
     code :int 0
+    out :@char 0
+    out_len :size_t 0U
+    err :@char 0
+    err_len :size_t 0U
+    reason :@char 0
 command:
     import: @layout
     args :@KernelLmx
@@ -79,6 +88,31 @@ command:
         rc :int c.lmx_command_call(argc argv total 0U 0 0U 0U 0 0U 0 0 0U has_input timeout limit @c_status @c_code @c_out @c_out_len @c_err @c_err_len c_reason 512U)
         result\status := c_status
         result\code := c_code
+        # the two streams, copied into the arena with a zero after each (one byte at least, so an empty stream is an empty text); the C core's blocks go
+        kept_out :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena c_out_len + 1U 1U))
+        kept_err :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena c_err_len + 1U 1U))
+        reason_len :size_t c.strlen(c_reason)
+        kept_reason :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena reason_len + 1U 1U))
+        if: kept_out != 0 && kept_err != 0 && kept_reason != 0
+            c.memcpy(kept_reason c_reason reason_len + 1U)
+            result\reason := kept_reason
+            if: c_out_len != 0U
+                c.memcpy(kept_out c_out c_out_len)
+            if: c_err_len != 0U
+                c.memcpy(kept_err c_err c_err_len)
+            kept_out[c_out_len] := 0
+            kept_err[c_err_len] := 0
+            result\out := kept_out
+            result\out_len := c_out_len
+            result\err := kept_err
+            result\err_len := c_err_len
+        else:
+            result\out := 0
+            result\out_len := 0U
+            result\err := 0
+            result\err_len := 0U
+            result\reason := 0
+            rc := -1
         c.free(c_out)
         c.free(c_err)
         c.free(c_reason)

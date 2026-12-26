@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:1531: «The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked … The interpreter checks them when it reaches the operation.» Запись в постоянную по имени.
+Probe:
+    return: int
+    run:
+        const: a :int 5
+        a := 6
+        return: a

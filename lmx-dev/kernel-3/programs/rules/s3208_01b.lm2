@@ -1,0 +1,38 @@
+# LMX_semantics.en.md:3208: «Ask and answer rows are not paired by position. Several asks remain independent executions and replies even when their result routes overlap.»
+Box:
+    turns :int 0
+    calls :int 0
+    a :int 0
+    b :int 0
+Calc:
+    v :int
+    return: int
+    twice:
+        Box\calls += 1
+        return: v * 2
+Take:
+    value :int
+    first:
+        Box\a := Box\a + value
+    second:
+        Box\b := Box\b + value
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Calc\twice(21)
+                    me\Calc\twice(5)
+                answer:
+                    Take\first
+                    Take\second
+        if: Box\turns < 12
+            sys.endturn()
+        if: Box\calls != 2
+            return: 1
+        if: Box\a != 52 || Box\b != 52
+            return: 2
+        return: 0

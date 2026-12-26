@@ -1,0 +1,18 @@
+# a header whose result is a pointer, a signature in a group by a path
+SigReturnPointer:
+    callee_data:
+        value :@int
+        return: @int
+    ---
+    Callee_Entry :: @(SigReturnPointer\callee_data)
+    Same:
+        value :@int
+        return: @int
+        run:
+            return: value
+    return: int
+    run:
+        n :int 4
+        f :@Callee_Entry @(Same\run)
+        q :@int f(@n)
+        return: q@ - 4

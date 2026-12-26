@@ -1,0 +1,7 @@
+# values[::-1] is the whole in reverse: 82
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[::-1]
+        return: part[0] * 10 + part[3]

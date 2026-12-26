@@ -1,0 +1,41 @@
+# LMX_semantics.en.md:432: «Two initializers may use int: a := 1, b := 2. Supplied arguments suppress their corresponding defaults»
+Add:
+    int: a := 1, b := 2
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        if: Add\join() != 12
+            return: 1
+        if: Add\join(5) != 52
+            return: 2
+        if: Add\join(b := 7) != 17
+            return: 3
+        if: Add\join(5 7) != 57 || Add\join() != 12
+            return: 4
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

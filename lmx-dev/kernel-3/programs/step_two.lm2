@@ -1,0 +1,14 @@
+# two steps by name, the found address held and compared (LMX_semantics 9.1.4); a primitive VALUE read through such a step is the next slice
+StepTwo:
+    return: int
+    run:
+        text :[]char "a :int 1\nRow:\n    Inner:\n        first :int 5\n    Other:\n        second :int 6"
+        doc :@ sys.fromLmx(text)
+        first :@ doc\Row\Inner
+        if: first = 0
+            return: 1
+        if: doc\Row\Inner != first
+            return: 2
+        if: doc\Row\Other = first
+            return: 3
+        return: 0

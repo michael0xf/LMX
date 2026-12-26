@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:247, the neighbour: «An argument is converted to the input type before the body executes»: the body works with the
+# converted value, and its int result is not narrowed again
+Narrow:
+    x :uint8_t
+    return: int
+    plus:
+        return: x + 256
+Probe:
+    return: int
+    run:
+        wide :int 257
+        if: Narrow\plus(wide) != 257
+            return: 1
+        if: Narrow\plus(511) != 511
+            return: 2
+        return: 0

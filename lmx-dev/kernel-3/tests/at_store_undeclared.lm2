@@ -1,0 +1,7 @@
+AtStoreUndeclared:
+    return: int
+    run:
+        x :int 1
+        p :@int @x
+        p := @nosuchname
+        return: p@

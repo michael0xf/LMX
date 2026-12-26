@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:506: «data is an ordinary valid name. In DATA, data(...) retains a Structure; in CODE, it calls it. ... data := p is valid for a mutable variable.»
+data:
+    x :int
+    return: int
+    get:
+        return: x + 1
+Local:
+    return: int
+    run:
+        data :int 5
+        data := 7
+        return: data
+Probe:
+    return: int
+    run:
+        if: data\get(3) != 4
+            return: 1
+        if: Local\run() != 7
+            return: 2
+        return: 0

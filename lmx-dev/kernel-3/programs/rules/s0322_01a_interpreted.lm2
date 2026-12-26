@@ -1,0 +1,43 @@
+# LMX_semantics.en.md:322: forms used as calls «remain written Structures after their results have been obtained»; execution preserves the
+# program's source graph: a call form that stands in DATA is not run by the calls around it and keeps its one field
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Holder: Count\next()
+Probe:
+    return: int
+    run:
+        before :size_t length(@Holder)
+        a :int Count\next()
+        b :int Count\next()
+        if: b != 2
+            return: 1
+        if: length(@Holder) != before || before != 1
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

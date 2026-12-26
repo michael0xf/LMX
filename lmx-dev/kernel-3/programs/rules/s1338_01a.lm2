@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:1338: «if takes a condition and uses everything that follows as its body. There is no search for named arguments. The same applies to modifiers and groups opened by a type, such as int: body := 5, var := 3.»
+Probe:
+    return: int
+    run:
+        n :int 0
+        if: (n = 0) n := 7
+        if: n != 7
+            return: 1
+        int: body := 5, var := 3
+        if: body + var != 8
+            return: 2
+        while: (n < 10) n := n + 1
+        if: n != 10
+            return: 3
+        return: 0

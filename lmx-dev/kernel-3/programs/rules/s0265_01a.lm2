@@ -1,0 +1,22 @@
+# LMX_semantics.en.md:265-267: «f(1) records Structure f containing one atom»; print("Hello World") and print: "Hello World" «call print when
+# executed; outside that role they remain Structures containing a text field»: in DATA nothing is printed, in CODE each form is a call
+F(1)
+Doc: print("Hello World")
+Tally:
+    n :int 0
+Mark:
+    v :int
+    hit:
+        Tally\n += v
+Probe:
+    return: int
+    run:
+        Mark\hit(1)
+        Mark\hit: 2
+        Mark\hit:
+            4
+        if: Tally\n != 7
+            return: 1
+        if: length(@F) != 1 || length(@Doc) != 1
+            return: 2
+        return: 0

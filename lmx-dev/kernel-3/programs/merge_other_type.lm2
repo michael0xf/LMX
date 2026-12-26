@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# merge_other_type: a later source gives a name another TYPE: refused
+MergeA:
+    x :int 1
+MergeB:
+    x :char 'a'
+MERGE_OTHER_TYPE:
+    return: int
+    run:
+        value :@ (merge(@MergeA @MergeB))
+        return: (cast: (int) length(value))

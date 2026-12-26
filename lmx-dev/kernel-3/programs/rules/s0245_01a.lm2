@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:245: «T :lmx declares an ordinary call input. Several inputs and the result may use its value as a type. Each call
+# supplies its own T.»
+Same:
+    T :lmx
+    T: left right
+    return: T
+    first:
+        return: left
+Probe:
+    return: int
+    run:
+        a :double 2.5
+        b :double 1.5
+        i :int Same\first(7 8)
+        d :double Same\first(a b)
+        if: i != 7
+            return: 1
+        if: d != 2.5
+            return: 2
+        return: 0

@@ -8,6 +8,11 @@ Empty:
 Result:
     status :int 0
     code :int 0
+    out :@char 0
+    out_len :size_t 0U
+    err :@char 0
+    err_len :size_t 0U
+    reason :@char 0
 Probe:
     import: @layout
     return: int

@@ -1,0 +1,9 @@
+First:
+    text :[]char
+    return: int
+    byte:
+        return: (cast: (int) text[0])
+Probe:
+    return: int
+    run:
+        return: First\byte(sys.name(cat))

@@ -1,0 +1,15 @@
+# the same behind a pointer to a method: the call through the field reads the place the sibling needs
+Client:
+    n :int 7
+    return: int
+    execute:
+        return: n
+    demo:
+        return: execute()
+Door:
+    go :@ @(Client\demo)
+SiblingPlacePointer:
+    return: int
+    run:
+        Client\n := 9
+        return: Door\go()

@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1234: «For example, i :int (2 * 3) already holds 6 by the time of the call.»
+F:
+    i :int (2 * 3)
+    return: int
+    get:
+        return: i
+Probe:
+    return: int
+    run:
+        if: F\i != 6
+            return: 1
+        if: F\get() != 6
+            return: 2
+        return: 0

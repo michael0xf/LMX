@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:2426: «The result is one Array actual in both f(sys.name(foo)) and f(a := sys.name(foo))». Сосед: имя сначала положено в переменную.
+F:
+    a :[]char
+    return: int
+    len:
+        return: (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        t :[]char sys.name(foo)
+        return: F\len(t) - 3

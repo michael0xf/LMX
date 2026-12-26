@@ -1,0 +1,42 @@
+# LMX_semantics.en.md:2451: «For example, with slots :@[]@ @S, slots[n] := replacementAddress changes the held address.»
+S:
+    a :int 1
+    b :int 2
+Other:
+    c :int 9
+Probe:
+    return: int
+    run:
+        slots :@[]@ @S
+        before :@ slots[1]
+        slots[0] := @(Other\c)
+        if: slots[0] != @(Other\c)
+            return: 1
+        if: slots[1] != before
+            return: 2
+        if: Other\c != 9
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

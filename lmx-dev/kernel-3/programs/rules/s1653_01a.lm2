@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:1653: «const protects a binding in a frame or namespace.» Постоянная в DATA, запись по имени в методе.
+D:
+    const: a :int 5
+    return: int
+    edit:
+        a := 6
+        return: a
+Probe:
+    return: int
+    run:
+        return: D\edit()

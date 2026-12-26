@@ -53,7 +53,7 @@ immutable:
             # the trace of a quoted name, `x`: its text with the backquotes taken away is the name. A quoted name that is a C99 word or a system TYPE
             # word (`short`) keeps the spelling of the word (lmw_, as before: its plain form is refused, so nothing meets it); any other quoted name that
             # is a C identifier is written lmq_q followed by its text, which no plain name meets (spelled_prefix gives a plain name that begins lmq_ its
-            # lmq_); a quoted name that is no C identifier has no trace: 0, and the writer refuses it (a broken C name is not written)
+            # lmq_); a quoted name that is no C identifier is lmq_x and the hex digits of its bytes (hex_pair)
             quoted_prefix:
                 bytes :@char
                 count :size_t
@@ -64,7 +64,30 @@ immutable:
                         return: "lmw_"
                     if: L1Text\words\identifier\name(bytes count) != 0
                         return: "lmq_q"
-                    return: 0
+                    return: "lmq_x"
+            ---
+            # THE C SPELLING OF BYTE at OF A QUOTED NAME, the one rule of every writer of C: the byte itself where the name is one C identifier, else its two
+            # hex digits (quoted_prefix puts lmq_x before them); piece_size takes its length
+            name_piece:
+                bytes :@char
+                count :size_t
+                at :size_t
+                piece_size :@size_t
+                return: @char
+                of:
+                    if: L1Text\words\identifier\name(bytes count) != 0
+                        piece_size@ := 1U
+                        return: bytes + at
+                    piece_size@ := 2U
+                    return: L1Text\words\hex_pair\of((cast: (int) (cast: (uchar) bytes[at])))
+            ---
+            # the two hex digits of a byte, in one text of all of them: a quoted name that is no C identifier is written with these after lmq_x
+            hex_pair:
+                value :int
+                return: @char
+                of:
+                    pairs :@char "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+                    return: pairs + value * 2
             ---
             # 1 where the bytes are one C identifier: a letter or an underscore, then letters, digits and underscores; 0 for an empty text or any other byte
             identifier:
@@ -123,13 +146,13 @@ immutable:
             ---
         ---
         # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec
-        # is struct timespec and c.dirent is struct dirent; bootstrap README, native TLS and platform TYPEs)
+        # is struct timespec and c.dirent is struct dirent, c.stat is struct stat; bootstrap README, native TLS and platform TYPEs)
         struct_tag:
             text :@char
             count :size_t
             return: int
             is:
-                return: L1Text\words\equals\text(text count "timespec") != 0 || L1Text\words\equals\text(text count "dirent") != 0
+                return: L1Text\words\equals\text(text count "timespec") != 0 || L1Text\words\equals\text(text count "dirent") != 0 || L1Text\words\equals\text(text count "stat") != 0
         ---
         # The C spelling of a system TYPE by its name, the receiver of the C names: the C99 spellings of the former primitive table
         # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
@@ -412,7 +435,14 @@ immutable:
                             return: 1
                         if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                             return: 1
-                        return: bytes\add(name + 1U inner)
+                        at :size_t 0U
+                        while: at < inner
+                            piece_size :size_t 0U
+                            piece :@char L1Text\words\name_piece\of(name + 1U, inner, at, @piece_size)
+                            if: bytes\add(piece piece_size) != 0
+                                return: 1
+                            at := at + 1U
+                        return: 0
                     # a plain name takes the platform rule and the C99 rule, as before (spelled_prefix also gives a name that begins lmq_ its lmq_)
                     prefix :@char L1Text\words\spelled_prefix\of(name, n, 1, 0)
                     if: Memory\text\measure(prefix) = 0U

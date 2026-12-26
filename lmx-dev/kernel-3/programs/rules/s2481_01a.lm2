@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2481: «the result keeps the low bits, so with a :int 2147483647 the sum a + 1 is -2147483648.»
+Probe:
+    return: int
+    run:
+        a :int 2147483647
+        one :int 1
+        b :int a + one
+        low :int -2147483647
+        if: b != low - one
+            return: 1
+        if: b >= 0
+            return: 2
+        return: 0

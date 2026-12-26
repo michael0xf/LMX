@@ -1,0 +1,37 @@
+# LMX_semantics.en.md:1840: «A handler before a call continues into the following region, so that call can be reached again as a new activation.»; :1841: «A handler after a call continues beyond itself.»
+Tally:
+    calls :int 0
+G:
+    value :int
+    return: int
+    checked:
+        throws: Retry
+        Tally\calls += 1
+        if: value = 0
+            throw: Retry()
+        return: value
+Probe:
+    return: int
+    run:
+        first :int 0
+        r :int 0
+        ---
+            catch:
+                Retry:
+                    first := 1
+            ---
+            r := G\checked(first)
+        if: r != 1
+            return: 1
+        if: Tally\calls != 2
+            return: 2
+        second :int 0
+        r := G\checked(second)
+        catch:
+            Retry:
+                second := 5
+        if: Tally\calls != 3
+            return: 3
+        if: second != 5
+            return: 4
+        return: 0

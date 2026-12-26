@@ -1,0 +1,25 @@
+# LMX_semantics.en.md:2418: «sys.name(identifier) consumes one written identifier and returns all of its token bytes in an ordinary variable-length []char, without a trailing NUL. The name may be undeclared.»; таблица :2422-2424
+Count:
+    calls :int 0
+    return: int
+    touched:
+        Count\calls += 1
+        return: 1
+Probe:
+    return: int
+    run:
+        one :[]char sys.name(x)
+        if: length(one) != 1 || (cast: (int) one[0]) != 120
+            return: 1
+        quoted :[]char sys.name(`x`)
+        if: length(quoted) != 3
+            return: 2
+        if: (cast: (int) quoted[0]) != 96 || (cast: (int) quoted[1]) != 120 || (cast: (int) quoted[2]) != 96
+            return: 3
+        none :[]char sys.name(undeclaredWord)
+        if: length(none) != 14
+            return: 4
+        t :[]char sys.name(touched)
+        if: length(t) != 7 || Count\calls != 0
+            return: 5
+        return: 0

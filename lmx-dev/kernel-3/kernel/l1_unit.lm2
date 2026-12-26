@@ -219,7 +219,7 @@ immutable:
                                     letters :@char (cast: (@char) value\storage)
                                     j :size_t 0U
                                     while: j < length(value)
-                                        if: letters[j] < 32
+                                        if: (cast: (uchar) letters[j]) < 32
                                             return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node cells)
                                         if: (letters[j] = '"' || letters[j] = '\\') && LowerOut\text_char_to_int\put(out '\\') != 0
                                             return: 0

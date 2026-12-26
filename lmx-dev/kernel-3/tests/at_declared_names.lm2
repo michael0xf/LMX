@@ -1,0 +1,12 @@
+# the address of a declared name, as an actual, in a declaration and in a store
+Box:
+    int: a := 5
+AtDeclaredNames:
+    return: int
+    run:
+        x :int 1
+        y :int 2
+        p :@int @x
+        p := @y
+        q :@ @Box
+        return: p@ + (cast: (int) length(@Box)) - 3

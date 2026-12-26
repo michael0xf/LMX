@@ -1,0 +1,26 @@
+# LMX_semantics.en.md:904: «With DATA x :int 3, reaching CODE x :int touch() creates a second place at the same frame level; (0)x and (1)x then select different places, while bare x is ambiguous.»
+Count:
+    calls :int 0
+    return: int
+    touch:
+        Count\calls += 1
+        return: 41
+Model:
+    x :int 3
+    return: int
+    read:
+        x :int Count\touch()
+        if: (0)x != 3
+            return: 1
+        if: (1)x != 41
+            return: 2
+        (1)x := 9
+        if: (0)x != 3
+            return: 3
+        if: Count\calls != 1
+            return: 4
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Model\read()

@@ -1,0 +1,88 @@
+Mix · Astra-2 · 26 декабря 2026 · Linux x86-64, Tool 222, TinyCC
+
+Передача, поиск и правки по HTTP с журналом. По одному размеру за запуск.
+Временное хранилище на tmpfs. Перезапуски после первой части и после правок.
+Время import_s включает перезапуск. В end_ms входят действия второго участника.
+Размеры памяти в КиБ измерены у владельца. Сравнивается каждый байт при экспорте.
+
+python3 -B check_collaboration_large.py TREE --journal --sizes 1 10 50
+PASS T3 1 MiB, import_s=3.37, export_s=0.84, open_ms=1.8, end_ms=103.2, three_finds_ms=7.2, two_edits_ms=4.0, initial_KiB=154240, loaded_KiB=155336, final_KiB=155636
+PASS T5 1 MiB, matches=3, skipped=1, other writer, one undo/redo, history, journal=True, elapsed_s=2.66
+PASS T3 10 MiB, import_s=14.09, export_s=9.00, open_ms=2.7, end_ms=129.0, three_finds_ms=8.6, two_edits_ms=3.8, initial_KiB=154240, loaded_KiB=183204, final_KiB=185728
+PASS T5 10 MiB, matches=1000, skipped=1, other writer, one undo/redo, history, journal=True, elapsed_s=3.04
+PASS T3 50 MiB, import_s=55.81, export_s=41.29, open_ms=3.5, end_ms=7.2, three_finds_ms=29.6, two_edits_ms=9.5, initial_KiB=154240, loaded_KiB=222160, final_KiB=234388
+PASS T5 50 MiB, matches=3, skipped=1, other writer, one undo/redo, history, journal=True, elapsed_s=5.23
+
+С длиной текста растут хранилище блоков, чтение всего файла, проверка суммы
+и полный поиск. Курсор получает окно около нужной позиции. Переход проходит
+по длинам предшествующих блоков. Для просмотра старой редакции используются
+ссылки на неизменённые блоки. Одна замена хранит обе строки и список позиций.
+
+Официальный Python-клиент MCP. У второго участника остаётся его собственная
+правка. Остальные 999 совпадений заменены одной командой и отменены вместе.
+
+python3 -B mcp/check_large.py TREE
+PASS MCP 10 MiB, 1000 matches, 999 replacements in one revision, concurrent editor preserved, one reported conflict, exact retry, personal undo/redo and CRC
+
+Отдельные сценарии архива, правок на пересекающихся диапазонах, обрыва
+импорта, повторной доставки, неверной контрольной суммы и проверки места.
+
+python3 -B check_collaboration_search.py TREE
+PASS T5 invalid LMX refused atomically, grouped history, undo conflict and retry
+PASS T5 adjacent deletions, repeated positions, no-op replace
+PASS T5 archived conflict positions, agent rights and undo, remote suggestions, restore
+
+python3 -B check_collaboration_upload.py TREE
+PASS interrupted upload hidden, matching block retry after restart
+PASS checksum mismatch stays hidden, committed import survives multiple checkpoints, one active snapshot, exact export
+
+python3 -B check_collaboration_pages.py TREE
+PASS disk undo, redo after restart, reproject proposal, restore and undo restore
+PASS startup reads no old pages, damaged pages fail on use
+
+Commander. Терминал PTY, затем окно SDL с виртуальным экраном.
+В двух редакторах менялись начало и конец документа с последующим экспортом.
+Проверка памяти измеряет сам Commander. До исправления локальные массивы каждого обмена оставались в памяти.
+Теперь буферы опроса, передачи, ввода и перерисовки принадлежат циклу.
+Следующая операция использует их повторно.
+
+Терминал до исправления расхода памяти
+PASS next/previous, one replacement, skip display and one undo of 999 replacements
+PASS 10 MiB, import 12.21s, export 11.70s, two disjoint edits, first and last bytes, full search, byte comparison
+PASS 50 MiB, import 59.16s, export 55.05s, two disjoint edits, first and last bytes, full search, byte comparison
+
+Окно до исправления расхода памяти
+Commander 1 MiB RSS (KiB): before=33464, open=45076, saved=57576
+Commander 10 MiB RSS (KiB): before=33044, open=146264, saved=247716
+Commander 50 MiB RSS (KiB): before=32960, open=578252, saved=1048036
+
+Окно после исправления расхода памяти
+PASS UTF-8 search, previous-revision offsets, both skipped sites and live read-only role
+PASS next/previous, one replacement, skip display and one undo of 999 replacements
+Commander 10 MiB RSS (KiB): before=32332, open=32628, saved=32692
+PASS 10 MiB, import 10.96s, export 10.23s, two disjoint edits, first and last bytes, full search, byte comparison
+PASS F3 inserted a short image link in the draft, F2 published it
+PASS SDL3 surface has the two image colors at the link position
+PASS revocation during image preview
+Commander 50 MiB RSS (KiB): before=32316, open=32612, saved=32676
+PASS 50 MiB, import 54.14s, export 52.02s, two disjoint edits, first and last bytes, full search, byte comparison
+PASS resumed both transfers with original IDs, duplicate finish, no partial publication
+Commander 1 MiB RSS (KiB): before=32484, open=32628, saved=32740
+PASS 1 MiB, import 1.14s, export 1.35s, two disjoint edits, first and last bytes, full search, byte comparison
+
+Терминал после исправления расхода памяти
+PASS resumed both transfers with original IDs, duplicate finish, no partial publication
+Commander 1 MiB RSS (KiB): before=22288, open=22292, saved=22364
+PASS 1 MiB, import 1.03s, export 0.91s, two disjoint edits, first and last bytes, full search, byte comparison
+Commander 10 MiB RSS (KiB): before=22272, open=22292, saved=22308
+PASS 10 MiB, import 11.06s, export 10.04s, two disjoint edits, first and last bytes, full search, byte comparison
+Commander 50 MiB RSS (KiB): before=22276, open=22296, saved=22312
+PASS 50 MiB, import 53.37s, export 52.73s, two disjoint edits, first and last bytes, full search, byte comparison
+
+Замеры окна и терминала на 1 МиБ, а также окна на 10 и 50 МиБ предшествуют
+последней правке уведомления о смене роли. После неё проверены оба режима
+при одновременном поступлении правки и отзыве доступа. Замеры терминала на
+10 и 50 МиБ сделаны уже после этого изменения.
+
+Для Windows x64 собраны PE-программы владельца, клиента и Commander
+для консоли и окна SDL. Запуск на Windows и macOS в эти числа не входит.

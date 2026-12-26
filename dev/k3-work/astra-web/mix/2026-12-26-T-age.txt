@@ -1,0 +1,85 @@
+Mix · Astra-2 · 26 декабря 2026 · Linux x86-64, Tool 222, TinyCC
+
+Один документ из 66 байт, в каждой редакции меняется одна буква.
+Последовательные запросы по HTTP. Подтверждение после записи в хранилище.
+Временные каталоги данных и ключей находились на tmpfs. Время до порта
+включает запуск среды LMX. Замер не оценивает скорость физического диска.
+Время перед остановкой не входит во время следующего запуска.
+
+Через каждые 125 подтверждённых команд записан снимок. Из-за создания
+документа на каждом рубеже осталась одна операция после снимка.
+owner_KiB — RSS после записи, ready_KiB — RSS после старта, до чтения истории.
+bytes — сумма длин файлов, без округления до дисковых блоков. В неё входят
+ключ, маркер, журнал и страницы. В active_bytes страницы не входят.
+
+Первый прогон. В этом варианте уже работают упорядоченные квитанции,
+постраничное чтение и post/ask на 222. Копия именно этого журнала при 100000
+послужила входом в часовой прогон с тем же документом. По одному запуску.
+
+writes=100 elapsed=0.77s rss_KiB=154456
+age=1000 owner_KiB=162040 ready_KiB=153032 startup_ms=2011.65 files=17 bytes=139691 page_files=14 page_bytes=123023 active_bytes=16668
+PASS age=1000 archived versions and signatures, exact retry, retired id
+writes=5000 elapsed=42.64s rss_KiB=187360
+writes=10000 elapsed=84.92s rss_KiB=195532
+age=10000 owner_KiB=195532 ready_KiB=153028 startup_ms=2206.59 files=158 bytes=1386234 page_files=155 page_bytes=1372744 active_bytes=13490
+PASS age=10000 archived versions and signatures, exact retry, retired id
+writes=15000 elapsed=129.22s rss_KiB=195532
+writes=20000 elapsed=169.59s rss_KiB=195512
+writes=25000 elapsed=210.31s rss_KiB=195492
+writes=30000 elapsed=249.27s rss_KiB=195376
+writes=35000 elapsed=293.31s rss_KiB=195320
+writes=40000 elapsed=339.06s rss_KiB=195260
+writes=45000 elapsed=384.78s rss_KiB=195216
+writes=50000 elapsed=428.72s rss_KiB=195212
+writes=55000 elapsed=472.62s rss_KiB=195212
+writes=60000 elapsed=513.47s rss_KiB=195100
+writes=65000 elapsed=553.67s rss_KiB=195048
+writes=70000 elapsed=598.92s rss_KiB=195020
+writes=75000 elapsed=645.09s rss_KiB=195016
+writes=80000 elapsed=689.77s rss_KiB=195016
+writes=85000 elapsed=736.56s rss_KiB=195016
+writes=90000 elapsed=781.57s rss_KiB=195016
+writes=95000 elapsed=823.86s rss_KiB=195008
+writes=100000 elapsed=868.81s rss_KiB=195008
+age=100000 owner_KiB=195008 ready_KiB=153032 startup_ms=3609.96 files=1564 bytes=13941217 page_files=1561 page_bytes=13925433 active_bytes=15784
+PASS age=100000 archived versions and signatures, exact retry, retired id
+
+Повтор с нуля на общей сборке, включая ссылки между личными отменами
+на диске, динамические массивы курсоров и поддержку крупных текстов.
+Пять независимых перезапусков на каждом рубеже. Приведены все значения
+и медиана. После каждого запуска повторена последняя запись. Проверены
+отказ на первый номер, подписи и чтение начальной и промежуточных версий.
+
+python3 -B check_collaboration_age.py TREE --restarts 5 --journal NEW_DIRECTORY
+
+Sat Dec 26 11:26:13 -03 2026
+writes=100 elapsed=1.02s rss_KiB=155892
+age=1000 startup_samples_ms=[2322.91, 2287.81, 2318.26, 2257.75, 2213.0] ready_samples_KiB=[154336, 154340, 154336, 154336, 154336]
+age=1000 owner_KiB=163476 ready_KiB=154336 startup_ms=2287.81 files=17 bytes=153054 page_files=14 page_bytes=136354 active_bytes=16700
+PASS age=1000 archived versions and signatures, exact retry, retired id
+writes=5000 elapsed=57.54s rss_KiB=188800
+writes=10000 elapsed=104.35s rss_KiB=195628
+age=10000 startup_samples_ms=[2137.64, 2293.47, 2280.65, 2132.04, 2473.98] ready_samples_KiB=[154340, 154336, 154336, 154340, 154340]
+age=10000 owner_KiB=195628 ready_KiB=154340 startup_ms=2280.65 files=158 bytes=1543878 page_files=155 page_bytes=1530355 active_bytes=13523
+PASS age=10000 archived versions and signatures, exact retry, retired id
+writes=15000 elapsed=162.26s rss_KiB=195628
+writes=20000 elapsed=210.18s rss_KiB=195444
+writes=25000 elapsed=257.15s rss_KiB=195420
+writes=30000 elapsed=304.13s rss_KiB=195300
+writes=35000 elapsed=352.06s rss_KiB=195300
+writes=40000 elapsed=397.82s rss_KiB=195288
+writes=45000 elapsed=444.23s rss_KiB=195288
+writes=50000 elapsed=491.24s rss_KiB=195288
+writes=55000 elapsed=537.68s rss_KiB=194872
+writes=60000 elapsed=583.86s rss_KiB=194812
+writes=65000 elapsed=629.52s rss_KiB=194812
+writes=70000 elapsed=675.45s rss_KiB=194808
+writes=75000 elapsed=722.30s rss_KiB=194796
+writes=80000 elapsed=769.20s rss_KiB=194724
+writes=85000 elapsed=815.63s rss_KiB=194688
+writes=90000 elapsed=865.04s rss_KiB=194688
+writes=95000 elapsed=911.83s rss_KiB=194688
+writes=100000 elapsed=958.86s rss_KiB=194688
+age=100000 startup_samples_ms=[2422.78, 2209.07, 2563.42, 2322.11, 2291.0] ready_samples_KiB=[154340, 154340, 154336, 154340, 154340]
+age=100000 owner_KiB=194688 ready_KiB=154340 startup_ms=2322.11 files=1564 bytes=15628510 page_files=1561 page_bytes=15612692 active_bytes=15818
+PASS age=100000 archived versions and signatures, exact retry, retired id

@@ -1,0 +1,360 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# An owner checkpoint is a prefix of the journal. Only the caller supplies
+# the generation switch. No filesystem, transport or vault dependency here.
+MixCheckpoint:
+    import: @layout
+    import: @MixDirectory
+    import: @MixData
+    import: @MapTypes
+    import: @MixReceipts
+    Switch:
+        return: int
+    Transition :: @Switch
+    Policy:
+        begin :@ 0
+        commit :@ 0
+        every :int 0
+        delta :int 0
+        saved :int 0
+        durable :@byte 0
+    ---
+    setup:
+        begin :@Transition
+        commit :@Transition
+        every :int
+        return: int
+        enable:
+            Policy\begin := (cast: (@) begin)
+            Policy\commit := (cast: (@) commit)
+            Policy\every := every
+            Policy\durable := (cast: (@byte) c.calloc(4096U 1U))
+            return: Policy\durable != 0
+    finish:
+        close:
+            c.free(Policy\durable)
+            Policy\durable := 0
+            Policy\delta := 0
+            Policy\saved := 0
+    output:
+        row :@c.cJSON
+        ok :int
+        return: int
+        write:
+            if: ok = 0 || row = 0
+                c.cJSON_Delete(row)
+                return: 0
+            payload :@char c.cJSON_PrintUnformatted(row)
+            c.cJSON_Delete(row)
+            if: payload = 0
+                return: 0
+            result :int MixJournal.io\write(payload)
+            c.cJSON_free(payload)
+            return: result
+    # Oldest first, so every document has an earlier parent. Keep the
+    # original order for services attached in more than one location.
+    index:
+        docs :@@
+        count :int
+        doc :@Doc
+        return: int
+        find:
+            i :int 0
+            while: i < count
+                if: docs[i] = (cast: (@) doc)
+                    return: i
+                i += 1
+            return: -1
+    # A string stores the exact JSON spelling of a user value. A number
+    # names a local document. An object is a mount. Null is an empty slot.
+    cell:
+        docs :@@
+        count :int
+        doc :@Doc
+        item :@Value
+        return: @c.cJSON
+        encode:
+            if: item = 0
+                return: 0
+            if: item\text != 0
+                return: c.cJSON_CreateString(item\text)
+            if: item\child != 0
+                n :int index\find(docs count (cast: (@Doc) item\child))
+                if: n < 1
+                    return: 0
+                return: c.cJSON_CreateNumber(n)
+            if: item\link != 0
+                link :@Link (cast: (@Link) item\link)
+                mount :@c.cJSON c.cJSON_CreateObject()
+                if: mount = 0 || c.cJSON_AddStringToObject(mount "link" link\name) = 0 || c.cJSON_AddBoolToObject(mount "primary" (link\parent = (cast: (@) doc))) = 0
+                    c.cJSON_Delete(mount)
+                    return: 0
+                return: mount
+            return: c.cJSON_CreateNull()
+    page:
+        docs :@@
+        count :int
+        doc :@Doc
+        return: int
+        write:
+            row :@c.cJSON c.cJSON_CreateObject()
+            if: row = 0 || c.cJSON_AddNumberToObject(row "revision" doc\revision) = 0
+                return: output\write(row 0)
+            cells :@c.cJSON c.cJSON_AddArrayToObject(row "cells")
+            if: cells = 0
+                return: output\write(row 0)
+            i :int 0
+            while: i < doc\count
+                value :@c.cJSON cell\encode(docs count doc MixStore.slot\read(doc i))
+                if: value = 0 || c.cJSON_AddItemToArray(cells value) = 0
+                    c.cJSON_Delete(value)
+                    return: output\write(row 0)
+                i += 1
+            return: output\write(row 1)
+    handle:
+        docs :@@
+        count :int
+        h :@Handle
+        return: int
+        write:
+            a :@Anchor (cast: (@Anchor) h\anchor)
+            n :int index\find(docs count a\document)
+            at :int MapCursorPosition\position(a)
+            row :@c.cJSON c.cJSON_CreateObject()
+            ok :int n >= 0 && row != 0 && c.cJSON_AddNumberToObject(row "doc" n) != 0 && c.cJSON_AddNumberToObject(row "at" at) != 0 && c.cJSON_AddNumberToObject(row "bias" a\bias) != 0
+            return: output\write(row (ok && c.cJSON_AddStringToObject(row "peer" h\peer) != 0 && c.cJSON_AddStringToObject(row "key" h\key) != 0))
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0
+    ledger:
+        s :@Service
+        return: int
+        write:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            slots :@@char state\slots
+            flags :@byte Policy\durable
+            i :size_t 0U
+            n :int 0
+            while: i < state\end
+                if: flags[i / 2U]
+                    peer :@char slots[i]
+                    id :@char peer + c.strlen(peer) + 1U
+                    input :@char id + c.strlen(id) + 1U
+                    result :@char slots[i + 1U]
+                    row :@c.cJSON c.cJSON_CreateObject()
+                    ok :int result != 0 && row != 0 && c.cJSON_AddStringToObject(row "peer" peer) != 0 && c.cJSON_AddStringToObject(row "id" id) != 0
+                    if: output\write(row (ok && c.cJSON_AddStringToObject(row "input" input) != 0 && c.cJSON_AddStringToObject(row "result" result) != 0)) = 0
+                        return: 0
+                    n += 1
+                i += 2U
+            return: n = Policy\saved
+    image:
+        s :@Service
+        return: int
+        write:
+            docs :[1024]@
+            first :int 1024
+            here :@Doc MapTypes\Pool\documents
+            while: here != 0
+                if: here\parent != 0 || (cast: (@) here) = s\root
+                    if: first = 0 || here\healthy = 0 || here\published != here\revision
+                        return: 0
+                    first -= 1
+                    docs[first] := (cast: (@) here)
+                here := here\older
+            count :int 1024 - first
+            if: count = 0 || docs[first] != s\root
+                return: 0
+            begin :@Transition (cast: (@Transition) Policy\begin)
+            commit :@Transition (cast: (@Transition) Policy\commit)
+            if: begin() = 0
+                return: 0
+            row :@c.cJSON c.cJSON_CreateObject()
+            ok :int row != 0 && c.cJSON_AddNumberToObject(row "checkpoint" 1) != 0 && c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddNumberToObject(row "docs" count) != 0
+            ok := ok && c.cJSON_AddNumberToObject(row "cursors" MixData\State\live) != 0 && c.cJSON_AddNumberToObject(row "serial" MixData\State\serial) != 0 && c.cJSON_AddNumberToObject(row "receipts" Policy\saved) != 0
+            if: output\write(row ok) = 0
+                return: 0
+            i :int first
+            while: i < 1024
+                if: page\write(@docs[first] count (cast: (@Doc) docs[i])) = 0
+                    return: 0
+                i += 1
+            h :@Handle MixData\State\handles
+            i := 0
+            while: h != 0
+                if: h\peer != 0
+                    if: handle\write(@docs[first] count h) = 0
+                        return: 0
+                    i += 1
+                h := h\older
+            if: i != MixData\State\live || ledger\write(s) = 0 || commit() = 0
+                return: 0
+            Policy\delta := 0
+            return: 1
+    # Only successful local mutations enter a checkpoint. Read cache
+    # entries and relayed replies retain their original process lifetime.
+    turn:
+        s :@Service
+        return: int
+        mark:
+            if: Policy\durable = 0
+                return: 1
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state\held != 0U || state\end < 2U || state\end > 8192U
+                return: 0
+            flags :@byte Policy\durable
+            flags[state\end / 2U - 1U] := 1
+            Policy\saved += 1
+            Policy\delta += 1
+            return: 1
+        flush:
+            if: Policy\durable != 0 && Policy\every > 0 && Policy\delta >= Policy\every && MixJournal\State\replay = 0
+                return: image\write(s)
+            return: 1
+    restorePage:
+        s :@Service
+        docs :@@
+        count :int
+        n :int
+        row :@c.cJSON
+        return: int
+        load:
+            doc :@Doc (cast: (@Doc) docs[n])
+            rev :int MixWire.number\read(row "revision" -1)
+            cells :@c.cJSON MixWire.field\get(row "cells")
+            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (n > 0 && doc\parent = 0)
+                return: 0
+            items :[4096]@
+            i :int 0
+            node :@c.cJSON cells\child
+            while: node != 0
+                if: i >= doc\limit
+                    return: 0
+                value :@Value MixStore.payload\take()
+                if: value = 0
+                    return: 0
+                items[i] := (cast: (@) value)
+                if: c.cJSON_IsString(node)
+                    value\text := c.strdup(c.cJSON_GetStringValue(node))
+                    if: value\text = 0
+                        return: 0
+                else:
+                    if: c.cJSON_IsNumber(node)
+                        at :int node\valueint
+                        if: at <= n || at >= count || c.cJSON_GetNumberValue(node) != (cast: (double) at)
+                            return: 0
+                        child :@Doc (cast: (@Doc) docs[at])
+                        if: child\parent != 0
+                            return: 0
+                        child\parent := doc
+                        value\child := docs[at]
+                    else:
+                        if: c.cJSON_IsNull(node) = 0
+                            target :@char MixWire.string\read(node "link")
+                            if: target = 0
+                                return: 0
+                            link :@Link MixDirectory.find\link(s target)
+                            if: link = 0
+                                return: 0
+                            link\refs += 1
+                            if: c.cJSON_IsTrue(MixWire.field\get(node "primary"))
+                                link\parent := (cast: (@) doc)
+                            value\link := (cast: (@) link)
+                i += 1
+                node := node\next
+            if: i > 0 && MixStore.change\apply(doc 0 0 0 @items[0] i) = 0
+                return: 0
+            doc\revision := rev
+            doc\published := rev
+            return: 1
+    restoreHandle:
+        docs :@@
+        count :int
+        row :@c.cJSON
+        return: int
+        load:
+            n :int MixWire.number\read(row "doc" -1)
+            at :int MixWire.number\read(row "at" -1)
+            bias :int MixWire.number\read(row "bias" -1)
+            peer :@char MixWire.string\read(row "peer")
+            key :@char MixWire.string\read(row "key")
+            if: n < 0 || n >= count || at < 0 || bias < 0 || bias > 1 || peer = 0 || key = 0
+                return: 0
+            doc :@Doc (cast: (@Doc) docs[n])
+            if: at > doc\count
+                return: 0
+            h :@Handle MixCursor.open\acquire(doc peer "" at bias)
+            if: h = 0
+                return: 0
+            c.free(h\key)
+            h\key := c.strdup(key)
+            return: h\key != 0
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0
+    restoreId:
+        s :@Service
+        row :@c.cJSON
+        return: int
+        load:
+            peer :@char MixWire.string\read(row "peer")
+            id :@char MixWire.string\read(row "id")
+            input :@char MixWire.string\read(row "input")
+            result :@char MixWire.string\read(row "result")
+            if: peer = 0 || id = 0 || input = 0 || result = 0
+                return: 0
+            old :@char MixReceipts.request\lookup(s peer id input)
+            if: old != 0
+                c.free(old)
+                return: 0
+            return: MixReceipts.result\save(s result) && turn\mark(s)
+    restore:
+        s :@Service
+        header :@c.cJSON
+        rows :int
+        return: int
+        load:
+            owner :@char MixWire.string\read(header "owner")
+            if: Policy\durable = 0 || MixWire.number\read(header "checkpoint" -1) != 1 || owner = 0 || c.strcmp(owner s\name) != 0
+                return: 0
+            count :int MixWire.number\read(header "docs" -1)
+            live :int MixWire.number\read(header "cursors" -1)
+            serial :int MixWire.number\read(header "serial" -1)
+            saved :int MixWire.number\read(header "receipts" -1)
+            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > 4096
+                return: 0
+            length :int count + live + saved
+            if: length >= rows
+                return: 0
+            docs :[1024]@
+            docs[0] := s\root
+            i :int 1
+            while: i < count
+                docs[i] := (cast: (@) MapPages.book\create())
+                if: docs[i] = 0
+                    return: 0
+                i += 1
+            i := 0
+            while: i < length
+                row :@c.cJSON MixJournal.input\read()
+                if: row = 0
+                    return: 0
+                ok :int 0
+                if: i < count
+                    ok := restorePage\load(s @docs[0] count i row)
+                else:
+                    if: i < count + live
+                        ok := restoreHandle\load(@docs[0] count row)
+                    else:
+                        ok := restoreId\load(s row)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    return: 0
+                i += 1
+            MixData\State\serial := serial
+            Policy\delta := 0
+            return: 1 + length

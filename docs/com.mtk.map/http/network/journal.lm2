@@ -20,4 +20,12 @@ TreeJournal:
             if: MixVault.start\open(keys data) = 0
                 return: 0
             MixJournal.setup\set(@(MixVault.log\append) @(MixVault.row\next) MixVault.scan\count())
-            return: 1
+            every :int 256
+            config :@char c.getenv("LMX_TREE_COMPACT")
+            if: config != 0
+                if: config[0] = 0 || c.strlen(config) > 4U || c.strspn(config "0123456789") != c.strlen(config)
+                    return: 0
+                every := c.atoi(config)
+                if: every > 4096
+                    return: 0
+            return: MixCheckpoint.setup\enable(@(MixVault.generation\begin) @(MixVault.generation\commit) every)

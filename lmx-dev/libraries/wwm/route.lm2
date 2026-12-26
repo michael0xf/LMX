@@ -340,5 +340,8 @@ MixRoute:
             if: result = 0
                 MixReceipts.result\save(s "outcomeUnknown")
             else:
-                MixReceipts.result\save(s result)
+                stored :int MixReceipts.result\save(s result)
+                if: job\recorded && (stored = 0 || MixCheckpoint.turn\mark(s) = 0 || MixCheckpoint.turn\flush(s) = 0)
+                    c.fputs("Cannot checkpoint the Mix root journal. The owner stopped.\n" c.stderr)
+                    c._Exit(6)
             return: result

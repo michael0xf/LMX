@@ -1,0 +1,8 @@
+# the same spelling into a scalar place: 6, or words
+Probe:
+    return: int
+    run:
+        a :int 2
+        b :int 3
+        x :int (a .(0)* b)
+        return: x

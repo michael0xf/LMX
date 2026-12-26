@@ -1,0 +1,3 @@
+root_caught	../programs/root_caught.lm2	-	5	examples: a call of the root catches its failures or is rejected
+root_passed	../programs/root_passed.lm2	-	7	examples: a call of the root catches its failures or is rejected
+root_uncaught	../programs/root_uncaught.lm2	-	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	examples: a call of the root catches its failures or is rejected

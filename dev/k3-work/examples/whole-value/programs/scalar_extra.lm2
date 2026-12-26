@@ -1,0 +1,6 @@
+# one piece too many after a scalar value
+Probe:
+    return: int
+    run:
+        x :int 5 6
+        return: x

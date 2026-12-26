@@ -1,0 +1,8 @@
+# a value in parentheses taken whole: 6
+Probe:
+    return: int
+    run:
+        a :int 2
+        b :int 3
+        x :int (a * b)
+        return: x

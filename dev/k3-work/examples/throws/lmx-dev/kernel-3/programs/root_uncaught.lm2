@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# a call of the root that neither catches nor can declare its failure is rejected (:1813)
+Fail:
+    value :int
+    return: int
+    attempt:
+        throws: Bad
+        if: value = 0
+            throw: Bad()
+        return: value
+Fail\attempt(0)
+return: 0

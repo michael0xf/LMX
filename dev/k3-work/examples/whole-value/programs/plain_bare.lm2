@@ -1,0 +1,7 @@
+# a value with no parentheses, taken whole: 7
+Probe:
+    return: int
+    run:
+        a :int 2
+        x :int a * 2 + 3
+        return: x

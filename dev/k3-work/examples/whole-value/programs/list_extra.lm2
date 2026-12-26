@@ -1,0 +1,6 @@
+# a list and one piece too many
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3] 4
+        return: a[0]

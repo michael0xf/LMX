@@ -31,6 +31,8 @@ for line in (F / "ITEMS-25-26-DEC.md").read_text(encoding="utf-8").splitlines():
     if on: extra.append(line)
 while extra and not extra[0].strip(): extra.pop(0)
 if extra: out += extra + ([""] if extra[-1].strip() else [])
+for block in spec.get("APPEND", []):
+    out += block.rstrip().split("\n") + [""]
 gone = spec.get("GONE", [])
 done.update(a for a, _ in gone)
 done.update(spec.get("MOVED", []))

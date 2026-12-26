@@ -28,6 +28,8 @@ libsodium/src/libsodium/crypto_pwhash/argon2/argon2.c
 libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.c
 libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c
 libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ref.c
+# argon2-core.c takes the NEON form by itself on arm64; the file is empty everywhere else (mac, 26 December 2026: the link on macOS arm64)
+libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-neon.c
 libsodium/src/libsodium/crypto_pwhash/argon2/blake2b-long.c
 libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2id.c
 libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2i.c

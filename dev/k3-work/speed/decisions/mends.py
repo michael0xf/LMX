@@ -34,3 +34,13 @@ for a, where in (("graph-tool-repeats-a-graph-whole", "нет"), ("graph-tool-se
                  ("l1-grammar-is-lmx", "нет"), ("mail-is-the-only-synchronisation", "docs/spec/CORE.md:731"), ("kernel-is-split-into-actors", "docs/spec/CORE.md:152"),
                  ("r0-is-an-actor-like-any", "docs/spec/CORE.md:66"), ("review-principles", "нет")):
     items[a] = items[a].rstrip() + "\n**В договоре.** %s.\n" % where.rstrip(".")
+# the second letter: one item is cancelled by the redesign of 14 December, and more sentences stand in the books
+for n in order: order[n] = [x for x in order[n] if x != "type-with-expressions-is-a-template"]
+for k in added: added[k] = [x for x in added[k] if x != "type-with-expressions-is-a-template"]
+del items["type-with-expressions-is-a-template"]
+for a, anchor in (("choose-takes-the-sequence-of-full-types", "choose-type-branch"), ("user-operators-are-registered-first", "operand-receiver"),
+                  ("operator-implementation-by-expression-type", "mathematics"), ("body-reads-its-own-graph", "retained-data-frame")):
+    book(a, S % anchor + ".")
+book("names-are-restricted-only-where-compiled", G % "identifiers" + ".")
+items["choose-takes-the-sequence-of-full-types"] = items["choose-takes-the-sequence-of-full-types"].rstrip() + "\n**В договоре.** docs/spec/CORE.md:19.\n"
+foot["gone"].append(("type-with-expressions-is-a-template", "решение от 12 декабря отменено редизайном 14 декабря (01-LMX-rules.ru.md:134: замена выражений в голове на `e0`, `e1`, `n0` отменена; грамматика :951); запись `2026-12-12-type-counts-template-structure.md` — пункт `pointer-depth-is-always-known`"))

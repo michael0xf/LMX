@@ -82,3 +82,10 @@ same address dies at the end of the turn, since the collector does not see what 
 - Deep recursion with a frame Array just under the measure: a row at the limit of the stack.
 - The kernel itself has such locals: its C changes in those methods only, the generations stay equal; the time of
   its own translation and its peak beside the last.
+
+## Answered by the author (26 December, my chat)
+
+To my summary of this page — an Array whose address cannot outlive its call lies in the C frame; no collection
+inside a turn for compiled code; his rule of 20 December untouched; slice A by the method's own text, slice B by the
+fact «this input is not kept»; long jobs end their turns — he answered: «правильно». Sent to Opus, who looks for
+the hand; slice A first.

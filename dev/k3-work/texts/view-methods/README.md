@@ -1,0 +1,20 @@
+# view-methods: a pointer to a Structure that holds methods (mac-opus / texts, begun 26 December 2026; over 7c4fa9e4ae + nested-rows + field-call)
+
+By Opus's order, beside coder's item 29 (the tiers, `differs`, `admits`, the candidate of a place are coder's). The design: dev/k3-actors/fable/STRUCTURE-AND-MODEL-20261225.md.
+
+## Ruled by fable_pc (26 December, about 01:20)
+
+The call `p\addition\add(3 4)` is of the OCCURRENCE that stands at that path in the Structure p holds when the call is reached. The Model gives the name and the check of the call (html :1503), the occurrence gives the code and the lexical scope (:919): the places are those of the occurrence's PARENT. After merge that is the copy's data; after `copy` the slot holds the original method with its original parent (:921, :3336): the original's data.
+1. `p\n` where Box holds methods beside its data: as for a data Structure. A method cell is a cell (it counts in the index); two method cells are equal only when they are the same written method (the candidate is M, or made of M by copy or merge). `holds_code` stops refusing on both sides.
+2. `p\f(args)`: field-call.
+3. The method inside:
+   a. a local bound at its declaration to a written Structure C: the direct call of C's own method; 11 by the name where C has none, or the call does not fit it.
+   b. an input, a graph field, a result: the FUNCTION is M's method's, the PLACES are the occurrence's, read through p by the Model's indices. Where the walk cannot hand a place yet: 15 by words that name it. NEVER M's method with M's own places. A method that takes no hidden place and not the graph is called directly: that is exact.
+   A written Structure with a body of its own, handed to an input: tier 3, by words; the interpreter does it by name.
+
+Rows (both roads): a field after a method group, read and stored through p; `f(p :@Box)` that calls `p\addition\add()`, given `@Box` and two results of merge; the same given a `copy`, a store through the copy seen in `Box\n`; `q :@Box @Other` with another body; the same `@Other` handed to f; a method that needs no owner's place, through an input; the candidate lacks the method.
+To be looked at first: how `differs` walks a cell that is a group; whether a hidden formal is the address of the slot or of the record.
+
+## Step 1 (26 December, by a kernel of one step; no generations yet)
+
+`of_type` answers a Structure that holds groups of methods beside its data; a method, a group with inputs and a `return:`, and a signature are none, as before. `differs`: a cell that is a method, or holds one, is equal to itself only. view_reads 56, view_stores 88, view_handed 56, view_other_method: words. The other side, a CANDIDATE with code where the Model has none, is tier 1, coder's.

@@ -1,0 +1,4 @@
+view_reads	view_reads.lm2	ViewReads\run	56	fields before and after a group of methods, through a pointer
+view_stores	view_stores.lm2	ViewStores\run	88	a store through the pointer
+view_handed	view_handed.lm2	ViewHanded\run	56	the pointer is an input
+view_other_method	view_other_method.lm2	ViewOtherMethod\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a method of another body is another layout

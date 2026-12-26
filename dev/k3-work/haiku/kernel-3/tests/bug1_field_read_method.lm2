@@ -1,0 +1,18 @@
+ArrayFieldRead:
+    import: @layout
+    Box:
+        size :int 1
+        units :@[]@int 0
+        bytes :@Box 0
+        return: int
+        read:
+            return: (bytes\units[0])@
+    ---
+    one :int 255
+    return: int
+    run:
+        arr :[1]@int
+        arr[0] := @one
+        Box\units := @arr
+        Box\bytes := @Box
+        return: Box\read

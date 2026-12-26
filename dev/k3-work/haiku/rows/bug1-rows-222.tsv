@@ -1,0 +1,5 @@
+bug1_exact	bug1_exact.lm2	FieldProbe\run	0	bug 1 (KERNEL-STATUS, the program word for word): an element of an Array through a pointer field that is an input; the program must end 0, it ends 139 on 220
+bug1_local_pointer	bug1_local_pointer.lm2	ArrayFieldLocal\run	255	bug 1 control: the same element through a local pointer (right, 255)
+bug1_field_read_method	bug1_field_read_method.lm2	ArrayFieldRead\run	255	bug 1 (Opus): an element of an Array through a pointer field of the record, read in a method of the record
+bug1_local_read_value	bug1_local_read_value.lm2	ArrayFieldLocal\run	255	bug 1 control: the element through a local pointer, read as a value (no outer deref of the path)
+bug1_exact_size	bug1_exact_size.lm2	FieldProbe\\run	0	bug 1 variant: the exact program with a value field in Box (is Box then a C struct?)

@@ -172,9 +172,9 @@ def mix_environment(exe):
         folder = root / 'Left'
         (folder / 'probe.sh').write_text(
             'test "$KEEP_ME" = yes || exit 1\n'
-            'test -z "$LMX_WWM_TOKEN$LMX_TREE_TOKEN$LMX_WWM_LINKS$LMX_MIX_KEYS$LMX_COMMANDER_PIPE" || exit 2\n'
+            'test -z "$LMX_WWM_TOKEN$LMX_WWM_LOCAL$LMX_TREE_TOKEN$LMX_WWM_LINKS$LMX_MIX_KEYS$LMX_COMMANDER_PIPE" || exit 2\n'
             'touch "$1"\n')
-        tty = Terminal(exe, root, LMX_WWM_TOKEN='probe', LMX_TREE_TOKEN='probe',
+        tty = Terminal(exe, root, LMX_WWM_TOKEN='probe', LMX_WWM_LOCAL='1', LMX_TREE_TOKEN='probe',
                        LMX_WWM_LINKS='probe', LMX_MIX_KEYS='probe',
                        LMX_COMMANDER_PIPE=str(root / 'local'), KEEP_ME='yes')
         try:

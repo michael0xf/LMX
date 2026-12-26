@@ -129,6 +129,7 @@ MixLinkTest:
                 return: 13
             if: MixPins\State\fingerprint = 0 || c.strlen(MixPins\State\fingerprint) != 64U
                 return: 14
+            MixLink\State\handler := (cast: (@) @(MixGuard.request\dispatch))
             other :[72]byte
             if: greeting\issue(@prior[0]) = 0 || greeting\issue(@other[0]) = 0
                 return: 15

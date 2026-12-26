@@ -48,7 +48,7 @@ def test(exe, tmp):
     c = Cluster(exe, tmp)
     token = 'only-used-for-local-configuration'
     env = dict(LMX_WWM_BIND='127.0.0.2', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
-               LMX_WWM_SERVICE='root', LMX_WWM_TOKEN=token, LMX_TREE_CHANNEL=str(c.keys[1]))
+               LMX_WWM_SERVICE='root', LMX_TREE_ROLES='oww--', LMX_WWM_TOKEN=token, LMX_TREE_CHANNEL=str(c.keys[1]))
     with owner(exe, env) as port, HTTPServer(('127.0.0.1', 0), Relay) as relay:
         relay.target, relay.frames = port, []
         relay.truncate = None

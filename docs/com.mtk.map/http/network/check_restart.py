@@ -27,7 +27,7 @@ def owner(exe, env):
 
 def check(exe, path):
     admin, alice, bob, upstream = ('A' * 24, 'E' * 24, 'B' * 24, 'N' * 24)
-    env = dict(LMX_TREE_MODE='node', LMX_WWM_TREE='1')
+    env = dict(LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1')
     with owner(exe, dict(env, LMX_WWM_SERVICE='desk', LMX_WWM_TOKEN=upstream,
                          LMX_WWM_PEERS='root=' + alice)) as desk:
         keys, data = path / 'keys', path / 'data'

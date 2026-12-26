@@ -79,7 +79,8 @@ static WCHAR *nc_win_environment(int kind) {
     if (copy) {
         end = copy;
         for (row = env; *row; row += wcslen(row) + 1) {
-            if (!_wcsnicmp(row, L"LMX_WWM_", 8) ||
+            if ((!_wcsnicmp(row, L"LMX_WWM_", 8) &&
+                 (kind != 2 || _wcsicmp(row, L"LMX_WWM_LOCAL=1"))) ||
                 !_wcsnicmp(row, L"LMX_COMMANDER_", 14) ||
                 (kind != 2 && !_wcsnicmp(row, L"LMX_TREE_", 9)) ||
                 (!kind && !_wcsnicmp(row, L"LMX_MIX_", 8)) ||

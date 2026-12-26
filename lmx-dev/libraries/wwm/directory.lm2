@@ -25,6 +25,7 @@ MixDirectory:
         job :@ 0
         ledger :@ 0
         owner :int 0
+        secured :int 0
         links :@Link 0
         peers :@Link 0
         outgoing :@char 0
@@ -51,6 +52,12 @@ MixDirectory:
             if: n > 65535
                 return: -1
             return: n
+    local:
+        ip :@char
+        return: int
+        allowed:
+            enabled :@char c.getenv("LMX_WWM_LOCAL")
+            return: enabled != 0 && c.strcmp(enabled "1") = 0 && c.strcmp(ip "127.0.0.1") = 0
     list:
         first :@Link
         name :@char
@@ -142,14 +149,19 @@ MixDirectory:
                     colon[0] := 0
                     number :@char colon + 1U
                     slash :@char c.strchr(number '/')
-                    if: slash = 0
-                        return: 0
-                    slash[0] := 0
-                    key := slash + 1U
+                    if: s\secured
+                        if: slash != 0
+                            return: 0
+                        key := 0
+                    else:
+                        if: slash = 0 || MixDirectory.local\allowed(ip) = 0
+                            return: 0
+                        slash[0] := 0
+                        key := slash + 1U
                     port := MixDirectory.valid\port(number)
                     if: port <= 0 || MixDirectory.valid\address(ip) = 0
                         return: 0
-                if: MixDirectory.valid\key(key) = 0 || MixDirectory.list\named(first p) != 0
+                if: (s\secured = 0 && MixDirectory.valid\key(key) = 0) || MixDirectory.list\named(first p) != 0
                     return: 0
                 if: outgoing = 0 && MixDirectory.access\peer(s key) != 0
                     return: 0
@@ -191,11 +203,13 @@ MixDirectory:
         start:
             s\name := c.getenv("LMX_WWM_SERVICE")
             s\token := c.getenv("LMX_WWM_TOKEN")
-            if: MixDirectory.valid\name(s\name) = 0 || MixDirectory.valid\key(s\token) = 0
+            if: MixDirectory.valid\name(s\name) = 0 || (s\secured = 0 && MixDirectory.valid\key(s\token) = 0)
                 return: MixDirectory.setup\close(s)
             s\ip := c.getenv("LMX_WWM_BIND")
             if: s\ip = 0
                 s\ip := "127.0.0.1"
+            if: s\secured = 0 && (MixDirectory.local\allowed(s\ip) = 0 || c.getenv("LMX_TREE_CHANNEL") != 0)
+                return: MixDirectory.setup\close(s)
             number :@char c.getenv("LMX_WWM_PORT")
             if: number != 0
                 s\port := MixDirectory.valid\port(number)

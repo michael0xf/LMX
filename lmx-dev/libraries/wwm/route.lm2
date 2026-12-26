@@ -75,7 +75,7 @@ MixRoute:
             if: sealed != 0 && c.strcmp(link\name sealed) = 0
                 if: tail != 0 && tail[0] != 0
                     return: MixWire.failure\reply(id "noRoute")
-                if: c.strcmp(op "open") != 0 && c.strcmp(op "snapshot") != 0 && c.strcmp(op "address") != 0
+                if: c.strcmp(op "open") != 0 && c.strcmp(op "snapshot") != 0 && c.strcmp(op "address") != 0 && (s\secured = 0 || c.strcmp(op "resolve") != 0)
                     return: MixWire.failure\reply(id "denied")
                 mount :@Doc (cast: (@Doc) link\parent)
                 at :int MixBranch.index\find(mount 0 link)
@@ -86,6 +86,19 @@ MixRoute:
                 c.cJSON_AddBoolToObject(hint "sealed" 1)
                 c.cJSON_AddStringToObject(hint "owner" sealed)
                 return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(mount at base) hint))
+            # Return only the mount for an authenticated channel. The
+            # editor encrypts the real operation for the branch owner.
+            if: s\secured
+                if: c.strcmp(op "resolve") != 0
+                    return: MixWire.failure\reply(id "denied")
+                parentDoc :@Doc (cast: (@Doc) link\parent)
+                index :int MixBranch.index\find(parentDoc 0 link)
+                if: index < 0
+                    return: MixWire.failure\reply(id "noRoute")
+                destination :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddBoolToObject(destination "ok" 1)
+                c.cJSON_AddStringToObject(destination "target" link\name)
+                return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(parentDoc index 0) destination))
             packet :@c.cJSON c.cJSON_Duplicate(args 1)
             if: packet = 0
                 return: 0
@@ -226,6 +239,8 @@ MixRoute:
                     return: MixWire.failure\reply(id "noRoute")
             if: c.strcmp(op "detach") = 0
                 return: MixWire.failure\reply(id "noRoute")
+            if: s\secured && c.strcmp(op "resolve") = 0
+                return: MixWire.local\reply(id MixRoute.member\describe(s))
             if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
                 return: MixJournal.reply\local(job MixBranch.child\add(s doc op args base))
             result :@c.cJSON MixCursor.operation\apply(doc 0 peer route op args)
@@ -294,6 +309,10 @@ MixRoute:
                 peer := @sender[0]
             else:
                 route := ""
+            # A mount is live metadata. Never cache it under an edit id.
+            operation :@char MixWire.string\read(args "op")
+            if: s\secured && operation != 0 && c.strcmp(operation "resolve") = 0
+                return: MixRoute.action\run(s job peer route base)
             old :@char MixReceipts.request\lookup(s peer job\id job\input)
             if: old != 0
                 if: c.strncmp(old "message:" 8U) = 0

@@ -186,6 +186,18 @@ BusinessOwner:
             if: outcome <= -5
                 return: MixWire.error\make("staleRevision" (-5 - outcome))
             return: 0
+    protected:
+        raw :@
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @char
+        run:
+            s :@Service (cast: (@Service) raw)
+            value :@c.cJSON BusinessOwner\dispatch\run(s id args input)
+            if: value = 0
+                return: 0
+            return: MixWire.local\reply(id value)
     message:
         raw :@
         arena :@KernelArena
@@ -195,18 +207,7 @@ BusinessOwner:
         handle:
             req :@Request http.request\read(raw)
             s :@Service (cast: (@Service) req\userData)
-            call :@KernelLmx door.field\read(arena action "wwm")
-            if: call = 0
-                return: http.reply\text(req 422 "Expected wwm")
-            param :@KernelLmx door.field\read(arena call "paramsJson")
-            args :@c.cJSON 0
-            if: param = 0
-                args := MessageValues.tree\object(arena call 0)
-            else:
-                if: length(call) = 1U
-                    encoded :@char MessageValues.string\copy(MessageValues.marks\literal(arena param))
-                    args := MessageValues.raw\object(encoded)
-                    c.free(encoded)
+            args :@c.cJSON MixExchange.params\read(arena action)
             if: args = 0
                 return: http.reply\text(req 422 "Expected wwm parameters")
             input :@char c.strndup(req\body req\size)
@@ -228,6 +229,8 @@ BusinessOwner:
             req :@Request http.request\read(raw)
             s :@Service (cast: (@Service) req\userData)
             http.response\header(req "Cache-Control" "no-store")
+            if: s\secured
+                return: TreeChannel.site\handle(raw)
             peer :@char MixExchange.access\peer(s req)
             if: req\query != 0 || peer = 0
                 return: http.reply\text(req 403 "Access denied")
@@ -252,7 +255,7 @@ BusinessOwner:
             if: TreePort.process\start() = 0
                 return: 5
             s :@Service @(MixDirectory.Service)
-            if: MixDirectory.setup\start(s) = 0
+            if: TreeChannel.listener\setup((cast: (@) @(BusinessOwner.protected\run)) 8192U) = 0 || MixDirectory.setup\start(s) = 0
                 return: 2
             database :@ BusinessModel.connection\open()
             if: database = 0
@@ -265,4 +268,5 @@ BusinessOwner:
             rc :int service.listener\run(port database)
             BusinessOwner\state\database := 0
             MixDirectory.setup\close(s)
+            MixLink.endpoints\close()
             return: rc

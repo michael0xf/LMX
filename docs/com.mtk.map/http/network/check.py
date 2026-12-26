@@ -1,5 +1,6 @@
 """Black-box exercise of the Linux Mix network. No database or journal access."""
 import json
+from contextlib import suppress
 from pathlib import Path
 import secrets
 import select
@@ -30,8 +31,11 @@ def line(p):
 def ask(p, op, **params):
     msg = dict(id=key(), op=op)
     msg.update(params)
-    p.stdin.write(json.dumps(msg, ensure_ascii=False).encode() + b'\n')
-    p.stdin.flush()
+    try:
+        p.stdin.write(json.dumps(msg, ensure_ascii=False).encode() + b'\n')
+        p.stdin.flush()
+    except BrokenPipeError as exc:
+        raise AssertionError(('agent input closed', p.service, op, 'owner status', p.poll())) from exc
     return json.loads(line(p))
 
 
@@ -67,7 +71,7 @@ class Cluster:
     def start(self, name):
         folder = self.tmp / name
         folder.mkdir(exist_ok=True)
-        env = dict(PATH='', LMX_TREE_PORT=str(self.ports['root']), LMX_TREE_IP=IP,
+        env = dict(PATH='', LMX_WWM_LOCAL='1', LMX_TREE_PORT=str(self.ports['root']), LMX_TREE_IP=IP,
                    LMX_TREE_TOKEN=self.agent, LMX_TREE_AGENT=str(self.tree),
                    LMX_MIX_IP=IP, LMX_MIX_PORT=str(self.ports['secure']))
         if name in ('stock', 'desk'):
@@ -92,6 +96,7 @@ class Cluster:
                        LMX_WWM_PORT=str(self.ports[name]), LMX_WWM_PEERS=peers,
                        LMX_WWM_LINKS=','.join(f'{n}={IP}:{self.ports[n]}/{self.edges[n]}' for n in links))
         p = sp.Popen([exe], cwd=folder, env=env, stdin=sp.PIPE, stdout=sp.PIPE)
+        p.service = name
         self.children[name] = p
         assert int(line(p)) == self.ports[name]
 
@@ -119,7 +124,7 @@ class Cluster:
         self.secure_call('revoke', subject=2)
 
     def client(self, actor):
-        config = dict(LMX_TREE_CLIENT=str(self.tree), LMX_TREE_TOKEN=self.editor,
+        config = dict(LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=str(self.tree), LMX_TREE_TOKEN=self.editor,
                       LMX_TREE_IP=IP, LMX_TREE_PORT=str(self.ports['root']),
                       LMX_MIX_IP=IP, LMX_MIX_PORT=str(self.ports['secure']))
         if actor:
@@ -140,7 +145,7 @@ class Cluster:
         self.owner('desk', 'close', cursor=c)
         self.owner('commander', 'attach', target='desk')
         self.layout = (self.build / 'commander/layout.lmx').read_text()
-        sp.run([self.tree], env=dict(PATH='', LMX_TREE_MODE='layout',
+        sp.run([self.tree], env=dict(PATH='', LMX_WWM_LOCAL='1', LMX_TREE_MODE='layout',
                                     LMX_TREE_TOKEN=self.service['commander'],
                                     LMX_TREE_PORT=str(self.ports['commander'])),
                input=self.layout.encode(), check=True, timeout=60)
@@ -166,6 +171,9 @@ class Cluster:
                 assert past['author'] == 1 and past['cells'] == ['Private one']
             else:
                 assert data['error'] == 'denied' and 'cells' not in data
+                # Only desk and stock need their agents after revocation.
+                # EOF releases the other four clients before opening two PTYs.
+                proc.stdin.close()
         print('PASS agent on each service, rights and proposal only', flush=True)
 
     def replay(self):
@@ -202,6 +210,10 @@ class Cluster:
     def close(self):
         self.secure.close()
         for proc in self.children.values():
+            # Closing a buffered writer may repeat a failed flush. Preserve
+            # the original error and still stop every remaining owner.
+            with suppress(BrokenPipeError):
+                proc.stdin.close()
             Secure.stop(proc)
 
 

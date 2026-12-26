@@ -1,0 +1,160 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# One synchronous server, one owner turn. No identities from message fields.
+# A forwarder can deliver only a nested H or Q. It cannot call the document.
+TreeChannel:
+    import: @layout
+    import: http.*
+    import: @MixDirectory
+    import: @MixData
+    Operation:
+        service :@
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @char
+    Apply :: @Operation
+    State:
+        apply :@ 0
+        input :@char 0
+        output :@char 0
+        role :char 0
+        nested :int 0
+        bound :size_t 0U
+    ---
+    allowed:
+        role :char
+        op :@char
+        return: int
+        check:
+            if: op = 0
+                return: 0
+            if: role = 'o' || role = 'w'
+                return: 1
+            if: role != 'r'
+                return: 0
+            return: c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
+    message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        handle:
+            s :@Service (cast: (@Service) client)
+            args :@c.cJSON MixExchange.params\read(arena action)
+            if: args = 0
+                return: 0
+            if: MixWire.field\get(args "_via") = 0 && MixWire.field\get(args "_route") = 0 && MixWire.field\get(args "_base") = 0 && allowed\check(State\role MixWire.string\read(args "op"))
+                run :@Apply (cast: (@Apply) State\apply)
+                State\output := run((cast: (@) s) id args State\input)
+            else:
+                State\output := MixWire.failure\reply(id "denied")
+            c.cJSON_Delete(args)
+            return: State\output != 0
+    forward:
+        s :@Service
+        text :@char
+        return: @char
+        send:
+            stop :@char c.strchr(text ':')
+            if: stop = 0 || (stop[1] != 'H' && stop[1] != 'Q')
+                return: 0
+            stop[0] := 0
+            link :@Link MixDirectory.find\link(s text)
+            stop[0] := ':'
+            if: link = 0 || link\refs <= 0
+                return: 0
+            keys :@byte MixPins.destination\open(c.getenv("LMX_TREE_CHANNEL") link\name)
+            if: keys = 0
+                return: 0
+            stop[0] := '<'
+            reply :@char MixLink.exchange\call(keys 0 0 link\ip link\port stop)
+            c.sodium_free(keys)
+            return: reply
+    inbound:
+        actor :int
+        request :@char
+        return: @char
+        run:
+            s :@Service @(MixDirectory.Service)
+            if: actor < 1 || actor > 5 || State\input != 0
+                return: 0
+            roles :@char MixPins\State\roles
+            role :char roles[actor - 1]
+            if: role = 'f'
+                if: State\nested || request[0] != '<' || (request[1] != 'H' && request[1] != 'Q')
+                    return: 0
+                State\nested := 1
+                reply :@char MixLink.request\handle(request + 1U)
+                State\nested := 0
+                return: reply
+            if: request[0] = '>'
+                if: State\nested
+                    return: 0
+                return: forward\send(s request + 1U)
+            if: c.strlen(request) > State\bound
+                return: 0
+            s\peer := s\name
+            if: actor != 1
+                s\peer := MixPins\State\names + (actor - 1) * 33
+                if: c.strcmp(s\name s\peer) = 0
+                    s\peer := 0
+                    return: 0
+            State\role := role
+            State\input := request
+            State\output := 0
+            rc :int door.message\send(request c.strlen(request) (cast: (@) s) @(TreeChannel.message\handle))
+            State\input := 0
+            s\peer := 0
+            out :@char State\output
+            State\output := 0
+            return: out
+    site:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            http.response\header(req "Cache-Control" "no-store")
+            if: req\query != 0 || http.route\post(req "/wwm") = 0
+                return: http.reply\text(req 403 "denied")
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0 || req\size > 131072U || req\body = 0 || c.strlen(req\body) != req\size
+                return: http.reply\text(req 403 "denied")
+            reply :@char MixLink.request\handle(req\body)
+            if: reply = 0
+                return: http.reply\text(req 403 "denied")
+            s :@Service @(MixDirectory.Service)
+            job :@Job (cast: (@Job) s\job)
+            if: job != 0 && job\finish
+                http.control\drain(req)
+            sent :int http.reply\document(req 200 reply)
+            c.free(reply)
+            return: sent
+    listener:
+        callback :@
+        bound :size_t
+        return: int
+        setup:
+            keys :@char c.getenv("LMX_TREE_CHANNEL")
+            if: keys = 0
+                return: 1
+            if: c.getenv("LMX_WWM_PARENT") != 0 || c.getenv("LMX_WWM_LOCAL") != 0 || c.getenv("LMX_WWM_PEERS") != 0
+                return: 0
+            roles :@char c.getenv("LMX_TREE_ROLES")
+            if: roles = 0
+                roles := "owwww"
+            if: c.strlen(roles) != 5U || roles[0] != 'o' || c.strspn(roles + 1U "wrf-") != 4U
+                return: 0
+            MixPins\State\roles := roles
+            if: MixLink.start\owner(keys) = 0
+                return: 0
+            State\apply := (cast: (@) callback)
+            State\bound := bound
+            MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
+            MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
+            MixDirectory\Service\secured := 1
+            http.Request\maximum := 139264
+            return: 1

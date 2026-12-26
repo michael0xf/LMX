@@ -12,7 +12,7 @@ import tempfile
 
 @contextmanager
 def serve(executable, work, kind, token, peer):
-    env = dict(PATH='', LMX_WWM_SERVICE=kind, LMX_WWM_TOKEN=token,
+    env = dict(PATH='', LMX_WWM_LOCAL='1', LMX_WWM_SERVICE=kind, LMX_WWM_TOKEN=token,
                LMX_WWM_PEERS='root=' + peer, LMX_WWM_BIND='127.0.0.1')
     with subprocess.Popen([executable], cwd=work, env=env,
                           stdout=subprocess.PIPE, stdin=subprocess.DEVNULL) as child:

@@ -1,6 +1,6 @@
 # Общее дерево Mix
 
-[Локальный запуск](START.md) · [Windows, Linux и macOS](THREE.md) · [Защищённая связь через корень](RELAY.md) · [Панель Commander](../../lmx_commander/native/TREE.md) · [Адреса и курсоры](../../../../lmx-dev/libraries/wwm/README.md)
+[Комплект для двух машин](kit/README.md) · [Локальный запуск](START.md) · [Windows, Linux и macOS](THREE.md) · [Защищённая связь через корень](RELAY.md) · [Панель Commander](../../lmx_commander/native/TREE.md) · [Адреса и курсоры](../../../../lmx-dev/libraries/wwm/README.md)
 
 Узел, который мы открыли первым, служит корнем. Выбор канала зависит от способа запуска.
 

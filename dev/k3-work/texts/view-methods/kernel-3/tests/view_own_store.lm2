@@ -1,4 +1,4 @@
-# a store of the method into its Structure is seen through the pointer and by the name
+# a write of the method into a field of its Structure is seen in the call only, as for a direct call from outside (LMX_semantics 17.2)
 ViewOwnStore:
     import: @layout
     Box:

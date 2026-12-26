@@ -1,4 +1,4 @@
-# one method, two Structures of one Model: the prototype and a copy of it; each call reads and stores the fields of the one its pointer holds
+# one method, two Structures of one Model: the prototype and a copy of it; each call reads the fields of the one its pointer holds, and its write stays in the call
 ViewOwnCopy:
     import: @layout
     Box:

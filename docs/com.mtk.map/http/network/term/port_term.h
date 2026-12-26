@@ -56,6 +56,26 @@ static cJSON *nt_error(const char *s) {
     cJSON_Delete(out);
     return NULL;
 }
+#ifdef _WIN32
+/* Return only numeric observations and fixed API labels. No child input,
+   executable names, paths or owner environment cross this boundary. */
+static cJSON *nt_diagnostic(cJSON *out, const NtPty *p, int ended) {
+    if (!out) return NULL;
+    if (!cJSON_AddNumberToObject(out,p->initial_error?"initialQueryError":"initialCode",
+                                p->initial_error?p->initial_error:p->initial))
+        goto failed;
+    if (ended && p->detail[0] &&
+        (!cJSON_AddStringToObject(out,"endReason",p->detail) ||
+         !cJSON_AddNumberToObject(out,"win32",p->io_error) ||
+         !cJSON_AddNumberToObject(out,p->query_error?"processQueryError":"processCode",
+                                  p->query_error?p->query_error:p->code)))
+        goto failed;
+    return out;
+failed:
+    cJSON_Delete(out);
+    return NULL;
+}
+#endif
 static cJSON *nt_ok(void) {
     cJSON *out = cJSON_CreateObject();
     if (out && cJSON_AddBoolToObject(out, "ok", 1)) return out;
@@ -132,7 +152,13 @@ static cJSON *nt_output(NtSession *p, uint64_t offset) {
         cJSON_AddNumberToObject(out, "next", (double)(offset + count)) &&
         cJSON_AddNumberToObject(out, "input", (double)p->input) &&
         cJSON_AddBoolToObject(out, "gap", gap) &&
-        cJSON_AddBoolToObject(out, "more", offset + count < p->end)) return out;
+        cJSON_AddBoolToObject(out, "more", offset + count < p->end)) {
+#ifdef _WIN32
+        return nt_diagnostic(out, &p->pty, !p->alive);
+#else
+        return out;
+#endif
+    }
     cJSON_Delete(out);
     return NULL;
 }
@@ -212,7 +238,13 @@ static cJSON *nc_share_term(const char *root, int actor, const char *op, cJSON *
     if (size && input == found->input) {
         int n = found->alive ? nt_write(&found->pty, bytes, (int)size) : -1;
         sodium_memzero(bytes, size);
-        if (n < 0) return nt_error("Terminal is no longer accepting input");
+        if (n < 0) {
+#ifdef _WIN32
+            if (found->pty.detail[0])
+                return nt_diagnostic(nt_error(found->pty.detail), &found->pty, 1);
+#endif
+            return nt_error("Terminal is no longer accepting input");
+        }
         found->input += (unsigned)n;
     }
     return nt_output(found, offset);

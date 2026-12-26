@@ -136,6 +136,8 @@ NcRemoteTerm:
                 role := 5
             if: State\mode = 3
                 c.snprintf(@caption[0] 320U "Exited  Alt+Q Close  %s" label)
+                if: State\reason != 0
+                    c.snprintf(@caption[0] 320U "Exited  %s  Alt+Q Close" State\reason)
             if: State\mode = 4
                 reason :@char State\reason
                 if: reason = 0
@@ -232,6 +234,10 @@ NcRemoteTerm:
             changed :int State\mode != 1 || n > 0
             State\mode := 1
             if: alive = 0 && more = 0
+                detail :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(msg "endReason"))
+                if: detail != 0
+                    c.free(State\reason)
+                    State\reason := c.strdup(detail)
                 State\mode := 3
                 return: 1
             if: more || State\used > 0

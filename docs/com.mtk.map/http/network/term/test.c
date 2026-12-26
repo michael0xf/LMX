@@ -165,6 +165,10 @@ int main(int argc, char **argv) {
     cJSON_Delete(ask("termOpen",2,"bad/path",NULL,0,0,NULL,0));
     cJSON_Delete(ask("termOpen",2,"edit",NULL,0,0,"610d",0));
     cJSON *out = ask("termOpen",2,"edit",NULL,0,0,NULL,1);
+#ifdef _WIN32
+    assert(cJSON_IsNumber(nt_field(out,"initialCode")));
+    printf("ConPTY start %lu\n",(unsigned long)cJSON_GetNumberValue(nt_field(out,"initialCode")));
+#endif
     strcpy(instance,cJSON_GetStringValue(nt_field(out,"instance")));
     cJSON_Delete(out);
     poll_until("READY");
@@ -202,6 +206,20 @@ int main(int argc, char **argv) {
     assert(strstr(transcript,"DONE"));
     out = ask("termOpen",2,"edit",NULL,pos,0,NULL,1);
     assert(!cJSON_IsTrue(nt_field(out,"alive")));
+#ifdef _WIN32
+    assert(cJSON_IsNumber(nt_field(out,"processCode")));
+    assert(cJSON_IsNumber(nt_field(out,"win32")));
+    assert(cJSON_IsString(nt_field(out,"endReason")));
+    printf("ConPTY end %s\n",cJSON_GetStringValue(nt_field(out,"endReason")));
+    cJSON_Delete(out);
+    /* The input was already closed. Its original diagnostic must
+       survive disposal of both process and pseudoconsole handles. */
+    out = ask("termPoll",2,"edit",instance,pos,sent+2,"610d",0);
+    assert(cJSON_IsNumber(nt_field(out,"processCode")));
+    assert(cJSON_IsNumber(nt_field(out,"win32")));
+    assert(!strcmp(cJSON_GetStringValue(nt_field(out,"error")),
+                   cJSON_GetStringValue(nt_field(out,"endReason"))));
+#endif
     cJSON_Delete(out);
     cJSON_Delete(ask("termClose",2,"edit",instance,0,0,NULL,1));
     cJSON_Delete(ask("termClose",2,"edit",instance,0,0,NULL,1));

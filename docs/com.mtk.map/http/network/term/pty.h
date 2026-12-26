@@ -9,7 +9,28 @@
 #include "../../../lmx_commander/native/win/port_sessions.h"
 #undef NC_OWNER_TERMINAL
 
-typedef struct { int slot; } NtPty;
+#include <stdio.h>
+typedef struct {
+    int slot;
+    DWORD initial, initial_error, code, query_error, io_error;
+    const char *call;
+    char detail[128];
+} NtPty;
+
+static void nt_win_failure(NtPty *p) {
+    NcWinProcess *proc = &nc_processes[p->slot];
+    p->io_error = proc->io_error;
+    p->call = proc->io_call ? proc->io_call : "ConPTY";
+    /* Capture the child before nt_stop releases the job and process.
+       The exit code is unsigned, including exceptions such as 0xC.... */
+    p->query_error = GetExitCodeProcess(proc->process, &p->code) ? 0 : GetLastError();
+    if (p->query_error)
+        snprintf(p->detail,sizeof p->detail,"%s win32=%lu GetExitCodeProcess=%lu",
+                 p->call,p->io_error,p->query_error);
+    else
+        snprintf(p->detail,sizeof p->detail,"%s win32=%lu code=%lu init=%lu",
+                 p->call,p->io_error,p->code,p->initial);
+}
 
 static const char *nt_program(void) {
     static char utf8[4 * MAX_PATH];
@@ -62,6 +83,8 @@ static int nt_spawn(NtPty *pty, const char *dir, const char *program, int rows, 
     while (slot <= 17 && nc_processes[slot].process) ++slot;
     if (slot > 17 || nc_win_create(slot, exe, line, root, 0, 1, rows, cols) < 0) return 0;
     pty->slot = slot;
+    if (!GetExitCodeProcess(nc_processes[slot].process, &pty->initial))
+        pty->initial_error = GetLastError();
     return 1;
 }
 static void nt_stop(NtPty *p) {
@@ -69,10 +92,14 @@ static void nt_stop(NtPty *p) {
     p->slot = 0;
 }
 static int nt_read(NtPty *p, unsigned char *dst, int n) {
-    return nc_win_read(p->slot, (char *)dst, n);
+    int rc = nc_win_read(p->slot, (char *)dst, n);
+    if (rc < 0) nt_win_failure(p);
+    return rc;
 }
 static int nt_write(NtPty *p, const unsigned char *src, int n) {
-    return nc_win_write(p->slot, (const char *)src, n);
+    int rc = nc_win_write(p->slot, (const char *)src, n);
+    if (rc < 0) nt_win_failure(p);
+    return rc;
 }
 static int nt_resize(NtPty *p, int rows, int cols) {
     return nc_win_size(p->slot, rows, cols) == 0;

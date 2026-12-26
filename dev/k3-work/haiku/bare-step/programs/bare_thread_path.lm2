@@ -1,0 +1,9 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# a form is not written yet: path_level status in BareThreadPath\run (exit 15). The question below is NOT reached: whether the bare path to a kernel
+# group (Thread is a TYPE; the group is reached by the dot) is refused stays open. No book phrase was found for it. OBSTRUCTED; exit 15 kept.
+# slice 4: `Thread` is a TYPE the language gives a program; the kernel's group of methods is reached by the dot, never by the bare path
+BareThreadPath:
+    return: int
+    run:
+        n :int Thread\status\ok
+        return: n

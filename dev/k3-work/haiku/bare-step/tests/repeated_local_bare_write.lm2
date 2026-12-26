@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# a bare write of a name declared twice is refused
+REPEATED_LOCAL_BARE_WRITE:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        a :int 2
+        a := 3
+        return: 0

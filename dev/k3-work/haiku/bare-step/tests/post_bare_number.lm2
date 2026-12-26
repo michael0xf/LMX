@@ -1,0 +1,40 @@
+# A NUMBER AS WRITTEN IN A LETTER (kernel/numbers.lm2, the author's table of bare numbers: 0.5 is `decimal`, exact): it leaves as it was written and the input that receives it gives it its own TYPE. 0.1 is the double 0.1 at a double input, by one rounding of the exact value, and
+# an integer beyond int goes as the first TYPE that holds it
+BareSeen:
+    rounded :int 0
+    large :int 0
+    small :int 0
+    double_input:
+        x :double
+        take:
+            if: x = 0.1
+                BareSeen\rounded := 1
+            if: x > 0.1 || x < 0.1
+                BareSeen\rounded := 2
+    longlong_input:
+        n :longlong
+        take:
+            if: n = 5000000000
+                BareSeen\large := 1
+    int_input:
+        k :int
+        take:
+            if: k = -7
+                BareSeen\small := 1
+PostBareNumber:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PostBareNumber\turns := PostBareNumber\turns + 1
+        me :@ Thread\ref_lmx\current()
+        if: PostBareNumber\turns = 1
+            post:
+                ask:
+                    me\BareSeen\double_input\take(0.1)
+                    me\BareSeen\longlong_input\take(5000000000)
+                    me\BareSeen\int_input\take(-7)
+        if: PostBareNumber\turns < 12
+            sys.endturn()
+        return: 2 * (1 - BareSeen\rounded) + 4 * (1 - BareSeen\large) + 8 * (1 - BareSeen\small)
+end: PostBareNumber

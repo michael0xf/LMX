@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# a bare read of a name declared twice is refused
+REPEATED_LOCAL_BARE_READ:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        a :int 2
+        return: a

@@ -1,0 +1,6 @@
+# slice 4: a bare kernel path is not declared
+BarePath:
+    return: int
+    run:
+        n :int Exchange\served\done
+        return: n

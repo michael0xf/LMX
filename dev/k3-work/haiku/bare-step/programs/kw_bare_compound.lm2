@@ -1,0 +1,10 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# a form is not written yet: path_level status in KwBareCompound\run (exit 15). The compound write under `immutable` is NOT reached (see kw_bare).
+# OBSTRUCTED; exit 15 kept.
+# a program writes a place of the kernel, which stands under `immutable`: a compound write by the backslash path
+KwBareCompound:
+    import: @layout
+    return: int
+    run:
+        Thread\status\ok += 1
+        return: 0

@@ -1,0 +1,37 @@
+=== prepare: old prepare_case.sh (the prepare program did not build, exit 2: fatal: not a git repository (or any of the parent directories): .git)
+=== the acceptance by the tool: /tmp/k3-haiku-m221gen-082330/b/3/lmx (58f6b1c1312b7dfd…); the sources: /tmp/k3-haiku-m221-082330/lmx-dev/kernel-3 (102 files of the kernel); 33 cases; 2 at once
+bare_call                  | PASS
+bare_none                  | PASS
+bare_other                 | PASS
+bare_path                  | PASS
+bare_step                  | PASS
+bare_thread_path           | PASS
+bare_type                  | PASS
+bug1_exact                 | PASS
+bug1_exact_size            | PASS
+bug1_local_pointer         | PASS
+f04_k1_s1406_01a           | PASS
+f04_k2_s2113_02a           | PASS
+f04_k2_s2113_04a           | PASS
+f04_k2_s2207_01a           | PASS
+f04_k3_g0834_02b           | PASS
+field_unwritten            | PASS
+field_unwritten_address    | PASS
+field_unwritten_beside     | PASS
+field_unwritten_called     | FAIL the tool's exit 15, expected a refusal 11
+field_unwritten_reaches    | PASS
+kw_bare_compound           | PASS
+member_bare                | PASS
+member_bare_typed          | PASS
+post_bare_number           | PASS
+repeated_input_bare_named  | PASS
+repeated_input_bare_read   | PASS
+repeated_local_bare_read   | PASS
+repeated_local_bare_write  | PASS
+va_w1                      | PASS
+va_y1                      | PASS
+va_y2                      | PASS
+va_y3                      | TCC /tmp/k3-coder-haiku-m221-082710/va_y3/product/lmx.c:106425: error: 'units' undeclared
+va_y4                      | REFUSED the tool's exit 15: a view is taken of a Structure or an Array u
+=== prepare (old): 0 rows with packages 0.0 s; 33 other rows 31.0 s
+=== 30 of 33 PASS; 1 ran with another exit; 1 not built by TinyCC; 1 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0

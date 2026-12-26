@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# repeated_input_bare_read: a group that declares `x` twice takes two inputs; a bare read
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: x
+REPEATED_INPUT_BARE_READ:
+    import: @layout
+    return: int
+    run:
+        return: Model\read(3, 4)

@@ -1,0 +1,29 @@
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	the step status under Thread names no declared place: the sentence of that step is printed (the compound write under immutable by the backslash path is not reached)
+bare_call	../programs/bare_call.lm2	BareCall\run	refused:11 the name is not declared Platform in BareCall\run	a program names the kernel bare: not declared
+bare_path	../programs/bare_path.lm2	BarePath\run	refused:11 the name is not declared Exchange in BarePath\run	the same in a path
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	the same in a TYPE
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	the step status under Thread names no declared place: the sentence of that step is printed (the bare path to a kernel group is not reached)
+post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
+repeated_local_bare_read	repeated_local_bare_read.lm2	REPEATED_LOCAL_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_READ\run	examples: a bare read of a name declared twice
+repeated_local_bare_write	repeated_local_bare_write.lm2	REPEATED_LOCAL_BARE_WRITE\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	examples: a bare write of a name declared twice
+repeated_input_bare_read	repeated_input_bare_read.lm2	REPEATED_INPUT_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in Model\read	examples: two inputs of one name, a bare read
+repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	examples: two inputs of one name, a bare x := 5 is ambiguous (7.2.1)
+bare_step	bare_step.lm2	Probe\run	4	a step through `:@` goes by the written value
+bare_none	bare_none.lm2	Probe\run	refused:11 a step through a bare `@` with no written value of a known model	`p :@` with no value
+bare_other	bare_other.lm2	Probe\run	1	another model stored: native reads by the written one
+member_bare	member_bare.lm2	Probe\run	21	a path through a member `:@ @X` by the written value's model
+member_bare_typed	member_bare_typed.lm2	Probe\run	5	the same through a member `:@ @X`
+f04_k3_g0834_02b	c1f04_g0834_02b.lm2	Probe\run	refused:11 In @(expression), the prefix requests the address of the whole expression's result	F04 K3: address of a sum is no place; the book sentence as a rule (exit 11)
+f04_k2_s2113_02a	c1f04_s2113_02a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.capacity has no TYPE in this slice (exit 15)
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	refused:11 a step through a bare `@` with no written value of a known model	the same with a compiled call through the field: the code needs the method
+f04_k1_s1406_01a	c1f04_s1406_01a.lm2	Probe\run	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet in Check\positive	F04 K1: the Structure comes from the call (exit 15)
+f04_k2_s2113_04a	c1f04_s2113_04a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor
+f04_k2_s2207_01a	c1f04_s2207_01a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor then sys.resize
+bug1_exact	bug1_exact.lm2	FieldProbe\run	0	bug 1 (KERNEL-STATUS, the program word for word): an element of an Array through a pointer field that is an input; the program must end 0, it ends 139 on 220
+bug1_exact_size	bug1_exact_size.lm2	FieldProbe\run	0	bug 1 variant: the exact program with a value field in Box (is Box then a C struct?)
+bug1_local_pointer	bug1_local_pointer.lm2	ArrayFieldLocal\run	255	bug 1 control: the same element through a local pointer (right, 255)
+va_y1	va_y1.lm2	Probe\run	0	Opus va y1: field of an input record, through the declared TYPE of the field (exit 0 = right)
+va_y2	va_y2.lm2	Probe\run	0	Opus va y2: field of an input record, through the declared TYPE of the field (exit 0 = right)
+va_y3	va_y3.lm2	Probe\run	0	Opus va y3: field of an input record, through the declared TYPE of the field (exit 0 = right)
+va_y4	va_y4.lm2	Probe\run	0	Opus va y4: field of an input record, through the declared TYPE of the field (exit 0 = right)
+va_w1	va_w1.lm2	Probe\run	0	Opus write row: bytes\units[0] := @m through a pointer to an Array (m reached through Box, Array length untouched)

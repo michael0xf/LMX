@@ -28,7 +28,15 @@ sh docs/com.mtk.map/src/native/bind.sh "$modules"
 if [ "$#" -gt 0 ]; then
     program=$(realpath "$1")
     shift
-    for module in "$@"; do cp "$module" "$modules/"; done
+    for module in "$@"; do
+        # A caller may substitute a WWM source, e.g. the temporary
+        # checkpoint in check_receipt_memory.sh. Keep its package root.
+        if [ -f "$out/src/wwm/$(basename "$module")" ]; then
+            cp "$module" "$out/src/wwm/"
+        else
+            cp "$module" "$modules/"
+        fi
+    done
 else
     program=$here/program.lm2
     for module in "$here/"*.lm2; do

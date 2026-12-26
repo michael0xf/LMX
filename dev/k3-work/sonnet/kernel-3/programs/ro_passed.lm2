@@ -1,0 +1,10 @@
+Sum:
+    p :@[]int
+    return: int
+    first:
+        return: p[0]
+Probe:
+    return: int
+    run:
+        t :[3]int [1 2 3]
+        return: Sum\first(@t)

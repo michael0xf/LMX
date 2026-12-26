@@ -1,0 +1,4 @@
+ro_read	../programs/ro_read.lm2	Probe\run	33	a local Array only read: a constant of the unit (item 39)
+ro_written	../programs/ro_written.lm2	Probe\run	53	an element written: an Array of the arena
+ro_passed	../programs/ro_passed.lm2	Probe\run	1	handed to a method: an Array of the arena
+ro_index_of_written	../programs/ro_index_of_written.lm2	Probe\run	73	read inside the index of a written element

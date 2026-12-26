@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        t :[3]int [1 2 3]
+        t[0] := 5
+        return: t[0] * 10 + length(t)

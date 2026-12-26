@@ -1,0 +1,5 @@
+program	expected	why
+g0710/plain.lm2	14	plain positional group assignment (a b c) := (1 2 3), without the extra wrappers (grammar :723, semantics :2454)
+s2113/head.lm2	0	head [] @[]char alone, without the empty value (grammar :913)
+s2499/03a.lm2	9	the corrected s2499/03a: out declared with its model Original (grammar 1920: a single @ is a void pointer)
+s0896/03b.lm2	5	the book program unchanged; expectation 5 (value under @ sees its level whole, front page 17-35)

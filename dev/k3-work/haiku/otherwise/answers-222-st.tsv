@@ -1,0 +1,55 @@
+s1913/01b.lm2	Tool 15 a length of what is no Array and no pointer to a Structure Point in Probe\run	2
+s2046/02b.lm2	Tool 11 the Array does not take that shape: its written extents and the source's differ values in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the Array does not take that shape: its written extents and the source's differ
+s2113/01a.lm2	Tool 9 examples/probe.lm2:4: missing separator	Tool 9 examples/probe.lm2:4: missing separator
+s2148/01b.lm2	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2408/03a.lm2	Tool 11 the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the place is immutable: nothing writes it (LMX_semantics :1548)
+s2499/03a.lm2	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system T	9
+s1785/01b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller Invalid in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a failure of the method called is neither caught nor declared in the throws of the caller
+s1801/02b.lm2	Tool 11 a second handler of one failure at the level of one block Lost in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a second handler of one failure at the level of one block
+s1406/01a.lm2	Tool 15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet item in Check\positive	1
+s1406/01b.lm2	Tool 15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet item in Check\positive	0
+s1414/01a.lm2	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1414/01b.lm2	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1419/01a.lm2	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1419/01b.lm2	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1636/02b.lm2	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) n in const\Data\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s1646/01b.lm2	Tool 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	3
+s1675/01b.lm2	собран без запуска	9
+s0387/01b.lm2	TinyCC 1 bin/lmx.c:108173: error: redeclaration of 'r'	0
+s0476/03b.lm2	Tool 11 the name is declared more than once at this level; write (i)name read in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	4
+s0221/01b.lm2	собран без запуска	1
+s0618/01a.lm2	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f
+s0618/01b.lm2	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f	Tool 15 every method is walked, for: the graph has no text to compare A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the f
+s0618/04a.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05a.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05b.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0726/01a.lm2	1	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s0726/01b.lm2	0	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s2922/01b.lm2	1	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/01c.lm2	22	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2922/01d.lm2	22	нет ответа a call of a post was not made: a length of what is no Array and no pointer to a Structure is not interpreted yet
+s2986/01a.lm2	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s2986/01b.lm2	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE text in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s3001/01a.lm2	Tool 15 the sys operations are not written in this slice doc in Probe\run	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s3020/01a.lm2	0	0
+s3020/01b.lm2	0	0
+s3320/02a.lm2	TinyCC 1 bin/lmx.c:108214: error: struct or union expected	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s3320/02b.lm2	TinyCC 1 bin/lmx.c:108214: error: struct or union expected	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s3387/01a.lm2	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused the sys operations	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s3387/01b.lm2	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE payload in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused the sys operations	нет ответа a call of a post was not made: the arena of the Thread has no TYPE in this graph
+s2311/01a.lm2	TinyCC 1 bin/lmx.c:108171: error: redeclaration of 'value'	4
+s1941/01b.lm2	TinyCC 1 bin/lmx.c:108183: error: assignment from incompatible pointer type	нет ответа a call of a post was not made: a pointer place takes a pointer of its TYPE or 0
+s0896/03b.lm2	собран без запуска · Tool every method is walked, for: the graph has no text to compare	5 · Tool every method is walked, for: the graph has no text to compare
+s0983/02a.lm2	Tool 11 a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s0983/02b.lm2	Tool 11 a named block that has no value stands where a value is due Inner in D\Call L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s1081/01a.lm2	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a
+s1081/01b.lm2	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a	Tool 11 a head that is no word (a group or a language Array) has no C header form (L1_spec section 20) at the name a
+g0011/01b.lm2	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	5
+g0577/04b.lm2	собран без запуска	нет ответа a call of a post was not made: a call that gives no value is used as a value
+g0596/01b.lm2	3	3
+g0690/01a.lm2	2	2
+g0710/01a.lm2	Tool 11 the local is read before anything gives it a value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+g1138/01a.lm2	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written
+s0056/03a.lm2	3	3
+s0056/03b.lm2	собран без запуска	1
+s0056/01d.lm2	собран без запуска	1

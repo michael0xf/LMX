@@ -58,14 +58,15 @@ def events(text):
 
 
 class WindowsTerminal:
-    def __init__(self, exe, tmp, **env):
+    def __init__(self, exe, tmp, *, arguments=(), **env):
         from win_console import Console
         self.tmp = Path(tmp).resolve()
         self.prefix = '/' + self.tmp.as_posix()
         self.w = max(160, 2 * (len(self.prefix) + 22))
         self.raw = b''
         self.old = ''
-        self.console = Console([exe], cwd=self.tmp, env=win_env(self.tmp, env),
+        self.console = Console([exe, *arguments], cwd=self.tmp, env=win_env(self.tmp, env),
+                               launcher=bool(arguments),
                                width=self.w, height=40)
 
     def fit_path(self, relative, w, h):

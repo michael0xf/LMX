@@ -17,7 +17,7 @@ CSI = re.compile(r'\033\[([?;\d]*)([A-Za-z])')
 
 
 class Terminal:
-    def __init__(self, exe, tmp, **env):
+    def __init__(self, exe, tmp, *, arguments=(), **env):
         self.master, self.slave = pty.openpty()
         self.raw = b''
         self.updated = False
@@ -25,7 +25,7 @@ class Terminal:
         self.before = self.settings()
         # Commander displays the physical path, including /private on macOS.
         self.tmp = Path(tmp).resolve()
-        self.app = subprocess.Popen([exe], cwd=tmp, stdin=self.slave, stdout=self.slave,
+        self.app = subprocess.Popen([exe, *arguments], cwd=tmp, stdin=self.slave, stdout=self.slave,
                                     stderr=self.slave, start_new_session=True,
                                     env=dict(HOME=str(tmp), PATH='/usr/bin:/bin', TERM='xterm-256color',
                                              LC_ALL='en_US.UTF-8' if sys.platform == 'darwin' else 'C.UTF-8',

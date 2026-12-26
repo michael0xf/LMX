@@ -11,6 +11,7 @@ sh "$here/build.sh" "$@"
 kit=$(cd "$2" && pwd -P)
 tree="$kit/tree/lmx"
 "$python" -B "$here/check_documents.py" "$kit"
+"$python" -B "$here/check_keyboard.py" "$kit"
 "$python" -B "$here/check.py" "$kit"
 if [ "$#" = 3 ]; then
     if [ "${MIX_SHOW_WINDOW:-0}" = 1 ]; then

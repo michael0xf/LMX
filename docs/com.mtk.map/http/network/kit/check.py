@@ -63,8 +63,8 @@ def invite(app, home, *args):
 
 
 @contextmanager
-def serve(app, work, root, env):
-    args = [app, 'documents', IP, '0'] if root is None else [app, 'node', IP, root, '0']
+def serve(app, work, root, env, port=0):
+    args = [app, 'documents', IP, str(port)] if root is None else [app, 'node', IP, root, '0']
     if WINDOWS:
         # mix.exe starts the owner with its console, not our Python pipe.
         with Console(args, cwd=work, env=env, launcher=True) as console:

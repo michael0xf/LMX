@@ -33,6 +33,8 @@ with open(f"{ROOT}/dev/k3-work/mac/CHECKS-221.tsv", encoding="utf-8") as f:
 # the expectations and book texts changed after 221 (the books now hold the corrected programs; s0896 is settled at 5)
 EXPECT_OVERRIDE = {"s3020/01a.lm2": "11", "s3020/01b.lm2": "10", "s0896/03b.lm2": "5"}
 PROGRAM_FIXED = {"o-types0229/01a.lm2", "s3020/01a.lm2", "s3020/01b.lm2"}
+# notes that a row carries for the lead (Opus, 26 Dec): the translator's refusal is right; the interpreter still needs the same words (for fifth)
+NOTE_EXTRA = {"s2402/01b.lm2": "переводчик: отказ верный («the name selects no place»); интерпретатору нужно то же слово (список для fifth)"}
 # the programs that step by name into the graph from sys.fromLmx (s2986, s3001, s3320, s3387; LMX_semantics :1540: once compiled,
 # L2 performs no runtime name lookup). Opus's correction (26 Dec): the translator's outcome counts as «не написано», not as a right
 # refusal; the interpreter's numbers of the base table stay expected. Invalid C where a refusal is due stays «иначе» (fifth's).
@@ -77,7 +79,8 @@ for name in sorted(before):
         tr, inn = now[name]
         unchanged = same(tr, b["translator"]) and same(inn, b["interpreter"])
         fresh = pair_judge(PAIR[name], tr, inn) if name in PAIR else judge(exp, tr, inn)
-        v222 = b["verdict_221"] if (unchanged and exp == exp221) else fresh
+        # Opus's rule (26 Dec): an answer that says «not … yet» makes the verdict «не написано», whether the expectation is a refusal or not
+        v222 = b["verdict_221"] if (unchanged and exp == exp221 and fresh != "не написано") else fresh
         if not unchanged:
             if b["verdict_221"] != "так" and v222 == "так":
                 cat = "стало верно"
@@ -89,13 +92,17 @@ for name in sorted(before):
                 cat = "прочее"
         else:
             # '?' from the judge is a refusal whose words it cannot check; the 221 verdict, given by the words, then stands
-            cat = "-" if (fresh == b["verdict_221"] or fresh == "?") else "вердикт 221 устарел (ответы те же)"
+            if fresh == "не написано" and b["verdict_221"] != "не написано":
+                cat = "не написано по правилу «not … yet» (ответы те же)"
+            else:
+                cat = "-" if (fresh == b["verdict_221"] or fresh == "?") else "вердикт 221 устарел (ответы те же)"
         changed = "нет" if unchanged else "да"
     else:
         tr, inn, v222, cat, changed, fresh = "(ждёт)", "(ждёт)", "(ждёт)", "", "", "(ждёт)"
     note = []
     if name in PROGRAM_FIXED: note.append("программа исправлена в books/")
     if name in PAIR: note.append("пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)")
+    if name in NOTE_EXTRA: note.append(NOTE_EXTRA[name])
     if name in EXPECT_OVERRIDE and name == "s0896/03b.lm2": note.append("ожидание 5 (проба)")
     if name in EXPECT_OVERRIDE and name != "s0896/03b.lm2": note.append(f"ожидание {EXPECT_OVERRIDE[name]} по исправленной программе")
     out_rows.append([name, b["table"], exp221, exp, b["verdict_221"], v222, changed, cat, "; ".join(note),
@@ -129,7 +136,7 @@ for chunk in sorted(chunks):
                     names.add(p[0])
     lines.append(f"== chunk {chunk}: {len(names)} programs")
     for r in out_rows:
-        if r[0] in names and r[7] in ("стало верно", "перестало быть верно", "другие слова отказа", "прочее", "вердикт 221 устарел (ответы те же)"):
+        if r[0] in names and r[7] in ("стало верно", "перестало быть верно", "другие слова отказа", "прочее", "вердикт 221 устарел (ответы те же)", "не написано по правилу «not … yet» (ответы те же)"):
             lines.append(f"{r[7]}\t{r[0]}\t221: {r[4]} (exp {r[2]})\t222: {r[5]} (exp {r[3]})\tTR {norm(r[11])[:90]}\tIN {norm(r[12])[:90]}\t{r[8]}")
 open(sys.argv[2], "w", encoding="utf-8", newline="").write("\n".join(lines) + "\n")
 print("report lines", len(lines))

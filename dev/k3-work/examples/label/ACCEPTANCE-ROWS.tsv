@@ -1,0 +1,4 @@
+label_vertical	label_vertical.lm2	LABEL_VERTICAL\run	1	examples: the label, a vertical list
+label_brackets	label_brackets.lm2	LABEL_BRACKETS\run	1	examples: the label, brackets
+label_line	label_line.lm2	LABEL_LINE\run	refused:15	examples: the label, a line of its own
+interpreter_label	interpreter_label.lm2	InterpreterLabel\run	0	examples: the same texts asked of the interpreter

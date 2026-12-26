@@ -129,6 +129,21 @@ MapSnapshotExport:
         # state require a selected application codec before this boundary.
         return: result
 
+# Mandatory Item references resolve to the object already installed in
+# the import table. Resolve only after allocation, including forward links.
+MapSnapshotResolve:
+    keys :@[]@int
+    values :@[]@
+    id :int
+    return: @
+    resolve:
+        throws: copy(@MapThrows)
+        if: id <= 0 || length(keys) != length(values)
+            why :[]char "snapshot identity table"
+            throw: MapFailure(why)
+        at :int MapNumberIndexOf\indexOf(keys @id)
+        return: MapVectorGet\get(values at)
+
 MapSnapshotValidate:
     snapshot :@
     externalItems :@ MapNil
@@ -139,6 +154,7 @@ MapSnapshotValidate:
             throw: MapFailure("snapshot format")
         ids :@ MapTable\create()
         kinds :@ MapTable\create()
+        paired :@ MapTable\create()
         i :int 0
         while: i < MapVector\size(snapshot\items)
             row :@ MapVector\get(snapshot\items, i)
@@ -184,8 +200,14 @@ MapSnapshotValidate:
         i := 0
         while: i < MapVector\size(snapshot\scopes)
             row :@ MapVector\get(snapshot\scopes, i)
-            if: row\anchorId != 0 && MapTable\getInt(ids, row\anchorId) = MapNil
-                throw: MapFailure("snapshot scope anchor")
+            if: row\anchorId != 0
+                category :@ MapTable\getInt(kinds, row\anchorId)
+                if: category = MapNil || category@ != 3
+                    throw: MapFailure("snapshot scope anchor")
+                host :@ MapTable\getInt(ids, row\anchorId)
+                if: host\childId != row\id
+                    throw: MapFailure("snapshot scope back reference")
+            ---
             i += 1
         i := 0
         while: i < MapVector\size(snapshot\items)
@@ -196,6 +218,8 @@ MapSnapshotValidate:
                 throw: MapFailure("snapshot item kind")
             if: row\kind != 1 && MapTable\getInt(ids, row\ownerId) = MapNil
                 throw: MapFailure("snapshot attribute owner")
+            if: row\valueKind = 2 && row\targetId <= 0
+                throw: MapFailure("snapshot Item identity")
             if: row\valueKind = 2 && MapTable\getInt(ids, row\targetId) = MapNil
                 if: externalItems = MapNil || MapTable\getInt(externalItems, row\targetId) = MapNil
                     throw: MapFailure("snapshot external Item reference")
@@ -234,17 +258,30 @@ MapSnapshotValidate:
                 category :@ MapTable\getInt(kinds, row\childId)
                 if: category@ != 2
                     throw: MapFailure("anchor child category")
+                child :@ MapTable\getInt(ids, row\childId)
+                if: child\anchorId != 0 && child\anchorId != row\id
+                    throw: MapFailure("snapshot child owner")
             ---
+            if: (row\partnerId = 0) != (row\spanId = 0)
+                throw: MapFailure("incomplete anchor pair")
             if: row\spanId != 0
                 category :@ MapTable\getInt(kinds, row\spanId)
                 span :@ MapTable\getInt(ids, row\spanId)
                 if: category@ != 1 || span\kind != 1
                     throw: MapFailure("anchor span category")
+                if: span\scopeId != row\scopeId
+                    throw: MapFailure("anchor span scope")
+                if: row\role = 1
+                    if: MapTable\getInt(paired, row\spanId) != MapNil
+                        throw: MapFailure("multiple pairs for one tag")
+                    MapTable\putInt(paired, row\spanId, row)
             ---
             if: row\partnerId != 0
                 category :@ MapTable\getInt(kinds, row\partnerId)
                 partner :@ MapTable\getInt(ids, row\partnerId)
-                if: category@ != 3 || partner\partnerId != row\id || partner\spanId != row\spanId || partner\scopeId != row\scopeId
+                if: category@ != 3
+                    throw: MapFailure("anchor partner category")
+                if: MapSavedPair\matches(row partner\id partner\partnerId partner\scopeId partner\spanId partner\role partner\position) = 0
                     throw: MapFailure("anchor pairing consistency")
             ---
             i += 1
@@ -308,7 +345,9 @@ MapSnapshotImport:
             if: row\valuePresent != 0
                 value := row\value
             if: row\valueKind = 2
-                value := MapTable\getInt(mapping, row\targetId)
+                keys :@[]@int mapping\keys
+                values :@[]@ mapping\values
+                value := MapSnapshotResolve\resolve(keys values row\targetId)
             if: row\valueKind = 1
                 restoredLink :@ (merge(@MapLinkModel, ()))
                 value := restoredLink

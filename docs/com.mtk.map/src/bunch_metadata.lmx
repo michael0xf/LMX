@@ -7,6 +7,7 @@ MapCutRow:
     begin :int 0
     end :int 0
     right :int 0
+    isMark :int 0
 
 MapCutAdmission:
     documentId :int 0
@@ -16,21 +17,50 @@ MapCutAdmission:
     rows :@ 0
     scopes :@ 0
 
+# A point at the cut follows the right document. An interval ending there
+# stays on the left. Reject a crossing before moving even the first cursor.
+MapCutSide:
+    begin :int
+    end :int
+    position :int
+    return: int
+    side:
+        if: begin < 0 || end < begin
+            return: -1
+        if: begin >= position
+            return: 1
+        if: end <= position
+            return: 0
+        return: -1
+
+# Linked records have already passed the interval check. Compare their
+# start positions, including the closing Var at the very end of a Tag.
+MapCutLink:
+    right :int
+    target :int
+    position :int
+    return: int
+    stays:
+        return: right = (target >= position)
+
 MapCutCapture:
     plan :@
     item :@
     position :int
+    isMark :int 0
     capture:
         throws: copy(@MapThrows)
         begin :int MapCursor\position(item\cursor)
         end :int MapCursor\position(item\tail)
-        if: begin < position && end > position
+        side :int MapCutSide\side(begin end position)
+        if: side < 0
             throw: MapFailure("cut crosses an annotated interval")
         row :@ (merge(@MapCutRow, ()))
         row\item := item
         row\begin := begin
         row\end := end
-        row\right := begin >= position
+        row\right := side
+        row\isMark := isMark
         MapVector\push(plan\rows, row)
 
 MapTagCutPrepare:
@@ -71,7 +101,7 @@ MapTagCutPrepare:
         i := 0
         while: i < MapVector\size(document\entries)
             mark :@ MapVector\get(document\entries, i)
-            MapCutCapture\capture(plan, mark, position)
+            MapCutCapture\capture(plan, mark, position, 1)
             if: mark\scope != MapNil && MapVector\indexOf(plan\scopes, mark\scope) < 0
                 MapVector\push(plan\scopes, mark\scope)
             if: mark\childDocument != MapNil && MapVector\indexOf(plan\scopes, mark\childDocument) < 0
@@ -84,7 +114,8 @@ MapTagCutPrepare:
                 throw: MapFailure("cut contains a foreign document scope")
             a :int MapCursor\position(scope\head)
             b :int MapCursor\position(scope\tail)
-            if: a < position && b > position
+            scopeSide :int MapCutSide\side(a b position)
+            if: scopeSide < 0
                 throw: MapFailure("cut crosses a bounded MIX document")
             i += 1
         # Explicit object-valued links may not be silently redirected across
@@ -92,6 +123,18 @@ MapTagCutPrepare:
         i := 0
         while: i < MapVector\size(plan\rows)
             row :@ MapVector\get(plan\rows, i)
+            isMark :int row\isMark
+            if: isMark != 0
+                mark :@ row\item
+                if: mark\partner != MapNil && MapCutLink\stays(row\right, MapCursor\position(mark\partner\cursor), position) = 0
+                    throw: MapFailure("cut separates paired anchors")
+                if: mark\childDocument != MapNil && MapCutLink\stays(row\right, MapCursor\position(mark\childDocument\head), position) = 0
+                    throw: MapFailure("cut separates anchor from child document")
+            ---
+            if: isMark != 0 || row\item\kind = 1
+                if: row\item\scope != MapNil && MapCutLink\stays(row\right, MapCursor\position(row\item\scope\head), position) = 0
+                    throw: MapFailure("cut separates metadata from scope")
+            ---
             if: row\item\kind != 1 && row\item\tag != MapNil
                 ownerSide :int (MapCursor\position(row\item\tag\cursor) >= position)
                 if: ownerSide != row\right
@@ -122,7 +165,7 @@ MapTagCutApply:
             row\item := scope
             row\begin := MapCursor\position(scope\head)
             row\end := MapCursor\position(scope\tail)
-            row\right := row\begin >= position
+            row\right := MapCutSide\side(row\begin row\end position)
             MapVector\push(scopes, row)
             i += 1
         target :@ MapTree\splitBunch(document, position, plan)
@@ -146,14 +189,14 @@ MapTagCutApply:
             item :@ row\item
             owner :@ document
             offset :int 0
-            isMark :int MapVector\contains(document\entries, item)
+            isMark :int row\isMark
             if: row\right != 0
                 owner := target
                 offset := position
                 if: item\kind = 1
                     MapVector\removeValue(document\tags, item)
                     MapVector\push(target\tags, item)
-                if: MapVector\indexOf(document\entries, item) >= 0
+                if: isMark != 0
                     MapVector\removeValue(document\entries, item)
                     MapVector\push(target\entries, item)
                 if: item\key != MapNil && isMark = 0
@@ -168,7 +211,7 @@ MapTagCutApply:
             if: row\right != 0
                 if: item\valueKind = 1
                     item\value := MapLinks\clone(target, item\value)
-                if: MapVector\indexOf(target\entries, item) >= 0
+                if: isMark != 0
                     if: item\headKey != MapNil
                         item\headKey := MapKeys\intern(target, item\headKey\text)
                         item\key := item\headKey

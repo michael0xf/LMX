@@ -1,0 +1,2 @@
+sig_in_group	sig_in_group.lm2	SigInGroup\run	0	a signature in a group by a path, the right method
+sig_in_group_wrong	sig_in_group_wrong.lm2	SigInGroupWrong\run	refused:11 the method does not satisfy the signature of the place	another TYPE of the input

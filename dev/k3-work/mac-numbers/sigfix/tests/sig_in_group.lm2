@@ -1,0 +1,21 @@
+# a signature inside a group, by a path (native_row's form), and a method of its header
+SigInGroup:
+    callee_data:
+        value :int
+        return: int
+    ---
+    Callee_Entry :: @(SigInGroup\callee_data)
+    Doubler:
+        value :int
+        return: int
+        run:
+            return: value * 2
+    Wide:
+        value :long
+        return: int
+        run:
+            return: (cast: (int) value)
+    return: int
+    run:
+        f :@Callee_Entry @(Doubler\run)
+        return: f(3) - 6

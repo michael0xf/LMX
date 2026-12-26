@@ -1,0 +1,606 @@
+include: "<stdio.h>"
+K_sc_sc:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_sc_uc:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_sc_ss:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_sc_us:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_sc_si:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_sc_ui:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_sc_sl:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_sc_ul:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_sc_sll:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_sc_ull:
+    x :schar
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_uc_sc:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_uc_uc:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_uc_ss:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_uc_us:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_uc_si:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_uc_ui:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_uc_sl:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_uc_ul:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_uc_sll:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_uc_ull:
+    x :uchar
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_ss_sc:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_ss_uc:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_ss_ss:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_ss_us:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_ss_si:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_ss_ui:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_ss_sl:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_ss_ul:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_ss_sll:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_ss_ull:
+    x :short
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_us_sc:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_us_uc:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_us_ss:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_us_us:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_us_si:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_us_ui:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_us_sl:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_us_ul:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_us_sll:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_us_ull:
+    x :ushort
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_si_sc:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_si_uc:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_si_ss:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_si_us:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_si_si:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_si_ui:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_si_sl:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_si_ul:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_si_sll:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_si_ull:
+    x :int
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_ui_sc:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_ui_uc:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_ui_ss:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_ui_us:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_ui_si:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_ui_ui:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_ui_sl:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_ui_ul:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_ui_sll:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_ui_ull:
+    x :uint
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_sl_sc:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_sl_uc:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_sl_ss:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_sl_us:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_sl_si:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_sl_ui:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_sl_sl:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_sl_ul:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_sl_sll:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_sl_ull:
+    x :long
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_ul_sc:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_ul_uc:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_ul_ss:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_ul_us:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_ul_si:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_ul_ui:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_ul_sl:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_ul_ul:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_ul_sll:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_ul_ull:
+    x :ulong
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_sll_sc:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_sll_uc:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_sll_ss:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_sll_us:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_sll_si:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_sll_ui:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_sll_sl:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_sll_ul:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_sll_sll:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_sll_ull:
+    x :longlong
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+K_ull_sc:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (schar) (x))
+K_ull_uc:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (uchar) (x))
+K_ull_ss:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (short) (x))
+K_ull_us:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (ushort) (x))
+K_ull_si:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (int) (x))
+K_ull_ui:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (uint) (x))
+K_ull_sl:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (long) (x))
+K_ull_ul:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (ulong) (x))
+K_ull_sll:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (longlong) (x))
+K_ull_ull:
+    x :ulonglong
+    return: longlong
+    f:
+        return: (cast: (ulonglong) (x))
+Table:
+    return: int
+    run:
+        c.printf("schar schar %lld %lld %lld %lld %lld %lld %lld\n" K_sc_sc\f(-32) K_sc_sc\f(-129) K_sc_sc\f(200) K_sc_sc\f(40000) K_sc_sc\f(-40000) K_sc_sc\f(3000000000LL) K_sc_sc\f(-3000000000LL))
+        c.printf("schar uchar %lld %lld %lld %lld %lld %lld %lld\n" K_sc_uc\f(-32) K_sc_uc\f(-129) K_sc_uc\f(200) K_sc_uc\f(40000) K_sc_uc\f(-40000) K_sc_uc\f(3000000000LL) K_sc_uc\f(-3000000000LL))
+        c.printf("schar short %lld %lld %lld %lld %lld %lld %lld\n" K_sc_ss\f(-32) K_sc_ss\f(-129) K_sc_ss\f(200) K_sc_ss\f(40000) K_sc_ss\f(-40000) K_sc_ss\f(3000000000LL) K_sc_ss\f(-3000000000LL))
+        c.printf("schar ushort %lld %lld %lld %lld %lld %lld %lld\n" K_sc_us\f(-32) K_sc_us\f(-129) K_sc_us\f(200) K_sc_us\f(40000) K_sc_us\f(-40000) K_sc_us\f(3000000000LL) K_sc_us\f(-3000000000LL))
+        c.printf("schar int %lld %lld %lld %lld %lld %lld %lld\n" K_sc_si\f(-32) K_sc_si\f(-129) K_sc_si\f(200) K_sc_si\f(40000) K_sc_si\f(-40000) K_sc_si\f(3000000000LL) K_sc_si\f(-3000000000LL))
+        c.printf("schar uint %lld %lld %lld %lld %lld %lld %lld\n" K_sc_ui\f(-32) K_sc_ui\f(-129) K_sc_ui\f(200) K_sc_ui\f(40000) K_sc_ui\f(-40000) K_sc_ui\f(3000000000LL) K_sc_ui\f(-3000000000LL))
+        c.printf("schar long %lld %lld %lld %lld %lld %lld %lld\n" K_sc_sl\f(-32) K_sc_sl\f(-129) K_sc_sl\f(200) K_sc_sl\f(40000) K_sc_sl\f(-40000) K_sc_sl\f(3000000000LL) K_sc_sl\f(-3000000000LL))
+        c.printf("schar ulong %lld %lld %lld %lld %lld %lld %lld\n" K_sc_ul\f(-32) K_sc_ul\f(-129) K_sc_ul\f(200) K_sc_ul\f(40000) K_sc_ul\f(-40000) K_sc_ul\f(3000000000LL) K_sc_ul\f(-3000000000LL))
+        c.printf("schar longlong %lld %lld %lld %lld %lld %lld %lld\n" K_sc_sll\f(-32) K_sc_sll\f(-129) K_sc_sll\f(200) K_sc_sll\f(40000) K_sc_sll\f(-40000) K_sc_sll\f(3000000000LL) K_sc_sll\f(-3000000000LL))
+        c.printf("schar ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_sc_ull\f(-32) K_sc_ull\f(-129) K_sc_ull\f(200) K_sc_ull\f(40000) K_sc_ull\f(-40000) K_sc_ull\f(3000000000LL) K_sc_ull\f(-3000000000LL))
+        c.printf("uchar schar %lld %lld %lld %lld %lld %lld %lld\n" K_uc_sc\f(-32) K_uc_sc\f(-129) K_uc_sc\f(200) K_uc_sc\f(40000) K_uc_sc\f(-40000) K_uc_sc\f(3000000000LL) K_uc_sc\f(-3000000000LL))
+        c.printf("uchar uchar %lld %lld %lld %lld %lld %lld %lld\n" K_uc_uc\f(-32) K_uc_uc\f(-129) K_uc_uc\f(200) K_uc_uc\f(40000) K_uc_uc\f(-40000) K_uc_uc\f(3000000000LL) K_uc_uc\f(-3000000000LL))
+        c.printf("uchar short %lld %lld %lld %lld %lld %lld %lld\n" K_uc_ss\f(-32) K_uc_ss\f(-129) K_uc_ss\f(200) K_uc_ss\f(40000) K_uc_ss\f(-40000) K_uc_ss\f(3000000000LL) K_uc_ss\f(-3000000000LL))
+        c.printf("uchar ushort %lld %lld %lld %lld %lld %lld %lld\n" K_uc_us\f(-32) K_uc_us\f(-129) K_uc_us\f(200) K_uc_us\f(40000) K_uc_us\f(-40000) K_uc_us\f(3000000000LL) K_uc_us\f(-3000000000LL))
+        c.printf("uchar int %lld %lld %lld %lld %lld %lld %lld\n" K_uc_si\f(-32) K_uc_si\f(-129) K_uc_si\f(200) K_uc_si\f(40000) K_uc_si\f(-40000) K_uc_si\f(3000000000LL) K_uc_si\f(-3000000000LL))
+        c.printf("uchar uint %lld %lld %lld %lld %lld %lld %lld\n" K_uc_ui\f(-32) K_uc_ui\f(-129) K_uc_ui\f(200) K_uc_ui\f(40000) K_uc_ui\f(-40000) K_uc_ui\f(3000000000LL) K_uc_ui\f(-3000000000LL))
+        c.printf("uchar long %lld %lld %lld %lld %lld %lld %lld\n" K_uc_sl\f(-32) K_uc_sl\f(-129) K_uc_sl\f(200) K_uc_sl\f(40000) K_uc_sl\f(-40000) K_uc_sl\f(3000000000LL) K_uc_sl\f(-3000000000LL))
+        c.printf("uchar ulong %lld %lld %lld %lld %lld %lld %lld\n" K_uc_ul\f(-32) K_uc_ul\f(-129) K_uc_ul\f(200) K_uc_ul\f(40000) K_uc_ul\f(-40000) K_uc_ul\f(3000000000LL) K_uc_ul\f(-3000000000LL))
+        c.printf("uchar longlong %lld %lld %lld %lld %lld %lld %lld\n" K_uc_sll\f(-32) K_uc_sll\f(-129) K_uc_sll\f(200) K_uc_sll\f(40000) K_uc_sll\f(-40000) K_uc_sll\f(3000000000LL) K_uc_sll\f(-3000000000LL))
+        c.printf("uchar ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_uc_ull\f(-32) K_uc_ull\f(-129) K_uc_ull\f(200) K_uc_ull\f(40000) K_uc_ull\f(-40000) K_uc_ull\f(3000000000LL) K_uc_ull\f(-3000000000LL))
+        c.printf("short schar %lld %lld %lld %lld %lld %lld %lld\n" K_ss_sc\f(-32) K_ss_sc\f(-129) K_ss_sc\f(200) K_ss_sc\f(40000) K_ss_sc\f(-40000) K_ss_sc\f(3000000000LL) K_ss_sc\f(-3000000000LL))
+        c.printf("short uchar %lld %lld %lld %lld %lld %lld %lld\n" K_ss_uc\f(-32) K_ss_uc\f(-129) K_ss_uc\f(200) K_ss_uc\f(40000) K_ss_uc\f(-40000) K_ss_uc\f(3000000000LL) K_ss_uc\f(-3000000000LL))
+        c.printf("short short %lld %lld %lld %lld %lld %lld %lld\n" K_ss_ss\f(-32) K_ss_ss\f(-129) K_ss_ss\f(200) K_ss_ss\f(40000) K_ss_ss\f(-40000) K_ss_ss\f(3000000000LL) K_ss_ss\f(-3000000000LL))
+        c.printf("short ushort %lld %lld %lld %lld %lld %lld %lld\n" K_ss_us\f(-32) K_ss_us\f(-129) K_ss_us\f(200) K_ss_us\f(40000) K_ss_us\f(-40000) K_ss_us\f(3000000000LL) K_ss_us\f(-3000000000LL))
+        c.printf("short int %lld %lld %lld %lld %lld %lld %lld\n" K_ss_si\f(-32) K_ss_si\f(-129) K_ss_si\f(200) K_ss_si\f(40000) K_ss_si\f(-40000) K_ss_si\f(3000000000LL) K_ss_si\f(-3000000000LL))
+        c.printf("short uint %lld %lld %lld %lld %lld %lld %lld\n" K_ss_ui\f(-32) K_ss_ui\f(-129) K_ss_ui\f(200) K_ss_ui\f(40000) K_ss_ui\f(-40000) K_ss_ui\f(3000000000LL) K_ss_ui\f(-3000000000LL))
+        c.printf("short long %lld %lld %lld %lld %lld %lld %lld\n" K_ss_sl\f(-32) K_ss_sl\f(-129) K_ss_sl\f(200) K_ss_sl\f(40000) K_ss_sl\f(-40000) K_ss_sl\f(3000000000LL) K_ss_sl\f(-3000000000LL))
+        c.printf("short ulong %lld %lld %lld %lld %lld %lld %lld\n" K_ss_ul\f(-32) K_ss_ul\f(-129) K_ss_ul\f(200) K_ss_ul\f(40000) K_ss_ul\f(-40000) K_ss_ul\f(3000000000LL) K_ss_ul\f(-3000000000LL))
+        c.printf("short longlong %lld %lld %lld %lld %lld %lld %lld\n" K_ss_sll\f(-32) K_ss_sll\f(-129) K_ss_sll\f(200) K_ss_sll\f(40000) K_ss_sll\f(-40000) K_ss_sll\f(3000000000LL) K_ss_sll\f(-3000000000LL))
+        c.printf("short ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_ss_ull\f(-32) K_ss_ull\f(-129) K_ss_ull\f(200) K_ss_ull\f(40000) K_ss_ull\f(-40000) K_ss_ull\f(3000000000LL) K_ss_ull\f(-3000000000LL))
+        c.printf("ushort schar %lld %lld %lld %lld %lld %lld %lld\n" K_us_sc\f(-32) K_us_sc\f(-129) K_us_sc\f(200) K_us_sc\f(40000) K_us_sc\f(-40000) K_us_sc\f(3000000000LL) K_us_sc\f(-3000000000LL))
+        c.printf("ushort uchar %lld %lld %lld %lld %lld %lld %lld\n" K_us_uc\f(-32) K_us_uc\f(-129) K_us_uc\f(200) K_us_uc\f(40000) K_us_uc\f(-40000) K_us_uc\f(3000000000LL) K_us_uc\f(-3000000000LL))
+        c.printf("ushort short %lld %lld %lld %lld %lld %lld %lld\n" K_us_ss\f(-32) K_us_ss\f(-129) K_us_ss\f(200) K_us_ss\f(40000) K_us_ss\f(-40000) K_us_ss\f(3000000000LL) K_us_ss\f(-3000000000LL))
+        c.printf("ushort ushort %lld %lld %lld %lld %lld %lld %lld\n" K_us_us\f(-32) K_us_us\f(-129) K_us_us\f(200) K_us_us\f(40000) K_us_us\f(-40000) K_us_us\f(3000000000LL) K_us_us\f(-3000000000LL))
+        c.printf("ushort int %lld %lld %lld %lld %lld %lld %lld\n" K_us_si\f(-32) K_us_si\f(-129) K_us_si\f(200) K_us_si\f(40000) K_us_si\f(-40000) K_us_si\f(3000000000LL) K_us_si\f(-3000000000LL))
+        c.printf("ushort uint %lld %lld %lld %lld %lld %lld %lld\n" K_us_ui\f(-32) K_us_ui\f(-129) K_us_ui\f(200) K_us_ui\f(40000) K_us_ui\f(-40000) K_us_ui\f(3000000000LL) K_us_ui\f(-3000000000LL))
+        c.printf("ushort long %lld %lld %lld %lld %lld %lld %lld\n" K_us_sl\f(-32) K_us_sl\f(-129) K_us_sl\f(200) K_us_sl\f(40000) K_us_sl\f(-40000) K_us_sl\f(3000000000LL) K_us_sl\f(-3000000000LL))
+        c.printf("ushort ulong %lld %lld %lld %lld %lld %lld %lld\n" K_us_ul\f(-32) K_us_ul\f(-129) K_us_ul\f(200) K_us_ul\f(40000) K_us_ul\f(-40000) K_us_ul\f(3000000000LL) K_us_ul\f(-3000000000LL))
+        c.printf("ushort longlong %lld %lld %lld %lld %lld %lld %lld\n" K_us_sll\f(-32) K_us_sll\f(-129) K_us_sll\f(200) K_us_sll\f(40000) K_us_sll\f(-40000) K_us_sll\f(3000000000LL) K_us_sll\f(-3000000000LL))
+        c.printf("ushort ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_us_ull\f(-32) K_us_ull\f(-129) K_us_ull\f(200) K_us_ull\f(40000) K_us_ull\f(-40000) K_us_ull\f(3000000000LL) K_us_ull\f(-3000000000LL))
+        c.printf("int schar %lld %lld %lld %lld %lld %lld %lld\n" K_si_sc\f(-32) K_si_sc\f(-129) K_si_sc\f(200) K_si_sc\f(40000) K_si_sc\f(-40000) K_si_sc\f(3000000000LL) K_si_sc\f(-3000000000LL))
+        c.printf("int uchar %lld %lld %lld %lld %lld %lld %lld\n" K_si_uc\f(-32) K_si_uc\f(-129) K_si_uc\f(200) K_si_uc\f(40000) K_si_uc\f(-40000) K_si_uc\f(3000000000LL) K_si_uc\f(-3000000000LL))
+        c.printf("int short %lld %lld %lld %lld %lld %lld %lld\n" K_si_ss\f(-32) K_si_ss\f(-129) K_si_ss\f(200) K_si_ss\f(40000) K_si_ss\f(-40000) K_si_ss\f(3000000000LL) K_si_ss\f(-3000000000LL))
+        c.printf("int ushort %lld %lld %lld %lld %lld %lld %lld\n" K_si_us\f(-32) K_si_us\f(-129) K_si_us\f(200) K_si_us\f(40000) K_si_us\f(-40000) K_si_us\f(3000000000LL) K_si_us\f(-3000000000LL))
+        c.printf("int int %lld %lld %lld %lld %lld %lld %lld\n" K_si_si\f(-32) K_si_si\f(-129) K_si_si\f(200) K_si_si\f(40000) K_si_si\f(-40000) K_si_si\f(3000000000LL) K_si_si\f(-3000000000LL))
+        c.printf("int uint %lld %lld %lld %lld %lld %lld %lld\n" K_si_ui\f(-32) K_si_ui\f(-129) K_si_ui\f(200) K_si_ui\f(40000) K_si_ui\f(-40000) K_si_ui\f(3000000000LL) K_si_ui\f(-3000000000LL))
+        c.printf("int long %lld %lld %lld %lld %lld %lld %lld\n" K_si_sl\f(-32) K_si_sl\f(-129) K_si_sl\f(200) K_si_sl\f(40000) K_si_sl\f(-40000) K_si_sl\f(3000000000LL) K_si_sl\f(-3000000000LL))
+        c.printf("int ulong %lld %lld %lld %lld %lld %lld %lld\n" K_si_ul\f(-32) K_si_ul\f(-129) K_si_ul\f(200) K_si_ul\f(40000) K_si_ul\f(-40000) K_si_ul\f(3000000000LL) K_si_ul\f(-3000000000LL))
+        c.printf("int longlong %lld %lld %lld %lld %lld %lld %lld\n" K_si_sll\f(-32) K_si_sll\f(-129) K_si_sll\f(200) K_si_sll\f(40000) K_si_sll\f(-40000) K_si_sll\f(3000000000LL) K_si_sll\f(-3000000000LL))
+        c.printf("int ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_si_ull\f(-32) K_si_ull\f(-129) K_si_ull\f(200) K_si_ull\f(40000) K_si_ull\f(-40000) K_si_ull\f(3000000000LL) K_si_ull\f(-3000000000LL))
+        c.printf("uint schar %lld %lld %lld %lld %lld %lld %lld\n" K_ui_sc\f(-32) K_ui_sc\f(-129) K_ui_sc\f(200) K_ui_sc\f(40000) K_ui_sc\f(-40000) K_ui_sc\f(3000000000LL) K_ui_sc\f(-3000000000LL))
+        c.printf("uint uchar %lld %lld %lld %lld %lld %lld %lld\n" K_ui_uc\f(-32) K_ui_uc\f(-129) K_ui_uc\f(200) K_ui_uc\f(40000) K_ui_uc\f(-40000) K_ui_uc\f(3000000000LL) K_ui_uc\f(-3000000000LL))
+        c.printf("uint short %lld %lld %lld %lld %lld %lld %lld\n" K_ui_ss\f(-32) K_ui_ss\f(-129) K_ui_ss\f(200) K_ui_ss\f(40000) K_ui_ss\f(-40000) K_ui_ss\f(3000000000LL) K_ui_ss\f(-3000000000LL))
+        c.printf("uint ushort %lld %lld %lld %lld %lld %lld %lld\n" K_ui_us\f(-32) K_ui_us\f(-129) K_ui_us\f(200) K_ui_us\f(40000) K_ui_us\f(-40000) K_ui_us\f(3000000000LL) K_ui_us\f(-3000000000LL))
+        c.printf("uint int %lld %lld %lld %lld %lld %lld %lld\n" K_ui_si\f(-32) K_ui_si\f(-129) K_ui_si\f(200) K_ui_si\f(40000) K_ui_si\f(-40000) K_ui_si\f(3000000000LL) K_ui_si\f(-3000000000LL))
+        c.printf("uint uint %lld %lld %lld %lld %lld %lld %lld\n" K_ui_ui\f(-32) K_ui_ui\f(-129) K_ui_ui\f(200) K_ui_ui\f(40000) K_ui_ui\f(-40000) K_ui_ui\f(3000000000LL) K_ui_ui\f(-3000000000LL))
+        c.printf("uint long %lld %lld %lld %lld %lld %lld %lld\n" K_ui_sl\f(-32) K_ui_sl\f(-129) K_ui_sl\f(200) K_ui_sl\f(40000) K_ui_sl\f(-40000) K_ui_sl\f(3000000000LL) K_ui_sl\f(-3000000000LL))
+        c.printf("uint ulong %lld %lld %lld %lld %lld %lld %lld\n" K_ui_ul\f(-32) K_ui_ul\f(-129) K_ui_ul\f(200) K_ui_ul\f(40000) K_ui_ul\f(-40000) K_ui_ul\f(3000000000LL) K_ui_ul\f(-3000000000LL))
+        c.printf("uint longlong %lld %lld %lld %lld %lld %lld %lld\n" K_ui_sll\f(-32) K_ui_sll\f(-129) K_ui_sll\f(200) K_ui_sll\f(40000) K_ui_sll\f(-40000) K_ui_sll\f(3000000000LL) K_ui_sll\f(-3000000000LL))
+        c.printf("uint ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_ui_ull\f(-32) K_ui_ull\f(-129) K_ui_ull\f(200) K_ui_ull\f(40000) K_ui_ull\f(-40000) K_ui_ull\f(3000000000LL) K_ui_ull\f(-3000000000LL))
+        c.printf("long schar %lld %lld %lld %lld %lld %lld %lld\n" K_sl_sc\f(-32) K_sl_sc\f(-129) K_sl_sc\f(200) K_sl_sc\f(40000) K_sl_sc\f(-40000) K_sl_sc\f(3000000000LL) K_sl_sc\f(-3000000000LL))
+        c.printf("long uchar %lld %lld %lld %lld %lld %lld %lld\n" K_sl_uc\f(-32) K_sl_uc\f(-129) K_sl_uc\f(200) K_sl_uc\f(40000) K_sl_uc\f(-40000) K_sl_uc\f(3000000000LL) K_sl_uc\f(-3000000000LL))
+        c.printf("long short %lld %lld %lld %lld %lld %lld %lld\n" K_sl_ss\f(-32) K_sl_ss\f(-129) K_sl_ss\f(200) K_sl_ss\f(40000) K_sl_ss\f(-40000) K_sl_ss\f(3000000000LL) K_sl_ss\f(-3000000000LL))
+        c.printf("long ushort %lld %lld %lld %lld %lld %lld %lld\n" K_sl_us\f(-32) K_sl_us\f(-129) K_sl_us\f(200) K_sl_us\f(40000) K_sl_us\f(-40000) K_sl_us\f(3000000000LL) K_sl_us\f(-3000000000LL))
+        c.printf("long int %lld %lld %lld %lld %lld %lld %lld\n" K_sl_si\f(-32) K_sl_si\f(-129) K_sl_si\f(200) K_sl_si\f(40000) K_sl_si\f(-40000) K_sl_si\f(3000000000LL) K_sl_si\f(-3000000000LL))
+        c.printf("long uint %lld %lld %lld %lld %lld %lld %lld\n" K_sl_ui\f(-32) K_sl_ui\f(-129) K_sl_ui\f(200) K_sl_ui\f(40000) K_sl_ui\f(-40000) K_sl_ui\f(3000000000LL) K_sl_ui\f(-3000000000LL))
+        c.printf("long long %lld %lld %lld %lld %lld %lld %lld\n" K_sl_sl\f(-32) K_sl_sl\f(-129) K_sl_sl\f(200) K_sl_sl\f(40000) K_sl_sl\f(-40000) K_sl_sl\f(3000000000LL) K_sl_sl\f(-3000000000LL))
+        c.printf("long ulong %lld %lld %lld %lld %lld %lld %lld\n" K_sl_ul\f(-32) K_sl_ul\f(-129) K_sl_ul\f(200) K_sl_ul\f(40000) K_sl_ul\f(-40000) K_sl_ul\f(3000000000LL) K_sl_ul\f(-3000000000LL))
+        c.printf("long longlong %lld %lld %lld %lld %lld %lld %lld\n" K_sl_sll\f(-32) K_sl_sll\f(-129) K_sl_sll\f(200) K_sl_sll\f(40000) K_sl_sll\f(-40000) K_sl_sll\f(3000000000LL) K_sl_sll\f(-3000000000LL))
+        c.printf("long ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_sl_ull\f(-32) K_sl_ull\f(-129) K_sl_ull\f(200) K_sl_ull\f(40000) K_sl_ull\f(-40000) K_sl_ull\f(3000000000LL) K_sl_ull\f(-3000000000LL))
+        c.printf("ulong schar %lld %lld %lld %lld %lld %lld %lld\n" K_ul_sc\f(-32) K_ul_sc\f(-129) K_ul_sc\f(200) K_ul_sc\f(40000) K_ul_sc\f(-40000) K_ul_sc\f(3000000000LL) K_ul_sc\f(-3000000000LL))
+        c.printf("ulong uchar %lld %lld %lld %lld %lld %lld %lld\n" K_ul_uc\f(-32) K_ul_uc\f(-129) K_ul_uc\f(200) K_ul_uc\f(40000) K_ul_uc\f(-40000) K_ul_uc\f(3000000000LL) K_ul_uc\f(-3000000000LL))
+        c.printf("ulong short %lld %lld %lld %lld %lld %lld %lld\n" K_ul_ss\f(-32) K_ul_ss\f(-129) K_ul_ss\f(200) K_ul_ss\f(40000) K_ul_ss\f(-40000) K_ul_ss\f(3000000000LL) K_ul_ss\f(-3000000000LL))
+        c.printf("ulong ushort %lld %lld %lld %lld %lld %lld %lld\n" K_ul_us\f(-32) K_ul_us\f(-129) K_ul_us\f(200) K_ul_us\f(40000) K_ul_us\f(-40000) K_ul_us\f(3000000000LL) K_ul_us\f(-3000000000LL))
+        c.printf("ulong int %lld %lld %lld %lld %lld %lld %lld\n" K_ul_si\f(-32) K_ul_si\f(-129) K_ul_si\f(200) K_ul_si\f(40000) K_ul_si\f(-40000) K_ul_si\f(3000000000LL) K_ul_si\f(-3000000000LL))
+        c.printf("ulong uint %lld %lld %lld %lld %lld %lld %lld\n" K_ul_ui\f(-32) K_ul_ui\f(-129) K_ul_ui\f(200) K_ul_ui\f(40000) K_ul_ui\f(-40000) K_ul_ui\f(3000000000LL) K_ul_ui\f(-3000000000LL))
+        c.printf("ulong long %lld %lld %lld %lld %lld %lld %lld\n" K_ul_sl\f(-32) K_ul_sl\f(-129) K_ul_sl\f(200) K_ul_sl\f(40000) K_ul_sl\f(-40000) K_ul_sl\f(3000000000LL) K_ul_sl\f(-3000000000LL))
+        c.printf("ulong ulong %lld %lld %lld %lld %lld %lld %lld\n" K_ul_ul\f(-32) K_ul_ul\f(-129) K_ul_ul\f(200) K_ul_ul\f(40000) K_ul_ul\f(-40000) K_ul_ul\f(3000000000LL) K_ul_ul\f(-3000000000LL))
+        c.printf("ulong longlong %lld %lld %lld %lld %lld %lld %lld\n" K_ul_sll\f(-32) K_ul_sll\f(-129) K_ul_sll\f(200) K_ul_sll\f(40000) K_ul_sll\f(-40000) K_ul_sll\f(3000000000LL) K_ul_sll\f(-3000000000LL))
+        c.printf("ulong ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_ul_ull\f(-32) K_ul_ull\f(-129) K_ul_ull\f(200) K_ul_ull\f(40000) K_ul_ull\f(-40000) K_ul_ull\f(3000000000LL) K_ul_ull\f(-3000000000LL))
+        c.printf("longlong schar %lld %lld %lld %lld %lld %lld %lld\n" K_sll_sc\f(-32) K_sll_sc\f(-129) K_sll_sc\f(200) K_sll_sc\f(40000) K_sll_sc\f(-40000) K_sll_sc\f(3000000000LL) K_sll_sc\f(-3000000000LL))
+        c.printf("longlong uchar %lld %lld %lld %lld %lld %lld %lld\n" K_sll_uc\f(-32) K_sll_uc\f(-129) K_sll_uc\f(200) K_sll_uc\f(40000) K_sll_uc\f(-40000) K_sll_uc\f(3000000000LL) K_sll_uc\f(-3000000000LL))
+        c.printf("longlong short %lld %lld %lld %lld %lld %lld %lld\n" K_sll_ss\f(-32) K_sll_ss\f(-129) K_sll_ss\f(200) K_sll_ss\f(40000) K_sll_ss\f(-40000) K_sll_ss\f(3000000000LL) K_sll_ss\f(-3000000000LL))
+        c.printf("longlong ushort %lld %lld %lld %lld %lld %lld %lld\n" K_sll_us\f(-32) K_sll_us\f(-129) K_sll_us\f(200) K_sll_us\f(40000) K_sll_us\f(-40000) K_sll_us\f(3000000000LL) K_sll_us\f(-3000000000LL))
+        c.printf("longlong int %lld %lld %lld %lld %lld %lld %lld\n" K_sll_si\f(-32) K_sll_si\f(-129) K_sll_si\f(200) K_sll_si\f(40000) K_sll_si\f(-40000) K_sll_si\f(3000000000LL) K_sll_si\f(-3000000000LL))
+        c.printf("longlong uint %lld %lld %lld %lld %lld %lld %lld\n" K_sll_ui\f(-32) K_sll_ui\f(-129) K_sll_ui\f(200) K_sll_ui\f(40000) K_sll_ui\f(-40000) K_sll_ui\f(3000000000LL) K_sll_ui\f(-3000000000LL))
+        c.printf("longlong long %lld %lld %lld %lld %lld %lld %lld\n" K_sll_sl\f(-32) K_sll_sl\f(-129) K_sll_sl\f(200) K_sll_sl\f(40000) K_sll_sl\f(-40000) K_sll_sl\f(3000000000LL) K_sll_sl\f(-3000000000LL))
+        c.printf("longlong ulong %lld %lld %lld %lld %lld %lld %lld\n" K_sll_ul\f(-32) K_sll_ul\f(-129) K_sll_ul\f(200) K_sll_ul\f(40000) K_sll_ul\f(-40000) K_sll_ul\f(3000000000LL) K_sll_ul\f(-3000000000LL))
+        c.printf("longlong longlong %lld %lld %lld %lld %lld %lld %lld\n" K_sll_sll\f(-32) K_sll_sll\f(-129) K_sll_sll\f(200) K_sll_sll\f(40000) K_sll_sll\f(-40000) K_sll_sll\f(3000000000LL) K_sll_sll\f(-3000000000LL))
+        c.printf("longlong ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_sll_ull\f(-32) K_sll_ull\f(-129) K_sll_ull\f(200) K_sll_ull\f(40000) K_sll_ull\f(-40000) K_sll_ull\f(3000000000LL) K_sll_ull\f(-3000000000LL))
+        c.printf("ulonglong schar %lld %lld %lld %lld %lld %lld %lld\n" K_ull_sc\f(-32) K_ull_sc\f(-129) K_ull_sc\f(200) K_ull_sc\f(40000) K_ull_sc\f(-40000) K_ull_sc\f(3000000000LL) K_ull_sc\f(-3000000000LL))
+        c.printf("ulonglong uchar %lld %lld %lld %lld %lld %lld %lld\n" K_ull_uc\f(-32) K_ull_uc\f(-129) K_ull_uc\f(200) K_ull_uc\f(40000) K_ull_uc\f(-40000) K_ull_uc\f(3000000000LL) K_ull_uc\f(-3000000000LL))
+        c.printf("ulonglong short %lld %lld %lld %lld %lld %lld %lld\n" K_ull_ss\f(-32) K_ull_ss\f(-129) K_ull_ss\f(200) K_ull_ss\f(40000) K_ull_ss\f(-40000) K_ull_ss\f(3000000000LL) K_ull_ss\f(-3000000000LL))
+        c.printf("ulonglong ushort %lld %lld %lld %lld %lld %lld %lld\n" K_ull_us\f(-32) K_ull_us\f(-129) K_ull_us\f(200) K_ull_us\f(40000) K_ull_us\f(-40000) K_ull_us\f(3000000000LL) K_ull_us\f(-3000000000LL))
+        c.printf("ulonglong int %lld %lld %lld %lld %lld %lld %lld\n" K_ull_si\f(-32) K_ull_si\f(-129) K_ull_si\f(200) K_ull_si\f(40000) K_ull_si\f(-40000) K_ull_si\f(3000000000LL) K_ull_si\f(-3000000000LL))
+        c.printf("ulonglong uint %lld %lld %lld %lld %lld %lld %lld\n" K_ull_ui\f(-32) K_ull_ui\f(-129) K_ull_ui\f(200) K_ull_ui\f(40000) K_ull_ui\f(-40000) K_ull_ui\f(3000000000LL) K_ull_ui\f(-3000000000LL))
+        c.printf("ulonglong long %lld %lld %lld %lld %lld %lld %lld\n" K_ull_sl\f(-32) K_ull_sl\f(-129) K_ull_sl\f(200) K_ull_sl\f(40000) K_ull_sl\f(-40000) K_ull_sl\f(3000000000LL) K_ull_sl\f(-3000000000LL))
+        c.printf("ulonglong ulong %lld %lld %lld %lld %lld %lld %lld\n" K_ull_ul\f(-32) K_ull_ul\f(-129) K_ull_ul\f(200) K_ull_ul\f(40000) K_ull_ul\f(-40000) K_ull_ul\f(3000000000LL) K_ull_ul\f(-3000000000LL))
+        c.printf("ulonglong longlong %lld %lld %lld %lld %lld %lld %lld\n" K_ull_sll\f(-32) K_ull_sll\f(-129) K_ull_sll\f(200) K_ull_sll\f(40000) K_ull_sll\f(-40000) K_ull_sll\f(3000000000LL) K_ull_sll\f(-3000000000LL))
+        c.printf("ulonglong ulonglong %lld %lld %lld %lld %lld %lld %lld\n" K_ull_ull\f(-32) K_ull_ull\f(-129) K_ull_ull\f(200) K_ull_ull\f(40000) K_ull_ull\f(-40000) K_ull_ull\f(3000000000LL) K_ull_ull\f(-3000000000LL))
+        return: 0
+Table\run()

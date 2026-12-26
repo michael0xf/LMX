@@ -23,7 +23,8 @@ REPO=${FUZZ_REPO:-$(cd "$HERE/../../../.." && pwd)}
 B=${FUZZ_BUILD:-$REPO/build/cloud-fable-1/fuzz}
 TOOL=${TOOL:-/home/mtk/k3-tool/lmx}
 R=${LMX_TCC_ROOT:-/home/mtk/.local/opt/lmx-tcc-jammy/root}
-TCC="$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"
+# FUZZ_TCC: another TinyCC, the whole command (the road c of a newer TinyCC)
+TCC=${FUZZ_TCC:-"$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"}
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1}
 D=$OUT/$SEED
 STYLE=${FUZZ_STYLE:-$((SEED % 72))}
@@ -134,13 +135,32 @@ for road in c i gc gi j; do
     [ "$this" = bad ] && bad=1
     form="$form $road=$this"
 done
+# a known fault of the pinned TinyCC (known_tcc.sed): where the road c alone gave wrong answers, the same C in a spelling that this TinyCC
+# builds right is built once more; with every answer of the copy C right then, the program shows the known fault and nothing else
+known=""
+case " $form " in *" c=bad "*)
+    if [ -f "$HERE/known_tcc.sed" ] && [ -f "$W/product/lmx.c" ] && [ -z "${FUZZ_TCC:-}" ]; then
+        sed -f "$HERE/known_tcc.sed" "$W/product/lmx.c" > "$W/product/lmxk.c"
+        if ! cmp -s "$W/product/lmx.c" "$W/product/lmxk.c" && cp "$W/product/lmx.lmx" "$W/product/lmxk.lmx" && $TCC $CFLAGS -o "$W/product/lmxk" "$W/product/lmxk.c" $LIBS > "$D/tcck.out" 2>&1; then
+            ( cd "$W/product" && echo -1 | timeout 60 ./lmxk > "$D/ck.out" 2> "$D/ck.out.err" )
+            same=$(awk 'NR == FNR { want[$1] = $2; next } $1 == "c" && ($2 in want) { n++; if ($3 == want[$2]) s++ } END { printf "%d %d", s + 0, n + 0 }' "$D/p.expect" "$D/ck.out")
+            if [ "${same% *}" = "$calls" ] && [ "${same#* }" = "$calls" ]; then
+                known=tinycc
+                form=$(printf '%s' " $form " | sed 's/ c=bad / c=known /; s/^ //; s/ $//')
+                bad=0
+                case " $form " in *=bad*) bad=1 ;; esac
+            fi
+        fi
+        rm -f "$W/product/lmxk.c" "$W/product/lmxk" "$W/product/lmxk.lmx"
+    fi ;;
+esac
 if [ -n "$isaid" ]; then notes=$(printf '%s' "$notes" | sed 's/ g\{0,1\}[ci]\.out:exit3//g'); fi
 # the words of a refusal belong to the shape: the reduction keeps the same refusal, not any refusal
 shape "$form$notes${isaid:+ irefused=$isaid}"
 refused=$(sed -n 's/^j [0-9]* - REFUSED //p' "$D/j.raw" | head -n 1 | cut -c1-120)
 [ -z "$notes" ] || bad=1
 if [ "$bad" = 0 ]; then
-    verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
+    verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${known:+ known=$known}${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
     if [ "${FUZZ_KEEP:-0}" = 0 ] && [ -z "${FUZZ_GIVEN:-}" ]; then
         mv "$D/verdict" "$OUT/$SEED.verdict" && rm -rf "$D" && mkdir -p "$D" && mv "$OUT/$SEED.verdict" "$D/verdict"
     fi

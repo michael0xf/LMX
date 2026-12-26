@@ -61,6 +61,7 @@ MixEdits:
             rows :@c.cJSON log\rows(doc)
             first :@c.cJSON rows\child
             row :@c.cJSON first\prev
+            MixHistory.stack\commit(doc peer target)
             if: target != 0
                 c.cJSON_AddBoolToObject(target "spent" 1)
             else:
@@ -91,7 +92,7 @@ MixEdits:
                 if: p = first
                     break
                 p := p\prev
-            return: 0
+            return: MixHistory.stackTop\find(doc peer redo)
     # Project the original half-open range through the following splices.
     # Insertions on the two outer edges belong to the neighbouring text.
     # If someone wrote inside the range preserve the union for comparison.
@@ -156,10 +157,14 @@ MixEdits:
                 if: redo
                     return: MixWire.error\make("nothingToRedo" doc\revision)
                 return: MixWire.error\make("nothingToUndo" doc\revision)
+            if: MixWire.field\get(target "revision") = 0
+                return: MixWire.error\make("historyUnavailable" doc\revision)
             span :[2]int
             span[0] := MixWire.number\read(target "beginByte" 0)
             span[1] := span[0] + bytes\count(target "after")
-            conflict :int range\follow(target\next @span[0])
+            conflict :int MixHistory.span\project(doc MixWire.number\read(target "revision" -1) @span[0])
+            if: conflict < 0
+                return: MixWire.error\make("historyUnavailable" doc\revision)
             source :[32769]char
             starts :[4097]int
             size :int MixTextFlow.source\load(doc @source[0] @starts[0])

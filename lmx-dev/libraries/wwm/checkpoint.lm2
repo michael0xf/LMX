@@ -34,6 +34,12 @@ MixCheckpoint:
             return: Policy\durable != 0
     finish:
         close:
+            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\scratch))
+            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\current))
+            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\pending))
+            MixHistory\State\scratch := 0
+            MixHistory\State\current := 0
+            MixHistory\State\pending := 0
             c.free(Policy\durable)
             Policy\durable := 0
             Policy\delta := 0
@@ -50,9 +56,43 @@ MixCheckpoint:
             c.cJSON_Delete(row)
             if: payload = 0
                 return: 0
+            # Keep one logical row per document even for a large text,
+            # inline images, history or receipt. Publish the blob before
+            # the authenticated checkpoint record carrying its reference.
+            if: c.strlen(payload) > 150000U
+                ref :@char MixHistory.blob\put(payload)
+                c.cJSON_free(payload)
+                if: ref = 0
+                    return: 0
+                link :@c.cJSON c.cJSON_CreateObject()
+                saved :int link != 0 && c.cJSON_AddStringToObject(link "blob" ref) != 0 && MixHistory.snapshot\remember(ref 1)
+                c.free(ref)
+                if: saved = 0
+                    c.cJSON_Delete(link)
+                    return: 0
+                payload := c.cJSON_PrintUnformatted(link)
+                c.cJSON_Delete(link)
+                if: payload = 0
+                    return: 0
             result :int MixJournal.io\write(payload)
             c.cJSON_free(payload)
             return: result
+    input:
+        return: @c.cJSON
+        read:
+            row :@c.cJSON MixJournal.input\read()
+            if: row = 0 || MixWire.field\get(row "blob") = 0
+                return: row
+            ref :@char MixWire.string\read(row "blob")
+            raw :@char 0
+            if: ref != 0 && MixHistory.snapshot\remember(ref 0)
+                raw := MixHistory.blob\get(ref)
+            c.cJSON_Delete(row)
+            if: raw = 0
+                return: 0
+            row := MessageValues.raw\object(raw)
+            c.free(raw)
+            return: row
     # Oldest first, so every document has an earlier parent. Keep the
     # original order for services attached in more than one location.
     index:
@@ -104,11 +144,10 @@ MixCheckpoint:
                 return: output\write(row 0)
             if: doc\textPages && (c.cJSON_AddStringToObject(row "profile" "lmx") = 0 || c.cJSON_AddNumberToObject(row "pageBytes" doc\textPages) = 0)
                 return: output\write(row 0)
-            if: doc\collaboration != 0
-                meta :@c.cJSON c.cJSON_Duplicate((cast: (@c.cJSON) doc\collaboration) 1)
-                if: meta = 0 || c.cJSON_AddItemToObject(row "collaboration" meta) = 0
-                    c.cJSON_Delete(meta)
-                    return: output\write(row 0)
+            if: MixHistory.archive\save(doc) = 0
+                return: output\write(row 0)
+            if: doc\collaboration != 0 && c.cJSON_AddItemReferenceToObject(row "collaboration" (cast: (@c.cJSON) doc\collaboration)) = 0
+                return: output\write(row 0)
             cells :@c.cJSON c.cJSON_AddArrayToObject(row "cells")
             if: cells = 0
                 return: output\write(row 0)
@@ -177,22 +216,6 @@ MixCheckpoint:
                 if: here\parent != 0 || (cast: (@) here) = s\root
                     if: first = 0 || here\healthy = 0 || here\published != here\revision
                         return: 0
-                    # One vault record is limited to 500000 bytes. Leave
-                    # room for the escaped cells too. If the full history
-                    # has outgrown one record, retain the committed log
-                    # and defer compaction before opening a generation.
-                    if: here\collaboration != 0
-                        # Two hex digits per byte. Avoid serializing megabytes
-                        # just to find that this generation must be deferred.
-                        if: MixImages.space\used((cast: (@c.cJSON) here\collaboration)) > 100000
-                            Policy\delta := 0
-                            return: 1
-                        packed :@char c.cJSON_PrintUnformatted((cast: (@c.cJSON) here\collaboration))
-                        tooLarge :int packed = 0 || c.strlen(packed) > 200000U
-                        c.cJSON_free(packed)
-                        if: tooLarge
-                            Policy\delta := 0
-                            return: 1
                     first -= 1
                     docs[first] := (cast: (@) here)
                 here := here\older
@@ -314,7 +337,7 @@ MixCheckpoint:
             doc\published := rev
             meta :@c.cJSON MixWire.field\get(row "collaboration")
             if: meta != 0
-                if: c.cJSON_IsObject(meta) = 0 || doc\textPages = 0
+                if: c.cJSON_IsObject(meta) = 0 || (doc\textPages = 0 && n != 0)
                     return: 0
                 doc\collaboration := (cast: (@) c.cJSON_Duplicate(meta 1))
                 if: doc\collaboration = 0
@@ -400,7 +423,7 @@ MixCheckpoint:
                 i += 1
             i := 0
             while: i < length
-                row :@c.cJSON MixJournal.input\read()
+                row :@c.cJSON input\read()
                 if: row = 0
                     return: 0
                 ok :int 0

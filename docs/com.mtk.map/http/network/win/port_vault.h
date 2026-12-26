@@ -5,14 +5,14 @@
 #include <stdint.h>
 
 /* One MixVault instance. Slots 0/1 hold private directories and the
-   non-inheritable writer locks. Slots 2/3 are the log and marker. */
+   non-inheritable writer locks. Slots 2/3 are the log and marker, 4 is an immutable page. */
 typedef struct {
     WCHAR path[MAX_PATH];
     MixPinDir *pin;
     HANDLE lock;
 } VaultDir;
 static VaultDir mv_dirs[2];
-static HANDLE mv_files[4];
+static HANDLE mv_files[5];
 
 static size_t mv_length(const char *p,size_t n) {
     size_t i=0;
@@ -81,7 +81,7 @@ static int mv_absent(int dir,const char *name) {
            GetLastError()==ERROR_FILE_NOT_FOUND;
 }
 static int mv_open(int dir,const char *name,int create,int length) {
-    int fd=dir?2:3;
+    int fd=dir?(strlen(name)==58?4:2):3;
     if (mv_files[fd]) return -1;
     HANDLE h=mv_handle(dir,name,(dir||create)?GENERIC_WRITE:0,0,create?CREATE_NEW:OPEN_EXISTING);
     if (!h) return -1;

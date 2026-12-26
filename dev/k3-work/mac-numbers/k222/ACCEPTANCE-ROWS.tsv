@@ -1,0 +1,4 @@
+model_path_local	model_path_local.lm2	ModelPathLocal\run	0	a local pointer to a Model named by a path
+include_alias	include_alias.lm2	IncludeAlias\run	0	the typedef of an alias of an included file
+include_package_system	include_package_system.lm2	IncludePackageSystem\run	0	packages: seenpack; what a package includes sees the kernel names
+package_deep_row	package_deep_row.lm2	PackageDeepRow\turn	0	packages: deeppack; a method two groups deep in a package is bound

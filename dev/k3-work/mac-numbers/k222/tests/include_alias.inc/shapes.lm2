@@ -1,0 +1,15 @@
+Alias:
+    Writer :: @Shape
+    Shape:
+        n :int
+        return: int
+    double:
+        n :int
+        return: int
+        run:
+            return: n + n
+    use:
+        return: int
+        run:
+            f :@Writer (cast: (@Writer) (cast: (@) @(Alias\double\run)))
+            return: f(21) - 42

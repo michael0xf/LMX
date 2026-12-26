@@ -1,0 +1,27 @@
+# A method two groups deep in a package's module has its native at the start: the interpreted method that is asked by a letter calls it.
+Heard:
+    got :int 0
+    answer:
+        n :int
+        note:
+            Heard\got := n
+PackageDeepRow:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        PackageDeepRow\turns := PackageDeepRow\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PackageDeepRow\turns = 1
+            post:
+                ask:
+                    me\deeppack\M\turn\apply(41)
+                answer:
+                    Heard\answer\note
+        if: PackageDeepRow\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\got != 42
+            return: 2
+        return: (cast: (int) (arena\waits != 0))
+end: PackageDeepRow

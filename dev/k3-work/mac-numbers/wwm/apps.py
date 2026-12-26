@@ -52,3 +52,30 @@ mkdir "$out/src/wwm" && cp "$lib/wwm/"*.lm2 "$out/src/wwm/"
     '''sed 's/^    packages: modules$/& door crypto/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
 ''', '''sed 's/^    packages: modules$/& door crypto wwm/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
 ''')])
+
+# the Windows builds join parts of wwm into one folder (and take transport.lm2 as peer): their copies go back to the joined form, `file.N\\x` -> `N.x`, no includes
+JOIN = r'''# the copies of wwm's files and of the programs that name it, in the joined form of this build: no include of a source, `MixWire.x` as one root package
+joined() {
+    for file in "$@"; do
+        sed -E -e '/^include: "[A-Za-z_]*\.lm2"$/d' \
+            -e 's/(@?)([a-z]+)\.(Mix[A-Za-z]*|MapDocumentMessage)\\/\1\3./g' \
+            -e 's/@([a-z]+)\.(Mix[A-Za-z]*|MapDocumentMessage)/@\2/g' \
+            "$file" >"$file.joined" && mv "$file.joined" "$file" || exit 2
+    done
+}
+'''
+edit("docs/com.mtk.map/http/network/win/build.sh", [(
+    '''cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
+''', '''cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
+''' + JOIN + '''joined "$modules/"*.lm2
+''')])
+edit("docs/com.mtk.map/http/network/win/owners.sh", [(
+    '''    modules=$(cd "$src" && for file in *.lm2; do [ "$file" = program.lm2 ] || echo "$file"; done)
+''', JOIN + '''    joined "$src/"*.lm2
+    modules=$(cd "$src" && for file in *.lm2; do [ "$file" = program.lm2 ] || echo "$file"; done)
+''')])
+
+# the kernel's test of the catalogue reads wwm.lm2 as it stands: without its wrapper the roots are the file's own
+edit("lmx-dev/kernel-3/tests/package_rows.lm2", [(
+    'PackageRows\\found\\row(sink\\bytes 0U "wwm") = 0U',
+    'PackageRows\\found\\row(sink\\bytes 0U "start") = 0U')])

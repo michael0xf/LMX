@@ -1,0 +1,2 @@
+file	line	phrase	proposal	line text	near
+docs/spec/validation/grouping_review_20261124.json	11	parentheses	in square brackets	"graph": "The grouper consumes a clean graph and does not see parentheses or source-origin flags. References retain identity and actual parent.",	same paragraph

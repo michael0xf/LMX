@@ -43,6 +43,9 @@ EDITS = [
      '                if: arena\\interpreted = 1\n                    arena\\system_end := state\\system_end\n                Memory\\address\\free(state\\structured)\n                # the one cleaning of every way out of the run (the only return after the state is made is the one below): the pairs that\n                # kept made (each a cell and a frame, read only through state\\codes of this run), the array of the codes, the cells that bound\n                # keeps, and the value of supplied\n                pieces :size_t 0U\n                while: pieces < state\\codes_count\n                    Memory\\address\\free(state\\codes[pieces])\n                    pieces := pieces + 1U\n                Memory\\address\\free(state\\codes)\n                Memory\\address\\free(state\\bound_cells)\n                Memory\\address\\free(state\\supplied)\n                # the table of asked calls (made lazily by a call with faults, `state\\asked_calls`, 768 pointers, zeroed when made): one per run, never freed before\n                Memory\\address\\free(state\\asked_calls)\n                Memory\\address\\free(state)\n'),
 ]
 
+# the line that frees state\structured, in R10's pair: present in kernel 221 on main, absent once its field is gone (see main)
+STRUCTURED_FREE = "                Memory\\address\\free(state\\structured)\n"
+
 # the rows of 222 are installed in the tests of the copy (kernel-3/tests), beside the kernel; the acceptance table takes them by its own lines
 ROWS = [
     ("rows/r10_row1_piece_twice.lm2", "r10_row1_piece_twice.lm2"),
@@ -62,6 +65,12 @@ def main():
     for row, n, name, old, new in EDITS:
         if name not in texts:
             texts[name] = (kernel / name).read_text(encoding="utf-8")
+        if row == "R10" and STRUCTURED_FREE not in texts[name]:
+            # the field state\structured is gone from this kernel (its owner removed it in a merge, and its free went with it): the same pair
+            # without that line, so the cleaning does not free a field that is not there
+            old = old.replace(STRUCTURED_FREE, "", 1)
+            new = new.replace(STRUCTURED_FREE, "", 1)
+            print("R10: this kernel has no free of state\\structured; the pair without that line")
         count = texts[name].count(old)
         if count != 1:
             print(f"REFUSED {row} #{n} {name}: the old text occurs {count} times; nothing written", file=sys.stderr)

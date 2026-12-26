@@ -1,0 +1,4 @@
+# EXPORTS-HEAD (finder, 25 Dec 2026): exported methods at HEAD main, lmx-dev/kernel-3/kernel/*.lm2.
+# Mark: a method is exported when its group head is the word `external` at the top level of a unit (l1_emit_fn.lm2:298-310 exported_by; the head test is L1Headers\heads\same(... "external" 8U) at l1_emit_fn.lm2:306).
+exported method	file:line	quoted
+(none)	-	-

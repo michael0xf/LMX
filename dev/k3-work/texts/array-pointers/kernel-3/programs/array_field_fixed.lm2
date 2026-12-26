@@ -1,0 +1,30 @@
+# a fixed Array field takes a dynamic one of its length, by both ways
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Writer:
+    b :@Box
+    return: int
+    same:
+        x :[]int [7 8 9]
+        b\fixed := x
+        return: b\fixed[2] * 10
+ArrayFieldFixed:
+    return: int
+    run:
+        s :int Writer\same(@Box)
+        y :[]int [6 8 5]
+        Box\fixed := y
+        if: Whole\kept() = 0
+            return: 90
+        return: s + Box\fixed[1]
+end: ArrayFieldFixed

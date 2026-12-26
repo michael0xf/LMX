@@ -1,0 +1,15 @@
+array_local_assigned	../programs/array_local_assigned.lm2	ArrayLocalAssigned\run	88	a local Array takes a longer one and its length
+array_field_assigned	../programs/array_field_assigned.lm2	ArrayFieldAssigned\run	158	`S\xs := x`: the elements and the length; the fields beside it stay (222 wrote the address of x over the header, in silence)
+array_field_behind	../programs/array_field_behind.lm2	ArrayFieldBehind\run	158	`p\xs := x` of a longer Array: 222 wrote past the end and kept the length
+array_field_fixed	../programs/array_field_fixed.lm2	ArrayFieldFixed\run	98	a fixed Array field takes a dynamic one of its length, by both ways
+array_field_of_field	../programs/array_field_of_field.lm2	ArrayFieldOfField\run	13	a field into a field, and a field into a local
+array_pointer_field	../programs/array_pointer_field.lm2	ArrayPointerField\run	56	`units :@[]int`: `S\units := @a`, an element, a store through it, its length
+array_pointer_stored	../programs/array_pointer_stored.lm2	ArrayPointerStored\run	56	`p\units := with`: the ADDRESS is stored (222 copied the elements over the pointer)
+array_pointer_copied	../programs/array_pointer_copied.lm2	ArrayPointerCopied\run	89	an Array value into such a field: its elements go into the Array it points to
+array_pointer_view	../programs/array_pointer_view.lm2	ArrayPointerView\run	65	`u :@[]int S\units`, `u := S\units`, and the field as an actual
+array_text_field	../programs/array_text_field.lm2	ArrayTextField\run	37	`text :[]char ""` takes a text (Mix, values.lmx)
+array_elements_declared	../programs/array_elements_declared.lm2	ArrayElementsDeclared\run	refused:11	`u :@[]double @a` of an Array of int: refused, both TYPEs told (222 read foreign bytes)
+array_elements_assigned	../programs/array_elements_assigned.lm2	ArrayElementsAssigned\run	refused:11	the same by an assignment
+array_elements_actual	../programs/array_elements_actual.lm2	ArrayElementsActual\run	refused:11	the same as an actual
+array_field_value	../programs/array_field_value.lm2	ArrayFieldValue\run	131	the value of an Array field: declared from it, given as an actual, answered by a method; behind a pointer too (222 read the first word of its header as an address)
+interpreter_array_pointers	interpreter_array_pointers.lm2	InterpreterArrayPointers\run	0	those that run, in the interpreter

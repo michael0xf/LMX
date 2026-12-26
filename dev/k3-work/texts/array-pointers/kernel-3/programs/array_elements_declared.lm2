@@ -1,0 +1,8 @@
+# `u :@[]double @a` of an Array of int: refused, both TYPEs told (222 read foreign bytes)
+ArrayElementsDeclared:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        u :@[]double @a
+        return: (cast: (int) u[1])
+end: ArrayElementsDeclared

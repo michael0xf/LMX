@@ -1,0 +1,28 @@
+# `u :@[]int S\units`, `u := S\units`, and the field as an actual
+Box:
+    before :int 71
+    xs :[]int [1 2 3]
+    after :int 77
+    fixed :[3]int [1 2 3]
+    last :int 78
+    units :@[]int 0
+    end_mark :int 79
+Whole:
+    return: int
+    kept:
+        return: Box\before = 71 && Box\after = 77 && Box\last = 78 && Box\end_mark = 79
+Taker:
+    with :@[]int
+    return: int
+    first:
+        return: with[0]
+ArrayPointerView:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        Box\units := @a
+        u :@[]int Box\units
+        w :@[]int 0
+        w := Box\units
+        return: u[2] * 10 + w[1] + Taker\first(Box\units) - 4
+end: ArrayPointerView

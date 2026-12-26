@@ -95,3 +95,9 @@ Apply first `../nested-rows/apply.py`, then `apply.py`. The row of nested-rows i
 1. A method that ONLY a field names had no machine code: nothing put it on the work list, and the field kept its node. Called by the path it was reached (the call names it), but an address read out of the field and called elsewhere would have jumped into the graph. Now each method written in a field of the program is translated (unit.lm2).
 2. An address of a signature is asked for when it is READ into a place (`NativeRows\address_to_ref\sent`), for a call through a variable has no test of its own. Inside the functions of the program two comparisons; outside, the arena.
 A bare `@` read into a variable cannot be called in LMX, so it is not asked; given to C it may still be a node where the program has no code of the method.
+
+## Over kernel 220 (700447ced0), 26 December, 01:45
+
+RP33 over 219 gave equal generations and three reds, mine: executor, service_text, parser_service. A field of a method in an `immutable` owner had been written as the name of its function while it stayed a declaration; as a record it was printed as a NUMBER, the address in the translator's own process. It is written by the name again (row field_signed_fixed 99), and the three pass.
+On 220 every line was found. Two things of 220 it had to learn: the one resolver of names (`lexical`) for the signature and its alias; the translator's one list of what it may call (`NativeRows\address_to_int`, `\address_to_ref` added). A helper counts as written only when it is whole: a first try that was refused had left a call to nothing.
+By a kernel of one step 14 compiled rows are right. The whole table on macOS, both shares over 220: running.

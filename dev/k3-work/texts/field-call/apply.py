@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER: a method called through a field that holds its address (over 7c4fa9e4ae, kernel 219; after ../nested-rows/apply.py). Exact lines; each edit must be found the said number of times.
+# apply.py KERNELFOLDER: a method called through a field that holds its address (over 700447ced0, kernel 220; after ../nested-rows/apply.py). Exact lines; each edit must be found the said number of times.
 import sys
 D=sys.argv[1]+'/'
 def edit(f,pairs):
@@ -42,7 +42,8 @@ edit('builder.lm2',[
                     method_type := Types\\arena_to_ref_lmx\\pointer(arena)
                 else:
                     if: reached != 0
-                        signature :@KernelLmx Builder\\arena_level_name_to_ref_lmx\\upward(arena structure word)
+                        told_signature :int 0
+                        signature :@KernelLmx Builder\\arena_level_name_told_to_ref_lmx\\lexical(arena structure at 0 1 word @told_signature)
                         if: signature = 0
                             signature := Builder\\arena_level_name_to_ref_lmx\\signed(arena structure word)
                         if: signature != 0 && signature != reached && Builder\\arena_level_name_to_ref_lmx\\answers(arena signature 0) != 0
@@ -306,8 +307,6 @@ edit('walk.lm2',[
                     state\\field_inputs := (cast: (@size_t) counts)
                     state\\field_room := room
                 number@ := state\\field_count
-                state\\field_methods[state\\field_count] := (cast: (@) method)
-                state\\field_count := state\\field_count + 1U
                 group :@KernelLmx Walk\\method_group_to_ref_lmx\\of(state method)
                 module :@KernelLmx group
                 while: module != 0 && module\\parent != 0 && Walk\\arena_rooted_to_int\\module_level(arena module) = 0
@@ -417,6 +416,9 @@ edit('walk.lm2',[
                 state\\piece_texts[state\\piece_count] := (cast: (@) sink)
                 state\\piece_modules[state\\piece_count] := (cast: (@) module)
                 state\\piece_count := state\\piece_count + 1U
+                # only a helper that is written whole counts as written
+                state\\field_methods[state\\field_count] := (cast: (@) method)
+                state\\field_count := state\\field_count + 1U
                 return: 0
         ---
         state_entry_to_int:
@@ -820,7 +822,10 @@ edit('builder.lm2',[('''            # as only, at level and then at every level 
                                     path :@KernelLmx (cast: (@KernelLmx) first@)
                                     first := (cast: (@@) path\\storage)
                                     count := length(path)
-                                met :@KernelLmx Builder\\arena_level_name_to_ref_lmx\\upward(arena here Names\\arena_slot\\lookup(arena first))
+                                told_met :int 0
+                                met :@KernelLmx Builder\\arena_level_name_told_to_ref_lmx\\lexical(arena here line 0 1 Names\\arena_slot\\lookup(arena first) @told_met)
+                                if: told_met != 1
+                                    return: 0
                                 step :size_t 1U
                                 while: met != 0 && step < count
                                     met := Builder\\arena_level_name_to_ref_lmx\\only(arena met Names\\arena_slot\\lookup(arena first + step))
@@ -995,4 +1000,33 @@ edit('interpreter.lm2',[('''                        if: Arena\\arena_address\\he
                             if: its_method != 0
                                 return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state its_method actuals labels)
                             return: NativeRows\\state_group_address_holder_to_int\\signed(state labels aimed_method actuals)
+''')])
+# a field of a method in a `const` or `immutable` owner is fixed by the program: its value is written as the name of the function, as it was while the field stayed a declaration
+edit('walk.lm2',[('''                constant_name :@KernelLmx 0
+                constant_head :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(arena place @constant_name)
+''','''                fixed_method :@KernelLmx 0
+                if: Printer\\arena_place\\field(arena place) = Printer\\field\\record
+                    fixed_method := NativeRows\\arena_address_to_ref_lmx\\declared(arena place@)
+                if: fixed_method != 0
+                    kept_fixed :@KernelLmx state\\callee
+                    state\\callee := fixed_method
+                    if: LowerOut\\text_word_to_int\\add(text "(@") != 0 || Walk\\state_text_to_int\\method_address(state text) != 0 || LowerOut\\text_char_to_int\\put(text ')') != 0
+                        return: 2
+                    state\\callee := kept_fixed
+                    return: 1
+                constant_name :@KernelLmx 0
+                constant_head :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(arena place @constant_name)
+''')])
+# the translator writes calls into the two groups that ask an address: they stand in its one list (kernel 220)
+edit('walk.lm2',[('''                if: at = 9U
+                    return: "Thread\\\\raised_to_int"
+                return: 0
+''','''                if: at = 9U
+                    return: "Thread\\\\raised_to_int"
+                # an address that a field holds is asked for before it is called (kernel/native_rows.lm2)
+                if: at = 10U
+                    return: "NativeRows\\\\address_to_int"
+                if: at = 11U
+                    return: "NativeRows\\\\address_to_ref"
+                return: 0
 ''')])

@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER: the row of machine code of a method in a group inside a group is bound (over 7c4fa9e4ae, kernel 219). Exact lines; each edit must be found the said number of times.
+# apply.py KERNELFOLDER: the row of machine code of a method in a group inside a group is bound (over 700447ced0, kernel 220). Exact lines; each edit must be found the said number of times.
 import sys
 D=sys.argv[1]+'/'
 def edit(f,pairs):

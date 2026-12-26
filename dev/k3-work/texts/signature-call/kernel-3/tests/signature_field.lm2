@@ -1,0 +1,17 @@
+# a field whose TYPE is a signature written under its alias, `S :: (int: a b; return: int)`: called with the labels of the signature
+SumSignature :: (int: a b; return: int)
+
+SumContext:
+    int: lhs rhs
+    return: int
+    sum:
+        return: lhs * 10 + rhs
+
+Holder:
+    f :@SumSignature @(SumContext\sum)
+SignatureField:
+    import: @layout
+    return: int
+    run:
+        return: Holder\f(b := 3, a := 2)
+end: SignatureField

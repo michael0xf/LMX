@@ -1,0 +1,3 @@
+signature_field	signature_field.lm2	SignatureField\run	23	a field whose TYPE is a signature written under its alias, `S :: (int: a b; return: int)`: called with the labels of the signature
+signature_field_changed	signature_field_changed.lm2	SignatureFieldChanged\run	34	another method of the same signature stored into it; by the name of the Structure and behind a pointer; labels and positions
+interpreter_signature_field	interpreter_signature_field.lm2	InterpreterSignatureField\run	0	three programs of the same, in the interpreter

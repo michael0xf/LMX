@@ -1,0 +1,26 @@
+# another method of the same signature stored into it; by the name of the Structure and behind a pointer; labels and positions
+SumSignature :: (int: a b; return: int)
+
+SumContext:
+    int: lhs rhs
+    return: int
+    sum:
+        return: lhs * 10 + rhs
+
+Difference:
+    int: from what
+    return: int
+    of:
+        return: from - what
+
+Holder:
+    f :@SumSignature @(SumContext\sum)
+SignatureFieldChanged:
+    import: @layout
+    return: int
+    run:
+        first :int Holder\f(b := 3, a := 2)
+        Holder\f := @(Difference\of)
+        p :@Holder @Holder
+        return: first + p\f(b := 3, a := 9) + Holder\f(9 4)
+end: SignatureFieldChanged

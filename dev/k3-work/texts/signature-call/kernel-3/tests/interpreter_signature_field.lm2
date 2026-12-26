@@ -1,0 +1,53 @@
+include: "<stddef.h>"
+
+# A CALL THROUGH A PLACE WHOSE TYPE IS A SIGNATURE UNDER ITS ALIAS, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterSignatureField:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: a field
+        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs5:\n    return: int\n    run:\n        return: Holder\\f(b := 3, a := 2)\n" 23U) = 0
+            wrong := wrong + 1
+            c.printf("0: a field\n")
+        # 1: another method in it, and behind a pointer
+        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nDifference:\n    int: from what\n    return: int\n    of:\n        return: from - what\n\nHolder:\n    f :@SumSignature @(SumContext\\sum)\nZs9:\n    return: int\n    run:\n        first :int Holder\\f(b := 3, a := 2)\n        Holder\\f := @(Difference\\of)\n        p :@Holder @Holder\n        return: first + p\\f(b := 3, a := 9) + Holder\\f(9 4)\n" 34U) = 0
+            wrong := wrong + 2
+            c.printf("1: another method in it, and behind a pointer\n")
+        # 2: an input of the own group of the method
+        if: InterpreterSignatureField\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs * 10 + rhs\n\nZs3:\n    sumPtr :@SumSignature @(SumContext\\sum)\n    return: int\n    run:\n        return: sumPtr(b := 3, a := 2)\n" 23U) = 0
+            wrong := wrong + 4
+            c.printf("2: an input of the own group of the method\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterSignatureField

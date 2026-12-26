@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER (26 December 2026, mac-sonnet; over 222 and the Array shares of texts). walk.lm2, interpreter.lm2. NOT PROVEN yet.
+# apply.py KERNELFOLDER (26 December 2026, mac-sonnet; over 222 and the Array shares of texts). walk.lm2, interpreter.lm2.
 # `length(F[0])` and `length(@(F[0]))`, where the element is a Structure, and `length(@Def)`, `length(@(Def\bump))`, where a method stands under `@`
 # (finds of cloud-fable-3, FINDS-RULES 17; LMX_semantics :119-124, :524, grammar :30, :363, :459, :745): the element is what the cell holds, and
 # a Structure under `@`, a method too, is its node of the graph.

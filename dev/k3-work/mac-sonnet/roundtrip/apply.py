@@ -62,4 +62,63 @@ lay('writer.lm2', '''        arena_node_list_to_ref_sign:
         arena_node_list_to_ref_sign:
             arena :@KernelArena
 ''')
+# FINDS 8.11: the body of a declaration written without brackets: the declaration has already broken the line and stands one level in, so the group's first
+# cell needs no break of its own and its cells stand at that level, not one deeper (a second break left an empty line, which closes the declaration)
+lay('writer.lm2', '''                kind :int Printer\\arena_place\\field(state\\page\\arena cells + at)
+                # the marks of a string are not written: the last cell written may stand before them
+''', '''                kind :int Printer\\arena_place\\field(state\\page\\arena cells + at)
+                deeper :size_t form\\column + 4U
+                stands :int 0
+                if: (form\\flags & Writer\\flag\\unbracketed) != 0
+                    deeper := form\\column
+                    if: at = 0U
+                        stands := 1
+                # the marks of a string are not written: the last cell written may stand before them
+''')
+lay('writer.lm2', '''                    form\\comma := 0
+                    Printer\\state_column\\newline(state\\page form\\column + 4U)
+                    return
+                if: kind = Printer\\field\\skip
+                    # a skip brings the separator that makes it on its own line: none is waited for before the next cell
+                    form\\comma := 2
+                    Printer\\state_column\\newline(state\\page form\\column + 4U)
+                    return
+                Printer\\state_column\\newline(state\\page form\\column + 4U)
+''', '''                    form\\comma := 0
+                    if: stands = 0
+                        Printer\\state_column\\newline(state\\page deeper)
+                    return
+                if: kind = Printer\\field\\skip
+                    # a skip brings the separator that makes it on its own line: none is waited for before the next cell
+                    form\\comma := 2
+                    if: stands = 0
+                        Printer\\state_column\\newline(state\\page deeper)
+                    return
+                if: stands = 0
+                    Printer\\state_column\\newline(state\\page deeper)
+''')
+# FINDS 8.7: a comment separates nothing; where only comments stand before a line that begins with a sign, no comma is written (it made an empty position);
+# with an item before them, the comma keeps the sign from joining it
+lay('writer.lm2', '''                if: Printer\\arena_place\\field(arena cells + (at - 1U)) = Printer\\field\\skip || Writer\\arena_slot_list_to_int_side\\test(arena cells + (at - 1U) state\\signs 1U) != 0
+                    return
+                Printer\\state_word\\write(state\\page ",")
+''', '''                back :size_t at
+                while: back != 0U && Printer\\arena_place\\field(arena cells + (back - 1U)) = Printer\\field\\comment
+                    back := back - 1U
+                if: back = 0U
+                    return
+                if: Printer\\arena_place\\field(arena cells + (back - 1U)) = Printer\\field\\skip || Writer\\arena_slot_list_to_int_side\\test(arena cells + (back - 1U) state\\signs 1U) != 0
+                    return
+                Printer\\state_word\\write(state\\page ",")
+''')
+# FINDS 8.4: a head that begins with a square (`[]a:`) is written with its colon under another head too
+lay('writer.lm2', '''                if: Printer\\arena_place\\field(arena parts) = Printer\\field\\group
+                    return: 1
+''', '''                if: Printer\\arena_place\\field(arena parts) = Printer\\field\\group || Printer\\arena_place\\field(arena parts) = Printer\\field\\square
+                    return: 1
+''')
+# FINDS 8.5: the steps of a TYPE path are atoms `\`; a value that begins with `\` is no step, so the body below does not move to the value's line
+lay('writer.lm2', '''                while: at + 1U < length(list) && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "\\\\") != 0
+''', '''                while: at + 1U < length(list) && Printer\\arena_place\\field(arena cells + at) = Printer\\field\\atom && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "\\\\") != 0
+''')
 print('roundtrip laid')

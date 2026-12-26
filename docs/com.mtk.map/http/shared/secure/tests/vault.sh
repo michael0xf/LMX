@@ -13,7 +13,11 @@ trap 'exit 1' INT TERM HUP
 # Each checkpoint must actually fire or the parent refuses the test.
 awk '
 function point(n) { print "            MixVaultTest.point\\stop(" n ")" }
-/^            if: c.mv_sync\(State\\file\) != 0$/ { point(1) }
+/^            if: State\\staging = 0 && c.mv_sync\(State\\file\) != 0$/ { point(1) }
+/^            State\\file := c.mv_open\(State\\data target/ { point(7) }
+/^            if: c.mv_sync\(State\\file\) != 0 \|\| c.mv_sync_dir/ { point(8) }
+/^            if: marker\\publish\(\) = 0$/ { point(9) }
+/^            removed :int c.mv_discard/ { point(10) }
 /^            if: chain\\advance\(n\)/ { point(2) }
 /^            ok :int bytes\\write\(fd buf length\) && c.mv_sync\(fd\)/ {
     print "            wrote :int bytes\\write(fd buf length)"
@@ -36,7 +40,7 @@ sh "$dir/build.sh" "$tool" "$work/check" "$here/vault_program.lm2" \
         test "$(stat -c %a "$f")" = 600
     done
     test ! -e keys/vault.next
-    if LC_ALL=C grep -aEq 'owner-start|grant-steps|after-rename' keys/vault.head data/vault.log; then
+    if LC_ALL=C grep -aEq 'owner-start|grant-steps|after-rename|snapshot-first|snapshot-last' keys/vault.head data/vault.log; then
         echo "clear text on disk" >&2
         exit 1
     fi

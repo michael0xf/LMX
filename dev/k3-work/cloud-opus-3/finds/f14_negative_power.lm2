@@ -1,0 +1,8 @@
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            Held\good := (-2) ** k + 10
+Held\look\take(2)
+Held\good

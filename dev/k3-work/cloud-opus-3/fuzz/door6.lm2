@@ -1,0 +1,75 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<fcntl.h>"
+
+# DOOR 6 (cloud-opus-3, 26 December 2026): the generator of services (lmx-dev/libraries/service/generator). The variables and lines of door1.lm2. A text is a description of a service: it stands in
+# a file, service.source\read takes it or refuses it, and for one that is taken the sources of the service are written and read by the Reader.
+# BAD <number> emit <code> <words> | slow. What the generator says of a refusal on its error output is dropped.
+Door6:
+    import: @layout
+    import: service.*
+    text:
+        bytes :@char
+        size :size_t
+        number :ulonglong
+        counts :@size_t
+        return: int
+        passed:
+            counts[0] := counts[0] + 1U
+            path :[64]char
+            c.snprintf(@path[0] 64U "/tmp/co3-service-%d" (cast: (int) c.getpid()))
+            file :@ c.fopen(@path[0] "wb")
+            if: file = 0
+                return: 0
+            c.fwrite(bytes 1U size file)
+            c.fclose(file)
+            spec :@ServiceModel @(service\ServiceModel)
+            taken :int service.source\read(@path[0] spec)
+            answer :int 0
+            if: taken = 0
+                counts[1] := counts[1] + 1U
+                c.fflush(c.stdout)
+                kept :int c.dup(1)
+                into :int c.open(@path[0] c.O_RDWR | c.O_TRUNC)
+                c.dup2(into 1)
+                ServiceWriter\model\declarations(spec)
+                ServiceWriter\model\bindings(spec)
+                ServiceWriter\model\handler(spec)
+                ServiceWriter\model\response(spec)
+                ServiceWriter\model\application(spec)
+                c.fflush(c.stdout)
+                c.dup2(kept 1)
+                c.close(kept)
+                c.close(into)
+                written :size_t 0U
+                source :@char Platform\path_out_count\read(@path[0] @written)
+                if: Platform\name\environment("CO3_SHOW") != 0
+                    Platform\text_count\line(source written)
+                arena :@KernelArena Arena\chunk_size\create(4096U)
+                if: source != 0 && arena != 0 && Types\arena_to_int\start(arena) = 0
+                    refusal :@P0Document 0
+                    if: L1Graph\arena_bytes_count_refusal\read(arena source written @refusal) = 0 && refusal != 0
+                        answer := Door1\said\bad(number "emit" refusal\code refusal\message)
+                        Document\document\close(refusal)
+                Arena\arena\release(arena)
+                c.free(source)
+            service.model\close(spec)
+            c.unlink(@path[0])
+            return: answer
+    ---
+    judged:
+        bytes :@char
+        size :size_t
+        return: int
+        judged:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            c.alarm((cast: (uint) Spoil\word_or\number("CO3_SECONDS" 20ULL)))
+            answer :int Door6\text\passed(bytes size 0ULL counts)
+            c.free(counts)
+            return: answer
+    ---
+    return: int
+    run:
+        return: Round\door\run(@(Door6\text\passed) @(Door6\judged\judged))

@@ -47,6 +47,10 @@ Door4:
     turns:
         count :int
         run:
+            # the client of a service that runs elsewhere (door7.lm2) gives it the time instead of a turn
+            if: Platform\name\environment("CO3_PORT") != 0
+                c.usleep(100U)
+                return
             while: count > 0
                 http.loop\poll()
                 count := count - 1
@@ -71,6 +75,9 @@ Door4:
                 counts[status] := counts[status] + 1U
             else:
                 return: Door1\said\bad(number "answer" status "")
+            # an answer of /wwm that says the operation was done
+            if: c.strstr(got "ok\\\":true") != 0
+                counts[3] := counts[3] + 1U
             end :@char c.strstr(got "\r\n\r\n")
             if: end = 0
                 return: Door1\said\bad(number "answer" status "no end of the headers")
@@ -120,7 +127,10 @@ Door4:
             over :int 0
             if: size = 0U
                 c.shutdown(client c.SHUT_WR)
-            while: over = 0 && idle < 400
+            patience :int 400
+            if: Platform\name\environment("CO3_PORT") != 0
+                patience := 60000
+            while: over = 0 && idle < patience
                 moved :int 0
                 if: at < size
                     piece :size_t size - at

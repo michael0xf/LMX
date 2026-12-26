@@ -2,6 +2,7 @@
 # build.sh <door> [<out folder>]: translates one door with the kernel's tool and compiles it twice, plain and with the address and undefined sanitizers.
 #   <out>/<door>/plain   gcc -O1        <out>/<door>/asan   gcc -O1 -fsanitize=address,undefined over a kernel whose arena leaves poisoned bytes between its pieces
 # KERNEL: another kernel folder, a copy with a change, to check a cause on it; give it an out folder of its own, and the same OUT to run.sh, shrink.sh and grow.sh.
+# ONLY=plain: the plain program alone.
 # TOOL: the kernel's tool with lmx.c, lmx.lmx and lmx.build beside it. Exit: 0 both built; 2 not.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -19,6 +20,8 @@ case $DOOR in
     door3) PACKS='door mcp'; MODULES="$HERE/door3.lm2 $L/door/json/values.lm2"; CSOURCES="$V/cjson/cJSON.c -I$V/cjson" ;;
     door4) MODULES="$HERE/door4.lm2 $REPO/docs/com.mtk.map/http/app/http.lm2"; CSOURCES="$V/llhttp/src/api.c $V/llhttp/src/http.c $V/llhttp/src/llhttp.c $V/dyad/src/dyad.c -I$V/llhttp/include -I$V/dyad/src" ;;
     door5) MODULES="$HERE/door5.lm2 $REPO/docs/com.mtk.map/p0/native/text.lm2 $REPO/docs/com.mtk.map/http/address.lm2" ;;
+    door6) MODULES="$HERE/door6.lm2 $L/service/generator/model.lm2 $L/service/generator/emit.lm2"; CSOURCES="-I$V/sqlite3 -ldl" ;;
+    door7) PACKS='door'; MODULES="$HERE/door7.lm2 $HERE/door4.lm2 $REPO/docs/com.mtk.map/http/app/http.lm2 $L/door/json/values.lm2"; CSOURCES="$V/cjson/cJSON.c -I$V/cjson $V/llhttp/src/api.c $V/llhttp/src/http.c $V/llhttp/src/llhttp.c $V/dyad/src/dyad.c -I$V/llhttp/include -I$V/dyad/src" ;;
     *) echo "no such door: $DOOR" >&2; exit 2 ;;
 esac
 make_one() { # <variant> <kernel folder>
@@ -39,6 +42,7 @@ make_one() { # <variant> <kernel folder>
 mkdir -p "$OUT/$DOOR"; printf '#include <sys/resource.h>\ntypedef struct rlimit rlimit_t;\ntypedef struct rusage rusage_t;\n#include <netinet/in.h>\ntypedef struct sockaddr_in sockaddr_in_t;\n#ifdef __SANITIZE_ADDRESS__\nint __lsan_do_recoverable_leak_check(void);\n#else\n#define __lsan_do_recoverable_leak_check() 0\n#endif\n' > "$OUT/$DOOR/words.h"
 S="-pthread -D_GNU_SOURCE -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -g -w -include $OUT/$DOOR/words.h"
 ( make_one plain "$K" && gcc -O1 $S -o "$OUT/$DOOR/plain.d/lmx" "$OUT/$DOOR/plain.d/lmx.c" $CSOURCES -latomic -lm && echo "built plain" ) & A=$!
+[ "${ONLY:-}" = plain ] && { wait $A; exit $?; }
 ( rm -rf "$OUT/$DOOR/kernel.asan"; mkdir -p "$OUT/$DOOR/kernel.asan" && cp "$K"/*.lm2 "$OUT/$DOOR/kernel.asan/" && sh "$HERE/arena_gaps.sh" "$OUT/$DOOR/kernel.asan/arena.lm2" \
   && make_one asan "$OUT/$DOOR/kernel.asan" && gcc -O1 $S -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize=alignment -o "$OUT/$DOOR/asan.d/lmx" "$OUT/$DOOR/asan.d/lmx.c" $CSOURCES -latomic -lm && echo "built asan" ) & B=$!
 wait $A; a=$?; wait $B; b=$?

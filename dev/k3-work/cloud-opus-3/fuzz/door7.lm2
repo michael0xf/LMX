@@ -1,0 +1,139 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# DOOR 7 (cloud-opus-3, 26 December 2026): the service /wwm (lmx-dev/libraries/wwm), a program of its own that wwm.sh starts on the loopback. This program is its client: a number gives a whole
+# letter with the right key, length and TYPE, whose operation, fields and values are random and hostile; now and then the letter is spoiled as spoil.lm2 spoils a text. The answers are judged as in door4.lm2,
+# and an answer 200 is to be a letter with the id of the question that the Reader reads.
+#   CO3_PORT the port of the service     CO3_TOKEN its key      CO3_WRITE as in door1.lm2: the letter of CO3_FROM is written there and not sent
+# BAD <number> hang | answer | length | letter
+Door7:
+    import: @layout
+    # a list of words parted by bars, one of them by a number
+    chosen:
+        words :@char
+        seed :@ulonglong
+        out :@LowerText
+        put:
+            count :size_t 1U
+            at :@char words
+            while: at[0] != 0
+                if: at[0] = '|'
+                    count := count + 1U
+                at := at + 1
+            k :size_t Spoil\pick\below(seed count)
+            at := words
+            while: k != 0U
+                if: at[0] = '|'
+                    k := k - 1U
+                at := at + 1
+            while: at[0] != 0 && at[0] != '|'
+                LowerOut\text_char_to_int\put(out at[0])
+                at := at + 1
+    ---
+    value:
+        seed :@ulonglong
+        out :@LowerText
+        put:
+            if: Spoil\pick\below(seed 12U) = 0U
+                # a long text, or a long list
+                size :size_t Spoil\pick\length(seed 20000U)
+                list :int (cast: (int) Spoil\pick\below(seed 2U))
+                if: list != 0
+                    LowerOut\text_word_to_int\add(out "[\"b\"")
+                else:
+                    LowerOut\text_word_to_int\add(out "\"")
+                k :size_t 0U
+                while: k < size
+                    if: list != 0
+                        LowerOut\text_word_to_int\add(out ",\"b\"")
+                        k := k + 3U
+                    else:
+                        LowerOut\text_word_to_int\add(out "x")
+                    k := k + 1U
+                if: list != 0
+                    LowerOut\text_word_to_int\add(out "]")
+                else:
+                    LowerOut\text_word_to_int\add(out "\"")
+                return
+            Door7\chosen\put("0|0|1|1|2|3|5|-1|2147483647|-2147483648|4294967296|1.5|1e300|1e-9|true|false|null|\"\"|\"0\"|\"0\"|\"1\"|\"1.0\"|\"0.0.0.0.0.0\"|\"99999999999999999999\"|\"1..1\"|\"-1\"|\"c1\"|\"c1\"|\"c2\"|\"c3\"|\"c999999\"|\"left\"|\"right\"|\"lmx\"|\"a :int 1\\nb :int 2\"|\"a :int\"|\"x: (a ? b)\"|\"{b}\"|\"\\u0416\\ud83d\\ude00\"|\"r1\"|\"editor\"|\"reader\"|\"board\"|[]|[\"a\"]|[\"a :int 1\"]|[\"a\",\"b\",\"c\"]|[1,2]|[[\"x\"]]|[\"{b}\",\"\"]|{}|{\"a\":1}|{\"c1\":{\"c1\":[]}}" seed out)
+    ---
+    # the letter of a number
+    letter:
+        number :ulonglong
+        return: @LowerText
+        made:
+            seed :ulonglong number * 0xD1342543DE82EF95ULL + 5ULL
+            params :@LowerText LowerOut\to_ref_text\new()
+            LowerOut\text_word_to_int\add(params "{\"op\":\"")
+            Door7\chosen\put("create|create|create|open|open|open|open|edit|edit|edit|edit|edit|snapshot|snapshot|move|address|close|attach|detach|patch|undo|undo|redo|restore|replace|rename|reject|accept|invite|redeem|watch|version|setRole|resolve|propose|propose|importBegin|importChunk|importFinish|imagePut|imageGet|find|exportBegin|exportChunk|documents|fragment|branch|revisions|presence|node|members|receiptStatus|reserveReceipts|nothing" @seed params)
+            LowerOut\text_word_to_int\add(params "\"")
+            count :size_t Spoil\pick\below(@seed 7U)
+            # most letters carry what most operations ask for
+            if: Spoil\pick\below(@seed 3U) != 0U
+                Door7\chosen\put(",\"path\":\"0\"|,\"path\":\"1\"|,\"cursor\":\"c1\"|,\"cursor\":\"c2\"|,\"cursor\":\"c3\"|,\"cells\":[\"a\",\"b\"]|,\"profile\":\"lmx\",\"pageBytes\":1,\"text\":\"a :int 1\\nb :int 2\\nc :int 3\"" @seed params)
+            if: Spoil\pick\below(@seed 3U) != 0U
+                Door7\chosen\put(",\"baseRevision\":0|,\"baseRevision\":1|,\"baseRevision\":2|,\"position\":0|,\"position\":1|,\"baseRevision\":0,\"remove\":1|,\"baseRevision\":1,\"remove\":0" @seed params)
+            while: count != 0U
+                LowerOut\text_word_to_int\add(params ",\"")
+                Door7\chosen\put("beginByte|endByte|fromByte|atByte|peer|revision|baseRevision|before|after|title|cursor|cursor|cursor|caret|bytes|text|text|edits|cells|cells|cells|seen|path|path|offset|offset|from|proposalId|profile|name|remove|remove|position|position|bias|pageBytes|limit|scope|radius|owner|images|blocks|around|target|slot|slots|skip|since|query|primary|part|parts|offers|link|leave|layout|key|invitation|imageId|hex|docs|data|cursors|backward|author|at|role|id|_via|_route|_base|transfer|total|size" @seed params)
+                LowerOut\text_word_to_int\add(params "\":")
+                Door7\value\put(@seed params)
+                count := count - 1U
+            LowerOut\text_word_to_int\add(params "}")
+            if: Spoil\pick\below(@seed 10U) = 0U
+                params := Spoil\once\run(params @seed 3000U)
+            LowerOut\text_char_to_int\put(params (cast: (char) 0))
+            literal :@char MessageValues.literal\quote(params\bytes)
+            LowerOut\text_to_int\release(params)
+            made :@LowerText LowerOut\to_ref_text\new()
+            id :[96]char
+            c.snprintf(@id[0] 96U "message:\n    id: \"r%llu\"\n    expression:\n        wwm:\n            paramsJson: " number)
+            LowerOut\text_word_to_int\add(made @id[0])
+            LowerOut\text_word_to_int\add(made literal)
+            LowerOut\text_word_to_int\add(made "\n")
+            c.free(literal)
+            if: Spoil\pick\below(@seed 20U) = 0U
+                made := Spoil\once\run(made @seed 3000U)
+            head :@LowerText LowerOut\to_ref_text\new()
+            line :[256]char
+            c.snprintf(@line[0] 256U "POST /wwm HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %lu\r\n\r\n" c.getenv("CO3_TOKEN") (cast: (ulong) made\used))
+            LowerOut\text_word_to_int\add(head @line[0])
+            LowerOut\text_bytes_count_to_int\add(head made\bytes made\used)
+            LowerOut\text_to_int\release(made)
+            return: head
+    ---
+    return: int
+    run:
+        Door4\port\at := (cast: (int) Spoil\word_or\number("CO3_PORT" 0ULL))
+        from :ulonglong Spoil\word_or\number("CO3_FROM" 1ULL)
+        count :ulonglong Spoil\word_or\number("CO3_COUNT" 1ULL)
+        counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+        write :@char c.getenv("CO3_WRITE")
+        bad :int 0
+        hung :int 0
+        k :ulonglong 0ULL
+        while: k < count && hung < 3
+            text :@LowerText Door7\letter\made(from + k)
+            if: write != 0
+                out :@ Platform\path_mode\open(write "wb")
+                Platform\stream_bytes_count\write(out text\bytes text\used)
+                Platform\stream\close(out)
+                return: 0
+            started :uint64_t Platform\uint64_t\read()
+            counts[1023] := 0U
+            answer :int Door4\text\passed(text\bytes text\used from + k counts)
+            if: answer != 0
+                bad := 1
+                hung := hung + 1
+            else:
+                hung := 0
+            took :uint64_t Platform\uint64_t\read() - started
+            if: took > 2000U
+                Door1\said\bad(from + k "slow" (cast: (int) took) "")
+            LowerOut\text_to_int\release(text)
+            k := k + 1ULL
+        c.printf("SENT %llu\n" k)
+        Round\counted\said(counts)
+        return: bad

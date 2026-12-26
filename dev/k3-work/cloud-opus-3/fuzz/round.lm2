@@ -63,6 +63,37 @@ Round:
                 return: 0
             return: Door1\said\bad(number "leak" 0 "")
     ---
+    cuts:
+        serve :@Serve
+        paths :@@char
+        files :size_t
+        from :size_t
+        count :size_t
+        return: int
+        run:
+            counts :@size_t (cast: (@size_t) c.calloc(1032U sizeof(size_t)))
+            bad :int 0
+            at :size_t from
+            while: at < files && at < from + count
+                size :size_t 0U
+                file :@char Platform\path_out_count\read(paths[at] @size)
+                kept :size_t 0U
+                while: file != 0 && kept <= size
+                    exact :@char (cast: (@char) c.malloc(kept))
+                    if: kept != 0U
+                        c.memcpy(exact file kept)
+                    number :ulonglong (cast: (ulonglong) at) * 1000000ULL + (cast: (ulonglong) kept)
+                    c.alarm(20U)
+                    if: serve(exact kept number counts) != 0
+                        bad := 1
+                    c.free(exact)
+                    kept := kept + 1U
+                c.free(file)
+                at := at + 1U
+            Round\counted\said(counts)
+            c.printf("CUTS %lu files\n" (cast: (ulong) (at - from)))
+            return: bad
+    ---
     door:
         serve :@Serve
         judge :@Shrink\Judge
@@ -107,6 +138,9 @@ Round:
                     if: Grow\number\search(from + count, times, judge) != 0
                         found := 1
                 return: found
+            # CO3_CUTS: every file of the list, cut off after each of its bytes; the number of a text is a million times the number of the file and the bytes kept. CO3_FROM and CO3_COUNT are files
+            if: Platform\name\environment("CO3_CUTS") != 0
+                return: Round\cuts\run(serve paths files (cast: (size_t) from) (cast: (size_t) count))
             write :@char Platform\name\environment("CO3_WRITE")
             at_path :@char Platform\name\environment("CO3_AT")
             at_file :@ 0

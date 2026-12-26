@@ -1,0 +1,20 @@
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            Held\good := (-2) ** k + 10
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(2)
+        if: Counted\n < 400
+            sys.endturn()
+        return: Held\good
+Counted\go()

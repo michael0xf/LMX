@@ -44,7 +44,7 @@ The [Observer](../docs/spec/patterns/05_observer_comparison.en.md) pattern. One 
 
 **The actor model.** Independently executing parts of an LMX program (actors) communicate by exchanging [messages](operators/message.en.md#base-message-operations). This architecture scales uniformly from local actors addressed directly in memory to distributed actors addressed over a network.
 
-**Addressing in [World Wide Mix](operators/basic.en.md#wwm-api).** A sequence of array indices specifies the path to a nested Mix document. Inserting a single element can change the paths of all documents in a branch. During [collaborative editing](commander.en.md#wwm), each author needs the path only to open the document. Subsequent operations use the author’s cursor, which retains its position in the document even if the path changes.
+**[World Wide Mix](operators/basic.en.md#wwm-api) (WWM).** In the WWM model there is just one document in the world. Any part of it, from an entire library to a book, a chapter or a single paragraph, can itself be treated as a document. Two adjacent paragraphs may reside on different computers, while people and programs can [work together](commander.en.md#wwm) on the very same paragraph.
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 

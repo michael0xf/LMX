@@ -1,0 +1,12 @@
+# «In CODE, `required: a` checks the visible input `a` of this call only when execution reaches the line» (LMX_semantics :3885): a line that no run reaches asks nothing
+Use:
+    a :int 5
+    return: int
+    read:
+        if: 0
+            required: a
+        return: 7
+CodeRequiredUnreached:
+    return: int
+    run:
+        return: Use\read() - 7

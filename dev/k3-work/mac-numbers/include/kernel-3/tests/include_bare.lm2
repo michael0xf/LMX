@@ -1,0 +1,6 @@
+# without the dot what an include brings is not found
+include: "include_bare.inc/parts.lm2"
+IncludeBare:
+    return: int
+    run:
+        return: parts\Parser\read() - 3

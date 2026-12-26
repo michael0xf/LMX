@@ -1,0 +1,209 @@
+        arena_root_include_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            first :size_t
+            program_from :size_t
+            @char: sources_folder program_path
+            listed :@KernelArena
+            packages :@KernelLmx
+            folders :@KernelLmx
+            settled_out :@size_t
+            return: int
+            # THE INCLUDED SOURCES (the author, 25 December: an included file is a Structure named by the file, reached from the frame): every `include: "x.lm2"` of the cells of root from
+            # first, and of the files laid for them, is followed; each file is laid once, as its own document, into `lmx_file_x` at the end of the root, so a ring ends.
+            # A path is relative to the folder of the file that writes it: the program's for its cells (from program_from); for a joined folder, the one folder of the recipe that has it.
+            # 0; 3 memory; 9 refused and told
+            laid:
+                seen :@LowerText LowerOut\to_ref_text\new()
+                if: seen = 0
+                    return: 3
+                # the cells before the program's are of joined folders, whose file is not told; the program's are beside its file
+                joined :size_t program_from
+                if: joined < first
+                    joined := first
+                end :size_t length(root)
+                code :int Tool\arena_structure_include_to_int\followed(arena root root first joined 0 0U sources_folder program_path listed packages folders seen settled_out)
+                if: code = 0
+                    code := Tool\arena_structure_include_to_int\followed(arena root root joined end program_path Tool\path_to_size_t\folder(program_path) sources_folder program_path listed packages folders seen settled_out)
+                LowerOut\text_to_int\release(seen)
+                return: code
+        ---
+        path_to_size_t:
+            @char: path
+            return: size_t
+            # how many bytes of path name its folder, the last separator with them; 0 where it names none
+            folder:
+                last :size_t Memory\text\measure(path)
+                while: last > 0U && path[last - 1U] != '/' && path[last - 1U] != '\\'
+                    last := last - 1U
+                return: last
+        ---
+        arena_structure_include_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            body :@KernelLmx
+            from :size_t
+            until :size_t
+            @char: base
+            base_count :size_t
+            @char: sources_folder program_path
+            listed :@KernelArena
+            packages :@KernelLmx
+            folders :@KernelLmx
+            seen :@LowerText
+            settled_out :@size_t
+            return: int
+            # the include lines among the cells of body from from to until, and in every Structure of them, each followed
+            followed:
+                at :size_t from
+                code :int 0
+                while: at < until && code = 0
+                    cells :@@ (cast: (@@) body\storage)
+                    if: Records\value\type_of((cast: (@byte) cells[at])) != Types\arena_to_ref_lmx\structure(arena)
+                        at := at + 1U
+                        continue
+                    inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && length(label) = 7U && Printer\arena_name_word\equals(arena label "include") != 0
+                        written :@char 0
+                        written_count :size_t 0U
+                        stem :@KernelLmx Builder\arena_include_to_ref_lmx\file(arena inner @written @written_count)
+                        if: stem != 0
+                            code := Tool\arena_include_path_to_int\lay(arena root written written_count stem base base_count sources_folder program_path listed packages folders seen settled_out)
+                    else:
+                        if: inner != body && inner\parent = body
+                            code := Tool\arena_structure_include_to_int\followed(arena root inner 0U length(inner) base base_count sources_folder program_path listed packages folders seen settled_out)
+                    at := at + 1U
+                return: code
+        ---
+        arena_include_path_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            @char: written
+            written_count :size_t
+            stem :@KernelLmx
+            @char: base
+            base_count :size_t
+            @char: sources_folder program_path
+            listed :@KernelArena
+            packages :@KernelLmx
+            folders :@KernelLmx
+            seen :@LowerText
+            settled_out :@size_t
+            return: int
+            # one included file: found, then laid unless it is laid already; two files of one name are refused
+            lay:
+                path :@LowerText LowerOut\to_ref_text\new()
+                if: path = 0
+                    return: 3
+                matches :int 0
+                if: base != 0
+                    matches := Tool\text_bytes_to_int\candidate(path base base_count 0 0U written written_count)
+                else:
+                    matches := Tool\text_bytes_to_int\candidate(path program_path Tool\path_to_size_t\folder(program_path) 0 0U written written_count)
+                    list :int 0
+                    while: list < 2
+                        named :@KernelLmx packages
+                        if: list = 1
+                            named := folders
+                        list := list + 1
+                        k :size_t 0U
+                        while: named != 0 && k < length(named)
+                            folder_name :@KernelLmx Tool\arena_slot_to_ref_lmx\folder(listed (cast: (@@) named\storage) + k)
+                            k := k + 1U
+                            if: folder_name = 0
+                                continue
+                            matches := matches + Tool\text_bytes_to_int\candidate(path sources_folder Memory\text\measure(sources_folder) (cast: (@char) folder_name\storage) length(folder_name) written written_count)
+                if: matches != 1
+                    if: matches = 0
+                        Platform\text\line("tool: an include names a file that is not there:")
+                    else:
+                        Platform\text\line("tool: an include names a file that stands in two folders of the recipe:")
+                    Platform\text_count\line(written written_count)
+                    return: 9
+                # laid already: the same file is one package; another of its name is refused
+                name :@KernelLmx Builder\arena_laid_name_to_ref_lmx\made(arena stem)
+                if: name = 0
+                    return: 3
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0 || LowerOut\text_bytes_count_to_int\add(line (cast: (@char) name\storage) length(name)) != 0 || LowerOut\text_char_to_int\put(line '\t') != 0 || LowerOut\text_bytes_count_to_int\add(line path\bytes path\used) != 0 || LowerOut\text_char_to_int\put(line '\n') != 0
+                    return: 3
+                there :@@ Walk\arena_named_to_ref_ref\found(arena root name)
+                if: there != 0
+                    same :int 0
+                    at :size_t 0U
+                    while: same = 0 && at + line\used <= seen\used
+                        if: Memory\left_right_count\compare((cast: (@char) seen\bytes) + at (cast: (@char) line\bytes) line\used) = 0
+                            same := 1
+                        at := at + 1U
+                    LowerOut\text_to_int\release(line)
+                    LowerOut\text_to_int\release(path)
+                    if: same = 0
+                        Platform\text\line("tool: two included files of one name:")
+                        Platform\text_count\line(written written_count)
+                        return: 9
+                    return: 0
+                if: LowerOut\text_bytes_count_to_int\add(seen line\bytes line\used) != 0 || LowerOut\text_char_to_int\put(path '\0') != 0
+                    return: 3
+                size :size_t 0U
+                bytes :@char Platform\path_out_count\read((cast: (@char) path\bytes) @size)
+                if: bytes = 0
+                    return: 8
+                line\used := 0U
+                if: LowerOut\text_bytes_count_to_int\add(line (cast: (@char) name\storage) length(name)) != 0 || LowerOut\text_word_to_int\add(line ":\n") != 0
+                    return: 3
+                old :size_t length(root)
+                refusal :@P0Document 0
+                settled :size_t 0U
+                if: Builder\arena_root_bytes_count_refusal\continued(arena root line\bytes line\used @refusal @settled) != 0 || length(root) != old + 1U
+                    return: 3
+                LowerOut\text_to_int\release(line)
+                cells :@@ (cast: (@@) root\storage)
+                frame :@KernelLmx (cast: (@KernelLmx) cells[old])
+                part :size_t 0U
+                code :int Builder\arena_root_bytes_count_refusal\continued(arena frame bytes size @refusal @part)
+                Memory\address\free(bytes)
+                if: code = 2
+                    Platform\path_line_text_detail\report((cast: (@char) path\bytes) refusal\line refusal\message "")
+                    Document\document\close(refusal)
+                    return: 9
+                if: code != 0
+                    return: 3
+                settled_out@ := settled_out@ + settled + part
+                # the file's own includes are relative to its own folder
+                own_count :size_t Tool\path_to_size_t\folder((cast: (@char) path\bytes))
+                code := Tool\arena_structure_include_to_int\followed(arena root frame 0U length(frame) (cast: (@char) path\bytes) own_count sources_folder program_path listed packages folders seen settled_out)
+                LowerOut\text_to_int\release(path)
+                return: code
+        ---
+        text_bytes_to_int:
+            path :@LowerText
+            @char: folder
+            folder_count :size_t
+            @char: inner
+            inner_count :size_t
+            @char: written
+            written_count :size_t
+            return: int
+            # folder, then inner where one is told, then the path written: 1 where a file is there, and path then holds it
+            candidate:
+                built :@LowerText LowerOut\to_ref_text\new()
+                if: built = 0 || LowerOut\text_bytes_count_to_int\add(built folder folder_count) != 0
+                    return: 0
+                if: inner != 0
+                    if: (built\used != 0U && built\bytes[built\used - 1U] != '/' && LowerOut\text_char_to_int\put(built '/') != 0) || LowerOut\text_bytes_count_to_int\add(built inner inner_count) != 0 || LowerOut\text_char_to_int\put(built '/') != 0
+                        return: 0
+                if: LowerOut\text_bytes_count_to_int\add(built written written_count) != 0 || LowerOut\text_char_to_int\put(built '\0') != 0
+                    return: 0
+                size :size_t 0U
+                bytes :@char Platform\path_out_count\read((cast: (@char) built\bytes) @size)
+                if: bytes = 0
+                    LowerOut\text_to_int\release(built)
+                    return: 0
+                Memory\address\free(bytes)
+                path\used := 0U
+                if: LowerOut\text_bytes_count_to_int\add(path built\bytes built\used - 1U) != 0
+                    return: 0
+                LowerOut\text_to_int\release(built)
+                return: 1
+        ---

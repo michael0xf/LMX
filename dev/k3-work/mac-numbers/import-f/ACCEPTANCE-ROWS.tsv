@@ -9,3 +9,6 @@ import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a 
 interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
 import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	an outer level's import supplies the source of an inner one
 import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name
+import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	a group of the module's own below the import line is not its source
+import_at_child_above	import_at_child_above.lm2	ImportAtChildAbove\run	0	the same group above the line is the source: it is nearer
+interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	both, by the interpreter

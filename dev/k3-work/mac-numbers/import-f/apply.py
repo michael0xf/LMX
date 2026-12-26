@@ -206,20 +206,15 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                 matches :size_t 0U
                 reason :int 0
                 placed :int 0
-                row :@BuilderLevel 0
-                if: levels != 0
-                    row := Builder\\arena_levels_to_ref_row\\get(arena levels level)
-                if: row != 0
-                    Builder\\arena_level_row_to_int\\asked(arena levels row name @found @matches @reason @placed)
-                else:
-                    Builder\\arena_scope_cells_to_int\\scanned(arena level name @found @matches @reason)
-                    placed := Builder\\arena_scope_places_to_int\\held(arena level name)
+                # at its own level an operand sees the declarations ABOVE its line alone (LMX_semantics :899, :908: a matching declaration that appears later is not its referent)
+                Builder\\arena_above_cells_to_int\\scanned(arena level (Builder\\arena_cell_slot_to_size_t\\holding(arena level operand)) name @found @matches @reason @placed)
                 if: level\\parent = 0 && matches != 0U && Walk\\arena_name_to_int\\heads_statement(arena name) != 0
                     found := 0
                     matches := 0U
                 # the cell of the root that the operand stands in: a program's text does not see the kernel's names without the dot (the dot rule, as F)
                 if: level\\parent = 0 && arena\\system_end != 0U && matches != 0U
-                    if: Builder\\arena_cell_slot_to_size_t\\holding(arena level operand) >= arena\\system_end
+                    line :size_t Builder\\arena_cell_slot_to_size_t\\holding(arena level operand)
+                    if: line < length(level) && line >= arena\\system_end
                         Builder\\arena_root_cells_to_int\\seen_by_program(arena level name @found @matches)
                 if: matches = 1U && reason = 0
                     return: found
@@ -250,10 +245,15 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                     found :@KernelLmx 0
                     matches :size_t 0U
                     reason :int 0
-                    Builder\\arena_scope_cells_to_int\\scanned(arena here name @found @matches @reason)
+                    placed :int 0
+                    if: here = level
+                        Builder\\arena_above_cells_to_int\\scanned(arena here (Builder\\arena_cell_slot_to_size_t\\holding(arena here operand)) name @found @matches @reason @placed)
+                    else:
+                        Builder\\arena_scope_cells_to_int\\scanned(arena here name @found @matches @reason)
+                        placed := Builder\\arena_scope_places_to_int\\held(arena here name)
                     if: matches = 1U && reason = 0
                         return: found
-                    if: matches != 0U || Builder\\arena_scope_places_to_int\\held(arena here name) != 0
+                    if: matches != 0U || placed != 0
                         return: 0
                     if: here = level
                         earlier :size_t 0U
@@ -267,6 +267,18 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                                 return: found
                             return: 0
                     here := here\\parent
+                if: here = level
+                    own_found :@KernelLmx 0
+                    own_matches :size_t 0U
+                    own_reason :int 0
+                    own_placed :int 0
+                    Builder\\arena_above_cells_to_int\\scanned(arena here (Builder\\arena_cell_slot_to_size_t\\holding(arena here operand)) name @own_found @own_matches @own_reason @own_placed)
+                    if: own_matches != 0U
+                        if: own_matches = 1U && own_reason = 0
+                            return: own_found
+                        return: 0
+                    root_above :size_t 0U
+                    return: Builder\\arena_operand_above_to_ref_lmx\\imported(arena level operand name levels @root_above)
                 root_slot :@@ Walk\\arena_named_to_ref_ref\\found(arena here name)
                 if: root_slot != 0 && Records\\value\\type_of((cast: (@byte) root_slot@)) = Types\\arena_to_ref_lmx\\structure(arena)
                     return: (cast: (@KernelLmx) root_slot@)
@@ -315,6 +327,40 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                     return: 0
                 return: found
         ---
+        arena_above_cells_to_int:
+            arena :@KernelArena
+            body :@KernelLmx
+            until :size_t
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            placed :@int
+            return: int
+            # what arena_scope_cells_to_int and arena_scope_places_to_int say of the cells of body before the cell number until, the modifier groups among them in full
+            scanned:
+                cells :@@ (cast: (@@) body\\storage)
+                at :size_t 0U
+                while: at < until && at < length(body)
+                    label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: label != 0
+                        if: reason@ = 0 && Walk\\lmx_text_to_int\\among(label "copy merge") != 0
+                            reason@ := 2
+                        kind :int Printer\\arena_place\\field(arena cells + at)
+                        if: label = name && (kind = Printer\\field\\declaration || kind = Printer\\field\\record)
+                            placed@ := 1
+                        if: (kind = Printer\\field\\frame || kind = Printer\\field\\group) && Records\\value\\type_of((cast: (@byte) cells[at])) = Types\\arena_to_ref_lmx\\structure(arena)
+                            inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            if: label = name && Builder\\arena_cell_name_to_int\\declaring(arena inner name) = 0
+                                found@ := inner
+                                matches@ := matches@ + 1U
+                            if: label != name && Modifiers\\arena_name_to_int\\modifier(arena label) != 0
+                                Builder\\arena_scope_cells_to_int\\scanned(arena inner name found matches reason)
+                                if: Builder\\arena_scope_places_to_int\\held(arena inner name) != 0
+                                    placed@ := 1
+                    at := at + 1U
+                return: 0
+        ---
         arena_cell_slot_to_size_t:
             arena :@KernelArena
             body :@KernelLmx
@@ -332,7 +378,7 @@ SOURCE = '''        arena_operand_owner_to_ref_lmx:
                         if: wanted >= start && wanted < start + (cast: (uintptr_t) (length(one) * sizeof(@)))
                             return: at
                     at := at + 1U
-                return: 0U
+                return: length(body)
         ---
         arena_member_structure_to_ref_lmx:
             arena :@KernelArena
@@ -396,10 +442,23 @@ one("builder", "                row\\resolved := resolved\n", "")
 one("builder", "                        row\\resolved[to] := old_resolved[at]\n", "")
 one("builder", "                Memory\\address\\free(old_resolved)\n", "")
 one("layout", "            # beside a name, the source of an import that the root holds more than once, once found (kernel/builder.lm2 arena_operand_owner_to_ref_lmx)\n            resolved :@@\n", "")
-one("layout", "            import_word :@KernelLmx\n            import_owner :@KernelLmx\n", "")
 
 # the translator: the Structures that an import exposes
 WALK = '''        state_slot_name_to_ref_lmx:
+            state :@WalkState
+            slot :@@
+            name :@KernelLmx
+            return: @KernelLmx
+            # for a caller that has no level of its own (the sljit package of docs/runtime_server and its test): the operand is asked from the root, and the provider is in import_owner
+            exposed:
+                top :@KernelLmx state\\method
+                while: top != 0 && top\\parent != 0
+                    top := top\\parent
+                if: top = 0
+                    return: 0
+                return: Walk\\state_level_slot_name_to_ref_lmx\\exposed(state top slot name)
+        ---
+        state_level_slot_name_to_ref_lmx:
             state :@WalkState
             level :@KernelLmx
             slot :@@
@@ -416,9 +475,10 @@ WALK = '''        state_slot_name_to_ref_lmx:
                 owner :@KernelLmx Builder\\arena_operand_owner_to_ref_lmx\\source(arena level slot state\\levels @told)
                 if: owner = 0
                     return: 0
+                state\\import_owner := owner
 '''
 between("walk", "        state_slot_name_to_ref_lmx:\n", "                cells :@@ (cast: (@@) owner\\storage)\n", WALK)
-one("walk", "Walk\\state_slot_name_to_ref_lmx\\exposed(state operands + k name)", "Walk\\state_slot_name_to_ref_lmx\\exposed(state holder operands + k name)")
+one("walk", "Walk\\state_slot_name_to_ref_lmx\\exposed(state operands + k name)", "Walk\\state_level_slot_name_to_ref_lmx\\exposed(state holder operands + k name)")
 
 # the translator: the constants that an import exposes
 one("walk", '''                top_of :@KernelLmx 0

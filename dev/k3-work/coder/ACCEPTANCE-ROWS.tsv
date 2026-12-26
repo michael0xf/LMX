@@ -102,3 +102,4 @@ admit_same_fields_initial	admit_same_fields_initial.lm2	RefusedSameFieldsInitial
 root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the root and one level down, target above and below
 root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
 interpreter_root_bare	interpreter_root_bare.lm2	InterpreterRootBare\run	0	the same declarations read by the interpreter from the text
+admit_untyped_address	admit_untyped_address.lm2	AdmitUntyped\run	0	an untyped address is taken where the input asks a Model

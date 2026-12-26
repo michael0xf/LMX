@@ -663,6 +663,7 @@ NcTreeDraft:
             return: 1
         close:
             if: State\base != 0
+                NcRevisions\view\clear()
                 NcLive\tick\clear()
                 NcLive\tick\dismiss()
                 CmdText\view\close()
@@ -856,6 +857,8 @@ NcTreeDraft:
                 return: 1
             if: NcLive\State\assigning || NcLive\State\mask = 0
                 return: NcLive\access\draw(width height)
+            if: NcRevisions\State\mode
+                return: NcRevisions\screen\draw(width height)
             if: NcLive\State\overlap != 0
                 return: NcLive\conflict\draw(width height)
             if: NcLive\State\details
@@ -917,13 +920,13 @@ NcTreeDraft:
                 i += 1
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
-            help :@char "F2 Save   Esc Back   Ctrl+Z Undo   Ctrl+Y Redo"
+            help :@char "F2 Save   F6 History   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
             if: NcLive\State\mask = 15
-                help := "F2 Save   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
+                help := "F2 Save   F6 History   F9 Roles   Ctrl+Z Undo   Ctrl+Y Redo   Esc Back"
             if: NcLive\State\mask = 1
-                help := "Read only   Esc Back"
+                help := "Read only   F6 History   Esc Back"
             if: NcLive\State\mask = 9
-                help := "F2 Propose   Esc Back"
+                help := "F2 Propose   F6 History   Esc Back"
                 if: NcLive\State\submitted
                     help := "Awaiting decision   Draft kept   Esc Back"
             if: NcLive\validity\available()
@@ -958,6 +961,15 @@ NcTreeDraft:
                 return: 1
             if: NcLive\State\mask = 0 && k != 27
                 return: 1
+            # Keep the exact pending retry ahead of proposal shortcuts.
+            if: NcShared\State\retry && k != 27
+                if: k = 2000
+                    choice :@char NcConsole\text\key()
+                    if: choice[0] = 'r' || choice[0] = 'R'
+                        return: NcTree\reply\refresh()
+                return: 1
+            if: NcRevisions\State\mode && NcShared\State\retry = 0
+                return: NcRevisions\key\press(k)
             if: NcLive\State\assigning
                 return: NcLive\grant\press(k)
             if: NcLive\State\details
@@ -994,12 +1006,11 @@ NcTreeDraft:
                     State\discard := 1
                     return: 1
                 return: draft\leave()
-            if: NcShared\State\retry
-                if: k = 2000
-                    choice :@char NcConsole\text\key()
-                    if: choice[0] = 'r' || choice[0] = 'R'
-                        return: NcTree\reply\refresh()
-                return: 1
+            if: k = 1006
+                if: CmdText\view\dirty()
+                    NcTree\State\result := "Save or discard draft before history"
+                    return: 1
+                return: NcRevisions\view\open()
             if: k = 1009
                 if: NcLive\State\mask != 15
                     NcTree\State\result := "Only the owner can change roles"

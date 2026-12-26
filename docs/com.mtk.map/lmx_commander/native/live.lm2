@@ -325,6 +325,8 @@ NcLive:
                 if: NcTreeDraft\patch\add(packet) = 0
                     return: 0
                 return: "propose"
+            if: op >= 17 && op <= 19
+                return: NcRevisions\action\request(packet op)
             if: c.cJSON_AddNumberToObject(packet "baseRevision" State\expected) = 0
                 return: 0
             if: op = 14 || op = 15
@@ -355,6 +357,8 @@ NcLive:
                     c.cJSON_Delete(doc)
                     return: NcTree\reply\lost()
                 NcShared\State\phase := 0
+                if: op >= 17 && op <= 19
+                    return: NcRevisions\outcome\receive(doc op)
                 if: c.strcmp(why "overlap") = 0 && rev = State\expected
                     tick\dismiss()
                     State\overlap := (cast: (@) doc)
@@ -392,6 +396,9 @@ NcLive:
                     NcShared\State\phase := 0
                     c.cJSON_Delete(doc)
                     return: 1
+            if: op = 17 || op = 18
+                NcShared\State\phase := 0
+                return: NcRevisions\outcome\receive(doc op)
             text :@char NcTreeDraft\source\read(doc)
             if: rev < NcTree\State\revision || text = 0
                 c.free(text)
@@ -405,6 +412,9 @@ NcLive:
             NcTree\State\revision := rev
             NcShared\State\phase := 0
             NcTree\State\result := "Undone"
+            if: op = 19
+                NcRevisions\view\clear()
+                NcTree\State\result := "Restored"
             if: op = 13
                 NcTree\State\result := "Redone"
             if: op = 14
@@ -618,6 +628,7 @@ NcLive:
             if: mask != 15
                 State\assigning := 0
             if: mask = 0
+                NcRevisions\view\clear()
                 NcTree\State\result := "Access revoked"
                 NcTreeDraft\State\compare := 0
                 State\pending := 0

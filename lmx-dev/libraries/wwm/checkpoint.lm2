@@ -140,6 +140,8 @@ MixCheckpoint:
                     return: 0
     ledger:
         s :@Service
+        docs :@@
+        count :int
         return: int
         write:
             state :@Ledger (cast: (@Ledger) s\ledger)
@@ -155,6 +157,10 @@ MixCheckpoint:
                     result :@char slots[i + 1U]
                     row :@c.cJSON c.cJSON_CreateObject()
                     ok :int result != 0 && row != 0 && c.cJSON_AddStringToObject(row "peer" peer) != 0 && c.cJSON_AddStringToObject(row "id" id) != 0
+                    scopes :@@ state\scopes
+                    if: scopes[i / 2U] != 0
+                        d :int index\find(docs count (cast: (@Doc) scopes[i / 2U]))
+                        ok := ok && d >= 0 && c.cJSON_AddNumberToObject(row "scope" d) != 0
                     if: output\write(row (ok && c.cJSON_AddStringToObject(row "input" input) != 0 && c.cJSON_AddStringToObject(row "result" result) != 0)) = 0
                         return: 0
                     n += 1
@@ -199,7 +205,7 @@ MixCheckpoint:
                         return: 0
                     i += 1
                 h := h\older
-            if: i != MixData\State\live || ledger\write(s) = 0 || commit() = 0
+            if: i != MixData\State\live || ledger\write(s @docs[first] count) = 0 || commit() = 0
                 return: 0
             Policy\delta := 0
             return: 1
@@ -326,6 +332,8 @@ MixCheckpoint:
                     return: 0
     restoreId:
         s :@Service
+        docs :@@
+        count :int
         row :@c.cJSON
         return: int
         load:
@@ -339,6 +347,11 @@ MixCheckpoint:
             if: old != 0
                 c.free(old)
                 return: 0
+            if: MixWire.field\get(row "scope") != 0
+                n :int MixWire.number\read(row "scope" -1)
+                if: n < 0 || n >= count
+                    return: 0
+                MixReceipts.bind\set(s docs[n])
             return: MixReceipts.result\save(s result) && turn\mark(s)
     restore:
         s :@Service
@@ -378,7 +391,7 @@ MixCheckpoint:
                     if: i < count + live
                         ok := restoreHandle\load(@docs[0] count row)
                     else:
-                        ok := restoreId\load(s row)
+                        ok := restoreId\load(s @docs[0] count row)
                 c.cJSON_Delete(row)
                 if: ok = 0
                     return: 0

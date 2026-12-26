@@ -9,6 +9,7 @@ MixReceipts:
     import: @MixDirectory
     Ledger:
         slots :@@char 0
+        scopes :@@ 0
         end :size_t 0U
         used :size_t 0U
         held :size_t 0U
@@ -24,7 +25,10 @@ MixReceipts:
             if: state = 0
                 return: 0
             state\slots := (cast: (@@char) c.calloc(8192U sizeof(@)))
-            if: state\slots = 0
+            state\scopes := (cast: (@@) c.calloc(4096U sizeof(@)))
+            if: state\slots = 0 || state\scopes = 0
+                c.free(state\slots)
+                c.free(state\scopes)
                 return: 0
             state\used := 8192U * sizeof(@)
             s\ledger := state
@@ -45,6 +49,7 @@ MixReceipts:
                 if: state\held != 0U
                     c.free(slots[i])
                 c.free(slots)
+                c.free(state\scopes)
                 state\slots := 0
                 s\ledger := 0
             return: 1
@@ -86,6 +91,7 @@ MixReceipts:
             c.memcpy(copy + a + b, input, n)
             slots[i] := copy
             state\held := bytes
+            MixReceipts.bind\set(s 0)
             return: 0
     result:
         s :@Service
@@ -115,3 +121,27 @@ MixReceipts:
                 return: 0
             state\used += size
             return: 1
+    # Receipts can carry an old snapshot. Keep their identifiers occupied
+    # on a role change but never hand those bytes back on a retry.
+    scope:
+        s :@Service
+        document :@
+        subject :@char
+        withdraw:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            slots :@@char state\slots
+            scopes :@@ state\scopes
+            i :size_t 0U
+            while: i < state\end
+                if: scopes[i / 2U] = document && c.strcmp(slots[i] subject) = 0 && slots[i + 1U] != 0
+                    c.free(slots[i + 1U])
+                    slots[i + 1U] := c.strdup("denied")
+                i += 2U
+    bind:
+        s :@Service
+        document :@
+        set:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state\held != 0U
+                scopes :@@ state\scopes
+                scopes[state\end / 2U] := document

@@ -88,7 +88,7 @@ MixPresence:
             since :int now - clock\ttl()
             p :@Handle MixData\State\handles
             while: p != 0
-                if: active\test(doc p since)
+                if: active\test(doc p since) && (MixAccess.ticket\mask(doc p\peer) & 1) != 0
                     row :@c.cJSON c.cJSON_CreateObject()
                     c.cJSON_AddStringToObject(row "name" display\name(p\peer))
                     c.cJSON_AddNumberToObject(row "caret" p\caret)

@@ -7,11 +7,6 @@ include: "<cJSON.h>"
 MixReader:
     import: @MapTypes
     import: @MixData
-    query:
-        op :@char
-        return: int
-        matches:
-            return: c.strcmp(op "documents") = 0 || c.strcmp(op "fragment") = 0 || c.strcmp(op "watch") = 0
     reply:
         revision :int
         return: @c.cJSON
@@ -38,7 +33,7 @@ MixReader:
                     if: p = root
                         handle :@Handle MixData\State\handles
                         while: handle != 0
-                            if: MixPresence.active\test(d handle since)
+                            if: MixPresence.active\test(d handle since) && (MixAccess.ticket\mask(d handle\peer) & 1) != 0
                                 path :@char MixBranch.address\spell(d -1 base)
                                 if: path != 0
                                     row :@c.cJSON c.cJSON_CreateObject()
@@ -58,7 +53,7 @@ MixReader:
             h :@Handle MixData\State\handles
             since :int MixPresence.clock\now() - MixPresence.clock\ttl()
             while: h != 0
-                if: MixPresence.active\test(doc h since) && c.strcmp(MixPresence.display\name(h\peer) who) = 0
+                if: MixPresence.active\test(doc h since) && (MixAccess.ticket\mask(doc h\peer) & 1) != 0 && c.strcmp(MixPresence.display\name(h\peer) who) = 0
                     return: h\caret
                 h := h\older
             return: -1

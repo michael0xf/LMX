@@ -85,6 +85,15 @@ MixCursor:
             if: doc\textPages
                 if: MixAccess.gate\allowed(doc peer op) = 0
                     return: MixWire.error\make("denied" 0)
+                if: c.strcmp(op "setRole") = 0
+                    return: MixAccess.assign\set(doc args)
+                if: c.strcmp(op "patch") = 0
+                    problem :@char MixTextFlow.selection\change(doc MixWire.number\read(args "baseRevision" -1) args)
+                    if: problem != 0
+                        return: MixWire.error\make(problem doc\revision)
+                    if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                        MixEdits.sign\commit(doc peer peer op 0)
+                    return: MixReader.reply\make(doc\revision)
                 if: c.strcmp(op "propose") = 0
                     return: MixOffers.propose\submit(doc peer args)
                 if: h != 0 && (c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0)

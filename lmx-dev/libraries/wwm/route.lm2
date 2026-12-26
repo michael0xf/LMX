@@ -126,6 +126,9 @@ MixRoute:
             c.cJSON_Delete(packet)
             if: body = 0
                 return: 0
+            # The authenticated owner is the only place which can
+            # revalidate a cached document reply after a change of rights.
+            job\forwarded := 1
             result :@char MixWire.remote\call(link\ip link\port link\token id body)
             c.free(body)
             return: result
@@ -166,6 +169,8 @@ MixRoute:
                 return: MixRoute.relative\read(s job peer route base op doc)
             if: c.strcmp(op "address") = 0
                 return: MixWire.local\reply(id MixBranch.reply\pathOf(MixBranch.address\spell(doc -1 base) 0))
+            if: doc\textPages
+                MixReceipts.bind\set(s (cast: (@) doc))
             result :@c.cJSON MixCursor.operation\apply(doc h peer route op (cast: (@c.cJSON) job\parameters))
             if: c.strcmp(op "snapshot") = 0
                 result := MixRoute.view\describe(s doc base result)
@@ -245,6 +250,8 @@ MixRoute:
                 return: MixJournal.reply\local(job MixBranch.child\add(s doc op args base))
             if: c.strcmp(op "documents") = 0
                 return: MixWire.local\reply(id MixReader.documents\list(doc base peer))
+            if: doc\textPages
+                MixReceipts.bind\set(s (cast: (@) doc))
             result :@c.cJSON MixCursor.operation\apply(doc 0 peer route op args)
             if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
                 c.cJSON_AddStringToObject(result "owner" s\name)
@@ -296,6 +303,7 @@ MixRoute:
         return: @char
         serve:
             job\recorded := 0
+            job\forwarded := 0
             if: MixJournal\State\replay = 0
                 MixJournal\State\stamp := MixPresence.clock\now()
             args :@c.cJSON (cast: (@c.cJSON) job\parameters)
@@ -315,7 +323,7 @@ MixRoute:
                 route := ""
             # A mount is live metadata. Never cache it under an edit id.
             operation :@char MixWire.string\read(args "op")
-            if: operation != 0 && (MixReader.query\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
+            if: operation != 0 && (MixWire.readQuery\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
                 return: MixRoute.action\run(s job peer route base)
             old :@char MixReceipts.request\lookup(s peer job\id job\input)
             if: old != 0
@@ -327,6 +335,9 @@ MixRoute:
             if: MixReceipts.storage\pending(s) = 0
                 return: MixWire.failure\reply(job\id "receiptLimit")
             result :@char MixRoute.action\run(s job peer route base)
+            if: job\forwarded
+                MixReceipts.result\save(s 0)
+                return: result
             if: job\recorded && (result = 0 || MixJournal.record\save(s job result) = 0)
                 c.fputs("Cannot commit the Mix root journal. The owner stopped.\n" c.stderr)
                 c._Exit(6)

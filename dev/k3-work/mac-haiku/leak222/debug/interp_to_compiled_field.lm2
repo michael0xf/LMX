@@ -1,0 +1,73 @@
+# DEBUG (the place of row 2): an interpreted run calls a compiled method that starts a nested interpreter run and keeps its value in a field.
+# No piece is involved. The probe returns what the interpreter gives for OuterRun3\run: expected 57 (50 + 7). A value of 106 would be 50 + 56.
+DeepRun:
+    return: int
+    run:
+        return: 7
+Nester2:
+    inner :int 0
+    nest0:
+        Nester2\inner := 12
+OuterRun3:
+    return: int
+    run:
+        Nester2\nest0()
+        return: 50 + Nester2\inner
+PieceRow2:
+    import: @layout
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    method_number:
+        method :@KernelLmx
+        return: int
+        interpreted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: -1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method 0 value @rule 0 0)
+            answer :int -1
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+    ---
+    nested:
+        return: int
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        deep :@KernelLmx PieceRow2\graph_first_second_third\node(graph "DeepRun" "run" 0)
+        if: deep = 0
+            return: -1
+        return: PieceRow2\method_number\interpreted(deep)
+    ---
+    return: int
+    run:
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        caller :@KernelLmx PieceRow2\graph_first_second_third\node(graph "OuterRun3" "run" 0)
+        if: caller = 0
+            return: 2
+        return: PieceRow2\method_number\interpreted(caller)
+end: PieceRow2

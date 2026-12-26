@@ -36,3 +36,7 @@ Two occurrences of one Model: view_own_copy 15. A copy made by the kernel's own 
 Generations equal; 156 of 156: the 18 rows of this part, the 24 of field-call, 114 neighbours. The kernel's own C differs from plain 220's in 26 lines, those of field-call.
 
 After it one fault was found and mended: an input that the call leaves out was read in the MODEL's place, so a copy with another value in it answered the prototype's. It is read in the occurrence now (view_left_out 38, view_left_copy 19; one step, not in RP37). An Array left out behind a pointer: words.
+
+## A method that calls its neighbours (one step, over 220)
+
+Allowed: the places of the occurrence go on from method to method as hidden formals (view_call_sibling 31, view_sibling_copy 161, view_same_group 86). What is refused is told exactly now, and no longer by the names in the text (`apart` is gone): every method called behind a pointer is listed, and when the unit is written its closure says whether that method, or anything it calls, READS THE GRAPH; such a read is written for the prototype (a leading `\`, an input that a call inside leaves out). Too strict in one case: a method that reads the graph for something else, `Config\x` by its full path, is refused too.

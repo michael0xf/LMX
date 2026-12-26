@@ -112,6 +112,24 @@ rule_s0320_01a	../programs/rules/s0320_01a.lm2	Probe\run	0	LMX_semantics.en.md:3
 rule_s0320_01a_interpreted	../programs/rules/s0320_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0322_01a	../programs/rules/s0322_01a.lm2	Probe\run	0	LMX_semantics.en.md:322: Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes worki…
 rule_s0322_01a_interpreted	../programs/rules/s0322_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0342_01a	../programs/rules/s0342_01a.lm2	Probe\run	0	LMX_semantics.en.md:342: A name in any of these positions does not itself call a method.
+rule_s0342_01a_interpreted	../programs/rules/s0342_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2035_01a	../programs/rules/s2035_01a.lm2	Probe\run	0	LMX_semantics.en.md:356: Each call owns its declared input places and CODE locals. Updating a working place preserves the source record with its head and body (Frame).
+rule_s2035_01a_interpreted	../programs/rules/s2035_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0358_01a	../programs/rules/s0358_01a.lm2	Probe\run	0	LMX_semantics.en.md:358: Other grammatically valid records can remain in the graph, including unknown atoms. Storing an invalid call does not prevent the graph from being cons…
+rule_s0358_01a_interpreted	../programs/rules/s0358_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0402_01a	../programs/rules/s0402_01a.lm2	Probe\run	0	LMX_semantics.en.md:402: A standalone empty group does nothing.
+rule_s0402_01a_interpreted	../programs/rules/s0402_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0407_01a	../programs/rules/s0407_01a.lm2	Probe\run	0	LMX_semantics.en.md:407: In an ordinary stream, `a T b` remain three values. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current …
+rule_s0407_01a_interpreted	../programs/rules/s0407_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0432_01a	../programs/rules/s0432_01a.lm2	Probe\run	0	LMX_semantics.en.md:432: Two initializers may use `int: a := 1, b := 2`. Supplied arguments suppress their corresponding defaults
+rule_s0432_01a_interpreted	../programs/rules/s0432_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0478_01a	../programs/rules/s0478_01a.lm2	Probe\run	0	LMX_semantics.en.md:478: `timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level.
+rule_s0478_01a_interpreted	../programs/rules/s0478_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0493_01a	../programs/rules/s0493_01a.lm2	Probe\run	0	LMX_semantics.en.md:489: `Struct1: (Struct2 a b c)` contains one anonymous group.
+rule_s0493_01a_interpreted	../programs/rules/s0493_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0506_01a	../programs/rules/s0506_01a.lm2	Probe\run	0	LMX_semantics.en.md:506: `data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. … `data := p` is valid for a mutable variable.
+rule_s0506_01a_interpreted	../programs/rules/s0506_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.
@@ -162,8 +180,6 @@ rule_s2026_01a	../programs/rules/s2026_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2026_01a_interpreted	../programs/rules/s2026_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2033_01b	../programs/rules/s2033_01b.lm2	Probe\run	0	LMX_semantics.en.md:2033: `b(args)@` reads the call’s result.
 rule_s2033_01b_interpreted	../programs/rules/s2033_01b_interpreted.lm2	-	0	the same in the interpreter
-rule_s2035_01a	../programs/rules/s2035_01a.lm2	Probe\run	0	LMX_semantics.en.md:2035: For an owned input or CODE local, `@x` addresses the working place of `x`. Writing it leaves the initial source unchanged.
-rule_s2035_01a_interpreted	../programs/rules/s2035_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2037_01a	../programs/rules/s2037_01a.lm2	Probe\run	0	LMX_semantics.en.md:2037: Storage for any returned local value is provided automatically. This covers the address of a local variable and the address of a computed result.
 rule_s2037_01a_interpreted	../programs/rules/s2037_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2037_01b	../programs/rules/s2037_01b.lm2	Probe\run	0	LMX_semantics.en.md:2047: References to the same returned place retain their shared target.

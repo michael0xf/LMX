@@ -1,0 +1,20 @@
+# LMX_semantics.en.md:524: «Inputs and locals bind to the working places of the call. The source graph gains no hidden fields.»
+Def:
+    x :int 5
+    return: int
+    bump:
+        extra :int 3
+        x := x + extra
+        return: x
+Probe:
+    return: int
+    run:
+        before :size_t length(@Def)
+        inner :size_t length(@(Def\bump))
+        if: Def\bump() != 8 || Def\bump(10) != 13
+            return: 1
+        if: length(@Def) != before || length(@(Def\bump)) != inner
+            return: 2
+        if: Def\x != 5
+            return: 3
+        return: 0

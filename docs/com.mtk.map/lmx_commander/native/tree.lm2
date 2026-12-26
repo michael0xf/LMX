@@ -845,6 +845,8 @@ NcTreeDraft:
                 return: 1
             if: NcLive\State\overlap != 0
                 return: NcLive\conflict\draw(width height)
+            if: NcLive\State\details
+                return: NcLive\preview\draw(width height)
             if: State\compare
                 version :@char State\latest
                 title :@char "Owner revision"
@@ -874,6 +876,10 @@ NcTreeDraft:
                 first :int delta\find(State\latest)
                 excerpt\show(height - 5 width "Before" State\base first)
                 excerpt\show(height - 4 width "Owner" State\latest first)
+            else:
+                if: NcLive\validity\available()
+                    rows -= 3
+                    NcLive\summary\draw(width height)
             if: row < State\top
                 State\top := row
             if: row >= State\top + rows
@@ -899,6 +905,10 @@ NcTreeDraft:
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
             help :@char "F2 Save   Esc Back   Ctrl+Z Undo   Ctrl+Y Redo"
+            if: NcLive\validity\available()
+                help := "F3 Review   F7 Accept   F8 Reject   Esc Back"
+                if: NcLive\validity\stale()
+                    help := "F3 Review   F8 Reject   Esc Back"
             if: State\latest != 0
                 help := "F3 Compare   F5 Merge   Esc Back"
             if: State\discard
@@ -925,6 +935,10 @@ NcTreeDraft:
                         NcShared\State\retry := 0
                         return: draft\leave()
                 return: 1
+            if: NcLive\State\details
+                return: NcLive\review\press(k)
+            if: State\latest = 0 && NcLive\validity\available() && (k = 1003 || k = 1007 || k = 1008)
+                return: NcLive\review\press(k)
             if: k = 1003 && State\latest != 0
                 if: State\compare = 0
                     State\scroll := 0

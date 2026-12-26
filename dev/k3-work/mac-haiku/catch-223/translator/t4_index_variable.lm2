@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        xs :[3]int [1 2 3]
+        i :int 5
+        r :int 0
+        r := xs[i]
+        catch:
+            interpreter:
+                r := 7
+        return: r - 7

@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+catch_interpreter_null_read	dev/k3-work/mac-haiku/catch-223/twins/s1852_01a_interpreted.lm2	-	0	s1852_01a: a null read under catch: interpreter: (LMX_semantics :1849-1852); interpreter road only
+catch_interpreter_division	dev/k3-work/mac-haiku/catch-223/twins/s1852_01c_interpreted.lm2	-	0	s1852_01c: an integer division by zero under catch: interpreter:; interpreter road only
+catch_interpreter_index	dev/k3-work/mac-haiku/catch-223/twins/s1852_01b_interpreted.lm2	-	0	s1852_01b: an index past the end under catch: interpreter:; the interpreter answers 0 on base 222 (measured by mac-haiku; base 223 still to measure)
+control_interpreter_plain	dev/k3-work/mac-haiku/catch-223/twins/s1834_01a_interpreted.lm2	-	0	s1834_01a: the control of the group rows, both roads

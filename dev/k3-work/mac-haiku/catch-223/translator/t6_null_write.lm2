@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        p :@int 0
+        r :int 0
+        p@ := 1
+        catch:
+            interpreter:
+                r := 7
+        return: r - 7

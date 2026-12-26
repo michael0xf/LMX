@@ -17148,7 +17148,7 @@ immutable:
                     if: state\levels = 0
                         state\levels := Builder\arena_to_ref_levels\open(state\arena)
                     told :int 0
-                    declared :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena holder state\index state\levels name @told)
+                    declared :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena holder state\index state\levels 0 name @told)
                     if: told = 1 && declared != 0
                         state\named := 1
                         return: declared

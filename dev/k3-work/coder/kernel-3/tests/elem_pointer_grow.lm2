@@ -1,0 +1,16 @@
+# elem_pointer_grow.lm2 (coder, 26 December 2026): the cells that sys.resize adds to `[]@Model` have no target; reading through one stops by words
+ElemPointerGrow:
+    import: @layout
+    Model:
+        n :int 7
+    return: int
+    run:
+        ys :[]@Model
+        sys.resize(ys, 2)
+        if: length(ys) != 2
+            return: 1
+        ys[0] := @Model
+        if: ys[0]\n != 7
+            return: 2
+        return: ys[1]\n
+    ---

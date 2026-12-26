@@ -426,7 +426,9 @@ NcFiles:
                     c.cJSON_Delete(doc)
                     return: NcTree\reply\lost()
                 NcShared\State\phase := 0
-                message :@char "Owner refused   Check access and file size"
+                message :@char NcTree\diagnostic\owner(issue)
+                if: message = 0
+                    message := "Owner refused   Check access and file size"
                 if: c.strcmp(issue "badText") = 0
                     message := "Expected UTF-8 text without NUL"
                 if: c.strcmp(issue "staleRevision") = 0

@@ -44,6 +44,42 @@ MixCheckpoint:
             Policy\durable := 0
             Policy\delta := 0
             Policy\saved := 0
+    # A single owner turn publishes the three indexes together. Their
+    # entries still point at the same documents and the same reply bytes.
+    capacity:
+        s :@Service
+        requested :int
+        return: int
+        grow:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: requested < 4096 || requested % 4096 != 0 || requested < state\capacity || state\held != 0U
+                return: 0
+            if: requested = state\capacity
+                return: 1
+            n :size_t (cast: (size_t) requested)
+            slots :@@char (cast: (@@char) c.calloc(n * 2U sizeof(@)))
+            scopes :@@ (cast: (@@) c.calloc(n sizeof(@)))
+            flags :@byte 0
+            if: Policy\durable != 0
+                flags := (cast: (@byte) c.calloc(n 1U))
+            if: slots = 0 || scopes = 0 || (Policy\durable != 0 && flags = 0)
+                c.free(slots)
+                c.free(scopes)
+                c.free(flags)
+                return: 0
+            c.memcpy(slots state\slots state\end * sizeof(@))
+            c.memcpy(scopes state\scopes state\end / 2U * sizeof(@))
+            if: flags != 0
+                c.memcpy(flags Policy\durable state\end / 2U)
+                c.free(Policy\durable)
+                Policy\durable := flags
+            c.free(state\slots)
+            c.free(state\scopes)
+            state\slots := slots
+            state\scopes := scopes
+            state\used += (n - (cast: (size_t) state\capacity)) * 2U * sizeof(@)
+            state\capacity := requested
+            return: 1
     output:
         row :@c.cJSON
         ok :int
@@ -229,6 +265,9 @@ MixCheckpoint:
             row :@c.cJSON c.cJSON_CreateObject()
             ok :int row != 0 && c.cJSON_AddNumberToObject(row "checkpoint" 1) != 0 && c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddNumberToObject(row "docs" count) != 0
             ok := ok && c.cJSON_AddNumberToObject(row "cursors" MixData\State\live) != 0 && c.cJSON_AddNumberToObject(row "serial" MixData\State\serial) != 0 && c.cJSON_AddNumberToObject(row "receipts" Policy\saved) != 0
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state\capacity > 4096
+                ok := ok && c.cJSON_AddNumberToObject(row "receiptSlots" state\capacity) != 0
             if: output\write(row ok) = 0
                 return: 0
             i :int first
@@ -257,7 +296,7 @@ MixCheckpoint:
             if: Policy\durable = 0
                 return: 1
             state :@Ledger (cast: (@Ledger) s\ledger)
-            if: state\held != 0U || state\end < 2U || state\end > 8192U
+            if: state\held != 0U || state\end < 2U || state\end > (cast: (size_t) state\capacity) * 2U
                 return: 0
             flags :@byte Policy\durable
             flags[state\end / 2U - 1U] := 1
@@ -408,10 +447,11 @@ MixCheckpoint:
             live :int MixWire.number\read(header "cursors" -1)
             serial :int MixWire.number\read(header "serial" -1)
             saved :int MixWire.number\read(header "receipts" -1)
-            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > 4096
+            reserved :int MixWire.number\read(header "receiptSlots" 4096)
+            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > reserved || reserved > 2147479552
                 return: 0
             length :int count + live + saved
-            if: length >= rows
+            if: length >= rows || capacity\grow(s reserved) = 0
                 return: 0
             docs :[1024]@
             docs[0] := s\root

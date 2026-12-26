@@ -181,7 +181,7 @@ TreeClient:
                 return: 0
             if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
                 return: TreeProxy\State\rootKeys != 0
-            if: Settings\role = 2
+            if: Settings\role = 2 || c.strcmp(op "receiptStatus") = 0 || c.strcmp(op "reserveReceipts") = 0
                 return: 1
             if: c.strcmp(op "create") = 0
                 profile :@char MixWire.string\read(args "profile")

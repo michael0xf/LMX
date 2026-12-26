@@ -1,0 +1,21 @@
+# a field of a number holds no method: refused by the rule
+FieldCallNumber:
+    import: @layout
+    addition:
+        a :int
+        return: int
+        add:
+            return: a * 10
+    other:
+        b :int
+        return: int
+        sum:
+            return: b + 1
+    ---
+    Box:
+        n :int 5
+        f :@ @(addition\add)
+    return: int
+    run:
+        return: Box\n(3)
+end: FieldCallNumber

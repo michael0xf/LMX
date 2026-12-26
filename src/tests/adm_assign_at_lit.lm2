@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        p :@ 0
+        p := 4
+        return: 1

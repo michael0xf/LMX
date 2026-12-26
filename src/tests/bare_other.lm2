@@ -1,0 +1,13 @@
+# another model stored into the place: compiled code checks nothing and reads by the written model (x is its cell 0), the interpreter steps by name
+Source:
+    x :int 4
+    y :int 8
+Other:
+    y :int 1
+    x :int 2
+Probe:
+    return: int
+    run:
+        s :@ @Source
+        s := @Other
+        return: s\x

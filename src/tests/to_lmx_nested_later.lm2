@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+# a pointer from a nested Structure to a later one, stored while running: the text names it by its name, and what is read back points to the Structure of the new graph
+Root:
+    A:
+        next :@B 0
+    B:
+        v :int 7
+ToLmxNestedLater:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        Root\A\next := @(Root\B)
+        text :@KernelLmx sys.toLmx(arena @Root)
+        if: text = 0
+            return: 4
+        c.fputs((cast: (@char) text\storage) c.stderr)
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0
+            return: 7
+        c.fputs("\n== again\n" c.stderr)
+        c.fputs((cast: (@char) text2\storage) c.stderr)
+        if: length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 8
+        cells :@@ (cast: (@@) again\storage)
+        first :@KernelLmx (cast: (@KernelLmx) cells[0])
+        second :@KernelLmx (cast: (@KernelLmx) cells[1])
+        inner :@@ (cast: (@@) first\storage)
+        if: Printer\arena_place\field(arena inner) = Printer\field\frame
+            return: 9
+        held :@@ (cast: (@@) inner[0])
+        if: held[0] != (cast: (@) second)
+            return: 10
+        return: 0

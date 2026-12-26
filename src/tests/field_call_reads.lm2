@@ -1,0 +1,17 @@
+# the method reads the graph: its entry finds the graph by itself
+FieldCallReads:
+    import: @layout
+    Data:
+        k :int 6
+    group:
+        a :int
+        return: int
+        of:
+            return: a * 10 + Data\k
+    Box:
+        f :@ @(group\of)
+    return: int
+    run:
+        Data\k := 8
+        return: Box\f(3)
+end: FieldCallReads

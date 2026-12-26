@@ -1,0 +1,8 @@
+Model:
+    x :int 5
+Probe:
+    return: int
+    run:
+        made :@Model (merge(@Model ()))
+        made\x := 6
+        return: Model\x * 10 + made\x

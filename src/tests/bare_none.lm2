@@ -1,0 +1,6 @@
+# a bare `@` place whose written value has no model: the step is refused with the way out
+Probe:
+    return: int
+    run:
+        p :@ 0
+        return: p\x

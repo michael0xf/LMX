@@ -1,0 +1,21 @@
+# a field declared with the address of a method equals that address written elsewhere before any store, and takes a store
+FieldCallSame:
+    import: @layout
+    Box:
+        go:
+            a :int
+            return: int
+            of:
+                return: a + 1
+        ---
+        n :int 5
+        held :@ @(go\of)
+    return: int
+    run:
+        h :@ Box\held
+        k :@ @(Box\go\of)
+        same :int (cast: (int) (h = k))
+        Box\held := k
+        again :@ Box\held
+        return: same * 10 + (cast: (int) (again = k)) + 20
+end: FieldCallSame

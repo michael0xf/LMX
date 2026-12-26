@@ -1,0 +1,10 @@
+# a field bears the name of the Structure it points at
+Api:
+    Later :@Later @Later
+Later:
+    value :int 7
+FieldNameOfTarget:
+    return: int
+    run:
+        return: Api\Later\value
+end: FieldNameOfTarget

@@ -1,0 +1,15 @@
+# `length` of a Structure reached by a path is the Structure's, not the reading of a function's address (26 December 2026). The number of the case that
+# failed, 0 where all are right
+A:
+    B:
+        n :int 3
+LengthOfPath:
+    return: int
+    run:
+        if: (cast: (int) (length(A\B))) != 1
+            return: 1
+        if: (cast: (int) (length(@A\B))) != 1
+            return: 2
+        if: (cast: (int) (length(@(A\B)))) != 1
+            return: 3
+        return: 0

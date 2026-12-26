@@ -1,0 +1,30 @@
+# a field of a method in an immutable owner is fixed by the program: read, handed to a method, called
+FieldSignedFixed:
+    import: @layout
+    Shape:
+        a :int
+        b :int
+        return: int
+    S :: @Shape
+    addition:
+        a :int
+        b :int
+        return: int
+        add:
+            return: a * 10 + b
+    ---
+    immutable:
+        Fixed:
+            handler :@S @(addition\add)
+            bare :@ @(addition\add)
+    asked:
+        h :@S
+        return: int
+        of:
+            return: h(3 4)
+    return: int
+    run:
+        h :@S Fixed\handler
+        same :int (cast: (int) (Fixed\bare = @(addition\add)))
+        return: asked\of(Fixed\handler) + h(1 2) + Fixed\handler(0 3) + same * 50
+end: FieldSignedFixed

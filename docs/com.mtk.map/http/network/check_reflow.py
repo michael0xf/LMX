@@ -35,7 +35,7 @@ def check(exe):
         gen = random.Random(751)
         rev = 0
         changes = 0
-        for i in range(32):
+        for i in range(33):
             width = gen.randint(10, 30) if i % 2 == 0 else gen.randint(1, 3)
             left = prefix + gen.choice(['x', 'ю']) * width + '"'
             replacement = left if len(doc['cells']) == 2 else left + '\n' + suffix
@@ -61,8 +61,33 @@ def check(exe):
                 base = sum(len(page.encode())+1 for page in snap['cells'][:snap['position']])
                 assert base + snap['offset'] == pos, (snap, pos)
                 assert snap['cells'][snap['position']].encode()[snap['offset']:].startswith(b'{')
-        assert changes == 32
-        print('PASS 32 splits/joins vs full parse, marked UTF-8, two live offsets, concurrent edits')
+        assert changes == 33
+        print('PASS 33 splits/joins vs full parse, marked UTF-8, two live offsets, concurrent edits')
+        # Replace from inside one string through the opening of the next.
+        source = '\n'.join(doc['cells']).encode()
+        start = source.index(b'{note}')
+        stop = source.index(b'{color:')
+        patch = dict(cursor=a, baseRevision=rev, beginByte=start, endByte=stop, text='точка')
+        for i, change in enumerate((dict(beginByte=start-1), dict(endByte=stop-1),
+                                    dict(endByte=start-1), dict(endByte=len(source)+1),
+                                    dict(text='"'), dict(cells=[]))):
+            bad = call(port, alice, f'bad{i}', 'edit', **dict(patch, **change))
+            assert not bad['ok'] and bad['revision'] == rev, bad
+        result = call(port, alice, 'range', 'edit', **patch)
+        assert result['ok'] and result['revision'] == rev+1, result
+        assert call(port, alice, 'range', 'edit', **patch) == result
+        wanted = (source[:start] + 'точка'.encode() + source[stop:]).decode()
+        assert result['cells'] == [wanted] and result['offset'] == start, result
+        other = call(port, bob, 'tail', 'snapshot', cursor=b)
+        assert other['offset'] == wanted.encode().index(b'{color:') and other['position'] == 0, other
+        assert call(port, alice, 'oldRange', 'edit', **patch)['error'] == 'staleRevision'
+        # Both cursors at the same byte. An insertion separates left/right bias.
+        call(port, bob, 'align', 'move', cursor=b, position=0, offset=start)
+        inserted = call(port, alice, 'insert', 'edit', **dict(patch, baseRevision=rev+1,
+                        endByte=start, text='я'))
+        assert inserted['offset'] == start and inserted['revision'] == rev+2, inserted
+        assert call(port, bob, 'bias', 'snapshot', cursor=b)['offset'] == start + 2
+        print('PASS cross-page selection, UTF-8, stale and invalid ranges, retry, insertion bias')
 
 
 if __name__ == '__main__':

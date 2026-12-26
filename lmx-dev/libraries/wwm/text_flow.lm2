@@ -247,3 +247,22 @@ MixTextFlow:
             if: at + 1 < doc\count
                 end := starts[at + 1] - 1
             return: MixTextFlow\splice\write(doc @starts[0] @old[0] size starts[at] end c.cJSON_GetStringValue(cells\child) at cells)
+    # The selection is measured on the revision named by the editor.
+    # A page separator counts as one LF. The caret need not be moved.
+    selection:
+        doc :@Doc
+        revision :int
+        args :@c.cJSON
+        return: @char
+        change:
+            if: revision != doc\revision
+                return: "staleRevision"
+            if: doc\textPages = 0 || MixWire.field\get(args "cells") != 0 || MixWire.field\get(args "remove") != 0
+                return: "badEdit"
+            begin :int MixWire.number\read(args "beginByte" -1)
+            end :int MixWire.number\read(args "endByte" -1)
+            text :@char MixWire.string\read(args "text")
+            old :[32769]char
+            starts :[4097]int
+            size :int MixTextFlow\source\load(doc @old[0] @starts[0])
+            return: MixTextFlow\splice\write(doc @starts[0] @old[0] size begin end text -1 0)

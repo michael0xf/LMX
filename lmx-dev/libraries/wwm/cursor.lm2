@@ -114,11 +114,15 @@ MixCursor:
             else:
                 if: c.strcmp(op "edit") = 0
                     rev :int MixWire.number\read(args "baseRevision" -1)
-                    remove :int MixWire.number\read(args "remove" -1)
-                    if: rev < 0 || remove < 0
-                        return: MixWire.error\make("badEdit" doc\revision)
-                    here :int MapCursorPosition\position(cursor)
-                    problem :@char MixStore.edit\replace(doc rev here remove MixWire.field\get(args "cells"))
+                    problem :@char 0
+                    if: MixWire.field\get(args "beginByte") != 0 || MixWire.field\get(args "endByte") != 0 || MixWire.field\get(args "text") != 0
+                        problem := MixTextFlow.selection\change(doc rev args)
+                    else:
+                        remove :int MixWire.number\read(args "remove" -1)
+                        if: rev < 0 || remove < 0
+                            return: MixWire.error\make("badEdit" doc\revision)
+                        here :int MapCursorPosition\position(cursor)
+                        problem := MixStore.edit\replace(doc rev here remove MixWire.field\get(args "cells"))
                     if: problem != 0
                         return: MixWire.error\make(problem doc\revision)
                 else:

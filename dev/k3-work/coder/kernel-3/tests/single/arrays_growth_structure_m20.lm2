@@ -1,0 +1,18 @@
+# sys.resize of an Array of Structures keeps what was written into an element; the program returns 1 where it does not
+Cell:
+    import: @layout
+    Model:
+        n :int 7
+        m :int 1
+    ---
+    return: int
+    calc:
+        xs :[]Model
+        sys.resize(xs,2)
+        xs[0]\n := 6
+        sys.resize(xs,3)
+        return: xs[0]\n
+    run:
+        value :int Cell\calc()
+        sys.platform\text_code\line("matrix value" value)
+        return: value != 6

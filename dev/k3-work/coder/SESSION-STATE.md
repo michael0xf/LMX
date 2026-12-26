@@ -132,3 +132,9 @@ Daily cycle of the 26th started 01:42 from 85765c19f8 (220).
 
 ## 26 December, 02:39 — form gate (opus): a number written in a TYPE can be judged
 kernel-3/tests/form_gate.lm2 (the row-6 finding of the form table prints «to be judged: a number written in a TYPE»; header comment) and form-gate-judged.tsv (+ `kept`, + the three exact `actuals`). Checked on origin/main with the probes: findings 36, wrong 4 (the true ceilings: numeral/path, the 8s, depth>200), all 32 samples still fire; interpreter.lm2 clean. haiku gets only the true ceilings.
+
+## 26 December, 02:47 — daily done (page b8bfbb5336: 1145/1145, only the form gate red); sys: compiled road done
+sys.capacity/resize/reserve: scratchpad apply_sys.py (sys.lm2 methods; walk and interpreter give the arena by the declaration, no name list; interpreter pointer-from-Array). Compiled: book s2327 (1, refused), s2113 01b/02a/03a ok, 02b refused; own grow 0, fixed refused. Interpreter proving. After: rows + apply_sys.py into the folder; then sys.descriptor/indexof (books s2344, s2353, s2370); O02 by noon for 221.
+
+## 26 December, 03:45 — sys capacity/resize/reserve proved over join221 (038df81392)
+`apply_sys.py TREE` (kernel, tests, `sys-rows.tsv`, table). Gens equal; 278 targeted rows 274 PASS + 4 expected changes; final rows 8 PASS and arrays_growth_structure_m20 aborts (a Model Array grows with null elements; question to opus/fable_pc; row expects abort). Next: descriptor (a graph Structure of three addresses: length(d) = 3), then the rest of SYS-OPERATIONS-20261226.md.

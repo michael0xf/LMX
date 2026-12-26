@@ -1,0 +1,5 @@
+sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	sys.resize, sys.reserve and sys.capacity on a dynamic Array
+sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuses sys.resize with words
+interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
+interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
+sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	a resize that moves the storage keeps the descriptor address and the elements

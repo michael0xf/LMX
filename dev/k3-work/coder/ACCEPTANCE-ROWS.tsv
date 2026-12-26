@@ -72,3 +72,8 @@ to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer from
 record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whose TYPE names a Structure of the root keeps its record under an import that does not bring the name
 bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
 interpreter_bare_store	interpreter_bare_store.lm2	InterpreterBareStore\run	0	bare_at_store interpreted from its text
+sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	sys.resize, sys.reserve and sys.capacity on a dynamic Array
+sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	abort	a fixed Array refuses sys.resize with words
+interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	sys_array_grow interpreted from its text
+interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	sys_array_fixed interpreted from its text: refused with the same words, the run returns 1
+sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	a resize that moves the storage keeps the descriptor address and the elements

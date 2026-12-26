@@ -397,7 +397,7 @@ reference holds the descriptor and index, never a stale storage pointer. The dis
 primitive-pointer type uses the common typed-reference/uninitialized foundation. Arbitrary finite
 pointer depth and Array rank do not require separate algorithms for each depth or rank.
 
-`lmx` is a typed pointer to any LMX Structure. A consumer copies its value without a second `parent/length/storage` header. `@ptr` addresses the variable's place under the general rule; `ptr@` dereferences and `@ptr@` recovers the original value. A field address is `@(S\field)`. In an evaluated expression the link's contents are grouped within their own region. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
+`lmx` is a typed pointer to any LMX Structure. A consumer copies its value without a second `parent/length/storage` header. `@ptr` addresses the variable's place under the general rule; `ptr@` dereferences and `@ptr@` recovers the original value. A field address is `@(S\field)`. In an evaluated expression the link's contents are grouped within their own region. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the arena's `address → name` table.
 
 `lmx` → `[]@` exposes target storage. `entries :lmx myArray` links the same
 Array; `entries :[]@` copies its elements into destination storage. Raw `[]@`

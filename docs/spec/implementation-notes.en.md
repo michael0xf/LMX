@@ -113,7 +113,7 @@ A leading `\` selects lexical scope, which remains distinct from actual `parent(
 receiving copied fields substitutes the destination for that scope. An old special `data` path cannot be
 mechanically replaced by a leading `\` without checking the actual owner and the lexical source it should select.
 
-`lmx` is a typed pointer to any LMX Structure. A consumer copies its value without a second `parent/length/storage` header. `@ptr` addresses the variable's place under the general rule; `ptr@` dereferences and `@ptr@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
+`lmx` is a typed pointer to any LMX Structure. A consumer copies its value without a second `parent/length/storage` header. `@ptr` addresses the variable's place under the general rule; `ptr@` dereferences and `@ptr@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the arena's `address → name` table.
 
 The directed `lmx`-to-`[]@` admission exposes the target storage. An
 `entries :lmx myArray` field points to that same Array, while `entries :[]@`

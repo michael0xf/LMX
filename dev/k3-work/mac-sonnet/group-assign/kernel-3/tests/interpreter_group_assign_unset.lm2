@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
 # THE SAME IN THE INTERPRETER; the last text reads on its right what holds no value: refused
-InterpreterGroupAssign:
+InterpreterGroupAssignUnset:
     import: @layout
     text_expected:
         text :@char
@@ -37,16 +37,16 @@ InterpreterGroupAssign:
     return: int
     run:
         failed :int 0
-        if: InterpreterGroupAssign\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b c\n        (a b c) := (((1 2 3)))\n        return: a + 2 * b + 3 * c\n" 14) = 0
+        if: InterpreterGroupAssignUnset\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b c\n        (a b c) := (((1 2 3)))\n        return: a + 2 * b + 3 * c\n" 14) = 0
             c.printf("case 1\n")
             failed := 1
-        if: InterpreterGroupAssign\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b c\n        (a b c) := (1 2 3)\n        return: a + 2 * b + 3 * c\n" 14) = 0
+        if: InterpreterGroupAssignUnset\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b c\n        (a b c) := (1 2 3)\n        return: a + 2 * b + 3 * c\n" 14) = 0
             c.printf("case 2\n")
             failed := 2
-        if: InterpreterGroupAssign\text_expected\gives("Probe:\n    return: int\n    run:\n        int:\n            a := 1\n            b := 2\n        (a b) := (b a)\n        return: 10 * a + b\n" 21) = 0
+        if: InterpreterGroupAssignUnset\text_expected\gives("Probe:\n    return: int\n    run:\n        int:\n            a := 1\n            b := 2\n        (a b) := (b a)\n        return: 10 * a + b\n" 21) = 0
             c.printf("case 3\n")
             failed := 3
-        if: InterpreterGroupAssign\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b\n        (a b) := (b 1)\n        return: a + b\n" 0 "a read of a place that holds no value") = 0
+        if: InterpreterGroupAssignUnset\text_expected\gives("Probe:\n    return: int\n    run:\n        int: a b\n        (a b) := (b 1)\n        return: a + b\n" 0 "a read of a place that holds no value") = 0
             c.printf("case 4\n")
             failed := 4
         return: failed

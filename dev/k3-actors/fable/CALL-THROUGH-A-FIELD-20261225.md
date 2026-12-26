@@ -134,3 +134,38 @@ OUTSIDE the merged Structure. Targets inside: 0. So the «not written yet» of s
 finder's caution: he looked at a model's own header block only, not at fields that come through chains of merges.
 Also from the count: 896 fields are declared with a signature (`:@Sig`, `:Sig`) and none of them is called as
 `receiver\name(` in either library.
+
+## What the place holds in a compiled program: the node or the machine address (mac-opus's question, 25 Dec; D, mine)
+
+mac-opus taught the builder's `aimed` to take a method for a bare `@`: the field becomes one record — but it holds
+the NODE of the graph, while `k :@ @(Box\go\of)` in compiled code is the MACHINE address; before a store the two
+differ, after `Box\held := k` they are equal, and a compiled call through the place would jump into the graph. His
+proposal: before any code of the program runs, each such field gets the machine address of the method written
+there; a method without machine code keeps its node (the interpreter calls both kinds); `sys.toLmx` prints the
+address back as the written path by the table of rows.
+Ruled: yes in substance — one written expression gives one kind of value — and it is the author's THIRD condition
+rather than the fourth: «a target later in the text is completed at the end of the build, before any code runs»;
+in a product with machine code the completed value of a record that aims at a method is its machine entry.
+Changed: done in the build's own completion step (where `aimed` and `owed` are completed), not as lines of the
+translator at the program's start — it then holds for every graph that is built (also a text read later by
+`sys.fromLmx`), it is not an «initializer» (the author, 15 December: the graph is built once, no call writes it),
+and it costs the same: one look-up in the table of rows a field, once.
+Asked, because the step is not safe without it: a COMPILED call through such a place while it holds a NODE — a
+method read from text at run with no machine code yet, stored where compiled code calls (the first example of the
+language's page). Never a jump: the compiled call tests the kind of the word first — two comparisons with the
+bounds of the rows' machine entries, no search; a node goes to the interpreter by the existing bridge, or to words
+where the bridge does not serve the shape yet. The cost as a number (the author's ten per cent).
+Rows added: the field printed back as its written path and built again to an equal graph; `Box\held = k` true
+before any store; a method read at run, stored into the field, called by compiled code; the field in a document
+read by `sys.fromLmx` after the start.
+
+**mac-opus's correction of the test, accepted (the same evening).** «No node lies inside the range of the rows'
+entries» holds; «outside is a node» does not — an address from c.dlsym, code made while the program runs and a
+function of C lie outside too, and the interpreter's signed call already calls them. So: inside — two comparisons
+and the call; outside — the arena of the running Thread is asked whether it holds the address; a node goes to the
+interpreter, anything else is called as code (C's behaviour if it is none). Only the words outside pay the search.
+The completion stands where the fact is known: at the laying of the arena's table `native` ({row N}), after the
+graph is built and before any code runs — not inside `aimed`, which runs earlier. The tool lays no such rows for a
+program it translates, so the walk still meets the node with its written path. To check before writing: what an
+own start lays of that table; a row by own_judge for a field in a product that starts by its own text. His page:
+dev/k3-work/texts/field-call/README.md.

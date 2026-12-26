@@ -35,7 +35,7 @@ once('''        ---
             state :@WalkState
             holder :@KernelLmx
             return: int
-            # 1 where the Structure is a header: declarations, blocks of one TYPE, `throws:` and `return: TYPE`, no code
+            # 1 where the Structure is a header: declarations, blocks of one TYPE, `const:`, `required:`, `context:`, `throws:` and `return: TYPE`, no code
             only:
                 arena :@KernelArena state\\arena
                 cells :@@ (cast: (@@) holder\\storage)
@@ -59,7 +59,7 @@ once('''        ---
                                 typed := 1
                             if: typed = 0
                                 return: 0
-                        else: if: Printer\\arena_name_word\\equals(arena head "throws") = 0 && Printer\\arena_name\\composite(arena head) = 0 && Types\\arena_spelling\\system(arena head) = 0 && ((cast: (@char) head\\storage))[0] != '@'
+                        else: if: Printer\\arena_name_word\\equals(arena head "const") = 0 && Printer\\arena_name_word\\equals(arena head "required") = 0 && Printer\\arena_name_word\\equals(arena head "context") = 0 && Printer\\arena_name_word\\equals(arena head "throws") = 0 && Printer\\arena_name\\composite(arena head) = 0 && Types\\arena_spelling\\system(arena head) = 0 && ((cast: (@char) head\\storage))[0] != '@'
                             return: 0
                     at := at + 1U
                 return: 1

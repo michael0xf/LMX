@@ -1,0 +1,17 @@
+SigInGroupModified:
+    callee_data:
+        const: value :int
+        int: second third
+        return: int
+    ---
+    Callee_Entry :: @(SigInGroupModified\callee_data)
+    Sum:
+        const: value :int
+        int: second third
+        return: int
+        run:
+            return: value + second + third
+    return: int
+    run:
+        f :@Callee_Entry @(Sum\run)
+        return: f(1 2 3) - 6

@@ -25970,7 +25970,9 @@ immutable:
         # THE HIDDEN INPUT `lm0_graph` OF A COMPILED METHOD IS THE OWNER IT STANDS IN, its group, in the graph of the Thread that runs it (COMPILED-CODE-AND-THE-GRAPH-20261224);
         # R0's is the root. A place is reached from it up by `parent`, to the lowest Structure that holds both, and down by the reads: nothing above that Structure is touched
         # A STRUCTURE OF THE KERNEL while a selected Structure is translated (sys.translate): 1 where its cell under the root is one of the kernel's. The kernel is one for the
-        # process and is not reached through the lexical tree of the selected Structure: a path that ends in it starts at the kernel's root
+        # process and is not reached through the lexical tree of the selected Structure: a path that ends in it starts at the kernel's root.
+        # So does the owner of a CALLED method (a marked path) anywhere in the graph of the running Thread, where the selected Structure's parent is only lent: that parent
+        # gives nothing when the unit runs, and the method (a library of numbers) is compiled already and stands where it stood, under the same root
         state_node_kernel_to_int:
             state :@WalkState
             node :@KernelLmx
@@ -25985,7 +25987,10 @@ immutable:
                 root :@KernelLmx top\parent
                 cells :@@ (cast: (@@) root\storage)
                 at :size_t 0U
-                while: at < arena\kernel_end && at < length(root)
+                system :size_t arena\kernel_end
+                if: state\owner_marking != 0 && arena\lent != 0 && arena\lent = state\code_root && root = Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                    system := length(root)
+                while: at < system && at < length(root)
                     if: cells[at] = (cast: (@) top)
                         return: 1
                     at := at + 1U

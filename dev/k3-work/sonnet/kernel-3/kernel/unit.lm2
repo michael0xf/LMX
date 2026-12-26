@@ -147,6 +147,8 @@ immutable:
                         state\starting := 1
                         outcome := Unit\arena_state_root_to_out\entry(arena state root main_text)
                         state\starting := 0
+                        if: outcome != 0
+                            Unit\arena_state_to_int_waiting\recorded(arena state)
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) = 0U
                             outcome := 2
                         if: outcome != 0 && length(state\refused) + length(state\unwritten) != 0U
@@ -192,6 +194,8 @@ immutable:
                 if: outcome@ = 0
                     outcome@ := Unit\state_root_key_to_int\from(state root_out@ key_out@ 0)
                     walked_answer := outcome@
+                    if: outcome@ != 0
+                        Unit\arena_state_to_int_waiting\recorded(arena state)
                     if: outcome@ != 0 && length(state\refused) + length(state\unwritten) = 0U
                         outcome@ := 2
                     if: state\stub = 0 && length(state\refused) + length(state\unwritten) != 0U
@@ -668,6 +672,39 @@ immutable:
                     current := next
                 noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\unwritten) rule node)
                 LowerOut\text_to_int\release(rule)
+                return: noted
+        ---
+        # A REFUSAL WHOSE WORDS STILL WAIT IN THE WALK'S FORM where the walk ends with no row: a caller on the way up answered 2 for the refusal, so no level recorded
+        # it. It is the row here, with the method of a library that was being named where one was
+        arena_state_to_int_waiting:
+            arena :@KernelArena
+            state :@WalkState
+            return: int
+            recorded:
+                if: length(state\refused) + length(state\unwritten) != 0U || state\form = 0
+                    return: 0
+                why :@LowerText LowerOut\to_ref_text\new()
+                if: why = 0
+                    return: 1
+                said :@char state\form
+                if: state\form_sentence != 0
+                    said := state\form_sentence
+                LowerOut\text_word_to_int\add(why said)
+                if: state\callee != 0
+                    named_group :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)
+                    module :@KernelLmx named_group
+                    while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
+                        module := module\parent
+                    if: module != 0
+                        LowerOut\text_word_to_int\add(why "; while naming the library method ")
+                        Walk\state_module_text_to_int\printed(state module why)
+                        LowerOut\text_char_to_int\put(why '\\')
+                        Walk\state_group_text_to_int\chain(state named_group why)
+                node :@KernelLmx state\method
+                if: node = 0
+                    node := state\code_root
+                noted :int Unit\arena_refused_text_node_to_int\note(arena Unit\state_to_ref_array\list(state) why node)
+                LowerOut\text_to_int\release(why)
                 return: noted
         ---
         arena_refused_word_node_to_int:

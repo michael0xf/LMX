@@ -122,3 +122,6 @@ kernel/builder.lm2, kernel/walk.lm2 (one line), tests/record_under_import.lm2, i
 
 ## 26 December, 01:02
 Item 26 laid by Opus into join220 (intact; only another share's `arena_laid_to_int` beside). Night cycle NOT started: cron removed, start it on Opus's word (after 220's whole table, about 55 min from 00:50). Queue: (1) cycle of the 26th; (2) fifth's defect for 221 — `left/right :@ @SharedValue` records do not point at the running graph's place (dev/k3-work/fifth/compose/tests/copy_shared.lm2; item 26 does not touch it; needs copy from fifth's share); (3) Opus's `sys` table (finder SYS-TABLE-20261225.md); (4) divergence row (graph at own start vs translation).
+
+## 26 December, 01:15 — `:@ @X` record (for 221)
+Cause: no record was made for `name :@ @X` (aimed took a named TYPE only) and the translator read the cell as a record, getting the declaration's `parent`. Fix: apply221.py (aimed: a bare `@` takes the TYPE of what it names). Over fifth's join220+compose tree: pair_addr 3, pair_p 73, pair_direct 73, copy_shared 0; kernel C byte-equal, generations equal. To do: over 220 when on main — whole acceptance, rows (fifth's pair_* are already in the table), share; merge (deep copy) records not checked. mac-opus: none of my lines in walk/of_type etc.; item 29 not started.

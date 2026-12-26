@@ -1,0 +1,223 @@
+Mix · Astra-2 · 26 декабря 2026
+Linux x86-64, Tool 221, TinyCC. Основной часовой прогон на сборке С1–С5 до упаковки.
+Два процесса panel и два процесса agent. Случайные сбои на локальном HTTP-посреднике.
+В каждой редакции четыре сверки с моделью. В конце сверены также все номера, авторы
+и редакторы. Последние 90 секунд отведены чтению без публикаций.
+Каждая epoch относится к новому процессу владельца. Значения RSS указаны в КиБ.
+
+python3 -B docs/com.mtk.map/http/network/check_collaboration_link.py "$TREE" --seed 117 --seconds 3600
+
+89c7d61253683449112bfe4d282114033c810b264d60932f83b1923e6b2f9d8f  221/lmx
+4e8f2b392fd9f080a7a5628f507326fe6fa2028a01ce3ab45455914e0b649b7b  c4/tree/product/lmx
+50c093d38c0ff668cdba293a12e5c33d91ab0c3ce0bf7d08529500a391d2d193  c4/client/lmx
+
+C1 seed=117 steps=2400 minimum seconds=3600
+t=0.0s ready epoch=1 rev=0 rss_KiB=151140 requests=11 receipts=4/4096
+client RSS_KiB={'alice': 4852, 'bob': 4844, 'agent': 4848, 'agent2': 4848} owner oom_kill_start=('/proc/vmstat', 145)
+owner restarts at edits [341, 376, 434, 496, 823, 1731]
+t=30.8s active epoch=1 rev=22 rss_KiB=151608 requests=214 receipts=31/4096
+t=61.5s active epoch=1 rev=43 rss_KiB=152072 requests=409 receipts=58/4096
+t=92.2s active epoch=1 rev=64 rss_KiB=152532 requests=603 receipts=84/4096
+t=123.0s active epoch=1 rev=85 rss_KiB=152984 requests=797 receipts=110/4096
+t=144.9s active epoch=1 rev=100 rss_KiB=153316 requests=936 receipts=129/4096
+t=175.5s active epoch=1 rev=121 rss_KiB=153764 requests=1130 receipts=155/4096
+t=206.4s active epoch=1 rev=142 rss_KiB=154060 requests=1324 receipts=181/4096
+t=237.1s active epoch=1 rev=163 rss_KiB=154440 requests=1519 receipts=208/4096
+t=267.9s active epoch=1 rev=184 rss_KiB=154908 requests=1713 receipts=234/4096
+t=291.1s active epoch=1 rev=200 rss_KiB=155260 requests=1861 receipts=254/4096
+t=321.9s active epoch=1 rev=221 rss_KiB=155732 requests=2056 receipts=281/4096
+t=352.6s active epoch=1 rev=242 rss_KiB=156184 requests=2249 receipts=306/4096
+t=383.2s active epoch=1 rev=263 rss_KiB=156640 requests=2444 receipts=333/4096
+t=414.0s active epoch=1 rev=284 rss_KiB=157096 requests=2638 receipts=359/4096
+t=437.4s active epoch=1 rev=300 rss_KiB=157448 requests=2786 receipts=379/4096
+t=468.0s active epoch=1 rev=321 rss_KiB=157904 requests=2980 receipts=405/4096
+t=497.3s lost-patch epoch=1 rev=340 rss_KiB=158332 requests=3157 receipts=429/4096
+t=499.2s reopened epoch=2 rev=340 rss_KiB=173576 requests=3157 receipts=429/4096
+PASS restart at edit=341, same receipt, roles 3/3/3/9, all texts
+t=529.4s active epoch=2 rev=363 rss_KiB=180496 requests=3369 receipts=457/4096
+t=548.4s lost-patch epoch=2 rev=375 rss_KiB=180764 requests=3482 receipts=473/4096
+t=550.3s reopened epoch=3 rev=375 rss_KiB=182092 requests=3482 receipts=473/4096
+PASS restart at edit=376, same receipt, roles 3/3/3/9, all texts
+t=580.6s active epoch=3 rev=398 rss_KiB=189016 requests=3695 receipts=502/4096
+t=583.8s active epoch=3 rev=400 rss_KiB=189060 requests=3713 receipts=504/4096
+t=614.3s active epoch=3 rev=421 rss_KiB=189516 requests=3908 receipts=531/4096
+t=633.3s lost-accept epoch=3 rev=433 rss_KiB=189788 requests=4020 receipts=546/4096
+t=634.8s reopened epoch=4 rev=433 rss_KiB=151284 requests=4020 receipts=546/4096
+PASS restart at edit=434, same receipt, roles 3/3/3/9, all texts
+t=665.6s active epoch=4 rev=456 rss_KiB=154228 requests=4232 receipts=574/4096
+t=696.2s active epoch=4 rev=477 rss_KiB=154684 requests=4426 receipts=600/4096
+t=724.0s lost-patch epoch=4 rev=495 rss_KiB=155088 requests=4594 receipts=623/4096
+t=725.7s reopened epoch=5 rev=495 rss_KiB=162000 requests=4594 receipts=623/4096
+PASS restart at edit=496, same receipt, roles 3/3/3/9, all texts
+t=729.9s active epoch=5 rev=500 rss_KiB=168568 requests=4640 receipts=629/4096
+t=760.6s active epoch=5 rev=521 rss_KiB=169012 requests=4834 receipts=655/4096
+t=791.3s active epoch=5 rev=542 rss_KiB=169484 requests=5029 receipts=682/4096
+t=822.0s active epoch=5 rev=563 rss_KiB=169948 requests=5222 receipts=707/4096
+t=852.7s active epoch=5 rev=584 rss_KiB=170196 requests=5417 receipts=734/4096
+t=876.2s active epoch=5 rev=600 rss_KiB=170476 requests=5565 receipts=754/4096
+t=906.9s active epoch=5 rev=621 rss_KiB=170924 requests=5759 receipts=780/4096
+t=937.6s active epoch=5 rev=642 rss_KiB=171332 requests=5954 receipts=807/4096
+t=968.3s active epoch=5 rev=663 rss_KiB=171776 requests=6147 receipts=832/4096
+t=999.0s active epoch=5 rev=684 rss_KiB=172096 requests=6342 receipts=859/4096
+t=1022.3s active epoch=5 rev=700 rss_KiB=172444 requests=6490 receipts=879/4096
+t=1053.1s active epoch=5 rev=721 rss_KiB=172876 requests=6684 receipts=905/4096
+t=1083.8s active epoch=5 rev=742 rss_KiB=173268 requests=6879 receipts=932/4096
+t=1114.5s active epoch=5 rev=763 rss_KiB=173572 requests=7073 receipts=958/4096
+t=1145.3s active epoch=5 rev=784 rss_KiB=173976 requests=7267 receipts=984/4096
+t=1168.7s active epoch=5 rev=800 rss_KiB=174324 requests=7415 receipts=1004/4096
+t=1199.4s active epoch=5 rev=821 rss_KiB=174796 requests=7609 receipts=1030/4096
+t=1202.2s lost-edit epoch=5 rev=822 rss_KiB=174824 requests=7620 receipts=1032/4096
+t=1203.9s reopened epoch=6 rev=822 rss_KiB=151136 requests=7620 receipts=1032/4096
+PASS restart at edit=823, same receipt, roles 3/3/3/9, all texts
+t=1234.5s active epoch=6 rev=845 rss_KiB=151672 requests=7833 receipts=1061/4096
+t=1265.2s active epoch=6 rev=866 rss_KiB=151988 requests=8027 receipts=1087/4096
+t=1295.8s active epoch=6 rev=887 rss_KiB=152444 requests=8221 receipts=1113/4096
+t=1314.9s active epoch=6 rev=900 rss_KiB=152728 requests=8341 receipts=1129/4096
+t=1345.6s active epoch=6 rev=921 rss_KiB=153184 requests=8535 receipts=1155/4096
+t=1376.4s active epoch=6 rev=942 rss_KiB=153648 requests=8730 receipts=1182/4096
+t=1407.1s active epoch=6 rev=963 rss_KiB=154032 requests=8924 receipts=1208/4096
+t=1437.8s active epoch=6 rev=984 rss_KiB=154448 requests=9118 receipts=1234/4096
+t=1461.1s active epoch=6 rev=1000 rss_KiB=154500 requests=9266 receipts=1254/4096
+t=1491.9s active epoch=6 rev=1021 rss_KiB=154916 requests=9461 receipts=1281/4096
+t=1522.6s active epoch=6 rev=1042 rss_KiB=155236 requests=9655 receipts=1307/4096
+t=1553.3s active epoch=6 rev=1063 rss_KiB=155596 requests=9849 receipts=1333/4096
+t=1584.0s active epoch=6 rev=1084 rss_KiB=156012 requests=10043 receipts=1359/4096
+t=1607.5s active epoch=6 rev=1100 rss_KiB=156364 requests=10191 receipts=1379/4096
+t=1638.1s active epoch=6 rev=1121 rss_KiB=156788 requests=10385 receipts=1405/4096
+t=1668.7s active epoch=6 rev=1142 rss_KiB=157164 requests=10580 receipts=1432/4096
+t=1699.5s active epoch=6 rev=1163 rss_KiB=157572 requests=10773 receipts=1457/4096
+t=1730.2s active epoch=6 rev=1184 rss_KiB=158000 requests=10968 receipts=1484/4096
+t=1753.6s active epoch=6 rev=1200 rss_KiB=158336 requests=11116 receipts=1504/4096
+t=1784.3s active epoch=6 rev=1221 rss_KiB=158748 requests=11311 receipts=1531/4096
+t=1815.0s active epoch=6 rev=1242 rss_KiB=159200 requests=11505 receipts=1557/4096
+t=1845.9s active epoch=6 rev=1263 rss_KiB=159656 requests=11698 receipts=1582/4096
+t=1876.5s active epoch=6 rev=1284 rss_KiB=160100 requests=11893 receipts=1609/4096
+t=1899.8s active epoch=6 rev=1300 rss_KiB=160424 requests=12041 receipts=1629/4096
+t=1930.6s active epoch=6 rev=1321 rss_KiB=160872 requests=12236 receipts=1656/4096
+t=1961.2s active epoch=6 rev=1342 rss_KiB=161320 requests=12429 receipts=1681/4096
+t=1992.0s active epoch=6 rev=1363 rss_KiB=161784 requests=12624 receipts=1708/4096
+t=2022.6s active epoch=6 rev=1384 rss_KiB=162156 requests=12818 receipts=1734/4096
+t=2046.1s active epoch=6 rev=1400 rss_KiB=162496 requests=12966 receipts=1754/4096
+t=2076.9s active epoch=6 rev=1421 rss_KiB=162956 requests=13161 receipts=1781/4096
+t=2107.6s active epoch=6 rev=1442 rss_KiB=163420 requests=13355 receipts=1807/4096
+t=2138.2s active epoch=6 rev=1463 rss_KiB=163892 requests=13548 receipts=1832/4096
+t=2169.0s active epoch=6 rev=1484 rss_KiB=164336 requests=13743 receipts=1859/4096
+t=2192.3s active epoch=6 rev=1500 rss_KiB=164684 requests=13891 receipts=1879/4096
+t=2223.1s active epoch=6 rev=1521 rss_KiB=165132 requests=14085 receipts=1905/4096
+t=2253.7s active epoch=6 rev=1542 rss_KiB=165584 requests=14280 receipts=1932/4096
+t=2284.4s active epoch=6 rev=1563 rss_KiB=166052 requests=14474 receipts=1958/4096
+t=2315.2s active epoch=6 rev=1584 rss_KiB=166508 requests=14668 receipts=1984/4096
+t=2338.7s active epoch=6 rev=1600 rss_KiB=166840 requests=14816 receipts=2004/4096
+t=2369.4s active epoch=6 rev=1621 rss_KiB=167308 requests=15010 receipts=2030/4096
+t=2400.0s active epoch=6 rev=1642 rss_KiB=167772 requests=15204 receipts=2056/4096
+t=2430.8s active epoch=6 rev=1663 rss_KiB=168224 requests=15399 receipts=2083/4096
+t=2461.5s active epoch=6 rev=1684 rss_KiB=168688 requests=15593 receipts=2109/4096
+t=2484.9s active epoch=6 rev=1700 rss_KiB=169044 requests=15741 receipts=2129/4096
+t=2515.7s active epoch=6 rev=1721 rss_KiB=169496 requests=15936 receipts=2156/4096
+t=2530.1s lost-accept epoch=6 rev=1730 rss_KiB=169692 requests=16020 receipts=2167/4096
+t=2532.4s reopened epoch=7 rev=1730 rss_KiB=316500 requests=16020 receipts=2167/4096
+PASS restart at edit=1731, same receipt, roles 3/3/3/9, all texts
+t=2563.9s active epoch=7 rev=1754 rss_KiB=323284 requests=16242 receipts=2197/4096
+t=2594.6s active epoch=7 rev=1775 rss_KiB=323740 requests=16436 receipts=2223/4096
+t=2625.3s active epoch=7 rev=1796 rss_KiB=324196 requests=16630 receipts=2249/4096
+t=2631.2s active epoch=7 rev=1800 rss_KiB=324288 requests=16667 receipts=2254/4096
+t=2661.8s active epoch=7 rev=1821 rss_KiB=324744 requests=16861 receipts=2280/4096
+t=2692.6s active epoch=7 rev=1842 rss_KiB=325064 requests=17056 receipts=2307/4096
+t=2723.2s active epoch=7 rev=1863 rss_KiB=325380 requests=17250 receipts=2333/4096
+t=2754.1s active epoch=7 rev=1884 rss_KiB=325672 requests=17444 receipts=2359/4096
+t=2777.4s active epoch=7 rev=1900 rss_KiB=326020 requests=17592 receipts=2379/4096
+t=2808.1s active epoch=7 rev=1921 rss_KiB=326376 requests=17787 receipts=2406/4096
+t=2838.8s active epoch=7 rev=1942 rss_KiB=326584 requests=17981 receipts=2432/4096
+t=2869.6s active epoch=7 rev=1963 rss_KiB=326520 requests=18175 receipts=2458/4096
+t=2900.2s active epoch=7 rev=1984 rss_KiB=326456 requests=18369 receipts=2484/4096
+t=2923.6s active epoch=7 rev=2000 rss_KiB=326404 requests=18517 receipts=2504/4096
+t=2954.4s active epoch=7 rev=2021 rss_KiB=326284 requests=18711 receipts=2530/4096
+t=2985.2s active epoch=7 rev=2042 rss_KiB=326100 requests=18905 receipts=2556/4096
+t=3015.7s active epoch=7 rev=2063 rss_KiB=326104 requests=19100 receipts=2583/4096
+t=3046.5s active epoch=7 rev=2084 rss_KiB=326092 requests=19294 receipts=2609/4096
+t=3069.8s active epoch=7 rev=2100 rss_KiB=326076 requests=19442 receipts=2629/4096
+t=3100.5s active epoch=7 rev=2121 rss_KiB=326076 requests=19636 receipts=2655/4096
+t=3131.3s active epoch=7 rev=2142 rss_KiB=326060 requests=19830 receipts=2681/4096
+t=3162.0s active epoch=7 rev=2163 rss_KiB=326048 requests=20025 receipts=2708/4096
+t=3192.7s active epoch=7 rev=2184 rss_KiB=325976 requests=20219 receipts=2734/4096
+t=3216.2s active epoch=7 rev=2200 rss_KiB=325976 requests=20367 receipts=2754/4096
+t=3246.8s active epoch=7 rev=2221 rss_KiB=325976 requests=20561 receipts=2780/4096
+t=3277.6s active epoch=7 rev=2242 rss_KiB=325976 requests=20756 receipts=2807/4096
+t=3308.2s active epoch=7 rev=2263 rss_KiB=325960 requests=20950 receipts=2833/4096
+t=3339.0s active epoch=7 rev=2284 rss_KiB=325964 requests=21144 receipts=2859/4096
+t=3362.3s active epoch=7 rev=2300 rss_KiB=325972 requests=21292 receipts=2879/4096
+t=3393.1s active epoch=7 rev=2321 rss_KiB=325968 requests=21486 receipts=2905/4096
+t=3423.7s active epoch=7 rev=2342 rss_KiB=325976 requests=21681 receipts=2932/4096
+t=3454.4s active epoch=7 rev=2363 rss_KiB=325984 requests=21874 receipts=2957/4096
+t=3485.2s active epoch=7 rev=2384 rss_KiB=325980 requests=22069 receipts=2984/4096
+t=3508.6s active epoch=7 rev=2400 rss_KiB=325980 requests=22217 receipts=3004/4096
+t=3508.9s audited epoch=7 rev=2400 rss_KiB=325984 requests=22242 receipts=3004/4096
+client final RSS_KiB {'alice': 6072, 'bob': 5968, 'agent': 5844, 'agent2': 5856}
+Final owner before read-only interval: elapsed_s=976.5 growth_KiB=9484 additional_receipts=837
+t=3510.0s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22242 receipts=3004/4096
+t=3515.0s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22250 receipts=3004/4096
+t=3520.1s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22258 receipts=3004/4096
+t=3525.2s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22266 receipts=3004/4096
+t=3530.4s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22274 receipts=3004/4096
+t=3535.4s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22282 receipts=3004/4096
+t=3540.4s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22290 receipts=3004/4096
+t=3545.6s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22298 receipts=3004/4096
+t=3550.6s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22306 receipts=3004/4096
+t=3555.7s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22314 receipts=3004/4096
+t=3560.9s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22322 receipts=3004/4096
+t=3565.9s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22330 receipts=3004/4096
+t=3571.0s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22338 receipts=3004/4096
+t=3576.1s read-only epoch=7 rev=2400 rss_KiB=325984 requests=22346 receipts=3004/4096
+t=3581.2s read-only epoch=7 rev=2400 rss_KiB=325988 requests=22354 receipts=3004/4096
+t=3586.2s read-only epoch=7 rev=2400 rss_KiB=325988 requests=22362 receipts=3004/4096
+t=3591.4s read-only epoch=7 rev=2400 rss_KiB=325988 requests=22370 receipts=3004/4096
+t=3596.5s read-only epoch=7 rev=2400 rss_KiB=325988 requests=22378 receipts=3004/4096
+t=3600.0s read-only epoch=7 rev=2400 rss_KiB=325988 requests=22386 receipts=3004/4096
+RSS read-only samples=18 growth_KiB=4 peak_KiB=325988 tolerance_KiB=1024
+PASS seed=117 edits=2400 trace=4f1046c3 seconds=3600.0 {'outcomeUnknown': 3017, 'edit': 1200, 'bob': 600, 'patch': 600, 'agent': 600, 'accept': 600, 'agent2': 600, 'alice': 600, 'restart': 6} {'pass': 19296, 'duplicate': 1591, 'duplicate_write': 224, 'drop_reply': 1468, 'drop_request': 1543, 'delay': 1499, 'same_receipt': 224, 'drop_and_pause': 6}
+
+Из распакованного комплекта Linux после С6, те же клиенты через посредник
+
+PASS seed=35 edits=1000 trace=3ed4e79e seconds=89.0 {'outcomeUnknown': 1351, 'edit': 500, 'bob': 250, 'accept': 250, 'agent2': 250, 'patch': 250, 'agent': 250, 'alice': 250, 'restart': 4} {'pass': 7980, 'drop_reply': 670, 'duplicate': 659, 'drop_request': 677, 'delay': 637, 'duplicate_write': 92, 'same_receipt': 108, 'drop_and_pause': 4}
+PASS seed=84 edits=1000 trace=cc0558f6 seconds=83.1 {'outcomeUnknown': 1300, 'patch': 250, 'agent': 250, 'edit': 500, 'alice': 250, 'bob': 250, 'accept': 250, 'agent2': 250, 'restart': 4} {'pass': 8025, 'delay': 618, 'drop_request': 606, 'duplicate': 633, 'drop_reply': 690, 'duplicate_write': 100, 'same_receipt': 96, 'drop_and_pause': 4}
+PASS seed=117 edits=1000 trace=15e49cff seconds=86.6 {'outcomeUnknown': 1238, 'accept': 250, 'agent2': 250, 'edit': 500, 'alice': 250, 'bob': 250, 'patch': 250, 'agent': 250, 'restart': 4} {'pass': 7992, 'duplicate': 627, 'duplicate_write': 79, 'drop_reply': 610, 'drop_request': 624, 'delay': 657, 'same_receipt': 104, 'drop_and_pause': 4}
+
+reads=0 rss_KiB=151144 elapsed_s=0.0
+reads=1000 rss_KiB=152788 elapsed_s=5.1
+reads=2000 rss_KiB=154416 elapsed_s=10.2
+reads=3000 rss_KiB=156040 elapsed_s=15.2
+reads=4000 rss_KiB=157668 elapsed_s=20.3
+reads=5000 rss_KiB=159300 elapsed_s=25.6
+reads=6000 rss_KiB=160596 elapsed_s=30.9
+reads=7000 rss_KiB=160596 elapsed_s=36.2
+reads=8000 rss_KiB=160596 elapsed_s=41.6
+reads=9000 rss_KiB=160596 elapsed_s=46.7
+reads=10000 rss_KiB=160596 elapsed_s=52.0
+reads=11000 rss_KiB=160596 elapsed_s=57.2
+reads=12000 rss_KiB=160596 elapsed_s=62.3
+reads=13000 rss_KiB=160596 elapsed_s=67.4
+reads=14000 rss_KiB=160596 elapsed_s=73.1
+reads=15000 rss_KiB=160596 elapsed_s=78.2
+reads=16000 rss_KiB=160596 elapsed_s=83.4
+PASS 16000 unchanged HTTP fragments at revision 0, peak growth after 8000 reads=0 KiB (limit 1024 KiB)
+
+Две панели Commander через PTY и два сервера MCP с отдельными ключами, kit/check_keyboard.py
+PASS two terminal launchers, creation, code, guest edit access
+PASS F9 grants to separate MCP agents, proposal, F7 acceptance and direct edit
+PASS offline typing, automatic recovery, retry, four identical views
+
+Оконная проверка с событиями SDL3 и виртуальным экраном, check_live.py --daily
+PASS create, rename Cyrillic title and edit the new document
+PASS invitation replacement, one recipient, new editor and single-use code
+PASS member list, online identity and immediate withdrawal
+PASS external edit, keep both, repeat comparison and explicit write
+PASS canonical export, invalid input and oversized encoded request refused
+PASS F3/F5 byte-for-byte UTF-8, BOM, LF, CRLF, trailing blanks, empty and edited text
+PASS F3 inserted a short image link in the draft, F2 published it
+PASS SDL3 surface has the two image colors at the link position
+PASS revocation during image preview
+PASS offline typing without F2, disjoint edit merged on reconnect
+PASS same id and body after a lost receipt, further typing published once
+PASS revocation during outage keeps the draft, resubmission after grant
+PASS overlapping offline change needs review, both versions intact
+PASS SDL3 invitations, local files, embedded images and offline edits

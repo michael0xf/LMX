@@ -21,3 +21,4 @@ field_signed_pointer	field_signed_pointer.lm2	FieldSignedPointer\run	39	through 
 field_signed_omitted	field_signed_omitted.lm2	FieldSignedOmitted\run	refused:15 an input left out of a call through a pointer to a signature	as through a variable of the signature
 field_signed_other	field_signed_other.lm2	FieldSignedOther\run	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	the signature and the method differ
 interpreter_field_signed	interpreter_field_signed.lm2	InterpreterFieldSigned\run	0	the same in the interpreter, the labels of the signature unlike the names of the methods
+field_signed_fixed	field_signed_fixed.lm2	FieldSignedFixed\run	99	a field of a method in an immutable owner: read, handed on, called, and equal to the address of the method

@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, over 219 (7c4fa9e4ae) after ../books-bc, ../const, ../const-body. NOT PROVEN yet.
+# apply.py KERNELFOLDER, over 220 (700447ced0) after ../const-body. NOT PROVEN yet.
 # s1785/01b: a failure that the called method declares and that no handler of the block takes, and that the caller's `throws:` has not, is refused at
 # the call, as the translator refuses it (the translator's own list, handler and number: Walk). Asked once for a block and a method, kept.
 import sys, os

@@ -1,0 +1,36 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<process.h>"
+Probe4:
+    return: int
+    run:
+        argv :@char (cast: (@char) c.malloc(15U))
+        if: argv = 0
+            return: 2
+        c.memcpy(argv "git" 3U)
+        argv[3U] := 0
+        c.memcpy(argv + 4U "--version" 9U)
+        argv[13U] := 0
+        argv[14U] := 0
+        c_status :int 0
+        c_code :int 0
+        c_out :@char 0
+        c_out_len :size_t 0U
+        c_err :@char 0
+        c_err_len :size_t 0U
+        c_reason :@char (cast: (@char) c.malloc(512U))
+        if: c_reason = 0
+            return: 3
+        c_reason[0U] := 0
+        rc :int c.lmx_command_call(2U argv 14U 0U 0 0U 0U 0 0U 0 0 0U 0 5000U 0U @c_status @c_code @c_out @c_out_len @c_err @c_err_len c_reason 512U)
+        c.printf("p4 rc=%d status=%d code=%d outlen=%lu\n" rc c_status c_code (cast: (ulong) c_out_len))
+        if: rc != 0
+            return: 4
+        if: c_status != 1
+            return: 5
+        if: c_code != 0
+            return: 6
+        if: c_out_len = 0U
+            return: 7
+        return: 0

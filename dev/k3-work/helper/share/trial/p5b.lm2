@@ -1,0 +1,33 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/stat.h>"
+include: "<sys/types.h>"
+include: "<dirent.h>"
+Probe5b:
+    return: int
+    run:
+        pid :int c.getpid()
+        home :@char c.getenv("HOME")
+        if: home = 0
+            return: 2
+        d :@char c.opendir(".")
+        if: d = 0
+            return: 3
+        c.closedir(d)
+        rc :int c.mkdir(".p5-lock" 511)
+        if: rc != 0
+            return: 4
+        rc := c.rmdir(".p5-lock")
+        c.unlink(".p5-none")
+        c.sleep(0U)
+        f :@char c.fopen("p5.txt" "w")
+        if: f = 0
+            return: 5
+        c.fputs("x\n" f)
+        c.fclose(f)
+        c.fprintf(c.stderr "p5b err %d\n" pid)
+        if: c.strcmp(home "") = 0
+            return: 6
+        return: 0

@@ -1,0 +1,26 @@
+include: "<stdio.h>"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :[]char ""
+    err :[]char ""
+    reason :[]char ""
+Probe1b:
+    import: @layout
+    return: int
+    run:
+        words :[][]char
+        sys.resize(words 2U)
+        words[0] := "git"
+        words[1] := "--version"
+        rc :int process.command\run(args := @words environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 5000U limit := 0U result := @Result)
+        c.printf("p1b rc=%d status=%d code=%d outlen=%lu\n" rc Result\status Result\code (cast: (ulong) length(Result\out)))
+        if: rc != 0
+            return: 2
+        if: Result\status != 1
+            return: 3
+        if: Result\code != 0
+            return: 4
+        return: 0

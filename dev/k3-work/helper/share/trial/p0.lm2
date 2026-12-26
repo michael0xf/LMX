@@ -1,0 +1,27 @@
+include: "<stdio.h>"
+Args:
+    "git"
+    "--version"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :[]char ""
+    err :[]char ""
+    reason :[]char ""
+Probe0:
+    import: @layout
+    return: int
+    run:
+        rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 5000U limit := 0U result := @Result)
+        c.printf("rc=%d status=%d code=%d outlen=%lu\n" rc Result\status Result\code (cast: (ulong) length(Result\out)))
+        if: rc != 0
+            return: 2
+        if: Result\status != 1
+            return: 3
+        if: Result\code != 0
+            return: 4
+        if: length(Result\out) = 0U
+            return: 5
+        return: 0

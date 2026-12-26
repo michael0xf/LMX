@@ -563,6 +563,8 @@ Without explicit Consumer, checks belong to the receiving description `bVar`, no
 
 When executed inside a Structure, `test: op @checkIncrement` associates receiving place `op` with the checker Structure `checkIncrement` at the supplied address. The name `test` is reserved; an ordinary user method may be called `mytest`. The association belongs to Consumer, not the candidate; multiple `test:` forms require multiple checks. A nested Consumer's checks are not automatically promoted to its outer Consumer.
 
+A `test` is a check stored in the graph beside what it checks. It can be run whenever a check is wanted: during `satisfies`, in the build-test phase, or by a separate call, from native code as well. So the operations themselves contain no checks. The checking Structure is an ordinary method, and a separate call is a call of it.
+
 A `test` form follows the general [rules for execution through methods](#data-root-declaration-execution). The DATA namespace pass interprets root declarations and, when reached or required, consumes explicitly specified `import`, `copy` and `merge` using their standard CODE source arguments. It is not an arbitrary DATA-body execution pass: a `test:` form among the data does not run merely by being present. An executing method may reach code supplied to it, and that code may reach `test`. There is no separate pass that finds and executes `test` in nested data (the author's clarification).
 
 The actual candidate is supplied to the checker as an ordinary argument. Structural suitability for the checker's own accesses is checked before execution; a directly named Structure is passed whole as `@Candidate` under its ordinary address-taking contract, while a bare data link retains its own expression group. A checker returns an ordinary `int`: 1 for success, 0 for failure. An expected failure uses ordinary `catch`; an arbitrary `throw` is not success.
@@ -1083,6 +1085,8 @@ This is an ordinary operator in the complete binary tree, not a separate “save
 
 
 A later read does not retroactively change the role of an already written head. In the following example, `f` has no input `x` in the data `F`, no visible outer value and no previously established free input `x`: the form `x: j` stands in code, so it is a call of `x`, neither an assignment of a primitive nor a declaration of a Structure; the head `x` names neither a callable nor a Structure, and the form is an error ([the roles `data` and `code`](#data-code-roles)). Formerly it defined a named Structure, and `return: x` was the error. A caller's same-named value does not change this classification. The example is written in the forms of the norm of 2026-11-19: the result is described by the field `return` of the data `F`, the code is the nested Structure `f`.
+
+A head that names nothing and holds only a loop or a `retryable` block is a [label](#transfer-labels).
 
 ```text
 F:

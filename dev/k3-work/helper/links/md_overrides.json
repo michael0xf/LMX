@@ -1,21 +1,8 @@
 {
- "AGENT_RULES.md|146|0": "off",
- "AGENT_RULES.md|169|0": "off-dash",
- "AGENT_RULES.md|332|0": "off",
- "design/l1-to-l2/DESIGN-L1-TO-L2.md|3|0": "off",
- "design/l1-to-l2/DESIGN-L1-TO-L2.md|28|0": "off",
- "design/l1-to-l2/DESIGN-L1-TO-L2.md|174|0": "off",
- "design/l1-to-l2/DESIGN-L1-TO-L2.md|248|0": "off",
  "design/plan-first-item/REVIEW-FIXES.md|4|0": "anchor:only-the-stub-is-special|text=решении",
- "design/strings-delimiters/DESIGN-STRINGS-DELIMITERS.md|133|0": "off",
- "design/strings-delimiters/DESIGN-STRINGS-DELIMITERS.md|150|0": "off",
- "design/strings-delimiters/DESIGN-STRINGS-DELIMITERS.md|154|0": "off",
- "design/strings-delimiters/DESIGN-STRINGS-DELIMITERS.md|162|0": "off",
  "docs/spec/CORE.md|335|0": "off-keep",
  "docs/spec/CORE.md|349|0": "off-keep",
- "to_fable2_fast_build.md|298|0": "off",
- "to_fable2_fast_build.md|304|0": "off",
- "to_fable2_fast_build.md|307|0": "off",
- "to_fable2_fast_build.md|310|0": "off",
+ "docs/spec/LMX_semantics.en.md|171|0": "link:html/LMX_semantics.en.md#group-assign",
+ "docs/spec/LMX_semantics.ru.md|171|0": "link:html/LMX_semantics.ru.md#group-assign",
  "to_codex.md|102|0": "anchor:one-parser-everywhere|text=решение 2026-11-23"
 }

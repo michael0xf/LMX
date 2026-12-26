@@ -41,6 +41,8 @@ def work_target(row):
         return ("none", None)
     if row in ("AGENT_RULES.md", "AGENTS.md"):
         return ("doc", row)
+    if re.fullmatch(r"[\w./-]+\.md(#[\w-]+)?", row.strip()):
+        return ("link", row.strip())
     anchors = re.findall(r"`([^`]+)`", row)
     return ("anchors", anchors) if anchors else ("none", None)
 
@@ -115,3 +117,20 @@ DOCS = [l.strip() for l in (OUT.parent / "links-list.txt").read_text(encoding="u
 if "LMX_blog/README.md" not in DOCS:
     DOCS.append("LMX_blog/README.md")
 DOCS = sorted(set(DOCS) - {"work_plan.md"})
+
+
+# the section of the map that names a target for each journal entry that live documents still link (opus, b5c7dd821)
+JOURNAL_ROWS = {}
+_in_journal = False
+for _line in MAP:
+    if _line.startswith("## "):
+        _in_journal = _line.startswith("## Записи журнала")
+        continue
+    if _in_journal and _line.startswith("|") and not _line.startswith("| ---") and not _line.startswith("| запись"):
+        _cols = [c.strip() for c in _line.strip().strip("|").split("|")]
+        if len(_cols) < 2:
+            continue
+        _keys = re.findall(r"`([^`]+)`", _cols[0])
+        if not _keys:
+            continue
+        JOURNAL_ROWS[_keys[0]] = [t for t in re.findall(r"`([^`]+)`", _cols[1]) if ".md" in t]

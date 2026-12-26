@@ -1980,7 +1980,7 @@ Pointer depth and Array rank are independent finite quantities. The language doe
 <a id="pointer-assignment"></a>
 ### 11.3. What assignment copies
 
-An assignment first resolves its destination and obtains the required right-hand side once. The receiving type, conversion table, and `satisfies` determine which operation is admitted.
+An assignment resolves its destination and obtains the required right-hand side once; the order of the two is not defined, as in C. The receiving type, conversion table, and `satisfies` determine which operation is admitted.
 
 | Destination and right-hand side | Effect |
 | --- | --- |

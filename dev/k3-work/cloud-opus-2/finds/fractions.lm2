@@ -1,0 +1,12 @@
+d :double 2.5
+c.printf("%g\n" d)
+c.printf("%g\n" 2.5)
+if: d = 2.5
+    c.printf("same\n")
+e :double 0.1
+c.printf("%g %g\n" e + 0.2 d * 3.0)
+x :ldouble 2.0
+if: x > 1.5
+    c.printf("more\n")
+f :float 1.25f
+c.printf("%g\n" f)

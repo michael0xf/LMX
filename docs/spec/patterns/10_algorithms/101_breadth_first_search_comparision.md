@@ -125,7 +125,7 @@ BfsVisit:
         vertex :int state\queue[state\head]
         state\head += 1
         state\nextDistance := state\distance[vertex] + 1
-        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(BfsDiscover\run), (state))))@
+        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(BfsDiscover\run), [state])))@
         return: vertex
 
 BfsFunctional:
@@ -133,7 +133,7 @@ BfsFunctional:
     return: int
     run:
         throws: copy(@(collect\throws)) copy(@(partial\throws))
-        collect(partial(@(BfsVisit\next), (state)))
+        collect(partial(@(BfsVisit\next), [state]))
         return: 0
 ```
 

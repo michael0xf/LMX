@@ -2121,7 +2121,7 @@
         "present": true,
         "value": 1
       },
-      "lmx": "Above:\n    int: limit value\n    return: int\n    accepts:\n        return: value > limit\n\nExample:\n    xs :[]int\n    limit :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(index\\throws))\n        return: index(xs, partial(@(Above\\accepts), (limit)))\n",
+      "lmx": "Above:\n    int: limit value\n    return: int\n    accepts:\n        return: value > limit\n\nExample:\n    xs :[]int\n    limit :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(index\\throws))\n        return: index(xs, partial(@(Above\\accepts), [limit]))\n",
       "foreign": "function example(xs, limit)\n    found = findfirst(x -> x > limit, xs)\n    isnothing(found) ? nothing : found - 1\nend\n",
       "core_functions": [
         "index",
@@ -2209,7 +2209,7 @@
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Above:\n    int: limit value\n    return: int\n    accepts:\n        return: value > limit\n\nExample:\n    xs :[]int\n    limit :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(index\\throws))\n        return: index(xs, partial(@(Above\\accepts), (limit)))\n",
+          "code": "Above:\n    int: limit value\n    return: int\n    accepts:\n        return: value > limit\n\nExample:\n    xs :[]int\n    limit :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(index\\throws))\n        return: index(xs, partial(@(Above\\accepts), [limit]))\n",
           "source_file": "source/lmx/J15.lm3",
           "contract_id": "J15",
           "runtime_execution": "NOT_RUN",
@@ -2788,7 +2788,7 @@
         7,
         11
       ],
-      "lmx": "ChannelTotal:\n    baseline :int\n    column :@\n    return: int\n    value:\n        throws: copy(@(sum\\throws))\n        return: sum(column)@ - baseline * length(column)\n\nExample:\n    rows :@\n    baseline :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(transpose\\throws)) copy(@(map\\throws)) copy(@(ChannelTotal\\value\\throws))\n        return: map(transpose(rows), partial(@(ChannelTotal\\value), (baseline)))\n",
+      "lmx": "ChannelTotal:\n    baseline :int\n    column :@\n    return: int\n    value:\n        throws: copy(@(sum\\throws))\n        return: sum(column)@ - baseline * length(column)\n\nExample:\n    rows :@\n    baseline :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(transpose\\throws)) copy(@(map\\throws)) copy(@(ChannelTotal\\value\\throws))\n        return: map(transpose(rows), partial(@(ChannelTotal\\value), [baseline]))\n",
       "foreign": "function example(matrix, baseline)\n    calibrated = matrix .- baseline\n    [sum(column) for column in eachcol(calibrated)]\nend\n",
       "core_functions": [
         "transpose",
@@ -2871,7 +2871,7 @@
           }
         },
         "functional": {
-          "code": "ChannelTotal:\n    baseline :int\n    column :@\n    return: int\n    value:\n        throws: copy(@(sum\\throws))\n        return: sum(column)@ - baseline * length(column)\n\nExample:\n    rows :@\n    baseline :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(transpose\\throws)) copy(@(map\\throws)) copy(@(ChannelTotal\\value\\throws))\n        return: map(transpose(rows), partial(@(ChannelTotal\\value), (baseline)))\n",
+          "code": "ChannelTotal:\n    baseline :int\n    column :@\n    return: int\n    value:\n        throws: copy(@(sum\\throws))\n        return: sum(column)@ - baseline * length(column)\n\nExample:\n    rows :@\n    baseline :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(transpose\\throws)) copy(@(map\\throws)) copy(@(ChannelTotal\\value\\throws))\n        return: map(transpose(rows), partial(@(ChannelTotal\\value), [baseline]))\n",
           "source_file": "source/lmx/J19.lm3",
           "contract_id": "J19",
           "runtime_execution": "NOT_RUN",
@@ -3678,7 +3678,7 @@
           3
         ]
       ],
-      "lmx": "Pair:\n    int: x y\n    return: @\n    make:\n        return: (x; y)\n\nRow:\n    right :[]int\n    int: budget x\n    return: @\n    expand:\n        throws: copy(@(map\\throws)) copy(@(compress\\throws)) copy(@(partial\\throws))\n        return: map(compress(right, x + right <= budget), partial(@(Pair\\make), (x)))\n\nExample:\n    []int: left right\n    budget :int\n    return: @\n    run:\n        throws: copy(@(FxListBind\\bind\\throws)) copy(@(Row\\expand\\throws)) copy(@(partial\\throws))\n        return: bind(left, partial(@(Row\\expand), (right; budget)))\n",
+      "lmx": "Pair:\n    int: x y\n    return: @\n    make:\n        return: (x; y)\n\nRow:\n    right :[]int\n    int: budget x\n    return: @\n    expand:\n        throws: copy(@(map\\throws)) copy(@(compress\\throws)) copy(@(partial\\throws))\n        return: map(compress(right, x + right <= budget), partial(@(Pair\\make), [x]))\n\nExample:\n    []int: left right\n    budget :int\n    return: @\n    run:\n        throws: copy(@(FxListBind\\bind\\throws)) copy(@(Row\\expand\\throws)) copy(@(partial\\throws))\n        return: bind(left, partial(@(Row\\expand), (right; budget)))\n",
       "foreign": "function example(left, right, budget)\n    [(x, y) for x in left for y in right if x + y <= budget]\nend\n",
       "core_functions": [
         "map",
@@ -3802,7 +3802,7 @@
           }
         },
         "functional": {
-          "code": "Pair:\n    int: x y\n    return: @\n    make:\n        return: (x; y)\n\nRow:\n    right :[]int\n    int: budget x\n    return: @\n    expand:\n        throws: copy(@(map\\throws)) copy(@(compress\\throws)) copy(@(partial\\throws))\n        return: map(compress(right, x + right <= budget), partial(@(Pair\\make), (x)))\n\nExample:\n    []int: left right\n    budget :int\n    return: @\n    run:\n        throws: copy(@(FxListBind\\bind\\throws)) copy(@(Row\\expand\\throws)) copy(@(partial\\throws))\n        return: bind(left, partial(@(Row\\expand), (right; budget)))\n",
+          "code": "Pair:\n    int: x y\n    return: @\n    make:\n        return: (x; y)\n\nRow:\n    right :[]int\n    int: budget x\n    return: @\n    expand:\n        throws: copy(@(map\\throws)) copy(@(compress\\throws)) copy(@(partial\\throws))\n        return: map(compress(right, x + right <= budget), partial(@(Pair\\make), [x]))\n\nExample:\n    []int: left right\n    budget :int\n    return: @\n    run:\n        throws: copy(@(FxListBind\\bind\\throws)) copy(@(Row\\expand\\throws)) copy(@(partial\\throws))\n        return: bind(left, partial(@(Row\\expand), (right; budget)))\n",
           "source_file": "source/lmx/J24.lm3",
           "contract_id": "J24",
           "runtime_execution": "NOT_RUN",

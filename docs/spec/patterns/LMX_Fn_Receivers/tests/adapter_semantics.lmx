@@ -194,7 +194,7 @@ FxAdapterExamples:
         sys.assert(lexicalInput() = 7)
         sys.assert(lexicalInput(p0 := 0) = 0)
         # A11: dependent default reads captured source x, not caller x=50.
-        dependent :@ FxPartial\partial(@(FxAdapterDependent\value), (5))
+        dependent :@ FxPartial\partial(@(FxAdapterDependent\value), [5])
         sys.assert(dependent() = 6)
         sys.assert(dependent(p0 := 10) = 10)
         # A16: cache hit prepares written actual effects but not omitted default.

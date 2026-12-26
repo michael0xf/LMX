@@ -161,7 +161,7 @@ Example:
     run:
         throws: copy(@(bracket\throws)) copy(@(partial\throws))
         Event\events := 0
-        result :int (bracket(partial(@(Acquire\open), (mode)), partial(@(Release\close), (mode)), partial(@(Action\use), (mode))))@
+        result :int (bracket(partial(@(Acquire\open), [mode]), partial(@(Release\close), [mode]), partial(@(Action\use), [mode])))@
         return: (result; Event\events)
         catch:
             outcome :@

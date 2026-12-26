@@ -26,7 +26,7 @@ some of zero remains present zero; some of null remains present null. none does 
 
 Parity: an explicit loop and a functional trampoline for finite nonnegative n.
 
-For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep, (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.
+For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep, [n−1])) without invoking the other step. trampoline invokes one retained thunk at a time until done.
 
 0 yields true, 1 false and 100001 false; LMX returns 1, 0, 0. Every step returns control to the driver; no nested even/odd call chain accumulates.
 

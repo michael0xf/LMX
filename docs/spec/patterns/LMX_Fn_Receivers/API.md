@@ -92,7 +92,7 @@ Probe:
     return: int
     run:
         throws: copy(@(partial\throws))
-        add5 :@ partial(@(Addition\add), prefix := (5))
+        add5 :@ partial(@(Addition\add), prefix := [5])
         return: add5(7)
 ```
 

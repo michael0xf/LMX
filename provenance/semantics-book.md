@@ -323,6 +323,8 @@ Half:
 | `sys.storage(S)` | Указатель на хранилище элементов, значение `storage` | `sys.storage()` — `sys.storage(D)` |
 | `sys.capacity(S)` | Только dynamic Array: length при отсутствии записи резерва; иначе её capacity. К fixed Array неприменимо. | `sys.capacity()` — `sys.capacity(D)` |
 
+`length(S)` считает всё, что сохранено непосредственно в S: комментарий и метка Mix считаются по одному, как поле.
+
 Во всех формах вызова его DATA `D` задаёт только `parent` вызываемой цели `C`, если он есть. При коротком вызове имя определяется тем, что объявлено при обходе DATA ([обход DATA](#data-root-declaration-execution)). Встроенное тело не подменяет DATA другим. `call(@A @C)` передаёт фактические аргументы A и не заменяет D. У R0 нет сфабрикованного D по умолчанию. Явные аргументы выбирают другие Structure, включая сам выбранный код. Формы метода с двоеточием и с круглыми скобками имеют один и тот же контракт. Имя, принимаемое значением, ничего не вызывает; обход Structure-узлов в CODE/Expression следует [проверке имени/parent](#expression-structure-parent-guard). Служебная основа `\` — отдельный лексический доступ и не является запросом parent без аргументов.
 
 Эти разрешённые методы сохраняют свои контракты в DATA и CODE ([неизменность контракта](#receiver-context-invariance)); одно лишь чтение сохранённой исходной формы её не исполняет. При одном вхождении `D\parent`, `D\length` и `D\storage` выбирают записанные Structure так же, как `D\for`; повторяющиеся имена требуют обычного индекса вхождения. Пути не получают псевдополей заголовка. Проход namespace DATA интерпретирует корневые объявления и потребляет явно заданные `import`, `copy` и `merge`, если этого требуют их контракты; все три используют стандартные исходные аргументы CODE. Он не исполняет произвольные тела DATA. Код, явно потреблённый методом, следует контракту этого метода ([правило](#data-root-declaration-execution)).
@@ -523,6 +525,8 @@ In the table, `S` is an array value or an existing reference to a Structure, and
 | `length(S)` | The number of immediate Structure fields or Array elements, the value of `length` | `length()` — `length(D)` |
 | `sys.storage(S)` | The pointer to element storage, the value of `storage` | `sys.storage()` — `sys.storage(D)` |
 | `sys.capacity(S)` | Dynamic Array only: length when no reserve entry exists; the optional capacity value otherwise. Inapplicable to fixed Arrays. | `sys.capacity()` — `sys.capacity(D)` |
+
+`length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.
 
 For every call form, its DATA `D` comes solely from the `parent` of the invoked target `C`, when present. A bare call resolves its name according to the declarations encountered during DATA traversal ([DATA traversal](#data-root-declaration-execution)). An inline body does not substitute another DATA. `call(@A @C)` supplies actuals A and does not replace D. R0 has no fabricated default D. Explicit arguments select other Structures, including the selected code itself. Colon and parenthesized method forms have the same contract. A name consumed as a value invokes nothing; CODE/Expression traversal of Structure nodes follows the [name/parent guard](#expression-structure-parent-guard). The service root `\` is a different operation and is not a zero-argument parent query.
 
@@ -7745,7 +7749,7 @@ List — обычная последовательность ссылок, оп�
 
 Отсутствие актуала — это не явные `0`, `nil`, нулевая ссылка или пустая Structure и не запись `uninit:T`. Нельзя передавать фиктивное значение вместо отсутствия: оно подавит собственное значение по умолчанию или изменит выбор кандидата. Вход `required` без явного актуала текущего вызова отклоняет вызов до CODE даже со своим default, удержанным значением DATA или разрешённым связыванием. Достигнутый `required` в CODE проверяет факт этой же явной подачи в момент исполнения; присваивание и заполнение места его не заменяют. Эти проверки не сливаются в новую обязательность всех параметров.
 
-При построении адаптера, отражении сигнатуры, проверке `satisfies` и подготовке неиспользуемой ветви вычисляемые значения по умолчанию не исполняются и не превращаются в нетерпеливые снимки. Если исходный F не читает необязательное поле, общая обвязка тоже не читает его только ради формирования вектора. Происхождение значения по умолчанию сохраняется: его лексические ссылки, `\`, фактический DATA и доступ к остальным местам той же целевой активации; простого копирования текста initializer в новый DATA недостаточно. Обязательный случай: у F входы `x` и `y`, значение по умолчанию `y` зависит от `x`; `partial(F, prefix := (5))` при пропущенном `y` использует принятый `x = 5` и исходный смысл значения по умолчанию.
+При построении адаптера, отражении сигнатуры, проверке `satisfies` и подготовке неиспользуемой ветви вычисляемые значения по умолчанию не исполняются и не превращаются в нетерпеливые снимки. Если исходный F не читает необязательное поле, общая обвязка тоже не читает его только ради формирования вектора. Происхождение значения по умолчанию сохраняется: его лексические ссылки, `\`, фактический DATA и доступ к остальным местам той же целевой активации; простого копирования текста initializer в новый DATA недостаточно. Обязательный случай: у F входы `x` и `y`, значение по умолчанию `y` зависит от `x`; `partial(F, prefix := [5])` при пропущенном `y` использует принятый `x = 5` и исходный смысл значения по умолчанию.
 
 Удаление `x` из публичного остаточного списка не удаляет его из целевой активации и не заставляет значение по умолчанию читать одноимённую переменную фабрики. Обычные декларационные актуалы сохраняют форму и подстановку namespace, где это допускает исходное вызываемое; их не сводят к заранее вычисленной нагрузке. Уже готовый типизированный префикс `partial` сохраняет свой нынешний договор: примитив принимается по значению, ссылка сохраняет цель; это не основание глубоко копировать цели или исполнять сохранённое объявление сверх обычного приёма.
 
@@ -8367,7 +8371,7 @@ they are not turned into eager snapshots. If the original F does not read an
 optional field, the common wrapper does not read it either merely to form a vector. The origin of a default is kept: its lexical references, `\`, the actual DATA and
 access to the other places of the same target activation; copying the text of the
 initializer into a new DATA is not enough. Required case: F has inputs `x` and `y`,
-the default of `y` depends on `x`; `partial(F, prefix := (5))` with `y` omitted uses
+the default of `y` depends on `x`; `partial(F, prefix := [5])` with `y` omitted uses
 the accepted `x = 5` and the original meaning of the default.
 
 Removing `x` from the

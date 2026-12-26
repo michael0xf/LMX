@@ -99,7 +99,7 @@
       "scalar ptr := (copy(Model))",
       "ptr := (copy(()))",
       "cache[i] := (value; square)",
-      "partial(F; (5))"
+      "partial(F; [5])"
     ],
     "cumulative_source_accounting": {
       "lmx_primary_changed": 71,

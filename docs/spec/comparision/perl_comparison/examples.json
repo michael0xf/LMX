@@ -719,7 +719,7 @@
           ]
         }
       ],
-      "lmx": "Below:\n    int: threshold value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    items :[]int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(any\\throws)) copy(@(all\\throws))\n        negative :int any(items, partial(@(Below\\test), (0)))\n        return: (negative; all(items, partial(@(Below\\test), (10))))\n",
+      "lmx": "Below:\n    int: threshold value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    items :[]int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(any\\throws)) copy(@(all\\throws))\n        negative :int any(items, partial(@(Below\\test), [0]))\n        return: (negative; all(items, partial(@(Below\\test), [10])))\n",
       "foreign": "use strict;\nuse warnings;\nuse List::Util qw(any all);\nsub example {\n    my ($items) = @_;\n    return [0 + (any { $_ < 0 } @$items), 0 + (all { $_ < 10 } @$items)];\n}\n",
       "core_functions": [
         "any",
@@ -876,7 +876,7 @@
           "low_level_operations": []
         },
         "functional": {
-          "code": "Below:\n    int: threshold value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    items :[]int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(any\\throws)) copy(@(all\\throws))\n        negative :int any(items, partial(@(Below\\test), (0)))\n        return: (negative; all(items, partial(@(Below\\test), (10))))\n",
+          "code": "Below:\n    int: threshold value\n    return: int\n    test:\n        return: value < threshold\n\nExample:\n    items :[]int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(any\\throws)) copy(@(all\\throws))\n        negative :int any(items, partial(@(Below\\test), [0]))\n        return: (negative; all(items, partial(@(Below\\test), [10])))\n",
           "source_file": "source/lmx/P05.lm3",
           "contract_id": "P05",
           "runtime_execution": "NOT_RUN",
@@ -3718,7 +3718,7 @@
           ]
         }
       ],
-      "lmx": "LongWord:\n    minimum :int\n    word :[]char\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    text :[]char\n    minimum :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(byteText\\throws)) copy(@(atLeast\\throws)) copy(@(eachMatch\\throws)) copy(@(collect\\throws)) copy(@(map\\throws)) copy(@(matchedValue\\throws)) copy(@(filter\\throws))\n        @:\n            words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n            selected := filter(words, partial(@(LongWord\\test), (minimum)))\n        return: (selected; length(words) - length(selected))\n",
+      "lmx": "LongWord:\n    minimum :int\n    word :[]char\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    text :[]char\n    minimum :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(byteText\\throws)) copy(@(atLeast\\throws)) copy(@(eachMatch\\throws)) copy(@(collect\\throws)) copy(@(map\\throws)) copy(@(matchedValue\\throws)) copy(@(filter\\throws))\n        @:\n            words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n            selected := filter(words, partial(@(LongWord\\test), [minimum]))\n        return: (selected; length(words) - length(selected))\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text, $minimum) = @_;\n    my @words = $text =~ /[A-Za-z]+/g;\n    my @selected = grep { length($_) >= $minimum } @words;\n    return [\\@selected, scalar(@words) - scalar(@selected)];\n}\n",
       "core_functions": [
         "eachMatch",
@@ -3998,7 +3998,7 @@
           "entry_source_file": "source/lmx/procedural/P17.lm3"
         },
         "functional": {
-          "code": "LongWord:\n    minimum :int\n    word :[]char\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    text :[]char\n    minimum :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(byteText\\throws)) copy(@(atLeast\\throws)) copy(@(eachMatch\\throws)) copy(@(collect\\throws)) copy(@(map\\throws)) copy(@(matchedValue\\throws)) copy(@(filter\\throws))\n        @:\n            words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n            selected := filter(words, partial(@(LongWord\\test), (minimum)))\n        return: (selected; length(words) - length(selected))\n",
+          "code": "LongWord:\n    minimum :int\n    word :[]char\n    return: int\n    test:\n        return: length(word) >= minimum\n\nExample:\n    text :[]char\n    minimum :int\n    return: @\n    run:\n        throws: copy(@(partial\\throws)) copy(@(byteText\\throws)) copy(@(atLeast\\throws)) copy(@(eachMatch\\throws)) copy(@(collect\\throws)) copy(@(map\\throws)) copy(@(matchedValue\\throws)) copy(@(filter\\throws))\n        @:\n            words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)\n            selected := filter(words, partial(@(LongWord\\test), [minimum]))\n        return: (selected; length(words) - length(selected))\n",
           "source_file": "source/lmx/P17.lm3",
           "contract_id": "P17",
           "runtime_execution": "NOT_RUN",
@@ -4103,7 +4103,7 @@
           ]
         }
       ],
-      "lmx": "CountedReplacement:\n    state :@\n    matched :@Match\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\body\n\nExample:\n    []char: text needle replacement\n    return: @\n    run:\n        throws: copy(@(byteText\\throws)) copy(@(replace\\throws)) copy(@(partial\\throws))\n        state :@ (body :[]char replacement; changed :int 0)\n        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\\make), (state)))\n        return: (out; state\\changed)\n",
+      "lmx": "CountedReplacement:\n    state :@\n    matched :@Match\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\body\n\nExample:\n    []char: text needle replacement\n    return: @\n    run:\n        throws: copy(@(byteText\\throws)) copy(@(replace\\throws)) copy(@(partial\\throws))\n        state :@ (body :[]char replacement; changed :int 0)\n        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\\make), [state]))\n        return: (out; state\\changed)\n",
       "foreign": "use strict;\nuse warnings;\nsub example {\n    my ($text, $needle, $replacement) = @_;\n    my $out = $text;\n    my $changed = $out =~ s/(?:\\Q$needle\\E)/$replacement/g;\n    return [$out, 0 + $changed];\n}\n",
       "core_functions": [
         "replace",
@@ -4286,7 +4286,7 @@
           "metrics_status": "current"
         },
         "functional": {
-          "code": "CountedReplacement:\n    state :@\n    matched :@Match\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\body\n\nExample:\n    []char: text needle replacement\n    return: @\n    run:\n        throws: copy(@(byteText\\throws)) copy(@(replace\\throws)) copy(@(partial\\throws))\n        state :@ (body :[]char replacement; changed :int 0)\n        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\\make), (state)))\n        return: (out; state\\changed)\n",
+          "code": "CountedReplacement:\n    state :@\n    matched :@Match\n    return: []char\n    make:\n        state\\changed += 1\n        return: state\\body\n\nExample:\n    []char: text needle replacement\n    return: @\n    run:\n        throws: copy(@(byteText\\throws)) copy(@(replace\\throws)) copy(@(partial\\throws))\n        state :@ (body :[]char replacement; changed :int 0)\n        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\\make), [state]))\n        return: (out; state\\changed)\n",
           "source_file": "source/lmx/P18.lm3",
           "contract_id": "P18",
           "runtime_execution": "NOT_RUN",

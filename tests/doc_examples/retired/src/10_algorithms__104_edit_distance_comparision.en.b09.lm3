@@ -17,7 +17,7 @@ EditRow:
         state\i := i
         state\@\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
         state\@\current[0] := i
-        foldl(range(1, length(state\@\right) + 1), (record(i)), partial(@(EditWrite\cell), (state)))
+        foldl(range(1, length(state\@\right) + 1), (record(i)), partial(@(EditWrite\cell), [state]))
         return: state\@\current
 
 EditDistance:
@@ -28,5 +28,5 @@ EditDistance:
         @:
             state := EditPrepare\make(left right same)
             initial := range(0, length(right) + 1)
-            previous := (foldl(range(1, length(left) + 1), (record(initial)), partial(@(EditRow\build), (state))))@
+            previous := (foldl(range(1, length(left) + 1), (record(initial)), partial(@(EditRow\build), [state])))@
         return: previous[length(right)]

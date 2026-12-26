@@ -4,7 +4,7 @@
 
 ## Пример
 
-Для неотрицательного n определить чётность. Незавершённый шаг возвращает more(partial(другой_шаг, (n−1))) без вызова другого шага. trampoline вызывает по одному сохранённому thunk до done.
+Для неотрицательного n определить чётность. Незавершённый шаг возвращает more(partial(другой_шаг, [n−1])) без вызова другого шага. trampoline вызывает по одному сохранённому thunk до done.
 
 **Результат** — 0 → true, 1 → false, 100001 → false; LMX возвращает 1, 0, 0. Каждый шаг возвращает управление драйверу; вложенная цепочка вызовов even/odd не накапливается.
 
@@ -45,7 +45,7 @@ Trampoline:
             throws: copy(@Throws)
             if: n = 0
                 return: done(x)
-            return: more(thunk := partial(next, (n - 1)))
+            return: more(thunk := partial(next, [n - 1]))
     ---
     evenStep:
         throws: copy(@Throws)

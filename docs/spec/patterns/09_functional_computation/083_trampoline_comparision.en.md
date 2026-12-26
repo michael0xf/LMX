@@ -4,7 +4,7 @@ Parity: a procedural loop and a functional trampoline for finite nonnegative n.
 
 ## Example
 
-Determine parity for nonnegative n. An unfinished step returns more(partial(other_step, (n−1))) without calling the other step. trampoline invokes one saved thunk at a time until done.
+Determine parity for nonnegative n. An unfinished step returns more(partial(other_step, [n−1])) without calling the other step. trampoline invokes one saved thunk at a time until done.
 
 **Result** — 0 → true, 1 → false, 100001 → false; LMX returns 1, 0, 0. Each step returns control to the driver; no nested chain of even/odd calls accumulates.
 
@@ -45,7 +45,7 @@ Trampoline:
             throws: copy(@Throws)
             if: n = 0
                 return: done(x)
-            return: more(thunk := partial(next, (n - 1)))
+            return: more(thunk := partial(next, [n - 1]))
     ---
     evenStep:
         throws: copy(@Throws)

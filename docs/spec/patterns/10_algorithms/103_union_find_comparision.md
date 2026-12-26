@@ -140,9 +140,9 @@ DsuFunctional:
     run:
         throws: copy(@(range\throws)) copy(@(map\throws)) copy(@(foldl\throws)) copy(@(partial\throws))
         vertices :@ range(0 state\n)
-        map(vertices, partial(@(DsuInitialize\run), (state)))
-        count :int (foldl(state\pairs, (record(state\n)), partial(@(DsuJoin\run), (state))))@
-        map(vertices, partial(@(DsuEmit\run), (state)))
+        map(vertices, partial(@(DsuInitialize\run), [state]))
+        count :int (foldl(state\pairs, (record(state\n)), partial(@(DsuJoin\run), [state])))@
+        map(vertices, partial(@(DsuEmit\run), [state]))
         return: count
 ```
 

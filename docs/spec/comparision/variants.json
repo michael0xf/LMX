@@ -253,7 +253,7 @@
               "variant": "Explicit saved actual through returned method",
               "invoke": "add5(1, saved := 25)",
               "expected_rejection": "unknown explicit formal; the returned callable only exposes p0, saved is not a formal",
-              "setup": "Obtain add5 with partial(@Addition\\add, prefix := (5)), then attempt the explicit saved actual."
+              "setup": "Obtain add5 with partial(@Addition\\add, prefix := [5]), then attempt the explicit saved actual."
             }
           ],
           "load_before": [],
@@ -262,7 +262,7 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Addition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        @:\n            add5 := partial(@(Addition\\add), (5))\n            add100 := partial(@(Addition\\add), (100))\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        @:\n            add5 := partial(@(Addition\\add), [5])\n            add100 := partial(@(Addition\\add), [100])\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "metrics": {
             "characters": 246,
             "characters_with_whitespace": 370,
@@ -290,7 +290,7 @@
               "variant": "Explicit saved actual through returned method",
               "invoke": "add5(1, saved := 25)",
               "expected_rejection": "unknown explicit formal; the returned callable only exposes p0, saved is not a formal",
-              "setup": "Obtain add5 with partial(@Addition\\add, prefix := (5)), then attempt the explicit saved actual."
+              "setup": "Obtain add5 with partial(@Addition\\add, prefix := [5]), then attempt the explicit saved actual."
             }
           ],
           "load_before": [],
@@ -315,7 +315,7 @@
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Addition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        @:\n            add5 := partial(@(Addition\\add), (5))\n            add100 := partial(@(Addition\\add), (100))\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first second\n    return: int\n    add:\n        return: first + second\n\nClosureProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        @:\n            add5 := partial(@(Addition\\add), [5])\n            add100 := partial(@(Addition\\add), [100])\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "haskell_comparision/source/lmx/H03.lm3",
           "contract_id": "root/H03",
           "runtime_execution": "NOT_RUN",

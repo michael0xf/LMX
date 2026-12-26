@@ -1,0 +1,165 @@
+# NARROWED-64-20261226 (finder, для opus и mac-haiku): места, где 64-битное значение (ulonglong, longlong, uint64_t, int64_t) сужается до size_t, int или uint; вызовы, передающие такое значение формалу size_t/int/uint; сдвиги на 32-битном левом операнде с количеством ≥ 32 или переменным. Исходник — lmx-dev/kernel-3/kernel/*.lm2 на 18faae8e54 (git archive). yes первыми.
+# Метод: имена 64-битных типов по объявлениям в том же файле; смысл — по имени и тексту строки (не по телам методов); can_exceed — оценка по смыслу. «cannot tell» — где смысл зависит от размера Array или текста. known_example — три известных случая из dev/k3-work/astra-1/machines/i386.md и width.md. Вызовы: по заголовкам групп, без полного разбора аргументов; шум возможен.
+kind	file	line	meaning	can_exceed_2^32_in_a_sound_program	names_or_op	text	known_example
+cast	admission.lm2	572	user number (a literal or a computed value of the program)	yes	held magnitude	return: (cast: (int) (held = magnitude && negative = (cast: (int) (lead != 0U && magnitude != 0ULL))))	
+cast	admission.lm2	572	user number (a literal or a computed value of the program)	yes	magnitude	return: (cast: (int) (held = magnitude && negative = (cast: (int) (lead != 0U && magnitude != 0ULL))))	
+cast	builder.lm2	1979	user number (a literal or a computed value of the program)	yes	magnitude	k :size_t (cast: (size_t) magnitude)	
+cast	graph_tool.lm2	305	user number (a literal or a computed value of the program)	yes	value zero	return: LowerOut\text_number_to_int\write(text (cast: (size_t) (cast: (ulonglong) (zero - value))))	known-1 (i386 write)
+cast	graph_tool.lm2	306	user number (a literal or a computed value of the program)	yes	value	return: LowerOut\text_number_to_int\write(text (cast: (size_t) (cast: (ulonglong) value)))	known-1 (i386 write)
+cast	interpreter.lm2	3770	user number (a literal or a computed value of the program)	yes	number	back :int (cast: (int) (pointer\magnitude < number\magnitude))	
+cast	interpreter.lm2	3779	user number (a literal or a computed value of the program)	yes	number	if: (cast: (int) (number\negative != 0)) != (cast: (int) (code = Static\operators\subtract))	
+cast	literal.lm2	321	user number (a literal or a computed value of the program)	yes	value	narrow :uint (cast: (uint) value)	
+cast	memory.lm2	104	user number (a literal or a computed value of the program)	yes	rest	while: matched < 5U && ((cast: (int) text[at + matched]) | 32) = (cast: (int) rest[matched])	
+cast	memory.lm2	104	user number (a literal or a computed value of the program)	yes	rest	while: matched < 5U && ((cast: (int) text[at + matched]) | 32) = (cast: (int) rest[matched])	
+cast	memory.lm2	525	user number (a literal or a computed value of the program)	yes	mantissa	other := (cast: (int) ((mantissa >> (cast: (uint) left)) & 1ULL))	
+cast	memory.lm2	538	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) value) - 48	
+cast	memory.lm2	540	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) value) - 87	
+cast	memory.lm2	542	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) value) - 55	
+cast	memory.lm2	612	user number (a literal or a computed value of the program)	yes	value	Memory\counter_value\store((cast: (@size_t) place) (cast: (size_t) value))	
+cast	memory.lm2	614	user number (a literal or a computed value of the program)	yes	value	Memory\flag_value\store((cast: (@int) place) (cast: (int) value))	
+cast	memory.lm2	637	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) c.InterlockedExchange((cast: (@c.LONG) flag) value))	
+cast	memory.lm2	687	user number (a literal or a computed value of the program)	yes	value	c.__atomic_store_4(place (cast: (uint) value) order)	
+cast	memory.lm2	701	user number (a literal or a computed value of the program)	yes	value	c.__atomic_store_4(flag (cast: (uint) value) orders\relaxed)	
+cast	memory.lm2	703	user number (a literal or a computed value of the program)	yes	value	c.__atomic_store_4(flag (cast: (uint) value) orders\release)	
+cast	memory.lm2	710	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) c.__atomic_exchange_4(flag (cast: (uint) value) orders\acquire))	
+cast	memory.lm2	710	user number (a literal or a computed value of the program)	yes	value	return: (cast: (int) c.__atomic_exchange_4(flag (cast: (uint) value) orders\acquire))	
+cast	numbers.lm2	301	user number (a literal or a computed value of the program)	yes	left	uint: a := (cast: (uint) left), b := (cast: (uint) middle), c := (cast: (uint) right)	
+cast	numbers.lm2	302	user number (a literal or a computed value of the program)	yes	left	uint: large := (cast: (uint) (left > 7)) * 4U + (cast: (uint) (middle > 7)) * 2U + (cast: (uint) (right > 7))	
+cast	numbers.lm2	478	user number (a literal or a computed value of the program)	yes	left	three[0] := (cast: (int) left)	
+cast	numbers.lm2	1097	user number (a literal or a computed value of the program)	yes	product	limbs[i] := (cast: (uint) (product % 1000000000ULL))	
+cast	numbers.lm2	1102	user number (a literal or a computed value of the program)	yes	carry	limbs[length] := (cast: (uint) (carry % 1000000000ULL))	
+cast	numbers.lm2	1117	user number (a literal or a computed value of the program)	yes	rest	limbs[length] := (cast: (uint) (rest % 1000000000ULL))	
+cast	numbers.lm2	1127	user number (a literal or a computed value of the program)	yes	sum	limbs[i] := (cast: (uint) (sum % 1000000000ULL))	
+cast	numbers.lm2	1132	user number (a literal or a computed value of the program)	yes	carry	limbs[length] := (cast: (uint) carry)	
+cast	numbers.lm2	1142	user number (a literal or a computed value of the program)	yes	borrow held	limbs[i] := (cast: (uint) (held - borrow))	
+cast	numbers.lm2	1145	user number (a literal or a computed value of the program)	yes	borrow held	limbs[i] := (cast: (uint) (held + 1000000000ULL - borrow))	
+cast	numbers.lm2	1544	user number (a literal or a computed value of the program)	yes	value	read := Literal\text_count_precision_value\floating(buffer (cast: (size_t) length) precision value)	
+cast	static.lm2	310	user number (a literal or a computed value of the program)	yes	magnitude	return: (cast: (int) (magnitude > 2147483647ULL))	
+cast	static.lm2	312	user number (a literal or a computed value of the program)	yes	magnitude	return: (cast: (int) (magnitude > 4294967295ULL))	
+cast	static.lm2	338	user number (a literal or a computed value of the program)	yes	greatest magnitude	return: (cast: (int) (numeric = Types\arena_to_ref_lmx\signed_class(arena) && magnitude <= greatest + (cast: (ulonglong) 1)))	
+cast	static.lm2	339	user number (a literal or a computed value of the program)	yes	greatest magnitude	return: (cast: (int) (magnitude <= greatest))	
+cast	static.lm2	443	user number (a literal or a computed value of the program)	yes	magnitude	size_t: odd := (cast: (size_t) (right\magnitude & 1ULL))	
+cast	static.lm2	449	user number (a literal or a computed value of the program)	yes	magnitude	result\negative := (cast: (int) (left\negative != 0 && odd != 0U && left\magnitude = 1ULL))	
+cast	static.lm2	464	user number (a literal or a computed value of the program)	yes	magnitude	result\negative := (cast: (int) (left\negative != 0 && odd != 0U && result\magnitude != 0ULL))	
+cast	static.lm2	497	user number (a literal or a computed value of the program)	yes	magnitude	below :int (cast: (int) (left\magnitude < right\magnitude))	
+cast	static.lm2	801	user number (a literal or a computed value of the program)	yes	magnitude	said :int (cast: (int) (left\magnitude != 0ULL))	
+cast	static.lm2	858	user number (a literal or a computed value of the program)	yes	magnitude	minus_left :int (cast: (int) (left\negative != 0 && left\magnitude != 0ULL))	
+cast	static.lm2	859	user number (a literal or a computed value of the program)	yes	magnitude	minus_right :int (cast: (int) (right\negative != 0 && right\magnitude != 0ULL))	
+cast	static.lm2	892	user number (a literal or a computed value of the program)	yes	magnitude	count :size_t (cast: (size_t) right\magnitude)	
+cast	static.lm2	1005	user number (a literal or a computed value of the program)	yes	magnitude	count :size_t (cast: (size_t) right\magnitude)	
+shift	walk.lm2	10349	a bit index 0..63 of a size_t word (NeedTable mask)	yes	<< (place_at % 64U)	table\masks[node_at * table\words + place_at / 64U] := table\masks[node_at * table\words + place_at / 64U] | ((cast: (size_t) 1U) << (place_	known-2 (NeedTable)
+shift	walk.lm2	10413	a bit index 0..63 of a size_t word (NeedTable mask)	yes	<< (every % 64U)	table\masks[node_at * table\words + every / 64U] := table\masks[node_at * table\words + every / 64U] | ((cast: (size_t) 1U) << (every % 64U)	known-2 (NeedTable)
+cast	walk.lm2	27109	user number (a literal or a computed value of the program)	yes	coefficient	LowerOut\text_number_to_int\write(text (cast: (size_t) coefficient))	
+cast	writer.lm2	1781	user number (a literal or a computed value of the program)	yes	half held magnitude wanted	return: (cast: (int) (signed_numbers != 0 && magnitude <= half && held = wanted))	
+cast	writer.lm2	1782	user number (a literal or a computed value of the program)	yes	half held magnitude	return: (cast: (int) ((signed_numbers = 0 || magnitude < half) && held = magnitude))	
+cast	writer.lm2	1922	user number (a literal or a computed value of the program)	yes	held	return: (cast: (int) (held > 0))	
+cast	admission.lm2	78	a position or address	cannot tell	address	narrow :uint (cast: (uint) address)	
+cast	arena.lm2	202	a position or address	cannot tell	start	remainder := (cast: (size_t) (cast: (uintptr_t) start)) & (alignment - 1U)	
+cast	arena.lm2	340	a position or address	cannot tell	start	return: (cast: (int) (address - start < bytes || (storage != 0 && address - start = bytes)))	
+cast	arena.lm2	382	a position or address	cannot tell	start	return: (cast: (size_t) (((start + chunk\capacity) >> 12U) - (start >> 12U))) + 1U	
+cast	arena.lm2	530	a position or address	cannot tell	start	if: at >= start && at - start <= chunk\capacity && count <= chunk\capacity - (cast: (size_t) (at - start))	
+cast	clock.lm2	11	not clear from the name	cannot tell	uint64_t	return: (cast: (size_t) Platform\uint64_t\read())	
+cast	door.lm2	273	a count, a size or a wait value	cannot tell	got	input\held := (cast: (size_t) got)	
+call	exchange.lm2	171	a position, a count or a size taken from the 64-bit name	cannot tell	letter_index\cell formal 2 index:size_t / 64-bit name: wait	number :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(letter Exchange\fields\wait))	
+call	exchange.lm2	733	a position, a count or a size taken from the 64-bit name	cannot tell	name_count_to_ref_char\copied formal 2 count:size_t / 64-bit name: wait	made\document := Door\name_count_to_ref_char\copied(wait\document Memory\text\measure(wait\document))	
+call	exchange.lm2	847	a position, a count or a size taken from the 64-bit name	cannot tell	letter_index\cell formal 2 index:size_t / 64-bit name: wait	wait :@byte Exchange\letter_index\cell(letter Exchange\fields\wait)	
+call	exchange.lm2	985	a position, a count or a size taken from the 64-bit name	cannot tell	letter_index\cell formal 2 index:size_t / 64-bit name: wait	wait :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(letter Exchange\fields\wait))	
+cast	exchange.lm2	1002	a count, a size or a wait value	cannot tell	wait	answer :int Exchange\arena_method_inputs_value_words_thrown\called(arena asked inputs value (cast: (int) (wait@ != 0ULL)) 0 @words @thrown)	
+call	exchange.lm2	1233	a position, a count or a size taken from the 64-bit name	cannot tell	letter_index\cell formal 2 index:size_t / 64-bit name: wait	number :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(at\letter Exchange\fields\wait))	
+call	exchange.lm2	1290	a position, a count or a size taken from the 64-bit name	cannot tell	letter_index\cell formal 2 index:size_t / 64-bit name: wait	number :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(letter Exchange\fields\wait))	
+cast	exchange.lm2	1440	a count, a size or a wait value	cannot tell	wait	passed :int (cast: (int) (Clock\ulong\now() - wait\posted))	
+cast	fold.lm2	142	not clear from the name	cannot tell		said :int (cast: (int) (first\magnitude != 0ULL))	
+call	graph_transfer.lm2	207	a position, a count or a size taken from the 64-bit name	cannot tell	address_start_bytes_storage\inside formal 2 bytes:size_t / 64-bit name: start	if: Arena\address_start_bytes_storage\inside(address, start, (pair\bytes)@, (cast: (int) ((pair\description)@ = 0))) != 0	
+cast	interpreter.lm2	928	not clear from the name	cannot tell	width	apart :size_t (cast: (size_t) state\answer\magnitude) * width	
+cast	interpreter.lm2	1894	not clear from the name	cannot tell		return: (cast: (int) (value\magnitude != 0ULL))	
+cast	interpreter.lm2	1980	not clear from the name	cannot tell	whole_part	value\negative := (cast: (int) (whole_part < 0))	
+cast	interpreter.lm2	2394	not clear from the name	cannot tell	wanted	return: (cast: (int) (wanted = Interpreter\state_group_label_to_size_t\inputs(state method\parent 0)))	
+cast	interpreter.lm2	3530	not clear from the name	cannot tell	cut	got\negative := (cast: (int) (cut < 0LL))	
+cast	interpreter.lm2	3835	not clear from the name	cannot tell		said := (cast: (int) (left\magnitude != 0ULL && right\magnitude != 0ULL))	
+cast	interpreter.lm2	3838	not clear from the name	cannot tell		said := (cast: (int) (left\magnitude != 0ULL || right\magnitude != 0ULL))	
+cast	interpreter.lm2	3841	not clear from the name	cannot tell		said := (cast: (int) (left\magnitude = 0ULL))	
+cast	interpreter.lm2	4332	not clear from the name	cannot tell	width	apart :size_t (cast: (size_t) state\answer\magnitude) * width	
+cast	interpreter.lm2	4818	not clear from the name	cannot tell		truth := (cast: (int) (answer\magnitude != 0ULL))	
+cast	interpreter.lm2	5413	not clear from the name	cannot tell		return: (cast: (int) (answer\magnitude != 0ULL))	
+shift	interpreter.lm2	6520	a bit index taken from a position or count	cannot tell	>> number	if: ((state\frame\supplied >> number) & 1ULL) = 0ULL	
+cast	interpreter.lm2	6977	not clear from the name	cannot tell	seen	return: (cast: (int) (seen > 1))	
+call	interpreter.lm2	7014	a position, a count or a size taken from the 64-bit name	cannot tell	state_group_holder_label_seen_to_int\met formal 5 seen:size_t / 64-bit name: seen	Interpreter\state_group_holder_label_seen_to_int\met(state group group label @seen @skip)	
+call	interpreter.lm2	7028	a position, a count or a size taken from the 64-bit name	cannot tell	state_group_holder_label_seen_to_int\met formal 5 seen:size_t / 64-bit name: seen	Interpreter\state_group_holder_label_seen_to_int\met(state group group label @seen @skip)	
+call	interpreter.lm2	7087	a position, a count or a size taken from the 64-bit name	cannot tell	state_group_holder_label_seen_to_int\met formal 5 seen:size_t / 64-bit name: seen	if: Interpreter\state_group_holder_label_seen_to_int\met(state group modified label seen skip) != 0	
+shift	interpreter.lm2	7496	a bit index	cannot tell	>> position	if: ((frame\supplied >> position) & 1ULL) = 0ULL	
+cast	interpreter.lm2	7892	not clear from the name	cannot tell	seen	return: (cast: (int) (Interpreter\state_slot_name_seen_to_int\reads(state cells + 1U name seen) = 0))	
+call	interpreter.lm2	7993	a position, a count or a size taken from the 64-bit name	cannot tell	state_group_holder_position_seen_to_int\bare formal 5 seen:size_t / 64-bit name: seen	found :int Interpreter\state_group_holder_position_seen_to_int\bare(state group group position @seen)	
+call	interpreter.lm2	8106	a position, a count or a size taken from the 64-bit name	cannot tell	state_group_holder_position_seen_to_int\bare formal 5 seen:size_t / 64-bit name: seen	inside :int Interpreter\state_group_holder_position_seen_to_int\bare(state group modified position seen)	
+call	interpreter.lm2	9563	a position, a count or a size taken from the 64-bit name	cannot tell	text_count\line formal 2 count:size_t / 64-bit name: told	Platform\text_count\line(told\bytes told\used)	
+cast	interpreter_numbers.lm2	105	not clear from the name	cannot tell		n := (cast: (int) (0ULL - right\magnitude))	
+cast	interpreter_numbers.lm2	269	not clear from the name	cannot tell		whole := (cast: (int) (0LL - (cast: (longlong) value\magnitude)))	
+cast	interpreter_numbers.lm2	395	not clear from the name	cannot tell		exponent_int := (cast: (int) (0ULL - right\magnitude))	
+shift	l1_cname.lm2	97	a bit index taken from a position or count	cannot tell	>> (cast: (uint64_t) shift)	nibble := (value >> (cast: (uint64_t) shift)) & (cast: (uint64_t) 15U)	
+call	l1_emit_expr.lm2	1466	a position, a count or a size taken from the 64-bit name	cannot tell	named_cell\is formal 2 index:size_t / 64-bit name: start	if: named_cell\is(list start "sys.alignof") != 0	
+call	l1_emit_expr.lm2	1467	a position, a count or a size taken from the 64-bit name	cannot tell	sys_call\at formal 2 index:size_t / 64-bit name: start	return: sys_call\at(list start)	
+call	l1_emit_expr.lm2	1472	a position, a count or a size taken from the 64-bit name	cannot tell	named_cell\is formal 2 index:size_t / 64-bit name: start	if: named_cell\is(list start "sys.c") != 0 && named_cell\is(list second "\\") != 0 && named_cell\is(list dotted_zero "zero") != 0	
+call	l1_emit_expr.lm2	1474	a position, a count or a size taken from the 64-bit name	cannot tell	named_cell\is formal 2 index:size_t / 64-bit name: start	if: named_cell\is(list start "sys") = 0 || named_cell\is(list second "\\") = 0	
+call	l1_emit_expr.lm2	1592	a position, a count or a size taken from the 64-bit name	cannot tell	sys_form\of formal 2 start:size_t / 64-bit name: start	form_at :size_t sys_form\of(job\list start)	
+shift	memory.lm2	195	a bit index taken from a position or count	cannot tell	>> (cast: (uint) shift)	kept := mantissa >> (cast: (uint) shift)	
+shift	memory.lm2	521	a bit index taken from a position or count	cannot tell	>> (cast: (uint) have)	mine := (held >> (cast: (uint) have)) & 1	
+cast	memory.lm2	525	not clear from the name	cannot tell		other := (cast: (int) ((mantissa >> (cast: (uint) left)) & 1ULL))	
+shift	memory.lm2	525	a bit index taken from a position or count	cannot tell	>> (cast: (uint) left)	other := (cast: (int) ((mantissa >> (cast: (uint) left)) & 1ULL))	
+cast	memory.lm2	716	not clear from the name	cannot tell	size_place_order	return: (cast: (size_t) Memory\size_place_order\load(sizeof(size_t) counter orders\relaxed))	
+call	native_thunks.lm2	377	a position, a count or a size taken from the 64-bit name	cannot tell	text_bytes_count_number_to_int\thunk formal 3 number:size_t / 64-bit name: start	if: NativeThunks\text_bytes_count_number_to_int\thunk(shapes\bytes + start p - start number declarations thunks shape_prefix) != 0	
+cast	native_thunks.lm2	450	a position or address	cannot tell	start	mask :int (cast: (int) shapes\bytes[start]) - '0'	
+call	native_thunks.lm2	452	a position, a count or a size taken from the 64-bit name	cannot tell	text_bytes_count_number_to_int\c_thunk formal 3 number:size_t / 64-bit name: start	if: NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U p - start - 1U number table thunks "LmProgramC\\thunk") !=	
+call	native_thunks.lm2	457	a position, a count or a size taken from the 64-bit name	cannot tell	text_bytes_count_number_to_int\c_thunk formal 3 number:size_t / 64-bit name: start	if: one = 0 || stub = 0 || NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U p - start - 1U number table one "Lm	
+shift	native_thunks.lm2	469	a bit index taken from a position or count	cannot tell	>> named	other :int (mask >> named) & 1	
+shift	native_thunks.lm2	472	a bit index taken from a position or count	cannot tell	>> row	here :int (mask >> row) & 1	
+call	native_thunks.lm2	552	a position, a count or a size taken from the 64-bit name	cannot tell	text_count_text_to_int\row formal 2 line:size_t / 64-bit name: start	if: NativeThunks\text_count_text_to_int\row(lines start out) != 0	
+shift	numbers.lm2	281	a bit index taken from a position or count	cannot tell	<< (cast: (uint) shift)	low := low | (bits << (cast: (uint) shift))	
+shift	numbers.lm2	286	a bit index taken from a position or count	cannot tell	<< (cast: (uint) shift)	low := low | (bits << (cast: (uint) shift))	
+cast	numbers.lm2	1226	not clear from the name	cannot tell	low	sign_double :int (cast: (int) (low >> 63U))	
+cast	numbers.lm2	1280	not clear from the name	cannot tell	bits	first :ulonglong 1ULL << (cast: (uint) (bits - 1))	
+cast	numbers.lm2	1282	not clear from the name	cannot tell	bits	while: (power < lowest || (mantissa >> (cast: (uint) (bits - 1))) > 1ULL) && (mantissa & 1ULL) = 0ULL	
+cast	numbers.lm2	1359	not clear from the name	cannot tell	scale	lead :int (cast: (int) length) + scale - 1	
+cast	printer.lm2	839	not clear from the name	cannot tell	exact_coefficient record_coefficient	return: (cast: (int) (exact_negative = record_negative && exact_coefficient = record_coefficient && exact_exponent = record_exponent))	
+call	scan.lm2	116	a position, a count or a size taken from the 64-bit name	cannot tell	text_end_index_start_out_end\scan_number_token formal 3 out_end:size_t / 64-bit name: start	Scan\text_end_index_start_out_end\scan_number_token(text end_index start @number_end)	
+cast	splice.lm2	97	a position or address	cannot tell	start	return: (cast: (int) (Memory\left_right_count\compare(text + start word length) = 0))	
+call	splice.lm2	423	a position, a count or a size taken from the 64-bit name	cannot tell	text_count_table_to_int\pieces formal 3 table:size_t / 64-bit name: made	if: Splice\text_count_table_to_int\pieces(c c_size made @rows) = 0 && rows != 0U	
+cast	splice.lm2	454	a position or address	cannot tell	start	return: (cast: (int) (start + 4U <= count && Memory\left_right_count\compare(text + start "/*@ " 4U) = 0))	
+cast	static.lm2	275	not clear from the name	cannot tell	other	return: (cast: (int) (Types\item\bytes(type) = Types\item\bytes(other)))	
+cast	translator.lm2	332	a position or address	cannot tell	start	if: (cast: (int) bytes[start]) = 10	
+cast	types.lm2	1214	not clear from the name	cannot tell	bits	int_value :uint (cast: (uint) bits)	
+cast	unit_check.lm2	89	a count, a size or a wait value	cannot tell	hash	index :size_t (cast: (size_t) hash) % room	
+shift	walk.lm2	4318	a bit index taken from a position or count	cannot tell	>> later	if: ((wanted_bits >> later) & 1U) != 0U	
+shift	walk.lm2	4329	a bit index taken from a position or count	cannot tell	<< index	wanted_bits := wanted_bits | ((cast: (size_t) 1U) << index)	known-3 (wide, n32)
+shift	walk.lm2	4345	a bit index taken from a position or count	cannot tell	>> index	if: computed != 0 && ((wanted_bits >> index) & 1U) != 0U	known-3 (wide, n32)
+call	walk.lm2	20818	a position, a count or a size taken from the 64-bit name	cannot tell	text_bytes_count_to_int\add formal 3 count:size_t / 64-bit name: digits	if: LowerOut\text_bytes_count_to_int\add(text first length(digits)) != 0 || LowerOut\text_word_to_int\add(text suffix) != 0	
+shift	walk.lm2	23790	a bit index taken from a position or count	cannot tell	<< at	absent_mask := absent_mask | ((cast: (size_t) 1U) << at)	
+shift	walk.lm2	24049	a bit index taken from a position or count	cannot tell	<< at	absent_mask := absent_mask | ((cast: (size_t) 1U) << at)	
+cast	fold.lm2	559	digit or small field (after % / & / >> mask)	no	left	buffer[at] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))	
+cast	l1_emit_decl.lm2	564	digit or small field (after % / & / >> mask)	no	scale value	if: bytes\add(digits + (cast: (size_t) ((value / scale) % 10ULL)) 1U) != 0	
+cast	l1_emit_expr.lm2	780	digit or small field (after % / & / >> mask)	no	rest_of	out[used + shown - 1U - place_at] := (cast: (char) ('0' + (cast: (int) (rest_of % 10ULL))))	
+cast	l1_emit_expr.lm2	877	digit or small field (after % / & / >> mask)	no	base left	out[used + prefix + digits_count - 1U - at] := digit_chars[(cast: (size_t) (left % base))]	
+shift	memory.lm2	135	a bit of a 64-bit field (mantissa, bits, or sign)	no	>> 60U	if: (mantissa >> 60U) = 0ULL	
+shift	memory.lm2	177	a bit of a 64-bit field (mantissa, bits, or sign)	no	>> 63U	while: (mantissa >> 63U) = 0ULL	
+cast	memory.lm2	300	digit or small field (after % / & / >> mask)	no	bits	field :int (cast: (int) ((bits >> 52U) & 2047ULL))	
+cast	memory.lm2	329	digit or small field (after % / & / >> mask)	no	bits	field :int (cast: (int) ((bits >> 52U) & 2047ULL))	
+call	numbers.lm2	87	a radix (small)	no	text_count_radix_value_suffix\integer formal 3 radix:uint / 64-bit name: radix	if: Literal\text_count_radix_value_suffix\integer(text count @radix @value @ending) != 1	
+call	numbers.lm2	104	a radix (small)	no	arena_radix_value_suffix\target formal 2 radix:uint / 64-bit name: radix	carrier := Literal\arena_radix_value_suffix\target(arena radix value 0)	
+cast	numbers.lm2	366	digit or small field (after % / & / >> mask)	no		exponent :int (cast: (int) ((top << 12U) | (cast: (uint) ((high >> 46U) & 4095ULL)))) - 6176	
+cast	numbers.lm2	366	digit or small field (after % / & / >> mask)	no		exponent :int (cast: (int) ((top << 12U) | (cast: (uint) ((high >> 46U) & 4095ULL)))) - 6176	
+cast	numbers.lm2	368	digit or small field (after % / & / >> mask)	no	first	digits[0] := (cast: (int) first)	
+cast	numbers.lm2	381	digit or small field (after % / & / >> mask)	no	bits	Numbers\ten_digits_to_int\declet((cast: (uint) (bits & 1023ULL)) @digits[place_at])	
+cast	numbers.lm2	593	digit or small field (after % / & / >> mask)	no	rest	text[at] := (cast: (char) ('0' + (cast: (int) (rest % 10ULL))))	
+cast	numbers.lm2	721	digit or small field (after % / & / >> mask)	no	digit	digits[23U - written] := (cast: (char) ('0' + (cast: (int) digit)))	
+cast	numbers.lm2	725	digit or small field (after % / & / >> mask)	no	digit	digits[23U - written] := (cast: (char) ('A' + (cast: (int) (digit - 10ULL))))	
+cast	numbers.lm2	946	digit or small field (after % / & / >> mask)	no	left	digits[written] := (cast: (char) ('0' + (cast: (int) (left % 10ULL))))	
+cast	numbers.lm2	1054	digit or small field (after % / & / >> mask)	no	mantissa	glyph :size_t (cast: (size_t) (mantissa % 16ULL))	
+cast	numbers.lm2	1075	digit or small field (after % / & / >> mask)	no		buffer[at] := (cast: (char) ('0' + (cast: (int) (((cast: (ulonglong) shown) / tens) % 10ULL))))	
+cast	numbers.lm2	1169	digit or small field (after % / & / >> mask)	no	digit	text[length] := (cast: (char) (48 + (cast: (int) digit)))	
+cast	numbers.lm2	1225	digit or small field (after % / & / >> mask)	no	low	field_double :int (cast: (int) ((low >> 52U) & 2047ULL))	
+cast	numbers.lm2	1488	digit or small field (after % / & / >> mask)	no	mantissa	buffer[out] := hex[(cast: (size_t) (mantissa >> 60U))]	
+cast	numbers.lm2	1495	digit or small field (after % / & / >> mask)	no	rest	buffer[out] := hex[(cast: (size_t) (rest >> 60U))]	
+cast	printer.lm2	768	digit or small field (after % / & / >> mask)	no	code	state\digits[1] := (cast: (char) ('0' + (cast: (int) ((code >> 6U) & 7ULL))))	
+cast	printer.lm2	769	digit or small field (after % / & / >> mask)	no	code	state\digits[2] := (cast: (char) ('0' + (cast: (int) ((code >> 3U) & 7ULL))))	
+cast	printer.lm2	770	digit or small field (after % / & / >> mask)	no	code	state\digits[3] := (cast: (char) ('0' + (cast: (int) (code & 7ULL))))	
+cast	printer.lm2	789	digit or small field (after % / & / >> mask)	no	left	state\digits[at] := digits[(cast: (size_t) (left % base))]	
+cast	splice.lm2	124	digit or small field (after % / & / >> mask)	no	value	nibble :int (cast: (int) ((value >> (60U - 4U * (cast: (uint) k))) & 15ULL))	
+cast	splice.lm2	124	digit or small field (after % / & / >> mask)	no		nibble :int (cast: (int) ((value >> (60U - 4U * (cast: (uint) k))) & 15ULL))	

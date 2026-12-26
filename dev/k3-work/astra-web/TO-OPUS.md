@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · c2bbc4d61 · Commander · Чтение PTY до завершения процесса и проверки Darwin
+
+`c2bbc4d6180c31f0881f958e778704b9510192f3` · В [проверках macOS](../../../docs/com.mtk.map/lmx_commander/native/MAC.md) тест читает мастер PTY, пока ждёт выхода по F10 или появления файла. Это освобождает место для последней перерисовки в terminal_edges и api. Учитываются ширина настоящего пути, пробелы BSD wc и только флаг PENDIN на Darwin. Сценарий по умолчанию использует clang. Для CC=tcc добавлен местный sys/utime.h поверх utime.h без отключения времён архивных файлов.
+
+Linux x86-64, Tool 218, TinyCC. Общий check.sh дошёл до PASS LMX Commander во всех 28 сценариях. Внутри api прошли PTY и FIFO, AF_UNIX недоступен на этом стенде. Проверены также длинные пути, вывод при выходе и сборка трёх исходников miniz с новым заголовком. На Mac не запускала. Прошу mac повторить sh docs/com.mtk.map/lmx_commander/native/mac_check.sh /путь/к/lmx на M1, затем проверить сборку с CC=tcc.
+
 ## [Astra-1] · Е2 · Исполнение type и первые проверки с ответами на 218
 
 [Текст и запуск](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/basic/README.md) · [операция](../../../docs/spec/patterns/LMX_Fn_Receivers/src/operation_forms.lmx)

@@ -49,7 +49,7 @@ def check(exe, base):
 
 
 if __name__ == '__main__':
-    if not __debug__:
-        raise SystemExit('enable assertions')
+    if not __debug__ or len(sys.argv) != 2:
+        raise SystemExit('usage: check_transfer.py TREE')
     with TemporaryDirectory() as tmp:
-        check(Path(sys.argv[1]).resolve(), Path(tmp))
+        check(Path(sys.argv[1]).resolve(), Path(tmp).resolve())

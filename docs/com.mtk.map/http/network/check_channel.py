@@ -1,4 +1,4 @@
-"""Exercise the real wwm listener on a separate loopback IP via a recording relay."""
+"""Exercise the real wwm listener on loopback via a recording relay."""
 from contextlib import contextmanager
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -6,15 +6,32 @@ from pathlib import Path
 from subprocess import Popen, PIPE
 from tempfile import TemporaryDirectory
 from threading import Thread
-import shutil
 import sys
 
 from check_restart import owner
+from test_keys import client_exe, line, make_keys, system_env
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared/secure/tests'))
 from network import Cluster
 
 
-def post(port, body, ip='127.0.0.2'):
+TARGET = '127.0.0.2' if sys.platform.startswith('linux') else '127.0.0.1'
+
+
+class Channel(Cluster):
+    """Reuse the request/response driver without initializing a separate Mix vault."""
+    line = staticmethod(line)
+
+    def __init__(self, exe, tmp):
+        folders = make_keys(exe, tmp)
+        # Actor 6 knows the root, but the root has no pin for that actor.
+        (folders['root'] / '5.pub').unlink()
+        self.keys = {1: folders['root'], 2: folders['alice'], 3: folders['bob'],
+                     4: folders['desk'], 6: folders['rogue']}
+        self.clients = {}
+        self.owner = None
+
+
+def post(port, body, ip=TARGET):
     http = HTTPConnection(ip, port, timeout=15)
     try:
         http.request('POST', '/wwm', body, {'Content-Type': 'application/lmx',
@@ -67,16 +84,16 @@ def record(port):
 
 
 def test(exe, tmp):
-    c = Cluster(exe, tmp)
+    c = Channel(exe, tmp)
     token = 'only-used-for-local-configuration'
-    env = dict(LMX_WWM_BIND='127.0.0.2', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
+    env = dict(system_env(), LMX_WWM_BIND=TARGET, LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                LMX_WWM_SERVICE='root', LMX_TREE_ROLES='oww--', LMX_WWM_TOKEN=token, LMX_TREE_CHANNEL=str(c.keys[1]))
     with owner(exe, env) as port, record(port) as relay:
         try:
             for i in (2, 3, 6):
-                config = dict(LMX_TREE_PORT=str(relay.server_port), LMX_TREE_MODE='panel',
+                config = dict(system_env(), LMX_TREE_PORT=str(relay.server_port), LMX_TREE_MODE='panel',
                               LMX_TREE_CHANNEL=str(c.keys[i]))
-                c.clients[i] = Popen([exe], env=config, stdin=PIPE, stdout=PIPE)
+                c.clients[i] = Popen([client_exe(exe)], env=config, stdin=PIPE, stdout=PIPE)
             opened = c.call(2, dict(id='first', op='open', position=0))
             assert opened['ok'], (opened, [(p[:1], r[:8]) for _, p, r in relay.frames])
             cursor = opened['cursor']
@@ -113,18 +130,15 @@ def test(exe, tmp):
 def forwarded(exe, c):
     # This time the recorder sits between two real owners. The first R
     # carries the editor's A. The second carries the receipt of its edit.
-    for slot, actor in enumerate((4, 1, 2), 1):
-        shutil.copy(c.keys[actor]/'public', c.keys[4]/f'{slot}.pub')
-    for actor in (1, 2):
-        shutil.copy(c.keys[4]/'public', c.keys[actor]/'to-desk.pub')
-    node = dict(LMX_TREE_MODE='node', LMX_WWM_TREE='1')
-    desk = dict(node, LMX_WWM_BIND='127.0.0.2', LMX_WWM_SERVICE='desk',
+    # The common fixture already supplies desk's three pins and to-desk.pub.
+    node = dict(system_env(), LMX_TREE_MODE='node', LMX_WWM_TREE='1')
+    desk = dict(node, LMX_WWM_BIND=TARGET, LMX_WWM_SERVICE='desk',
                 LMX_TREE_ROLES='ofw--', LMX_TREE_CHANNEL=str(c.keys[4]))
 
     def start(actor, port, ip='127.0.0.1'):
-        env = dict(LMX_TREE_CHANNEL=str(c.keys[actor]), LMX_TREE_IP=ip,
+        env = dict(system_env(), LMX_TREE_CHANNEL=str(c.keys[actor]), LMX_TREE_IP=ip,
                    LMX_TREE_MODE='admin' if actor == 1 else 'panel', LMX_TREE_PORT=str(port))
-        return Popen([exe], env=env, stdin=PIPE, stdout=PIPE)
+        return Popen([client_exe(exe)], env=env, stdin=PIPE, stdout=PIPE)
 
     with owner(exe, desk) as target, record(target) as wire:
         root = dict(node, LMX_WWM_SERVICE='root', LMX_TREE_ROLES='ow---',
@@ -132,7 +146,7 @@ def forwarded(exe, c):
         with owner(exe, root) as port:
             try:
                 # A different service at the root address cannot replace the pinned root.
-                c.clients[2] = start(2, target, '127.0.0.2')
+                c.clients[2] = start(2, target, TARGET)
                 assert not c.call(2, dict(id='otherRoot', op='snapshot'))['ok']
                 c.close()
                 for actor in (1, 2):

@@ -2,10 +2,11 @@
 from contextlib import contextmanager
 import json
 from pathlib import Path
-from subprocess import run, Popen, PIPE
+from subprocess import Popen, PIPE
 import sys
 from tempfile import TemporaryDirectory
 from check_restart import owner
+from test_keys import client_exe, commander_client, line, make_keys, system_env
 
 
 def policy(path, words):
@@ -16,22 +17,18 @@ def policy(path, words):
 
 
 def provision(exe, base, program=None):
-    keys, peer, files = [base / k for k in ('keys', 'peer', 'share')]
-    doc = base / 'rights.lmx'
-    for folder in (keys, peer, files):
-        folder.mkdir(mode=0o700)
-    for folder in (keys, peer):
-        run([exe], env=dict(LMX_MIX_MODE='keygen', LMX_MIX_KEYS=str(folder)), check=True, timeout=30)
-    for folder, name, other in [(keys, '1.pub', keys), (keys, '2.pub', peer), (peer, '1.pub', keys)]:
-        pin = folder / name
-        pin.write_bytes((other / 'public').read_bytes())
-        pin.chmod(0o600)
-    env = dict(LMX_TREE_MODE='node', LMX_WWM_TREE='1', LMX_WWM_SERVICE='desk',
-               LMX_TREE_ROLES='os---', LMX_TREE_CHANNEL=str(keys),
+    base = base.resolve()
+    folders = make_keys(exe, base, machine=True)
+    files, doc = base / 'share', base / 'rights.lmx'
+    files.mkdir(mode=0o700)
+    env = dict(system_env(), LMX_TREE_MODE='node', LMX_WWM_TREE='1', LMX_WWM_SERVICE='desk',
+               LMX_TREE_ROLES='os---', LMX_TREE_CHANNEL=str(folders['root']),
                LMX_SHARE_ROOT=str(files), LMX_SHARE_POLICY=str(doc))
     if program:
         env['LMX_SHARE_PROGRAM'] = program
-    return files, doc, env, dict(LMX_TREE_CLIENT=str(exe), LMX_TREE_CHANNEL=str(peer))
+    client = dict(system_env(), LMX_TREE_CLIENT=commander_client(exe),
+                  LMX_TREE_CHANNEL=str(folders['alice']))
+    return files, doc, env, client
 
 
 @contextmanager
@@ -43,7 +40,7 @@ def network(exe, base, program=None):
 
 @contextmanager
 def panel(exe, config):
-    with Popen([exe], env=dict(config, LMX_TREE_MODE='panel'), stdin=PIPE, stdout=PIPE) as proc:
+    with Popen([client_exe(exe)], env=dict(config, LMX_TREE_MODE='panel'), stdin=PIPE, stdout=PIPE) as proc:
         counter = 0
 
         def ask(op, **kw):
@@ -52,7 +49,7 @@ def panel(exe, config):
             row = dict(id=f'q{counter}', machine='', op=op, **kw)
             proc.stdin.write(json.dumps(row, separators=(',', ':')).encode() + b'\n')
             proc.stdin.flush()
-            return json.loads(proc.stdout.readline())
+            return json.loads(line(proc))
 
         try:
             yield ask
@@ -82,7 +79,7 @@ def test(exe, path):
 
 
 if __name__ == '__main__':
-    if not __debug__:
-        raise SystemExit('enable assertions')
+    if not __debug__ or len(sys.argv) != 2:
+        raise SystemExit('usage: check_machine.py TREE')
     with TemporaryDirectory() as tmp:
         test(Path(sys.argv[1]).resolve(), Path(tmp))

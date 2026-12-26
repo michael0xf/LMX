@@ -5,6 +5,7 @@ from subprocess import run
 import sys
 from tempfile import TemporaryDirectory
 from check_machine import owner, panel, policy, provision
+from test_keys import WINDOWS
 
 
 def verify(exe, base, document_journal):
@@ -13,8 +14,10 @@ def verify(exe, base, document_journal):
     if document_journal:
         private = base/'vault'
         data = base/'history'
-        for directory in (private, data):
-            directory.mkdir(mode=0o700)
+        # journal-init creates the protected Windows directories itself.
+        if not WINDOWS:
+            for directory in (private, data):
+                directory.mkdir(mode=0o700)
         env.update(LMX_TREE_JOURNAL_KEYS=str(private), LMX_TREE_JOURNAL_DATA=str(data))
         run([exe], env=dict(env, LMX_TREE_MODE='journal-init'), check=True, timeout=30)
 

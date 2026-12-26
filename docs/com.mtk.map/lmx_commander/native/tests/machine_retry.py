@@ -1,11 +1,23 @@
 """Change permissions and interrupt a live upload, using only a test user's files."""
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 import time
 
 sys.dont_write_bytecode = True
-from machine import Terminal, network, policy, ALT_F2, FIRST, F2, F3, F4, F5, F8, ESC, ENTER
+from machine import Terminal, network, policy, ALT_F2, OWNER, FIRST, F2, F3, F4, F5, F8, ESC, ENTER
+
+
+def begin_upload(term):
+    term.raw = b''
+    term.send('y')
+    end = time.monotonic()+30
+    # A Win32 console exposes the current frame, not the byte stream.
+    # It may have advanced to the next acknowledged block before the read.
+    while not re.search(rb'[1-9][0-9]+ bytes +Esc Cancel', term.raw):
+        assert time.monotonic() < end, term.frame()
+        term.read_output(.01)
 
 
 def verify(commander, tree, base):
@@ -25,8 +37,8 @@ def verify(commander, tree, base):
 
         try:
             term.wait('payload.bin')
-            press(ALT_F2, 'desk')
-            press('\033[B'+ENTER, 'Directory listing not allowed')
+            press(ALT_F2, 'Places')
+            press(OWNER+ENTER, 'Directory listing not allowed')
             policy(doc, 'see')
             press(ENTER, 'before.txt')
             press(FIRST+F3, 'Reading files not allowed')
@@ -54,12 +66,7 @@ def verify(commander, tree, base):
             print('PASS concurrent edit kept, unsaved changes require explicit discard')
 
             press('\t'+FIRST+F5, 'Y Confirm')
-            term.raw = b''
-            term.send('y')
-            end = time.monotonic()+30
-            while b'16384 bytes' not in term.raw:
-                assert time.monotonic() < end, term.frame()
-                term.read_output(.01)
+            begin_upload(term)
             policy(doc, 'see read')
             page = term.wait('R Retry', timeout=30)
             assert 'Writing files not allowed' in page, page
@@ -93,17 +100,12 @@ def restart(commander, tree, base):
             term = Terminal(commander, base, LMX_TREE_PORT=str(port), **client)
             term.wait('data.bin')
             term.send(ALT_F2)
-            term.wait('desk', timeout=30)
-            term.send('\033[B'+ENTER)
+            term.wait('Places', timeout=30)
+            term.send(OWNER+ENTER)
             term.wait('desk:/', timeout=30)
             term.send('\t'+FIRST+F5)
             term.wait('Y Confirm', timeout=30)
-            term.raw = b''
-            term.send('y')
-            end = time.monotonic()+30
-            while b'16384 bytes' not in term.raw:
-                assert time.monotonic() < end, term.frame()
-                term.read_output(.01)
+            begin_upload(term)
         term.wait('R Retry', timeout=30)
         destination = files/upload.name
         assert not destination.exists()

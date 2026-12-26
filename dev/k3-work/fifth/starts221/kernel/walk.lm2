@@ -24242,7 +24242,8 @@ immutable:
             except :@KernelLmx
             depth :size_t
             return: int
-            # 1 where the name stands as an atom in node, outside except
+            # 1 where the name may be read in node, outside except, as a name that could come from there: an atom that is not a member named by a path's later
+            # step, in a Structure that declares no place of that name of its own
             mentions:
                 arena :@KernelArena state\arena
                 if: depth > 64U
@@ -24250,7 +24251,16 @@ immutable:
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
                 while: at < length(node)
-                    if: Printer\arena_place\field(arena cells + at) = Printer\field\atom && Names\arena_slot\lookup(arena cells + at) = name
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration && Names\arena_slot\lookup(arena cells + at) = name
+                        return: 0
+                    at := at + 1U
+                stepped :int 0
+                own_sign :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+                if: own_sign != 0 && Printer\arena_name_word\equals(arena own_sign "\\") != 0
+                    stepped := 1
+                at := 0U
+                while: at < length(node)
+                    if: (stepped = 0 || at = 0U) && Printer\arena_place\field(arena cells + at) = Printer\field\atom && Names\arena_slot\lookup(arena cells + at) = name
                         return: 1
                     if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
                         child :@KernelLmx (cast: (@KernelLmx) cells[at])

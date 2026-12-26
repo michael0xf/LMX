@@ -1,0 +1,27 @@
+include: "<string.h>"
+import: @layout
+# an interpreted method of the program in a product that starts by its own text reads a constant of the kernel (fable_pc, 26 December)
+Sounded:
+    kept :int 0
+    asked:
+        return: int
+        run:
+            return: Printer\field\record
+Probe:
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        group :@KernelLmx door.field\read(arena @Sounded "asked")
+        if: group = 0
+            return: 101
+        method :@KernelLmx door.field\read(arena group "run")
+        if: method = 0
+            return: 102
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                c.fputs(rule c.stderr)
+            return: 100
+        return: (cast: (int) value\magnitude)

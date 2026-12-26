@@ -1,0 +1,14 @@
+# the same with a compiled call through the field: the code needs the method
+Holding:
+    document :@
+    return: int
+    read:
+        return: document\revision
+Api:
+    read :@ @(Holding\read)
+FieldUnwrittenCalled:
+    import: @layout
+    return: int
+    run:
+        return: Api\read(0)
+end: FieldUnwrittenCalled

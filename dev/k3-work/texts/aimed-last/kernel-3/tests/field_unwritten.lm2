@@ -1,0 +1,14 @@
+# a field names a method that cannot be written, and nothing calls it: the program is whole without its machine code
+Holding:
+    document :@
+    return: int
+    read:
+        return: document\revision
+Api:
+    read :@ @(Holding\read)
+FieldUnwritten:
+    import: @layout
+    return: int
+    run:
+        return: 0
+end: FieldUnwritten

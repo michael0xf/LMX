@@ -9,18 +9,21 @@ MixExchange:
     import: http.*
     import: @layout
     import: @MixData
-    message:
-        client :@
+    Input:
+        raw :@
+        return: int
+    Inbound :: @Input
+    Channel:
+        handler :@ 0
+    ---
+    params:
         arena :@KernelArena
         action :@KernelLmx
-        id :@char
-        return: int
-        handle:
-            req :@Request http.request\read(client)
-            s :@Service (cast: (@Service) req\userData)
+        return: @c.cJSON
+        read:
             call :@KernelLmx door.field\read(arena action "wwm")
             if: call = 0
-                return: http.reply\text(req 422 "Expected a wwm expression")
+                return: 0
             raw :@KernelLmx door.field\read(arena call "paramsJson")
             args :@c.cJSON 0
             if: raw = 0
@@ -30,6 +33,17 @@ MixExchange:
                     encoded :@char MessageValues.string\copy(MessageValues.marks\literal(arena raw))
                     args := MessageValues.raw\object(encoded)
                     c.free(encoded)
+            return: args
+    message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        handle:
+            req :@Request http.request\read(client)
+            s :@Service (cast: (@Service) req\userData)
+            args :@c.cJSON MixExchange.params\read(arena action)
             if: args = 0
                 return: http.reply\text(req 422 "Expected wwm parameters")
             input :@char c.strndup(req\body req\size)
@@ -90,6 +104,9 @@ MixExchange:
         raw :@
         return: int
         handle:
+            if: Channel\handler != 0
+                process :@Inbound (cast: (@Inbound) Channel\handler)
+                return: process(raw)
             req :@Request http.request\read(raw)
             s :@Service (cast: (@Service) req\userData)
             http.response\header(req "Cache-Control" "no-store")

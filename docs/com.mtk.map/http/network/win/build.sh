@@ -21,9 +21,9 @@ mv "$modules/program.lm2" "$out/"
 } >"$modules/directory.lm2"
 {
     sed -n '/^include: "<sodium\/utils.h>"$/!p' "$network/tree.lm2" |
-        sed -n '1,/^            keys :@char c.getenv("LMX_MIX_KEYS")/ { /^            keys :@char/!p; }'
-    printf '%s\n' '            return: 1'
-    sed -n '/^    unpack:$/,/^    channel:$/ { /^    channel:$/!p; }' "$network/tree.lm2"
+        sed -n '1,/^            if: TreeChannel.client/ { /TreeChannel.client/!p; }'
+    printf '%s\n' '            return: c.getenv("LMX_TREE_CHANNEL") = 0 && MixDirectory.valid\key(Settings\token)'
+    sed -n '/^    unpack:$/,/^    channel:$/ { /^    channel:$/!p; }' "$network/tree.lm2" | sed 's/TreeChannel.clientCall\\send/MixWire.remote\\call/'
     cat "$here/parts.lm2"
     sed -n '/^    admission:$/,/^    # Publish a copy/ { /^    # Publish a copy/!p; }' "$network/tree.lm2"
     printf '%s\n' '    start:' '        return: int' '        run:' \
@@ -33,7 +33,7 @@ mv "$modules/program.lm2" "$out/"
         '            if: c.lmx_tree_binary() = 0 || setup\load(mode) = 0' \
         '                return: 2'
     sed -n '/^            line :\[65538\]char$/,$p' "$network/tree.lm2" |
-        sed -e '/MixLink.endpoints/d' -e 's/c\.sodium_memzero(input n)/c.memset(input 0 n)/' \
+        sed -e '/^TreeChannel:/,$d' -e '/if: TreeChannel.*rootKeys/d' -e '/sodium_free(TreeChannel/d' -e '/MixLink.endpoints/d' -e 's/c\.sodium_memzero(input n)/c.memset(input 0 n)/' \
             -e 's/c\.sodium_memzero(text c\.strlen(text))/c.memset(text 0 c.strlen(text))/'
 } >"$modules/tree.lm2"
 "$tool" "$root/docs/com.mtk.map/validation/native/recipe.lm2" "$out/src" "$out/program.lm2" "$out"

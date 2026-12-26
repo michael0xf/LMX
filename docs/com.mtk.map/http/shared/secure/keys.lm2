@@ -14,9 +14,12 @@ MixPins:
     import: @layout
     State:
         fingerprint :@char 0
+        names :@char 0
     ---
     registryView:
         clear:
+            c.free(State\names)
+            State\names := 0
             c.free(State\fingerprint)
             State\fingerprint := 0
     start:
@@ -128,6 +131,15 @@ MixPins:
             c.sodium_bin2hex(out 65U @digest[0] 32U)
             registryView\clear()
             State\fingerprint := out
+            State\names := (cast: (@char) c.malloc(165U))
+            if: State\names = 0
+                return: 0
+            i := 0
+            while: i < 5
+                if: c.crypto_generichash(@digest[0] 16U @pins[i * 32] 32U 0 0U) != 0
+                    return: 0
+                c.sodium_bin2hex(State\names + i * 33 33U @digest[0] 16U)
+                i += 1
             return: 1
     session:
         keys :@char

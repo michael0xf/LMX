@@ -33,10 +33,12 @@ TreeClient:
                 Settings\ip := "127.0.0.1"
             Settings\token := c.getenv("LMX_TREE_TOKEN")
             port :@char c.getenv("LMX_TREE_PORT")
-            if: port = 0 || MixDirectory.valid\address(Settings\ip) = 0 || MixDirectory.valid\key(Settings\token) = 0
+            if: port = 0 || MixDirectory.valid\address(Settings\ip) = 0
                 return: 0
             Settings\port := MixDirectory.valid\port(port)
             if: Settings\port < 1
+                return: 0
+            if: TreeChannel.client\setup() = 0
                 return: 0
             keys :@char c.getenv("LMX_MIX_KEYS")
             number :@char c.getenv("LMX_MIX_PORT")
@@ -86,7 +88,7 @@ TreeClient:
             packet :@char MixWire.packet\render(id args 1)
             if: packet = 0
                 return: 0
-            body :@char MixWire.remote\call(Settings\ip Settings\port Settings\token id packet)
+            body :@char TreeChannel.clientCall\send(Settings\ip Settings\port Settings\token id packet)
             c.free(packet)
             if: body = 0
                 return: 0
@@ -270,7 +272,8 @@ TreeClient:
                 if: TreeJournal.start\run(0) = 0
                     c.fputs("Cannot open the Mix root journal.\n" c.stderr)
                     return: 6
-                status :int wwm.start\run()
+                status :int TreeChannel.listener\start()
+                MixLink.endpoints\close()
                 MixVault.finish\close()
                 return: status
             if: setup\load(mode) = 0
@@ -302,5 +305,93 @@ TreeClient:
                     c.cJSON_free(text)
                 if: c.fflush(c.stdout) != 0
                     return: 7
+            if: TreeChannel\State\rootKeys != 0
+                c.sodium_free(TreeChannel\State\rootKeys)
             MixLink.endpoints\close()
             return: 0
+
+# An authenticated /wwm message enters the same owner turn as a local one.
+# Slot 1 is the owner's own key. Other principals are keyed by public key,
+# so replacing a slot cannot transfer an existing cursor or receipt.
+TreeChannel:
+    import: @layout
+    import: @MixDirectory
+    import: @MixData
+    State:
+        rootKeys :@byte 0
+        input :@char 0
+        output :@char 0
+    ---
+    message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        handle:
+            s :@Service (cast: (@Service) client)
+            args :@c.cJSON MixExchange.params\read(arena action)
+            if: args = 0
+                return: 0
+            if: MixWire.field\get(args "_via") = 0 && MixWire.field\get(args "_route") = 0 && MixWire.field\get(args "_base") = 0
+                State\output := MapDocumentMessage.request\send(s id args State\input)
+            c.cJSON_Delete(args)
+            return: State\output != 0
+    inbound:
+        actor :int
+        request :@char
+        return: @char
+        run:
+            s :@Service (cast: (@Service) MapDocumentMessage\saved\entry)
+            if: s = 0 || actor < 1 || actor > 5 || State\input != 0
+                return: 0
+            s\peer := s\name
+            if: actor != 1
+                s\peer := MixPins\State\names + (actor - 1) * 33
+                if: c.strcmp(s\name s\peer) = 0
+                    s\peer := 0
+                    return: 0
+            State\input := request
+            State\output := 0
+            rc :int door.message\send(request c.strlen(request) (cast: (@) s) @(TreeChannel.message\handle))
+            State\input := 0
+            s\peer := 0
+            out :@char State\output
+            State\output := 0
+            return: out
+    listener:
+        return: int
+        start:
+            keys :@char c.getenv("LMX_TREE_CHANNEL")
+            if: keys = 0
+                return: wwm.start\run()
+            if: c.getenv("LMX_WWM_LINKS") != 0 || c.getenv("LMX_WWM_PARENT") != 0
+                return: 2
+            if: MixLink.start\owner(keys) = 0
+                return: 3
+            MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
+            MixExchange\Channel\handler := (cast: (@) @(MixShared.calls\handle))
+            return: wwm.start\run()
+    client:
+        return: int
+        setup:
+            keys :@char c.getenv("LMX_TREE_CHANNEL")
+            if: keys = 0
+                return: MixDirectory.valid\key(TreeClient\Settings\token)
+            State\rootKeys := MixPins.session\open(keys 0)
+            return: State\rootKeys != 0
+    clientCall:
+        ip :@char
+        port :int
+        token :@char
+        id :@char
+        packet :@char
+        return: @char
+        send:
+            if: State\rootKeys = 0
+                return: MixWire.remote\call(ip port token id packet)
+            saved :@byte MixLink\State\client
+            MixLink\State\client := State\rootKeys
+            body :@char MixLink.remote\call(ip port packet)
+            MixLink\State\client := saved
+            return: MixWire.correlation\check(body id)

@@ -83,6 +83,12 @@ MixWire:
         return: @char
         call:
             body :@char MixPeer.remote\send(ip port token text)
+            return: correlation\check(body id)
+    correlation:
+        body :@char
+        id :@char
+        return: @char
+        check:
             prefix :[108]char
             n :int c.snprintf(@prefix[0] 108U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n" id)
             if: body = 0 || n < 1 || n >= 108 || c.strncmp(body @prefix[0] (cast: (size_t) n)) != 0

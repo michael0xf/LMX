@@ -10,7 +10,11 @@ a foreign thread by address, endturn outside a turn, the close deadline.
 
 ## State
 Part (a), in main: a check in the method's OWN code that its own `catch` covers jumps to the handler's label (no setjmp).
-Part (b), this page: everything that has to cross calls.
+Part (b), built in dev/k3-work/fifth/leap (25 December, evening): guards, `raise` for the failures the compiled code finds (array lengths, null Array
+copy, `required:`, value named before computed, empty place), the borders of the call by thunk and of the call by address. Whole table on 218 + (a)
++ (b): 1024 rows, 1022 PASS; the two are `array_dynamic_refused` (42 by (a), 218's row still says abort) and `doc_examples` (the run's tree has no
+docs/). Not written yet: the refusals of graph reads (records.lm2) in a method below; a covered call through an address or of a generic method; a
+Thread stopped alone; the interpreter's border.
 
 ## Mechanism (b)
 One kernel method `raise(reason)`: the Thread's innermost landing → `longjmp` there; none → the Thread's turn landing (the sys.endturn road),
@@ -48,8 +52,11 @@ path. Compiled code has no per-frame finalizers: endturn runs none for the frame
 running-context row: read before the code and named here, or «none».
 
 ## Price
-Only where `catch: interpreter` is written: a `setjmp` for each execution of a covered call. To be given as a number: a covered call in a loop,
-nanoseconds per pass, Linux and Mac. Code without it pays nothing; product 3's seconds beside the last tree's.
+Only where `catch: interpreter` is written. Measured on Linux, TinyCC (1e8 covered calls in a loop, 3 runs): 17.4 s against 0.43 s without the
+catch, about 170 ns a call against 4. No system call (strace): `setjmp` is `_setjmp`; the guard asks for the current Thread and its fields three
+times (`linked`, `passed`, `raised`), each a real call with a check. It can be lowered by keeping the chain in a thread-local C variable, if wanted.
+Code without a catch pays nothing: the C of the kernel is the same but the header's stamp; product 3's seconds are within the noise (user 40-80 s both
+ways under load). The Mac: not measured (mac, after 219).
 
 ## Process exit
 A Thread stopped by an unhandled failure: in R0 the process ends with today's code (refused rows keep their numbers); another Thread stops alone.

@@ -1,0 +1,23 @@
+# a local handed by address, changed in the callee and then the failure: the handler reads the changed value (nothing is rolled back)
+include: "<stddef.h>"
+
+LeapHidden:
+    import: @layout
+    low:
+        p :@int
+        return: int
+        poke:
+            p@ := 7
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: 0
+    return: int
+    run:
+        kept :int 1
+        got :int low\poke(@kept)
+        catch:
+            interpreter:
+                return: kept
+        return: got
+end: LeapHidden

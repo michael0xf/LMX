@@ -6,5 +6,5 @@ Probe:
     return: int
     run:
         source :[]int [10 20]
-        Borrow\setFirst(source)
+        Borrow\setFirst(@source)
         return: source[0]

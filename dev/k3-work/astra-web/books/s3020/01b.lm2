@@ -2,7 +2,8 @@ Probe:
     import: @layout
     return: int
     run:
-        mem :@KernelArena Message\chunk_size\open(4096U)
+        base :@KernelArena Message\chunk_size\open(4096U)
+        mem :@KernelArena Message\canonical_chunk_size\open(base 4096U)
         root :@KernelLmx Graph\arena_parent_count\create(mem 0 0U)
         value :@KernelLmx Message\arena_graph\plain(mem root)
         common :int Message\item_to_ref_MessageFields\fields(value) != 0

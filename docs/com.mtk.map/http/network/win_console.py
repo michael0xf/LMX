@@ -14,7 +14,7 @@ import time
 
 
 class Console:
-    def __init__(self, args, cwd=None, env=None, width=160, height=40):
+    def __init__(self, args, cwd=None, env=None, width=160, height=40, *, launcher=False):
         if os.name != 'nt':
             raise OSError('A native Windows Python interpreter is required')
         self.args = [os.fsdecode(value) for value in args]
@@ -33,7 +33,7 @@ class Console:
             env = {os.fsdecode(name): os.fsdecode(value) for name, value in env.items()}
         try:
             self.width, self.height = self._call('start', self.args,
-                os.fsdecode(cwd) if cwd else None, env, width, height)
+                os.fsdecode(cwd) if cwd else None, env, width, height, launcher)
         except BaseException:
             self.close()
             raise
@@ -214,7 +214,7 @@ def worker():
         for line in sys.stdin.buffer:
             op, *values = json.loads(line)
             if op == 'start' and process is None:
-                args, cwd, env, width, height = values
+                args, cwd, env, width, height, launcher = values
                 size = resize(width, height)
                 # open_osfhandle transfers ownership. Popen duplicates these
                 # descriptors for the child, never the worker's control pipes.
@@ -233,9 +233,17 @@ def worker():
         answer(error=traceback.format_exc())
     finally:
         if process is not None:
-            if process.poll() is None:
-                process.kill()
-            process.wait(timeout=5)
+            try:
+                if launcher and process.poll() is None:
+                    # mix.exe waits for its child. Stopping only the launcher
+                    # would leave the temporary owner listening after the test.
+                    kill = Path(os.environ['SystemRoot']) / 'System32' / 'taskkill.exe'
+                    sp.run([kill, '/PID', str(process.pid), '/T', '/F'], timeout=5,
+                           stdin=sp.DEVNULL, stdout=sp.DEVNULL, stderr=sp.DEVNULL)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                process.wait(timeout=5)
 
 
 if __name__ == '__main__':

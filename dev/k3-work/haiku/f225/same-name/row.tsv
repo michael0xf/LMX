@@ -1,0 +1,2 @@
+case	test file	entry	expected exit	note
+same_name	same_name.lm2	Probe\run	refused:11	Translator road: refused:11, 'the name is declared more than once at this level; write (i)name' (already so; walk.lm2 path call, base lines 20353-20354). Interpreter road with this change: the same words as a refusal, not 4 (the base answered 4). S\(0)func() stays 4 and S\(1)func() stays 9 (counted path, check skipped). Rule: LMX_semantics.en.md:1184.

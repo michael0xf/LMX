@@ -1,0 +1,2 @@
+case	test file	entry	expected exit	note
+len_sys_name	len_sys_name.lm2	Probe\run	0	F\len(sys.name(foo)) - 3 is 3 - 3 = 0 on both roads (LMX_semantics :2418, :2426). Translator road: the call actual becomes a local []char copy of foo (walk.lm2 bind_write, state_slot_literal_to_int actual, array_local) instead of the C string "foo"; interpreter road unchanged, already 0. Not run.

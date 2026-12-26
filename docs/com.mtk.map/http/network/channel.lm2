@@ -1,8 +1,9 @@
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "<port_tree_relay.h>"
 
-# One synchronous server, one owner turn. No identities from message fields.
+# One document owner turn at a time. No identities from message fields.
 # A forwarder can deliver only a nested H or Q. It cannot call the document.
 TreeChannel:
     import: @layout
@@ -23,6 +24,8 @@ TreeChannel:
         role :char 0
         nested :int 0
         bound :size_t 0U
+        stream :@c.dyad_Stream 0
+        deferred :int 0
     ---
     allowed:
         role :char
@@ -55,6 +58,7 @@ TreeChannel:
             c.cJSON_Delete(args)
             return: State\output != 0
     forward:
+        actor :int
         s :@Service
         text :@char
         return: @char
@@ -71,9 +75,10 @@ TreeChannel:
             if: keys = 0
                 return: 0
             stop[0] := '<'
-            reply :@char MixLink.exchange\call(keys 0 0 link\ip link\port stop)
-            c.sodium_free(keys)
-            return: reply
+            State\deferred := TreeTransit.begin\start(State\stream link keys stop actor)
+            if: State\deferred = 0
+                c.sodium_free(keys)
+            return: 0
     inbound:
         actor :int
         request :@char
@@ -94,7 +99,7 @@ TreeChannel:
             if: request[0] = '>'
                 if: State\nested
                     return: 0
-                return: forward\send(s request + 1U)
+                return: forward\send(actor s request + 1U)
             if: c.strlen(request) > State\bound
                 return: 0
             s\peer := s\name
@@ -123,7 +128,14 @@ TreeChannel:
             media :@char http.header\get(req "Content-Type")
             if: media = 0 || c.strcasecmp(media "application/lmx") != 0 || req\size > 131072U || req\body = 0 || c.strlen(req\body) != req\size
                 return: http.reply\text(req 403 "denied")
+            State\stream := (cast: (@c.dyad_Stream) req\stream)
+            State\deferred := 0
             reply :@char MixLink.request\handle(req\body)
+            State\stream := 0
+            if: State\deferred
+                # The borrowed request and parser buffer can be reused now.
+                req\sent := 1
+                return: 1
             if: reply = 0
                 return: http.reply\text(req 403 "denied")
             s :@Service @(MixDirectory.Service)
@@ -156,5 +168,122 @@ TreeChannel:
             MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
             MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
             MixDirectory\Service\secured := 1
+            c.dyad_setTickInterval(0.02)
             http.Request\maximum := 139264
             return: 1
+
+# Both exchanges stay in the event loop. Only one sealed HTTP frame is
+# transferred in the background at a time for each waiting client.
+TreeTransit:
+    import: @layout
+    import: @MixDirectory
+    begin:
+        stream :@c.dyad_Stream
+        link :@Link
+        keys :@byte
+        packet :@char
+        actor :int
+        return: int
+        start:
+            now :uint64_t sys.platform\uint64_t\read()
+            if: stream = 0 || now = 0U || MixLink\State\transcript = 0
+                return: 0
+            hop :@c.LmxTreeRelay (cast: (@c.LmxTreeRelay) c.calloc(1U sizeof(c.LmxTreeRelay)))
+            if: hop = 0
+                return: 0
+            hop\link := (cast: (@) link)
+            hop\keys := keys
+            hop\replyKey := MixLink\State\server + (actor - 1) * 64 + 32U
+            c.memcpy(hop\incoming MixLink\State\transcript 72U)
+            hop\deadline := now + 4400U
+            hop\packet := c.strdup(packet)
+            if: hop\packet != 0
+                hello :@char MixEnvelope.send\seal('H', keys + 32U, hop\outgoing, 0U, "!")
+                if: hello != 0
+                    hop\transfer := c.lmx_hop_start(link\ip link\port hello)
+                    c.free(hello)
+            if: hop\transfer = 0
+                c.free(hop\packet)
+                c.free(hop)
+                return: 0
+            # One request per connection, including while the reply waits.
+            c.dyad_removeAllListeners(stream c.DYAD_EVENT_DATA)
+            c.dyad_addListener(stream c.DYAD_EVENT_DESTROY @(TreeTransit.event\release) hop)
+            c.dyad_addListener(stream c.DYAD_EVENT_TICK @(TreeTransit.event\tick) hop)
+            return: 1
+    response:
+        hop :@c.LmxTreeRelay
+        return: @char
+        receive:
+            answer :@char c.lmx_hop_take(hop\transfer)
+            c.lmx_hop_drop(hop\transfer)
+            hop\transfer := 0
+            if: answer = 0
+                return: 0
+            label :char 'A'
+            n :size_t 24U
+            limit :size_t 41U
+            if: hop\phase = 1
+                label := 'R'
+                n := 72U
+                limit := 163880U
+            size :size_t 0U
+            raw :@byte MixEnvelope.packet\decode(answer label limit @size)
+            c.free(answer)
+            if: raw = 0
+                return: 0
+            result :@char MixEnvelope.receive\open(label, hop\keys, hop\outgoing, n, raw, size)
+            c.free(raw)
+            return: result
+    step:
+        hop :@c.LmxTreeRelay
+        stream :@c.dyad_Stream
+        return: int
+        progress:
+            now :uint64_t sys.platform\uint64_t\read()
+            link :@Link (cast: (@Link) hop\link)
+            if: now = 0U || now >= hop\deadline || link\refs <= 0
+                return: 0
+            status :int c.lmx_hop_poll(hop\transfer)
+            if: status <= 0
+                return: status = 0
+            text :@char response\receive(hop)
+            if: text = 0
+                return: 0
+            if: hop\phase = 0
+                confirmed :int c.strcmp(text "!") = 0
+                c.free(text)
+                if: confirmed = 0
+                    return: 0
+                request :@char MixEnvelope.send\seal('Q', hop\keys + 32U, hop\outgoing, 48U, hop\packet)
+                if: request = 0
+                    return: 0
+                hop\phase := 1
+                hop\transfer := c.lmx_hop_start(link\ip link\port request)
+                c.free(request)
+                return: hop\transfer != 0
+            frame :@char MixEnvelope.send\seal('R', hop\replyKey, hop\incoming, 72U, text)
+            c.sodium_memzero(text c.strlen(text))
+            c.free(text)
+            if: frame = 0
+                return: 0
+            n :int (cast: (int) c.strlen(frame))
+            c.dyad_writef(stream "HTTP/1.1 200 \r\nConnection: close\r\nCache-Control: no-store\r\nContent-Type: application/lmx\r\nContent-Length: %d\r\n\r\n" n)
+            c.dyad_write(stream frame n)
+            c.free(frame)
+            c.dyad_end(stream)
+            return: 1
+    event:
+        e :@c.dyad_Event
+        tick:
+            if: c.dyad_getState(e\stream) = c.DYAD_STATE_CONNECTED
+                hop :@c.LmxTreeRelay (cast: (@c.LmxTreeRelay) e\udata)
+                if: step\progress(hop e\stream) = 0
+                    http.failure\send(e\stream 403)
+        release:
+            hop :@c.LmxTreeRelay (cast: (@c.LmxTreeRelay) e\udata)
+            if: hop\transfer != 0
+                c.lmx_hop_drop(hop\transfer)
+            c.sodium_free(hop\keys)
+            c.free(hop\packet)
+            c.free(hop)

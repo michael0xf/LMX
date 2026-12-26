@@ -15,6 +15,7 @@ if [ "$#" = 2 ]; then
 else
     set --
 fi
+cd "$here/../../../.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP

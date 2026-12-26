@@ -60,6 +60,7 @@ case $target in
     mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE -I$here/mac" ;;
     linux) LIBS="-ldl $LIBS" ;;
 esac
+if [ "${LMX_COMPARE_FRAME:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_COMPARE"; fi
 vendor=$root/third_party/lmx_c99_compact/vendor
 vt=$vendor/libvterm
 audio=

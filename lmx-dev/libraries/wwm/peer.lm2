@@ -133,6 +133,16 @@ MixPeer:
         body :@char
         return: @char
         send:
+            if: ip = 0 || MixDirectory.local\allowed(ip) = 0
+                return: 0
+            return: MixPeer.transport\send(ip port token body)
+    transport:
+        ip :@char
+        port :int
+        token :@char
+        body :@char
+        return: @char
+        send:
             if: ip = 0 || port < 1 || port > 65535 || token = 0 || body = 0 || token[0] = 0
                 return: 0
             # Validate both header fields before constructing the request.

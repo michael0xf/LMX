@@ -141,6 +141,7 @@ MixLink:
             c.free(State\tags)
             c.free(State\until)
             State\handler := 0
+            MixPins\State\roles := 0
             State\server := 0
             State\client := 0
             State\tags := 0
@@ -200,7 +201,11 @@ MixLink:
         issue:
             prior :[72]byte
             actor :int 1
+            roles :@char MixPins\State\roles
             while: actor <= 5
+                if: roles != 0 && roles[actor - 1] = '-'
+                    actor += 1
+                    continue
                 rx :@byte State\server + (actor - 1) * 64
                 marker :@char MixEnvelope.receive\open('H', rx, @prior[0], 0U, hello, 41U)
                 if: marker != 0
@@ -243,9 +248,7 @@ MixLink:
                     # Consume AFTER authentication and BEFORE application code.
                     tag[48] := 1
                     answer :@char 0
-                    if: State\handler = 0
-                        answer := MixGuard.request\dispatch(actor request)
-                    else:
+                    if: State\handler != 0
                         receive :@Receiver (cast: (@Receiver) State\handler)
                         answer := receive(actor request)
                     c.sodium_memzero(request c.strlen(request))
@@ -281,6 +284,9 @@ MixLink:
                 c.free(raw)
             return: reply
     round:
+        keys :@byte
+        outer :@byte
+        destination :@char
         ip :@char
         port :int
         prior :@byte
@@ -291,12 +297,23 @@ MixLink:
         limit :size_t
         return: @char
         trip:
-            tx :@byte State\client + 32U
+            tx :@byte keys + 32U
             frame :@char MixEnvelope.send\seal(label, tx, prior, n, text)
             if: frame = 0
                 return: 0
             # "v1" is a public legacy HTTP field, never a credential.
-            reply :@char MixPeer.remote\send(ip port "v1" frame)
+            reply :@char 0
+            if: outer = 0
+                reply := MixPeer.transport\send(ip port "v1" frame)
+            else:
+                # Only the endpoint keys see the inner request and reply.
+                # The router receives the configured name and one opaque frame.
+                cap :size_t c.strlen(frame) + 36U
+                wrapped :@char (cast: (@char) c.malloc(cap))
+                if: wrapped != 0
+                    c.snprintf(wrapped cap ">%s:%s" destination frame)
+                    reply := exchange\call(outer 0 0 ip port wrapped)
+                    c.free(wrapped)
             c.free(frame)
             if: reply = 0
                 return: 0
@@ -305,7 +322,7 @@ MixLink:
             c.free(reply)
             if: raw = 0
                 return: 0
-            result :@char MixEnvelope.receive\open(kind, State\client, prior, n + 24U, raw, size)
+            result :@char MixEnvelope.receive\open(kind, keys, prior, n + 24U, raw, size)
             c.free(raw)
             return: result
     remote:
@@ -314,14 +331,24 @@ MixLink:
         text :@char
         return: @char
         call:
-            if: State\client = 0 || text = 0 || c.strlen(text) > 65536U || text[0] = 0
+            return: exchange\call(State\client 0 0 ip port text)
+    exchange:
+        keys :@byte
+        outer :@byte
+        destination :@char
+        ip :@char
+        port :int
+        text :@char
+        return: @char
+        call:
+            if: keys = 0 || text = 0 || c.strlen(text) > 65536U || text[0] = 0
                 return: 0
             prior :[72]byte
-            ack :@char round\trip(ip port @prior[0] 0U 'H' 'A' "!" 41U)
+            ack :@char round\trip(keys outer destination ip port @prior[0] 0U 'H' 'A' "!" 41U)
             if: ack = 0
                 return: 0
             ok :int c.strcmp(ack "!") = 0
             c.free(ack)
             if: ok = 0
                 return: 0
-            return: round\trip(ip port @prior[0] 48U 'Q' 'R' text 163880U)
+            return: round\trip(keys outer destination ip port @prior[0] 48U 'Q' 'R' text 163880U)

@@ -14,7 +14,6 @@ const binary = realpathSync(process.argv[2])
 const running = new Set()
 const directories = []
 let serial = 0
-let address = 1
 
 function key() {
     return randomBytes(24).toString('hex')
@@ -34,7 +33,7 @@ async function bounded(task, message) {
 // Only neighbours named at startup can communicate. Each directed link gets
 // its own key, distinct from the key used by the operator of either endpoint.
 async function start(name, {peers = [], parent, links = parent ? [parent] : []} = {}) {
-    const host = '127.0.0.' + ++address
+    const host = '127.0.0.1'
     const cwd = mkdtempSync(join(tmpdir(), 'wwm-' + name + '-'))
     const files = new Set()
     // Check transient files as well as anything left behind at shutdown.
@@ -43,7 +42,7 @@ async function start(name, {peers = [], parent, links = parent ? [parent] : []} 
     const token = key()
     const incoming = new Map(peers.map(peer => [peer, key()]))
     const env = {PATH: '', TMPDIR: cwd, HOME: cwd, LMX_WWM_SERVICE: name, LMX_WWM_TOKEN: token,
-        LMX_WWM_BIND: host}
+        LMX_WWM_LOCAL: '1', LMX_WWM_BIND: host}
     if (parent) env.LMX_WWM_PARENT = parent.name
     if (peers.length) env.LMX_WWM_PEERS = [...incoming].map(([peer, secret]) => peer + '=' + secret).join(',')
     if (links.length) env.LMX_WWM_LINKS = links.map(target => {

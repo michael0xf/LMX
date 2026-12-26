@@ -135,6 +135,7 @@ MixShared:
             data :@char c.getenv("LMX_MIX_DATA")
             if: data = 0 || MixLink.start\owner(keys) = 0
                 return: 3
+            MixLink\State\handler := (cast: (@) @(MixGuard.request\dispatch))
             if: c.strcmp(mode "init") = 0
                 if: MixVault.start\create(keys data) = 0
                     return: 3

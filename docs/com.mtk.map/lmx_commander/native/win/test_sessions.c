@@ -12,6 +12,7 @@ static int connector(void) {
     char answer[32];
     if (tree == has(L"LMX_MIX_MODE", L"client") ||
         tree != has(L"LMX_TREE_TEST", L"tree") ||
+        tree != has(L"LMX_WWM_LOCAL", L"1") ||
         !has(L"LMX_MIX_TEST", L"mix") ||
         has(L"LMX_WWM_TEST", L"wwm") ||
         has(L"LMX_COMMANDER_TEST", L"commander")) return 21;
@@ -57,10 +58,12 @@ int main(void) {
     if (!SetEnvironmentVariableW(L"lmx_mix_test", L"mix") ||
         !SetEnvironmentVariableW(L"LMX_TREE_TEST", L"tree") ||
         !SetEnvironmentVariableW(L"LMX_WWM_TEST", L"wwm") ||
+        !SetEnvironmentVariableW(L"LMX_WWM_LOCAL", L"1") ||
         !SetEnvironmentVariableW(L"LMX_COMMANDER_TEST", L"commander")) return 4;
     slot = nc_win_spawn(root, "cmd.exe /d /s /c \"(if defined LMX_MIX_TEST echo LEAK)"
                        "& (if defined LMX_TREE_TEST echo LEAK)"
                        "& (if defined LMX_WWM_TEST echo LEAK)"
+                       "& (if defined LMX_WWM_LOCAL echo LEAK)"
                        "& (if defined LMX_COMMANDER_TEST echo LEAK)"
                        "& set /p answer=& set answer& exit /b 7\"", 0, 0, 0);
     if (slot < 1 || nc_win_write(slot, "input\r\n", 7) != 7) return 5;

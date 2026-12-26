@@ -15,6 +15,7 @@ MixPins:
     State:
         fingerprint :@char 0
         names :@char 0
+        roles :@char 0
     ---
     registryView:
         clear:
@@ -90,6 +91,7 @@ MixPins:
         server :int
         keys :@byte
         secret :@byte
+        pin :@char
         return: int
         fill:
             # The public half of each provisioned X25519 pair must match
@@ -101,17 +103,24 @@ MixPins:
             if: c.crypto_scalarmult_base(@expected[0] secret) != 0 || c.sodium_memcmp(@pk[0] @expected[0] 32U) != 0
                 return: 0
             pins :[160]byte
+            roles :@char State\roles
             i :int 0
             while: i < 5
                 name :[16]char
                 c.snprintf(@name[0] 16U "%d.pub" (i + 1))
                 peer :@byte @pins[i * 32]
+                if: server = 0
+                    if: pin = 0 || MixPins\file\read(dir pin peer) = 0
+                        return: 0
+                    return: c.crypto_kx_client_session_keys(keys keys + 32U @pk[0] secret peer) = 0
+                if: roles != 0 && roles[i] = '-'
+                    c.memset(peer 0 32U)
+                    i += 1
+                    continue
                 if: MixPins\file\read(dir @name[0] peer) = 0
                     return: 0
                 rx :@byte keys + i * 64
                 tx :@byte rx + 32U
-                if: server = 0
-                    return: c.crypto_kx_client_session_keys(rx tx @pk[0] secret peer) = 0
                 if: i = 0 && c.sodium_memcmp(peer @pk[0] 32U) != 0
                     return: 0
                 j :int 0
@@ -146,13 +155,30 @@ MixPins:
         server :int
         return: @byte
         open:
+            return: pair\load(keys server "1.pub")
+    destination:
+        keys :@char
+        target :@char
+        return: @byte
+        open:
+            if: target = 0 || target[0] = 0 || c.strlen(target) > 32U || c.strspn(target "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != c.strlen(target)
+                return: 0
+            name :[40]char
+            c.snprintf(@name[0] 40U "to-%s.pub" target)
+            return: pair\load(keys 0 @name[0])
+    pair:
+        keys :@char
+        server :int
+        pin :@char
+        return: @byte
+        load:
             dir :int MixPins\trust\directory(keys)
             if: dir < 0
                 return: 0
             block :@byte (cast: (@byte) c.sodium_malloc(320U))
             if: block != 0
                 secret :@byte (cast: (@byte) c.sodium_malloc(32U))
-                if: secret = 0 || MixPins\registry\fill(dir server block secret) = 0
+                if: secret = 0 || MixPins\registry\fill(dir server block secret pin) = 0
                     c.sodium_free(block)
                     block := 0
                 if: secret != 0
@@ -184,12 +210,15 @@ MixPair:
                 if: MixPins.file\read(dir "public" @pk[0]) = 0
                     return: 0
                 return: fingerprint\show(@pk[0])
-            if: c.strlen(slot) != 1U || slot[0] < '1' || slot[0] > '5' || c.isatty(0) = 0 || c.isatty(1) = 0
+            if: c.strlen(slot) != 1U || slot[0] < '1' || slot[0] > '5'
+                if: c.strncmp(slot "to-" 3U) != 0 || slot[3] = 0 || c.strlen(slot) > 35U || c.strspn(slot "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != c.strlen(slot)
+                    return: 0
+            if: c.isatty(0) = 0 || c.isatty(1) = 0
                 return: 0
             if: MixPins.file\read(dir "candidate" @pk[0]) = 0
                 return: 0
-            name :[16]char
-            c.snprintf(@name[0] 16U "%s.pub" slot)
+            name :[40]char
+            c.snprintf(@name[0] 40U "%s.pub" slot)
             c.printf("Peer %s fingerprint: " slot)
             if: fingerprint\show(@pk[0]) = 0
                 return: 0

@@ -72,7 +72,9 @@ NcSessions:
             while: env[i] != 0
                 entry :@char env[i]
                 i += 1
-                if: c.strncmp(entry "LMX_WWM_" 8U) = 0 || c.strncmp(entry "LMX_COMMANDER_" 14U) = 0
+                if: c.strncmp(entry "LMX_WWM_" 8U) = 0 && (tree = 0 || c.strcmp(entry "LMX_WWM_LOCAL=1") != 0)
+                    continue
+                if: c.strncmp(entry "LMX_COMMANDER_" 14U) = 0
                     continue
                 if: tree = 0 && c.strncmp(entry "LMX_TREE_" 9U) = 0
                     continue

@@ -6,7 +6,7 @@ tool=$(realpath "$1")
 mkdir "$2"
 out=$(realpath "$2")
 secure=$here/../shared/secure
-sh "$secure/build.sh" "$tool" "$out/tree" "$here/program.lm2" "$here/tree.lm2" "$here/port.lm2" "$here/journal.lm2" \
+sh "$secure/build.sh" "$tool" "$out/tree" "$here/program.lm2" "$here/tree.lm2" "$here/channel.lm2" "$here/port.lm2" "$here/journal.lm2" \
     "$secure/guard.lm2" "$secure/registry.lm2" "$secure/shared.lm2" \
     "$secure/vault.lm2" "$secure/keys.lm2" "$secure/link.lm2"
 if [ "${3:-}" != tree ]; then

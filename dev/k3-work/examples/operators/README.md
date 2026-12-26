@@ -11,3 +11,7 @@ The plan opus approved, in this order: registrations, then two-sided forms, then
 - Not decided, ask when a row needs it: a unary own form beside a two-sided one (`` `p`a Q b ``); `->`, both a built-in row (priority 100) and the library's first registration.
 
 Note for step 2: the Reader groups the built-in operations before any registration is known, so `200 P 5 * 2` arrives as the neighbour fields `200`, `P`, `*(5 2)`. The grouper of the walk and of the interpreter has to take the nearest operand out of a built-in tree beside `P` (through binary and prefix operations, not through parentheses, `@`, `x@`, a call, an index or a path), without rewriting the source graph.
+
+## State, 26 December
+
+Step 1 does not pass: with a method with inputs held by address in DATA the translator says «every method is walked» (the Writer has no text of the graph to compare) and then writes a shape of a library method whose TYPE `Calls_Host` the unit does not declare: refusal 11 at `lm_shape_30`. Not about `sys.operators`: `programs/address_of_method_in_data.lm2` (a plain block) does the same, on both roads. `template :lmx` alone passes (84).

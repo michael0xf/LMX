@@ -33,3 +33,5 @@
                 c.snprintf(out + 2 * i 3U "%02x" (cast: (uint) raw[i]))
                 i += 1
             return: 1
+        next:
+            return: NcShared\receipt\issue(out)

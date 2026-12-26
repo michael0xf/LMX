@@ -361,4 +361,6 @@ MixRoute:
                 if: job\recorded && (stored = 0 || MixCheckpoint.turn\mark(s) = 0 || MixCheckpoint.turn\flush(s) = 0)
                     c.fputs("Cannot checkpoint the Mix root journal. The owner stopped.\n" c.stderr)
                     c._Exit(6)
+            if: job\recorded = 0
+                MixCheckpoint.turn\transient(s)
             return: result

@@ -234,7 +234,7 @@ NcFiles:
         return: int
         send:
             id :[33]char
-            if: NcShared\identifier\make(@id[0]) = 0
+            if: NcShared\identifier\next(@id[0]) = 0
                 return: 1
             req :@c.cJSON c.cJSON_CreateObject()
             if: req = 0

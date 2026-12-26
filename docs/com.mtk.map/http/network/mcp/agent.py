@@ -17,7 +17,7 @@ PATH = dict(type='string', pattern=r'^[0-9]+(\.[0-9]+)*$', maxLength=8192,
 SPAN = dict(beginByte=COUNT, endByte=COUNT)
 CHANGE = dict(path=PATH, baseRevision=COUNT, **SPAN, text=dict(type='string'),
               requestId=dict(type='string', pattern='^[A-Za-z0-9_-]{1,32}$',
-                             description='Unique write ID. Reuse only for an exact retry, even after reconnecting.'))
+                             description='Use Wdesk_000000000001 with an independent stream per client (1-18 letters, digits, hyphens) and 12 increasing digits. Retry unchanged until answered. A larger number retires all smaller numbers. Never resubmit a retired write.'))
 
 
 def tool(name, description, fields, required=(), **constraints):

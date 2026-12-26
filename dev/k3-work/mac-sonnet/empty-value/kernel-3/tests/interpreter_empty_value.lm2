@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# THE SAME IN THE INTERPRETER: the text of empty_value, its answer 0
+InterpreterEmptyValue:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: InterpreterEmptyValue\text_expected\gives("Model:\n    n :int 0\nBlock:\n    middle :[]char \"\"\n    ints :[]int []\n    models :[]Model []\n    unfilled :[]char\n    unfilled_ints :[]int\n    filled :[]char\n    taken :[]int\nProbe:\n    import: @layout\n    text_needle:\n        text :@KernelLmx\n        needle :@char\n        return: int\n        has:\n            count :size_t Memory\\text\\measure(needle)\n            bytes :@char (cast: (@char) text\\storage)\n            at :size_t 0U\n            while: at + count <= length(text)\n                if: Memory\\left_right_count\\compare(bytes + at needle count) = 0\n                    return: 1\n                at += 1U\n            return: 0\n    ---\n    return: int\n    run:\n        blank :[]char \"\"\n        none :[]int []\n        Block\\filled := blank\n        Block\\taken := none\n        arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n        text :@KernelLmx sys.toLmx(arena @Block)\n        if: text = 0\n            return: 1\n        if: Probe\\text_needle\\has(text \"middle :[]char \\\"\\\"\") = 0\n            return: 2\n        if: Probe\\text_needle\\has(text \"ints :[]int []\") = 0\n            return: 3\n        if: Probe\\text_needle\\has(text \"unfilled :[]char \\\"\") != 0\n            return: 4\n        if: Probe\\text_needle\\has(text \"unfilled_ints :[]int [\") != 0\n            return: 5\n        if: Probe\\text_needle\\has(text \"filled :[]char \\\"\\\"\") = 0\n            return: 6\n        if: Probe\\text_needle\\has(text \"taken :[]int []\") = 0\n            return: 7\n        if: length(Block\\middle) != 0U || length(Block\\unfilled) != 0U\n            return: 8\n        if: type(Block\\middle) != type(Block\\unfilled)\n            return: 9\n        read :@KernelLmx sys.fromLmx(arena text)\n        if: read = 0\n            return: 10\n        again :@KernelLmx sys.toLmx(arena read)\n        if: again = 0\n            return: 11\n        if: Probe\\text_needle\\has(again \"middle :[]char \\\"\\\"\") = 0 || Probe\\text_needle\\has(again \"ints :[]int []\") = 0\n            return: 12\n        if: Probe\\text_needle\\has(again \"unfilled :[]char \\\"\") != 0 || Probe\\text_needle\\has(again \"unfilled_ints :[]int [\") != 0\n            return: 13\n        copied :@KernelLmx copy(@Block)\n        twin :@KernelLmx sys.toLmx(arena copied)\n        if: twin = 0\n            return: 14\n        if: Probe\\text_needle\\has(twin \"middle :[]char \\\"\\\"\") = 0 || Probe\\text_needle\\has(twin \"ints :[]int []\") = 0\n            return: 15\n        if: Probe\\text_needle\\has(twin \"unfilled :[]char \\\"\") != 0 || Probe\\text_needle\\has(twin \"unfilled_ints :[]int [\") != 0\n            return: 16\n        return: 0\n" 0) = 0
+            c.printf("case 1\n")
+            failed := 1
+        return: failed

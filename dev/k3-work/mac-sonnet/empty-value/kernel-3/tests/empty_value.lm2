@@ -1,0 +1,77 @@
+include: "<stddef.h>"
+
+# THE EMPTY VALUE IS PRESENT (LMX_semantics :2631; opus, 26 December): a written `""` and `[]`, and an empty Array assigned, are written back; an Array
+# never filled is not. Length and TYPE answer the same for both. The text is read back and written again, and a copy of the Structure answers alike.
+# 0 where all is so, the number of the check otherwise
+Model:
+    n :int 0
+Block:
+    middle :[]char ""
+    ints :[]int []
+    models :[]Model []
+    unfilled :[]char
+    unfilled_ints :[]int
+    filled :[]char
+    taken :[]int
+EmptyValue:
+    import: @layout
+    text_needle:
+        text :@KernelLmx
+        needle :@char
+        return: int
+        has:
+            count :size_t Memory\text\measure(needle)
+            bytes :@char (cast: (@char) text\storage)
+            at :size_t 0U
+            while: at + count <= length(text)
+                if: Memory\left_right_count\compare(bytes + at needle count) = 0
+                    return: 1
+                at += 1U
+            return: 0
+    ---
+    return: int
+    run:
+        blank :[]char ""
+        none :[]int []
+        Block\filled := blank
+        Block\taken := none
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@KernelLmx sys.toLmx(arena @Block)
+        if: text = 0
+            return: 1
+        if: EmptyValue\text_needle\has(text "middle :[]char \"\"") = 0
+            return: 2
+        if: EmptyValue\text_needle\has(text "ints :[]int []") = 0
+            return: 3
+        if: EmptyValue\text_needle\has(text "unfilled :[]char \"") != 0
+            return: 4
+        if: EmptyValue\text_needle\has(text "unfilled_ints :[]int [") != 0
+            return: 5
+        if: EmptyValue\text_needle\has(text "filled :[]char \"\"") = 0
+            return: 6
+        if: EmptyValue\text_needle\has(text "taken :[]int []") = 0
+            return: 7
+        if: length(Block\middle) != 0U || length(Block\unfilled) != 0U
+            return: 8
+        if: type(Block\middle) != type(Block\unfilled)
+            return: 9
+        read :@KernelLmx sys.fromLmx(arena text)
+        if: read = 0
+            return: 10
+        again :@KernelLmx sys.toLmx(arena read)
+        if: again = 0
+            return: 11
+        if: EmptyValue\text_needle\has(again "middle :[]char \"\"") = 0 || EmptyValue\text_needle\has(again "ints :[]int []") = 0
+            return: 12
+        if: EmptyValue\text_needle\has(again "unfilled :[]char \"") != 0 || EmptyValue\text_needle\has(again "unfilled_ints :[]int [") != 0
+            return: 13
+        copied :@KernelLmx copy(@Block)
+        twin :@KernelLmx sys.toLmx(arena copied)
+        if: twin = 0
+            return: 14
+        if: EmptyValue\text_needle\has(twin "middle :[]char \"\"") = 0 || EmptyValue\text_needle\has(twin "ints :[]int []") = 0
+            return: 15
+        if: EmptyValue\text_needle\has(twin "unfilled :[]char \"") != 0 || EmptyValue\text_needle\has(twin "unfilled_ints :[]int [") != 0
+            return: 16
+        return: 0
+end: EmptyValue

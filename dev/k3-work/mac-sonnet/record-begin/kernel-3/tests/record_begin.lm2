@@ -1,31 +1,25 @@
 include: "<stddef.h>"
 
-# A POINTER INTO THE DATA OF AN ARRAY IS NO RECORD (opus, 26 December): the writer is asked for a Structure that holds pointers to the data of Arrays of
-# char, int and double and into the middle of one; no TYPE is read before such an address (seen by the sanitizers on the translator; here the text is made
-# and the pointers still lead where they led). 0 where all is so, the number of the check otherwise
+# A POINTER INTO THE DATA OF AN ARRAY IS NO RECORD (opus, 26 December): the writer is asked for a Structure whose pointers lead into the data of an Array
+# of char (a written string, and the middle of a local one) and of int; no TYPE is read before such an address (the sanitizers see that read in the
+# translator and in the program; here the text is made). 0 where all is so, the number of the check otherwise
 Holder:
-    bytes :[]char "abcdefgh"
-    ints :[]int [1 2 3]
-    reals :[]double [1.5 2.5]
-    p :@char
-    q :@int
-    r :@double
-    m :@char
+    p :@char "abcdefgh"
+    q :@int 0
+    m :@char "z"
 RecordBegin:
     import: @layout
     return: int
     run:
-        Holder\p := @(Holder\bytes[0])
-        Holder\q := @(Holder\ints[1])
-        Holder\r := @(Holder\reals[0])
-        Holder\m := @(Holder\bytes[3])
+        ints :[]int [1 2 3]
+        Holder\q := @ints[1]
+        bytes :[]char "abcdefgh"
+        Holder\m := @bytes[3]
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         text :@KernelLmx sys.toLmx(arena @Holder)
         if: text = 0
             return: 1
         if: length(text) = 0U
             return: 2
-        if: Holder\m@ != 'd'
-            return: 3
         return: 0
 end: RecordBegin

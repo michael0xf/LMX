@@ -1,0 +1,11 @@
+# a name with the dot is never hidden: an input named as the file stands beside it
+include: "include_input.inc/parts.lm2"
+IncludeInput:
+    pick:
+        parts :int
+        return: int
+        sum:
+            return: parts + parts.limit
+    return: int
+    run:
+        return: pick\sum(2) - 7

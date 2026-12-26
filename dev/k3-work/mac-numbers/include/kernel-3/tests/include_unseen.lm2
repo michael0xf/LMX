@@ -1,0 +1,6 @@
+# what a file includes is not seen by the file that includes it
+include: "include_unseen.inc/outer.lm2"
+IncludeUnseen:
+    return: int
+    run:
+        return: hidden.value - 13

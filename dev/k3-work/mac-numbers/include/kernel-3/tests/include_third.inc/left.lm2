@@ -1,0 +1,5 @@
+include: "common.lm2"
+Left:
+    return: int
+    get:
+        return: common.value

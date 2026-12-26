@@ -1,0 +1,16 @@
+# `import: @parts.Parser` opens the members of a Structure of an included file, and `import: parts.*` the file's
+include: "include_import.inc/parts.lm2"
+IncludeImport:
+    one:
+        import: @parts.Parser
+        return: int
+        run:
+            return: read() - 3
+    all:
+        import: parts.*
+        return: int
+        run:
+            return: Parser\read() - 3
+    return: int
+    run:
+        return: one\run() + all\run()

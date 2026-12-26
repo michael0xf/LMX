@@ -1,0 +1,12 @@
+# an included file is a Structure named by the file: its root variable, const block and method are reached by the dot
+include: "include_dot.inc/parts.lm2"
+IncludeDot:
+    return: int
+    run:
+        if: parts.limit != 5
+            return: 1
+        if: parts.const\size != 7
+            return: 2
+        if: parts.Parser\read() != 3
+            return: 3
+        return: 0

@@ -1273,6 +1273,8 @@ immutable:
             byvalue :int
             byvalue_name :@KernelLmx
             # the root that the last import named (the Structure `layout` that `import: @layout` exposes), so that a name does not look for it again: the import word and the Structure it found
+            import_word :@KernelLmx
+            import_owner :@KernelLmx
             # the words `copy` and `merge`, interned at the first search for a source of theirs
             copy_word :@KernelLmx, merge_word :@KernelLmx
             # what only a test sets (Unit prints lines for a shadow and nothing in the kernel): the lines are printed where lines is 1; source 1 prints the source of a statement that has no TYPE; stub 1 writes a

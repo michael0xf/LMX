@@ -1,0 +1,6 @@
+# two files that include each other are laid once each
+include: "include_ring.inc/ping.lm2"
+IncludeRing:
+    return: int
+    run:
+        return: ping.Ping\step(5) - 5

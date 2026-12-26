@@ -1,0 +1,8 @@
+include_dot	include_dot.lm2	IncludeDot\run	0	a root variable, a const place and a method of an included file by the dot
+include_input	include_input.lm2	IncludeInput\run	0	an input named as the included file hides nothing
+include_import	include_import.lm2	IncludeImport\run	0	import: @parts.Parser and import: parts.*
+include_bare	include_bare.lm2	IncludeBare\run	refused:15 A name that is not declared here is not written yet. parts	without the dot an included file is not found
+include_third	include_third.lm2	IncludeThird\run	0	two files include one third: laid once
+include_ring	include_ring.lm2	IncludeRing\run	0	two files that include each other
+include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	what a file includes is not seen by its includer
+include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused

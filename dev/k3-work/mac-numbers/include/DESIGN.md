@@ -33,3 +33,11 @@ by the dot from a file that does not include it; a ring `a` ↔ `b` laid once; t
 
 A store into an included place refused by the words of immutable data (to be asked of what a package does today). A package of several files (`packages: wwm`)
 is still joined: wwm's ten files become ten files that include one another, with `wwm.lm2` as the endpoint — to be fitted when the include stands.
+
+## `import:` in a method body (after the include and wwm; agreed by opus and fable_pc, 25 December)
+
+Three lines: a source known at translation opens its names from that line to the end of the block (never above it, nothing outside an `if:`); a source that is a
+value of the run: the compiled road refuses, saying that compiled L2 looks up no names at run and the interpreter does (not «not written yet»); nothing is written
+into the graph, on both roads. Rows from fable_pc: (a) only the ROOT constant declarations are opened (a Structure's name, a `const` place, `name :: signature`),
+no mutable place, nested names are not lifted out of an imported Structure (LMX_semantics :2937); (b) one name from two sources, or from a source and an own
+declaration of the block, is refused until the prefix is written; (c) the refusal of the second line says why.

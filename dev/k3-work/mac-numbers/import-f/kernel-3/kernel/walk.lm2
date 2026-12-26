@@ -13636,6 +13636,20 @@ immutable:
         ---
         state_slot_name_to_ref_lmx:
             state :@WalkState
+            slot :@@
+            name :@KernelLmx
+            return: @KernelLmx
+            # for a caller that has no level of its own (the sljit package of docs/runtime_server and its test): the operand is asked from the root, and the provider is in import_owner
+            exposed:
+                top :@KernelLmx state\method
+                while: top != 0 && top\parent != 0
+                    top := top\parent
+                if: top = 0
+                    return: 0
+                return: Walk\state_level_slot_name_to_ref_lmx\exposed(state top slot name)
+        ---
+        state_level_slot_name_to_ref_lmx:
+            state :@WalkState
             level :@KernelLmx
             slot :@@
             name :@KernelLmx
@@ -13651,6 +13665,7 @@ immutable:
                 owner :@KernelLmx Builder\arena_operand_owner_to_ref_lmx\source(arena level slot state\levels @told)
                 if: owner = 0
                     return: 0
+                state\import_owner := owner
                 cells :@@ (cast: (@@) owner\storage)
                 # «a direct reference atom can resolve backward and upward»: the first Structure of the name that the import exposes ends the search
                 first :@KernelLmx 0
@@ -15656,7 +15671,7 @@ immutable:
                     k :size_t 0U
                     while: k < length(imported)
                         counted :int state\named
-                        one :@KernelLmx Walk\state_slot_name_to_ref_lmx\exposed(state holder operands + k name)
+                        one :@KernelLmx Walk\state_level_slot_name_to_ref_lmx\exposed(state holder operands + k name)
                         k := k + 1U
                         if: one = 0
                             continue

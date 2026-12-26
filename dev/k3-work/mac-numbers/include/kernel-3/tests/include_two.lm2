@@ -1,0 +1,7 @@
+# two files of one name are refused
+include: "include_two.inc/parts.lm2"
+include: "include_two.inc/other/parts.lm2"
+IncludeTwo:
+    return: int
+    run:
+        return: 0

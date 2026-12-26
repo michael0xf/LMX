@@ -120,13 +120,13 @@ In Commander you can share a single notice. Open it in two windows. Each of you 
 
 ### Opening a shared document
 
-In the directory containing `mix` in the [Commander kit](../docs/com.mtk.map/http/network/kit/START.md), run `./mix init` once. Start `./mix documents 127.0.0.1` and leave the service running. In a second terminal, in the same directory, type `./mix host-panel 127.0.0.1`. For a graphical window use `host-window` in place of `host-panel`. The next time you sit down to work, start with the service.
+In the directory containing `mix` in the [Commander kit](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md), run `./mix init` once. Start `./mix documents 127.0.0.1` and leave the service running. In a second terminal, in the same directory, type `./mix host-panel 127.0.0.1`. For a graphical window use `host-window` in place of `host-panel`. The next time you sit down to work, start with the service.
 
 **Alt+N** opens the document tree. Press **F7** to create a notice, type a name and press **Enter**. **F4** opens the editor. Type the text and save it with **F2**.
 
 If you already have the notice in a file, open its directory in a panel, press **Alt+N**, then **F3** and select the file. Use UTF-8 text. **F2** in the editor saves changes to Mix and leaves the original file untouched.
 
-To work from another machine, substitute the owner’s network address for `127.0.0.1`. [Pair the machines](../docs/com.mtk.map/http/network/kit/START.md#пригласить-второго-человека) and restart the service. Your colleague starts Commander with `./mix panel` followed by the same address.
+To work from another machine, substitute the owner’s network address for `127.0.0.1`. [Pair the machines](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#пригласить-второго-человека) and restart the service. Your colleague starts Commander with `./mix panel` followed by the same address.
 
 Select the notice in the tree and press **F8**, then **1**. Choose **1** for reading, **2** for suggesting changes or **3** for editing. For this example choose **3**. Use **F9** later to change or revoke access.
 
@@ -146,7 +146,7 @@ If the connection drops, keep typing. Leave the editor open. Commander retries t
 
 ### A third participant
 
-Give an [agent](../docs/com.mtk.map/http/network/kit/START.md#подключить-агента-по-mcp) permission to suggest changes. Ask it to change the entrance from the garden side to the riverside. The notice will stay as it is until an editor accepts the suggestion.
+Give an [agent](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#подключить-агента-по-mcp) permission to suggest changes. Ask it to change the entrance from the garden side to the riverside. The notice will stay as it is until an editor accepts the suggestion.
 
 [![The agent proposes replacing «сада» with «набережной». The positions of the other editor and the agent appear below.](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-offer.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-offer.png)
 
@@ -168,12 +168,12 @@ Press **Tab** and type `фойе` to change the box office to the foyer. **F4** 
 
 The print shop needs a file. Press **Esc** to leave the editor. Press **F5** in the tree and enter a filename. **Ctrl+U** clears the name field. If the file on disk has changed, **D** leaves both versions alone, **A** lets you choose another name and **M** overwrites the file with the shared text.
 
-To include a [photograph](../docs/com.mtk.map/http/network/IMAGES.md), open the directory containing it in a local panel. In the shared editor, move to a blank line, press **F3**, type the filename and press **Enter**. Save with **F2**. Any reader with access to the document can now press **F3** on the marker line. The graphical window shows the picture, the terminal its name and size. Only the marker goes into a text export. Send the photograph along with the file.
+To include a [photograph](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/IMAGES.md), open the directory containing it in a local panel. In the shared editor, move to a blank line, press **F3**, type the filename and press **Enter**. Save with **F2**. Any reader with access to the document can now press **F3** on the marker line. The graphical window shows the picture, the terminal its name and size. Only the marker goes into a text export. Send the photograph along with the file.
 
 <a id="remote"></a>
 ## Another computer in the other panel
 
-The print shop has [shared a directory](../docs/com.mtk.map/http/network/kit/START.md#отдельный-режим-обмена-папками) with you. Which notice are they about to print? Press **Alt+F2**, select the shop’s machine under **Places** and press **Enter**. Its directory opens on the right. Move to `afisha.txt` and press **F3**.
+The print shop has [shared a directory](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#отдельный-режим-обмена-папками) with you. Which notice are they about to print? Press **Alt+F2**, select the shop’s machine under **Places** and press **Enter**. Its directory opens on the right. Move to `afisha.txt` and press **F3**.
 
 [![The directory on desk appears on the right. Its copy of the notice on the left says 18:00, Hall 3.](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)
 
@@ -181,7 +181,7 @@ All is well. The concert starts at six. Press **Esc** to return to your local di
 
 Mark several files and directories with **Insert**. If the connection drops, reconnect and press **R** in the same window. Commander resumes the interrupted file. While waiting for a reply, you can select the next group in the local panel without changing the destination of the transfer in progress.
 
-**Alt+F1** opens a machine on the left. **Ctrl+R** refreshes the listing, **Esc** returns the panel to local files. If the owner permits you to [run programs](../docs/com.mtk.map/lmx_commander/native/MACHINES.md#терминал), **Alt+V** lists them. **Alt+D** brings back the file list and leaves the program running. To return to it, enter the same session name.
+**Alt+F1** opens a machine on the left. **Ctrl+R** refreshes the listing, **Esc** returns the panel to local files. If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/MACHINES.md#терминал), **Alt+V** lists them. **Alt+D** brings back the file list and leaves the program running. To return to it, enter the same session name.
 
 <a id="terminal"></a>
 ## Command line and terminals

@@ -1,0 +1,75 @@
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RestartRedoLoops:
+    return: int
+    run:
+        # `while:`: the condition is checked three times (two turns and the end), the body is done three times
+        again :int 1
+        checks :int 0
+        bodies :int 0
+        turns :int 0
+        while: ++checks < 3
+            bodies += 1
+            if: again = 1
+                again := 0
+                redo
+            turns += 1
+        if: checks != 3 || bodies != 3 || turns != 2
+            return: 1
+        # `for:`: the step does not run on `redo`, so the variable is 0 in two bodies
+        again := 1
+        bodies := 0
+        sum :int 0
+        for: (i :int 0) (i < 3) i++
+            bodies += 1
+            sum += i
+            if: again = 1
+                again := 0
+                redo
+        if: bodies != 4 || sum != 3
+            return: 2
+        # `each:`: the element is not taken anew, the first one is added twice
+        again := 1
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total += item
+            if: again = 1
+                again := 0
+                redo
+        if: total != 18
+            return: 3
+        # a block that `until:` closes: its condition is checked once
+        again := 1
+        bodies := 0
+        checks := 0
+        grow:
+            bodies += 1
+            if: again = 1
+                again := 0
+                redo
+        until: ++checks > 0
+        if: bodies != 2 || checks != 1
+            return: 4
+        return: 0
+RestartDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RestartDriver\result := value
+    ---
+    return: int
+    start:
+        RestartDriver\turns += 1
+        if: RestartDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\RestartRedoLoops\run()
+                answer:
+                    RestartDriver\receive\put
+        if: RestartDriver\turns < 20 && RestartDriver\result = 126
+            sys.endturn()
+        return: RestartDriver\result
+RestartDriver\start()

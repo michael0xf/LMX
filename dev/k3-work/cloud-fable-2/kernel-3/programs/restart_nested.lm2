@@ -1,0 +1,73 @@
+# THE REGION A RESTART SELECTS (html/LMX_semantics 10.1 :1742): «Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest
+# active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers.» 0, or the number of the first part that is wrong
+RestartNested:
+    return: int
+    run:
+        # a `retry` in a loop inside the block leaves the loop and restarts the block
+        tries :int 0
+        turns :int 0
+        retryable:
+            tries += 1
+            while: turns < 5
+                turns += 1
+                if: tries = 1
+                    retry
+        if: tries != 2 || turns != 5
+            return: 1
+        # `continue` and `break` in a block inside a loop are the loop's
+        seen :int 0
+        n :int 0
+        while: n < 9
+            n += 1
+            retryable:
+                if: n = 2
+                    continue
+                if: n = 4
+                    break
+                seen += 1
+        if: seen != 2 || n != 4
+            return: 2
+        # a block in a block: each `retry` restarts the nearest one around it
+        outer :int 0
+        inner :int 0
+        retryable:
+            outer += 1
+            retryable:
+                inner += 1
+                if: inner = 1
+                    retry
+            if: outer = 1
+                retry
+        if: outer != 2 || inner != 3
+            return: 3
+        # a loop in a loop: each `redo` does again the body of the nearest loop around it
+        once :int 1
+        twice :int 1
+        a :int 0
+        b :int 0
+        for: (i :int 0) (i < 2) i++
+            a += 1
+            for: (j :int 0) (j < 2) j++
+                b += 1
+                if: once = 1
+                    once := 0
+                    redo
+            if: twice = 1
+                twice := 0
+                redo
+        if: a != 3 || b != 7
+            return: 4
+        # a `redo` in a block inside a loop does the body of the loop again, the block with it
+        blocks :int 0
+        bodies :int 0
+        once := 1
+        for: (k :int 0) (k < 2) k++
+            bodies += 1
+            retryable:
+                blocks += 1
+                if: once = 1
+                    once := 0
+                    redo
+        if: bodies != 3 || blocks != 3
+            return: 5
+        return: 0

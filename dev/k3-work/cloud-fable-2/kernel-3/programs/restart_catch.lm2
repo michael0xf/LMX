@@ -1,0 +1,38 @@
+# A RESTART IN A HANDLER (html/LMX_semantics 10.3 :1837): a failure «enters the selected handler point without adding an ordinary call activation, preserving the surrounding
+# `return`, `break`, and `continue` targets»: a `retry` or a `redo` in a handler selects the block or the loop around the `catch:`. «The payload of a caught failure remains
+# available as explicit arguments to its handler» (:1901). 0, or the number of the first part that is wrong
+RestartSend:
+    value :int
+    run:
+        throws: Lost
+        throw: Lost(value)
+RestartCatch:
+    return: int
+    run:
+        attempts :int 0
+        seen :int 0
+        retryable:
+            attempts += 1
+            if: attempts < 3
+                RestartSend\run(attempts * 10)
+            catch:
+                number :int
+                Lost:
+                    seen += number
+                    retry
+        if: attempts != 3 || seen != 30
+            return: 1
+        bodies :int 0
+        seen := 0
+        for: (i :int 0) (i < 2) i++
+            bodies += 1
+            if: bodies = 1
+                RestartSend\run(7)
+            catch:
+                number :int
+                Lost:
+                    seen += number
+                    redo
+        if: bodies != 3 || seen != 7
+            return: 2
+        return: 0

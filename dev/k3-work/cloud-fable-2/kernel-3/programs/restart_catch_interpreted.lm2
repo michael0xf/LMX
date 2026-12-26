@@ -1,0 +1,58 @@
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RestartSend:
+    value :int
+    run:
+        throws: Lost
+        throw: Lost(value)
+RestartCatch:
+    return: int
+    run:
+        attempts :int 0
+        seen :int 0
+        retryable:
+            attempts += 1
+            if: attempts < 3
+                RestartSend\run(attempts * 10)
+            catch:
+                number :int
+                Lost:
+                    seen += number
+                    retry
+        if: attempts != 3 || seen != 30
+            return: 1
+        bodies :int 0
+        seen := 0
+        for: (i :int 0) (i < 2) i++
+            bodies += 1
+            if: bodies = 1
+                RestartSend\run(7)
+            catch:
+                number :int
+                Lost:
+                    seen += number
+                    redo
+        if: bodies != 3 || seen != 7
+            return: 2
+        return: 0
+RestartDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RestartDriver\result := value
+    ---
+    return: int
+    start:
+        RestartDriver\turns += 1
+        if: RestartDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\RestartCatch\run()
+                answer:
+                    RestartDriver\receive\put
+        if: RestartDriver\turns < 20 && RestartDriver\result = 126
+            sys.endturn()
+        return: RestartDriver\result
+RestartDriver\start()

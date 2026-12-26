@@ -1,0 +1,11 @@
+restart_redo_loops	../programs/restart_redo_loops.lm2	RestartRedoLoops\run	0	redo in while, for, each and a block closed by until: the body again; the step, the element and the condition stay outside it
+restart_redo_loops_interpreted	../programs/restart_redo_loops_interpreted.lm2	-	0	the same in the interpreter
+restart_nested	../programs/restart_nested.lm2	RestartNested\run	0	retry takes the nearest retryable block and redo the nearest loop: a loop does not take retry, a block does not take the transfers of a loop
+restart_nested_interpreted	../programs/restart_nested_interpreted.lm2	-	0	the same in the interpreter
+restart_values	../programs/restart_values.lm2	RestartValues\run	0	retry and redo keep the working values of the call; a declaration reached again is done again; the four transfers of the book in one loop
+restart_values_interpreted	../programs/restart_values_interpreted.lm2	-	0	the same in the interpreter
+restart_catch	../programs/restart_catch.lm2	RestartCatch\run	0	retry and redo in a handler of a catch take the block and the loop around the catch, with the values of the failure
+restart_catch_interpreted	../programs/restart_catch_interpreted.lm2	-	0	the same in the interpreter
+restart_redo_refused	../programs/restart_redo_refused.lm2	RestartRedoRefused\run	refused:11 redo requires a loop around it in RestartRedoRefused\run	redo with no loop around it is refused: a retryable block is no loop
+restart_retry_refused	../programs/restart_retry_refused.lm2	RestartRetryRefused\run	refused:11 retry requires a retryable block around it in RestartRetryRefused\run	retry with no retryable block around it is refused: a loop is no such block
+restart_refused_interpreted	../programs/restart_refused_interpreted.lm2	-	0	the two refusals in the interpreter, each a letter refused in words; the letter after them is served

@@ -1,0 +1,10 @@
+# `import: @db.sqlite`: the members of the package's Structure stand bare, a method two steps deep among them
+ImportAtDb:
+    import: @db.sqlite
+    return: int
+    run:
+        if: code\ok() != 0
+            return: 1
+        if: code\row() != 100
+            return: 2
+        return: 0

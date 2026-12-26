@@ -1,0 +1,9 @@
+# Astra's book check s2402/01b (LMX_semantics.en.md :2404): "For a known left, left := right requires a writable place."
+# The left side of := is the literal 1: no place. The translator must refuse it with rule exit 11 and the sentence of the untyped cause 1,
+# not write C that TinyCC refuses (lvalue expected). Book program as it stands in dev/k3-work/astra-web/books/s2402/01b.lm2.
+Probe:
+    return: int
+    run:
+        x :int 1
+        1 := 3
+        return: x

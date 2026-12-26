@@ -1,0 +1,9 @@
+# Astra's book check s1913/04a (LMX_semantics.en.md :1937): "An empty or multi-field group remains one occurrence."
+# length(@Row) of the Structure Row whose one field is the group () (3 4): two occurrences, so the answer is 2. Book program as it stands
+# in dev/k3-work/astra-web/books/s1913/04a.lm2. The translator wrote (&Row)->length and TinyCC said "struct or union expected".
+Row:
+    () (3 4)
+Probe:
+    return: int
+    run:
+        return: length(@Row)

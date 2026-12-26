@@ -1,0 +1,89 @@
+include: "<stddef.h>"
+
+# A STORE INTO A PLACE ASKS THE CONVERSION TABLE, IN THE INTERPRETER (25 December 2026; found by the check of the books, dev/k3-work/astra-web/books/s0115/04b.lm2: the
+# translator refuses `x := @Box` into an int and the interpreter put a piece of the address there). Each case is a text of its own; the number of the case that failed
+InterpreterStoreTable:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: x := @Box, x an int (the book: «the int requirement remains»)
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        x :int\n        x := @Box\n        return: x\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: the same at the declaration
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        x :int @Box\n        return: x\n" 0 "the conversion table has no route from the TYPE of the initial value to the declared TYPE") = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: the address of an int into an int
+        if: InterpreterStoreTable\text_expected\gives("Probe:\n    return: int\n    run:\n        y :int 0\n        x :int 0\n        x := @y\n        return: x\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: an address into a double
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        d :double 0.0\n        d := @Box\n        return: 0\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: a cast of an address is a number
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        x :uintptr_t (cast: (uintptr_t) @Box)\n        return: x != 0\n" 1) = 0
+            c.printf("case 5\n")
+            failed := 5
+        # 6: an address into a pointer place
+        if: InterpreterStoreTable\text_expected\gives("Probe:\n    return: int\n    run:\n        y :int 5\n        p :@int @y\n        return: p@\n" 5) = 0
+            c.printf("case 6\n")
+            failed := 6
+        # 7: 0 into a pointer place
+        if: InterpreterStoreTable\text_expected\gives("Probe:\n    return: int\n    run:\n        p :@int 0\n        return: p = 0\n" 1) = 0
+            c.printf("case 7\n")
+            failed := 7
+        # 8: an address into a bool
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        x :bool 0\n        x := @Box\n        return: 0\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 8\n")
+            failed := 8
+        # 9: an address into an element of an Array of int
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        b :[2]int\n        b[0] := @Box\n        return: 0\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 9\n")
+            failed := 9
+        # 10: an address in a group assignment
+        if: InterpreterStoreTable\text_expected\gives("Box: 1\nProbe:\n    return: int\n    run:\n        x :int 0\n        y :int 0\n        (x y) := (@Box 0)\n        return: x\n" 0 "the conversion table has no route from the TYPE of the value to the TYPE of the place") = 0
+            c.printf("case 10\n")
+            failed := 10
+        # 11: a pointer into a size_t takes the address as its number
+        if: InterpreterStoreTable\text_expected\gives("Probe:\n    return: int\n    run:\n        y :int 5\n        p :@int @y\n        s :size_t p\n        return: (cast: (int) (s != 0U))\n" 1) = 0
+            c.printf("case 11\n")
+            failed := 11
+        # 12: the address of a method into a uintptr_t
+        if: InterpreterStoreTable\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        n :uintptr_t 0\n        n := @(Memory\\address\\free)\n        return: (cast: (int) (n != 0U))\n" 1) = 0
+            c.printf("case 12\n")
+            failed := 12
+        return: failed

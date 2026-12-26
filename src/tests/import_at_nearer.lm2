@@ -1,0 +1,18 @@
+# A nearer `Library` is imported before the one at the root (opus, 25 December: the source of an import is an ordinary address from the place where it is written)
+ImportNearerLib:
+    return: int
+    which:
+        return: 1
+ImportAtNearer:
+    return: int
+    ImportNearerLib:
+        return: int
+        which:
+            return: 2
+    user:
+        import: @ImportNearerLib
+        return: int
+        run:
+            return: which() - 2
+    run:
+        return: user\run()

@@ -1063,6 +1063,15 @@ SljitEmit:
                 return: 15
             if: name = 0 || operands = 0U || operands > 2U
                 return: 15
+            # the size of a TYPE is C's own: a system TYPE or a pointer by its description, a record of the kernel by the very struct the printer prints
+            if: operands = 1U && Printer\arena_name_word\equals(arena name "sizeof") != 0
+                size :size_t SljitRecords\size\read(left)
+                if: size = 0U
+                    c.fprintf(c.stderr "sljit: the size of this TYPE or value is not written yet\n")
+                    return: 15
+                typed@ := Literal\arena_spelled\system(arena "size_t")
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (long) size))
+                return: 0
             if: operands = 1U && Printer\arena_name_word\equals(arena name "@") != 0
                 # `@(x\field)`: the group stands between the two
                 pointed_at :@@ left
@@ -3867,6 +3876,34 @@ SljitRecords:
                         if: node != 0 && length(node) >= 2U
                             return: SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
             return: 0
+    ---
+    # the size in bytes of the TYPE the cell writes; 0 where it is none of those this module knows
+    size:
+        cell :@@
+        return: size_t
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@@ cell
+            @@: one := 0, two := 0
+            while: Printer\arena_place\field(arena at) = Printer\field\group && at@ != 0 && SljitEmit\node_cells\carried((cast: (@KernelLmx) at@) @one @two) = 1U
+                at := one
+            type :@KernelLmx SljitEmit\written_type\read(at)
+            if: type != 0
+                return: Types\item\bytes(type)
+            name :@KernelLmx Names\arena_slot\lookup(arena at)
+            if: name = 0 || Printer\arena_place\field(arena at) != Printer\field\atom
+                return: 0U
+            if: Printer\arena_name_word\equals(arena name "ldouble") != 0
+                return: sizeof(ldouble)
+            if: Printer\arena_name_word\equals(arena name "KernelLmx") != 0
+                return: sizeof(KernelLmx)
+            if: Printer\arena_name_word\equals(arena name "KernelTypeFields") != 0
+                return: sizeof(KernelTypeFields)
+            if: Printer\arena_name_word\equals(arena name "KernelRootFields") != 0
+                return: sizeof(KernelRootFields)
+            if: Printer\arena_name_word\equals(arena name "StaticValue") != 0
+                return: sizeof(StaticValue)
+            return: 0U
     ---
     # the TYPE of an owner as it is known before anything is written: a name's, or the TYPE a cast writes; 0 else
     owner:

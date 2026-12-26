@@ -1,0 +1,55 @@
+# `copy` and `merge` called in CODE, interpreted (semantics 14.3); the same programs as the compiled rows copy_* and merge_*
+include: "<stddef.h>"
+
+# A TYPE NAMED BY A PATH OR BY AN ALIAS OF A PATH, IN THE INTERPRETER (24 December 2026): `f :@shapes\Body`, `Near :: @(shapes\data)`, an alias of an alias; and a pointer of one signature given into a place of another. The number of the case that
+# failed, 0 where all are right
+InterpreterCompose:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: InterpreterCompose\text_expected\gives("Model:\n    x :int 5\nmain:\n    import: @layout\n    return: int\n    run:\n        made :@Model (merge(@Model ()))\n        made\\x := 6\n        return: Model\\x * 10 + made\\x\n" 56ULL) = 0
+            failed := 1
+        if: InterpreterCompose\text_expected\gives("Source:\n    x :int 4\n    y :int 8\nmain:\n    import: @layout\n    return: int\n    run:\n        collected :@Source (copy(@Source))\n        return: length(collected)\n" 2ULL) = 0
+            failed := 2
+        if: InterpreterCompose\text_expected\gives("Original:\n    x :int 5\n    y :int 8\nmain:\n    import: @layout\n    return: int\n    run:\n        copied :@Original (copy(@Original))\n        copied\\x := 6\n        return: Original\\x\n" 6ULL) = 0
+            failed := 3
+        if: InterpreterCompose\text_expected\gives("SharedValue:\n    value :int 7\nSharedPair:\n    left :@ @SharedValue\n    right :@ @SharedValue\nmain:\n    import: @layout\n    return: int\n    run:\n        copied :@SharedPair (copy(@SharedPair))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n" 2121ULL) = 0
+            failed := 4
+        if: InterpreterCompose\text_expected\gives("Model:\n    x :int 5\nHolder:\n    a :@ @Model\n    b :@ @Model\nmain:\n    import: @layout\n    return: int\n    run:\n        made :@Holder (merge(@Holder ()))\n        made\\a\\x := 7\n        return: Model\\x * 100 + made\\b\\x\n" 507ULL) = 0
+            failed := 5
+        if: InterpreterCompose\text_expected\gives("Model:\n    x :int 4\nmain:\n    import: @layout\n    return: int\n    run:\n        first :@Model (merge(@Model ()))\n        second :@Model (merge(@Model ()))\n        first\\x := 1\n        second\\x := 2\n        return: Model\\x * 100 + first\\x * 10 + second\\x\n" 412ULL) = 0
+            failed := 6
+        return: failed
+end: InterpreterCompose

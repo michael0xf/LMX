@@ -1,0 +1,9 @@
+Original:
+    x :int 5
+    y :int 8
+Probe:
+    return: int
+    run:
+        copied :@Original (copy(@Original))
+        copied\x := 6
+        return: Original\x

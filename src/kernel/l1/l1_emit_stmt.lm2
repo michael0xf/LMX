@@ -40,6 +40,9 @@ immutable:
         return: @char
         rule:
             return: @char
+            quoted:
+                return: "a quoted name that is no C identifier is not written yet"
+            ---
             composite_head:
                 return: "a composite head is printed only as a square glued after a word, such as items[i]; the occurrence form [N]f is not printed yet"
             ---
@@ -331,13 +334,19 @@ immutable:
                                                 bytes\add(symbol size)
                                         else:
                                             # a name of the source takes both spellings, as its declaration does (a reserved C99 word as a head is lmw_ too), a backquoted name (`short`) without its backquotes (decision of 24 December 2026); a door name (above) is C's own
-                                            size_t: head_start := 0U, head_count := length(part_name)
+                                            size_t: head_count := length(part_name)
                                             if: head_count >= 2U && head_text[0] = '`' && head_text[head_count - 1U] = '`'
-                                                head_start := 1U
-                                                head_count := head_count - 2U
-                                            head_prefix :@char L1Text\words\spelled_prefix\of(head_text + head_start, head_count, 1, 1)
-                                            word\add(head_prefix)
-                                            bytes\add(head_text + head_start head_count)
+                                                # a quoted head is written by its trace (quoted_prefix), its backquotes taken away; a name that is no C identifier is refused
+                                                size_t: head_inner := head_count - 2U
+                                                head_quoted :@char L1Text\words\quoted_prefix\of(head_text + 1U, head_inner, 1)
+                                                if: head_quoted = 0
+                                                    return: refusal\refuse(rule\quoted(), 0)
+                                                word\add(head_quoted)
+                                                bytes\add(head_text + 1U head_inner)
+                                            else:
+                                                head_prefix :@char L1Text\words\spelled_prefix\of(head_text, head_count, 1, 1)
+                                                word\add(head_prefix)
+                                                bytes\add(head_text head_count)
                                     if: previous = 3
                                         previous := 4
                                     else:

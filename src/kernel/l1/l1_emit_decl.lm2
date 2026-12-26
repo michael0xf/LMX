@@ -42,6 +42,9 @@ immutable:
             declaration:
                 return: "a declaration is neither a typed record nor a Structure of a type and a name"
             ---
+            quoted:
+                return: "a quoted name that is no C identifier is not written yet"
+            ---
             reserved:
                 return: "an identifier is a reserved word of C99"
             ---
@@ -155,31 +158,42 @@ immutable:
                 # a word that C reserves and L1 reads as a system TYPE (`int`, `short`) cannot be told from the TYPE: refused
                 if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0
                     return: refusal\refuse(rule\reserved(), 0)
-                size_t: start := 0U, n := size
+                size_t: n := size
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
-                    start := 1U
-                    n := n - 2U
-                # the platform rule and the C99 rule read the name the source writes, without its backquotes: a backquoted `short` is the name, spelled lmw_short
-                prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
+                    # a quoted name is written by its trace or by the spelling of its word (quoted_prefix); a name that is no C identifier is refused
+                    size_t: inner := n - 2U
+                    prefix :@char L1Text\words\quoted_prefix\of(name + 1U, inner, 1)
+                    if: prefix = 0
+                        return: refusal\refuse(rule\quoted(), 0)
+                    if: bytes\add(prefix Memory\text\measure(prefix)) != 0
+                        return: 1
+                    return: bytes\add(name + 1U inner)
+                # a plain name takes the platform rule and the C99 rule, as before
+                prefix :@char L1Text\words\spelled_prefix\of(name, n, 1, 0)
                 if: Memory\text\measure(prefix) = 0U
-                    prefix := L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
+                    prefix := L1Text\words\spelled_prefix\of(name, n, 0, 1)
                 if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                     return: 1
-                return: bytes\add(name + start n)
+                return: bytes\add(name n)
             # the name of a function as the source writes it: no platform rule (an exported method keeps its written name, decision of 23 December 2026);
             # the C99 rule applies as in write
             write_function:
                 # a word that C reserves and L1 reads as a system TYPE (`int`, `short`) cannot be told from the TYPE: refused
                 if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0
                     return: refusal\refuse(rule\reserved(), 0)
-                size_t: start := 0U, n := size
+                size_t: n := size
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
-                    start := 1U
-                    n := n - 2U
-                prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
+                    size_t: inner := n - 2U
+                    prefix :@char L1Text\words\quoted_prefix\of(name + 1U, inner, 1)
+                    if: prefix = 0
+                        return: refusal\refuse(rule\quoted(), 0)
+                    if: bytes\add(prefix Memory\text\measure(prefix)) != 0
+                        return: 1
+                    return: bytes\add(name + 1U inner)
+                prefix :@char L1Text\words\spelled_prefix\of(name, n, 0, 1)
                 if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                     return: 1
-                return: bytes\add(name + start n)
+                return: bytes\add(name n)
         ---
         # a type word as spelt: a system TYPE by its C spelling (uchar is unsigned char), any other word as it is
         word:

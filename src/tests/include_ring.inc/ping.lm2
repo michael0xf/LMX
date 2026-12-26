@@ -1,0 +1,8 @@
+include: "pong.lm2"
+Ping:
+    n :int
+    return: int
+    step:
+        if: n = 0
+            return: 0
+        return: 1 + pong.Pong\step(n - 1)

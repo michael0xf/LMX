@@ -1,0 +1,12 @@
+# `const` PROTECTS A BINDING (LMX_semantics :1648): a bare write in a method outside the `const:` block is refused
+D:
+    const:
+        value :int 1
+    return: int
+    tryWrite:
+        value := 8
+        return: value
+ConstOutside:
+    return: int
+    run:
+        return: D\tryWrite()

@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# A flat list whose count does not fill the written extents of an Array is refused where the declaration is resolved, not at run (25 December 2026; opus,
+# ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md :49-68). Each case is a text of its own; the number of the case that failed, 0 where all are right
+ArrayCountInterpreter:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: five elements for [2][3]int, declared with the list
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int [1 2 3 4 5]\n        return: values[1][1]\n" 0 "the Array does not take that shape: its written extents and the source's differ") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: seven elements for [2][3]int
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int [1 2 3 4 5 6 7]\n        return: values[1][1]\n" 0 "the Array does not take that shape: its written extents and the source's differ") = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: six elements for [2][3]int: right, the element of row 1, column 1 is 5
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int [1 2 3 4 5 6]\n        return: values[1][1]\n" 5) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: a nested written list of the right shape
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int [[1 2 3] [4 5 6]]\n        return: values[1][1]\n" 5) = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: assignment of five elements to a declared [2][3]int place, refused where it is resolved
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int\n        values := [1 2 3 4 5]\n        return: values[1][1]\n" 0 "the Array does not take that shape: its written extents and the source's differ") = 0
+            c.printf("case 5\n")
+            failed := 5
+        # 6: assignment of six elements: right
+        if: ArrayCountInterpreter\text_expected\gives("Probe:\n    return: int\n    run:\n        values :[2][3]int\n        values := [1 2 3 4 5 6]\n        return: values[1][1]\n" 5) = 0
+            c.printf("case 6\n")
+            failed := 6
+        return: failed

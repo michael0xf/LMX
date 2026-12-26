@@ -45,7 +45,46 @@ immutable:
                     # a system TYPE word (`short`, `uint`, `bool`) is a C99 word too when it is written as a name, in backquotes: the walk writes such a name so (decision of 24 December 2026); it takes lmw_ as a reserved word does
                     if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || L1Text\ctype\of(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0))
                         return: "lmw_"
+                    # a plain name that begins lmq_ takes lmq_ too: the trace of a quoted name is lmq_q (quoted_prefix), so no plain name meets one
+                    if: count >= 4U && Memory\left_right_count\compare(bytes "lmq_" 4U) = 0
+                        return: "lmq_"
                     return: ""
+            ---
+            # the trace of a quoted name, `x`: its text with the backquotes taken away is the name. A quoted name that is a C99 word or a system TYPE
+            # word (`short`) keeps the spelling of the word (lmw_, as before: its plain form is refused, so nothing meets it); any other quoted name that
+            # is a C identifier is written lmq_q followed by its text, which no plain name meets (spelled_prefix gives a plain name that begins lmq_ its
+            # lmq_); a quoted name that is no C identifier has no trace: 0, and the writer refuses it (a broken C name is not written)
+            quoted_prefix:
+                bytes :@char
+                count :size_t
+                c99_rule :int
+                return: @char
+                of:
+                    if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || L1Text\ctype\of(bytes count) != 0)
+                        return: "lmw_"
+                    if: L1Text\words\identifier\name(bytes count) != 0
+                        return: "lmq_q"
+                    return: 0
+            ---
+            # 1 where the bytes are one C identifier: a letter or an underscore, then letters, digits and underscores; 0 for an empty text or any other byte
+            identifier:
+                bytes :@char
+                count :size_t
+                return: int
+                name:
+                    if: count = 0U
+                        return: 0
+                    size_t: i := 0U
+                    while: i < count
+                        ok :int 0
+                        if: (bytes[i] >= 'a' && bytes[i] <= 'z') || (bytes[i] >= 'A' && bytes[i] <= 'Z') || bytes[i] = '_'
+                            ok := 1
+                        if: i > 0U && bytes[i] >= '0' && bytes[i] <= '9'
+                            ok := 1
+                        if: ok = 0
+                            return: 0
+                        i := i + 1U
+                    return: 1
             ---
             reserved_text:
                 return: @char
@@ -364,17 +403,23 @@ immutable:
                 write:
                     if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0
                         return: 1
-                    size_t: start := 0U, n := size
+                    size_t: n := size
                     if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
-                        start := 1U
-                        n := n - 2U
-                    # the platform rule and the C99 rule read the name the source writes, without its backquotes (a backquoted `short` is the name, its C99 spelling is lmw_short)
-                    prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
+                        # a quoted name is written by its trace or by the spelling of its word (quoted_prefix); a name that is no C identifier is refused
+                        size_t: inner := n - 2U
+                        prefix :@char L1Text\words\quoted_prefix\of(name + 1U, inner, 1)
+                        if: prefix = 0
+                            return: 1
+                        if: bytes\add(prefix Memory\text\measure(prefix)) != 0
+                            return: 1
+                        return: bytes\add(name + 1U inner)
+                    # a plain name takes the platform rule and the C99 rule, as before (spelled_prefix also gives a name that begins lmq_ its lmq_)
+                    prefix :@char L1Text\words\spelled_prefix\of(name, n, 1, 0)
                     if: Memory\text\measure(prefix) = 0U
-                        prefix := L1Text\words\spelled_prefix\of(name + start, n, 0, 1)
+                        prefix := L1Text\words\spelled_prefix\of(name, n, 0, 1)
                     if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                         return: 1
-                    return: bytes\add(name + start n)
+                    return: bytes\add(name n)
             ---
             # a C99 string literal body of the value: quote, question mark and backslash are escaped, LF and CR are written
             # as two-character escapes, and every other byte outside 32..126 as a backslash and three octal digits

@@ -151,6 +151,10 @@ immutable:
                     given :@KernelLmx (cast: (@KernelLmx) here@)
                     if: length(given) = 0U
                         continue
+                    written :@char 0
+                    written_count :size_t 0U
+                    if: Builder\arena_include_to_ref_lmx\file(arena given @written @written_count) != 0
+                        continue
                     spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) given\storage))
                     if: spelled = 0
                         return: 1

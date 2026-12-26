@@ -1,0 +1,96 @@
+include: "<stddef.h>"
+
+# THE BOOKS' CHECK, PARTS B AND C, IN THE INTERPRETER (25 December 2026): each case is a text of its own; the number of the case that failed, 0 where all are right
+InterpreterBooks:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # 1: a store by a path under immutable (books/s2408/03a)
+        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x := 8\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics :1548)") = 0
+            c.printf("case 1\n")
+            failed := 1
+        # 2: a step of a place under immutable
+        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x++\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics :1548)") = 0
+            c.printf("case 2\n")
+            failed := 2
+        # 3: a read under immutable
+        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        return: Box\\x\n" 1) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # 4: a store by a path with no immutable
+        if: InterpreterBooks\text_expected\gives("Box:\n    x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x := 8\n        return: Box\\x\n" 8) = 0
+            c.printf("case 4\n")
+            failed := 4
+        # 5: two handlers of one failure in one block (books/s1801/02b)
+        if: InterpreterBooks\text_expected\gives("Step:\n    run:\n        throws: Lost\n        throw: Lost()\nProbe:\n    return: int\n    run:\n        Step\\run()\n        catch:\n            Lost:\n                return: 3\n        catch:\n            Lost:\n                return: 5\n        return: 0\n" 0 "a second handler of one failure at the level of one block") = 0
+            c.printf("case 5\n")
+            failed := 5
+        # 6: one handler
+        if: InterpreterBooks\text_expected\gives("Step:\n    run:\n        throws: Lost\n        throw: Lost()\nProbe:\n    return: int\n    run:\n        Step\\run()\n        catch:\n            Lost:\n                return: 3\n        return: 0\n" 3) = 0
+            c.printf("case 6\n")
+            failed := 6
+        # 7: the offset of two coordinates does not wrap (books/s2148/01b)
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        a :[1][2]int [19 23]\n        row :uint64_t 9223372036854775808ULL\n        return: a[row][0]\n        catch:\n            interpreter:\n                return: 42\n" 42) = 0
+            c.printf("case 7\n")
+            failed := 7
+        # 8: two coordinates within
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        a :[1][2]int [19 23]\n        return: a[0][1]\n" 23) = 0
+            c.printf("case 8\n")
+            failed := 8
+        # 9: the TYPE of a pointer to an Array is not the Array (books/s2177/01b)
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        numbers :[]int [4 5]\n        p :@[]int @numbers\n        other :[]int [8]\n        return: type(p) = type(other)\n" 0) = 0
+            c.printf("case 9\n")
+            failed := 9
+        # 10: two Arrays of int have one TYPE
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        numbers :[]int [4 5]\n        other :[]int [8]\n        return: type(numbers) = type(other)\n" 1) = 0
+            c.printf("case 10\n")
+            failed := 10
+        # 11: single wrappers round the values go (books/s2433/02a)
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        x :int 1\n        y :int 4\n        (x y) := (((y x)))\n        return: 10 * x + y\n" 41) = 0
+            c.printf("case 11\n")
+            failed := 11
+        # 12: no wrapper
+        if: InterpreterBooks\text_expected\gives("Probe:\n    return: int\n    run:\n        x :int 1\n        y :int 4\n        (x y) := (y x)\n        return: 10 * x + y\n" 41) = 0
+            c.printf("case 12\n")
+            failed := 12
+        # 13: the addresses of two Structures of equal fields (books/s0254/01b)
+        if: InterpreterBooks\text_expected\gives("A:\n    x :int 7\nB:\n    x :int 7\nProbe:\n    return: int\n    run:\n        return: (cast: (int) (@A = @B))\n" 0) = 0
+            c.printf("case 13\n")
+            failed := 13
+        # 14: one address with itself
+        if: InterpreterBooks\text_expected\gives("A:\n    x :int 7\nProbe:\n    return: int\n    run:\n        return: (cast: (int) (@A = @A))\n" 1) = 0
+            c.printf("case 14\n")
+            failed := 14
+        return: failed

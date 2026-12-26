@@ -1,0 +1,55 @@
+include: "<stddef.h>"
+
+# interpreter_deferred (examples, 25 December 2026): a held declaration run by a method declares its place in the frame of that method (LMX_semantics 7.7). The same texts as the translator's rows deferred_*. The number of the
+# case that failed, 0 where all are right
+InterpreterDeferred:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: InterpreterDeferred\text_expected\gives("Source:\n    n :int 0\n    return: int\n    next:\n        \\n += 1\n        return: \\n\nKeep:\n    step :@\n    return: int\n    read:\n        p :@ parent(step)\n        step()\n        step()\n        if: p != parent(step)\n            return: 99\n        return: item\n---\nmain:\n    return: int\n    run:\n        return: Keep\\read(item :int Source\\next())\n" 2 0) = 0
+            failed += 1
+        if: InterpreterDeferred\text_expected\gives("Source:\n    n :int 0\n    return: int\n    next:\n        \\n += 1\n        return: \\n\nKeep:\n    step :@\n    return: int\n    read:\n        p :@ parent(step)\n        step()\n        # один вызов\n        if: p != parent(step)\n            return: 99\n        return: item\n---\nmain:\n    return: int\n    run:\n        return: Keep\\read(item :int Source\\next())\n" 1 0) = 0
+            failed += 2
+        if: InterpreterDeferred\text_expected\gives("Loop:\n    step :@\n    cycle:\n        while: 1\n            step()\n            catch:\n                Stop:\n                    break\n---\nmain:\n    n :int 0\n    return: int\n    next:\n        throws: Stop\n        \\n += 1\n        if: \\n > 3\n            throw: Stop()\n        return: \\n\n    run:\n        Loop\\cycle(item :int main\\next())\n        return: \\n\n" 4 0) = 0
+            failed += 4
+        if: InterpreterDeferred\text_expected\gives("Loop:\n    step :@\n    cycle:\n        while: 1\n            step()\n            catch:\n                Stop:\n                    break\n---\nmain:\n    n :int 0\n    return: int\n    next:\n        throws: Stop\n        \\n += 1\n        if: \\n > 0\n            throw: Stop()\n        return: \\n\n    run:\n        Loop\\cycle(item :int main\\next())\n        return: \\n\n" 1 0) = 0
+            failed += 8
+        if: InterpreterDeferred\text_expected\gives("cycles:\n    @: iteration body\n    iterate:\n        while: 1\n            iteration()\n            catch:\n                Stop:\n                    break\n            ---\n            body()\n\nnumbers:\n    position :int 0\n    return: int\n    next:\n        throws: Stop\n        if: \\position >= 3\n            throw: Stop()\n        \\position += 1\n        return: \\position\n    demo:\n        \\position := 0\n        total :int 0\n        cycles\\iterate: item :int numbers\\next()\n            item *= 2\n            total += item\n        return: total\n---\nmain:\n    return: int\n    run:\n        total :int numbers\\demo()\n        return: total * 10 + numbers\\position\n" 123 0) = 0
+            failed += 16
+        if: InterpreterDeferred\text_expected\gives("Source:\n    n :int 0\n    return: int\n    next:\n        \\n += 1\n        return: \\n\nKeep:\n    step :@\n    depth :int\n    return: int\n    read:\n        step()\n        if: depth < 1\n            inner :int Keep\\read(item :int Source\\next(), 1)\n        return: item\n---\nmain:\n    return: int\n    run:\n        first :int Keep\\read(item :int Source\\next(), 0)\n        return: first * 10 + Source\\n\n" 12 0) = 0
+            failed += 32
+        if: InterpreterDeferred\text_expected\gives("Source:\n    n :int 0\n    return: int\n    next:\n        \\n += 1\n        return: \\n\nKeep:\n    step :@\n    return: int\n    read:\n        item :int Source\\next()\n        return: item\n---\nmain:\n    return: int\n    run:\n        return: Keep\\read(item :int Source\\next())\n" 1 0) = 0
+            failed += 64
+        return: failed

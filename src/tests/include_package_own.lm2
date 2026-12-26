@@ -1,0 +1,6 @@
+# a file of a package that is not the package file is taken by its own name, by `include:` (the author, 25 December)
+include: "Tiny.lm2"
+IncludePackageOwn:
+    return: int
+    run:
+        return: Tiny.Tiny\go(6) + tinypack.Other\one() - 7

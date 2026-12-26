@@ -1,0 +1,13 @@
+# the control of the stale-note probe (mac-haiku, 25 December 2026): root_block_length as it stands, no correct declaration above it.
+RootBlockLength:
+    import: @layout
+    H:
+        int: a := 1, b := 2
+        return: int
+        n:
+            return: 1
+    ---
+    return: int
+    run:
+        k :size_t length(H\int)
+        return: 0

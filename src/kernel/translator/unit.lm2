@@ -303,7 +303,9 @@ immutable:
                                         angle_at :size_t 0U
                                         while: angle_at < length(spelled_line) && line_bytes[angle_at] != '<'
                                             angle_at := angle_at + 1U
-                                        if: angle_at = length(spelled_line)
+                                        written :@char 0
+                                        written_count :size_t 0U
+                                        if: angle_at = length(spelled_line) && Builder\arena_include_to_ref_lmx\file(arena given @written @written_count) = 0
                                             outcome := 1
                                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an include of a file is not written yet" given)
                             line_at := line_at + 1U
@@ -524,6 +526,34 @@ immutable:
                 LowerOut\text_word_to_int\add(out "(thread, answer)\n")
                 return: 0
             ---
+        # 1 where the lines of the root include SLJIT's header: the product carries SLJIT
+        arena_root_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            return: int
+            machine:
+                if: root = 0
+                    return: 0
+                cells :@@ (cast: (@@) root\storage)
+                at :size_t 0U
+                while: at < length(root)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "include") = 0
+                        continue
+                    given :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: length(given) = 0U
+                        continue
+                    spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) given\storage))
+                    if: spelled != 0 && length(spelled) >= 11U
+                        bytes :@char (cast: (@char) spelled\storage)
+                        from :size_t 0U
+                        while: from + 11U <= length(spelled)
+                            if: c.strncmp(bytes + from "sljitLir.c>" 11U) = 0
+                                return: 1
+                            from := from + 1U
+                return: 0
+        ---
         # the first method of the group at slot: a method is a Frame with CODE (state_slot_to_int is_method, the rule the walk reads a group by);
         # 0 where the group holds none
         arena_state_slot_to_ref_lmx:
@@ -678,6 +708,25 @@ immutable:
                     if: start[at] = ';'
                         at := at + 1U
                 state\callee := 0
+                # A PRODUCT THAT CARRIES SLJIT (it includes SLJIT's header) carries every method of the kernel's modules that the translator writes calls into (Walk,
+                # their one list): a text translated while the product runs may call any of them, and only what the product carries can be called
+                # (the unit of `sys.translate`, a Structure selected out of the running program, is a text and no product: it carries nothing)
+                if: (state\code_root = 0 || state\code_root\parent = 0) && Unit\arena_root_to_int\machine(arena root) != 0
+                    at_module :size_t 0U
+                    while: Walk\size_t_to_ref_char\carried(at_module) != 0
+                        word_of :@char Walk\size_t_to_ref_char\carried(at_module)
+                        at_module := at_module + 1U
+                        held_module :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena root word_of)
+                        if: held_module != 0 && Walk\state_holder_depth_to_int\marked(state held_module 1) != 0
+                            return: 1
+                    at_module := 0U
+                    while: Walk\size_t_to_ref_char_group\carried(at_module) != 0
+                        group_of :@char Walk\size_t_to_ref_char_group\carried(at_module)
+                        at_module := at_module + 1U
+                        held_group :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena root group_of)
+                        if: held_group != 0 && Walk\state_holder_depth_to_int\marked(state held_group 0) != 0
+                            return: 1
+                    state\callee := 0
                 # what the interpreter of this program will call by its C: the library of a TYPE that the program writes (kernel/interpreter_numbers.lm2)
                 if: state\r0 != 0
                     if: InterpreterNumbers\state_root_to_int\reached(state root) != 0
@@ -789,6 +838,7 @@ immutable:
                 done :size_t 0U
                 entry_at :size_t 0U
                 piece_at :size_t 0U
+                guard_at :size_t 0U
                 entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
                 if: entry_kind = 0
                     return: 1
@@ -796,10 +846,10 @@ immutable:
                 # that it may put methods on the work list, which are written before the next entry
                 while: 1 = 1
                     # all is written: the methods whose address is taken and which read the graph get their entries now, which may put more on the work list
-                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count
+                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count
                         if: state\by_address_count != 0U && Unit\state_sinks_to_int\addressed(state gnodes entry_kind groups gbound) != 0
                             return: 1
-                        if: entry_at >= state\entry_count
+                        if: entry_at >= state\entry_count && guard_at >= state\guarded_count
                             break
                     # one more group at most in a turn: the three tables grow with the count (CORE 0.1 row 7)
                     if: groups >= group_room
@@ -829,6 +879,25 @@ immutable:
                         entry_kind[groups] := 1
                         groups := groups + 1U
                         piece_at := piece_at + 1U
+                        continue
+                    # the guards of covered calls (Walk state_guard_text_to_int): the call of the method stands in its guard, so writing it may reach more
+                    if: done >= state\reach_count && entry_at >= state\entry_count && guard_at < state\guarded_count
+                        guarded_method :@KernelLmx (cast: (@KernelLmx) state\guarded[guard_at])
+                        guard_at := guard_at + 1U
+                        guard_sink :@LowerText LowerOut\to_ref_text\new()
+                        if: guard_sink = 0
+                            return: 1
+                        guard_outcome :int Walk\state_guard_text_to_int\block(state guarded_method guard_sink)
+                        if: guard_outcome != 0
+                            if: guard_outcome = 2
+                                return: 1
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the guard of a call under `catch: interpreter` is not written" state\wanted)
+                            return: 1
+                        gnodes[groups] := (cast: (@) guarded_method)
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := (cast: (@) guard_sink)
+                        entry_kind[groups] := 2
+                        groups := groups + 1U
                         continue
                     if: done >= state\reach_count && entry_at < state\entry_count
                         entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
@@ -979,6 +1048,13 @@ immutable:
                                     heading := 1
                                 number := number + 1U
                         # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
+                        # a guard of a covered call takes the graph where its method does
+                        if: entry_kind[holed] = 2
+                            of_guard :size_t 1U
+                            while: of_guard < state\reads_graph_room && heading = 0
+                                if: state\reads_graph[of_guard] != 0 && (cast: (@byte) state\reach[of_guard - 1U]) = (cast: (@byte) gnodes[holed])
+                                    heading := 1
+                                of_guard := of_guard + 1U
                         holding :int heading
                         if: entry_kind[holed] != 0
                             holding := 1
@@ -1890,7 +1966,10 @@ immutable:
                 if: state\form_sentence = 0
                     LowerOut\text_word_to_int\add(rule state\form)
                 if: state\form_sentence != 0
-                    LowerOut\text_word_to_int\add(rule state\form_sentence)
+                    said :@char state\form_sentence
+                    if: state\form != 0 && state\form_group != 0 && state\form_name != 0 && Memory\text\measure(state\form) = 11U && Memory\left_right_count\compare(state\form "call_method" 11U) = 0
+                        said := Walk\state_group_name_to_ref_char\sentence(state state\form_group state\form_name)
+                    LowerOut\text_word_to_int\add(rule said)
                 if: state\form_name != 0
                     LowerOut\text_char_to_int\put(rule ' ')
                     LowerOut\text_lmx_to_int\add(rule state\form_name)

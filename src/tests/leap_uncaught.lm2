@@ -1,0 +1,16 @@
+# no `catch: interpreter` anywhere: as before, the program ends with the words
+include: "<stddef.h>"
+
+LeapUncaught:
+    import: @layout
+    low:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    return: int
+    run:
+        return: low\poke()
+end: LeapUncaught

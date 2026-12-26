@@ -1,0 +1,5 @@
+# a package of several files: ringpack.lm2 is the package, the others are laid by the includes, a ring among them
+IncludePackage:
+    return: int
+    run:
+        return: ringpack.Start\run() - 34

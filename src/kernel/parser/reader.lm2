@@ -2357,7 +2357,13 @@ immutable:
                 text :@char state\text
                 ops :@OperationList state\open\ops
                 last :@byte (cast: (@byte) ops\last)
-                if: at = 0U || Text\value\is_horizontal_space(text[at - 1U]) = 0 || last = 0 || ops\waiting != 0 || ops\holder != 0
+                # `label := name :TYPE value` among arguments: the word before the colon is the right operand of `:=`, and it is still the name of a declaration
+                labelled :int 0
+                if: last != 0 && ops\waiting = 0 && ops\holder != 0
+                    assigned :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) ops\holder))
+                    if: assigned != 0 && length(assigned) = 2U && Printer\arena_name_word\equals(state\arena assigned ":=") != 0 && length(ops\holder) = 2U && (((cast: (@@) ops\holder\storage))[1]) = (cast: (@) last)
+                        labelled := 1
+                if: at = 0U || Text\value\is_horizontal_space(text[at - 1U]) = 0 || last = 0 || ops\waiting != 0 || (ops\holder != 0 && labelled = 0)
                     return: bare()
                 if: Records\value\type_of(last) != Types\arena_to_ref_lmx\name(state\arena)
                     return: bare()

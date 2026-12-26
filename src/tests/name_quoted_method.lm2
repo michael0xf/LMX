@@ -1,0 +1,12 @@
+QuotedPair:
+    return: int
+    take:
+        return: 11
+    `take`:
+        return: 19
+Probe:
+    return: int
+    run:
+        x :int QuotedPair\take()
+        y :int QuotedPair\`take`()
+        return: x + y

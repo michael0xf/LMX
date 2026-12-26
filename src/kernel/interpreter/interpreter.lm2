@@ -362,6 +362,14 @@ immutable:
                     if: link != 0
                         return: (cast: (@@) link\frame\places\storage) + link\position
                     at := at\parent
+                of :@InterpreterFrame state\joining
+                if: of != 0
+                    of_slots :@@ (cast: (@@) of\places\storage)
+                    of_at :size_t 0U
+                    while: of_at < of\used && of_at < 64U
+                        if: (of\joined & ((cast: (ulonglong) 1) << of_at)) != 0ULL && of\level[of_at] != 0 && Names\arena_slot\lookup(state\arena of_slots + of_at) = name
+                            return: of_slots + of_at
+                        of_at := of_at + 1U
                 return: 0
             # where no frame holds the name, the declared source in the graph: a record of that name in the group of the activation or in an owner of it
             member_above:
@@ -1624,7 +1632,9 @@ immutable:
                 closing :@@ steps + length(holder) - 1U
                 if: Interpreter\state_slot_to_int\subscript(state closing) != 0 && Interpreter\state_slot_to_int\behind_group(state closing) = 0
                     state\path_base := base
-                    return: Interpreter\state_slot_to_int\element(state closing)
+                    indexed :int Interpreter\state_slot_to_int\element(state closing)
+                    state\stored_into := base
+                    return: indexed
                 found :@@ 0
                 count :size_t 0U
                 of_group :int 0
@@ -1687,6 +1697,7 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state "a path that names no one value is not interpreted yet")
                 state\target := (cast: (@byte) found@)
                 state\aimed_type := 0
+                state\stored_into := base
                 # a member of a group is of the TYPE its group is headed by (the compiled code writes it so)
                 if: of_group != 0
                     state\aimed_type := Interpreter\state_word_to_ref_lmx\typed(state group_head)
@@ -1783,6 +1794,8 @@ immutable:
             declare:
                 arena :@KernelArena state\arena
                 frame :@InterpreterFrame state\frame
+                if: state\declare_into != 0 && frame = state\declare_from
+                    frame := state\declare_into
                 old :@@ (cast: (@@) frame\places\storage)
                 position :size_t 0U
                 while: position < frame\used
@@ -1803,6 +1816,8 @@ immutable:
                             Memory\destination_source_count\copy(held record span)
                         ---
                         frame\level[position] := frame\depth
+                        if: frame != state\frame
+                            frame\level[position] := 1
                         return: Interpreter\flows\next
                     position := position + 1U
                 if: Names\arena_address_record\bind(arena record name) != 0
@@ -1843,6 +1858,10 @@ immutable:
                 frame\unmade[frame\used] := 0
                 frame\opened[frame\used] := 0
                 frame\level[frame\used] := frame\depth
+                if: frame != state\frame
+                    frame\level[frame\used] := 1
+                    if: frame\used < 64U
+                        frame\joined := frame\joined | ((cast: (ulonglong) 1) << frame\used)
                 frame\used := frame\used + 1U
                 return: Interpreter\flows\next
         ---
@@ -2172,6 +2191,41 @@ immutable:
                 if: walking\named != 1
                     return: 0
                 return: found
+        ---
+        state_cell_to_int_const:
+            state :@InterpreterState
+            cell :@@
+            return: int
+            # 1 where the bare name at cell writes a const binding, as the translator's walk tells it (LMX_semantics :1640, :1648)
+            bound:
+                if: Printer\arena_place\field(state\arena cell) != Printer\field\atom
+                    return: 0
+                if: state\bound_cells = 0
+                    state\bound_cells := (cast: (@@) Memory\count_size\allocate(2048U sizeof(@)))
+                    if: state\bound_cells = 0
+                        return: 0
+                    Memory\destination_value_count\fill(state\bound_cells 0 2048U * sizeof(@))
+                at :size_t ((cast: (size_t) (cast: (uintptr_t) cell)) >> 3) % 1024U
+                if: state\bound_cells[at + at] = (cast: (@) cell)
+                    return: (cast: (int) (state\bound_cells[at + at + 1U] != 0))
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: 0
+                # the walk looks from a list and a place in it: the method's own list with its DATA, the level the write stands in
+                kept_list :@KernelLmx walking\list
+                kept_index :size_t walking\index
+                walking\list := walking\method
+                walking\index := 0U
+                if: walking\method != 0
+                    walking\index := length(walking\method)
+                answer :int Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
+                walking\list := kept_list
+                walking\index := kept_index
+                state\bound_cells[at + at] := (cast: (@) cell)
+                state\bound_cells[at + at + 1U] := 0
+                if: answer != 0
+                    state\bound_cells[at + at + 1U] := (cast: (@) cell)
+                return: answer
         ---
         # a pointer of TYPE given into a place of TYPE place: the one TYPE, or either of them the universal pointer `@` (as C passes `void *`)
         state_type_type_to_int:
@@ -2908,7 +2962,7 @@ immutable:
                 if: Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(source)) != Interpreter\state_type_to_ref_lmx\element(state type)
                     return: Interpreter\state_rule_to_int\refuse(state "an Array of other elements is not interpreted yet")
                 if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) length((cast: (@KernelLmx) source))) = 0
-                    return: Interpreter\state_failure_to_int\raised(state)
+                    return: Interpreter\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                 object@ := source
                 return: Interpreter\flows\next
         ---
@@ -3163,7 +3217,7 @@ immutable:
                 count :size_t length(holder)
                 element :@KernelLmx Interpreter\state_type_to_ref_lmx\element(state type)
                 if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) count) = 0
-                    return: Interpreter\state_failure_to_int\raised(state)
+                    return: Interpreter\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                 made :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type 0 count)
                 if: made = 0
                     return: Interpreter\flows\memory
@@ -3199,7 +3253,7 @@ immutable:
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 count :size_t length(holder)
                 if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) count) = 0
-                    return: Interpreter\state_failure_to_int\raised(state)
+                    return: Interpreter\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                 made :@KernelLmx Interpreter\state_type_model_count_to_ref_lmx\instances(state type model count)
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
                 if: made = 0 || walking = 0
@@ -3640,7 +3694,8 @@ immutable:
                     return: Interpreter\flows\next
                 if: code = Static\operators\equal || code = Static\operators\not_equal
                     # one TYPE, the universal pointer with any, or 0 with any
-                    if: right = 0 || (Interpreter\state_type_type_to_int\passes(state left\type right\type) = 0 && (left\type != 0 || left\magnitude != 0ULL) && (right\type != 0 || right\magnitude != 0ULL))
+                    # two addresses compare as addresses, whatever they point to
+                    if: right = 0 || (Interpreter\state_type_type_to_int\passes(state left\type right\type) = 0 && (left\type != 0 || left\magnitude != 0ULL) && (right\type != 0 || right\magnitude != 0ULL) && (Interpreter\state_type_to_int\pointered(state left\type) = 0 || Interpreter\state_type_to_int\pointered(state right\type) = 0))
                         return: Interpreter\state_rule_to_int\refuse(state "a comparison of unlike pointers is not interpreted yet")
                     ulonglong: left_at := left\magnitude, right_at := right\magnitude
                     any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)
@@ -4074,6 +4129,16 @@ immutable:
                 if: came != Interpreter\flows\next
                     return: came
                 child :@StaticValue state\answer
+                held_at :size_t 0U
+                while: held_at < state\codes_count
+                    if: (cast: (ulonglong) (cast: (uintptr_t) state\codes[held_at])) = child\magnitude
+                        one :@@ (cast: (@@) state\codes[held_at])
+                        written_cell :@@ (cast: (@@) one[0])
+                        written :@KernelLmx (cast: (@KernelLmx) written_cell@)
+                        child\type := Types\arena_to_ref_lmx\lmx_pointer(arena)
+                        child\magnitude := (cast: (ulonglong) (cast: (uintptr_t) written\parent))
+                        return: Interpreter\flows\next
+                    held_at := held_at + 1U
                 if: Interpreter\state_type_to_int\header(state child\type) = 0 && Interpreter\state_type_to_ref_lmx_record\described(state child\type) = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a parent of what is no pointer to a Structure is not interpreted yet")
                 if: child\magnitude = 0ULL
@@ -4295,6 +4360,9 @@ immutable:
                         return: Interpreter\state_rule_to_int\refuse(state "an index that is no integer is not interpreted yet")
                     if: (answer\negative != 0 && answer\magnitude != 0ULL) || (more = 0U && answer\magnitude >= (cast: (ulonglong) extent))
                         # an index outside the Array is an operation error in a correct graph: the implicit failure `interpreter` (html/LMX_semantics :1710)
+                        return: Interpreter\state_failure_to_int\raised(state)
+                    # «Index computation must not wrap an invalid mathematical result into a valid element» (LMX_semantics :2156)
+                    if: extent != 0U && offset > ((cast: (size_t) -1) - (cast: (size_t) answer\magnitude)) / extent
                         return: Interpreter\state_failure_to_int\raised(state)
                     offset := offset * extent + (cast: (size_t) answer\magnitude)
                     at := at + 1U
@@ -4895,7 +4963,18 @@ immutable:
                         if: entry != 0
                             caller_frame :@InterpreterFrame state\frame
                             state\frame := (cast: (@InterpreterFrame) entry[1])
+                            # a piece that is one declaration declares in the frame of the method that runs it (LMX_semantics 7.7)
+                            kept_from :@InterpreterFrame state\declare_from
+                            kept_into :@InterpreterFrame state\declare_into
+                            kept_joining :@InterpreterFrame state\joining
+                            state\joining := caller_frame
+                            if: Builder\list_place_to_int\cell(state\list (cast: (@@) entry[0])) = Builder\cells\declaration
+                                state\declare_from := state\frame
+                                state\declare_into := caller_frame
                             ran :int Interpreter\state_slot_to_int\performed(state (cast: (@@) entry[0]))
+                            state\joining := kept_joining
+                            state\declare_from := kept_from
+                            state\declare_into := kept_into
                             state\frame := caller_frame
                             if: ran = Interpreter\flows\leaving
                                 state\skip_to := (cast: (@InterpreterFrame) entry[1])
@@ -4956,6 +5035,11 @@ immutable:
                 cells :@@ (cast: (@@) holder\storage)
                 described :@KernelLmx 0
                 measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells)
+                # a pointer place to an Array has the TYPE of the pointer, not of the Array it points to, as sizeof measures it
+                if: measured != 0 && Printer\arena_place\field(arena cells) = Printer\field\atom
+                    here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(arena cells))
+                    if: here != 0 && here@ != 0 && Interpreter\state_type_to_ref_lmx\behind(state Records\value\type_of((cast: (@byte) here@))) != 0
+                        measured := 0
                 if: measured != 0
                     described := Records\value\type_of(measured)
                 if: described = 0 && Printer\arena_place\field(arena cells) = Printer\field\atom
@@ -5168,8 +5252,15 @@ immutable:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 cells :@@ (cast: (@@) holder\storage)
-                if: length(holder) != 2U
+                if: length(holder) < 2U
                     return: Interpreter\state_rule_to_int\refuse(state "a cast of this form is not interpreted yet")
+                # a Mix mark of a string (`"{}"`) stands behind the value: it is no operand
+                behind_at :size_t 2U
+                while: behind_at < length(holder)
+                    behind :int Printer\arena_place\field(arena cells + behind_at)
+                    if: behind != Printer\field\string_mark && behind != Printer\field\comment
+                        return: Interpreter\state_rule_to_int\refuse(state "a cast of this form is not interpreted yet")
+                    behind_at := behind_at + 1U
                 # the TYPE is the first field as grouping leaves it, single-element wrappers removed (LMX_semantics 6.2.1; LMX_grammar :352): `cast: int x`, `cast: (int) x`, `cast: ((int)) x`
                 typed_at :@@ cells
                 while: Printer\arena_place\field(arena typed_at) = Printer\field\group && length((cast: (@KernelLmx) typed_at@)) = 1U
@@ -5357,7 +5448,7 @@ immutable:
                         written_array :@KernelLmx (cast: (@KernelLmx) slot@)
                         # the written list is taken by the same rule of lengths: nothing is cut and nothing is filled up
                         if: Arrays\array_shape_count_to_int\takes(arena Interpreter\state_type_to_ref_lmx\shape(state type) length(written_array)) = 0
-                            return: Interpreter\state_failure_to_int\raised(state)
+                            return: Interpreter\state_rule_to_int\refuse(state "the Array does not take that shape: its written extents and the source's differ")
                         copy :@byte Interpreter\state_type_source_count_to_ref_byte\filled(state type (cast: (@byte) written_array\storage) length(written_array))
                         if: copy = 0
                             return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
@@ -5465,6 +5556,7 @@ immutable:
                 arena :@KernelArena state\arena
                 state\target := 0
                 state\aimed_type := 0
+                state\stored_into := 0
                 if: subscript() != 0
                     return: element()
                 if: composed() != 0
@@ -5745,6 +5837,9 @@ immutable:
                     given := 1
                 else:
                     rights := (cast: (@KernelLmx) (cells + 1U)@)
+                    # single wrappers go, the group of the values stays: `(((y x)))` is `(y x)`
+                    while: length(rights) = 1U && Printer\arena_place\field(arena (cast: (@@) rights\storage)) = Printer\field\group
+                        rights := (cast: (@KernelLmx) ((cast: (@@) rights\storage))[0])
                 if: length(lefts) != length(rights)
                     return: Interpreter\state_rule_to_int\refuse(state "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)")
                 if: length(lefts) = 0U
@@ -5790,6 +5885,10 @@ immutable:
                 at := 0U
                 while: flow = Interpreter\flows\next && at < length(lefts)
                     flow := Interpreter\state_slot_to_int\targeted(state left_cells + at)
+                    if: flow = Interpreter\flows\next && Interpreter\state_cell_to_int_const\bound(state left_cells + at) != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
+                    if: flow = Interpreter\flows\next && state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics :1548)")
                     if: flow = Interpreter\flows\next
                         record :@byte state\target
                         of_record :@KernelLmx state\aimed_type
@@ -5849,9 +5948,13 @@ immutable:
                                 if: held_fields = 0 || Arrays\structure_fields_destination_source_to_int\copy(into held_fields) != 0
                                     return: Interpreter\flows\memory
                             return: Interpreter\flows\next
+                if: Interpreter\state_cell_to_int_const\bound(state cells) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
                 aimed :int Interpreter\state_slot_to_int\targeted(state cells)
                 if: aimed != Interpreter\flows\next
                     return: aimed
+                if: state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics :1548)")
                 record :@byte state\target
                 named :@@ state\aimed_at
                 of_record :@KernelLmx state\aimed_type
@@ -5970,9 +6073,13 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a step of this form is not interpreted yet")
+                if: Interpreter\state_cell_to_int_const\bound(state (cast: (@@) holder\storage)) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the binding is const: nothing writes it by name (LMX_semantics :1648)")
                 aimed :int Interpreter\state_slot_to_int\targeted(state (cast: (@@) holder\storage))
                 if: aimed != Interpreter\flows\next
                     return: aimed
+                if: state\stored_into != 0 && Modifiers\arena_node_to_int\frozen(state\arena state\stored_into) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics :1548)")
                 record :@byte state\target
                 of_record :@KernelLmx state\aimed_type
                 if: of_record = 0
@@ -6561,6 +6668,8 @@ immutable:
                         handler :@KernelLmx Interpreter\state_structure_name_at_to_ref_lmx\handler(state code failed @caught_at)
                         if: handler = 0
                             return: flow
+                        if: Interpreter\state_structure_name_to_int\twice(state code failed) != 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a second handler of one failure at the level of one block")
                         state\skip_to := 0
                         # the places of the catch container are those of the handler: a block round it
                         flow := Interpreter\state_frame_to_int\entered_block(state)
@@ -6627,6 +6736,30 @@ immutable:
                 if: number < state\payload_count
                     return: Interpreter\state_rule_to_int\refuse(state "a failure carries more values than its catch has places")
                 return: Interpreter\flows\next
+        ---
+        state_structure_name_to_int:
+            state :@InterpreterState
+            code :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where more than one handler of the failure name stands among the catch containers of the block
+            twice:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) code\storage)
+                seen :int 0
+                over :size_t 0U
+                while: over < length(code)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + over)
+                    if: word != 0 && Printer\arena_place\field(arena cells + over) = Printer\field\frame && Printer\arena_name_word\equals(arena word "catch") != 0
+                        container :@KernelLmx (cast: (@KernelLmx) cells[over])
+                        bodies :@@ (cast: (@@) container\storage)
+                        in_it :size_t 0U
+                        while: in_it < length(container)
+                            if: Printer\arena_place\field(arena bodies + in_it) = Printer\field\frame && Names\arena_slot\lookup(arena bodies + in_it) = name
+                                seen := seen + 1
+                            in_it := in_it + 1U
+                    over := over + 1U
+                return: (cast: (int) (seen > 1))
         ---
         state_structure_name_at_to_ref_lmx:
             state :@InterpreterState
@@ -7763,6 +7896,14 @@ immutable:
                         if: Builder\list_place_to_int\cell(state\list places + over) = Builder\cells\declaration
                             if: Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena places + over)) = 0
                                 if: seen@ = position
+                                    pointed_name :@KernelLmx 0
+                                    pointed_head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena places + over @pointed_name)
+                                    # with no value it is held as a record: its TYPE is told as the writer tells it
+                                    if: pointed_head = 0 && Printer\arena_place\field(arena places + over) = Printer\field\record
+                                        pointed_name := Names\arena_slot\lookup(arena places + over)
+                                        pointed_head := Printer\arena_record_part_to_ref_lmx\text(arena Printer\arena_slot_to_ref_byte\recorded(arena places + over) Printer\part\type 0U)
+                                    if: pointed_head != 0 && pointed_name != 0 && Printer\arena_name_word\equals(arena pointed_head "@") != 0
+                                        return: 1 + Interpreter\state_group_label_marker_to_int\called_in(state group pointed_name)
                                     return: 0
                                 seen@ := seen@ + 1U
                             ---
@@ -8103,13 +8244,18 @@ immutable:
                 head\named := Interpreter\arena_group_method_named_to_ulonglong\printed(state\arena group method 1)
                 head\age := state\age
                 # the names of the outer levels that the code bears are listed: a root has none above it, and its code is the whole graph of the program, the kernel's with it
+                Interpreter\state_outers_to_int\dropped(state)
                 if: method\parent != 0 && Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0
+                    Interpreter\state_outers_to_int\dropped(state)
                     # a list that is not whole is taken by nobody
                     head\cells := 0
                     return: 0
+                Interpreter\state_outers_to_int\dropped(state)
                 if: method\parent != 0 && Interpreter\state_group_method_head_to_int\below(state group method head) != 0
+                    Interpreter\state_outers_to_int\dropped(state)
                     head\cells := 0
                     return: 0
+                Interpreter\state_outers_to_int\dropped(state)
                 return: head
         ---
         # A PRINT OF ALL THAT THE LIST OF A METHOD IS READ FROM: every cell of its code at any depth, and every cell of the levels above it. With named 0 what each holds, and the TYPE of that;
@@ -8341,6 +8487,52 @@ immutable:
                     at := at\caller
                 return: 0
         ---
+        state_level_to_ref_InterpreterOuter:
+            state :@InterpreterState
+            level :@KernelLmx
+            return: @InterpreterOuter
+            # what the cells of level are, asked once for the whole gathering; 0 where memory is short
+            asked:
+                met :@InterpreterOuter state\outers
+                while: met != 0 && met\level != level
+                    met := met\below
+                if: met != 0
+                    return: met
+                arena :@KernelArena state\arena
+                count :size_t length(level)
+                made :@InterpreterOuter (cast: (@InterpreterOuter) Memory\count_size\allocate(1U sizeof(InterpreterOuter)))
+                if: made = 0
+                    return: 0
+                made\level := level
+                made\names := (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
+                made\blocks := (cast: (@int) Memory\count_size\allocate(count + 1U sizeof(int)))
+                if: made\names = 0 || made\blocks = 0
+                    Memory\address\free(made\names)
+                    Memory\address\free(made\blocks)
+                    Memory\address\free(made)
+                    return: 0
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < count
+                    made\names[at] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
+                    made\blocks[at] := (cast: (int) (Interpreter\arena_slot_to_int_context\block(arena cells + at) != 0))
+                    at := at + 1U
+                made\below := state\outers
+                state\outers := made
+                return: made
+        ---
+        state_outers_to_int:
+            state :@InterpreterState
+            return: int
+            dropped:
+                while: state\outers != 0
+                    gone :@InterpreterOuter state\outers
+                    state\outers := gone\below
+                    Memory\address\free(gone\names)
+                    Memory\address\free(gone\blocks)
+                    Memory\address\free(gone)
+                return: 0
+        ---
         state_group_method_code_head_to_int:
             state :@InterpreterState
             group :@KernelLmx
@@ -8371,11 +8563,14 @@ immutable:
                             open :@@ 0
                             while: here != 0 && record = 0 && open = 0
                                 held :@@ (cast: (@@) here\storage)
+                                outer :@InterpreterOuter Interpreter\state_level_to_ref_InterpreterOuter\asked(state here)
+                                if: outer = 0
+                                    return: 1
                                 seen :size_t 0U
                                 while: seen < length(here) && record = 0 && open = 0
-                                    if: Interpreter\arena_slot_to_int_context\block(arena held + seen) != 0
+                                    if: outer\blocks[seen] != 0
                                         open := Interpreter\arena_holder_name_to_ref_ref\contexted(arena (cast: (@KernelLmx) held[seen]) label)
-                                    if: Names\arena_slot\lookup(arena held + seen) = label && Printer\arena_place\field(arena held + seen) = Printer\field\record
+                                    if: (cast: (@KernelLmx) outer\names[seen]) = label && Printer\arena_place\field(arena held + seen) = Printer\field\record
                                         record := held + seen
                                     seen := seen + 1U
                                 here := here\parent
@@ -8388,10 +8583,15 @@ immutable:
                                     own_cells :@@ (cast: (@@) level\storage)
                                     own_at :size_t 0U
                                     declares :int 0
+                                    mine :@InterpreterOuter Interpreter\state_level_to_ref_InterpreterOuter\asked(state level)
+                                    if: mine = 0
+                                        return: 1
                                     while: own_at < length(level)
-                                        own_field :int Printer\arena_place\field(arena own_cells + own_at)
-                                        if: (own_field = Printer\field\record || own_field = Printer\field\declaration) && Names\arena_slot\lookup(arena own_cells + own_at) = label
-                                            declares := 1
+                                        if: (cast: (@KernelLmx) mine\names[own_at]) = label
+                                            own_field :int Printer\arena_place\field(arena own_cells + own_at)
+                                            if: own_field = Printer\field\record || own_field = Printer\field\declaration
+                                                declares := 1
+                                            ---
                                         own_at := own_at + 1U
                                     if: declares != 0
                                         if: given_kind != 0
@@ -8552,8 +8752,10 @@ immutable:
                 # interpreted, and whoever asked for it (a letter) is answered
                 turn :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 outer :@ 0
+                guarding :@ 0
                 if: turn != 0
                     outer := (turn\landing)@
+                    guarding := (turn\catching)@
                 left :int 0
                 called :int -1
                 point :c.jmp_buf
@@ -8564,6 +8766,8 @@ immutable:
                     called := Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals (cast: (@) answered) (cast: (@) failed) (cast: (@) graph))
                 if: outer != 0
                     (turn\landing)@ := outer
+                if: left != 0 && turn != 0
+                    (turn\catching)@ := guarding
                 if: left != 0
                     arena\turn_ended := 1
                     flow := Interpreter\flows\ended
@@ -8703,6 +8907,8 @@ immutable:
                 state\supplied := 0
                 state\skip_to := 0
                 state\path_base := 0
+                state\stored_into := 0
+                state\bound_cells := 0
                 state\structured_count := 0U
                 state\structured_room := 0U
                 arena\interpreted := arena\interpreted + 1
@@ -8728,6 +8934,7 @@ immutable:
                 state\head_count := 0U
                 state\head_room := 0U
                 state\age := 0U
+                state\outers := 0
                 state\rule := 0
                 state\list := 0
                 if: signs != 0

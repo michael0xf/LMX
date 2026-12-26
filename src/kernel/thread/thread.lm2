@@ -475,7 +475,68 @@ immutable:
                 if: fields = 0
                     return: status\invalid
                 (fields\landing)@ := landing
+                # a turn begins: no guard of an earlier one lives on
+                (fields\catching)@ := 0
                 return: status\ok
+        # THE LANDING OF A GUARD (semantics :1818; FAILURE-LEAP). A guard is the small function written around a call that a `catch: interpreter` covers: it links
+        # its landing here, calls, and puts the one before back; the failure raised below it leaps to it (raise_to_int)
+        # THE ONE LOOK-UP OF A GUARD (fable_pc, 25 December): the record of the current Thread, 0 where none is current; the call site takes it and hands it on
+        current_to_ref_ThreadFields:
+            return: @ThreadFields
+            found:
+                return: item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+        catching_to_ref:
+            fields :@ThreadFields
+            point :@
+            return: @
+            linked:
+                if: fields = 0
+                    return: 0
+                before :@ (fields\catching)@
+                (fields\catching)@ := point
+                return: before
+        catching_to_int:
+            fields :@ThreadFields
+            before :@
+            return: int
+            # the call of the guard came back: nothing is raised
+            passed:
+                if: fields = 0
+                    return: 0
+                (fields\catching)@ := before
+                (fields\raised)@ := 0
+                return: 0
+            # the guard was leapt to: the method that called it takes the failure
+            caught:
+                if: fields = 0
+                    return: 0
+                (fields\catching)@ := before
+                (fields\raised)@ := 1
+                return: 0
+        raised_to_int:
+            fields :@ThreadFields
+            return: int
+            asked:
+                if: fields = 0
+                    return: 0
+                return: (fields\raised)@
+        # THE IMPLICIT FAILURE `interpreter` OF COMPILED CODE that its own method does not take: a leap to the innermost guard of the calls above. Where no guard
+        # is linked the program ends as before, with the words: abort where aborts is not 0, else the exit 16. Called only as the first act of a kernel method
+        # that the code of a program method calls, or by that code itself (FAILURE-LEAP): so no kernel frame is leapt over in the middle of its work
+        raise_to_int:
+            words :@char
+            aborts :int
+            return: int
+            failed:
+                fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields != 0 && (fields\catching)@ != 0
+                    point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\catching)@)
+                    c.longjmp(point@, 1)
+                if: aborts != 0
+                    Platform\text\abort(words)
+                c.fputs(words c.stderr)
+                c.exit(16)
+                return: 0
         turn_to_int:
             return: int
             # the turn of the current Thread ends here: a leap to its landing point, which passes every call between. It does not return. Where no turn runs there is nothing to end, and that is told by
@@ -909,6 +970,8 @@ immutable:
                 if: c.setjmp((cast: (@) @point)) = 0
                     (fields\body_status)@ := item_entry\dispatch(item entry)
                 (fields\landing)@ := 0
+                # sys.endturn leaps over the guards of the turn: none of their landings lives on
+                (fields\catching)@ := 0
                 return: (fields\body_status)@
             dispatch:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)

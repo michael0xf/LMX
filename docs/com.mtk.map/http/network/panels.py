@@ -5,8 +5,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'lmx_commander/native/tests'))
-from terminal import Terminal
-from api import exchange, fields, check as check_reply
+from terminal import Terminal, exchange, fields, check as check_reply
 
 ESC, ENTER, BACK = '\033', '\r', '\x7f'
 HOME, DOWN, TREE = '\033[H', '\033[B', '\033n'

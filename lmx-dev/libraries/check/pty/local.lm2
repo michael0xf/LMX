@@ -1,0 +1,220 @@
+include: "<locale.h>"
+include: "<stdlib.h>"
+include: "<cJSON.h>"
+include: "<check_pty.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<signal.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# Local request/reply for a running PTY. A FIFO pair closes the writer,
+# a Unix stream half-closes it. Keep draining the terminal until EOF.
+CheckLocal:
+    node:
+        path :@char
+        kind :int
+        mode :int
+        return: int
+        verify:
+            info :c.CheckStat sys.c\zero(c.CheckStat)
+            if: c.lstat(path @info) = 0 && (info\st_mode & c.S_IFMT) = kind && (info\st_mode & 4095) = mode && info\st_uid = c.geteuid()
+                return: 1
+            c.fprintf(c.stderr "Unexpected type, owner or permissions on %s\n" path)
+            return: 0
+    stream:
+        path :@char
+        return: int
+        open:
+            addr :c.CheckLocalAddress sys.c\zero(c.CheckLocalAddress)
+            if: c.strlen(path) >= sizeof(addr\sun_path)
+                return: -1
+            fd :int c.socket(c.AF_UNIX c.SOCK_STREAM 0)
+            if: fd < 0
+                return: -1
+            addr\sun_family := c.AF_UNIX
+            c.strcpy(addr\sun_path path)
+            if: c.fcntl(fd c.F_SETFL c.O_NONBLOCK) = 0
+                address :@c.CheckAddress (cast: (@c.CheckAddress) @addr)
+                if: c.connect(fd address sizeof(addr)) = 0
+                    return: fd
+                if: c.errno = c.EINPROGRESS
+                    event :c.CheckEvent sys.c\zero(c.CheckEvent)
+                    event\fd := fd
+                    event\events := c.POLLOUT
+                    code :int -1
+                    length :c.socklen_t sizeof(code)
+                    if: c.poll(@event 1U 1000) = 1 && c.getsockopt(fd c.SOL_SOCKET c.SO_ERROR @code @length) = 0 && code = 0
+                        return: fd
+            c.close(fd)
+            return: -1
+    send:
+        fd :int
+        data :@char
+        size :size_t
+        stop :size_t
+        return: int
+        all:
+            at :size_t 0U
+            while: at < size && Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) = 0
+                n :int (cast: (int) c.write(fd (data + at) (size - at)))
+                if: n > 0
+                    at += (cast: (size_t) n)
+                else:
+                    if: (c.errno != c.EINTR && c.errno != c.EAGAIN) || PseudoTerminal.read\poll(2) < 0
+                        return: 0
+            return: at = size
+    request:
+        input :@char
+        output :@char
+        data :@char
+        size :size_t
+        split :size_t
+        keys :@char
+        view :@char
+        answer :@char
+        room :size_t
+        return: int
+        run:
+            if: room > 0U
+                answer[0] := 0
+            if: check.terminal\failed() || split > size || room < 2U
+                return: 0
+            saved :@ (cast: (@) c.signal(c.SIGPIPE c.SIG_IGN))
+            reader :int -1
+            writer :int -1
+            if: output = 0
+                reader := stream\open(input)
+                writer := reader
+            else:
+                reader := c.open(input (c.O_RDONLY | c.O_NONBLOCK | c.O_NOFOLLOW))
+                writer := c.open(output (c.O_WRONLY | c.O_NONBLOCK | c.O_NOFOLLOW))
+            sent :int reader >= 0 && writer >= 0
+            if: split && sent
+                sent := send\all(writer data split (Clock\size_t\now() + 1000U))
+                c.poll(0 0U 130)
+                until :size_t (Clock\size_t\now() + 1500U)
+                PseudoTerminal.input\send(keys)
+                changed :int 0
+                while: sent && Clock\deadline_now_to_int\passed(until Clock\size_t\now()) = 0
+                    update :int PseudoTerminal.read\poll(40)
+                    if: update < 0
+                        break
+                    if: update = 1 && check.occurrences\count(0 view)
+                        changed := 1
+                        break
+                sent := sent && changed
+            stop :size_t (Clock\size_t\now() + 4000U)
+            sent := sent && send\all(writer (data + split) (size - split) stop)
+            if: writer >= 0
+                if: writer = reader
+                    sent := sent && c.shutdown(writer c.SHUT_WR) = 0
+                else:
+                    c.close(writer)
+            at :size_t 0U
+            good :int 0
+            while: sent && at < room - 1U && Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) = 0
+                if: PseudoTerminal.read\poll(2) < 0
+                    break
+                n :int (cast: (int) c.read(reader (answer + at) (room - at - 1U)))
+                if: n > 0
+                    at += (cast: (size_t) n)
+                if: n < 0 && c.errno != c.EINTR && c.errno != c.EAGAIN
+                    break
+                if: n = 0 && at > 0U
+                    good := 1
+                    break
+            if: reader >= 0
+                c.close(reader)
+            c.signal(c.SIGPIPE saved)
+            answer[at] := 0
+            language :@char c.CHECK_LANG
+            if: c.setlocale(c.LC_CTYPE (language + 7)) = 0 || c.memchr(answer 0 at) != 0 || c.mbstowcs(0 answer 0U) > at
+                c.fputs("The local reply must be UTF-8 text.\n" c.stderr)
+                return: 0
+            if: good = 0
+                c.fprintf(c.stderr "Incomplete local exchange on %s (%zu reply bytes)\n" input at)
+            return: good
+    # The launcher uses a fresh ASCII path. Expand $ before decoding JSON
+    # so a request and its expected fragments always refer to the same tree.
+    table:
+        root :@char
+        return: @c.cJSON
+        read:
+            source :[8192]char
+            line :[16384]char
+            if: c.fgets(@source[0] 8192 c.stdin) = 0 || c.strpbrk(root "\\\"\r\n") != 0
+                return: 0
+            pos :size_t 0U
+            i :int 0
+            length :size_t c.strlen(root)
+            while: source[i] != 0
+                if: pos + length >= 16384U
+                    return: 0
+                if: source[i] = 36
+                    c.memcpy(@line[pos] root length)
+                    pos += length
+                else:
+                    line[pos] := source[i]
+                    pos += 1U
+                i += 1
+            line[pos] := 0
+            return: c.cJSON_ParseWithOpts(@line[0] 0 1)
+    # A fixture carries literal text, or an integer length for a block
+    # of x bytes. U+0001 in text is the fixture spelling of an embedded NUL.
+    payload:
+        item :@c.cJSON
+        block :@char
+        room :int
+        return: @char
+        get:
+            if: c.cJSON_IsNumber(item) && item\valueint > 0 && item\valueint < room
+                c.memset(block 120 (cast: (size_t) item\valueint))
+                length :int item\valueint
+                block[length] := 0
+                return: block
+            return: c.cJSON_GetStringValue(item)
+    reply:
+        mode :@char
+        item :@c.cJSON
+        page :@char
+        first :@char
+        return: int
+        matches:
+            part :@c.cJSON item\next
+            if: c.strcmp(mode "first") = 0
+                c.strcpy(first page)
+            if: c.strcmp(mode "same") = 0 && c.strcmp(first page) != 0
+                return: 0
+            if: c.strcmp(mode "single") = 0
+                once :@char c.cJSON_GetStringValue(part)
+                if: once = 0 || once[0] = 0
+                    return: 0
+                found :@char c.strstr(page once)
+                if: found = 0 || c.strstr((found + 1) once) != 0
+                    return: 0
+            while: part != 0
+                word :@char c.cJSON_GetStringValue(part)
+                if: word = 0
+                    return: 0
+                if: c.strstr(page word) = 0
+                    c.fprintf(c.stderr "Missing reply fragment [%s]\n" word)
+                    return: 0
+                part := part\next
+            return: 1
+    # Darwin may reject filenames that cannot be decoded. Report -1 on
+    # other errors, 0 when skipped and 1 when the fixture is available.
+    filename:
+        name :@char
+        return: int
+        raw:
+            fd :int c.open(name (c.O_CREAT | c.O_WRONLY) 384)
+            if: fd < 0
+                system :c.CheckUname sys.c\zero(c.CheckUname)
+                if: (c.errno != c.EILSEQ && c.errno != c.EINVAL) || c.uname(@system) != 0 || c.strcmp(system\sysname "Darwin") != 0
+                    return: -1
+                c.puts("SKIP non-UTF-8 filename rejected by filesystem")
+                return: 0
+            c.close(fd)
+            return: 1

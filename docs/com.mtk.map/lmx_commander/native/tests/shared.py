@@ -10,8 +10,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from terminal import Terminal
-from api import exchange, fields, check
+from terminal import Terminal, exchange, fields, check
 
 ESC, ENTER = '\033', '\r'
 F2, F5, F8, F9 = '\033OQ', '\033[15~', '\033[19~', '\033[20~'

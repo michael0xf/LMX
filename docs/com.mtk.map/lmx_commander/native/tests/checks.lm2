@@ -51,5 +51,7 @@ TerminalChecks:
                 return: TerminalEdgesCheck.start\run()
             if: c.strcmp(name "source_pty") = 0
                 return: SourcePtyCheck.start\run()
+            if: c.strcmp(name "api") = 0
+                return: ApiCheck.start\run()
             c.fprintf(c.stderr "Unknown Commander terminal test '%s'\n" name)
             return: 2

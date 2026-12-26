@@ -1,0 +1,247 @@
+include: "<cJSON.h>"
+include: "<check_pty.h>"
+include: "<errno.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+ApiCheck:
+    import: @layout
+    State:
+        root :@char 0
+        answer :@char 0
+        first :@char 0
+        row :int 0
+        unixSocket :int 0
+        raw :int 1
+    ---
+    send:
+        data :@char
+        status :@char
+        split :size_t
+        return: int
+        verify:
+            input :@char "local/reply"
+            output :@char "local/request"
+            if: State\unixSocket
+                input := "commander.sock"
+                output := 0
+            n :size_t c.strlen(data)
+            nul :@char c.strchr(data 1)
+            if: nul != 0
+                nul[0] := 0
+            header :[128]char
+            if: c.snprintf(@header[0] 128U "reply:\n    status: \"%s\"\n" status) < 128 && CheckLocal.request\run(input output data n split "\t" "alpha.txt" State\answer 262146U) && c.strncmp(State\answer @header[0] c.strlen(@header[0])) = 0
+                return: 1
+            c.fprintf(c.stderr "Expected %s on %.120s, got %.140s\n" status data State\answer)
+            return: 0
+    rows:
+        count :int
+        return: int
+        verify:
+            while: count > 0
+                row :@c.cJSON CheckLocal.table\read(State\root)
+                State\row += 1
+                mode :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+                status :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 1))
+                item :@c.cJSON c.cJSON_GetArrayItem(row 2)
+                large :[16385]char
+                data :@char CheckLocal.payload\get(item @large[0] 16385)
+                page :@char State\answer
+                ok :int mode != 0 && status != 0 && data != 0 && send\verify(data status (10U * (c.strcmp(mode "split") = 0)))
+                if: ok && c.strcmp(mode "right") = 0
+                    if: (c.getenv("LMX_TEST_100K") != 0)
+                        ok := send\verify("message:\n    op: \"list\"\n    side: \"right\"\n    offset: 100001\n\n" "ok" 0U)
+                    ok := ok && (State\raw = 0 || c.strstr(page "x\\377name") != 0)
+                ok := ok && CheckLocal.reply\matches(mode item page State\first)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Commander API mismatch in api.jsonl line %d\n" State\row)
+                    return: 0
+                count -= 1
+            return: 1
+    status:
+        phase :@char
+        attempts :int
+        return: int
+        wait:
+            while: attempts > 0
+                if: send\verify("message:\n    op: \"status\"\n\n" "ok" 0U) = 0
+                    return: 0
+                if: c.strstr(State\answer phase) != 0
+                    return: 1
+                attempts -= 1
+            c.fprintf(c.stderr "Missing %s in %.120s\n" phase State\answer)
+            return: 0
+    paths:
+        return: int
+        scroll:
+            names :[]@char ["Left/source-01234567890123456789012345678901234567890123456789-from.txt" "Right/destination-abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz-into.txt" "Left/result-98765432109876543210987654321098765432109876543210-back.txt"]
+            hints :[]@char ["Target: Right" "Source: Right"]
+            text :@char "visible source and destination\n"
+            if: Panels.file\put(names[0] text) = 0
+                return: 0
+            check.window\resize(24 12)
+            PseudoTerminal.repeated\wait("" "" 0)
+            i :int 0
+            while: i < 2
+                src :@char names[i]
+                dst :@char names[i + 1]
+                body :[1024]char
+                root :@char State\root
+                c.snprintf(@body[0] 1024U "message:\n    op: \"copy\"\n    source: \"%s/%s\"\n    target: \"%s/%s\"\n\n" root src root dst)
+                if: send\verify(@body[0] "pending" 0U) = 0 || status\wait("phase: 1\n" 1) = 0
+                    return: 0
+                ScreenRows.content\only(0 "Both: Right" "Y Confirm")
+                prefix :[23]char
+                c.snprintf(@prefix[0] 23U "%s" root)
+                if: c.strlen(root) <= 22U
+                    c.strcpy(@prefix[0] "/demo")
+                if: ScreenRows.following\starts("Agent  COPY" @prefix[0] 2 12) = 0
+                    return: 0
+                if: i = 0
+                    check.screen\step("\033[F" "Agent  COPY")
+                    ScreenRows.content\only(0 "Both: Right" "Y Confirm")
+                    PseudoTerminal.input\send("Y")
+                    if: status\wait("phase: 1\n" 1) = 0 || c.access(dst c.F_OK) = 0
+                        return: 0
+                    check.screen\step("\033[H" "Both: Right")
+                shorter :int 0
+                left :size_t (c.strlen(root) + c.strlen(names[1]) + 1U)
+                while: left > 0U && check.terminal\failed() = 0
+                    check.screen\step("\033[C" "Agent  COPY")
+                    if: check.occurrences\count(0 "Y Confirm")
+                        break
+                    alone :int check.occurrences\count(0 hints[i])
+                    if: alone = 0 && check.occurrences\count(0 "Both: Right") = 0
+                        return: 0
+                    shorter += alone
+                    left -= 1U
+                if: left = 0U || shorter = 0 || c.access(dst c.F_OK) = 0
+                    return: 0
+                ScreenRows.content\both(0 (src + c.strlen(src) - 9U) (dst + c.strlen(dst) - 9U))
+                PseudoTerminal.input\send("Y")
+                if: status\wait("phase: 0\n" 20) = 0 || Panels.file\same(dst text) = 0
+                    return: 0
+                i += 1
+            check.window\resize(180 26)
+            return: 1
+    fifo:
+        return: int
+        check:
+            check.window\resize(180 26)
+            check.screen\step("" "alpha.txt")
+            if: PseudoTerminal.raw\watch() = 0 || CheckLocal.node\verify("local" c.S_IFDIR 448) = 0 || CheckLocal.node\verify("local/request" c.S_IFIFO 384) = 0 || CheckLocal.node\verify("local/reply" c.S_IFIFO 384) = 0 || rows\verify(10) = 0
+                return: 0
+            offsets :[]int [128 1000 34502 99901]
+            i :int 0
+            while: (c.getenv("LMX_TEST_100K") != 0) && i < 4
+                pos :int offsets[i]
+                query :[256]char
+                c.sprintf(@query[0] "message:\n    op: \"list\"\n    side: \"right\"\n    offset: %d\n    limit: 128\n\n" pos)
+                if: send\verify(@query[0] "ok" 0U) = 0
+                    return: 0
+                line :@char State\answer
+                while: pos < offsets[i] + 128 && pos <= 100000
+                    c.sprintf(@query[0] "        name: \"%05d\"\n" (pos - 1))
+                    line := c.strstr(line "        name: \"")
+                    if: line = 0 || c.strncmp(line @query[0] c.strlen(@query[0])) != 0
+                        return: 0
+                    line += 1
+                    pos += 1
+                i += 1
+            dest :[]@char ["Right/New" "Right/copy.txt" "Right/moved.txt" "Right/moved.txt"]
+            if: rows\verify(24) = 0 || c.access(dest[1] c.F_OK) = 0 || c.access(dest[0] c.F_OK) = 0
+                return: 0
+            PseudoTerminal.style\has("Agent  COPY")
+            PseudoTerminal.style\has("Y Confirm")
+            check.window\resize(24 12)
+            check.screen\step("" "Agent")
+            PseudoTerminal.input\send("Y")
+            if: status\wait("phase: 1\n" 1) = 0 || c.access(dest[1] c.F_OK) = 0
+                return: 0
+            check.window\resize(180 26)
+            check.screen\step("" "Agent")
+            PseudoTerminal.input\send("\033")
+            if: status\wait("phase: 0\n" 20) = 0 || c.access(dest[1] c.F_OK) = 0
+                return: 0
+            i := 0
+            while: i < 4
+                if: rows\verify(1) = 0 || status\wait("phase: 1\n" 1) = 0 || (c.access(dest[i] c.F_OK) = 0) != (i = 3)
+                    return: 0
+                PseudoTerminal.input\send("Y")
+                if: status\wait("phase: 0\n" 20) = 0 || (c.access(dest[i] c.F_OK) = 0) = (i = 3)
+                    return: 0
+                if: (i = 1 || i = 2) && (Panels.file\same(dest[i] "from Commander\n") = 0 || Panels.file\same("Left/alpha.txt" "from Commander\n") = 0)
+                    return: 0
+                i += 1
+            folder :c.CheckStat sys.c\zero(c.CheckStat)
+            return: c.stat(dest[0] @folder) = 0 && c.S_ISDIR(folder\st_mode) && c.access(dest[1] c.F_OK) != 0 && paths\scroll()
+    start:
+        return: int
+        run:
+            root :[128]char
+            answer :[262146]char
+            first :[262146]char
+            if: Panels.test\prepare() = 0 || c.getcwd(@root[0] 128U) = 0
+                return: 1
+            State\root := @root[0]
+            State\answer := @answer[0]
+            State\first := @first[0]
+            first[0] := 0
+            if: Panels.file\put("Left/alpha.txt" "from Commander\n") = 0 || c.mkdir("Left/Бета" 448) != 0 || Panels.file\put("Left/a\"b\173c}" "") = 0 || Panels.file\put("Right/other.txt" "") = 0 || c.symlink("../Left" "Right/link") != 0
+                return: 1
+            State\raw := CheckLocal.filename\raw("Right/x\377name")
+            if: State\raw < 0
+                return: 1
+            i :int 0
+            while: (c.getenv("LMX_TEST_100K") != 0) && i < 100000
+                name :[64]char
+                c.sprintf(@name[0] "Right/%05d" (99999 - i))
+                i += 1
+                if: Panels.file\put(@name[0] "") = 0
+                    return: 1
+            pipe :[256]char
+            sock :[256]char
+            c.sprintf(@pipe[0] "LMX_COMMANDER_PIPE=%s/local" State\root)
+            if: Panels.environment\start(@pipe[0]) = 0
+                return: 1
+            if: fifo\check() = 0
+                c.fprintf(c.stderr "Last API fixture line %d\n" State\row)
+                PseudoTerminal.failure\report("Commander API check failed" "FIFO or keyboard")
+            if: check.terminal\close() || c.access("local" c.F_OK) = 0 || Panels.environment\start(@pipe[0]) = 0
+                return: 1
+            check.screen\step("" "alpha.txt")
+            Panels.expect\that((c.unlink("local/reply") = 0 && Panels.file\put("local/reply" "keep")) "Cannot replace" "reply")
+            if: check.terminal\close() || c.access("local/request" c.F_OK) = 0 || Panels.file\same("local/reply" "keep") = 0 || Panels.file\put("occupied" "keep") = 0
+                return: 1
+            c.sprintf(@pipe[0] "LMX_COMMANDER_PIPE=%s/occupied" State\root)
+            c.sprintf(@sock[0] "LMX_COMMANDER_SOCKET=%s/occupied" State\root)
+            extra :[2]@char
+            extra[0] := @pipe[0]
+            extra[1] := @sock[0]
+            i := 0
+            while: i < 2
+                if: Panels.variables\start(@extra[0] (1 + i)) = 0
+                    return: 1
+                check.screen\step("" "Cannot open local API")
+                if: check.terminal\close() || Panels.file\same("occupied" "keep") = 0 || c.access("unused" c.F_OK) = 0
+                    return: 1
+                c.sprintf(@pipe[0] "LMX_COMMANDER_PIPE=%s/unused" State\root)
+                i += 1
+            c.puts("PASS LMX API via FIFO and PTY, keyboard confirmation and two fully inspected paths")
+            fd :int c.socket(c.AF_UNIX c.SOCK_STREAM 0)
+            if: fd < 0 && (c.errno = c.EPERM || c.errno = c.EACCES)
+                c.puts("SKIP AF_UNIX unavailable on this host")
+                return: 0
+            if: fd < 0
+                return: 1
+            c.close(fd)
+            c.sprintf(@sock[0] "LMX_COMMANDER_SOCKET=%s/commander.sock" State\root)
+            if: Panels.environment\start(@sock[0]) = 0
+                return: 1
+            check.screen\step("" "alpha.txt")
+            State\unixSocket := 1
+            Panels.expect\that((CheckLocal.node\verify("commander.sock" c.S_IFSOCK 384) && rows\verify(4) && c.fgetc(c.stdin) = c.EOF) "Local socket failed" "commander.sock")
+            return: check.terminal\close() || c.access("commander.sock" c.F_OK) = 0

@@ -12,7 +12,7 @@ run=
 trap 'rm -rf "$out"; if [ -n "$run" ]; then rm -rf "$run"; fi' EXIT
 trap 'exit 1' INT TERM HUP
 sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.start\run()' \
-    "$here/checks.lm2" "$here/panels.lm2" "$here/screens.lm2" \
+    "$here/checks.lm2" "$here/api.lm2" "$here/panels.lm2" "$here/screens.lm2" \
     "$here/collection.lm2" "$here/actions.lm2" "$here/recovery.lm2" \
     "$here/viewer.lm2" "$here/trail.lm2" "$here/nested.lm2" \
     "$here/notes.lm2" "$here/records.lm2" "$here/archive.lm2" \
@@ -24,7 +24,9 @@ for test in "$@"; do
     run=$(mktemp -d /tmp/lmx.XXXXXXXX)
     exe=$CHECK_EXE
     if [ "$test" = apps ] && [ -n "${CHECK_SILENT:-}" ]; then exe=$CHECK_SILENT; fi
-    CHECK_EXE="$exe" CHECK_WORK="$run" CHECK_CASE="$test" "$out/driver/product/lmx"
+    data=/dev/null
+    if [ "$test" = api ]; then data="$here/api.jsonl"; fi
+    CHECK_EXE="$exe" CHECK_WORK="$run" CHECK_CASE="$test" "$out/driver/product/lmx" < "$data"
     rm -rf "$run"
     run=
 done

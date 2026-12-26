@@ -18,7 +18,7 @@ for module in "$@"; do
         cp "$here/zip.lm2" "$out/src/modules/"
     fi
 done
-cp "$here/compare.lm2" "$here/pty.lm2" "$here/files.lm2" "$base/lmx_commander/ports/vterm.lm2" "$@" "$out/src/modules/"
+cp "$here/local.lm2" "$here/compare.lm2" "$here/pty.lm2" "$here/files.lm2" "$base/lmx_commander/ports/vterm.lm2" "$@" "$out/src/modules/"
 cp lmx-dev/libraries/check/check.lm2 "$out/src/check/check.lm2"
 sed 's/packages: modules/packages: modules check/' "$base/validation/native/recipe.lm2" > "$out/recipe.lm2"
 printf '%s\n' "$program" > "$out/program.lm2"
@@ -30,4 +30,4 @@ if [ -n "$zip" ]; then
     set -- -Idocs/core_catalog/examples -I"$zip" "$zip"/miniz*.c
 fi
 "${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$base/lmx_commander/native" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
-    -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$@" $LIBS
+    -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$vt/../cjson/cJSON.c" "$@" $LIBS

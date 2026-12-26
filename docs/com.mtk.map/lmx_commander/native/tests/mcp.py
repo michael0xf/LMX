@@ -7,8 +7,7 @@ import socket
 import sys
 import tempfile
 import time
-from api import exchange, fields
-from terminal import Terminal
+from terminal import Terminal, exchange, fields
 
 
 def check(exe, sdl):

@@ -161,3 +161,24 @@ ScreenRows:
             bytes :[192]char
             c.snprintf(@bytes[0] 192U "\033[38;2;%d;%d;%d;%dm%s" (rgb >> 16) ((rgb >> 8) & 255) (rgb & 255) background text)
             PseudoTerminal.style\has(@bytes[0])
+    # Verify each of the following lines, without heading or earlier rows.
+    following:
+        heading :@char
+        prefix :@char
+        count :int
+        rows :int
+        return: int
+        starts:
+            line :[32769]char
+            r :int 1
+            while: r <= rows - count && check.occurrences\count(r heading) = 0
+                r += 1
+            if: r > rows - count
+                return: 0
+            j :int 1
+            while: j <= count
+                PseudoTerminal.frame\render((r + j) @line[0])
+                if: c.strncmp((@line[0] + c.strspn(@line[0] " ")) prefix c.strlen(prefix)) != 0
+                    return: 0
+                j += 1
+            return: 1

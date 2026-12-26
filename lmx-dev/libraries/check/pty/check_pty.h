@@ -3,6 +3,8 @@
 #include <poll.h>
 #include <sys/ioctl.h>
 #include <sys/stat.h>
+#include <sys/socket.h>
+#include <sys/un.h>
 #include <sys/utsname.h>
 #include <termios.h>
 
@@ -11,6 +13,8 @@ typedef struct pollfd CheckEvent;
 typedef struct winsize CheckSize;
 typedef struct termios CheckModes;
 typedef struct stat CheckStat;
+typedef struct sockaddr CheckAddress;
+typedef struct sockaddr_un CheckLocalAddress;
 typedef struct utsname CheckUname;
 #ifdef __APPLE__
 #define CHECK_PENDING PENDIN

@@ -1,3 +1,5 @@
+include: "<share/port_policy.h>"
+include: "<share/port_share.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 
@@ -29,3 +31,15 @@ TreeJournal:
                 if: every > 4096
                     return: 0
             return: MixCheckpoint.setup\enable(@(MixVault.generation\begin) @(MixVault.generation\commit) every)
+    # A receipt changes on every file block, independently of document
+    # revisions. Its private section shares the owner's journal directory.
+    transfers:
+        return: int
+        open:
+            parent :@char c.getenv("LMX_TREE_JOURNAL_KEYS")
+            if: parent = 0
+                parent := c.getenv("LMX_TREE_CHANNEL")
+            if: c.ncs_journal_start(c.nc_export_path() parent MixPins\State\names)
+                return: 1
+            c.fputs("Cannot open the transfer journal.\n" c.stderr)
+            return: 0

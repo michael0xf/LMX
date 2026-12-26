@@ -340,6 +340,8 @@ TreeOwner:
         start:
             if: TreeChannel.listener\setup((cast: (@) @(TreeOwner.action\run)) 65536U) = 0
                 return: 2
+            if: TreeJournal.transfers\open() = 0
+                return: 6
             return: wwm.start\run()
 
 TreeProxy:

@@ -1,0 +1,63 @@
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -904,6 +904,8 @@
+             margin :size_t
+             # the slot of the place the last target named, 0 where the target was reached through a pointer
+             aimed_at :@@
++            # 1 while the value path of an assignment inside an expression asks for the value it writes; the assignment clears it on entry and sets 2 when it has stored and loaded that value
++            wanted :int
+             # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
+             path_base :@KernelLmx
+             # the Structure whose field the last target by a path named, 0 for any other target: a store asks whether it is immutable
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -4726,6 +4726,7 @@
+                         return: stepped()
+                     size :size_t length(word)
+                     if: size > 1U && ((cast: (@char) word\storage))[size - 1U] = '=' && Printer\arena_name_word\equals(arena word "!=") = 0 && Printer\arena_name_word\equals(arena word "<=") = 0 && Printer\arena_name_word\equals(arena word ">=") = 0
++                        state\wanted := 0
+                         return: assigned()
+                 return: Interpreter\state_rule_to_int\refuse(state "a statement of this form is not interpreted yet")
+             # a call within an expression: its value is asked for
+@@ -4939,6 +4940,18 @@
+                     return: stepped()
+                 if: Printer\arena_name_word\equals(arena name "?:") != 0 && length(holder) = 3U
+                     return: conditioned()
++                # an assignment inside an actual expression (LMX_semantics :1215): the statement's own assignment runs once and
++                # gives the value it wrote; a place that is not a scalar is refused with its own words
++                if: Printer\arena_name_word\equals(arena name ":=") != 0 && length(holder) = 2U
++                    state\wanted := 1
++                    flow :int assigned()
++                    asked :int state\wanted
++                    state\wanted := 0
++                    if: flow != Interpreter\flows\next
++                        return: flow
++                    if: asked != 2
++                        return: Interpreter\state_rule_to_int\refuse(state "an assignment of this kind inside an expression is not interpreted yet")
++                    return: Interpreter\flows\next
+                 code :int Static\arena_name_to_int\operator(arena name)
+                 if: code = Static\operators\none || length(holder) > 2U
+                     return: Interpreter\state_rule_to_int\refuse(state "an operation of this sign is not interpreted yet")
+@@ -6198,6 +6211,9 @@
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                 cells :@@ (cast: (@@) holder\storage)
++                # the request of the value path (state\wanted), read and cleared before the source can run its own assignments
++                want :int state\wanted
++                state\wanted := 0
+                 if: length(holder) != 2U
+                     return: Interpreter\state_rule_to_int\refuse(state "an assignment of this form is not interpreted yet")
+                 if: Printer\arena_place\field(arena cells) = Printer\field\group && Printer\arena_name_word\equals(arena word ":=") != 0
+@@ -6339,7 +6355,11 @@
+                         return: applying
+                 if: named != 0
+                     Interpreter\state_from_found_to_int\written(state state\frame named)
+-                return: Interpreter\state_type_record_value_to_int\stored(state of_record record state\answer)
++                stored_now :int Interpreter\state_type_record_value_to_int\stored(state of_record record state\answer)
++                if: stored_now != Interpreter\flows\next || want = 0
++                    return: stored_now
++                state\wanted := 2
++                return: Interpreter\state_type_record_value_to_int\loaded(state of_record record state\answer)
+             # `x++`, `--x`: one more or one less, in the bits of the place
+             stepped:
+                 arena :@KernelArena state\arena

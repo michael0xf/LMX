@@ -25,3 +25,44 @@ Plan:
 Open: whether `assigned()` re-enters correctly when its source makes a call, when called from the value path; and the TYPE of the expression's value when the place is narrower than the source.
 
 Questions (sent to opus and mac-opus): s3320/03a (is it right on 223?); where the book is needed for forms 2 to 5.
+
+## Status, 26 December 2026 (evening): form 1 on kernel 222
+
+Scripts (dev/k3-work/mac-haiku/interp-forms/): `apply_form1.py` (five anchored edits: layout.lm2 field `wanted`; the statement call clears it; `assigned` reads and clears it on entry; the scalar store loads the record it wrote when asked; the value path asks and returns the value, refusing a non-scalar place with its own words); `make_form1_test.py` (ten rows into a copy of tests/interpreter_check.lm2 and ten .lm2 programs for the translator's road).
+
+Why the flag and not the record of `state\target`: `state\target` is overwritten by a nested assignment in the source, e.g. `x := (y := 2) + 5`, so a value read from it would be y's. The flag is read into a local in `assigned` before the source runs, and the store uses the locals `of_record` and `record`.
+
+Results (kernel 222 base 80b4601155, scratch copies under build/mac-haiku/f1):
+- generation 1 from the 222 seed (clang, Mac): built; its text differs from the seed's (5240877 vs 5325535 bytes), which is expected for a Mac build; generations on Mac compare products of the same folder.
+- generations of the unpatched copy: GENERATIONS EQUAL (base-gen).
+- generations of the patched copy: GENERATIONS EQUAL (gen).
+- interpreter check, unpatched product: exit 1, the form 1 rows refused with "an operation of this sign is not interpreted yet" (base: four programs visible in the output; the demand rows pass there).
+- interpreter check, patched product: exit 0, "interpreter check: failed 0" (the ten form 1 rows and every existing row of tests/interpreter_check.lm2).
+- the test file itself passes the native syntax check; the programs pass it too.
+
+Open: the translator's values for the ten programs (workflow `wf_0eab1e0c-f31`); forty neighbours through the acceptance on the patched product (candidates: 89 cases with an assignment inside parentheses; cases-neighbours.txt, the first of every two); the share on main. Not yet verified: `while:` and `if:` conditions in the translator's own answer; compound assignments inside expressions (`+=`), which stay refused.
+
+## Translator reference for the ten form 1 programs (26 December 2026)
+
+Each program was translated by the kernel's own tool (`entry.py check … --phase translate --closure kernel-tool --entry 'main\run'`), its output.c and output.lmx copied at once, compiled with clang (cc_o1.sh) and run. Exit codes (the program's return value, or 0 when its checks hold):
+
+| program | translator | expected |
+| --- | --- | --- |
+| s2402-02a | 77 | 77 |
+| s2402-02b | 0 | 0 |
+| s0115-02b | 8 | 8 |
+| neighbour-book-1215 | 62 | 62 |
+| nested-in-source | 0 | 0 |
+| and-demand | 0 | 0 |
+| or-demand | 0 | 0 |
+| call-in-source | 0 | 0 |
+| while-condition | 0 | 0 |
+| if-condition | 0 | 0 |
+
+The interpreter check on the patched product agrees with all ten (exit 0, failed 0). The binaries and logs are in build/mac-haiku/f1/ref.
+
+Patch on kernel 222: `form1-on-222.patch` in this folder (layout.lm2 and interpreter.lm2; 23 lines added, 1 removed); it applies to a clean archive of 80b4601155 and reproduces the patched copy.
+
+## Acceptance of form 1 (26 December 2026)
+
+Forty neighbours (cases with an assignment inside parentheses, the first of every two of the 89 candidates; cases-neighbours.txt) run through `mac_acceptance.sh` on the patched product: 40 of 40 PASS, none ran with another exit, none refused by the tool (build/mac-haiku/f1/acc).

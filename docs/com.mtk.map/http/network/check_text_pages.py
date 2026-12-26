@@ -48,17 +48,26 @@ def check(exe, work, compact):
         pages[2] = 'c :int 8'
         result = call(port, bob, 'two', 'edit', cursor=b, baseRevision=1, remove=1, cells=[pages[2]])
         assert result['revision'] == 2 and result['cells'] == pages, result
+        # Cross the LF between two pages without exposing a partial document.
+        begin = len(pages[0].encode()) + 1 + len('b :[]char "'.encode())
+        end = len('\n'.join(pages).encode()) - 1
+        cross = dict(cursor=a, baseRevision=2, beginByte=begin, endByte=end,
+                     text='да{note}!"\nc :int 4')
+        changed = call(port, alice, 'cross', 'edit', **cross)
+        pages[1:] = ['b :[]char "да{note}!"', 'c :int 48']
+        assert changed['revision'] == 3 and changed['cells'] == pages, changed
     if compact:
         assert (data / 'vault.alt').exists()
     with owner(exe, env) as port:
         assert call(port, alice, 'one', 'edit', **patch) == first
-        same = call(port, alice, 'repeat', 'edit', **dict(patch, baseRevision=2))
-        assert same['revision'] == 2 and same['cells'] == pages and same['position'] == 1
+        assert call(port, alice, 'cross', 'edit', **cross) == changed
+        same = call(port, alice, 'repeat', 'edit', cursor=a, baseRevision=3, remove=1, cells=[pages[1]])
+        assert same['revision'] == 3 and same['cells'] == pages and same['position'] == 1
         for i, cells in enumerate(([], [5], ['b :int a'], ['a :int 1'], ['b :int  1'], pages)):
-            bad = call(port, alice, f'bad{i}', 'edit', cursor=a, baseRevision=2, remove=1, cells=cells)
-            assert bad['error'] == 'badTextPage' and bad['revision'] == 2, bad
+            bad = call(port, alice, f'bad{i}', 'edit', cursor=a, baseRevision=3, remove=1, cells=cells)
+            assert bad['error'] == 'badTextPage' and bad['revision'] == 3, bad
         snap = call(port, bob, 'read', 'snapshot', cursor=b)
-        assert snap['profile'] == 'lmx' and snap['cells'] == pages and snap['revision'] == 2, snap
+        assert snap['profile'] == 'lmx' and snap['cells'] == pages and snap['revision'] == 3, snap
         old = call(port, bob, 'ordinary', 'open', path='0')
         assert 'profile' not in old and old['cells'] == [{'profile': 'lmx'}, 5]
         assert call(port, bob, 'insert', 'edit', cursor=old['cursor'], baseRevision=0,

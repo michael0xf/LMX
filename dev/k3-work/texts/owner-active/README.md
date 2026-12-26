@@ -15,4 +15,4 @@ A call through a pointer is not seen by it.
 - The place of a ROOT that a method reads and writes: coder's, on top of this (the root as an owner whose place is a hidden formal).
 
 ## Checks
-Generations equal (RP53, macOS, C 11fd19fa286abff8), five parts over 222. Asked by a kernel of one step: the four programs of step 1 (50, 87, 101, 95) compiled and in the interpreter; entered_helper refused by words; running, own_input_kept, owner_entered and immutable_frame_copy as before.
+Generations equal with ../array-forms on top (RP54, macOS), six parts over 222; the C of the kernel by the new tool is the C by its own, byte for byte. Asked by a kernel of one step: the four programs of step 1 (50, 87, 101, 95) compiled and in the interpreter; entered_helper refused by words; running, own_input_kept, owner_entered and immutable_frame_copy as before.

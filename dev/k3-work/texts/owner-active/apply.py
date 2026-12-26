@@ -231,6 +231,14 @@ edit('interpreter.lm2',[(r"""                frame\link_count := 0U
                         made\position := position
                         made\writable := 1
 """)])
+# the graph of direct calls: a path whose first words name a group alone (`state_ask` of `state_ask\handlers()`) calls nothing of the group around it
+edit('walk.lm2',[(r"""                if: found = 0 || found\parent = 0
+                    return: 0
+                return: Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
+""",r"""                if: found = 0 || found\parent = 0 || Walk\state_slot_to_int\callable(state (cast: (@@) @found)) = 0
+                    return: 0
+                return: Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
+""")])
 # STEP 2. A CALL FROM OUTSIDE THE OWNER THAT CAN RUN WHILE THE OWNER IS ACTIVE. Its place is the active one (LMX_semantics 17.2), and compiled code has no record of it yet: refused by words where a
 # method that stands in the owner reaches the caller by direct calls. It took a copy from the graph and gave another number in silence. The entry of a method (slot 0) keeps its copy: it may be the body of another Thread
 edit('walk.lm2',[(r"""                        if: apart != 0

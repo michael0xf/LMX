@@ -1,4 +1,5 @@
-# a step by name into a graph whose Structure the translator does not know is refused, in `length` too (LMX_semantics :1540)
+# a step by name into the graph that sys.fromLmx built: the field is found by the name's address when the step runs (LMX_semantics 9.1.4);
+# `length` of the Structure found
 FromLmxStep:
     import: @layout
     return: int

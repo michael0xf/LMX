@@ -35,6 +35,15 @@ method = """        arena_structure_bytes_count:
                     c.fwrite(bytes 1U count c.stderr)
                     Platform\\text\\abort("\\n")
                 return: slot
+            # as `step`, for a step after which the translator takes the field as a Structure (a further step, length, the address of a Structure): a field
+            # that is no Structure holds a value, and a value read through such a step is not written yet
+            held:
+                slot_of :@@ Names\\arena_structure_bytes_count\\step(arena structure bytes count)
+                if: slot_of@ = 0 || Records\\value\\type_of((cast: (@byte) slot_of@)) != Types\\arena_to_ref_lmx\\structure(arena)
+                    c.fputs("a value read through a step by name is not written yet: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    Platform\\text\\abort("\\n")
+                return: slot_of
         ---
 """
 s = s.replace(anchor, method + anchor)

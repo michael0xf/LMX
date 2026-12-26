@@ -1,2 +1,5 @@
 step_find	step_find.lm2	StepFind\run	0	the search of a step by name, on a graph built while running
 step_find_missing	step_find_missing.lm2	StepFindMissing\run	134	a name the Structure does not have fails at the access
+step_length	../programs/step_length.lm2	StepLength\run	2	length of a Structure found by name in a graph built while running
+step_two	../programs/step_two.lm2	StepTwo\run	0	two steps by name; the address held and compared
+step_absent	../programs/step_absent.lm2	StepAbsent\run	134	a missing field fails at the access

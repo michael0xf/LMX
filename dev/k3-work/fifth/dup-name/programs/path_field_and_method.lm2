@@ -1,0 +1,10 @@
+# a field and a method of one name: a path by that name is refused (LMX_semantics :2275)
+S:
+    v :int 3
+    v:
+        return: 4
+    return: int
+PathFieldAndMethod:
+    return: int
+    run:
+        return: S\v - 3

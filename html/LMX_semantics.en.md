@@ -1525,7 +1525,7 @@ The address mapping refers to particular fields. It does not track graph changes
 | Explicit `satisfies` | Check the stated requirement and return 1 or 0. |
 
 <a id="automatic-check-limit"></a>
-**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
+**The limit of automatic checks.** The checks that native L2 makes while running must be cheap. It compares the lengths once when an Array is assigned or passed, and it reads [`running`](#thread-poll-native), the flag by which a Thread is asked to stop, at intervals and not at every operation. It compares the type of a field found by name at runtime once, at the find. Interpreted L2 and L3 check no more than the JVM does; this is the maximum.
 
 - While running, an operation checks only its own operands, at its own place: a null pointer, an array index, a type that does not fit in a cast or in an element written to an array, integer division by zero, a negative array size, and the end of the stack or memory.
 - The types of operands, reading a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once, when the code is compiled. The JVM has no interpreter of the graph; this is the difference. The interpreter checks them when it reaches the operation.
@@ -1539,6 +1539,8 @@ The interpreter writes through a pointer by means of the same wrapper as L3, so 
 
 <a id="native-l2-addresses"></a>
 **Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. It performs no modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
+
+A value read through such a step has the type that its position in the expression states: the receiving place or the other operand. The field's record holds the address of its type, and the find compares it with the stated type once. When the types are the same, each read is an ordinary load. A receiving place converts the value as it converts a value of a known type. The value is converted to the other operand's type only when it widens to that type without loss. Otherwise the access fails and names the field and both types. Next to a literal or `nil`, the literal takes the field's type. When nothing states a type, the translator refuses and the program writes the type.
 
 An explicit graph read or write in the program becomes the corresponding memory operation. Native L2 tracks neither reads nor writes. Field names remain graph data. An updated implementation takes effect after [explicit compilation](#explicit-compilation) and `endturn`.
 

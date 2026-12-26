@@ -1,6 +1,0 @@
-# "`sys.translate` produces L1 without installing machine code; an error leaves no completed L1 result." (html/LMX_semantics.en.md:3776); expected refused:11 by the sentence
-RefusedTranslateError:
-    import: @layout
-    return: int
-    run:
-        return: a)

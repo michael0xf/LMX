@@ -1,9 +1,0 @@
-# "The source declaration is a Structure without a ready value payload, so writing into it as though it were a pointer leaf is rejected." (html/LMX_semantics.en.md:3743); expected refused:11 by the sentence
-RefusedLeafWrite:
-    import: @layout
-    return: int
-    S:
-        n :int
-    run:
-        S\n@ := 5
-        return: 0

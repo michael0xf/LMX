@@ -7,3 +7,6 @@ cname_data_before	../programs/cname_data_before.lm2	Probe\run	49	before the loca
 cname_data_sibling	../programs/cname_data_sibling.lm2	Probe\run	4	a call of a method of the group passes the DATA value, not the local
 cname_block_hides	../programs/cname_block_hides.lm2	Probe\run	0	a block declares a name again: the inner place hides the outer one (s0387)
 cname_data_times	../programs/cname_data_times.lm2	Probe\run	0	(1)x is the local, (0)x the input of the same method (found by cloud-fable-3, semantics :904)
+cname_self_block	../programs/cname_self_block.lm2	Probe\run	4	the value of a new v in a block reads the outer v (finding 9, :904)
+cname_self_if	../programs/cname_self_if.lm2	Probe\run	5	the same in the body of an if:
+cname_self_level	../programs/cname_self_level.lm2	Probe\run	5	a second place of the same level, its value from the first

@@ -1,0 +1,4 @@
+quoted_local	quoted_local.lm2	Probe\run	11	a name in backquotes that is no C identifier is written into C as lmq_x and its bytes: two locals
+quoted_field	quoted_field.lm2	Probe\run	5	the same: a Structure and its field
+quoted_call	quoted_call.lm2	Probe\run	3	the same: a group, a method of it, its input
+quoted_array	quoted_array.lm2	Probe\run	5	the same: an Array, an element and the address of one

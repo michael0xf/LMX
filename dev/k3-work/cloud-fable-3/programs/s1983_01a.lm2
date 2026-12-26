@@ -1,17 +1,24 @@
-# LMX_semantics.en.md:1983: «An assignment first resolves its destination and obtains the required right-hand side once»
-Seq:
+# LMX_semantics.en.md:1983: «An assignment ... resolves its destination and obtains the required right-hand side once»: the place and the right
+# side each count their own calls (which of the two comes first is not defined, as in C: the author's rule of 20 December)
+Idx:
     n :int 0
     return: int
     next:
-        Seq\n += 1
-        return: Seq\n
+        Idx\n += 1
+        return: Idx\n
+Val:
+    n :int 0
+    return: int
+    next:
+        Val\n += 1
+        return: Val\n * 10
 Probe:
     return: int
     run:
         a :[4]int [0 0 0 0]
-        a[Seq\next()] := Seq\next() * 10
-        if: a[1] != 20
+        a[Idx\next()] := Val\next()
+        if: a[1] != 10
             return: 1
-        if: Seq\n != 2
+        if: Idx\n != 1 || Val\n != 1
             return: 2
         return: 0

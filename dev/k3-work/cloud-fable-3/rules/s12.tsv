@@ -3,7 +3,7 @@ s2052_1	2052	A dynamic Array may allocate extra storage: its capacity is at leas
 s2056_1	2056	Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row.	s0101_01b	0	
 s2056_2	2056	For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.	books:s2023/01	-	
 s2058_1	2058	`[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records.	s1974_01a	0	
-s2058_2	2058	A value of type `lmx` can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`.	s1974_01b	отказ	принято молча; письмо от 13:31
+s2058_2	2058	A value of type `lmx` can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`.	s1974_01b	0	принимается: решение opus от 13:39 (нетипизированный `@`)
 s2058_3	2058	Copying an lmx value retains its target address and does not copy the target's header. `@ptr`, where `ptr :lmx @Struct`, gives the variable’s place address.	s1952_01a	0	
 s2062_1	2062	A supplied actual skips the default … A missing required value source is a filling error. An explicit empty `[]` is a value.	s2000_03a	0	те же обещания, что в :2000: s2000_01a, s2000_02a
 s2066_1	2066	`arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements	s2066_01a	0	

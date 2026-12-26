@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2095, the neighbour: a violated explicit extent, a refusal is due
+Probe:
+    return: int
+    run:
+        a :[2]int [1 2 3]
+        return: 0

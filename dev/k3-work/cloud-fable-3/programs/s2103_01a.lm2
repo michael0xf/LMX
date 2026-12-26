@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2103: the expressions of a type «are evaluated once in their original context, from left to right, before the initializer elements are checked»
+Seq:
+    n :int 0
+    return: int
+    next:
+        Seq\n += 1
+        return: Seq\n
+Probe:
+    return: int
+    run:
+        a :[Seq\next()][Seq\next()]int [Seq\next() Seq\next()]
+        if: length(a) != 2
+            return: 1
+        if: a[0][0] != 3 || a[0][1] != 4
+            return: 2
+        if: Seq\n != 4
+            return: 3
+        return: 0

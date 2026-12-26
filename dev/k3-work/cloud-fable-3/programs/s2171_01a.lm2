@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2169-2171: «Capacity is at least length»; «sys.reserve(S,n) changes dynamic reserve alone. An admitted sys.resize(S,n) separately changes dynamic length/backing»; :2231: «Resizing or reserve does not change» the type
+Probe:
+    return: int
+    run:
+        d :[]int [1 2 3]
+        before :lmx type(d)
+        sys.reserve(d 10)
+        if: sys.capacity(d) < 10 || length(d) != 3
+            return: 1
+        sys.resize(d 5)
+        if: length(d) != 5 || d[0] != 1 || d[2] != 3
+            return: 2
+        if: sys.capacity(d) < length(d)
+            return: 3
+        if: type(d) != before
+            return: 4
+        return: 0

@@ -148,3 +148,31 @@ rule_s2037_01a	../programs/rules/s2037_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2037_01a_interpreted	../programs/rules/s2037_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2037_01b	../programs/rules/s2037_01b.lm2	Probe\run	0	LMX_semantics.en.md:2047: References to the same returned place retain their shared target.
 rule_s2037_01b_interpreted	../programs/rules/s2037_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2066_01a	../programs/rules/s2066_01a.lm2	Probe\run	0	LMX_semantics.en.md:2066: `arr :[]int`: A dynamic int Array place filled under the ordinary argument rules … `arr :[3]int`: An Array place requiring three int elements
+rule_s2066_01a_interpreted	../programs/rules/s2066_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2183_01a	../programs/rules/s2183_01a.lm2	Probe\run	0	LMX_semantics.en.md:2079: Each `[]` or `[extent]` adds one axis, from outermost to innermost.
+rule_s2183_01a_interpreted	../programs/rules/s2183_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_01a	../programs/rules/s2089_01a.lm2	Probe\run	0	LMX_semantics.en.md:2089: These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.
+rule_s2089_01a_interpreted	../programs/rules/s2089_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_01b	../programs/rules/s2089_01b.lm2	Probe\run	0	LMX_semantics.en.md:2089: These separate examples have the same ordered payload. The first and fourth keep width 3 in TYPE; six elements then determine the other extent as 2.
+rule_s2089_01b_interpreted	../programs/rules/s2089_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2089_02a	../programs/rules/s2089_02a.lm2	Probe\run	0	LMX_semantics.en.md:2089: Written row boundaries check rectangular input and flatten it, but neither become persistent shape metadata nor specialize the type.
+rule_s2089_02a_interpreted	../programs/rules/s2089_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2093_01a	../programs/rules/s2093_01a.lm2	Probe\run	0	LMX_semantics.en.md:2093: `[0][]int: []` and `[][0]int: []` are valid incomplete zero shapes, whereas `[2][0]int: []` is fully specified.
+rule_s2093_01a_interpreted	../programs/rules/s2093_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2097_01b	../programs/rules/s2097_01b.lm2	Probe\run	0	LMX_semantics.en.md:2097: A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.
+rule_s2097_01b_interpreted	../programs/rules/s2097_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_s2099_01a	../programs/rules/s2099_01a.lm2	Probe\run	0	LMX_semantics.en.md:2099: In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
+rule_s2099_01a_interpreted	../programs/rules/s2099_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2152_01a	../programs/rules/s2152_01a.lm2	Probe\run	0	LMX_semantics.en.md:2110: `[](N)T` for positive integer N: N axes with unspecified sizes.
+rule_s2152_01a_interpreted	../programs/rules/s2152_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2139_01a	../programs/rules/s2139_01a.lm2	Probe\run	0	LMX_semantics.en.md:2139: To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input.
+rule_s2139_01a_interpreted	../programs/rules/s2139_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2141_01a	../programs/rules/s2141_01a.lm2	Probe\run	0	LMX_semantics.en.md:2141: An actual Array copy has separate backing. Reference transport and returning a reference do not hide a copy to repair lifetime.
+rule_s2141_01a_interpreted	../programs/rules/s2141_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2162_01a	../programs/rules/s2162_01a.lm2	Probe\run	0	LMX_semantics.en.md:2162: An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
+rule_s2162_01a_interpreted	../programs/rules/s2162_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2204_01a	../programs/rules/s2204_01a.lm2	Probe\run	0	LMX_semantics.en.md:2204: `S\(N)field` selects the Nth occurrence of that name.
+rule_s2204_01a_interpreted	../programs/rules/s2204_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2235_01a	../programs/rules/s2235_01a.lm2	Probe\run	0	LMX_semantics.en.md:2235: Machine element types retain their C99 target-profile meaning, including plain `char` signedness.
+rule_s2235_01a_interpreted	../programs/rules/s2235_01a_interpreted.lm2	-	0	the same in the interpreter

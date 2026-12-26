@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2235: «Machine element types retain their C99 target-profile meaning, including plain char signedness»: on Linux x86-64 plain char is signed
+Probe:
+    return: int
+    run:
+        c :char 200
+        u :uchar 200
+        e :[1]char [200]
+        n :int c
+        m :int u
+        k :int e[0]
+        if: n != -56
+            return: 1
+        if: m != 200
+            return: 2
+        if: k != -56
+            return: 3
+        return: 0

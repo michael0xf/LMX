@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2095, the neighbour: contradictory rows, a refusal is due
+Probe:
+    return: int
+    run:
+        a :[][]int [1 2; 3]
+        return: 0

@@ -1,0 +1,19 @@
+# LMX_semantics.en.md:2226-2231: «Both queried descriptions are the same []int type»; :2256: «Since savedType is declared as lmx, type(savedType) gives lmx»
+A:
+    x :int 1
+Probe:
+    return: int
+    run:
+        short :[]int [1 2]
+        longer :[]int [1 2 3]
+        shortType :lmx type(short)
+        longerType :lmx type(longer)
+        other :lmx @A
+        if: shortType != longerType
+            return: 1
+        short := longer
+        if: type(short) != shortType
+            return: 2
+        if: type(shortType) != type(other)
+            return: 3
+        return: 0

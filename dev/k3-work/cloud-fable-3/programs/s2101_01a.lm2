@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2101: «For [][sizes[axis]]int the program reads an Array element. For [][length(row)]int it calls a method.»
+Probe:
+    return: int
+    run:
+        sizes :[]int [2 3]
+        row :[3]int [0 0 0]
+        m :[][sizes[1]]int [1 2 3 4 5 6]
+        k :[][length(row)]int [1 2 3 4 5 6]
+        if: m[1][2] != 6
+            return: 1
+        if: k[1][0] != 4
+            return: 2
+        return: 0

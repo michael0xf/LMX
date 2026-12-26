@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2072: «Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them»
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+S:
+    x :int Count\next()
+Probe:
+    return: int
+    run:
+        t :lmx type(S\x)
+        if: Count\n != 0
+            return: 1
+        if: t = 0
+            return: 2
+        return: 0

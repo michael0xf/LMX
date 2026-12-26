@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2095, the neighbour: a noninteger extent, a refusal is due
+Probe:
+    return: int
+    run:
+        a :[1.5]int [1]
+        return: 0

@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2093: «[0][]int: [] and [][0]int: [] are valid incomplete zero shapes, whereas [2][0]int: [] is fully specified»; :2109: «N may be zero»
+Probe:
+    return: int
+    run:
+        z :[0][]int []
+        y :[][0]int []
+        w :[2][0]int []
+        e :[0]int []
+        if: length(z) != 0 || length(y) != 0
+            return: 1
+        if: length(w) != 0 || length(e) != 0
+            return: 2
+        return: 0

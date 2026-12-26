@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2219: «p :@Point @ColoredPoint: The structural requirement is satisfied»
+Point:
+    x :int 1
+ColoredPoint:
+    x :int 2
+    color :int 3
+Probe:
+    return: int
+    run:
+        p :@Point @ColoredPoint
+        if: p\x != 2
+            return: 1
+        return: 0

@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:2189: «a[i]\[j] instead follows the selected reference before the next access»
+Probe:
+    return: int
+    run:
+        r0 :[2]int [1 2]
+        r1 :[2]int [3 4]
+        rows :[2]@[2]int [@r0 @r1]
+        if: rows[1]\[0] != 3
+            return: 1
+        if: rows[0]\[1] != 2
+            return: 2
+        return: 0

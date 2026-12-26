@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:2191 with :2187, the neighbour: «In array[-1], the same number is a scalar index, which cannot count from the end»: the interpreter fails; native L2 omits the check
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        return: a[-1] - a[2]

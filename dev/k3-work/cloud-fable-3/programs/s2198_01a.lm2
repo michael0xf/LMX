@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:2195-2202: a raw storage-address write through the []@ view: «Subsequent named lookup reads the name associated with the new stored value address»
+myStruct:
+    a :int 1
+templates:
+    b :int 7
+Probe:
+    return: int
+    run:
+        @[]@: destination := @myStruct, source := @templates
+        destination[0] := source[0]
+        if: myStruct\b != 7
+            return: 1
+        if: templates\b != 7
+            return: 2
+        return: 0

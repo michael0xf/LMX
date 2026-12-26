@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:2220: «p :@T @ColoredPoint: Rejected because a pointer to the variable T is required», a refusal is due
+Point:
+    x :int 1
+ColoredPoint:
+    x :int 2
+    color :int 3
+Probe:
+    return: int
+    run:
+        point :@Point @Point
+        T :lmx type(point@)
+        p :@T @ColoredPoint
+        return: 0

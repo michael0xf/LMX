@@ -1,0 +1,40 @@
+# LMX_semantics.en.md:2235: «Machine element types retain their C99 target-profile meaning, including plain char signedness»: on Linux x86-64 plain char is signed
+Probe:
+    return: int
+    run:
+        c :char 200
+        u :uchar 200
+        e :[1]char [200]
+        n :int c
+        m :int u
+        k :int e[0]
+        if: n != -56
+            return: 1
+        if: m != 200
+            return: 2
+        if: k != -56
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

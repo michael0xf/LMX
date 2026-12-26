@@ -253,3 +253,70 @@ only with a caller's Structure named `Result` of the same fields.
 For a `[]char` of a length known at run (helper's texts): `text :[]char ""`, `sys.resize(text, n)` (:2140),
 `c.memcpy(@text[0], block, n)` (grammar :745, the address of an element), `result\out := text` (11.3, 12.1.3); or
 the kernel's maker of a text and `result\out := made@`. Not verified against the tool of 221.
+
+## The carrier of tier 3 is one table; the nine programs of s1430 are tier 2 (26 December; asked by mac-opus; D, mine; I ran nothing)
+
+mac-opus, for mac's form F1 (the programs of dev/k3-work/astra-web/books/s1430): the compiled `p :@Model @Target`
+is refused where Target's fields stand in another order or there are more. mac offers A (a new Structure of the
+view, so that `p` is no longer the target's address) or B (a search by name at run for a Model that somewhere
+admits another layout). mac-opus offers G: the place keeps the target's address and, beside it in the frame, the
+address of a table of the field addresses in the Model's order; for a target of the Model's own layout that is its
+own `storage`.
+
+Read: the ten programs (01a-05b); the book 9.1.2-9.1.4 (:1435, :1505, :1516); this page; the author's sentence of
+26 December for native L2 (COMPILED-CODE-AND-THE-GRAPH-20261224.md): «Там, где Structure известна транслятору,
+поиска по именам во время исполнения нет. Шаг по имени через место, Structure которого становится известна только
+при исполнении, находит поле один раз, сравнивая адреса имён, и дальше использует найденный адрес.»
+
+**1. All ten programs are tier 2, and tier 2 needs none of A, B, G.** Each is a local at its own declaration with
+a written Structure (`view :@Model @Scrambled`, `p :@A @Item`). The translator knows both Structures, so the index
+it writes is the candidate's and nothing is added at run: no hidden word, no table, no search. 04a reads only `x`
+of a candidate that has no `y` and passes; 01b, 04b and 05b ask for a field the candidate lacks and are refused at
+that access by its name; 05a goes two levels down by the candidate's indices at each. This is slice 1a of the plan's
+item 29, which names coder: who writes it is Opus's to say, so that it is not written twice.
+
+**2. Where the pointer goes on to another method (tier 3): G.** Not A: `p` must stay the target's address («`view`
+receives the address of `Scrambled`»; comparison, `parent`, `length`, `type` answer for the candidate). Not B where
+the translator knows the candidate at the admission: the book has the match made once, «Matching retains the actual
+candidate field addresses. Reads, writes and `@` then use those addresses without another name lookup», and the
+author's sentence forbids the search there. The table IS those retained addresses.
+It replaces what was agreed on 22 December in one thing only: one hidden word a place, not one hidden address a
+used field. What is held, by whom and when stays (the field addresses, found once at the admission, held by the
+place; the pointer one word; equality of headers). The fixed point over the callees is no longer needed for the
+carrier. The hidden word is a hidden formal of the kind the walk has (walk.lm2 :10106, :21160).
+
+**Conditions of G.**
+- The table holds the addresses of the RECORDS, as they stood at the admission (the book's «actual candidate field
+  addresses»; :1516 «The address mapping refers to particular fields. It does not track graph changes»). For a
+  target of the Model's own layout it is the target's table as it stood then; a growth that moves that table is
+  not followed (:3374 «Raw L2 storage addresses retain relocation limits»). This closes «slot or record» above:
+  the record.
+- Which Models get the word: those for which some admission in the translated unit has a candidate that is
+  neither tier 0 nor tier 1, found in a step before the code is written. Every other Model, and the kernel, give
+  the same C byte for byte.
+- Who fills it: constants of the translation where the candidate is written; the same table where a place is
+  handed on under the same Model; `storage` where the value is read from a place that has no table; the find by
+  the addresses of names, once, where the Structure becomes known only at run (the author's sentence: that is
+  where B belongs, and it fills the table).
+- A place with no table keeps today's invariant (the target has the Model's own layout, or tier 1): a graph field,
+  an element of an Array, a result, a place kept over a suspension, an actual of a callee that is not translated
+  in this unit or is entered from outside. So a READ out of such a place goes by position, as today. A STORE into
+  it of an address whose layout the translator cannot tell to be the Model's own is «not written yet», 15, by
+  words that name the place. Without this the store is silent and the next read goes by position into another
+  layout: the hole helper found on 26 December. mac-opus's point 2 is this refusal; it stands until the read out
+  of such a place is matched by names.
+- A candidate that lacks a field of the Model, handed to an input: «not written yet» by words until the set of
+  fields the callee and its callees use is gathered (the fixed point of 22 December: it is still what CHECKS such
+  a candidate, at translation). An empty entry met at run would be a fault with no words.
+- A nested Structure of the candidate in another layout than the Model's nested one: the same words, until the
+  table has entries for the inner fields.
+- Extra fields of the candidate are not looked at (9.1.1 «Unused fields remain graph data»): mac-opus's point 3.
+
+**A difference that stays, written down:** after a raw store into a slot of the candidate under a live view, the
+three roads answer differently: tier 2 reads the slot, a table reads the record it matched, the interpreter finds
+by name again. By :1516 the book's answer is the matched record. No row of the acceptance may lean on it.
+
+**Rows for G:** T01 with the view handed to a method that reads and writes `x` and `y` (4797, then 9797); the same
+method given `@Model`'s own layout and a tier-1 candidate in one program; the view handed on twice; a store of the
+handed pointer into a graph field, 15 by words; a result `:@Model` of it, 15; a candidate without `y`, 15; a
+program with no such admission: its C and the kernel's ready C byte-equal.

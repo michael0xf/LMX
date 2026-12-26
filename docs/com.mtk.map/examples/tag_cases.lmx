@@ -100,6 +100,13 @@ MapTagCases:
         tag :@ MapTag\create(document, MapKeys\intern(document "p0"), 2, 4, beginBias := 1, endBias := 0)
         begin :@ tag\cursor
         end :@ tag\tail
+        # A point starts with one cursor shared by both ends. Unlike the
+        # collapsed interval below, it never had a distinct trailing cursor.
+        point :@ MapTag\create(document, MapKeys\intern(document "point"), 2, 2, beginBias := 1, endBias := 0)
+        shared :@ point\cursor
+        MapTag\resize(point, 2, 2)
+        if: point\cursor != shared || point\tail != shared || shared\bias != 1
+            throw: MapFailure("point lost its shared cursor or beginning bias on resize")
         MapTree\begin(document)
         MapTree\erase(document 2 4)
         MapTag\normalize(document)
@@ -107,6 +114,8 @@ MapTagCases:
         MapTree\commit(document)
         if: tag\cursor != begin || tag\tail != end || MapCursor\position(begin) != MapCursor\position(end)
             throw: MapFailure("collapsed interval inverted or lost endpoint identity")
+        if: MapCursor\position(shared) != 3
+            throw: MapFailure("point did not move after insertion at its beginning")
         return: 1
     sameDocumentClone:
         throws: copy(@MapThrows)

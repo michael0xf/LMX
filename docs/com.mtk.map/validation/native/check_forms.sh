@@ -14,7 +14,7 @@ for name in contracts collections bytes placement storage cursor values dictiona
     cat "$here/../../src/$name.lmx"
     printf '\n'
 done >"$work/src/examples/mix.lm2"
-cat "$here/mix_forms.lm2" >>"$work/src/examples/mix.lm2"
+cat "$here/tag_forms.lm2" "$here/mix_forms.lm2" >>"$work/src/examples/mix.lm2"
 printf '%s\n' 'MixForms\check()' >"$work/program.lm2"
 printf '%s\n' 'recipe:' '    program: examples' '    product: "lmx.c"' '    checks:' >"$work/recipe.lm2"
 "$tool" "$work/recipe.lm2" "$work/src" "$work/program.lm2" "$work/out"
@@ -27,3 +27,4 @@ compiler=${CC:-tcc}
 "$work/out/lmx"
 echo 'PASS Mix vector identity and bounds, ordered integers, byte views, ASCII and UTF-8 text'
 echo 'PASS Mix integer hash, signed 64-bit lookup, document length, left and right cursor bias, erase'
+echo 'PASS 6084 interval pairs, point marks, shared endpoint bias, key and prefix'

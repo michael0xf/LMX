@@ -40,14 +40,15 @@ MapDecimalText:
         return: result
 
 MapKeyIndex:
-    key :@
+    key :@MapKeyModel
     code :int
     return: int
     find:
         throws: copy(@MapThrows)
+        text :[]char key\text
         i :int 0
-        while: i < length(key\text)
-            if: key\text[i] = code
+        while: i < length(text)
+            if: text[i] = code
                 return: i
             i += 1
         return: -1

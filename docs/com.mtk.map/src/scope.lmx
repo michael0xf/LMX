@@ -158,8 +158,8 @@ MapItemInside:
         c :int MapCursor\position(tag\cursor)
         d :int MapCursor\position(tag\tail)
         if: overlap != 0
-            return: a < d && b > c
-        return: a >= c && b <= d
+            return: MapRangeRelation\matches(a b c d 2)
+        return: MapRangeRelation\matches(a b c d 0)
 
 MapTagCopyAttributes:
     source :@

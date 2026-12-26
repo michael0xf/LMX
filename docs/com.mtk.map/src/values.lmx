@@ -29,7 +29,7 @@ MapTagModel:
 MapKeyModel:
     id :int 0
     document :@ MapNil
-    text :@ 0
+    text :[]char ""
     dictionary :@ MapNil
 
 MapDictionaryModel:

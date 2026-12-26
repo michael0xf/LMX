@@ -1,0 +1,86 @@
+# Compare the production interval predicate with the actual covered cells
+# of a twelve-cell document. A zero-width mark is tested separately.
+MixRanges:
+    return: int
+    check:
+        checked :int 0
+        a :int 0
+        while: a < 12
+            b :int a + 1
+            while: b <= 12
+                begin :int 0
+                while: begin < 12
+                    end :int begin + 1
+                    while: end <= 12
+                        shared :int 0
+                        i :int a
+                        while: i < b
+                            if: i >= begin && i < end
+                                shared += 1
+                            i += 1
+                        if: MapRangeRelation\matches(a b begin end 0) != (shared = b - a)
+                            return: 51
+                        if: MapRangeRelation\matches(a b begin end 1) != (a >= begin && a < end)
+                            return: 52
+                        if: MapRangeRelation\matches(a b begin end 2) != (shared != 0)
+                            return: 53
+                        if: MapRangeRelation\matches(a b begin end 3) != (begin >= a && begin < b)
+                            return: 54
+                        checked += 1
+                        end += 1
+                    begin += 1
+                b += 1
+            a += 1
+        if: checked != 6084
+            return: 50
+        if: MapRangeRelation\matches(3 3 3 3 3) != 1
+            return: 55
+        if: MapRangeRelation\matches(3 3 4 4 3) != 0
+            return: 56
+        if: MapRangeRelation\matches(3 3 2 3 1) != 0
+            return: 57
+        if: MapRangeRelation\matches(3 3 2 3 0) != 1
+            return: 58
+        return: 0
+
+MixTagForms:
+    return: int
+    check:
+        status :int MixRanges\check()
+        if: status != 0
+            return: status
+        # The same endpoint serves as both ends. A subsequent insertion
+        # at the marker must follow the beginning's bias in either direction.
+        links :[]@ [@MapCursorModel]
+        MapNodeModel\anchors := @links
+        MapCursorModel\slot := 2
+        MapTagBias\apply(@MapCursorModel @MapCursorModel 1 1 0)
+        MapAnchorsInserted\shift(@MapNodeModel 2)
+        if: MapCursorModel\slot != 3
+            return: 61
+        MapTagBias\apply(@MapCursorModel @MapCursorModel 1 0 1)
+        MapAnchorsInserted\shift(@MapNodeModel 3)
+        if: MapCursorModel\slot != 3
+            return: 62
+        name :[]char "end:red"
+        prefix :[]char "end:"
+        longer :[]char "end:green"
+        different :[]char "end:rEd"
+        MapKeyModel\text := name
+        if: MapKeyIndex\find(@MapKeyModel 58) != 3
+            return: 63
+        if: MapKeyIndex\find(@MapKeyModel 101) != 0
+            return: 64
+        if: MapKeyIndex\find(@MapKeyModel 45) != -1
+            return: 65
+        if: MapTextPrefix\starts(name prefix) != 1
+            return: 66
+        if: MapTextPrefix\starts(name longer) != 0
+            return: 67
+        if: MapTextPrefix\starts(name different) != 0
+            return: 68
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 69

@@ -1,2 +1,4 @@
 sljit_carried	sljit_carried.lm2	SljitCarried\run	0	packages: sljit; SLJIT: a product that carries it carries the kernel methods the translator calls
 sljit_procedures	sljit_procedures.lm2	SljitProcedures\run	0	packages: sljit; SLJIT: a procedure in a unit and a formal with a default, C, interpreter and SLJIT
+sljit_named	sljit_named.lm2	SljitNamed\run	0	packages: sljit; SLJIT: a kernel method the program names itself is carried and called
+sljit_many	sljit_many.lm2	SljitMany\run	0	packages: sljit; SLJIT: methods of more than four formals inside a unit, C, interpreter and SLJIT

@@ -2,15 +2,19 @@
 
 **Lingvamyxa (LMX)** is a [data storage format](read.html?doc=grammar&lang=en#structure), a [programming language](read.html?doc=language&lang=en) and an environment for developing and running applications. You can write a script, run it in the interpreter and [compile](read.html?doc=semantics&lang=en#explicit-compilation) selected parts of the program to machine code.
 
-**Live Programming** means changing a program while it runs. In [LMX Commander](read.html?doc=commander&lang=en), for instance, you can add a column that displays database records alongside file names, then give those records a pane of their own. You can use the built-in applications as they stand, extend them or write your own from scratch.
+Browsing a folder of drawings? You might like to see the price of each part alongside its drawing. Add a column in [LMX Commander](read.html?doc=commander&lang=en) that reads prices from your database. You can change the program [while it runs](read.html?doc=semantics&lang=en#edit-api-runtime-server) (**Live Programming**).
 
-The LMX kernel was designed for developers working with [agents](read.html?doc=agents&lang=en). A running application describes its own interface. An agent can find a method, inspect its dependencies, propose a change and check the result against the same data. Authorized changes can take effect [without stopping the application](read.html?doc=semantics&lang=en#edit-api-runtime-server).
+You can ask an [agent](read.html?doc=agents&lang=en) to do the job. With your permission, it can inspect the entire application, including the source code, the data and the connections between them. It can find the method, change it and try it out on the same data. Encrypted user data stays private without the key.
 
-A single function of an application can become a [microservice](read.html?doc=microservice&lang=en) with its own address and database. Several services can edit a [shared Mix document](operators/basic.en.md#wwm-api). For example, an order service adds a line to a dispatch note, the warehouse records the shipment and the dispatcher sees both entries in Commander. Each participant has its own cursor in the document.
+Any part of the application can run as a [microservice](read.html?doc=microservice&lang=en) with its own address and database.
 
-You can embed the compact kernel in a program written in any language that can call a C interface in a shared library (`.dll`, `.so` or `.dylib`). LMX programs can call external code through the [C99](read.html?doc=semantics&lang=en#c-boundary) and [Python](read.html?doc=semantics&lang=en#python-gateway) gateways. The installer for embedded Python places the interpreter in the application directory.
+[**World Wide Mix**](read.html?doc=commander&lang=en#wwm) (**WWM**) joins documents on different computers into a single tree. People and programs can edit the same branch together.
 
-The [bootstrap kit](https://github.com/michael0xf/LMX/tree/main/seed) provides a starting point for ports to platforms with a C99 compiler. The project has tested builds on Linux x86-64, macOS on Apple Silicon and Windows x86-64. The [platform plan](https://github.com/michael0xf/LMX/blob/main/lmx-dev/C99.md) also covers Linux arm64, macOS x86-64, Linux on RISC-V, WebAssembly (WASI), MIR and Android (arm64 and x86-64).
+You change the title of a book. Your coauthor then fixes a typo in the first chapter. Now you've changed your mind. Press **Ctrl+Z**. The old title comes back. The typo doesn't.
+
+[WWM](operators/basic.en.md#wwm-api) works independently of how messages travel. Send them over a network, carry them on a flash drive or, if you prefer, entrust the flash drive to a carrier pigeon.
+
+You can embed the LMX kernel in any program that can call C functions in a shared library. LMX itself can call [C99](read.html?doc=semantics&lang=en#c-boundary) and [Python](read.html?doc=semantics&lang=en#python-gateway). To port LMX to another platform, take a C99 compiler and the [bootstrap kit](https://github.com/michael0xf/LMX/tree/main/seed).
 
 <a id="project-documents"></a>**Contents**
 

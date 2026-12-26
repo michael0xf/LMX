@@ -4,7 +4,7 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[API for agents](agents.en.md) · [Using the terminal](#native) · [HTTP service example](#service)
+[API for agents](agents.en.md) · [Using the terminal](#native) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
 
 <a id="native"></a>
 ## Using the Linux terminal
@@ -111,6 +111,78 @@ Press **F3** to open the [order file](https://github.com/michael0xf/LMX/blob/mai
 
 **F2** asks for confirmation before writing. If another program has changed the file on disk, press **A** and enter a new name for your copy. Relative names start in the original file’s directory. **Esc** closes the editor. Commander asks before discarding unsaved changes.
 
+<a id="wwm"></a>
+## Two editors, an agent and one concert notice
+
+The jazz concert has been moved from six to seven. You change the time on the notice while a colleague corrects the hall number. Your colleague saves first. Save your own copy now and the audience will arrive on time, in the wrong hall.
+
+In Commander you can share a single notice. Open it in two windows. Each of you has a cursor, a private draft and an Undo command of your own. A Mix service keeps the shared text and its history. It uses [World Wide Mix (WWM)](operators/basic.en.md#wwm-api) to exchange changes.
+
+### Opening a shared document
+
+In the directory containing `mix` in the [Commander kit](../docs/com.mtk.map/http/network/kit/START.md), run `./mix init` once. Start `./mix documents 127.0.0.1` and leave the service running. In a second terminal, in the same directory, type `./mix host-panel 127.0.0.1`. For a graphical window use `host-window` in place of `host-panel`. The next time you sit down to work, start with the service.
+
+**Alt+N** opens the document tree. Press **F7** to create a notice, type a name and press **Enter**. **F4** opens the editor. Type the text and save it with **F2**.
+
+If you already have the notice in a file, open its directory in a panel, press **Alt+N**, then **F3** and select the file. Use UTF-8 text. **F2** in the editor saves changes to Mix and leaves the original file untouched.
+
+To work from another machine, substitute the owner’s network address for `127.0.0.1`. [Pair the machines](../docs/com.mtk.map/http/network/kit/START.md#пригласить-второго-человека) and restart the service. Your colleague starts Commander with `./mix panel` followed by the same address.
+
+Select the notice in the tree and press **F8**, then **1**. Choose **1** for reading, **2** for suggesting changes or **3** for editing. For this example choose **3**. Use **F9** later to change or revoke access.
+
+Give your colleague the complete invitation code. In their tree they press **F8**, then **2**, enter the code and open the notice with **F4**. The code works once, within ten minutes.
+
+### Who saves last?
+
+Open the notice with **F4** and change `18:00` to `19:00`. While you type, your colleague changes `Зал 2` (Hall 2) to `Зал 3` and presses **F2**. Now press **F2** in your own window.
+
+[![The draft shows the new time. The two lines below it show the change from Hall 2 to Hall 3.](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-compare.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-compare.png)
+
+Your draft is still on the screen. The asterisk marks an unsaved change. Below the draft, `Before` shows the original hall number and `Owner` the number your colleague has saved. **F3** alternates between the two versions. **Esc** returns to your draft.
+
+Press **F5**. Check that the notice says seven o’clock and Hall 3. **F2** saves the combined text. Had you both changed the time, Commander would have left the decision to you. If you see `Overlapping`, the edits could not be merged automatically. Your draft stays on the screen.
+
+If the connection drops, keep typing. Leave the editor open. Commander retries the request when the connection returns. Wait for `Saved` before closing the editor.
+
+### A third participant
+
+Give an [agent](../docs/com.mtk.map/http/network/kit/START.md#подключить-агента-по-mcp) permission to suggest changes. Ask it to change the entrance from the garden side to the riverside. The notice will stay as it is until an editor accepts the suggestion.
+
+[![The agent proposes replacing «сада» with «набережной». The positions of the other editor and the agent appear below.](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-offer.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-offer.png)
+
+In `bob 3:6`, the numbers give the line and column of your colleague’s cursor. The agent’s position appears alongside. Both readings appear under `Proposal agent`. **F7** accepts the change, **F8** rejects it. If somebody has already edited that passage, the only option is to reject the outdated proposal.
+
+Let your colleague accept the change. Now the theatre calls. The concert will start at six after all. Press **Ctrl+Z** in your own window.
+
+[![Undo restored the time to 18:00. Hall 3 and the riverside entrance stayed in place.](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-undo.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-mix-undo.png)
+
+The time is back to six. The audience will still enter from the riverside and go to Hall 3. **Ctrl+Y** moves the concert back to seven.
+
+**F6** opens the history. Select a line with the arrow keys and press **Enter**. You can read an earlier version while others carry on editing. To restore the entire text, press **F2** in the preview and confirm with **Y**. The restored text becomes a new revision.
+
+### Find, replace and send to the printer
+
+Save your draft. Press **Ctrl+F**, type `кассе` and press **Enter**. **Enter** again finds the next occurrence, **F3** the previous one. The search is case-sensitive.
+
+Press **Tab** and type `фойе` to change the box office to the foyer. **F4** replaces one occurrence, **F7** replaces them all. The others see the result immediately. Commander skips any matches a colleague has already edited. If `Skipped` appears, review these passages with **PgUp** and **PgDn**. Press **Esc** to leave the search. If you want to undo the entire replacement, press **Ctrl+Z**.
+
+The print shop needs a file. Press **Esc** to leave the editor. Press **F5** in the tree and enter a filename. **Ctrl+U** clears the name field. If the file on disk has changed, **D** leaves both versions alone, **A** lets you choose another name and **M** overwrites the file with the shared text.
+
+To include a [photograph](../docs/com.mtk.map/http/network/IMAGES.md), open the directory containing it in a local panel. In the shared editor, move to a blank line, press **F3**, type the filename and press **Enter**. Save with **F2**. Any reader with access to the document can now press **F3** on the marker line. The graphical window shows the picture, the terminal its name and size. Only the marker goes into a text export. Send the photograph along with the file.
+
+<a id="remote"></a>
+## Another computer in the other panel
+
+The print shop has [shared a directory](../docs/com.mtk.map/http/network/kit/START.md#отдельный-режим-обмена-папками) with you. Which notice are they about to print? Press **Alt+F2**, select the shop’s machine under **Places** and press **Enter**. Its directory opens on the right. Move to `afisha.txt` and press **F3**.
+
+[![The directory on desk appears on the right. Its copy of the notice on the left says 18:00, Hall 3.](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)
+
+All is well. The concert starts at six. Press **Esc** to return to your local directory on the left. To keep a copy, press **F5** in the right panel. To copy in the other direction, press **Tab** to move to the left panel first. The new copy needs an unused name.
+
+Mark several files and directories with **Insert**. If the connection drops, reconnect and press **R** in the same window. Commander resumes the interrupted file. While waiting for a reply, you can select the next group in the local panel without changing the destination of the transfer in progress.
+
+**Alt+F1** opens a machine on the left. **Ctrl+R** refreshes the listing, **Esc** returns the panel to local files. If the owner permits you to [run programs](../docs/com.mtk.map/lmx_commander/native/MACHINES.md#терминал), **Alt+V** lists them. **Alt+D** brings back the file list and leaves the program running. To return to it, enter the same session name.
+
 <a id="terminal"></a>
 ## Command line and terminals
 
@@ -215,6 +287,8 @@ The buttons for **F1–F5** and **F6–F10** occupy two rows. The second row sta
 
 <a id="agents"></a>
 **LMX Commander is the first application written in [LMX](language.en.md).** Its graph holds the data and the methods that act on it. The owner decides which parts of the graph to expose and which operations to offer through the [API for agents](agents.en.md).
+
+For instance, ask the agent to locate every version of the notice in both panels and suggest which one to send to the print shop. [Connect it to Commander over MCP](../docs/com.mtk.map/lmx_commander/native/API.md#mcp-по-http-в-работающем-commander). A read key lets it list files and discover the available actions. With a write key it can also move the cursor to the chosen file and propose a copy. The question stays on your screen until you press **Y** or **Esc**.
 
 <a id="service"></a>
 ## A keyboard reference as an HTTP service

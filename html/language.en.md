@@ -10,9 +10,7 @@
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
 
-**Lingvamyxa (LMX)** supports **Live Programming**, the practice of changing a program while it runs. For example, a program can load another event handler and subscribe it to the same events as its existing handlers. LMX is implemented in LMX itself, a property known as **self-hosting**.
-
-In this example, two methods respond to the same event.
+**Lingvamyxa (LMX)** supports **Live Programming**. A running program can change its own code, for instance by adding another event handler. LMX itself is written in LMX (**self-hosting**).
 
 ```lmx
 observer:
@@ -36,19 +34,21 @@ observer:
         return: total
 ```
 
-The example above shows an [Observer](../docs/spec/patterns/05_observer_comparison.en.md), which reacts to events sent by another part of a program. Here, `remember` keeps the last event and `accumulate` adds each event to the total. After `3` and `8` the two values are `8` and `11`. The call `observer\demo()` returns `11`.
+The [Observer](../docs/spec/patterns/05_observer_comparison.en.md) pattern. Two methods receive the same event. `remember` keeps the last number and `accumulate` adds each number to a running total. After `3` and `8`, `last` is `8` and `total` is `11`. The call `observer\demo()` returns `11`.
 
-The **runtime** is the environment that executes a program and holds its working state. In LMX it supports **persistence**: the current state can be saved and later restored. Converting that state to a record for storage is called **serialization**; LMX can write it back into source files.
+The **runtime** can write the program's current state back into its source code (**serialization**). The next time you start the program, it can pick up where you left off (**persistence**).
 
-**Cross-platform support and bootstrapping.** Bootstrapping starts a system from a small initial package that prepares the rest of its environment. Porting LMX to a new platform uses a compact, automatically generated C99 snapshot of the core: it is compiled on the target system and then prepares the remaining environment itself.
+**Porting LMX (bootstrapping).** Compile the [C99 snapshot of the kernel](https://github.com/michael0xf/LMX/tree/main/seed) on the new machine. The kernel sets up the rest of the environment.
 
-**Working with agents.** The LMX runtime provides a [text API](agents.en.md) for agents based on an **LLM** (large language model). It also acts as an **MCP** (Model Context Protocol) server: through this protocol a client accesses a program's data and tools. The current state is indexed in a database so models can find the relevant parts of a program.
+**Working with agents.** LMX provides a [text API](agents.en.md) for agents based on large language models (**LLMs**) and a built-in **MCP** (Model Context Protocol) server. An index of the running program lets an agent find a method, its data and the places that call it.
 
 ## How data is represented
 
-**Homoiconicity** means that a program is represented by the same structures it manipulates as data. LMX code and data use the same universal arrays. A stream of atoms, indivisible units of notation such as names and numbers, forms LMX storage; expressions belong to it as structures of operations and operands. Nested structures form a **lexical forest**, a collection of trees, and references between them connect the program into a dynamic graph.
+LMX stores code and data in the same universal arrays (**homoiconicity**). A name, number or operator is an atom. Atoms form expressions. Nested structures form trees (a **lexical forest**), and references link the trees into a dynamic graph.
 
-The **actor model** describes independently executing parts of a program communicating through messages. Each actor receives messages and handles them in sequence. This architecture scales from local actors with direct memory addressing to interactions between machines with network addressing.
+Independent parts of an LMX program exchange [messages](operators/message.en.md#base-message-operations) (**actor model**). Each actor handles its mail in order, whether the sender is in the same address space or on another computer.
+
+[**World Wide Mix**](operators/basic.en.md#wwm-api) (**WWM**) links Mix documents on different machines into a shared tree. Each editor has a separate cursor. While you edit chapter three, your coauthor inserts a chapter ahead of it. You're now in chapter four, with [your cursor in the same place](commander.en.md#wwm).
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 

@@ -21,6 +21,7 @@ MapTypes:
         dirty :int 0
         healthy :int 1
         published :int 0
+        textPages :int 0
         fresh :@Anchor 0
         receipt :@Receipt 0
         older :@Doc 0

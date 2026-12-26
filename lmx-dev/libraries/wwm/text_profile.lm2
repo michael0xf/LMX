@@ -1,0 +1,121 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The owner keeps the canonical bytes in its usual cells. No graph or
+# request pointer survives the turn. The profile belongs to the document.
+MixTextNetwork:
+    import: @layout
+    import: @MapTypes
+    import: @MixData
+    parts:
+        arena :@KernelArena
+        bytes :@char
+        target :int
+        return: @c.cJSON
+        build:
+            size :size_t c.strlen(bytes)
+            if: size > 32768U || Types\arena_to_int\start(arena) != 0
+                return: 0
+            starts :[1024]size_t
+            n :int MixTextPlan\layout\split(arena bytes size (cast: (size_t) target) @starts[0] 1024)
+            if: n = 0
+                return: 0
+            out :@c.cJSON c.cJSON_CreateArray()
+            if: out = 0
+                return: 0
+            i :int 0
+            while: i < n
+                end :size_t size
+                if: i + 1 < n
+                    end := starts[i + 1] - 1U
+                part :@char c.strndup(bytes + starts[i] end - starts[i])
+                node :@c.cJSON 0
+                if: part != 0
+                    node := c.cJSON_CreateString(part)
+                    c.free(part)
+                if: node = 0 || c.cJSON_AddItemToArray(out node) = 0
+                    c.cJSON_Delete(node)
+                    c.cJSON_Delete(out)
+                    return: 0
+                i += 1
+            return: out
+    initial:
+        args :@c.cJSON
+        return: @c.cJSON
+        pages:
+            profile :@char MixWire.string\read(args "profile")
+            text :@char MixWire.string\read(args "text")
+            target :int MixWire.number\read(args "pageBytes" 1024)
+            if: profile = 0 || c.strcmp(profile "lmx") != 0 || text = 0 || target < 1 || target > 32768
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            result :@c.cJSON MixTextNetwork\parts\build(arena text target)
+            Arena\arena\release(arena)
+            return: result
+    local:
+        arena :@KernelArena
+        doc :@Doc
+        at :int
+        bytes :@char
+        return: int
+        accept:
+            if: Types\arena_to_int\start(arena) != 0
+                return: 0
+            graph :@KernelLmx MixTextPlan\source\read(arena bytes c.strlen(bytes))
+            if: graph = 0
+                return: 0
+            if: doc\count = 1
+                return: 1
+            old :@Value MixStore.slot\read(doc at)
+            if: old = 0 || old\text = 0
+                return: 0
+            node :@c.cJSON c.cJSON_Parse(old\text)
+            before :@char c.cJSON_GetStringValue(node)
+            ok :int 0
+            if: before != 0
+                prev :@KernelLmx MixTextPlan\source\read(arena before c.strlen(before))
+                ok := MixTextPlan\names\stable(arena prev arena graph)
+            c.cJSON_Delete(node)
+            return: ok
+    edit:
+        doc :@Doc
+        at :int
+        cells :@c.cJSON
+        return: int
+        valid:
+            text :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(cells 0))
+            if: text = 0 || c.strlen(text) > 32768U
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            ok :int MixTextNetwork\local\accept(arena doc at text)
+            Arena\arena\release(arena)
+            return: ok
+    # Keep the page and both faces of each cursor in place. Removing
+    # and reinserting a cell would draw left-biased neighbours into it.
+    update:
+        doc :@Doc
+        old :@Value
+        fresh :@Value
+        return: int
+        publish:
+            if: old = 0 || old\text = 0 || fresh = 0 || fresh\text = 0 || doc\healthy = 0 || doc\txDepth != 0
+                return: 0
+            if: c.strcmp(old\text fresh\text) = 0
+                return: 1
+            MapTreeBegin\begin(doc 1)
+            previous :@char old\text
+            old\text := fresh\text
+            fresh\text := previous
+            doc\dirty := 1
+            MapTreeCommit\commit(doc)
+            MapOwnerPublish\publish(doc)
+            return: 1
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0

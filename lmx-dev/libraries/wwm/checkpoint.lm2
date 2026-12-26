@@ -102,6 +102,8 @@ MixCheckpoint:
             row :@c.cJSON c.cJSON_CreateObject()
             if: row = 0 || c.cJSON_AddNumberToObject(row "revision" doc\revision) = 0
                 return: output\write(row 0)
+            if: doc\textPages && c.cJSON_AddStringToObject(row "profile" "lmx") = 0
+                return: output\write(row 0)
             cells :@c.cJSON c.cJSON_AddArrayToObject(row "cells")
             if: cells = 0
                 return: output\write(row 0)
@@ -227,6 +229,11 @@ MixCheckpoint:
             cells :@c.cJSON MixWire.field\get(row "cells")
             if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (n > 0 && doc\parent = 0)
                 return: 0
+            if: MixWire.field\get(row "profile") != 0
+                profile :@char MixWire.string\read(row "profile")
+                if: profile = 0 || c.strcmp(profile "lmx") != 0 || n = 0 || cells\child = 0
+                    return: 0
+                doc\textPages := 1
             items :[4096]@
             i :int 0
             node :@c.cJSON cells\child
@@ -237,6 +244,8 @@ MixCheckpoint:
                 if: value = 0
                     return: 0
                 items[i] := (cast: (@) value)
+                if: doc\textPages && c.cJSON_IsString(node) = 0
+                    return: 0
                 if: c.cJSON_IsString(node)
                     value\text := c.strdup(c.cJSON_GetStringValue(node))
                     if: value\text = 0

@@ -1,0 +1,20 @@
+include: "<string.h>"
+import: @layout
+# the running root read by a name that is no root Structure of the program (fable_pc, 26 December): the name of a method that only a field holds
+Held:
+    value :int 5
+LookerSide:
+    return: int
+    look:
+        return: 0
+---
+Box:
+    f :@ @(LookerSide\look)
+Probe:
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        source :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+        module :@KernelLmx door.field\read(source live "f")
+        return: 0

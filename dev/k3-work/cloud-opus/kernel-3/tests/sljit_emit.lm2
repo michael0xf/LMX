@@ -163,6 +163,9 @@ SljitEmit:
             if: SljitArrays\type\array(arena type) != 0
                 return: 7
             number :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            # `bool`: a byte that holds 0 or 1 and nothing else, for a conversion to it asks whether the value is 0 (SljitEmit\truth)
+            if: number != 0 && type = Literal\arena_spelled\system(arena "bool")
+                return: 13 * (cast: (int) (Types\item\bytes(type) = 1U))
             if: number != 0 && (number = Types\arena_to_ref_lmx\signed_class(arena) || number = Types\arena_to_ref_lmx\unsigned_class(arena))
                 size :size_t Types\item\bytes(type)
                 below :int (cast: (int) (number = Types\arena_to_ref_lmx\unsigned_class(arena)))
@@ -222,7 +225,7 @@ SljitEmit:
         return: int
         kind:
             held :int SljitEmit\kind\held(type)
-            if: held = 6 || held = 7
+            if: held = 6 || held = 7 || (held = 13 && n[4] != 2U)
                 return: 0
             if: n[4] = 1U || (n[4] = 2U && (held = 4 || held = 5))
                 return: held
@@ -244,7 +247,7 @@ SljitEmit:
         of:
             if: kind = 9
                 return: c.SLJIT_MOV_S8
-            if: kind = 10
+            if: kind = 10 || kind = 13
                 return: c.SLJIT_MOV_U8
             if: kind = 11
                 return: c.SLJIT_MOV_S16
@@ -290,7 +293,7 @@ SljitEmit:
                     return: Literal\arena_spelled\system(arena "float")
                 if: Printer\arena_name_word\equals(arena name "double") != 0
                     return: Literal\arena_spelled\system(arena "double")
-                if: Walk\lmx_text_to_int\among(name "char schar uchar byte ubyte short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
+                if: Walk\lmx_text_to_int\among(name "bool char schar uchar byte ubyte short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
                     return: Literal\arena_spelled\system(arena Tool\word\text(name))
                 # `@`, `@@`: pointers to nothing named
                 stars :@char (cast: (@char) name\storage)
@@ -342,6 +345,10 @@ SljitEmit:
         reg :int
         return: int
         made:
+            if: from != to && SljitEmit\kind\held(to) = 13
+                if: reg != c.SLJIT_R0
+                    return: 15
+                return: SljitEmit\truth\made(s SljitEmit\kind\plain(from))
             held :int SljitEmit\kind\plain(from)
             wanted :int SljitEmit\kind\plain(to)
             if: held = 0 || wanted = 0 || held = 6 || held = 7 || wanted = 6 || wanted = 7
@@ -410,6 +417,22 @@ SljitEmit:
             if: kind = 1
                 wide := asked | c.SLJIT_32
             return: c.sljit_emit_cmp(s[0], wide, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+    ---
+    # the conversion to `bool` of the value in R0, of that kind: 0 where it is 0, 1 for any other, a real and an address among them (LMX_semantics, conversions; C99 6.3.1.2)
+    truth:
+        s :@@
+        kind :int
+        return: int
+        made:
+            if: kind = 0 || kind = 6 || kind = 7
+                return: 15
+            other :@ SljitEmit\test\jumped(s kind c.SLJIT_NOT_EQUAL)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+            over :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+            c.sljit_set_label(other, c.sljit_emit_label(s[0]))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 1)
+            c.sljit_set_label(over, c.sljit_emit_label(s[0]))
+            return: 0
     ---
     # R0 is 1 where the jump was taken and 0 where it was not
     flag:
@@ -717,6 +740,8 @@ SljitEmit:
         emit:
             size :int SljitEmit\kind\held(wanted)
             below :int SljitEmit\kind\without_sign(wanted)
+            if: size = 13
+                return: SljitEmit\truth\made(s held)
             if: size = 2 && below != 0
                 return: 15
             SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
@@ -1600,6 +1625,8 @@ SljitEmit:
                     else:
                         bits :ulonglong Types\byte_size_t_to_ulonglong\read((cast: (@byte) slot@), Types\item\bytes(type))
                         value := (cast: (longlong) bits)
+                        if: sized = 13 && value != 0LL
+                            value := 1LL
                     given := 1
                 s[3U + n[0]] := (cast: (@) name)
                 s[135U + n[0]] := (cast: (@) type)
@@ -2032,6 +2059,8 @@ SljitEmit:
             if: right = 0
                 # Prefix yields R1 (updated), postfix R0 (original).
                 step_by :long 1
+                if: SljitEmit\kind\held(place_type) = 13
+                    return: SljitRefusal\reason\told(s n "a step of a bool")
                 if: kind = 3
                     if: n[4] = 0U
                         return: SljitRefusal\reason\told(s n "a step of a pointer")
@@ -4459,6 +4488,7 @@ SljitForeign:
                 sized :int SljitEmit\kind\held(result_type)
                 if: sized = 0 || (sized >= 6 && sized <= 8) || SljitForeign\type_text\spelled(result_type key) != 0
                     return: SljitRefusal\reason\told(s n "a call of C whose result has this TYPE")
+            result_size :size_t key\used
             node :@KernelLmx (cast: (@KernelLmx) slot@)
             actuals :@@ (cast: (@@) node\storage)
             most :size_t 0U
@@ -4516,6 +4546,15 @@ SljitForeign:
             if: tail != 0 && LowerOut\text_bytes_count_to_int\add(key tail\bytes tail\used) != 0
                 return: 16
             row :@KernelCRow SljitForeign\row\found(name key)
+            # the wrapper of the same call under a cast to this TYPE is the wrapper of a place of it: its key has the TYPE in brackets (kernel/walk.lm2 c_cast)
+            if: row = 0 && result_type != 0 && tail = 0
+                cast_key :@LowerText LowerOut\to_ref_text\new()
+                if: cast_key = 0 || LowerOut\text_char_to_int\put(cast_key '(') != 0 || LowerOut\text_bytes_count_to_int\add(cast_key key\bytes result_size) != 0
+                    return: 16
+                if: LowerOut\text_char_to_int\put(cast_key ')') != 0 || LowerOut\text_bytes_count_to_int\add(cast_key key\bytes + result_size key\used - result_size) != 0
+                    return: 16
+                row := SljitForeign\row\found(name cast_key)
+                LowerOut\text_to_int\release(cast_key)
             if: row = 0
                 told :@LowerText LowerOut\to_ref_text\new()
                 if: told = 0 || LowerOut\text_word_to_int\add(told "a call of C that the text of this product does not make: ") != 0 || LowerOut\text_lmx_to_int\add(told name) != 0 || LowerOut\text_word_to_int\add(told ": ") != 0

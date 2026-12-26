@@ -7,3 +7,5 @@ translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an an
 translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translate: a method of the selected Structure and a method of the kernel of one path, both reached, are refused in words
 sljit_c_calls	sljit_c_calls.lm2	SljitCCalls\run	0	packages: sljit; SLJIT: a call of C from a unit goes through the wrapper of its key in the product, C and machine code alike; a call of another key is refused
 sljit_loop_stop	sljit_loop_stop.lm2	SljitLoopStop\run	0	packages: sljit; SLJIT: a loop of a translated Structure is left once its Thread is asked to stop
+sljit_c_wrappers	sljit_c_wrappers.lm2	SljitCWrappers\run	0	packages: sljit; SLJIT: a call of C of a method that the product does not reach, and one under a cast, have their wrappers; the interpreter reads the reached ones as before
+sljit_bool	sljit_bool.lm2	SljitBool\run	0	packages: sljit; SLJIT: bool as a place, an input, a result, an element and an operand; a conversion to it asks whether the value is 0, C and machine code alike

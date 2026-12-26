@@ -1,0 +1,3 @@
+independent_own	independent_own.lm2	Probe\run	3	independent: a root keeps its own fields (s1675/01a)
+independent_outer	independent_outer.lm2	Probe\run	refused:11 the name is not reached from inside `independent`	independent: the outer name is removed with the link (s1675/01b, LMX_semantics :1680)
+independent_c	independent_c.lm2	Probe\run	4	independent: a function of C from inside

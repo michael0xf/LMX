@@ -1,0 +1,13 @@
+Box:
+    independent: Part:
+        n :int 3
+        return: int
+        two:
+            return: n
+        read:
+            return: two() + 1
+Probe:
+    return: int
+    run:
+        Box\independent\Part\n := 5
+        return: Box\independent\Part\read()

@@ -157,6 +157,74 @@ for f, under, text, nth in downs:
     assert n == 1, (f, text)
     L[i] = new
     files[f] = '\n'.join(L)
+# «is this the root?» (`x\\parent = 0`): a cut root has parent 0 and is no root, so these ask written_in too (where a method holds an arena). Loops are
+# left: their bodies step by parent
+roots = 0
+skipped = []
+for f in ('walk', 'interpreter', 'unit', 'tool', 'builder', 'catalogue'):
+    L = get(f).split('\n')
+    for i, t in enumerate(L):
+        u = t.strip()
+        if u.startswith('#') or u.startswith('while:') or not (u.startswith(('if:', 'return:')) or ' := ' in u):
+            continue
+        if not re.search(r'(?<![\w\\])[A-Za-z_][\w\\]*?\\parent (?:!?=) 0\b', t):
+            continue
+        try:
+            a = arena_of(L, i)
+        except (SystemExit, StopIteration):
+            skipped.append((f, i + 1))
+            continue
+        L[i], k = re.subn(r'(?<![\w\\])([A-Za-z_][\w\\]*?)\\parent( !?= 0\b)', lambda m: 'Modifiers\\arena_node_to_ref_lmx\\written_in(%s %s)%s' % (a, m.group(1), m.group(2)), t)
+        roots += k
+    files[f] = '\n'.join(L)
+print('root tests', roots, 'no arena', len(skipped), skipped[:12])
+# the path a product takes from the current group to the owner of a place (walk, `based`): where each stands, the written places, not the lexical parents
+def climbed(old, new):
+    sub('walk', old, new)
+w = 'Modifiers\\arena_node_to_ref_lmx\\written_in(state\\arena %s)'
+climbed('''                while: common != 0 && common\\parent != 0
+''', '''                while: common != 0 && %s != 0
+''' % (w % 'common'))
+climbed('''                        held := held\\parent
+                    if: held = common
+                        break
+                    common := common\\parent
+''', '''                        held := %s
+                    if: held = common
+                        break
+                    common := %s
+''' % (w % 'held', w % 'common'))
+climbed('''                        inside := inside\\parent
+''', '''                        inside := %s
+''' % (w % 'inside'))
+climbed('''                while: above != 0 && above\\parent != 0
+                    level := level + 1U
+                    above := above\\parent
+                skip@ := level
+''', '''                while: above != 0 && %s != 0
+                    level := level + 1U
+                    above := %s
+                skip@ := level
+''' % (w % 'above', w % 'above'))
+# the number of a node in the one it is written in, along a climb from an owner: the written places
+w2 = 'Modifiers\\arena_node_to_ref_lmx\\written_in(%s %s)'
+s0 = get('walk').split('\n')
+done_positions = 0
+for i, t in enumerate(s0):
+    m = re.search(r'Records\\arena_list_child_to_size_t\\position\((arena|state\\arena) (child|inner)\\parent \2\)', t)
+    if not m:
+        continue
+    a, v = m.group(1), m.group(2)
+    s0[i] = t.replace('%s\\parent %s)' % (v, v), '%s %s)' % (w2 % (a, v), v)).replace('state child\\parent Records', 'state %s Records' % (w2 % (a, v)))
+    done_positions += 1
+    for k in range(i - 1, i - 8, -1):
+        if s0[k].strip() == 'child := child\\parent':
+            s0[k] = s0[k].replace('child\\parent', w2 % (a, 'child'))
+            break
+    if i + 1 < len(s0) and s0[i + 1].strip() == 'step_holder := child\\parent':
+        s0[i + 1] = s0[i + 1].replace('child\\parent', w2 % (a, 'child'))
+files['walk'] = '\n'.join(s0)
+assert done_positions == 4, done_positions
 for f, s in files.items():
     open(os.path.join(folder, f + '.lm2'), 'w', encoding='utf-8', newline='').write(s)
 print('step 2 over', sorted(files))

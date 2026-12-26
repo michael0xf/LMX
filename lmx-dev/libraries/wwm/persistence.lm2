@@ -1,0 +1,124 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Storage is chosen by the application. The replay input contains only
+# local operations. In particular the router must never replay a relay.
+MixJournal:
+    import: @layout
+    import: @MixDirectory
+    import: @MixData
+    AppendRecord:
+        text :@char
+        return: int
+    ReadRecord:
+        return: @char
+    RecordWriter :: @AppendRecord
+    RecordReader :: @ReadRecord
+    State:
+        writer :@ 0
+        reader :@ 0
+        rows :int 0
+        replay :int 0
+    ---
+    setup:
+        writer :@RecordWriter
+        reader :@RecordReader
+        rows :int
+        set:
+            State\writer := (cast: (@) writer)
+            State\reader := (cast: (@) reader)
+            State\rows := rows
+    request:
+        op :@char
+        return: int
+        changes:
+            return: c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
+    reply:
+        job :@Job
+        result :@c.cJSON
+        return: @char
+        local:
+            if: State\writer != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
+                op :@char MixWire.string\read((cast: (@c.cJSON) job\parameters) "op")
+                if: op != 0 && request\changes(op)
+                    job\recorded := 1
+            return: MixWire.local\reply(job\id result)
+    record:
+        s :@Service
+        job :@Job
+        result :@char
+        return: int
+        save:
+            if: job\recorded = 0 || State\replay
+                return: 1
+            row :@c.cJSON c.cJSON_CreateObject()
+            if: row = 0
+                return: 0
+            ok :int 0
+            args :@c.cJSON c.cJSON_Duplicate((cast: (@c.cJSON) job\parameters) 1)
+            if: args != 0 && c.cJSON_AddItemToObject(row "params" args) != 0
+                if: c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddStringToObject(row "peer" s\peer) != 0 && c.cJSON_AddStringToObject(row "id" job\id) != 0 && c.cJSON_AddStringToObject(row "input" job\input) != 0 && c.cJSON_AddStringToObject(row "result" result) != 0
+                    payload :@char c.cJSON_PrintUnformatted(row)
+                    if: payload != 0
+                        writer :@RecordWriter (cast: (@RecordWriter) State\writer)
+                        ok := writer(payload)
+                        c.cJSON_free(payload)
+            else:
+                c.cJSON_Delete(args)
+            c.cJSON_Delete(row)
+            return: ok
+    row:
+        s :@Service
+        item :@c.cJSON
+        return: int
+        apply:
+            owner :@char MixWire.string\read(item "owner")
+            peer :@char MixWire.string\read(item "peer")
+            id :@char MixWire.string\read(item "id")
+            input :@char MixWire.string\read(item "input")
+            expected :@char MixWire.string\read(item "result")
+            args :@c.cJSON MixWire.field\get(item "params")
+            op :@char MixWire.string\read(args "op")
+            if: owner = 0 || c.strcmp(owner s\name) != 0 || peer = 0 || id = 0 || input = 0 || expected = 0 || op = 0 || request\changes(op) = 0
+                return: 0
+            job :@Job (cast: (@Job) s\job)
+            s\peer := peer
+            if: c.strcmp(peer s\name) = 0
+                s\peer := s\name
+            job\id := id
+            job\input := input
+            job\parameters := (cast: (@) args)
+            reply :@char MixRoute.request\serve(s job)
+            job\id := 0
+            job\input := 0
+            job\parameters := 0
+            s\peer := 0
+            ok :int job\recorded && reply != 0 && c.strcmp(reply expected) = 0
+            c.free(reply)
+            return: ok
+    restore:
+        s :@Service
+        return: int
+        load:
+            if: State\reader = 0
+                return: 1
+            if: s\parent != 0 || State\writer = 0 || State\rows < 0 || State\rows > 4096
+                return: 0
+            reader :@RecordReader (cast: (@RecordReader) State\reader)
+            State\replay := 1
+            i :int 0
+            while: i < State\rows
+                text :@char reader()
+                if: text = 0
+                    return: 0
+                item :@c.cJSON MessageValues.raw\object(text)
+                c.free(text)
+                ok :int item != 0 && row\apply(s item)
+                c.cJSON_Delete(item)
+                if: ok = 0
+                    return: 0
+                i += 1
+            State\replay := 0
+            return: 1

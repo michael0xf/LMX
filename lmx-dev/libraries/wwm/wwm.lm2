@@ -107,6 +107,9 @@ wwm:
             MapDocumentMessage\saved\entry := (cast: (@) s)
             if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run((cast: (@) s) 0) = 0
                 return: 3
+            if: MixJournal.restore\load(s) = 0
+                c.fputs("Cannot restore the Mix root journal.\n" c.stderr)
+                return: 6
             http.Request\maximum := 139264
             status :int 0
             port :int http.endpoint\listen(s\ip, s\port, @(MixExchange.client\handle), (cast: (@) s))

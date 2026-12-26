@@ -1,0 +1,2 @@
+array_default_given	../programs/array_default_given.lm2	Probe\run	50	a given Array argument leaves its default uncomputed
+array_default_omitted	../programs/array_default_omitted.lm2	Probe\run	11	an omitted Array input takes its default, computed once

@@ -1,0 +1,17 @@
+# array_default_given.lm2 (coder, 26 December 2026): the default of an Array input is not computed where an argument is given (LMX_semantics :2000); cloud-fable-3
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Take:
+    xs :[2]int [Count\next() 2]
+    return: int
+    first:
+        return: xs[0]
+Probe:
+    return: int
+    run:
+        a :int Take\first([5 6])
+        return: a * 10 + Count\n

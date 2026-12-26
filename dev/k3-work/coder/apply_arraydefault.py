@@ -41,3 +41,18 @@ edit('walk.lm2',[('''                square :@@ state\\array_square
                     made :int Walk\\state_slot_indent_text_to_int\\array_local(state input_cell indent text)
 ''')])
 print('applied arraydefault')
+# the programs and the rows
+HERE=pathlib.Path(__file__).resolve().parent
+TESTS=TREE/'lmx-dev/kernel-3/tests'
+rows=[r for r in (HERE/'arraydefault-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
+for r in rows:
+    f=r.split('\t')[1]
+    src=HERE/'kernel-3'/f[3:] if f.startswith('../') else HERE/'kernel-3/tests'/f
+    (TESTS/f).write_bytes(src.read_bytes().replace(b'\r\n',b'\n'))
+q=TREE/'tools/lmx_dev/acceptance_cases.tsv'
+b=q.read_bytes(); nl='\r\n' if b'\r\n' in b else '\n'
+lines=b.decode('utf-8').replace('\r\n','\n').rstrip('\n').split('\n')
+have={l.split('\t')[0] for l in lines}
+lines+=[r for r in rows if r.split('\t')[0] not in have]
+q.write_bytes((nl.join(lines)+nl).encode('utf-8'))
+print('arraydefault rows written')

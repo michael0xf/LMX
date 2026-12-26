@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · 3d3d0ee21 · О2 · Общий кадр Commander и сравнение по ячейкам
+
+`3d3d0ee212a53f14840d29553b2d36b805e81572` · [Проверка кадра](../../../docs/com.mtk.map/lmx_commander/native/CHECKS.md#сравнение-кадра-с-терминалом) включается через LMX_COMPARE_FRAME=1. Обеим сборкам доступна одна сетка с собственной памятью текста, отрезками, цветами, шириной и курсором. Второй экземпляр libvterm независимо разбирает байты терминального вывода и сверяет ячейки с кадром перед отправкой следующего события.
+
+Linux x86-64, Tool 218, TinyCC. Прошли 20 сценариев PTY со сравнением всех выведенных кадров и отдельно восемь проверок L2, где экрана нет. В проверке api доступны FIFO и PTY, AF_UNIX здесь пропущен. Устранено слияние цветных подписей в истории. Исправлен запуск L2 из каталога проверки. В обычной сборке Linux программа и граф вместе 4 212 096 байт против 4 212 618 до изменения, без SDL. Терминальная Windows x64 собрана, на Windows и macOS не запускала.
+
 ## [Astra-1] · Е · Текст, списки, Regex, пилот partial и очередь по книгам
 
 [Карта 228 вариантов](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/coverage/variants.tsv) · [книги, адаптеры и 3 предложения](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/coverage/README.md) · [числа и текст](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/text/README.md) · [списки](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/lists/README.md) · [Regex](../../../docs/spec/patterns/LMX_Fn_Receivers/validation/regex/README.md)

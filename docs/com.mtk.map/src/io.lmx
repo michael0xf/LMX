@@ -25,13 +25,11 @@ MapSavedItem:
     beginBias :int 0
     endBias :int 1
 
-MapSavedDocument:
-    format :int 2
-    revision :int 0
-    body :@ 0
-    items :@ 0
-    scopes :@ 0
-    anchors :@ 0
+MapSavedItemKind:
+    row :@MapSavedItem
+    return: int
+    valid:
+        return: row\kind >= 1 && row\kind <= 4 && row\valueKind >= 0 && row\valueKind <= 2
 
 MapSavedLinkStep:
     mode :int 0
@@ -39,7 +37,7 @@ MapSavedLinkStep:
 
 MapSnapshotValue:
     item :@
-    row :@
+    row :@MapSavedItem
     save:
         throws: copy(@MapThrows)
         row\valueKind := item\valueKind
@@ -69,7 +67,7 @@ MapSnapshotItem:
     return: @
     save:
         throws: copy(@MapThrows)
-        row :@ (merge(@MapSavedItem, ()))
+        row :@MapSavedItem (merge(@MapSavedItem, ()))
         row\id := item\id
         row\ownerId := ownerId
         row\kind := item\kind
@@ -88,7 +86,7 @@ MapSnapshotItem:
         return: row
 
 MapSnapshotExport:
-    document :@
+    document :@MapDocumentModel
     begin :int 0
     end :int
     keepEnd :int 1
@@ -97,7 +95,7 @@ MapSnapshotExport:
         throws: copy(@MapThrows)
         if: begin < 0 || end < begin || end > MapTree\length(document)
             throw: MapFailure("snapshot range")
-        result :@ (merge(@MapSavedDocument, ()))
+        result :@MapSavedDocument (merge(@MapSavedDocument, ()))
         result\revision := document\revision
         result\body := MapVector\create()
         result\items := MapVector\create()
@@ -150,8 +148,8 @@ MapSnapshotResolve:
         return: MapVectorGet\get(values at)
 
 MapSnapshotValidate:
-    snapshot :@
-    externalItems :@ MapNil
+    snapshot :@MapSavedDocument
+    externalItems :@MapTableModel MapNil
     return: int
     validate:
         throws: copy(@MapThrows)
@@ -183,7 +181,7 @@ MapSnapshotValidate:
         i := 0
         while: i < MapVector\size(snapshot\anchors)
             row :@ MapVector\get(snapshot\anchors, i)
-            if: row\position < 0 || row\position > MapVector\size(snapshot\body) || row\role < 1 || row\role > 3
+            if: MapSavedAnchorAt\valid(row MapVector\size(snapshot\body)) = 0
                 throw: MapFailure("snapshot anchor range/role")
             if: row\id <= 0 || MapTable\getInt(ids, row\id) != MapNil
                 throw: MapFailure("invalid/duplicate snapshot anchor")
@@ -219,7 +217,7 @@ MapSnapshotValidate:
             row :@ MapVector\get(snapshot\items, i)
             if: row\scopeId != 0 && MapTable\getInt(ids, row\scopeId) = MapNil
                 throw: MapFailure("snapshot item scope")
-            if: row\kind < 1 || row\kind > 4 || row\valueKind < 0 || row\valueKind > 2
+            if: MapSavedItemKind\valid(row) = 0
                 throw: MapFailure("snapshot item kind")
             if: row\kind != 1 && MapTable\getInt(ids, row\ownerId) = MapNil
                 throw: MapFailure("snapshot attribute owner")
@@ -293,10 +291,10 @@ MapSnapshotValidate:
         return: 1
 
 MapSnapshotImport:
-    document :@
+    document :@MapDocumentModel
     position :int
-    snapshot :@
-    externalItems :@ MapNil
+    snapshot :@MapSavedDocument
+    externalItems :@MapTableModel MapNil
     return: @
     import:
         throws: copy(@MapThrows)
@@ -373,7 +371,7 @@ MapSnapshotImport:
 
 MapIOWrite:
     files :@MapFilePort
-    document :@
+    document :@MapDocumentModel
     path :[]char
     write:
         throws: copy(@MapThrows)
@@ -382,7 +380,7 @@ MapIOWrite:
 
 MapIORead:
     files :@MapFilePort
-    document :@
+    document :@MapDocumentModel
     path :[]char
     position :int 0
     return: @
@@ -392,13 +390,13 @@ MapIORead:
         return: MapSnapshotImport\import(document, position, snapshot)
 
 MapLegacyReaderModel:
-    document :@ 0
-    cursor :@ 0
-    opened :@ 0
+    document :@MapDocumentModel 0
+    cursor :@MapCursorModel 0
+    opened :@[]@ 0
     root :@ MapNil
 
 MapLegacyReaderStart:
-    document :@
+    document :@MapDocumentModel
     position :int 0
     return: @
     start:
@@ -410,9 +408,9 @@ MapLegacyReaderStart:
         return: reader
 
 MapLegacyReaderBegin:
-    reader :@
+    reader :@MapLegacyReaderModel
     name :[]char
-    attributes :@
+    attributes :@[]@
     return: @
     begin:
         throws: copy(@MapThrows)
@@ -429,7 +427,7 @@ MapLegacyReaderBegin:
         return: tag
 
 MapLegacyReaderEnd:
-    reader :@
+    reader :@MapLegacyReaderModel
     name :[]char
     return: @
     end:
@@ -448,7 +446,7 @@ MapLegacyReaderEnd:
         throw: MapFailure("unmatched legacy closing name")
 
 MapLegacyReaderText:
-    reader :@
+    reader :@MapLegacyReaderModel
     text :[]char
     return: int
     text:
@@ -462,7 +460,7 @@ MapLegacyReaderText:
         return: i
 
 MapLegacyReaderFinish:
-    reader :@
+    reader :@MapLegacyReaderModel
     return: @
     finish:
         throws: copy(@MapThrows)
@@ -492,7 +490,7 @@ MapReader:
 # Optional legacy property-line adapter. JSON syntax is admitted by one explicit
 # caller-supplied decode method; this module does not invent a second JSON/LMX parser.
 MapLegacyProperties:
-    reader :@
+    reader :@MapLegacyReaderModel
     text :[]char
     decodeJson :@ MapNil
     json :int 0

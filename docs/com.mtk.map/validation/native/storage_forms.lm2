@@ -33,6 +33,27 @@ MixStorageForms:
         short :[]@ [@MapItemModel]
         if: MixMissingIdentity\check(@ids @short 74) != 1
             return: 74
+        saved :@MapSavedItem @MapSavedItem
+        saved\kind := 0
+        while: saved\kind <= 5
+            saved\valueKind := -1
+            while: saved\valueKind <= 3
+                allowed :int (saved\kind != 0 && saved\kind != 5 && saved\valueKind != -1 && saved\valueKind != 3)
+                if: MapSavedItemKind\valid(saved) != allowed
+                    return: 90
+                saved\valueKind += 1
+            saved\kind += 1
+        anchor :@MapSavedAnchor @MapSavedAnchor
+        anchor\role := 0
+        while: anchor\role <= 4
+            anchor\position := -1
+            while: anchor\position <= 13
+                valid :int (anchor\role != 0 && anchor\role != 4 && anchor\position != -1 && anchor\position != 13)
+                if: MapSavedAnchorAt\valid(anchor 12) != valid
+                    return: 91
+                anchor\position += 1
+            anchor\role += 1
+        row :@MapCutRow @MapCutRow
         begin :int 0
         checked :int 0
         while: begin <= 12
@@ -54,6 +75,14 @@ MixStorageForms:
                         expected := -1
                     if: MapCutSide\side(begin end cut) != expected
                         return: 75
+                    row\right := -1
+                    mark :int (begin = end)
+                    if: MapCutCoordinates\set(row begin end cut mark) != (expected >= 0)
+                        return: 92
+                    if: row\right != expected
+                        return: 93
+                    if: expected >= 0 && (row\begin != begin || row\end != end || row\isMark != mark)
+                        return: 94
                     # Opposite snapshots must never duplicate a point.
                     before :int MapSavedRange\offset(begin end 0 cut 0)
                     after :int MapSavedRange\offset(begin end cut 12 1)

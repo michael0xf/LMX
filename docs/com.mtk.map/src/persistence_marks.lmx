@@ -17,6 +17,14 @@ MapSavedRange:
             return: -1
         return: first - begin
 
+MapSavedDocument:
+    format :int 2
+    revision :int 0
+    body :@ 0
+    items :@ 0
+    scopes :@ 0
+    anchors :@ 0
+
 MapSavedScope:
     id :int 0
     begin :int 0
@@ -62,9 +70,16 @@ MapSavedPair:
             return: role = 2 && mark\position <= position
         return: mark\role = 2 && role = 1 && position <= mark\position
 
+MapSavedAnchorAt:
+    row :@MapSavedAnchor
+    count :int
+    return: int
+    valid:
+        return: row\position >= 0 && row\position <= count && row\role >= 1 && row\role <= 3
+
 MapSaveScope:
-    snapshot :@
-    scope :@
+    snapshot :@MapSavedDocument
+    scope :@MapSpanModel
     base :int
     end :int
     add:
@@ -80,7 +95,7 @@ MapSaveScope:
         b :int MapCursor\position(scope\tail)
         if: a < base || b > end
             throw: MapFailure("snapshot crosses a child MIX scope")
-        row :@ (merge(@MapSavedScope, ()))
+        row :@MapSavedScope (merge(@MapSavedScope, ()))
         row\id := scope\id
         row\begin := a - base
         row\end := b - base
@@ -89,8 +104,8 @@ MapSaveScope:
         MapVector\push(snapshot\scopes, row)
 
 MapSaveAnchors:
-    document :@
-    snapshot :@
+    document :@MapDocumentModel
+    snapshot :@MapSavedDocument
     begin :int
     end :int
     keepEnd :int 1
@@ -102,7 +117,7 @@ MapSaveAnchors:
             position :int MapCursor\position(mark\cursor)
             offset :int MapSavedRange\offset(position position begin end keepEnd)
             if: offset >= 0
-                row :@ (merge(@MapSavedAnchor, ()))
+                row :@MapSavedAnchor (merge(@MapSavedAnchor, ()))
                 row\id := mark\id
                 row\position := offset
                 row\role := mark\role
@@ -136,10 +151,10 @@ MapSaveAnchors:
             i += 1
 
 MapRestoreScopes:
-    document :@
-    snapshot :@
+    document :@MapDocumentModel
+    snapshot :@MapSavedDocument
     position :int
-    mapping :@
+    mapping :@MapTableModel
     restore:
         throws: copy(@MapThrows)
         i :int 0
@@ -150,10 +165,10 @@ MapRestoreScopes:
             i += 1
 
 MapRestoreAnchors:
-    document :@
-    snapshot :@
+    document :@MapDocumentModel
+    snapshot :@MapSavedDocument
     position :int
-    mapping :@
+    mapping :@MapTableModel
     restore:
         throws: copy(@MapThrows)
         i :int 0

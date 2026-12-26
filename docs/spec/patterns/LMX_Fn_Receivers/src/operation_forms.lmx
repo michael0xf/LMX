@@ -38,12 +38,20 @@ FxPreparedRetryForms:
         prepared :@ FxRetryBuild\make(operation retryOn limit delay arguments)
         return: FxForms\make(prepared, @(FxOperatorTemplates\prefix))
 
-# One body. Ordinary calls and the registered suffix form receive automatic T;
-# the sole explicit input is value. The intrinsic remains unary.
+# Keep the intrinsic out of the lexical scope of the method named type.
+# Ordinary calls and the registered suffix share FxValueType and automatic T.
+FxTypeOf:
+    T :lmx
+    value :T
+    required: T value
+    return: lmx
+    descriptor:
+        return: type(value)
+
 FxValueType:
     T :lmx
     value :T
     required: T value
     return: lmx
     type:
-        return: type(value)
+        return: FxTypeOf\descriptor(value)

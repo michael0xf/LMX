@@ -27,7 +27,14 @@ def main():
     check(source.index('candidate != nil')<source.index('FxEqualFields\\equalFields(candidate label)'),'nil observed before string payload comparison')
     check('@FxMaybe: result := \\record' not in source and '@FxResult: result := \\record' not in source,'no unconditional container dereference')
     fold=definitions['FxFoldResult']
-    check(fold.index('input\\@\\reason')>fold.index('else:') and fold.count('FxApply\\apply')==1 and fold.index('input\\@\\value')>fold.index('if: input\\int\\ok'),'foldResult reads only the chosen payload and invokes one shared call')
+    success = fold.index(r'if: input\ok != 0')
+    branch = fold.index('else:', success)
+    call = fold.index(r'FxApply\apply')
+    check(success < fold.index(r'value := input\value') < branch <
+          fold.index(r'value := input\reason') < call and
+          fold.count(r'FxApply\apply') == 1 and fold.count(r'input\value') == 1 and
+          fold.count(r'input\reason') == 1,
+          'foldResult reads only the chosen payload and invokes one shared call')
     all_source='\n'.join(p.read_text() for p in (ROOT/'src').rglob('*.lmx'))
     known=set(re.findall(r'(?m)^(?:independent:\s*)?((?:Fx|Rx)\w+)\s*:',all_source))|{'FxKernel'}
     dependencies=set(re.findall(r'\b((?:Fx|Rx)\w+)(?=\\|@)',source))

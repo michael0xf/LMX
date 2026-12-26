@@ -44,7 +44,8 @@ def main():
             all(re.search(r'left :@@\w+\s+copy: FxBindOperandTail', body(name))
                 for name in ['FxMaybeBindOperand', 'FxResultBindOperand']), 'src/monadic_forms.lmx')
     require('type forms share the ordinary method and automatic T',
-            re.search(r'T :lmx\s+value :T\s+required: T value\s+return: lmx\s+type:\s+return: type\(value\)', body('FxValueType'))
+            re.search(r'T :lmx\s+value :T\s+required: T value\s+return: lmx\s+type:\s+return: FxTypeOf\\descriptor\(value\)', body('FxValueType'))
+            and re.search(r'T :lmx\s+value :T\s+required: T value\s+return: lmx\s+descriptor:\s+return: type\(value\)', body('FxTypeOf'))
             and 'FxTypeOperand' not in roots, 'src/operation_forms.lmx')
     require('identity retains its actual generic type contract',
             re.search(r'T :lmx\s+arg :T\s+return: T\s+identity:\s+return: arg', body('FxIdentity')),

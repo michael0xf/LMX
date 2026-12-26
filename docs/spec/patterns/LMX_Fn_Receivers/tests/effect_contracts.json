@@ -321,7 +321,7 @@
   "FxArrayRevisionDynamicResize\\run": {
     "names": [],
     "external_copies": [
-      "sys\\resize\\throws"
+      "sys.resize\\throws"
     ]
   },
   "FxArrayRevisionFixedReplaceRange\\run": [
@@ -354,6 +354,7 @@
     "SequenceStep"
   ],
   "FxAsOperand\\asOperand": [
+    "FxArity",
     "FxIndex",
     "FxKernelFailure",
     "FxTypeToken",
@@ -664,6 +665,7 @@
     "SequenceSize"
   ],
   "FxForms\\make": [
+    "FxArity",
     "FxIndex",
     "FxKernelFailure",
     "FxTypeToken",
@@ -1198,6 +1200,22 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
+  "FxPreparedPipeForms\\make": [
+    "FxArity",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
+  "FxPreparedRetryForms\\make": [
+    "FxArity",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
   "FxProcedureTarget\\run": [
     "FxArity",
     "FxIndex",
@@ -1263,6 +1281,14 @@
     "SequenceSize"
   ],
   "FxRecover\\recover": [
+    "FxArity",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
+  "FxRegisterOperator\\register": [
     "FxArity",
     "FxIndex",
     "FxKernelFailure",

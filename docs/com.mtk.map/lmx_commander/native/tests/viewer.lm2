@@ -1,0 +1,61 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+ViewerCheck:
+    start:
+        return: int
+        run:
+            src :@char "Left/Я {тест} 100%.txt"
+            dst :@char "Right/Я {тест} 100%.txt"
+            data :[512]char
+            n :int c.sprintf(@data[0] "TEST test\r\n\n")
+            i :int 0
+            while: i < 30
+                n += c.sprintf(@data[n] "ряд %d\n" i)
+                i += 1
+            if: Panels.test\prepare() = 0 || Panels.file\put(src @data[0]) = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "Я {тест} 100%.txt")
+            check.window\resize(96 11)
+            check.screen\step("" "Я {тест} 100%.txt")
+            check.screen\step("\033[B\033OR" "TEST test")
+            check.line\has(0 "/demo/Left")
+            check.line\lacks(0 "/demo/Right")
+            check.line\has(5 "    2")
+            check.line\lacks(5 "ряд")
+            check.screen\step("\007test\r" "1:1 ")
+            check.screen\step("\007\007" "1:6 ")
+            check.screen\step("\016" "1:1 ")
+            check.screen\step("\020" "1:6 ")
+            check.screen\step("\007\r" "1:1 ")
+            check.screen\step("\007\033[A" "1:6 ")
+            check.screen\step("\004" "1:6 ")
+            check.line\has(4 "ряд 2")
+            check.screen\step("\033[6~" "1:6 ")
+            check.line\has(4 "ряд 8")
+            check.screen\step("\033[<65;55;5M" "1:6 ")
+            check.line\has(4 "ряд 11")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033OR" "1:6 ")
+            check.line\has(4 "ряд 11")
+            check.screen\step("\007РяД 22\r" "25:1 ")
+            check.screen\step("\033OS" "Edit  ")
+            check.line\has(0 "25:1 ")
+            check.line\has(0 "ряд 22")
+            check.screen\step("\033[F!" "ряд 22!")
+            if: Panels.file\same(src @data[0]) = 0
+                PseudoTerminal.failure\report("Unsaved edit reached disk" src)
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("Y" "/demo/Right")
+            check.screen\step("\033[2~\033[15~" "Group  COPY")
+            if: check.terminal\failed() = 0 && (c.rename(src "before") != 0 || Panels.file\put(src "changed") = 0)
+                PseudoTerminal.failure\report("Cannot replace the selected file" src)
+            check.screen\step("Y" "Stale plan")
+            if: c.access(dst c.F_OK) = 0
+                PseudoTerminal.failure\report("Stale copy reached disk" dst)
+            check.screen\step("\033[15~" "Y Confirm")
+            check.screen\step("Y" "Done")
+            if: check.terminal\failed() = 0 && Panels.file\same(dst "changed") = 0
+                PseudoTerminal.failure\report("The copy differs" dst)
+            return: check.terminal\close()

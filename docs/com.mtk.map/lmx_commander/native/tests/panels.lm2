@@ -1,0 +1,49 @@
+include: "<sys/stat.h>"
+include: "<errno.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<check_pty.h>"
+
+# The launcher supplies an absolute program path and a private, empty directory.
+# Only the following variables are visible to the child.
+Panels:
+    test:
+        return: int
+        prepare:
+            work :@char c.getenv("CHECK_WORK")
+            if: work = 0 || c.chdir(work) != 0 || c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0
+                c.fputs("CHECK_WORK must be a fresh directory\n" c.stderr)
+                return: 0
+            return: 1
+        open:
+            home :[4096]char
+            c.strcpy(@home[0] "HOME=")
+            if: c.getcwd(@home[5] 4091U) = 0
+                c.perror("CHECK_WORK")
+                return: 0
+            env :@@char (cast: (@@char) c.calloc(8U sizeof(@)))
+            if: env = 0
+                return: 0
+            env[0] := @home[0]
+            env[1] := "PATH=/usr/bin:/bin"
+            env[2] := "TERM=xterm-256color"
+            env[3] := c.CHECK_LANG
+            env[4] := "LESSHISTFILE=-"
+            env[5] := "LMX_LEFT=Left"
+            env[6] := "LMX_RIGHT=Right"
+            pid :int PseudoTerminal.child\connect(c.getenv("CHECK_EXE") env)
+            if: pid < 0
+                PseudoTerminal.failure\report("Cannot start Commander, check the absolute path CHECK_EXE" c.strerror(c.errno))
+                check.terminal\close()
+            c.free(env)
+            return: pid > 0
+    file:
+        path :@char
+        data :@char
+        return: int
+        put:
+            return: check.file\write(path data c.strlen(data))
+        same:
+            return: check.file\same(path data c.strlen(data))

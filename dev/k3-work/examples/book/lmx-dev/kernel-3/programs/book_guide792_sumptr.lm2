@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# book_guide792_sumptr: html/LMX_semantics_guide.en.md:783, the answer of the text is 55
+SumSignature :: (int: a b; return: int)
+
+SumContext:
+    int: lhs rhs
+    return: int
+    sum:
+        return: lhs + rhs
+
+sumPtr :@SumSignature @(SumContext\sum)
+BOOK_GUIDE792_SUMPTR:
+    return: int
+    run:
+        first :int sumPtr(b := 3, a := 2)
+        second :int SumContext\sum(rhs := 3, lhs := 2)
+        return: first * 10 + second

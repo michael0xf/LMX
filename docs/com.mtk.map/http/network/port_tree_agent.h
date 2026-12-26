@@ -7,15 +7,56 @@
 
 #define LMX_AGENT_SETTINGS(X) \
     X("LMX_MIX_IP", "LMX_MIX_IP") \
-    X("LMX_MIX_PORT", "LMX_MIX_PORT") \
     X("LMX_TREE_AGENT_KEYS", "LMX_MIX_KEYS") \
+    X("LMX_MIX_PORT", "LMX_MIX_PORT") \
+    X("LMX_TREE_AGENT_CHANNEL", "LMX_TREE_CHANNEL") \
     X("LMX_TREE_IP", "LMX_TREE_IP") \
-    X("LMX_TREE_PORT", "LMX_TREE_PORT") \
-    X("LMX_TREE_TOKEN", "LMX_TREE_TOKEN")
+    X("LMX_TREE_PORT", "LMX_TREE_PORT")
+
+#define LMX_AGENT_LOCAL_SETTINGS(X) \
+    X("LMX_TREE_TOKEN", "LMX_TREE_TOKEN") \
+    X("LMX_WWM_LOCAL", "LMX_WWM_LOCAL")
 
 #if defined(_WIN32)
 #include <windows.h>
 #include <wchar.h>
+
+/* An agent has its own channel or uses the explicit loopback mode.
+   Do not pass a bearer fallback when the owner or agent uses a channel.
+   Compare directory identities so aliases cannot reuse the owner's keys. */
+static int lmx_agent_channel(void) {
+    const WCHAR *names[]={L"LMX_TREE_AGENT_CHANNEL", L"LMX_TREE_CHANNEL"};
+    BY_HANDLE_FILE_INFORMATION info[2];
+    int i;
+    for (i=0;i<2;i++) {
+        DWORD size=GetEnvironmentVariableW(names[i],NULL,0);
+        WCHAR *path;
+        HANDLE dir;
+        BOOL ok;
+        if (!size) {
+            if (GetLastError()!=ERROR_ENVVAR_NOT_FOUND) return -1;
+            if (i) return 1;
+            if (GetEnvironmentVariableW(names[1],NULL,0) ||
+                GetLastError()!=ERROR_ENVVAR_NOT_FOUND) return -1;
+            return 0;
+        }
+        if (size<2 || size>32767) return -1;
+        path=malloc(size*sizeof(WCHAR));
+        if (!path) return -1;
+        dir=INVALID_HANDLE_VALUE;
+        if (GetEnvironmentVariableW(names[i],path,size)==size-1)
+            dir=CreateFileW(path,FILE_READ_ATTRIBUTES,FILE_SHARE_READ|FILE_SHARE_WRITE|
+                            FILE_SHARE_DELETE,NULL,OPEN_EXISTING,FILE_FLAG_BACKUP_SEMANTICS,NULL);
+        free(path);
+        if (dir==INVALID_HANDLE_VALUE) return -1;
+        ok=GetFileInformationByHandle(dir,&info[i]);
+        CloseHandle(dir);
+        if (!ok || !(info[i].dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)) return -1;
+    }
+    return info[0].dwVolumeSerialNumber==info[1].dwVolumeSerialNumber &&
+           info[0].nFileIndexHigh==info[1].nFileIndexHigh &&
+           info[0].nFileIndexLow==info[1].nFileIndexLow ? -1 : 1;
+}
 
 static HANDLE lmx_agent_job;
 static void lmx_agent_stop(void) {
@@ -56,8 +97,10 @@ static int lmx_agent_start(void) {
     DWORD length=GetEnvironmentVariableW(L"LMX_TREE_AGENT",NULL,0);
     SIZE_T bytes=0;
     size_t at=0, size, prefix;
-    int initialized=0, ok=0;
+    int initialized=0, ok=0, channel;
     if (!length) return GetLastError()==ERROR_ENVVAR_NOT_FOUND;
+    channel=lmx_agent_channel();
+    if (channel<0) return 0;
     if (length>32764 || !init || !update || !drop || !job || !configure || !assign) return 0;
     path=calloc(length,sizeof(WCHAR));
     line=calloc(length+2,sizeof(WCHAR));
@@ -74,6 +117,9 @@ static int lmx_agent_start(void) {
         if(size>=32767-at) goto done; \
         at+=size;
     LMX_AGENT_SETTINGS(LMX_EXPORT)
+    if (!channel) {
+        LMX_AGENT_LOCAL_SETTINGS(LMX_EXPORT)
+    }
     #undef LMX_EXPORT
     const WCHAR mode[]=L"LMX_TREE_MODE=agent";
     /* Insert the mode before LMX_TREE_PORT in the sorted Windows block. */
@@ -136,9 +182,21 @@ done:
 #else
 #include <unistd.h>
 #include <signal.h>
+#include <sys/stat.h>
 #if defined(__linux__)
 #include <sys/prctl.h>
 #endif
+static int lmx_agent_channel(void) {
+    const char *owner=getenv("LMX_TREE_CHANNEL");
+    const char *agent=getenv("LMX_TREE_AGENT_CHANNEL");
+    struct stat a,b;
+    if (!agent) return owner ? -1 : 0;
+    if (stat(agent,&a)!=0 || !S_ISDIR(a.st_mode)) return -1;
+    if (!owner) return 1;
+    if (stat(owner,&b)!=0 || !S_ISDIR(b.st_mode)) return -1;
+    return a.st_dev==b.st_dev && a.st_ino==b.st_ino ? -1 : 1;
+}
+
 static pid_t lmx_agent_pid;
 static void lmx_agent_stop(void) {
     if (lmx_agent_pid>0) kill(lmx_agent_pid,SIGTERM);
@@ -147,11 +205,17 @@ static void lmx_agent_stop(void) {
 static int lmx_agent_start(void) {
     char *exe=getenv("LMX_TREE_AGENT");
     char *args[]={exe,NULL};
-    char *env[8]={"LMX_TREE_MODE=agent"};
+    #define LMX_COUNT(from,to) +1
+    char *env[2 LMX_AGENT_SETTINGS(LMX_COUNT) LMX_AGENT_LOCAL_SETTINGS(LMX_COUNT)]
+        ={"LMX_TREE_MODE=agent"};
+    #undef LMX_COUNT
+    int channel;
     size_t n=1;
     pid_t parent=getpid();
     pid_t child;
     if (!exe) return 1;
+    channel=lmx_agent_channel();
+    if (channel<0) return 0;
     if (exe[0]!='/' || access(exe,X_OK)!=0) return 0;
     /* Only the endpoint configuration and the agent's own identity are
        passed to execve. New owner settings cannot leak by default. */
@@ -165,6 +229,9 @@ static int lmx_agent_start(void) {
         } \
     } while (0);
     LMX_AGENT_SETTINGS(LMX_EXPORT)
+    if (!channel) {
+        LMX_AGENT_LOCAL_SETTINGS(LMX_EXPORT)
+    }
     #undef LMX_EXPORT
     /* Keep the child waitable until owner exit. Its PID cannot be reused. */
     if (atexit(lmx_agent_stop)!=0) goto fail;
@@ -186,4 +253,5 @@ fail:
 #endif
 
 #undef LMX_AGENT_SETTINGS
+#undef LMX_AGENT_LOCAL_SETTINGS
 #endif

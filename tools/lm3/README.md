@@ -32,6 +32,10 @@ The build exports the matching sources and JSON definitions to a temporary direc
 into the win32 C). Run it in WSL through `tools/lmx_dev/room_wsl.sh` (it waits for free memory). The build writes two files: `OUT`, the product, and the text
 of its program, `OUT.lmx` (for a win32 product `NAME.exe` the text is `NAME.lmx`: the product looks for its name without the extension). Keep them together. Then `sh tools/lm3/check.sh OUT` checks a constant result, a refusal, a missing script and a C call.
 
+**Run long checks from the Linux disk.** A check that reads many files (the document checks) runs on a tree in WSL's own file system, not
+under `/mnt/c`: the whole document check took 2672 s under `/mnt/c` and 283-308 s on the Linux disk (speed, 26 December, a runner built by
+gcc -O1, load about 14).
+
 ## Start a script
 
 The product reads standard input, one word per line: first the path of the script, then the script's own arguments in order.

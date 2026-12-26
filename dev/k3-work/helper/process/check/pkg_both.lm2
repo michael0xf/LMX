@@ -1,0 +1,40 @@
+include: "<stdio.h>"
+Args:
+    "/tmp/process-check/process_child"
+    "both"
+    "4"
+    "6"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :[]char ""
+    err :[]char ""
+    reason :[]char ""
+Probe:
+    import: @layout
+    return: int
+    run:
+        rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 5000U limit := 0U result := @Result)
+        if: rc != 0
+            return: 2
+        if: Result\status != 1
+            return: 3
+        got :[]char ""
+        got := Result\out
+        if: length(got) != 4U
+            return: 4
+        if: (cast: (int) got[0]) != 111
+            return: 5
+        if: (cast: (int) got[3]) != 111
+            return: 6
+        gotErr :[]char ""
+        gotErr := Result\err
+        if: length(gotErr) != 6U
+            return: 7
+        if: (cast: (int) gotErr[0]) != 101
+            return: 8
+        if: (cast: (int) gotErr[5]) != 101
+            return: 9
+        return: 0

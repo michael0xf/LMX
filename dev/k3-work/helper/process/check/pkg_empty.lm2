@@ -1,0 +1,27 @@
+include: "<stdio.h>"
+Args:
+    "/tmp/process-check/process_child"
+    "exit"
+    "0"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :[]char ""
+    err :[]char ""
+    reason :[]char ""
+Probe:
+    import: @layout
+    return: int
+    run:
+        rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 5000U limit := 0U result := @Result)
+        if: rc != 0
+            return: 2
+        if: Result\status != 1
+            return: 3
+        if: length(Result\out) != 0U
+            return: 4
+        if: length(Result\err) != 0U
+            return: 5
+        return: 0

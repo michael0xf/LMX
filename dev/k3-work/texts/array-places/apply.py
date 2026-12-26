@@ -16,7 +16,7 @@ edit('walk.lm2',[(r'''                        # the TYPE's name is looked up fro
                         state\origin := up
                         typed_answer :int 0
                         if: Walk\state_slot_to_int_array\held(state state\want_cell) != 0
-                            typed_answer := LowerOut\text_word_to_int\add(text "@KernelLmx")
+                            typed_answer := LowerOut\text_word_to_int\add(text "KernelLmx")
                         else:
                             typed_answer := Walk\state_text_to_int\wanted_type(state text)
                         state\origin := 0
@@ -476,3 +476,164 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                     return: array_field
                 if: state\quoted != 0 && state\quoted = slot
 ''')])
+# NO COPY WHERE NOTHING WRITES. A call from outside the owner gets a copy of the owner's Array only where the program could change it while the call runs: where no text of the program stores into an element of
+# an Array of that name, takes its address or names it whole (but for `length(xs)`), the header of the graph itself is handed. Numbers only; asked once for a name in a walk of the unit
+edit('layout.lm2',[(r'''            # the words that were looked for in the whole graph''',r'''            # the names of Arrays asked whether the program only reads their elements, and the answers (kernel/walk.lm2 state_name_to_int_array)
+            read_names :@@, read_answers :@char, read_count :size_t, read_room :size_t
+            # the words that were looked for in the whole graph''')])
+edit('walk.lm2',[(r'''                Memory\address\free(state\sought_words)
+''',r'''                Memory\address\free(state\read_names)
+                Memory\address\free(state\read_answers)
+                Memory\address\free(state\sought_words)
+'''),
+(r'''        state_slot_to_int_array:
+''',r'''        state_slot_name_to_int_array:
+            state :@WalkState
+            slot :@@
+            name :@KernelLmx
+            return: int
+            # 1 where the finished Array of numbers at slot, a field that bears name, is only read by the program, element by element
+            read_only:
+                arena :@KernelArena state\arena
+                type :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                target :@KernelLmx (cast: (@KernelLmx) ((cast: (@KernelTypeFields) type\storage)\target)@)
+                if: name = 0 || target = 0 || Walk\arena_type_to_int\number(arena target) = 0 || state\method = 0
+                    return: 0
+                at :size_t 0U
+                while: at < state\read_count
+                    if: (cast: (@byte) state\read_names[at]) = (cast: (@byte) name)
+                        return: (cast: (int) state\read_answers[at])
+                    at := at + 1U
+                root :@KernelLmx state\method
+                while: root\parent != 0
+                    root := root\parent
+                bracket :@KernelLmx Walk\state_name_to_ref_lmx_array\bracketed(state name)
+                if: bracket = 0
+                    return: 0
+                answer :int 1
+                cells :@@ (cast: (@@) root\storage)
+                at := 0U
+                # the kernel's own texts name no field of the program
+                if: Walk\state_node_root_to_int\kernel_cell(state state\method) = 0
+                    at := arena\kernel_end
+                while: at < length(root) && answer != 0
+                    if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena) && Walk\arena_node_name_bracket_aimed_to_int\touched(arena (cast: (@KernelLmx) cells[at]) name bracket 0) != 0
+                        answer := 0
+                    at := at + 1U
+                if: state\read_count >= state\read_room
+                    room :size_t state\read_room * 2U + 16U
+                    names_made :@ Walk\address_size_to_ref\wider((cast: (@) state\read_names) state\read_count * sizeof(@) room * sizeof(@))
+                    if: names_made = 0
+                        return: 0
+                    state\read_names := (cast: (@@) names_made)
+                    answers_made :@ Walk\address_size_to_ref\wider((cast: (@) state\read_answers) state\read_count room)
+                    if: answers_made = 0
+                        return: 0
+                    state\read_answers := (cast: (@char) answers_made)
+                    state\read_room := room
+                state\read_names[state\read_count] := (cast: (@) name)
+                state\read_answers[state\read_count] := (cast: (char) answer)
+                state\read_count := state\read_count + 1U
+                return: answer
+        ---
+        state_name_to_ref_lmx_array:
+            state :@WalkState
+            name :@KernelLmx
+            return: @KernelLmx
+            # `xs[`, the head of an element of xs
+            bracketed:
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                made :@KernelLmx 0
+                if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) length(name)) = 0 && LowerOut\text_char_to_int\put(text '[') = 0
+                    made := Names\arena_bytes_count\intern(state\arena text\bytes text\used)
+                LowerOut\text_to_int\release(text)
+                return: made
+        ---
+        arena_node_name_bracket_aimed_to_int:
+            arena :@KernelArena
+            node :@KernelLmx
+            name :@KernelLmx
+            bracket :@KernelLmx
+            # 1 where node stands where a place is written or its address is taken
+            aimed :int
+            return: int
+            # 1 where the text at node may write the Array or hand it on: an element of it as such a place, or its name alone anywhere but under `length`
+            touched:
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && Printer\arena_name\composite(arena label) != 0
+                        # an occurrence, `(1)xs`: any mention counts
+                        if: Walk\arena_node_name_bracket_aimed_to_int\touched(arena label name bracket 1) != 0
+                            return: 1
+                    if: label = name && kind = Printer\field\atom
+                        return: 1
+                    if: label = bracket && aimed != 0
+                        return: 1
+                    child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: child = 0 || kind = Printer\field\atom || Records\value\type_of((cast: (@byte) child)) != Types\arena_to_ref_lmx\structure(arena)
+                        at := at + 1U
+                        continue
+                    below :int 0
+                    if: kind = Printer\field\group || (label != 0 && Printer\arena_name\composite(arena label) = 0 && Printer\arena_name_word\equals(arena label "\\") != 0)
+                        below := aimed
+                    if: label != 0 && Printer\arena_name\composite(arena label) = 0 && kind = Printer\field\frame && length(child) != 0U
+                        if: Printer\arena_name_word\equals(arena label "length") != 0 && length(child) = 1U && Printer\arena_place\field(arena (cast: (@@) child\storage)) = Printer\field\atom
+                            at := at + 1U
+                            continue
+                        if: Walk\lmx_text_to_int\among(label "@ var@ ++ --") != 0
+                            below := 1
+                        if: Walk\lmx_text_to_int\among(label ":= += -= *= /= %= &= |= ^= <<= >>= **=") != 0
+                            first :@@ (cast: (@@) child\storage)
+                            first_label :@KernelLmx Names\arena_slot\lookup(arena first)
+                            if: first_label = bracket || first_label = name
+                                return: 1
+                            if: Printer\arena_place\field(arena first) != Printer\field\atom && first@ != 0 && Records\value\type_of((cast: (@byte) first@)) = Types\arena_to_ref_lmx\structure(arena)
+                                if: Walk\arena_node_name_bracket_aimed_to_int\touched(arena (cast: (@KernelLmx) first@) name bracket 1) != 0
+                                    return: 1
+                    if: Walk\arena_node_name_bracket_aimed_to_int\touched(arena child name bracket below) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        state_slot_to_int_array:
+'''),
+(r'''                state\want_name := name
+                state\callee := copy_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "((cast: (@KernelLmx) ") != 0
+                    return: 2
+''',r'''                state\want_name := name
+                state\callee := copy_call
+                its_own :int Walk\state_slot_name_to_int_array\read_only(state slot name)
+                if: its_own = 0 && Walk\state_slot_text_to_int\named_path(state 0 text) != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(text "((cast: (@KernelLmx) ") != 0
+                    return: 2
+'''),
+(r'''                    duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_source_to_ref_lmx")
+                    if: duplicate = 0
+                        return: 2
+                    state\callee := duplicate
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+''',r'''                    duplicate :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "duplicate_source_to_ref_lmx")
+                    if: duplicate = 0
+                        return: 2
+                    state\callee := duplicate
+                    if: Walk\state_slot_name_to_int_array\read_only(state place_cell place_name) = 0 && Walk\state_slot_text_to_int\named_path(state 0 text) != 0
+                        return: 2
+                    if: LowerOut\text_char_to_int\put(text '(') != 0
+''')])
+# the bare name of such an Array where its header is meant, `length(xs)`: the name the method has for it, no dereference of a place
+edit('walk.lm2',[(r'''                    if: steps != 0U && LowerOut\text_word_to_int\add(text "lm_") != 0
+                        return: 2
+                    # a formal of the method written by its declared name''',r'''                    if: steps != 0U && state\found != 0 && Walk\arena_type_to_int\array(arena state\found) != 0 && Walk\arena_type_to_int\pointer(arena state\found) = 0
+                        if: LowerOut\text_name_to_int\add(text state\wanted) != 0
+                            return: 2
+                        return: 0
+                    if: steps != 0U && LowerOut\text_word_to_int\add(text "lm_") != 0
+                        return: 2
+                    # a formal of the method written by its declared name''')])

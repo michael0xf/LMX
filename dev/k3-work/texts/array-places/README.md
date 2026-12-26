@@ -32,4 +32,9 @@ Asked the same programs, it had one fault: a store into the owner's Array by a m
 
 `S\xs[i]`, `(S\xs)[i]`, `p\xs[i]`, `(p\xs)[i]`, `(\xs)[i]`: one method (`state_slot_text_to_int_array\element`), asked for every node before its other writings; the header is read in the slot of the field, `((cast: (@T) ((cast: (@KernelLmx) read(S, k, ..)))\storage))[i]`, and the same text is read, stored into and addressed. Eight rows, all right by a kernel of one step. Kernel 221 wrote C that does not build for four of them.
 By words: an Array of several axes that is a field; an index of more than one number.
-Open: a method called from outside copies the owner's Array at each call, also where nothing writes it. For a large table that is read only this is dear (the rule of 10 %): to be left out where no text of the owner writes the Array or takes its address.
+
+## Step 4 (26 December): no copy where nothing writes, and `length(xs)`
+
+A call from outside gets a copy only where the program could change the Array while the call runs. `read_only` asks the whole program once for a name: no store into an element of an Array of that name, no address of one, the name alone nowhere but under `length`. Then the header of the graph is handed, and no memory is taken for the call. The question is by the NAME, so another Array of the same name that is written costs the copy, never the answer. In a unit of the program only its own cells are looked at. An interpreted text that changes the graph while compiled code of such a method runs is not seen by the question. The interpreter copies always.
+Found on the way: the hidden formal had one `@` too many (`KernelLmx **`, right only by the casts), and `length(xs)` in such a method fell at run; both mended.
+Twenty rows, all right by a kernel of one step.

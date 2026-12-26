@@ -1,14 +1,13 @@
-# the call inside leaves out an input, which is read in the graph of the prototype
+# the call inside leaves out an input: its place is read in the Structure the pointer holds
 ViewSiblingLeft:
     import: @layout
     Box:
-        n :int 5
         own:
             a :int
             b :int 4
             return: int
             plus:
-                return: a + b
+                return: a * 10 + b
         ---
         by:
             return: int
@@ -21,7 +20,7 @@ ViewSiblingLeft:
         return: int
         of:
             return: given\by\two()
-        ---
+    ---
     return: int
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -33,7 +32,12 @@ ViewSiblingLeft:
             return: 90
         p :@Box (cast: (@Box) (cast: (@) copied))
         cells :@@ (cast: (@@) copied\storage)
-        held :@int (cast: (@int) cells[0])
-        held@ := 7
-        return: asked\of(p) * 10 + asked\of(@Box)
+        inputs :@@ (cast: (@@) ((cast: (@KernelLmx) cells[0]))\storage)
+        held :@int (cast: (@int) inputs[1])
+        if: held@ != 4
+            return: 92
+        held@ := 9
+        if: asked\of(@Box) != 14
+            return: 91
+        return: asked\of(p)
 end: ViewSiblingLeft

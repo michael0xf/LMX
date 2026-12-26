@@ -7,7 +7,7 @@ view_call_named	view_call_named.lm2	ViewCallNamed\run	49	named actuals, and a fi
 view_call_deep	view_call_deep.lm2	ViewCallDeep\run	7	a group inside a group
 view_call_handed	view_call_handed.lm2	ViewCallHanded\run	52	the pointer is an input, the actual is read through it
 view_call_own	view_call_own.lm2	ViewCallOwn\run	8	the method reads a place of the Structure behind the pointer
-view_call_scope	view_call_scope.lm2	ViewCallScope\run	refused:15 a method behind a pointer that reads the graph	a leading backslash is a read of the graph: the prototype's
+view_call_scope	view_call_scope.lm2	ViewCallScope\run	8	the method reads its Structure by a leading backslash
 view_call_sibling	view_call_sibling.lm2	ViewCallSibling\run	31	the method calls another method of its Structure
 view_group_place	view_group_place.lm2	ViewGroupPlace\run	refused:15 a place of a group of methods behind a pointer to its Structure	an input of a group behind the pointer is no place to read
 view_method_named	view_method_named.lm2	ViewMethodNamed\run	refused:15 a place of a group of methods behind a pointer to its Structure	the address of a method behind the pointer
@@ -20,6 +20,7 @@ view_left_out	view_left_out.lm2	ViewLeftOut\run	38	an input left out by a call b
 view_left_copy	view_left_copy.lm2	ViewLeftCopy\run	19	the same input of a copy: the value of the copy, not of the prototype
 view_sibling_copy	view_sibling_copy.lm2	ViewSiblingCopy\run	161	the method calls a method of a neighbour group: each with the fields of the Structure the pointer holds, a copy and the prototype
 view_same_group	view_same_group.lm2	ViewSameGroup\run	86	the method calls another one of its own group
-view_sibling_left	view_sibling_left.lm2	ViewSiblingLeft\run	refused:15 a method behind a pointer that reads the graph	the call inside leaves out an input, which is read in the graph of the prototype
+view_sibling_left	view_sibling_left.lm2	ViewSiblingLeft\run	19	the call inside leaves out an input: read in the Structure the pointer holds, a copy with another value
 view_store_inside	view_store_inside.lm2	ViewStoreInside\run	85	a write of the method is seen by what it calls; the graph stays
 interpreter_view_call	interpreter_view_call.lm2	InterpreterViewCall\run	0	nine calls and reads behind a pointer in the interpreter, with the answers of the compiled road
+view_graph_store	view_graph_store.lm2	ViewGraphStore\run	0	a method writes its object for good by a leading backslash: a copy and the prototype apart; the number of the check that fails

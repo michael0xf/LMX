@@ -1,0 +1,7 @@
+Pair:
+    f :int 11
+    `f` :int 19
+Probe:
+    return: int
+    run:
+        return: Pair\f + Pair\`f`

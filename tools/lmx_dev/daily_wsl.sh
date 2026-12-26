@@ -119,8 +119,9 @@ main() {
         say "- the clean-clone check: not run, seed/linux/lmx.c and src/ are not laid yet"
     fi
 
-    # 1b. the prepare program of tools/lm3, from the same clean clone: built by the seed's tool, with the default compiler (CC is unset here:
-    # it holds the tool's flags, which tools/lm3/build.sh does not take as a name). The second step of tools/lm3/clean_clone_check.sh.
+    # 1b. the prepare program of tools/lm3: built by the seed's tool of step 1, with the default compiler (CC is unset here: it holds the
+    # tool's flags, which tools/lm3/build.sh does not take as a name), from the export of the same commit ($W/tree: the tracked files only,
+    # the kernel tree, the tools and the vendored C). The second step of tools/lm3/clean_clone_check.sh does it from a real clone.
     if [ -z "$ONLY_CASES" ] && [ -x "$W/clean/build/seed/2/lmx" ]; then
         start=$(date +%s)
         env -u CC LM3_SOURCES="$W/tree" LM3_PROGRAM="$W/tree/tools/lm3/case/prepare.lm2" LM3_ENTRY='Prepare\run' sh "$W/tree/tools/lm3/build.sh" "$W/clean/build/seed/2/lmx" "$W/prepare-program" > "$run/prepare-build.log" 2>&1

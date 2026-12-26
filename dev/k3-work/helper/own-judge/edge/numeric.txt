@@ -1,0 +1,8 @@
+FAIL: summary: shell [own 1, whole 0, own not PASS 0; asked by a row 1, wrong 0] lm3 [own 1, whole 0, own not PASS 1; asked by a row 0, wrong 0]
+FAIL: problem lines differ (diff of the sorted sets):
+0a1
+> OWN NOT PASS: 01 
+FAIL: exit code: shell 0, lm3 value [1]
+shell: exit 0 in 0 s
+lm3: runner exit 0 in 4 s
+numeric: harness exit 1

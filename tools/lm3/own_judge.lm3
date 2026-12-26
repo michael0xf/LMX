@@ -1,0 +1,282 @@
+# tools/lm3/own_judge.lm3 (helper, 25 December 2026): tools/lmx_dev/own_judge.sh written as an LM3 text, run by the runner (lm3.lm2; README.md).
+# Standard input, after the runner's own word (the path of this text): the folder of an acceptance run (results.tsv, <case>/product/lmx.c,
+# <case>/run.err), then the case table (acceptance_cases.tsv). It prints the lines of own_judge.sh and gives its value: 0 where no own row is not
+# PASS and no asked class or words is wrong, 1 otherwise, 2 where results.tsv or the folder cannot be read or an argument is missing. A case table
+# that cannot be read is skipped, as the shell skips it. The runner prints the value as its last line; the lines before it are the lines of the judge.
+# The folder is listed by the kernel's own methods (Platform\path\open_directory, Platform\directory_to_ref_char\next_name and
+# Platform\directory\close), which are written for each system, so the text needs no offset or layout of a struct entry.
+# The rules, as own_judge.sh has them: a product is whole where its lmx.c holds "(arena->kernel_end) = " followed by a digit from 1 to 9 (grep's
+# [1-9]), otherwise own; a row is the first line of results.tsv whose first field is the name (awk's $1 == name); a line of the case table is
+# split as bash's read splits it with a tab as the separator (runs of tabs are one separator, the note is the rest without trailing tabs, and its
+# carriage returns are removed as tr does). Products come in the order of readdir; the shell takes them in the sorted order of its glob, so the
+# lines of the problems may come in another order, the same lines.
+# The entry is the last method of the last group: OwnJudge\run.
+
+JudgeRow:
+    hay :@char
+    name :@char
+    shown :int
+    return: int
+    # The row of name in the text of results.tsv (hay: a newline, the text, then zero bytes): the first line whose first field is name. The value:
+    # 0 where there is no such line; 1 where its second field starts with PASS; 2 otherwise. With shown = 1 the second field (up to the next tab or
+    # the end of the line) is printed on a line of its own, and that line is empty where there is no such line.
+    find:
+        needle :[512]char
+        vbuf :[65536]char
+        one :size_t 1U
+        four :size_t 4U
+        c.memcpy(@vbuf[0] "" one)
+        c.snprintf(@needle[0] 512U "\n%s" name)
+        nlen :size_t c.strlen(@needle[0])
+        at :@char c.strstr(hay @needle[0])
+        while: at != 0
+            after :@char 0
+            after := at + nlen
+            if: c.memcmp(after "\t" one) = 0 || c.memcmp(after "\n" one) = 0 || c.memcmp(after "" one) = 0
+                status :int 2
+                if: c.memcmp(after "\t" one) = 0
+                    vp :@char 0
+                    vp := after + one
+                    vlen :size_t 0U
+                    while: vlen < 65000U && c.memcmp(vp + vlen "\t" one) != 0 && c.memcmp(vp + vlen "\n" one) != 0 && c.memcmp(vp + vlen "" one) != 0
+                        vlen := vlen + one
+                    c.memcpy(@vbuf[0] vp vlen)
+                    c.memcpy(@vbuf[0] + vlen "" one)
+                    if: c.memcmp(vp "PASS" four) = 0
+                        status := 1
+                if: shown = 1
+                    c.puts(@vbuf[0])
+                return: status
+            at := c.strstr(at + one @needle[0])
+        if: shown = 1
+            c.puts(@vbuf[0])
+        return: 0
+
+JudgeClass:
+    text :@char
+    return: int
+    # 1 where the text holds "(arena->kernel_end) = " followed by a digit from 1 to 9 (the pattern of own_judge.sh); else 0.
+    kernel_end:
+        digits :@char (cast: (@char) "123456789")
+        one :size_t 1U
+        nine :size_t 9U
+        plen :size_t 22U
+        at :@char c.strstr(text "(arena->kernel_end) = ")
+        while: at != 0
+            k :size_t 0U
+            hit :int 0
+            while: k < nine && hit = 0
+                if: c.memcmp(at + plen digits + k one) = 0
+                    hit := 1
+                k := k + one
+            if: hit = 1
+                return: 1
+            at := c.strstr(at + one "(arena->kernel_end) = ")
+        return: 0
+
+OwnJudge:
+    return: int
+    run:
+        out :[4096]char
+        cases :[4096]char
+        one :size_t 1U
+        four :size_t 4U
+        five :size_t 5U
+        six :size_t 6U
+        if: c.scanf("%8192s" @out[0]) != 1
+            c.puts("own_judge: no folder given")
+            return: 2
+        if: c.scanf("%8192s" @cases[0]) != 1
+            c.puts("own_judge: no case table given")
+            return: 2
+        rpath :[4096]char
+        c.snprintf(@rpath[0] 4096U "%s/results.tsv" @out[0])
+        rcount :size_t 0U
+        res :@char Platform\path_out_count\read(@rpath[0] @rcount)
+        if: res = 0
+            c.puts("own_judge: no results.tsv in the folder")
+            return: 2
+        # the results text with a newline before it and zero bytes after it, for the rows (JudgeRow)
+        hsize :size_t 32U
+        hsize := rcount + 32U
+        hay :@char c.malloc(hsize)
+        c.memset(hay 0 hsize)
+        c.memcpy(hay "\n" one)
+        c.memcpy(hay + one res rcount)
+        # the products: every entry of the folder that is not hidden and holds product/lmx.c (the glob */product/lmx.c of the shell); the kernel lists
+        # the folder, and the name of an entry is valid until the next call on the same folder
+        dir :@ Platform\path\open_directory(@out[0])
+        if: dir = 0
+            c.puts("own_judge: the folder cannot be read")
+            return: 2
+        owns :int 0
+        wholes :int 0
+        bad :int 0
+        asked :int 0
+        wrong :int 0
+        nm :@char Platform\directory_to_ref_char\next_name(dir)
+        while: nm != 0
+            if: c.memcmp(nm "." one) != 0
+                full :[4096]char
+                c.snprintf(@full[0] 4096U "%s/%s/product/lmx.c" @out[0] nm)
+                csize :size_t 0U
+                ctext :@char Platform\path_out_count\read(@full[0] @csize)
+                if: ctext != 0
+                    if: JudgeClass\kernel_end(ctext) = 1
+                        wholes := wholes + 1
+                    else:
+                        owns := owns + 1
+                        if: JudgeRow\find(hay nm 0) != 1
+                            bad := bad + 1
+                            c.printf("OWN NOT PASS: %s " nm)
+                            shownrow :int JudgeRow\find(hay nm 1)
+                    Memory\address\free(ctext)
+            nm := Platform\directory_to_ref_char\next_name(dir)
+        Platform\directory\close(dir)
+        # the rows asked by the case table: a line whose note (the fifth field) starts with whole: or own: (the shell's case)
+        cbytes :size_t 0U
+        ctab :@char Platform\path_out_count\read(@cases[0] @cbytes)
+        if: ctab != 0
+            lineat :size_t 0U
+            while: lineat < cbytes
+                lend :size_t lineat
+                nlfound :int 0
+                while: lend < cbytes && nlfound = 0
+                    if: c.memcmp(ctab + lend "\n" one) = 0
+                        nlfound := 1
+                    else:
+                        lend := lend + one
+                if: nlfound = 0
+                    # a last line without its newline is not read: bash's read fails on it
+                    lineat := cbytes
+                else:
+                    linelen :size_t 0U
+                    linelen := lend - lineat
+                    if: linelen >= 65000U
+                        c.puts("own_judge: a line of the case table is too long")
+                        return: 2
+                    lbuf :[65536]char
+                    c.memcpy(@lbuf[0] ctab + lineat linelen)
+                    c.memcpy(@lbuf[0] + linelen "" one)
+                    # read -r with a tab as separator: leading tabs go, the name is the first field, the next three fields are skipped, and the
+                    # rest of the line is the note
+                    p :size_t 0U
+                    while: c.memcmp(@lbuf[0] + p "\t" one) = 0
+                        p := p + one
+                    nstart :size_t p
+                    while: c.memcmp(@lbuf[0] + p "\t" one) != 0 && c.memcmp(@lbuf[0] + p "" one) != 0
+                        p := p + one
+                    nlen :size_t 0U
+                    nlen := p - nstart
+                    if: nlen >= 512U
+                        c.puts("own_judge: a name of the case table is too long")
+                        return: 2
+                    cname :[512]char
+                    c.memcpy(@cname[0] @lbuf[0] + nstart nlen)
+                    c.memcpy(@cname[0] + nlen "" one)
+                    while: c.memcmp(@lbuf[0] + p "\t" one) = 0
+                        p := p + one
+                    fi :int 2
+                    while: fi <= 4
+                        while: c.memcmp(@lbuf[0] + p "\t" one) != 0 && c.memcmp(@lbuf[0] + p "" one) != 0
+                            p := p + one
+                        while: c.memcmp(@lbuf[0] + p "\t" one) = 0
+                            p := p + one
+                        fi := fi + 1
+                    # the note: the rest of the line, without trailing tabs (read), then without its carriage returns (tr -d '\r')
+                    q :size_t linelen
+                    qm :size_t 0U
+                    trimming :int 1
+                    while: q > p && trimming = 1
+                        qm := q - one
+                        if: c.memcmp(@lbuf[0] + qm "\t" one) = 0
+                            q := qm
+                        else:
+                            trimming := 0
+                    nb :[65536]char
+                    nn :size_t 0U
+                    r :size_t p
+                    while: r < q
+                        if: c.memcmp(@lbuf[0] + r "\r" one) != 0
+                            c.memcpy(@nb[0] + nn @lbuf[0] + r one)
+                            nn := nn + one
+                        r := r + one
+                    c.memcpy(@nb[0] + nn "" one)
+                    # want: 2 for whole:, 1 for own:, 0 for a line the judge does not ask
+                    want :int 0
+                    if: nn >= six && c.memcmp(@nb[0] "whole:" six) = 0
+                        want := 2
+                    else:
+                        if: nn >= four && c.memcmp(@nb[0] "own:" four) = 0
+                            want := 1
+                    if: want != 0
+                        if: JudgeRow\find(hay @cname[0] 0) != 0
+                            asked := asked + 1
+                            cfull :[4096]char
+                            c.snprintf(@cfull[0] 4096U "%s/%s/product/lmx.c" @out[0] @cname[0])
+                            ccount :size_t 0U
+                            ctext2 :@char Platform\path_out_count\read(@cfull[0] @ccount)
+                            got :int 0
+                            if: ctext2 != 0
+                                got := 1
+                                if: JudgeClass\kernel_end(ctext2) = 1
+                                    got := 2
+                                Memory\address\free(ctext2)
+                            if: got != want
+                                wrong := wrong + 1
+                                gw :@char (cast: (@char) "none")
+                                if: got = 1
+                                    gw := (cast: (@char) "own")
+                                if: got = 2
+                                    gw := (cast: (@char) "whole")
+                                ww :@char (cast: (@char) "own")
+                                if: want = 2
+                                    ww := (cast: (@char) "whole")
+                                c.printf("CLASS WRONG: %s is " @cname[0])
+                                c.printf("%s" gw)
+                                c.printf(", asked %s\n" ww)
+                            # the words of says=WORDS; (up to the first semicolon) must occur in the run.err of the case
+                            sp :@char c.strstr(@nb[0] "says=")
+                            if: sp != 0
+                                wstart :@char 0
+                                wstart := sp + five
+                                wb :[65536]char
+                                wl :size_t 0U
+                                scanning :int 1
+                                while: scanning = 1 && wl < 65000U
+                                    if: c.memcmp(wstart + wl ";" one) = 0 || c.memcmp(wstart + wl "" one) = 0
+                                        scanning := 0
+                                    else:
+                                        wl := wl + one
+                                c.memcpy(@wb[0] wstart wl)
+                                c.memcpy(@wb[0] + wl "" one)
+                                efull :[4096]char
+                                c.snprintf(@efull[0] 4096U "%s/%s/run.err" @out[0] @cname[0])
+                                ecount :size_t 0U
+                                etext :@char Platform\path_out_count\read(@efull[0] @ecount)
+                                seen :int 0
+                                if: etext != 0
+                                    if: wl = 0U
+                                        # grep -F of the empty words matches any line: the file must have one
+                                        if: ecount > 0U
+                                            seen := 1
+                                    else:
+                                        if: c.strstr(etext @wb[0]) != 0
+                                            seen := 1
+                                    Memory\address\free(etext)
+                                if: seen = 0
+                                    wrong := wrong + 1
+                                    c.printf("WORDS MISSING: %s" @cname[0])
+                                    c.printf(": %s\n" @wb[0])
+                    lineat := lend + one
+            Memory\address\free(ctab)
+        c.printf("own %d" owns)
+        c.printf(", whole %d" wholes)
+        c.printf(", own not PASS %d" bad)
+        c.printf("; asked by a row %d" asked)
+        c.printf(", wrong %d\n" wrong)
+        c.free(hay)
+        Memory\address\free(res)
+        if: bad > 0 || wrong > 0
+            return: 1
+        return: 0

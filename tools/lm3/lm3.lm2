@@ -56,6 +56,11 @@ lm3:
                 return: 1
             c.free(mhex)
             c.free(mdigest)
+            # the zeroing of a buffer: memset with the int 0
+            mzero :@char c.malloc(16U)
+            mzsize :size_t 16U
+            c.memset(mzero 0 mzsize)
+            c.free(mzero)
             return: 0
         # text: the characters of a script: search, length, comparison, formatting into a buffer, output, and the number of a text
         text:

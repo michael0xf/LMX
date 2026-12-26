@@ -1,0 +1,12 @@
+# case	test file	entry	expected exit	note
+ok_own	ok_own.lm2	OkOwn\run	0	own:
+ok_whole	ok_whole.lm2	OkWhole\run	0	whole:
+wrong_class	wrong_class.lm2	Wrong\run	0	own:
+words_missing	words_missing.lm2	Words\run	3	own: says=the needed words; more
+words_ok	words_ok.lm2	WordsOk\run	1	own: says=present words; more
+empty_words	empty_words.lm2	Empty\run	0	own: says=
+not_in_results	not_in.lm2	NotIn\run	0	whole:
+missing_lmx	missing.lm2	Missing\run	0	own:
+plain	plain.lm2	Plain\run	0	own
+pre	pre.lm2	Pre\run	0	own:
+fail_own	fail.lm2	Fail\run	1	own:

@@ -30,12 +30,12 @@ when the run returns a known value, 1 otherwise. The script is the last method o
 ## What a script can call
 
 1. Its own groups and methods, literals, arithmetic, and `if:` / `while:` / `:=`.
-2. Kernel methods by name, for example `Platform\path_out_count\read(path @count)` to read a file.
+2. Kernel methods by name, for example `Platform\path_out_count\read(path @count)` to read a file, and the folder methods `Platform\path\open_directory`, `Platform\directory_to_ref_char\next_name` and `Platform\directory\close`, which the own judge uses to list a folder.
 3. The C functions listed in the doors of `lm3.lm2`, with the same classes of actuals and result. A row is the name of the function with those
    classes, so a script's call must be written in the form of its door. Any other C call is refused with the sentence `a call of a function of C
    that the program's own text does not call this way`.
 
-The door groups cover streams (`files`), byte buffers (`memory`), string operations and output (`text`), SHA-256 and conversion
+The door groups cover streams (`files`), byte buffers and their zeroing (`memory`), string operations and output (`text`), SHA-256 and conversion
 to hex (`hash`), cJSON (`json`), and POSIX file and directory operations (`paths`). Each group is a method. The entry takes the method addresses to keep their C rows.
 
 ## How a door is added
@@ -112,6 +112,63 @@ NOT for texts from the network or from another agent: the interpreter gives a te
 
 `judge.sh` runs the tool and the script on the same trees (a clean tree and a stale one) and compares the line, the value and, after a fix,
 the manifest byte for byte. Its summary is in its output folder.
+
+## The acceptance judge: own_judge.lm3
+
+`own_judge.lm3` is `tools/lmx_dev/own_judge.sh` written as a script. Its arguments are the folder of an acceptance run and the case table,
+in this order, after the script's own path:
+
+    printf '%s\n%s\n%s\n' /absolute/tools/lm3/own_judge.lm3 /absolute/ACCEPTANCE_OUT /absolute/acceptance_cases.tsv | PRODUCT
+
+It prints the problem lines and the summary line that the shell judge prints. Its value is the exit code of the shell judge: 0 or 1, and 2
+where `results.tsv` or the folder cannot be read or an argument is missing. The runner prints the value as its last line.
+
+    sh tools/lm3/own_judge_check.sh PRODUCT ACCEPTANCE_OUT CASES OUTDIR
+
+runs both judges on the same inputs. It compares the summary line exactly, the problem lines as a sorted set (the shell takes the products in
+the order of its glob, the script in the order in which the kernel lists the folder), and the shell's exit code with the script's value.
+
+The folder is listed by the kernel's own methods `Platform\path\open_directory`, `Platform\directory_to_ref_char\next_name` and
+`Platform\directory\close`. The kernel writes them for each system (FindFirstFileA on Windows, `opendir` and `readdir` elsewhere) and uses them
+itself in `catalogue.lm2` and `tool.lm2`. The judge therefore reads no offset or layout of a `struct dirent`.
+
+Results with the product built by `build.sh` from kernel 218 (commit 05ae3c39d):
+
+- acceptance of kernel 218 (916 case folders): the summary line is the same in both, `own 655, whole 260, own not PASS 0; asked by a row 14,
+  wrong 0`; no problem lines; exit 0 in both (the shell judge 156 s, the script 62 s on a busy machine).
+- [checks/own-judge-red](checks/own-judge-red/): a small folder made red by hand (a FAIL, a product without a row, an empty verdict, a row that
+  is a prefix of another, a whole product asked as own, a missing `lmx.c` asked as own, words missing from `run.err`): the summary is the same
+  (`own 9, whole 2, own not PASS 4; asked by a row 9, wrong 3`), the 7 problem lines are the same set, and the exit code is 1 in both.
+- `judge.sh` of the manifest answers as before: values 0 and 1, and the fixed manifest is byte-identical.
+
+### Where the script differs from own_judge.sh
+
+Edge cases were run against the shell with the same harness:
+
+- A folder with no product directory: the shell's unmatched glob gives one phantom product named `*` (`OWN NOT PASS: *`) and exit 1; the
+  script reports no product and exit 0. This is a bug of the shell; the harness reports it as a FAIL.
+- A product `lmx.c` that exists but cannot be read: the shell counts it as own, because it tests existence; the script's read gives no text,
+  so the product is skipped, and when asked it is reported as `CLASS WRONG ... is none`.
+- A folder name that looks numeric (`01`) with a row named `1`: awk compares them as numbers, so the shell finds the row; the script compares
+  bytes and reports `OWN NOT PASS: 01`.
+
+Not reproduced, by construction:
+
+- Arguments are read with `%s`, so a path with a space splits: the folder and the table must have no spaces.
+- A missing `results.tsv` or argument: the shell writes its message to stderr, the script to stdout (exit 2 in both).
+- The script has limits the shell does not: a table line of 65000 bytes or more, a name of 512 bytes or more, or a words text of 65000 bytes
+  or more gives exit 2.
+- The table is an argument; the shell defaults to the table beside the script.
+- A name or a verdict with a backslash: awk's `-v` expands escapes, the script does not.
+
+Equal in the edge cases: an empty `results.tsv`, and a words text of 600 bytes.
+
+### Open: Windows
+
+The runner's `paths` group (`c.opendir`, `c.closedir`, `c.realpath`, `c.access`) and the includes `<dirent.h>` and `<unistd.h>` are POSIX
+only. The document checks (`check_docs.lm3`, `docs/grammar.lm3`, `docs/imports.lm3`, `docs/links.lm3`) use the same calls, so the runner is not
+expected to build on Windows (not tried). The judge uses only the kernel's `Platform` methods and standard calls. The fix is to replace the
+POSIX calls with the kernel's methods; it is not made here, because those checks are not the judge's.
 
 ## Line endings and control bytes
 

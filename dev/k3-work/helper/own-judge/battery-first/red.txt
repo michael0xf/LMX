@@ -1,0 +1,6 @@
+ok: summary line: own 9, whole 2, own not PASS 4; asked by a row 9, wrong 3
+ok: problem lines as a set: 7 line(s)
+ok: exit code: shell 1, lm3 value 1
+shell: exit 1 in 0 s
+lm3: runner exit 0 in 6 s
+red exit 0

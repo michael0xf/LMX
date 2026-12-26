@@ -1,0 +1,5 @@
+ok: answer (output 7, exit 0)
+ok: refusal (the sentence, exit 1)
+ok: missing file (the sentence, exit 1)
+ok: C door (puts, exit 0)
+check.sh exit 0

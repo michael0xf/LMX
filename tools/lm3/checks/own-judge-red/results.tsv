@@ -1,0 +1,13 @@
+name	verdict	detail
+ok_own	PASS	0
+ok_whole	PASS	0
+wrong_class	PASS	0
+words_missing	PASS	0
+words_ok	PASS	1
+empty_words	PASS	0
+fail_own	FAIL	1
+empty_verdict
+pass_prefix	PASSED	0
+pre_fix	PASS	0
+pre	FAIL	1
+missing_lmx	PASS	0

@@ -1,0 +1,11 @@
+# a group, a method of it and its input by such names
+Probe:
+    `ß`:
+        `ñ` :int
+        `é x` :int 1
+        return: int
+        `ö`:
+            return: `ñ` + `é x`
+    return: int
+    run:
+        return: `ß`\`ö`(`ñ` := 2)

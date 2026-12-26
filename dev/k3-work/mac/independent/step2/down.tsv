@@ -1,0 +1,20 @@
+builder	immutable\Builder\arena_package_to_ref_lmx\reached	if: here\parent = top	1
+catalogue	immutable\Catalogue\arena_number_structure_text\rows	if: cell\parent != holder	1
+graph_tool	immutable\GraphTool\state_size_t_int\characters	if: state\named = object && object\parent = arena\root	1
+interpreter_numbers	immutable\InterpreterNumbers\arena_node_to_int\raises	if: inner\parent = node && raises(arena inner) != 0	1
+interpreter_post	immutable\InterpreterPost\state_slot_wait_asking_to_int\row	if: first = 0 || first\parent != root	1
+stub	immutable\Stub\program_to_ref_lmx\read	if: child\parent = kernel	1
+tool	immutable\Tool\arena_structure_include_to_int\followed	if: inner != body && inner\parent = body	1
+walk	immutable\Walk\arena_level_name_to_int\declared_below	if: inner\parent = level && Walk\arena_level_name_to_int\declared_below(arena inner name) != 0	1
+walk	immutable\Walk\state_holder_to_int\holds_data	if: inner = 0 || inner\parent != holder || Walk\state_holder_to_int\holds_data(state inner) = 0	1
+walk	immutable\Walk\state_holder_to_int\returns_value	if: what != Builder\cells\call && inner != 0 && inner\parent = holder && Walk\state_holder_to_int\returns_value(state inner) != 0	1
+walk	immutable\Walk\state_layout_to_int\lacks	if: mine != 0 && Records\value\type_of(mine) = Types\arena_to_ref_lmx\structure(arena) && ((cast: (@KernelLmx) mine))\parent = left	1
+walk	immutable\Walk\state_reads_to_int\cell	if: called != 0 && (called\parent != state\group || Walk\state_holder_to_int\holds_code(state called) = 0)	1
+walk	immutable\Walk\state_node_name_to_int_reads\given	if: called\parent != state\reads_owner || length(call_node) = 0U	1
+walk	immutable\Walk\state_node_name_to_int_reads\reaches	if: called\parent != state\reads_owner	1
+walk	immutable\Walk\state_node_member_to_int\reads_graph	if: (excused != 0U || child\parent = node) && Walk\state_node_member_to_int\reads_graph(state child 0U program) != 0	1
+walk	immutable\Walk\state_holding_to_ref_lmx\of	if: inner != 0 && inner\parent = owner	1
+walk	immutable\Walk\state_list_target_count_to_int\met	if: held\parent = list && Walk\state_list_target_count_to_int\met(state held target count) != 0	1
+walk	immutable\Walk\state_method_name_number_to_ref_lmx\thrown	if: held\parent = method	1
+walk	immutable\Walk\state_list_name_to_int\named	if: held\parent = list && Walk\state_list_name_to_int\named(state held name) != 0	1
+writer	immutable\Writer\state_holder_slot_child_to_int\told	if: word = 0 || child\parent != root	1

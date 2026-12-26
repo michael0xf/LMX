@@ -1,0 +1,7 @@
+# a name in backquotes that is no C identifier is a name as any other (LMX_semantics, names): two locals
+Probe:
+    return: int
+    run:
+        `é` :int 3
+        `é x` :int 8
+        return: `é` + `é x`

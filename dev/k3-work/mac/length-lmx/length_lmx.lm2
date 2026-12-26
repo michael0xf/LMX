@@ -1,0 +1,16 @@
+# `length` of a place of TYPE `lmx` asks the Structure it holds (book s1913): two of Point, then two more of a longer one
+Point:
+    x :int 1
+    y :int 2
+Three:
+    x :int 1
+    y :int 2
+    z :int 3
+Probe:
+    return: int
+    run:
+        ptr :lmx @Point
+        ptr := @Point
+        two :int length(ptr)
+        ptr := @Three
+        return: two * 10 + length(ptr)

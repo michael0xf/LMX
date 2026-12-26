@@ -1,0 +1,8 @@
+# a Structure and its field by such names (the pointer of a quoted TYPE, p :@`Ü`, is another gap: read as an Array of Structures)
+Probe:
+    `Ü`:
+        `ü` :int 4
+    return: int
+    run:
+        `Ü`\`ü` += 1
+        return: `Ü`\`ü`

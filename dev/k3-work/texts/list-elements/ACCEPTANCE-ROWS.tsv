@@ -1,0 +1,6 @@
+list_element_copy	../programs/list_element_copy.lm2	ListElementCopy\run	refused:11	`[copy(values)]` in a list of int: refused; it put an address into the cell
+list_element_array	../programs/list_element_array.lm2	ListElementArray\run	refused:11	`[values]`, a whole Array as an element of int: the same
+list_element_pointer	../programs/list_element_pointer.lm2	ListElementPointer\run	refused:11	a pointer as an element of int: the same
+list_element_assigned	../programs/list_element_assigned.lm2	ListElementAssigned\run	refused:11	the same in an assignment, by the same words
+list_element_numbers	../programs/list_element_numbers.lm2	ListElementNumbers\run	107	elements that a conversion joins stay: uchar, double, long, bool
+list_element_floats	../programs/list_element_floats.lm2	ListElementFloats\run	6	float, size_t, a written extent

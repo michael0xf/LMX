@@ -1,0 +1,11 @@
+# elements that a conversion joins stay: uchar, double, long, bool
+ListElementNumbers:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        b :[]uchar [1 'a' 0x10]
+        d :[]double [1 2.5 values[2]]
+        l :[]long [values[0] + 1, 7]
+        c :[]bool [1 0]
+        return: b[1] + (cast: (int) (d[1] * 2.0)) + (cast: (int) l[0]) + (cast: (int) c[0])
+end: ListElementNumbers

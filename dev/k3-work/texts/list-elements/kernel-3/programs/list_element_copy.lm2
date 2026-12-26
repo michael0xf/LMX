@@ -1,0 +1,8 @@
+# `[copy(values)]` in a list of int: refused; it put an address into the cell
+ListElementCopy:
+    return: int
+    run:
+        values :[]int [3 1 5]
+        owned :[]int [copy(values)]
+        return: owned[0]
+end: ListElementCopy

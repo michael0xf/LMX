@@ -57,3 +57,29 @@ interpreter.lm2 and the others are address arithmetic).
 3. The row `width_wide_33` on the product 2: exit 0 on 64 bits. Pending.
 4. -m32: the commands in astra-1's `machines/width.md` (helper or opus, on Linux), with G3 = a folder with `lmx`, `lmx.c`, `lmx.lmx`,
    `lmx.build` from the generation 3 of this kernel. Pending.
+
+## Part two (opus, after 'dbe2d4eed9'; the script `apply_width2.py` runs over the kernel of part one, 13 edits in lower_text.lm2 and walk.lm2)
+
+- The absent mask of the inputs is a 64-bit word: `absent_mask :ulonglong 0ULL` (W07), its bits `(cast: (ulonglong) 1) << at` (W09, the
+  computed input; W08, the required one), and its number in the program is written by a 64-bit writer with the literal `ULL` (W11).
+- The program text that tests a bit of `lm_absent` uses `1ULL` and `0ULL` (W12–W14), and the header of the method is `lm_absent :ulonglong` (W02).
+- The writer of a number: `LowerOut\text_decimal_to_int\write` takes a `ulonglong` (W01, the decimal digits of a 64-bit value, the one writer of
+  numbers); `text_number_to_int\write` writes its `size_t` through it (one text writes all numbers). The C of the writer's callers changes by
+  that: expected (opus).
+- `wanted_bits`: a 64-bit word (W03), its bit set (W05) and the computed read (W06) are 64-bit; the read of a bit at the first place past the
+  sixty-third is guarded by `later <= 63U` (W04): a shift by 64 or more is undefined in C, and such a bit is never set, so the result is the same.
+- A required input past the sixty-fourth is refused by words, as a computed one already is (W08): the note "a required input past the
+  sixty-fourth".
+- Each of these is named in the script's docstring; a second run refuses (the old texts are gone) and writes nothing.
+
+Rows (`make_rows.py` writes them into `rows/`; the entries are `Probe33\run`, `Probe65\run`, `Probe40\run`):
+
+| row | what it tests | expected on 64 bits, before and after |
+| --- | --- | --- |
+| `width_required_33` | 33 inputs; the 33rd (index 32) is `required` and left out | exit 16 (the required line stops the program) |
+| `width_required_65` | 65 inputs; the 65th (index 64) is `required` and left out | refused by words at the translation (the note of W08) |
+| `width_computed_40` | 40 inputs; the 40th is declared `a0 + 1` and left out | exit 6 (the computed value 5 + 1) |
+
+Status: the generations of part two are queued in the window (`build/mac-haiku/width2/gen`); the three rows on the base product are queued
+(`build/mac-haiku/width/baseline-*`); the rows on the part-two product wait for the generations. The -m32 proof (helper, `run-width.sh`) is
+queued on my plain generation 3 (kernel 221) to compare the C hashes with helper's numbers.

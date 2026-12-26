@@ -1,13 +1,13 @@
 # Phrases next to the changed partial examples (for mac-opus)
 
-Scope: the 221 places of `one` (changes.tsv), the words «в скобках», «группа», «in parentheses», «a group» within three lines or in the paragraph of a changed line (phrases.py).
+Scope: all 272 places of the change (changes.tsv; html, docs/spec, provenance, the copies in tests/doc_examples), the words «в скобках», «группа», «in parentheses», «a group» within three lines or in the paragraph of a changed line (phrases.py).
 
 ## Result
 
-- No Russian or English phrase with these words stands next to a changed example in html/ or docs/spec.
+- No Russian or English phrase with these words stands next to a changed example.
 - The one match is `docs/spec/validation/grouping_review_20261124.json:11`, the word «parentheses» in a grouping note that does not speak of partial: not proposed for change.
 
-## The English half-phrases, whole (for mac-opus to add the period and the link to 6.1.3)
+## The English half-phrases, whole (current text; for mac-opus to add the period and the link to 6.1.3)
 
 ### docs/spec/LMX_semantics.en.md:4378–4385 (the changed line is 4384)
 

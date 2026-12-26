@@ -1,0 +1,14 @@
+== 03_domain_and_persistence: 7 outputs differ
+  docs/spec/patterns/03_domain_and_persistence/020_table_data_gateway_comparision.md :: line 21 :: tree: '        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)' | generator: '        return: db\\scalar("SELECT cents FROM account WHERE id = ?" id)'
+  docs/spec/patterns/03_domain_and_persistence/022_dao_comparision.md :: line 21 :: tree: '        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)' | generator: '        return: db\\scalar("SELECT cents FROM account WHERE id = ?" id)'
+  docs/spec/patterns/03_domain_and_persistence/025_transaction_script_comparision.md :: line 21 :: tree: '        int: a := db.readLocked(fromId), b := db.readLocked(toId)' | generator: '        int: a := db\\readLocked(fromId), b := db\\readLocked(toId)'
+  docs/spec/patterns/03_domain_and_persistence/027_service_layer_comparision.md :: line 24 :: tree: '        db.atomic(@body)' | generator: '        db\\atomic(@body)'
+  docs/spec/patterns/03_domain_and_persistence/030_query_object_comparision.md :: line 24 :: tree: '        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)' | generator: '        return: db\\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)'
+  docs/spec/patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md :: line 21 :: tree: '        if: db.compareAndSet(id version cents) != 1' | generator: '        if: db\\compareAndSet(id version cents) != 1'
+  docs/spec/patterns/03_domain_and_persistence/034_pessimistic_offline_lock_comparision.md :: line 23 :: tree: '        return: db.writeWithLease(id session token cents)' | generator: '        return: db\\writeWithLease(id session token cents)'
+== 04_events_and_consistency: 2 outputs differ
+  docs/spec/patterns/04_events_and_consistency/048_transactional_outbox_comparision.md :: line 20 :: tree: '        db.updateAccount(accountId cents)' | generator: '        db\\updateAccount(accountId cents)'
+  docs/spec/patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.md :: line 20 :: tree: '        if: db.tryInsert(subscriber eventId)' | generator: '        if: db\\tryInsert(subscriber eventId)'
+== 06_async_and_messages: 2 outputs differ
+  docs/spec/patterns/06_async_and_messages/062_reactor_comparision.md :: line 20 :: tree: '        n :int io.readReady(fd)' | generator: '        n :int io\\readReady(fd)'
+  docs/spec/patterns/06_async_and_messages/063_proactor_comparision.md :: line 20 :: tree: '        io.submitRead(3 7 completionTarget)' | generator: '        io\\submitRead(3 7 completionTarget)'

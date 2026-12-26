@@ -151,6 +151,7 @@ class Cluster:
     def agents(self):
         for name, proc in self.children.items():
             root = ask(proc, 'snapshot')
+            assert 'mask' not in root
             assert [cell['owner'] for cell in root['cells']] == ['orders', 'stock', 'secure', 'commander']
             assert ask(proc, 'snapshot', path='3.0')['cells'] == ['Task zero']
             assert ask(proc, 'snapshot', path='3.1')['cells'] == self.layout.splitlines()

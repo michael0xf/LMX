@@ -214,8 +214,6 @@ TreeClient:
                 return: MixWire.error\make("noRoute" 0)
             if: MixWire.field\get(result "path") = 0 && path != 0
                 c.cJSON_AddStringToObject(result "path" path)
-            if: MixWire.field\get(result "mask") = 0
-                c.cJSON_AddNumberToObject(result "mask" 3)
             return: result
     # Publish a copy of the Commander's own source document as a child.
     # The network copy is data. No text received from the tree is executed.

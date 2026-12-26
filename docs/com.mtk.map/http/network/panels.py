@@ -38,7 +38,7 @@ def panel(commander, env):
         try:
             term.wait('start.txt', timeout=60)
             frame = press(term, TREE, '3   [commander]')
-            assert 'Mix tree   /' in frame and '0   [orders]' in frame
+            assert 'Mix tree   /' in frame and '0   [orders]' in frame and 'Rights' not in frame
             assert '1   [stock]' in frame and '2   [secure]' in frame
             yield term
         finally:
@@ -82,6 +82,7 @@ def desk(first, second, cluster):
     # A local agent can inspect, but cannot accept its own proposal.
     before = agent(first)
     assert 'path: "3.0"' in before and 'owner: "desk"' in before and 'Task zero' in before
+    assert 'mask:' not in before
     agent(first, 'proposeInsert', 'pending', text='Not accepted')
     if 'F2 Confirm' not in first.frame():
         first.wait('F2 Confirm')

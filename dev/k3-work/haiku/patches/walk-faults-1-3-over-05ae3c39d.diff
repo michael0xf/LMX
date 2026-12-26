@@ -1,0 +1,57 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -8296,6 +8296,10 @@
+                     return: 0
+                 if: Walk\state_slot_to_int\lacking(state slot) != 0
+                     return: 1
++                # `1 := 3`: a literal at the left of := is no place (LMX_semantics :2404: `left := right` requires a writable place); the refusal
++                # is the sentence of untyped cause 1, as for the other signs that write what is no place (state_slot_to_int\untyped)
++                if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U && Printer\arena_place\field(arena inner) = Printer\field\literal
++                    return: Walk\state_rule_to_int\refuse(state "the name selects no place: a number or an address is no place")
+                 # a group at the left, or the bare name of a Structure there: the group assignment (state_many_text_to_int)
+                 if: Walk\lmx_text_to_int\among(word ":=") != 0 && length(body) = 2U
+                     many :int Walk\state_many_text_to_int\assigned(state inner indent text)
+@@ -20042,12 +20046,22 @@
+                             if: last_word != 0 && Printer\arena_name\composite(arena last_word) = 0 && Types\arena_bytes_description\get(arena (cast: (@char) last_word\storage) length(last_word)) != 0
+                                 state\wanted := last_word
+                                 return: Walk\state_form_to_int\note(state "a block of a TYPE as a value" 0)
+-                    wrap :int (cast: (int) (Walk\state_slot_to_int\strength(state operands) < 150))
++                    # `length(Row)`: a bare Structure name denotes the group of its contents (LMX_semantics 11.1), whose length is not written yet; the
++                    # translator would write `Row->length` and C has no `Row`. `length(@Row)` is a frame: the record that the graph names is read as a
++                    # void pointer, so it is cast to KernelLmx * before `->length`, the same expression a pointer variable holds (`p :@Row @Row`)
++                    if: Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_many_to_ref_lmx\structure(state operands) != 0
++                        return: Walk\state_form_to_int\note(state "a bare Structure name as the operand of length" 0)
++                    frame_operand :int (cast: (int) (Walk\lmx_text_to_int\among(name "length") != 0 && Printer\arena_place\field(arena operands) = Printer\field\frame))
++                    if: frame_operand != 0 && LowerOut\text_word_to_int\add(text "((cast: (@KernelLmx) ") != 0
++                        return: 2
++                    wrap :int (cast: (int) (frame_operand = 0 && Walk\state_slot_to_int\strength(state operands) < 150))
+                     if: wrap != 0 && LowerOut\text_char_to_int\put(text '(') != 0
+                         return: 2
+                     outcome :int Walk\state_slot_text_to_int\node(state operands text)
+                     if: outcome != 0
+                         return: outcome
++                    if: frame_operand != 0 && LowerOut\text_word_to_int\add(text "))") != 0
++                        return: 2
+                     if: wrap != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                         return: 2
+                     if: Walk\lmx_text_to_int\among(name "length") != 0
+@@ -20281,6 +20295,10 @@
+                     text_seen :int Walk\state_to_int\find(state)
+                     if: state\flat != 0 && (text_seen = 1 || text_seen = 2)
+                         if: text_seen = 1
++                            # a call of a variable that holds a pointer with no actual at all (`f()`): through the pointer's signature, where an input left out
++                            # is refused (through_call, the book :2584); plain() would write the call with its inputs missing (C takes them as zero)
++                            if: length(holder) = 0 && Walk\arena_type_to_int\pointer(arena state\found) != 0
++                                return: through_call()
+                             probe_cells :@@ (cast: (@@) holder\storage)
+                             probe_at :size_t 0U
+                             while: probe_at < length(holder)
+@@ -20451,7 +20469,7 @@
+                 while: outcome = 0 && at < counted
+                     if: values[at] = 0
+                         state\wanted := (cast: (@KernelLmx) names[at])
+-                        outcome := Walk\state_form_to_int\note(state "an input left out of a call through a reference" 0)
++                        outcome := Walk\state_form_to_int\note(state "an input left out of a call through a pointer to a signature" 0)
+                     if: outcome = 0 && at != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+                         outcome := 2
+                     if: outcome = 0

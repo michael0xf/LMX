@@ -1,0 +1,8 @@
+# A bare Structure name as the operand of length (LMX_semantics 11.1: a bare declared structure name denotes the group of its contents, whose
+# length is not written yet). The translator wrote `Row->length`, and C has no `Row`: the answer is a refusal (exit 15), not a wrong C.
+Row:
+    () (3 4)
+Probe:
+    return: int
+    run:
+        return: length(Row)

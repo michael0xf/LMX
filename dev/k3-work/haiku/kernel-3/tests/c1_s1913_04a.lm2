@@ -1,0 +1,6 @@
+Row:
+    () (3 4)
+Probe:
+    return: int
+    run:
+        return: length(@Row)

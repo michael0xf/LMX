@@ -24,6 +24,6 @@ The question of case 2 is asked of the outermost loop first, so nested loops tak
 
 **State, 26 December, 18:40.** Case 2 is written and lies over the join of 224 (34ffc4039) after `../field-read`, `../path-read`, `../pointer-index`, which lie there as they were; case 1 is not written. Six rows of its own are right, with fifteen of the three parts, by the second generation over the join. In the loop that calls `sys.resize`, and in the one that gives the name another Array, no address is taken before it.
 
-One run on a busy Mac, clang -O2, the answers the same: the merge sort 2.58 s before (over 223) and 1.56 (over the join), the sieve 2.55 and 2.30, the matrix 7.16 and 7.04, which is no gain: its price is the count for `running`. In the sieve the outermost loop is not taken, for the TYPE of a local declared in the loop (`m :size_t p * p`) is not found from before it.
+One run on a busy Mac, clang -O2, the answers the same: the merge sort 2.58 s before (over 223) and 1.56 (over the join), the sieve 2.55 and 2.30, the matrix 7.16 and 7.04, which is no gain: the part does not reach it. `m[i][j]` is one frame `var[]`, and the question `rests` does not take that for an index (found by `speed`, who adds it with rows in their own share; `rests` is not touched here until that share is out). In the sieve the outermost loop is not taken, for the TYPE of a local declared in the loop (`m :size_t p * p`) is not found from before it.
 
 Not proved yet: the generations over the join (in the queue), the neighbours.

@@ -9,7 +9,7 @@ for d in /tmp/k3-sonnet-census-corpus/*/; do
     n=$((n + 1)); [ $((n % 4)) = 1 ] || { rm -rf $out/$c; continue; }
     [ -s $out/$c/census.out ] && continue
     mkdir -p $out/$c
-    (cd $out/$c && LMX_CENSUS_PROGRAM=/tmp/k3-sonnet-census-corpus/$c/aug.lm2 timeout 300 /tmp/k3-haiku-census-sonnet2/product/lmx > census.out 2>&1) || true
+    (cd $out/$c && LMX_CENSUS_PROGRAM=/tmp/k3-sonnet-census-corpus/$c/aug.lm2 timeout 300 stdbuf -oL /tmp/k3-haiku-census-sonnet2/product/lmx > census.out 2>&1) || true
 done
 python3 - <<'PY'
 import glob, os, re, collections

@@ -1,0 +1,14 @@
+Lib:
+    Read :: (path :[]char; return: []char)
+    echo:
+        path :[]char
+        return: []char
+        run:
+            return: path
+    Probe:
+        return: int
+        run:
+            f :@Read @(Lib\echo\run)
+            s :[]char f("ab")
+            return: s[1] - s[0] - 1
+Lib\Probe\run()

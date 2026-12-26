@@ -1,0 +1,112 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Attachments belong to a document, never to a pathname on the owner's
+# machine. A complete image is immutable so old revisions can refer to it.
+MixImages:
+    import: @MapTypes
+    space:
+        meta :@c.cJSON
+        return: int
+        used:
+            items :@c.cJSON MixWire.field\get(meta "images")
+            total :int 0
+            if: items != 0
+                row :@c.cJSON items\child
+                while: row != 0
+                    total += MixWire.number\read(row "bytes" 0)
+                    row := row\next
+            return: total
+    label:
+        name :@char
+        return: int
+        valid:
+            if: name = 0 || name[0] = 0 || c.strlen(name) > 255U
+                return: 0
+            i :int 0
+            while: name[i] != 0
+                ch :int name[i] & 255
+                if: ch < 32 || ch = 127 || ch = 47 || ch = 92 || ch = 123 || ch = 125
+                    return: 0
+                i += 1
+            return: 1
+    request:
+        doc :@Doc
+        args :@c.cJSON
+        op :@char
+        peer :@char
+        return: @c.cJSON
+        run:
+            put :int c.strcmp(op "imagePut") = 0
+            mask :int MixAccess.ticket\mask(doc peer)
+            if: MixJournal\State\replay = 0 && ((mask & 1) = 0 || (put && (mask & 2) = 0))
+                return: MixWire.error\make("denied" 0)
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            list :@c.cJSON MixWire.field\get(meta "images")
+            id :int MixWire.number\read(args "imageId" -1)
+            part :int MixWire.number\read(args "part" -1)
+            if: part < 0 || part >= 512 || id < 0 || id > c.cJSON_GetArraySize(list)
+                return: MixWire.error\make("badImage" 0)
+            item :@c.cJSON 0
+            blocks :@c.cJSON 0
+            bytes :int 0
+            name :@char 0
+            if: id > 0
+                item := c.cJSON_GetArrayItem(list id - 1)
+                blocks := MixWire.field\get(item "blocks")
+                bytes := MixWire.number\read(item "bytes" 0)
+                name := MixWire.string\read(item "name")
+            data :@char 0
+            if: put
+                # Exactly one initial block reserves the declared size. Only
+                # the authenticated sender can continue its own upload.
+                size :int MixWire.number\read(args "bytes" -1)
+                title :@char MixWire.string\read(args "name")
+                data := MixWire.string\read(args "hex")
+                if: size <= 0 || size > 4194304 || label\valid(title) = 0 || data = 0
+                    return: MixWire.error\make("badImage" 0)
+                count :int size - part * 8192
+                if: count > 8192
+                    count := 8192
+                if: count <= 0 || c.strlen(data) != (cast: (size_t) (count * 2)) || c.strspn(data "0123456789abcdef") != c.strlen(data)
+                    return: MixWire.error\make("badImage" 0)
+                if: id = 0
+                    if: part != 0 || c.cJSON_GetArraySize(list) >= 256 || size > 8388608 - space\used(meta)
+                        return: MixWire.error\make("imageLimit" 0)
+                    if: list = 0
+                        list := c.cJSON_AddArrayToObject(meta "images")
+                    item := c.cJSON_CreateObject()
+                    blocks := c.cJSON_AddArrayToObject(item "blocks")
+                    if: list = 0 || blocks = 0 || c.cJSON_AddStringToObject(item "peer" peer) = 0 || c.cJSON_AddStringToObject(item "name" title) = 0 || c.cJSON_AddNumberToObject(item "bytes" size) = 0
+                        c.cJSON_Delete(item)
+                        return: 0
+                    bytes := size
+                    name := title
+                else:
+                    if: c.strcmp(peer MixWire.string\read(item "peer")) != 0
+                        return: MixWire.error\make("denied" 0)
+                    if: size != bytes || c.strcmp(name title) != 0 || part != c.cJSON_GetArraySize(blocks)
+                        return: MixWire.error\make("badImage" 0)
+                block :@c.cJSON c.cJSON_CreateString(data)
+                if: block = 0 || c.cJSON_AddItemToArray(blocks block) = 0
+                    c.cJSON_Delete(block)
+                    if: id = 0
+                        c.cJSON_Delete(item)
+                    return: 0
+                if: id = 0
+                    if: c.cJSON_AddItemToArray(list item) = 0
+                        c.cJSON_Delete(item)
+                        return: 0
+                    id := c.cJSON_GetArraySize(list)
+            else:
+                if: id = 0 || part * 8192 >= bytes || c.cJSON_GetArraySize(blocks) * 8192 < bytes
+                    return: MixWire.error\make("badImage" 0)
+                data := c.cJSON_GetStringValue(c.cJSON_GetArrayItem(blocks part))
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddNumberToObject(out "imageId" id)
+            c.cJSON_AddNumberToObject(out "part" part)
+            c.cJSON_AddNumberToObject(out "bytes" bytes)
+            c.cJSON_AddStringToObject(out "name" name)
+            if: put = 0
+                c.cJSON_AddStringToObject(out "hex" data)
+            return: out

@@ -174,7 +174,7 @@ The obtained sizes belong to the resolved type requirement of that activation. T
 
 Runtime dimensions are obtained only from the resolved requirement of the current frame and length where sufficient; initializer boundaries are not retained as instance metadata. The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the first unconstrained and the second of size 3. Pointer composition retains its order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int` is a length-two Array of int references.
 
-`[2]T` refines `[]T`: the more general accepts the more specific. The reverse transfer is not an error when the length matches. `L3` (the checked level) and the L2 interpreter accept it. `L2 native` (compiled L2 without automatic checks) does not check. Compilation of all three emits only a `warning` (a compiler message; the program is accepted). Computing available
+`[2]T` refines `[]T`: the more general accepts the more specific. The reverse transfer is not an error when the length matches. The length can change, so it is compared when the Array is assigned or passed: in L3, in the L2 interpreter and in compiled L2. Compilation of all three emits only a `warning` (a compiler message; the program is accepted). Computing available
 dimensions from TYPE and length, and checking construction or mutation against
 the written constraints, remain separate operations. They do not change types
 or introduce different primary descriptors or element-storage mechanisms.

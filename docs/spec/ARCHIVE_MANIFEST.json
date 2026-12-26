@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 57533,
-      "sha256": "908be1b34ca2e04cf4bc68cc699274ecc41179acfc4758fa86ac97fcbb158988"
+      "bytes": 57535,
+      "sha256": "6d9049b6ae10c6692ab5e20f6d7d7a35c6d9a01e11c1aaccfb7d6789fd75c739"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 94548,
-      "sha256": "490eff0062b1d6c0986f1f1e88eeaee18214202454d3cb423c279d82f0afc64d"
+      "bytes": 94539,
+      "sha256": "2246a4d842128492a5369cdd46a5e5750326edba4e9a82566877742bcdae5fa6"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "BRACKET_SUBPARSER.en.md",
-      "bytes": 25025,
-      "sha256": "3f7a9606c48d96512b28ba455d70151def81c72a013386395526149c63b52ef7"
+      "bytes": 25079,
+      "sha256": "3c7069d9f437209ac8f055ac6ffa49b87cafc0328e991aff25bde25772a8d7d6"
     },
     {
       "path": "BRACKET_SUBPARSER.ru.md",
-      "bytes": 40927,
-      "sha256": "db9c0af7596f675d4a716045f5dbf13126391ee2aae3e33ab747ee7ca72e18f3"
+      "bytes": 40992,
+      "sha256": "663eaf012d58f6c5180af235e8f725ca480afbc79710c4ed5aa6dddb912d9a54"
     },
     {
       "path": "CORE.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 71802,
-      "sha256": "c055c69efa57e378b5c0c445803f97ce6b61ff39808e8b32ec523a67fd8eefa9"
+      "bytes": 71821,
+      "sha256": "3eb7a61ac0697b604cb94a59479ff849f9602b9d14bd5912cbdde6f8579c1729"
     },
     {
       "path": "L2_spec_en.md",
@@ -178,13 +178,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 551509,
-      "sha256": "9215f20835fae38a4d5fd168c68b5ee70a73d5880bdcf7457f343f876b05ea08"
+      "bytes": 551601,
+      "sha256": "f38af6c54d198674de7afd0c96bc3367056e8b6679be8d62660ce778b912480f"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 927552,
-      "sha256": "a25c730bfaf5ce37aab932eba325704a4e74d473900e0ec72c6a5e1dab11d8cb"
+      "bytes": 927727,
+      "sha256": "f89520800c831ad1a145ebf1b65cad3511f97094dea764fab2ece78db943f0b0"
     },
     {
       "path": "LMX_semantics_guide.en.md",

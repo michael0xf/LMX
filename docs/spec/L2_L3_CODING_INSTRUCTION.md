@@ -607,8 +607,8 @@ No separate signature-validator subsystem is introduced.
 
 A call through a signature-constrained reference uses the public signature names to
 select argument positions. Those positions map to the candidate's corresponding
-parameters even if its names differ. Evaluation order remains the written order;
-matching does not rename the candidate or reorder effects.
+parameters even if its names differ. The order in which the actuals of one call are
+evaluated is not defined, as in C; matching does not rename the candidate.
 
 Defaults, requiredness, throws, and hidden binding use the actual candidate's
 contracts and names. A default in a requirement is not copied into the candidate

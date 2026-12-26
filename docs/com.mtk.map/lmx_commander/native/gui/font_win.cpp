@@ -3,6 +3,10 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #define NC_FONT_BUILD
+/* MinGW-w64 of Ubuntu 22.04 declares the locale names of Vista and later only when asked. */
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0A00
+#endif
 #include "font.h"
 #include <windows.h>
 #include <dwrite.h>

@@ -165,6 +165,50 @@ def exercise(term, api, root, raw_name):
             assert dest.read_bytes() == source.read_bytes()
     assert folder.is_dir() and not copy.exists()
 
+    # A fresh offer starts at the beginning of both paths. Scrolling a
+    # short name to its end must not approve the longer name on the other row.
+    start = left / ('source-' + '0123456789' * 5 + '-from.txt')
+    middle = right / ('destination-' + 'abcdefghijklmnopqrstuvwxyz' * 4 + '-into.txt')
+    finish = left / ('result-' + '9876543210' * 5 + '-back.txt')
+    start.write_bytes(b'visible source and destination\n')
+    term.resize(24, 12)
+    term.wait()
+    for src, dst, remaining in [(start, middle, 'Target: Right'),
+                                (middle, finish, 'Source: Right')]:
+        request('copy', 'pending', source=src, target=dst)
+        assert 'phase: 1\n' in request('status')
+        page = term.frame()
+        assert 'Both: Right' in page and 'Y Confirm' not in page, page
+        # Terminal.frame normalizes a complete temporary directory to /demo.
+        prefix = str(root)[:term.w - 2].replace(str(root), '/demo')
+        rows = page.split('Agent  COPY', 1)[1].splitlines()
+        assert all(row.strip().startswith(prefix) for row in rows[1:3]), page
+        if src == start:
+            # End skips a middle segment. The physical Y must still be refused.
+            term.send('\033[F')
+            page = term.wait('Agent  COPY')
+            assert 'Both: Right' in page and 'Y Confirm' not in page, page
+            term.send('Y')
+            assert 'phase: 1\n' in request('status') and not dst.exists()
+            term.send('\033[H')
+            term.wait('Both: Right')
+
+        seen_shorter = False
+        for _ in range(max(len(str(src)), len(str(dst)))):
+            term.send('\033[C')
+            page = term.wait('Agent  COPY')
+            if 'Y Confirm' in page:
+                break
+            assert 'Both: Right' in page or remaining in page, page
+            seen_shorter |= remaining in page
+        assert seen_shorter and 'Y Confirm' in page and not dst.exists(), page
+        assert src.name[-9:] in page and dst.name[-9:] in page, page
+        term.send('Y')
+        await_idle()
+        assert dst.read_bytes() == start.read_bytes()
+    term.resize(180, 26)
+    print('PASS agent copy after inspecting both paths, End gap and fresh proposal')
+
 
 def run(exe):
     with tempfile.TemporaryDirectory() as directory:

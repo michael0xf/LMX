@@ -80,6 +80,10 @@ NcWindow:
         quit :int 0
         phase :int 0
         pathPan :int -1
+        pathWidth :int 0
+        pathHeight :int 0
+        sourceSeen :int 0
+        targetSeen :int 0
         machineJob :int 0
         waitSide :int -1
         polling :int 0
@@ -936,6 +940,8 @@ NcWindow:
             State\op := op
             State\phase := 1
             State\agent := external
+            State\pathWidth := 0
+            State\pathPan := -1
             State\shown := 1
             return: 1
     files:
@@ -1547,6 +1553,38 @@ NcWindow:
             if: State\op = 7
                 label := "MKDIR"
             return: label
+    # Each agent proposal needs a continuous view of both paths at
+    # the current size. A local action needs no such acknowledgement.
+    reviewPaths:
+        y :int
+        w :int
+        h :int
+        paint:
+            if: State\agent && State\phase = 1 && (State\pathWidth != w || State\pathHeight != h)
+                State\pathWidth := w
+                State\pathHeight := h
+                State\sourceSeen := 0
+                State\targetSeen := 0
+                State\pathPan := 0
+            State\sourceSeen := NcConsole\path\show(y w State\source State\pathPan State\sourceSeen)
+            State\targetSeen := NcConsole\path\show(y + 1 w State\target State\pathPan State\targetSeen)
+    reviewHint:
+        return: @char
+        pending:
+            if: State\agent = 0
+                return: 0
+            w :int NcConsole\device\width()
+            h :int NcConsole\device\height()
+            if: h < 4 || w < 6 || w != State\pathWidth || h != State\pathHeight
+                return: "Resize  Esc Cancel"
+            remaining :int NcConsole\measure\length(State\target) > State\targetSeen
+            if: NcConsole\measure\length(State\source) > State\sourceSeen
+                if: remaining
+                    return: "Both: Right  Esc Cancel"
+                return: "Source: Right Esc Cancel"
+            if: remaining
+                return: "Target: Right Esc Cancel"
+            return: 0
     operation:
         return: int
         paint:
@@ -1563,14 +1601,16 @@ NcWindow:
                 origin := "Group"
             c.snprintf(@buf[0] 512U "%s  %s" origin label)
             NcConsole\line\put(y 0 w 5 @buf[0])
-            NcConsole\path\show(y + 1 w State\source State\pathPan)
-            NcConsole\path\show(y + 2 w State\target State\pathPan)
+            reviewPaths\paint(y + 1 w NcConsole\device\height())
             if: State\phase = 1
                 NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
                 if: State\group
                     NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel   Up/Down Inspect")
                 if: NcConsole\measure\length(State\source) > w || NcConsole\measure\length(State\target) > w
                     NcConsole\line\put(y + 3 0 w 4 "Y Confirm  Esc Cancel  Left/Right Scroll")
+                hint :@char reviewHint\pending()
+                if: hint != 0
+                    NcConsole\line\put(y + 3 0 w 4 hint)
             if: State\machineJob
                 job :@c.NmPlan c.nm_job()
                 if: State\phase = 3
@@ -1660,10 +1700,18 @@ NcWindow:
                     State\pathPan -= w / 2
                 if: k = 1108
                     State\pathPan += w / 2
+                    # After an End jump, Right resumes at the first gap.
+                    if: State\agent && State\phase = 1
+                        if: State\sourceSeen < NcConsole\measure\length(State\source) && State\pathPan > State\sourceSeen
+                            State\pathPan := State\sourceSeen
+                        if: State\targetSeen < other && State\pathPan > State\targetSeen
+                            State\pathPan := State\targetSeen
                 if: k = 1105 || State\pathPan < 0
                     State\pathPan := 0
                 if: k = 1106 || State\pathPan >= limit
                     State\pathPan := -1
+                return: 1
+            if: State\agent && State\phase = 1 && k = 2000 && reviewHint\pending() != 0
                 return: 1
             State\pathPan := -1
             if: State\machineJob
@@ -1722,6 +1770,7 @@ NcWindow:
                         State\note := "Cannot start copy"
                         return: 1
                     State\op := 5
+                    State\pathWidth := 0
                     State\phase := 1
                     State\across := 1
                 return: 1
@@ -2506,10 +2555,15 @@ NcWindow:
             NcConsole\frame\begin()
             if: w < 24 || h < 10
                 if: State\phase = 1
-                    NcConsole\line\put(0 0 w 5 planTitle\name())
-                    NcConsole\path\show(1 w State\source State\pathPan)
-                    NcConsole\path\show(2 w State\target State\pathPan)
-                    NcConsole\line\put(h - 1 0 w 4 "Y Yes  Esc Cancel")
+                    if: State\agent
+                        NcConsole\line\put(0 0 w 5 "Agent")
+                    else:
+                        NcConsole\line\put(0 0 w 5 planTitle\name())
+                    reviewPaths\paint(1 w h)
+                    hint :@char reviewHint\pending()
+                    if: hint = 0
+                        hint := "Y Yes  Esc Cancel"
+                    NcConsole\line\put(h - 1 0 w 4 hint)
                     NcConsole\cursor\finish(-1 0)
                     return: 1
                 NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")

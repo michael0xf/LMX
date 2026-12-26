@@ -442,15 +442,8 @@ edit('walk.lm2',[('''                            if: formal_array = 0
 ''')])
 # THE INTERPRETER, by name: the first step of a called path may be a pointer to a Structure of the source. The path then goes on in the Structure that the place holds, so its own method is found, and that
 # method's owners are its own (html LMX_semantics :919): a copy answers with its data. A Structure that has no such method is refused by words, as any call of what is not one method
-edit('interpreter.lm2',[('''                if: walking\\named != 1
-                    return: 0
-                return: found
-        ---
-        state_cell_to_int_const:
-''','''                if: walking\\named != 1
-                    return: 0
-                return: found
-            # where a path that is called starts: the Structure that a place in sight points at, else the Structure of that name
+edit('interpreter.lm2',[('''            modeled:
+''','''            # where a path that is called starts: the Structure that a place in sight points at, else the Structure of that name
             begun:
                 placed :@@ Interpreter\\state_name_to_ref_ref\\visible(state name)
                 if: placed = 0 || placed@ = 0
@@ -459,8 +452,7 @@ edit('interpreter.lm2',[('''                if: walking\\named != 1
                 if: Interpreter\\state_type_to_int\\pointered(state kind) = 0 || Interpreter\\state_type_to_ref_lmx_record\\registered(state kind) != 0 || Interpreter\\state_type_to_ref_lmx_record\\described(state kind) = 0
                     return: Interpreter\\state_name_to_ref_lmx\\modeled(state name)
                 return: (cast: (@KernelLmx) ((cast: (@@) placed@))@)
-        ---
-        state_cell_to_int_const:
+            modeled:
 '''),
 ('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\modeled(state Names\\arena_slot\\lookup(arena steps))
                     i :size_t 1U

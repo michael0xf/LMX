@@ -68,3 +68,7 @@ Generations equal; 240 of 240: the 26 rows of this part, the 24 of field-call, t
 
 One line had changed under this part (the step through a bare `@`); the anchor is shorter now and apply.py lies on 220 and on the draft alike; what it makes of 220 is the same. 20 of its rows were asked there: all as over 220.
 `merge` and `copy` of the language (over221/, two rows, need 221): an object made by `p :@Box merge(@Box ())` and the prototype are read and changed apart by the same methods, inner group and neighbour too (view_merged 0); `copy(@Box)` shares both records and methods with the original, so a write through either is seen through both (view_copied 0), by LMX_semantics 14.3.1 and :921.
+
+## Over the second draft of 221 (join221 of 8b3d2dcbf3) with ../aimed-last
+
+One more anchor moved (`begun` stands before `modeled` now); apply.py lies on 220, and on the draft after aimed-last. Eight rows asked there by a kernel of one step, all right.

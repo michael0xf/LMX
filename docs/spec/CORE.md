@@ -764,7 +764,7 @@ thread with a join.
 A Thread that waits for a letter waits with an upper limit: the wait ends at the letter or at the limit, whichever comes
 first. The one that posts wakes the one that waits; the limit is there because a child marks its control cell at the
 parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
-does not sleep between its turns. The author's words of 23 December 2026, «Если есть ходв с ввигрышем -- делайте именно
+does not sleep between its turns. The author's words of 23 December 2026, «Если есть ход с выигрышем -- делайте именно
 их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
 [17 December](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
 millisecond until the wait is built.

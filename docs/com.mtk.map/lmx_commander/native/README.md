@@ -1,6 +1,6 @@
 # LMX Commander в терминале
 
-[Системные интерфейсы](PORTS.md) · [macOS](MAC.md) · [Windows x64](WINDOWS.md) · [Дерево Mix](TREE.md)
+[Commander в собственном окне](GRAPHICS.md) · [Системные интерфейсы](PORTS.md) · [macOS](MAC.md) · [Windows x64](WINDOWS.md) · [Дерево Mix](TREE.md)
 
 ## Сборка в Linux x86-64
 

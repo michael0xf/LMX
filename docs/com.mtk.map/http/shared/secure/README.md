@@ -6,7 +6,7 @@
 
 ## Запуск
 
-Нужны Linux, TinyCC, штатный Tool ядра 217 и libsodium. Из корня проекта укажите в `TOOL` полный путь к собранному Tool. Если библиотеки нет на стандартном пути, задайте в `SODIUM` полный путь к разделяемой библиотеке. Сохраните `lmx.lmx` рядом с программой.
+На Linux укажите в `TOOL` полный путь к собранному Tool. TinyCC берёт исходники libsodium из проекта по [списку пакета crypto](../../../../../lmx-dev/libraries/crypto/crypto.sources), включая `crypto_kx`. Сохраните `lmx.lmx` рядом с программой.
 
 ```sh
 S=docs/com.mtk.map/http/shared/secure

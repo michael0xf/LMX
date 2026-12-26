@@ -9,11 +9,18 @@
 
 ## Сборка и запуск
 
-На Linux понадобятся [Tool](../../validation/native/README.md), TinyCC и libsodium. Из корня проекта один раз соберите приложения в новый каталог. В `TOOL` укажите полный путь к исполняемому Tool. В `CC` можно задать путь к TinyCC, а в `ATOMIC` — к libatomic.
+На Linux понадобятся [Tool](../../validation/native/README.md) и TinyCC. Клиент и владельцы используют [crypto.sodium](../../../../lmx-dev/libraries/crypto/crypto.lm2). Исходники libsodium входят в проект и компилируются вместе с программой. Из корня проекта один раз соберите приложения в новый каталог. В `TOOL` укажите полный путь к исполняемому Tool. В `CC` можно задать путь к TinyCC, а в `ATOMIC` — к libatomic.
 
 ```sh
 N=docs/com.mtk.map/http/network
 CC=tcc sh "$N/build.sh" "$TOOL" /tmp/mix-build
+```
+
+Чтобы проверить зависимости без запуска программ, прочитайте их таблицы импорта. На Linux для этого нужен `readelf`, на macOS — `otool`. Сценарий [check_linkage.sh](check_linkage.sh) должен вывести три строки `PASS`.
+
+```sh
+B=/tmp/mix-build
+sh "$N/check_linkage.sh" "$B/tree/product/lmx" "$B/business/orders/product/lmx" "$B/business/stock/product/lmx"
 ```
 
 Для запуска уже собранной сети достаточно одной команды.

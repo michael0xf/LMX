@@ -6,5 +6,4 @@ for arg do
 done
 here=$(cd "$(dirname "$0")" && pwd)
 exec "$WINDOWS_CC" -I"$here" -I"$here/.." \
-    -I"$LMX_LIBRARIES/libsodium/src/libsodium/include" "$@" \
-    "$here/pins_advapi32.def" "$here/sodium.def"
+    "$@" "$here/pins_advapi32.def"

@@ -227,6 +227,23 @@ MapTagCutApply:
             i += 1
         return: target
 
+# Export either prospective side without mutating the source. Use the
+# physical split's admission rules, including owner and partner links.
+MapCutExport:
+    document :@
+    position :int
+    right :int
+    return: @
+    export:
+        throws: copy(@MapThrows)
+        if: right != 0 && right != 1
+            throw: MapFailure("cut side")
+        MapTagCutPrepare\prepare(document, position)
+        if: right = 0
+            return: MapSnapshotExport\export(document, 0, position, 0)
+        return: MapSnapshotExport\export(document, position, MapTree\length(document), 1)
+
 MapBunchMetadata:
+    export :@ @(MapCutExport\export)
     prepare :@ @(MapTagCutPrepare\prepare)
     split :@ @(MapTagCutApply\split)

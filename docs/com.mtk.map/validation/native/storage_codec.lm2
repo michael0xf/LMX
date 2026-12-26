@@ -1,0 +1,85 @@
+include: "<string.h>"
+# Exercise the actual row declarations in a new owner. Only text crosses
+# arenas. No pointer in a saved row may depend on the sender's MapNil.
+MixStorageCodec:
+    import: @layout
+    transfer:
+        owner :@KernelArena
+        receiver :@KernelArena
+        row :@KernelLmx
+        return: @KernelLmx
+        read:
+            text :@KernelLmx sys.toLmx(owner row)
+            if: text = 0
+                return: 0
+            bytes :@char (cast: (@char) text\storage)
+            if: c.strstr(bytes "MapNil") != 0 || c.strstr(bytes "MapAbsent") != 0
+                return: 0
+            incoming :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(receiver bytes length(text)))
+            if: incoming = 0
+                return: 0
+            copyRow :@KernelLmx sys.fromLmx(receiver incoming)
+            if: copyRow = 0 || length(copyRow) != length(row)
+                return: 0
+            again :@KernelLmx sys.toLmx(receiver copyRow)
+            if: again = 0 || length(again) != length(text) || Memory\left_right_count\compare(again\storage bytes length(text)) != 0
+                return: 0
+            return: copyRow
+    ---
+    rows:
+        owner :@KernelArena
+        receiver :@KernelArena
+        return: int
+        check:
+            MapSavedDocument\revision := 19
+            header :@MapSavedDocument (cast: (@MapSavedDocument) MixStorageCodec\transfer\read(owner receiver @MapSavedDocument))
+            if: header = 0 || header\revision != 19 || header\format != 2
+                return: 1
+            # Right document begins at 3. The child spans [4, 11].
+            MapSavedScope\id := 41
+            MapSavedScope\begin := MapSavedRange\offset(4 11 3 12 1)
+            MapSavedScope\end := 8
+            scope :@MapSavedScope (cast: (@MapSavedScope) MixStorageCodec\transfer\read(owner receiver @MapSavedScope))
+            if: scope = 0 || scope\id != 41 || scope\begin != 1 || scope\end != 8
+                return: 2
+            MapSavedItem\id := 39
+            MapSavedItem\kind := 1
+            MapSavedItem\begin := MapSavedRange\offset(5 10 3 12 1)
+            MapSavedItem\end := 7
+            MapSavedItem\scopeId := 41
+            tag :@MapSavedItem (cast: (@MapSavedItem) MixStorageCodec\transfer\read(owner receiver @MapSavedItem))
+            if: tag = 0 || tag\scopeId != scope\id || tag\begin != 2 || tag\end != 7 || tag\valuePresent != 0 || tag\value != 0
+                return: 3
+            MapSavedAnchor\id := 51
+            MapSavedAnchor\partnerId := 52
+            MapSavedAnchor\spanId := 39
+            MapSavedAnchor\scopeId := 41
+            MapSavedAnchor\role := 1
+            MapSavedAnchor\position := MapSavedRange\offset(5 5 3 12 1)
+            left :@MapSavedAnchor (cast: (@MapSavedAnchor) MixStorageCodec\transfer\read(owner receiver @MapSavedAnchor))
+            if: left = 0 || left\position != tag\begin || left\payloadPresent != 0 || left\payload != 0
+                return: 4
+            MapSavedAnchor\id := 52
+            MapSavedAnchor\partnerId := 51
+            MapSavedAnchor\role := 2
+            MapSavedAnchor\position := MapSavedRange\offset(10 10 3 12 1)
+            right :@MapSavedAnchor (cast: (@MapSavedAnchor) MixStorageCodec\transfer\read(owner receiver @MapSavedAnchor))
+            if: right = 0 || right\position != tag\end || right\spanId != tag\id || right\scopeId != scope\id
+                return: 5
+            if: MapSavedPair\matches(left right\id right\partnerId right\scopeId right\spanId right\role right\position) = 0
+                return: 6
+            return: 0
+    ---
+    start:
+        return: int
+        run:
+            owner :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            receiver :@KernelArena Arena\chunk_size\create(4096U)
+            if: receiver = 0
+                return: 7
+            result :int 8
+            if: Types\arena_to_int\start(receiver) = 0
+                result := MixStorageCodec\rows\check(owner receiver)
+            if: Arena\arena\release(receiver) != 0
+                return: 9
+            return: result

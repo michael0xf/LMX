@@ -54,6 +54,17 @@ MixStorageForms:
                         expected := -1
                     if: MapCutSide\side(begin end cut) != expected
                         return: 75
+                    # Opposite snapshots must never duplicate a point.
+                    before :int MapSavedRange\offset(begin end 0 cut 0)
+                    after :int MapSavedRange\offset(begin end cut 12 1)
+                    if: (before >= 0) != (expected = 0) || (after >= 0) != (expected = 1)
+                        return: 86
+                    if: before >= 0 && before != begin
+                        return: 87
+                    if: after >= 0 && after + cut != begin
+                        return: 88
+                    if: MapSavedRange\offset(begin end 0 12 1) != begin
+                        return: 89
                     # A paired closing Var is itself a point. It cannot
                     # follow a nonempty Tag left if cut equals end.
                     if: expected >= 0

@@ -1,6 +1,22 @@
 # DRAFT. Portable records for Var anchors and bounded child MIX documents.
 # Optional values use presence bits; MapNil's process address is never wire ABI.
 
+# A standalone snapshot also owns its final point. At a bunch cut only
+# the right snapshot owns that point. Nonempty intervals can end there.
+MapSavedRange:
+    first :int
+    last :int
+    begin :int
+    end :int
+    keepEnd :int
+    return: int
+    offset:
+        if: first < begin || last < first || last > end
+            return: -1
+        if: first = end && keepEnd = 0
+            return: -1
+        return: first - begin
+
 MapSavedScope:
     id :int 0
     begin :int 0
@@ -16,7 +32,7 @@ MapSavedAnchor:
     closePresent :int 0
     close :[]char ""
     payloadPresent :int 0
-    payload :@ MapNil
+    payload :@ 0
     scopeId :int 0
     childId :int 0
     sourceOrdinal :int 0
@@ -77,16 +93,18 @@ MapSaveAnchors:
     snapshot :@
     begin :int
     end :int
+    keepEnd :int 1
     save:
         throws: copy(@MapThrows)
         i :int 0
         while: i < MapVector\size(document\entries)
             mark :@ MapVector\get(document\entries, i)
             position :int MapCursor\position(mark\cursor)
-            if: position >= begin && position <= end
+            offset :int MapSavedRange\offset(position position begin end keepEnd)
+            if: offset >= 0
                 row :@ (merge(@MapSavedAnchor, ()))
                 row\id := mark\id
-                row\position := position - begin
+                row\position := offset
                 row\role := mark\role
                 row\headPresent := mark\headKey != MapNil
                 if: row\headPresent != 0

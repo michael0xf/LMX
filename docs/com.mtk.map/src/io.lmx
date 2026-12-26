@@ -20,7 +20,7 @@ MapSavedItem:
     valueKind :int 0
     valuePresent :int 0
     scopeId :int 0
-    value :@ MapNil
+    value :@ 0
     targetId :int 0
     beginBias :int 0
     endBias :int 1
@@ -59,7 +59,8 @@ MapSnapshotValue:
                 MapVector\push(row\value, step)
                 i += 1
             return
-        row\value := item\value
+        if: row\valuePresent != 0
+            row\value := item\value
 
 MapSnapshotItem:
     item :@
@@ -90,6 +91,7 @@ MapSnapshotExport:
     document :@
     begin :int 0
     end :int
+    keepEnd :int 1
     return: @
     export:
         throws: copy(@MapThrows)
@@ -114,6 +116,9 @@ MapSnapshotExport:
                 # Bytes, semantic Tags and real Var/child scopes remain saved.
                 i += 1
                 continue
+            if: MapSavedRange\offset(MapCursor\position(tag\cursor), MapCursor\position(tag\tail), begin, end, keepEnd) < 0
+                i += 1
+                continue
             MapSaveScope\add(result, tag\scope, begin, end)
             MapVector\push(result\items, MapSnapshotItem\save(tag, begin))
             j :int 0
@@ -121,7 +126,7 @@ MapSnapshotExport:
                 MapVector\push(result\items, MapSnapshotItem\save(MapVector\get(tag\attributes, j), begin, tag\id))
                 j += 1
             i += 1
-        MapSaveAnchors\save(document, result, begin, end)
+        MapSaveAnchors\save(document, result, begin, end, keepEnd)
         # Metadata is projected to IDs; native payloads must be pure DATA.
         # Native P0 source annotations were excluded above. Var payload is a
         # non-executing pure DATA projection, never a native node/context.

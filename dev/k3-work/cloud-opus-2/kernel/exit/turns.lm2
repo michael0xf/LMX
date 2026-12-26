@@ -1,0 +1,6 @@
+Box:
+    turn :int 0
+Box\turn := Box\turn + 1
+if: Box\turn < 3
+    sys.endturn()
+Box\turn + 4

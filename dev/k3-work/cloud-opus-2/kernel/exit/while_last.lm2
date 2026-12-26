@@ -1,0 +1,8 @@
+F:
+    return: int
+    f:
+        return: 85
+x :int 0
+while: x < 1
+    x += 1
+    F\f()

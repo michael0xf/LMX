@@ -17,15 +17,20 @@ Doors:
         l :longlong 1LL
         u :ulonglong 1ULL
         c.printf("a")
+        i := c.printf("a")
 L
-say() { printf '        c.printf("a" %s)\n' "$1"; }
+# a statement that drops the value has a row of its own, and one that takes it another: a root leaves with the value of its last statement
+say() { printf '        c.printf("a" %s)\n        i := c.printf("a" %s)\n' "$1" "$1"; }
 for a in i t d z l u; do say "$a"; for b in i t d z l u; do say "$a $b"; done; done
 for a in i t d; do for b in i t d; do for e in i t d; do say "$a $b $e"; done; done; done
 for a in i d; do say "$a $a $a $a"; say "$a $a $a $a $a"; say "$a $a $a $a $a $a"; say "t $a $a $a"; done
 cat <<'L'
         c.puts(t)
+        i := c.puts(t)
         c.putchar(i)
+        i := c.putchar(i)
         c.fflush(c.stdout)
+        i := c.fflush(c.stdout)
         if: c.strcmp(t t) = 0
             i := 2
         i := c.strcmp(t t)

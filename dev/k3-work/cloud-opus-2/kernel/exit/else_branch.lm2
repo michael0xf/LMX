@@ -1,0 +1,9 @@
+F:
+    return: int
+    f:
+        return: 85
+x :int 0
+if: x = 1
+    x := 2
+else:
+    F\f()

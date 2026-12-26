@@ -1,0 +1,9 @@
+F:
+    return: int
+    f:
+        return: 85
+G:
+    g:
+        F\f()
+F\f()
+G\g()

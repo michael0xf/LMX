@@ -1,0 +1,764 @@
+b0039_01a	73	PASS	73	1194	
+b0039_01b	77	PASS	77	1273	
+b0057_01a	48	PASS	48	1191	
+b0057_01b	48	PASS	48	1184	
+b0073_01a	77	PASS	77	1180	
+b0073_01b	57	PASS	57	1220	
+b0171_01a	20	PASS	20	1167	
+b0171_01b	101	PASS	101	1204	
+b0186_01a	0	PASS	0	1200	
+b0186_01b	11	PASS	11	1306	
+b0212_01a	15	PASS	15	1292	
+b0212_01b	0	PASS	0	1256	
+g0011_01a	5	PASS	5	1207	
+g0011_01b	отказ результат 5 не отвечает требованию @int	DIFF	5	1237	| |
+g0011_02a	0	PASS	0	1257	
+g0011_02b	3	PASS	3	1240	
+g0144_01a	8	PASS	8	1301	
+g0144_01b	5	PASS	5	1108	
+g0144_02a	11	PASS	11	1123	
+g0144_02b	17	PASS	17	1114	
+g0144_03a	6	PASS	6	1103	
+g0144_03b	отказ у внутреннего + в S1 нет правого операнда	REFUSED	65	1122	a value that is no number is not interpreted yet
+g0144_04a	3	PASS	3	1103	
+g0144_04b	7	PASS	7	1104	
+g0164_01a	9	REFUSED	65	1242	a call of what is not one method of the program is not interpreted yet
+g0164_01b	4	REFUSED	65	1198	a call of what is not one method of the program is not interpreted yet
+g0193_01a	4	PASS	4	1219	
+g0193_01b	5	PASS	5	1250	
+g0193_02a	3	PASS	3	1248	
+g0193_02b	отказ для двоичной операции нужны разделители с обеих сторон	DIFF	64	41	| | /p/examples/probe.lm2:4: an expression that the rules of the operations refuse tool: exit 9
+g0193_03a	3	PASS	3	1176	
+g0193_03b	4	PASS	4	1235	
+g0217_01a	2	PASS	2	1239	
+g0217_01b	отказ после закрывающей кавычки требуется граница поля	DIFF	64	42	| | /p/examples/probe.lm2:1: missing separator tool: exit 9
+g0247_01a	0	PASS	0	1248	
+g0247_01b	1	PASS	1	1226	
+g0286_01a	1	PASS	1	1218	
+g0286_01b	отказ нет закрывающей границы блочного текста в нулевой колонке	DIFF	64	41	| | /p/examples/probe.lm2:2: unterminated block string literal tool: exit 9
+g0330_01a	137	PASS	137	1178	
+g0330_01b	137	PASS	137	1217	
+g0350_01a	1	PASS	1	1238	
+g0350_01b	2	PASS	2	1250	
+g0350_02a	2	PASS	2	1304	
+g0350_02b	1	PASS	1	1260	
+g0376_01a	2	PASS	2	1311	
+g0376_01b	1	PASS	1	1211	
+g0376_02a	14	PASS	14	1230	
+g0376_02b	отказ две группы вместо трёх числовых аргументов	REFUSED	65	1228	a group of several expressions has no one value
+g0427_01a	6	PASS	6	1259	
+g0427_01b	отказ отступ не возвращается ни к одному из установленных уровней	DIFF	64	43	| | /p/examples/probe.lm2:4: unindent does not match any outer indentation level tool: exit 9
+g0482_01a	1	PASS	1	1347	
+g0482_01b	отказ продолжение внутри скобок должно быть глубже открывающей строки	DIFF	64	51	| | /p/examples/probe.lm2:1: unclosed parenthesized form tool: exit 9
+g0482_02a	1	PASS	1	1257	
+g0482_02b	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале	DIFF	64	43	| | /p/examples/probe.lm2:1: unclosed parenthesized form tool: exit 9
+g0482_03a	4	PASS	4	1324	
+g0482_03b	3	PASS	3	1469	
+g0482_04a	9	PASS	9	1357	
+g0482_04b	отказ отдельная скобка не задаёт индекс arr	REFUSED	65	1289	a return: of this form is not interpreted yet
+g0508_01a	5	PASS	5	1298	
+g0508_01b	1	PASS	1	1162	
+g0525_01a	1	PASS	1	1343	
+g0525_01b	отказ маркер уровня не может пропускать уровень	DIFF	64	45	| | /p/examples/probe.lm2:2: source level increase must be one step tool: exit 9
+g0560_02a	2	PASS	2	1266	
+g0560_02b	отказ требуется соответствующая закрывающая скобка )	DIFF	64	48	| | /p/examples/probe.lm2:1: unmatched closing bracket tool: exit 9
+g0577_01a	8	PASS	8	1193	
+g0577_01b	2	PASS	2	1406	
+g0577_02a	16	PASS	16	1355	
+g0577_02b	25	PASS	25	1228	
+g0577_03a	1	PASS	1	1167	
+g0577_03b	3	PASS	3	1275	
+g0577_04a	6	PASS	6	1286	
+g0577_04b	отказ при завершении тела значение не возвращено	REFUSED	65	1234	a call that gives no value is used as a value
+g0577_05a	3	PASS	3	1279	
+g0577_05b	отказ у вызова нет описания результата в DATA	REFUSED	65	1259	a return: with a value where the group describes no result is not interpreted yet
+g0596_01a	1	REFUSED	65	1221	a call of what is not one method of the program is not interpreted yet
+g0596_01b	2	DIFF	3	1207	| |
+g0621_01a	6	PASS	6	1233	
+g0621_01b	отказ в отключённой структуре требуется парная скобка )	DIFF	64	38	| | /p/examples/probe.lm2:5: unmatched closing bracket tool: exit 9
+g0621_02a	8	PASS	8	1185	
+g0621_02b	отказ нет чистой закрывающей границы блочного комментария	DIFF	64	52	| | /p/examples/probe.lm2:1: unterminated raw comment block tool: exit 9
+g0653_01a	7	PASS	7	1227	
+g0653_01b	отказ в Doc нет поля count	REFUSED	65	1178	a path that names no one value is not interpreted yet
+g0653_02a	3	PASS	3	1183	
+g0653_02b	1	PASS	1	1185	
+g0653_03a	2	PASS	2	1236	
+g0653_03b	отказ фигурная скобка } без пары	DIFF	64	39	| | /p/examples/probe.lm2:1: unmatched closing brace tool: exit 9
+g0690_01a	1	DIFF	2	1212	| |
+g0690_01b	отказ скобка ) без пары внутри Mix	DIFF	64	40	| | /p/examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark tool: exit 9
+g0710_01a	14	REFUSED	65	1174	a read of a place that holds no value
+g0710_01b	отказ число значений и мест группового присваивания различно	REFUSED	65	1161	the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+g0710_02a	5	PASS	5	1171	
+g0710_02b	отказ у сложения отсутствует числовой правый операнд	REFUSED	65	1204	a group of several expressions has no one value
+g0728_01a	21	PASS	21	1151	
+g0728_01b	12	PASS	12	1129	
+g0728_02a	9	PASS	9	1160	
+g0728_02b	отказ адрес места ptr имеет тип @@int вместо @int	REFUSED	65	1243	a place of this TYPE is not interpreted yet: @int
+g0728_03a	11	REFUSED	65	1431	the address of what a path does not reach is not interpreted yet
+g0728_03b	10	REFUSED	65	1198	the address of what a path does not reach is not interpreted yet
+g0766_01a	26	PASS	26	1348	
+g0766_01b	20	PASS	20	1181	
+g0771_01a	5	REFUSED	65	1208	an index of this form is not interpreted yet
+g0771_01b	4	REFUSED	65	1194	an index of this form is not interpreted yet
+g0810_01a	85	PASS	85	1158	
+g0810_01b	105	PASS	105	1151	
+g0834_01a	1	PASS	1	1211	
+g0834_01b	6	PASS	6	1212	
+g0834_02a	9	PASS	9	1194	
+g0834_02b	отказ результат сложения не является адресуемым местом	REFUSED	65	1200	an address of this form is not interpreted yet
+g0889_01a	3	PASS	3	1148	
+g0889_01b	0	PASS	0	1134	
+g0904_01a	9	PASS	9	1185	
+g0904_01b	9	PASS	9	1169	
+g0941_01a	2	PASS	2	1221	
+g0941_01b	отказ глубина указателя не может быть неуказанной	REFUSED	65	1204	a place of this TYPE is not interpreted yet
+g0991_01a	4	PASS	4	1160	
+g0991_01b	2	PASS	2	1193	
+g1004_01a	8	REFUSED	65	1229	an index of this form is not interpreted yet
+g1004_01b	4	REFUSED	65	1153	an index of this form is not interpreted yet
+g1081_01a	7	PASS	7	1210	
+g1081_01b	9	PASS	9	1179	
+g1081_02a	11	REFUSED	65	1154	a call of what is not one method of the program is not interpreted yet
+g1081_02b	13	REFUSED	65	1181	a call of what is not one method of the program is not interpreted yet
+g1081_03a	1	PASS	1	1208	
+g1081_03b	отказ сразу после закрывающей кавычки нужна граница поля	DIFF	64	41	| | /p/examples/probe.lm2:1: missing separator tool: exit 9
+g1138_01a	8	PASS	8	1233	
+g1138_01b	отказ для продолжения пути нужен указатель	REFUSED	65	1169	a path whose Structure is not found is not interpreted yet
+g1142_01a	7	PASS	7	1213	
+g1142_01b	8	PASS	8	1235	
+g1142_02a	5	PASS	5	1198	
+g1142_02b	отказ неоднозначному имени x нужен номер вхождения	REFUSED	65	1235	a name declared more than once at one level is ambiguous without an occurrence (B5)
+g1180_01a	2	PASS	2	1225	
+g1180_01b	1	REFUSED	65	1228	a statement of this form is not interpreted yet
+g1180_02a	1	PASS	1	1287	
+g1180_02b	отказ не закрыта круглая скобка	DIFF	64	44	| | /p/examples/probe.lm2:1: unclosed parenthesized form tool: exit 9
+g1189_01a	5	PASS	5	1300	
+g1189_01b	отказ знаки : и = не образуют двустороннее присваивание	REFUSED	65	1335	a statement of this form is not interpreted yet
+g1189_02a	2	PASS	2	1220	
+g1189_02b	5	PASS	5	1286	
+g1189_03a	6	PASS	6	1260	
+g1189_03b	10	PASS	10	1233	
+g1225_01a	1	PASS	1	1189	
+g1225_01b	отказ отсутствует граница исходной длины 4	DIFF	64	42	| | /p/examples/probe.lm2:2: unterminated block string literal tool: exit 9
+g1225_02a	1	PASS	1	1252	
+g1225_02b	0	REFUSED	65	1236	a statement of this form is not interpreted yet
+g1256_01a	1	PASS	1	1178	
+g1256_01b	отказ == не является оператором LMX	DIFF	64	39	| | /p/examples/probe.lm2:5: `==` is no operator of LMX tool: exit 9
+g1256_02a	9	REFUSED	65	1157	a statement of this form is not interpreted yet
+g1256_02b	отказ ::: не является оператором LMX	DIFF	64	40	| | /p/examples/probe.lm2:1: `:::` is no operator of LMX tool: exit 9
+m6394_01a	51	PASS	51	1331	
+m6394_01b	64	PASS	64	1353	
+m6440_01a	35	PASS	35	1281	
+m6440_01b	44	PASS	44	1328	
+o-basic0131_01a	0	PASS	0	1207	
+o-basic0131_01b	2	PASS	2	1177	
+o-basic0131_02a	13	PASS	13	1189	
+o-basic0131_02b	123	PASS	123	1244	
+o-basic0131_03a	22	PASS	22	1166	
+o-basic0131_03b	26	PASS	26	1428	
+o-basic0131_04a	7	PASS	7	1154	
+o-basic0131_04b	2	PASS	2	1194	
+o-basic0345_01a	3	PASS	3	1139	
+o-basic0345_01b	8	PASS	8	1139	
+o-call0100_01a	37	PASS	37	1202	
+o-call0100_01b	39	PASS	39	1186	
+o-call0100_02a	38	PASS	38	1156	
+o-call0100_02b	53	PASS	53	1167	
+o-call0127_01a	0	PASS	0	1201	
+o-call0127_01b	14	PASS	14	1219	
+o-call0127_02a	1	PASS	1	1161	
+o-call0127_02b	0	PASS	0	1163	
+o-sys0009_01a	6	PASS	6	1134	
+o-sys0009_01b	9	PASS	9	1212	
+o-sys0050_01a	192	PASS	192	1168	
+o-sys0050_01b	242	PASS	242	1166	
+o-sys0091_01a	0	PASS	0	1151	
+o-sys0091_01b	42	PASS	42	1227	
+o-types0010_01a	66	PASS	66	1165	
+o-types0010_01b	66	PASS	66	1177	
+o-types0010_02a	2	PASS	2	1167	
+o-types0010_02b	5	PASS	5	1246	
+o-types0069_01a	0	PASS	0	1191	
+o-types0069_01b	1	PASS	1	1183	
+o-types0229_01a	99	PASS	99	1186	
+o-types0229_01b	99	PASS	99	1255	
+o-types0235_01a	77	PASS	77	1187	
+o-types0235_01b	10	PASS	10	1204	
+q5366_01a	9	PASS	9	1286	
+q5366_01b	1	PASS	1	1264	
+q5395_01a	50	PASS	50	1433	
+q5395_01b	50	PASS	50	1232	
+s0056_01a	35	PASS	35	1167	
+s0056_01b	38	PASS	38	1205	
+s0056_01c	1	PASS	1	1124	
+s0056_01d	отказ 08 нельзя записать как готовое целое	DIFF	1	1138	| |
+s0056_02a	16	REFUSED	65	1217	a call of what is not one method of the program is not interpreted yet
+s0056_02b	4	REFUSED	65	1163	a call of what is not one method of the program is not interpreted yet
+s0056_03a	3	PASS	3	1185	
+s0056_03b	отказ 08 нельзя записать как готовое целое	DIFF	1	1182	| |
+s0115_01a	2	REFUSED	65	1141	a group of several expressions has no one value
+s0115_01b	отказ у length один аргумент, переданы два	REFUSED	65	1096	a call of what is not one method of the program is not interpreted yet
+s0115_02a	2	PASS	2	1093	
+s0115_02b	8	REFUSED	65	1083	an operation of this sign is not interpreted yet
+s0115_03a	2	PASS	2	1094	
+s0115_03b	отказ обязательный аргумент n пропущен	REFUSED	65	1126	the call does not supply a required input
+s0115_04a	6	PASS	6	1088	
+s0115_04b	отказ адрес не отвечает требованию int	REFUSED	65	1093	the conversion table has no route from the TYPE of the value to the TYPE of the place
+s0115_05a	8	PASS	8	1105	
+s0115_05b	отказ отсутствующему значению поля графа не отведено места для записи	REFUSED	65	1111	a write into a place of this TYPE is not interpreted yet
+s0169_01a	0	PASS	0	1226	
+s0169_01b	1	PASS	1	1213	
+s0169_02a	1	PASS	1	1182	
+s0169_02b	отказ чтение локального места без значения	REFUSED	65	1274	a read of a place that holds no value
+s0211_01a	3	REFUSED	65	1238	a call of what is not one method of the program is not interpreted yet
+s0211_01b	1	REFUSED	65	1305	a call of what is not one method of the program is not interpreted yet
+s0221_01a	1	PASS	1	1187	
+s0221_01b	отказ преобразование 1.5 в i32 требует явного правила числового профиля	DIFF	1	1301	| |
+s0237_02a	12	PASS	12	1233	
+s0237_02b	13	PASS	13	1236	
+s0254_01a	1	PASS	1	1159	
+s0254_01b	0	PASS	0	1189	
+s0273_01a	3	PASS	3	1178	
+s0273_01b	8	PASS	8	1168	
+s0273_02a	11	PASS	11	1172	
+s0273_02b	19	PASS	19	1192	
+s0296_01a	10	PASS	10	1177	
+s0296_01b	отказ поле x не является прямым полем S	DIFF	10	1188	| |
+s0377_01a	17	REFUSED	65	1201	a call of what is not one method of the program is not interpreted yet
+s0377_01b	2	REFUSED	65	1197	a call of what is not one method of the program is not interpreted yet
+s0377_02a	9	REFUSED	65	1206	a call of what is not one method of the program is not interpreted yet
+s0377_02b	отказ неоднозначному импортированному имени read нужен номер вхождения	REFUSED	65	1233	a call of what is not one method of the program is not interpreted yet
+s0387_01a	4	PASS	4	1302	
+s0387_01b	0	PASS	0	1312	
+s0405_01a	7	REFUSED	65	1320	a path that names no one value is not interpreted yet
+s0405_01b	12	REFUSED	65	1320	a path that names no one value is not interpreted yet
+s0405_02a	6	PASS	6	1258	
+s0405_02b	отказ чтение b без начального значения	REFUSED	65	1207	a read of a place that holds no value
+s0437_01a	7	REFUSED	65	1217	a call of what is not one method of the program is not interpreted yet
+s0437_01b	отказ context требует явно указанного типа x	REFUSED	65	1244	a call of what is not one method of the program is not interpreted yet
+s0476_01a	5	PASS	5	1184	
+s0476_01b	отказ для вызова i нужна вызываемая цель	REFUSED	65	1138	a call of what is not one method of the program is not interpreted yet
+s0476_02a	9	PASS	9	1178	
+s0476_02b	отказ у Holder нет прямого поля x	REFUSED	65	1189	a path that names no one value is not interpreted yet
+s0476_03a	4	PASS	4	1179	
+s0476_03b	отказ одноимённым методам read требуется номер вхождения	REFUSED	65	1208	the name is declared more than once at this level; write (i)name
+s0504_01a	8	REFUSED	65	1217	a call of what is not one method of the program is not interpreted yet
+s0504_01b	отказ x не является вызываемой целью	REFUSED	65	1225	a call of what is not one method of the program is not interpreted yet
+s0536_01a	15	PASS	15	1303	
+s0536_01b	отказ у группы три значения при двух местах	REFUSED	65	1310	the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+s0536_02a	1	REFUSED	65	1283	a group of several expressions has no one value
+s0536_02b	отказ отсутствует обязательный аргумент data	REFUSED	65	1639	the call does not supply a required input
+s0536_03a	8	REFUSED	65	1197	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+s0536_03b	18	REFUSED	65	1509	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+s0569_01a	64	PASS	64	1222	
+s0569_01b	8	PASS	8	1176	
+s0569_02a	18	PASS	18	1165	
+s0569_02b	36	PASS	36	1174	
+s0586_01a	24	PASS	24	1190	
+s0586_01b	25	PASS	25	1178	
+s0599_01a	6	REFUSED	65	1243	an expression of this form is not interpreted yet
+s0599_01b	9	REFUSED	65	1248	an expression of this form is not interpreted yet
+s0599_02a	15	PASS	15	1287	
+s0599_02b	5	PASS	5	1306	
+s0618_01a	84	REFUSED	65	1215	more arguments than the method has inputs
+s0618_01b	84	REFUSED	65	1291	more arguments than the method has inputs
+s0618_02a	6	REFUSED	65	1194	a method whose group describes no integer result is not interpreted yet
+s0618_02b	отказ нет источника значения для входа T	REFUSED	65	1243	a method whose group describes no integer result is not interpreted yet
+s0618_03a	0	PASS	0	1210	
+s0618_03b	1	PASS	1	1400	
+s0618_04a	7	DIFF	64	37	| | /p/examples/probe.lm2:20: missing separator tool: exit 9
+s0618_04b	отказ required для пропущенного левого операнда	DIFF	64	40	| | /p/examples/probe.lm2:20: missing separator tool: exit 9
+s0618_05a	4	DIFF	64	42	| | /p/examples/probe.lm2:20: missing separator tool: exit 9
+s0618_05b	16	DIFF	64	45	| | /p/examples/probe.lm2:20: missing separator tool: exit 9
+s0618_06a	11	PASS	11	1192	
+s0618_06b	10	PASS	10	1186	
+s0618_07a	10	PASS	10	1235	
+s0618_07b	11	PASS	11	1213	
+s0652_01a	3	REFUSED	65	1193	a length of what is no Array and no pointer to a Structure is not interpreted yet
+s0652_01b	0	REFUSED	65	1187	a group of several expressions has no one value
+s0652_02a	50	PASS	50	1305	
+s0652_02b	23	PASS	23	1168	
+s0652_03a	12	PASS	12	1156	
+s0652_03b	14	PASS	14	1145	
+s0652_04a	отказ у внутреннего + нет правого операнда	REFUSED	65	1164	a value that is no number is not interpreted yet
+s0652_04b	15	PASS	15	1172	
+s0682_01a	20	PASS	20	1268	
+s0682_01b	14	PASS	14	1222	
+s0682_02a	30	PASS	30	1268	
+s0682_02b	42	PASS	42	1274	
+s0697_01a	14	PASS	14	1255	
+s0697_01b	17	PASS	17	1251	
+s0710_01a	19	REFUSED	65	1178	an operation of this sign is not interpreted yet
+s0710_01b	отказ двусторонняя операция [*] не принимает скаляры	REFUSED	65	1159	a value that is no number is not interpreted yet
+s0710_02a	32	REFUSED	65	1184	a value that is no number is not interpreted yet
+s0710_02b	отказ размеры осей обхода не совпадают	REFUSED	65	1189	a value that is no number is not interpreted yet
+s0726_01a	1	PASS	1	1204	
+s0726_01b	0	PASS	0	1189	
+s0739_01a	7	REFUSED	65	1197	a statement of this form is not interpreted yet
+s0739_01b	отказ размер источника не равен ни единице, ни размеру назначения	REFUSED	65	1218	a statement of this form is not interpreted yet
+s0739_02a	19	REFUSED	65	1213	a call of what is not one method of the program is not interpreted yet
+s0739_02b	31	REFUSED	65	1220	a call of what is not one method of the program is not interpreted yet
+s0739_03a	35	REFUSED	65	1239	a call of what is not one method of the program is not interpreted yet
+s0739_03b	12	REFUSED	65	1206	a call of what is not one method of the program is not interpreted yet
+s0785_01a	12	REFUSED	65	1207	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_01b	отказ не совпадают размеры осей пакета матриц	REFUSED	65	1195	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_02a	1	REFUSED	65	1253	a group of several expressions has no one value
+s0785_02b	отказ вырожденная матрица коэффициентов B	REFUSED	65	1153	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_03a	3	REFUSED	65	1249	a call of what is not one method of the program is not interpreted yet
+s0785_03b	1	REFUSED	65	1197	a call of what is not one method of the program is not interpreted yet
+s0785_04a	41	REFUSED	65	1184	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_04b	87	REFUSED	65	1184	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_05a	1	REFUSED	65	1217	a failure of the method called is neither caught nor declared in the throws of the caller
+s0785_05b	0	REFUSED	65	1222	a failure of the method called is neither caught nor declared in the throws of the caller
+s0896_01a	3	PASS	3	1170	
+s0896_01b	7	PASS	7	1185	
+s0896_03a	5	PASS	5	1171	
+s0896_03b	отказ имя later ещё не видно	DIFF	5	1168	| |
+s0911_01a	2	REFUSED	65	1141	a statement of this form is not interpreted yet
+s0911_01b	3	REFUSED	65	1189	a statement of this form is not interpreted yet
+s0911_02a	19	PASS	19	1244	
+s0911_02b	9	PASS	9	1260	
+s0924_01a	8	PASS	8	1228	
+s0924_01b	5	PASS	5	1332	
+s0924_02a	19	PASS	19	1256	
+s0924_02b	92	PASS	92	1285	
+s0947_01a	64	REFUSED	65	1210	a call of what is not one method of the program is not interpreted yet
+s0947_01b	36	REFUSED	65	1221	a call of what is not one method of the program is not interpreted yet
+s0983_01a	8	PASS	8	1229	
+s0983_01b	отказ в D нет непосредственного поля n	REFUSED	65	1272	a path that names no one value is not interpreted yet
+s0983_02a	7	REFUSED	65	1217	the running program holds no machine code of a method whose address is taken as `@`: Inner
+s0983_02b	отказ у фактического родителя const нет описания результата	REFUSED	65	1278	the running program holds no machine code of a method whose address is taken as `@`: Inner
+s1011_01a	6	PASS	6	1278	
+s1011_01b	10	PASS	10	1279	
+s1023_01a	6	REFUSED	65	1229	a statement of this form is not interpreted yet
+s1023_01b	отказ сигнатура процедуры не допускает результата int	REFUSED	65	1252	a statement of this form is not interpreted yet
+s1023_02a	7	REFUSED	65	1233	a statement of this form is not interpreted yet
+s1023_02b	17	REFUSED	65	1408	a statement of this form is not interpreted yet
+s1023_03a	5	REFUSED	65	1168	a statement of this form is not interpreted yet
+s1023_03b	6	REFUSED	65	1171	a statement of this form is not interpreted yet
+s1081_01a	6	REFUSED	65	1139	a statement of this form is not interpreted yet
+s1081_01b	отказ различаются размеры массива у цели указателя сигнатуры	REFUSED	65	1179	a statement of this form is not interpreted yet
+s1081_02a	1	PASS	1	1167	
+s1081_02b	0	PASS	0	1191	
+s1110_01a	3	REFUSED	65	1148	a statement of this form is not interpreted yet
+s1110_01b	отказ в сигнатуре нет публичной метки n	REFUSED	65	1217	a statement of this form is not interpreted yet
+s1110_02a	3	REFUSED	65	1208	a statement of this form is not interpreted yet
+s1110_02b	отказ порядок типов входов не совпадает с сигнатурой	REFUSED	65	1213	a statement of this form is not interpreted yet
+s1140_01a	42	REFUSED	65	1224	a statement of this form is not interpreted yet
+s1140_01b	42	REFUSED	65	1196	a statement of this form is not interpreted yet
+s1140_02a	39	REFUSED	65	1160	a statement of this form is not interpreted yet
+s1140_02b	отказ p0 не является публичной меткой входа	REFUSED	65	1194	a statement of this form is not interpreted yet
+s1140_03a	1	PASS	1	1215	
+s1140_03b	0	PASS	0	1231	
+s1140_04a	1	REFUSED	65	1217	an operation of this sign is not interpreted yet
+s1140_04b	отказ нет обязательного аргумента y	REFUSED	65	1184	an operation of this sign is not interpreted yet
+s1140_05a	1	REFUSED	65	1229	an operation of this sign is not interpreted yet
+s1140_05b	0	REFUSED	65	1278	an operation of this sign is not interpreted yet
+s1180_01a	19	REFUSED	65	1226	a call of what is not one method of the program is not interpreted yet
+s1180_01b	отказ после нарушения порядка все аргументы должны быть именованными	REFUSED	65	1219	a call of what is not one method of the program is not interpreted yet
+s1180_02a	19	REFUSED	65	1313	a call of what is not one method of the program is not interpreted yet
+s1180_02b	отказ после нарушения порядка требуется имя c	REFUSED	65	1250	a call of what is not one method of the program is not interpreted yet
+s1198_01a	24	REFUSED	65	1234	a length of what is no Array and no pointer to a Structure is not interpreted yet
+s1198_01b	4	REFUSED	65	1195	a group of several expressions has no one value
+s1223_01a	7	PASS	7	1229	
+s1223_01b	отказ чтение неинициализированного входа n	REFUSED	65	1247	a read of a place that holds no value
+s1242_01a	1	PASS	1	1120	
+s1242_01b	0	PASS	0	1117	
+s1242_02a	1	PASS	1	1166	
+s1242_02b	0	PASS	0	1116	
+s1242_03a	0	PASS	0	1124	
+s1242_03b	1	PASS	1	1108	
+s1242_04a	3	REFUSED	65	1124	a statement of this form is not interpreted yet
+s1242_04b	отказ неизвестная публичная метка a	REFUSED	65	1135	a statement of this form is not interpreted yet
+s1242_05a	2	PASS	2	1098	
+s1242_05b	1	PASS	1	1100	
+s1242_06a	4	PASS	4	1141	
+s1242_06b	1	PASS	1	1112	
+s1268_01a	12	PASS	12	1196	
+s1268_01b	6	PASS	6	1226	
+s1268_02a	6	PASS	6	1245	
+s1268_02b	отказ неизвестный именованный аргумент total	REFUSED	65	1281	the call names an input the method does not have
+s1349_01a	13	PASS	13	1232	
+s1349_01b	18	PASS	18	1258	
+s1366_01a	18	PASS	18	1175	
+s1366_01b	3	PASS	3	1166	
+s1384_01a	2	PASS	2	1182	
+s1384_01b	5	PASS	5	1169	
+s1406_01a	1	PASS	1	1226	
+s1406_01b	0	PASS	0	1383	
+s1414_01a	1	PASS	1	1245	
+s1414_01b	0	PASS	0	1351	
+s1419_01a	1	PASS	1	1299	
+s1419_01b	0	PASS	0	1357	
+s1430_01a	8	REFUSED	65	1101	a place of this TYPE is not interpreted yet: @A
+s1430_01b	отказ отсутствует требуемое поле x	REFUSED	65	1105	a place of this TYPE is not interpreted yet: @A
+s1430_02a	1	REFUSED	65	1128	a place of this TYPE is not interpreted yet: @Model
+s1430_02b	0	REFUSED	65	1134	a place of this TYPE is not interpreted yet: @Model
+s1430_03a	1	REFUSED	65	1134	a place of this TYPE is not interpreted yet: @Model
+s1430_03b	0	REFUSED	65	1123	a place of this TYPE is not interpreted yet: @Model
+s1430_04a	32	REFUSED	65	1111	a place of this TYPE is not interpreted yet: @Model
+s1430_04b	отказ отсутствует используемое поле y	REFUSED	65	1091	a place of this TYPE is not interpreted yet: @Model
+s1430_05a	7	REFUSED	65	1089	a place of this TYPE is not interpreted yet: @Model
+s1430_05b	отказ отсутствует вложенное поле position\x	REFUSED	65	1108	a place of this TYPE is not interpreted yet: @Model
+s1516_02a	24	PASS	24	1285	
+s1516_02b	отказ interpreter при выходе за границы массива	DIFF	66	1222	| the program stops: a failure that nobody caught: interpreter |
+s1548_01a	0	REFUSED	65	1883	this form of satisfies is not interpreted yet
+s1548_01b	11	REFUSED	65	1571	this form of satisfies is not interpreted yet
+s1548_02a	1	REFUSED	65	1244	this form of satisfies is not interpreted yet
+s1548_02b	0	REFUSED	65	1341	this form of satisfies is not interpreted yet
+s1548_03a	0	PASS	0	1259	
+s1548_03b	1	PASS	1	1288	
+s1596_01a	отказ чтение неинициализированного примитивного входа n	REFUSED	65	1273	a read of a place that holds no value
+s1596_01b	0	PASS	0	1266	
+s1636_02a	8	PASS	8	1205	
+s1636_02b	отказ запись в постоянную привязку n	REFUSED	65	1213	the binding is const: nothing writes it by name (LMX_semantics :1648)
+s1646_01a	3	PASS	3	1207	
+s1646_01b	отказ поле Inner отсутствует непосредственно в D	DIFF	3	1173	| |
+s1652_01a	0	REFUSED	65	1236	more arguments than the method has inputs
+s1652_01b	3	REFUSED	65	1256	more arguments than the method has inputs
+s1675_01a	3	PASS	3	1301	
+s1675_01b	отказ внешнее имя n недоступно без родительской связи	DIFF	9	1249	| |
+s1696_01a	15	PASS	15	1239	
+s1696_01b	16	PASS	16	1191	
+s1696_02a	15	PASS	15	1183	
+s1696_02b	15	PASS	15	1206	
+s1696_03a	22	PASS	22	1266	
+s1696_03b	21	PASS	21	1205	
+s1696_04a	2	PASS	2	1208	
+s1696_04b	отказ у retry нет блока retryable	REFUSED	65	1189	retry requires a retryable block around it (LMX_semantics :1744)
+s1746_01a	42	REFUSED	65	1202	a failure of the method called is neither caught nor declared in the throws of the caller
+s1746_01b	отказ необработанный NotChosen	REFUSED	65	1182	a failure of the method called is neither caught nor declared in the throws of the caller
+s1746_02a	0	PASS	0	1232	
+s1746_02b	1	PASS	1	1238	
+s1785_01a	4	PASS	4	1161	
+s1785_01b	отказ для Invalid нет catch и объявления throws	REFUSED	65	1165	a failure of the method called is neither caught nor declared in the throws of the caller
+s1801_01a	11	PASS	11	1204	
+s1801_01b	12	PASS	12	1192	
+s1801_02a	3	PASS	3	1143	
+s1801_02b	отказ два обработчика Lost на одном уровне	REFUSED	65	1161	a second handler of one failure at the level of one block
+s1826_01a	21	PASS	21	1176	
+s1826_01b	11	PASS	11	1171	
+s1826_02a	5	PASS	5	1156	
+s1826_02b	отказ чтение неинициализированного поля detail	REFUSED	65	1162	a read of a place that holds no value
+s1888_01a	12	PASS	12	1099	
+s1888_01b	22	PASS	22	1097	
+s1888_02a	34	PASS	34	1083	
+s1888_02b	37	PASS	37	1095	
+s1888_03a	17	PASS	17	1107	
+s1888_03b	19	PASS	19	1095	
+s1888_04a	7	REFUSED	65	1084	a call of what is not one method of the program is not interpreted yet
+s1888_04b	42	PASS	42	1090	
+s1913_01a	1	REFUSED	65	1114	a call of what is not one method of the program is not interpreted yet
+s1913_01b	2	REFUSED	65	1170	a call of what is not one method of the program is not interpreted yet
+s1913_02a	2	PASS	2	1088	
+s1913_02b	7	PASS	7	1099	
+s1913_03a	17	REFUSED	65	1102	a path that names no one value is not interpreted yet
+s1913_03b	11	REFUSED	65	1105	a path that names no one value is not interpreted yet
+s1913_04a	2	PASS	2	1237	
+s1913_04b	3	PASS	3	1090	
+s1941_01a	1	PASS	1	1144	
+s1941_01b	отказ элемент lmx требует адреса структуры в арене	REFUSED	65	1154	a pointer place takes a pointer of its TYPE or 0
+s1950_01a	3	PASS	3	1153	
+s1950_01b	отказ несовпадение фиксированных длин массивов	DIFF	66	1181	| the program stops: a failure that nobody caught: interpreter |
+s1976_01a	1	REFUSED	65	1159	a failure of the method called is neither caught nor declared in the throws of the caller
+s1976_01b	0	REFUSED	65	1185	a failure of the method called is neither caught nor declared in the throws of the caller
+s1976_02a	99	REFUSED	65	1165	a failure of the method called is neither caught nor declared in the throws of the caller
+s1976_02b	8	REFUSED	65	1177	a failure of the method called is neither caught nor declared in the throws of the caller
+s1998_01a	4	PASS	4	1138	
+s1998_01b	5	PASS	5	1166	
+s1998_02a	8	PASS	8	1167	
+s1998_02b	7	PASS	7	1183	
+s2023_01a	3	PASS	3	1315	
+s2023_01b	4	PASS	4	1225	
+s2029_01a	1	REFUSED	65	1193	a call of what is not one method of the program is not interpreted yet
+s2029_01b	0	REFUSED	65	1471	a call of what is not one method of the program is not interpreted yet
+s2046_01a	5	PASS	5	1106	
+s2046_01b	отказ неизвестны размеры осей	REFUSED	65	1100	an index of an Array whose inner extent is open is not interpreted yet
+s2046_02a	5	PASS	5	1083	
+s2046_02b	отказ interpreter при нарушении заданного размера массива	REFUSED	65	1094	the Array does not take that shape: its written extents and the source's differ
+s2046_03a	33	REFUSED	65	1118	a place of this TYPE is not interpreted yet
+s2046_03b	30	REFUSED	65	1098	a place of this TYPE is not interpreted yet
+s2046_04a	0	PASS	0	1116	
+s2046_04b	отказ число осей должно быть положительным	REFUSED	65	1292	a place of this TYPE is not interpreted yet
+s2092_01a	6	REFUSED	65	1188	a place of this TYPE is not interpreted yet
+s2092_01b	отказ нарушены заданные размеры массива	REFUSED	65	1222	a place of this TYPE is not interpreted yet
+s2092_02a	2	PASS	2	1278	
+s2092_02b	отказ interpreter при разных длинах во время присваивания	DIFF	66	1180	| the program stops: a failure that nobody caught: interpreter |
+s2092_02c	7	PASS	7	1177	
+s2092_02d	42	PASS	42	1180	
+s2113_01a	0	DIFF	64	37	| | /p/examples/probe.lm2:4: missing separator tool: exit 9
+s2113_01b	0	PASS	0	1175	
+s2113_02a	1	PASS	1	1166	
+s2113_02b	отказ у массива фиксированного размера нет capacity	REFUSED	65	1215	a call of a function of C that the program's own text does not call this way: c.abort: void
+s2113_03a	3	PASS	3	1293	
+s2113_03b	отказ interpreter при выходе за границы массива	DIFF	66	1143	| the program stops: a failure that nobody caught: interpreter |
+s2113_04a	3	REFUSED	65	1168	a call of what is not one method of the program is not interpreted yet
+s2113_04b	отказ interpreter при выходе за границы массива	REFUSED	65	1217	a call of what is not one method of the program is not interpreted yet
+s2148_01a	19	PASS	19	1192	
+s2148_01b	отказ interpreter при выходе линейного индекса за границы массива	DIFF	19	1198	| |
+s2177_01a	1	PASS	1	1180	
+s2177_01b	0	PASS	0	1211	
+s2177_02a	1	REFUSED	65	1309	a call of what is not one method of the program is not interpreted yet
+s2177_02b	0	PASS	0	1149	
+s2177_03a	1	REFUSED	65	1168	a call of what is not one method of the program is not interpreted yet
+s2177_03b	0	REFUSED	65	1213	a call of what is not one method of the program is not interpreted yet
+s2177_04a	1	REFUSED	65	1201	a call of what is not one method of the program is not interpreted yet
+s2177_04b	0	REFUSED	65	1170	a call of what is not one method of the program is not interpreted yet
+s2177_05a	17	PASS	17	1189	
+s2177_05b	7	PASS	7	1236	
+s2177_06a	1	REFUSED	65	1234	a call of what is not one method of the program is not interpreted yet
+s2177_06b	0	REFUSED	65	1206	a call of what is not one method of the program is not interpreted yet
+s2207_01a	2	REFUSED	65	1255	a call of what is not one method of the program is not interpreted yet
+s2207_01b	1	REFUSED	65	1173	a call of what is not one method of the program is not interpreted yet
+s2207_02a	1	REFUSED	65	1190	a call of what is not one method of the program is not interpreted yet
+s2207_02b	0	REFUSED	65	1162	a call of what is not one method of the program is not interpreted yet
+s2232_01a	5	PASS	5	1265	
+s2232_01b	8	PASS	8	1310	
+s2232_02a	11	PASS	11	1198	
+s2232_02b	7	PASS	7	1205	
+s2232_03a	8	PASS	8	1203	
+s2232_03b	отказ неоднозначное имя n требует номера вхождения	REFUSED	65	1258	a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2255_01a	9	PASS	9	1164	
+s2255_01b	4	PASS	4	1156	
+s2255_02a	9	PASS	9	1143	
+s2255_02b	4	PASS	4	1166	
+s2255_03a	9	PASS	9	1158	
+s2255_03b	отказ у выбранной ветви нет метода black	REFUSED	65	1152	a call of what is not one method of the program is not interpreted yet
+s2255_04a	6	PASS	6	1206	
+s2255_04b	9	PASS	9	1178	
+s2293_01a	10	PASS	10	1266	
+s2293_01b	20	PASS	20	1236	
+s2311_01a	4	PASS	4	1270	
+s2311_01b	отказ неоднозначное имя value без номера вхождения	REFUSED	65	1284	a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2311_01c	4	PASS	4	1215	
+s2311_01d	9	PASS	9	1159	
+s2327_01a	1	PASS	1	1173	
+s2327_01b	отказ у фиксированного массива нет capacity	REFUSED	65	1236	a call of a function of C that the program's own text does not call this way: c.abort: void
+s2344_01a	2	REFUSED	65	1181	a call of what is not one method of the program is not interpreted yet
+s2344_01b	3	REFUSED	65	1207	a call of what is not one method of the program is not interpreted yet
+s2344_02a	3	REFUSED	65	1180	a call of what is not one method of the program is not interpreted yet
+s2344_02b	отказ у дескриптора нет поля capacity	REFUSED	65	1193	a call of what is not one method of the program is not interpreted yet
+s2353_01a	0	REFUSED	65	1138	a call of what is not one method of the program is not interpreted yet
+s2353_01b	1	REFUSED	65	1171	a call of what is not one method of the program is not interpreted yet
+s2353_02a	5	REFUSED	65	1172	a call of what is not one method of the program is not interpreted yet
+s2353_02b	2	REFUSED	65	1152	a call of what is not one method of the program is not interpreted yet
+s2360_01a	1	PASS	1	1118	
+s2360_01b	0	PASS	0	1143	
+s2370_03a	1	REFUSED	65	1097	a call of what is not one method of the program is not interpreted yet
+s2370_03b	отказ несколько вхождений одной ссылки	REFUSED	65	1107	a call of what is not one method of the program is not interpreted yet
+s2370_05a	3	PASS	3	1115	
+s2370_05b	6	PASS	6	1148	
+s2383_01a	97	PASS	97	1183	
+s2383_01b	98	PASS	98	1137	
+s2402_01a	3	PASS	3	1156	
+s2402_01b	отказ слева от присваивания нет доступного для записи места	REFUSED	65	1140	a write to what is no place of an activation is not interpreted yet
+s2402_02a	77	REFUSED	65	1155	an operation of this sign is not interpreted yet
+s2402_02b	0	REFUSED	65	1134	an operation of this sign is not interpreted yet
+s2408_02a	8	PASS	8	1171	
+s2408_02b	отказ запись через привязку const	REFUSED	65	1125	the binding is const: nothing writes it by name (LMX_semantics :1648)
+s2408_03a	отказ изменение immutable	REFUSED	65	1156	more arguments than the method has inputs
+s2408_03b	8	PASS	8	1142	
+s2433_01a	1	PASS	1	1129	
+s2433_01b	9	PASS	9	1117	
+s2433_02a	41	PASS	41	1127	
+s2433_02b	14	PASS	14	1110	
+s2433_03a	8	PASS	8	1128	
+s2433_03b	отказ interpreter при разных длинах во время присваивания	DIFF	66	1112	| the program stops: a failure that nobody caught: interpreter |
+s2433_04a	8	REFUSED	65	1143	a statement of this form is not interpreted yet
+s2433_04b	отказ правая ось 2 не совпадает с 3 и не равна единице	REFUSED	65	1119	a statement of this form is not interpreted yet
+s2499_01a	6	PASS	6	1148	
+s2499_01b	5	PASS	5	1149	
+s2499_02a	7	REFUSED	65	1176	a path that names no one value is not interpreted yet
+s2499_02b	8	REFUSED	65	1137	a path that names no one value is not interpreted yet
+s2499_03a	9	PASS	9	1191	
+s2499_03b	8	PASS	8	1159	
+s2499_04a	1	PASS	1	1211	
+s2499_04b	0	PASS	0	1254	
+s2542_01a	9	REFUSED	65	1183	a path that names no one value is not interpreted yet
+s2542_01b	5	REFUSED	65	1162	a path that names no one value is not interpreted yet
+s2560_01a	1	REFUSED	65	1143	a merge of two sources in code is not interpreted yet
+s2560_01b	0	REFUSED	65	1299	a merge of two sources in code is not interpreted yet
+s2560_01c	1	REFUSED	65	1198	a merge of two sources in code is not interpreted yet
+s2560_01d	0	REFUSED	65	1173	a merge of two sources in code is not interpreted yet
+s2575_01a	0	REFUSED	65	1188	a statement of this form is not interpreted yet
+s2575_01b	9	REFUSED	65	1205	a statement of this form is not interpreted yet
+s2599_01a	13	REFUSED	65	1187	a call of what is not one method of the program is not interpreted yet
+s2599_01b	15	REFUSED	65	1161	a call of what is not one method of the program is not interpreted yet
+s2607_02a	43	REFUSED	65	1223	a call of what is not one method of the program is not interpreted yet
+s2607_02b	40	REFUSED	65	1215	a call of what is not one method of the program is not interpreted yet
+s2607_03a	13	REFUSED	65	1228	a call of what is not one method of the program is not interpreted yet
+s2607_03b	23	REFUSED	65	1163	a call of what is not one method of the program is not interpreted yet
+s2643_01a	23	REFUSED	65	1188	a call of what is not one method of the program is not interpreted yet
+s2643_01b	отказ после заполнения префикса входов нет	REFUSED	65	1219	a call of what is not one method of the program is not interpreted yet
+s2643_02a	1	REFUSED	65	1181	a call of what is not one method of the program is not interpreted yet
+s2643_02b	отказ у optional только левый операнд	REFUSED	65	1152	a call of what is not one method of the program is not interpreted yet
+s2772_01a	7	REFUSED	65	1176	a call of what is not one method of the program is not interpreted yet
+s2772_01b	9	REFUSED	65	1210	a call of what is not one method of the program is not interpreted yet
+s2772_02a	4	REFUSED	65	1191	a call of what is not one method of the program is not interpreted yet
+s2772_02b	8	REFUSED	65	1177	a call of what is not one method of the program is not interpreted yet
+s2772_03a	0	REFUSED	65	1183	a call of what is not one method of the program is not interpreted yet
+s2772_03b	1	REFUSED	65	1212	a call of what is not one method of the program is not interpreted yet
+s2781_01a	1	REFUSED	65	1190	a call of what is not one method of the program is not interpreted yet
+s2781_01b	0	REFUSED	65	1184	a call of what is not one method of the program is not interpreted yet
+s2781_02a	1	REFUSED	65	1206	a call of what is not one method of the program is not interpreted yet
+s2781_02b	0	REFUSED	65	1359	a call of what is not one method of the program is not interpreted yet
+s2790_01a	23	REFUSED	65	1207	a call of what is not one method of the program is not interpreted yet
+s2790_01b	53	REFUSED	65	1286	a call of what is not one method of the program is not interpreted yet
+s2790_03a	3	REFUSED	65	1219	a call of what is not one method of the program is not interpreted yet
+s2790_03b	4	REFUSED	65	1235	a call of what is not one method of the program is not interpreted yet
+s2823_01a	13	REFUSED	65	1104	a call of what is not one method of the program is not interpreted yet
+s2823_01b	5	REFUSED	65	1120	a call of what is not one method of the program is not interpreted yet
+s2823_02a	6	REFUSED	65	1104	a call of what is not one method of the program is not interpreted yet
+s2823_02b	отказ нет входа x в остаточной сигнатуре	REFUSED	65	1121	a call of what is not one method of the program is not interpreted yet
+s2823_03a	90	REFUSED	65	1086	a call of what is not one method of the program is not interpreted yet
+s2823_03b	120	REFUSED	65	1097	a call of what is not one method of the program is not interpreted yet
+s2823_04a	10	REFUSED	65	1093	a call of what is not one method of the program is not interpreted yet
+s2823_04b	7	REFUSED	65	1093	a call of what is not one method of the program is not interpreted yet
+s2823_06a	отказ отсутствует обязательный аргумент x	REFUSED	65	1088	the call does not supply a required input
+s2823_06b	9	PASS	9	1094	
+s2889_01a	1	REFUSED	65	1219	a call of what is not one method of the program is not interpreted yet
+s2889_01b	1	REFUSED	65	1685	a call of what is not one method of the program is not interpreted yet
+s2889_03a	12	REFUSED	65	1223	a call of what is not one method of the program is not interpreted yet
+s2889_03b	42	REFUSED	65	1206	a call of what is not one method of the program is not interpreted yet
+s2898_01a	37	REFUSED	65	1251	a call of what is not one method of the program is not interpreted yet
+s2898_01b	отказ захвачено больше аргументов, чем принимает цель	REFUSED	65	1212	a call of what is not one method of the program is not interpreted yet
+s2922_01a	1	PASS	1	1224	
+s2922_01b	0	PASS	0	1197	
+s2922_01c	36	PASS	36	1275	
+s2922_01d	35	PASS	35	1267	
+s2922_02a	10	REFUSED	65	1326	this form of satisfies is not interpreted yet
+s2922_02b	11	REFUSED	65	1218	this form of satisfies is not interpreted yet
+s2933_01a	9	REFUSED	65	1260	a call of what is not one method of the program is not interpreted yet
+s2933_01b	отказ имя limit не введено в пространство вызывающего	REFUSED	65	1252	a name that no place of the method has is not interpreted yet
+s2933_02a	15	REFUSED	65	1316	a name that no place of the method has is not interpreted yet
+s2933_02b	отказ изменяемое поле counter не импортировано	REFUSED	65	1229	a name that no place of the method has is not interpreted yet
+s2986_01a	2	REFUSED	65	1317	a call of what is not one method of the program is not interpreted yet
+s2986_01b	2	REFUSED	65	1215	a call of what is not one method of the program is not interpreted yet
+s3001_01a	7	REFUSED	65	1310	a call of what is not one method of the program is not interpreted yet
+s3001_01b	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1199	a call of what is not one method of the program is not interpreted yet
+s3020_01a	неверная программа (нет canonical_chunk_size), см. 01c	DIFF	11	1305	| |
+s3020_01b	неверная программа (нет canonical_chunk_size), см. 01d	DIFF	10	1284	| |
+s3020_01c	11	PASS	11	1216	
+s3020_01d	10	PASS	10	1321	
+s3054_01a	1	PASS	1	1397	
+s3054_01b	0	PASS	0	1253	
+s3054_02a	6	PASS	6	1298	
+s3054_02b	8	PASS	8	1355	
+s3085_01a	1	PASS	1	1281	
+s3085_01b	0	PASS	0	1238	
+s3085_02a	9	REFUSED	65	1303	a merge of two sources in code is not interpreted yet
+s3085_02b	3	REFUSED	65	1973	a merge of two sources in code is not interpreted yet
+s3097_01a	1	PASS	1	1313	
+s3097_01b	0	PASS	0	1254	
+s3097_02a	1	PASS	1	1359	
+s3097_02b	0	PASS	0	1308	
+s3129_01a	1	PASS	1	1109	
+s3129_01b	0	PASS	0	1121	
+s3129_02a	1	PASS	1	1105	
+s3129_02b	0	PASS	0	1161	
+s3129_03a	1	PASS	1	1113	
+s3129_03b	0	PASS	0	1186	
+s3129_04a	1	PASS	1	1177	
+s3129_04b	0	PASS	0	1390	
+s3129_05a	0	PASS	0	1144	
+s3129_05b	1	PASS	1	1115	
+s3145_01a	1	REFUSED	65	1264	this form of satisfies is not interpreted yet
+s3145_01b	0	PASS	0	1404	
+s3215_01a	7	REFUSED	65	1175	a named block of several expressions in an operation is not interpreted yet
+s3215_01b	7	PASS	7	1348	
+s3261_01a	11	PASS	11	1306	
+s3261_01b	10	PASS	10	2015	
+s3261_02a	73	PASS	73	1334	
+s3261_02b	33	PASS	33	1244	
+s3283_01a	8	PASS	8	1265	
+s3283_01b	6	PASS	6	1398	
+s3320_01a	58	PASS	58	1442	
+s3320_01b	55	PASS	55	1225	
+s3320_02a	2	REFUSED	65	1250	a path that names no one value is not interpreted yet
+s3320_02b	1	REFUSED	65	1254	a path that names no one value is not interpreted yet
+s3320_03a	2	REFUSED	65	1288	a length of what is no Array and no pointer to a Structure is not interpreted yet
+s3320_03b	1	REFUSED	65	1307	a length of what is no Array and no pointer to a Structure is not interpreted yet
+s3371_01a	9	PASS	9	1305	
+s3371_01b	2	PASS	2	1210	
+s3387_01a	1	REFUSED	65	1908	a path that names no one value is not interpreted yet
+s3387_01b	0	PASS	0	1214	
+s3527_01a	22	REFUSED	65	1153	a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3527_01b	11	REFUSED	65	1159	a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3585_01a	2	PASS	2	1093	
+s3585_01b	9	PASS	9	1105	
+s3585_02a	1	PASS	1	1114	
+s3585_02b	0	PASS	0	1129	
+s3611_01a	10	PASS	10	1135	
+s3611_01b	10	PASS	10	1118	
+s3611_02a	5	PASS	5	1140	
+s3611_02b	10	PASS	10	1122	
+s3611_03a	5	PASS	5	1110	
+s3611_03b	отказ required, x заполнен из активного вызова без явного аргумента	REFUSED	65	1149	required: no actual of this call supplied the input
+s3611_04a	1	REFUSED	65	1159	a place of this TYPE is not interpreted yet: @
+s3611_04b	8	REFUSED	65	1133	a place of this TYPE is not interpreted yet: @
+s3660_01a	3	PASS	3	1225	
+s3660_01b	8	PASS	8	1197	
+s3675_01a	6	PASS	6	1102	
+s3675_01b	6	PASS	6	1110	
+s3675_02a	9	PASS	9	1228	
+s3675_02b	отказ прямая запись в место вызывающего без context	REFUSED	65	1117	the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3696_01a	4	PASS	4	1106	
+s3696_01b	отказ нет источника типа T и значения x для типизированного чтения	REFUSED	65	1147	an input whose TYPE comes with its value is given none
+s3696_02a	6	PASS	6	1281	
+s3696_02b	12	PASS	12	1140	
+s3696_03a	5	PASS	5	1158	
+s3696_03b	5	PASS	5	1126	
+s3696_04a	отказ uninit:int при чтении x как int	REFUSED	65	1140	a read of a place that holds no value
+s3696_04b	6	PASS	6	1132	
+s3731_01a	5	PASS	5	1126	
+s3731_01b	отказ прямая запись в место вызывающего без context	REFUSED	65	1108	the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3756_01a	22	PASS	22	1123	
+s3756_01b	29	PASS	29	1105	
+s3772_01a	10	PASS	10	1218	
+s3772_01b	21	PASS	21	1215	
+s3814_01a	5	PASS	5	1226	
+s3814_01b	9	PASS	9	1195	
+s3814_02a	5	PASS	5	1263	
+s3814_02b	9	PASS	9	1225	
+s3814_03a	3	PASS	3	1204	
+s3814_03b	7	PASS	7	1265	
+s3834_01a	9	PASS	9	1114	
+s3834_01b	4	PASS	4	1113	
+s3834_02a	6	PASS	6	1119	
+s3834_02b	5	PASS	5	1191	
+s3834_03a	отказ прямая запись в место вызывающего без context	REFUSED	65	1113	the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3834_03b	8	PASS	8	1131	
+s3834_04a	3	PASS	3	1165	
+s3834_04b	8	PASS	8	1129	
+s3855_01a	9	PASS	9	1261	
+s3855_01b	12	PASS	12	1192	
+s3874_01a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1170	the call does not supply a required input
+s3874_01b	5	PASS	5	1267	
+s3874_02a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1246	the call does not supply a required input
+s3874_02b	10	PASS	10	1191	
+s3874_03a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1229	required: no actual of this call supplied the input
+s3874_03b	9	PASS	9	1221	
+s3874_04a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1280	the call does not supply a required input
+s3874_04b	5	PASS	5	1210	
+s3874_05a	7	PASS	7	1232	
+s3874_05b	7	PASS	7	1215	
+s3874_06a	0	PASS	0	1242	
+s3874_06b	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1238	the call does not supply a required input
+s3874_07a	7	PASS	7	1197	
+s3874_07b	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1168	required: no actual of this call supplied the input
+s3874_08a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1177	the call does not supply a required input
+s3874_08b	7	PASS	7	1196	
+s3874_09a	отказ required, в этом вызове не передан явный аргумент a	REFUSED	65	1248	required: no actual of this call supplied the input
+s3874_09b	8	PASS	8	1187	
+s3874_10a	17	PASS	17	1211	
+s3874_10b	отказ uninit:int при чтении x как int	REFUSED	65	1347	a read of a place that holds no value
+s3921_01a	11	PASS	11	1276	
+s3921_01b	12	PASS	12	1206	
+s3921_02a	5	PASS	5	1180	
+s3921_02b	9	PASS	9	1217	
+s3921_03a	0	REFUSED	65	1260	a named block of several expressions in an operation is not interpreted yet
+s3921_03b	1	PASS	1	1181	
+s3921_04a	1	REFUSED	65	1205	a path through a call that gives no pointer to a record of C is not interpreted yet
+s3921_04b	0	REFUSED	65	1224	a named block of several expressions in an operation is not interpreted yet
+s4001_01a	6	PASS	6	1184	
+s4001_01b	10	PASS	10	1243	

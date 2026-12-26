@@ -1,0 +1,22 @@
+call	85	a call of a method
+call_in_if	85	the last statement executed stands in a block
+call_in_while	0	the last statement executed is an assignment
+call_then_assign	0	an assignment gives none
+call_then_printf	2	a function of C gives its value
+cond_only	0	a condition gives none
+exit_assign	0	a value that a declaration took, then an assignment
+exit_inner	3	the value of printf, not of the call inside it
+exit_sum	86	an operation
+sum_of_call	86	an operation over a call
+name	85	a name alone
+fraction	7	the conversion table takes a double into an int
+negative	254	-2 in the byte that a system keeps
+pointer	0	no route from a pointer into an int
+procedure	0	a call that gives no value; what it called inside is no statement of the root
+else_branch	85	the last statement executed stands in an else:
+while_last	85	the last statement executed is the last of the body
+definition_after	0	a declaration stands last
+return_bare	0	a transfer gives none
+block	2	a block without a name
+comment_after	85	a comment is no statement
+turns	7	the last turn gives the exit

@@ -1,0 +1,5 @@
+F:
+    return: int
+    f:
+        return: 85
+F\f()

@@ -1,0 +1,11 @@
+F:
+    return: int
+    f:
+        return: 85
+N:
+    seen :int 0
+    n:
+        \seen := F\f()
+x :int 0
+F\f()
+x := 3

@@ -13,7 +13,7 @@ for (const [name, rate, delay] of [['no limit', 0, 0], ['20 Mbit/s, 40 ms', 2.5e
         if (rate) { const s = await tab.context().newCDPSession(tab); await s.send('Network.enable'); await s.send('Network.emulateNetworkConditions', { offline: false, latency: delay, downloadThroughput: rate, uploadThroughput: rate }); }
         const t = performance.now(); await tab.goto(`http://localhost:${server.address().port}/lmx.html?lang=en`, { waitUntil: 'commit' });
         await tab.waitForFunction(() => { const b = document.getElementById('run'); return b && document.documentElement.dataset.ready && !b.disabled; }, null, { timeout: 60000, polling: 20 }); ready.push(performance.now() - t);
-        const answer = async () => { await tab.click('#run'); await tab.waitForFunction(() => document.getElementById('output').textContent.endsWith('610\n') && document.getElementById('stop').disabled, null, { timeout: 60000, polling: 20 }); };
+        const answer = async () => { await tab.click('#run'); await tab.waitForFunction(() => document.getElementById('output').textContent.startsWith('1: 4 0, 90\n') && document.getElementById('stop').disabled, null, { timeout: 60000, polling: 20 }); };
         await answer(); first.push(performance.now() - t); const n = performance.now(); await answer(); next.push(performance.now() - n);
         await browser.close();
     }

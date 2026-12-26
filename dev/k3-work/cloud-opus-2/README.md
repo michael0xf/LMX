@@ -18,7 +18,7 @@
 | [`wasm/table.mjs`](wasm/table.mjs) | Таблица приёмки интерпретатором в модуле. |
 | [`wasm/node.mjs`](wasm/node.mjs), [`wasm/try.mjs`](wasm/try.mjs) | Запуск любого модуля и нескольких программ бегуном в Node. |
 | [`run/linux.sh`](run/linux.sh) | Повторяет на Linux строки таблицы, не прошедшие в модуле. |
-| [`kernel/`](kernel) | Правки ядра скриптами: `apply_signature.py`, `apply_wide.py`, и проверка чисел `wide_check.lm2`. |
+| [`kernel/`](kernel) | Правки ядра скриптами: `apply_signature.py`, `apply_wide.py` с проверкой чисел `wide_check.lm2` и `apply_exit_interpreter.py`, выход корня в интерпретаторе. Программы и ответы к нему в `kernel/exit/`: `sh kernel/exit/run.sh <бегун>`. |
 | [`finds/`](finds/README.md) | Находки с программами. |
 | [`results/`](results) | Ответы на ядре 222: книга двумя дорогами, таблица приёмки в модуле, её повтор на Linux и блоки кода сайта. |
 | [`page/`](page) | Страница: `page.html`, `page.mjs`, `worker.mjs`, примеры из учебника на двух языках (`examples/`) и `build.mjs`, который собирает всё в один файл. `check.mjs` проверяет её в Chromium вместе с программами из `more/`, `time.mjs` меряет время до первого ответа. |

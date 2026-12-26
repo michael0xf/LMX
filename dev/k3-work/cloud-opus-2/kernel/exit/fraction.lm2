@@ -1,0 +1,5 @@
+F:
+    return: double
+    f:
+        return: 7.5
+F\f()

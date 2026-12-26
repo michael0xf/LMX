@@ -778,7 +778,8 @@ bigint_element_read	../programs/bigint_element_read.lm2	-	134	packages: number; 
 bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	packages: number; the same in the interpreter
 refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	a return of a TYPE word is no value
 interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE
-to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer from a nested Structure to a later one is refused by words that name the cell and the target
+to_lmx_nested_later	to_lmx_nested_later.lm2	ToLmxNestedLater\run	0	a pointer from a nested Structure to a later one, stored while running, is printed by its name and read back to the Structure of the new graph
+to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer whose target stands outside the Structure that is printed is refused by words that name the cell and the target
 called_reads	called_reads.lm2	CalledReads\run	0	a declared value given by a call is computed where a method called by a path reads the place
 not_ready	not_ready.lm2	NotReady\run	0	right programs that name a place with no value and do not read it
 not_ready_later	not_ready_later.lm2	NotReadyLaterCase\run	16	a declared value that reads a place declared after it, which the call leaves out: the program stops by words
@@ -1148,3 +1149,90 @@ deferred_loop	deferred_loop.lm2	DEFERRED_LOOP\run	4	examples: 7.7 form 3
 deferred_loop_first	deferred_loop_first.lm2	DEFERRED_LOOP_FIRST\run	1	examples: 7.7 form 3
 deferred_once_twin	deferred_once_twin.lm2	DEFERRED_ONCE_TWIN\run	1	examples: 7.7 form 3
 record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whose TYPE names a Structure of the root keeps its record under an import that does not bring the name
+sljit_named	sljit_named.lm2	SljitNamed\run	0	packages: sljit; SLJIT: a kernel method the program names itself is carried and called
+sljit_many	sljit_many.lm2	SljitMany\run	0	packages: sljit; SLJIT: methods of more than four formals inside a unit, C, interpreter and SLJIT
+satisfies_static_s1414_01a	satisfies_static_s1414_01a.lm2	Sat141401a\check	0	satisfies, book s1414/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141401a; satisfies is not written yet
+satisfies_static_s1414_01b	satisfies_static_s1414_01b.lm2	Sat141401b\check	0	satisfies, book s1414/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141401b; satisfies is not written yet
+satisfies_static_s1419_01a	satisfies_static_s1419_01a.lm2	Sat141901a\check	0	satisfies, book s1419/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141901a; satisfies is not written yet
+satisfies_static_s1419_01b	satisfies_static_s1419_01b.lm2	Sat141901b\check	0	satisfies, book s1419/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141901b; satisfies is not written yet
+satisfies_static_s1081_02a	satisfies_static_s1081_02a.lm2	Sat108102a\check	0	satisfies, book s1081/02a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat108102a; satisfies is not written yet
+satisfies_static_s1081_02b	satisfies_static_s1081_02b.lm2	Sat108102b\check	0	satisfies, book s1081/02b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat108102b; satisfies is not written yet
+copy_shared	copy_shared.lm2	SharingProbe\run	0	semantics 14.3.1 (0 is 2121); needs coder's apply221.py, without it the `:@ @X` record is not written
+merge_model	merge_model.lm2	Probe\run	56	`merge(@Model ())`: a copy, the model unchanged
+merge_twice	merge_twice.lm2	Probe\run	156	two copies are apart (412)
+copy_length	copy_length.lm2	Probe\run	2	copy of two fields
+copy_write	copy_write.lm2	Probe\run	6	a write through a copy reaches the shared record
+merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); green with and without apply221
+interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	five of the programs interpreted; merge of a Structure with `:@ @X` fields is not (a raw graph holds no record there)
+bare_step	bare_step.lm2	Probe\run	4	a step through `:@` goes by the written value
+bare_none	bare_none.lm2	Probe\run	refused:11 a step through a bare `@` with no written value of a known model	`p :@` with no value
+bare_other	bare_other.lm2	Probe\run	1	another model stored: native reads by the written one
+copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
+member_bare	member_bare.lm2	Probe\run	21	a path through a member `:@ @X` by the written value's model
+bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
+interpreter_bare_store	interpreter_bare_store.lm2	InterpreterBareStore\run	0	bare_at_store interpreted from its text
+index_of_a_call	index_of_a_call.lm2	Probe\run	refused:15	mac: an index of what a call gives is refused by words
+index_kept	index_kept.lm2	Probe\run	7	mac: the same Array kept in a local is indexed
+member_typed	member_typed.lm2	Probe\run	5	a path through a pointer member behind `:@X`
+member_bare_typed	member_bare_typed.lm2	Probe\run	5	the same through a member `:@ @X`
+f04_k3_g0834_02b	c1f04_g0834_02b.lm2	Probe\run	refused:11 In @(expression), the prefix requests the address of the whole expression's result	F04 K3: address of a sum is no place; the book sentence as a rule (exit 11)
+f04_k2_s2113_02a	c1f04_s2113_02a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.capacity has no TYPE in this slice (exit 15)
+adm_lit_at	adm_lit_at.lm2	Probe\run	1	admission, call input, literal into @
+adm_lit_atint	adm_lit_atint.lm2	Probe\run	1	admission, call input, literal into @int
+adm_zero_at	adm_zero_at.lm2	Probe\run	1	admission, call input, 0 into @
+adm_assign_at_lit	adm_assign_at_lit.lm2	Probe\run	1	admission, assignment, literal 4 into @
+adm_init_at_lit	adm_init_at_lit.lm2	Probe\run	1	admission, initializer, literal 4 into @
+field_call_same	field_call_same.lm2	FieldCallSame\run	31	a field that holds the address of a method: the machine address before any store, and a store
+field_call_direct	field_call_direct.lm2	FieldCallDirect\run	34	a method is called by the path of a bare field that holds its address
+field_call_named	field_call_named.lm2	FieldCallNamed\run	43	named actuals through a bare field: the names of the method written in its declaration
+field_call_changed	field_call_changed.lm2	FieldCallChanged\run	99	the field is read at the call: another method stored while the program runs answers
+field_call_author	field_call_author.lm2	FieldCallAuthor\run	31	the book, math.en.md:34-60, less its block L2: 3.0, and the declared failure is caught by the caller
+interpreter_field_call	interpreter_field_call.lm2	InterpreterFieldCall\run	0	the same calls in the interpreter: positional, named, and after another method is stored, whose machine code the program does not have
+field_call_pointer	field_call_pointer.lm2	FieldCallPointer\run	44	the field of the Structure that a pointer points at: read, stored, called
+field_call_handed	field_call_handed.lm2	FieldCallHanded\run	70	the pointer is an input of the calling method
+field_call_number	field_call_number.lm2	FieldCallNumber\run	refused:11	a field of a number holds no method
+field_call_text	field_call_text.lm2	FieldCallText\run	0	sys.toLmx prints the field by the path of the method it holds, before and after a store
+field_call_empty	field_call_empty.lm2	FieldCallEmpty\run	abort	a field that holds no method when it is called: the program stops by words
+field_call_omitted	field_call_omitted.lm2	FieldCallOmitted\run	37	an input left out: the value of the own group of the method, not of the holder of the field
+field_call_owner	field_call_owner.lm2	FieldCallOwner\run	refused:15 a call through a field of a method that takes a place of an owner above it	a place that no address carries
+field_call_reads	field_call_reads.lm2	FieldCallReads\run	38	the method reads the graph
+field_call_stores	field_call_stores.lm2	FieldCallStores\run	98	a method of one store, with no result
+field_signed_direct	field_signed_direct.lm2	FieldSignedDirect\run	34	a field of a named signature, `f :@S`, is called by its path
+field_signed_named	field_signed_named.lm2	FieldSignedNamed\run	43	the labels are those of the signature
+field_signed_copied	field_signed_copied.lm2	FieldSignedCopied\run	34	the address is read into a variable and called there; no code names the method, and it is translated
+field_signed_changed	field_signed_changed.lm2	FieldSignedChanged\run	99	another method of the signature is stored while the program runs
+field_signed_pointer	field_signed_pointer.lm2	FieldSignedPointer\run	39	through a pointer to the Structure: read, stored, called
+field_signed_omitted	field_signed_omitted.lm2	FieldSignedOmitted\run	refused:15 an input left out of a call through a pointer to a signature	as through a variable of the signature
+field_signed_other	field_signed_other.lm2	FieldSignedOther\run	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	the signature and the method differ
+field_signed_fixed	field_signed_fixed.lm2	FieldSignedFixed\run	99	a field of a method in an immutable owner: read, handed on, called, and equal to the address of the method
+interpreter_field_signed	interpreter_field_signed.lm2	InterpreterFieldSigned\run	0	the same in the interpreter, the labels of the signature unlike the names of the methods
+l2_block_only_return	l2_block_only_return.lm2	L2BlockProbe\run	42	a block L2 in the code of a method that only returns
+l2_block_declares	l2_block_declares.lm2	L2BlockProbe\run	63	its own local and a return
+l2_block_return_under_if	l2_block_return_under_if.lm2	L2BlockProbe\run	12	a return under if inside the block
+l2_block_throws	l2_block_throws.lm2	L2BlockProbe\run	7	a throw inside, caught by the caller
+l2_block_code_after	l2_block_code_after.lm2	L2BlockProbe\run	44	the block changes an input, the code goes on after it
+l2_block_root_include	l2_block_root_include.lm2	L2BlockProbe\run	5	a root L2 with an include
+l2_block_l1_refused	l2_block_l1_refused.lm2	L2BlockProbe\run	refused:15	a block L1 in the code of a method
+l2_block_else_after	l2_block_else_after.lm2	L2BlockProbe\run	refused:11	else after the block belongs to no if
+l2_block_until_after	l2_block_until_after.lm2	L2BlockProbe\run	refused:11	until after the block closes no loop
+l2_block_prototype	l2_block_prototype.lm2	L2BlockProbe\run	refused:11	a block L2 in a prototype
+l2_block_author_sqrt	l2_block_author_sqrt.lm2	L2BlockSqrt\run	3	the author's example of html/operators/math.en.md word for word
+interpreter_const_body	interpreter_const_body.lm2	InterpreterConstBody\run	0	a const: block in a method body runs in the interpreter, and its names are const
+interpreter_throws	interpreter_throws.lm2	InterpreterThrows\run	0	a failure of a called method is caught or declared, in the interpreter as in the translator
+length_of_path	length_of_path.lm2	LengthOfPath\run	0	length of a Structure reached by a path, three forms
+refused_type_pointer_array	refused_type_pointer_array.lm2	TypePointerArray\run	refused:15	type of a pointer to an Array as a value is not written
+root_bare_data	root_bare_data.lm2	RootBareData\run	0	a bare `@` record in the root of a file is admitted
+root_bare_path	root_bare_path.lm2	RootBarePath\run	0	a bare `@` record in the root of a file is admitted
+field_unwritten	field_unwritten.lm2	FieldUnwritten\run	0	a field names a method that cannot be written, and nothing calls it: the program is whole without its machine code
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	refused:11 a step through a bare `@` with no written value of a known model	the same with a compiled call through the field: the code needs the method
+field_unwritten_beside	field_unwritten_beside.lm2	FieldUnwrittenBeside\run	34	a second field of the same Structure whose method can be written keeps its machine code and is called
+field_unwritten_reaches	field_unwritten_reaches.lm2	FieldUnwrittenReaches\run	47	a method of a field that cannot be written calls a good one, which a third field needs; another calls the bad one and goes with it
+field_unwritten_address	field_unwritten_address.lm2	FieldUnwrittenAddress\run	34	a method of a field takes the address of one that cannot be written, and code calls a third as usual
+interpreter_field_unwritten	interpreter_field_unwritten.lm2	InterpreterFieldUnwritten\run	0	the interpreter calls through the field of a compiled program a method that has no machine code, and the one beside it
+field_later_method	field_later_method.lm2	FieldLaterMethod\run	7	a field names a method of a Structure that stands later, and is called
+field_later_data	field_later_data.lm2	FieldLaterData\run	0	a bare pointer field names data that stands later; nothing reads it
+field_later_typed	field_later_typed.lm2	FieldLaterTyped\run	7	a typed pointer field names data that stands later
+field_later_signed	field_later_signed.lm2	FieldLaterSigned\run	10	a field of a signature: the method and the signature both stand later
+field_later_own_name	field_later_own_name.lm2	FieldLaterOwnName\run	7	the field bears the name of its method, which stands later
+field_name_twice	field_name_twice.lm2	FieldNameTwice\run	12	an input and the method of one group bear one name, `text`: the path names the method
+field_name_of_target	field_name_of_target.lm2	FieldNameOfTarget\run	7	a field bears the name of the Structure it points at

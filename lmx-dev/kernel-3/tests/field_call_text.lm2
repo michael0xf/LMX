@@ -1,0 +1,45 @@
+include: "<stddef.h>"
+
+# sys.toLmx prints a field that holds the machine address of a method by the path that was written, before a store and after one of the same shape
+FieldCallText:
+    import: @layout
+    Box:
+        go:
+            a :int
+            return: int
+            of:
+                return: a + 1
+        ---
+        by:
+            b :int
+            return: int
+            of:
+                return: b * 2
+        ---
+        held :@ @(go\of)
+    text_words:
+        text :@KernelLmx
+        words :@char
+        return: int
+        # 1 where the words stand in the text
+        holds:
+            count :size_t Memory\text\measure(words)
+            at :size_t 0U
+            while: text != 0 && at + count <= length(text)
+                if: Memory\left_right_count\compare((cast: (@char) text\storage) + at words count) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        if: FieldCallText\text_words\holds(sys.toLmx(arena @Box) "held :@ @(go\\of)") = 0
+            return: 2
+        Box\held := @(Box\by\of)
+        if: FieldCallText\text_words\holds(sys.toLmx(arena @Box) "held :@ @(by\\of)") = 0
+            return: 3
+        return: Box\held(4) - 8
+end: FieldCallText

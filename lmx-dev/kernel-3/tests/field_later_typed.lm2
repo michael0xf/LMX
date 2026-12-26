@@ -1,0 +1,10 @@
+# a typed pointer field names data that stands later
+Api:
+    held :@Later @Later
+Later:
+    value :int 7
+FieldLaterTyped:
+    return: int
+    run:
+        return: Api\held\value
+end: FieldLaterTyped

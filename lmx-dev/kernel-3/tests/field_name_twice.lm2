@@ -1,0 +1,13 @@
+# an input and the method of one group bear one name, `text`: the path names the method
+Api:
+    text :@ @(Taking\text)
+Taking:
+    text :int
+    return: int
+    text:
+        return: text + 5
+FieldNameTwice:
+    return: int
+    run:
+        return: Api\text(7)
+end: FieldNameTwice

@@ -1,0 +1,12 @@
+# a field names a method of a Structure that stands later, and is called
+Api:
+    get :@ @(Later\get)
+Later:
+    return: int
+    get:
+        return: 7
+FieldLaterMethod:
+    return: int
+    run:
+        return: Api\get()
+end: FieldLaterMethod

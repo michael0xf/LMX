@@ -1,0 +1,9 @@
+F:
+    x :@
+    return: int
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        return: F\run(0)

@@ -1933,7 +1933,8 @@ SljitEmit:
                         stated := 1
                         formal := SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
                 if: stated != 0
-                    if: count@ >= 4U || SljitEmit\admitted\kind(n formal) = 0
+                    # past four, the plain ABI hands them by the one rule of SljitEmit\framed; the guarded one keeps four
+                    if: count@ >= 32U || (n[4] = 1U && count@ >= 4U) || SljitEmit\admitted\kind(n formal) = 0
                         return: 0
                     types[count@] := (cast: (@) formal)
                     names[count@] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
@@ -1967,13 +1968,21 @@ SljitEmit:
             s[1] := (cast: (@) result_type)
             compiler :@ s[0]
             inputs :int (cast: (int) count)
+            # sljit hands four inputs at most. A method of more has its first three in registers and, in the fourth, the address of the others, 8 bytes each in their
+            # order; all of them then stand in its frame
+            given_in :int inputs
+            many :int (cast: (int) (inputs > 4))
+            if: many != 0
+                given_in := 4
             nothing :int (cast: (int) (result_type = Literal\arena_spelled\system(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) "void")))
             types :int 0
             if: nothing = 0
                 types := c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
             taking :int 0
-            while: taking < inputs
-                code_of :int SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
+            while: taking < given_in
+                code_of :int c.SLJIT_ARG_TYPE_P
+                if: many = 0 || taking < 3
+                    code_of := SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
                 taking := taking + 1
                 types := types | c.SLJIT_ARG_VALUE(code_of, taking)
             # a call hands its four actuals in the scratch registers
@@ -1983,14 +1992,19 @@ SljitEmit:
                 scratches := 4
                 # and 128 words for the actuals of the calls that leave the unit
                 room := 1792
-            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, room + 32) != 0
+            if: c.sljit_emit_enter(compiler, 0, types, scratches, given_in, room + 256) != 0
                 return: 16
             n[9] := 0U
-            if: n[4] != 1U && SljitEscapes\address\taken(body 0) != 0
+            if: n[4] != 1U && (many != 0 || SljitEscapes\address\taken(body 0) != 0)
                 n[9] := 1U
                 k :int 0
                 while: k < inputs
-                    c.sljit_emit_op1(compiler, SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) k)]))), c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (room + 8 * k)), c.SLJIT_S(k), 0)
+                    moved :int SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) k)])))
+                    if: many = 0 || k < 3
+                        c.sljit_emit_op1(compiler, moved, c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (room + 8 * k)), c.SLJIT_S(k), 0)
+                    else:
+                        c.sljit_emit_op1(compiler, moved, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_S3), (cast: (long) (8 * (k - 3))))
+                        c.sljit_emit_op1(compiler, moved, c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (room + 8 * k)), c.SLJIT_R0, 0)
                     k := k + 1
             written :int SljitEmit\block\written(s n body 0U)
             if: written != 0
@@ -3596,8 +3610,8 @@ SljitUnit:
                 return: SljitUnit\call\compiled(s n slot depth typed)
             groups :@@ (cast: (@@) unit[5])
             group :@KernelLmx (cast: (@KernelLmx) groups[to])
-            types :[4]@
-            names :[4]@
+            types :[32]@
+            names :[32]@
             count :size_t 0U
             result_type :@KernelLmx SljitEmit\signature\read(n group (cast: (@@) @types[0]) (cast: (@@) @names[0]) @count)
             inputs :int (cast: (int) count)
@@ -3631,13 +3645,18 @@ SljitUnit:
             arguments :int 0
             if: result_type != Literal\arena_spelled\system(arena "void")
                 arguments := c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
+            many :int (cast: (int) (inputs > 4))
             taking :int 0
-            while: taking < inputs
+            while: taking < inputs && (many = 0 || taking < 3)
                 formal_type :@KernelLmx (cast: (@KernelLmx) types[taking])
                 c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\plain(formal_type)), c.SLJIT_R0 + taking, 0, c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (depth + taking)) * 8)
                 code_of :int SljitEmit\passed\code(SljitEmit\kind\plain(formal_type))
                 taking := taking + 1
                 arguments := arguments | c.SLJIT_ARG_VALUE(code_of, taking)
+            if: many != 0
+                # the others stand where they were worked out, one after another
+                c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, (cast: (long) (depth + 3)) * 8)
+                arguments := arguments | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P, 4)
             calls :size_t (cast: (size_t) unit[3])
             if: calls >= 256U
                 return: 15

@@ -1,0 +1,12 @@
+# a path through a typed pointer member behind a typed pointer
+SharedValue:
+    value :int 7
+SharedPair:
+    left :@SharedValue @SharedValue
+    right :@SharedValue @SharedValue
+Probe:
+    return: int
+    run:
+        p :@SharedPair @SharedPair
+        p\left\value := 5
+        return: p\right\value

@@ -1,0 +1,11 @@
+# a bare `@` in the root of a file takes the address of a Structure of the root, written after it or before it
+root_bare_held :@ @RootBareHeld
+RootBareHeld:
+    value :int 5
+root_bare_after :@ @RootBareHeld
+RootBareData:
+    return: int
+    run:
+        first :@RootBareHeld @RootBareHeld
+        first\value := 7
+        return: first\value - 7

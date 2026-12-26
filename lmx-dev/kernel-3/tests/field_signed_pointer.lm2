@@ -1,0 +1,34 @@
+# through a pointer to the Structure: read, stored, called
+FieldSignedPointer:
+    import: @layout
+    Shape:
+        a :int
+        b :int
+        return: int
+    S :: @Shape
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@S @(addition\add)
+    Data:
+        k :int 2
+        handler :@S @(Box\addition\add)
+    return: int
+    run:
+        p :@Data @Data
+        h :@S p\handler
+        p\handler := @(Box\taking\take)
+        return: h(3 4) + p\handler(9 4)
+end: FieldSignedPointer

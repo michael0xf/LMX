@@ -1,0 +1,16 @@
+# an input left out has the value of the method's own group, though the holder of the field has a place of that name
+FieldCallOmitted:
+    import: @layout
+    addition:
+        a :int
+        b :int 7
+        return: int
+        add:
+            return: a * 10 + b
+    Box:
+        b :int 1
+        f :@ @(addition\add)
+    return: int
+    run:
+        return: Box\f(3)
+end: FieldCallOmitted

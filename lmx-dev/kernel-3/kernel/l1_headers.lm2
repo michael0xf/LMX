@@ -49,7 +49,7 @@ immutable:
                     cell :@@ L1Graph\slot_at\address(structure at)
                     name :@KernelLmx 0
                     if: L1Graph\disabled_asked\asked(arena cell @name) = 0
-                        if: name != 0 && cell@ != 0 && Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena) && Modifiers\arena_name_to_int\modifier(arena name) != 0
+                        if: name != 0 && cell@ != 0 && Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\structure(arena) && (Modifiers\arena_name_to_int\modifier(arena name) != 0 || Printer\arena_name_word\equals(arena name "L2") != 0)
                             inner :@@ L1Headers\under\found(arena (cast: (@KernelLmx) cell@) left)
                             if: inner != 0
                                 return: inner

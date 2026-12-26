@@ -1,0 +1,11 @@
+L2BlockBox:
+    value :int
+    return: int
+    get:
+        L1:
+            return: value * 2
+        return: 5
+L2BlockProbe:
+    return: int
+    run:
+        return: L2BlockBox\get(21)

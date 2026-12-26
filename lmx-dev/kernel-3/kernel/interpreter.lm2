@@ -648,6 +648,18 @@ immutable:
                     return: (cast: (@KernelLmx) chosen@)
                 if: Printer\arena_place\field(arena step) != Printer\field\group
                     step_name :@KernelLmx Names\arena_slot\lookup(arena step)
+                    # a member declared with a pointer is stepped to what it points at, not into its own declaration (semantics :2981): tried first for
+                    # a declaration
+                    if: step_name != 0
+                        named_cells :@@ (cast: (@@) base\storage)
+                        named_at :size_t 0U
+                        while: named_at < length(base)
+                            if: Names\arena_slot\lookup(arena named_cells + named_at) = step_name && Printer\arena_place\field(arena named_cells + named_at) = Printer\field\declaration
+                                behind :@KernelLmx Interpreter\state_base_name_to_ref_lmx\pointed(state base step_name)
+                                if: behind != 0
+                                    return: behind
+                                break
+                            named_at := named_at + 1U
                     directly :@KernelLmx Interpreter\state_base_name_to_ref_lmx\stepped(state base step_name)
                     if: directly != 0
                         return: directly
@@ -1110,7 +1122,10 @@ immutable:
                 if: flow = Interpreter\flows\next
                     if: holds_code != 0
                         Interpreter\state_frame_to_int\entered_block(state)
-                    flow := Interpreter\state_group_method_from_count_to_int\entered(state callee\parent callee from inputs present)
+                    if: Interpreter\state_callee_to_int_faults\untaken(state callee actuals) != 0
+                        flow := Interpreter\state_rule_to_int\refuse(state "a failure of the method called is neither caught nor declared in the throws of the caller")
+                    if: flow = Interpreter\flows\next
+                        flow := Interpreter\state_group_method_from_count_to_int\entered(state callee\parent callee from inputs present)
                     if: holds_code != 0
                         Interpreter\state_frame_to_int\left_block(state)
                     if: flow = Interpreter\flows\returned
@@ -2192,6 +2207,61 @@ immutable:
                     return: 0
                 return: found
         ---
+        state_callee_to_int_faults:
+            state :@InterpreterState
+            callee :@KernelLmx
+            actuals :@KernelLmx
+            return: int
+            # 1 where a failure the callee declares is taken by no handler of the running block and is not in the running method's `throws:` (LMX_semantics 10.3.2)
+            untaken:
+                if: state\running_method = 0 || state\running_block = 0 || callee = 0
+                    return: 0
+                # a piece handed to a method is written by one method and run by another: its calls are the writer's and do not stand in the running
+                # block; they are not checked here
+                level :@KernelLmx actuals
+                while: level != 0 && level != state\running_block
+                    level := level\parent
+                if: level = 0
+                    return: 0
+                if: state\asked_calls = 0
+                    state\asked_calls := (cast: (@@) Memory\count_size\allocate(768U sizeof(@)))
+                    if: state\asked_calls = 0
+                        return: 0
+                    Memory\destination_value_count\fill(state\asked_calls 0 768U * sizeof(@))
+                at :size_t ((((cast: (size_t) (cast: (uintptr_t) state\running_block)) >> 4) ^ ((cast: (size_t) (cast: (uintptr_t) callee)) >> 4)) % 256U) * 3U
+                if: state\asked_calls[at] = (cast: (@) state\running_block) && state\asked_calls[at + 1U] = (cast: (@) callee)
+                    return: (cast: (int) (state\asked_calls[at + 2U] != 0))
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: 0
+                kept_method :@KernelLmx walking\method
+                kept_list :@KernelLmx walking\list
+                walking\method := state\running_method
+                walking\list := state\running_block
+                faults :c.FailureList sys.c\zero(c.FailureList)
+                own :c.FailureList sys.c\zero(c.FailureList)
+                outcome :int Walk\state_method_faults_to_int\listed(walking callee @faults)
+                if: outcome = 0 && faults\count != 0U
+                    outcome := Walk\state_method_faults_to_int\listed(walking state\running_method @own)
+                answer :int 0
+                names :@@ faults\names
+                i :size_t 0U
+                while: outcome = 0 && i < faults\count && answer = 0
+                    name :@KernelLmx (cast: (@KernelLmx) names[i])
+                    if: Walk\state_name_list_to_ref_lmx\handler(walking name walking\list) = 0 && Walk\state_faults_name_to_int\number(walking @own name) = 0
+                        answer := 1
+                    i := i + 1U
+                Memory\address\free(faults\names)
+                Memory\address\free(own\names)
+                walking\method := kept_method
+                walking\list := kept_list
+                state\asked_calls[at] := (cast: (@) state\running_block)
+                state\asked_calls[at + 1U] := (cast: (@) callee)
+                state\asked_calls[at + 2U] := 0
+                if: answer != 0
+                    state\asked_calls[at + 2U] := (cast: (@) callee)
+                return: answer
+        ---
         state_cell_to_int_const:
             state :@InterpreterState
             cell :@@
@@ -2208,6 +2278,41 @@ immutable:
                 at :size_t ((cast: (size_t) (cast: (uintptr_t) cell)) >> 3) % 1024U
                 if: state\bound_cells[at + at] = (cast: (@) cell)
                     return: (cast: (int) (state\bound_cells[at + at + 1U] != 0))
+                here :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_slot\lookup(state\arena cell))
+                if: here != 0 && state\frame != 0 && state\running_block != 0
+                    slots :@@ (cast: (@@) state\frame\places\storage)
+                    if: here >= slots && here < slots + state\frame\used
+                        declarer :@@ (cast: (@@) state\frame\declarers[(cast: (size_t) (here - slots))])
+                        level :@KernelLmx state\running_block
+                        while: level != 0
+                            cells :@@ (cast: (@@) level\storage)
+                            at_cell :size_t 0U
+                            while: at_cell < length(level)
+                                if: Printer\arena_place\field(state\arena cells + at_cell) = Printer\field\frame && Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena cells + at_cell) "const") != 0
+                                    held :@KernelLmx (cast: (@KernelLmx) cells[at_cell])
+                                    first :@@ (cast: (@@) held\storage)
+                                    if: declarer >= first && declarer < first + length(held)
+                                        return: 1
+                                at_cell := at_cell + 1U
+                            level := level\parent
+                # the walk is asked only where a `const:` block stands on the way up: without one no name here is const, and its look through a
+                # method's code does not take every form of it (a held declaration run by the method)
+                seen_const :int 0
+                up :@KernelLmx state\running_block
+                while: up != 0 && seen_const = 0
+                    ups :@@ (cast: (@@) up\storage)
+                    u :size_t 0U
+                    while: u < length(up)
+                        if: Printer\arena_place\field(state\arena ups + u) = Printer\field\frame
+                            headed :@KernelLmx Names\arena_slot\lookup(state\arena ups + u)
+                            if: headed != 0 && Printer\arena_name_word\equals(state\arena headed "const") != 0
+                                seen_const := 1
+                        u := u + 1U
+                    up := up\parent
+                if: seen_const = 0
+                    state\bound_cells[at + at] := (cast: (@) cell)
+                    state\bound_cells[at + at + 1U] := 0
+                    return: 0
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
                 if: walking = 0
                     return: 0
@@ -2215,9 +2320,11 @@ immutable:
                 kept_list :@KernelLmx walking\list
                 kept_index :size_t walking\index
                 walking\list := walking\method
+                if: state\running_block != 0
+                    walking\list := state\running_block
                 walking\index := 0U
-                if: walking\method != 0
-                    walking\index := length(walking\method)
+                if: walking\list != 0
+                    walking\index := length(walking\list)
                 answer :int Walk\state_name_to_int_const\bound(walking Names\arena_slot\lookup(state\arena cell))
                 walking\list := kept_list
                 walking\index := kept_index
@@ -2777,6 +2884,15 @@ immutable:
                     if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0 && value\magnitude != 0ULL)
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer place takes a pointer of its TYPE or 0")
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
+                    # a field declared with the address of a method takes another one: its machine code, or its node where the program has none, which a call through the field asks for
+                    if: address != 0U && NativeRows\arena_address_to_ref_lmx\declared(arena (cast: (@) record)) != 0
+                        given_method :@byte (cast: (@byte) address)
+                        if: Arena\arena_address\held_value(arena given_method) != 0 && Records\value\type_of(given_method) = Types\arena_to_ref_lmx\structure(arena)
+                            its_code :@ Interpreter\arena_method_to_ref\fielded(arena (cast: (@KernelLmx) given_method))
+                            if: its_code != 0
+                                address := (cast: (uintptr_t) its_code)
+                            Memory\destination_source_count\copy(record, (cast: (@byte) @address), sizeof(@))
+                            return: Interpreter\flows\next
                     lost :longlong Interpreter\state_type_value_to_longlong\bare(state type value)
                     if: lost = -1LL
                         return: Interpreter\state_rule_to_int\refuse(state "the address of a method that has no machine code here cannot go where its TYPE is lost")
@@ -4151,6 +4267,29 @@ immutable:
                 child\magnitude := (cast: (ulonglong) (cast: (uintptr_t) node\parent))
                 return: Interpreter\flows\next
             # `sys.alignof(T)`: of a pointer, a system TYPE, a record of the registry of C, that of its strictest field
+            sourced_anew:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                merging :int (cast: (int) (length(holder) = 2U))
+                if: merging != 0 && (Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\structure(arena) || length((cast: (@KernelLmx) cells[1])) != 0U)
+                    return: Interpreter\state_rule_to_int\refuse(state "a merge of two sources in code is not interpreted yet")
+                came :int Interpreter\state_slot_to_int\computed(state cells)
+                if: came != Interpreter\flows\next
+                    return: came
+                given :@StaticValue state\answer
+                if: given\magnitude = 0ULL
+                    return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
+                source :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) given\magnitude))
+                if: Arena\arena_address\held_value(arena (cast: (@byte) source)) = 0 && Interpreter\frame_top_to_int\owned(state\frame state\own_top) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                made :@KernelLmx 0
+                if: merging != 0
+                    made := Arrays\merged_source_to_ref_lmx\made(source)
+                else:
+                    made := Arrays\copied_source_to_ref_lmx\made(source)
+                given\magnitude := (cast: (ulonglong) (cast: (uintptr_t) made))
+                return: Interpreter\flows\next
             aligned:
                 arena :@KernelArena state\arena
                 kind :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state slot)
@@ -4421,6 +4560,9 @@ immutable:
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\atom && Printer\arena_name_word\equals(arena word "return") != 0
                     Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
                     return: Interpreter\flows\returned
+                # a `const:` block in a body: its declarations stand in the method as written, its cells are the statements
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena word "const") != 0
+                    return: Interpreter\state_structure_to_int\statements(state (cast: (@KernelLmx) slot@))
                 # `throws:` is the description of the method and `catch:` is passed over on the straight way (html LMX_semantics, 10.3.2)
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "throws") != 0 || Printer\arena_name_word\equals(arena word "catch") != 0)
                     return: Interpreter\flows\next
@@ -4798,6 +4940,20 @@ immutable:
                     return: casted()
                 if: Printer\arena_name_word\equals(arena word "sizeof") != 0
                     return: sized()
+                if: Printer\arena_name_word\equals(arena word "satisfies") != 0 && Interpreter\state_name_to_ref_lmx\modeled(state word) = 0
+                    asking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                    if: asking = 0
+                        return: Interpreter\flows\memory
+                    answered :int Walk\state_holder_to_int_satisfies\asked(asking holder)
+                    if: answered < 0
+                        return: Interpreter\state_rule_to_int\refuse(state "this form of satisfies is not interpreted yet")
+                    state\answer\state := Static\states\known
+                    state\answer\negative := 0
+                    state\answer\floating := 0
+                    state\answer\exponent := 0
+                    state\answer\magnitude := (cast: (ulonglong) answered)
+                    state\answer\type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "int" 3U))
+                    return: Interpreter\flows\next
                 if: Printer\arena_name_word\equals(arena word "sys.alignof") != 0 && length(holder) = 1U
                     return: Interpreter\state_slot_to_int\aligned(state (cast: (@@) holder\storage))
                 # `moveField(@Struct, @Parent, index)`: the Structure goes into Parent[index] (LMX_semantics 13.6); the checks come before any write.
@@ -4812,6 +4968,9 @@ immutable:
                     return: Interpreter\state_slot_to_int\above(state (cast: (@@) holder\storage))
                 if: Printer\arena_name_word\equals(arena word "type") != 0 && length(holder) = 1U
                     return: typed_of()
+                # `copy(@S)` and `merge(@M ())` give a new Structure shaped as their source (semantics 14.3); a name of the program itself is not taken here
+                if: ((Printer\arena_name_word\equals(arena word "copy") != 0 && length(holder) = 1U) || (Printer\arena_name_word\equals(arena word "merge") != 0 && length(holder) = 2U)) && Interpreter\state_name_to_ref_lmx\modeled(state word) = 0
+                    return: Interpreter\state_slot_to_int\sourced_anew(state slot)
                 if: Printer\arena_name_word\equals(arena word "sys.thread") != 0 && length(holder) = 1U
                     return: InterpreterPost\state_holder_to_int\made(state holder)
                 # the one word of a document to the agent that sent it (kernel/door.lm2)
@@ -4937,6 +5096,51 @@ immutable:
                         callee := (cast: (@KernelLmx) chosen_at@)
                     if: base != 0 && counted_call = 0
                         callee := Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena steps + length(holder) - 1U))
+                    # A FIELD THAT HOLDS THE ADDRESS OF A METHOD, `Model\f(args)`: what it holds now is called, the labels are those of the method written in its declaration
+                    # (CALL-THROUGH-A-FIELD-20261225.md). The address is the machine code of the method, or its node where the program has none
+                    field_base :@KernelLmx base
+                    # `p\f(args)`: the field of the Structure that p points at now
+                    if: base = 0 && counted_call = 0 && length(holder) = 2U
+                        pointer_at :@@ Interpreter\state_name_to_ref_ref\visible(state start)
+                        if: pointer_at != 0 && pointer_at@ != 0 && Interpreter\state_type_to_int\pointered(state Records\value\type_of((cast: (@byte) pointer_at@))) != 0
+                            aimed_at :@byte (cast: (@byte) ((cast: (@@) pointer_at@))[0])
+                            if: aimed_at != 0 && Arena\arena_address\held_value(arena aimed_at) != 0 && Records\value\type_of(aimed_at) = Types\arena_to_ref_lmx\structure(arena)
+                                field_base := (cast: (@KernelLmx) aimed_at)
+                    if: callee = 0 && field_base != 0 && counted_call = 0
+                        field_name :@KernelLmx Names\arena_slot\lookup(arena steps + length(holder) - 1U)
+                        field_cells :@@ (cast: (@@) field_base\storage)
+                        field_at :size_t 0U
+                        place :@@ 0
+                        while: field_at < length(field_base) && place = 0
+                            if: Names\arena_slot\lookup(arena field_cells + field_at) = field_name && Printer\arena_place\field(arena field_cells + field_at) = Printer\field\record
+                                place := field_cells + field_at
+                            field_at := field_at + 1U
+                        field_signature :@KernelLmx 0
+                        if: place != 0
+                            field_signature := Interpreter\state_type_to_ref_lmx_record\signature(state Records\value\type_of((cast: (@byte) place@)))
+                        if: place != 0 && (field_signature != 0 || Records\value\type_of((cast: (@byte) place@)) = Types\arena_to_ref_lmx\pointer(arena))
+                            address :@byte (cast: (@byte) ((cast: (@@) place@))[0])
+                            declared :@KernelLmx NativeRows\arena_address_to_ref_lmx\declared(arena place@)
+                            if: address = 0
+                                return: Interpreter\state_rule_to_int\refuse(state "a call through a field that holds no method")
+                            if: Arena\arena_address\held_value(arena address) != 0
+                                if: Records\value\type_of(address) = Types\arena_to_ref_lmx\structure(arena)
+                                    callee := (cast: (@KernelLmx) address)
+                            else:
+                                if: declared != 0 && Interpreter\arena_method_to_ref\fielded(arena declared) = (cast: (@) address)
+                                    callee := declared
+                                else:
+                                    callee := NativeRows\arena_address_to_ref_lmx\coded(arena (cast: (@) address))
+                                    if: callee = 0
+                                        return: Interpreter\state_rule_to_int\refuse(state "a call through a field of machine code that is no method of this program is not interpreted yet")
+                            if: callee != 0 && callee\parent != 0
+                                field_labels :@KernelLmx 0
+                                if: declared != 0
+                                    field_labels := declared\parent
+                                # `f :@S`: the labels are the signature's
+                                if: field_signature != 0
+                                    field_labels := field_signature
+                                return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals field_labels)
                 else:
                     callee := Interpreter\state_name_to_ref_lmx\modeled(state word)
                     if: callee != 0 && callee\parent != 0
@@ -5002,6 +5206,10 @@ immutable:
                             return: Interpreter\state_rule_to_int\refuse(state "a call through a null pointer")
                         # not a record of the interpreter's: machine code at an address, called by the thunk of its signature where the program calls through such a place
                         if: Arena\arena_address\held_value(arena aimed_method) = 0
+                            # the machine code of a method of this program, as a field gives it: the method is called as any other
+                            its_method :@KernelLmx NativeRows\arena_address_to_ref_lmx\coded(arena (cast: (@) aimed_method))
+                            if: its_method != 0
+                                return: Interpreter\state_callee_actuals_labels_to_int\handed(state its_method actuals labels)
                             return: NativeRows\state_group_address_holder_to_int\signed(state labels aimed_method actuals)
                         if: Records\value\type_of(aimed_method) != Types\arena_to_ref_lmx\structure(arena)
                             return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
@@ -6592,7 +6800,10 @@ immutable:
                 flow :int Interpreter\state_frame_to_int\entered_block(state)
                 if: flow != Interpreter\flows\next
                     return: flow
+                kept_block :@KernelLmx state\running_block
+                state\running_block := code
                 flow := Interpreter\state_structure_to_int\statements(state code)
+                state\running_block := kept_block
                 Interpreter\state_frame_to_int\left_block(state)
                 return: flow
             # the statements of a block, in their order; an `else:` runs where the `if:` just before it was not taken
@@ -6656,10 +6867,14 @@ immutable:
                             flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[at]))
                         taken := -1
                     else:
-                        flow := Interpreter\state_slot_to_int\statement(state cells + at)
-                        taken := -1
-                        if: what = Builder\cells\word_if
-                            taken := state\taken
+                        if: what = Builder\cells\word_l2
+                            flow := Interpreter\state_structure_to_int\walked(state (cast: (@KernelLmx) cells[at]))
+                            taken := -1
+                        else:
+                            flow := Interpreter\state_slot_to_int\statement(state cells + at)
+                            taken := -1
+                            if: what = Builder\cells\word_if
+                                taken := state\taken
                     # a call of this block failed: the handler of that name among the catch containers of the block takes it, before the call or after it; its body runs in this frame, and what follows
                     # the whole container runs next. The handler that fails with its own name hands it outward
                     while: flow = Interpreter\flows\thrown
@@ -8637,6 +8852,31 @@ immutable:
             arena :@KernelArena
             method :@KernelLmx
             return: @
+            # the same for a field that is called by its path (kernel/native_rows.lm2 completed): the function of a method that declares failures has their places behind its inputs, and the call
+            # gives them
+            fielded:
+                code :@ coded()
+                if: code != 0
+                    return: code
+                held :@KernelLmx Tables\arena_key\native(arena method)
+                if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                its_label :@KernelLmx Names\arena_slot\lookup(arena cells)
+                if: its_label = 0 || Printer\arena_name_word\equals(arena its_label "row") = 0
+                    return: 0
+                number :size_t ((cast: (@size_t) cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                if: number >= kernel_count
+                    number := number - kernel_count
+                    if: number >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: 0
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                row :@KernelNativeRow rows + number
+                if: row\takes != 4U
+                    return: 0
+                return: row\entry
             coded:
                 held :@KernelLmx Tables\arena_key\native(arena method)
                 if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
@@ -8829,7 +9069,13 @@ immutable:
                         flow := Interpreter\state_group_method_to_int\started(state group method)
                     if: flow = Interpreter\flows\next
                         # the method's own list and the DATA of its group are ONE level, as to the translator: no block of its own; a nested block is the first that shadows
+                        kept_running :@KernelLmx state\running_block
+                        state\running_block := method
+                        kept_caller :@KernelLmx state\running_method
+                        state\running_method := method
                         flow := Interpreter\state_structure_to_int\statements(state method)
+                        state\running_method := kept_caller
+                        state\running_block := kept_running
                         if: flow = Interpreter\flows\leaving
                             flow := Interpreter\flows\thrown
                         # a `throw:` of a piece that left its receiver: it is the writer's own `throw:`, past the writer's handlers
@@ -8909,6 +9155,9 @@ immutable:
                 state\path_base := 0
                 state\stored_into := 0
                 state\bound_cells := 0
+                state\running_method := 0
+                state\asked_calls := 0
+                state\running_block := 0
                 state\structured_count := 0U
                 state\structured_room := 0U
                 arena\interpreted := arena\interpreted + 1

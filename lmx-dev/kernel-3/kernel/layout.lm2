@@ -320,6 +320,15 @@ immutable:
             rows_older :@
             # the same two bounds in the chain of the native rows: the rows of the kernel's methods are bound inside the run too
             natives_sealed :@
+            # the records that the Builder made for the address of a method (`f :@ @(Other\go)`), a chain of two words {record, next}: the start puts the machine address
+            # into each of them after it has bound the rows (kernel/native_rows.lm2 completed); 0 where the graph has none
+            aimed_methods :@
+            # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
+            # has no machine code, its field keeps the node, and the interpreter calls it. A chain of two words {method, next}, found by one walk of the unit and left out by the next; aimed_again 1 where a
+            # walk found more of them; aimed_none 1 where none of the methods of fields is written, since the walk could not say which one stops it (kernel/unit.lm2)
+            aimed_left :@, aimed_again :int, aimed_none :int
+            # the least and the greatest entry of the program's functions, where a field of a method was completed; 0 else
+            code_from :size_t, code_to :size_t
             natives_older :@
             # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
             # later holds the program's rows alone and has one of them `under` it
@@ -904,6 +913,11 @@ immutable:
             stored_into :@KernelLmx
             # for const: the write cells already asked about, pairs of cell and answer, 1024 of them, found by the cell's address; 0 until the first
             bound_cells :@@
+            # for throws: the method whose statements run, and the calls already asked about, triples of block, callee and answer
+            running_method :@KernelLmx
+            asked_calls :@@
+            # the block whose statements run, 0 outside one: a name asked of the walk is looked for from here
+            running_block :@KernelLmx
             # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
             names :@WalkState
             # the record that a write or a dereference found
@@ -1315,11 +1329,30 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # a call through a field that holds the address of a method: the cell of the field and its owner, beside `callee`, the method written there; the methods that are called so, each
+            # with a group `lm_field_N` of the unit, and the typedefs of their signatures
+            called_field :@@
+            called_owner :@KernelLmx
+            # the Model of the pointer that the path of the call begins with, `p\f(args)`; 0 where the path names the field's Structure itself
+            called_model :@KernelLmx
+            # the pointer TYPE of the signature of the field and the method written in it, where the field is `f :@S`; through_text: 1 where through_call writes the actuals alone
+            called_shape :@KernelLmx, called_method :@KernelLmx
+            through_text :int
+            # the left side of the assignment that is written: a place to store into, not a value to read
+            left_slot :@@
+            field_methods :@@
+            # how many inputs the helper of each takes behind the word of the field
+            field_inputs :@size_t
+            field_count :size_t, field_room :size_t
+            field_shapes :@LowerText
             # 1 once a head of the unit's methods is classified to the TYPE `decimal` (or an Array or pointer of it): the module `Decimal` then brings its include: lines with no method of it reached
             decimal_met :int
             # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
             letters :int
             no_letters :int
+            # the number of the first method that is on the list for a field alone (those of the code are written before it), 0 where there is none; a byte for each method number: 1 where the walk refused it;
+            # aimed_walked 1 once all of them were tried
+            aimed_from :size_t, aimed_failed :@char, aimed_failed_room :size_t, aimed_walked :int
             # 1 while the path to a callee's owner is written into the mark of a call: the kernel's read that the path calls is marked with no path of its own
             owner_marking :int
             # THE CALLER'S SIDE OF A PIECE (Walk state_slot_indent_text_to_int_piece): the statement being written; the actual of it that is a piece (0: none) and its number in the
@@ -1346,6 +1379,8 @@ immutable:
             ctx_info_to :@size_t
             ctx_info_count :size_t
             ctx_info_room :size_t
+            # the numbers of the groups by their addresses: a table of ctx_info_slots_room places, a power of two at least twice the count; 0 is empty
+            ctx_info_slots :@size_t, ctx_info_slots_room :size_t
             ctx_edges :@size_t
             ctx_edges_count :size_t
             ctx_edges_room :size_t
@@ -1504,6 +1539,10 @@ immutable:
             fault_holder :@KernelLmx, fault_answer :int
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
             fault_serial :size_t, fault_visits :@FailureVisit
+            # the values of the failures of a group, once gathered: the group, the target it was walked for, and its values (kernel/walk.lm2 state_group_values_to_int)
+            # the words that were looked for in the whole graph, and the answers: 1 found, plus 2 where a TYPE was asked for (kernel/walk.lm2 declared_anywhere)
+            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
+            values_groups :@@, values_targets :@@, values_kept :@FailureValues, values_count :size_t, values_room :size_t
             # the named blocks whose expressions are being typed or written, the innermost first
             # 1 where the path that is walked next is asked for its value: one that ends at a named block has the block's
             block_due :int

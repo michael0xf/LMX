@@ -47,7 +47,7 @@ RefusedNameWords:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: a_name_the_program_lacks", 0)
             bad := bad + 1
-        if: RefusedNameWords\first\ask("# satisfies (LMX_semantics :1083) is a word of the language that is not written yet\nData:\n    n :int 1\nProbe:\n    return: int\n    run:\n        return: satisfies(@Data, @Data)\nProbe\\run()\n", 15, "This word of the language is not written yet. satisfies") = 0
+        if: RefusedNameWords\first\ask("# partial (LMX_semantics :2658) is a word of the language that is not written yet\nData:\n    n :int 1\nProbe:\n    return: int\n    run:\n        return: partial(@Data, @Data)\nProbe\\run()\n", 15, "This word of the language is not written yet. partial") = 0
             if: bad = 0
                 Platform\text_code\line("the first row that differs: a_word_not_written", 0)
             bad := bad + 1

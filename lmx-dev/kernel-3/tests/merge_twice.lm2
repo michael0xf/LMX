@@ -1,0 +1,12 @@
+Model:
+    x :int 4
+Holder:
+    a :@ Model
+Probe:
+    return: int
+    run:
+        first :@Model (merge(@Model ()))
+        second :@Model (merge(@Model ()))
+        first\x := 1
+        second\x := 2
+        return: Model\x * 100 + first\x * 10 + second\x

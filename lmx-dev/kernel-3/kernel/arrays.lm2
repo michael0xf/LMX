@@ -450,6 +450,43 @@ immutable:
                 return: Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) source)) 0 length(source) source\storage)
         ---
         # a new Structure of the shape of source with the values and the names it holds, its inner Structures duplicated too, its parent owner; 0 where memory is short
+        # `copy` and `merge` called in CODE (semantics 14.3; dev/k3-actors/fable/LANGUAGE-METHODS-BY-NAME-20261225.md, section 2): the value is a new Structure in
+        # the arena of the Thread that executes. copy: new slots holding the SAME stored addresses (14.3.1)
+        copied_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    Platform\text\abort("lmx: copy: there is nothing to copy from\n")
+                made :@KernelLmx 0
+                # a Structure: a record of the same TYPE holding the same cells; a name is read from the record a cell points at, so no cell is named anew. Its
+                # parent is the source's (copy leaves parents intact, 14.3.4). An Array is duplicated by its own maker
+                if: Records\value\type_of((cast: (@byte) source)) = Types\arena_to_ref_lmx\structure(arena)
+                    made := Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) source)) source\parent length(source))
+                    if: made != 0
+                        made\length := length(source)
+                        if: length(source) != 0U
+                            Memory\destination_source_count\copy(made\storage source\storage length(source) * sizeof(@))
+                else:
+                    made := Arrays\duplicate_source_to_ref_lmx\made(source)
+                if: made = 0
+                    Platform\text\abort("lmx: copy: the copy could not be made\n")
+                return: made
+        # merge of one model and nothing more: deep, by one source-to-copy map that keeps sharing, cycles and the parents of the copies (14.3.3), which is the
+        # copy of a graph between arenas with both arenas the Thread's own
+        merged_source_to_ref_lmx:
+            source :@KernelLmx
+            return: @KernelLmx
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || source = 0
+                    Platform\text\abort("lmx: merge: there is nothing to copy from\n")
+                made :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena arena source 0)
+                if: made = 0
+                    Platform\text\abort("lmx: merge: the copy could not be made\n")
+                return: made
+        ---
         duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx
             owner :@KernelLmx

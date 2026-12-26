@@ -1,0 +1,26 @@
+# a method of a field takes the address of one that cannot be written, and code calls a third as usual
+Holding:
+    document :@
+    return: int
+    read:
+        return: document\revision
+Sums:
+    a :int
+    b :int
+    return: int
+    add:
+        return: a * 10 + b
+Taker:
+    return: int
+    take:
+        held :@ @(Holding\read)
+        return: (cast: (int) (held != 0))
+Api:
+    take :@ @(Taker\take)
+    add :@ @(Sums\add)
+FieldUnwrittenAddress:
+    import: @layout
+    return: int
+    run:
+        return: Sums\add(3 4)
+end: FieldUnwrittenAddress

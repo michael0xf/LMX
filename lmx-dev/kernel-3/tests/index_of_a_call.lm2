@@ -1,0 +1,9 @@
+# An index of what a call gives (mac, 26 December 2026): refused by words
+IndexOfACall:
+    return: []int
+    make:
+        return: [6 7]
+Probe:
+    return: int
+    run:
+        return: (IndexOfACall\make())[1]

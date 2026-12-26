@@ -1,0 +1,14 @@
+L2BlockBox:
+    value :int
+    return: int
+    get:
+        if: value > 100
+            return: 1
+        L2:
+            return: 2
+        else:
+            return: 3
+L2BlockProbe:
+    return: int
+    run:
+        return: L2BlockBox\get(21)

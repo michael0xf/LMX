@@ -330,7 +330,7 @@ CmdText:
         index :int
         return: longlong
         start:
-            if: index < 0 || CmdText\State\source = 0
+            if: index < 0 || CmdText\State\window = 0
                 return: -1
             budget :int 1048576
             while: CmdText\State\rows <= index
@@ -417,6 +417,36 @@ CmdText:
             if: rc = -c.ESTALE || rc = -c.EEXIST || rc = -c.ENOENT
                 CmdText\State\saving := 2
             return: CmdText\State\saving
+    # A remote draft has no file descriptor. Its complete immutable
+    # original fits in the normal reader window. Edits use the same pieces.
+    memory:
+        text :@char
+        return: int
+        open:
+            if: CmdText\State\window != 0 || text = 0 || c.strlen(text) > 65535U
+                return: -1
+            CmdText\State\window := (cast: (@char) c.malloc(65536U))
+            if: CmdText\State\window = 0 || CmdText\buffers\room() != 0 || CmdText\buffers\row() != 0
+                CmdText\view\close()
+                return: -1
+            return: CmdText\memory\reset(text)
+        reset:
+            c.strcpy(CmdText\State\window text)
+            CmdText\State\lengthOfText := (cast: (longlong) c.strlen(text))
+            CmdText\State\editable := 1
+            table :@longlong CmdText\State\starts
+            table[0] := 0
+            CmdText\State\rows := 1
+            CmdText\State\row := 0
+            CmdText\State\column := 0
+            CmdText\State\offset := 0
+            CmdText\State\last := -1
+            CmdText\State\failed := 0
+            CmdText\State\scanned := 0
+            CmdText\State\begin := 0
+            CmdText\buffers\rebase()
+            CmdText\State\loaded := (cast: (int) CmdText\State\lengthOfText)
+            return: 0
     file:
         path :@char
         editable :int
@@ -611,7 +641,7 @@ CmdText:
         text :@char
         return: int
         insert:
-            if: CmdText\State\source = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1 || text = 0
+            if: CmdText\State\window = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1 || text = 0
                 return: -1
             width :size_t c.strlen(text)
             if: width = 0U
@@ -665,7 +695,7 @@ CmdText:
         # 1 left, 2 right, 3 up, 4 down, 5 home, 6 end, 7 backspace,
         # 8 delete, 9 newline, 10 page up, 11 page down.
         key:
-            if: CmdText\State\source = 0
+            if: CmdText\State\window = 0
                 return: -1
             row :int CmdText\State\row
             col :int CmdText\State\column

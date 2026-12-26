@@ -27,7 +27,7 @@ def tool(name, description, fields, required=(), **constraints):
 
 
 TOOLS = [
-    tool('documents', 'List open documents accessible to this agent. Optional path selects a mounted owner.',
+    tool('documents', 'List accessible named documents and active anonymous documents. Optional path selects a mounted owner.',
          dict(path=PATH)),
     tool('fragment', 'Read a UTF-8 byte range [beginByte,endByte) or text around a participant’s caret. '
          'Returns exact offsets, revision and byte length. The agent’s caret becomes visible.',

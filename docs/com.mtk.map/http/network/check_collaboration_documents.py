@@ -32,6 +32,9 @@ def check(exe, folder, compact):
         joined.serial = s.serial
         joined.request('bob', 'redeem', path=path, code=other)
         joined.request('alice', 'redeem', path=path, code=other, error='badInvite')
+        listing = joined.request('bob', 'documents')['documents']
+        assert len(listing) == 1 and listing[0]['title'] == title
+        assert not joined.request('alice', 'documents')['documents']
         doc = joined.request('bob', 'open', path=path)
         assert doc['title'] == title and doc['cells'] == [text]
         joined.request('bob', 'rename', path=path, title='Чужой', error='denied')

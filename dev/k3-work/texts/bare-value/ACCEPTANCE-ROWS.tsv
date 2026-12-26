@@ -2,7 +2,8 @@ bare_value_declared	../programs/bare_value_declared.lm2	BareValueDeclared\run	7	
 bare_value_assigned	../programs/bare_value_assigned.lm2	BareValueAssigned\run	8	the same into an assigned place
 bare_value_returned	../programs/bare_value_returned.lm2	BareValueReturned\run	7	the same as the result
 bare_value_input	../programs/bare_value_input.lm2	BareValueInput\run	9	the same into an input of a method
-bare_value_converted	../programs/bare_value_converted.lm2	BareValueConverted\run	7	by the table: int to double, double to int, short and longlong to a narrower integer by the low bits: 14 + 200 + 44 + 5 = 263, less 256
+bare_value_converted	../programs/bare_value_converted.lm2	BareValueConverted\run	63	by the table: int to double, short and longlong to a narrower integer by the low bits: 14 + 44 + 5
 bare_value_deep	../programs/bare_value_deep.lm2	BareValueDeep\run	14	a value two steps down, and length of the Structure beside it: 9 + 5
 bare_value_missing	../programs/bare_value_missing.lm2	BareValueMissing\run	abort	no field of the name fails at the access, by its words
 bare_value_structure	../programs/bare_value_structure.lm2	BareValueStructure\run	abort	a Structure has no route to an int: the words name the field and both TYPEs
+bare_value_fraction	../programs/bare_value_fraction.lm2	BareValueFraction\run	abort	a double field has no route to an int place: it needs an explicit rule (2.6); stands with the change of mac-numbers in ConversionTable admits

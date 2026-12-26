@@ -238,8 +238,11 @@ MixCheckpoint:
                 return: 0
             flags :@byte Policy\durable
             flags[state\end / 2U - 1U] := 1
-            Policy\saved += 1
+            Policy\saved += 1 - MixReceipts.window\advance(s flags 1)
             Policy\delta += 1
+            return: 1
+        transient:
+            MixReceipts.window\advance(s Policy\durable 0)
             return: 1
         flush:
             if: Policy\durable != 0 && Policy\every > 0 && Policy\delta >= Policy\every && MixJournal\State\replay = 0

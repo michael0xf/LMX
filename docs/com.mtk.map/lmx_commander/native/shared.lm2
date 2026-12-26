@@ -14,6 +14,8 @@ include: "<string.h>"
 NcShared:
     import: @layout
     State:
+        stream :@char 0
+        serial :uint 0U
         pid :int -1
         toChild :int -1
         fromChild :int -1
@@ -141,6 +143,8 @@ NcShared:
                 c.snprintf(out + 2 * i 3U "%02x" (cast: (uint) raw[i]))
                 i += 1
             return: 1
+        next:
+            return: NcShared\receipt\issue(out)
     view:
         clear:
             c.cJSON_Delete((cast: (@c.cJSON) State\document))
@@ -165,6 +169,24 @@ NcShared:
             State\active := 0
             State\tree := 0
             State\result := 0
+    # The tree client serializes its writes. Only fresh requests call
+    # issue. A transport retry sends the original State\request verbatim.
+    receipt:
+        out :@char
+        return: int
+        issue:
+            if: State\stream = 0 || State\serial = 4294967295U
+                raw :[33]char
+                if: NcShared\identifier\make(@raw[0]) = 0
+                    return: 0
+                raw[18] := 0
+                c.free(State\stream)
+                State\stream := c.strdup(@raw[0])
+                if: State\stream = 0
+                    return: 0
+                State\serial := 0U
+            State\serial += 1U
+            return: c.snprintf(out 33U "W%s_%012u" State\stream State\serial) = 32
     panel:
         return: int
         open:

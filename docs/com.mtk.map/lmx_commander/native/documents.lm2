@@ -74,7 +74,7 @@ NcDocuments:
         return: int
         send:
             id :[33]char
-            if: NcShared\identifier\make(@id[0]) = 0
+            if: NcShared\identifier\next(@id[0]) = 0
                 NcTree\State\result := "Cannot prepare request"
                 return: 1
             path :@char NcTree\State\nextPath

@@ -3,7 +3,8 @@ include: "<string.h>"
 
 # One ledger per owner. Only the owner writes it during its turn. Each
 # pair of slots holds (peer NUL id NUL input NUL) and a separate reply.
-# Completed ids never expire while this service is running.
+# A W<stream>_<12 digits> request acknowledges every smaller serial
+# of that authenticated sender and stream. Other ids are unordered.
 MixReceipts:
     import: @layout
     import: @MixDirectory
@@ -53,6 +54,64 @@ MixReceipts:
                 state\slots := 0
                 s\ledger := 0
             return: 1
+    stream:
+        id :@char
+        return: size_t
+        prefix:
+            if: id[0] != 'W'
+                return: 0U
+            n :size_t c.strspn(id + 1U "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-") + 1U
+            if: n < 2U || n > 19U || id[n] != '_'
+                return: 0U
+            n += 1U
+            if: c.strspn(id + n "0123456789") != 12U || c.strlen(id + n) != 12U
+                return: 0U
+            return: n
+    # An in-memory read or failed attempt must never remove the durable
+    # floor. Only a later journalled success can replace that floor.
+    window:
+        s :@Service
+        flags :@byte
+        durable :int
+        return: int
+        advance:
+            state :@Ledger (cast: (@Ledger) s\ledger)
+            if: state\end < 4U
+                return: 0
+            slots :@@char state\slots
+            scopes :@@ state\scopes
+            peer :@char slots[state\end - 2U]
+            a :size_t c.strlen(peer) + 1U
+            id :@char peer + a
+            width :size_t stream\prefix(id)
+            if: width = 0U
+                return: 0
+            removed :int 0
+            i :size_t 0U
+            while: i + 2U < state\end
+                row :@char slots[i]
+                index :size_t i / 2U
+                saved :int flags != 0 && flags[index] != 0
+                if: (durable || saved = 0) && c.strcmp(row peer) = 0 && c.strncmp(row + a id width) = 0 && stream\prefix(row + a) = width
+                    input :@char row + a + width + 13U
+                    state\used -= a + width + 13U + c.strlen(input) + 1U
+                    if: slots[i + 1U] != 0
+                        state\used -= c.strlen(slots[i + 1U]) + 1U
+                    c.free(row)
+                    c.free(slots[i + 1U])
+                    state\end -= 2U
+                    tail :size_t state\end - i
+                    c.memmove(slots + i slots + i + 2U tail * sizeof(@))
+                    c.memmove(scopes + index scopes + index + 1U tail / 2U * sizeof(@))
+                    if: flags != 0
+                        c.memmove(flags + index flags + index + 1U tail / 2U)
+                        flags[state\end / 2U] := 0
+                    slots[state\end] := 0
+                    slots[state\end + 1U] := 0
+                    removed += saved
+                else:
+                    i += 2U
+            return: removed
     request:
         s :@Service
         peer :@char
@@ -66,16 +125,29 @@ MixReceipts:
             slots :@@char state\slots
             a :size_t c.strlen(peer) + 1U
             b :size_t c.strlen(id) + 1U
+            # The dedicated sealed-branch store has its own transaction
+            # contract and no WWM job. Do not reinterpret its opaque keys.
+            width :size_t 0U
+            if: s\job != 0
+                width := stream\prefix(id)
+            hit :size_t state\end
             i :size_t 0U
             while: i < state\end
                 row :@char slots[i]
-                if: c.strcmp(row peer) = 0 && c.strcmp(row + a id) = 0
-                    if: c.strcmp(row + a + b input) != 0
-                        return: c.strdup("idConflict")
-                    if: slots[i + 1U] = 0
-                        return: c.strdup("receiptLimit")
-                    return: c.strdup(slots[i + 1U])
+                if: c.strcmp(row peer) = 0
+                    previous :@char row + a
+                    if: c.strcmp(previous id) = 0
+                        hit := i
+                    else:
+                        if: width != 0U && c.strncmp(previous id width) = 0 && stream\prefix(previous) = width && c.strcmp(previous id) > 0
+                            return: c.strdup("receiptExpired")
                 i += 2U
+            if: hit < state\end
+                if: c.strcmp(slots[hit] + a + b input) != 0
+                    return: c.strdup("idConflict")
+                if: slots[hit + 1U] = 0
+                    return: c.strdup("receiptLimit")
+                return: c.strdup(slots[hit + 1U])
             # Before admission keep room for a maximum HTTP reply (4 MiB
             # plus NUL) within the 32 MiB budget. Only actual bytes count
             # after save. The duplicate check above works even when full.
@@ -134,8 +206,11 @@ MixReceipts:
             i :size_t 0U
             while: i < state\end
                 if: scopes[i / 2U] = document && c.strcmp(slots[i] subject) = 0 && slots[i + 1U] != 0
+                    state\used -= c.strlen(slots[i + 1U]) + 1U
                     c.free(slots[i + 1U])
                     slots[i + 1U] := c.strdup("denied")
+                    if: slots[i + 1U] != 0
+                        state\used += 7U
                 i += 2U
     bind:
         s :@Service

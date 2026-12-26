@@ -134,7 +134,7 @@ NcTree:
                 return: 1
             id :[33]char
             req :@c.cJSON c.cJSON_CreateObject()
-            if: req = 0 || NcShared\identifier\make(@id[0]) = 0
+            if: req = 0 || NcShared\identifier\next(@id[0]) = 0
                 c.cJSON_Delete(req)
                 State\result := "Cannot prepare request"
                 return: 1
@@ -282,6 +282,8 @@ NcTree:
             NcShared\State\phase := 0
             view\clear()
             State\result := "Refused by owner   R Refresh"
+            if: c.strcmp(why "receiptExpired") = 0
+                State\result := "Request expired   R Refresh"
             if: c.strcmp(why "staleRevision") = 0
                 State\result := "Conflict   Revision changed   R Refresh"
             if: c.strcmp(why "denied") = 0 || c.strcmp(why "closed") = 0
@@ -323,6 +325,8 @@ NcTree:
                         c.cJSON_Delete(doc)
                         return: reply\lost()
                     State\result := "Not saved   Check LMX text and access"
+                    if: c.strcmp(why "receiptExpired") = 0
+                        State\result := "Request expired   Check document before retry"
                     if: c.strcmp(why "denied") = 0
                         State\result := "Access denied   Draft kept"
                     c.cJSON_Delete(doc)

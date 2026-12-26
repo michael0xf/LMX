@@ -1,0 +1,12 @@
+case	source	default_first	unsigned_first	default_retry	unsigned_retry
+conversion_rule	conversion_rule.lm2	PASS	FAIL exit 4, expected 0	PASS	FAIL exit 4, expected 0
+data_rows	data_rows.lm2	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS	PASS
+layout_scalar_wrong	layout_scalar_wrong.lm2	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS	PASS
+losses_return_input	losses_return_input.lm2	PASS	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS
+losses_return_local_array	losses_return_local_array.lm2	PASS	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS
+losses_type_groups	losses_type_groups.lm2	PASS	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS
+pair	pair.lm2	FAIL exit 137, expected 0	FAIL exit 137, expected 0	PASS	PASS
+refused_test_of_requirement	refused_test_of_requirement.lm2	FAIL the tool's exit 137, expected a refusal 16	PASS	PASS	PASS
+service_text	service_text.lm2	FAIL exit 137, expected 0	PASS	PASS	PASS
+walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS	PASS
+walk_v3_s2	walk_v3_s2.lm2	PASS	REFUSED the tool's exit 137: the tool said nothing and wrote no C	PASS	PASS

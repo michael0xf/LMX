@@ -115,6 +115,9 @@ if [ "${LMX_CASE_PREPARE:-}" != old ]; then
             PREP_NOTE="program $(sha256sum "$PREP_PROG" | cut -c1-16) (TinyCC; built from tools/lm3/case by the tool $(sha256sum "$TOOL" | cut -c1-16) in $((pb1 - pb0)) s; the refusals are the old way's)"
         else
             PREP_NOTE="old prepare_case.sh (the prepare program did not build, exit $pbrc: $(grep -m1 . "$OUT/prepare/build.log" | cut -c1-120))"
+            # a build that fails sends the whole table the old way: one loud line in the log, with the first words of the compiler (26 December, Opus)
+            loud=$(grep -m1 -i 'error\|refus\|fatal' "$OUT/prepare/build.log" 2> /dev/null || grep -m1 . "$OUT/prepare/build.log" 2> /dev/null)
+            echo "!!! PREPARE PROGRAM NOT BUILT (exit $pbrc): THE WHOLE TABLE IS PREPARED THE OLD WAY (prepare_case.sh). The compiler's first words: ${loud:-(the build log is empty)}" | cut -c1-400
         fi
     fi
 fi
@@ -202,9 +205,6 @@ fi
 # written yet: test in CheckExpression\run`. Then the tool's refusal (its output without the line `tool: exit N`, the lines joined by a
 # space) must hold the words, and ` in Name\method` where the row names one: the tool says other lines before and after them. A row with the number alone is told by
 # the number alone; the summary counts those.
-# N warning: <words> (26 December, Opus): a success row whose expected exit is N, and whose tool must have said the words on success (the tool's
-# output, the lines joined by a space, must hold them, as above). A plain number goes on as before. A row without words that prints a warning is no
-# fault: the summary counts those by name.
 case "$expected" in
     refused:*)
         rest="${expected#refused:}"
@@ -291,17 +291,6 @@ packages_apply "$folder/second/sources.packages"
         else result "FAIL exit $ran, expected 0, known $expected"; fi ;;
     # abort: the native ends by abort, which a shell of Linux reports as 128 + SIGABRT
     abort) if [ "$ran" = 134 ]; then result "PASS"; else result "FAIL exit $ran, expected an abort"; fi ;;
-    # N warning: <words> (26 December, Opus): on success the program's exit must be N, and the tool's output must hold the words
-    *" warning: "*)
-        num="${expected%% warning: *}"
-        words="${expected#* warning: }"
-        said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^tool: exit' | grep -v '^[[:space:]]*$' | tr '\n' ' ' | sed 's/  */ /g; s/ *$//')
-        ok=1
-        [ "$ran" = "$num" ] || ok=0
-        case "$said" in *"$words"*) ;; *) ok=0 ;; esac
-        if [ "$ok" = 1 ]; then result "PASS"
-        elif [ "$ran" != "$num" ]; then result "FAIL exit $ran, expected $num"
-        else result "FAIL the tool did not say the words \"$words\" (its exit $ran); the tool said: $(printf '%s' "$said" | cut -c1-200)"; fi ;;
     *) if [ "$ran" = "$expected" ]; then result "PASS"; else result "FAIL exit $ran, expected $expected"; fi ;;
 esac
 SH
@@ -369,8 +358,7 @@ grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
 refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
-failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/ && $2 !~ /^FAIL the tool did not say/' "$OUT/results.tsv" | wc -l)
-wordsfail=$(awk -F'\t' '$2 ~ /^FAIL the tool did not say/' "$OUT/results.tsv" | wc -l)
+failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
 own=$(awk -F'\t' '$2 ~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
 na=$(awk -F'\t' '$2 ~ /^N\/A/' "$OUT/results.tsv" | wc -l)
 known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
@@ -396,18 +384,4 @@ echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not buil
 # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
 numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
 echo "refusals told by the number alone: $numonly"
-echo "rows whose tool did not say the words the row names: $wordsfail"
-# the rows whose tool prints a warning and whose expectation names no words (26 December, Opus): not a fault; counted and listed by name
-warned=0; warned_names=
-while IFS= read -r wrow; do
-    wrow=${wrow%"$CR"}
-    [ -n "$wrow" ] || continue
-    wname=$(printf '%s' "$wrow" | cut -f1)
-    wexp=$(printf '%s' "$wrow" | cut -f4 | tr -d '\r')
-    case "$wexp" in *" warning: "*) continue ;; esac
-    if grep -a -q "warning:" "$OUT/$wname/tool.err" "$OUT/$wname/tool.out" 2> /dev/null; then
-        warned=$((warned + 1)); warned_names="$warned_names $wname"
-    fi
-done < "$LIST"
-echo "rows whose tool prints a warning and names no words: $warned (not a fault):$warned_names"
 [ "$pass" = "$((total - na))" ] && [ "$total" != 0 ] && [ "$win32" = 0 ]

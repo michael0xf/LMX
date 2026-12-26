@@ -1,0 +1,63 @@
+include: "<stddef.h>"
+
+# const_table_scalar.lm2 (helper, 26 December 2026): the constant table of a system scalar TYPE, printed by the L1 printer of the
+# kernel (apply_consttable.py): `lm_k1 :[]int [1 2 3]` and `lm_k2 :[3]int [4 5 6]` are written as
+#   /*@ table lm_k1*/  static const int lm_k1_data[3] = {1, 2, 3};  static KernelLmx lm_k1 = {0, 3U, (void *)lm_k1_data};
+# The printed C is checked here with c.strstr, as const_table_sum.lm2 checks the record form. Each failed check returns its own code:
+# 2 to 5 set-up, 10 to 12 the texts and the unit, 20 to 27 the printed lines of the scalar tables; 0 on pass. Syntax check only until the
+# printer is built into a tool (the self-build of the patched kernel has not run).
+ConstTableScalarCheck:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        result :int ConstTableScalarCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel const_table_sum: PASS")
+        return: result
+    ---
+    arena_root:
+        arena :@KernelArena
+        return: int
+        checks:
+            declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: Answer () int\nstruct: Row\n    number :int 0\n    callee :Answer 0\n"))
+            if: declarations = 0
+                return: 10
+            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    lm_k1 :[]int [1 2 3]\n    lm_k2 :[3]int [4 5 6]\n"))
+            if: methods = 0
+                return: 11
+            text :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "const_table_scalar.lm2", every := 1)
+            if: text = 0
+                return: 12
+            if: c.strstr(text "/*@ table lm_k1*/") = 0
+                return: 20
+            if: c.strstr(text "static const int lm_k1_data[3] = \173") = 0
+                return: 21
+            if: c.strstr(text "1, 2, 3\175;") = 0
+                return: 22
+            if: c.strstr(text "static KernelLmx lm_k1 = \173") = 0
+                return: 23
+            if: c.strstr(text "3U, (void *)lm_k1_data\175;") = 0
+                return: 24
+            if: c.strstr(text "/*@ table lm_k2*/") = 0
+                return: 25
+            if: c.strstr(text "static const int lm_k2_data[3] = \173") = 0
+                return: 26
+            if: c.strstr(text "4, 5, 6\175;") = 0
+                return: 27
+            return: 0
+    ---

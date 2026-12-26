@@ -1,5 +1,6 @@
 """R1. Real WWM owner and two editors. Later checks reuse this small HTTP driver."""
 from contextlib import contextmanager
+from http.client import HTTPException
 from pathlib import Path
 import sys
 from time import monotonic, sleep
@@ -43,7 +44,13 @@ class Session:
         return f'mix{self.serial}'
 
     def request(self, who, op, *, error=None, request_id=None, **params):
-        answer = call(self.port, KEYS[who], request_id or self.fresh(), op, **params)
+        key = request_id or self.fresh()
+        try:
+            answer = call(self.port, KEYS[who], key, op, **params)
+        except (OSError, HTTPException) as exc:
+            print(f"Failed {op}, id={key}, part={params.get('part')}, {exc!r}",
+                  file=sys.stderr, flush=True)
+            raise
         if error is None:
             assert answer['ok'], (who, op, params, answer)
         else:
@@ -73,11 +80,11 @@ class Session:
 
 
 @contextmanager
-def session(exe, **options):
+def session(exe, *, trace_owner=None, **options):
     env = dict(system_env(), LMX_WWM_LOCAL='1', LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                LMX_WWM_SERVICE='root', LMX_WWM_TOKEN=KEYS['root'],
                LMX_WWM_PEERS=','.join(f'{k}={v}' for k, v in KEYS.items() if k != 'root'))
-    with owner(exe, dict(env, **options)) as port:
+    with owner(exe, dict(env, **options), trace=trace_owner) as port:
         yield Session(port)
 
 

@@ -1,0 +1,65 @@
+Ф4. collaboration_images на Linux x86-64, ядро 223, TinyCC
+Сервер из Ф2, f174fed10. Новый процесс и новый временный журнал в каждом прогоне,
+LMX_TREE_COMPACT=7. На каждый запрос открывается отдельное соединение.
+Один BMP, 1 050 678 байт, 129 блоков. Неверная сумма, повтор, контроль прав,
+шесть правок, перезапуск, сверка каждого блока и контрольной суммы.
+
+N=docs/com.mtk.map/http/network
+CC=tcc sh "$N/build.sh" "$TOOL" "$OUT/net" tree
+for readers in 0 2 4 4 4; do
+    python3 -B "$N/check_collaboration_images.py" "$OUT/net/tree/product/lmx" --readers "$readers"
+done
+
+Прогон 1
+PASS image upload, exact retry and immutable blocks; no text revision
+PASS short edits and presence with a large image, read-only access and revocation
+Owner upload before cleanup = running, stderr tail = []
+PASS byte-identical image after journal restart: 1050678 bytes
+Owner restart before cleanup = running, stderr tail = []
+
+Прогон 2
+PASS upload alongside 2 readers, 93 member lists
+PASS image upload, exact retry and immutable blocks; no text revision
+PASS short edits and presence with a large image, read-only access and revocation
+Owner upload before cleanup = running, stderr tail = []
+PASS download alongside 2 readers, 46 member lists
+PASS byte-identical image after journal restart: 1050678 bytes
+Owner restart before cleanup = running, stderr tail = []
+
+Прогон 3
+PASS upload alongside 4 readers, 186 member lists
+PASS image upload, exact retry and immutable blocks; no text revision
+PASS short edits and presence with a large image, read-only access and revocation
+Owner upload before cleanup = running, stderr tail = []
+PASS download alongside 4 readers, 124 member lists
+PASS byte-identical image after journal restart: 1050678 bytes
+Owner restart before cleanup = running, stderr tail = []
+
+Прогон 4
+PASS upload alongside 4 readers, 182 member lists
+PASS image upload, exact retry and immutable blocks; no text revision
+PASS short edits and presence with a large image, read-only access and revocation
+Owner upload before cleanup = running, stderr tail = []
+PASS download alongside 4 readers, 113 member lists
+PASS byte-identical image after journal restart: 1050678 bytes
+Owner restart before cleanup = running, stderr tail = []
+
+Прогон 5
+PASS upload alongside 4 readers, 185 member lists
+PASS image upload, exact retry and immutable blocks; no text revision
+PASS short edits and presence with a large image, read-only access and revocation
+Owner upload before cleanup = running, stderr tail = []
+PASS download alongside 4 readers, 126 member lists
+PASS byte-identical image after journal restart: 1050678 bytes
+Owner restart before cleanup = running, stderr tail = []
+
+Итого 1 055 успешных фоновых запросов members. Во всех десяти сеансах
+сервер работал до остановки тестом. Собственного кода выхода нет, stderr
+пуст. Сигнал принудительной очистки к ответам сервера не относится.
+
+Для отдельной проверки диагностики вместо сервера запускали три тестовых
+процесса. В каждом случае тестовая сторона возбуждала ConnectionResetError.
+Получены exit 6, exit -15 (SIGTERM) и running, строка-маркер stderr оставалась
+видна во всех случаях. Эти три случая искусственные. На macOS нужна запись
+наблюдения при самом обрыве. Из результатов Linux нельзя заключить, упал
+процесс на macOS или раньше времени закрыл соединение.

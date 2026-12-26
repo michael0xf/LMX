@@ -1,18 +1,21 @@
 """Recover a root, its links, cursors and receipts after hard process stops."""
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 import os
 from threading import Timer
-from subprocess import DEVNULL, PIPE, Popen, run
-from tempfile import TemporaryDirectory
+from subprocess import DEVNULL, PIPE, Popen, TimeoutExpired, run
+from tempfile import TemporaryDirectory, TemporaryFile
 import sys
 
 from business.check import call
 
 
 @contextmanager
-def owner(exe, env):
-    with Popen([exe], env=env, stdin=DEVNULL, stdout=PIPE) as child:
+def owner(exe, env, *, trace=None):
+    # Never let a full stderr pipe stop an owner. Record its state before
+    # teardown can replace a real exit code with the test's own kill signal.
+    with (TemporaryFile() if trace else nullcontext()) as log, \
+            Popen([exe], env=env, stdin=DEVNULL, stdout=PIPE, stderr=log) as child:
         try:
             # Windows selectors cannot wait on an anonymous pipe.
             timeout = Timer(60, child.kill)
@@ -23,10 +26,27 @@ def owner(exe, env):
                 timeout.cancel()
             assert line, ('owner stopped during startup', child.wait())
             yield int(line)
+            if trace and child.poll() is not None:
+                raise AssertionError(('owner exited during test', child.returncode))
+        except BaseException:
+            if trace and child.poll() is None:
+                try:
+                    child.wait(timeout=0.5)
+                except TimeoutExpired:
+                    pass
+            raise
         finally:
+            status = child.poll()
             if child.poll() is None:
                 child.kill()
             child.wait(timeout=10)
+            if trace:
+                state = 'running' if status is None else f'exit {status}'
+                size = log.seek(0, os.SEEK_END)
+                log.seek(max(0, size - 4096))
+                tail = log.read().decode('utf-8', 'replace').splitlines()[-6:]
+                print(f'Owner {trace} before cleanup = {state}, stderr tail = {tail!r}',
+                      file=sys.stderr, flush=True)
 
 
 def check(exe, path, compact):

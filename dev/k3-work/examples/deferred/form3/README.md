@@ -11,3 +11,11 @@ The translator (way A) is not written yet; its rows are `ACCEPTANCE-ROWS.tsv`.
 ## The translator, step 1: `apply_a.py`, over 219 (7c4fa9e4ae)
 
 `step :@` is the input `@: step` declares and takes a held declaration, when it is called too. With it the translator gives the iterator of 7.7.1 123, `06a` 4, `06b` 1, the twin 1 (rows `ACCEPTANCE-ROWS-POINTER.tsv`); 77 rows pass, generations equal, macOS. Still refused: `parent(step)` of a held declaration (`05a`, `05b`), and a receiver that reads the declared name (the recursion, the refusal of condition 3): that is the variant of the method, not written. The iterator keeps `item` in the frame of the method that writes the call, not of the receiver (condition 5): the answers are the same, the place is mended with the variant.
+
+## The translator, step 2: `apply_held.py`, over 220 (700447ced0), for 221
+
+A receiver that reads a name its call declares, and that it does not see otherwise, is written once for each such name and TYPE (key in the list of the reached: byte 1, TYPE word, byte 1, name; C name `lmh_<TYPE>_<name>_`); the place stands in the caller's frame and its address is the last actual `@lm_it<N>`, so each activation of the receiver has its own (the caller declares it where the call stands). Translator: recursion 12, `05a` and `05b` without the check of `parent(step)` 2 and 1, iterator 123, `06a` 4, `06b` 1, twin 1. `parent` of what an `@:` input holds is refused by words (it gave no C before: `step->parent` of a `void *`). Rows: `ACCEPTANCE-ROWS-HELD.tsv`; they replace the rows of `ACCEPTANCE-ROWS.tsv` for `deferred_recursion`, `deferred_read`, `deferred_read_once`, `deferred_other_name`. The tests `deferred_read*.lm2` here differ from those in `lmx-dev/kernel-3/tests/`: `import: @layout` stands in `Keep`, and two twins `*_held.lm2` are new.
+
+Checked on macOS: generations 2 and 3 equal, 118 rows pass, the C of the unpatched kernel differs only by the mark. Linux not run.
+
+Not written: `parent(step)` of a held declaration (`05a`, `05b`); the call through a reference with a signature (form 4); a receiver that passes `step` on to a method that reads the name; the refusal of a declaration of another name names the method that reads, not the call (condition 3 of fable's page).

@@ -20,7 +20,7 @@ edit('builder.lm2',[(r'''                            failed := Builder\arena_str
             index :size_t
             return: int
             # «the builder … creates the destination's value record» (LMX_semantics :197): in a block of a Structure that is DATA, headed by a TYPE of the system, `int: a := 5`, or by a run of `@` over
-            # one, `@char: s := "ab"`, or by the bare `@`, a literal on the right of a line becomes the record of the block's TYPE, as in `a :int 5`. A literal that the TYPE
+            # one, `@char: s := "ab"`, or by the bare `@`, what is written on the right of a line and is a value becomes the record of the block's TYPE, as in `a :int 5`. What the TYPE
             # does not admit, and all that is computed, stay as written. The code of a method and the root of a file keep theirs. 0, or 1 where memory is short
             typed:
                 slot :@@ (cast: (@@) level\storage) + index
@@ -78,9 +78,14 @@ edit('builder.lm2',[(r'''                            failed := Builder\arena_str
                     if: length(sides) != 2U
                         continue
                     two :@@ (cast: (@@) sides\storage)
-                    if: Printer\arena_place\field(arena two) != Printer\field\atom || Printer\arena_place\field(arena two + 1U) != Printer\field\literal || Records\value\type_of((cast: (@byte) two[1])) = type
+                    if: Printer\arena_place\field(arena two) != Printer\field\atom || two[1] = 0 || Records\value\type_of((cast: (@byte) two[1])) = type
                         continue
-                    record :@byte Admission\arena_type_literal_negate\record(arena type (cast: (@byte) two[1]) 0)
+                    # a number by the one maker of a declared value: one kept as its spelling and a minus among them; a pointer takes 0 or a string
+                    record :@byte 0
+                    if: marks = 0U
+                        record := Builder\arena_slots_count_type\value(arena two + 1U 1U type)
+                    else: if: Printer\arena_place\field(arena two + 1U) = Printer\field\literal
+                        record := Admission\arena_type_literal_negate\record(arena type (cast: (@byte) two[1]) 0)
                     if: record = 0 || record = (cast: (@byte) two[1])
                         continue
                     two[1] := (cast: (@) record)
@@ -119,7 +124,10 @@ edit('writer.lm2',[(r'''                    if: Writer\state_form_to_int\marked(
                         Printer\state_value\literal(state\page state\walk\value)
 ''',r'''                    value_family :@KernelLmx (cast: (@KernelTypeFields) (Records\value\type_of(state\walk\value))\storage)\family
                     in_line :@KernelLmx Names\arena_address\lookup(arena (cast: (@) form\node))
-                    if: value_family = Types\arena_to_ref_lmx\pointer(arena) || (in_line != 0 && Printer\arena_name\composite(arena in_line) = 0 && Printer\arena_name_word\equals(arena in_line ":=") != 0 && state\walk\name = 0 && Types\arena_type_to_ref_lmx\system_name(arena Records\value\type_of(state\walk\value)) != 0)
+                    of_type :@KernelLmx Records\value\type_of(state\walk\value)
+                    # (a number kept as its spelling is a record of the pointer family too: it is no address)
+                    address_value :int (cast: (int) (of_type != Types\arena_to_ref_lmx\literal_spelling(arena) && value_family = Types\arena_to_ref_lmx\pointer(arena)))
+                    if: address_value != 0 || (Types\arena_type_to_ref_lmx\system_name(arena of_type) != 0 && in_line != 0 && state\walk\name = 0 && Printer\arena_name\composite(arena in_line) = 0 && Printer\arena_name_word\equals(arena in_line ":=") != 0)
                         Writer\state_slot\valued(state state\walk\slot)
                         return
                     if: Writer\state_form_to_int\marked(state form) = 0

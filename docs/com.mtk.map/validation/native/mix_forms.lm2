@@ -17,6 +17,9 @@ MixForms:
         status := MixStorageForms\check()
         if: status != 0
             return: status
+        status := MixDirectCases\check()
+        if: status != 0
+            return: status
         status := MixFieldCases\check()
         if: status != 0
             return: status
@@ -188,6 +191,10 @@ MixOrdered:
             return: 36
         if: MapOrderedUpperBound\upperBound(@ints 3) != 3
             return: 37
+        if: MapOrderedIndexOf\indexOf(@ints needle) != 1
+            return: 122
+        if: MapOrderedIndexOf\indexOf(@ints absent) != -1
+            return: 123
         MapDocumentModel\count := 46
         if: MapTreeLength\length(@MapDocumentModel) != 46
             return: 38
@@ -222,6 +229,12 @@ MixByteCases:
             return: 40
         if: MapBytesGet\get(@MapBytesModel 1) != 255
             return: 41
+        if: MapBytesGetSigned\getSigned(@MapBytesModel 1) != -1
+            return: 124
+        if: MapBytesMatches\matches(@MapBytesModel @MapBytesModel 0 1) = 0
+            return: 126
+        if: MapBytesMatches\matches(@MapBytesModel @MapBytesModel 1 0) != 0
+            return: 127
         if: MixByteReject\check(-1) = 0 || MixByteReject\check(2) = 0
             return: 42
         i :int 0
@@ -286,3 +299,42 @@ MixFieldCases:
             reason :[]char
             MapFailure:
                 return: 104
+
+# Real calls for the additional root methods that Tool 223 can translate
+# without selecting a method through a field or building a native adapter.
+MixDirectCases:
+    return: int
+    check:
+        a :@int MapIntegerRecord\make(1)
+        b :@int MapIntegerRecord\make(2)
+        if: a@ != 1 || b@ != 2 || a = b
+            return: 111
+        cells :[]@ [a @MapAbsent b @MapAbsent]
+        vector :@[]@ @cells
+        missing :@ MapNil
+        if: MapVectorOffset\offset() != 0
+            return: 112
+        negative :int -1
+        if: MapVectorOptional\optional(vector negative) != missing
+            return: 113
+        if: MapVectorOptional\optional(vector 4) != missing
+            return: 114
+        if: MapVectorOptional\optional(vector 2) != b
+            return: 115
+        if: MapVectorCompact\compact(vector) != 2
+            return: 116
+        if: length(cells) != 2 || cells[0] != a || cells[1] != b
+            return: 117
+        if: MapVectorCapacity\capacity(vector) < 2
+            return: 118
+        if: MapLinkPrefix\matches(36) = 0
+            return: 119
+        if: MapLinkPrefix\matches(64) = 0
+            return: 119
+        if: MapLinkPrefix\matches(65) != 0
+            return: 120
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 121

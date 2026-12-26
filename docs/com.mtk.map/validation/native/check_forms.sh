@@ -30,3 +30,4 @@ echo 'PASS Mix integer hash, signed 64-bit lookup, document length, left and rig
 echo 'PASS 6084 interval pairs, point marks, shared endpoint bias, key and prefix'
 echo 'PASS Mix snapshot identities and Var pairing, 1183 cuts through intervals and points'
 echo 'PASS whole fields of saved marks, independent copies, root const, bounded group swap and empty vector'
+echo 'PASS Mix independent integer records, optional access, compaction, capacity and link prefixes'

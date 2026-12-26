@@ -1,0 +1,62 @@
+# A real input for the separate throw experiment. No synthetic calls.
+NamedFailure:
+    bytes :@MapBytesModel
+    return: int
+    rejected:
+        bad :int MapBytesParseInt\parseInt(bytes 0 3 10)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+
+NamedCase:
+    return: int
+    run:
+        if: MapSizeSum\sum(2147483645 2 2147483647) != 2147483647
+            return: 1
+        minus :int 45
+        one :int 49
+        two :int 50
+        space :int 32
+        cells :[]@ [@one @two]
+        if: MapVectorInsert\insert(@cells 0 @minus) != 0
+            return: 2
+        if: length(cells) != 3 || cells[0] != @minus || cells[1] != @one
+            return: 3
+        if: MapVectorErase\erase(@cells 0 1) != 1
+            return: 4
+        if: length(cells) != 2 || cells[0] != @one || cells[1] != @two
+            return: 5
+        data :[]@int [@space @minus @one @two @space]
+        separators :[]@int [@space]
+        row :@MapBytesModel MapBytesView\view(@data 0 5 0)
+        reverse :int -1
+        if: MapBytesFindSet\findSet(row @separators 0 5 0 reverse) != 4
+            return: 6
+        if: MapBytesFindClass\findClass(row 0 2 5 62) != 4
+            return: 7
+        MapBytesTrim\trim(row 0)
+        if: row\begin != 1 || row\count != 3
+            return: 8
+        if: MapBytesParseInt\parseInt(row 0 3 11) != -12
+            return: 9
+        if: NamedFailure\rejected(row) != 1
+            return: 10
+        if: MapBytesParseLittleEndian\parseLittleEndian(row 1 2 65535) != 12849
+            return: 11
+        if: MapBytesSet\set(row 1 51) != 49
+            return: 12
+        if: MapBytesGet\get(row 1) != 51
+            return: 13
+        MapBytesSetOffset\setOffset(row 0)
+        MapBytesSetLength\setLength(row 4)
+        MapBytesShift\shift(row 2)
+        if: row\begin != 2 || row\count != 2
+            return: 14
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 15
+NamedCase\run()

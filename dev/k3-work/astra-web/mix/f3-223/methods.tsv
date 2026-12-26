@@ -1,0 +1,406 @@
+file	line	method	probe	status	site	diagnostic	runs
+contracts.lmx	21	MapIntegerRecord\make	MixProbe001	ok	MapIntegerRecord\make	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	9	MapSizeSum\sum	MixProbe002	C	MapSizeSum\sum	"assignment from incompatible pointer type / (*lm_f_1) = ""size overflow"";"	all,reach,view,matches,findSet,set,getSigned,translated
+collections.lmx	17	MapVectorCreate\create	MixProbe003	call	MixProbe003\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. create	all
+collections.lmx	24	MapVectorSize\size	MixProbe004	ok	MapVectorSize\size	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	32	MapVectorGet\get	MixProbe005	ok	MapVectorGet\get	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	44	MapVectorSet\set	MixProbe006	body	MapVectorSet\set	A call of a method reached through a path is not written yet. get	all
+collections.lmx	55	MapVectorInsert\insert	MixProbe007	C	MapVectorInsert\insert	"assignment from incompatible pointer type / (*lm_f_1) = ""insert index"";"	all,reach,view,matches,findSet,set,getSigned,translated
+collections.lmx	73	MapVectorPush\push	MixProbe008	body	MapVectorPush\push	A call of a method reached through a path is not written yet. insert	all
+collections.lmx	81	MapVectorRemove\remove	MixProbe009	body	MapVectorRemove\remove	A call of a method reached through a path is not written yet. get	all
+collections.lmx	96	MapVectorIndexOf\indexOf	MixProbe010	ok	MapVectorIndexOf\indexOf	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	109	MapVectorContains\contains	MixProbe011	body	MapVectorContains\contains	A call of a method reached through a path is not written yet. indexOf	all
+collections.lmx	118	MapVectorRange\range	MixProbe012	call	MixProbe012\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. range	all
+collections.lmx	133	MapVectorCopy\copy	MixProbe013	call	MixProbe013\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. copy	all
+collections.lmx	140	MapVectorClear\clear	MixProbe014	call	MixProbe014\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. clear	all
+collections.lmx	150	MapVectorErase\erase	MixProbe015	C	MapVectorErase\erase	"assignment from incompatible pointer type / (*lm_f_1) = ""erase range"";"	all,reach,view,matches,findSet,set,getSigned,translated
+collections.lmx	170	MapVectorCopyFrom\copyFrom	MixProbe016	body	MapVectorCopyFrom\copyFrom	A call of a method reached through a path is not written yet. range	all
+collections.lmx	198	MapVectorInsertArray\insertArray	MixProbe017	body	MapVectorInsertArray\insertArray	A call of a method reached through a path is not written yet. range	all
+collections.lmx	221	MapVectorMove\move	MixProbe018	body	MapVectorMove\move	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	233	MapVectorExchange\exchange	MixProbe019	ok	MapVectorExchange\exchange	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	245	MapVectorSwap\swap	MixProbe020	call	MixProbe020\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. swap	all
+collections.lmx	253	MapVectorPop\pop	MixProbe021	body	MapVectorPop\pop	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	262	MapVectorFirst\first	MixProbe022	ok	MapVectorFirst\first	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	271	MapVectorLast\last	MixProbe023	ok	MapVectorLast\last	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	281	MapVectorRemoveValue\removeValue	MixProbe024	body	MapVectorRemoveValue\removeValue	A call of a method reached through a path is not written yet. indexOf	all
+collections.lmx	292	MapVectorUnique\unique	MixProbe025	body	MapVectorUnique\unique	A call of a method reached through a path is not written yet. indexOf	all
+collections.lmx	303	MapOrderedLowerBound\lowerBound	MixProbe026	ok	MapOrderedLowerBound\lowerBound	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	320	MapOrderedUpperBound\upperBound	MixProbe027	ok	MapOrderedUpperBound\upperBound	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	337	MapOrderedIndexOf\indexOf	MixProbe028	ok	MapOrderedIndexOf\indexOf	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	351	MapOrderedInsert\insert	MixProbe029	body	MapOrderedInsert\insert	A call of a method reached through a path is not written yet. insert	all
+collections.lmx	366	MapOrderedEraseRange\eraseRange	MixProbe030	body	MapOrderedEraseRange\eraseRange	A call of a method reached through a path is not written yet. erase	all
+collections.lmx	380	MapOrderedReplace\replace	MixProbe031	body	MapOrderedReplace\replace	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	388	MapTableCreate\create	MixProbe032	body	MapTableCreate\create	a form that is not written, and the walk names no rule of it create	all
+collections.lmx	401	MapTableIndex\index	MixProbe033	body	MapTableIndex\index	a field read through a bare pointer, whose Structure is not named at the place, is not written yet table	all
+collections.lmx	411	MapTableGet\get	MixProbe034	body	MapTableGet\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet table	all
+collections.lmx	424	MapTablePut\put	MixProbe035	body	MapTablePut\put	A call of a method reached through a path is not written yet. push	all
+collections.lmx	441	MapTableRemove\remove	MixProbe036	body	MapTableRemove\remove	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	453	MapTableClear\clear	MixProbe037	body	MapTableClear\clear	A call of a method reached through a path is not written yet. clear	all
+collections.lmx	464	MapTableIndexInt\indexInt	MixProbe038	body	MapTableIndexInt\indexInt	a field read through a bare pointer, whose Structure is not named at the place, is not written yet i	all
+collections.lmx	477	MapTableGetInt\getInt	MixProbe039	body	MapTableGetInt\getInt	a field read through a bare pointer, whose Structure is not named at the place, is not written yet table	all
+collections.lmx	490	MapTablePutInt\putInt	MixProbe040	body	MapTablePutInt\putInt	A call of a method reached through a path is not written yet. push	all
+collections.lmx	507	MapTableRemoveInt\removeInt	MixProbe041	body	MapTableRemoveInt\removeInt	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	522	MapIteratorCreate\create	MixProbe042	body	MapIteratorCreate\create	a length of what is no Array and no pointer to a Structure end	all,retry224
+collections.lmx	541	MapIteratorHasNext\hasNext	MixProbe043	body	MapIteratorHasNext\hasNext	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	550	MapIteratorNext\next	MixProbe044	body	MapIteratorNext\next	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	564	MapIteratorReset\reset	MixProbe045	body	MapIteratorReset\reset	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	574	MapIteratorPrevious\previous	MixProbe046	body	MapIteratorPrevious\previous	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	594	MapVectorCompact\compact	MixProbe047	ok	MapVectorCompact\compact	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	679	MapVectorReserve\reserve	MixProbe048	call	MixProbe048\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. reserve	all
+collections.lmx	689	MapVectorCapacity\capacity	MixProbe049	ok	MapVectorCapacity\capacity	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	697	MapVectorOptional\optional	MixProbe050	ok	MapVectorOptional\optional	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	707	MapVectorEnsureSlot\ensureSlot	MixProbe051	call	MixProbe051\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. ensureSlot	all
+collections.lmx	726	MapNumberIndexOf\indexOf	MixProbe052	ok	MapNumberIndexOf\indexOf	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	739	MapNumberUnique\unique	MixProbe053	body	MapNumberUnique\unique	A call of a method reached through a path is not written yet. push	all
+collections.lmx	750	MapNumberRemove\remove	MixProbe054	body	MapNumberRemove\remove	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	759	MapIndexCreate\create	MixProbe055	dependency	MapIndexCreate\create:761 → MapTableCreate\create	a form that is not written, and the walk names no rule of it create	all,reach
+collections.lmx	767	MapIndexFirst\first	MixProbe056	body	MapIndexFirst\first	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	780	MapIndexLast\last	MixProbe057	body	MapIndexLast\last	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	793	MapIndexGet\get	MixProbe058	body	MapIndexGet\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	804	MapIndexGetLast\getLast	MixProbe059	body	MapIndexGetLast\getLast	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	818	MapIndexPut\put	MixProbe060	body	MapIndexPut\put	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	841	MapIndexRemove\remove	MixProbe061	body	MapIndexRemove\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	857	MapIndexRemoveRange\removeRange	MixProbe062	body	MapIndexRemoveRange\removeRange	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all
+collections.lmx	873	MapIndexRekey\rekey	MixProbe063	dependency	MapIndexRekey\rekey:875 → MapIndexRemove\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet index	all,reach
+collections.lmx	883	MapIndexCheck\check	MixProbe064	body	MapIndexCheck\check	a field read through a bare pointer, whose Structure is not named at the place, is not written yet 1	all
+collections.lmx	917	MapVectorAddElement\addElement	MixProbe065	body	MapVectorAddElement\addElement	A call of a method reached through a path is not written yet. push	all
+collections.lmx	927	MapVectorSetExtended\setExtended	MixProbe066	body	MapVectorSetExtended\setExtended	A call of a method reached through a path is not written yet. ensureSlot	all
+collections.lmx	937	MapVectorCopyTo\copyTo	MixProbe067	body	MapVectorCopyTo\copyTo	This word of the language is not written yet. copy	all
+collections.lmx	947	MapNumberHash\hash	MixProbe068	ok	MapNumberHash\hash	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	970	MapTableRemoveAt\removeAt	MixProbe069	body	MapTableRemoveAt\removeAt	a field read through a bare pointer, whose Structure is not named at the place, is not written yet at	all
+collections.lmx	985	MapTableErase\erase	MixProbe070	body	MapTableErase\erase	a field read through a bare pointer, whose Structure is not named at the place, is not written yet end	all
+collections.lmx	998	MapTablePop\pop	MixProbe071	body	MapTablePop\pop	a field read through a bare pointer, whose Structure is not named at the place, is not written yet 1	all
+collections.lmx	1013	MapTableTruncate\truncate	MixProbe072	body	MapTableTruncate\truncate	a field read through a bare pointer, whose Structure is not named at the place, is not written yet size	all
+collections.lmx	1029	MapIteratorSnapshot\snapshot	MixProbe073	body	MapIteratorSnapshot\snapshot	a length of what is no Array and no pointer to a Structure end	all,retry224
+collections.lmx	1039	MapIteratorDispose\dispose	MixProbe074	body	MapIteratorDispose\dispose	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	1050	MapIteratorToFirst\toFirst	MixProbe075	body	MapIteratorToFirst\toFirst	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	1059	MapIteratorToLast\toLast	MixProbe076	body	MapIteratorToLast\toLast	a field read through a bare pointer, whose Structure is not named at the place, is not written yet iterator	all
+collections.lmx	1069	MapLongIndexOf\indexOf	MixProbe077	ok	MapLongIndexOf\indexOf	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	1082	MapLongRemove\remove	MixProbe078	body	MapLongRemove\remove	A call of a method reached through a path is not written yet. remove	all
+collections.lmx	1098	MapLiveEntry\entry	MixProbe079	body	MapLiveEntry\entry	a form that is not written, and the walk names no rule of it remove	all
+collections.lmx	1109	MapLiveEnumerate\enumerate	MixProbe080	body	MapLiveEnumerate\enumerate	a length of what is no Array and no pointer to a Structure end	all,retry224
+collections.lmx	1129	MapLiveNilling\nilling	MixProbe081	body	MapLiveNilling\nilling	a length of what is no Array and no pointer to a Structure end	all,retry224
+collections.lmx	1147	MapLiveInsert\insert	MixProbe082	body	MapLiveInsert\insert	a field read through a bare pointer, whose Structure is not named at the place, is not written yet entry	all
+collections.lmx	1159	MapLiveRemove\remove	MixProbe083	body	MapLiveRemove\remove	A call of a method reached through a path is not written yet. get	all
+collections.lmx	1171	MapLiveDetach\detach	MixProbe084	body	MapLiveDetach\detach	a field read through a bare pointer, whose Structure is not named at the place, is not written yet entry	all
+collections.lmx	1184	MapLiveSet\set	MixProbe085	body	MapLiveSet\set	A call of a method reached through a path is not written yet. get	all
+collections.lmx	1201	MapLiveErase\erase	MixProbe086	body	MapLiveErase\erase	A call of a method reached through a path is not written yet. erase	all
+collections.lmx	1211	MapLiveClear\clear	MixProbe087	body	MapLiveClear\clear	a length of what is no Array and no pointer to a Structure vector	all,retry224
+collections.lmx	1221	MapLiveMove\move	MixProbe088	body	MapLiveMove\move	A call of a method reached through a path is not written yet. move	all
+collections.lmx	1237	MapLiveSwap\swap	MixProbe089	body	MapLiveSwap\swap	A call of a method reached through a path is not written yet. swap	all
+collections.lmx	1251	MapLiveCopyFrom\copyFrom	MixProbe090	body	MapLiveCopyFrom\copyFrom	a length of what is no Array and no pointer to a Structure at	all,retry224
+collections.lmx	1292	MapVectorOffset\offset	MixProbe091	ok	MapVectorOffset\offset	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+collections.lmx	1302	MapVectorIndexBy\indexBy	MixProbe092	body	MapVectorIndexBy\indexBy	A name that is not declared here is not written yet. left	all
+bytes.lmx	15	MapBytesView\view	MixProbe093	C	MapBytesView\view	"assignment from incompatible pointer type / (*lm_f_1) = ""byte view range""; / (*lm_f_1) = ""unsigned byte required"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	38	MapBytesAllocate\allocate	MixProbe094	body	MapBytesAllocate\allocate	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	52	MapBytesFromText\fromText	MixProbe095	body	MapBytesFromText\fromText	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	68	MapBytesGet\get	MixProbe096	ok	MapBytesGet\get	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bytes.lmx	79	MapBytesGetSigned\getSigned	MixProbe097	ok	MapBytesGetSigned\getSigned	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bytes.lmx	91	MapBytesSet\set	MixProbe098	C	MapBytesSet\set	"assignment from incompatible pointer type / (*lm_f_1) = ""byte store"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	104	MapBytesSlice\slice	MixProbe099	entry	MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	113	MapBytesClone\clone	MixProbe100	entry	MapBytesClone\clone:115 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	120	MapBytesSnapshot\snapshot	MixProbe101	body	MapBytesSnapshot\snapshot	A call of a method reached through a path is not written yet. range	all
+bytes.lmx	128	MapBytesClear\clear	MixProbe102	body	MapBytesClear\clear	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	142	MapBytesRetarget\retarget	MixProbe103	entry	MapBytesRetarget\retarget:146 → MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	157	MapBytesSetLength\setLength	MixProbe104	C	MapBytesSetLength\setLength	"assignment from incompatible pointer type / (*lm_f_1) = ""byte view length"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	168	MapBytesSetOffset\setOffset	MixProbe105	C	MapBytesSetOffset\setOffset	"assignment from incompatible pointer type / (*lm_f_1) = ""byte view offset"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	179	MapBytesShift\shift	MixProbe106	C	MapBytesShift\shift	"assignment from incompatible pointer type / (*lm_f_1) = ""byte view advance""; / (*lm_f_1) = ""byte view rewind"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	197	MapBytesAppend\append	MixProbe107	body	MapBytesAppend\append	A call of a method reached through a path is not written yet. push	all
+bytes.lmx	216	MapBytesCopyFrom\copyFrom	MixProbe108	body	MapBytesCopyFrom\copyFrom	A call of a method reached through a path is not written yet. range	all
+bytes.lmx	230	MapBytesFoldAscii\foldAscii	MixProbe109	ok	MapBytesFoldAscii\foldAscii	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bytes.lmx	242	MapBytesMatches\matches	MixProbe110	ok	MapBytesMatches\matches	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bytes.lmx	263	MapBytesEqual\equal	MixProbe111	entry	MapBytesEqual\equal:267 → MapBytesMatches\matches	the entry of a method whose address is taken is not written / at the name matches	all,reach,view,matches
+bytes.lmx	274	MapBytesWordMatches\wordMatches	MixProbe112	entry	MapBytesWordMatches\wordMatches:276 → MapBytesMatches\matches	the entry of a method whose address is taken is not written / at the name matches	all,reach,view,matches
+bytes.lmx	293	MapBytesFindSequence\findSequence	MixProbe113	entry	MapBytesFindSequence\findSequence:301 → MapBytesMatches\matches	the entry of a method whose address is taken is not written / at the name matches	all,reach,view,matches
+bytes.lmx	314	MapBytesFindSet\findSet	MixProbe114	C	MapBytesFindSet\findSet	"assignment from incompatible pointer type / (*lm_f_1) = ""byte set search"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	344	MapBytesFind\find	MixProbe115	body	MapBytesFind\find	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	357	MapBytesFindClass\findClass	MixProbe116	C	MapBytesFindClass\findClass	"assignment from incompatible pointer type / (*lm_f_1) = ""byte class search"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	383	MapBytesAllInSet\allInSet	MixProbe117	entry	MapBytesAllInSet\allInSet:385 → MapBytesFindSet\findSet	the entry of a method whose address is taken is not written / at the name findSet	all,reach,view,matches,findSet
+bytes.lmx	393	MapBytesCollapse\collapse	MixProbe118	entry	MapBytesCollapse\collapse:409 → MapBytesSet\set	the entry of a method whose address is taken is not written / at the name set	all,reach,view,matches,findSet,set
+bytes.lmx	420	MapBytesSplice\splice	MixProbe119	body	MapBytesSplice\splice	A call of a method reached through a path is not written yet. range	all
+bytes.lmx	436	MapBytesReplaceAll\replaceAll	MixProbe120	dependency	MapBytesReplaceAll\replaceAll:441 → MapBytesSnapshot\snapshot	A call of a method reached through a path is not written yet. range	all,reach
+bytes.lmx	457	MapBytesTrim\trim	MixProbe121	C	MapBytesTrim\trim:462 → MapBytesShift\shift	"assignment from incompatible pointer type / (*lm_f_1) = ""byte view advance""; / (*lm_f_1) = ""byte view rewind"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	476	MapBytesTakePrefix\takePrefix	MixProbe122	entry	MapBytesTakePrefix\takePrefix:480 → MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	488	MapBytesDivide\divide	MixProbe123	dependency	MapBytesDivide\divide:490 → MapBytesFind\find	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	496	MapBytesRemoveFirstLine\removeFirstLine	MixProbe124	dependency	MapBytesRemoveFirstLine\removeFirstLine:500 → MapBytesFind\find	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	514	MapBytesRemoveWord\removeWord	MixProbe125	entry	MapBytesRemoveWord\removeWord:523 → MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	533	MapBytesParseInt\parseInt	MixProbe126	C	MapBytesParseInt\parseInt	"assignment from incompatible pointer type / (*lm_f_1) = ""integer text range""; / (*lm_f_1) = ""integer has no digits""; / (*lm_f_1) = ""invalid or overflowing decimal""; / (*lm_f_1) = ""decimal overflow"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	569	MapBytesParseText\parseText	MixProbe127	dependency	MapBytesParseText\parseText:571 → MapBytesFromText\fromText	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	579	MapBytesParseLittleEndian\parseLittleEndian	MixProbe128	C	MapBytesParseLittleEndian\parseLittleEndian	"assignment from incompatible pointer type / (*lm_f_1) = ""little-endian range""; / (*lm_f_1) = ""little-endian integer overflow"";"	all,reach,view,matches,findSet,set,getSigned,translated
+bytes.lmx	596	MapBytesHash\hash	MixProbe129	entry	MapBytesHash\hash:601 → MapBytesGetSigned\getSigned	the entry of a method whose address is taken is not written / at the name getSigned	all,reach,view,matches,findSet,set,getSigned
+bytes.lmx	614	MapBytesAppendScalar\appendScalar	MixProbe130	dependency	MapBytesAppendScalar\appendScalar:633 → MapBytesAppend\append	A call of a method reached through a path is not written yet. push	all,reach
+bytes.lmx	640	MapBytesEncodeUtf8\encodeUtf8	MixProbe131	dependency	MapBytesEncodeUtf8\encodeUtf8:642 → MapBytesAllocate\allocate	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	652	MapBytesDecodeUtf8\decodeUtf8	MixProbe132	body	MapBytesDecodeUtf8\decodeUtf8	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	698	MapBytesAppendLegacyUnit\appendLegacyUnit	MixProbe133	dependency	MapBytesAppendLegacyUnit\appendLegacyUnit:705 → MapBytesAppend\append	A call of a method reached through a path is not written yet. push	all,reach
+bytes.lmx	711	MapBytesDecodeLegacy\decodeLegacy	MixProbe134	body	MapBytesDecodeLegacy\decodeLegacy	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	752	MapBytesToText\toText	MixProbe135	dependency	MapBytesToText\toText:758 → MapBytesDecodeLegacy\decodeLegacy	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	775	MapBytesEscapeHtml\escapeHtml	MixProbe136	dependency	MapBytesEscapeHtml\escapeHtml:777 → MapBytesAllocate\allocate	A call of a method reached through a path is not written yet. create	all,reach
+bytes.lmx	809	MapBytesReplaceEntities\replaceEntities	MixProbe137	call	MixProbe137\run	an Array actual that is no named Array names	all
+bytes.lmx	855	MapBytesDivideAt\divideAt	MixProbe138	entry	MapBytesDivideAt\divideAt:859 → MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	870	MapBytesTakeWord\takeWord	MixProbe139	entry	MapBytesTakeWord\takeWord:881 → MapBytesTakePrefix\takePrefix:480 → MapBytesSlice\slice:108 → MapBytesView\view	the entry of a method whose address is taken is not written / at the name view	all,reach,view
+bytes.lmx	893	MapBytesHtmlFind\htmlFind	MixProbe140	body	MapBytesHtmlFind\htmlFind	A call of a method reached through a path is not written yet. create	all
+bytes.lmx	975	MapBytesIndexIn\indexIn	MixProbe141	call	MixProbe141\run	an Array actual that is no named Array candidates	all
+placement.lmx	15	MapWorldRegister\register	MixProbe142	body	MapWorldRegister\register	the field is a declaration that is not one record scope	all
+placement.lmx	30	MapWorldBind\bind	MixProbe143	body	MapWorldBind\bind	the field is a declaration that is not one record home	all
+placement.lmx	49	MapWorldAddress\address	MixProbe144	body	MapWorldAddress\address	the field is a declaration that is not one record placement	all
+placement.lmx	71	MapWorldChild\local	MixProbe145	body	MapWorldChild\local	A call of a method reached through a path is not written yet. size	all
+storage.lmx	8	MapTreeAllocateId\allocateId	MixProbe146	body	MapTreeAllocateId\allocateId	the field is a declaration that is not one record scope	all
+storage.lmx	21	MapStorageDocument\document	MixProbe147	body	MapStorageDocument\document	a field read through a bare pointer, whose Structure is not named at the place, is not written yet scope	all
+storage.lmx	44	MapStorageNewNode\newNode	MixProbe148	body	MapStorageNewNode\newNode	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	61	MapTreeCreate\create	MixProbe149	body	MapTreeCreate\create	a form that is not written, and the walk names no rule of it create	all
+storage.lmx	85	MapTreeLength\length	MixProbe150	ok	MapTreeLength\length	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+storage.lmx	93	MapStorageRenumber\renumber	MixProbe151	body	MapStorageRenumber\renumber	a field read through a bare pointer, whose Structure is not named at the place, is not written yet i	all
+storage.lmx	111	MapStorageEnsureParent\ensureParent	MixProbe152	body	MapStorageEnsureParent\ensureParent	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	135	MapStorageInsertChild\insertChild	MixProbe153	body	MapStorageInsertChild\insertChild	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` kind	all
+storage.lmx	163	MapStorageUnlinkNode\unlinkNode	MixProbe154	body	MapStorageUnlinkNode\unlinkNode	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	183	MapTreeNewBranch\newBranch	MixProbe155	body	MapTreeNewBranch\newBranch	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	196	MapTreeNewBunch\newBunch	MixProbe156	body	MapTreeNewBunch\newBunch	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	217	MapTreeSetLength\setLength	MixProbe157	body	MapTreeSetLength\setLength	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	227	MapTreeLevel\level	MixProbe158	body	MapTreeLevel\level	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	240	MapTreePath\path	MixProbe159	body	MapTreePath\path	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	257	MapTreePackedAddress\packedAddress	MixProbe160	body	MapTreePackedAddress\packedAddress	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	282	MapStorageLocate\locate	MixProbe161	body	MapStorageLocate\locate	the field is a declaration that is not one record last	all
+storage.lmx	309	MapTreeItemAt\itemAt	MixProbe162	body	MapTreeItemAt\itemAt	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` leaf	all
+storage.lmx	319	MapStorageMoveAnchor\moveAnchor	MixProbe163	body	MapStorageMoveAnchor\moveAnchor	the field is a declaration that is not one record leaf	all
+storage.lmx	341	MapAnchorAt\read	MixProbe164	ok	MapAnchorAt\read	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+storage.lmx	348	MapAnchorsSplit\move	MixProbe165	dependency	MapAnchorsSplit\move:354 → MapStorageMoveAnchor\moveAnchor	the field is a declaration that is not one record leaf	all,reach
+storage.lmx	363	MapStorageSplitLeaf\splitLeaf	MixProbe166	body	MapStorageSplitLeaf\splitLeaf	a field read through a bare pointer, whose Structure is not named at the place, is not written yet leaf	all
+storage.lmx	387	MapStorageBoundary\boundary	MixProbe167	body	MapStorageBoundary\boundary	the field is a declaration that is not one record next	all
+storage.lmx	404	MapStorageDropEmpty\dropEmpty	MixProbe168	body	MapStorageDropEmpty\dropEmpty	the field is a declaration that is not one record slots	all
+storage.lmx	439	MapTreeBegin\begin	MixProbe169	body	MapTreeBegin\begin	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	456	MapStorageBeginMutation\beginMutation	MixProbe170	body	MapStorageBeginMutation\beginMutation	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	472	MapStorageRecord\record	MixProbe171	body	MapStorageRecord\record	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	491	MapTreeCommit\commit	MixProbe172	body	MapTreeCommit\commit	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	528	MapTreeTouch\touch	MixProbe173	body	MapTreeTouch\touch	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	539	MapTreeTakeChanges\takeChanges	MixProbe174	body	MapTreeTakeChanges\takeChanges	This word of the language is not written yet. copy	all
+storage.lmx	547	MapTreeAcknowledge\acknowledge	MixProbe175	body	MapTreeAcknowledge\acknowledge	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	562	MapAnchorsInserted\shift	MixProbe176	ok	MapAnchorsInserted\shift	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+storage.lmx	573	MapAnchorsErased\shift	MixProbe177	ok	MapAnchorsErased\shift	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+storage.lmx	586	MapTreeInsert\insert	MixProbe178	body	MapTreeInsert\insert	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	621	MapStorageEraseOne\eraseOne	MixProbe179	body	MapStorageEraseOne\eraseOne	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` leaf	all
+storage.lmx	640	MapTreeErase\erase	MixProbe180	body	MapTreeErase\erase	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	663	MapTreeReplace\replace	MixProbe181	body	MapTreeReplace\replace	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	683	MapTreeSnapshot\snapshot	MixProbe182	body	MapTreeSnapshot\snapshot	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	709	MapTreeSameBunch\sameBunch	MixProbe183	body	MapTreeSameBunch\sameBunch	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prev	all
+storage.lmx	726	MapTreeSplitBunch\splitBunch	MixProbe184	body	MapTreeSplitBunch\splitBunch	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	772	MapTreeEnsureSlot\ensureSlot	MixProbe185	body	MapTreeEnsureSlot\ensureSlot	a field read through a bare pointer, whose Structure is not named at the place, is not written yet page	all
+storage.lmx	789	MapTreeSetAt\setAt	MixProbe186	body	MapTreeSetAt\setAt	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all
+storage.lmx	880	MapStorageAdmitValue\admitValue	MixProbe187	body	MapStorageAdmitValue\admitValue	a counted step that is called value	all
+storage.lmx	896	MapStorageAdmitValues\admitValues	MixProbe188	call	MixProbe188\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. admitValues	all
+cursor.lmx	9	MapCursorCreate\create	MixProbe189	body	MapCursorCreate\create	the field is a declaration that is not one record leaf	all
+cursor.lmx	19	MapCursorCheck\check	MixProbe190	body	MapCursorCheck\check	the field is a declaration that is not one record leaf	all
+cursor.lmx	31	MapCursorPosition\position	MixProbe191	body	MapCursorPosition\position	the field is a declaration that is not one record document	all
+cursor.lmx	47	MapCursorAddress\address	MixProbe192	body	MapCursorAddress\address	the field is a declaration that is not one record leaf	all
+cursor.lmx	56	MapCursorPath\path	MixProbe193	body	MapCursorPath\path	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	65	MapCursorMove\move	MixProbe194	body	MapCursorMove\move	the field is a declaration that is not one record scope	all
+cursor.lmx	81	MapCursorRelease\release	MixProbe195	body	MapCursorRelease\release	the field is a declaration that is not one record leaf	all
+cursor.lmx	95	MapCursorClone\clone	MixProbe196	dependency	MapCursorClone\clone:97 → MapCursorCloneAt\cloneAt	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` leaf	all,reach
+cursor.lmx	102	MapCursorRead\read	MixProbe197	body	MapCursorRead\read	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	121	MapCursorPreviousValue\previousValue	MixProbe198	body	MapCursorPreviousValue\previousValue	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	142	MapCursorNext\next	MixProbe199	body	MapCursorNext\next	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	162	MapCursorPrev\prev	MixProbe200	body	MapCursorPrev\prev	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	185	MapCursorCompare\compare	MixProbe201	body	MapCursorCompare\compare	a field read through a bare pointer, whose Structure is not named at the place, is not written yet left	all
+cursor.lmx	204	MapCursorInside\inside	MixProbe202	body	MapCursorInside\inside	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	214	MapCursorValuesUntil\valuesUntil	MixProbe203	body	MapCursorValuesUntil\valuesUntil	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	228	MapCursorAddPrev\addPrev	MixProbe204	body	MapCursorAddPrev\addPrev	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	239	MapCursorAddNext\addNext	MixProbe205	body	MapCursorAddNext\addNext	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	249	MapCursorRemoveNext\removeNext	MixProbe206	body	MapCursorRemoveNext\removeNext	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	265	MapCursorRemovePrev\removePrev	MixProbe207	body	MapCursorRemovePrev\removePrev	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	283	MapCursorCollectAt\collectAt	MixProbe208	body	MapCursorCollectAt\collectAt	the field is a declaration that is not one record attributes	all
+cursor.lmx	300	MapCursorAnnotationsAt\annotationsAt	MixProbe209	body	MapCursorAnnotationsAt\annotationsAt	A call of a method reached through a path is not written yet. create	all
+cursor.lmx	330	MapSpanCreate\create	MixProbe210	body	MapSpanCreate\create	the field is a declaration that is not one record leaf	all
+cursor.lmx	343	MapSpanBounds\bounds	MixProbe211	body	MapSpanBounds\bounds	the field is a declaration that is not one record head	all
+cursor.lmx	356	MapSpanLength\length	MixProbe212	body	MapSpanLength\length	the field is a declaration that is not one record tail	all
+cursor.lmx	366	MapSpanParentPosition\parentPosition	MixProbe213	body	MapSpanParentPosition\parentPosition	the field is a declaration that is not one record head	all
+cursor.lmx	377	MapSpanItemAt\itemAt	MixProbe214	body	MapSpanItemAt\itemAt	the field is a declaration that is not one record document	all
+cursor.lmx	386	MapSpanCursor\cursor	MixProbe215	body	MapSpanCursor\cursor	the field is a declaration that is not one record document	all
+cursor.lmx	397	MapSpanLocalPosition\localPosition	MixProbe216	body	MapSpanLocalPosition\localPosition	the field is a declaration that is not one record document	all
+cursor.lmx	414	MapSpanInsert\insert	MixProbe217	body	MapSpanInsert\insert	the field is a declaration that is not one record document	all
+cursor.lmx	424	MapSpanErase\erase	MixProbe218	body	MapSpanErase\erase	the field is a declaration that is not one record document	all
+cursor.lmx	435	MapSpanSnapshot\snapshot	MixProbe219	body	MapSpanSnapshot\snapshot	the field is a declaration that is not one record document	all
+cursor.lmx	445	MapCursorCloneAt\cloneAt	MixProbe220	body	MapCursorCloneAt\cloneAt	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` leaf	all
+cursor.lmx	455	MapCursorSamePosition\samePosition	MixProbe221	body	MapCursorSamePosition\samePosition	a field read through a bare pointer, whose Structure is not named at the place, is not written yet left	all
+cursor.lmx	489	MapCursorRehome\rehome	MixProbe222	body	MapCursorRehome\rehome	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	506	MapCursorReplace\replace	MixProbe223	body	MapCursorReplace\replace	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	551	MapSpanCreateAt\createAt	MixProbe224	body	MapSpanCreateAt\createAt	the field is a declaration that is not one record document	all
+cursor.lmx	584	MapCursorPrepare\prepare	MixProbe225	body	MapCursorPrepare\prepare	the field is a declaration that is not one record document	all
+cursor.lmx	603	MapCursorPrepareAt\prepareAt	MixProbe226	body	MapCursorPrepareAt\prepareAt	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+cursor.lmx	618	MapSpanPublish\publish	MixProbe227	body	MapSpanPublish\publish	the field is a declaration that is not one record document	all
+values.lmx	56	MapTextEqual\equal	MixProbe228	ok	MapTextEqual\equal	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+values.lmx	72	MapTextCopy\slice	MixProbe229	body	MapTextCopy\slice	a counted step that is called	all
+values.lmx	88	MapTextJoin\join	MixProbe230	body	MapTextJoin\join	a counted step that is called out	all
+values.lmx	120	MapKeyTrie\path	MixProbe231	body	MapKeyTrie\path	the field is a declaration that is not one record keyIndex	all
+values.lmx	160	MapKeyFind\find	MixProbe232	body	MapKeyFind\find	the field is a declaration that is not one record key	all
+values.lmx	171	MapKeyIntern\intern	MixProbe233	body	MapKeyIntern\intern	the field is a declaration that is not one record document	all
+values.lmx	200	MapLinkPrefix\matches	MixProbe234	ok	MapLinkPrefix\matches	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+values.lmx	208	MapLinkParse\parse	MixProbe235	body	MapLinkParse\parse	A call of a method reached through a path is not written yet. create	all
+values.lmx	233	MapValueText\convert	MixProbe236	body	MapValueText\convert	throws expression (a call that can fail inside a larger expression) join	all
+values.lmx	249	MapItemValue\read	MixProbe237	body	MapItemValue\read	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` value	all
+values.lmx	264	MapItemTerminal\terminal	MixProbe238	body	MapItemTerminal\terminal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` deleted	all
+values.lmx	290	MapItemInteger\read	MixProbe239	body	MapItemInteger\read	a counted step that is called 0	all
+values.lmx	307	MapItemString\read	MixProbe240	body	MapItemString\read	an Array result from a value that is no Array MapNil	all
+values.lmx	323	MapItemSet\set	MixProbe241	body	MapItemSet\set	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+values.lmx	352	MapItemCreate\create	MixProbe242	body	MapItemCreate\create	a field read through a bare pointer, whose Structure is not named at the place, is not written yet key	all
+values.lmx	378	MapItemRemove\remove	MixProbe243	body	MapItemRemove\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+values.lmx	418	MapLinkRebind\clone	MixProbe244	body	MapLinkRebind\clone	A call of a method reached through a path is not written yet. create	all
+dictionary.lmx	8	MapValueSame\same	MixProbe245	body	MapValueSame\same	a counted step that is called 0	all
+dictionary.lmx	34	MapDictionaryValueQuery\select	MixProbe246	body	MapDictionaryValueQuery\select	A call of a method reached through a path is not written yet. create	all
+dictionary.lmx	53	MapDictionarySetIndex\set	MixProbe247	body	MapDictionarySetIndex\set	a field read through a bare pointer, whose Structure is not named at the place, is not written yet dictionary	all
+dictionary.lmx	71	MapDictionaryRefresh\refresh	MixProbe248	body	MapDictionaryRefresh\refresh	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+dictionary.lmx	87	MapDictionarySuffix\suffix	MixProbe249	body	MapDictionarySuffix\suffix	A call of a method reached through a path is not written yet. indexOf	all
+dictionary.lmx	107	MapDictionaryBoundary\find	MixProbe250	body	MapDictionaryBoundary\find	Steps taken from the result of a call (a field behind a returned value) are not written yet. range	all
+dictionary.lmx	130	MapDictionarySetFactory\set	MixProbe251	body	MapDictionarySetFactory\set	a field read through a bare pointer, whose Structure is not named at the place, is not written yet dictionary	all
+dictionary.lmx	141	MapDictionaryCalculator\get	MixProbe252	body	MapDictionaryCalculator\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet dictionary	all
+dictionary.lmx	153	MapSelectVisit\visit	MixProbe253	body	MapSelectVisit\visit	a field read through a bare pointer, whose Structure is not named at the place, is not written yet selector	all
+dictionary.lmx	170	MapSelectBufferModel\init	MixProbe254	body	MapSelectBufferModel\init	A call of a method reached through a path is not written yet. create	all
+dictionary.lmx	174	MapSelectBufferModel\clear	MixProbe255	body	MapSelectBufferModel\clear	A call of a method reached through a path is not written yet. clear	all
+dictionary.lmx	178	MapSelectBufferModel\addElement	MixProbe256	body	MapSelectBufferModel\addElement	A call of a method reached through a path is not written yet. push	all
+dictionary.lmx	182	MapSelectBufferModel\end	MixProbe257	body	MapSelectBufferModel\end	A call of a method reached through a path is not written yet. size	all
+dictionary.lmx	190	MapDictionaryCode\code	MixProbe258	body	MapDictionaryCode\code	a counted step that is called code	all
+dictionary.lmx	218	MapDictionaryCodeRange\select	MixProbe259	body	MapDictionaryCodeRange\select	a field read through a bare pointer, whose Structure is not named at the place, is not written yet dictionary	all
+tags.lmx	18	MapTagCreate\create	MixProbe260	body	MapTagCreate\create	throws expression (a call that can fail where the expression may leave it uncomputed) length	all
+tags.lmx	65	MapTagAttribute\get	MixProbe261	body	MapTagAttribute\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	86	MapTagSetAttribute\set	MixProbe262	body	MapTagSetAttribute\set	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	106	MapTagBias\apply	MixProbe263	ok	MapTagBias\apply	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+tags.lmx	120	MapTagResize\resize	MixProbe264	body	MapTagResize\resize	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	162	MapTagRename\rename	MixProbe265	body	MapTagRename\rename	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	184	MapTagClearAttributes\clear	MixProbe266	body	MapTagClearAttributes\clear	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	196	MapTagRemove\remove	MixProbe267	body	MapTagRemove\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	238	MapRangeRelation\matches	MixProbe268	ok	MapRangeRelation\matches	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+tags.lmx	261	MapQueryRange\select	MixProbe269	call	MixProbe269\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. select	all
+tags.lmx	294	MapTagAt\at	MixProbe270	body	MapTagAt\at	Steps taken from the result of a call (a field behind a returned value) are not written yet. select	all
+tags.lmx	317	MapTagBody\values	MixProbe271	body	MapTagBody\values	A call of a method reached through a path is not written yet. create	all
+tags.lmx	332	MapTagClearBody\clear	MixProbe272	body	MapTagClearBody\clear	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	374	MapTagWholeDelete\remove	MixProbe273	body	MapTagWholeDelete\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	390	MapTagMove\move	MixProbe274	body	MapTagMove\move	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	409	MapTagClone\clone	MixProbe275	body	MapTagClone\clone	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+tags.lmx	455	MapLookup\find	MixProbe276	body	MapLookup\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+tags.lmx	523	MapLinkResolve\resolve	MixProbe277	body	MapLinkResolve\resolve	the name is no method and no place that holds one create	all
+tags.lmx	546	MapTagNormalize\normalize	MixProbe278	body	MapTagNormalize\normalize	A call of a method reached through a path is not written yet. size	all
+scope.lmx	8	MapScopeContext\context	MixProbe279	body	MapScopeContext\context	throws expression (a call that can fail inside a larger expression) position	all
+scope.lmx	30	MapScopeFind\find	MixProbe280	body	MapScopeFind\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+scope.lmx	43	MapScopeRead\read	MixProbe281	dependency	MapScopeRead\read:45 → MapScopeFind\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all,reach
+scope.lmx	56	MapScopeInteger\read	MixProbe282	dependency	MapScopeInteger\read:58 → MapScopeFind\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all,reach
+scope.lmx	69	MapScopeString\read	MixProbe283	body	MapScopeString\read	an Array result from a value that is no Array MapNil	all
+scope.lmx	82	MapScopeProject\project	MixProbe284	body	MapScopeProject\project	an operation whose operands only a conversion joins accept	all
+scope.lmx	96	MapScopeWrite\write	MixProbe285	dependency	MapScopeWrite\write:101 → MapScopeFind\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all,reach
+scope.lmx	112	MapScopeLink\resolve	MixProbe286	body	MapScopeLink\resolve	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all
+scope.lmx	124	MapScopeProperties\collect	MixProbe287	body	MapScopeProperties\collect	A call of a method reached through a path is not written yet. size	all
+scope.lmx	140	MapScopeRun\run	MixProbe288	dependency	MapScopeRun\run:142 → MapScopeFind\find	a field read through a bare pointer, whose Structure is not named at the place, is not written yet cursor	all,reach
+scope.lmx	152	MapItemInside\inside	MixProbe289	body	MapItemInside\inside	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+scope.lmx	168	MapTagCopyAttributes\copyTo	MixProbe290	body	MapTagCopyAttributes\copyTo	a field read through a bare pointer, whose Structure is not named at the place, is not written yet source	all
+scope.lmx	204	MapTagText\text	MixProbe291	body	MapTagText\text	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+anchors.lmx	74	MapAnchorCreate\create	MixProbe292	body	MapAnchorCreate\create	a merge of two sources in code MapItemModel	all
+anchors.lmx	116	MapAnchorRemove\remove	MixProbe293	body	MapAnchorRemove\remove	a field read through a bare pointer, whose Structure is not named at the place, is not written yet mark	all
+anchors.lmx	143	MapMarkBucket\get	MixProbe294	ok	MapMarkBucket\get	check_marks.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+anchors.lmx	163	MapMarkOpen\open	MixProbe295	ok	MapMarkOpen\open	check_marks.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+anchors.lmx	187	MapMarkFindOpen\find	MixProbe296	ok	MapMarkFindOpen\find	check_marks.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+anchors.lmx	205	MapMarkUnlink\unlink	MixProbe297	ok	MapMarkUnlink\unlink	check_marks.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+anchors.lmx	229	MapMarkClose\close	MixProbe298	body	MapMarkClose\close	a field read through a bare pointer, whose Structure is not named at the place, is not written yet mark	all
+anchors.lmx	258	MapMarkOrder\ordered	MixProbe299	call	MixProbe299\run	Steps taken from the result of a call (a field behind a returned value) are not written yet. ordered	all
+anchors.lmx	284	MapMarkScan\scan	MixProbe300	body	MapMarkScan\scan	A call of a method reached through a path is not written yet. create	all
+persistence_marks.lmx	13	MapSavedRange\offset	MixProbe301	ok	MapSavedRange\offset	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+persistence_marks.lmx	64	MapSavedPair\matches	MixProbe302	ok	MapSavedPair\matches	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+persistence_marks.lmx	77	MapSavedAnchorAt\valid	MixProbe303	ok	MapSavedAnchorAt\valid	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+persistence_marks.lmx	85	MapSaveScope\add	MixProbe304	body	MapSaveScope\add	A call of a method reached through a path is not written yet. size	all
+persistence_marks.lmx	113	MapSaveAnchors\save	MixProbe305	body	MapSaveAnchors\save	A call of a method reached through a path is not written yet. size	all
+persistence_marks.lmx	157	MapRestoreScopes\restore	MixProbe306	body	MapRestoreScopes\restore	A call of a method reached through a path is not written yet. size	all
+persistence_marks.lmx	171	MapRestoreAnchors\restore	MixProbe307	body	MapRestoreAnchors\restore	A call of a method reached through a path is not written yet. size	all
+api.lmx	8	MapTextPrefix\starts	MixProbe308	ok	MapTextPrefix\starts	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+api.lmx	22	MapDecimalText\format	MixProbe309	body	MapDecimalText\format	A call of a method reached through a path is not written yet. create	all
+api.lmx	46	MapKeyIndex\find	MixProbe310	ok	MapKeyIndex\find	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+api.lmx	60	MapKeySlice\subKey	MixProbe311	body	MapKeySlice\subKey	a field read through a bare pointer, whose Structure is not named at the place, is not written yet key	all
+api.lmx	67	MapLinkText\text	MixProbe312	body	MapLinkText\text	A call of a method reached through a path is not written yet. size	all
+api.lmx	84	MapLinkDetect\check	MixProbe313	body	MapLinkDetect\check	a counted step that is called MapNil	all
+api.lmx	100	MapAccessResolve\resolve	MixProbe314	body	MapAccessResolve\resolve	a field read through a bare pointer, whose Structure is not named at the place, is not written yet context	all
+api.lmx	116	MapAccessProject\project	MixProbe315	body	MapAccessProject\project	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` tag	all
+api.lmx	142	MapAccessEquals\equal	MixProbe316	body	MapAccessEquals\equal	throws expression (a call that can fail inside a larger expression) read	all
+api.lmx	151	MapAccessKeys\keys	MixProbe317	body	MapAccessKeys\keys	A call of a method reached through a path is not written yet. create	all
+api.lmx	169	MapTagAddAttributes\add	MixProbe318	body	MapTagAddAttributes\add	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+api.lmx	184	MapTagClearPrefix\clear	MixProbe319	body	MapTagClearPrefix\clear	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+api.lmx	203	MapTagClearNumbered\clear	MixProbe320	body	MapTagClearNumbered\clear	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+api.lmx	232	MapBoundaryQuery\ordered	MixProbe321	body	MapBoundaryQuery\ordered	Steps taken from the result of a call (a field behind a returned value) are not written yet. range	all
+api.lmx	263	MapBoundaryUpper\upper	MixProbe322	body	MapBoundaryUpper\upper	Steps taken from the result of a call (a field behind a returned value) are not written yet. range	all
+api.lmx	271	MapBoundaryPrevious\previous	MixProbe323	body	MapBoundaryPrevious\previous	A call of a method reached through a path is not written yet. size	all
+api.lmx	282	MapDictionaryNearest\nearest	MixProbe324	body	MapDictionaryNearest\nearest	a field read through a bare pointer, whose Structure is not named at the place, is not written yet dictionary	all
+api.lmx	316	MapLogBuffer\emit	MixProbe325	body	MapLogBuffer\emit	A group of several parts used where one operand is expected is not written yet. entry	all
+api.lmx	327	MapDebugItem\text	MixProbe326	dependency	MapDebugItem\text:329 → MapSnapshotItem\save	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+api.lmx	335	MapDebugDocument\print	MixProbe327	body	MapDebugDocument\print	a field read through a bare pointer, whose Structure is not named at the place, is not written yet sink	all
+api.lmx	363	MapBoundaryMove\move	MixProbe328	body	MapBoundaryMove\move	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+api.lmx	380	MapBoundaryStep\step	MixProbe329	body	MapBoundaryStep\step	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+api.lmx	407	MapCursorFollow\move	MixProbe330	body	MapCursorFollow\move	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` cursor	all
+api.lmx	427	MapRootCreate\create	MixProbe331	body	MapRootCreate\create	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` factory	all
+api.lmx	443	MapRootDictionary\dictionary	MixProbe332	body	MapRootDictionary\dictionary	a field read through a bare pointer, whose Structure is not named at the place, is not written yet root	all
+api.lmx	459	MapLegacyAssign\assign	MixProbe333	body	MapLegacyAssign\assign	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+io.lmx	31	MapSavedItemKind\valid	MixProbe334	ok	MapSavedItemKind\valid	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+io.lmx	41	MapSnapshotValue\save	MixProbe335	body	MapSnapshotValue\save	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+io.lmx	67	MapSnapshotItem\save	MixProbe336	body	MapSnapshotItem\save	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+io.lmx	92	MapSnapshotExport\export	MixProbe337	body	MapSnapshotExport\export	A call of a method reached through a path is not written yet. create	all
+io.lmx	139	MapSnapshotResolve\resolve	MixProbe338	ok	MapSnapshotResolve\resolve	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+io.lmx	151	MapSnapshotValidate\validate	MixProbe339	body	MapSnapshotValidate\validate	A call of a method reached through a path is not written yet. size	all
+io.lmx	296	MapSnapshotImport\import	MixProbe340	call	MixProbe340\run	A call of a callable reached by a step is not written yet in this position. import	all
+io.lmx	374	MapIOWrite\write	MixProbe341	body	MapIOWrite\write	This kind of path step is not written yet. writeText	all,retry224
+io.lmx	385	MapIORead\read	MixProbe342	body	MapIORead\read	This kind of path step is not written yet. readText	all,retry224
+io.lmx	400	MapLegacyReaderStart\start	MixProbe343	body	MapLegacyReaderStart\start	A call of a method reached through a path is not written yet. create	all
+io.lmx	413	MapLegacyReaderBegin\begin	MixProbe344	body	MapLegacyReaderBegin\begin	the field is a declaration that is not one record root	all
+io.lmx	431	MapLegacyReaderEnd\end	MixProbe345	body	MapLegacyReaderEnd\end	A call of a method reached through a path is not written yet. size	all
+io.lmx	450	MapLegacyReaderText\text	MixProbe346	dependency	MapLegacyReaderText\text:452 → MapTreeBegin\begin	a field read through a bare pointer, whose Structure is not named at the place, is not written yet document	all,reach
+io.lmx	463	MapLegacyReaderFinish\finish	MixProbe347	body	MapLegacyReaderFinish\finish	A call of a method reached through a path is not written yet. size	all
+io.lmx	496	MapLegacyProperties\read	MixProbe348	body	MapLegacyProperties\read	the field is a declaration that is not one record root	all
+io.lmx	546	MapLegacyRename\rename	MixProbe349	body	MapLegacyRename\rename	a field read through a bare pointer, whose Structure is not named at the place, is not written yet tag	all
+factory.lmx	8	MapFactoryInvoke\run	MixProbe350	body	MapFactoryInvoke\run	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` dictionary	all
+factory.lmx	26	MapFactoryArgument\get	MixProbe351	body	MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+factory.lmx	37	MapFactoryCopy\run	MixProbe352	body	MapFactoryCopy\run	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` tag	all
+factory.lmx	52	MapFactoryIf\run	MixProbe353	body	MapFactoryIf\run	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+factory.lmx	69	MapFactoryAttribute\apply	MixProbe354	body	MapFactoryAttribute\apply	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all
+factory.lmx	96	MapFactoryAdd\run	MixProbe355	dependency	MapFactoryAdd\run:98 → MapFactoryAttribute\apply	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all,reach
+factory.lmx	103	MapFactorySet\run	MixProbe356	dependency	MapFactorySet\run:105 → MapFactoryAttribute\apply	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all,reach
+factory.lmx	110	MapFactoryRemove\run	MixProbe357	dependency	MapFactoryRemove\run:112 → MapFactoryAttribute\apply	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all,reach
+factory.lmx	117	MapFactoryDelete\run	MixProbe358	dependency	MapFactoryDelete\run:119 → MapFactoryAttribute\apply	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all,reach
+factory.lmx	124	MapFactoryNext\run	MixProbe359	dependency	MapFactoryNext\run:126 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	134	MapFactoryCall\run	MixProbe360	body	MapFactoryCall\run	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` document	all
+factory.lmx	148	MapFactoryChildren\apply	MixProbe361	body	MapFactoryChildren\apply	A call of a method reached through a path is not written yet. create	all
+factory.lmx	187	MapFactoryBody\run	MixProbe362	body	MapFactoryBody\run	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+factory.lmx	214	MapFactoryBind\bind	MixProbe363	body	MapFactoryBind\bind	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` dictionary	all
+factory.lmx	223	MapFactoryInstall\install	MixProbe364	dependency	MapFactoryInstall\install:225 → MapFactoryBind\bind	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` dictionary	all,reach
+factory.lmx	260	MapObjectTransfer\transfer	MixProbe365	body	MapObjectTransfer\transfer	A call of a method reached through a path is not written yet. size	all
+factory.lmx	306	MapRecipeApply\apply	MixProbe366	body	MapRecipeApply\apply	a field read through a bare pointer, whose Structure is not named at the place, is not written yet step	all
+factory.lmx	329	MapRecipeRun\run	MixProbe367	body	MapRecipeRun\run	This word of the language is not written yet. copy	all
+factory.lmx	344	MapFactoryBulk\run	MixProbe368	dependency	MapFactoryBulk\run:351 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	360	MapFactoryRemoveAll\run	MixProbe369	dependency	MapFactoryRemoveAll\run:362 → MapFactoryBulk\run:351 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	367	MapFactoryRemoveChildren\run	MixProbe370	dependency	MapFactoryRemoveChildren\run:369 → MapFactoryBulk\run:351 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	374	MapFactoryClearChildren\run	MixProbe371	dependency	MapFactoryClearChildren\run:376 → MapFactoryBulk\run:351 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	381	MapFactoryClearAll\run	MixProbe372	dependency	MapFactoryClearAll\run:383 → MapFactoryBulk\run:351 → MapFactoryArgument\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all,reach
+factory.lmx	388	MapFactoryClearBodies\run	MixProbe373	body	MapFactoryClearBodies\run	A call of a method reached through a path is not written yet. create	all
+factory.lmx	415	MapFactorySetRun\run	MixProbe374	body	MapFactorySetRun\run	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` tag	all
+factory.lmx	426	MapFactoryMethod\get	MixProbe375	body	MapFactoryMethod\get	a field read through a bare pointer, whose Structure is not named at the place, is not written yet item	all
+bunch_metadata.lmx	27	MapCutSide\side	MixProbe376	ok	MapCutSide\side	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bunch_metadata.lmx	43	MapCutLink\stays	MixProbe377	ok	MapCutLink\stays	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bunch_metadata.lmx	54	MapCutCoordinates\set	MixProbe378	ok	MapCutCoordinates\set	check_forms.sh	all,reach,view,matches,findSet,set,getSigned,translated,strict
+bunch_metadata.lmx	70	MapCutCapture\capture	MixProbe379	body	MapCutCapture\capture	the field is a declaration that is not one record cursor	all
+bunch_metadata.lmx	84	MapTagCutPrepare\prepare	MixProbe380	body	MapTagCutPrepare\prepare	the field is a declaration that is not one record first	all
+bunch_metadata.lmx	175	MapTagCutApply\split	MixProbe381	body	MapTagCutApply\split	A call of a method reached through a path is not written yet. create	all
+bunch_metadata.lmx	256	MapCutExport\export	MixProbe382	dependency	MapCutExport\export:260 → MapTagCutPrepare\prepare	the field is a declaration that is not one record first	all,reach
+concurrency.lmx	47	MapNoticeBuild\build	MixProbe383	body	MapNoticeBuild\build	a field read through a bare pointer, whose Structure is not named at the place, is not written yet change	all
+concurrency.lmx	73	MapOwnerPublish\publish	MixProbe384	body	MapOwnerPublish\publish	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+concurrency.lmx	104	MapOwnerApply\apply	MixProbe385	body	MapOwnerApply\apply	a field with no value behind a pointer baseRevision	all
+concurrency.lmx	141	MapOwnerSubscribe\subscribe	MixProbe386	body	MapOwnerSubscribe\subscribe	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+concurrency.lmx	163	MapOwnerAcknowledge\acknowledge	MixProbe387	body	MapOwnerAcknowledge\acknowledge	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+concurrency.lmx	188	MapOwnerReplay\replay	MixProbe388	body	MapOwnerReplay\replay	A call of a method reached through a path is not written yet. size	all
+concurrency.lmx	215	MapDocumentMessage\apply	MixProbe389	body	MapDocumentMessage\apply	A name that is not declared here is not written yet. node	all
+concurrency.lmx	218	MapDocumentMessage\acknowledge	MixProbe390	body	MapDocumentMessage\acknowledge	A name that is not declared here is not written yet. node	all
+concurrency.lmx	221	MapDocumentMessage\subscribe	MixProbe391	body	MapDocumentMessage\subscribe	A name that is not declared here is not written yet. node	all
+concurrency.lmx	224	MapDocumentMessage\replay	MixProbe392	body	MapDocumentMessage\replay	A name that is not declared here is not written yet. node	all
+concurrency.lmx	227	MapDocumentMessage\loaded	MixProbe393	body	MapDocumentMessage\loaded	A name that is not declared here is not written yet. node	all
+concurrency.lmx	230	MapDocumentMessage\exportTag	MixProbe394	body	MapDocumentMessage\exportTag	A name that is not declared here is not written yet. node	all
+concurrency.lmx	233	MapDocumentMessage\cancelLoad	MixProbe395	body	MapDocumentMessage\cancelLoad	A name that is not declared here is not written yet. node	all
+concurrency.lmx	237	MapDocumentMessage\snapshot	MixProbe396	body	MapDocumentMessage\snapshot	a leading backslash to what is no place txDepth	all
+concurrency.lmx	246	MapDocumentMessageCreate\create	MixProbe397	body	MapDocumentMessageCreate\create	a named block that has no value stands where a value is due MapDocumentMessage	all
+concurrency.lmx	261	MapNoticeConsumer\changed	MixProbe398	body	MapNoticeConsumer\changed	the sys operations are not written in this slice notice	all
+transfer.lmx	29	MapTransferStart\start	MixProbe399	body	MapTransferStart\start	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+transfer.lmx	59	MapTransferAccept\accept	MixProbe400	body	MapTransferAccept\accept	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+transfer.lmx	102	MapTransferCancel\cancel	MixProbe401	body	MapTransferCancel\cancel	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+transfer.lmx	116	MapTransferExport\export	MixProbe402	body	MapTransferExport\export	a field read through a bare pointer, whose Structure is not named at the place, is not written yet owner	all
+transfer.lmx	141	MapFileMessage\readSnapshot	MixProbe403	body	MapFileMessage\readSnapshot	This kind of path step is not written yet. readText	all
+transfer.lmx	162	MapOwnerRegistry\get	MixProbe404	body	MapOwnerRegistry\get	A group of several parts used where one operand is expected is not written yet. MapNil	all
+transfer.lmx	171	MapOwnerRegistry\register	MixProbe405	body	MapOwnerRegistry\register	A group of several parts used where one operand is expected is not written yet. address	all

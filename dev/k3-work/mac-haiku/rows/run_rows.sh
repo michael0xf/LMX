@@ -13,7 +13,7 @@ ROWS=${2:?rows tsv}
 M=${LMX_TOOL:?tool folder}
 PROGS=${LMX_PROGRAMS:?folder of the program files}
 # pinned in dev/k3-work/mac-haiku/tools/lmx_dev_pinned (the preparer of blob 8efba364 and its shim), so a move of the checkout does not change a run
-PREP=${LMX_PREPARE:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+PREP=${LMX_PREPARE_CASE_SH:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
 SHIM=${LMX_SHIM:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/mac_shim.h}
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 MODS=$(ls "$M"/sources/kernel/*.lm2 "$M"/sources/tests/*.lm2 | tr '\n' ';' | sed 's/;$//')

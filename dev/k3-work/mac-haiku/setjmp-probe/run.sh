@@ -15,7 +15,7 @@ TAG=${TAG:-tool539}
 TOOLDIR=${TOOLDIR:-$ROOT/build/mac-haiku/tool539/b}
 T=$ROOT/build/mac-haiku/probe-$TAG
 SHIM=${LMX_SHIM:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/mac_shim.h}
-PREP=${LMX_PREPARE:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
+PREP=${LMX_PREPARE_CASE_SH:-$ROOT/dev/k3-work/mac-haiku/tools/lmx_dev_pinned/prepare_case.sh}
 TCC=${TCC:-$HOME/.local/opt/lmx-tcc-mac/bin/tcc}
 test -x "$TOOLDIR/lmx" && test -f "$TOOLDIR/lmx.lmx" || { echo "no tool at $TOOLDIR (lmx and lmx.lmx): build it first"; exit 2; }
 if [ ! -f "$T/lmx.lmx" ]; then

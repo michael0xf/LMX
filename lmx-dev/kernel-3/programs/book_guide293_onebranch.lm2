@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# book_guide293_onebranch: html/LMX_semantics_guide.en.md:293, the answer of the text is 7
+OneBranch:
+    return: int
+    run:
+        n :int 0
+        value :int (n = 0 ? 7 : 42 / n)
+        return: value
+BOOK_GUIDE293_ONEBRANCH:
+    return: int
+    run:
+        return: OneBranch\run()

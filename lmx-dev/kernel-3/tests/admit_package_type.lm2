@@ -1,0 +1,18 @@
+include: "<stdio.h>"
+Args:
+    "/tmp/process-check/process_child"
+    "args"
+    "a b"
+Empty:
+    tag :int 0
+Typed:
+    code :int 0
+    status :double 0.0
+Probe:
+    import: @layout
+    return: int
+    run:
+        rc :int process.command\run(args := @Args environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 5000U limit := 0U result := @Typed)
+        if: rc != 0
+            return: 2
+        return: 0

@@ -1,0 +1,72 @@
+include: "<stddef.h>"
+
+# A METHOD OF A STRUCTURE BEHIND A POINTER, IN THE INTERPRETER: prints the sum of the marks of the calls that are wrong
+InterpreterViewCall:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # p :@Box @Box; return: p\m * 10 + p\n
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\m * 10 + p\\n\n" 65U) = 0
+            wrong := wrong + 1
+        # p :@Box @Box; return: p\addition\add(3 7)
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\addition\\add(3 7)\n" 37U) = 0
+            wrong := wrong + 2
+        # p :@Box @Box; return: p\addition\add(b := 3 a := 4)
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\addition\\add(b := 3 a := 4)\n" 43U) = 0
+            wrong := wrong + 4
+        # p :@Box @Box; return: p\addition\add(3)
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\addition\\add(3)\n" 34U) = 0
+            wrong := wrong + 8
+        # p :@Box @Box; return: p\own\plus(3)
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\own\\plus(3)\n" 8U) = 0
+            wrong := wrong + 16
+        # p :@Box @Box; p\own\put(7); return: p\own\plus(1) * 10 + Box\n
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        p\\own\\put(7)\n        return: p\\own\\plus(1) * 10 + Box\\n\n" 65U) = 0
+            wrong := wrong + 32
+        # p :@Box @Box; return: p\by\two()
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\by\\two()\n" 11U) = 0
+            wrong := wrong + 64
+        # p :@Box @Box; return: p\slash\get()
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\slash\\get()\n" 5U) = 0
+            wrong := wrong + 128
+        # p :@Box @Box; return: p\inner\deep\sum(1)
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        return: p\\inner\\deep\\sum(1)\n" 135U) = 0
+            wrong := wrong + 256
+        # p\mark\set(9); return: p\slash\get() * 10 + Box\n
+        if: InterpreterViewCall\text_expected\gives("Box:\n    n :int 5\n    addition:\n        a :int\n        b :int 4\n        return: int\n        add:\n            return: a * 10 + b\n    ---\n    own:\n        a :int\n        return: int\n        plus:\n            return: a + n\n        put:\n            n := a\n            return: 0\n    ---\n    by:\n        return: int\n        two:\n            return: own\\plus(1) + own\\plus(0)\n    ---\n    slash:\n        return: int\n        get:\n            return: \\n\n    ---\n    mark:\n        a :int\n        return: int\n        set:\n            \\n := a\n            return: \\n\n    ---\n    inner:\n        k :int 3\n        deep:\n            a :int\n            return: int\n            sum:\n                return: a * 100 + k * 10 + n\n    ---\n    m :int 6\nProgram:\n    return: int\n    run:\n        p :@Box @Box\n        p\\mark\\set(9)\n        return: p\\slash\\get() * 10 + Box\\n\n" 99U) = 0
+            wrong := wrong + 512
+        c.printf("wrong %d\n" wrong)
+        return: (cast: (int) (wrong != 0))
+end: InterpreterViewCall

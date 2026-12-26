@@ -14,6 +14,10 @@ ConversionRuleCheck:
         froms :[]@char ["int" "long" "uint32_t" "double" "bool" "int8_t" "int8_t" "int8_t" "int8_t" "int8_t" "int16_t" "int16_t" "int16_t" "int16_t" "int32_t" "int32_t" "int" "int" "short" "short" "char" "uint8_t" "uint8_t" "uint8_t" "uint8_t" "uint16_t" "uint16_t" "uint16_t" "uint32_t" "uint32_t" "uint" "size_t" "int16_t" "int32_t" "int32_t" "int64_t" "int64_t" "long" "int" "int" "int" "int" "uint16_t" "uint32_t" "uint32_t" "uint64_t" "uint64_t" "size_t" "ulong" "int" "uint" "int32_t" "uint32_t" "int64_t" "uint64_t" "long" "ulong" "int" "size_t" "ssize_t" "size_t" "int" "int" "long" "uint32_t" "uint64_t" "float" "double" "double" "float" "double" "double" "bool" "bool" "int" "int8_t"]
         tos :[]@char ["int" "long" "uint32_t" "double" "bool" "int16_t" "int32_t" "int64_t" "int" "long" "int32_t" "int64_t" "int" "long" "int64_t" "long" "long" "int64_t" "int" "long" "int" "uint16_t" "uint32_t" "uint64_t" "size_t" "uint32_t" "uint64_t" "size_t" "uint64_t" "size_t" "ulong" "uint64_t" "int8_t" "int8_t" "int16_t" "int32_t" "int" "int" "int8_t" "int16_t" "short" "char" "uint8_t" "uint8_t" "uint16_t" "uint32_t" "size_t" "uint32_t" "uint" "uint" "int" "uint32_t" "int32_t" "uint64_t" "int64_t" "ulong" "long" "size_t" "int" "size_t" "ssize_t" "float" "double" "double" "double" "double" "double" "float" "int" "int" "long" "uint32_t" "int" "int8_t" "bool" "bool"]
         kinds :[]int [0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3 3 3 3 3 3 4 4 4 4 4 1 2 5 5 5 5 6 6 6 6]
+        # plain `char` has the sign of the target machine (LMX_semantics 12.1.6): where it is unsigned, char to int and int to char change the sign
+        if: (cast: (int) (cast: (char) -1)) > 0
+            kinds[20] := 3
+            kinds[41] := 3
         pair :int 0
         while: pair < 76
             from_type :@KernelLmx Types\arena_spelled_description\get(arena froms[pair])

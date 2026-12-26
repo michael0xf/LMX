@@ -98,6 +98,13 @@ immutable:
                 state\protos := 0
                 state\piece_calls := 0
                 state\called_field := 0
+                state\called_view := 0
+                state\view_frame := 0
+                state\view_model := 0
+                state\view_path := 0
+                state\view_passed := 0U
+                state\view_group := 0
+                state\viewed := 0
                 state\called_owner := 0
                 state\called_model := 0
                 state\called_shape := 0
@@ -784,7 +791,9 @@ immutable:
                             return: 1
                     state\callee := 0
                 # what the interpreter of this program will call by its C: the library of a TYPE that the program writes (kernel/interpreter_numbers.lm2)
-                if: state\r0 != 0
+                # a product alone has an interpreter to serve: under sys.translate the code of the root is a Structure that stands in a graph, and the library's methods
+                # are compiled already in the product that runs it
+                if: state\r0 != 0 && (state\code_root = 0 || state\code_root\parent = 0)
                     if: InterpreterNumbers\state_root_to_int\reached(state root) != 0
                         return: 1
                 # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are all the cells of the root, in order, by the rule of CODE (a module, an include and a comment write nothing);
@@ -1021,7 +1030,7 @@ immutable:
                     group :@KernelLmx node\parent
                     # a method of a group with an automatic TYPE input is written for the TYPE of its place in the list: its name is bound to it while its group and its body are written
                     bound :@KernelLmx state\reach_bound[number_now - 1U]
-                    if: bound != 0
+                    if: bound != 0 && Walk\state_held_key_to_int\entered(state bound node) = 0
                         state\auto_name := Walk\state_auto_to_ref_lmx\of_group(state group)
                         state\auto_type := bound
                     g :size_t 0U
@@ -1095,6 +1104,10 @@ immutable:
                     LowerOut\text_to_int\release(groupkey)
                     state\auto_name := 0
                     state\auto_type := 0
+                    state\held_key := 0
+                    state\held_group := 0
+                    state\held_method := 0
+                    state\held_name := 0
                     if: outcome != 0
                         return: outcome
                 # where a method that only a field names was refused, this text is not to be read: the next walk leaves it out
@@ -1746,6 +1759,9 @@ immutable:
                     if: Walk\state_holder_size_text_size_to_int\context_taken(state holder 0U state\unit 8U) != 0
                         Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) state\form state\wanted)
                         return: 1
+                    if: state\held_name != 0
+                        if: LowerOut\text_word_to_int\add(state\unit "        lm_h_") != 0 || LowerOut\text_lmx_to_int\add(state\unit state\held_name) != 0 || LowerOut\text_word_to_int\add(state\unit " :@") != 0 || LowerOut\text_lmx_to_int\add(state\unit state\held_word) != 0 || LowerOut\text_word_to_int\add(state\unit "\n") != 0
+                            return: 1
                     # the last hidden formal of a group that has a method with `throws:`: the place the number of its failure is written to
                     if: Walk\state_holder_to_int_faults\any(state holder) != 0
                         if: LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
@@ -2459,6 +2475,11 @@ immutable:
                     state\head_places := 0
                 LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
                 LowerOut\text_to_int\release(body_text)
+                if: outcome != 0 && outcome != 2 && state\foreign_said != 0 && state\form_name = state\foreign_said_name
+                    state\form := state\foreign_said
+                    state\form_sentence := 0
+                    state\ruled := 1
+                    state\method := state\foreign_said_caller
                 line :@LowerText LowerOut\to_ref_text\new()
                 if: line = 0
                     return: 1

@@ -1,0 +1,26 @@
+# an input left out by a call behind a pointer is a place of the graph: it is read as it stands at the call
+ViewLeftOut:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int 4
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        plain:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        Box\addition\b := 8
+        return: p\addition\add(3)
+end: ViewLeftOut

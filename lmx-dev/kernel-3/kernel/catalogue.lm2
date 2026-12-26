@@ -319,16 +319,20 @@ immutable:
                 signs_count :size_t 0U
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
                 if: walk = 0 || line = 0 || field = 0 || writer = 0 || ids = 0 || counts = 0 || signs = 0
-                    return: 1
-                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
-                if: list = 0
-                    return: 1
-                writer\page := field
-                writer\signs := list
-                if: GraphWalk\walk_address\met(walk root) = 0
-                    return: 1
-                ids[0] := 0U
-                counts[0] := 0U
+                    failed := 1
+                list :@OperationList 0
+                if: failed = 0
+                    list := Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                    if: list = 0
+                        failed := 1
+                if: failed = 0
+                    writer\page := field
+                    writer\signs := list
+                    if: GraphWalk\walk_address\met(walk root) = 0
+                        failed := 1
+                if: failed = 0
+                    ids[0] := 0U
+                    counts[0] := 0U
                 depth :size_t 1U
                 id :size_t 0U
                 while: depth != 0U && failed = 0
@@ -382,6 +386,8 @@ immutable:
                             wider_ids :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
                             wider_counts :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
                             if: wider_ids = 0 || wider_counts = 0
+                                Memory\address\free(wider_ids)
+                                Memory\address\free(wider_counts)
                                 failed := 1
                                 continue
                             Memory\destination_source_count\copy(wider_ids ids depth * sizeof(size_t))
@@ -395,11 +401,15 @@ immutable:
                         ids[depth] := id
                         counts[depth] := 0U
                         depth := depth + 1U
-                GraphWalk\walk\close(walk)
-                Catalogue\page\close(line)
-                Catalogue\page\close(field)
+                if: walk != 0
+                    GraphWalk\walk\close(walk)
+                if: line != 0
+                    Catalogue\page\close(line)
+                if: field != 0
+                    Catalogue\page\close(field)
                 Memory\address\free(writer)
-                Operations\list_to_int\release(list)
+                if: list != 0
+                    Operations\list_to_int\release(list)
                 Memory\address\free(signs)
                 Memory\address\free(ids)
                 Memory\address\free(counts)

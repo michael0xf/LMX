@@ -42,3 +42,7 @@ tests/interpreter_parent.lm2	three	an address only: passed to the interpreter as
 tests/interpreter_steps.lm2	names	two places; the one index is 1, inside a program text (line 84), below the count (interpreter_steps.lm2:58, 63, 70, 84, 95)
 tests/native_row.lm2	rows	five rows by hand: steps 0 to 4 are below the count (native_row.lm2:67-81); find refuses 5 and beyond (calls.lm2:42-43)
 tests/service_text.lm2	tally	the counts of the run: literal indexes 4 to 6 (lines 56, 58-59, 111-112, 188) and named tallies 0 to 3 (lines 12-16); the zeroing loop stops below 8 (lines 51-52)
+interpreter.lm2	kept	two places for the two operand values: written at kept and kept + 1 only
+interpreter_numbers.lm2	immutable\InterpreterNumbers\state_sign_left_right_result_to_int\applied\actuals	the actuals of one call: three places, literal indexes 0 to 2
+interpreter_numbers.lm2	immutable\InterpreterNumbers\state_type_value_to_int\placed\actuals	the two actuals of one call
+interpreter_numbers.lm2	immutable\InterpreterNumbers\state_slot_value_to_int\whole\actuals	the one actual of one call

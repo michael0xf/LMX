@@ -321,6 +321,9 @@ MemoryCheck:
                 return: result
             return: collection()
         checkpoint:
+            # the open block is filled by the method fill before the mark, so that the mark stands where the block is full on every machine
+            if: arena_to_size_t\fill(arena) != 0U
+                return: 21
             point :@KernelLmx Checkpoint\scratch_arena\mark(scratch arena)
             if: point = 0 || Checkpoint\scratch_arena\mark(scratch canonical) != 0 || Checkpoint\scratch_arena\mark(arena arena) != 0
                 return: 10

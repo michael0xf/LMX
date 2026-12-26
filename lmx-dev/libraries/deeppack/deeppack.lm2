@@ -1,0 +1,11 @@
+M:
+    turn:
+        n :int
+        return: int
+        apply:
+            return: M\action\run(n)
+    action:
+        n :int
+        return: int
+        run:
+            return: n + 1

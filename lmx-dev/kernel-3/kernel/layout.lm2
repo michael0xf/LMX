@@ -867,9 +867,6 @@ immutable:
             age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
-            # the Arrays of Structures made in this run: their items `@X` keep their own parent, so the parents do not tell them (Interpreter state_record_to_int instanced)
-            structured :@@
-            structured_count :size_t, structured_room :size_t
             # the code handed to inputs: an entry a pair, the cell and the frame it was written in; one for each pair
             codes :@@
             codes_count :size_t, codes_room :size_t
@@ -1027,6 +1024,8 @@ immutable:
             # none of these. container: the Structure the walk of THIS path has reached. They are part of the answer of one walk, so that a path in an index or in an actual, which has a record of its
             # own, does not touch those of the path around it (WALK-STATE-IN-THE-FRAME, B)
             path_cell :@@, path_owner :@KernelLmx
+            # the Model of the pointer whose target the path goes into, while container is a group of methods inside it; 0 where the path names the Structure itself
+            view :@KernelLmx
             method_ref :@KernelLmx
             # a place of an owner above that the method needs, by its name; 0 where it needs none
             method_hidden :@KernelLmx
@@ -1332,6 +1331,13 @@ immutable:
             # a call through a field that holds the address of a method: the cell of the field and its owner, beside `callee`, the method written there; the methods that are called so, each
             # with a group `lm_field_N` of the unit, and the typedefs of their signatures
             called_field :@@
+            # the Model of the pointer behind which the called method stands (`p\\group\\go(args)`); 0 where the path names its Structure
+            called_view :@KernelLmx
+            # the call behind a pointer that is being written: its Frame, the Model, the path it stands in, and how many places of the occurrence it has handed (Walk hidden)
+            view_frame :@@, view_model :@KernelLmx, view_path :@@, view_passed :size_t
+            # 1 while the name of the method called behind a pointer is written: the group handed to it is that of the occurrence
+            view_group :int
+            viewed :@KernelLmx
             called_owner :@KernelLmx
             # the Model of the pointer that the path of the call begins with, `p\f(args)`; 0 where the path names the field's Structure itself
             called_model :@KernelLmx
@@ -1434,6 +1440,24 @@ immutable:
             piece_inputs :@@
             # the receiver of the pieces of the statement, and the receiver whose catches take the failures of the piece being written (0: none)
             piece_receiver :@KernelLmx
+            # THE VARIANT OF A RECEIVER THAT READS WHAT ITS CALL DECLARES (LMX_semantics 7.7): the key of the last call step, the key and group of the call being named, and, while the text of a
+            # variant is written, its method, the declared name, its TYPE and the word of the TYPE
+            call_held :@KernelLmx
+            call_held_callee :@KernelLmx
+            held_key :@KernelLmx
+            held_group :@KernelLmx
+            held_method :@KernelLmx
+            held_name :@KernelLmx
+            held_type :@KernelLmx
+            held_word :@KernelLmx
+            # the calls that hand a declaration their method does not read: the method, the declared name, the caller. A name the method does not declare is then told at the call
+            foreign_callees :@@
+            foreign_names :@@
+            foreign_callers :@@
+            foreign_count :size_t, foreign_room :size_t
+            foreign_said :@char
+            foreign_said_name :@KernelLmx
+            foreign_said_caller :@KernelLmx
             piece_catches :@KernelLmx
             piece_caught :@@
             piece_caught_count :size_t
@@ -1516,6 +1540,8 @@ immutable:
             registry_first :@KernelLmx
             registry_second :@KernelLmx
             method_ref_seen :int
+            # 1 while the statement of a call is written: only there a call without a result has its place
+            statement_call :int
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx
             want_levels :size_t

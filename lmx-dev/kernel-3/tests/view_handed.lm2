@@ -1,0 +1,22 @@
+# the pointer is an input
+ViewHanded:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        m :int 6
+    asked:
+        given :@Box
+        return: int
+        of:
+            return: given\n * 10 + given\m
+    return: int
+    run:
+        return: asked\of(@Box)
+end: ViewHanded

@@ -111,6 +111,8 @@ immutable:
                         failed := Builder\arena_structure_at_to_int\owed(arena at declared_at)
                         if: failed = 0
                             failed := Builder\arena_structure_at_to_int\aimed(arena at declared_at)
+                        if: failed = 0
+                            failed := Builder\arena_level_index_to_int\typed(arena at declared_at)
                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
                             settled_out@ := settled_out@ + 1U
                         declared_at := declared_at + 1U
@@ -190,6 +192,83 @@ immutable:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                     sys.changeParent((cast: (@KernelLmx) made) structure)
+                return: 0
+        ---
+        arena_level_index_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            index :size_t
+            return: int
+            # «the builder … creates the destination's value record» (LMX_semantics :197): in a block of a Structure that is DATA, headed by a TYPE of the system, `int: a := 5`, or by a run of `@` over
+            # one, `@char: s := "ab"`, or by the bare `@`, what is written on the right of a line and is a value becomes the record of the block's TYPE, as in `a :int 5`. What the TYPE
+            # does not admit, and all that is computed, stay as written. The code of a method and the root of a file keep theirs. 0, or 1 where memory is short
+            typed:
+                slot :@@ (cast: (@@) level\storage) + index
+                if: level\parent = 0 || slot@ = 0 || Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                block :@KernelLmx (cast: (@KernelLmx) slot@)
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                marks :size_t 0U
+                while: head != 0 && Printer\arena_name\composite(arena head) = 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                    marks := marks + 1U
+                    if: length(block) != 1U || Printer\arena_place\field(arena (cast: (@@) block\storage)) != Printer\field\frame
+                        head := 0
+                    else:
+                        under :@@ (cast: (@@) block\storage)
+                        next_head :@KernelLmx Names\arena_slot\lookup(arena under)
+                        if: next_head = 0 || Printer\arena_name\composite(arena next_head) != 0 || Printer\arena_name_word\equals(arena next_head ":=") != 0
+                            head := 0
+                        else:
+                            block := (cast: (@KernelLmx) under@)
+                            head := next_head
+                type :@KernelLmx 0
+                if: head != 0
+                    if: Printer\arena_name\composite(arena head) != 0 || length(head) = 0U
+                        return: 0
+                    # `int`, or the marks in the word itself, `@int`
+                    letters :@char (cast: (@char) head\storage)
+                    first :size_t 0U
+                    while: first < length(head) && letters[first] = '@'
+                        first := first + 1U
+                    if: first = length(head)
+                        return: 0
+                    type := Types\arena_bytes_description\get(arena letters + first length(head) - first)
+                    marks := marks + first
+                    if: type != 0 && marks != 0U
+                        type := Builder\arena_type_count\pointers(arena type marks 0)
+                else:
+                    if: marks = 1U
+                        type := Types\arena_to_ref_lmx\pointer(arena)
+                if: type = 0
+                    return: 0
+                above :@KernelLmx level
+                while: above != 0 && above\parent != 0
+                    held_above :@ (cast: (@) above)
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena above) = 0
+                        return: 0
+                    above := above\parent
+                lines :@@ (cast: (@@) block\storage)
+                line :size_t 0U
+                while: line < length(block)
+                    here :@@ lines + line
+                    line := line + 1U
+                    if: Printer\arena_place\field(arena here) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ":=") = 0
+                        continue
+                    sides :@KernelLmx (cast: (@KernelLmx) here@)
+                    if: length(sides) != 2U
+                        continue
+                    two :@@ (cast: (@@) sides\storage)
+                    if: Printer\arena_place\field(arena two) != Printer\field\atom || two[1] = 0 || Records\value\type_of((cast: (@byte) two[1])) = type
+                        continue
+                    # a number by the one maker of a declared value: one kept as its spelling and a minus among them; a pointer takes 0 or a string
+                    record :@byte 0
+                    if: marks = 0U
+                        record := Builder\arena_slots_count_type\value(arena two + 1U 1U type)
+                    else: if: Printer\arena_place\field(arena two + 1U) = Printer\field\literal
+                        record := Admission\arena_type_literal_negate\record(arena type (cast: (@byte) two[1]) 0)
+                    if: record = 0 || record = (cast: (@byte) two[1])
+                        continue
+                    two[1] := (cast: (@) record)
                 return: 0
         ---
         arena_structure_at_to_int:
@@ -850,15 +929,18 @@ immutable:
             arena :@KernelArena
             top :@KernelLmx
             return: int
-            # 1 where the tool has laid included files: they stand at the end of the root
+            # 1 where the tool has laid included files: the packages' stand just before the system's end, the program's at the end of the root
             any:
                 if: top = 0 || length(top) = 0U
                     return: 0
                 cells :@@ (cast: (@@) top\storage)
                 label :@KernelLmx Names\arena_slot\lookup(arena cells + (length(top) - 1U))
-                if: label = 0 || length(label) <= 9U || Memory\left_right_count\compare((cast: (@char) label\storage) "lmx_file_" 9U) != 0
+                if: label != 0 && length(label) > 9U && Memory\left_right_count\compare((cast: (@char) label\storage) "lmx_file_" 9U) = 0
+                    return: 1
+                if: arena\system_end = 0U || arena\system_end > length(top)
                     return: 0
-                return: 1
+                label := Names\arena_slot\lookup(arena cells + (arena\system_end - 1U))
+                return: (cast: (int) (label != 0 && length(label) > 9U && Memory\left_right_count\compare((cast: (@char) label\storage) "lmx_file_" 9U) = 0))
         ---
         arena_package_to_ref_lmx:
             arena :@KernelArena

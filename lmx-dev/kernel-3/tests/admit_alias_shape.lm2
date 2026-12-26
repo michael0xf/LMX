@@ -1,0 +1,13 @@
+# admit_alias_shape.lm2 (coder, 26 December 2026): a target under another name with the Model's fields is admitted where the Model is named by an alias (S :: @Shape)
+ShapeLocal:
+    import: @layout
+    Shape:
+        n :int 3
+    S :: @Shape
+    G:
+        g:
+            n :int 5
+    return: int
+    run:
+        a :@S @(ShapeLocal\G\g)
+        return: a\n - 5

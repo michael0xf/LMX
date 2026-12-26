@@ -1,0 +1,8 @@
+# The typedef of an alias in a module of an INCLUDED file is written: the unit reads the modules of the laid files as the root's.
+include: "include_alias.inc/shapes.lm2"
+IncludeAlias:
+    return: int
+    run:
+        kept :int shapes.Alias\use\keep()
+        got :int shapes.Alias\use\run()
+        return: kept + got - 42

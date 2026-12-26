@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# book_math6431_advance: html/operators/math.en.md:6431, the answer of the text is 35
+Advance:
+    return: int
+    run:
+        i :int 3
+        before :int i++
+        after :int ++i
+        return: 10 * before + after
+BOOK_MATH6431_ADVANCE:
+    return: int
+    run:
+        return: Advance\run()

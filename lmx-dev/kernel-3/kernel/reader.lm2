@@ -90,11 +90,13 @@ immutable:
                     if: signs != 0
                         state\template := Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
                 state\hold := Graph\arena_parent_count\create(arena 0 0U)
-                if: state\template = 0 || state\hold = 0
+                memory_short :int 0
+                if: state\template != 0 && state\hold != 0
+                    if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
+                        document\root := Reader\state_to_ref_lmx\root(state)
+                else:
                     Document\document_to_int\out_of_memory(document)
-                    return: document
-                if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\root 0 0U) != 0 && Reader\state_to_int\run(state) = 0
-                    document\root := Reader\state_to_ref_lmx\root(state)
+                    memory_short := 1
                 # what the rules of the operations still hold (the lists that a refusal left open) and the table of the signs are given back
                 left :@ReadList state\open
                 while: left != 0
@@ -103,8 +105,11 @@ immutable:
                         left\ops := 0
                     left := left\below
                 if: given = 0
-                    Operations\list_to_int\release(state\template)
+                    if: state\template != 0
+                        Operations\list_to_int\release(state\template)
                     Memory\address\free(signs)
+                if: memory_short != 0
+                    return: document
                 if: state\code = 0 && document\root != 0
                     return: document
                 # refused: the line and the column are counted from the place once, here

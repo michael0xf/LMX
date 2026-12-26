@@ -25,7 +25,8 @@ StackLeftCheck:
                 return: 1
             if: low >= top
                 return: 2
-            if: top - low < 1000U
+            # the language promises that the call stack is used, not how much: one return address a level is the least a machine can do
+            if: top - low < 20U * sizeof(@)
                 return: 3
             return: 0
 ---

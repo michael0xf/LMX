@@ -2314,3 +2314,31 @@ section on transfers, both editions; the grammar :343) and the plan. The text fo
 who built `retryable`, `retry` and `redo` and asked the four questions): TO-CLOUD-FABLE-2-LABELS-20261226.md in
 this folder. Drawn by me there (D): `break: name` also leaves a named `retryable` block — the book's «another region
 that permits such an exit» has no other referent once a label names only loops and `retryable` blocks.
+
+**Section 64, `until` (26 Dec; the author, my chat, word for word):** «Про untl мы решали что это каа и else тупо
+отдельный блок, он просто 'цепляет' пред структуру» and «То есть эио чисто семантическое поведение, в графе они
+связаны только соседством как вюатомы выражения». The decision is in the journal since 7 December
+(LMX_blog/2026-12-07-until-like-end.md). I had left `until` outside the labels and called the kernel's `grow:` before
+`until:` «against :1713»: both WITHDRAWN. `until:` is a block of its own; in the graph it and the body are only
+neighbours; the consumer attaches the previous structure as the body. So the label of a loop with a postcondition
+is the head, naming nothing, of that previous structure: `grow:` … `until: n > 100`; `redo: grow`, `continue: grow`,
+`break: grow`. A declared head there stays a call (:1713). Corrections sent to Opus: the sentence at :1713, one
+sentence at the anchor transfer-labels, the journal line, point 6 of his letter to cloud-fable-2.
+
+**Open before the author, a contradiction between two of his own words (mac-opus found it in docs/spec/CORE.md):**
+18 December — «заведите одну единственную таблицу address->name в своем Thread и ВСЕ! … отдавайте через message эти
+имена», «ЗАЧЕМ ВАМ ТАБЛИЦА ИМЕН В RUNTIME NATIVE?»; 26 December — he approved the step by name where I wrote «Читается
+лишь связь «адрес → имя», которая и так данные графа», and the kernel keeps that relation in the arena of the graph
+(fifth's probe). My error: I gave mac-opus sentences for CORE.md by the kernel's present state without setting them
+against the words of 18 December. The sentence «one single table, kept in its own Thread» is left as it is until he
+answers.
+
+**The contradiction of 18 December and 26 December SETTLED by the author (26 Dec, my chat, word for word):** «ну так
+раз чуть поменяли то старые регения надо удаочть или править». So: the «address → name» relation of a graph built
+at run lies with that graph, in its arena; the step by name reads it there. Of 18 December stands: reading and
+printing text are done by the system tools in their own L3 Threads; the kernel is divided into actors. Gone: «one
+single address->name table in its own Thread», «names through Message», «the table of names is used ONLY in
+fromLmx and toLmx», «no table of names in native runtime» as a ban. Sent: to Opus — the two superseded quotes of
+the journal entry of 18 December are deleted (his order of 25 December), an editorial line in their place, the
+title mended; to mac-opus — the sentence of docs/spec/CORE.md replaced and a sweep of docs/spec for its twins.
+My question page QUESTION-NAMES-RELATION-20261226.md is answered by this: way A (the rows with the graph).

@@ -26,9 +26,10 @@ else
         if [ "$module" != "$program" ]; then cp "$module" "$modules/"; fi
     done
 fi
-mkdir "$out/src/door"
+mkdir "$out/src/door" "$out/src/crypto"
+cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
 cp "$lib/door/door.lm2" "$out/src/door/"
-sed 's/^    packages: modules$/& door/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
+sed 's/^    packages: modules$/& door crypto/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
 (cd "$out" && "$tool" "$out/recipe.lm2" "$out/src" "$program" "$out/product")
 . tools/lmx_dev/target_row.sh
 . tools/lmx_dev/packages.sh
@@ -43,17 +44,12 @@ lmx_target "$flags" "${ATOMIC:-}"
 set +e
 packages_write "$app" http "$out/rows" || exit 2
 packages_write "$lib/door" door "$out/rows" || exit 2
+packages_write "$lib/crypto" crypto "$out/rows" || exit 2
 packages_write "$lib/wwm" wwm "$out/rows" || exit 2
 packages_write "$app/../network" network "$out/rows" || exit 2
 packages_apply "$out/rows" || exit 2
 set -e
 CC=${CC:-tcc}
-if [ -z "${SODIUM:-}" ]; then
-    SODIUM=-lsodium
-    for f in /usr/lib/*/libsodium.so.23 /lib/*/libsodium.so.23; do
-        if [ -f "$f" ]; then SODIUM=$f; break; fi
-    done
-fi
 objects=
 vendor_flags=
 for flag in $CFLAGS; do
@@ -64,7 +60,7 @@ for src in $LMX_CSOURCES; do
     "$CC" $vendor_flags -c "$src" -o "$obj"
     objects="$objects $obj"
 done
-"$CC" $CFLAGS -std=c99 -I"$LMX_LIBRARIES/libsodium/src/libsodium/include" \
+"$CC" $CFLAGS -std=c99 \
     -I"$root/docs/com.mtk.map/lmx_commander/native" -o "$out/product/lmx" \
-    "$out/product/lmx.c" $objects "$SODIUM" $LIBS
+    "$out/product/lmx.c" $objects $LIBS
 echo "built $out/product/lmx"

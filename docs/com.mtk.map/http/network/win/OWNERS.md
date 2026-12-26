@@ -17,8 +17,8 @@ HOSTCC=tcc CC=x86_64-win32-tcc sh docs/com.mtk.map/http/network/win/owners.sh "$
 ```
 
 Перенесите следующие каталоги на Windows, сохранив их относительные пути.
-Поместите проверенную `libsodium.dll` x64 рядом с программами в каждом
-из четырёх каталогов. `lmx.lmx` относится к конкретной программе и должен
+Все шесть программ включают код [crypto.sodium](../../../../../lmx-dev/libraries/crypto/crypto.sources).
+Файл `lmx.lmx` относится к конкретной программе и должен
 оставаться рядом со своим `lmx.exe`.
 
 | Каталог | Назначение |
@@ -27,6 +27,15 @@ HOSTCC=tcc CC=x86_64-win32-tcc sh docs/com.mtk.map/http/network/win/owners.sh "$
 | `tree/product` | Корень и отдельные ветви, включая `desk` |
 | `orders/product` | Служба заказов |
 | `stock/product` | Служба склада |
+
+На машине кросс-сборки можно проверить таблицы импорта всех шести программ
+с помощью `objdump`. Ожидается по одной строке `PASS` на каждую программу.
+
+```sh
+B=/tmp/mix-win64
+sh docs/com.mtk.map/http/network/check_linkage.sh "$B"/client/*.exe \
+    "$B/tree/product/lmx.exe" "$B/orders/product/lmx.exe" "$B/stock/product/lmx.exe"
+```
 
 ## Проверка на одной машине
 

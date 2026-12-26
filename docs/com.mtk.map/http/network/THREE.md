@@ -9,11 +9,11 @@ Windows служит редактором, Linux — корнем `root`, macOS 
 Подготовьте Windows и Linux по [инструкции для трёх машин](win/README.md#программы).
 Вместо второго Linux используйте macOS. На ней укажите в `TOOL` путь к
 исполняемому Tool для этого Mac с соседними файлами сборки, включая
-`lmx.build`. В `SODIUM` укажите полный путь к `libsodium.dylib` той же
-архитектуры. Соберите только дерево из корня проекта в новый каталог.
+`lmx.build`. Для всех трёх машин используйте одну редакцию исходников
+проекта, включая [пакет crypto](../../../../lmx-dev/libraries/crypto/crypto.sources). Соберите только дерево из корня проекта в новый каталог.
 
 ```sh
-CC=clang SODIUM="$SODIUM" sh docs/com.mtk.map/http/network/build.sh "$TOOL" /tmp/mix-build tree
+CC=clang sh docs/com.mtk.map/http/network/build.sh "$TOOL" /tmp/mix-build tree
 ```
 
 Выполните [обмен открытыми ключами](win/README.md#обмен-открытыми-ключами).

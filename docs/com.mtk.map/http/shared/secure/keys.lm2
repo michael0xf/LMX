@@ -12,6 +12,7 @@ include: "<string.h>"
 # a directory, a pin or a role. Only the public files are copied to peers.
 MixPins:
     import: @layout
+    import: @crypto.sodium
     State:
         fingerprint :@char 0
         names :@char 0
@@ -78,7 +79,7 @@ MixPins:
             pk :[32]byte
             ok :int 0
             if: secret != 0
-                if: c.crypto_kx_keypair(@pk[0] secret) = 0 && MixPins\file\create(dir "secret" secret)
+                if: crypto.sodium\pair\generate(@pk[0] secret) = 0 && MixPins\file\create(dir "secret" secret)
                     if: MixPins\file\create(dir "public" @pk[0])
                         ok := c.fsync(dir) = 0
                     else:
@@ -112,7 +113,7 @@ MixPins:
                 if: server = 0
                     if: pin = 0 || MixPins\file\read(dir pin peer) = 0
                         return: 0
-                    return: c.crypto_kx_client_session_keys(keys keys + 32U @pk[0] secret peer) = 0
+                    return: crypto.sodium\session\client(keys keys + 32U @pk[0] secret peer) = 0
                 if: roles != 0 && roles[i] = '-'
                     c.memset(peer 0 32U)
                     i += 1
@@ -128,7 +129,7 @@ MixPins:
                     if: c.sodium_memcmp(peer @pins[j * 32] 32U) = 0
                         return: 0
                     j += 1
-                if: c.crypto_kx_server_session_keys(rx tx @pk[0] secret peer) != 0
+                if: crypto.sodium\session\server(rx tx @pk[0] secret peer) != 0
                     return: 0
                 i += 1
             digest :[32]byte

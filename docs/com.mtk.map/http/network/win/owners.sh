@@ -15,11 +15,7 @@ case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) compiler=${CC:-tcc} ;;
     *) compiler=${CC:-x86_64-win32-tcc} ;;
 esac
-CC="$compiler" sh "$here/build.sh" "$tool" "$out/client"
-"$compiler" -std=c99 -Werror -Wimplicit-function-declaration \
-    -I"$root/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include" \
-    "$here/test_network_keys.c" "$here/pins_advapi32.def" "$here/sodium.def" \
-    -o "$out/client/test_network_keys.exe"
+BUILD_NETWORK_TEST=1 CC="$compiler" sh "$here/build.sh" "$tool" "$out/client"
 sh "$lib/service/generator/build.sh" "$tool" "$out/generator"
 generator=$out/generator/product/lmx
 if [ -f "$generator.exe" ]; then generator=$generator.exe; fi
@@ -52,6 +48,6 @@ for kind in tree orders stock; do
     modules=$(cd "$src" && for file in *.lm2; do [ "$file" = program.lm2 ] || echo "$file"; done)
     APPLICATION_ROOT="$src" PROGRAM=program.lm2 MODULES="$modules" \
         TARGET=win WINDOWS_CC="$compiler" CC="sh $here/link.sh" \
-        EXTRA_PACKAGES="$extra" APP_PACKAGE=lmx-dev/libraries/wwm \
+        EXTRA_PACKAGES="$extra crypto" APP_PACKAGE=lmx-dev/libraries/wwm \
         sh "$app/app/check/build.sh" "$tool" "$out/$kind"
 done

@@ -29,8 +29,8 @@ CC=x86_64-win32-tcc sh "$net/win/build.sh" "$TOOL" /tmp/mix-win
 
 На обоих узлах Linux нужны совместимые с машиной `tree/product/lmx`
 и соседний `lmx.lmx`. На Windows x64 положите в `C:\lmx\mix-win`
-файлы `lmx.exe`, `lmx.lmx`, `mix-keytool.exe` из второй сборки и доверенную
-`libsodium.dll` для Windows x64. Закрытые ключи создаются на месте.
+три файла из второй сборки — `lmx.exe`, `lmx.lmx` и `mix-keytool.exe`.
+Код libsodium встроен в обе программы. Закрытые ключи создаются на месте.
 
 ## Обмен открытыми ключами
 

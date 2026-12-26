@@ -58,7 +58,9 @@ static cJSON *ask(const char *op, int actor, const char *name, const char *id,
         cJSON_AddNumberToObject(req, "rows", 27);
         cJSON_AddNumberToObject(req, "cols", 93);
     }
-    cJSON *out = nc_share_term(root, actor, op, req);
+    NtPrograms rules = {0};
+    nc_share_term_refresh(root, actor, &rules);
+    cJSON *out = nc_share_term(root, actor, op, req, &rules);
     cJSON_Delete(req);
     if (!out || !!cJSON_IsTrue(nt_field(out, "ok")) != ok) {
         fprintf(stderr, "Unexpected %s answer for %s (%d) at %d: %s\n",
@@ -88,6 +90,40 @@ static void poll_until(const char *value) {
     fprintf(stderr, "Missing %s at %d\n",value ? value : "exit",pos);
     exit(5);
 }
+/* Exercise the real executable path and PTY on Windows as well as POSIX.
+   The network test additionally checks the LMX policy parser. */
+static void listed_program(void) {
+    NtPrograms rules = {0};
+    rules.listed = 1;
+    const char *exe = nt_program();
+    assert(exe && *exe);
+    assert(nt_program_add(&rules,"echo",exe,strlen(exe),"slot2 slot4",11));
+    assert(nt_program_add(&rules,"other",exe,strlen(exe),"slot3",5));
+    cJSON *places = nt_ok();
+    nt_program_names(places,&rules,2);
+    cJSON *names = nt_field(places,"programs");
+    assert(cJSON_GetArraySize(names)==1);
+    assert(!strcmp(cJSON_GetStringValue(cJSON_GetArrayItem(names,0)),"echo"));
+    cJSON_Delete(places);
+    cJSON *req = cJSON_CreateObject();
+    cJSON_AddStringToObject(req,"name","work");
+    cJSON_AddStringToObject(req,"program","echo");
+    cJSON *reply = nc_share_term(root,3,"termOpen",req,&rules);
+    assert(cJSON_IsFalse(nt_field(reply,"ok")));
+    cJSON_Delete(reply);
+    reply = nc_share_term(root,2,"termOpen",req,&rules);
+    assert(cJSON_IsTrue(nt_field(reply,"alive")));
+    cJSON_AddStringToObject(req,"instance",cJSON_GetStringValue(nt_field(reply,"instance")));
+    cJSON_Delete(reply);
+    rules.apps[0].members = 1u << 3;
+    nc_share_term_refresh(root,2,&rules);
+    rules.apps[0].members |= 1u << 1;
+    reply = nc_share_term(root,2,"termOpen",req,&rules);
+    assert(cJSON_IsFalse(nt_field(reply,"ok")));
+    cJSON_Delete(reply);
+    cJSON_Delete(req);
+    puts("PASS listed program, filtered names, membership and revoked instance");
+}
 int main(int argc, char **argv) {
     if (argc == 1) return program();
     assert(sodium_init() >= 0);
@@ -109,6 +145,21 @@ int main(int argc, char **argv) {
     assert(!setenv("LMX_SHARE_PROGRAM",exe,1));
     assert(!setenv("LMX_TEST_PARENT","private",1));
     free(exe);
+#endif
+    /* The fixture executable lives in the working directory. It cannot
+       run while its own directory is the export. Use a distinct child. */
+    cJSON_Delete(ask("termOpen",2,"edit",NULL,0,0,NULL,0));
+#ifdef _WIN32
+    WCHAR share[MAX_PATH];
+    assert(wcslen(dir)+12 < MAX_PATH);
+    wcscpy(share,dir);
+    wcscat(share,L"\\term-share");
+    assert(CreateDirectoryW(share,NULL));
+    assert(WideCharToMultiByte(CP_UTF8,0,share,-1,root,sizeof root,NULL,NULL));
+#else
+    assert(strlen(root)+20 < sizeof root);
+    strcat(root,"/term-share-XXXXXX");
+    assert(mkdtemp(root));
 #endif
     cJSON_Delete(ask("termOpen",0,"edit",NULL,0,0,NULL,0));
     cJSON_Delete(ask("termOpen",2,"bad/path",NULL,0,0,NULL,0));
@@ -160,7 +211,11 @@ int main(int argc, char **argv) {
     cJSON_Delete(ask("termOpen",2,"other",NULL,0,0,NULL,1));
     cJSON_Delete(ask("termOpen",2,"third",NULL,0,0,NULL,0));
     nc_share_term_shutdown();
-#ifndef _WIN32
+    listed_program();
+#ifdef _WIN32
+    assert(RemoveDirectoryW(share));
+#else
+    assert(!rmdir(root));
     assert(waitpid(-1,NULL,WNOHANG) == -1 && errno == ECHILD);
 #endif
     puts("PASS owner program, actor isolation, retry, restore, resize, exit and close");

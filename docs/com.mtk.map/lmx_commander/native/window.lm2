@@ -2552,7 +2552,7 @@ NcWindow:
                 if: State\inputMode = 3
                     NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Tab All   Esc Cancel")
                 if: State\inputMode = 13
-                    NcConsole\line\put(prompt + 1 0 w 4 "Terminal name   Enter Open (main)   Esc Cancel")
+                    NcRemoteTerm.menu\paint(prompt + 1 w h)
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0

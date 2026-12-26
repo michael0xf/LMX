@@ -9,6 +9,7 @@ from terminal import Terminal
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'http' / 'network'))
 from check_machine import network, policy
+from term.check_programs import share
 
 PLACES, DOWN, ENTER = '\033[1;3Q', '\033[B', '\r'
 OPEN, DETACH, CLOSE = '\033v', '\033d', '\033q'
@@ -60,9 +61,27 @@ def run(commander, tree, root):
             page = echo('fresh-line' + ENTER, 'fresh-line')
             assert first not in page and second not in page, page
             directory(CLOSE)
+
+            # A listed program is chosen by alias, including on reconnect.
+            executable = str(Path(program).resolve())
+            hidden = ('hidden', executable, 'slot3')
+            share(doc, 'see launch', [('echo', executable, 'slot2'), hidden])
+            tty.send(OPEN)
+            page = tty.wait('Program/session', timeout=20)
+            assert 'echo' in page and 'hidden' not in page and executable not in page, page
+            directory('hidden/main' + ENTER)
+            press(OPEN + 'echo/work' + ENTER, 'echo/work / Root')
+            press('paired-alias' + ENTER, 'paired-alias', 2)
+            directory(DETACH)
+            page = press(OPEN + 'echo/work' + ENTER, 'paired-alias', 2)
+            assert 'echo/work / Root' in page, page
+            share(doc, 'see launch', [hidden])
+            tty.wait('Program not allowed', timeout=20)
+            directory('\033')
+            press(OPEN, 'No programs available')
         finally:
             tty.close()
-    print('PASS Commander paired terminal, live echo, detach, resume and fresh session after close')
+    print('PASS Commander paired terminal, live echo, detach, resume, fresh session, alias selection and revocation')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,11 @@
+# A HEAD THAT NOTHING DECLARES, WITH A BLOCK: the record is the call of that name («The same headed form in CODE calls its head», html/LMX_semantics 10.1), and its refusal says
+# that the program has no method of this name. The call itself is no declaration of its name
+UndeclaredHeadRefused:
+    return: int
+    run:
+        i :int 0
+        orbit:
+            while: i < 3
+                i += 1
+            i += 10
+        return: i

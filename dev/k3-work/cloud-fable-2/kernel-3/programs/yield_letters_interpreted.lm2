@@ -1,0 +1,108 @@
+# A SUSPENDED ACTIVATION OF THE INTERPRETER LIVES FROM LETTER TO LETTER AND OVER THE END OF A TURN (html/LMX_semantics #suspension, :3072 «A suspended continuation retains its
+# references»): the producer is called by four letters, one a turn; each goes on where the one before was suspended, with the limit of the first: 1, 3, 6, then its end, 103.
+# The refusals of the first slice are the translator's, letter by letter (a `yield` in `for:`, an address of a place, a place that is no scalar, a method with `catch:`, a
+# place of an owner, a `context:` place, two suspended activations of one occurrence), and the letter after them is served. 0, or the number of the first part that is wrong
+YieldSums:
+    limit :int
+    return: int
+    next:
+        i :int 0
+        sum :int 0
+        while: i < limit
+            i += 1
+            sum += i
+            yield: sum
+        return: 100 + i
+YieldFails:
+    run:
+        throws: Lost
+        throw: Lost()
+YieldStray:
+    good :int 0
+    one:
+        return: int
+        looping:
+            for: (i :int 0) (i < 3) i++
+                yield: i
+            return: 0
+        addressed:
+            n :int 5
+            yield: n
+            p :@int @n
+            return: p@
+        listed:
+            numbers :[]int [3 5 7]
+            yield: numbers[1]
+            return: 9
+        caught:
+            yield: 1
+            YieldFails\run()
+            catch:
+                Lost:
+                    return: 2
+            return: 9
+        owned:
+            yield: good
+            return: 0
+        contexted:
+            context: x :int 5
+            yield: x
+            return: 9
+        right:
+            YieldStray\good := YieldStray\good + 3
+            return: 0
+YieldAgain:
+    depth :int
+    return: int
+    next:
+        if: depth > 0
+            got :int YieldAgain\next(depth - 1)
+            yield: got + 10
+        yield: 1
+        return: 0
+YieldLetters:
+    turns :int 0
+    answers :int 0
+    wrong :int 0
+    receive:
+        value :int
+        put:
+            YieldLetters\answers := YieldLetters\answers + 1
+            if: YieldLetters\wrong = 0 && YieldLetters\answers = 1 && value != 1
+                YieldLetters\wrong := 1
+            if: YieldLetters\wrong = 0 && YieldLetters\answers = 2 && value != 3
+                YieldLetters\wrong := 2
+            if: YieldLetters\wrong = 0 && YieldLetters\answers = 3 && value != 6
+                YieldLetters\wrong := 3
+            if: YieldLetters\wrong = 0 && YieldLetters\answers = 4 && value != 103
+                YieldLetters\wrong := 4
+    ---
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        YieldLetters\turns := YieldLetters\turns + 1
+        if: YieldLetters\turns <= 4
+            post:
+                ask:
+                    me\YieldSums\next(3)
+                answer:
+                    YieldLetters\receive\put
+        if: YieldLetters\turns = 5
+            post:
+                ask:
+                    me\YieldStray\one\looping()
+                    me\YieldStray\one\addressed()
+                    me\YieldStray\one\listed()
+                    me\YieldStray\one\caught()
+                    me\YieldStray\one\owned()
+                    me\YieldStray\one\contexted()
+                    me\YieldAgain\next(1)
+                    me\YieldStray\one\right()
+        if: YieldLetters\turns < 24
+            sys.endturn()
+        if: YieldLetters\wrong != 0
+            return: YieldLetters\wrong
+        if: YieldLetters\answers != 4
+            return: 10 + YieldLetters\answers
+        return: (cast: (int) (YieldStray\good != 3)) * 9
+YieldLetters\go()

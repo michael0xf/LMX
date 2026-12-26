@@ -1,0 +1,5 @@
+yield_resumed_interpreted	../programs/yield_resumed_interpreted.lm2	-	0	yield in the interpreter: the same answers as the translator gives on yield_resumed
+yield_recursive_interpreted	../programs/yield_recursive_interpreted.lm2	-	0	yield in the interpreter: a call made while the activation runs begins another, as on yield_recursive
+yield_letters_interpreted	../programs/yield_letters_interpreted.lm2	-	0	a suspended activation of the interpreter lives from letter to letter over the ends of turns; the refusals of the first slice are the translator's
+yield_stop	../programs/yield_stop.lm2	YieldStop\run	0	an iterator yields its elements and completes by throw: Stop, taken by catch: Stop in the while: of its caller; the call after it begins anew
+yield_stop_interpreted	../programs/yield_stop_interpreted.lm2	-	0	the same in the interpreter

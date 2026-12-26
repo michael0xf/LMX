@@ -1,0 +1,37 @@
+# the measure beside cost_producer_interpreted.lm2: the same 300 001 calls and the same sum, by a method that has no `yield`. Exit 1
+CostStep:
+    i :int
+    return: int
+    next:
+        return: i + 1
+CostLoop:
+    return: int
+    run:
+        sum :int 0
+        k :int 0
+        while: k < 300001
+            sum := (sum + CostStep\next(k)) % 1000
+            k += 1
+        return: sum % 100
+CostDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            CostDriver\result := value
+    ---
+    return: int
+    start:
+        CostDriver\turns += 1
+        if: CostDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\CostLoop\run()
+                answer:
+                    CostDriver\receive\put
+        if: CostDriver\turns < 20 && CostDriver\result = 126
+            sys.endturn()
+        return: CostDriver\result
+CostDriver\start()

@@ -1,0 +1,37 @@
+# AN ITERATOR PRODUCES AN ELEMENT WITH `yield` AND COMPLETES THROUGH DECLARED `throw: Stop` (html/LMX_semantics 10.1: «An iterator produces an element with `yield` and
+# completes through declared `throw: Stop`»; the design's row, dev/k3-actors/fable/SUSPENSION-20261226.md: «`Squares` in a `while:` with `catch: Stop`»). The failure ends the
+# activation: the call after it begins a new one. 0, or the number of the first part that is wrong
+Squares:
+    limit :int
+    return: int
+    next:
+        throws: Stop
+        i :int 0
+        while: i < limit
+            i += 1
+            yield: i * i
+        throw: Stop()
+YieldStop:
+    return: int
+    run:
+        total :int 0
+        rounds :int 0
+        while: 1
+            total += Squares\next(4)
+            catch:
+                Stop:
+                    break
+            ---
+            rounds += 1
+        if: total != 30 || rounds != 4
+            return: 1
+        # the activation ended by its failure: the same loop once more gives the same
+        again :int 0
+        while: 1
+            again += Squares\next(3)
+            catch:
+                Stop:
+                    break
+        if: again != 14
+            return: 2
+        return: 0

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-# A declared name keeps its meaning, also before `until:`; a name that nothing declares is refused as that (FROM-OPUS.md, 26 December 13:28). Three things:
+# A declared name keeps its meaning, also before `until:`; a name that nothing declares is told as that (FROM-OPUS.md, 26 December 13:28). Three things:
 #   1. `Walk state_closed_to_int block`, which says whether `until:` may take the block before it, asks the question of the labels (apply_labels.py,
 #      state_from_code_slot_name_to_int_label declared) and no longer `is_method`: a head that the program declares is its call, whatever the body of the method holds;
 #   2. in that question a record that has the build of a label is no declaration only in the CODE of the method: in the DATA above a Frame of the name always declares;
-#   3. the call of a bare name that nothing declares is refused by the words «the name is not declared» (11) on both roads, where it was «A call of a method reached
-#      through a path is not written yet» (15) and «a call of what is not one method of the program is not interpreted yet».
+#   3. the words of a refused call of a name (Walk state_group_name_to_ref_char sentence; mac, 25 December) say «The program has no method of this name.» also where the
+#      only cell of that name in the program is the refused call itself, a head with a block: it was «A call of a method reached through a path is not written yet.»,
+#      for the call counted as a declaration of its own name. The number of the refusal (15) and the interpreter's words stay.
 # After apply_restart.py and apply_labels.py:    python3 -I apply_declared.py TREE
 # Every place is found by its text and must stand there once: where it does not, the script stops and nothing of that file is written.
 import sys, pathlib
@@ -56,7 +57,7 @@ w.swap(r'''                        if: cells + at != slot && Printer\arena_place
                             return: 1
 ''')
 
-# 3. the call of a bare name that nothing declares
+# 3. the words of a refused call of a name: the call itself does not declare its name
 w.swap(r'''                    else:
                         state\wanted := name
                         if: state\form = 0
@@ -64,30 +65,55 @@ w.swap(r'''                    else:
                         return: Walk\state_form_to_int\note(state "call_method" "A call of a method reached through a path is not written yet.")
 ''', r'''                    else:
                         state\wanted := name
-                        # a bare name that nothing declares: no Structure of the levels from the method up to the root, no place that is seen
-                        if: group = state\group && seen_variable = 0 && state\method != 0 && Walk\state_from_code_slot_name_to_int_label\declared(state state\method 1 step name) = 0
-                            return: Walk\state_rule_to_int\refuse(state "the name is not declared")
                         if: state\form = 0
                             state\form_group := group
+                            state\form_slot := step
                         return: Walk\state_form_to_int\note(state "call_method" "A call of a method reached through a path is not written yet.")
 ''')
+w.swap(r"""                if: Walk\arena_level_name_to_int\declared_below(arena top_level name) != 0
+                    return: "A call of a method reached through a path is not written yet."
+                return: "The program has no method of this name."
+""", r"""                if: Walk\arena_level_name_slot_to_int\declared_else(arena top_level name state\form_slot) != 0
+                    return: "A call of a method reached through a path is not written yet."
+                return: "The program has no method of this name."
+""")
+w.swap(r"""        # how many operands a list holds: a Mix mark of a string and a comment are superstructures, which the base passes over
+        arena_list_to_size_t:
+""", r"""        # 1 where the name stands at this level or at one below it that it owns, in a cell other than the one at slot (the refused call, which declares nothing)
+        arena_level_name_slot_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            slot :@@
+            return: int
+            declared_else:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    if: cells + at != slot && Names\arena_slot\lookup(arena cells + at) = name
+                        return: 1
+                    held :@@ cells + at
+                    if: held@ != 0 && Records\value\type_of((cast: (@byte) held@)) = Types\arena_to_ref_lmx\structure(arena)
+                        inner :@KernelLmx (cast: (@KernelLmx) held@)
+                        if: inner\parent = level && Walk\arena_level_name_slot_to_int\declared_else(arena inner name slot) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        # how many operands a list holds: a Mix mark of a string and a comment are superstructures, which the base passes over
+        arena_list_to_size_t:
+""")
 w.write()
 print('applied declared: walk.lm2')
 
-i = File(K/'interpreter.lm2')
-i.swap(r'''                if: callee = 0 || callee\parent = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
-                return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals labels)
-''', r'''                if: callee = 0 || callee\parent = 0
-                    # a bare name that nothing declares, in the translator's words
-                    undeclared :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
-                    if: callee = 0 && undeclared != 0 && word != 0 && Printer\arena_name\composite(arena word) = 0 && Walk\state_from_code_slot_name_to_int_label\declared(undeclared undeclared\method 0 slot word) = 0 && Interpreter\state_name_to_ref_ref\visible(state word) = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "the name is not declared")
-                    return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
-                return: Interpreter\state_callee_actuals_labels_to_int\handed(state callee actuals labels)
-''')
-i.write()
-print('applied declared: interpreter.lm2')
+f = File(K/'layout.lm2')
+f.swap("""            form_group :@KernelLmx
+""", """            form_group :@KernelLmx
+            # the cell of the call whose refusal is told: it does not declare the name it calls
+            form_slot :@@
+""")
+f.write()
+print('applied declared: layout.lm2')
 
 # ---------------------------------------------------------------- the programs of the checks and their rows: a row of a name that the table holds already is replaced
 HERE = pathlib.Path(__file__).resolve().parent

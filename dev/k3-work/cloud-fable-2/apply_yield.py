@@ -386,7 +386,7 @@ w.before('''        state_whole_to_int:
                 if: LowerOut\text_word_to_int\add(text "lm_yv") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || WalkText\arena_type_text_to_int\spelled(arena receiving text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
                     Memory\address\free(found)
                     return: 2
-                closes :int Walk\state_into_value_text_to_int\opening(state receiving inner text)
+                closes :int Walk\state_into_value_text_to_int\opening(state receiving inner text word 0U)
                 if: closes < 0
                     Memory\address\free(found)
                     return: 2

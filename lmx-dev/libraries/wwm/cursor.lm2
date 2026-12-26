@@ -84,6 +84,8 @@ MixCursor:
         apply:
             if: doc\textPages && h != 0 && (c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0)
                 return: MixEdits.inverse\run(doc peer op args)
+            if: c.strcmp(op "watch") = 0 || c.strcmp(op "fragment") = 0
+                return: MixReader.fragment\get(doc h peer op args)
             if: c.strcmp(op "presence") = 0
                 return: MixPresence.status\read(doc h args)
             if: c.strcmp(op "snapshot") = 0 && h = 0

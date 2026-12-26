@@ -110,7 +110,7 @@ MixRoute:
                 c.cJSON_AddStringToObject(packet "path" tail)
             c.cJSON_AddStringToObject(packet "_via" peer)
             c.cJSON_AddStringToObject(packet "_route" @next[0])
-            if: c.strcmp(op "address") = 0 || (c.getenv("LMX_WWM_TREE") != 0 && MixWire.field\get(args "cursor") != 0 && c.strcmp(op "snapshot") = 0)
+            if: c.strcmp(op "address") = 0 || c.strcmp(op "documents") = 0 || (c.getenv("LMX_WWM_TREE") != 0 && MixWire.field\get(args "cursor") != 0 && c.strcmp(op "snapshot") = 0)
                 parent :@Doc (cast: (@Doc) link\parent)
                 slot :int MixBranch.index\find(parent 0 link)
                 prefix :@char MixBranch.address\spell(parent slot base)
@@ -243,6 +243,8 @@ MixRoute:
                 return: MixWire.local\reply(id MixRoute.member\describe(s))
             if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
                 return: MixJournal.reply\local(job MixBranch.child\add(s doc op args base))
+            if: c.strcmp(op "documents") = 0
+                return: MixWire.local\reply(id MixReader.documents\list(doc base peer))
             result :@c.cJSON MixCursor.operation\apply(doc 0 peer route op args)
             if: c.getenv("LMX_WWM_TREE") != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
                 c.cJSON_AddStringToObject(result "owner" s\name)
@@ -313,7 +315,7 @@ MixRoute:
                 route := ""
             # A mount is live metadata. Never cache it under an edit id.
             operation :@char MixWire.string\read(args "op")
-            if: operation != 0 && (c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
+            if: operation != 0 && (MixReader.query\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
                 return: MixRoute.action\run(s job peer route base)
             old :@char MixReceipts.request\lookup(s peer job\id job\input)
             if: old != 0

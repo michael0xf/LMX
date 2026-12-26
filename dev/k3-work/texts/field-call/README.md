@@ -62,3 +62,10 @@ By a kernel of one step: direct 34, named 43, changed 99, the author's example 3
 Two things mended on the way: a nearer METHOD of a name shadows the place of an owner above (`sqrtContext\sqrt` beside the field `sqrt`: the method was given its owner's field as a hidden formal); a block `L2:` with a `return:` is no method below its level for the Builder.
 **The author's example as it stands is still refused, and not for the field:** the block `L2:` in the code of a method is not written by the kernel, in a direct call either (15, «A call of a method reached through a path is not written yet. L2»). `open/field_call_author_block.lm2`.
 Owed before it may land: the INTERPRETER (a field now holds the machine address also of a method that declares failures: it must find the node by the table before it calls); `f :@S` (`open/field_call_signed_*`); through a pointer; the rule's words for a field that is a number; sys.toLmx; a row for a node in the field; the cost in a loop.
+
+## Step 5 done for a bare `@`: the interpreter (26 December, 00:25)
+
+`interpreter_field_call` 0: 34, 43, 99, and names after a store (the names stay those of the method WRITTEN in the declaration, the value goes by position). What is called is found by the word in the field: a node is the method; machine code is the written method's or that of the row that holds the address (`NativeRows\arena_address_to_ref_lmx\coded`). The written method stays known by the field's record in the arena's table `native`, `{field node}`. A method without machine code may be stored into such a field: it keeps its node.
+Not yet in the interpreter: the field of a Structure behind a pointer, `p\f()`.
+
+By RP30 (generations equal) the kernel's own C is not the same as before, 36 lines: two of its methods (`L1EmitExpr\push\body`, `...\push_operation\body`) lose a hidden formal `lm_body`. They bear the name of their owner's place `body` themselves, and never read it: the mend of the shadowing.

@@ -94,9 +94,31 @@ rep('''        ---
                     theirs :@KernelLmx Walk\\state_group_size_to_ref_lmx\\shaped(state shape at)
                     ours :@KernelLmx Walk\\state_group_size_to_ref_lmx\\shaped(state group at)
                     if: theirs != ours
+                        entry :@PlaceEntry (list\\entries + at)
+                        why :@LowerText LowerOut\\to_ref_text\\new()
+                        if: why = 0
+                            return: 1
+                        LowerOut\\text_word_to_int\\add(why "the method does not satisfy the signature of the place: at the input ")
+                        LowerOut\\text_lmx_to_int\\add(why entry\\name)
+                        LowerOut\\text_word_to_int\\add(why " the signature has ")
+                        if: theirs = 0
+                            LowerOut\\text_word_to_int\\add(why "no Array")
+                        else:
+                            WalkText\\arena_type_text_to_int\\spelled(arena theirs why)
+                        LowerOut\\text_word_to_int\\add(why " and the method ")
+                        if: ours = 0
+                            LowerOut\\text_word_to_int\\add(why "no Array")
+                        else:
+                            WalkText\\arena_type_text_to_int\\spelled(arena ours why)
+                        LowerOut\\text_word_to_int\\add(why " (LMX_semantics 7.5)")
+                        LowerOut\\text_char_to_int\\put(why '\\0')
+                        said :@KernelLmx Names\\arena_bytes_count\\intern(arena (cast: (@char) why\\bytes) why\\used)
+                        LowerOut\\text_to_int\\release(why)
+                        if: said = 0
+                            return: 1
                         state\\wanted := Names\\arena_address\\lookup(arena (cast: (@) method))
                         state\\form := 0
-                        return: Walk\\state_rule_to_int\\refuse(state "the method does not satisfy the signature of the place: an Array among their inputs differs (LMX_semantics 7.5)")
+                        return: Walk\\state_rule_to_int\\refuse(state (cast: (@char) said\\storage))
                     at := at + 1U
                 return: 0
         ---

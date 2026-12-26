@@ -629,9 +629,11 @@ Ex2:
             total :ulonglong vval[nb[s]]
             f :int bfirst[na[s]]
             while: f < bfirst[na[s]] + bnf[na[s]]
-                if: fk[f] = 0
+                # nf of the node: 0 every field; k + 1 the field k alone (the reduction of a find narrows an observation so)
+                seen :int (cast: (int) (nf[s] = 0 || nf[s] = f - bfirst[na[s]] + 1))
+                if: seen != 0 && fk[f] = 0
                     total := (total * 31ULL) + fv[f]
-                else:
+                if: seen != 0 && fk[f] != 0
                     upto :int flen[f]
                     if: (G\avoid & 4) = 0
                         total := (total * 31ULL) + (cast: (ulonglong) (flen[f]))

@@ -774,10 +774,12 @@ EmObs:
         bfirst :@int G\bfirst
         bnf :@int G\bnf
         fk :@int G\fk
+        nf :@int G\nf
         fn0 :@int G\fn0
         f :int bfirst[na[s]]
         while: f < bfirst[na[s]] + bnf[na[s]]
-            if: fk[f] = 0
+            seen :int (cast: (int) (nf[s] = 0 || nf[s] = f - bfirst[na[s]] + 1))
+            if: seen != 0 && fk[f] = 0
                 PutInd\of(level)
                 VName\put(nb[s])
                 Put\text(" := (")
@@ -785,7 +787,7 @@ EmObs:
                 Put\text(" * 31ULL) + (cast: (ulonglong) (")
                 FieldRef\put(f nd[s])
                 Put\text("))\n")
-            else:
+            if: seen != 0 && fk[f] != 0
                 if: (G\avoid & 4) = 0
                     PutInd\of(level)
                     VName\put(nb[s])

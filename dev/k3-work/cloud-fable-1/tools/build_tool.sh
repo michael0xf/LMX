@@ -10,7 +10,8 @@ set -u
 CHECKOUT=${1:-$(cd "$(dirname "$0")/../../../.." && pwd)}
 OUT=${2:-$CHECKOUT/build/cloud-fable-1/tool}
 R=${LMX_TCC_ROOT:-/home/mtk/.local/opt/lmx-tcc-jammy/root}
-TCC="$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"
+# LMX_TCC: another TinyCC, the whole command (the trial of a newer TinyCC)
+TCC=${LMX_TCC:-"$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"}
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1}
 K=$CHECKOUT/lmx-dev/kernel-3
 [ -f "$K/recipe.lm2" ] && [ -d "$K/kernel" ] || { echo "no lmx-dev/kernel-3 under $CHECKOUT" >&2; exit 2; }

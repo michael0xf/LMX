@@ -518,6 +518,33 @@ Unused:
             else:
                 Snap\back()
 
+# an observation of a Structure that still stands is narrowed to one of its fields: each field is tried, and the first with which the
+# roads still differ in the same way stays (nf of the node). Run when the rounds are over: by then few observations are left
+Observations:
+    run:
+        nk :@int G\nk
+        na :@int G\na
+        nf :@int G\nf
+        bnf :@int G\bnf
+        inuse :@int R\inuse
+        Mark\all(0)
+        n :int 1
+        while: n < G\nn
+            if: inuse[n] != 0 && nk[n] = 32 && nf[n] = 0 && bnf[na[n]] > 1
+                k :int 0
+                found :int 0
+                while: k < bnf[na[n]] && found = 0
+                    Snap\save()
+                    nf[n] := k + 1
+                    if: Check\of() != 0
+                        R\kept := R\kept + 1
+                        found := 1
+                    else:
+                        Snap\back()
+                    k := k + 1
+                Mark\all(0)
+            n := n + 1
+
 Reduce:
     return: int
     run:
@@ -618,6 +645,16 @@ Reduce:
             c.fflush(c.stdout)
             if: R\kept = before
                 going := 0
+        # 3. the observations that are left are narrowed, and what that frees is left out in one more round
+        if: G\stage >= 2
+            narrowed :int R\kept
+            Observations\run()
+            if: R\kept != narrowed
+                Mark\all(2)
+                Halves\run(2)
+                Expressions\run()
+                Unused\run()
+            c.printf("the observations: %d changes stay, %d programs sent through the roads\n" R\kept R\tests)
         if: Answers\all() != 0
             return: 2
         c.snprintf(@path[0] 4400U "%s/reduced" R\work)

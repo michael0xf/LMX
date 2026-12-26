@@ -1,0 +1,1 @@
+interpreter_const_body	interpreter_const_body.lm2	InterpreterConstBody\run	0	a const: block in a method body runs in the interpreter, and its names are const

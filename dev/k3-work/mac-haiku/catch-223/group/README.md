@@ -39,3 +39,10 @@
   pointer, inside a catch. Expected: 0 with the change, the refusal 126 «a dereference of a null pointer» without it.
 - `join224/check_join224.sh` — the generations over the join base by generation 1 of 224 (built from the seed of 34ffc4039 with the
   macOS flags of its lmx.build; the seed of 223 refuses the join with code 14).
+
+## Join 224, the full base (26 December 2026)
+- The join base is the whole kernel-3 of b194e2387 with the 39 files of dev/k3-work/opus/join224/kernel laid over it (102 kernel files).
+  The earlier copy had only the 39: the translation refused, not the Mac. HEAD's kernel equals b194e2387 outside the join (checked).
+- `join224/check_full.sh` — the generations over that base, by generation 1 = the tool of 223, unpatched and with item 7 v5 and group v4.
+- `../item10/occ_incr.lm2` and `occ_const.lm2` — item 10: a composite occurrence written by ++, -- and += (through `S\(k)field`), and a
+  composite write under const. Their runs on base 223 come next.

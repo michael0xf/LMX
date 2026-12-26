@@ -1,0 +1,12 @@
+# A composite occurrence under `const:` is a const binding as much as a bare name is (LMX_semantics :1640, :1648; const_binding.lm2):
+# writing it by ++ refuses the program, with the words of the const rule. Item 10 of mac-opus's list.
+Cfg:
+    const:
+        field :int 10
+        field :int 20
+OccConst:
+    import: @layout
+    return: int
+    run:
+        Cfg\const\(1)field++
+        return: 0

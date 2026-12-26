@@ -56,27 +56,16 @@ MapDocumentMessage:
             job\id := id
             job\parameters := (cast: (@) args)
             job\output := 0
-            submitted :int 0
-            answered :int 0
-            if: c.getenv("LMX_WWM_TREE") != 0
-                # The synchronous tree listener already runs in the sole
-                # owner's turn. An interpreted self-ask on 221 retains its
-                # call table even after the answer has been consumed.
-                submitted := MapDocumentMessage.action\run((cast: (@) s) n)
-                if: submitted
-                    MapDocumentMessage.answer\accepted(n)
-                    answered := 1
-            else:
-                post:
-                    ask:
-                        me\MapDocumentMessage\turn\apply(n)
-                    answer:
-                        MapDocumentMessage\answer\accepted
-                # This dedicated listener has one outstanding request. Honour
-                # the end of the submitting turn, the owner and its answer.
-                Exchange\item_end\turned(me 1)
-                submitted := Exchange\item_end\turned(me 0)
-                answered := Exchange\item_end\turned(me 0)
+            post:
+                ask:
+                    me\MapDocumentMessage\turn\apply(n)
+                answer:
+                    MapDocumentMessage\answer\accepted
+            # This dedicated listener has one outstanding request. Honour
+            # the end of the submitting turn, the owner and its answer.
+            Exchange\item_end\turned(me 1)
+            submitted :int Exchange\item_end\turned(me 0)
+            answered :int Exchange\item_end\turned(me 0)
             job\parameters := 0
             job\id := 0
             job\input := 0

@@ -2,6 +2,22 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · b85d3eb39 · М15 · Индекс меток, строки снимка и три отказа на 221
+
+`b85d3eb396a8e45aa3411557f48cf4b1e052ffb9` · Linux, Tool 221. В `docs/com.mtk.map/validation/native/` прошли `check_text.sh`, `check_pages.sh`, `check_marks.sh`, `check_forms.sh` и `check_storage.sh`. При параллельном запуске несколько процессов получили сигнал 9. Обе тяжёлые проверки повторила по очереди, обе прошли.
+
+- `MapMarkOpen`, `MapMarkFindOpen`, `MapMarkUnlink` из библиотеки проверены на 100 одновременно открытых метках с TinyCC и GCC. Проверены закрытие по номеру, ключу и общему порядку и удаление из середины обеих цепочек.
+- Прошли 6084 пары интервалов и 1183 разреза. Для 100 воспроизводимых интервалов по обе стороны разреза проверена передача записей тега и пары меток в новую арену с побайтовым сравнением.
+- Полного экспорта и восстановления живого графа и сквозного `MapMarkScan` пока нет. На `MapCutCapture` инструмент возвращал 15 для поля `cursor`, на `MapMarkClose` — 11 при переходе через нетипизированный указатель `closeKey`.
+
+Из корня репозитория `sh docs/com.mtk.map/validation/native/probe_vectors.sh "$TOOL"` запускает три независимые короткие программы из соседнего каталога `probes/`. Каждая программа переводится отдельно.
+
+| Файл | Код | Первая строка |
+| --- | --- | --- |
+| `empty.lm2` | 15 | `A group that holds several values here is not written yet. a` |
+| `resize.lm2` | 11 | `the sys operations are not written in this slice (section 7l)` |
+| `merge.lm2` | 15 | `a merge of two sources in code Item` |
+
 ## [Astra-2] · cf7717ac0 и 12add4a2c · Сервер документов и два редактора на 221
 
 `cf7717ac059e1f7024d5b2a36ba5dce1956bde5a` · Довела до публикации правку сервера из рабочей копии Astra-1. Под Linux с TinyCC на seed 221 два последовательных прогона `sh docs/runtime_server/native/check.sh BUILD_DIRECTORY` прошли при минутной нагрузке 8,03. Проверка `check/startup.mjs` получила код 37 через 12 мс после приёма запроса помощником, отказ при молчании на initialize через 59,77 с и отказ на tools/list через 21,04 с от начала обмена, включая 11 с до первого ответа. Проверки policy, network и session прошли.

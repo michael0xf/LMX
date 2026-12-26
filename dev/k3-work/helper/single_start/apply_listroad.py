@@ -31,12 +31,82 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
         # NAME.words beside its product folder, takes the limit of the case, and translates the case as the single start does. The parent
         # prints one line per case, when the case ends: `case NAME exit N S.HH`. The result of the start: 0 when every case ran to its end
         # (its code is in the line), 1 when the parent failed or a child died by a signal or the limit or could not start its case.
+        # THE POSIX CALLS OF THE LIST ROAD (opus, 26 December 2026): the only calls of the list road that the Windows runtime lacks (fork, the
+        # redirect of a child's words with its limit, waitpid). Each member is written under os: with the same inputs and return in both
+        # branches; each body reads its inputs (the translator takes a method's inputs from its body, and a sibling group's call is one of
+        # them), so the win branch has the same signature: it refuses (-1) and supported says 0 there, and the list road refuses with exit 2.
+        ListPosix:
+            os:
+                win:
+                    supported:
+                        return: int
+                        run:
+                            return: 0
+                        ---
+                    fork_child:
+                        return: int
+                        run:
+                            return: -1
+                        ---
+                    redirect:
+                        words_path :@char
+                        limit :size_t
+                        return: int
+                        run:
+                            if: words_path = 0 || limit = 0U
+                                return: -1
+                            return: -1
+                        ---
+                    wait_child:
+                        status :@int
+                        return: int
+                        run:
+                            if: status = 0
+                                return: -1
+                            return: -1
+                        ---
+                default:
+                    supported:
+                        return: int
+                        run:
+                            return: 1
+                        ---
+                    fork_child:
+                        return: int
+                        run:
+                            return: c.fork()
+                        ---
+                    redirect:
+                        words_path :@char
+                        limit :size_t
+                        return: int
+                        run:
+                            words_fd :int c.open(words_path 577 420)
+                            if: words_fd < 0
+                                return: -1
+                            c.dup2(words_fd 1)
+                            c.dup2(words_fd 2)
+                            c.close(words_fd)
+                            if: limit > 0U
+                                c.alarm((cast: (uint32_t) limit))
+                            return: 0
+                        ---
+                    wait_child:
+                        status :@int
+                        return: int
+                        run:
+                            return: c.waitpid(-1 status 0)
+                        ---
+        ---
         list_road:
             arena :@KernelArena
             arguments :@KernelLmx
             return: int
             run:
                 if: arena = 0 || arguments = 0 || (length(arguments) != 3U && length(arguments) != 4U)
+                    return: 2
+                # the list road needs the POSIX calls of ListPosix: the Windows tool refuses the list here (exit 2)
+                if: ListPosix\supported\run() = 0
                     return: 2
                 words :@@ (cast: (@@) arguments\storage)
                 list_path :@char word\text((cast: (@KernelLmx) words[1]))
@@ -133,16 +203,10 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
                     started :size_t Clock\size_t\now()
                     # the words of the parent so far go out now, so that a child does not send them a second time
                     c.fflush(c.NULL)
-                    child :int c.fork()
+                    child :int ListPosix\fork_child\run()
                     if: child = 0
-                        words_fd :int c.open(words_path 577 420)
-                        if: words_fd < 0
+                        if: ListPosix\redirect\run(words_path limit) < 0
                             c.exit(125)
-                        c.dup2(words_fd 1)
-                        c.dup2(words_fd 2)
-                        c.close(words_fd)
-                        if: limit > 0U
-                            c.alarm((cast: (uint32_t) limit))
                         own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
                         result :int 125
                         if: own != 0
@@ -274,7 +338,7 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
             return: int
             run:
                 status :int 0
-                ended :int c.waitpid(-1 @status 0)
+                ended :int ListPosix\wait_child\run(@status)
                 if: ended <= 0
                     return: 0
                 index :size_t 0U
@@ -293,7 +357,60 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
 '''
 
 INCLUDE_ANCHOR = 'include: "<stddef.h>"\n'
-INCLUDE_NEW = 'include: "<stddef.h>"\ninclude: "<fcntl.h>"\ninclude: "<unistd.h>"\ninclude: "<sys/wait.h>"\ninclude: "<stdint.h>"\n'
+# opus, 26 December: the includes of every product are the same lines for all kernels, so a POSIX header written bare here reached the Windows
+# products (the win32 cross runtime has no unistd.h). fcntl.h and sys/wait.h are POSIX only: written under the default branch, as platform.lm2
+# writes unistd.h. unistd.h and stdint.h are already in the kernel (platform.lm2 default branch, arena.lm2), so they are not written again.
+INCLUDE_NEW = ('include: "<stddef.h>"\n'
+               'os:\n'
+               '    default:\n'
+               '        include: "<fcntl.h>"\n'
+               '        include: "<sys/wait.h>"\n')
+
+
+# NOT USED since the ListPosix design (26 December): the two list groups stay common and the POSIX calls sit in ListPosix.
+def os_split(groups):
+    """The two groups that make POSIX calls (list_road, list_collect) go under an os: block: the default branch has them as they are,
+    the win branch has stubs with the same signatures (the list road refuses on Windows with exit 2; the collector never runs there)."""
+    def take(text, name):
+        start = text.index("        " + name + ":\n")
+        end = text.index("        ---\n", start) + len("        ---\n")
+        return text[start:end], text[:start] + text[end:]
+
+    def indent(block, n):
+        return "".join((" " * n + line) if line.strip() else line for line in block.splitlines(keepends=True))
+
+    road, rest = take(groups, "list_road")
+    collect, rest = take(rest, "list_collect")
+    stubs = '''        os:
+            win:
+                # the Windows tool has no list road: its POSIX calls (fork, waitpid, dup2, alarm) are not in the win32 runtime
+                list_road:
+                    arena :@KernelArena
+                    arguments :@KernelLmx
+                    return: int
+                    run:
+                        # the body reads the same inputs as the POSIX branch: the translator takes a method's hidden inputs from its body
+                        if: arena = 0 || arguments = 0
+                            return: 2
+                        return: 2
+                    ---
+                list_collect:
+                    slot_pid :@size_t
+                    slot_name :@size_t
+                    slot_start :@size_t
+                    places :size_t
+                    return: int
+                    run:
+                        if: slot_pid = 0 || slot_name = 0 || slot_start = 0 || places = 0U
+                            return: 0
+                        return: 0
+                    ---
+            default:
+'''
+    return stubs + indent(road, 8) + indent(collect, 8) + rest
+
+
+
 
 MARKER = "list_road:"
 

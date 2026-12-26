@@ -1,0 +1,26 @@
+RecordBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        twice:
+            first :int RecordAside\pass\on(by)
+            second :int RecordAside\pass\on(by)
+            return: (second - first) * 10 + first - 40
+RecordAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: RecordBox\inner\raise(x)
+RecordTwice:
+    return: int
+    run:
+        return: RecordBox\outer\twice(5)
+end: RecordTwice

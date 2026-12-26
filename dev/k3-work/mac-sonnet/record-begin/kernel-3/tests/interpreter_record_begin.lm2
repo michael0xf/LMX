@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# THE SAME IN THE INTERPRETER: the text of record_begin, its answer 0
+InterpreterRecordBegin:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: InterpreterRecordBegin\text_expected\gives("Holder:\n    bytes :[]char \"abcdefgh\"\n    ints :[]int [1 2 3]\n    reals :[]double [1.5 2.5]\n    p :@char\n    q :@int\n    r :@double\n    m :@char\nProbe:\n    import: @layout\n    return: int\n    run:\n        Holder\\p := @(Holder\\bytes[0])\n        Holder\\q := @(Holder\\ints[1])\n        Holder\\r := @(Holder\\reals[0])\n        Holder\\m := @(Holder\\bytes[3])\n        arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n        text :@KernelLmx sys.toLmx(arena @Holder)\n        if: text = 0\n            return: 1\n        if: length(text) = 0U\n            return: 2\n        if: Holder\\m@ != 'd'\n            return: 3\n        return: 0\n" 0) = 0
+            c.printf("case 1\n")
+            failed := 1
+        return: failed

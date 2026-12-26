@@ -1,0 +1,2 @@
+record_begin	record_begin.lm2	RecordBegin\run	0	pointers into the data of Arrays are written without a TYPE being read before them
+interpreter_record_begin	interpreter_record_begin.lm2	InterpreterRecordBegin\run	0	the same in the interpreter

@@ -137,6 +137,12 @@ NcTree:
                 State\result := "Cannot prepare request"
                 return: 1
             name :@char "snapshot"
+            if: op >= 12
+                name := NcLive\action\request(req op)
+                if: name = 0
+                    c.cJSON_Delete(req)
+                    State\result := "Cannot prepare request"
+                    return: 1
             if: op = 10 || op = 11
                 name := "presence"
                 if: op = 11
@@ -285,6 +291,8 @@ NcTree:
         return: int
         accept:
             phase :int NcShared\State\phase
+            if: phase >= 12
+                return: NcLive\outcome\receive(doc phase)
             if: phase = 10 || phase = 11
                 return: NcLive\answer\receive(doc)
             if: phase = 7
@@ -650,6 +658,7 @@ NcTreeDraft:
         close:
             if: State\base != 0
                 NcLive\tick\clear()
+                NcLive\tick\dismiss()
                 CmdText\view\close()
                 c.free(State\base)
                 c.free(State\latest)
@@ -834,6 +843,8 @@ NcTreeDraft:
                 NcConsole\line\put(0 0 width 5 "Resize to edit")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
+            if: NcLive\State\overlap != 0
+                return: NcLive\conflict\draw(width height)
             if: State\compare
                 version :@char State\latest
                 title :@char "Owner revision"
@@ -887,7 +898,7 @@ NcTreeDraft:
                 i += 1
             if: NcTree\State\result != 0
                 NcConsole\line\put(height - 2 0 width 5 NcTree\State\result)
-            help :@char "F2 Save   Esc Back"
+            help :@char "F2 Save   Esc Back   Ctrl+Z Undo   Ctrl+Y Redo"
             if: State\latest != 0
                 help := "F3 Compare   F5 Merge   Esc Back"
             if: State\discard
@@ -903,6 +914,8 @@ NcTreeDraft:
         press:
             if: NcLive\tick\busy()
                 return: 1
+            if: NcLive\State\overlap != 0
+                return: NcLive\decision\press(k)
             if: State\discard
                 State\discard := 0
                 if: k = 2000
@@ -950,6 +963,13 @@ NcTreeDraft:
                 return: 1
             if: k = 1005 && State\latest != 0
                 return: mergeDraft\apply()
+            if: k = 26 || k = 25
+                if: CmdText\view\dirty()
+                    NcTree\State\result := "Save or discard draft before undo"
+                    return: 1
+                if: k = 26
+                    return: NcLive\undo\send(12)
+                return: NcLive\undo\send(13)
             if: k = 1002 && CmdText\view\dirty()
                 if: State\latest != 0
                     return: mergeDraft\apply()

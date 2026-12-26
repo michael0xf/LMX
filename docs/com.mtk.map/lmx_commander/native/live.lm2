@@ -13,6 +13,15 @@ NcLive:
         pending :int 0
         offline :int 0
         sent :int 0
+        overlap :@ 0
+        target :int 0
+        expected :int 0
+        confirmed :int 0
+        pan :int 0
+        seenA :int 0
+        seenB :int 0
+        seenC :int 0
+        ready :int 0
     ---
     tick:
         return: int
@@ -20,6 +29,15 @@ NcLive:
             State\next := 0U
             State\pending := 0
             State\offline := 0
+            return: 1
+        dismiss:
+            c.cJSON_Delete((cast: (@c.cJSON) State\overlap))
+            State\overlap := 0
+            State\pan := 0
+            State\seenA := 0
+            State\seenB := 0
+            State\seenC := 0
+            State\ready := 0
             return: 1
         clear:
             c.cJSON_Delete((cast: (@c.cJSON) State\data))
@@ -256,3 +274,139 @@ NcLive:
                     line[at] := saved
                     c.nc_frame_caret(y x 4)
                 i += 1
+    undo:
+        op :int
+        return: int
+        send:
+            State\expected := NcTree\State\revision
+            State\confirmed := 0
+            return: NcTree\query\send(op)
+    action:
+        packet :@c.cJSON
+        op :int
+        return: @char
+        request:
+            if: c.cJSON_AddNumberToObject(packet "baseRevision" State\expected) = 0
+                return: 0
+            if: State\confirmed && c.cJSON_AddBoolToObject(packet "force" 1) = 0
+                return: 0
+            if: op = 12
+                return: "undo"
+            if: op = 13
+                return: "redo"
+            return: 0
+    outcome:
+        doc :@c.cJSON
+        op :int
+        return: int
+        receive:
+            if: doc = 0
+                return: NcTree\reply\lost()
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            State\next := 0U
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
+                why :@char NcTree\field\text(doc "error")
+                if: why = 0 || c.strcmp(why "offline") = 0 || c.strcmp(why "outcomeUnknown") = 0
+                    c.cJSON_Delete(doc)
+                    return: NcTree\reply\lost()
+                NcShared\State\phase := 0
+                if: c.strcmp(why "overlap") = 0 && rev = State\expected
+                    tick\dismiss()
+                    State\overlap := (cast: (@) doc)
+                    State\target := op
+                    return: 1
+                NcTree\State\result := "Refused by owner"
+                if: c.strcmp(why "nothingToUndo") = 0
+                    NcTree\State\result := "Nothing to undo"
+                if: c.strcmp(why "nothingToRedo") = 0
+                    NcTree\State\result := "Nothing to redo"
+                if: c.strcmp(why "staleRevision") = 0
+                    NcTree\State\result := "Revision changed   Review and try again"
+                c.cJSON_Delete(doc)
+                return: 1
+            text :@char NcTreeDraft\source\read(doc)
+            if: rev < NcTree\State\revision || text = 0
+                c.free(text)
+                c.cJSON_Delete(doc)
+                return: NcTree\reply\lost()
+            at :int NcShared\number\get(doc "caret" 32768)
+            saved\advance(text)
+            change\install(text at rev)
+            c.cJSON_Delete((cast: (@c.cJSON) NcTree\State\doc))
+            NcTree\State\doc := (cast: (@) doc)
+            NcTree\State\revision := rev
+            NcShared\State\phase := 0
+            NcTree\State\result := "Undone"
+            if: op = 13
+                NcTree\State\result := "Redone"
+            return: 1
+    # Display as quoted strings: newlines, tabs and empty replacements
+    # stay distinguishable. Confirmation needs complete visible ranges.
+    part:
+        doc :@c.cJSON
+        key :@char
+        label :@char
+        y :int
+        width :int
+        seen :int
+        return: int
+        draw:
+            NcConsole\line\put(y 0 width 46 label)
+            field :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc key)
+            if: c.cJSON_IsString(field) = 0
+                State\ready := 0
+                return: 0
+            text :@char c.cJSON_PrintUnformatted(field)
+            if: text = 0
+                State\ready := 0
+                return: 0
+            count :int NcConsole\path\show(y + 1 width text State\pan seen)
+            if: count < NcConsole\measure\length(text)
+                State\ready := 0
+            c.cJSON_free(text)
+            return: count
+    conflict:
+        width :int
+        height :int
+        return: int
+        draw:
+            doc :@c.cJSON (cast: (@c.cJSON) State\overlap)
+            title :[256]char
+            action :@char "Undo"
+            if: State\target = 13
+                action := "Redo"
+            at :int NcShared\number\get(doc "beginByte" 32768)
+            c.snprintf(@title[0] 256U "%s conflict   Byte %d   Rev %d" action at State\expected)
+            NcConsole\line\put(0 0 width 41 @title[0])
+            State\ready := 1
+            State\seenA := part\draw(doc "after" "Your change" 1 width State\seenA)
+            State\seenB := part\draw(doc "current" "Current text" 3 width State\seenB)
+            State\seenC := part\draw(doc "before" "Replace with" 5 width State\seenC)
+            help :@char "Y Replace   N Keep current"
+            if: State\ready = 0
+                help := "Left/Right Read all   Esc Cancel"
+            if: State\expected != NcTree\State\revision
+                help := "Revision changed   Esc Cancel"
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    decision:
+        k :int
+        return: int
+        press:
+            if: k = 1107 && State\pan > 0
+                State\pan -= 1
+            if: k = 1108 && State\pan < 65535
+                State\pan += 1
+            if: k = 27
+                return: tick\dismiss()
+            if: k = 2000
+                text :@char NcConsole\text\key()
+                if: text[0] = 'N' || text[0] = 'n'
+                    NcTree\State\result := "Kept current text"
+                    return: tick\dismiss()
+                if: (text[0] = 'Y' || text[0] = 'y') && State\ready && State\expected = NcTree\State\revision
+                    tick\dismiss()
+                    State\confirmed := 1
+                    return: NcTree\query\send(State\target)
+            return: 1

@@ -1,0 +1,470 @@
+include: "<cJSON.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<port_operations.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<wchar.h>"
+
+# Use the same pinned directories and staged publication as the file editor.
+# A local file name never comes from a remote document or the network owner.
+NcFiles:
+    State:
+        mode :int 0
+        index :int -1
+        name :@char 0
+        path :@char 0
+        document :@char 0
+        content :@char 0
+        disk :@char 0
+        exists :int 0
+        revision :int 0
+        pan :int 0
+        issue :@char 0
+        bound :@char 0
+        local :@char 0
+        before :@char 0
+    ---
+    panel:
+        return: @
+        folder:
+            page :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+            return: page\folder
+    view:
+        return: int
+        close:
+            c.free(State\name)
+            c.free(State\path)
+            c.free(State\document)
+            c.free(State\content)
+            c.free(State\disk)
+            State\name := 0
+            State\path := 0
+            State\document := 0
+            State\content := 0
+            State\disk := 0
+            State\issue := 0
+            State\index := -1
+            State\mode := 0
+            return: 1
+        forget:
+            c.free(State\bound)
+            c.free(State\local)
+            c.free(State\before)
+            State\bound := 0
+            State\local := 0
+            State\before := 0
+            return: 1
+        clear:
+            view\forget()
+            return: view\close()
+        remember:
+            view\forget()
+            State\bound := State\document
+            State\local := State\path
+            State\before := State\content
+            State\document := 0
+            State\path := 0
+            State\content := 0
+            return: view\close()
+        open:
+            view\close()
+            State\name := (cast: (@char) c.calloc(8192U 1U))
+            if: State\name = 0 || panel\folder() = 0
+                NcTree\State\result := "Local panel unavailable"
+                return: view\close()
+            State\mode := 1
+            return: 1
+        save:
+            view\open()
+            if: State\mode = 0
+                return: 1
+            doc :[8193]char
+            if: NcTreeDraft\draft\available()
+                c.strcpy(@doc[0] NcTree\State\path)
+            else:
+                item :@c.cJSON c.cJSON_GetArrayItem(NcTree\data\cells() NcTree\State\focus)
+                if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(item "document")) = 0
+                    NcTree\State\result := "Select a document"
+                    return: view\close()
+                dot :@char "."
+                if: c.strlen(NcTree\State\path) = 0U
+                    dot := ""
+                if: c.snprintf(@doc[0] 8193U "%s%s%d" NcTree\State\path dot NcTree\State\focus) >= 8193
+                    NcTree\State\result := "Address too long"
+                    return: view\close()
+            State\document := c.strdup(@doc[0])
+            if: State\document = 0
+                return: view\close()
+            if: State\bound != 0 && c.strcmp(State\document State\bound) = 0
+                c.strcpy(State\name State\local)
+            State\mode := 2
+            return: 1
+    # File text stays verbatim, including BOM, CRLF, tabs and final newlines.
+    utf:
+        text :@char
+        return: int
+        valid:
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            while: text[0] != 0
+                n :size_t c.mbrtowc(@letter text 4U @state)
+                if: n = 0U || n > 4U
+                    return: 0
+                text += n
+            return: 1
+    bytes:
+        p :@CmdFiles.Path
+        f :@CmdFiles.Stream
+        out :@char
+        return: int
+        read:
+            if: CmdFiles\io\input(p f) < 0
+                return: 0
+            size :int 0
+            while: size <= 32768
+                n :int CmdFiles\slice\read(f out + size 32769 - size)
+                if: n < 0
+                    return: 0
+                if: n = 0
+                    out[size] := 0
+                    if: c.strlen(out) != (cast: (size_t) size) || utf\valid(out) = 0
+                        State\issue := "Expected UTF-8 text without NUL"
+                        return: 0
+                    return: CmdFiles\entry\same(p 1) = 0
+                size += n
+            State\issue := "File exceeds 32768 bytes"
+            return: 0
+    storage:
+        p :@CmdFiles.Path
+        f :@CmdFiles.Stream
+        return: int
+        inspect:
+            State\issue := "Cannot read regular file"
+            if: CmdFiles\resolve\pin(p 0 State\path) < 0
+                return: 0
+            kind :int CmdFiles\path\stat(p)
+            if: kind = -c.ENOENT && State\mode != 1
+                return: 2
+            if: kind != 1
+                return: 0
+            return: 1
+        publish:
+            p\dst := c.fcntl(p\src c.F_DUPFD_CLOEXEC 0)
+            c.strcpy(p\target p\source)
+            if: p\dst < 0 || CmdFiles\io\temp(p f) < 0
+                return: 0
+            text :@char State\content
+            size :int (cast: (int) c.strlen(text))
+            offset :int 0
+            while: offset < size
+                n :int CmdFiles\slice\write(f text + offset size - offset)
+                if: n <= 0
+                    return: 0
+                offset += n
+            if: c.fsync(f\output) != 0 || CmdFiles\io\ours(p f) = 0
+                return: 0
+            if: State\exists
+                if: CmdFiles\io\finish(p f) < 0 || CmdFiles\entry\same(p 1) < 0
+                    return: 0
+                return: c.renameat(p\dst f\work p\dst p\target) = 0
+            fd :int f\output
+            f\output := -1
+            if: c.close(fd) < 0
+                return: 0
+            return: CmdFiles\rename\exclusive(p\dst f\work p\dst p\target 1) >= 0
+    file:
+        p :@CmdFiles.Path
+        f :@CmdFiles.Stream
+        confirmed :int
+        return: int
+        exchange:
+            kind :int storage\inspect(p f)
+            if: kind = 0
+                return: 0
+            current :[32769]char
+            current[0] := 0
+            if: kind = 1 && bytes\read(p f @current[0]) = 0
+                return: 0
+            State\issue := 0
+            if: State\mode = 1
+                c.free(State\content)
+                State\content := c.strdup(@current[0])
+                return: State\content != 0
+            if: kind = 1 && c.strcmp(@current[0] State\content) = 0
+                return: 1
+            # A decision is valid only for the two versions actually shown.
+            exists :int kind = 1
+            known :int State\bound != 0 && c.strcmp(State\document State\bound) = 0 && c.strcmp(State\path State\local) = 0
+            conflict :int exists
+            if: known
+                conflict := exists = 0 || c.strcmp(@current[0] State\before) != 0
+            if: confirmed && State\exists = exists && c.strcmp(@current[0] State\disk) = 0
+                conflict := 0
+            State\exists := exists
+            if: conflict
+                c.free(State\disk)
+                State\disk := c.strdup(@current[0])
+                if: State\disk = 0
+                    return: 0
+                State\pan := -1
+                State\mode := 3
+                return: 2
+            return: storage\publish(p f)
+    disk:
+        confirmed :int
+        return: int
+        act:
+            p :@CmdFiles.Path CmdFiles\frames\make()
+            if: p = 0
+                return: 0
+            f :@CmdFiles.Stream CmdFiles\streams\make()
+            result :int 0
+            if: f != 0
+                result := file\exchange(p f confirmed)
+                CmdFiles\io\release(p f)
+            CmdFiles\frame\close(p)
+            if: result = 0 && State\issue = 0
+                State\issue := "File operation failed"
+            return: result
+    request:
+        op :int
+        return: int
+        send:
+            id :[33]char
+            if: NcShared\identifier\make(@id[0]) = 0
+                return: 1
+            req :@c.cJSON c.cJSON_CreateObject()
+            if: req = 0
+                return: 1
+            c.cJSON_AddStringToObject(req "id" @id[0])
+            if: op = 31
+                c.cJSON_AddStringToObject(req "op" "create")
+                c.cJSON_AddStringToObject(req "profile" "text")
+                c.cJSON_AddStringToObject(req "path" NcTree\State\path)
+                c.cJSON_AddStringToObject(req "text" State\content)
+                leaf :@char c.strrchr(State\path 47)
+                c.cJSON_AddStringToObject(req "title" leaf + 1U)
+            else:
+                c.cJSON_AddStringToObject(req "op" "snapshot")
+                c.cJSON_AddStringToObject(req "path" State\document)
+            data :@char c.cJSON_PrintUnformatted(req)
+            c.cJSON_Delete(req)
+            if: data = 0 || c.strlen(data) > 32766U
+                State\issue := "Request exceeds 32766 bytes after JSON encoding"
+                c.cJSON_free(data)
+                return: 1
+            c.snprintf(NcShared\State\request 32768U "%s\n" data)
+            c.cJSON_free(data)
+            State\issue := 0
+            return: NcShared\query\send(op)
+    outcome:
+        doc :@c.cJSON
+        phase :int
+        return: int
+        receive:
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
+                issue :@char NcTree\field\text(doc "error")
+                if: issue = 0 || c.strcmp(issue "offline") = 0 || c.strcmp(issue "outcomeUnknown") = 0
+                    c.cJSON_Delete(doc)
+                    return: NcTree\reply\lost()
+                NcShared\State\phase := 0
+                State\issue := "Owner refused   Check access and file size"
+                c.cJSON_Delete(doc)
+                return: 1
+            NcShared\State\phase := 0
+            if: phase = 31
+                path :@char NcTree\field\text(doc "path")
+                if: path != 0 && path[0] != 0 && c.strlen(path) <= 8192U && c.strspn(path "0123456789.") = c.strlen(path)
+                    State\document := c.strdup(path)
+                c.cJSON_Delete(doc)
+                if: State\document = 0
+                    State\issue := "Missing document address"
+                    return: 1
+                c.strcpy(NcTree\State\nextPath State\document)
+                NcTree\State\nextFocus := 0
+                NcTree\State\editOnOpen := 1
+                view\remember()
+                return: NcTree\route\change()
+            text :@char NcTreeDraft\source\read(doc)
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            c.cJSON_Delete(doc)
+            if: text = 0 || rev < 0
+                c.free(text)
+                State\issue := "Expected a shared text document"
+                return: 1
+            confirmed :int phase = 33 && State\revision = rev && c.strcmp(State\content text) = 0
+            State\revision := rev
+            c.free(State\content)
+            State\content := text
+            rc :int disk\act(confirmed)
+            if: rc = 1
+                NcTree\State\result := "Saved to file"
+                return: view\remember()
+            if: rc = 0
+                State\mode := 2
+            return: 1
+    quote:
+        text :@char
+        return: @char
+        make:
+            item :@c.cJSON c.cJSON_CreateString(text)
+            quoted :@char c.cJSON_PrintUnformatted(item)
+            c.cJSON_Delete(item)
+            return: quoted
+    screen:
+        width :int
+        height :int
+        return: int
+        conflict:
+            a :@char quote\make(State\disk)
+            b :@char quote\make(State\content)
+            if: a = 0 || b = 0
+                c.cJSON_free(a)
+                c.cJSON_free(b)
+                State\mode := 2
+                State\issue := "Could not display both versions"
+                return: 1
+            if: State\pan < 0
+                at :int 0
+                while: a[at] != 0 && a[at] = b[at]
+                    at += 1
+                while: at > 0 && (a[at] & 192) = 128
+                    at -= 1
+                previous :char a[at]
+                a[at] := 0
+                State\pan := NcConsole\measure\length(a) - width / 3
+                a[at] := previous
+                if: State\pan < 0
+                    State\pan := 0
+            label :@char "On disk"
+            if: State\exists = 0
+                label := "Removed from disk"
+            NcConsole\line\put(0 0 width 41 "File changed or already exists")
+            NcConsole\path\show(1 width State\path -1 0)
+            NcConsole\line\put(2 0 width 46 label)
+            NcConsole\path\show(3 width a State\pan 0)
+            NcConsole\line\put(4 0 width 46 "Shared document")
+            NcConsole\path\show(5 width b State\pan 0)
+            c.cJSON_free(a)
+            c.cJSON_free(b)
+            NcConsole\line\put(6 0 width 3 "Left/Right Scroll   A Save as")
+            return: 1
+        draw:
+            title :@char "Open local file in Mix"
+            help :@char "Up/Down Files   Enter Open   Esc Cancel"
+            if: width < 48 || height < 9
+                NcConsole\line\put(0 0 width 5 "Resize   Esc Cancel")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            if: State\mode = 3
+                screen\conflict(width height)
+                help := "M Write Mix   D Keep disk   Esc Cancel"
+            else:
+                if: State\mode = 2
+                    title := "Save Mix document to file"
+                    help := "Ctrl+U Clear   Enter Save   Esc Cancel"
+                NcConsole\line\put(0 0 width 41 title)
+                NcConsole\line\put(1 0 width 46 "Local directory")
+                NcConsole\path\show(2 width NcDirectory\location\base(panel\folder()) -1 0)
+                NcConsole\line\put(3 0 width 46 "File name")
+                NcConsole\path\show(4 width State\name -1 0)
+                if: State\mode = 1
+                    NcConsole\line\put(5 0 width 3 "UTF-8 text, including .lmx")
+            if: State\issue != 0
+                NcConsole\line\put(height - 2 0 width 5 State\issue)
+            if: NcShared\State\phase
+                help := "Waiting for owner"
+            if: NcShared\State\retry
+                help := "No reply   R Retry   Esc Cancel"
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    choice:
+        step :int
+        return: int
+        browse:
+            folder :@ panel\folder()
+            count :int NcDirectory\count\size(folder)
+            index :int State\index
+            if: index < 0 && step < 0
+                index := count
+            while: count > 0
+                index += step
+                if: index < 0 || index >= count
+                    break
+                leaf :@char NcDirectory\row\name(folder index)
+                if: NcDirectory\info\folder(folder index) = 0 && NcDirectory\check\safe(leaf) && c.strlen(leaf) < 8192U
+                    c.strcpy(State\name leaf)
+                    State\index := index
+                    break
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: NcShared\State\phase
+                return: 1
+            if: k = 27
+                view\close()
+                if: NcShared\State\retry
+                    NcShared\State\retry := 0
+                    return: NcTree\query\send(2)
+                return: 1
+            if: NcConsole\device\width() < 48 || NcConsole\device\height() < 9
+                return: 1
+            letter :int 0
+            if: k = 2000
+                ch :@char NcConsole\text\key()
+                letter := ch[0]
+                if: letter >= 'A' && letter <= 'Z'
+                    letter += 32
+            if: NcShared\State\retry
+                if: letter = 'r'
+                    return: NcShared\query\send(NcShared\State\retry)
+                return: 1
+            if: State\mode = 3
+                if: letter = 'd'
+                    NcTree\State\result := "Kept disk and shared document"
+                    return: view\close()
+                if: letter = 'm'
+                    return: request\send(33)
+                if: letter = 'a'
+                    State\mode := 2
+                    c.strcpy(State\name "")
+                if: k = 1107 && State\pan > 0
+                    State\pan -= 1
+                if: k = 1108 && State\pan < 65535
+                    State\pan += 1
+                return: 1
+            State\issue := 0
+            if: k = 1101 || k = 1102
+                return: choice\browse((k - 1101) * 2 - 1)
+            text :@char State\name
+            n :int (cast: (int) c.strlen(text))
+            if: k = 21
+                text[0] := 0
+            if: k = 8 && n > 0
+                n -= 1
+                while: n > 0 && (text[n] & 192) = 128
+                    n -= 1
+                text[n] := 0
+            if: k = 2000 && c.strlen(text) + c.strlen(NcConsole\text\key()) < 8192U
+                c.strcat(text NcConsole\text\key())
+            if: k != 13 || n = 0
+                return: 1
+            path :@char NcDirectory\child\join(panel\folder() text)
+            if: path[0] != '/' || NcDirectory\check\safe(path) = 0
+                State\issue := "Invalid local path"
+                return: 1
+            c.free(State\path)
+            State\path := c.strdup(path)
+            if: State\path = 0
+                return: view\close()
+            if: State\mode = 1
+                if: disk\act(0) = 1
+                    return: request\send(31)
+                return: 1
+            return: request\send(32)

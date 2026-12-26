@@ -45,6 +45,7 @@ NcTree:
     panel:
         return: int
         close:
+            NcFiles\view\clear()
             State\editOnOpen := 0
             NcTreeDraft\draft\close()
             NcShared\view\close()
@@ -254,7 +255,8 @@ NcTree:
             NcShared\State\phase := 0
             if: NcTreeDraft\State\base != 0
                 return: NcRecovery\tick\lost()
-            view\clear()
+            if: NcFiles\State\mode = 0
+                view\clear()
             State\result := "No reply   R Retry"
             return: 1
         refresh:
@@ -293,6 +295,8 @@ NcTree:
         return: int
         accept:
             phase :int NcShared\State\phase
+            if: phase >= 31 && phase <= 39
+                return: NcFiles\outcome\receive(doc phase)
             if: phase >= 12
                 return: NcLive\outcome\receive(doc phase)
             if: phase = 10 || phase = 11
@@ -415,6 +419,8 @@ NcTree:
         height :int
         return: int
         draw:
+            if: NcFiles\State\mode
+                return: NcFiles\screen\draw(width height)
             if: NcTreeDraft\State\base != 0
                 return: NcTreeDraft\screen\draw(width height)
             s :[8448]char
@@ -441,7 +447,7 @@ NcTree:
                         c.snprintf(buf 8448U "Owner %s   Revision %d" owner State\revision)
                     else:
                         c.snprintf(buf 8448U "Owner %s   Revision %d   Rights %d" owner State\revision State\mask)
-                    footer := "Enter Open   Backspace Up   R Refresh   Esc Close"
+                    footer := "Enter Open   F3 Open file   F5 Save file   Backspace Up   R Refresh   Esc Close"
                 NcConsole\line\put(1 0 width 46 buf)
                 if: State\history = 0 && State\cursor != 0
                     c.snprintf(buf 8448U "Cursor %d   M Move   I Insert" State\position)
@@ -460,7 +466,7 @@ NcTree:
                 item :@c.cJSON c.cJSON_GetArrayItem(data\cells() i)
                 y :int 3
                 if: NcTreeDraft\draft\available()
-                    footer := "F4 Edit   Backspace Up   R Refresh   Esc Close"
+                    footer := "F4 Edit   F5 Save file   Backspace Up   R Refresh   Esc Close"
                     preview :@char NcTreeDraft\source\read(doc)
                     if: preview != 0
                         NcTreeDraft\lines\paint(preview 0 3 height - 6 width)
@@ -544,6 +550,8 @@ NcTree:
                         State\result := "Line full"
             return: 1
         press:
+            if: NcFiles\State\mode
+                return: NcFiles\key\press(k)
             if: NcTreeDraft\State\base != 0
                 return: NcTreeDraft\key\press(k)
             if: State\mode
@@ -580,6 +588,11 @@ NcTree:
                 return: query\send(4)
             if: State\history
                 return: 1
+            if: State\sealed = 0 && kind\business() = 0
+                if: k = 1003 && NcTreeDraft\draft\available() = 0
+                    return: NcFiles\view\open()
+                if: k = 1005
+                    return: NcFiles\view\save()
             if: NcTreeDraft\draft\available()
                 if: k = 1004
                     return: NcTreeDraft\draft\open()
@@ -622,7 +635,7 @@ NcTreeDraft:
         return: @char
         read:
             profile :@char NcTree\field\text(doc "profile")
-            if: profile = 0 || c.strcmp(profile "lmx") != 0
+            if: profile = 0 || (c.strcmp(profile "lmx") != 0 && c.strcmp(profile "text") != 0)
                 return: 0
             cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
             if: c.cJSON_IsArray(cells) = 0 || cells\child = 0
@@ -634,10 +647,10 @@ NcTreeDraft:
             node :@c.cJSON cells\child
             while: node != 0
                 line :@char c.cJSON_GetStringValue(node)
-                if: line = 0 || used + c.strlen(line) >= 32768U
+                if: line = 0 || used + c.strlen(line) > 32768U || (node != cells\child && used + c.strlen(line) = 32768U)
                     c.free(out)
                     return: 0
-                if: used != 0U
+                if: node != cells\child
                     out[used] := '\n'
                     used += 1U
                 c.strcpy(out + used line)
@@ -650,7 +663,7 @@ NcTreeDraft:
             if: NcTree\State\cursor = 0 || NcTree\State\doc = 0 || NcTree\State\sealed || NcTree\State\history || (NcTree\State\mask & 1) = 0
                 return: 0
             profile :@char NcTree\field\text((cast: (@c.cJSON) NcTree\State\doc) "profile")
-            return: profile != 0 && c.strcmp(profile "lmx") = 0
+            return: profile != 0 && (c.strcmp(profile "lmx") = 0 || c.strcmp(profile "text") = 0)
         open:
             text :@char source\read((cast: (@c.cJSON) NcTree\State\doc))
             if: text = 0 || CmdText\memory\open(text) < 0

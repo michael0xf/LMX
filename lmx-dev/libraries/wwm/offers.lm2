@@ -78,6 +78,8 @@ MixOffers:
             c.cJSON_DeleteItemFromObjectCaseSensitive(meta "serial")
             if: c.cJSON_AddNumberToObject(meta "serial" serial) = 0
                 c._Exit(6)
+            if: MixWire.field\get(args "cursor") = 0
+                MixReaders.touch\update(doc peer a)
             out :@c.cJSON MixReader.reply\make(doc\revision)
             c.cJSON_AddNumberToObject(out "proposalId" serial)
             return: out

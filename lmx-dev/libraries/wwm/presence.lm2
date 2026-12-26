@@ -92,8 +92,103 @@ MixPresence:
                     row :@c.cJSON c.cJSON_CreateObject()
                     c.cJSON_AddStringToObject(row "name" display\name(p\peer))
                     c.cJSON_AddNumberToObject(row "caret" p\caret)
+                    if: mask = 15
+                        c.cJSON_AddStringToObject(row "subject" p\peer)
                     c.cJSON_AddBoolToObject(row "self" p = h)
                     c.cJSON_AddNumberToObject(row "mask" MixAccess.ticket\mask(doc p\peer))
                     c.cJSON_AddItemToArray(people row)
                 p := p\older
+            MixReaders.extras\add(doc h since mask people out)
             return: out
+
+# A path-based text client has no page handle. Keep its last observed
+# position in volatile memory and shift it by the very same published
+# interval as a panel caret. It never holds a document open by itself.
+MixReaders:
+    import: @MapTypes
+    import: @MixData
+    touch:
+        doc :@Doc
+        peer :@char
+        caret :int
+        return: int
+        update:
+            if: MixJournal\State\replay
+                return: 0
+            if: doc\readers = 0
+                doc\readers := (cast: (@) c.cJSON_CreateObject())
+            readers :@c.cJSON (cast: (@c.cJSON) doc\readers)
+            old :@c.cJSON MixWire.field\get(readers peer)
+            if: caret < 0
+                caret := MixWire.number\read(old "caret" 0)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(readers peer)
+            now :int MixPresence.clock\now()
+            since :int now - MixPresence.clock\ttl()
+            item :@c.cJSON readers\child
+            while: item != 0
+                next :@c.cJSON item\next
+                if: MixWire.number\read(item "seen" 0) <= since
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(readers item\string)
+                item := next
+            if: c.cJSON_GetArraySize(readers) < 128
+                row :@c.cJSON c.cJSON_AddObjectToObject(readers peer)
+                c.cJSON_AddNumberToObject(row "caret" caret)
+                c.cJSON_AddNumberToObject(row "seen" now)
+            return: 1
+    shift:
+        doc :@Doc
+        a :int
+        b :int
+        added :int
+        move:
+            data :@c.cJSON (cast: (@c.cJSON) doc\readers)
+            if: data != 0
+                row :@c.cJSON data\child
+                while: row != 0
+                    old :int MixWire.number\read(row "caret" 0)
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(row "caret")
+                    c.cJSON_AddNumberToObject(row "caret" MixTextFlow.shift\map(old a b added 1))
+                    row := row\next
+    panel:
+        doc :@Doc
+        name :@char
+        since :int
+        return: int
+        open:
+            h :@Handle MixData\State\handles
+            while: h != 0
+                if: MixPresence.active\test(doc h since) && c.strcmp(name h\peer) = 0
+                    return: 1
+                h := h\older
+            return: 0
+    extras:
+        doc :@Doc
+        viewer :@Handle
+        since :int
+        mask :int
+        people :@c.cJSON
+        out :@c.cJSON
+        add:
+            list :@c.cJSON MixOffers.list\get(doc)
+            offer :@c.cJSON list\child
+            own :@c.cJSON c.cJSON_AddArrayToObject(out "myProposals")
+            while: offer != 0
+                if: c.strcmp(viewer\peer MixWire.string\read(offer "peer")) = 0
+                    c.cJSON_AddItemToArray(own c.cJSON_CreateNumber(MixWire.number\read(offer "proposalId" 0)))
+                offer := offer\next
+            data :@c.cJSON (cast: (@c.cJSON) doc\readers)
+            if: data != 0
+                item :@c.cJSON data\child
+                while: item != 0
+                    peer :@char item\string
+                    rights :int MixAccess.ticket\mask(doc peer)
+                    if: rights > 0 && MixWire.number\read(item "seen" 0) > since && panel\open(doc peer since) = 0
+                        row :@c.cJSON c.cJSON_CreateObject()
+                        c.cJSON_AddStringToObject(row "name" MixPresence.display\name(peer))
+                        if: mask = 15
+                            c.cJSON_AddStringToObject(row "subject" peer)
+                        c.cJSON_AddBoolToObject(row "self" 0)
+                        c.cJSON_AddNumberToObject(row "mask" rights)
+                        c.cJSON_AddNumberToObject(row "caret" MixWire.number\read(item "caret" 0))
+                        c.cJSON_AddItemToArray(people row)
+                    item := item\next

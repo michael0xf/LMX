@@ -230,6 +230,8 @@ MixStore:
             while: doc != 0
                 c.cJSON_Delete((cast: (@c.cJSON) doc\collaboration))
                 doc\collaboration := 0
+                c.cJSON_Delete((cast: (@c.cJSON) doc\readers))
+                doc\readers := 0
                 doc := doc\older
             item :@Value MixData\State\all
             while: item != 0

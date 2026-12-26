@@ -153,6 +153,7 @@ MixTextFlow:
                 problem := MixStore.batch\write(doc doc\revision at 1 cells 1)
             if: problem != 0
                 return: problem
+            MixReaders.shift\move(doc begin end added)
             while: n > 0
                 n -= 1
                 h := (cast: (@Handle) refs[n])

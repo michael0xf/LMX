@@ -1,0 +1,6 @@
+# the length of a slice
+Probe:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        return: (cast: (int) length(values[1:4]))

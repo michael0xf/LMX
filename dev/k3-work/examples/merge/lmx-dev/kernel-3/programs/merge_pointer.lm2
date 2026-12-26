@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# merge_pointer: a source held by a local pointer; the result is a deep copy of what it held then: 52
+Item:
+    id :int 0
+Mark:
+    role :int 1
+MERGE_POINTER:
+    return: int
+    run:
+        p :@Item @Item
+        Item\id := 5
+        value :@Item (merge(p @Mark))
+        Item\id := 9
+        return: value\id * 10 + (cast: (int) length(value))

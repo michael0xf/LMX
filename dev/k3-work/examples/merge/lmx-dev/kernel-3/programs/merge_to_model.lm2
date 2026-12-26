@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# merge_to_model: a reference of a later source to the model is one to the result (14.3.3): 64
+Model:
+    x :int 4
+    me :@ 0
+Holder:
+    me :@ @Model
+MERGE_TO_MODEL:
+    return: int
+    run:
+        value :@Model (merge(@Model @Holder))
+        value\x := 6
+        seen :@Model (cast: (@Model) value\me)
+        return: seen\x * 10 + Model\x

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# an index of a matrix as the value of a declaration: words, not a list of one element
+SLICE_ROW:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        m :[2][2]int [1 2; 3 4]
+        part :[]int m[1]
+        return: part[0]

@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# a slice as the value of a declaration: words, no C (the book: 8)
+SLICE_DECLARED:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[-1:4]
+        return: part[0]

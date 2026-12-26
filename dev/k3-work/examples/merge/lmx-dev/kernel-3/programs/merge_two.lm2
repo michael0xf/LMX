@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# merge_two: two sources, the probe of com.mtk.map: the length of the result is 2
+Item:
+    id :int 0
+Mark:
+    role :int 1
+MERGE_TWO:
+    return: int
+    run:
+        value :@ (merge(@Item @Mark))
+        return: (cast: (int) length(value))

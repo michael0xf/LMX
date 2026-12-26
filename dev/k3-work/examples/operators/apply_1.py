@@ -33,5 +33,21 @@ lay("interpreter.lm2", """                # a check is the build's: its phase ru
                 # a check is the build's: its phase runs it, and nothing is done where the line is reached
 """)
 
+# a field of TYPE `lmx` (a link) in the shapes of the calls of C: `@KernelLmx` under the same `@`, as `c_word` spells it («declaration spells a type word ...» where `template :lmx` stood in DATA
+# and the program took the address of a method)
+lay("native_thunks.lm2", """                if: size = 1U && word[0] = 'G'
+                    return: LowerOut\\text_char_to_int\\put(out '@')
+""", """                if: size = 1U && word[0] = 'G'
+                    return: LowerOut\\text_char_to_int\\put(out '@')
+                if: size >= 3U && word[size - 3U] = 'l' && word[size - 2U] = 'm' && word[size - 1U] = 'x'
+                    at_signs :size_t 0U
+                    while: at_signs < size - 3U && word[at_signs] = '@'
+                        at_signs := at_signs + 1U
+                    if: at_signs = size - 3U
+                        if: at_signs != 0U && LowerOut\\text_bytes_count_to_int\\add(out word at_signs) != 0
+                            return: 1
+                        return: LowerOut\\text_word_to_int\\add(out "@KernelLmx")
+""")
+
 for name, text in texts.items():
     open(folder / name, "w", newline="").write(text)

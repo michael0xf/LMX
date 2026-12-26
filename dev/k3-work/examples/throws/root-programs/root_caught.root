@@ -1,0 +1,6 @@
+r :int 1
+r := Fail\attempt(0)
+catch:
+    Bad:
+        r := 5
+return: r

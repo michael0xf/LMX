@@ -1,0 +1,9 @@
+# a failure of a call of the root, caught there; the call succeeds: 7
+Fail:
+    value :int
+    return: int
+    attempt:
+        throws: Bad
+        if: value = 0
+            throw: Bad()
+        return: value

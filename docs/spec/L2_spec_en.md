@@ -303,7 +303,7 @@ equals length, but it remains dynamic. Fixed Arrays do not obtain synthetic capa
 from length. Rank/axis constraints belong to shared TYPE; reserve and access/lifetime
 context belong to the instance and do not create a reserve-specific TYPE.
 
-`A := B` copies elements into A's storage. L3 and interpreted L2 check the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission first; compiled L2 checks the length too, and the check has to be cheap. The necessary right-side values are retained before the first write. The destination's header, parent, and TypeRef remain in place. Passing the Array itself by reference uses a pointer.
+`A := B` copies elements into A's storage. L3 and interpreted L2 check the [rule of lengths](ARRAY_STORAGE.en.md#array-lengths) and element admission first; compiled L2 checks the length too, and the check has to be cheap. The necessary right-side values are retained before the first write. The destination's header, parent, and TypeRef remain in place. Passing the Array itself by reference uses a pointer. Only primitives lie in a record by value.
 
 A pointer supports its target's admitted operations. Assignment obtains the right side once, then uses its actual type to determine the action. A pointer value assigns the pointer; a number is treated as an address. Bare `@` admits every numeric address. In L3 and interpreted L2 a typed pointer checks the target through conversions and `satisfies`; native L2 stores the address as it is. The target TypeRef is stored before its value at a stable address.
 
@@ -348,7 +348,7 @@ The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, an
 <a id="thread"></a>
 ## 8. L3 Thread
 
-Not every Message runs. A running Thread is allocated from the outset as `LmxThread` with `LmxMsg` as its first member by value. The Thread address equals this prefix address; tail access requires exact Thread classification. A standalone `LmxMsg` cannot become a Thread in place.
+Not every Message runs. A running Thread is allocated from the outset as `LmxThread`, whose first fields are those of `LmxMsg`, in the same order. The Thread address equals the address of this prefix; tail access requires exact Thread classification. A standalone `LmxMsg` cannot become a Thread in place.
 
 Direct children live in the sole child collection held by `Thread.children`, using the common
 variable-sized Array storage mechanism. This is Thread state, not a `message.graph` field. `Thread.parent` belongs to the Message hierarchy and does not modify `Lmx.parent`. Competing workers may not execute one Thread identity.

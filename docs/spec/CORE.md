@@ -63,7 +63,7 @@ The kernel builds itself, with generations 2 and 3 equal; this alone does not pr
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
 | 7 | **Sizes come from counts.** Fields, formals, methods, paths and depths have no fixed limit. The number of axes of an Array is [bounded by `size_t`](ARRAY_STORAGE.en.md#array-limits). | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
-| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
+| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
 The author's final check of 18 November 2026 states the same in five conditions. The parse is one. The graph is
 one and clean. An Lmx node is an array of void pointers whose `parent` and `length` follow from the source, with
@@ -233,7 +233,8 @@ nor the product: no former runtime or Python bootstrap was linked into generatio
 2 and 3. The bootstrap was removed on 22 December 2026 (the commit of the removal).
 
 The seed is the C snapshot of generation 2 and, beside it, the text of its graph, `lmx.lmx`: the binary compiled
-from the C reads that text at its start. It was restored on a clean tree that had neither `build/` nor the
+from the C reads that text at its start. The seed is no separate product, and no special tool makes it: it is the
+same C that the kernel generates from its sources, L2 through L1, carried to another platform. It was restored on a clean tree that had neither `build/` nor the
 bootstrap translator nor a product of the former line, and the self-build of `src/` was repeated from it; then
 the bootstrap translator and the former trees were removed. A clean clone starts from `seed/`.
 
@@ -326,7 +327,9 @@ Threads: the parser, the graph builder and the translator are standard L3 Thread
 printing text, and the table of the texts of names they use, belong to the system tools in their own L3
 Threads. The address-to-name relation of a graph lies in the arena that holds the graph. When an arena releases
 a record, the row that names it goes with it. The kernel itself is divided into
-actors, and no actor carries the whole kernel: each one holds only its own work. The kernel is written in the
+actors, and no actor carries the whole kernel: each one holds only its own work. The kernel is no part of the
+Thread of a program. The translator, the interpreter and the other parts are actors of their own, and a program
+creates as many actors as it needs; an actor of the kernel and an actor of a program are of one kind. The kernel is written in the
 multithreaded paradigm of actors so that no standard task later needs manual work with threads, and so that no actor
 becomes an independent application in which everything is its own: an actor uses what another actor owns through
 Message, or reads what is `independent: immutable`, and keeps no copy of it. Today calls are direct and native
@@ -766,8 +769,7 @@ first. The one that posts wakes the one that waits; the limit is there because a
 parent periodically and cannot sleep long. This belongs to the mail and is not a lock. A Thread whose box is not empty
 does not sleep between its turns. The author's words of 23 December 2026, «Если есть ход с выигрышем -- делайте именно
 их» ([the page](../../LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md)), replace the short sleep without waking of
-[17 December](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md). The kernel still looks and sleeps a
-millisecond until the wait is built.
+[17 December](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md).
 
 *Sources of this paragraph.* The cell is the source book's `handoff_safe`
 (`provenance/semantics-sources/l1.txt`, `struct LmxMsg`; the book records that the author confirmed the flag on

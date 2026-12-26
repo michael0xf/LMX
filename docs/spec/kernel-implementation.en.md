@@ -140,6 +140,12 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
+The number of C functions made from one LMX method is not limited: the translator makes as many as the translation needs.
+
+A table is ordinary LMX. The common parser reads it, and code walks the finished graph; there is no parser for tables.
+
+The builder computes a static address and stores it as an ordinary pointer record, under four conditions. Every step of the reference is static: a name of the lexical tree, the leading `\`, a literal index. Names are resolved by the one method that the translator asks too. A target declared later in the text is completed at the end of the construction, before any code runs. The result is an ordinary pointer record, so copying, `merge`, transfer between arenas and `sys.toLmx` treat it as one written at run time. A reference with a step that depends on a runtime value stays as written and is computed in the frame.
+
 The builder links records to type descriptions and fills the finished primitive values. The translator and interpreter receive one graph. During a build the interpreter runs mandatory `test` checks after L1/C preparation and before machine compilation. [Type preparation and folding](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete).
 
 The translator resolves names, applies modifiers and checks known requirements. Compiled L2 operates on addresses, offsets and ready values. Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. It performs no modifier handling or automatic checks. For `const: a :int 5` the translator can substitute `5` directly in a computation. Reading `a` or its `const` modifier from the graph is unnecessary.
@@ -153,7 +159,8 @@ the graph without parsing LMX. The tool repeats the graph it is given, whole and
 start of a binary. It is kept for the start of the kernel's own binary, which is to build its whole graph by this code
 once the class of that size translates. Until then the kernel starts as every program does: the text of its graph, which
 the tool of the build writes beside the C under the product's name with the ending `.lmx`, is read by the parser once,
-before its native code runs. A program has one graph in memory, whole: no part of it, and no second one. A graph built by
+before its native code runs. This does not depend on the interpreter: work with the graph is a base of the language, and
+a compiled program has it with no interpreter present. A program has one graph in memory, whole: no part of it, and no second one. A graph built by
 the tool's code differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
 and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`. An ordinary
 program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or

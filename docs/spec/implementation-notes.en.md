@@ -707,7 +707,7 @@ allocating nothing. It does not manufacture capacity for a fixed Array.
 The [TypeRef revision](TYPE_REFERENCES.md#type-reference) is the current normative
 contract; old witnesses below do not establish its implementation.
 
-`LmxThread` embeds `LmxMsg message` by value as its first field; a
+`LmxThread` begins with the fields of `LmxMsg`, in the same order; a
 plain `LmxMsg` does not expose the Thread tail. The sole child List,
 arena ownership, and close follow the common Thread path. Historical
 fixed root slots, `LmxLink`, a second child registry, and `settings`

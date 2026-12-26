@@ -123,7 +123,7 @@ Lmx with fixed or dynamic typed storage according to their complete TYPE; separa
 <a id="thread"></a>
 ## 9. L3 Thread
 
-`LmxThread` contains `LmxMsg` as its first member by value, so the Thread address equals the Message-prefix address. Tail access requires exact Thread classification. `Thread.children` holds one List of direct children outside the source graph. See [L2 §8](L2_spec_en.md#thread).
+`LmxThread` begins with the fields of `LmxMsg`, in the same order, so the Thread address equals the Message-prefix address. Tail access requires exact Thread classification. `Thread.children` holds one List of direct children outside the source graph. See [L2 §8](L2_spec_en.md#thread).
 
 <a id="root-close"></a>
 ### 9.1. R0

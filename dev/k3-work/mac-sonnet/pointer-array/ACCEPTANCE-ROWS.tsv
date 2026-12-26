@@ -1,0 +1,2 @@
+array_of_array_pointers	array_of_array_pointers.lm2	ArrayOfArrayPointers\run	0	Arrays of pointers to Arrays: empty, of a count, one element pointed at a text
+interpreter_array_of_array_pointers	interpreter_array_of_array_pointers.lm2	InterpreterArrayOfArrayPointers\run	0	the empty and counted ones in the interpreter

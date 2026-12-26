@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# AN ELEMENT THAT IS A POINTER TO AN ARRAY (LMX_grammar :913; books s2113/01a): an empty Array, one of a count, one of a count whose inner axis has a
+# size. 0 where all is so, the number of the check otherwise
+ArrayOfArrayPointers:
+    return: int
+    run:
+        fields :[]@[]char []
+        two :[2]@[]char
+        sized :[3]@[2]int
+        if: length(fields) != 0U
+            return: 1
+        if: length(two) != 2U
+            return: 2
+        if: length(sized) != 3U
+            return: 3
+        word :[]char "ab"
+        two[1] := @word
+        if: length(two[1]@) != 2U
+            return: 4
+        return: 0
+end: ArrayOfArrayPointers

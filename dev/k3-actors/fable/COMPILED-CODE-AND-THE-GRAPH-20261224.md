@@ -1641,3 +1641,46 @@ So my wording was too fixed. Made exact (D, mine, from the book and conversion_t
 - what the kernel has today: rows «admitted / forbidden»; the receiver of a row (a converter of the program) «is
   not authored yet» (conversion_table.lm2 :6-7). The find calls it when it exists.
 Slices 5 and 6 are amended so; the book's paragraph names the actor's table.
+
+## A kept find: one set of conditions for compiled code and for the interpreter (26 Dec; speed and Opus; D, mine; read, nothing run)
+
+In main: 0519c44c55 — the paragraph of 9.1.4 with the actor's conversion table, the journal, item 37.
+speed counted on the LM3 docs check (222): 13.6 million searches of a bare name (`Interpreter
+state_name_to_ref_ref\visible`: the frames up the chain, their links, `joining`; then the graph above) for 532
+different pairs (group of the running frame, name). Read by me: interpreter.lm2 :78-95 (`frame_name_to_ref_ref\
+place` asks `Names\arena_slot\lookup` for EVERY used place of every frame on the way) and :397-420.
+
+**A kept find** is the remembered answer of a search by name, used again without the search.
+
+1. WHERE. In the run state only: hidden places of the activation in compiled code; the interpreter's own record of
+   the run for the interpreter. Never in the graph, never in anything `sys.toLmx` writes; it ends with the run
+   state, and no meaning of a program may rest on it (the author, 25 December: the frame and the graph, no third).
+2. THE ONE RULE. It may cost a search; it never gives another answer than the search would. So it is USED only
+   after a proof by addresses of two things, and a failed proof is a search:
+   (a) the kept cell is still the answer: the same container, and the cell at the kept position still carries the
+       wanted name (the address of its name equals the address of the name);
+   (b) nothing nearer answers now: no container that the search passes before the kept one holds the name.
+3. WHAT IS LICENSED NOT TO BE SEEN, and only this: an edit of a Structure of the GRAPH between two uses, by compiled
+   code — the book, 9.1.3 «The address mapping refers to particular fields. It does not track graph changes», and
+   17.5 on native entries after an edit. Frames have no such sentence: the interpreter knows its frames exactly, and
+   a kept find in them is exact. For the levels of the graph the interpreter keeps what section 47 of WALK-NOTES
+   ruled (the levels' cells compared as addresses; an edit by machine code inside a turn may show at the next).
+4. THE TWO CASES ARE THIS ONE RULE:
+   - compiled, a step by name into a Structure known at run: one container, the Structure; nothing nearer, so (b) is
+     empty; (a) is «the same Structure», one comparison of its address, with the licence of 3 for its cells.
+   - the interpreter, a bare name: the containers are the frames from the running one up to the one that answered,
+     then the levels of the graph. (a): the frame k steps up is of the same group as when found, and its place at
+     the kept NUMBER (a number, not an address: the storage moves) carries the name. (b): each nearer frame is
+     proved not to hold the name without walking its places.
+5. WHAT MOVES AN ANSWER — each must fail the proof, not be «unlikely» (speed's list and mine): a declaration run
+   later in a nearer frame or block; a block left and its places cut; a place of a nearer frame that takes another
+   name (a rename; a record of another name put into its slot, since a name goes with the record); a link bound in
+   a nearer frame (`context:`); a place joined by a held declaration (`joining`); for the graph part, a cell
+   replaced or added in a nearer level, a parent changed. `(i)name` and members of a group keep their own roads and
+   are not kept.
+6. A SHAPE FOR (b), his to judge: each frame holds one word of bits taken from the ADDRESSES of the names it holds
+   (places and links), set when a name comes into the frame and made again when its places are cut or renamed. A
+   clear bit proves that the frame does not hold the name; a set bit is a search. No epoch and nothing to
+   invalidate: the proof reads what is there now.
+7. THE PROOF OWED before it is the only road: the full search deciding and the kept find beside it over the whole
+   acceptance and the LM3 docs check, 0 different answers; a row for each line of 5; the seconds before and after.

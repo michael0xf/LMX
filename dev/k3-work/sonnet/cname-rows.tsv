@@ -6,3 +6,4 @@ cname_data_first	../programs/cname_data_first.lm2	Probe\run	44	(0)name is the DA
 cname_data_before	../programs/cname_data_before.lm2	Probe\run	49	before the local the bare name is the DATA value; (1)name the local
 cname_data_sibling	../programs/cname_data_sibling.lm2	Probe\run	4	a call of a method of the group passes the DATA value, not the local
 cname_block_hides	../programs/cname_block_hides.lm2	Probe\run	0	a block declares a name again: the inner place hides the outer one (s0387)
+cname_data_times	../programs/cname_data_times.lm2	Probe\run	0	(1)x is the local, (0)x the input of the same method (found by cloud-fable-3, semantics :904)

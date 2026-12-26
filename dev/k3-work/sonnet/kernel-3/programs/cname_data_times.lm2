@@ -1,0 +1,10 @@
+Model:
+    x :int 3
+    return: int
+    read:
+        x :int 41
+        return: (1)x - (0)x - 38
+Probe:
+    return: int
+    run:
+        return: Model\read()

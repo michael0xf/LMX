@@ -58,6 +58,35 @@ def check(exe, scratch):
         print('PASS R6 history pages, authors, times, byte counts, restore and restart')
 
 
+def large(exe, scratch):
+    """The combined deltas exceed a vault row, single statements still fit."""
+    keys, data = scratch / 'keys', scratch / 'data'
+    if os.name != 'nt':
+        for folder in (keys, data):
+            folder.mkdir(mode=0o700)
+    journal = dict(LMX_TREE_JOURNAL_KEYS=str(keys), LMX_TREE_JOURNAL_DATA=str(data),
+                   LMX_TREE_COMPACT='8')
+    run([exe], env=dict(system_env(), LMX_TREE_MODE='journal-init', **journal),
+        check=True, timeout=30)
+    original = 'a :[]char "' + 'x' * 4000 + '"'
+    text = original
+    with session(exe, **journal) as s:
+        s.create(text, page_bytes=8192)
+        for rev in range(72):
+            before, after = ('x', 'y') if rev % 2 == 0 else ('y', 'x')
+            saved = s.edit('alice', rev, text, before * 4000, after * 4000)
+            text = text.replace(before * 4000, after * 4000)
+            same(saved, text, rev + 1)
+    with session(exe, **journal) as r:
+        r.serial, r.cursors = s.serial, s.cursors
+        r.verify(original, 72)
+        assert r.editor('bob', 'version', revision=1)['text'] == original.replace('x', 'y')
+        assert r.editor('alice', 'version', revision=0)['text'] == original
+        print('PASS history larger than one checkpoint row survives restart')
+
+
 if __name__ == '__main__':
     with TemporaryDirectory() as temp:
         check(tree(), Path(temp))
+    with TemporaryDirectory() as temp:
+        large(tree(), Path(temp))

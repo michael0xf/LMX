@@ -56,6 +56,13 @@ MixReader:
                 if: MixPresence.active\test(doc h since) && (MixAccess.ticket\mask(doc h\peer) & 1) != 0 && c.strcmp(MixPresence.display\name(h\peer) who) = 0
                     return: h\caret
                 h := h\older
+            readers :@c.cJSON (cast: (@c.cJSON) doc\readers)
+            if: readers != 0
+                item :@c.cJSON readers\child
+                while: item != 0
+                    if: MixWire.number\read(item "seen" 0) > since && (MixAccess.ticket\mask(doc item\string) & 1) != 0 && c.strcmp(MixPresence.display\name(item\string) who) = 0
+                        return: MixWire.number\read(item "caret" -1)
+                    item := item\next
             return: -1
     fragment:
         doc :@Doc

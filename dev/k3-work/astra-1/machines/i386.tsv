@@ -1,0 +1,1234 @@
+case	expected	first_i386	independent_check	temporary_probe	final_i386
+base	0	PASS	-	-	PASS
+physical	0	PASS	-	-	PASS
+names	0	PASS	-	-	PASS
+conversions	0	PASS	-	-	PASS
+lexer	0	PASS	-	-	PASS
+literal_typed	0	PASS	-	-	PASS
+p0_right_tail	0	PASS	-	-	PASS
+p0_square_terminal	0	PASS	-	-	PASS
+builder_pair	0	PASS	-	-	PASS
+parser_stream	0	PASS	-	-	PASS
+parser_set	0	PASS	-	-	PASS
+parser_service	0	PASS	-	-	PASS
+parser_parallel	0	PASS	-	-	PASS
+printer	0	PASS	-	-	PASS
+parser_random	0	PASS	-	-	PASS
+static_rules	0	PASS	-	-	PASS
+graph_tables	0	PASS	-	-	PASS
+arrays	0	PASS	-	-	PASS
+mark_byte	0	PASS	-	-	PASS
+places	0	PASS	-	-	PASS
+places_context	0	PASS	-	-	PASS
+places_graph	0	PASS	-	-	PASS
+mail	0	PASS	-	-	PASS
+memory	0	FAIL exit 12, expected 0	-	fill before checkpoint: 0	DIFF
+ownership	0	FAIL exit 20, expected 0	-	-R 1536M and step 4: 0	DIFF
+name_identity	0	PASS	-	-	PASS
+names_index	0	PASS	-	-	PASS
+child	0	PASS	-	-	PASS
+callback	0	PASS	-	-	PASS
+running_message	0	PASS	-	-	PASS
+thread_leave	0	PASS	-	-	PASS
+collect_current	0	PASS	-	-	PASS
+forms	0	PASS	-	-	PASS
+thread	0	PASS	-	-	PASS
+running	0	PASS	-	-	PASS
+executor	0	PASS	-	-	PASS
+watchdog_past	abort	PASS	-	-	PASS
+watchdog_deferred	0	PASS	-	-	PASS
+executor_mail	0	PASS	-	-	PASS
+deadline_expiry	abort	PASS	-	-	PASS
+l1_graph	0	PASS	-	-	PASS
+l1_text	0	PASS	-	-	PASS
+l1_state	0	PASS	-	-	PASS
+l1_emit_expr	0	PASS	-	-	PASS
+l1_emit_stmt	0	PASS	-	-	PASS
+l1_emit_decl	0	PASS	-	-	PASS
+l1_emit_header	0	PASS	-	-	PASS
+l1_receivers	0	PASS	-	-	PASS
+l1_emit_fn	0	PASS	-	-	PASS
+l1_platform	0	PASS	-	-	PASS
+l1_unit	0	PASS	-	-	PASS
+reader_check	0	PASS	-	-	PASS
+kernel_lines	0	PASS	-	-	PASS
+fold	0	PASS	-	-	PASS
+l1_two_routes	0	PASS	-	-	PASS
+definition_collision_check	0	PASS	-	-	PASS
+graph_tool_types	0	PASS	-	-	PASS
+walk_check	0	FAIL exit 5, expected 0	GCC i386 program 5	-	DIFF
+extents	0	FAIL exit 3, expected 0	GCC i386 program 3	-	DIFF
+skip_read	abort	PASS	-	-	PASS
+types_arenas	0	PASS	-	-	PASS
+test_uncalled	0	PASS	-	-	PASS
+test_expression	refused:15 test in CheckExpression\run	PASS	-	-	PASS
+test_unreadable	refused:15 test in CheckUnreadable\run	PASS	-	-	PASS
+test_data_group	0	PASS	-	-	PASS
+refused_two_values	refused:11 a single declaration has one value in RefusedTwo\run	PASS	-	-	PASS
+refused_return_values	refused:11 return: takes one value in RefusedReturn\run	PASS	-	-	PASS
+refused_call_scalar	refused:11 the name is no method and no place that holds one in RefusedCall\counted\take	PASS	-	-	PASS
+refused_index_scalar	refused:11 the item indexed is a scalar in RefusedIndex\run	PASS	-	-	PASS
+refused_type_names_nothing	refused:11 the TYPE of the place names nothing in RefusedType\run	PASS	-	-	PASS
+named_through	0	PASS	-	-	PASS
+deep_pointer	0	PASS	-	-	PASS
+refused_no_right	refused:11 the operation has no right operand in RefusedRight\run	PASS	-	-	PASS
+refused_no_left	refused:11 the operation has no left operand in RefusedLeft\run	PASS	-	-	PASS
+stored_no_operand	0	PASS	-	-	PASS
+absent_places	0	PASS	-	-	PASS
+absent_store	refused:11 the place has no value to be written in AbsentStore\run	PASS	-	-	PASS
+absent_step	refused:11 the place has no value to be written in AbsentStep\run	PASS	-	-	PASS
+c_words	0	PASS	-	-	PASS
+shape_input	0	PASS	-	-	PASS
+refused_no_left_statement	refused:11 the operation has no left operand in RefusedStatement\run	PASS	-	-	PASS
+pair	0	PASS	-	-	PASS
+pointer_model	0	PASS	-	-	PASS
+disabled_places	0	PASS	-	-	PASS
+occurrences	0	PASS	-	-	PASS
+doc_examples	0	PASS	-	-	PASS
+counted_calls	0	PASS	-	-	PASS
+struct_occurrence	0	PASS	-	-	PASS
+numbers_pairs	0	PASS	-	-	PASS
+pointer_return	0	PASS	-	-	PASS
+folded_field	0	PASS	-	-	PASS
+refused_eq	refused:9 `==` is no operator of LMX	PASS	-	-	PASS
+view_slots	0	PASS	-	-	PASS
+routed_actuals	0	PASS	-	-	PASS
+executor_close_deferred	0	PASS	-	-	PASS
+fold_random_gen	0	PASS	-	-	PASS
+fold_random	0	PASS	-	-	PASS
+float_midpoint	0	PASS	-	-	PASS
+conditional	0	PASS	-	-	PASS
+local_array_init	0	PASS	-	-	PASS
+postfix_update	0	PASS	-	-	PASS
+walk_random_gen	0	PASS	-	-	PASS
+walk_random_s1	0	PASS	-	-	PASS
+walk_random_s2	0	PASS	-	-	PASS
+walk_random_s3	0	PASS	-	-	PASS
+walk_random_c1	0	PASS	-	-	PASS
+walk_random_c2	0	PASS	-	-	PASS
+walk_random_c3	0	PASS	-	-	PASS
+walk_random_s1_negative_control	1	PASS	-	-	PASS
+walk_random_s2_negative_control	1	PASS	-	-	PASS
+walk_random_s3_negative_control	1	PASS	-	-	PASS
+walk_random_c1_negative_control	1	PASS	-	-	PASS
+walk_random_c2_negative_control	1	PASS	-	-	PASS
+walk_random_c3_negative_control	1	PASS	-	-	PASS
+walk_random_s1_branch_control	1	PASS	-	-	PASS
+walk_random_s2_branch_control	1	PASS	-	-	PASS
+walk_random_s3_branch_control	1	PASS	-	-	PASS
+walk_random_c1_branch_control	1	PASS	-	-	PASS
+walk_random_c2_branch_control	1	PASS	-	-	PASS
+walk_random_c3_branch_control	1	PASS	-	-	PASS
+pointer_field	0	PASS	-	-	PASS
+pointer_field_zero	0	PASS	-	-	PASS
+held_bytes	0	PASS	-	-	PASS
+float_printer	0	PASS	-	-	PASS
+walk_v3_hand9	0	PASS	-	-	PASS
+walk_v3_hand9_negative_control	1	PASS	-	-	PASS
+walk_v3_refused_p2_pointer	0	PASS	-	-	PASS
+walk_v3_p5_slots	0	PASS	-	-	PASS
+walk_v3_p5_slots_negative_control	1	PASS	-	-	PASS
+walk_v3_s1	0	PASS	-	-	PASS
+walk_v3_s1_negative_control	1	PASS	-	-	PASS
+walk_v3_s2	0	PASS	-	-	PASS
+walk_v3_s2_negative_control	1	PASS	-	-	PASS
+walk_v3_s3	0	PASS	-	-	PASS
+walk_v3_s3_negative_control	1	PASS	-	-	PASS
+walk_random_gen3	0	PASS	-	-	PASS
+routed_places	0	PASS	-	-	PASS
+zeroed_object	0	PASS	-	-	PASS
+data_rows	0	PASS	-	-	PASS
+pointer_deref_field	0	PASS	-	-	PASS
+interpreter_check	0	FAIL exit 1, expected 0	GCC i386 program 1	-	DIFF
+walk_v3_p1_explicit	0	PASS	-	-	PASS
+walk_v3_p1_explicit_negative_control	1	PASS	-	-	PASS
+holder_field	0	PASS	-	-	PASS
+signed_numbers	0	PASS	-	-	PASS
+modified_name	0	PASS	-	-	PASS
+step_names_modifier	0	PASS	-	-	PASS
+modified_row_direct	0	PASS	-	-	PASS
+immutable_read	0	PASS	-	-	PASS
+refused_test_zero	refused:16 the check of the build positive returned 0: the build stops	PASS	-	-	PASS
+refused_test_no_input	refused:17 more arguments than the method has inputs	PASS	-	-	PASS
+returned_cell	0	PASS	-	-	PASS
+test_in_data	3	PASS	-	-	PASS
+collision_assertions	0	PASS	-	-	PASS
+deliver_letter	0	PASS	-	-	PASS
+enter_array_probe	0	PASS	-	-	PASS
+enter_probe	0	PASS	-	-	PASS
+losses_return_element	0	PASS	-	-	PASS
+losses	0	PASS	-	-	PASS
+recipe	0	PASS	-	-	PASS
+squares	0	PASS	-	-	PASS
+thread_methods	0	PASS	-	-	PASS
+repair_graph	0	PASS	-	-	PASS
+terra_arena_page_index	0	PASS	-	-	PASS
+returned_local	0	PASS	-	-	PASS
+losses_return_local	0	PASS	-	-	PASS
+losses_return_input	0	PASS	-	-	PASS
+refused_test_of_requirement	refused:16 the check of the build positive returned 0: the build stops	PASS	-	-	PASS
+stack_left	0	FAIL exit 3, expected 0	GCC i386 program 3	TinyCC: 560 bytes for 20 calls	DIFF
+returned_value	0	PASS	-	-	PASS
+losses_return_expression	0	PASS	-	-	PASS
+losses_return_local_array	0	PASS	-	-	PASS
+platform_file	0	PASS	-	-	PASS
+interpreter_random_s1	0	PASS	-	-	PASS
+interpreter_random_s2	0	PASS	-	-	PASS
+interpreter_random_s3	0	PASS	-	-	PASS
+losses_type_groups	0	PASS	-	-	PASS
+layout_scalar	0	PASS	-	-	PASS
+layout_scalar_wrong	cc:refused	PASS	-	-	PASS
+path_store	0	PASS	-	-	PASS
+walk_v3_p1_decl_paren	0	PASS	-	-	PASS
+walk_v3_p1_decl_paren_negative_control	1	PASS	-	-	PASS
+path_into_literals	0	PASS	-	-	PASS
+path_group_address	0	PASS	-	-	PASS
+return_of_address	0	PASS	-	-	PASS
+signs_table	0	PASS	-	-	PASS
+array_of_model_pointers	0	PASS	-	-	PASS
+array_of_structures	0	PASS	-	-	PASS
+prefix_address_path	0	PASS	-	-	PASS
+climbed_parent	0	PASS	-	-	PASS
+writer_marks	0	PASS	-	-	PASS
+family_types	0	PASS	-	-	PASS
+family_types_control	1	PASS	-	-	PASS
+layout_alias	0	PASS	-	-	PASS
+branch_copy	0	PASS	-	-	PASS
+test_of_requirement	3	REFUSED the tool's exit 139: qemu: uncaught target signal 11 (Segmentation fault) - core dumped	Tool 0, program 3	-	PASS
+pointer_part	0	PASS	-	-	PASS
+splice_check	0	PASS	-	-	PASS
+nested_same_name	0	PASS	-	-	PASS
+element_copy	0	PASS	-	-	PASS
+int_family	0	PASS	-	-	PASS
+int_control	1	PASS	-	-	PASS
+pointer_family	0	PASS	-	-	PASS
+pointer_control	1	PASS	-	-	PASS
+double_family	0	PASS	-	-	PASS
+double_control	1	PASS	-	-	PASS
+int_pow	0	PASS	-	-	PASS
+element_list	0	PASS	-	-	PASS
+join_index	0	PASS	-	-	PASS
+copy_address	0	PASS	-	-	PASS
+index_paths	0	PASS	-	-	PASS
+array_assign	0	PASS	-	-	PASS
+graph_copy_bytes	two:graph_copy_run.lm2:GraphCopyRun\run:0	FAIL the first build's program exit 1	GCC i386 program 1	integer only: 4294967297 becomes 1	DIFF
+computed_default	0	PASS	-	-	PASS
+default_of_sibling	0	PASS	-	-	PASS
+arrays_family	0	PASS	-	-	PASS
+arrays_control	1	PASS	-	-	PASS
+arrays_growth_int_m07	refused:11 the sys operations are not written in this slice	PASS	-	-	PASS
+arrays_growth_pointer_m14	refused:11 the sys operations are not written in this slice	PASS	-	-	PASS
+arrays_growth_structure_m20	refused:11 the sys operations are not written in this slice	PASS	-	-	PASS
+prototype_result	0	PASS	-	-	PASS
+thread_stack	0	PASS	-	-	PASS
+start_by_path	path:0	PASS	PATH, argv[0]=lmx, exit 0	-	PASS
+service_text	0	PASS	-	-	PASS
+control_calls_family	0	PASS	-	-	PASS
+control_calls_control	1	PASS	-	-	PASS
+char_array_text	0	PASS	-	-	PASS
+control_calls_c23	0	PASS	-	-	PASS
+control_calls_c24	0	PASS	-	-	PASS
+context_input	0	PASS	-	-	PASS
+target_branches	0	PASS	-	-	PASS
+registry_mixed	refused:15 a registry that holds a method beside a declaration line in immutable\prototype	PASS	-	-	PASS
+implicit_declaration	cc:refused	PASS	-	-	PASS
+unread_default	0	PASS	-	-	PASS
+cast_places	0	PASS	-	-	PASS
+lexical_path	0	PASS	-	-	PASS
+choose_type	0	PASS	-	-	PASS
+fold_bases	0	PASS	-	-	PASS
+left_out_unread	0	PASS	-	-	PASS
+array_declared_from_array	0	PASS	-	-	PASS
+signature_aliases	0	PASS	-	-	PASS
+end_without_value	0	PASS	-	-	PASS
+left_out_from_frame	0	PASS	-	-	PASS
+group_assign	0	PASS	-	-	PASS
+group_structure	0	PASS	-	-	PASS
+type_of_name	0	PASS	-	-	PASS
+number_to_pointer	0	PASS	-	-	PASS
+sized_literals	0	PASS	-	-	PASS
+lmx_places	0	PASS	-	-	PASS
+group_pointer	0	PASS	-	-	PASS
+throws_depth	0	PASS	-	-	PASS
+throws_depth_control	0	PASS	-	-	PASS
+throws_propagate	0	PASS	-	-	PASS
+throws_propagate_control	0	PASS	-	-	PASS
+catch_after_call	0	PASS	-	-	PASS
+catch_after_call_control	0	PASS	-	-	PASS
+catch_before_call	0	PASS	-	-	PASS
+catch_before_call_control	0	PASS	-	-	PASS
+catch_break	0	PASS	-	-	PASS
+catch_break_control	0	PASS	-	-	PASS
+catch_nested_blocks	0	PASS	-	-	PASS
+catch_nested_blocks_control	0	PASS	-	-	PASS
+catch_rethrow	0	PASS	-	-	PASS
+catch_rethrow_control	0	PASS	-	-	PASS
+context_type_block	0	PASS	-	-	PASS
+number_in_record	0	PASS	-	-	PASS
+unset_then_written	0	PASS	-	-	PASS
+conversion_rule	0	PASS	-	-	PASS
+group_occurrence	0	PASS	-	-	PASS
+group_occurrence_written	0	PASS	-	-	PASS
+fold_quotient	0	PASS	-	-	PASS
+long_numerals	0	PASS	-	-	PASS
+throws_value	0	PASS	-	-	PASS
+throws_value_control	0	PASS	-	-	PASS
+throws_value_taken	0	PASS	-	-	PASS
+throws_value_taken_control	0	PASS	-	-	PASS
+throws_value_two	0	PASS	-	-	PASS
+throws_value_two_control	0	PASS	-	-	PASS
+throws_value_before_exit	0	PASS	-	-	PASS
+throws_value_before_exit_control	0	PASS	-	-	PASS
+throws_value_depth	0	PASS	-	-	PASS
+throws_value_depth_control	0	PASS	-	-	PASS
+throws_value_rethrow	0	PASS	-	-	PASS
+throws_value_rethrow_control	0	PASS	-	-	PASS
+throws_value_shared	0	PASS	-	-	PASS
+throws_value_shared_control	0	PASS	-	-	PASS
+throws_value_rethrow_nested	0	PASS	-	-	PASS
+throws_value_rethrow_control_nested	0	PASS	-	-	PASS
+throws_values	0	PASS	-	-	PASS
+c_type_result	0	PASS	-	-	PASS
+unset_shadowed	0	PASS	-	-	PASS
+builder_continue	0	PASS	-	-	PASS
+throws_in_sum	0	PASS	-	-	PASS
+throws_in_sum_control	0	PASS	-	-	PASS
+throws_in_argument	0	PASS	-	-	PASS
+throws_in_argument_control	0	PASS	-	-	PASS
+throws_in_two	0	PASS	-	-	PASS
+throws_in_two_control	0	PASS	-	-	PASS
+throws_in_condition	0	PASS	-	-	PASS
+throws_in_condition_control	0	PASS	-	-	PASS
+call_result	0	PASS	-	-	PASS
+call_result_more	0	PASS	-	-	PASS
+context_type	0	PASS	-	-	PASS
+array_input	0	PASS	-	-	PASS
+group_arrays	0	PASS	-	-	PASS
+group_arrays_mixed	0	PASS	-	-	PASS
+throws_chain	0	PASS	-	-	PASS
+test_in_code	3	PASS	-	-	PASS
+refused_test_in_code	refused:16 the check of the build positive returned 0: the build stops	PASS	-	-	PASS
+refused_test_throws	refused:16 the check of the build positive threw Halt: the build stops	PASS	-	-	PASS
+test_unknown_candidate	3	PASS	-	-	PASS
+refused_test_returns_two	refused:16 the check of the build positive returned 2: the build stops	PASS	-	-	PASS
+refused_test_returns_minus	refused:16 the check of the build positive returned -1: the build stops	PASS	-	-	PASS
+refused_test_requirement_two	refused:16 the check of the build positive returned 2: the build stops	PASS	-	-	PASS
+refused_test_requirement_minus	refused:16 the check of the build positive returned -1: the build stops	PASS	-	-	PASS
+refused_test_second	refused:16 the check of the build second returned 2: the build stops	PASS	-	-	PASS
+array_resized	0	PASS	-	-	PASS
+array_flat_six	0	PASS	-	-	PASS
+array_run_length_same	0	PASS	-	-	PASS
+array_run_length_short	134	PASS	-	-	PASS
+array_grown	0	PASS	-	-	PASS
+group_elements	0	PASS	-	-	PASS
+array_shape_parted	0	PASS	-	-	PASS
+group_run_length	134	PASS	-	-	PASS
+array_result	0	PASS	-	-	PASS
+unset_void_written	0	PASS	-	-	PASS
+unset_locals_63	0	PASS	-	-	PASS
+unset_locals_64	0	PASS	-	-	PASS
+unset_locals_65	0	PASS	-	-	PASS
+unset_locals_96	0	PASS	-	-	PASS
+refused_test_override	refused:16 the check of the build positive returned 0: the build stops	PASS	-	-	PASS
+test_override_rev	3	PASS	-	-	PASS
+refused_test_two_calls	refused:16 the check of the build positive returned 0: the build stops	PASS	-	-	PASS
+valued_path_read	0	PASS	-	-	PASS
+endturn_deep	0	PASS	-	-	PASS
+endturn_past_catch	0	PASS	-	-	PASS
+endturn_not_reached	9	PASS	-	-	PASS
+array_other_type	0	PASS	-	-	PASS
+running_endless	0	PASS	-	-	PASS
+running_continue	0	PASS	-	-	PASS
+running_nested	0	PASS	-	-	PASS
+running_operation	0	PASS	-	-	PASS
+running_answer	0	PASS	-	-	PASS
+array_fill	0	PASS	-	-	PASS
+array_block_copy	0	PASS	-	-	PASS
+mail_admit_ends	0	PASS	-	-	PASS
+mail_admit_posts	0	PASS	-	-	PASS
+mail_admit_takes	0	PASS	-	-	PASS
+mail_admit_skips	0	PASS	-	-	PASS
+turn_lent	0	PASS	-	-	PASS
+translate_asked	0	PASS	-	-	PASS
+array_longlong_from_long	0	PASS	-	-	PASS
+group_pointer_takes_array	0	PASS	-	-	PASS
+choose_uint_or_ulong	0	PASS	-	-	PASS
+platforms_same	0	FAIL exit 5, expected 0	GCC i386 program 5	8-byte size_t in three target profiles: 0	DIFF
+refused_pointer_long	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in RefusedPointerLong\run	PASS	-	-	PASS
+omitted_under_shadow	0	PASS	-	-	PASS
+turn_lent_root	0	PASS	-	-	PASS
+platforms_operation	0	FAIL exit 2, expected 0	GCC i386 program 2	8-byte size_t in three target profiles: 0	DIFF
+choose_operation	0	PASS	-	-	PASS
+refused_choose_operation	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	PASS	-	-	PASS
+refused_automatic_operation	refused:11 an input of the automatic TYPE in RefusedAutomaticOperation\run	PASS	-	-	PASS
+dl_07_dyn_longer	0	PASS	-	-	PASS
+dl_08_dyn_shorter	0	PASS	-	-	PASS
+dl_09_dyn_empty	0	PASS	-	-	PASS
+dl_10_2d_open_six	0	PASS	-	-	PASS
+dl_13_2d_flat_six	0	PASS	-	-	PASS
+in_08_2d_flat_six	0	PASS	-	-	PASS
+in_15_open_2d_from_six	0	PASS	-	-	PASS
+dl_12_2d_same	0	PASS	-	-	PASS
+dl_17_dyn_assign_two	0	PASS	-	-	PASS
+dl_18_dyn_assign_five	0	PASS	-	-	PASS
+in_07_2d_same	0	PASS	-	-	PASS
+decimal_sum	refused:11 the library of this method is not among the components of the build (packages: number) in NumbersDecimalSum\check\run	PASS	-	-	PASS
+array_list_self	0	PASS	-	-	PASS
+sljit_int	0	FAIL exit 134, expected 0	GCC i386 program 134	address via R1: 0	DIFF
+nested_whole	0	PASS	-	-	PASS
+door_text	0	PASS	-	-	PASS
+platforms_asked	0	PASS	-	-	PASS
+const_table_call	0	PASS	-	-	PASS
+const_table_refused	15	PASS	-	-	PASS
+const_table_sum	0	PASS	-	-	PASS
+refused_rows_a	0	PASS	-	-	PASS
+refused_rows_b	0	PASS	-	-	PASS
+refused_rows_c	0	PASS	-	-	PASS
+refused_rows_d	0	PASS	-	-	PASS
+refused_rows_e	0	PASS	-	-	PASS
+refused_rows_f	0	PASS	-	-	PASS
+refused_rows_g	0	PASS	-	-	PASS
+native_row	0	PASS	-	-	PASS
+axes_63_declared	0	REFUSED the tool's exit 11: an Array has more axes than a size can count: at most sizeof(size_t) * CHAR_BIT - 1 0	Tool 11	-	DIFF
+axes_64_declared	refused:11 an Array has more axes than a size can count in LimAxes64\run	PASS	-	-	PASS
+overflow_declared	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverflow\run	FAIL the tool's exit 0, expected a refusal 11	Tool 0, program 0	-	DIFF
+zero_last_declared	0	PASS	-	-	PASS
+zero_first_declared	0	PASS	-	-	PASS
+at_limit_declared	134	REFUSED the tool's exit 11: the written extents of an Array multiply to more elements than a size can count 0	Tool 11	-	DIFF
+over_limit_declared	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverLimit\run	PASS	-	-	PASS
+zero_last_value	0	PASS	-	-	PASS
+zero_first_value	0	PASS	-	-	PASS
+b4_array_input_emitter	0	PASS	-	-	PASS
+c4_unit_reader_refused	0	PASS	-	-	PASS
+conversion_memory	0	PASS	-	-	PASS
+orphan_carry	0	PASS	-	-	PASS
+orphan_print_after_adopt	0	PASS	-	-	PASS
+p6_address_dump	0	PASS	-	-	PASS
+immutable_frame_copy	83	PASS	-	-	PASS
+group_fill	0	PASS	-	-	PASS
+nested_count	refused:11 the two Structures have different numbers of fields in NestedCount\run	PASS	-	-	PASS
+mail_own_word	0	PASS	-	-	PASS
+root_turns_three	3	PASS	-	-	PASS
+success_write	0	PASS	-	-	PASS
+success_local	5	PASS	-	-	PASS
+door_input	0	PASS	-	-	PASS
+signature_inline	0	PASS	-	-	PASS
+exchange	0	PASS	-	-	PASS
+sys_thread	0	PASS	-	-	PASS
+sys_thread_two	7	PASS	-	-	PASS
+native_rows_check	0	PASS	requeued before first verdict	-	PASS
+bell	0	PASS	requeued before first verdict	-	PASS
+root_read	0	PASS	-	-	PASS
+root_write	0	PASS	requeued before first verdict	-	PASS
+root_hidden	0	PASS	-	-	PASS
+keep_count	3	PASS	requeued before first verdict	-	PASS
+keep_bare	1	PASS	-	-	PASS
+book_e105	0	PASS	-	-	PASS
+post_form	0	PASS	-	-	PASS
+throws_copy_operator	21	PASS	-	-	PASS
+keep_outer	1	PASS	-	-	PASS
+array_literal	0	PASS	-	-	PASS
+signature_literal	0	PASS	-	-	PASS
+required_supplied	12	PASS	-	-	PASS
+required_missing	16	PASS	-	-	PASS
+exchange_loop	0	PASS	-	-	PASS
+common_table	0	PASS	-	-	PASS
+refused_no_common_type	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	PASS	-	-	PASS
+root_once	0	PASS	-	-	PASS
+root_slot	0	PASS	-	-	PASS
+two_threads	0	PASS	-	-	PASS
+post_refused	refused:11 answer: leads to a method that is not there in PostRefused\run	PASS	-	-	PASS
+sljit_wide	0	FAIL exit 134, expected 0	TinyCC i386 program 134	address via R1: 0	DIFF
+shared_ref_5	0	PASS	-	-	PASS
+include_inside	0	PASS	-	-	PASS
+include_unreached	0	PASS	-	-	PASS
+own_service	0	PASS	-	-	PASS
+root_service	8	PASS	-	-	PASS
+own_thread	0	PASS	-	-	PASS
+post_named	0	PASS	-	-	PASS
+dot_call	0	PASS	-	-	PASS
+native_rows_call	0	PASS	-	-	PASS
+block_defaults	0	PASS	-	-	PASS
+dot_own_thread	0	PASS	-	-	PASS
+post_values	0	PASS	-	-	PASS
+post_address_refused	refused:11 an address of this Thread is nothing in another in PostAddress\turn	PASS	-	-	PASS
+shared_ref_1	0	PASS	-	-	PASS
+shared_ref_2	0	PASS	-	-	PASS
+shared_ref_3	0	PASS	-	-	PASS
+array_literal_call_and	refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run	PASS	-	-	PASS
+array_literal_call_loop	refused:15 an Array actual that is no named Array in ArrayLiteralCallLoop\run	PASS	-	-	PASS
+type_of_array	0	PASS	-	-	PASS
+platform_names	0	PASS	-	-	PASS
+book_e067	0	PASS	-	-	PASS
+book_g023	0	PASS	-	-	PASS
+root_int_block	0	PASS	-	-	PASS
+dot_import	0	PASS	-	-	PASS
+root_int_write	0	PASS	-	-	PASS
+post_undelivered	0	PASS	-	-	PASS
+post_result	0	PASS	-	-	PASS
+post_catch	0	PASS	-	-	PASS
+shared_ref_4	0	PASS	-	-	PASS
+root_call	0	PASS	-	-	PASS
+root_call_write	refused:15	PASS	-	-	PASS
+post_graphs	0	PASS	-	-	PASS
+book_e085	0	PASS	-	-	PASS
+book_e087	0	PASS	-	-	PASS
+decimal_signs	0	PASS	-	-	PASS
+decimal_ops	0	PASS	-	-	PASS
+decimal_values	0	PASS	-	-	PASS
+decimal_compare	0	PASS	-	-	PASS
+power_check	0	PASS	-	-	PASS
+operator_branches	0	PASS	-	-	PASS
+root_dot_seven	7	PASS	-	-	PASS
+post_timeout	0	PASS	-	-	PASS
+root_kernel_name	0	PASS	-	-	PASS
+decimal_compare_signs	0	PASS	-	-	PASS
+group_return_not_written	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	PASS	-	-	PASS
+nil_not_written	0	PASS	-	-	PASS
+catalogue_calls_start	0	PASS	-	-	PASS
+rows_interpreted	0	PASS	-	-	PASS
+kw_dot	refused:11 the place is immutable: nothing writes it in KwDot\run	PASS	-	-	PASS
+kw_dot_compound	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	PASS	-	-	PASS
+kw_bare	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBare\run	PASS	-	-	PASS
+kw_bare_compound	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	PASS	-	-	PASS
+at_group_input	0	PASS	-	-	PASS
+lmx_field	0	PASS	-	-	PASS
+post_catch_values	0	PASS	-	-	PASS
+model_input	0	PASS	-	-	PASS
+hex_reader	0	PASS	-	-	PASS
+decimal_beside_int	0	PASS	-	-	PASS
+choose_kept_type	0	PASS	-	-	PASS
+sizeof_array	0	PASS	-	-	PASS
+piece_call	0	PASS	-	-	PASS
+dot_os_member	7	PASS	-	-	PASS
+book_example_103	0	PASS	-	-	PASS
+type_array_element	0	PASS	-	-	PASS
+type_array_formal	0	PASS	-	-	PASS
+type_body_reads	0	PASS	-	-	PASS
+type_formal_argument	0	PASS	-	-	PASS
+type_formal_condition	0	PASS	-	-	PASS
+type_formal_local	0	PASS	-	-	PASS
+type_return_and_named	0	PASS	-	-	PASS
+type_word_places	0	PASS	-	-	PASS
+post_actual_fails	0	PASS	-	-	PASS
+post_interpreted	0	PASS	-	-	PASS
+linear_grouping	0	PASS	-	-	PASS
+root_book_e072	0	PASS	-	-	PASS
+root_through	0	PASS	-	-	PASS
+type_word_names	0	PASS	-	-	PASS
+post_open_wait	0	PASS	-	-	PASS
+memory_returned	0	PASS	-	-	PASS
+local_decimal	0	PASS	-	-	PASS
+type_word_input	0	PASS	-	-	PASS
+path_through_root	0	PASS	-	-	PASS
+linear_own	0	PASS	-	-	PASS
+root_through_own	0	PASS	-	-	PASS
+post_several	0	PASS	-	-	PASS
+decimal_places	0	PASS	-	-	PASS
+decimal_place_refused	refused:11 a decimal is not taken by a place of the TYPE int in DecimalPlaceRefused\run	PASS	-	-	PASS
+decimal_case_array	0	PASS	-	-	PASS
+post_nine	0	PASS	-	-	PASS
+post_made_inside	0	PASS	-	-	PASS
+type_of_primitive	0	PASS	-	-	PASS
+root_lines	57	PASS	-	-	PASS
+root_loops	53	PASS	-	-	PASS
+root_locals	56	PASS	-	-	PASS
+root_arrays	24	PASS	-	-	PASS
+root_return	0	PASS	-	-	PASS
+root_turns	35	PASS	-	-	PASS
+root_for	7	PASS	-	-	PASS
+root_until	7	PASS	-	-	PASS
+decimal_from_int	0	PASS	-	-	PASS
+decimal_from_double_refused	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE d in DecimalFromDoubleRefused\run	PASS	-	-	PASS
+decimal_written_refused	refused:11 34 significant digits at most in DecimalWrittenRefused\run	PASS	-	-	PASS
+thread_names	0	PASS	-	-	PASS
+post_main	0	PASS	-	-	PASS
+post_main_fails	0	PASS	-	-	PASS
+decimal_int_sign	0	PASS	-	-	PASS
+power_signs	0	PASS	-	-	PASS
+bare_call	refused:11 the name is not declared Platform in BareCall\run	PASS	-	-	PASS
+bare_path	refused:11 the name is not declared Exchange in BarePath\run	PASS	-	-	PASS
+bare_type	refused:11 the TYPE of the place names nothing Exchange in BareType\run	PASS	-	-	PASS
+layout_import	0	PASS	-	-	PASS
+root_until_forms	0	PASS	-	-	PASS
+root_for_forms	0	PASS	-	-	PASS
+root_until_none	refused:11 until closes no block in RootNone\run	PASS	-	-	PASS
+root_until_call	refused:11 until closes no block bump in RootCall\run	PASS	-	-	PASS
+bare_thread_path	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	PASS	-	-	PASS
+power_fold	0	PASS	-	-	PASS
+power_fold_constants	0	PASS	-	-	PASS
+power_real	0	PASS	-	-	PASS
+root_until_fence	0	PASS	-	-	PASS
+root_until_method	0	PASS	-	-	PASS
+door_turns	0	PASS	-	-	PASS
+double_pow	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	PASS	-	-	PASS
+control_calls_c04	0	PASS	-	-	PASS
+control_calls_c20	0	PASS	-	-	PASS
+control_calls_c21	0	PASS	-	-	PASS
+decimal_bare_operands	0	PASS	-	-	PASS
+power_exponent_refused	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	PASS	-	-	PASS
+catalogue_text	0	PASS	-	-	PASS
+post_bare_number	0	PASS	-	-	PASS
+post_ends_native	0	PASS	-	-	PASS
+post_ends_turn	0	PASS	-	-	PASS
+pointer_field_initial	0	PASS	-	-	PASS
+type_from_actual	0	PASS	-	-	PASS
+array_pointer	0	PASS	-	-	PASS
+array_pointer_refused	refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run	PASS	-	-	PASS
+collect_waits	0	PASS	-	-	PASS
+array_links_copy	0	PASS	-	-	PASS
+iterate_book	0	PASS	-	-	PASS
+iterate_twice	0	PASS	-	-	PASS
+decimal_text	0	PASS	-	-	PASS
+decimal_field	0	PASS	-	-	PASS
+decimal_print	0	PASS	-	-	PASS
+interpreter_decimal	0	PASS	-	-	PASS
+interpreter_decimal_refused	0	PASS	-	-	PASS
+interpreter_decimal_no_package	0	PASS	-	-	PASS
+type_given_back	0	PASS	-	-	PASS
+made_reach	0	PASS	-	-	PASS
+array_pointer_null	16	PASS	-	-	PASS
+sizeof_pointed	8	FAIL exit 4, expected 8	-	-	DIFF
+decimal_fold_quantum	0	PASS	-	-	PASS
+decimal_field_minus	0	PASS	-	-	PASS
+root_block_length	refused:15 a block of a TYPE as a value int in RootBlockLength\run	PASS	-	-	PASS
+interpreter_inputs	0	PASS	-	-	PASS
+iterate_named	0	PASS	-	-	PASS
+post_native_made	0	PASS	-	-	PASS
+type_of_value	0	PASS	-	-	PASS
+interpreter_pointers	0	PASS	-	-	PASS
+root_list_call	0	PASS	-	-	PASS
+root_place_formal	refused:11	PASS	-	-	PASS
+root_place_local	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	PASS	-	-	PASS
+sqlite_purchases	0	PASS	-	-	PASS
+sqlite_examples	0	PASS	-	-	PASS
+sqlite_two_threads	0	PASS	-	-	PASS
+decimal_local	0	PASS	-	-	PASS
+decimal_input	0	PASS	-	-	PASS
+decimal_result	0	PASS	-	-	PASS
+decimal_add	0	PASS	-	-	PASS
+decimal_type_array	0	PASS	-	-	PASS
+decimal_type_keep	0	PASS	-	-	PASS
+named_lookup	0	PASS	-	-	PASS
+interpreter_records	0	PASS	-	-	PASS
+interpreter_signatures	0	PASS	-	-	PASS
+root_field_index	0	PASS	-	-	PASS
+root_field_copy	0	PASS	-	-	PASS
+type_written	0	PASS	-	-	PASS
+sqlite_methods	0	PASS	-	-	PASS
+bigint_print	0	PASS	-	-	PASS
+bigint_method_local	0	PASS	-	-	PASS
+bigint_into_int	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE n in BigintIntoInt\run	PASS	-	-	PASS
+bigint_into_pointer	refused:11	PASS	-	-	PASS
+type_block_of_structure	0	PASS	-	-	PASS
+root_cast_forms	0	PASS	-	-	PASS
+atoms_in_graph	0	PASS	-	-	PASS
+interpreter_bare	0	PASS	-	-	PASS
+interpreter_sizes	0	PASS	-	-	PASS
+interpreter_reach	0	PASS	-	-	PASS
+interpreter_zero	0	PASS	-	-	PASS
+sqlite_backup_busy	0	PASS	-	-	PASS
+each_forms	0	PASS	-	-	PASS
+each_by_value	refused:15 `each` over an Array of Structures held by value in EachByValue\run	PASS	-	-	PASS
+root_each	7	PASS	-	-	PASS
+root_unresolved_dot	refused:11 the name is not declared sys.noSuchTable in Try\run	PASS	-	-	PASS
+root_unresolved_dot_known	refused:11 the name is not declared sys.operators in Try\run	PASS	-	-	PASS
+turn_lent_ground	0	PASS	-	-	PASS
+array_computed	0	PASS	-	-	PASS
+level_wide	0	PASS	-	-	PASS
+interpreter_index	0	PASS	-	-	PASS
+interpreter_heads	0	PASS	-	-	PASS
+interpreter_sizeof	0	FAIL exit 6, expected 0	-	-	DIFF
+array_two_axes_index	0	PASS	-	-	PASS
+interpreter_through	0	PASS	-	-	PASS
+interpreter_kept	0	PASS	-	-	PASS
+os_native_rows	0	PASS	-	-	PASS
+root_e099	refused:15	PASS	-	-	PASS
+root_group_count	refused:11	PASS	-	-	PASS
+root_group_next	0	PASS	-	-	PASS
+root_group_swap	0	PASS	-	-	PASS
+root_group_three	0	PASS	-	-	PASS
+root_group_twice	0	PASS	-	-	PASS
+interpreter_owner	0	PASS	-	-	PASS
+root_book_p_e099	0	PASS	-	-	PASS
+refused_named_group	refused:11 the call names an input the method does not have in RefusedNamedGroup\run	PASS	-	-	PASS
+interpreter_parent	0	PASS	-	-	PASS
+interpreter_stopped	0	PASS	-	-	PASS
+refused_named_line	refused:11 the call names an input the method does not have in RefusedNamedLine\run	PASS	-	-	PASS
+bigint_signs	0	PASS	-	-	PASS
+bigint_add_sub	0	PASS	-	-	PASS
+bigint_mul	0	PASS	-	-	PASS
+bigint_divide	0	PASS	-	-	PASS
+bigint_compare	0	PASS	-	-	PASS
+bigint_unary_place	0	PASS	-	-	PASS
+bigint_int_beside	0	PASS	-	-	PASS
+bigint_methods	0	PASS	-	-	PASS
+bigint_power	0	PASS	-	-	PASS
+sodium_vectors	0	PASS	-	-	PASS
+array_three_axes	0	PASS	-	-	PASS
+c_rows_forms	0	PASS	-	-	PASS
+iterate_square	0	PASS	-	-	PASS
+refused_iterate_line	refused:11 the call names an input the method does not have total in numbers\demo	PASS	-	-	PASS
+refused_iterate_seven	refused:11 the call names an input the method does not have total in numbers\demo	PASS	-	-	PASS
+owner_lent	0	PASS	-	-	PASS
+owner_given	0	PASS	-	-	PASS
+interpreter_alias	0	PASS	-	-	PASS
+interpreter_live	0	PASS	-	-	PASS
+interpreter_standing	0	PASS	-	-	PASS
+interpreter_turns_hold	0	FAIL exit 4, expected 0	GCC i386 program 4	33544 bytes held on each turn 3-140	DIFF
+interpreter_bigint	0	PASS	-	-	PASS
+square_forms	0	PASS	-	-	PASS
+include_file	refused:9 tool: an include names a file that is not there:	PASS	-	-	PASS
+interpreter_number	0	PASS	-	-	PASS
+bigint_integers	0	PASS	-	-	PASS
+path_written_head	0	PASS	-	-	PASS
+interpreter_context	0	PASS	-	-	PASS
+copy_path_inside	0	PASS	-	-	PASS
+copy_path_outside	2	PASS	-	-	PASS
+copy_path_block	0	PASS	-	-	PASS
+c_call_strcmp	0	PASS	-	-	PASS
+c_call_strstr	0	PASS	-	-	PASS
+c_call_printf_int	0	PASS	-	-	PASS
+c_call_printf_char	0	PASS	-	-	PASS
+c_call_snprintf	0	PASS	-	-	PASS
+c_call_fflush	0	PASS	-	-	PASS
+c_call_atomic_store_4	0	PASS	-	-	PASS
+c_call_atomic_load_4	0	PASS	-	-	PASS
+c_call_compare_strcmp	0	PASS	-	-	PASS
+c_call_compare_strstr	0	PASS	-	-	PASS
+c_call_taken_assigned	0	PASS	-	-	PASS
+c_call_taken_returned	0	PASS	-	-	PASS
+c_call_printf_double	0	PASS	-	-	PASS
+c_call_taken_input	0	PASS	-	-	PASS
+c_call_taken_pointee	0	PASS	-	-	PASS
+c_fraction_written	0	PASS	-	-	PASS
+array_listed_structures	0	PASS	-	-	PASS
+interpreter_lent	0	PASS	-	-	PASS
+context_middle	0	PASS	-	-	PASS
+refused_context_middle	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Middle\through	PASS	-	-	PASS
+context_chain	0	PASS	-	-	PASS
+refused_context_write	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	PASS	-	-	PASS
+book_e120	0	PASS	-	-	PASS
+book_e121	0	PASS	-	-	PASS
+interpreter_forms	0	PASS	-	-	PASS
+interpreter_told	0	PASS	-	-	PASS
+interpreter_sys	0	PASS	-	-	PASS
+refused_path_address_record	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressRecord\run	PASS	-	-	PASS
+refused_path_address_structure	refused:15 A path that starts at the address of a pointer is not written yet. p in RefusedPathAddressStructure\run	PASS	-	-	PASS
+interpreter_copy	0	PASS	-	-	PASS
+copy_merge_frame	0	PASS	-	-	PASS
+refused_code_address	refused:15 an operation whose operands only a conversion joins piece in Work\call	PASS	-	-	PASS
+decl_zero_method	134	PASS	-	-	PASS
+sys_priority	0	PASS	-	-	PASS
+real_suffix_refused	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	PASS	-	-	PASS
+real_no_package	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	PASS	-	-	PASS
+to_lmx_fresh	0	PASS	-	-	PASS
+interpreter_over_text	0	PASS	-	-	PASS
+interpreter_alias_chain	0	PASS	-	-	PASS
+c_call_platforms	0	PASS	-	-	PASS
+point_numerals	0	PASS	-	-	PASS
+decimal_point_numerals	0	PASS	-	-	PASS
+sizeof_told	0	PASS	-	-	PASS
+pointer_path_nested	0	PASS	-	-	PASS
+pointer_path_other_refused	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	PASS	-	-	PASS
+real_places	0	PASS	-	-	PASS
+interpreter_forest	0	PASS	-	-	PASS
+interpreter_groups	0	PASS	-	-	PASS
+computed_step	0	PASS	-	-	PASS
+refused_computed_after_call	refused:15 a computed step after a step that runs	PASS	-	-	PASS
+refused_computed_no_pointer	refused:11 a computed step of a path gives no pointer	PASS	-	-	PASS
+interpreter_computed_step	0	PASS	-	-	PASS
+stale_int	7	PASS	-	-	PASS
+stale_bump	221	PASS	-	-	PASS
+stale_zero	0	PASS	-	-	PASS
+stale_twice	41	PASS	-	-	PASS
+stale_loop	6	PASS	-	-	PASS
+stale_actual	14	PASS	-	-	PASS
+interpreter_whole	0	PASS	-	-	PASS
+c_type_place	0	PASS	-	-	PASS
+stale_interp	0	PASS	-	-	PASS
+interpreter_fill	0	PASS	-	-	PASS
+context_by_address	refused:15 The address of a place of the caller's context is not written yet.	PASS	-	-	PASS
+context_callback_same_name	7	PASS	-	-	PASS
+refused_context_generic	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	PASS	-	-	PASS
+context_forward	0	PASS	-	-	PASS
+context_chain_through	9	PASS	-	-	PASS
+context_chain_line	21	PASS	-	-	PASS
+copy_path_stored	0	PASS	-	-	PASS
+interpreter_steps	0	PASS	-	-	PASS
+interpreter_number_steps	0	PASS	-	-	PASS
+to_lmx_forward	0	PASS	-	-	PASS
+context_missing_unused	7	PASS	-	-	PASS
+context_missing_used	16	PASS	-	-	PASS
+context_two_in_group	21	PASS	-	-	PASS
+through_kernel	0	PASS	-	-	PASS
+cast_address_width	0	PASS	-	-	PASS
+interpreter_method	0	PASS	-	-	PASS
+interpreter_no_value	0	PASS	-	-	PASS
+registration_walk	0	PASS	-	-	PASS
+interpreter_context_type	0	PASS	-	-	PASS
+interpreter_slot_view	0	PASS	-	-	PASS
+view_slots_translated	0	PASS	-	-	PASS
+translate_own_initial	0	PASS	-	-	PASS
+bigint_element_read	134	PASS	-	-	PASS
+bigint_element_interpreted	134	PASS	-	-	PASS
+refused_return_type	refused:11	PASS	-	-	PASS
+interpreter_path	0	PASS	-	-	PASS
+to_lmx_nested_later	0	PASS	-	-	PASS
+to_lmx_nested_refused	0	PASS	-	-	PASS
+called_reads	0	PASS	-	-	PASS
+not_ready	0	PASS	-	-	PASS
+not_ready_later	16	PASS	-	-	PASS
+translate_not_ready	0	PASS	-	-	PASS
+top_level_rows	0	PASS	-	-	PASS
+interpreter_handed	0	PASS	-	-	PASS
+interpreter_element_type	0	PASS	-	-	PASS
+dot_package	0	PASS	-	-	PASS
+refused_dot_package_value	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	PASS	-	-	PASS
+refused_dot_package_method	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	PASS	-	-	PASS
+interpreter_sign_type	0	PASS	-	-	PASS
+interpreter_suffix_type	0	PASS	-	-	PASS
+interpreter_control_words	0	PASS	-	-	PASS
+ring_of_one	16	PASS	-	-	PASS
+ring_of_two	16	PASS	-	-	PASS
+ring_descendant	16	PASS	-	-	PASS
+ring_goes	0	PASS	-	-	PASS
+change_parent_written	0	PASS	-	-	PASS
+ring_of_one_book	16	PASS	-	-	PASS
+interpreter_wide_operands	0	PASS	-	-	PASS
+block_e064	0	PASS	-	-	PASS
+block_e065	0	PASS	-	-	PASS
+block_e066	0	PASS	-	-	PASS
+block_e067	0	PASS	-	-	PASS
+block_e068	0	PASS	-	-	PASS
+block_e069	0	PASS	-	-	PASS
+block_e070	0	PASS	-	-	PASS
+block_e071	0	PASS	-	-	PASS
+block_e072	0	PASS	-	-	PASS
+block_e073	0	PASS	-	-	PASS
+block_e075	0	PASS	-	-	PASS
+block_e076	0	PASS	-	-	PASS
+block_e079_path	0	PASS	-	-	PASS
+block_e082	0	PASS	-	-	PASS
+block_e083	0	PASS	-	-	PASS
+block_e084	0	PASS	-	-	PASS
+block_e085	0	PASS	-	-	PASS
+block_e087	0	PASS	-	-	PASS
+block_e088	0	PASS	-	-	PASS
+block_e089	0	PASS	-	-	PASS
+block_e090	0	PASS	-	-	PASS
+block_e091	0	PASS	-	-	PASS
+block_e091_iterate	0	PASS	-	-	PASS
+block_e092	0	PASS	-	-	PASS
+block_e095	0	PASS	-	-	PASS
+block_e096	0	PASS	-	-	PASS
+block_e097	0	PASS	-	-	PASS
+block_e098	0	PASS	-	-	PASS
+block_e100	0	PASS	-	-	PASS
+block_e101	0	PASS	-	-	PASS
+block_e102	0	PASS	-	-	PASS
+block_e103	0	PASS	-	-	PASS
+block_e105	0	PASS	-	-	PASS
+block_e106	0	PASS	-	-	PASS
+block_e107	0	PASS	-	-	PASS
+block_e109	0	PASS	-	-	PASS
+block_e110	0	PASS	-	-	PASS
+block_e111	0	PASS	-	-	PASS
+block_e116	0	PASS	-	-	PASS
+block_e117	0	PASS	-	-	PASS
+block_e118	0	PASS	-	-	PASS
+block_e119	0	PASS	-	-	PASS
+block_e120	0	PASS	-	-	PASS
+block_e121	0	PASS	-	-	PASS
+block_e123	0	PASS	-	-	PASS
+block_e124	0	PASS	-	-	PASS
+block_g007	0	PASS	-	-	PASS
+block_g008	0	PASS	-	-	PASS
+block_g009	0	PASS	-	-	PASS
+block_g011	0	PASS	-	-	PASS
+block_g012	0	PASS	-	-	PASS
+block_g013	0	PASS	-	-	PASS
+block_g014	0	PASS	-	-	PASS
+block_g015	0	PASS	-	-	PASS
+block_g016	0	PASS	-	-	PASS
+block_g023	0	PASS	-	-	PASS
+block_g024	0	PASS	-	-	PASS
+block_g030	0	PASS	-	-	PASS
+block_g031	0	PASS	-	-	PASS
+block_g032	0	PASS	-	-	PASS
+block_g034	0	PASS	-	-	PASS
+block_g044	0	PASS	-	-	PASS
+block_g047	0	PASS	-	-	PASS
+block_g049	0	PASS	-	-	PASS
+block_g060	0	PASS	-	-	PASS
+block_g061	0	PASS	-	-	PASS
+block_g062	0	PASS	-	-	PASS
+block_g063	0	PASS	-	-	PASS
+block_p_e067_remaining	0	PASS	-	-	PASS
+block_p_e072_alone	0	PASS	-	-	PASS
+block_p_e076_normal	0	PASS	-	-	PASS
+block_p_e079_path	0	PASS	-	-	PASS
+block_p_e080_nocall	0	PASS	-	-	PASS
+block_p_e081_alone	0	PASS	-	-	PASS
+block_p_e081_noconst	0	PASS	-	-	PASS
+block_p_e092_checked	0	PASS	-	-	PASS
+block_p_e099_elements	0	PASS	-	-	PASS
+block_p_e099_nothrows	0	PASS	-	-	PASS
+block_p_e101_alone	0	PASS	-	-	PASS
+block_p_e103_names	0	PASS	-	-	PASS
+block_p_e106_alone	0	PASS	-	-	PASS
+block_p_e109_alone	0	PASS	-	-	PASS
+block_p_e112_alone	0	PASS	-	-	PASS
+block_p_e115_alone	0	PASS	-	-	PASS
+block_p_e124_f	0	PASS	-	-	PASS
+block_p_g008_char	0	PASS	-	-	PASS
+block_p_g042_call	0	PASS	-	-	PASS
+block_p_g044_value	0	PASS	-	-	PASS
+block_p_g047_values	0	PASS	-	-	PASS
+interpreter_called_pointer	0	PASS	-	-	PASS
+named_blocks	0	REFUSED the tool's exit 139: qemu: uncaught target signal 11 (Segmentation fault) - core dumped	Tool 139, GCC i386 program 0	-	DIFF
+interpreter_named_blocks	0	PASS	-	-	PASS
+refused_named_block_several	refused:15 a named block of several expressions in an operation R1 in RefusedBlockSeveral\run	PASS	-	-	PASS
+refused_named_block_side	refused:11 the operation has no right operand + in RefusedBlockSide\run	PASS	-	-	PASS
+refused_named_block_ring	refused:11 a named block that comes back to itself has no value R3 in RefusedBlockRing\run	PASS	-	-	PASS
+refused_named_block_empty	refused:11 a named block that has no value stands where a value is due R4 in RefusedBlockEmpty\run	PASS	-	-	PASS
+refused_named_block_place	refused:15 a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	PASS	-	-	PASS
+sljit_widths	0	FAIL exit 1, expected 0	GCC i386 program 1	-	DIFF
+interpreter_loops_in_row	0	PASS	-	-	PASS
+named_blocks_read	0	PASS	-	-	PASS
+interpreter_named_blocks_read	0	PASS	-	-	PASS
+real_signs	0	PASS	-	-	PASS
+real_decimal_refused	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	PASS	-	-	PASS
+interpreter_power	0	PASS	-	-	PASS
+sljit_calls	0	PASS	-	-	PASS
+c_call_one_actual	7	PASS	-	-	PASS
+stale_computed	refused:15 a declared value that names another input, to be computed in the method's frame n in StaleComputed\run	PASS	-	-	PASS
+big_numeral_without_place	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	PASS	-	-	PASS
+c_pointer_result	0	PASS	-	-	PASS
+c_name_value	0	PASS	-	-	PASS
+mcp_message	0	PASS	-	-	PASS
+block_path	0	PASS	-	-	PASS
+refused_block_path	refused:15 a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	PASS	-	-	PASS
+callback_graph	0	PASS	-	-	PASS
+callback_foreign	16	PASS	-	-	PASS
+callback_plain	7	PASS	-	-	PASS
+refused_callback_hidden	refused:15 A reference to a method that is hidden here is not written yet. order	PASS	-	-	PASS
+block_e115	0	PASS	-	-	PASS
+package_dot_shadow	0	PASS	-	-	PASS
+nil_zero	0	PASS	-	-	PASS
+nil_explicit	refused:15 A name that is not declared here is not written yet. nil in NilExplicit\run	PASS	-	-	PASS
+nil_omitted_again	refused:9 missing separator	PASS	-	-	PASS
+block_e074	0	PASS	-	-	PASS
+sljit_pointers	0	PASS	-	-	PASS
+own_name_hides	0	PASS	-	-	PASS
+address_handed	7	PASS	-	-	PASS
+refused_address_kept	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	PASS	-	-	PASS
+refused_address_to_c	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	PASS	-	-	PASS
+cell_store	0	PASS	-	-	PASS
+from_lmx_after_refusal	0	PASS	-	-	PASS
+owner_entered	0	PASS	-	-	PASS
+interpreter_owner_entered	0	PASS	-	-	PASS
+move_field_01	0	PASS	-	-	PASS
+move_field_02	0	PASS	-	-	PASS
+move_field_03	0	PASS	-	-	PASS
+move_field_04	0	PASS	-	-	PASS
+move_field_05	0	PASS	-	-	PASS
+move_field_06	0	PASS	-	-	PASS
+move_field_07	16	PASS	-	-	PASS
+move_field_08	16	PASS	-	-	PASS
+move_field_09	16	PASS	-	-	PASS
+move_field_10	16	PASS	-	-	PASS
+move_field_11	16	PASS	-	-	PASS
+move_field_12	16	PASS	-	-	PASS
+move_field_13	0	PASS	-	-	PASS
+move_field_14	refused:11	PASS	-	-	PASS
+move_field_15	0	PASS	-	-	PASS
+move_field_16	0	PASS	-	-	PASS
+move_field_17	0	PASS	-	-	PASS
+own_input_kept	87	PASS	-	-	PASS
+catch_returns	0	PASS	-	-	PASS
+own_input_shared	0	PASS	-	-	PASS
+c_nested_call	0	PASS	-	-	PASS
+c_macro_pointer	0	PASS	-	-	PASS
+left_out_by_address	0	PASS	-	-	PASS
+sljit_native	0	FAIL exit 139, expected 0	GCC i386 program 139	pointer stride sizeof(void *): 0	DIFF
+interpreter_ambiguous_input	0	PASS	-	-	PASS
+root_climb	0	PASS	-	-	PASS
+root_parent_call	0	PASS	-	-	PASS
+door_road	abort	PASS	-	-	PASS
+interpreter_slot_replaced	0	PASS	-	-	PASS
+interpreter_method_replaced	0	PASS	-	-	PASS
+interpreter_cell_next_turn	0	PASS	-	-	PASS
+interpreter_context_next_turn	0	PASS	-	-	PASS
+package_file_root	0	PASS	-	-	PASS
+package_file_bare	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	PASS	-	-	PASS
+package_rows	0	PASS	-	-	PASS
+package_file_text	0	PASS	-	-	PASS
+root_running	0	PASS	-	-	PASS
+repeated_local	19	PASS	-	-	PASS
+repeated_local_three	39	PASS	-	-	PASS
+repeated_local_inner	28	PASS	-	-	PASS
+repeated_local_bare_read	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_READ\run	PASS	-	-	PASS
+repeated_local_bare_write	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	PASS	-	-	PASS
+repeated_local_no_such	refused:11 the occurrence selects no field of that name	PASS	-	-	PASS
+interpreter_repeated_names	0	PASS	-	-	PASS
+own_iterate_book	0	PASS	-	-	PASS
+sljit_fields	0	FAIL exit 139, expected 0	TinyCC i386 program 139	pointer stride sizeof(void *): 0	DIFF
+c_signed_call	0	PASS	-	-	PASS
+repeated_input_position	34	PASS	-	-	PASS
+repeated_input_named	34	PASS	-	-	PASS
+repeated_input_write	13	PASS	-	-	PASS
+repeated_input_bare_read	refused:11 the name is declared more than once at this level; write (i)name in Model\read	PASS	-	-	PASS
+repeated_input_bare_named	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	PASS	-	-	PASS
+interpreter_repeated_inputs	0	PASS	-	-	PASS
+repeated_default_both	58	PASS	-	-	PASS
+repeated_default_written	52	PASS	-	-	PASS
+repeated_default_one	72	PASS	-	-	PASS
+repeated_default_running	32	PASS	-	-	PASS
+interpreter_repeated_default	0	PASS	-	-	PASS
+default_named_one	19	PASS	-	-	PASS
+repeated_owner_read	58	PASS	-	-	PASS
+repeated_owner_given	34	PASS	-	-	PASS
+repeated_owner_write	59	PASS	-	-	PASS
+repeated_owner_deep	85	PASS	-	-	PASS
+repeated_owner_bare	refused:11 the name is declared more than once at this level; write (i)name x in Model\low\run	PASS	-	-	PASS
+interpreter_repeated_owner	0	PASS	-	-	PASS
+sljit_addresses	0	FAIL exit 139, expected 0	TinyCC i386 program 139	pointer stride sizeof(void *): 0	DIFF
+l2_gap_run	0	PASS	-	-	PASS
+l2_gap_field	0	PASS	-	-	PASS
+l2_gap_cfield	0	PASS	-	-	PASS
+l2_gap_index	0	PASS	-	-	PASS
+l2_gap_sizeof	0	PASS	-	-	PASS
+automatic_common	0	PASS	-	-	PASS
+sys_name_written	3	PASS	-	-	PASS
+sys_name_cyrillic	6	PASS	-	-	PASS
+sys_name_declared	5	PASS	-	-	PASS
+interpreter_sys_name	0	PASS	-	-	PASS
+l2_gap_element	0	PASS	-	-	PASS
+named_graph	0	PASS	-	-	PASS
+letter_graph	0	PASS	-	-	PASS
+built_graph	0	PASS	-	-	PASS
+thread_graph	0	PASS	-	-	PASS
+getter_call	0	PASS	-	-	PASS
+getter_through	0	PASS	-	-	PASS
+getter_handed	0	PASS	-	-	PASS
+named_graph_struct	0	PASS	-	-	PASS
+array_dynamic_fits	7	PASS	-	-	PASS
+array_dynamic_refused	42	PASS	-	-	PASS
+import_at_sys	0	PASS	-	-	PASS
+import_at_db	0	PASS	-	-	PASS
+import_at_deep	0	PASS	-	-	PASS
+import_at_nearer	0	PASS	-	-	PASS
+import_at_root	0	PASS	-	-	PASS
+import_at_above	0	PASS	-	-	PASS
+import_at_below	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	PASS	-	-	PASS
+import_at_beside	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	PASS	-	-	PASS
+interpreter_import_order	0	PASS	-	-	PASS
+required_caught	42	PASS	-	-	PASS
+array_callee_refused	0	PASS	-	-	PASS
+interpreter_twice_bracketed	0	PASS	-	-	PASS
+sljit_sizes	0	FAIL exit 139, expected 0	TinyCC i386 program 139	pointer stride sizeof(void *): 0	DIFF
+import_at_outer	0	PASS	-	-	PASS
+import_at_outer_type	0	PASS	-	-	PASS
+declaration_actual_02a	1	PASS	-	-	PASS
+declaration_actual_03a	0	PASS	-	-	PASS
+declaration_actual_03b	1	PASS	-	-	PASS
+interpreter_declaration_actual	0	PASS	-	-	PASS
+interpreter_store_table	0	PASS	-	-	PASS
+interpreter_required	0	PASS	-	-	PASS
+compare_only	0	PASS	-	-	PASS
+compare_returned	0	PASS	-	-	PASS
+compare_stepped	0	PASS	-	-	PASS
+signature_array_result	0	PASS	-	-	PASS
+signature_array_result_plain	0	PASS	-	-	PASS
+signature_array_result_wrapped	0	PASS	-	-	PASS
+signature_array_result_call	0	PASS	-	-	PASS
+book_s2402_01b	refused:11 the name selects no place	PASS	-	-	PASS
+book_s1913_04a	2	PASS	-	-	PASS
+book_s1913_04b	3	PASS	-	-	PASS
+book_s2575_01b	refused:15 an input left out of a call through a pointer to a signature	PASS	-	-	PASS
+book_length_bare	refused:15 a bare Structure name as the operand of length	PASS	-	-	PASS
+book_length_g0193_03a	3	PASS	-	-	PASS
+book_length_g0193_03b	4	PASS	-	-	PASS
+book_length_g0217_01a	2	PASS	-	-	PASS
+book_length_g0286_01a	1	PASS	-	-	PASS
+book_length_g0350_01a	1	PASS	-	-	PASS
+book_length_g0350_01b	2	PASS	-	-	PASS
+book_length_g0350_02a	2	PASS	-	-	PASS
+book_length_g0350_02b	1	PASS	-	-	PASS
+book_length_g0376_01a	2	PASS	-	-	PASS
+book_length_g0376_01b	1	PASS	-	-	PASS
+book_length_g0482_01a	1	PASS	-	-	PASS
+book_length_g0482_02a	1	PASS	-	-	PASS
+book_length_g0482_03a	4	PASS	-	-	PASS
+book_length_g0482_03b	3	PASS	-	-	PASS
+book_length_g0525_01a	1	PASS	-	-	PASS
+book_length_g0560_02a	2	PASS	-	-	PASS
+book_length_g0653_02a	3	PASS	-	-	PASS
+book_length_g0653_02b	1	PASS	-	-	PASS
+book_length_g0653_03a	2	PASS	-	-	PASS
+book_length_g1081_03a	1	PASS	-	-	PASS
+book_length_g1180_01a	2	PASS	-	-	PASS
+book_length_g1180_02a	1	PASS	-	-	PASS
+book_length_g1225_01a	1	PASS	-	-	PASS
+book_length_g1225_02a	1	PASS	-	-	PASS
+book_length_s0056_01c	1	PASS	-	-	PASS
+type_of_places	0	PASS	-	-	PASS
+reader_heads_on_a_line	0	PASS	-	-	PASS
+reader_heads_code	0	PASS	-	-	PASS
+import_at_child_below	0	PASS	-	-	PASS
+import_at_child_above	0	PASS	-	-	PASS
+interpreter_import_child	0	PASS	-	-	PASS
+leap_two_frames	90	PASS	-	-	PASS
+leap_nested	22	PASS	-	-	PASS
+leap_expression	17	PASS	-	-	PASS
+leap_required	42	PASS	-	-	PASS
+leap_outward	43	PASS	-	-	PASS
+leap_uncaught	abort	PASS	-	-	PASS
+leap_loop_refused	refused:15 a call that can fail in the condition of a loop	PASS	-	-	PASS
+leap_hidden	7	PASS	-	-	PASS
+ac_five_for_six	refused:11 the Array does not take that shape: its written extents and the source's differ values	PASS	-	-	PASS
+ac_seven_for_six	refused:11 the Array does not take that shape: its written extents and the source's differ values	PASS	-	-	PASS
+ac_six_for_six	5	PASS	-	-	PASS
+ac_nested_written	5	PASS	-	-	PASS
+ac_assign_five	refused:11	PASS	-	-	PASS
+ac_assign_six	5	PASS	-	-	PASS
+ac_open_three_five	refused:11 the Array does not take that shape: its written extents and the source's differ values	PASS	-	-	PASS
+array_count_interpreter	0	PASS	-	-	PASS
+ac_first_unwritten_first	refused:11 the name is not declared missing_name	PASS	-	-	PASS
+ac_three_correct_then_refused	refused:11 the Array does not take that shape: its written extents and the source's differ values	PASS	-	-	PASS
+ac_two_refusals_first_wins	refused:11 the Array does not take that shape: its written extents and the source's differ first	PASS	-	-	PASS
+ac_three_correct	15	PASS	-	-	PASS
+ac_stale_note	refused:11 the name is not declared missing_name	PASS	-	-	PASS
+ac_stale_control	refused:11 the name is not declared missing_name	PASS	-	-	PASS
+ac_stale_block	refused:15 a block of a TYPE as a value int	PASS	-	-	PASS
+ac_stale_block_control	refused:15 a block of a TYPE as a value int	PASS	-	-	PASS
+ac_first_note_first	refused:15 a block of a TYPE as a value int	PASS	-	-	PASS
+label_vertical	1	PASS	-	-	PASS
+label_brackets	1	PASS	-	-	PASS
+label_line	refused:15	PASS	-	-	PASS
+interpreter_label	0	PASS	-	-	PASS
+include_dot	0	PASS	-	-	PASS
+include_input	0	PASS	-	-	PASS
+include_import	0	PASS	-	-	PASS
+include_bare	refused:15 A name that is not declared here is not written yet. parts	PASS	-	-	PASS
+include_third	0	PASS	-	-	PASS
+include_ring	0	PASS	-	-	PASS
+include_unseen	refused:15 A name that is not declared here is not written yet. hidden.value	PASS	-	-	PASS
+include_two	refused:9 tool: two included files of one name:	PASS	-	-	PASS
+include_package	0	PASS	-	-	PASS
+include_package_unseen	refused:15 A name that is not declared here is not written yet. right.Right	PASS	-	-	PASS
+include_package_own	0	PASS	-	-	PASS
+include_package_folder	refused:11 the package has no such member: tinypack.Tiny	PASS	-	-	PASS
+interpreter_books	0	FAIL exit 7, expected 0	-	row 2^63: 19 on i386, 42 on x86-64	DIFF
+interpreter_deferred	0	PASS	-	-	PASS
+sljit_carried	0	PASS	-	-	PASS
+name_quoted_local_plain	11	PASS	-	-	PASS
+name_quoted_local_quoted	19	PASS	-	-	PASS
+name_quoted_input	30	PASS	-	-	PASS
+name_quoted_method	30	PASS	-	-	PASS
+name_quoted_field	30	PASS	-	-	PASS
+book_s0056_01d	1	PASS	-	-	PASS
+book_s0056_03b	1	PASS	-	-	PASS
+interpreter_const	0	PASS	-	-	PASS
+const_binding	0	PASS	-	-	PASS
+refused_const_inside	refused:11	PASS	-	-	PASS
+refused_const_outside	refused:11	PASS	-	-	PASS
+refused_const_pointer	refused:11	PASS	-	-	PASS
+refused_name_words	0	PASS	-	-	PASS
+cast_string_braces	0	PASS	-	-	PASS
+return_string_braces	0	PASS	-	-	PASS
+bigint_block	0	PASS	-	-	PASS
+sljit_procedures	0	PASS	-	-	PASS
+deferred_iterator	123	PASS	-	-	PASS
+deferred_loop	4	PASS	-	-	PASS
+deferred_loop_first	1	PASS	-	-	PASS
+deferred_once_twin	1	PASS	-	-	PASS
+record_under_import	0	PASS	-	-	PASS
+sljit_named	0	FAIL exit 139, expected 0	TinyCC i386 program 139	pointer stride sizeof(void *): 0	DIFF
+sljit_many	0	FAIL exit 134, expected 0	TinyCC i386 program 134	address via R1: 0	DIFF
+satisfies_static_s1414_01a	0	PASS	-	-	PASS
+satisfies_static_s1414_01b	0	PASS	-	-	PASS
+satisfies_static_s1419_01a	0	PASS	-	-	PASS
+satisfies_static_s1419_01b	0	PASS	-	-	PASS
+satisfies_static_s1081_02a	0	PASS	-	-	PASS
+satisfies_static_s1081_02b	0	PASS	-	-	PASS
+copy_shared	0	PASS	-	-	PASS
+merge_model	56	PASS	-	-	PASS
+merge_twice	156	PASS	-	-	PASS
+copy_length	2	PASS	-	-	PASS
+copy_write	6	PASS	-	-	PASS
+merge_shared	251	PASS	-	-	PASS
+interpreter_compose	0	PASS	-	-	PASS
+bare_step	4	PASS	-	-	PASS
+bare_none	refused:11 a step through a bare `@` with no written value of a known model	PASS	-	-	PASS
+bare_other	1	PASS	-	-	PASS
+copy_length_bare	2	PASS	-	-	PASS
+member_bare	21	PASS	-	-	PASS
+bare_at_store	0	PASS	-	-	PASS
+interpreter_bare_store	0	PASS	-	-	PASS
+index_of_a_call	refused:15	PASS	-	-	PASS
+index_kept	7	PASS	-	-	PASS
+member_typed	5	PASS	-	-	PASS
+member_bare_typed	5	PASS	-	-	PASS
+f04_k3_g0834_02b	refused:11 In @(expression), the prefix requests the address of the whole expression's result	PASS	-	-	PASS
+f04_k2_s2113_02a	refused:15 the sys operations are not written in this slice	PASS	-	-	PASS
+adm_lit_at	1	PASS	-	-	PASS
+adm_lit_atint	1	PASS	-	-	PASS
+adm_zero_at	1	PASS	-	-	PASS
+adm_assign_at_lit	1	PASS	-	-	PASS
+adm_init_at_lit	1	PASS	-	-	PASS
+field_call_same	31	PASS	-	-	PASS
+field_call_direct	34	PASS	-	-	PASS
+field_call_named	43	PASS	requeued before first verdict	-	PASS
+field_call_changed	99	PASS	-	-	PASS
+field_call_author	31	PASS	-	-	PASS
+interpreter_field_call	0	PASS	-	-	PASS
+field_call_pointer	44	PASS	-	-	PASS
+field_call_handed	70	PASS	-	-	PASS
+field_call_number	refused:11	PASS	-	-	PASS
+field_call_text	0	PASS	-	-	PASS
+field_call_empty	abort	PASS	-	-	PASS
+field_call_omitted	37	PASS	-	-	PASS
+field_call_owner	refused:15 a call through a field of a method that takes a place of an owner above it	PASS	-	-	PASS
+field_call_reads	38	PASS	-	-	PASS
+field_call_stores	98	PASS	-	-	PASS
+field_signed_direct	34	PASS	-	-	PASS
+field_signed_named	43	PASS	-	-	PASS
+field_signed_copied	34	PASS	-	-	PASS
+field_signed_changed	99	PASS	requeued before first verdict	-	PASS
+field_signed_pointer	39	PASS	-	-	PASS
+field_signed_omitted	refused:15 an input left out of a call through a pointer to a signature	PASS	-	-	PASS
+field_signed_other	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	PASS	-	-	PASS
+field_signed_fixed	99	PASS	-	-	PASS
+interpreter_field_signed	0	PASS	-	-	PASS
+l2_block_only_return	42	PASS	-	-	PASS
+l2_block_declares	63	PASS	-	-	PASS
+l2_block_return_under_if	12	PASS	-	-	PASS
+l2_block_throws	7	PASS	-	-	PASS
+l2_block_code_after	44	PASS	-	-	PASS
+l2_block_root_include	5	PASS	-	-	PASS
+l2_block_l1_refused	refused:15	PASS	-	-	PASS
+l2_block_else_after	refused:11	PASS	-	-	PASS
+l2_block_until_after	refused:11	PASS	-	-	PASS
+l2_block_prototype	refused:11	PASS	-	-	PASS
+l2_block_author_sqrt	3	PASS	-	-	PASS
+interpreter_const_body	0	PASS	-	-	PASS
+interpreter_throws	0	PASS	-	-	PASS
+length_of_path	0	PASS	-	-	PASS
+refused_type_pointer_array	refused:15	PASS	-	-	PASS
+root_bare_data	0	PASS	-	-	PASS
+root_bare_path	0	PASS	-	-	PASS
+field_unwritten	0	PASS	-	-	PASS
+field_unwritten_called	refused:11 a step through a bare `@` with no written value of a known model	PASS	-	-	PASS
+field_unwritten_beside	34	PASS	-	-	PASS
+field_unwritten_reaches	47	PASS	-	-	PASS
+field_unwritten_address	34	PASS	-	-	PASS
+interpreter_field_unwritten	0	PASS	-	-	PASS
+field_later_method	7	PASS	-	-	PASS
+field_later_data	0	PASS	-	-	PASS
+field_later_typed	7	PASS	-	-	PASS
+field_later_signed	10	PASS	-	-	PASS
+field_later_own_name	7	PASS	-	-	PASS
+field_name_twice	12	PASS	-	-	PASS
+field_name_of_target	7	PASS	-	-	PASS

@@ -160,7 +160,7 @@ g1225/01a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
 g1225/01b.lm2	STATEMENTS.tsv	length	отказ отсутствует граница исходной длины 4	так	так	-	-	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
 g1225/02a.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
 g1225/02b.lm2	STATEMENTS.tsv	length	0	не написано	не написано	-	-	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
-s0056/03a.lm2	STATEMENTS.tsv	length	1	иначе	иначе	оба	оба	3	3
+s0056/03a.lm2	STATEMENTS.tsv	length	3	иначе	так	оба	оба	3	3
 s0056/03b.lm2	STATEMENTS.tsv	length	отказ 08 нельзя записать как готовое целое	иначе	иначе	оба	оба	собран без запуска	1
 s0056/01c.lm2	STATEMENTS.tsv	length	1	иначе	так	-	-	1	1
 s0056/01d.lm2	STATEMENTS.tsv	length	отказ 08 нельзя записать как готовое целое	иначе	иначе	оба	оба	собран без запуска	1

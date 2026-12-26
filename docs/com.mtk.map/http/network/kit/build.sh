@@ -1,0 +1,39 @@
+#!/bin/sh
+# TOOL, new folder, optional directory of *target* SDL3 runtime files.
+set -eu
+[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'usage: sh kit/build.sh TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
+here=$(cd "$(dirname "$0")" && pwd -P)
+network=$(cd "$here/.." && pwd -P)
+cmd=$network/../../lmx_commander/native
+tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
+[ ! -e "$2" ] || { echo 'Use a new output directory.' >&2; exit 2; }
+case $(uname -s) in
+    Darwin) host=mac ;;
+    MINGW*|MSYS*|CYGWIN*) host=win ;;
+    Linux) host=linux ;;
+    *) exit 2 ;;
+esac
+TARGET=${TARGET:-$host}
+if [ "$TARGET" != "$host" ] && [ "$TARGET" != win ]; then exit 2; fi
+if [ "$TARGET" = mac ]; then CC=${CC:-clang}
+elif [ "$TARGET" != "$host" ]; then CC=${CC:-x86_64-win32-tcc}; HOSTCC=${HOSTCC:-tcc}; export HOSTCC
+else CC=${CC:-tcc}
+fi
+export CC TARGET
+unset NC_SDL NC_SDL_CHECK NC_MIRROR_RUNTIME LMX_COMPARE_FRAME LMX_TEST_AUDIO BUILD_NETWORK_TEST
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+sh "$network/pair/build.sh" "$tool" "$work/pair"
+if [ "$TARGET" = win ]; then
+    sh "$network/win/owners.sh" "$tool" "$work/net"
+else
+    sh "$network/build.sh" "$tool" "$work/net" tree
+fi
+sh "$cmd/build.sh" "$tool" "$work/terminal"
+if [ "$#" = 3 ]; then
+    mkdir "$work/window"
+    sh "$here/runtime.sh" "$3" "$work/window"
+    NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+fi
+sh "$here/pack.sh" "$2" "$work"

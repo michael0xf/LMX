@@ -1,0 +1,345 @@
+/* Machine kit launcher. No shell command interpolation and no key contents
+   in this process. Start the same Tool-built applications from any cwd. */
+#define _GNU_SOURCE
+#include <port_wwm_addr.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <wchar.h>
+#define SEP "\\"
+#define EXE ".exe"
+#define CAP (4*MAX_PATH)
+#else
+#include <sys/stat.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <limits.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
+#define SEP "/"
+#define EXE ""
+#define CAP PATH_MAX
+#endif
+
+static const char denied[] =
+    "message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"\"\n";
+
+static void stop(const char *message) {
+    fprintf(stderr,"Mix: %s\n",message);
+    exit(2);
+}
+static void setting_failed(void) { stop("Cannot prepare the process environment."); }
+
+static void join(char *out,const char *base,const char *leaf) {
+    int n=snprintf(out,CAP,"%s%s%s",base,SEP,leaf);
+    if (n<0 || n>=CAP) stop("Path too long.");
+}
+#ifdef _WIN32
+static void wide(const char *src,WCHAR *dst) {
+    if (!MultiByteToWideChar(CP_UTF8,MB_ERR_INVALID_CHARS,src,-1,dst,MAX_PATH))
+        stop("Invalid or long Windows path.");
+}
+static void utf8(const WCHAR *src,char *dst) {
+    if (!WideCharToMultiByte(CP_UTF8,0,src,-1,dst,CAP,NULL,NULL)) stop("Invalid path.");
+}
+static void read_setting(const char *name,char *dst) {
+    WCHAR key[MAX_PATH],value[MAX_PATH];
+    wide(name,key);
+    SetLastError(ERROR_SUCCESS);
+    DWORD n=GetEnvironmentVariableW(key,value,MAX_PATH);
+    if (n>=MAX_PATH) setting_failed();
+    if (!n) { dst[0]=0; return; }
+    utf8(value,dst);
+}
+static void set(const char *name,const char *value) {
+    WCHAR key[MAX_PATH],out[MAX_PATH];
+    wide(name,key);
+    if (value) wide(value,out);
+    if (!SetEnvironmentVariableW(key,value?out:NULL) &&
+        (value || GetLastError()!=ERROR_ENVVAR_NOT_FOUND)) setting_failed();
+}
+static int absolute(const char *p) {
+    return *p && p[1]==':' && (p[2]=='/' || p[2]=='\\');
+}
+static void binary(char *out) {
+    WCHAR path[MAX_PATH];
+    DWORD n=GetModuleFileNameW(NULL,path,MAX_PATH);
+    if (!n || n>=MAX_PATH) stop("Cannot locate mix.exe.");
+    utf8(path,out);
+}
+/* Canonicalize through a real local handle, including parent junctions.
+   Store only this resolved name in the child's environment. */
+static void resolve(const char *src,char *out,int folder) {
+    WCHAR name[MAX_PATH],target[MAX_PATH+4];
+    typedef DWORD (WINAPI *FinalPath)(HANDLE,LPWSTR,DWORD,DWORD);
+    FinalPath fn=(FinalPath)GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"GetFinalPathNameByHandleW");
+    wide(src,name);
+    HANDLE h=CreateFileW(name,FILE_READ_ATTRIBUTES,
+        FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,NULL,OPEN_EXISTING,
+        FILE_FLAG_BACKUP_SEMANTICS|FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    BY_HANDLE_FILE_INFORMATION info;
+    if (h==INVALID_HANDLE_VALUE || !fn || GetFileType(h)!=FILE_TYPE_DISK ||
+        !GetFileInformationByHandle(h,&info) ||
+        (info.dwFileAttributes&FILE_ATTRIBUTE_REPARSE_POINT) ||
+        !!(info.dwFileAttributes&FILE_ATTRIBUTE_DIRECTORY)!=folder ||
+        (!folder && info.nNumberOfLinks!=1)) stop("Use a local path without reparse points.");
+    DWORD n=fn(h,target,MAX_PATH+4,0);
+    CloseHandle(h);
+    if (n<7 || n>=MAX_PATH+4 || wcsncmp(target,L"\\\\?\\",4) || target[5]!=':')
+        stop("Cannot resolve local path.");
+    utf8(target+4,out);
+}
+static int inside(const char *root,const char *path) {
+    WCHAR a[MAX_PATH],b[MAX_PATH];
+    wide(root,a); wide(path,b);
+    size_t n=wcslen(a);
+    return !_wcsnicmp(a,b,n) && (!b[n] || b[n]=='\\' || a[n-1]=='\\');
+}
+static void ensure_directory(const char *dir) {
+    WCHAR name[MAX_PATH];
+    wide(dir,name);
+    if (!CreateDirectoryW(name,NULL) && GetLastError()!=ERROR_ALREADY_EXISTS)
+        stop("Cannot create directory.");
+}
+static void initialize(const char *path,const char *data) {
+    size_t len=strlen(data);
+    WCHAR name[MAX_PATH]; DWORD n;
+    wide(path,name);
+    HANDLE h=CreateFileW(name,GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
+    if (h==INVALID_HANDLE_VALUE && GetLastError()==ERROR_FILE_EXISTS) return;
+    if (h==INVALID_HANDLE_VALUE || !WriteFile(h,data,(DWORD)len,&n,NULL) ||
+        n!=len || !FlushFileBuffers(h) || !CloseHandle(h)) stop("Cannot initialize private settings.");
+}
+static int launch(char **args) {
+    WCHAR command[8*MAX_PATH],exe[MAX_PATH],arg[MAX_PATH];
+    STARTUPINFOW startup={0};
+    PROCESS_INFORMATION proc={0};
+    startup.cb=sizeof startup;
+    wide(args[0],exe);
+    command[0]=0;
+    for (int i=0;args[i];++i) {
+        wide(args[i],arg);
+        if (wcschr(arg,L'"') || wcslen(command)+wcslen(arg)+4>=8*MAX_PATH) stop("Invalid argument.");
+        if (i) wcscat(command,L" ");
+        wcscat(command,L"\""); wcscat(command,arg); wcscat(command,L"\"");
+    }
+    if (!CreateProcessW(exe,command,NULL,NULL,FALSE,0,NULL,NULL,&startup,&proc))
+        stop("Cannot start application. Check the kit and window DLLs.");
+    CloseHandle(proc.hThread);
+    DWORD result=1;
+    WaitForSingleObject(proc.hProcess,INFINITE);
+    GetExitCodeProcess(proc.hProcess,&result);
+    CloseHandle(proc.hProcess);
+    return (int)result;
+}
+#else
+static int absolute(const char *p) { return *p=='/'; }
+static void read_setting(const char *name,char *dst) {
+    const char *s=getenv(name);
+    if (s && strlen(s)>=CAP) setting_failed();
+    strcpy(dst,s?s:"");
+}
+static void set(const char *name,const char *value) {
+    if (value?setenv(name,value,1):unsetenv(name)) setting_failed();
+}
+static void binary(char *out) {
+#ifdef __APPLE__
+    uint32_t len=CAP;
+    if (_NSGetExecutablePath(out,&len)) stop("Cannot locate mix.");
+#else
+    ssize_t n=readlink("/proc/self/exe",out,CAP);
+    if (n<=0 || n>=CAP) stop("Cannot locate mix.");
+    out[n]=0;
+#endif
+}
+static void resolve(const char *src,char *out,int folder) {
+    struct stat info;
+    if (lstat(src,&info) || (folder?!S_ISDIR(info.st_mode):(!S_ISREG(info.st_mode) || info.st_nlink!=1)) ||
+        !realpath(src,out)) stop("Use an existing path without a final symlink or extra hard links.");
+}
+static int inside(const char *root,const char *path) {
+    size_t n=strlen(root);
+    return !strncmp(root,path,n) && (!path[n] || path[n]=='/' || n==1);
+}
+static void ensure_directory(const char *dir) {
+    if (mkdir(dir,0700) && errno!=EEXIST) stop("Cannot create directory.");
+}
+static void initialize(const char *path,const char *data) {
+    size_t len=strlen(data);
+    int fd=open(path,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+    if (fd<0 && errno==EEXIST) return;
+    if (fd<0 || write(fd,data,len)!=(ssize_t)len || fsync(fd) || close(fd))
+        stop("Cannot initialize private settings.");
+}
+static int launch(char **args) {
+    execv(args[0],args);
+    stop("Cannot start application. Check the kit and execute permissions.");
+    return 2;
+}
+#endif
+
+static void profile(char *out) {
+    char tmp[CAP],base[CAP];
+    read_setting("LMX_KIT_HOME",tmp);
+    if (!*tmp) {
+#ifdef _WIN32
+        read_setting("LOCALAPPDATA",base);
+        join(tmp,base,"LMX-Machines");
+#else
+        read_setting("HOME",base);
+        join(tmp,base,".lmx-machines");
+#endif
+        if (!absolute(base)) stop("Set LMX_KIT_HOME to a private absolute directory.");
+    }
+    if (!absolute(tmp)) stop("LMX_KIT_HOME must be an absolute path.");
+    ensure_directory(tmp);
+    resolve(tmp,out,1);
+#ifndef _WIN32
+    struct stat info;
+    if (stat(out,&info) || info.st_uid!=geteuid() || (info.st_mode&07777)!=0700)
+        stop("Your private profile must have mode 0700.");
+#endif
+}
+/* Default grants belong to one specific export. Changing the shared
+   directory must never silently grant access with the previous policy. */
+static void bind_policy(const char *home,const char *root) {
+    char path[CAP],file[CAP],saved[CAP];
+    join(path,home,"exports.path");
+    initialize(path,root);
+    resolve(path,file,0);
+#ifdef _WIN32
+    WCHAR widefile[MAX_PATH];
+    wide(file,widefile);
+    FILE *input=_wfopen(widefile,L"rb");
+#else
+    FILE *input=fopen(file,"rb");
+#endif
+    if (!input) stop("Cannot read the shared directory setting.");
+    size_t n=fread(saved,1,sizeof saved,input);
+    if (ferror(input) || fclose(input) || n!=strlen(root) || memcmp(saved,root,n))
+        stop("Different directory. Set LMX_SHARE_POLICY to a separate policy file.");
+}
+static void owner_paths(const char *folder,const char *home,const char *app) {
+    char root[CAP],path[CAP],policy[CAP],program[CAP];
+    if (!absolute(folder)) stop("Choose an absolute path for the shared folder.");
+    if (inside(home,folder) || inside(app,folder))
+        stop("Choose a separate folder for sharing.");
+    ensure_directory(folder);
+    resolve(folder,root,1);
+    if (inside(root,home) || inside(home,root) || inside(root,app) || inside(app,root))
+        stop("Keep the kit and private profiles separate from the shared folder.");
+    read_setting("LMX_SHARE_POLICY",path);
+    if (!*path) {
+        join(path,home,"exports.lmx");
+        bind_policy(home,root);
+        initialize(path,denied);
+    }
+    if (!absolute(path)) stop("Policy path must be absolute.");
+    resolve(path,policy,0);
+    if (inside(root,policy)) stop("The policy must stay outside the shared folder.");
+    set("LMX_SHARE_POLICY",policy);
+    set("LMX_SHARE_ROOT",root);
+    read_setting("LMX_SHARE_PROGRAM",path);
+    if (*path) {
+        if (!absolute(path)) stop("Choose one absolute program path.");
+        resolve(path,program,0);
+        if (inside(root,program)) stop("The program must stay outside the shared folder.");
+#ifndef _WIN32
+        if (access(program,X_OK)) stop("Program is not executable.");
+#endif
+        set("LMX_SHARE_PROGRAM",program);
+    } else set("LMX_SHARE_PROGRAM",NULL);
+    fprintf(stderr,"Shared directory: %s\nOwner policy: %s\n",root,policy);
+}
+static int usage(void) {
+    fputs("LMX Commander\n"
+          "    mix offer IP [PAIR_PORT]       mix join IP [PAIR_PORT]\n"
+          "    mix node IP DIRECTORY [PORT]  (default policy denies all)\n"
+          "    mix panel IP [PORT]           mix window IP [PORT]\n"
+          "Defaults: 4480 for pairing, 4481 for Mix. See START.md.\n",stderr);
+    return 2;
+}
+static int run(int argc,char **argv) {
+    if (argc<3 || argc>5) return usage();
+    int offer=!strcmp(argv[1],"offer"), invite=offer || !strcmp(argv[1],"join");
+    int node=!strcmp(argv[1],"node"), window=!strcmp(argv[1],"window");
+    if ((!invite && !node && !window && strcmp(argv[1],"panel")) ||
+        (node?argc<4:argc>4) || lmx_wwm_host(argv[2],NULL)<4) return usage();
+    char *port=argc==4+node?argv[3+node]:(invite?"4480":"4481");
+    if (!*port || strlen(port)>5 || strspn(port,"0123456789")!=strlen(port) ||
+        atoi(port)>65535 || (!offer && !node && !atoi(port))) return usage();
+    char here[CAP],app[CAP],home[CAP],keys[CAP],tmp[CAP],exe[CAP],client[CAP];
+    binary(tmp);
+    resolve(tmp,here,0);
+    char *end=strrchr(here,SEP[0]);
+    if (!end || end==here) stop("Cannot locate kit.");
+    *end=0;
+    resolve(here,app,1);
+    profile(home);
+    join(keys,home,node || offer?"owner":"guest");
+    if (invite) {
+        join(exe,app,"pair" SEP "mix-pair" EXE);
+        char *cmd[]={exe,argv[1],keys,argv[2],port,NULL};
+        return launch(cmd);
+    }
+    resolve(keys,tmp,1);
+    const char *clear[]={"LMX_WWM_SEALED","LMX_TREE_COMPACT","LMX_MIX_IP",
+        "LMX_WWM_LOCAL","LMX_WWM_PARENT","LMX_WWM_LINKS","LMX_WWM_PEERS",
+        "LMX_WWM_TOKEN","LMX_TREE_TOKEN","LMX_TREE_JOURNAL_KEYS","LMX_TREE_JOURNAL_DATA",
+        "LMX_MIX_KEYS","LMX_MIX_PORT","LMX_MIX_MODE","LMX_MIX_CLIENT","LMX_COMMANDER_API",
+        "LMX_COMMANDER_PIPE","LMX_COMMANDER_SOCKET","LMX_TREE_AGENT_CHANNEL",NULL};
+    for (int i=0;clear[i];++i) set(clear[i],NULL);
+    set("LMX_TREE_CHANNEL",tmp);
+    set("LMX_WWM_TREE","1");
+    if (node) {
+        owner_paths(argv[3],home,app);
+        set("LMX_TREE_MODE","node");
+        set("LMX_WWM_SERVICE","owner");
+        set("LMX_WWM_BIND",argv[2]);
+        set("LMX_WWM_PORT",port);
+        set("LMX_TREE_ROLES","os---");
+        join(exe,app,"tree" SEP "lmx" EXE);
+    } else {
+        set("LMX_SHARE_ROOT",NULL); set("LMX_SHARE_POLICY",NULL); set("LMX_SHARE_PROGRAM",NULL);
+        set("LMX_TREE_MODE",NULL);
+        set("LMX_TREE_IP",argv[2]); set("LMX_TREE_PORT",port);
+#ifdef _WIN32
+        /* nc_win_client receives a Commander path (/C:/...), whereas
+           the launcher and the owner's settings use native Windows paths. */
+        join(tmp,app,"client" SEP "lmx.exe");
+        if (strlen(tmp)+2>sizeof client) stop("Client path too long.");
+        client[0]='/';
+        strcpy(client+1,tmp);
+        for (char *p=client;*p;p++) if (*p=='\\') *p='/';
+#else
+        join(client,app,"tree" SEP "lmx");
+#endif
+        set("LMX_TREE_CLIENT",client);
+        join(exe,app,window?"window" SEP "lmx_commander" EXE:"terminal" SEP "lmx_commander" EXE);
+    }
+    char *cmd[]={exe,NULL};
+    return launch(cmd);
+}
+#ifdef _WIN32
+int wmain(int argc,WCHAR **argv) {
+    WSADATA data;
+    char converted[5][CAP],*args[6]={NULL};
+    if (argc>5 || WSAStartup(MAKEWORD(2,2),&data)) return usage();
+    for (int i=0;i<argc;++i) {
+        args[i]=converted[i];
+        utf8(argv[i],args[i]);
+    }
+    int status=run(argc,args);
+    WSACleanup();
+    return status;
+}
+#else
+int main(int argc,char **argv) {
+    umask(077);
+    return run(argc,argv);
+}
+#endif

@@ -1,0 +1,14 @@
+# a field, a member of a group and a field of a nested Structure by the name: read and stored, 4 + 3 + 6
+S:
+    x :int 3
+    int: a := 5, b := 7
+    T:
+        y :double 1.5
+PathReadKinds:
+    return: int
+    run:
+        S\x := S\x + 1
+        S\T\y := S\T\y * 2.0
+        S\int\b := S\int\a + 1
+        return: S\x + (cast: (int) S\T\y) + S\int\b
+end: PathReadKinds

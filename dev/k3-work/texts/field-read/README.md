@@ -15,4 +15,6 @@ For kernel 225, by the order of `opus`; the ruling of `fable_pc`, 26 December. F
 
 Proved: two generations build; six programs answer as due (`p\next\n` among them, which ended with «the graph holds no place for the input» before).
 
-Not done: the usual proof of generations, rows of the acceptance, `S\x` by the name of a Structure, `b[1]\x` (its C does not build), a field declared without a value (the translator refuses it behind a pointer; when it is taken, a read and a store of it must ask for the skipped position).
+Proved also: the generations by the usual script over 223 and the six parts (C 97fd5d21a91fd424, `main` the same C and text), seven rows of its own.
+
+Not done: the neighbouring rows, `b[1]\x` (its C does not build), a field declared without a value (the translator refuses it behind a pointer; when it is taken, a read and a store of it must ask for the skipped position).

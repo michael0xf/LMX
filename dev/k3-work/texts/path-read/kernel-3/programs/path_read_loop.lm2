@@ -1,0 +1,15 @@
+# a deep place changed in a loop: 2 + 300, the last two digits
+S:
+    n :int 1
+    T:
+        U:
+            v :int 2
+PathReadLoop:
+    return: int
+    run:
+        k :int 0
+        while: k < 300
+            S\T\U\v := S\T\U\v + S\n
+            k := k + 1
+        return: S\T\U\v % 100
+end: PathReadLoop

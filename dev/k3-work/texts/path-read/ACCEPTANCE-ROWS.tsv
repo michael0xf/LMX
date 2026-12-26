@@ -1,0 +1,3 @@
+path_read_kinds	../programs/path_read_kinds.lm2	PathReadKinds\run	13	a field, a member of a group and a field of a nested Structure by the name: read and stored, 4 + 3 + 6
+path_read_address	../programs/path_read_address.lm2	PathReadAddress\run	61	the address of a place four steps down, a store through it seen by the path: 60 + 1
+path_read_loop	../programs/path_read_loop.lm2	PathReadLoop\run	2	a deep place changed in a loop: 2 + 300, the last two digits

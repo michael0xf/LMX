@@ -1,17 +1,45 @@
 # `independent`, step 1 (mac, 26 December 2026; fable_pc and opus: the way (a) in two steps): the climbs by `\parent` that ask for the ROOT or for the MODULE a
 # declaration is written in ask one helper, `Modifiers ... written_in`, which answers the parent today: no behaviour changes. Step 2 cuts the parent of an
-# independent root and the helper answers its written place. apply.py KERNELFOLDER. The list of the loops: ../../../mac-finder/independent-climbs.tsv
+# independent root and the helper answers its written place. apply.py KERNELFOLDER. anchors.tsv names each loop by what it is, not by a line number: the file,
+# the headers it stands under, its `while:` line and which of the equal lines under those headers it is, the climbing name, ROOT or MODULE. The loops left as
+# they are climb for something else: a search of a name outward (the parent is what is meant), a walk to a block or to find a cycle, and calls.lm2 `root`, which
+# runs in the product and has no arena (step 2 looks at it). The first 49 are of ../../../mac-finder/independent-climbs.tsv, five more came with kernel 221, the last (the root of the graph a run owns) was not in the list
 import csv, os, re, sys
 folder = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
-# loops of the list that are left as they are: a search of a name outward (the parent is what is meant), a walk that is not a climb to a root or a module,
-# and calls.lm2 `root`, which runs in the product and has no arena (step 2 looks at it)
-LEFT = {('calls', 31), ('walk', 640), ('walk', 21622), ('walk', 18103), ('interpreter', 8272), ('unit', 319), ('graph_tool', 1552), ('l1_graph', 603)}
-rows = []
-for r in csv.reader(open(os.path.join(here, 'climbs.tsv'), encoding='utf-8'), delimiter='\t'):
-    if len(r) >= 5 and r[4].split('?')[0].strip() in ('ROOT', 'MODULE'):
-        f = os.path.basename(r[0])
-        rows.append((f[:-4] if f.endswith('.lm2') else f, int(r[1]), r[3]))
+def read(folder, f):
+    return open(os.path.join(folder, f + '.lm2'), encoding='utf-8').read().split('\n')
+def indent(t):
+    return len(t) - len(t.lstrip())
+def path(L, i):
+    low, out = indent(L[i]), []
+    for k in range(i - 1, -1, -1):
+        t = L[k].strip()
+        if t and indent(L[k]) < low and not t.startswith('#'):
+            low = indent(L[k])
+            if re.match(r'\w+:$', t) and t != 'else:':
+                out.append(t[:-1])
+    return '\\'.join(reversed(out))
+def loops(folder):
+    "every while of the kernel that climbs by a parent: (file, path, the while line, ordinal) -> line index"
+    out = {}
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.lm2'):
+            continue
+        f = name[:-4]
+        L = read(folder, f)
+        seen = {}
+        for i, t in enumerate(L):
+            if not t.strip().startswith('while:'):
+                continue
+            j = i + 1
+            while j < len(L) and (not L[j].strip() or indent(L[j]) > indent(L[i])):
+                j += 1
+            key = (f, path(L, i), t.strip())
+            seen[key] = seen.get(key, 0) + 1
+            if any(re.search(r'\\parent\b', x) for x in L[i:j] if not x.lstrip().startswith('#')):
+                out[key + (seen[key],)] = i
+    return out
 files = {}
 def lines(f):
     if f not in files:
@@ -37,22 +65,24 @@ def helped(text, v, a):
     text = two.sub(lambda m: call % (a, call % (a, v)), text)
     return one.sub(lambda m: call % (a, v), text)
 done = 0
-for f, n, v in sorted(rows):
-    if (f, n) in LEFT:
-        continue
+found = loops(folder)
+with open(os.path.join(here, 'anchors.tsv'), encoding='utf-8') as o:
+    anchors = [line.rstrip('\n').split('\t') for line in o]
+missing = [a for a in anchors if (a[0], a[1], a[2], int(a[3])) not in found]
+if missing:
+    raise SystemExit('a loop of anchors.tsv is not there: %s' % missing[:3])
+for f, under, head_line, nth, v, kind in anchors:
     L = lines(f)
-    i = n - 1
-    assert L[i].strip().startswith('while:'), (f, n, L[i].strip())
-    ind = len(L[i]) - len(L[i].lstrip())
+    i = found[(f, under, head_line, int(nth))]
     j = i + 1
-    while j < len(L) and (not L[j].strip() or len(L[j]) - len(L[j].lstrip()) > ind):
+    while j < len(L) and (not L[j].strip() or indent(L[j]) > indent(L[i])):
         j += 1
     a = arena_of(L, i)
     before = L[i:j]
     for k in range(i, j):
         if not L[k].lstrip().startswith('#'):
             L[k] = helped(L[k], v, a)
-    assert L[i:j] != before, (f, n, v)
+    assert L[i:j] != before, (f, under, head_line, v)
     done += 1
 # module_level looks one and two levels up before and inside its loop
 L = lines('walk')

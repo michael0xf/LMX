@@ -44,8 +44,15 @@ cat > "$WORK/bin/mac_trim" <<'TRIM'
 #!/bin/sh
 f=$1; c=$f/product/lmx.c; kept=
 [ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; sed '2s/ [0-9a-f]* \*\/$/ *\//' "$c" | shasum -a 256 | cut -c1-32 > "$f/c.sha"; }
-find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err ! -name c.sha -exec rm -rf {} +
+# LMX_C_REF=<file>: the lines by which this C differs from that one stay in c.own - two tools whose KERNELS differ compare the program's own part by it
+[ ! -f "$c" ] || [ -z "${LMX_C_REF:-}" ] || sh "$(dirname "$0")/mac_c_lines" "$c" | diff "$LMX_C_REF" - | grep '^[<>]' > "$f/c.own"
+find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err ! -name c.sha ! -name c.own -exec rm -rf {} +
 [ -z "$kept" ] || { mkdir -p "$f/product" && mv "$f/own.c" "$f/product/lmx.c"; }
 TRIM
+# a C as lines to compare: without the hash of the sources, the head of the stored text and the count of the native rows; each row of the table on its own line
+cat > "$WORK/bin/mac_c_lines" <<'LINES'
+#!/bin/sh
+LC_ALL=C sed '2s/ [0-9a-f]* \*\/$/ *\//' "$1" | LC_ALL=C grep -v -e '^/\* text ' -e 'lm_native_row_count\[1\] = ' | LC_ALL=C awk '{gsub(/}, \{/, "},\n{"); print}'
+LINES
 chmod +x "$WORK/bin/mac_trim"
 PATH="$WORK/bin:$PATH" exec bash "$WORK/driver.sh" "$WORK/checkout" "$GEN/3/lmx" "$OUT" "$@"

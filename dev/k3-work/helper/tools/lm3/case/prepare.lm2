@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
+# THE CHECKOUT MUST LIE ON THE LINUX DISK (a git archive in /tmp, not /mnt/c): on the Windows disk the time goes to file access.
 # THE PREPARE PROGRAM (helper, 26 December 2026; protocol 3: the steps of prepare_case.sh are the program's own; store.lm2 has the file steps).
 # Standard input, one word a line. The first word is the mode.
 #   closure: FOLDER FIRST LIBRARY-or-dash. Prints the names the case takes, sorted, one a line (case_closure.py's listing). The two names with one

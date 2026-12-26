@@ -1,0 +1,18 @@
+judge of the one-start preparation (helper B): run helper-full, mode all
+when: 2026-12-26 12:19:29 -03
+table: /tmp/helper-checkout-full/tools/lmx_dev/acceptance_cases.tsv, 1358 data rows (comment and blank lines skipped)
+old preparation: /tmp/helper-judge-repo/tools/lmx_dev/prepare_case.sh sha256 1a64159fa902bdfc
+new preparation: /tmp/helper-judge-repo/tools/lm3/case/prepare_case_new.sh sha256 e059be587d11bd4e; LMX_DEV_TOOLS=/tmp/helper-judge-repo/tools/lmx_dev
+program: LMX_PREPARE=/tmp/helper-case-program/bin/prepare_v6 sha256 b0c5d869ff98e8ea
+KERNEL3=/tmp/helper-checkout-full/lmx-dev/kernel-3; LMX_LIBRARIES=/tmp/helper-checkout-full/third_party/lmx_c99_compact/vendor; LIMIT=0
+rows judged: 1358; rows left out by mode all (their note gives packages): 0
+identical: 1358
+different: 0
+messages differ (in the verdict since 26 December): 0
+exit codes differ: 0; sources differ (diff -r): 0; rows file differs (cmp): 0
+oldSeconds: 1361.072
+newSeconds: 357.460
+exit codes, old: 0 x1358; 
+exit codes, new: 0 x1358; 
+folders kept for rows 1-10: /tmp/k3-coder-judge-prep-old/helper-full/ and /tmp/k3-coder-judge-prep-new/helper-full/
+rows table: /tmp/judge-prep-full/rows-helper-full.tsv; differing rows and messages: /tmp/judge-prep-full/differ.txt

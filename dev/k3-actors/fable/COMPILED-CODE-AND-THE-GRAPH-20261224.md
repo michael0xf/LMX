@@ -1466,3 +1466,50 @@ Five programs of astra-web wait (books s2986, s3001/01a, s3320/02a and 02b, s338
 So the two roads differ for these programs, and by the book's table they may: the same text is refused by the
 translator and answered by the interpreter. Open, not ruled: what of the kernel the library's `findField` needs in
 a native program (the names of a Structure's fields as values) — with the library's pilot.
+
+## REOPENED by the author the same day: the native step by name, by the ADDRESS of the name (26 Dec; D, mine; a proposal put to him, not yet answered; read, nothing run)
+
+His words, my chat, word for word, to my «Если вы хотите, чтобы нативный код в таком месте сам искал поле по
+имени, скажите»: «фактически все эти мои запреты вводились  только потому что агентам было  совершенно фиолетово на
+производительность нативного L2, зато оно пеклись о беопасности. Надо придумат элегантное решение. К примеру все же
+использовать не имена а адреса имен -- как минимум, и ограниченно в каких-то случаях. Обдумай».
+So the purpose of «no runtime name lookup» (:1540) is SPEED, not a principle: my point 1 above («refused, the rule»)
+is no longer the last word. The interpreter's rows stand in any case.
+
+**What the kernel has already (names.lm2, read):** one address → name relation an arena; ONE spelling record a text
+(`arena_bytes_count intern`), so the same name is the same address; `Names\arena_structure_name_index\field(arena
+structure name index)` finds a field by comparing the ADDRESS of each slot's name with the wanted one. The table
+«text → spelling» is the reader's; the relation «address → name» is the graph's own data («Field names remain graph
+data»).
+
+**The proposal, one rule.** The book's own sentence, made true for native L2 where the Structure comes at run:
+9.1.2 «Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses
+without another name lookup»; :1516 «The address mapping refers to particular fields. It does not track graph
+changes».
+1. Everything the translator can resolve stays what it is: an offset, nothing at run. A place with a Model keeps
+   the Model's layout at no cost. Proof for every slice: the kernel's ready C byte-equal.
+2. Only a step by name through a place whose Structure the translator does NOT know (a result of `sys.fromLmx`, of
+   a call returning `@` or `lmx`, a bare `@` input) is written as a FIND, and the find is kept:
+   - the step's site has two hidden places of the FRAME: the Structure it last found in, and the field's address
+     found there. The same Structure again — one comparison and a load. Another Structure — one find.
+   - a find walks the slots of the Structure and compares the address of each slot's name with the address of the
+     wanted name; the wanted name is a constant of the program (its bytes), turned into an address the first time a
+     slot's name has those bytes, and compared as an address from then on. Only «address → name» is read: the
+     reader's table of texts is not touched, and nothing of names goes into a program that writes no such step.
+   - no field of that name: the failure at that access, with the name, as the interpreter's (interpreter.lm2 :953).
+   - nothing is written to the graph; the frame's two places end with the frame.
+3. What a found field may be used for in native L2: a further step, `length`, a call (a method with no machine
+   code goes to the interpreter by the test of the word of 25 December), its address, a store or a comparison of
+   the address. A primitive VALUE read needs a TYPE the translator does not have: the program gives it the ordinary
+   way, a typed pointer (`u :@int @(message\units)`) or a Model at the place; else refused by words. The
+   interpreter reads the TYPE from the record.
+4. The price: per access one comparison; per new Structure at a site one walk of its slots, one look-up of
+   «address → name» a slot. A program that wants no walk at all names the Model.
+
+**The book's sentence that changes** (a change of a rule, so his yes is asked): 9.1.4 «It performs no runtime name
+lookup …» becomes: no name lookup where the translator knows the Structure; a step by name through a place whose
+Structure is known only while running finds the field once, by the addresses of the names, and then uses the found
+address.
+
+Ordered of finder: how many steps by name through such places his libraries write, and how many of them read a
+primitive value (point 3 is «limited» only if that number is small).

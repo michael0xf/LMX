@@ -9,7 +9,7 @@ tree=$build/tree/product/lmx
 for exe in "$tree" "$build"/business/orders/product/lmx "$build"/business/stock/product/lmx "$build"/commander/lmx_commander; do
     [ -x "$exe" ] && [ -f "$exe.lmx" ] || { echo "Missing $exe or its .lmx" >&2; exit 2; }
 done
-unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_TREE_TOKEN LMX_WWM_TREE \
+unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_TREE_TOKEN LMX_WWM_TREE LMX_WWM_ROLES \
     LMX_MIX_MODE LMX_MIX_KEYS LMX_MIX_DATA LMX_MIX_PORT LMX_MIX_IP \
     LMX_WWM_SEALED LMX_WWM_PEERS LMX_WWM_LINKS LMX_WWM_PARENT \
     LMX_TREE_JOURNAL_KEYS LMX_TREE_JOURNAL_DATA
@@ -57,7 +57,7 @@ start_node() {
                LMX_WWM_LINKS="$4" LMX_WWM_PORT=0 LMX_WWM_BIND="$ip"
         case "$1" in
             orders|stock) exec "$build/business/$1/product/lmx" ;;
-            root) export LMX_WWM_SEALED=secure LMX_WWM_BIND="$root_ip" ;;
+            root) export LMX_WWM_SEALED=secure LMX_WWM_BIND="$root_ip" LMX_WWM_ROLES=bob=edit,agent=suggest ;;
         esac
         export LMX_TREE_MODE=node LMX_WWM_TREE=1
         exec "$tree"
@@ -109,6 +109,7 @@ to_stock=$(key)
 to_desk=$(key)
 to_commander=$(key)
 editor=$(key)
+agent=$(key)
 start_node orders "$(key)" "root=$to_orders" ""
 orders=$port
 start_node stock "$(key)" "root=$to_stock" ""
@@ -131,20 +132,26 @@ LMX_TREE_MODE=layout LMX_TREE_IP=$ip LMX_TREE_PORT=$commander LMX_TREE_TOKEN=$co
 root_owner=$(key)
 # The secure placeholder carries no usable identity or link to a private key.
 links="orders=$ip:$orders/$to_orders,stock=$ip:$stock/$to_stock,secure=$ip:$secure/unused-placeholder,commander=$ip:$commander/$to_commander"
-start_node root "$root_owner" "editor=$editor" "$links"
+start_node root "$root_owner" "bob=$editor,agent=$agent" "$links"
 root=$port
 root_pid=$node_pid
-admin "$root" "$root_owner" "$root_ip" <<'ROOT' | confirmed 4 root
+admin "$root" "$root_owner" "$root_ip" <<'ROOT' | confirmed 5 root
 {"id":"linkOrders","op":"attach","target":"orders"}
 {"id":"linkStock","op":"attach","target":"stock"}
 {"id":"linkSecure","op":"attach","target":"secure"}
 {"id":"linkCommander","op":"attach","target":"commander"}
+{"id":"sharedText","op":"create","profile":"lmx","pageBytes":16,"text":"a :int 1\nb :int 2"}
 ROOT
 
 # Data only. Do not execute the build path or credentials as shell source.
-printf '%s\n' "$build" "$root" "$secure" "$editor" "$root_ip" >"$base/settings"
-chmod 600 "$base/settings"
 for launcher in commander-1 commander-2 agent; do
+    case "$launcher" in
+        commander-1) token=$root_owner ;;
+        commander-2) token=$editor ;;
+        agent) token=$agent ;;
+    esac
+    printf '%s\n' "$build" "$root" "$secure" "$token" "$root_ip" >"$base/$launcher.settings"
+    chmod 600 "$base/$launcher.settings"
     cat >"$base/$launcher" <<'CLIENT'
 #!/bin/sh
 set -eu
@@ -155,14 +162,15 @@ base=$(cd "$(dirname "$0")" && pwd)
     IFS= read -r LMX_MIX_PORT
     IFS= read -r LMX_TREE_TOKEN
     IFS= read -r LMX_TREE_IP
-} <"$base/settings"
+} <"$base/${0##*/}.settings"
 unset LMX_TREE_CHANNEL LMX_TREE_AGENT_CHANNEL LMX_TREE_ROLES
 export LMX_WWM_LOCAL=1
 export LMX_TREE_PORT LMX_TREE_TOKEN LMX_MIX_PORT LMX_TREE_IP LMX_MIX_IP=127.0.0.1
 export LMX_TREE_CLIENT="$build/tree/product/lmx" LMX_MIX_CLIENT="$build/tree/product/lmx"
 unset LMX_TREE_MODE LMX_TREE_AGENT LMX_TREE_AGENT_KEYS LMX_MIX_MODE LMX_MIX_KEYS LMX_MIX_DATA
 case "${0##*/}" in
-    agent) export LMX_TREE_MODE=agent; exec "$LMX_TREE_CLIENT" ;;
+    agent) unset LMX_MIX_PORT LMX_MIX_IP LMX_MIX_CLIENT
+           export LMX_TREE_MODE=agent; exec "$LMX_TREE_CLIENT" ;;
     commander-1) export LMX_MIX_KEYS="$base/1" ;;
     commander-2) export LMX_MIX_KEYS="$base/2" ;;
     *) exit 2 ;;
@@ -174,6 +182,7 @@ done
 printf 'Mix ready at %s:%s\n' "$root_ip" "$root"
 printf 'In two other terminals run these commands, then press Alt+N in each Commander:\n'
 printf '  sh %s/commander-1\n  sh %s/commander-2\n' "$base" "$base"
+printf 'Select row 4 and press F4 in both Commanders. F7 accepts a suggestion, F8 rejects it.\n'
 printf 'Agent on stdin (one JSON object per line): sh %s/agent\n' "$base"
 printf 'Stop here with Ctrl+C to remove demo data, credentials and launchers.\n'
 wait "$root_pid"

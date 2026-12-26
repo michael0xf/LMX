@@ -1,0 +1,35 @@
+33 replacements over 10 files; problems: 0
+docs/spec/LMX_semantics.en.md:387 | through the common value-address-to-name table. Gi -> through the value-address-to-name table of the arena that ho
+docs/spec/LMX_semantics.en.md:416 | The name `x` is in the common `address → name` tab -> The name `x` is in the arena's `address → name` table.
+docs/spec/LMX_semantics.en.md:418 | element names come from the same common table. -> element names come from the same table.
+docs/spec/LMX_semantics.en.md:450 | The common name table binds -> The arena's name table binds
+docs/spec/LMX_semantics.en.md:489 | gives 0. A converter that the program supplies -> gives 0. A conversion to `bool` is not of this kind: zero gi
+docs/spec/LMX_semantics.ru.md:388 | из общей таблицы «адрес значения → имя». -> из таблицы «адрес значения → имя» той арены, где лежит значе
+docs/spec/LMX_semantics.ru.md:417 | находится в общей таблице `address → name`. -> находится в таблице `address → name` арены.
+docs/spec/LMX_semantics.ru.md:419 | из той же общей таблицы. -> из той же таблицы.
+docs/spec/LMX_semantics.ru.md:451 | Общая таблица имён связывает -> Таблица имён арены связывает
+docs/spec/LMX_semantics.ru.md:490 | даёт 0. Преобразователь программы -> даёт 0. Преобразование в `bool` к ним не относится: ноль даё
+provenance/semantics-book.md:727 | through the common value-address-to-name table. Gi -> through the value-address-to-name table of the arena that ho
+provenance/semantics-book.md:756 | The name `x` is in the common `address → name` tab -> The name `x` is in the arena's `address → name` table.
+provenance/semantics-book.md:758 | element names come from the same common table. -> element names come from the same table.
+provenance/semantics-book.md:790 | The common name table binds -> The arena's name table binds
+provenance/semantics-book.md:645 | из общей таблицы «адрес значения → имя». -> из таблицы «адрес значения → имя» той арены, где лежит значе
+provenance/semantics-book.md:674 | находится в общей таблице `address → name`. -> находится в таблице `address → name` арены.
+provenance/semantics-book.md:676 | из той же общей таблицы. -> из той же таблицы.
+provenance/semantics-book.md:708 | Общая таблица имён связывает -> Таблица имён арены связывает
+provenance/semantics-book.md:858 | gives 0. A converter that the program supplies -> gives 0. A conversion to `bool` is not of this kind: zero gi
+provenance/semantics-book.md:828 | даёт 0. Преобразователь программы -> даёт 0. Преобразование в `bool` к ним не относится: ноль даё
+docs/spec/LMX_semantics_guide.en.md:140 | come from the common `address → name` table -> come from the arena's `address → name` table
+docs/spec/LMX_semantics_guide.en.md:38 | The common name table associates -> The arena's name table associates
+docs/spec/LMX_semantics_guide.ru.md:38 | В общей таблице имён первому слоту -> В таблице имён арены первому слоту
+docs/spec/LMX_semantics_guide.ru.md:140 | через общую таблицу `address → name` -> через таблицу `address → name` арены
+docs/spec/LMX_semantics_guide.ru.md:557 | в общей таблице address → name; -> в таблице address → name арены;
+docs/spec/TYPE_DECLARATION_FORMS.md:11 | names in the common `address → name` table. -> names in the arena's `address → name` table.
+docs/spec/TYPE_DECLARATION_FORMS.md:134 | The common `address → name` table associates -> The arena's `address → name` table associates
+docs/spec/kernel-implementation.en.md:194 | The common value-address-to-name table holds all n -> The arena's value-address-to-name table holds all names
+docs/spec/kernel-implementation.en.md:844 | The common `{address, name}` table associates -> The arena's `{address, name}` table associates
+docs/spec/kernel-implementation.ru.md:182 | Все имена хранятся в общей таблице «адрес значения -> Все имена хранятся в таблице «адрес значения → имя» арены.
+docs/spec/kernel-implementation.ru.md:808 | Общая таблица `{address, name}` связывает -> Таблица `{address, name}` арены связывает
+docs/spec/reference/field-name-keys.md:32 | Общая таблица `address → name` связывает -> Таблица `address → name` арены связывает
+docs/spec/L1_spec_en.md:76 | through the common name table. -> through the arena's name table.
+written to /private/tmp/claude-501/s/431164140249/scratchpad/names-main

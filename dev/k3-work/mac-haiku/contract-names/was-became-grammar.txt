@@ -1,0 +1,10 @@
+8 replacements over 10 files; problems: 0
+docs/spec/LMX_grammar.en.md:106 | The common `address → name` table holds -> The arena's `address → name` table holds
+docs/spec/LMX_grammar.en.md:114 | in the common `address → name` table. -> in the arena's `address → name` table.
+docs/spec/LMX_grammar.ru.md:106 | находится в общей таблице `address → name`, -> находится в таблице `address → name` арены,
+docs/spec/LMX_grammar.ru.md:114 | через общую таблицу `address → name`. -> через таблицу `address → name` арены.
+provenance/grammar.json:29 | The common `address → name` table holds -> The arena's `address → name` table holds
+provenance/grammar.json:29 | in the common `address → name` table. -> in the arena's `address → name` table.
+provenance/grammar.json:25 | находится в общей таблице `address → name`, -> находится в таблице `address → name` арены,
+provenance/grammar.json:25 | через общую таблицу `address → name`. -> через таблицу `address → name` арены.
+written to /private/tmp/claude-501/s/431164140249/scratchpad/names-grammar

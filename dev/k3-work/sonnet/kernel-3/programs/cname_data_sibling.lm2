@@ -1,0 +1,8 @@
+Probe:
+    value :int 4
+    return: int
+    peek:
+        return: value
+    run:
+        value :int 9
+        return: Probe\peek()

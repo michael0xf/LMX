@@ -1,5 +1,8 @@
-# name	file	entry	expected	note
-cname_formal_local	cname_formal_local.lm2	Probe\run	4	a group input x (formal) and a method local x; \x reads the formal (book :900, :902, :414)
-cname_if_local	cname_if_local.lm2	Probe\run	1	a local declared again inside if:; the branch declaration shadows only in the branch (book :2324)
-cname_loop_local	cname_loop_local.lm2	Probe\run	1	a local declared again inside a while: body, executed three times (book :902, :2324)
-cname_hidden_owner	cname_hidden_owner.lm2	Probe\run	4	DATA value of the group read by \value in an inner method whose local value hides it (book :2314, :900)
+cname_if_local	../programs/cname_if_local.lm2	Probe\run	1	a local declared again inside if: is its own place
+cname_loop_local	../programs/cname_loop_local.lm2	Probe\run	1	a local declared again inside while:
+cname_hidden_owner	../programs/cname_hidden_owner.lm2	Probe\run	4	a DATA value read by \\value under a local of the same name in an inner method
+cname_data_own	../programs/cname_data_own.lm2	Probe\run	4	a local beside a DATA value of the same name; \\value reads the DATA (s2311)
+cname_data_first	../programs/cname_data_first.lm2	Probe\run	44	(0)name is the DATA value, not the local
+cname_data_before	../programs/cname_data_before.lm2	Probe\run	49	before the local the bare name is the DATA value; (1)name the local
+cname_data_sibling	../programs/cname_data_sibling.lm2	Probe\run	4	a call of a method of the group passes the DATA value, not the local
+cname_block_hides	../programs/cname_block_hides.lm2	Probe\run	0	a block declares a name again: the inner place hides the outer one (s0387)

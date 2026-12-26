@@ -3,6 +3,7 @@
 # of this machine, OUT a new folder, CC the C compiler. The catalogue program is built beside TOOL by the build step, where it is not there yet. Exit 0: all holds.
 set -u
 [ $# = 2 ] && [ ! -e "$2" ] || { echo "check.sh TOOL OUT" >&2; exit 2; }
+unset LMX_CATALOGUE_SOURCE
 M=lmx-dev/libraries/catalogue
 S=$M/small
 B=docs/com.mtk.map/http/app/check/build.sh
@@ -35,12 +36,17 @@ Shapes flat area height|1|4|1
 Shapes flat area width|1|4|0
 BINDINGS
 cmp -s "$O/expected" "$O/bindings" || failed "names do not belong to their root ($O/bindings)"
-store=$(ls "$(dirname "$1")"/catalogue-*/product/lmx 2>/dev/null | tail -1)
-[ -n "$store" ] || failed "no catalogue program beside the tool"
+# Select this module's importer even when several revisions share one Tool.
+sum=$(cksum < "$M/catalogue.lm2" | cut -d' ' -f1)
+store=$(cd "$(dirname "$1")" && pwd)/catalogue-$sum/product/lmx
+if [ ! -x "$store" ] && [ -x "$store.exe" ]; then store=$store.exe; fi
+[ -x "$store" ] || failed "no catalogue program beside the tool"
 # the two tables that no other producer writes, every row of them, written out by hand
 python3 -I - "$O/app/build.sqlite" <<'PY' || failed "the signatures or the calls from outside are not as expected"
 import sqlite3, sys
 db = sqlite3.connect(sys.argv[1])
+assert db.execute("pragma user_version").fetchone() == (6,)
+assert not db.execute("select name from sqlite_schema where name in ('source_line', 'method_source')").fetchall()
 got = db.execute("select m.path, s.idx, s.name, s.type from signature s join method m on m.number = s.method order by m.path, s.idx").fetchall()
 want = [("Demo\\host\\answer", 0, "", "int"), ("Demo\\host\\answer", 1, "lexical", "@KernelLmx"), ("Demo\\start\\run", 0, "", "int"), ("Demo\\start\\total", 0, "", "int"), ("Demo\\sums\\first", 0, "", "int"),
         ("Demo\\sums\\first", 1, "v", "[4]int"), ("Shapes\\flat\\area", 0, "", "int")]

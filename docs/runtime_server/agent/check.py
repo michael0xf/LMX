@@ -122,7 +122,25 @@ async def exercise(call, directory, app):
     return log
 
 
+def check_catalogue(directory):
+    with sqlite3.connect((directory / "build.sqlite").as_uri() + "?mode=ro", uri=True) as db:
+        assert db.execute("pragma user_version").fetchone() == (7,)
+        assert not db.execute("pragma foreign_key_check").fetchall()
+        rows = db.execute("""
+            SELECT m.path,f.path,s.line,l.text
+            FROM method m LEFT JOIN method_source s ON m.number=s.method
+            LEFT JOIN file f ON f.id=s.file
+            LEFT JOIN source_line l ON l.file=s.file AND l.line=s.line
+        """).fetchall()
+        assert rows
+        for method, path, line, text in rows:
+            assert path and line and text, (method, path, line)
+            assert (directory / path).read_text().splitlines()[line - 1] == text
+            assert method.rsplit("\\", 1)[-1] + ":" in text, (method, text)
+
+
 async def run_pair(directory, name):
+    check_catalogue(directory)
     key = secrets.token_hex(24)
     logs = []
     for protocol in ("mcp", "lmx"):

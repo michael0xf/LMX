@@ -2368,3 +2368,20 @@ statements, `&&`, `||`, the conditional. «First» in :1983 lists what the assig
 not a time between the two sides; the sentence is mended in both editions to «… once; the order of the two is not
 defined, as in C» (sent to Opus). The row: both 20 and 10 are right; what is promised is «once», tested by a
 program whose two sides do not share a counter.
+
+## 67. `length(p)` where `p :@` (26 Dec; mac-opus, from cloud-sonnet-2's pattern programs; D, mine; read, nothing run)
+
+`Count: items :@ … return: length(items)`, called with `items :[]int [1 2 3]`. The translator: «a length of what is
+no Array and no pointer to a Structure». mac-opus read the refusal as right and wanted the examples rewritten to
+`:@[]int`, `:lmx` or `[]int`.
+Ruled: the form is to be written; only the CALL of the examples changes.
+- The author's library is written so: LMX_Fn_Receivers/src/sequences_core.lmx :68 and :74, :114 and :119
+  (`source :@`, `length(source)`); `items :@` in collections, coreStandardFunctional, coreStandardNumeric, last.
+- Today's rule (semantics 9.1.4): a place whose Structure becomes known only at run is a lawful case for compiled
+  code. The book defines `length` for a Structure and an Array and asks nowhere that the translator know the TYPE.
+- Meaning: the length that the record at that address carries, read at run — one call of the kernel, for a bare
+  `@` only. Native L2 does not check that a record lies there (as for any address); the interpreter refuses at
+  the operation. Places of a known TYPE unchanged; the kernel's C byte-equal.
+- The call: an Array goes to a pointer input as `@items` (the author, 25 December; :2139); without `@` refused on
+  both roads.
+Not asked, not ruled: an index through a bare `@` (an element of unknown TYPE: the second step of 9.1.4).

@@ -1729,3 +1729,19 @@ compiled) is refused by words that name the two ways: `sys.compile` and `endturn
 machine code (17.5), or the Thread runs interpreted, its mode chosen at `endturn`. Never a jump into a node, never
 a call of the interpreter. Nothing of such a bridge was built (texts/field-call/README.md: «Not yet: … the test
 for a node»). So s3001/01a: the interpreter 7, compiled code the refusal by words.
+
+## The record of an owner's active places: mac-opus's design approved (26 Dec; D, mine; read, nothing run)
+
+His page: dev/k3-work/texts/owner-record/DESIGN.md (e72aa7c613), plan item 33, step 3. The hole I left on 25
+December («a chain that passes through a method outside the owner … owed by the record of the owner's active
+frame») is closed by it: who makes a new copy of an owner's places binds a record on the C stack for the call, the
+top lies in the Thread; the entry function asks the records first and copies only when the owner is not active.
+Only owners with a doubtful call pay; the kernel's C byte-equal. APPROVED.
+His question — the owner is active, does not touch `base` itself and twice leads to it through a foreign helper —
+is answered by the rule of 25 December as it stands: the ENTRY into the owner's text makes the place, not the first
+read, and everything called below shares it. A: 45, then 50; the interpreter is mended, `entry_own_through` (67) is
+right. Book :3682, :3684.
+One condition: the place holds the value as it was at the ENTRY, not at the first ask. A row for both roads: after
+the entry and before the first ask through the helper an explicit path writes the graph (`\base := 7`); the method
+then adds 5 and the answer is 45. And with `yield`: the first slice refuses a producer that takes a place of an
+active CODE owner, so the two do not meet yet; later the record must never point at a place of a frame that is gone.

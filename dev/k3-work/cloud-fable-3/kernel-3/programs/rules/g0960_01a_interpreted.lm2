@@ -1,0 +1,37 @@
+# LMX_grammar.en.md:964: «In both cases the outer square region contains three groups of two fields. A comma within a segment separates its fields, while a semicolon completes the segment.»
+Probe:
+    return: int
+    run:
+        m :[3][2]int [1 2; 3 4; 5 6]
+        k :[3][2]int [[1 2] [3 4] [5 6]]
+        if: length(m) != 6 || length(k) != 6
+            return: 1
+        if: m[2][1] != 6 || k[2][1] != 6 || m[0][1] != 2 || k[1][0] != 3
+            return: 2
+        j :[3][2]int [1, 2; 3, 4; 5, 6]
+        if: j[1][1] != 4
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

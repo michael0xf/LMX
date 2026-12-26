@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:1136: «@p@ restores the value of p. To dereference the whole selected path, use (S\p)@; to address its place, use @(S\p). Postfix @ adjoins its operand like every unary operation: … an element (a[i]@)»
+V:
+    n :int 7
+S:
+    p :@int @(V\n)
+Probe:
+    return: int
+    run:
+        if: (S\p)@ != 7
+            return: 1
+        a :int 3
+        ps :[1]@int [@a]
+        if: ps[0]@ != 3
+            return: 2
+        pp :@@int @(S\p)
+        if: pp@@ != 7
+            return: 3
+        return: 0

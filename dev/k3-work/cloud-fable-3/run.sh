@@ -41,6 +41,8 @@ rm -rf "$W"; mkdir -p "$W/d/examples" "$W/d/bin" "$W/l/examples" "$W/l/bin" || e
 words() { grep -v -e '^tool: text:' -e '^tool: exit' -e '^[[:space:]]*$' "$1" | tr -s ' \t\n' ' ' | sed "s#$W/[dl]/##g" | cut -c1-"${2:-220}" | sed 's/ $//'; }
 for side in d l; do
     cp "$F" "$W/$side/examples/probe.lm2"
+    # files the program includes stand in programs/<name>.d/ and go beside it
+    [ -d "${F%.lm2}.d" ] && cp "${F%.lm2}.d"/* "$W/$side/examples/"
     printf 'recipe:\n    program: examples\n    product: "lmx.c"\n    checks:\n' > "$W/$side/recipe.lm2"
 done
 printf 'Probe\\run()\n' > "$W/d/program.lm2"

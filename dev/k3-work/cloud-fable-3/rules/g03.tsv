@@ -1,0 +1,51 @@
+rule	line	phrase	program	expected	note
+g0705_1	705	The graph builder can already fold a finite built-in expression such as `1 + 2` to `3`.	books:g0193/01	-	
+g0719_1	719	In the first line, the body of `b` contains three neighboring atoms: `merge`, `A` and `C`. In the second it contains a Frame headed by `merge`, with two body fields.	g0715_01a	0	интерпретатор верно; переводчик читает данные как код: «A statement that is a bare word is not written yet. merge»
+g0723_1	723	The runtime removes single-element wrappers — nested groups containing one item: `(((1)))` → `1`, while `(((1 2 3)))` → `(1 2 3)`.	books:g0710/01,g0710/02	-	
+g0730_1	730	A unary operation always adjoins its operand … `1 +2` contains a separate `1` and unary `+2`, not addition.	g0741_01c	0	
+g0741_1	741	`a-b` and `x:=5` are errors.	g0741_01a	отказ	`x:=5`
+g0741_1	741	`a-b` and `x:=5` are errors.	g0741_01b	отказ	`a-b`
+g0743_1	743	A group such as `(a b)` remains one operand.	books:g0728/01	-	
+g0745_1	745	Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element … To address the complete path result, write `@(S\field)`.	g0745_01a	0	
+g0745_2	745	Thus `@ptr@` means `(@ptr)@` and yields the value of `ptr`. … In `@make()[i()]`, both calls execute once	books:g0728/02,g0728/03	-	
+g0762_1	762	Binary `::` and `->` require spaces. A nested group stays one right operand	-	-	отложено: знак `->` не написан
+g0768_1	768	The grouper preserves the `linear` boundary and its left-to-right rule.	books:g0766/01	-	
+g0779_1	779	In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. … It pairs with the nearest unmatched `?` at the same level.	g0779_01a	0	
+g0781_1	781	In `flag ? a: b` the form `a: b` is now a Frame headed by `a`. The question mark has no partner, so the conditional expression is incomplete.	g0781_01a	отказ	
+g0783_1	783	in `values[flag ? 1 : 2:6]` every colon is an atom, because a number is never a head	books:g0771/01	-	срезы — известный пункт
+g0805_1	805	The user operation has the highest precedence: `200 Percent\addPercent 5` first yields `210`, and multiplication then gives **420**.	-	-	непроверяемо: в STATEMENTS.tsv так же (пользовательские операции не написаны)
+g0827_1	827	The expression in `Calculation\run()` groups as `2 * ((8 + 2) * (3 + 1)) + 5` and yields **85**.	books:g0810/01	-	
+g0846_1	846	A single declaration introduces no intermediate field named after the type.	s0298_01a	0	письмо главы 4 семантики: путь `S\int\x` принят и для одиночного объявления
+g0848_1	848	In `int: a b c := 1` all three names have type `int`. Only `c` gets the initial value `1`.	books:g0834/01	-	
+g0848_2	848	A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` head.	g0848_01a	0	
+g0858_1	858	In `@(expression)`, the prefix requests the address of the whole expression's result; that result must denote an addressable place.	books:g0834/02	-	
+g0871_1	871	In `@(N)Lib\T`, the group `(N)` specifies pointer depth, and the path `Lib\T` leads to type `T`.	-	-	не проверено
+g0899_1	899	The first group has three fields, the second is empty and the third contains the name `arr2`.	books:g0889/01	-	
+g0913_1	913	The prefixes and the base form a single head. Write them **with no spaces between them** … Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.	g0913_01a	отказ	
+g0913_1	913	The prefixes and the base form a single head. Write them **with no spaces between them** … Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.	g0913_01b	0	сосед: без пробела
+g0915_1	915	For example, `[cols + 1]int` allows spaces around `+`.	books:g0904/01	-	
+g0945_1	945	A **constant count** is known when the graph is built. The extent in `[2 * 3]int` is 6. … If `n` is a variable, it gives the extent in `[n]T`	g0945_01a	0	
+g0947_1	947	Only an axis extent can be left unspecified.	books:g0941/01	-	
+g0964_1	964	In both cases the outer square region contains three groups of two fields. A comma within a segment separates its fields, while a semicolon completes the segment.	g0960_01a	0	тип записан как `[3][2]int`; у `[][]int` индекс переводчик не умеет
+g0973_1	973	Each line gives `Struct` a body containing three anonymous Structures of lengths 3, 3 and 4.	g0969_01a	0	
+g0987_1	987	There are four fields: the Frames `round`, `short` and `block`, followed by an anonymous square Structure.	-	-	не проверено: до полей безымянной квадратной Structure программой не дойти
+g0993_1	993	Successive suffixes index each result in turn.	books:g0991/01	-	
+g1006_1	1006	A number, signed or not, is never a head. So `values[-1:1:0]` and `values[-1 : 1 : 0]` give the same atoms (раздел 5.5.1)	books:g1004/01	-	срезы — известный пункт
+g1027_1	1027	`.(exp)op` is one Structure headed `.` with two fields: the depth expression and the operation. (раздел 5.6)	-	-	отложено: модификатор глубины не написан
+g1040_1	1040	In `a [-] b` the brackets name a matrix operation. (раздел 5.7 и его таблицы)	-	-	отложено: матричные операции не написаны
+g1085_1	1085	The entire path is attached. … So `a \ b` is three values, the middle one being the scope, and `a\ b` is an error.	g1085_01a	отказ	
+g1111_1	1111	Here `capacity` is 64 and `blockSize` is 8. The file supplies the name `parts`.	g1097_01a	0	«Tool 15 A name that is not declared here is not written yet. parts.limit»
+g1115_1	1115	A repeated name is selected by a zero-based occurrence: `S\(number)field`. … `S\ (number)field` and `S\(number) field` violate adjacency.	g1115_01a	отказ	слова переводчика: «return: takes one value; several are written as a group»
+g1134_1	1134	`choose` resolves in the current frame; the current path Structure is supplied implicitly.	books:g1081/01,g1081/02	-	
+g1136_1	1136	`@p@` restores the value of `p`. To dereference the whole selected path, use `(S\p)@`; to address its place, use `@(S\p)`.	g1136_01a	0	поле-указатель графа `p :@int @(V\n)`: «Tool 15 the field is a declaration that is not one record»; интерпретатор: «a place of this TYPE is not interpreted yet: @@int»
+g1136_2	1136	A quoted text takes no postfix `@`, because a closing ordinary quote must be followed by a field boundary.	books:g1081/03	-	
+g1140_1	1140	A computation in a path preserves these boundaries and must yield a pointer when its result continues navigation.	books:g1138/01	-	
+g1151_1	1151	таблица «Colons and declarations» (:1144–1152) и повторные объявления (:1154)	books:g1142/01,g1142/02	-	
+g1161_1	1161	`(a b c) := (c a b)`, `Pair := Other` (раздел 6.3)	s2484_01a	0	
+g1176_1	1176	A line ends with LF; CR is ignored.	g1176_01a	0	
+g1184_1	1184	Inside literals and raw comments, brackets and markup signs are contents. … Open brackets, quotes, and paired text or comment fences must still be closed.	books:g1180/01,g1180/02	-	
+g1193_1	1193	in `x := 5`, `:=` remains one assignment atom. … If the calculation requires program data, the graph retains the expression itself.	books:g1189/01,g1189/02,g1189/03	-	
+g1218_1	1218	The parser and graph builder therefore treat `c.sqrt` and `py.math.sqrt` as one atom each.	s3585_01a	0	`c.abs` в главе 16 семантики
+g1229_1	1229	Parentheses and `#` inside raw text remain contents; a four-quote run contributes three quotes without closing the literal	g1229_01a	0	
+g1239_1	1239	A block fence closes only with its original length. … All text between the fences forms one field of `doc`.	g1239_01a	0	
+g1254_1	1254	Formal grammar (EBNF), раздел 8 до конца книги	-	-	не проверено: формальную грамматику сверяет набор разбора ядра (`lmx-dev/kernel-3/tests/parser-set-reference.txt`), программами с одним числом её не пройти

@@ -1,0 +1,38 @@
+# LMX_grammar.en.md:741: «1 +2 contains a separate 1 and unary +2, not addition.»; :730: «A unary operation always adjoins its operand»
+F:
+    int: a := 7, b := 8
+    return: int
+    join:
+        return: a * 10 + b
+Probe:
+    return: int
+    run:
+        if: F\join(1 +2) != 12
+            return: 1
+        x :int 4
+        if: F\join(-x) != -40 + 8
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

@@ -1,0 +1,8 @@
+# LMX_grammar.en.md:781: «Remove the space before the colon. In flag ? a: b the form a: b is now a Frame headed by a. The question mark has no partner, so the conditional expression is incomplete.»
+Probe:
+    return: int
+    run:
+        flag :int 1
+        a :int 4
+        b :int 9
+        return: flag ? a: b

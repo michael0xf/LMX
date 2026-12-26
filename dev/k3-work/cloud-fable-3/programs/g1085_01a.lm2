@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:1085: «The entire path is attached. … So a \ b is three values, the middle one being the scope, and a\ b is an error.»
+S:
+    x :int 4
+Probe:
+    return: int
+    run:
+        return: S\ x

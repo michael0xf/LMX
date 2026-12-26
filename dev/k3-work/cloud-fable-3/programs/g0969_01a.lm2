@@ -1,0 +1,11 @@
+# LMX_grammar.en.md:973: «Each line gives Struct a body containing three anonymous Structures of lengths 3, 3 and 4.»
+S: [1 2 3] [1 2 4] [1 2 3 4]
+T: (1 2 3) (1 2 4) (1 2 3 4)
+Probe:
+    return: int
+    run:
+        if: length(@S) != 3
+            return: 1
+        if: length(@T) != 3
+            return: 2
+        return: 0

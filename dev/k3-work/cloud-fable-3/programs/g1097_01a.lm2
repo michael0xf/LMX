@@ -1,0 +1,13 @@
+include: "parts.lm2"
+
+# LMX_grammar.en.md:1111: «Here capacity is 64 and blockSize is 8. The file supplies the name parts. The variable limit is at the root, while reaching size takes an extra step through const.»
+Probe:
+    return: int
+    run:
+        capacity :int parts.limit
+        blockSize :int parts.const\size
+        if: capacity != 64
+            return: 1
+        if: blockSize != 8
+            return: 2
+        return: 0

@@ -39,6 +39,26 @@ g0565_01a	0	0	0	222 80b4601155
 g0598_01a	0	0	0	222 80b4601155
 g0616_01a	0	0	0	222 80b4601155
 g0631_01a	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	222 80b4601155
+g0715_01a	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	Tool 15 A statement that is a bare word is not written yet. merge in H1\b	0	222 80b4601155
+g0741_01a	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:6: an expression that the rules of the operations refuse	222 80b4601155
+g0741_01b	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	222 80b4601155
+g0741_01c	0	0	0	222 80b4601155
+g0745_01a	0	0	0	222 80b4601155
+g0779_01a	0	0	0	222 80b4601155
+g0781_01a	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	Tool 9 ./examples/probe.lm2:8: a question mark without its colon	222 80b4601155
+g0848_01a	0	0	0	222 80b4601155
+g0913_01a	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 an Array TYPE names its element; a space after the square splits the head ps in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: the address of what is no place of an activation is not interpreted yet	222 80b4601155
+g0913_01b	0	0	0	222 80b4601155
+g0945_01a	0	0	0	222 80b4601155
+g0960_01a	0	0	0	222 80b4601155
+g0969_01a	0	0	0	222 80b4601155
+g1085_01a	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	Tool 9 ./examples/probe.lm2:7: an expression that the rules of the operations refuse	222 80b4601155
+g1097_01a	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	Tool 15 A name that is not declared here is not written yet. parts.limit in Probe\run	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
+g1115_01a	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group v in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	222 80b4601155
+g1136_01a	Tool 15 the field is a declaration that is not one record p in Probe\run	Tool 15 the field is a declaration that is not one record p in Probe\run	no answer a call of a post was not made: a place of this TYPE is not interpreted yet: @@int	222 80b4601155
+g1176_01a	0	0	0	222 80b4601155
+g1229_01a	0	0	0	222 80b4601155
+g1239_01a	0	0	0	222 80b4601155
 s0101_01a	0	0	0	222 80b4601155
 s0101_01b	0	0	0	222 80b4601155
 s0105_01a	0	0	0	222 80b4601155

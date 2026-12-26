@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:741: «a-b and x:=5 are errors.» a-b
+Probe:
+    return: int
+    run:
+        a :int 7
+        b :int 2
+        return: a-b

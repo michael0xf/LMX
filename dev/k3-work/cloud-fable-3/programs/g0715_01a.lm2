@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:719: «In the first line, the body of b contains three neighboring atoms: merge, A and C. In the second it contains a Frame headed by merge, with two body fields.»
+H1:
+    b: merge 5 6
+H2:
+    b: merge(5 6)
+Probe:
+    return: int
+    run:
+        if: length(@(H1\b)) != 3
+            return: 1
+        if: length(@(H2\b)) != 1
+            return: 2
+        if: length(@(H2\b\merge)) != 2
+            return: 3
+        return: 0

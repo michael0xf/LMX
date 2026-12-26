@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:745: «Attached calls and indices bind before prefix @: @encoded[i] takes the address of the selected element»; «To address the complete path result, write @(S\field).»
+S:
+    field :int 6
+Probe:
+    return: int
+    run:
+        encoded :[3]int [10 20 30]
+        p :@int @encoded[1]
+        if: p@ != 20
+            return: 1
+        p@ := 25
+        if: encoded[1] != 25
+            return: 2
+        q :@int @(S\field)
+        q@ := 9
+        if: S\field != 9
+            return: 3
+        return: 0

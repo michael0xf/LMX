@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:1251: «All text between the fences forms one field of doc. Although the fences are unindented, the value remains inside doc.»
+doc:
+====
+alpha
+=== literal content
+beta
+====
+end: doc
+after: 7
+Probe:
+    return: int
+    run:
+        if: length(@doc) != 1
+            return: 1
+        if: length(@after) != 1
+            return: 2
+        return: 0

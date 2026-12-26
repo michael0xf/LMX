@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:913: «Write them with no spaces between them, as in []@int, [n]@(N)T and [n]@[m]T. Spaces in [] @int and [n] @(N)T split the head, so these forms are errors in a type description.»
+Probe:
+    return: int
+    run:
+        a :int 1
+        ps :[1] @int [@a]
+        return: 0

@@ -1,0 +1,12 @@
+# LMX_grammar.en.md:945: «A constant count is known when the graph is built. The extent in [2 * 3]int is 6.»; :946: «If n is a variable, it gives the extent in [n]T»
+Probe:
+    return: int
+    run:
+        a :[2 * 3]int
+        if: length(a) != 6
+            return: 1
+        n :int 4
+        b :[n]int
+        if: length(b) != 4
+            return: 2
+        return: 0

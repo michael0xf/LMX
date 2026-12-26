@@ -46,6 +46,30 @@ rule_g0598_01a	../programs/rules/g0598_01a.lm2	Probe\run	0	LMX_grammar.en.md:598
 rule_g0598_01a_interpreted	../programs/rules/g0598_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_g0616_01a	../programs/rules/g0616_01a.lm2	Probe\run	0	LMX_grammar.en.md:616: A line containing `#`, level dots or other text is not blank.
 rule_g0616_01a_interpreted	../programs/rules/g0616_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0741_01c	../programs/rules/g0741_01c.lm2	Probe\run	0	LMX_grammar.en.md:730: A unary operation always adjoins its operand … `1 +2` contains a separate `1` and unary `+2`, not addition.
+rule_g0741_01c_interpreted	../programs/rules/g0741_01c_interpreted.lm2	-	0	the same in the interpreter
+rule_g0745_01a	../programs/rules/g0745_01a.lm2	Probe\run	0	LMX_grammar.en.md:745: Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element … To address the complete path result, wr…
+rule_g0745_01a_interpreted	../programs/rules/g0745_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0779_01a	../programs/rules/g0779_01a.lm2	Probe\run	0	LMX_grammar.en.md:779: In `flag ? a : b` the condition `flag` selects one of two expressions, `a` or `b`. … It pairs with the nearest unmatched `?` at the same level.
+rule_g0779_01a_interpreted	../programs/rules/g0779_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0848_01a	../programs/rules/g0848_01a.lm2	Probe\run	0	LMX_grammar.en.md:848: A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` he…
+rule_g0848_01a_interpreted	../programs/rules/g0848_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0913_01b	../programs/rules/g0913_01b.lm2	Probe\run	0	LMX_grammar.en.md:913: The prefixes and the base form a single head. Write them **with no spaces between them** … Spaces in `[] @int` and `[n] @(N)T` split the head, so th…
+rule_g0913_01b_interpreted	../programs/rules/g0913_01b_interpreted.lm2	-	0	the same in the interpreter
+rule_g0945_01a	../programs/rules/g0945_01a.lm2	Probe\run	0	LMX_grammar.en.md:945: A **constant count** is known when the graph is built. The extent in `[2 * 3]int` is 6. … If `n` is a variable, it gives the extent in `[n]T`
+rule_g0945_01a_interpreted	../programs/rules/g0945_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0960_01a	../programs/rules/g0960_01a.lm2	Probe\run	0	LMX_grammar.en.md:964: In both cases the outer square region contains three groups of two fields. A comma within a segment separates its fields, while a semicolon completes …
+rule_g0960_01a_interpreted	../programs/rules/g0960_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0969_01a	../programs/rules/g0969_01a.lm2	Probe\run	0	LMX_grammar.en.md:973: Each line gives `Struct` a body containing three anonymous Structures of lengths 3, 3 and 4.
+rule_g0969_01a_interpreted	../programs/rules/g0969_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_grammar.en.md:1161: `(a b c) := (c a b)`, `Pair := Other` (раздел 6.3)
+rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g1176_01a	../programs/rules/g1176_01a.lm2	Probe\run	0	LMX_grammar.en.md:1176: A line ends with LF; CR is ignored.
+rule_g1176_01a_interpreted	../programs/rules/g1176_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g1229_01a	../programs/rules/g1229_01a.lm2	Probe\run	0	LMX_grammar.en.md:1229: Parentheses and `#` inside raw text remain contents; a four-quote run contributes three quotes without closing the literal
+rule_g1229_01a_interpreted	../programs/rules/g1229_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g1239_01a	../programs/rules/g1239_01a.lm2	Probe\run	0	LMX_grammar.en.md:1239: A block fence closes only with its original length. … All text between the fences forms one field of `doc`.
+rule_g1239_01a_interpreted	../programs/rules/g1239_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
 rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01b	../programs/rules/s0101_01b.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
@@ -412,8 +436,6 @@ rule_s2479_01a	../programs/rules/s2479_01a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s2479_01a_interpreted	../programs/rules/s2479_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2481_01a	../programs/rules/s2481_01a.lm2	Probe\run	0	LMX_semantics.en.md:2481: The interpreter and L3 do not check an integer operation for overflow, as the JVM does not: the result keeps the low bits, so with `a :int 2147483647`…
 rule_s2481_01a_interpreted	../programs/rules/s2481_01a_interpreted.lm2	-	0	the same in the interpreter
-rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_semantics.en.md:2484: It obtains and retains every demanded RHS value, then checks count, shape and admission before the first store. … Matching is positional, independen…
-rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2496_01a	../programs/rules/s2496_01a.lm2	Probe\run	0	LMX_semantics.en.md:2496: A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. … T…
 rule_s2496_01a_interpreted	../programs/rules/s2496_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2989_01a	../programs/rules/s2989_01a.lm2	Probe\run	0	LMX_semantics.en.md:2989: Import keeps each declaration's identity, contents, and physical parent. An imported method therefore uses its original DATA and lexical context.

@@ -1,8 +1,11 @@
 Alias:
-    Writer :: @Shape
     Shape:
         n :int
         return: int
+    Doubler :: @Shape
+    State:
+        writer :@ 0
+    ---
     double:
         n :int
         return: int
@@ -10,6 +13,9 @@ Alias:
             return: n + n
     use:
         return: int
+        keep:
+            Alias\State\writer := (cast: (@) @(Alias\double\run))
+            return: 0
         run:
-            f :@Writer (cast: (@Writer) (cast: (@) @(Alias\double\run)))
-            return: f(21) - 42
+            held :@Doubler (cast: (@Doubler) Alias\State\writer)
+            return: held(21)

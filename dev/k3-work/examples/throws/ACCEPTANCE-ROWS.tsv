@@ -1,0 +1,2 @@
+empty_named_list	../programs/empty_named_list.lm2	EMPTY_NAMED_LIST\run	7	examples: an empty list of failures: the root calls it as any other
+empty_operator_list	../programs/empty_operator_list.lm2	EMPTY_OPERATOR_LIST\run	42	examples: an empty list of failures: the root calls it as any other

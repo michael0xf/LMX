@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Probe each catalogue path with Tool and the LM3 interpreter.
+
+Tool takes the address to request C for the method. The interpreter calls the
+same path with local synthetic data. The calls do not assert API behaviour.
+"""
+import argparse
+import csv
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+from assemble import PARTS, ROOT
+
+
+RECIPE = 'recipe:\n    program: examples\n    product: "lmx.c"\n    checks:\n'
+GROUP = re.compile(r'^([A-Za-z_]\w*)\s*:(?::|(?=\s*(?:#|$)))', re.MULTILINE)
+TOKEN = re.compile(r"""\#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`|[A-Za-z_]\w*""")
+PROBE = 'AstraKernelStatus:\n    return: int\n    run:\n{body}\n'
+ENTRY = 'AstraKernelStatus\\run()\n'
+
+
+def declarations():
+    """Keep original top-level declarations, in the existing assembly order."""
+    groups = {}
+    paths = [name for name in PARTS if name.startswith('src/')]
+    if set(paths) != {str(file.relative_to(ROOT)) for file in (ROOT / 'src').rglob('*.lmx')}:
+        raise ValueError('assembly list differs from src')
+    for name in paths:
+        source = (ROOT / name).read_text(encoding='utf-8')
+        starts = list(GROUP.finditer(source))
+        for index, match in enumerate(starts):
+            end = starts[index + 1].start() if index + 1 < len(starts) else len(source)
+            group = match[1]
+            if group in groups:
+                raise ValueError(f'repeated top-level declaration {group} in {name}')
+            groups[group] = source[match.start():end].rstrip() + '\n'
+    # An identifier can refer to a top-level declaration, even in a TYPE or
+    # copied declaration. This lexical closure may keep extra groups.
+    dependencies = {
+        group: (set(TOKEN.findall(source)) & groups.keys()) - {group}
+        for group, source in groups.items()
+    }
+    return groups, dependencies
+
+
+def closure(groups, dependencies, root):
+    needed = set()
+    pending = [root]
+    while pending:
+        group = pending.pop()
+        if group not in needed:
+            needed.add(group)
+            pending.extend(dependencies[group] - needed)
+    return '\n'.join(source for group, source in groups.items() if group in needed), len(needed)
+
+
+def run(args, cwd, timeout, stdin=None):
+    try:
+        result = subprocess.run(args, cwd=cwd, input=stdin or '', text=True,
+                                encoding='utf-8', errors='replace',
+                                capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return 'timeout', f'{timeout}s elapsed'
+    output = (result.stdout + result.stderr).splitlines()
+    return str(result.returncode), '\n'.join(output)
+
+
+def first_refusal(log):
+    lines = [line.strip() for line in log.splitlines() if line.strip()]
+    if len(lines) >= 2 and lines[1].startswith('in '):
+        return f'{lines[0]} [{lines[1]}]'
+    return lines[0] if lines else ''
+
+
+def has_definition(c_file, path):
+    if not c_file.is_file():
+        return False
+    source = c_file.read_text(encoding='utf-8')
+    if path is None:
+        return '/*@ definition' in source
+    group, method = path.split('\\', 1)
+    # C rows record the owner twice. The second owner can contain a
+    # specialization such as lmw_int_FxIdentity for a computed input type.
+    start = re.escape(json.dumps(f'lm_program__{group}\\')[1:-1])
+    end = re.escape(json.dumps('\\' + method.strip('`'))[1:-1])
+    return any(
+        f'/*@ definition {symbol}*/' in source
+        for symbol in re.findall(r'\{(\w+), \d+, "' + start + r'[^"\\]+' + end + '"', source)
+    )
+
+
+def probe(tool, runner, graph, translated_body, interpreted_body, timeout, path=None):
+    with tempfile.TemporaryDirectory(prefix='lmx-fn-status-') as tmp:
+        root = Path(tmp)
+        (root / 'examples').mkdir()
+        product = root / 'product'
+        product.mkdir()
+        recipe = root / 'recipe.lm2'
+        recipe.write_text(RECIPE, encoding='utf-8')
+        program = root / 'case.lm2'
+        program.write_text(graph + '\n' + PROBE.format(body=translated_body) + ENTRY,
+                           encoding='utf-8')
+        code, log = run([tool, recipe, root, program, product], root, timeout)
+        if code == '0':
+            # Tool can leave a method for the interpreter while emitting C for
+            # the caller. Require a definition for the addressed method too.
+            translation = 'C' if has_definition(product / 'lmx.c', path) else 'no matching C definition'
+        else:
+            translation = first_refusal(log)
+        script_file = root / 'case.lm3'
+        script_file.write_text(graph + '\n' + PROBE.format(body=interpreted_body),
+                               encoding='utf-8')
+        interpreted, reply = run([runner], root, timeout, f'{script_file}\n')
+        return code, translation, interpreted, first_refusal(reply)
+
+
+def catalogue():
+    for operation in json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8')):
+        for variant in operation['variants']:
+            yield operation['name'], variant
+
+
+def arguments(variant):
+    values = []
+    for declaration in variant['implementation_contract']['declared_inputs']:
+        left, _, right = declaration.partition(':')
+        type_name = (right if left.endswith(' ') else left).split()[0]
+        if type_name == '[]char':
+            value = '""'
+        elif type_name == '@':
+            value = '@fixture'
+        elif type_name == 'lmx':
+            value = '@int'
+        else:
+            value = '0'
+        values.append(value)
+    return ' '.join(values)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('tool', type=Path)
+    cli.add_argument('runner', type=Path)
+    cli.add_argument('--jobs', type=int, default=1)
+    cli.add_argument('--timeout', type=int, default=20)
+    cli.add_argument('--match', default='.', help='regular expression on the public name')
+    cli.add_argument('--body-only', action='store_true', help='omit other top-level declarations')
+    args = cli.parse_args()
+    tool, runner = args.tool.resolve(), args.runner.resolve()
+    groups, dependencies = declarations()
+    control = probe(tool, runner, '', '        return: 7', '        return: 7', args.timeout)
+    if control != ('0', 'C', '0', '7'):
+        cli.error(f'check Tool and LM3 command lines; control returned {control}')
+    candidates = [case for case in catalogue() if re.search(args.match, case[0])]
+
+    def check(case):
+        name, variant = case
+        path = variant['api']
+        group, _ = path.split('\\', 1)
+        graph, size = (groups[group], 1) if args.body_only else closure(groups, dependencies, group)
+        address = f'        method :@ @({path})\n        return: method != 0'
+        actuals = arguments(variant)
+        call = f'        fixture :[3]int [1 2 3]\n        {path}({actuals})\n        return: 1'
+        result = probe(tool, runner, graph, address, call, args.timeout, path)
+        return name, variant['family'], path, variant['source'], size, actuals, *result
+
+    writer = csv.writer(sys.stdout, dialect='excel-tab', lineterminator='\n')
+    writer.writerow(['name', 'family', 'path', 'source', 'groups', 'actuals', 'tool_status',
+                     'first_tool_result', 'interpreter_status', 'interpreter_result'])
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for row in pool.map(check, candidates):
+            writer.writerow(row)
+            sys.stdout.flush()
+
+
+if __name__ == '__main__':
+    main()

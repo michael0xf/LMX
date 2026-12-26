@@ -1,0 +1,6 @@
+getter_by_name	getter_by_name.lm2	Probe\run	0	packages: door; own: the root read by a name of the program
+getter_direct	getter_direct.lm2	Probe\run	0	packages: door; own: the getter given straight to the read
+getter_length	getter_length.lm2	Probe\run	0	packages: door; whole: a length of the root
+getter_kept	getter_kept.lm2	Probe\run	0	packages: door; whole: the root kept
+getter_kernel_name	getter_kernel_name.lm2	Probe\run	0	packages: door; whole: a name of the kernel
+getter_computed_name	getter_computed_name.lm2	Probe\run	0	packages: door; whole: a computed name

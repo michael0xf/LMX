@@ -1,38 +1,8 @@
-include: "<signal.h>"
-include: "<stdlib.h>"
-include: "<unistd.h>"
-include: "<sys/prctl.h>"
+include: "<port_tree_agent.h>"
 
-# Optional private stdio port on Linux. Fork before binding any listeners,
-# opening a database or loading a key. The read-only child drives the same
-# tree even when its parent owns the requested path (no HTTP self-deadlock).
+# The client starts before listeners, databases and owner keys are opened.
 TreePort:
-    import: @layout
     process:
         return: int
         start:
-            exe :@char c.getenv("LMX_TREE_AGENT")
-            if: exe = 0
-                return: 1
-            if: exe[0] != '/' || c.access(exe c.X_OK) != 0
-                return: 0
-            parent :int c.getpid()
-            c.signal(c.SIGCHLD c.SIG_IGN)
-            child :int c.fork()
-            if: child != 0
-                return: child > 0
-            if: c.prctl(c.PR_SET_PDEATHSIG c.SIGTERM) != 0 || c.getppid() != parent
-                c._exit(1)
-            c.unsetenv("LMX_WWM_TOKEN")
-            c.unsetenv("LMX_WWM_LINKS")
-            c.unsetenv("LMX_WWM_PEERS")
-            c.unsetenv("LMX_MIX_DATA")
-            c.unsetenv("LMX_MIX_KEYS")
-            keys :@char c.getenv("LMX_TREE_AGENT_KEYS")
-            if: keys != 0 && c.setenv("LMX_MIX_KEYS" keys 1) != 0
-                c._exit(2)
-            if: c.setenv("LMX_TREE_MODE" "agent" 1) != 0
-                c._exit(2)
-            c.execl(exe exe (cast: (@char) 0))
-            c._exit(3)
-            return: 0
+            return: c.lmx_agent_start()

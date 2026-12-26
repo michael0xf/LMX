@@ -1,6 +1,7 @@
 """Shared bookmarks, both command paths and the live PTY switcher."""
 from pathlib import Path
 import os
+import re
 import sys
 import tempfile
 
@@ -33,7 +34,7 @@ def run(exe):
             return press((DOWN if original else '') + ENTER, '★')
 
         try:
-            tty.resize(160, 24)
+            tty.fit_path('Left/demo.txt', 160, 24)
             tty.wait('demo.txt')
             # Bookmark the right directory twice, then a file opened with F3.
             press('\t' + SAVE + SAVE, 'Bookmark saved')
@@ -59,7 +60,7 @@ def run(exe):
             page = press(SHOW, '  2  Bottom')
             assert '  1  Top' in page
             press(ESC, 'demo.txt')
-            tty.resize(160, 24)
+            tty.fit_path('Left/demo.txt', 160, 24)
             tty.wait('demo.txt')
             # Select a saved directory from the opposite panel.
             page = press('\t' + SHOW + DOWN * 2 + ENTER, '/demo/Right')
@@ -71,13 +72,16 @@ def run(exe):
             press(ESC, '>')
             press('wc -l' + ENTER, '> wc -l')
             press('Строка' + ENTER, '> Строка')
-            page = press('\x04', '[exit 0]')
-            assert page.count('[exit 0]') == 2 and '\n1\n' in page, page
+            tty.send('\x04')
+            page = tty.wait('[exit 0]', occurrences=2)
+            assert page.count('[exit 0]') == 2, page
+            # BSD wc pads the result on the left. Check the entire line
+            # between the input and the second successful exit.
+            assert re.search(r'^> Строка\n[ \t]*1\n\[exit 0\]$', page, re.M), page
 
             press('pty cat' + ENTER, 'cat')
-            page = press('Привет' + ENTER, 'Привет')
-            if page.count('Привет') != 2:
-                page = tty.wait('Привет')
+            tty.send('Привет' + ENTER)
+            page = tty.wait('Привет', occurrences=2)
             assert page.count('Привет') == 2
             press(TOGGLE, 'demo.txt')
             press(DOWN + 'pty less' + ENTER, 'include:')

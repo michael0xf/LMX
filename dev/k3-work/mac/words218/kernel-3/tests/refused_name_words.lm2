@@ -1,0 +1,55 @@
+include: "<stddef.h>"
+
+# RefusedNameWords: the words of a refused call of a name (mac, 25 December 2026): a name the program does not declare, and a word of the language that is not written yet
+# words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
+# one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
+# differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
+RefusedNameWords:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        words :@char
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                return: 0
+            count :size_t length(answer\errors)
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first_error\fault != number
+                return: 0
+            if: first_error\rule = 0
+                return: 0
+            rule_count :size_t length(first_error\rule)
+            words_count :size_t Memory\text\measure(words)
+            if: rule_count != words_count
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) first_error\rule\storage) words rule_count) != 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        if: RefusedNameWords\first\ask("# the chosen branch has no such method\nLight:\n    n :int 1\nProbe:\n    return: int\n    run:\n        return: Light\\black()\nProbe\\run()\n", 15, "The program has no method of this name. black") = 0
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: a_name_the_program_lacks", 0)
+            bad := bad + 1
+        if: RefusedNameWords\first\ask("# satisfies (LMX_semantics :1083) is a word of the language that is not written yet\nData:\n    n :int 1\nProbe:\n    return: int\n    run:\n        return: satisfies(@Data, @Data)\nProbe\\run()\n", 15, "This word of the language is not written yet. satisfies") = 0
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: a_word_not_written", 0)
+            bad := bad + 1
+        return: bad
+end: RefusedNameWords

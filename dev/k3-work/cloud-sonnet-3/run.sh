@@ -14,6 +14,8 @@
 # INSTR=0        no callgrind
 # JOBS=<n>       builds and callgrind runs side by side, the number of processors by default. The timed runs go one by one,
 #                after everything else: run it on a quiet machine
+# All pairs take about four hours on four processors, most of it callgrind. numtext and sha256 as translated keep 1.3 to
+# 3.3 GB each (and more under callgrind): below 32 GB of memory count them with JOBS=2.
 #
 # Figures: $OUT/figures.tsv, one line for a pair, a compiler and a variant (c, l2 as written, or the cut): seconds are CPU
 # time (user + system), median, least and greatest of $RUNS; instructions are callgrind's; both ratios are to the C of the

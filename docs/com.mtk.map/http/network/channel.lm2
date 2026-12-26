@@ -41,7 +41,7 @@ TreeChannel:
                 return: 1
             if: role != 'r'
                 return: 0
-            return: c.strcmp(op "imageGet") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "presence") = 0 || c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
+            return: c.strcmp(op "members") = 0 || c.strcmp(op "imageGet") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "presence") = 0 || c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
     message:
         client :@
         arena :@KernelArena

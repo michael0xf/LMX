@@ -88,6 +88,10 @@ MixCursor:
                 if: h != 0 && c.strcmp(op "close") = 0 && MixAccess.ticket\mask(doc peer) = 0
                     MixCursor.release\close(h)
                     return: MixReader.reply\make(0)
+                if: c.strcmp(op "members") = 0
+                    return: MixDocuments.members\list(doc peer)
+                if: c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "rename") = 0
+                    return: MixDocuments.change\run(doc peer op args)
                 if: c.strcmp(op "imageGet") = 0 || c.strcmp(op "imagePut") = 0
                     return: MixImages.request\run(doc args op peer)
                 if: c.strcmp(op "revisions") = 0
@@ -115,7 +119,7 @@ MixCursor:
             if: c.strcmp(op "presence") = 0
                 return: MixPresence.status\read(doc h args)
             if: c.strcmp(op "snapshot") = 0 && h = 0
-                return: MixStore.book\snapshot(doc)
+                return: MixDocuments.view\snapshot(doc peer)
             if: c.strcmp(op "open") = 0
                 at :int MixWire.number\read(args "position" 0)
                 if: at < 0 || at > doc\count || h != 0
@@ -165,7 +169,7 @@ MixCursor:
                     if: c.strcmp(op "snapshot") != 0 && c.strcmp(op "open") != 0 && c.strcmp(op "close") != 0
                         return: MixWire.error\make("invalidRequest" doc\revision)
             position :int MapCursorPosition\position(cursor)
-            out :@c.cJSON MixStore.book\snapshot(doc)
+            out :@c.cJSON MixDocuments.view\snapshot(doc peer)
             c.cJSON_AddStringToObject(out "cursor" h\key)
             c.cJSON_AddNumberToObject(out "position" position)
             if: doc\textPages && MixJournal\State\legacy = 0

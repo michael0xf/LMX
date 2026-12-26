@@ -55,6 +55,8 @@ MixAccess:
             n :int MixWire.number\read(assigned peer -1)
             if: n < 0
                 n := initial\mask(peer)
+                if: n != 15 && c.cJSON_IsTrue(MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "privateDocument"))
+                    n := 0
             return: n
     gate:
         doc :@Doc
@@ -65,7 +67,9 @@ MixAccess:
             if: MixJournal\State\replay
                 return: 1
             mask :int ticket\mask(doc peer)
-            if: c.strcmp(op "setRole") = 0
+            if: c.strcmp(op "redeem") = 0
+                return: 1
+            if: c.strcmp(op "setRole") = 0 || c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0
                 return: mask = 15
             if: c.strcmp(op "close") = 0
                 return: 1
@@ -97,6 +101,7 @@ MixAccess:
                 roles := c.cJSON_AddObjectToObject(meta "roles")
             if: c.cJSON_GetArraySize(roles) >= 128 && MixWire.field\get(roles name) = 0
                 return: MixWire.error\make("limit" doc\revision)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(meta "invitation")
             c.cJSON_DeleteItemFromObjectCaseSensitive(roles name)
             if: c.cJSON_AddNumberToObject(roles name mask) = 0
                 c._Exit(6)

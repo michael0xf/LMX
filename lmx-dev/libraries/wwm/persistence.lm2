@@ -36,7 +36,7 @@ MixJournal:
         op :@char
         return: int
         changes:
-            return: c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
+            return: c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
     reply:
         job :@Job
         result :@c.cJSON

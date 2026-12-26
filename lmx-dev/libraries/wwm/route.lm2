@@ -247,6 +247,8 @@ MixRoute:
             if: s\secured && c.strcmp(op "resolve") = 0
                 return: MixWire.local\reply(id MixRoute.member\describe(s))
             if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
+                if: MixWire.field\get(args "title") != 0 && c.strcmp(s\name peer) != 0
+                    return: MixWire.failure\reply(id "denied")
                 return: MixJournal.reply\local(job MixBranch.child\add(s doc op args base))
             if: c.strcmp(op "documents") = 0
                 return: MixWire.local\reply(id MixReader.documents\list(doc base peer))
@@ -323,7 +325,7 @@ MixRoute:
                 route := ""
             # A mount is live metadata. Never cache it under an edit id.
             operation :@char MixWire.string\read(args "op")
-            if: operation != 0 && (c.strcmp(operation "imageGet") = 0 || c.strcmp(operation "version") = 0 || c.strcmp(operation "revisions") = 0 || MixWire.readQuery\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
+            if: operation != 0 && (c.strcmp(operation "members") = 0 || c.strcmp(operation "imageGet") = 0 || c.strcmp(operation "version") = 0 || c.strcmp(operation "revisions") = 0 || MixWire.readQuery\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
                 return: MixRoute.action\run(s job peer route base)
             old :@char MixReceipts.request\lookup(s peer job\id job\input)
             if: old != 0

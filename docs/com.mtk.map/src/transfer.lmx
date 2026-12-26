@@ -122,11 +122,10 @@ MapTransferExport:
             tag :@ MapVector\get(owner\document\tags, i)
             if: tag\id = tagId
                 snapshot :@ MapSnapshot\export(owner\document, MapCursor\position(tag\cursor), MapCursor\position(tag\tail))
-                envelope :@ (merge(@MapTransferEnvelope, ()))
+                envelope :@MapTransferEnvelope (merge(@MapTransferEnvelope, ()))
                 envelope\requestId := requestId
                 envelope\rootId := tagId
                 text :[]char sys.toLmx(snapshot)
-                sys.resize(envelope\text, length(text))
                 envelope\text := text
                 return: envelope
             i += 1
@@ -141,10 +140,9 @@ MapFileMessage:
     return: @
     readSnapshot:
         throws: copy(@MapThrows)
-        envelope :@ (merge(@MapTransferEnvelope, ()))
+        envelope :@MapTransferEnvelope (merge(@MapTransferEnvelope, ()))
         envelope\requestId := requestId
         text :[]char \files\readText(path)
-        sys.resize(envelope\text, length(text))
         envelope\text := text
         snapshot :@ sys.fromLmx(envelope\text)
         MapSnapshot\validate(snapshot)
@@ -177,8 +175,7 @@ MapOwnerRegistry:
             if: existing != address
                 throw: MapFailure("owner name already registered")
             return: existing
-        entry :@ (merge(@MapOwnerAddressEntry, ()))
-        sys.resize(entry\name, length(name))
+        entry :@MapOwnerAddressEntry (merge(@MapOwnerAddressEntry, ()))
         entry\name := name
         entry\address := address
         MapVector\push(\entries, entry)

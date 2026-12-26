@@ -1,0 +1,88 @@
+Ф1 (У1). Поля массивов и групповой обмен в Mix
+Linux x86-64, ядро b194e2387, seed/linux 12b521d1f, Tool 223.
+TinyCC, по одной проверке за раз. Для сравнения версий также GCC.
+Проверка правил через MCP lmx-dev прошла для array.assignment,
+array.declaration, astra.declarations, astra.modifiers и assign.group.
+
+Из корня LMX, TOOL указывает на исполняемый файл lmx.
+N=docs/com.mtk.map/validation/native
+
+sh "$N/probe_vectors.sh" "$TOOL" fields
+PASS linefield
+PASS fieldindex
+PASS wholefield
+PASS rootconst
+PASS groupassign
+
+sh "$N/check_forms.sh" "$TOOL"
+PASS Mix vector identity and bounds, ordered integers, byte views, ASCII and UTF-8 text
+PASS Mix integer hash, signed 64-bit lookup, document length, left and right cursor bias, erase
+PASS 6084 interval pairs, point marks, shared endpoint bias, key and prefix
+PASS Mix snapshot identities and Var pairing, 1183 cuts through intervals and points
+PASS whole fields of saved marks, independent copies, root const, bounded group swap and empty vector
+
+sh "$N/check_storage.sh" "$TOOL"
+PASS Mix cut rows in a fresh arena: header, scope, tag, paired anchors, no sender sentinel
+PASS 100 seeded intervals on both sides of cuts, paired marks and byte-exact readback
+
+sh "$N/check_snapshot.sh" "$TOOL"
+Медиана процессорного времени для обеих половин вместе, мс.
+PASS refused crossing, separated pair, child scope and Item reference, restored empty cuts
+age=1000 median_cpu_ms=6.784
+age=10000 median_cpu_ms=7.317
+age=100000 median_cpu_ms=7.577
+PASS whole.lmx: 4096 cells, 54 tags, 108 marks, byte-exact read, restore and rescan
+PASS left.lmx: 2048 cells, 27 tags, 52 marks, byte-exact read, restore and rescan
+PASS right.lmx: 2048 cells, 27 tags, 56 marks, byte-exact read, restore and rescan
+
+Сравнение с У2 на 222 (seed 21c040046)
+Программа на 223 с GCC записала три файла. Для каждого выполнили cmp
+с файлом от 222. Затем отдельный процесс на 223 открыл старые файлы,
+восстановил документ и повторил сканирование.
+PASS 222 and 223 identical whole.lmx (85468 bytes)
+PASS 222 and 223 identical left.lmx (41810 bytes)
+PASS 222 and 223 identical right.lmx (43456 bytes)
+PASS whole.lmx: 4096 cells, 54 tags, 108 marks, byte-exact read, restore and rescan
+PASS left.lmx: 2048 cells, 27 tags, 52 marks, byte-exact read, restore and rescan
+PASS right.lmx: 2048 cells, 27 tags, 56 marks, byte-exact read, restore and rescan
+
+http/shared/check_cursor.lm2
+Mix owner, pages and cursors OK
+
+http/network/check_collaboration_cursors.py
+PASS 256 cursors, page splits, regrouping, two restarts, release and reuse
+
+LMX Commander, lmx_commander/native/tests
+live_documents.py
+PASS create, rename Cyrillic title and edit the new document
+PASS invitation replacement, one recipient, new editor and single-use code
+PASS member list, online identity and immediate withdrawal
+
+marks.sh
+PASS: two panels, grouping, nested exclusions, retry, relative paths, partial move and delete
+
+collection.py
+PASS: persistent collections, exclusion and restore, review/resume, group F5/F6/F8
+
+nested.py
+PASS: two nested Mix workspaces, local keys, child input, history and isolated logs
+
+Отдельные отказы Tool 223
+Каждую программу переводили независимо. Код 15 получен до вызова C.
+
+probes/cursor.lm2, именованное начальное значение поля
+the field is a declaration that is not one record cursor
+in Probe\run
+tool: exit 15
+
+probes/arrayresult.lm2, вызов с результатом @[]@
+Steps taken from the result of a call (a field behind a returned value) are not written yet. exchange
+in Probe\run
+tool: exit 15
+
+Пакет Probe, const: Limit :int 256 в корне и return: Limit != 256 в методе
+A name that is not declared here is not written yet. Limit
+in Probe\run
+tool: exit 15
+
+В контрольном варианте с 256 вместо Limit в теле метода перевод прошёл.

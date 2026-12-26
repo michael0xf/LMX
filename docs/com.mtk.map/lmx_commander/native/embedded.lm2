@@ -31,33 +31,15 @@ NcEmbed:
     scope:
         v :@Local
         swap:
-            prev0 :@@ NcSessions\Book\list
-            NcSessions\Book\list := v\list
-            v\list := prev0
-            prev1 :int NcSessions\Book\count
-            NcSessions\Book\count := v\count
-            v\count := prev1
-            prev2 :int NcSessions\Book\serial
-            NcSessions\Book\serial := v\serial
-            v\serial := prev2
-            prev3 :@@char NcSessions\Book\history
-            NcSessions\Book\history := v\history
-            v\history := prev3
-            prev4 :int NcSessions\Book\first
-            NcSessions\Book\first := v\first
-            v\first := prev4
-            prev5 :int NcSessions\Book\lengthOfLog
-            NcSessions\Book\lengthOfLog := v\lengthOfLog
-            v\lengthOfLog := prev5
-            prev6 :@char NcSessions\Book\partial
-            NcSessions\Book\partial := v\partial
-            v\partial := prev6
-            prev7 :int NcSessions\Book\end
-            NcSessions\Book\end := v\end
-            v\end := prev7
-            prev8 :@char NcSessions\Book\scratch
-            NcSessions\Book\scratch := v\scratch
-            v\scratch := prev8
+            (NcSessions\Book\list v\list) := (v\list NcSessions\Book\list)
+            (NcSessions\Book\count v\count) := (v\count NcSessions\Book\count)
+            (NcSessions\Book\serial v\serial) := (v\serial NcSessions\Book\serial)
+            (NcSessions\Book\history v\history) := (v\history NcSessions\Book\history)
+            (NcSessions\Book\first v\first) := (v\first NcSessions\Book\first)
+            (NcSessions\Book\lengthOfLog v\lengthOfLog) := (v\lengthOfLog NcSessions\Book\lengthOfLog)
+            (NcSessions\Book\partial v\partial) := (v\partial NcSessions\Book\partial)
+            (NcSessions\Book\end v\end) := (v\end NcSessions\Book\end)
+            (NcSessions\Book\scratch v\scratch) := (v\scratch NcSessions\Book\scratch)
     model:
         doc :@KernelLmx
         return: @

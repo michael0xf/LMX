@@ -29,3 +29,4 @@ echo 'PASS Mix vector identity and bounds, ordered integers, byte views, ASCII a
 echo 'PASS Mix integer hash, signed 64-bit lookup, document length, left and right cursor bias, erase'
 echo 'PASS 6084 interval pairs, point marks, shared endpoint bias, key and prefix'
 echo 'PASS Mix snapshot identities and Var pairing, 1183 cuts through intervals and points'
+echo 'PASS whole fields of saved marks, independent copies, root const, bounded group swap and empty vector'

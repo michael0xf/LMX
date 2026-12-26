@@ -50,9 +50,8 @@ MapSnapshotValue:
             i :int 0
             while: i < MapVector\size(item\value\steps)
                 original :@ MapVector\get(item\value\steps, i)
-                step :@ (merge(@MapSavedLinkStep, ()))
+                step :@MapSavedLinkStep (merge(@MapSavedLinkStep, ()))
                 step\mode := original\mode
-                sys.resize(step\name, length(original\key\text))
                 step\name := original\key\text
                 MapVector\push(row\value, step)
                 i += 1
@@ -71,7 +70,6 @@ MapSnapshotItem:
         row\id := item\id
         row\ownerId := ownerId
         row\kind := item\kind
-        sys.resize(row\name, length(item\key\text))
         row\name := item\key\text
         row\begin := MapCursor\position(item\cursor) - base
         row\end := MapCursor\position(item\tail) - base

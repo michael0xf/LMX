@@ -124,11 +124,9 @@ MapSaveAnchors:
                 row\role := mark\role
                 row\headPresent := mark\headKey != MapNil
                 if: row\headPresent != 0
-                    sys.resize(row\head, length(mark\headKey\text))
                     row\head := mark\headKey\text
                 row\closePresent := mark\closeKey != MapNil
                 if: row\closePresent != 0
-                    sys.resize(row\close, length(mark\closeKey\text))
                     row\close := mark\closeKey\text
                 row\payloadPresent := mark\payload != MapNil
                 if: row\payloadPresent != 0

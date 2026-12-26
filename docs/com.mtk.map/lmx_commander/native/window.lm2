@@ -3190,9 +3190,7 @@ NcWindow:
                 State\side := 1 - State\side
             if: k = 21
                 CmdMarks\drive\swap()
-                tmp :@ State\left
-                State\left := State\right
-                State\right := tmp
+                (State\left State\right) := (State\right State\left)
                 State\side := 1 - State\side
             if: k = 1202 && State\shown
                 return: mouse\click(NcConsole\device\mouseX() NcConsole\device\mouseY())

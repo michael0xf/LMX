@@ -238,7 +238,7 @@ MapLive:
         collect:
             throws: copy(@MapThrows)
             i :int 0
-            while: i < MapLinks.lengthOf\count(page)
+            while: i < length(page\anchors)
                 anchor :@Anchor MapAnchorAt\read(page i)
                 if: anchor\released = 0 && anchor\slot = slot
                     j :int 0

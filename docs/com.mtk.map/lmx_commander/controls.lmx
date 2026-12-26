@@ -53,7 +53,6 @@ MixaControls:
         # and can return another occurrence in the very same paragraph.
         hits :@ index\matches(page query)
         last :int index\previous(page query hits direction height)
-        sys.resize(page\query, length(query))
         page\query := query
         page\occurrence := MixaViewer\search\advance(MapVector\size(hits), last, direction)
         if: page\occurrence >= 0

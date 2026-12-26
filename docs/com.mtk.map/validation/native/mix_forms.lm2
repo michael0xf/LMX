@@ -17,6 +17,9 @@ MixForms:
         status := MixStorageForms\check()
         if: status != 0
             return: status
+        status := MixFieldCases\check()
+        if: status != 0
+            return: status
         hi :int 2147483647
         lo :int (-2147483647 - 1)
         n :int -1
@@ -74,6 +77,19 @@ MixVectorReject:
             MapFailure:
                 return: 1
 
+MixSwapReject:
+    vector :@[]@
+    left :int
+    right :int
+    return: int
+    check:
+        MapVectorExchange\exchange(vector left right)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 1
+
 MixVectorCases:
     return: int
     check:
@@ -112,12 +128,28 @@ MixVectorCases:
             return: 17
         if: MixVectorReject\check(vector size) = 0
             return: 17
+        MapVectorExchange\exchange(vector 0 3)
+        if: cells[0] != right || cells[3] != left
+            return: 106
+        MapVectorExchange\exchange(vector 0 0)
+        if: MixSwapReject\check(vector below 0) = 0 || MixSwapReject\check(vector 3 size) = 0
+            return: 107
+        if: cells[0] != right || cells[3] != left || cells[1] != equal || cells[2] != left
+            return: 108
+        MapVectorExchange\exchange(vector 3 0)
+        if: cells[0] != left || cells[3] != right
+            return: 109
         single :[]@ [@c]
         if: MapVectorSize\size(@single) != 1
             return: 18
         if: MapVectorGet\get(@single 0) != right
             return: 18
         empty :[]@ []
+        absentItem :@ MapNil
+        first :@ MapVectorFirst\first(@empty)
+        last :@ MapVectorLast\last(@empty)
+        if: absentItem != @MapAbsent || first != absentItem || last != absentItem
+            return: 19
         if: MapVectorSize\size(@empty) != 0
             return: 20
         if: MapVectorIndexOf\indexOf(@empty left) != -1
@@ -215,3 +247,42 @@ MixByteCases:
             reason :[]char
             MapFailure:
                 return: 47
+
+# Grow and shrink two fields of real snapshot rows independently. Both
+# pointer and direct assignment must preserve neighbouring IDs and rows.
+MixFieldCases:
+    return: int
+    check:
+        head :[]char "красный"
+        close :[]char "end:red"
+        row :@MapSavedAnchor @MapSavedAnchor
+        MapSavedAnchor\id := 41
+        row\scopeId := 42
+        row\headPresent := 1
+        row\closePresent := 2
+        row\payloadPresent := 3
+        MapSavedAnchor\head := head
+        row\close := close
+        if: length(row\head) != length(head) || length(MapSavedAnchor\close) != length(close)
+            return: 100
+        old :[]char row\head
+        kept :[]char ""
+        kept := MapSavedAnchor\close
+        row\head := row\close
+        empty :[]char ""
+        MapSavedAnchor\close := empty
+        if: length(MapSavedAnchor\head) != length(close) || length(row\close) != 0
+            return: 101
+        if: MapTextEqual\equal(@old @head) = 0
+            return: 102
+        if: MapTextEqual\equal(@kept @close) = 0
+            return: 102
+        if: MapSavedAnchor\id != 41 || row\scopeId != 42
+            return: 103
+        if: row\headPresent != 1 || row\closePresent != 2 || row\payloadPresent != 3
+            return: 105
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                return: 104

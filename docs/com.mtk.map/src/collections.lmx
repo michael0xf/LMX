@@ -226,6 +226,17 @@ MapVectorMove:
         MapVector\insert(vector, destination, value)
         return: destination
 
+MapVectorExchange:
+    vector :@[]@
+    left :int
+    right :int
+    exchange:
+        throws: copy(@MapThrows)
+        if: left < 0 || right < 0 || left >= length(vector) || right >= length(vector)
+            why :[]char "vector index"
+            throw: MapFailure(why)
+        (vector[left] vector[right]) := (vector[right] vector[left])
+
 MapVectorSwap:
     vector :@[]@
     left :int
@@ -233,10 +244,7 @@ MapVectorSwap:
     return: @[]@
     swap:
         throws: copy(@MapThrows)
-        a :@ MapVector\get(vector, left)
-        b :@ MapVector\get(vector, right)
-        vector[left] := b
-        vector[right] := a
+        MapVectorExchange\exchange(vector left right)
         return: vector
 
 MapVectorPop:

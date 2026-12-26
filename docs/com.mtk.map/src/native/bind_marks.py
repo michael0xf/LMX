@@ -45,7 +45,6 @@ def bind(group, text):
     if group in ('MapSavedAnchor','MapSavedItem','MapSavedLinkStep'):
         text = text.replace(':[]char ""', ':@ 0')
     if group in ('MapSnapshotValue','MapSnapshotItem','MapSaveAnchors'):
-        text = re.sub(r'^ +sys\.resize\((?:step\\name|row\\(?:name|head|close)), length\([^\n]+\)\)\n','',text,flags=re.M)
         text = text.replace(r'key\text', 'key').replace(r'Key\text', 'Key')
     if group in ('MapSnapshotExport','MapTagCutPrepare','MapSaveAnchors','MapRestoreAnchors',
                  'MapSnapshotItem','MapSnapshotValue','MapSnapshotImport'):
@@ -59,7 +58,6 @@ def bind(group, text):
         text = text.replace('item :@ ', 'item :@MapInk ')
     if group == 'MapTagCutPrepare':
         text = text.replace('current :@ ', 'current :@Page ').replace('(cast: (@Page) current)', 'current')
-        text = text.replace(r'MapVector\size(page\anchors)',r'MapLinks.lengthOf\count(page)')
         text = text.replace(r'row\item\value\cursor',r'MapLive.linked\cursor(row\item\value)')
     if group == 'MapSnapshotExport':
         text = text.replace(r'MapQuery\range(document, begin := begin, end := end)',r'document\tags')

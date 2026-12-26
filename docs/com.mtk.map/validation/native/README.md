@@ -9,6 +9,13 @@
 sh docs/com.mtk.map/validation/native/check_snapshot.sh "$D/tool/lmx"
 ```
 
+На Tool 223 пять [проб полей, корневых констант и группового присваивания](../../src/KERNEL-STATUS.md)
+запускаются отдельно. Без `fields` скрипт включает также известные отказы переводчика.
+
+```sh
+sh docs/com.mtk.map/validation/native/probe_vectors.sh "$D/tool/lmx" fields
+```
+
 ## Получение Tool из seed
 
 Достаточно одного перехода. Если совместимый Tool уже собран, можно использовать каталог с его файлами `lmx`, `lmx.lmx` и `lmx.build` и начать со следующего блока.

@@ -107,7 +107,7 @@ MixFull:
             while: leaf != 0
                 cells += leaf\used
                 pages += 1
-                cursors += MapLinks.lengthOf\count(leaf)
+                cursors += (cast: (int) length(leaf\anchors))
                 leaf := leaf\next
             if: cells != 4096 || MixRows.list\size(doc\tags) != 54 || MixRows.list\size(doc\entries) != 108
                 throw: MapFailure((cast: (@char) "aged graph size"))

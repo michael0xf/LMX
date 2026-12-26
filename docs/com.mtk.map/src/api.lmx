@@ -45,10 +45,9 @@ MapKeyIndex:
     return: int
     find:
         throws: copy(@MapThrows)
-        text :[]char key\text
         i :int 0
-        while: i < length(text)
-            if: text[i] = code
+        while: i < length(key\text)
+            if: key\text[i] = code
                 return: i
             i += 1
         return: -1
@@ -316,9 +315,8 @@ MapLogBuffer:
     return: @
     emit:
         throws: copy(@MapThrows)
-        entry :@ (merge(@MapLogEntry, ()))
+        entry :@MapLogEntry (merge(@MapLogEntry, ()))
         entry\level := level
-        sys.resize(entry\text, length(text))
         entry\text := text
         MapVector\push(\entries, entry)
         return: entry

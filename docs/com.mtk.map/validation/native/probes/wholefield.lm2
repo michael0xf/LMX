@@ -1,0 +1,23 @@
+# Independent copies and a different length on both sides of a field.
+Box:
+    begin :int 11
+    name :[]char ""
+    endMarker :int 12
+Probe:
+    return: int
+    run:
+        text :[]char "first"
+        Box\name := text
+        p :@Box @Box
+        if: length(p\name) != 5U || p\name[4] != 't'
+            return: 1
+        kept :[]char p\name
+        other :[]char ""
+        other := Box\name
+        longer :[]char "replacement"
+        p\name := longer
+        if: length(Box\name) != 11U || Box\name[10] != 't'
+            return: 2
+        if: kept[0] != 'f' || other[0] != 'f'
+            return: 3
+        return: Box\begin != 11 || p\endMarker != 12

@@ -1,0 +1,21 @@
+# The field points to an Array of pointers. Read and write the target.
+Box:
+    units :@[]@int 0
+ByPointer:
+    bytes :@Box
+    replacement :@int
+    return: int
+    write:
+        previous :int (bytes\units[0])@
+        bytes\units[0] := replacement
+        return: previous
+Probe:
+    return: int
+    run:
+        a :int 255
+        b :int 8
+        data :[]@int [@a @b]
+        Box\units := @data
+        if: ByPointer\write(@Box @b) != 255
+            return: 1
+        return: data[0] != @b || data[1] != @b || a != 255

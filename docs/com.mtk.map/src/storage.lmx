@@ -339,8 +339,7 @@ MapAnchorAt:
     i :int
     return: @MapCursorModel
     read:
-        links :lmx leaf\anchors
-        return: (cast: (@MapCursorModel) links[i])
+        return: (cast: (@MapCursorModel) leaf\anchors[i])
 
 MapAnchorsSplit:
     leaf :@MapNodeModel

@@ -94,8 +94,7 @@ NcDocuments:
             if: op = 23
                 cmd := "invite"
                 valid := NcShared\identifier\make(State\line)
-                code :@char State\line
-                code[24] := 0
+                State\line[24] := 0
                 valid := valid && c.cJSON_AddStringToObject(packet "role" State\role) != 0
             if: op = 24
                 cmd := "redeem"
@@ -147,7 +146,7 @@ NcDocuments:
                 State\members := (cast: (@) doc)
                 State\mode := 7
                 State\selected := 0
-                c.strcpy(State\line "")
+                State\line[0] := 0
                 return: 1
             if: op = 21
                 created :@char NcTree\field\text(doc "path")

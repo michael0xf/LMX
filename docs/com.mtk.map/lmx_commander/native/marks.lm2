@@ -630,12 +630,8 @@ CmdMarks:
         swap:
             if: State\phase != 0
                 return: -1
-            saved :@ State\left
-            State\left := State\right
-            State\right := saved
-            saved := State\farLeft
-            State\farLeft := State\farRight
-            State\farRight := saved
+            (State\left State\right) := (State\right State\left)
+            (State\farLeft State\farRight) := (State\farRight State\farLeft)
             return: 0
         release:
             if: State\phase != 0

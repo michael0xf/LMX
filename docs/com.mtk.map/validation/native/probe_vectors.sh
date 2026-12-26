@@ -2,7 +2,13 @@
 # Translate each case separately so a refusal cannot mask a second one.
 # Exit nonzero if any program cannot be translated, compiled or run.
 set -eu
-[ "$#" = 1 ] || { echo "usage: sh probe_vectors.sh TOOL" >&2; exit 2; }
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "usage: sh probe_vectors.sh TOOL [fields]" >&2; exit 2; }
+cases="linefield fieldindex wholefield rootconst groupassign"
+case "${2:-all}" in
+    all) cases="empty resize merge pointer cursor arrayresult $cases" ;;
+    fields) ;;
+    *) echo "expected fields" >&2; exit 2 ;;
+esac
 tool=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
@@ -13,7 +19,7 @@ trap 'exit 1' HUP INT TERM
 printf '%s\n' 'recipe:' '    program: examples' '    product: "lmx.c"' '    checks:' > "$work/recipe.lm2"
 printf '%s\n' 'Probe\run()' > "$work/program.lm2"
 status=0
-for name in empty resize merge cursor pointer linefield; do
+for name in $cases; do
     mkdir -p "$work/$name/examples" "$work/$name/out"
     cp "$here/probes/$name.lm2" "$work/$name/examples/"
     printf '\n%s\n' "$name"

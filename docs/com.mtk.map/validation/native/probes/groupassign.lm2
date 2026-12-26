@@ -1,0 +1,20 @@
+# Both values are held before either indexed place changes, even for a self-swap.
+Swap:
+    vector :@[]@
+    left :int
+    right :int
+    exchange:
+        (vector[left] vector[right]) := (vector[right] vector[left])
+Probe:
+    return: int
+    run:
+        first :int 3
+        second :int 5
+        x :@ @first
+        y :@ @second
+        data :[]@ [x y]
+        Swap\exchange(@data 0 1)
+        if: data[0] != y || data[1] != x
+            return: 1
+        Swap\exchange(@data 0 0)
+        return: data[0] != y || data[1] != x

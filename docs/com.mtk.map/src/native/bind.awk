@@ -31,8 +31,6 @@ BEGIN {
     gsub(/length\(leaf\\slots\)/, "leaf\\used")
     gsub(/length\(tail\\slots\)/,"tail\\used")
     gsub(/length\(left\\slots\)/,"left\\used")
-    gsub(/length\(leaf\\anchors\)/,"MapLinks.lengthOf\\count(leaf)")
-    gsub(/length\(right\\anchors\)/,"MapLinks.lengthOf\\count(right)")
     sub(/MapVector\\reserve\(leaf\\anchors,/,"MapReserve\\reserve(leaf,")
     sub(/MapVector\\push\(leaf\\anchors,/,"MapPush\\push(leaf,")
     sub(/MapVector\\removeValue\(previous\\anchors,/,"MapRemove\\removeValue(previous,")
@@ -47,7 +45,6 @@ BEGIN {
     if (block=="MapOwnerApply" && $3 ~ /^MapStorage\\admitValues\(/) sub(/:@\[\]@/, ":@Edit")
     gsub(/@MapNodeModel/, "@Page")
     gsub(/@MapCursorModel/, "@Anchor")
-    if (block=="MapAnchorAt") sub(/:lmx leaf\\anchors/, ":@@ MapLinks.buffer\\slots(leaf)")
     # Direct calls replace the generic facade's untyped method references.
     while (match($0, /Map(Cursor|Vector|Storage|Tree|Size|Tag)\\[a-z][a-zA-Z]*\(/)) {
         text=substr($0,RSTART,RLENGTH)

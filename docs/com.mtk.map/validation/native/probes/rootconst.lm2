@@ -1,0 +1,10 @@
+# Root names are read from code. cursor.lm2 tests field initializers separately.
+Absent:
+    flag :int 1
+const: Nil :@ @Absent
+const: Limit :int 256
+Probe:
+    return: int
+    run:
+        current :@ Nil
+        return: current = 0 || current != @Absent || Limit != 256

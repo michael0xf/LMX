@@ -5,6 +5,8 @@ Probe:
     return: int
     run:
         text :[4]char
+        text[0] := 'x'
+        text[1] := 'y'
         State\line := @text[0]
         State\line[0] := 0
-        return: 0
+        return: text[0] != 0 || text[1] != 'y'

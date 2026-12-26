@@ -31,7 +31,6 @@ MapMessageExample:
     snapshotReceived:
         throws: copy(@MapThrows)
         text :[]char sys.toLmx(receipt)
-        sys.resize(\snapshotText, length(text))
         \snapshotText := text
 
 # Execute this method inside the destination document's owner Message. Cursor

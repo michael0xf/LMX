@@ -70,9 +70,7 @@ MapBytesGet:
         if: index < 0 || index >= bytes\count
             why :[]char "byte index"
             throw: MapFailure(why)
-        units :lmx bytes\units
-        cell :@int (cast: (@int) units[bytes\begin + index])
-        return: cell@
+        return: (bytes\units[bytes\begin + index])@
 
 MapBytesGetSigned:
     bytes :@MapBytesModel
@@ -95,8 +93,7 @@ MapBytesSet:
         if: index < 0 || index >= bytes\count || value < 0 || value > 255
             throw: MapFailure("byte store")
         old :int MapBytes\get(bytes, index)
-        units :lmx bytes\units
-        units[bytes\begin + index] := MapIntegerRecord\make(value)
+        bytes\units[bytes\begin + index] := MapIntegerRecord\make(value)
         return: old
 
 MapBytesSlice:
@@ -205,8 +202,7 @@ MapBytesAppend:
         if: at = length(bytes\units)
             MapVector\push(bytes\units, MapIntegerRecord\make(value))
         else:
-            units :lmx bytes\units
-            units[at] := MapIntegerRecord\make(value)
+            bytes\units[at] := MapIntegerRecord\make(value)
         bytes\count := MapSize\sum(bytes\count, 1)
         return: bytes\count
 
@@ -222,10 +218,9 @@ MapBytesCopyFrom:
         if: offset < 0 || at < 0 || count < 0 || offset > source\count || count > source\count - offset || at > bytes\count || count > bytes\count - at
             throw: MapFailure("byte copy bounds")
         staged :@[]@int MapVector\range(source\units, source\begin + offset, source\begin + offset + count)
-        units :lmx bytes\units
         i :int 0
         while: i < count
-            units[bytes\begin + at + i] := staged[i]
+            bytes\units[bytes\begin + at + i] := staged[i]
             i += 1
         return: count
 

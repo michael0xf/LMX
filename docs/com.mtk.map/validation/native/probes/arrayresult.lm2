@@ -1,0 +1,15 @@
+# Unlike groupassign.lm2, the method returns a pointer to its array.
+Swap:
+    data :@[]@
+    return: @[]@
+    exchange:
+        (data[0] data[1]) := (data[1] data[0])
+        return: data
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        v :[]@ [@a @b]
+        Swap\exchange(@v)
+        return: v[0] != @b || v[1] != @a

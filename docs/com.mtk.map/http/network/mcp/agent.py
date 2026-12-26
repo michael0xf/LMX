@@ -20,6 +20,12 @@ CHANGE = dict(path=PATH, baseRevision=COUNT, **SPAN, text=dict(type='string'),
                              description='Use Wdesk_000000000001 with an independent stream per client (1-18 letters, digits, hyphens) and 12 increasing digits. Retry unchanged until answered. A larger number retires all smaller numbers. Never resubmit a retired write.'))
 
 
+QUERY = dict(type='string', minLength=1, description='Literal UTF-8 text. Offsets are in bytes.')
+STACK = dict(path=PATH, baseRevision=COUNT, requestId=CHANGE['requestId'])
+REPLACE = dict(path=PATH, query=QUERY, baseRevision=COUNT, text=CHANGE['text'],
+               requestId=CHANGE['requestId'], all=dict(type='boolean'))
+
+
 def tool(name, description, fields, required=(), **constraints):
     schema = dict(type='object', properties=fields, required=list(required),
                   additionalProperties=False, **constraints)
@@ -31,20 +37,32 @@ TOOLS = [
          dict(path=PATH)),
     tool('fragment', 'Read a UTF-8 byte range [beginByte,endByte) or text around a participant’s caret. '
          'Returns exact offsets, revision and byte length. The agent’s caret becomes visible.',
-         dict(path=PATH, **SPAN, around=dict(type='string', minLength=1),
+         dict(path=PATH, **SPAN, atByte=COUNT, around=dict(type='string', minLength=1),
               radius=dict(COUNT, maximum=4096)), ['path'],
-         oneOf=[dict(required=list(SPAN)), dict(required=['around', 'radius'])]),
+         oneOf=[dict(required=list(SPAN)), dict(required=['around', 'radius']),
+                dict(required=['atByte', 'radius'])]),
+    tool('find', 'Find literal text anywhere in a document. Forward from fromByte or backward before it, '
+         'wrapping at either end. Use endByte for next and beginByte with backward=true for previous.',
+         dict(path=PATH, query=QUERY, fromByte=COUNT, backward=dict(type='boolean')), ['path', 'query']),
+    tool('replace', 'Replace one match (all=false, beginByte required) or all matches as one undoable edit. '
+         'Use the revision returned by find. Inspect skipped for conflicts with later edits.',
+         dict(REPLACE, beginByte=COUNT), REPLACE,
+         oneOf=[dict(properties={'all': dict(const=False)}, required=['beginByte']),
+                {'properties': {'all': dict(const=True)}, 'not': dict(required=['beginByte'])}]),
     tool('watch', 'Poll once for changes since a revision without transferring the document.',
          dict(path=PATH, since=COUNT), ['path', 'since']),
     tool('propose', 'Suggest a replacement of UTF-8 bytes [beginByte,endByte) for a human to review.',
          CHANGE, CHANGE),
     tool('patch', 'Immediately replace UTF-8 bytes [beginByte,endByte). Requires edit permission.',
          CHANGE, CHANGE),
+    tool('undo', 'Undo only your latest change, including a whole replace-all. Requires edit permission.',
+         STACK, STACK),
+    tool('redo', 'Redo only your latest undone change. Requires edit permission.', STACK, STACK),
     tool('revisions', 'List revision metadata, newest first. Defaults: skip 0, limit 10.',
          dict(path=PATH, skip=COUNT, limit=dict(type='integer', minimum=1, maximum=100)), ['path']),
     tool('version', 'Read a past or current document revision without changing the live text.',
-         dict(path=PATH, revision=COUNT), ['path', 'revision']),
-    tool('snapshot', 'Read the current tree or document, including all its cells.', dict(path=PATH)),
+         dict(path=PATH, revision=COUNT, atByte=COUNT), ['path', 'revision']),
+    tool('snapshot', 'Read the current tree or document. Large documents return a window around atByte.', dict(path=PATH, atByte=COUNT)),
 ]
 BY_NAME = {item['name']: item['inputSchema'] for item in TOOLS}
 
@@ -57,7 +75,10 @@ def valid(name, args):
         spec = schema['properties'].get(key)
         if not spec:
             return False
-        if spec['type'] == 'integer':
+        if spec['type'] == 'boolean':
+            if type(value) is not bool:
+                return False
+        elif spec['type'] == 'integer':
             if type(value) is not int or not spec['minimum'] <= value <= spec['maximum']:
                 return False
         elif (not isinstance(value, str) or '\0' in value or
@@ -65,7 +86,9 @@ def valid(name, args):
               ('pattern' in spec and not re.fullmatch(spec['pattern'], value))):
             return False
     if name == 'fragment':
-        return args.keys() - {'path'} in (SPAN.keys(), {'around', 'radius'})
+        return args.keys() - {'path'} in (SPAN.keys(), {'around', 'radius'}, {'atByte', 'radius'})
+    if name == 'replace':
+        return args['all'] != ('beginByte' in args)
     return True
 
 
@@ -102,6 +125,8 @@ def encode(data):
 class Client:
     def __init__(self, program, env):
         self.program, self.env = program, env
+        self.stream = secrets.token_hex(8)
+        self.sequence = 0
         self.child = None
 
     def close(self):
@@ -114,7 +139,8 @@ class Client:
         # A JSON-RPC id identifies a call on this connection. A write receipt
         # must survive a new connection, and uses the caller's requestId.
         fields = args.copy()
-        ticket = fields.pop('requestId', None) or secrets.token_hex(16)
+        self.sequence += 1
+        ticket = fields.pop('requestId', None) or f'W{self.stream}_{self.sequence:012d}'
         data = encode(dict(id=ticket, op=name, **fields))
         if len(data) > 65536:
             return dict(ok=False, error='requestTooLarge')
@@ -133,7 +159,7 @@ class Client:
             return result
         except (OSError, ValueError):
             self.close()
-            return dict(ok=False, error='outcomeUnknown' if name in ('patch', 'propose') else 'offline')
+            return dict(ok=False, error='outcomeUnknown' if name in ('patch', 'propose', 'replace', 'undo', 'redo') else 'offline')
         finally:
             timer.cancel()
 

@@ -2277,3 +2277,40 @@ refused), and `break: name` leaves the block, not a region chosen in it.
 спрашивал. Дело в том что test никто не запрещает выполнять просто для валидаций (это у меня такая абстрактная
 мысль которую надо доформулировать)». And to my proposal for the book (take my sentence out of «Предел
 автоматических проверок», say where fitness is checked): «сделай, да».
+
+**Section 64, turned the same hour (26 Dec).** The author to me: «В коде это вызов:)» — and the book says it twice:
+:1713 «Та же форма с головным именем в CODE вызывает головной объект и передаёт аргументы по общим правилам»; :478
+«In CODE `i := 5` writes an existing place, while call syntax requires a callable target». I then proposed «the
+label is the name of a callable whose body is the region» (in DATA, run by a call). He showed me Opus's variant:
+`outer: while: i < 3` … `continue: outer`, `break: outer`; `attempt: retryable:` … `retry: attempt`, with two added
+refusals (a slip `prnt: x` must not become a label: a name is a label only where the block holds a loop or
+`retryable:` or a jump inside names it; a name already taken is refused by words).
+My proposal WITHDRAWN: it cannot label a loop in place, in one method, with the method's own places — the common
+need, and the form of his own grammar (:343 `outerLoop:`) and of the older source.
+Proposed instead, Opus's written form under ONE structural sentence, with no condition on what stands deeper and
+no special refusal: «In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives
+that region its name; `break`, `continue`, `redo` and `retry` with that name select it.» Then: `prnt: x` has no
+loop as its only field — the existing «not declared»; a declared `outer` over a loop is a call, as the book says,
+and `break: outer` inside finds no region of that name — the existing «no valid target» (:1746); what is selected
+is the one region under the head, never «the first»; visible from the text inside it. The graph needs nothing:
+`outer(while(…))`, one field (Opus's print on 222). It is one new sentence beside :478 — a rule, his yes asked.
+Not covered: a loop closed by `until:` (the book makes its named form in CODE a call).
+
+**`test`, the author's thought worded and ANSWERED (26 Dec, my chat):** to my wording «test — проверка, которая
+хранится в графе при том, что она проверяет. Выполнить её можно всякий раз, когда нужна проверка: при satisfies, на
+этапе тестирования сборки или отдельным вызовом, в том числе из нативного кода. Поэтому сами операции проверок не
+содержат» — and to my note that the checking Structure is an ordinary method, so the separate call is possible
+already and only the sentence is missing — he answered «да». Sent to Opus for 9.1.5 of both editions: the paragraph,
+and «или отдельным вызовом» added to the sentence on when a stored `test:` form runs. No rule changes.
+How to apply in designs: an operation of the kernel carries no validation of its own; what is to be validated is a
+`test` in the graph beside the thing, run at `satisfies`, in the build's test phase, or by a call — native code too.
+The label question (section 64) is still with him.
+
+**Section 64 ANSWERED by the author (26 Dec, my chat, word for word):** to «Принять форму Opus с этой фразой?» —
+«прими, и потом дай текст который я отправлю обоачному чату (даже забыл какому)». So the rule is the one sentence:
+«В CODE голова, которая ничего не называет и единственным полем которой служит цикл или блок `retryable`, даёт этой
+области имя; `break`, `continue`, `redo` и `retry` с этим именем выбирают её.» Sent to Opus for the book (the
+section on transfers, both editions; the grammar :343) and the plan. The text for the cloud chat (cloud-fable-2,
+who built `retryable`, `retry` and `redo` and asked the four questions): TO-CLOUD-FABLE-2-LABELS-20261226.md in
+this folder. Drawn by me there (D): `break: name` also leaves a named `retryable` block — the book's «another region
+that permits such an exit» has no other referent once a label names only loops and `retryable` blocks.

@@ -1,0 +1,390 @@
+# links_no_anchor (helper, 26 December 2026). The part of the links program for the references that name a journal file which is no
+# longer in LMX_blog/ (no anchor). A markdown link [text](...) to such a file is taken off in a copy and its text stays, when the link is
+# approved in LINKS_APPROVE (lines doc|k: doc the document, k the number of its markdown references to a missing file, counted from 1).
+# Every other reference to such a file is written to the log only. Nothing is taken off that is not approved, and nothing is written
+# into the repository: the copies go to LINKS_OUT, the log to LINKS_LOG.
+# Environment: LINKS_ROOT (the repository folder), LINKS_LIST (the documents, one per line, relative to LINKS_ROOT), LINKS_NAMES (the
+# journal files that exist, one per line, relative to LMX_blog/), LINKS_APPROVE (missing or empty: none is approved), LINKS_OUT (the
+# folder of the copies; the caller makes its folders), LINKS_LOG (a header, then one line per reference that names a missing file: doc,
+# line, kind md or bare, k, name, the link text, approved 0 or 1, the line text). A reference names its file as the finder counted:
+# the text after LMX_blog/ up to a space, a quote, a bracket, a backquote, a pipe or a comma; cut at #; a :line suffix cut; the trailing
+# . , : ; ! ? cut. An empty name is (empty) in the log. Exit 0 when the run ends.
+Links:
+    import: @layout
+    return: int
+    cleaner:
+        dst :@char
+        src :@char
+        count :size_t
+        return: size_t
+        copy:
+            at :size_t 0U
+            while: at < count
+                c :int (cast: (int) src[at])
+                if: c = 9 || c = 10 || c = 13
+                    dst[at] := (cast: (char) 32)
+                else:
+                    dst[at] := (cast: (char) c)
+                at := at + 1U
+            return: count
+    emit:
+        buf :@char
+        at :size_t
+        src :@char
+        count :size_t
+        return: size_t
+        bytes:
+            i :size_t 0U
+            while: i < count
+                buf[at + i] := src[i]
+                i := i + 1U
+            return: at + count
+    number:
+        buf :@char
+        at :size_t
+        value :size_t
+        return: size_t
+        put:
+            digit_count :size_t 1U
+            rest :size_t (value / 10U)
+            while: rest > 0U
+                digit_count := digit_count + 1U
+                rest := rest / 10U
+            pos :size_t (at + digit_count - 1U)
+            rest := value
+            done :size_t 0U
+            while: done < digit_count
+                digit :size_t (rest % 10U)
+                code :int (48 + (cast: (int) digit))
+                buf[pos] := (cast: (char) code)
+                rest := rest / 10U
+                pos := pos - 1U
+                done := done + 1U
+            return: digit_count
+    text_class:
+        ch :int
+        return: int
+        delimiter:
+            if: ch = 32 || ch = 9 || ch = 10 || ch = 13 || ch = 96 || ch = 39 || ch = 34 || ch = 60 || ch = 62 || ch = 40 || ch = 41 || ch = 91 || ch = 93 || ch = 123 || ch = 125 || ch = 124 || ch = 44
+                return: 1
+            return: 0
+        punct:
+            if: ch = 46 || ch = 44 || ch = 58 || ch = 59 || ch = 33 || ch = 63
+                return: 1
+            return: 0
+    listed:
+        text :@char
+        count :size_t
+        word :@char
+        wlen :size_t
+        return: int
+        has:
+            if: wlen = 0U
+                return: 0
+            at :size_t 0U
+            while: at < count
+                stop :size_t at
+                while: stop < count && text[stop] != 10
+                    stop := stop + 1U
+                line_len :size_t (stop - at)
+                if: line_len > 0U && text[at + line_len - 1U] = 13
+                    line_len := line_len - 1U
+                if: line_len = wlen && sys.memory\left_right_count\compare(text + at word wlen) = 0
+                    return: 1
+                at := stop + 1U
+            return: 0
+    approval:
+        text :@char
+        count :size_t
+        doc :@char
+        dlen :size_t
+        k :size_t
+        return: int
+        has:
+            at :size_t 0U
+            while: at < count
+                stop :size_t at
+                while: stop < count && text[stop] != 10
+                    stop := stop + 1U
+                line_len :size_t (stop - at)
+                if: line_len > 0U && text[at + line_len - 1U] = 13
+                    line_len := line_len - 1U
+                if: line_len > dlen + 1U && text[at + dlen] = 124 && sys.memory\left_right_count\compare(text + at doc dlen) = 0
+                    value :size_t 0U
+                    numeric :int 1
+                    p :size_t (dlen + 1U)
+                    while: p < line_len
+                        d :int (cast: (int) text[at + p])
+                        if: d < 48 || d > 57
+                            numeric := 0
+                        else:
+                            value := value * 10U + (cast: (size_t) (d - 48))
+                        p := p + 1U
+                    if: numeric != 0 && value = k
+                        return: 1
+                at := stop + 1U
+            return: 0
+    run:
+        root :@char sys.platform\name\environment("LINKS_ROOT")
+        list_path :@char sys.platform\name\environment("LINKS_LIST")
+        names_path :@char sys.platform\name\environment("LINKS_NAMES")
+        approve_path :@char sys.platform\name\environment("LINKS_APPROVE")
+        out_root :@char sys.platform\name\environment("LINKS_OUT")
+        log_path :@char sys.platform\name\environment("LINKS_LOG")
+        if: root = 0 || list_path = 0 || names_path = 0 || approve_path = 0 || out_root = 0 || log_path = 0
+            return: 2
+        root_len :size_t sys.memory\text\measure(root)
+        out_root_len :size_t sys.memory\text\measure(out_root)
+        names_count :size_t 0U
+        names_body :@char sys.platform\path_out_count\read(names_path @names_count)
+        if: names_body = 0
+            return: 3
+        approve_count :size_t 0U
+        approve_body :@char sys.platform\path_out_count\read(approve_path @approve_count)
+        if: approve_body = 0
+            approve_count := 0U
+            approve_body := ""
+        list_count :size_t 0U
+        list_body :@char sys.platform\path_out_count\read(list_path @list_count)
+        if: list_body = 0
+            return: 4
+        log_cap :size_t 16777216U
+        log_buf :@char (cast: (@char) sys.memory\count_size\allocate(log_cap 1U))
+        if: log_buf = 0
+            return: 5
+        tab_text :@char (cast: (@char) sys.memory\count_size\allocate(2U 1U))
+        tab_text[0] := (cast: (char) 9)
+        tab_text[1] := (cast: (char) 0)
+        nl_text :@char (cast: (@char) sys.memory\count_size\allocate(2U 1U))
+        nl_text[0] := (cast: (char) 10)
+        nl_text[1] := (cast: (char) 0)
+        md_word :@char "md"
+        bare_word :@char "bare"
+        empty_word :@char "(empty)"
+        log_len :size_t 0U
+        log_len := emit\bytes(log_buf log_len "doc" 3U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "line" 4U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "kind" 4U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "k" 1U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "name" 4U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "link_text" 9U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "approved" 8U)
+        log_len := emit\bytes(log_buf log_len tab_text 1U)
+        log_len := emit\bytes(log_buf log_len "line_text" 9U)
+        log_len := emit\bytes(log_buf log_len nl_text 1U)
+        at :size_t 0U
+        while: at < list_count
+            stop :size_t at
+            while: stop < list_count && list_body[stop] != 10
+                stop := stop + 1U
+            rel_len :size_t (stop - at)
+            if: rel_len > 0U && list_body[at + rel_len - 1U] = 13
+                rel_len := rel_len - 1U
+            if: rel_len > 0U
+                rel :@char (list_body + at)
+                full_len :size_t (root_len + 1U + rel_len)
+                full :@char (cast: (@char) sys.memory\count_size\allocate(full_len + 1U, 1U))
+                if: full = 0
+                    return: 6
+                sys.memory\destination_source_count\copy(full root root_len)
+                full[root_len] := (cast: (char) 47)
+                sys.memory\destination_source_count\copy(full + root_len + 1U rel rel_len)
+                full[full_len] := (cast: (char) 0)
+                n :size_t 0U
+                body :@char sys.platform\path_out_count\read(full @n)
+                if: body = 0
+                    return: 7
+                cap_md :size_t (n / 8U + 8U)
+                md_s :@size_t (cast: (@size_t) sys.memory\count_size\allocate(cap_md sizeof(@)))
+                md_e :@size_t (cast: (@size_t) sys.memory\count_size\allocate(cap_md sizeof(@)))
+                md_len :@size_t (cast: (@size_t) sys.memory\count_size\allocate(cap_md sizeof(@)))
+                md_app :@size_t (cast: (@size_t) sys.memory\count_size\allocate(cap_md sizeof(@)))
+                if: md_s = 0 || md_e = 0 || md_len = 0 || md_app = 0
+                    return: 8
+                md_count :size_t 0U
+                k_md :size_t 0U
+                line_no :size_t 1U
+                i :size_t 0U
+                while: i < n
+                    ch :int (cast: (int) body[i])
+                    if: ch = 10
+                        line_no := line_no + 1U
+                    else:
+                        if: i + 9U <= n && sys.memory\left_right_count\compare(body + i "LMX_blog/" 9U) = 0
+                            name_at :size_t (i + 9U)
+                            stop_at :size_t name_at
+                            while: stop_at < n && text_class\delimiter((cast: (int) body[stop_at])) = 0
+                                stop_at := stop_at + 1U
+                            cut :size_t name_at
+                            while: cut < stop_at && body[cut] != 35
+                                cut := cut + 1U
+                            colon_at :size_t cut
+                            scan_colon :size_t name_at
+                            while: scan_colon + 1U < cut
+                                if: body[scan_colon] = 58 && body[scan_colon + 1U] >= 48 && body[scan_colon + 1U] <= 57
+                                    colon_at := scan_colon
+                                    scan_colon := cut
+                                else:
+                                    scan_colon := scan_colon + 1U
+                            if: colon_at < cut
+                                cut := colon_at
+                            while: cut > name_at && text_class\punct((cast: (int) body[cut - 1U])) != 0
+                                cut := cut - 1U
+                            name_len :size_t (cut - name_at)
+                            if: listed\has(names_body names_count body + name_at name_len) = 0
+                                is_md :int 0
+                                open_at :size_t 0U
+                                back :size_t i
+                                scanning :int 1
+                                while: scanning != 0 && back > 0U
+                                    prev :int (cast: (int) body[back - 1U])
+                                    if: prev = 10 || prev = 41
+                                        scanning := 0
+                                    else:
+                                        if: prev = 93 && body[back] = 40
+                                            open_at := back - 1U
+                                            is_md := 1
+                                            scanning := 0
+                                        back := back - 1U
+                                open_text :size_t 0U
+                                have_open :int 0
+                                if: is_md != 0
+                                    s_scan :size_t open_at
+                                    scanning := 1
+                                    while: scanning != 0 && s_scan > 0U
+                                        s_scan := s_scan - 1U
+                                        c3 :int (cast: (int) body[s_scan])
+                                        if: c3 = 91
+                                            open_text := s_scan
+                                            have_open := 1
+                                            scanning := 0
+                                        else:
+                                            if: c3 = 93 || c3 = 10
+                                                scanning := 0
+                                close_at :size_t 0U
+                                have_close :int 0
+                                if: have_open != 0
+                                    f_scan :size_t stop_at
+                                    scanning := 1
+                                    while: scanning != 0 && f_scan < n
+                                        c4 :int (cast: (int) body[f_scan])
+                                        if: c4 = 41
+                                            close_at := f_scan
+                                            have_close := 1
+                                            scanning := 0
+                                        else:
+                                            if: c4 = 10
+                                                scanning := 0
+                                        f_scan := f_scan + 1U
+                                md_ok :int 0
+                                if: is_md != 0 && have_open != 0 && have_close != 0
+                                    md_ok := 1
+                                k_here :size_t 0U
+                                text_len :size_t 0U
+                                if: md_ok != 0
+                                    k_md := k_md + 1U
+                                    k_here := k_md
+                                    text_len := open_at - open_text - 1U
+                                    md_s[md_count] := open_text
+                                    md_e[md_count] := close_at
+                                    md_len[md_count] := text_len
+                                    if: approval\has(approve_body approve_count rel rel_len k_here) != 0
+                                        md_app[md_count] := 1U
+                                    else:
+                                        md_app[md_count] := 0U
+                                    md_count := md_count + 1U
+                                ls :size_t i
+                                while: ls > 0U && body[ls - 1U] != 10
+                                    ls := ls - 1U
+                                le :size_t i
+                                while: le < n && body[le] != 10
+                                    le := le + 1U
+                                ctx_len :size_t (le - ls)
+                                log_len := emit\bytes(log_buf log_len rel rel_len)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                log_len := log_len + number\put(log_buf log_len line_no)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                if: md_ok != 0
+                                    log_len := emit\bytes(log_buf log_len md_word 2U)
+                                else:
+                                    log_len := emit\bytes(log_buf log_len bare_word 4U)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                log_len := log_len + number\put(log_buf log_len k_here)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                if: name_len = 0U
+                                    log_len := emit\bytes(log_buf log_len empty_word 7U)
+                                else:
+                                    log_len := log_len + cleaner\copy(log_buf + log_len body + name_at name_len)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                if: md_ok != 0
+                                    log_len := log_len + cleaner\copy(log_buf + log_len body + open_text + 1U text_len)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                approved_now :size_t 0U
+                                if: md_ok != 0 && md_app[md_count - 1U] != 0
+                                    approved_now := 1U
+                                log_len := log_len + number\put(log_buf log_len approved_now)
+                                log_len := emit\bytes(log_buf log_len tab_text 1U)
+                                log_len := log_len + cleaner\copy(log_buf + log_len body + ls ctx_len)
+                                log_len := emit\bytes(log_buf log_len nl_text 1U)
+                    i := i + 1U
+                changed :int 0
+                m :size_t 0U
+                while: m < md_count
+                    if: md_app[m] != 0
+                        changed := 1
+                    m := m + 1U
+                out_body :@char body
+                out_len :size_t n
+                if: changed != 0
+                    out_body := (cast: (@char) sys.memory\count_size\allocate(n + 1U, 1U))
+                    if: out_body = 0
+                        return: 9
+                    o :size_t 0U
+                    p :size_t 0U
+                    idx :size_t 0U
+                    while: p < n
+                        if: idx < md_count && p = md_s[idx]
+                            if: md_app[idx] != 0
+                                sys.memory\destination_source_count\copy(out_body + o body + md_s[idx] + 1U md_len[idx])
+                                o := o + md_len[idx]
+                            else:
+                                span :size_t (md_e[idx] + 1U - p)
+                                sys.memory\destination_source_count\copy(out_body + o body + p span)
+                                o := o + span
+                            p := md_e[idx] + 1U
+                            idx := idx + 1U
+                        else:
+                            out_body[o] := body[p]
+                            o := o + 1U
+                            p := p + 1U
+                    out_len := o
+                out_full_len :size_t (out_root_len + 1U + rel_len)
+                out_full :@char (cast: (@char) sys.memory\count_size\allocate(out_full_len + 1U, 1U))
+                if: out_full = 0
+                    return: 10
+                sys.memory\destination_source_count\copy(out_full out_root out_root_len)
+                out_full[out_root_len] := (cast: (char) 47)
+                sys.memory\destination_source_count\copy(out_full + out_root_len + 1U rel rel_len)
+                out_full[out_full_len] := (cast: (char) 0)
+                stream :@ sys.platform\path_mode\open(out_full "wb")
+                if: stream = 0
+                    return: 11
+                written :size_t sys.platform\stream_bytes_count\write(stream out_body out_len)
+                closed :int sys.platform\stream_status\close(stream)
+                if: written != out_len || closed != 0
+                    return: 12
+            at := stop + 1U
+        logf :@ sys.platform\path_mode\open(log_path "wb")
+        if: logf = 0
+            return: 13
+        log_written :size_t sys.platform\stream_bytes_count\write(logf log_buf log_len)
+        log_closed :int sys.platform\stream_status\close(logf)
+        if: log_written != log_len || log_closed != 0
+            return: 14
+        return: 0

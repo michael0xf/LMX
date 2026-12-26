@@ -1,0 +1,2 @@
+main 05ae3c39d2 (218). kernel/walk.lm2 = fail2106/kernel/walk.lm2 (b48bfb5518 + part (a)) + A: merge with base b48bfb5518:dev/k3-work/fifth/fail2106/kernel/walk.lm2 (27 lines over 218).
+Rows: tests/, ACCEPTANCE-ROWS.tsv.

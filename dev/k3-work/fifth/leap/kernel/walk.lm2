@@ -10311,6 +10311,9 @@ immutable:
                 LowerOut\text_count_to_int\spaces(text 4U)
                 if: Walk\state_group_text_to_int\chain(state group text) != 0 || LowerOut\text_word_to_int\add(text "_lm_guard:\n") != 0
                     return: 2
+                # where the method takes the graph, so does its guard, and hands it on: the unit fills this mark (kernel/unit.lm2)
+                if: state\holes != 0 && LowerOut\text_word_to_int\add(text "\001H\001") != 0
+                    return: 2
                 header_from :size_t text\used
                 headed :int Walk\state_holder_text_to_int\own(state group text 8U)
                 if: headed != 0
@@ -10324,10 +10327,32 @@ immutable:
                 state\method := method
                 state\list := method
                 state\guard_callee := 0
+                named :@LowerText LowerOut\to_ref_text\new()
+                if: named = 0
+                    return: 2
+                kept_starting :int state\starting
+                state\starting := 1
                 state\callee := method
-                if: Walk\state_slot_text_to_int\named_path(state 0 call) != 0 || LowerOut\text_char_to_int\put(call '(') != 0
+                if: Walk\state_slot_text_to_int\named_path(state 0 named) != 0
                     return: 2
                 state\callee := 0
+                state\starting := kept_starting
+                # the mark of the graph pointer after the name holds the way from the writing method to the callee's graph: the guard has that graph itself
+                from_mark :size_t 0U
+                while: from_mark < named\used && named\bytes[from_mark] != '\002'
+                    from_mark := from_mark + 1U
+                till_mark :size_t from_mark
+                while: till_mark < named\used && named\bytes[till_mark] != '\001'
+                    till_mark := till_mark + 1U
+                if: till_mark < named\used
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes from_mark + 1U) != 0 || LowerOut\text_word_to_int\add(call "lm0_graph") != 0 || LowerOut\text_bytes_count_to_int\add(call named\bytes + till_mark named\used - till_mark) != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes named\used) != 0
+                        return: 2
+                LowerOut\text_to_int\release(named)
+                if: LowerOut\text_char_to_int\put(call '(') != 0
+                    return: 2
                 # the names of the header's lines are the actuals, its `return:` line the TYPE of the answer
                 at :size_t header_from
                 given :size_t 0U
@@ -10383,8 +10408,9 @@ immutable:
                 if: result\used != 0U
                     if: LowerOut\text_word_to_int\add(made "lm_zero :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_word_to_int\add(made "\n    c.memset((cast: (@) @lm_zero) 0 sizeof(lm_zero))\n    return: lm_zero\n") != 0
                         return: 2
-                elif: LowerOut\text_word_to_int\add(made "return\n") != 0
-                    return: 2
+                else:
+                    if: LowerOut\text_word_to_int\add(made "return\n") != 0
+                        return: 2
                 UnitText\unit_text_to_int\lines(text made\bytes made\used 8U)
                 LowerOut\text_to_int\release(made)
                 LowerOut\text_to_int\release(call)
@@ -10577,8 +10603,9 @@ immutable:
                         if: LowerOut\text_word_to_int\add(made "    lm_answer :") != 0 || LowerOut\text_bytes_count_to_int\add(made border\bytes + answered answer_end - answered) != 0 || LowerOut\text_char_to_int\put(made ' ') != 0
                             return: 2
                         skip := 12U
-                    elif: LowerOut\text_word_to_int\add(made "    ") != 0
-                        return: 2
+                    else:
+                        if: LowerOut\text_word_to_int\add(made "    ") != 0
+                            return: 2
                     if: call\used < skip || LowerOut\text_bytes_count_to_int\add(made call\bytes + skip call\used - skip) != 0 || LowerOut\text_word_to_int\add(made ")\n    ") != 0
                         return: 2
                     state\callee := passed
@@ -23412,24 +23439,12 @@ immutable:
             callee :@KernelLmx
             return: int
             guarded:
-                arena :@KernelArena state\arena
-                if: callee = 0 || state\method = 0 || state\method = state\code_root || arena\system_end = 0U || Walk\state_to_int\system_method(state) != 0
+                if: callee = 0 || state\method = 0 || state\method = state\code_root || Walk\state_node_root_to_int\kernel_cell(state state\method) != 0 || Walk\state_node_root_to_int\kernel_cell(state callee) != 0
                     return: 0
-                if: Walk\state_covering_to_ref_lmx\taker(state) = 0
+                # a generic method has a C function for each TYPE it is bound to: its guard is not written yet
+                if: Walk\state_auto_to_ref_lmx\of_group(state Walk\method_group_to_ref_lmx\of(state callee)) != 0
                     return: 0
-                top :@KernelLmx callee
-                while: top\parent != 0 && top\parent\parent != 0
-                    top := top\parent
-                root :@KernelLmx top\parent
-                if: root = 0
-                    return: 0
-                cells :@@ (cast: (@@) root\storage)
-                at :size_t 0U
-                while: at < arena\system_end && at < length(root)
-                    if: (cast: (@byte) cells[at]) = (cast: (@byte) top)
-                        return: 0
-                    at := at + 1U
-                return: 1
+                return: (cast: (int) (Walk\state_covering_to_ref_lmx\taker(state) != 0))
             recorded:
                 each :size_t 0U
                 while: each < state\guarded_count
@@ -23457,7 +23472,7 @@ immutable:
             opened:
                 if: LowerOut\text_count_to_int\spaces(text indent) != 0
                     return: 2
-                if: state\arena\system_end = 0U || Walk\state_to_int\system_method(state) != 0
+                if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0
                     return: LowerOut\text_word_to_int\add(text "c.fputs(")
                 raising :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "raise_to_int" "failed")
                 if: raising = 0
@@ -23470,7 +23485,7 @@ immutable:
                     return: written
                 return: LowerOut\text_char_to_int\put(text '(')
             closed:
-                if: state\arena\system_end = 0U || Walk\state_to_int\system_method(state) != 0
+                if: Walk\state_node_root_to_int\kernel_cell(state state\method) != 0
                     if: LowerOut\text_word_to_int\add(text " c.stderr)\n") != 0 || LowerOut\text_count_to_int\spaces(text indent) != 0
                         return: 2
                     return: LowerOut\text_word_to_int\add(text "c.exit(16)\n")

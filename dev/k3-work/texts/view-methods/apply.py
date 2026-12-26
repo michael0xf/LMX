@@ -45,6 +45,8 @@ edit('layout.lm2',[('''            path_cell :@@, path_owner :@KernelLmx
             called_view :@KernelLmx
             # the call behind a pointer that is being written: its Frame, the Model, the path it stands in, and how many places of the occurrence it has handed (Walk hidden)
             view_frame :@@, view_model :@KernelLmx, view_path :@@, view_passed :size_t
+            # the methods called behind a pointer, asked at the end of the unit
+            viewed :@@, viewed_count :size_t, viewed_room :size_t
 ''')])
 edit('unit.lm2',[('''                state\\called_field := 0
 ''','''                state\\called_field := 0
@@ -53,6 +55,9 @@ edit('unit.lm2',[('''                state\\called_field := 0
                 state\\view_model := 0
                 state\\view_path := 0
                 state\\view_passed := 0U
+                state\\viewed := 0
+                state\\viewed_count := 0U
+                state\\viewed_room := 0U
 ''')])
 edit('walk.lm2',[
 ('''                made\\path_owner := 0
@@ -131,9 +136,9 @@ edit('walk.lm2',[
 ''','''                view :@KernelLmx state\\called_view
                 state\\called_view := 0
                 viewed_method :@KernelLmx state\\callee
-                if: view != 0 && Walk\\state_method_view_to_int\\apart(state viewed_method view) = 0
-                    state\\wanted := Names\\arena_address\\lookup(arena (cast: (@) viewed_method))
-                    return: Walk\\state_form_to_int\\note(state "a method behind a pointer that uses its own Structure: the places of the Structure the pointer holds are not handed to it" 0)
+                # whether the method, or what it calls, reads the graph is known when the whole unit is written: it is asked there (Unit)
+                if: view != 0 && Walk\\state_method_view_to_int\\listed(state viewed_method) != 0
+                    return: 2
                 pathed :int named_path()
                 state\\guard_callee := 0
                 if: pathed != 0
@@ -290,55 +295,24 @@ edit('walk.lm2',[
         state_method_view_to_int:
             state :@WalkState
             method :@KernelLmx
-            view :@KernelLmx
             return: int
-            # 1 where the text of method names nothing that stands in view: no path with a leading `\\\\`, no method or group of the Structures between it and view (the places of those that it names are
-            # hidden actuals of the call, which the caller counts). 0 where it does, or where memory is short
-            apart:
-                arena :@KernelArena state\\arena
-                room :size_t 64U
-                stack :@@ (cast: (@@) Memory\\count_size\\allocate(room sizeof(@)))
-                positions :@size_t (cast: (@size_t) Memory\\count_size\\allocate(room sizeof(size_t)))
-                answer :int 1
-                if: stack = 0 || positions = 0
-                    answer := 0
-                depth :size_t 1U
-                if: answer != 0
-                    stack[0] := (cast: (@) method)
-                    positions[0] := 0U
-                kept :int state\\named
-                while: answer != 0 && depth > 0U
-                    node :@KernelLmx (cast: (@KernelLmx) stack[depth - 1U])
-                    at :size_t positions[depth - 1U]
-                    if: at >= length(node)
-                        depth := depth - 1U
-                        continue
-                    positions[depth - 1U] := at + 1U
-                    here :@@ (cast: (@@) node\\storage) + at
-                    if: Records\\value\\type_of((cast: (@byte) here@)) = Types\\arena_to_ref_lmx\\structure(arena) && Walk\\state_slot_to_int\\lexical(state here) != 0
-                        answer := 0
-                    name :@KernelLmx Names\\arena_slot\\lookup(arena here)
-                    if: answer != 0 && name != 0 && Printer\\arena_name\\composite(arena name) = 0
-                        holder :@KernelLmx method\\parent
-                        while: holder != 0 && answer != 0
-                            state\\named := 0
-                            met :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\level(state holder name)
-                            if: state\\named != 0 && met != 0 && Walk\\state_slot_to_int\\callable(state (cast: (@@) @met)) != 0
-                                answer := 0
-                            if: holder = view
-                                break
-                            holder := holder\\parent
-                    if: answer != 0 && Records\\value\\type_of((cast: (@byte) here@)) = Types\\arena_to_ref_lmx\\structure(arena)
-                        if: depth >= room
-                            answer := 0
-                        else:
-                            stack[depth] := here@
-                            positions[depth] := 0U
-                            depth := depth + 1U
-                state\\named := kept
-                Memory\\address\\free(stack)
-                Memory\\address\\free(positions)
-                return: answer
+            # method is called behind a pointer: it is listed for the check at the end of the unit. 0, or 1 where memory is short
+            listed:
+                at :size_t 0U
+                while: at < state\\viewed_count
+                    if: (cast: (@byte) state\\viewed[at]) = (cast: (@byte) method)
+                        return: 0
+                    at := at + 1U
+                if: state\\viewed_count >= state\\viewed_room
+                    room :size_t state\\viewed_room * 2U + 16U
+                    wide :@ Walk\\address_size_to_ref\\wider((cast: (@) state\\viewed) state\\viewed_count * sizeof(size_t) room * sizeof(size_t))
+                    if: wide = 0
+                        return: 1
+                    state\\viewed := (cast: (@@) wide)
+                    state\\viewed_room := room
+                state\\viewed[state\\viewed_count] := (cast: (@) method)
+                state\\viewed_count := state\\viewed_count + 1U
+                return: 0
         ---
         state_method_view_to_size_t:
             state :@WalkState
@@ -439,4 +413,26 @@ edit('walk.lm2',[('''                            if: formal_array = 0
                                         graph_part := Walk\\state_above_context_text_to_int\\occurrence_place(state group 0 text)
                                         if: graph_part = 0 && LowerOut\\text_char_to_int\\put(text '@') != 0
                                             return: 2
+''')])
+# A METHOD CALLED BEHIND A POINTER THAT READS THE GRAPH, by itself or by what it calls: the reads are written for the Model (a leading backslash, an input that a call inside leaves out), so the
+# occurrence would be answered with the prototype's data. The closure of the unit says it exactly, and the call is refused by words
+edit('unit.lm2',[('''                if: Unit\\state_asks_to_int\\judged(state) != 0
+                    return: 1
+                holed :size_t 0U
+''','''                viewed_at :size_t 0U
+                while: viewed_at < state\\viewed_count
+                    viewed_number :size_t 1U
+                    while: viewed_number < state\\reads_graph_room && viewed_number <= state\\reach_count
+                        if: state\\reads_graph[viewed_number] != 0 && (cast: (@byte) state\\reach[viewed_number - 1U]) = (cast: (@byte) state\\viewed[viewed_at])
+                            Unit\\arena_refused_word_node_to_int\\note(state\\arena @(state\\unwritten) "a method behind a pointer that reads the graph, by itself or by what it calls: the Structure the pointer holds is not handed to it" Names\\arena_address\\lookup(state\\arena state\\viewed[viewed_at]))
+                            return: 1
+                        viewed_number := viewed_number + 1U
+                    viewed_at := viewed_at + 1U
+                Memory\\address\\free((cast: (@) state\\viewed))
+                state\\viewed := 0
+                state\\viewed_count := 0U
+                state\\viewed_room := 0U
+                if: Unit\\state_asks_to_int\\judged(state) != 0
+                    return: 1
+                holed :size_t 0U
 ''')])

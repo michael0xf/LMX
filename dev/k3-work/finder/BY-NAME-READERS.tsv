@@ -1,0 +1,28 @@
+# BY-NAME-READERS (finder, 26 December): screen of main 700447ced0 kernel, read only. Result: NO true by-name reader found by this screen.
+# Start point from fifth, door.field\read, does NOT exist in kernel/door.lm2 on 700447ced0 (door.lm2 has no field/read sub-block). Screen: 1397 sub-blocks with a KernelLmx parameter, 365 with a text/word/label input; 25 pairs pass the coarse test (the holder never in a call with a name except a call that passes it on); each was read by hand and is «нет».
+# Coarse test misses member lookups that pass the holder by name to a helper; a finer pattern (Names lookup by the holder) is not covered here.
+модуль	группа	метод	номер входа-держателя	номер входа-имени	строка, где вход читается	да/нет	причина
+admission.lm2	arena_type_literal_negate	number	2	3	66	нет	вход передаётся в Types\arena_type_record_negate\admitted (return) дальше
+graph_tool.lm2	arena_structure_name_bound_out_refused	write	2	3,5	1795; 1800	нет	передаётся в GraphTool\...\emitted
+interpreter.lm2	state_group_holder_same_from_count_present_taken_result_to_int	filled	2	7	7092	нет	передаётся в state_group_* (дальше по цепочке, не по имени)
+interpreter.lm2	arena_group_method_named_to_ulonglong	printed	3	4	8270	нет	передаётся в arena_code_deep_named_sum_to_ulonglong\added
+interpreter.lm2	head_label_slot_open_kind_to_int	listed	2	1	8404	нет	сохраняется: head\labels[head\count] := label (8404)
+l1_emit_fn.lm2	remember	check	7	2,4	186	нет	передаётся в record\add\run
+l1_unit.lm2	arena_methods_statics_to_ref_char	tables	5	3,4	186; 202; 222	нет	передаётся в arena_refused_to_ref_char\refuse
+numbers.lm2	arena_type_text_count_to_ref_byte	encoded	2	3	181	нет	передаётся в arena_type_text_count_scratch_to_ref_byte\made
+numbers.lm2	arena_type_text_count_scratch_to_ref_byte	made	2	3	194	нет	вход только в проверке type = 0; по имени не читает
+unit.lm2	arena_entries_methods_declarations_to_ref_state	walked	2	3,4	172; 192; 204	нет	передаётся в ready/walked (172, 192, 204)
+unit.lm2	arena_entries_methods_declarations_to_ref_state	walked	5	3,4	172; 192; 204	нет	передаётся в ready/walked
+unit.lm2	arena_entries_declarations_methods_errors_to_int	write	2	3,4,8,12	234	нет	передаётся в walked (234)
+unit_declarations.lm2	arena_module_groups_count_target_out_to_int	includes	2	6	259	нет	передаётся в arena_holder_out_to_int\lines
+walk.lm2	state_elements_text_to_int	copied	4	7	1727; 1741	нет	вход — КернелLmx, по имени читает не он: пишет его текст в LowerOut (1727, 1741)
+walk.lm2	state_array_fill_to_int	assigned	2	7	2159; 2162	нет	передаётся в state_array_fill_to_int\held и \filled
+walk.lm2	state_through_fields_text_to_int	written	6	9	2650; 2686	нет	передаётся в state_owner_leaf_text_to_int\graph_place и \written
+walk.lm2	state_type_indent_text_to_int	returned	2	4	5075	нет	передаётся в state_model_text_to_int\spelled
+walk.lm2	state_base_text_to_int_cells	else	2	3	10261	нет	пишет текст base в LowerOut (10261); по имени не ищет член
+walk.lm2	state_name_size_text_to_int_blank	check	2	4	11471	нет	пишет текст name в LowerOut (11471)
+walk.lm2	state_name_size_text_to_int_blank	else	2	4	11481	нет	пишет текст name в LowerOut (11481)
+walk.lm2	state_name_text_to_int_context	actual	2	3	11526	нет	передаётся в state_name_text_to_int_context\put
+walk.lm2	state_name_indent_text_to_int_piece	called	2	4	14993	нет	пишет текст name в LowerOut (14993)
+walk.lm2	state_word_first_second_type_to_int	head	5	2	24407	нет	передаётся в state_word_first_second_text_to_int\numbered (24407)
+walk_text.lm2	lmx_size_t_text_to_int	spell	1	3	309	нет	пишет name в LowerOut (309)

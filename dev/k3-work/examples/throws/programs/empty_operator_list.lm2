@@ -1,0 +1,7 @@
+# the list of an operator is empty: the root calls it as any other: 42
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        x :int 6
+        return: x * 7

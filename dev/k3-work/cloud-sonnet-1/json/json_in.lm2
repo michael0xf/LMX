@@ -1,0 +1,336 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# THE STRICT READER OF JSON THAT TELLS THE WRITER (cloud-sonnet-1, 26 December 2026): JsonIn\copy(text n w) reads one JSON value of n bytes (UTF-8, no
+# BOM) as Python's json.loads does and gives it to the writer w (json_out.lm2): strings with their length (a zero byte is a character), an integer
+# as its digits of any length, a number with a point or an exponent as the repr of its double, NaN and Infinity as Python takes them. 0 read whole; 1 refused
+# (at[0] the byte). The keys of an object are given as they stand: a key written twice is given twice (Python keeps one).
+# Json\hex: the value of four hex digits at p, or 65536 where they are not four.
+JsonHex:
+    b :@byte
+    p :size_t
+    n :size_t
+    return: size_t
+    four:
+        if: p + 4U > n
+            return: 65536U
+        v :size_t 0U
+        i :size_t 0U
+        while: i < 4U
+            d :size_t (cast: (size_t) b[p + i])
+            if: d >= 48U && d <= 57U
+                v := v * 16U + (d - 48U)
+            else:
+                if: d >= 97U && d <= 102U
+                    v := v * 16U + (d - 87U)
+                else:
+                    if: d >= 65U && d <= 70U
+                        v := v * 16U + (d - 55U)
+                    else:
+                        return: 65536U
+            i := i + 1U
+        return: v
+
+# JsonUtf8\width: the bytes of the character of UTF-8 that starts at p with a byte of 128 or more; 0 where none starts there (strict, as Python's codec)
+JsonUtf8:
+    b :@byte
+    n :size_t
+    p :size_t
+    return: size_t
+    width:
+        ch :size_t (cast: (size_t) b[p])
+        count :size_t 0U
+        low :size_t 128U
+        high :size_t 191U
+        if: ch >= 194U && ch <= 223U
+            count := 2U
+        if: ch >= 224U && ch <= 239U
+            count := 3U
+            if: ch = 224U
+                low := 160U
+            if: ch = 237U
+                high := 159U
+        if: ch >= 240U && ch <= 244U
+            count := 4U
+            if: ch = 240U
+                low := 144U
+            if: ch = 244U
+                high := 143U
+        if: count = 0U || p + count > n
+            return: 0U
+        i :size_t 1U
+        while: i < count
+            c2 :size_t (cast: (size_t) b[p + i])
+            if: c2 < low || c2 > high
+                return: 0U
+            low := 128U
+            high := 191U
+            i := i + 1U
+        return: count
+
+# JsonStringIn\read: the string whose opening quote is at at[0], unescaped into dst (n + 1 bytes fit it); its length, at[0] after the closing quote.
+# (size_t) -1 where it is no JSON string.
+JsonStringIn:
+    b :@byte
+    n :size_t
+    at :@size_t
+    dst :@char
+    return: size_t
+    read:
+        bad :size_t (cast: (size_t) -1)
+        i :size_t at@ + 1U
+        o :size_t 0U
+        while: i < n
+            ch :size_t (cast: (size_t) b[i])
+            if: ch = 34U
+                at@ := i + 1U
+                return: o
+            if: ch < 32U
+                return: bad
+            if: ch != 92U
+                width :size_t 1U
+                if: ch >= 128U
+                    width := JsonUtf8\width(b n i)
+                    if: width = 0U
+                        return: bad
+                c.memcpy(dst + o b + i width)
+                o := o + width
+                i := i + width
+            else:
+                if: i + 1U >= n
+                    return: bad
+                e :size_t (cast: (size_t) b[i + 1U])
+                i := i + 2U
+                if: e = 117U
+                    cp :size_t JsonHex\four(b i n)
+                    if: cp = 65536U
+                        return: bad
+                    i := i + 4U
+                    if: cp >= 55296U && cp < 56320U && i + 6U <= n && (cast: (size_t) b[i]) = 92U && (cast: (size_t) b[i + 1U]) = 117U
+                        low :size_t JsonHex\four(b i + 2U n)
+                        if: low >= 56320U && low < 57344U
+                            cp := 65536U + (cp - 55296U) * 1024U + (low - 56320U)
+                            i := i + 6U
+                    if: cp < 128U
+                        dst[o] := (cast: (char) cp)
+                        o := o + 1U
+                    else:
+                        if: cp < 2048U
+                            dst[o] := (cast: (char) (192U + cp / 64U))
+                            dst[o + 1U] := (cast: (char) (128U + cp % 64U))
+                            o := o + 2U
+                        else:
+                            if: cp < 65536U
+                                dst[o] := (cast: (char) (224U + cp / 4096U))
+                                dst[o + 1U] := (cast: (char) (128U + (cp / 64U) % 64U))
+                                dst[o + 2U] := (cast: (char) (128U + cp % 64U))
+                                o := o + 3U
+                            else:
+                                dst[o] := (cast: (char) (240U + cp / 262144U))
+                                dst[o + 1U] := (cast: (char) (128U + (cp / 4096U) % 64U))
+                                dst[o + 2U] := (cast: (char) (128U + (cp / 64U) % 64U))
+                                dst[o + 3U] := (cast: (char) (128U + cp % 64U))
+                                o := o + 4U
+                else:
+                    u :size_t 0U
+                    if: e = 34U || e = 92U || e = 47U
+                        u := e
+                    if: e = 98U
+                        u := 8U
+                    if: e = 102U
+                        u := 12U
+                    if: e = 110U
+                        u := 10U
+                    if: e = 114U
+                        u := 13U
+                    if: e = 116U
+                        u := 9U
+                    if: u = 0U
+                        return: bad
+                    dst[o] := (cast: (char) u)
+                    o := o + 1U
+        return: bad
+
+JsonNumberIn:
+    b :@byte
+    n :size_t
+    at :@size_t
+    w :@byte
+    return: int
+    # the number or the word at at[0], given to the writer; 0, or 1 where it is neither
+    read:
+        p :size_t at@
+        start :size_t p
+        text :@char (cast: (@char) b)
+        if: p + 4U <= n && c.memcmp(text + p "true" 4U) = 0
+            JsonToken\put(w "true" 4U)
+            at@ := p + 4U
+            return: 0
+        if: p + 5U <= n && c.memcmp(text + p "false" 5U) = 0
+            JsonToken\put(w "false" 5U)
+            at@ := p + 5U
+            return: 0
+        if: p + 4U <= n && c.memcmp(text + p "null" 4U) = 0
+            JsonToken\put(w "null" 4U)
+            at@ := p + 4U
+            return: 0
+        if: p + 3U <= n && c.memcmp(text + p "NaN" 3U) = 0
+            JsonToken\put(w "NaN" 3U)
+            at@ := p + 3U
+            return: 0
+        if: p + 8U <= n && c.memcmp(text + p "Infinity" 8U) = 0
+            JsonToken\put(w "Infinity" 8U)
+            at@ := p + 8U
+            return: 0
+        if: p + 9U <= n && c.memcmp(text + p "-Infinity" 9U) = 0
+            JsonToken\put(w "-Infinity" 9U)
+            at@ := p + 9U
+            return: 0
+        if: p < n && (cast: (size_t) b[p]) = 45U
+            p := p + 1U
+        if: p >= n || (cast: (size_t) b[p]) < 48U || (cast: (size_t) b[p]) > 57U
+            return: 1
+        if: (cast: (size_t) b[p]) = 48U
+            p := p + 1U
+        else:
+            while: p < n && (cast: (size_t) b[p]) >= 48U && (cast: (size_t) b[p]) <= 57U
+                p := p + 1U
+        real :int 0
+        if: p + 1U < n && (cast: (size_t) b[p]) = 46U && (cast: (size_t) b[p + 1U]) >= 48U && (cast: (size_t) b[p + 1U]) <= 57U
+            real := 1
+            p := p + 2U
+            while: p < n && (cast: (size_t) b[p]) >= 48U && (cast: (size_t) b[p]) <= 57U
+                p := p + 1U
+        if: p < n && ((cast: (size_t) b[p]) = 101U || (cast: (size_t) b[p]) = 69U)
+            q :size_t p + 1U
+            if: q < n && ((cast: (size_t) b[q]) = 43U || (cast: (size_t) b[q]) = 45U)
+                q := q + 1U
+            if: q < n && (cast: (size_t) b[q]) >= 48U && (cast: (size_t) b[q]) <= 57U
+                real := 1
+                p := q
+                while: p < n && (cast: (size_t) b[p]) >= 48U && (cast: (size_t) b[p]) <= 57U
+                    p := p + 1U
+        at@ := p
+        if: real = 1
+            # strtod stops at the first byte that is no part of the number: the text behind it stands in the buffer
+            JsonFloat\put(w c.strtod(text + start 0))
+        else:
+            if: p - start = 2U && c.memcmp(text + start "-0" 2U) = 0
+                JsonToken\put(w "0" 1U)
+            else:
+                JsonToken\put(w text + start p - start)
+        return: 0
+
+# JsonSpace\skip: the first byte from p that is no space, tab, LF or CR
+JsonSpace:
+    b :@byte
+    p :size_t
+    n :size_t
+    return: size_t
+    skip:
+        i :size_t p
+        while: i < n && ((cast: (size_t) b[i]) = 32U || (cast: (size_t) b[i]) = 9U || (cast: (size_t) b[i]) = 10U || (cast: (size_t) b[i]) = 13U)
+            i := i + 1U
+        return: i
+
+JsonIn:
+    text :@char
+    n :size_t
+    w :@byte
+    at :@size_t
+    return: int
+    copy:
+        b :@byte (cast: (@byte) text)
+        dst :@char c.malloc(n + 1U)
+        room :size_t 64U
+        kinds :@char c.malloc(room)
+        if: dst = 0 || kinds = 0
+            c.fputs("json: no memory\n" c.stderr)
+            c.exit(1)
+        depth :size_t 0U
+        p :size_t JsonSpace\skip(b 0U n)
+        # want: 1 a value, 2 a key, 3 what follows a value
+        want :int 1
+        fail :int 0
+        while: fail = 0 && !(want = 3 && depth = 0U)
+            if: p >= n
+                fail := 1
+            else:
+                ch :size_t (cast: (size_t) b[p])
+                if: want = 2
+                    if: ch != 34U
+                        fail := 1
+                    else:
+                        at@ := p
+                        len :size_t JsonStringIn\read(b n at dst)
+                        if: len = (cast: (size_t) -1)
+                            fail := 1
+                        else:
+                            JsonString\key(w dst len)
+                            p := JsonSpace\skip(b at@ n)
+                            if: p >= n || (cast: (size_t) b[p]) != 58U
+                                fail := 1
+                            else:
+                                p := JsonSpace\skip(b p + 1U n)
+                                want := 1
+                else:
+                    if: want = 1
+                        if: ch = 123U || ch = 91U
+                            if: depth = room
+                                room := room * 2U
+                                kinds := c.realloc(kinds room)
+                                if: kinds = 0
+                                    c.fputs("json: no memory\n" c.stderr)
+                                    c.exit(1)
+                            close :size_t 93U
+                            if: ch = 123U
+                                JsonValue\object(w)
+                                close := 125U
+                                kinds[depth] := 'o'
+                                want := 2
+                            else:
+                                JsonValue\array(w)
+                                kinds[depth] := 'a'
+                            depth := depth + 1U
+                            p := JsonSpace\skip(b p + 1U n)
+                            if: p < n && (cast: (size_t) b[p]) = close
+                                JsonValue\close(w)
+                                depth := depth - 1U
+                                p := JsonSpace\skip(b p + 1U n)
+                                want := 3
+                        else:
+                            at@ := p
+                            if: ch = 34U
+                                len :size_t JsonStringIn\read(b n at dst)
+                                if: len = (cast: (size_t) -1)
+                                    fail := 1
+                                else:
+                                    JsonString\value(w dst len)
+                            else:
+                                if: JsonNumberIn\read(b n at w) != 0
+                                    fail := 1
+                            if: fail = 0
+                                p := JsonSpace\skip(b at@ n)
+                                want := 3
+                    else:
+                        if: ch = 44U
+                            p := JsonSpace\skip(b p + 1U n)
+                            want := 1
+                            if: kinds[depth - 1U] = 'o'
+                                want := 2
+                        else:
+                            end :size_t 93U
+                            if: kinds[depth - 1U] = 'o'
+                                end := 125U
+                            if: ch != end
+                                fail := 1
+                            else:
+                                JsonValue\close(w)
+                                depth := depth - 1U
+                                p := JsonSpace\skip(b p + 1U n)
+        if: fail = 0 && p != n
+            fail := 1
+        at@ := p
+        c.free(dst)
+        c.free(kinds)
+        return: fail

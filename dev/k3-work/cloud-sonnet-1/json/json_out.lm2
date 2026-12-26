@@ -1,0 +1,382 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# THE WRITER OF JSON (cloud-sonnet-1, 26 December 2026): the text that Python's json.dumps gives (separators by default), with indent or without,
+# ensure_ascii on or off. It is told the value piece by piece, so keys stand in the order they are given, a string carries its length (a zero byte is a
+# character), and a number is the text its owner gives or a double written as Python's float repr. Nothing is kept of the value, only the text.
+#   w :@byte JsonNew\state(indent ascii)        indent -1: one line; -2: one line, separators=(",", ":"); 0 and more: as json.dumps(indent=). ascii 1: ensure_ascii
+#   JsonValue\object(w), JsonValue\array(w), JsonValue\close(w)
+#   JsonString\key(w text n)  before each value of an object;  JsonString\value(w text n)
+#   JsonToken\put(w text n)   a number, true, false or null as its text;  JsonFloat\put(w x)
+#   text :@char JsonValue\take(w @n)   the text, a zero after it; JsonValue\drop(w) gives everything back
+# The state is one block: slots of the size of a pointer. 0 text, 1 its length, 2 its room, 3 indent+1 (0: one line), 4 ascii + 2 where compact, 5 depth,
+# 6 room of the stack, 7 the stack (for each depth: 2 * count of the members + 1 for an object), 8 1 after a key, 9 192 bytes of scratch.
+# No local Array stands in a method here: the kernel takes one from the arena at every call and gives it back only with the arena.
+JsonNew:
+    indent :long
+    ascii :int
+    return: @byte
+    state:
+        block :@byte c.calloc(10U sizeof(size_t))
+        stack :@size_t (cast: (@size_t) c.calloc(64U sizeof(size_t)))
+        text :@char c.malloc(4096U)
+        scratch :@char c.malloc(192U)
+        if: block = 0 || stack = 0 || text = 0 || scratch = 0
+            c.fputs("json: no memory\n" c.stderr)
+            c.exit(1)
+        slot :@size_t (cast: (@size_t) block)
+        held :@@char (cast: (@@char) block)
+        held[0U] := text
+        slot[2U] := 4096U
+        if: indent >= 0
+            slot[3U] := (cast: (size_t) indent) + 1U
+        slot[4U] := (cast: (size_t) ascii)
+        if: indent = -2
+            slot[4U] := slot[4U] + 2U
+        slot[6U] := 64U
+        held[7U] := (cast: (@char) stack)
+        held[9U] := scratch
+        return: block
+
+# JsonRaw\bytes: n bytes of text added to the text. JsonRaw\room: the place for n bytes more, the length already counted.
+JsonRaw:
+    w :@byte
+    text :@char
+    n :size_t
+    bytes:
+        slot :@size_t (cast: (@size_t) w)
+        held :@@char (cast: (@@char) w)
+        used :size_t slot[1U]
+        if: used + n + 1U > slot[2U]
+            size :size_t slot[2U]
+            while: size < used + n + 1U
+                size := size * 2U
+            made :@char c.realloc(held[0U] size)
+            if: made = 0
+                c.fputs("json: no memory\n" c.stderr)
+                c.exit(1)
+            held[0U] := made
+            slot[2U] := size
+        out :@char held[0U]
+        if: n != 0U
+            c.memcpy(out + used text n)
+        slot[1U] := used + n
+
+JsonLine:
+    w :@byte
+    # a new line and the pad of the present depth, where the text has lines
+    pad:
+        slot :@size_t (cast: (@size_t) w)
+        if: slot[3U] != 0U
+            JsonRaw\bytes(w "\n" 1U)
+            left :size_t (slot[3U] - 1U) * slot[5U]
+            while: left > 0U
+                part :size_t left
+                if: part > 32U
+                    part := 32U
+                JsonRaw\bytes(w "                                " part)
+                left := left - part
+    # what stands before the next member of the open object or array: a comma after the first, then the line
+    member:
+        slot :@size_t (cast: (@size_t) w)
+        held :@@char (cast: (@@char) w)
+        stack :@size_t (cast: (@size_t) held[7U])
+        d :size_t slot[5U]
+        if: d > 0U
+            state :size_t stack[d - 1U]
+            if: state >= 2U
+                if: slot[3U] != 0U || (slot[4U] & 2U) != 0U
+                    JsonRaw\bytes(w "," 1U)
+                else:
+                    JsonRaw\bytes(w ", " 2U)
+            JsonLine\pad(w)
+            stack[d - 1U] := state + 2U
+
+JsonValue:
+    w :@byte
+    return: @byte
+    begin:
+        slot :@size_t (cast: (@size_t) w)
+        if: slot[8U] != 0U
+            slot[8U] := 0U
+        else:
+            JsonLine\member(w)
+        return: w
+    object:
+        JsonOpen\open(w 1)
+        return: w
+    array:
+        JsonOpen\open(w 0)
+        return: w
+    close:
+        slot :@size_t (cast: (@size_t) w)
+        held :@@char (cast: (@@char) w)
+        stack :@size_t (cast: (@size_t) held[7U])
+        d :size_t slot[5U]
+        if: d = 0U
+            return: w
+        state :size_t stack[d - 1U]
+        slot[5U] := d - 1U
+        if: state >= 2U
+            JsonLine\pad(w)
+        if: (state & 1U) = 1U
+            JsonRaw\bytes(w "}" 1U)
+        else:
+            JsonRaw\bytes(w "]" 1U)
+        return: w
+    drop:
+        held :@@char (cast: (@@char) w)
+        c.free(held[0U])
+        c.free(held[7U])
+        c.free(held[9U])
+        c.free(w)
+        return: 0
+
+JsonOpen:
+    w :@byte
+    object :int
+    open:
+        JsonValue\begin(w)
+        slot :@size_t (cast: (@size_t) w)
+        held :@@char (cast: (@@char) w)
+        d :size_t slot[5U]
+        if: d = slot[6U]
+            slot[6U] := d * 2U
+            grown :@size_t (cast: (@size_t) c.realloc(held[7U] slot[6U] * sizeof(size_t)))
+            if: grown = 0
+                c.fputs("json: no memory\n" c.stderr)
+                c.exit(1)
+            held[7U] := (cast: (@char) grown)
+        stack :@size_t (cast: (@size_t) held[7U])
+        if: object = 1
+            stack[d] := 1U
+            JsonRaw\bytes(w "{" 1U)
+        else:
+            stack[d] := 0U
+            JsonRaw\bytes(w "[" 1U)
+        slot[5U] := d + 1U
+
+JsonTake:
+    w :@byte
+    count :@size_t
+    return: @char
+    take:
+        slot :@size_t (cast: (@size_t) w)
+        held :@@char (cast: (@@char) w)
+        text :@char held[0U]
+        text[slot[1U]] := '\0'
+        count@ := slot[1U]
+        return: text
+
+# JsonQuote\put: the string of n bytes between quotes, escaped as Python's encoder. The bytes are UTF-8; a surrogate written in three bytes is taken as
+# its code point (Python keeps a lone one), and ensure_ascii writes it as \udxxx.
+JsonQuote:
+    w :@byte
+    text :@char
+    n :size_t
+    put:
+        slot :@size_t (cast: (@size_t) w)
+        ascii :size_t slot[4U] & 1U
+        b :@byte (cast: (@byte) text)
+        JsonRaw\bytes(w "\"" 1U)
+        from :size_t 0U
+        i :size_t 0U
+        held :@@char (cast: (@@char) w)
+        esc :@char held[9U]
+        while: i < n
+            ch :size_t (cast: (size_t) b[i])
+            plain :int 0
+            if: ch >= 32U && ch != 34U && ch != 92U && (ascii = 0U || ch <= 126U)
+                plain := 1
+            if: plain = 1
+                i := i + 1U
+            else:
+                JsonRaw\bytes(w text + from i - from)
+                width :size_t 1U
+                done :int 0
+                if: ch = 34U
+                    JsonRaw\bytes(w "\\\"" 2U)
+                    done := 1
+                if: ch = 92U
+                    JsonRaw\bytes(w "\\\\" 2U)
+                    done := 1
+                if: ch = 10U
+                    JsonRaw\bytes(w "\\n" 2U)
+                    done := 1
+                if: ch = 13U
+                    JsonRaw\bytes(w "\\r" 2U)
+                    done := 1
+                if: ch = 9U
+                    JsonRaw\bytes(w "\\t" 2U)
+                    done := 1
+                if: ch = 8U
+                    JsonRaw\bytes(w "\\b" 2U)
+                    done := 1
+                if: ch = 12U
+                    JsonRaw\bytes(w "\\f" 2U)
+                    done := 1
+                if: done = 0
+                    cp :size_t ch
+                    if: ch >= 194U && ch < 224U && i + 1U < n
+                        cp := (ch - 192U) * 64U + ((cast: (size_t) b[i + 1U]) - 128U)
+                        width := 2U
+                    if: ch >= 224U && ch < 240U && i + 2U < n
+                        cp := ((ch - 224U) * 64U + ((cast: (size_t) b[i + 1U]) - 128U)) * 64U + ((cast: (size_t) b[i + 2U]) - 128U)
+                        width := 3U
+                    if: ch >= 240U && i + 3U < n
+                        cp := (((ch - 240U) * 64U + ((cast: (size_t) b[i + 1U]) - 128U)) * 64U + ((cast: (size_t) b[i + 2U]) - 128U)) * 64U + ((cast: (size_t) b[i + 3U]) - 128U)
+                        width := 4U
+                    if: cp < 65536U
+                        c.snprintf(esc 16U "\\u%04x" (cast: (uint) cp))
+                        JsonRaw\bytes(w esc 6U)
+                    else:
+                        high :size_t 55296U + (cp - 65536U) / 1024U
+                        low :size_t 56320U + (cp - 65536U) % 1024U
+                        c.snprintf(esc 16U "\\u%04x\\u%04x" (cast: (uint) high) (cast: (uint) low))
+                        JsonRaw\bytes(w esc 12U)
+                i := i + width
+                from := i
+        JsonRaw\bytes(w text + from n - from)
+        JsonRaw\bytes(w "\"" 1U)
+
+JsonString:
+    w :@byte
+    text :@char
+    n :size_t
+    key:
+        JsonLine\member(w)
+        JsonQuote\put(w text n)
+        slot :@size_t (cast: (@size_t) w)
+        if: (slot[4U] & 2U) != 0U
+            JsonRaw\bytes(w ":" 1U)
+        else:
+            JsonRaw\bytes(w ": " 2U)
+        slot[8U] := 1U
+    value:
+        JsonValue\begin(w)
+        JsonQuote\put(w text n)
+
+JsonToken:
+    w :@byte
+    text :@char
+    n :size_t
+    put:
+        JsonValue\begin(w)
+        JsonRaw\bytes(w text n)
+
+# JsonRepr\float: Python's repr(x) of a finite double, or NaN, Infinity, -Infinity, into out (64 bytes); the length. The digits are those of the shortest
+# precision that reads back; the point stands where Python puts it (scientific below 1e-4 and from 1e16). out holds 192 bytes: the text in the first 64,
+# the rest is the method's own room.
+JsonRepr:
+    x :double
+    out :@char
+    return: size_t
+    digits_of:
+        if: x != x
+            c.memcpy(out "NaN" 4U)
+            return: 3U
+        if: x - x != 0.0
+            if: x > 0.0
+                c.memcpy(out "Infinity" 9U)
+                return: 8U
+            c.memcpy(out "-Infinity" 10U)
+            return: 9U
+        o :size_t 0U
+        e :@char out + 64U
+        c.snprintf(e 40U "%.0e" x)
+        ax :double x
+        if: e[0] = '-'
+            ax := -x
+            out[0] := '-'
+            o := 1U
+        # the shortest precision whose number reads back. Where the nearest number of that many digits does not (the interval of a power of two is not
+        # even on its two sides), a neighbour in the last digit can: Python takes it, so both are asked before a digit is added
+        precision :int 0
+        same :int 0
+        best :ulonglong 0ULL
+        scale :long 0
+        trial :@char out + 104U
+        while: precision < 17 && same = 0
+            c.snprintf(e 40U "%.*e" precision ax)
+            m :ulonglong 0ULL
+            i :size_t 0U
+            while: e[i] != 'e'
+                if: e[i] != '.'
+                    m := m * 10ULL + (cast: (ulonglong) (e[i] - '0'))
+                i := i + 1U
+            scale := c.atol(e + i + 1U) - (cast: (long) precision)
+            if: c.strtod(e 0) = ax
+                same := 1
+                best := m
+            else:
+                c.snprintf(trial 48U "%llue%ld" (m + 1ULL) scale)
+                if: c.strtod(trial 0) = ax
+                    same := 1
+                    best := m + 1ULL
+                else:
+                    if: m > 0ULL
+                        c.snprintf(trial 48U "%llue%ld" (m - 1ULL) scale)
+                        if: c.strtod(trial 0) = ax
+                            same := 1
+                            best := m - 1ULL
+            precision := precision + 1
+        digits :@char out + 160U
+        c.snprintf(digits 24U "%llu" best)
+        nd :size_t c.strlen(digits)
+        point :long (cast: (long) nd) + scale
+        while: nd > 1U && digits[nd - 1U] = '0'
+            nd := nd - 1U
+        if: best = 0ULL
+            point := 1
+        if: point < -3 || point > 16
+            out[o] := digits[0]
+            o := o + 1U
+            if: nd > 1U
+                out[o] := '.'
+                o := o + 1U
+                c.memcpy(out + o digits + 1U nd - 1U)
+                o := o + nd - 1U
+            written :int c.snprintf(out + o 16U "e%+03ld" (point - 1))
+            return: o + (cast: (size_t) written)
+        if: point <= 0
+            out[o] := '0'
+            out[o + 1U] := '.'
+            o := o + 2U
+            z :long point
+            while: z < 0
+                out[o] := '0'
+                o := o + 1U
+                z := z + 1
+            c.memcpy(out + o digits nd)
+            o := o + nd
+        else:
+            p :size_t (cast: (size_t) point)
+            if: p >= nd
+                c.memcpy(out + o digits nd)
+                o := o + nd
+                z2 :size_t nd
+                while: z2 < p
+                    out[o] := '0'
+                    o := o + 1U
+                    z2 := z2 + 1U
+                out[o] := '.'
+                out[o + 1U] := '0'
+                o := o + 2U
+            else:
+                c.memcpy(out + o digits p)
+                o := o + p
+                out[o] := '.'
+                o := o + 1U
+                c.memcpy(out + o digits + p nd - p)
+                o := o + nd - p
+        out[o] := '\0'
+        return: o
+
+JsonFloat:
+    w :@byte
+    x :double
+    put:
+        held :@@char (cast: (@@char) w)
+        text :@char held[9U]
+        n :size_t JsonRepr\digits_of(x text)
+        JsonToken\put(w text n)

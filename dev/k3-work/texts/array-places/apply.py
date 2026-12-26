@@ -279,6 +279,28 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
             slot :@@
             text :@LowerText
             return: int
+            # `length` of the path at slot, `S\xs`, `(S\xs)`, `p\xs`, `\xs`, where its last step is such a field: its header's length. 0, -1, the note or 2, as element
+            measured:
+                arena :@KernelArena state\arena
+                path :@@ slot
+                if: state\flat = 0
+                    return: -1
+                while: Printer\arena_place\field(arena path) = Printer\field\group && length((cast: (@KernelLmx) path@)) = 1U
+                    path := (cast: (@@) (cast: (@KernelLmx) path@)\storage)
+                if: Printer\arena_place\field(arena path) != Printer\field\frame || Names\arena_slot\lookup(arena path) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena path) "\\") = 0
+                    return: -1
+                whole :@KernelLmx (cast: (@KernelLmx) path@)
+                if: length(whole) = 0U
+                    return: -1
+                last :@@ (cast: (@@) whole\storage) + length(whole) - 1U
+                if: Printer\arena_place\field(arena last) != Printer\field\atom
+                    return: -1
+                name :@KernelLmx Names\arena_slot\lookup(arena last)
+                if: length(whole) = 1U
+                    return: Walk\state_path_index_name_text_to_int\lexical(state path 0 name text)
+                if: Walk\state_slot_to_int\lexical(state path) != 0
+                    return: -1
+                return: Walk\state_path_steps_index_name_text_to_int\stepped(state path length(whole) - 1U 0 name text)
             # the element of an Array field at slot, in any of its writings: 0 written; -1 where slot is none; else the note of the refusal, or 2
             element:
                 arena :@KernelArena state\arena
@@ -390,6 +412,15 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                             return: -1
                         at := at + 1U
                 slot :@@ Walk\state_owner_name_to_ref_ref_array\field(state owner name)
+                if: slot = 0 && index = 0
+                    state\wanted := name
+                    state\found := 0
+                    measured_field :c.NameHit sys.c\zero(c.NameHit)
+                    measured_field\level := 2
+                    Walk\state_container_limit_into_to_int\scan(state owner (cast: (size_t) -1) @measured_field)
+                    if: measured_field\hits = 1 && measured_field\type != 0 && Walk\arena_type_to_int\number(arena measured_field\type) != 0
+                        state\wanted := name
+                        return: Walk\state_form_to_int\note(state "a length of what is no Array and no pointer to a Structure" 0)
                 if: slot = 0
                     return: -1
                 return: Walk\state_owner_slot_pointer_index_name_text_to_int\written(state owner slot pointer index name text)
@@ -434,7 +465,10 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 shape :@KernelLmx 0
                 if: pointed = 0
                     shape := (cast: (@KernelLmx) (fields\axes)@)
-                if: pointed = 0 && (shape = 0 || length(shape) != 1U)
+                if: index = 0 && pointed != 0
+                    state\wanted := name
+                    return: Walk\state_form_to_int\note(state "a length of what is no Array and no pointer to a Structure" 0)
+                if: index != 0 && pointed = 0 && (shape = 0 || length(shape) != 1U)
                     state\wanted := name
                     return: Walk\state_form_to_int\note(state "an element of an Array of several axes that is a field" 0)
                 read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
@@ -443,9 +477,11 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 read_as :@KernelLmx type
                 if: pointed = 0
                     read_as := (cast: (@KernelLmx) (fields\target)@)
-                if: (pointed != 0 && LowerOut\text_char_to_int\put(text '(') != 0) || LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                if: index != 0 && ((pointed != 0 && LowerOut\text_char_to_int\put(text '(') != 0) || LowerOut\text_word_to_int\add(text "((cast: (@") != 0)
                     return: 2
-                spelled :int Walk\state_model_text_to_int\spelled(state read_as text)
+                spelled :int 0
+                if: index != 0
+                    spelled := Walk\state_model_text_to_int\spelled(state read_as text)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0
@@ -456,6 +492,10 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 if: pointed != 0
                     opening := ") "
                     closing := ")))[0])["
+                # `length(S\xs)`: the header alone
+                if: index = 0
+                    opening := "((cast: (@KernelLmx) "
+                    closing := ")))\\length"
                 if: LowerOut\text_word_to_int\add(text opening) != 0
                     return: 2
                 kept_callee :@KernelLmx state\callee
@@ -485,6 +525,8 @@ edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 
                 state\callee := kept_callee
                 state\bind_callee := kept_bound
                 state\want_name := kept_name
+                if: index = 0
+                    return: 0
                 counted :int Walk\state_slot_text_to_int\node(state index text)
                 if: counted != 0
                     return: counted
@@ -689,4 +731,41 @@ edit('interpreter.lm2',[(r'''                last_step :@@ (cast: (@@) path\stor
                     of_element\magnitude := (cast: (ulonglong) (cast: (uintptr_t) state\target))
                     return: Interpreter\flows\next
                 last :@KernelLmx Names\arena_slot\lookup(arena last_step)
+''')])
+# THE LENGTH OF AN ARRAY THAT A PATH REACHES, `length(S\xs)`: it was the length of S, a wrong number in silence (221 too)
+edit('walk.lm2',[(r'''                    # `length(H\int)`: the block of a TYPE has no value of its own yet; C would take the Structure for it
+''',r'''                    if: Walk\lmx_text_to_int\among(name "length") != 0
+                        length_kept :@KernelLmx state\wanted
+                        length_met :@KernelLmx state\found
+                        measured_field :int Walk\state_slot_text_to_int_array\measured(state operands text)
+                        if: measured_field != -1
+                            return: measured_field
+                        state\wanted := length_kept
+                        state\found := length_met
+                    # `length(H\int)`: the block of a TYPE has no value of its own yet; C would take the Structure for it
+''')])
+# the interpreter measures an Array that a path of names reaches
+edit('interpreter.lm2',[(r'''                    if: Interpreter\state_type_to_int\header(state counted\type) = 0 && Interpreter\state_type_to_ref_lmx_record\described(state counted\type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a length of what is no Array and no pointer to a Structure is not interpreted yet")
+''',r'''                    if: Interpreter\state_type_to_int\header(state counted\type) = 0 && Interpreter\state_type_to_ref_lmx_record\described(state counted\type) = 0
+                        by_path :@@ (cast: (@@) holder\storage)
+                        while: Printer\arena_place\field(arena by_path) = Printer\field\group && length((cast: (@KernelLmx) by_path@)) = 1U
+                            by_path := (cast: (@@) (cast: (@KernelLmx) by_path@)\storage)
+                        plain_path :int (cast: (int) (Printer\arena_place\field(arena by_path) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena by_path) "\\") != 0))
+                        path_step :size_t 0U
+                        while: plain_path != 0 && path_step < length((cast: (@KernelLmx) by_path@))
+                            if: Printer\arena_place\field(arena (cast: (@@) (cast: (@KernelLmx) by_path@)\storage) + path_step) != Printer\field\atom
+                                plain_path := 0
+                            path_step := path_step + 1U
+                        if: plain_path != 0 && Interpreter\state_holder_to_int\reached(state (cast: (@KernelLmx) by_path@)) = Interpreter\flows\next
+                            if: state\target != 0 && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of(state\target)) != 0
+                                counted := state\answer
+                                counted\state := Static\states\known
+                                counted\negative := 0
+                                counted\floating := 0
+                                counted\exponent := 0
+                                counted\type := Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "size_t" 6U))
+                                counted\magnitude := (cast: (ulonglong) length((cast: (@KernelLmx) state\target)))
+                                return: Interpreter\flows\next
+                        return: Interpreter\state_rule_to_int\refuse(state "a length of what is no Array and no pointer to a Structure is not interpreted yet")
 ''')])

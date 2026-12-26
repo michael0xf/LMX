@@ -1,0 +1,16 @@
+# a method that takes a place of an owner above it, called through a field: where the field still holds the method of its declaration, it is the direct call of it: 36
+FieldCallOwner:
+    import: @layout
+    Owner:
+        k :int 6
+        group:
+            a :int
+            return: int
+            of:
+                return: a * 10 + k
+    Box:
+        f :@ @(Owner\group\of)
+    return: int
+    run:
+        return: Box\f(3)
+end: FieldCallOwner

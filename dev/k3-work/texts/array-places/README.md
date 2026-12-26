@@ -46,3 +46,11 @@ Laid over today's parts too (26 December, 09:40): ../view-methods, ../block-valu
 `State: line :@char 0`, `State\line[0] := 0` (the probe of Astra-2, b67ecc33af, docs/com.mtk.map/validation/native/probes/linefield.lm2; Opus: Mix lives by this form). It is no Array: the element is counted from the address the field holds now, `(((cast: (@@char) read(S, k, ..)))[0])[i]`. Read, stored into, `+=`, its address, behind a pointer `p\nums[1]`, and in a method that fills the field. Pointers to numbers and characters under any number of `@`; a pointer to a Structure keeps its own writings. On 221 all five were refused by words.
 The interpreter read and stored it already; the address of an element that a path reaches, `@(State\nums[2])`, `@(Box\xs[1])`, was refused by words and is written now.
 Six rows more, twenty-six in all.
+
+## Step 6 (26 December): the length of an Array that a path reaches
+
+`length(Grid\columns)` was the length of GRID, a wrong number in silence, on 221 and 222 alike (haiku; the book's s2922: 22 for 36). Behind a pointer 221 refused and steps 1 to 5 of this very part gave the wrong number too: found by asking, not by the rows. Now the header of the Array itself is measured: `S\xs`, `(S\xs)`, `p\xs`, `\xs`, of a fixed and of a dynamic Array, in a Structure inside another. The length of a field that is a number, or a pointer to numbers, is refused by words. The interpreter refused all of these and measures them now. s2922: 1, 0, 36, 35. Seven rows, thirty-three in all.
+`parent(S\xs)` is refused by words, as before.
+
+## Over 222 (80b4601155)
+Laid after ../front-observer and ../signature-call; generations equal (RP51, macOS, C f37e7e8bf5fca331), the 44 rows of the three parts right.

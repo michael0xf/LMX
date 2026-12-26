@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:239, the neighbour: an extent of zero, and n changed after the declaration
+Make:
+    n :int
+    return: int
+    count:
+        a :[n]int
+        n := n + 5
+        return: (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        if: Make\count(0) != 0
+            return: 1
+        if: Make\count(2) != 2
+            return: 2
+        return: 0

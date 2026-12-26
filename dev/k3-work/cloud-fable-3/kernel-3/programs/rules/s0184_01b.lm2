@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:184, the neighbour: a numeral that double holds exactly reads the same at both precisions
+Probe:
+    return: int
+    run:
+        x :ldouble 0.5
+        d :double 0.5
+        wide :ldouble d
+        if: x != wide
+            return: 1
+        return: 0

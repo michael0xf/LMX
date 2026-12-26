@@ -1,0 +1,44 @@
+# LMX_semantics.en.md:193: «The result agrees with translating the expression and compiling the generated code as C99»: literals only,
+# each where C99 defines the result
+Probe:
+    return: int
+    run:
+        a :longlong (0xFFFFFFFF + 1)
+        b :int (-1 < 0U)
+        c :double (7 / 2)
+        d :int (-7 / 2)
+        e :int (-7 % 3)
+        f :longlong (4294967295U + 1U)
+        g :int ('a' + 1)
+        h :double (5 / 2 * 2.0)
+        i :ulonglong (18446744073709551615ULL + 1ULL)
+        if: a != 0 || b != 0 || c != 3.0
+            return: 1
+        if: d != -3 || e != -1 || f != 0
+            return: 2
+        if: g != 98 || h != 4.0 || i != 0
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

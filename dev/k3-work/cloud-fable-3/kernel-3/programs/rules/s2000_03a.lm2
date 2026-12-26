@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:2000: «An explicitly empty Array is a value»: it is a supplied actual, so the default is not used
+Take:
+    xs :[]int [1 2]
+    return: int
+    count:
+        return: (cast: (int) length(xs))
+Probe:
+    return: int
+    run:
+        e :[]int []
+        if: length(e) != 0
+            return: 1
+        if: Take\count([]) != 0
+            return: 2
+        if: Take\count() != 2
+            return: 3
+        return: 0

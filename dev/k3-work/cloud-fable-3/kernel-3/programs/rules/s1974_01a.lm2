@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:1974: «[]@ raw void-pointer addresses, and []lmx link values»; «A []@ element need not point to an arena record»
+A:
+    x :int 1
+B:
+    x :int 2
+Probe:
+    return: int
+    run:
+        n :int 3
+        m :int 4
+        v :[2]@ [@n @m]
+        l :[2]lmx [@A @B]
+        if: v[0] != @n || v[1] != @m
+            return: 1
+        if: l[0] != @A || l[1] != @B
+            return: 2
+        return: 0

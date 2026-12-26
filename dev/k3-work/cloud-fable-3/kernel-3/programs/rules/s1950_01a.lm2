@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1950: «a single @ is a void pointer»: it takes the address of a number and of a Structure
+A:
+    x :int 1
+Probe:
+    return: int
+    run:
+        n :int 3
+        v :@ @n
+        if: v != @n
+            return: 1
+        v := @A
+        if: v != @A
+            return: 2
+        return: 0

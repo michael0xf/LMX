@@ -1,0 +1,31 @@
+# LMX_semantics.en.md:128, the neighbour: the input is read in a loop and handed on to another call
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Twice:
+    x :int
+    return: int
+    sum:
+        return: x + x
+Loop:
+    x :int
+    return: int
+    run:
+        i :int 0
+        total :int 0
+        while: i < 3
+            total += x
+            i += 1
+        return: total + Twice\sum(x)
+Probe:
+    return: int
+    run:
+        r :int Loop\run(Count\next())
+        if: r != 5
+            return: 1
+        if: Count\n != 1
+            return: 2
+        return: 0

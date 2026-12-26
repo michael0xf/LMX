@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:227, the neighbour: the low bits at the result of a method (the result TYPE is narrower than the value)
+Narrow:
+    v :int
+    return: uint8_t
+    low:
+        return: v
+Signed:
+    v :int
+    return: int8_t
+    low:
+        return: v
+Probe:
+    return: int
+    run:
+        a :int Narrow\low(511)
+        b :int Signed\low(200)
+        if: a != 255
+            return: 1
+        if: b != -56
+            return: 2
+        return: 0

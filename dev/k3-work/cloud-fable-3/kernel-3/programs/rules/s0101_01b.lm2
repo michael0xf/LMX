@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:101, the neighbour: three axes; from the last element of the first plane to the first of the second, and the whole span
+Probe:
+    return: int
+    run:
+        t :[2][2][2]int [1 2 3 4 5 6 7 8]
+        d :ptrdiff_t ((cast: (@char) @t[1][0][0]) - (cast: (@char) @t[0][1][1]))
+        all :ptrdiff_t ((cast: (@char) @t[1][1][1]) - (cast: (@char) @t[0][0][0]))
+        if: d != sizeof(int)
+            return: 1
+        if: all != 7 * sizeof(int)
+            return: 2
+        return: 0

@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:227, the neighbour: the same conversion at an assignment to an existing place and to an Array element
+Probe:
+    return: int
+    run:
+        a :uint16_t 255
+        b :uint16_t 256
+        x :uint8_t 7
+        e :[2]uint8_t [7 7]
+        x := b
+        e[0] := a
+        e[1] := b + 1
+        if: x != 0
+            return: 1
+        if: e[0] != 255
+            return: 2
+        if: e[1] != 1
+            return: 3
+        return: 0

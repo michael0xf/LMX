@@ -1,0 +1,10 @@
+# LMX_semantics.en.md:1994, the neighbour: «the assignment p := 16384 checks address 16384; it does not store the integer into the pointed-to cell»
+Probe:
+    return: int
+    run:
+        n :int 5
+        p :@int @n
+        p := 16384
+        if: n != 5
+            return: 1
+        return: 0

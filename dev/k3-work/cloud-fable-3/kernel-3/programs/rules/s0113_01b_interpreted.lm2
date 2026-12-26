@@ -1,0 +1,41 @@
+# LMX_semantics.en.md:113, the neighbour: double, int16_t and an Array of pointers
+Probe:
+    return: int
+    run:
+        n :int 1
+        d :[2]double [1.5 2.5]
+        s :[2]int16_t [1 2]
+        p :[2]@int [@n @n]
+        dd :ptrdiff_t ((cast: (@char) @d[1]) - (cast: (@char) @d[0]))
+        ds :ptrdiff_t ((cast: (@char) @s[1]) - (cast: (@char) @s[0]))
+        dp :ptrdiff_t ((cast: (@char) @p[1]) - (cast: (@char) @p[0]))
+        if: dd != sizeof(double)
+            return: 1
+        if: ds != 2
+            return: 2
+        if: dp != sizeof(@int)
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

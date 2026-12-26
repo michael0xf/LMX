@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:195, the neighbour: unsuffixed numbers with a fraction; their sum is exact, and 0.3 is what the double place takes
+# (by :193 the same sum is that of C99, 0.30000000000000004: see s0173_01b)
+Probe:
+    return: int
+    run:
+        c :double (0.1 + 0.2)
+        t :double (0.1 * 3)
+        if: c != 0.3
+            return: 1
+        if: t != 0.3
+            return: 2
+        return: 0

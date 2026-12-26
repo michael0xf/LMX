@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:239: «Instances of []int share a type. Each instance has its own storage and length.»
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        b :[]int [3 4 5]
+        a[0] := 9
+        if: type(a) != type(b)
+            return: 1
+        if: length(a) != 2 || length(b) != 3
+            return: 2
+        if: b[0] != 3
+            return: 3
+        return: 0

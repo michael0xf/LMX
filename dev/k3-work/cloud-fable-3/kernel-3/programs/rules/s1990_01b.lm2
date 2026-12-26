@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:1990, the neighbour: the receiver has no fixed length and the source has the same length: the storage stays where it is
+Probe:
+    return: int
+    run:
+        d :[]int [1 2 3]
+        s :[3]int [8 13 21]
+        before :@int @d[0]
+        d := s
+        if: before != @d[0]
+            return: 1
+        if: d[0] != 8 || length(d) != 3
+            return: 2
+        return: 0

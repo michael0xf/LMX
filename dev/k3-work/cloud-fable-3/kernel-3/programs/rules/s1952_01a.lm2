@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1952: «Copying the value copies that address ...; no second header of the target and no extra level of indirection appear»
+A:
+    x :int 1
+B:
+    x :int 2
+Probe:
+    return: int
+    run:
+        ptr :lmx @A
+        q :lmx ptr
+        if: q != @A
+            return: 1
+        q := @B
+        if: ptr != @A
+            return: 2
+        return: 0

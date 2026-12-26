@@ -1,0 +1,37 @@
+# LMX_semantics.en.md:1942: «Prefix @ takes the selected place address of a variable of any pointer type»
+Probe:
+    return: int
+    run:
+        n :int 6
+        m :int 8
+        p :@int @n
+        pp :@@int @p
+        if: pp@ != p || pp@@ != 6
+            return: 1
+        pp@ := @m
+        if: p != @m || p@ != 8
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

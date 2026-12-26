@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:1942: «Prefix @ takes the selected place address of a variable of any pointer type»
+Probe:
+    return: int
+    run:
+        n :int 6
+        m :int 8
+        p :@int @n
+        pp :@@int @p
+        if: pp@ != p || pp@@ != 6
+            return: 1
+        pp@ := @m
+        if: p != @m || p@ != 8
+            return: 2
+        return: 0

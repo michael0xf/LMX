@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:197, the neighbour: the expression has its own type first (an int), and the place then takes it
+Probe:
+    return: int
+    run:
+        d :double (7 / 2)
+        f :float (1 / 3 * 3)
+        w :longlong (-1)
+        u :ulonglong (-1)
+        if: d != 3.0
+            return: 1
+        if: f != 0.0f
+            return: 2
+        if: w != -1 || u != 18446744073709551615ULL
+            return: 3
+        return: 0

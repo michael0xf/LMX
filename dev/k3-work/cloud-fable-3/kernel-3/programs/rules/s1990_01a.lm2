@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:1990: «Array place and Array value: Copy elements into its existing storage. Preserve its ... length, and storage pointer.»
+Probe:
+    return: int
+    run:
+        d :[3]int [1 2 3]
+        s :[3]int [8 13 21]
+        before :@int @d[0]
+        d := s
+        if: before != @d[0]
+            return: 1
+        if: before@ != 8 || d[2] != 21
+            return: 2
+        s[0] := 0
+        if: d[0] != 8
+            return: 3
+        return: 0

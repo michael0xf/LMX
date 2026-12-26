@@ -1,0 +1,23 @@
+# LMX_semantics.en.md:191 and the table :199-205: the finished primitives of a declaration, an assignment, an argument, a return and an extent
+S:
+    x :int (2 + 2)
+Send:
+    v :int
+    return: int
+    send:
+        return: v
+Probe:
+    return: int
+    run:
+        x :int 0
+        x := 2 + 2
+        y :[2 + 2]int [1 2 3 4]
+        if: S\x != 4
+            return: 1
+        if: x != 4
+            return: 2
+        if: Send\send(2 + 2) != 4
+            return: 3
+        if: length(y) != 4
+            return: 4
+        return: x + (2 + 2) - 8

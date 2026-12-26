@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:209: «conditional evaluation ... preserved»; «an undefined result cannot be assigned an invented value»: 1 / 0 stands
+# in a branch that is not taken
+Probe:
+    return: int
+    run:
+        zero :int 0
+        if: zero != 0
+            return: 1 / 0
+        x :int (zero ? (1 / 0) : 7)
+        if: x != 7
+            return: 2
+        return: 0

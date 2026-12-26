@@ -1,0 +1,41 @@
+# LMX_semantics.en.md:227, the neighbour: the same conversion at an assignment to an existing place and to an Array element
+Probe:
+    return: int
+    run:
+        a :uint16_t 255
+        b :uint16_t 256
+        x :uint8_t 7
+        e :[2]uint8_t [7 7]
+        x := b
+        e[0] := a
+        e[1] := b + 1
+        if: x != 0
+            return: 1
+        if: e[0] != 255
+            return: 2
+        if: e[1] != 1
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

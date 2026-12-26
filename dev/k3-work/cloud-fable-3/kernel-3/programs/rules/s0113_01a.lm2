@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:113 and :151: an Array stores elements of its declared type directly; dense elements get no TypeRef of their own:
+# neighbours stand one element apart
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        c :[3]char "ab"
+        da :ptrdiff_t ((cast: (@char) @a[1]) - (cast: (@char) @a[0]))
+        dc :ptrdiff_t ((cast: (@char) @c[1]) - (cast: (@char) @c[0]))
+        if: da != sizeof(int)
+            return: 1
+        if: dc != 1
+            return: 2
+        return: 0

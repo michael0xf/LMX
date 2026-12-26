@@ -1,0 +1,45 @@
+# LMX_semantics.en.md:105, the neighbour: «A reference keeps the identity of its target»; «@Struct is the address of the Structure»
+A:
+    x :int 1
+B:
+    x :int 1
+Probe:
+    return: int
+    run:
+        n :int 3
+        p :@int @n
+        q :@int p
+        q@ := 5
+        if: p@ != 5 || n != 5
+            return: 1
+        first :lmx @A
+        again :lmx @A
+        other :lmx @B
+        if: first != again
+            return: 2
+        if: first = other
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

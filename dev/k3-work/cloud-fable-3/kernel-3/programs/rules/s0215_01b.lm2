@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:215 with :186, the neighbour: the same numeral as an element of an Array of float, and with the suffix f
+Probe:
+    return: int
+    run:
+        a :[2]float [1.00000017881393432617187499 0]
+        s :float 1.00000017881393432617187499f
+        lower :float 1.00000011920928955078125
+        if: s != lower
+            return: 1
+        if: a[0] != lower
+            return: 2
+        return: 0

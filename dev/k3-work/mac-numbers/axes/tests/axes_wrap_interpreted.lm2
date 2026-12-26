@@ -1,0 +1,34 @@
+# «Index computation must not wrap an invalid mathematical result into a valid element» (LMX_semantics :2157): the Thread stops with the failure `interpreter`
+Held:
+    good :int 0
+    look:
+        k :int
+        return: int
+        reach:
+            a :[1][2]int [19 23]
+            row :uint64_t 9223372036854775808ULL
+            got :int a[row][0]
+            return: got
+    again:
+        k :int
+        take:
+            x :int Held\look\reach(1)
+            Held\good := 2
+            catch:
+                interpreter:
+                    Held\good := 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\again\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("good", Held\good)
+        return: (cast: (int) (Held\good != 1))
+Counted\go()

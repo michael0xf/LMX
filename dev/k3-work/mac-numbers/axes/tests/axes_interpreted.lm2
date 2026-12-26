@@ -1,0 +1,30 @@
+# Elements of an Array of several axes in the interpreter (the method is called by a letter): as a first value, assigned, read and written through variable indices
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            a :[2][3]int [1 2 3 4 5 6]
+            j :int 2
+            first :int a[1][j]
+            second :int 0
+            second := a[0][1]
+            a[1][0] := 40
+            third :int a[1][0]
+            if: first = 6 && second = 2 && third = 40
+                Held\good := 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        sys.platform\text_code\line("good", Held\good)
+        return: (cast: (int) (Held\good != 1))
+Counted\go()

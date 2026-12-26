@@ -4,3 +4,8 @@ field_call_named	field_call_named.lm2	FieldCallNamed\run	43	named actuals throug
 field_call_changed	field_call_changed.lm2	FieldCallChanged\run	99	the field is read at the call: another method stored while the program runs answers
 field_call_author	field_call_author.lm2	FieldCallAuthor\run	31	the book, math.en.md:34-60, less its block L2: 3.0, and the declared failure is caught by the caller
 interpreter_field_call	interpreter_field_call.lm2	InterpreterFieldCall\run	0	the same calls in the interpreter: positional, named, and after another method is stored, whose machine code the program does not have
+field_call_pointer	field_call_pointer.lm2	FieldCallPointer\run	44	the field of the Structure that a pointer points at: read, stored, called
+field_call_handed	field_call_handed.lm2	FieldCallHanded\run	70	the pointer is an input of the calling method
+field_call_number	field_call_number.lm2	FieldCallNumber\run	refused:11	a field of a number holds no method
+field_call_text	field_call_text.lm2	FieldCallText\run	0	sys.toLmx prints the field by the path of the method it holds, before and after a store
+field_call_empty	field_call_empty.lm2	FieldCallEmpty\run	abort	a field that holds no method when it is called: the program stops by words

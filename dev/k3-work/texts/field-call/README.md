@@ -69,3 +69,16 @@ Owed before it may land: the INTERPRETER (a field now holds the machine address 
 Not yet in the interpreter: the field of a Structure behind a pointer, `p\f()`.
 
 By RP30 (generations equal) the kernel's own C is not the same as before, 36 lines: two of its methods (`L1EmitExpr\push\body`, `...\push_operation\body`) lose a hidden formal `lm_body`. They bear the name of their owner's place `body` themselves, and never read it: the mend of the shadowing.
+
+## Steps 4 and 6, and the cost (26 December, about 01:00), for a bare `@`
+
+- `p\f(args)`, p a pointer to the Structure or an input that is one: read, stored, called; both roads (field_call_pointer 44, field_call_handed 70, and two cases of interpreter_field_call).
+- a field of a number: the rule's words, 11. A field that holds 0 when it is called: compiled, the program stops by words (`abort`); interpreted, a refusal.
+- sys.toLmx prints the field by the path of the method it holds, `held :@ @(go\of)`, after a store by the new one's (field_call_text 0). It printed the number of the machine address before.
+- THE COST, a hundred million calls in a loop, clang -O2, an M-series Mac: direct 1.36 s; through the field 1.70; through a pointer 1.55. The test of the word alone: nothing that can be measured (1.68 to 1.74 with it, 1.69 to 1.74 without). What is paid, 2 to 3 ns a call, is the reading of the place in the graph. Only a word that is NOT the written method's is asked for in the arena; that search is not measured yet.
+
+What is refused, and why:
+- a pointer to a Structure that has method groups INSIDE it (`p :@Box`, Box with a group `addition` in it): 15, «a local that points to a Structure of the source». Not of this part: the kernel has no pointer to such a Structure at all (`state_model_to_ref_lmx\of_type`, holds_code).
+- `q :@Box @Other`, another Structure of the same shape: item 29, coder's.
+- `f :@S`, a field of a NAMED signature: not begun (`open/field_call_signed_*`). None of the 322 fields of Mix is one, as Astra-2 counted them (`f :@ @(Other\go)`).
+- a call through a field behind a pointer that stands deeper in a path, a step after such a call, an input left out, a method that takes places of an owner above: by words or, where the C would not fit, not tried yet: rows owed.

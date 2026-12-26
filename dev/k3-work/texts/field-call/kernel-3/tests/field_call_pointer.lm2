@@ -1,0 +1,24 @@
+# the field of the Structure that a pointer points at, read, stored and called; the names are those of the method written in the declaration
+FieldCallPointer:
+    import: @layout
+    addition:
+        a :int
+        return: int
+        add:
+            return: a * 10
+    other:
+        b :int
+        return: int
+        sum:
+            return: b + 1
+    ---
+    Box:
+        n :int 5
+        f :@ @(addition\add)
+    return: int
+    run:
+        p :@Box @Box
+        first :int p\f(3) + p\n
+        p\f := @(other\sum)
+        return: first + p\f(a := 3) + Box\f(4)
+end: FieldCallPointer

@@ -5,6 +5,7 @@ Use --journal NEW_DIRECTORY to keep the synthetic fixture for a T4 soak.
 import argparse
 from contextlib import ExitStack, nullcontext
 from pathlib import Path
+from statistics import median
 from tempfile import TemporaryDirectory
 from time import monotonic
 
@@ -13,7 +14,7 @@ from check_collaboration_link import Run, TOKENS, rss_kib
 from check_restart import call
 
 
-def check(exe, folder, counts):
+def check(exe, folder, counts, restarts):
     with ExitStack() as owner:
         test = Run(exe, folder, owner, 117, 0, 0)
         # Same residual tail (one operation) at each benchmark checkpoint.
@@ -41,17 +42,24 @@ def check(exe, folder, counts):
                     print(f'writes={i} elapsed={monotonic()-started:.2f}s '
                           f'rss_KiB={rss_kib(test.child.pid)}', flush=True)
             rss = rss_kib(test.child.pid)
-            owner.close()
-            before = monotonic()
-            port = test.start()
-            ms = 1000 * (monotonic() - before)
-            startup_rss = rss_kib(test.child.pid)
+            samples = []
+            memory = []
+            for _ in range(restarts):
+                owner.close()
+                before = monotonic()
+                port = test.start()
+                samples.append(1000 * (monotonic() - before))
+                memory.append(rss_kib(test.child.pid))
+                assert patch(count) == result
+            ms = median(samples)
+            startup_rss = None if None in memory else median(memory)
+            print(f'age={count} startup_samples_ms={[round(v, 2) for v in samples]} '
+                  f'ready_samples_KiB={memory}', flush=True)
             sizes = [p.stat().st_size for p in folder.rglob('*') if p.is_file()]
             pages = [p.stat().st_size for p in (folder / 'data').glob('*.?????????')]
             print(f'age={count} owner_KiB={rss} ready_KiB={startup_rss} startup_ms={ms:.2f} '
                   f'files={len(sizes)} bytes={sum(sizes)} page_files={len(pages)} '
                   f'page_bytes={sum(pages)} active_bytes={sum(sizes)-sum(pages)}', flush=True)
-            assert patch(count) == result
             retired = patch(1)
             assert retired.get('error') == 'receiptExpired', retired
             for rev in (count, count-1, count//2, 1, 0):
@@ -69,14 +77,17 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('tree', type=Path)
     cli.add_argument('--journal', type=Path)
+    cli.add_argument('--restarts', type=int, default=3, help='measure the median of this many independent starts')
     cli.add_argument('--counts', nargs='+', type=int, default=[1000, 10000, 100000])
     args = cli.parse_args()
+    if args.restarts < 1:
+        cli.error('use at least one restart')
     if not __debug__ or min(args.counts) < 100 or sorted(set(args.counts)) != args.counts:
         cli.error('enable assertions and give strictly increasing counts >= 100')
     if args.journal:
         args.journal.mkdir(mode=0o700)
     with (nullcontext(args.journal) if args.journal else TemporaryDirectory()) as folder:
-        check(args.tree.resolve(), Path(folder).resolve(), args.counts)
+        check(args.tree.resolve(), Path(folder).resolve(), args.counts, args.restarts)
 
 
 if __name__ == '__main__':

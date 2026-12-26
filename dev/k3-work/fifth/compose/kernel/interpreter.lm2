@@ -640,6 +640,18 @@ immutable:
                     return: (cast: (@KernelLmx) chosen@)
                 if: Printer\arena_place\field(arena step) != Printer\field\group
                     step_name :@KernelLmx Names\arena_slot\lookup(arena step)
+                    # a member declared with a pointer is stepped to what it points at, not into its own declaration (semantics :2981): tried first for
+                    # a declaration
+                    if: step_name != 0
+                        named_cells :@@ (cast: (@@) base\storage)
+                        named_at :size_t 0U
+                        while: named_at < length(base)
+                            if: Names\arena_slot\lookup(arena named_cells + named_at) = step_name && Printer\arena_place\field(arena named_cells + named_at) = Printer\field\declaration
+                                behind :@KernelLmx Interpreter\state_base_name_to_ref_lmx\pointed(state base step_name)
+                                if: behind != 0
+                                    return: behind
+                                break
+                            named_at := named_at + 1U
                     directly :@KernelLmx Interpreter\state_base_name_to_ref_lmx\stepped(state base step_name)
                     if: directly != 0
                         return: directly

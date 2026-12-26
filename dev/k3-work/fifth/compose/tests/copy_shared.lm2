@@ -6,6 +6,6 @@ SharedPair:
 SharingProbe:
     return: int
     run:
-        copied :@SharedPair (copy(@SharedPair))
+        copied :@ (copy(@SharedPair))
         copied\left\value := 21
         return: copied\right\value * 100 + SharedValue\value

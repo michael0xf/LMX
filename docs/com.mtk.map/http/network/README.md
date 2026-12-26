@@ -172,16 +172,18 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 
 [Смена границ](check_reflow.py) проверяет сохранность курсоров при делении и объединении страниц и замену выделения через перевод строки. [Два экземпляра Commander](check_editor.py) открывают текст через корень на соседней службе, правят его в двух терминалах и сравнивают редакции после конфликта. [Клавиши редактора](../../lmx_commander/native/TREE.md#совместная-правка-текста).
 
-[Проверка стандартного интервала](check_compact.py) создаёт 255 записей,
-перезапускает владельца и проверяет переход на 256-й записи. Вторым
-аргументом можно указать исполняемый файл прежней версии для создания
-исходного журнала. Обе проверки работают во временных каталогах.
+[Проверка стандартного интервала](checks/compact.jsonl) создаёт 255 записей,
+перезапускает владельца и проверяет переход на 256-й записи. Чтобы создать исходный
+журнал прежней версией, задайте в `CHECK_OLD_EXE` абсолютный путь
+к её исполняемому файлу. [Проверка курсоров](checks/cursors.jsonl) заполняет
+все 256 мест, сохраняет позиции после двух перезапусков и проверяет,
+что новый курсор не получает прежнего идентификатора.
 
     python3 -B check_reflow.py /path/to/tree/product/lmx
     python3 -B check_editor.py /path/to/commander/lmx_commander /path/to/tree/product/lmx
     (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx text_pages)
     python3 -B check_restart.py /path/to/tree/product/lmx
-    python3 -B check_compact.py /path/to/tree/product/lmx
+    (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx compact cursors)
 
 ### Если запись оборвалась или хранилище повреждено
 

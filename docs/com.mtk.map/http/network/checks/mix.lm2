@@ -5,6 +5,7 @@ include: "<poll.h>"
 include: "<cJSON.h>"
 include: "<sys/stat.h>"
 include: "<unistd.h>"
+include: "<glob.h>"
 
 # Black-box HTTP and a separate, persistent, stdin/stdout text client.
 # The first row describes the fixture. Other rows are data, never evaluated.
@@ -12,6 +13,8 @@ MixTest:
     import: @layout
     State:
         port :int 0
+        stream :[24]char
+        serial :int 0
         agent :int 0
         desk :int 0
         stamps :[128]double
@@ -95,12 +98,19 @@ MixTest:
         return: int
         open:
             State\exe := c.getenv("CHECK_EXE")
+            if: c.cJSON_IsTrue(field\get(fixture "previous")) && c.getenv("CHECK_OLD_EXE") != 0
+                State\exe := c.getenv("CHECK_OLD_EXE")
             folder :@char c.getenv("CHECK_WORK")
             if: State\exe = 0 || folder = 0 || c.chdir(folder) != 0
                 c.fprintf(c.stderr "Supply CHECK_EXE and a fresh CHECK_WORK directory.\n")
                 return: 0
             env :@c.cJSON c.cJSON_CreateObject()
             State\owner := env
+            stream :@char string\get(fixture "stream")
+            if: stream != 0
+                if: c.strlen(stream) >= 24U || stream[0] = 0
+                    return: 0
+                c.strcpy(@(State\stream[0]) stream)
             compact :@char string\get(fixture "compact")
             if: compact != 0 && c.getenv("CHECK_COMPACT") != 0
                 compact := c.getenv("CHECK_COMPACT")
@@ -227,6 +237,7 @@ MixTest:
             if: c.cJSON_IsObject(value) = 0
                 return: 1
             size :@c.cJSON field\get(value "xBytes")
+            cycle :@char string\get(value "cycle")
             letters :@char "x"
             prefix :@char ""
             tail :@char ""
@@ -234,7 +245,9 @@ MixTest:
                 size := field\get(value "bytes")
                 if: size = 0
                     return: 1
-                letters := string\get(value "fill")
+                letters := cycle
+                if: letters = 0
+                    letters := string\get(value "fill")
                 if: letters = 0
                     letters := string\get(value "lineOf")
                     prefix := "a :[]char \""
@@ -247,7 +260,20 @@ MixTest:
             if: data = 0
                 return: 0
             c.strcpy(data prefix)
-            c.memset(data + c.strlen(prefix) letters[at] n)
+            if: cycle = 0
+                c.memset(data + c.strlen(prefix) letters[at] n)
+            else:
+                skip :@c.cJSON field\get(value "skip")
+                origin :size_t 0U
+                if: key != 0 && c.strcmp(key "data") = 0
+                    origin := (cast: (size_t) turn)
+                if: skip != 0
+                    origin += (cast: (size_t) skip\valueint)
+                width :size_t c.strlen(cycle)
+                i :size_t 0U
+                while: i < n
+                    data[i] := cycle[(origin + i) % width]
+                    i += 1U
             c.strcpy(data + c.strlen(prefix) + n tail)
             replacement :@c.cJSON c.cJSON_CreateString(data)
             c.free(data)
@@ -290,6 +316,56 @@ MixTest:
                     return: 0
                 i += 1
             return: 1
+    # Check the active file only after the writer has made its change durable.
+    journal:
+        active :@char
+        return: int
+        verify:
+            if: active = 0
+                return: 1
+            paths :[]@char ["data/vault.log" "data/vault.alt"]
+            alt :int c.strcmp(active "alt") = 0
+            path :@char paths[alt]
+            file :@c.FILE c.fopen(path "rb")
+            if: file != 0
+                valid :int c.fgetc(file) != c.EOF && c.fseek(file 0 c.SEEK_END) = 0 && c.access(paths[1 - alt] c.F_OK) != 0
+                size :int (cast: (int) c.ftell(file))
+                c.fclose(file)
+                if: valid && size > 0 && (alt || c.strcmp(active "log") = 0)
+                    c.printf("%s %d bytes\n" path size)
+                    return: 1
+            c.fprintf(c.stderr "Expected only %s in the journal.\n" path)
+            return: 0
+    pages:
+        count :@c.cJSON
+        return: int
+        verify:
+            if: count = 0
+                return: 1
+            matches :c.glob_t sys.c\zero(c.glob_t)
+            rc :int c.glob("data/*.?????????" 0 0 @matches)
+            n :int (cast: (int) matches\gl_pathc)
+            c.globfree(@matches)
+            if: rc != 0 || n != count\valueint
+                c.fprintf(c.stderr "Expected %d archived files after shutdown, found %d.\n" count\valueint n)
+                return: 0
+            return: 1
+    numbers:
+        parent :@c.cJSON
+        turn :int
+        return: int
+        expand:
+            sequence :@c.cJSON field\get(field\get(parent "cells") "range")
+            if: sequence != 0
+                if: c.cJSON_IsNumber(sequence) = 0 || sequence\valueint < 1 || sequence\valueint > 1024 - turn
+                    return: 0
+                cells :@c.cJSON c.cJSON_CreateArray()
+                idx :int 0
+                while: idx < sequence\valueint + turn
+                    c.cJSON_AddItemToArray(cells c.cJSON_CreateNumber(idx))
+                    idx += 1
+                c.cJSON_ReplaceItemInObjectCaseSensitive(parent "cells" cells)
+            return: 1
     step:
         row :@c.cJSON
         turn :int
@@ -305,20 +381,57 @@ MixTest:
             if: actor = 0 || op = 0 || id = 0 || c.cJSON_IsObject(expected) = 0
                 c.fprintf(c.stderr "Invalid request or expected object in fixture line %d\n" number)
                 return: 0
+            active :@char string\get(info "journal")
             if: c.cJSON_IsTrue(field\get(info "restart"))
+                check.child\kill(0)
+                if: journal\verify(active) = 0 || pages\verify(field\get(info "pages")) = 0
+                    return: 0
+                State\exe := c.getenv("CHECK_EXE")
                 if: c.cJSON_IsTrue(field\get(info "alternate")) && string\get((cast: (@c.cJSON) State\owner) "LMX_TREE_COMPACT") != 0
-                    check.child\kill(0)
                     if: c.access("data/vault.alt" c.F_OK) != 0
                         c.perror("Missing alternate checkpoint after stopping the owner")
                         return: 0
                 if: owner\start() = 0
                     return: 0
+            if: journal\verify(active) = 0
+                return: 0
             label :[48]char
-            if: turn > 0
-                c.snprintf(@label[0] 48U "%s-%d" id turn)
+            append :int c.cJSON_IsTrue(field\get(info "append"))
+            if: turn > 0 || append
+                if: append
+                    c.snprintf(@label[0] 48U "%s%d" id turn)
+                    c.cJSON_ReplaceItemInArray(field\get(msg "cells") 0 c.cJSON_CreateNumber(turn))
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(expected "position" c.cJSON_CreateNumber(turn + 1))
+                else:
+                    c.snprintf(@label[0] 48U "%s-%d" id turn)
                 id := @label[0]
-                c.cJSON_ReplaceItemInObjectCaseSensitive(msg "baseRevision" c.cJSON_CreateNumber(turn))
-                c.cJSON_ReplaceItemInObjectCaseSensitive(expected "revision" c.cJSON_CreateNumber(turn + 1))
+                if: field\get(info "edits") != 0
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(msg "baseRevision" c.cJSON_CreateNumber(turn))
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(expected "revision" c.cJSON_CreateNumber(turn + 1))
+            if: State\stream[0] != 0
+                State\serial += 1
+                c.snprintf(@label[0] 48U "W%s_%012d" @(State\stream[0]) State\serial)
+                id := @label[0]
+            stride :@c.cJSON field\get(info "stride")
+            delta :int 0
+            if: stride != 0
+                if: stride\valueint < 1 || stride\valueint > 32768
+                    return: 0
+                delta := stride\valueint * turn
+                off :@c.cJSON field\get(msg "offset")
+                if: off = 0
+                    return: 0
+                c.cJSON_SetNumberValue(off off\valueint + delta)
+                off := field\get(expected "offset")
+                if: off = 0
+                    off := field\get(expected "received")
+                if: off = 0
+                    return: 0
+                c.cJSON_SetNumberValue(off off\valueint + delta)
+            if: sample\expand(msg "data" delta * 2) = 0 || sample\expand(expected "data" delta * 2) = 0
+                return: 0
+            if: numbers\expand(msg 0) = 0 || numbers\expand(expected turn * append) = 0
+                return: 0
             if: sample\expand(msg "text" turn) = 0 || sample\expand(expected "text" turn) = 0 || sample\expand(field\get(expected "cells") 0 turn) = 0
                 return: 0
             wait :int c.cJSON_IsTrue(field\get(info "expiry"))
@@ -336,13 +449,50 @@ MixTest:
                     c.cJSON_Delete(reply)
                     pass += 1
                     continue
-                valid :int clock\verify(expected reply)
+                valid :int clock\verify(expected reply) && journal\verify(string\get(info "after"))
                 good :int check.answer\same(op number expected reply) && valid
                 c.cJSON_Delete(reply)
                 if: good = 0
                     c.fprintf(c.stderr "First mismatch for %s at %s (%s).\n" actor op id)
                 return: good
             return: 0
+    # Execute all steps for a given cursor before advancing to the next one.
+    group:
+        spec :@c.cJSON
+        number :int
+        return: int
+        run:
+            count :@c.cJSON field\get(spec "cursors")
+            rows :@c.cJSON field\get(spec "steps")
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint < 1 || count\valueint > 256 || c.cJSON_GetArraySize(rows) = 0
+                return: 0
+            n :int 0
+            while: n < count\valueint
+                cursor :[16]char
+                c.snprintf(@cursor[0] 16U "c%d" (n + 1))
+                j :int 0
+                while: j < c.cJSON_GetArraySize(rows)
+                    row :@c.cJSON c.cJSON_Duplicate(c.cJSON_GetArrayItem(rows j) 1)
+                    k :int 1
+                    while: k <= 2
+                        fields :@c.cJSON c.cJSON_GetArrayItem(row k)
+                        if: field\get(fields "cursor") != 0
+                            c.cJSON_ReplaceItemInObjectCaseSensitive(fields "cursor" c.cJSON_CreateString(@cursor[0]))
+                        keys :[]@char ["bias" "position"]
+                        i :int 0
+                        while: i < 2
+                            choice :@c.cJSON field\get(fields keys[i])
+                            if: c.cJSON_IsArray(choice)
+                                c.cJSON_ReplaceItemInObjectCaseSensitive(fields keys[i] c.cJSON_Duplicate(c.cJSON_GetArrayItem(choice (n % 2)) 0))
+                            i += 1
+                        k += 1
+                    ok :int step\run(row n number)
+                    c.cJSON_Delete(row)
+                    if: ok = 0
+                        return: 0
+                    j += 1
+                n += 1
+            return: 1
     start:
         return: int
         suite:
@@ -363,18 +513,23 @@ MixTest:
                     return: 1
                 row :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
                 edits :@c.cJSON field\get(c.cJSON_GetArrayItem(row 3) "edits")
-                rc :int 1
                 if: edits = 0
-                    rc := step\run(row 0 i + 2)
+                    edits := field\get(c.cJSON_GetArrayItem(row 3) "repeat")
+                rc :int 1
+                if: c.cJSON_IsObject(row)
+                    rc := group\run(row i + 2)
                 else:
-                    limit :int edits\valueint
-                    rc := limit > 0 && limit <= 1024
-                    turn :int 0
-                    while: rc && turn < limit
-                        copy :@c.cJSON c.cJSON_Duplicate(row 1)
-                        rc := step\run(copy turn i + 2)
-                        c.cJSON_Delete(copy)
-                        turn += 1
+                    if: edits = 0
+                        rc := step\run(row 0 i + 2)
+                    else:
+                        limit :int edits\valueint
+                        rc := limit > 0 && limit <= 1024
+                        turn :int 0
+                        while: rc && turn < limit
+                            copy :@c.cJSON c.cJSON_Duplicate(row 1)
+                            rc := step\run(copy turn i + 2)
+                            c.cJSON_Delete(copy)
+                            turn += 1
                 c.cJSON_Delete(row)
                 if: rc = 0
                     return: 1

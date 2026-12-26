@@ -126,12 +126,12 @@
 ```sh
 N=docs/com.mtk.map/http/network
 TREE=/tmp/mix-build/tree/product/lmx
-python3 -B "$N/check_collaboration_upload.py" "$TREE"
+sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$TREE" upload
 python3 -B "$N/check_collaboration_large.py" "$TREE"
 python3 -B "$N/check_collaboration_search.py" "$TREE"
 ```
 
-[Загрузка](check_collaboration_upload.py) проверяет обрыв, повтор и смену
+[Загрузка](checks/upload.jsonl) проверяет обрыв, повтор и смену
 контрольных точек. [Проверка размеров](check_collaboration_large.py) проходит
 1, 10 и 50 МиБ, сравнивает каждый байт экспорта, печатает время операций и
 память владельца. Ключи `--sizes 1 --journal` добавляют перезапуски на размере

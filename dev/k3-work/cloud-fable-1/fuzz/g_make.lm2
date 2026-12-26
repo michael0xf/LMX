@@ -632,7 +632,8 @@ FieldOf:
     pick:
         return: FieldLike\pick(want elem -1)
 
-# the same with the shape asked too: -1 any; 0 an Array without a fixed length; n > 0 an Array of the fixed length n
+# the same with the shape asked too: -1 any; 0 an Array without a fixed length; n > 0 an Array of the fixed length n; -1000 - n any Array
+# but one of a fixed length other than n
 FieldLike:
     want :int
     elem :int
@@ -662,6 +663,8 @@ FieldLike:
                         if: shape = 0 && fk[f] != 1
                             fits := 0
                         if: shape > 0 && (fk[f] != 2 || fn0[f] != shape)
+                            fits := 0
+                        if: shape <= -1000 && fk[f] = 2 && fn0[f] != -1000 - shape
                             fits := 0
                     if: fits != 0
                         found := found + 1
@@ -694,6 +697,8 @@ ArrLike:
             if: shape = 0 && vk[G\arr0 + i] != 3
                 fits := 0
             if: shape > 0 && (vk[G\arr0 + i] != 4 || vn0[G\arr0 + i] != shape)
+                fits := 0
+            if: shape <= -1000 && vk[G\arr0 + i] = 4 && vn0[G\arr0 + i] != -1000 - shape
                 fits := 0
             if: fits != 0
                 found := found + 1
@@ -829,6 +834,10 @@ Stmt2:
                 if: dest < 0
                     return: 0
                 elem := ft[dest]
+                # two written lengths that differ are a program the translator refuses («An Array of a fixed length takes only an Array of the
+                # same length», html/LMX_semantics.en.md:1996): a receiver of a fixed length n takes no source of another fixed length
+                if: fk[dest] = 2
+                    shape := -1000 - fn0[dest]
                 if: (G\avoid & 16) != 0
                     shape := 0
                     if: fk[dest] = 2
@@ -838,6 +847,8 @@ Stmt2:
                 if: dest < 0
                     return: 0
                 elem := vt[dest]
+                if: vk[dest] = 4
+                    shape := -1000 - vn0[dest]
                 if: (G\avoid & 16) != 0
                     shape := 0
                     if: vk[dest] = 4
@@ -925,7 +936,12 @@ ArrDecl:
         d :int Node\make(31 v 0 0)
         nw[d] := G\usum
         if: (G\avoid & 8) = 0 && Pick\of(100) < 25
-            f :int FieldOf\pick(1 vt[v])
+            like :int -1
+            vk :@int G\vk
+            vn0 :@int G\vn0
+            if: vk[v] = 4
+                like := -1000 - vn0[v]
+            f :int FieldLike\pick(1 vt[v] like)
             if: f >= 0
                 d := Node\make(31 v f 1)
                 nw[d] := G\usum

@@ -1,0 +1,111 @@
+Darwin arm64
+ProductName:		macOS
+ProductVersion:		26.4.1
+BuildVersion:		25E253
+Apple clang version 17.0.0 (clang-1700.0.13.5)
+Target: arm64-apple-darwin25.4.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx15.5.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name null -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.5 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=~/nyahska_planet/git/LMX/build/mac/cmdr -target-linker-version 1167.5 -v -fcoverage-compilation-dir=~/nyahska_planet/git/LMX/build/mac/cmdr -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o /private/tmp/cmd.C7IZ5RL9/version.o -x c /dev/null
+clang -cc1 version 17.0.0 (clang-1700.0.13.5) default target arm64-apple-darwin25.4.0
+ignoring nonexistent directory "/usr/local/include"
+ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
+ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks"
+ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+#include "..." search starts here:
+#include <...> search starts here:
+ /Library/Developer/CommandLineTools/usr/lib/clang/17/include
+ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include
+ /Library/Developer/CommandLineTools/usr/include
+ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
+End of search list.
+tool: text: 4988728 bytes taken as stored, 332786 written
+built /var/folders/xf/wrvq4zjj5lg1s9xkychk9dq40000gn/T/tmp.teBIhburpF/normal/lmx_commander
+PTY terminal
+PASS: PTY, Mix menu, mouse, Unicode, resize, panel visibility and restoration
+PTY terminals
+PASS: shared bookmarks, explicit order, prefix input, two PTYs and return to panels
+PTY terminal_edges
+PASS: 9x28 PTY, split CSI and UTF-8, cursor report, primary screen restored
+PASS: top menu order, right-panel sorting, duplicate paths, caret before suffix
+PASS: live PTY selection follows ID across a background exit, stale IDs not reused
+PASS: Mix connection settings withheld from pipe and PTY children
+PTY screens
+PASS: portrait, square, landscape, full menus, explicit sides, help and expansion
+PTY source
+PASS: F3, BOM, CRLF, diagnostic, expansion, terminal colours and uncoloured fallback
+PTY editor
+PASS: detected external write to the same inode without a size change
+PASS: opposite viewer, expand, find, edit, save, cancel, discard, conflict, Save As
+PTY collection
+PASS: persistent collections, exclusion and restore, review/resume, group F5/F6/F8
+PTY actions
+PASS: keyboard, confirmations, cancel, conflict and retry, files, pipe, PTY and switch
+PTY recovery
+PASS: skip conflict, list skipped names, preserve link and special file policy
+SKIP: no separate writable /dev/shm
+PTY api
+SKIP non-UTF-8 filename rejected by filesystem
+PASS LMX API via FIFO and PTY
+PASS LMX API via AF_UNIX
+PTY viewer
+PASS: wrap, reverse, Unicode, independent page and wheel offsets, resume, edit and stale plan
+PTY trail
+PASS: Ctrl+B/Ctrl+F, position, coloured tail, new branch, missing path, two trail owners
+PTY nested
+PASS: two nested Mix workspaces, local keys, child input, history and isolated logs
+PTY notes
+PASS: HERE conflict, clear/resume NOTES, independent marks, UTF-8 edit, history and F3 restore
+PTY find
+PASS: global search, side, repeated hits, Unicode, stale paths, unsaved text and bookmarks
+PTY records
+PASS: one accepted plan, history excludes output, collection and quoted path
+PTY archive
+PASS: ZIP names, two panels, history, empty/invalid archives, size limits and inert rows
+PTY theme
+PASS: document font, keyboard help, two RGB palettes, active row marker, reset and notices
+PTY names
+PASS: caption search, both name lists, row-only jumps, wrap, portrait aliases and command preservation
+tool: text: 4988728 bytes taken as stored, 332786 written
+built /var/folders/xf/wrvq4zjj5lg1s9xkychk9dq40000gn/T/tmp.teBIhburpF/silent/lmx_commander
+PASS: both Tools panels, desktop metadata, calculator continuation, MP3 line and controls
+L2 paths
+tool: text: 4988728 bytes taken as stored, 17180 written
+Reader and Builder: lmx_commander, 9 documents
+Reader and Builder: http, 5 documents
+Reader and Builder: rights, 2 documents
+PASS: paths, sparse bunches, longest binding, duplicate rejection, HTTP route and owner decisions
+L2 window
+tool: text: 4988728 bytes taken as stored, 23920 written
+PASS: layout, nested workspace, find controls, fonts 20/16/18, metrics, command line and navigation
+L2 source
+tool: text: 4988728 bytes taken as stored, 6685 written
+PASS: Reader diagnostics, CRLF, UTF-8 byte ranges and ten source roles
+L2 operations
+tool: text: 4988728 bytes taken as stored, 30283 written
+Removed 301 directory entries
+PASS: file operations, directory merge, publication conflict, retry, skip report, cancellation, symlinks, FIFO, forced EINVAL and changed identity
+L2 marks
+tool: text: 4988728 bytes taken as stored, 48765 written
+Independent panels, swap, review, opposite and current directories, retry OK
+Ancestor, reselected descendant, equal basenames, reversed order and prefix boundary OK
+Changed source retained, 96 independently selected files OK
+PASS: two panels, grouping, nested exclusions, retry, relative paths, partial move and delete
+L2 text
+tool: text: 4988728 bytes taken as stored, 56236 written
+PASS: text, UTF-8, CRLF, search, edit, save, cancel, conflict, Save As and 5 GiB sparse input
+L2 sessions
+tool: text: 4988728 bytes taken as stored, 29122 written
+VT alternate screen, split UTF-8 and CSI, cursor and replies OK
+pipe stdin, two PTYs, resize, retained screen, stale id, EOF and stop OK
+bounded transcript, control filtering and partial final line OK
+L2 tools
+tool: text: 4988728 bytes taken as stored, 43342 written
+November calculator syntax 77/77 OK
+November precedence, decimal128, invalid input OK
+PNG bytes, dimension limit, icon path rejection and symlink filtering OK
+Separate panels, desktop metadata, icons, filtering and track order OK
+Playlist boundaries, repeat, alternate selection and seek 6/6 OK
+= 2.mp3           [*--------] 0:00/0:06
+MP3 streaming, pause, seek, automatic advance and stop OK
+PASS LMX Commander

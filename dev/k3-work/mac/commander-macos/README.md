@@ -15,3 +15,8 @@ NOT done: opening it by hand in Terminal (panels, F3, F5, Ctrl+O, resize, Option
 ## terminal_edges and api after F10 (sample, later the same day)
 
 Both processes sat in `write` to the terminal: `NcWindow\loop\serve` → `surface\draw` → `NcConsole\cursor\finish` → `fflush` → `__write_nocancel`. Nothing hangs in the program: the harness does not read the PTY's master while it waits (`terminal.py` `close`: `app.wait(timeout=4)`; `terminal_edges.py` `until`: waiting for a file), and a PTY of macOS holds little, so the last redraw blocks. With both waits reading the master (in a scratch copy, with PENDIN masked) `api` and `terminal_edges` pass whole. `terminals` and `records` fail as before (the expected text is not on the screen).
+
+## Second run, with Astra's mends (tree `c2a48e103b`, tool of the 218 seed)
+
+- clang: `mac_check.sh` PASSES whole («PASS LMX Commander»), `terminals` and `records` among them (RUN-2.txt).
+- TinyCC: stops in `miniaudio.h:14483: Unsupported architecture` (RUN-2-tcc.txt). Its legacy atomics are x86 only; with `-DMA_ATOMIC_LEGACY_GCC` it goes on to need `arm_neon.h` and the CoreAudio framework headers, which TinyCC does not have. Defines do not get it through on arm64 macOS: clang for this port, or a build without miniaudio.

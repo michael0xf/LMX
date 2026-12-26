@@ -375,11 +375,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     stale = []
     for path, content in expected_files():
-        if path.read_text() == content:
+        if path.read_text(encoding='utf-8') == content:
             continue
         stale.append(path.relative_to(ROOT).as_posix())
         if not args.check:
-            path.write_text(content)
+            path.write_text(content, encoding='utf-8', newline='\n')
     if args.check and stale:
         print('Stale type documentation: ' + ', '.join(stale), file=sys.stderr)
         return 1

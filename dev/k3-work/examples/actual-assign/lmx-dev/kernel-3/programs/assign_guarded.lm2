@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# the exit code is the value modulo 256
+# under && C decides whether it is computed: refused by words
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+ASSIGN_GUARDED:
+    return: int
+    run:
+        c :int 0
+        return: F\sum(c && (v := 2))

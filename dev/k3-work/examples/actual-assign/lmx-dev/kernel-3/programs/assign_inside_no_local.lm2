@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# the exit code is the value modulo 256
+# the caller has no v: 62
+F:
+    x :int
+    v :int 9
+    return: int
+    sum:
+        return: x * 10 + v
+ASSIGN_INSIDE_NO_LOCAL:
+    return: int
+    run:
+        return: F\sum(1 + (v := 2) + 3)

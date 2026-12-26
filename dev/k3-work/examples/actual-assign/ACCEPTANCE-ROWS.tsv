@@ -1,0 +1,7 @@
+assign_inside	../programs/assign_inside.lm2	ASSIGN_INSIDE\run	113	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_inside_no_local	../programs/assign_inside_no_local.lm2	ASSIGN_INSIDE_NO_LOCAL\run	62	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_named_part	../programs/assign_named_part.lm2	ASSIGN_NAMED_PART\run	32	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_no_input	../programs/assign_no_input.lm2	ASSIGN_NO_INPUT\run	180	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_whole	../programs/assign_whole.lm2	ASSIGN_WHOLE\run	62	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_twice	../programs/assign_twice.lm2	ASSIGN_TWICE\run	refused:11 the call gives one input twice	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+assign_guarded	../programs/assign_guarded.lm2	ASSIGN_GUARDED\run	refused:15 a named input assigned where C decides whether it is computed	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)

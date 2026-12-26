@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:300: «The group S: int: x := 10, y := 20 remains a named int field containing a dense [2]int. Its values are contiguous»
+G:
+    int: x := 10, y := 20
+Probe:
+    return: int
+    run:
+        d :ptrdiff_t ((cast: (@char) @(G\int\y)) - (cast: (@char) @(G\int\x)))
+        if: G\int\x != 10 || G\int\y != 20
+            return: 1
+        if: d != sizeof(int)
+            return: 2
+        return: 0

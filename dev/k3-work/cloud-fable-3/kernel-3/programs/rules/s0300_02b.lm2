@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:300, the neighbour: «Repeated type groups use ordinary occurrence selection, for example S\(1)int\x»
+H:
+    int: x := 1
+    int: x := 2
+Probe:
+    return: int
+    run:
+        if: H\(1)int\x != 2
+            return: 1
+        if: H\(0)int\x != 1
+            return: 2
+        return: 0

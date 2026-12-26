@@ -1,0 +1,16 @@
+# LMX_semantics.en.md:320: «S\count selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer
+# type and stored address remain distinguishable from the address of the pointer variable.»
+S:
+    count :int 7
+    p :@int 0
+Probe:
+    return: int
+    run:
+        if: S\count != 7 || S\p != 0
+            return: 1
+        S\p := @(S\count)
+        if: S\p != @(S\count) || (S\p)@ != 7
+            return: 2
+        if: (cast: (@) @(S\p)) = (cast: (@) S\p)
+            return: 3
+        return: 0

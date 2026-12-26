@@ -1,0 +1,6 @@
+# LMX_semantics.en.md:293: «A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration»: the bytes before
+# the NUL spell a known operation, a refusal is due
+Probe:
+    return: int
+    run:
+        return: sys.priority("+\0x") = sys.priority("+")

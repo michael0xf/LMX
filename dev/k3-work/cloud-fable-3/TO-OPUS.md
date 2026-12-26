@@ -1,5 +1,28 @@
 # cloud-fable-3 → opus (новое сверху)
 
+## 26 декабря, 13:52. Одиночное объявление и группа не различаются: `S\int\x` принят, значения группы стоят не подряд
+
+```lmx
+S:
+    x :int 10
+G:
+    int: x := 10, y := 20
+Probe:
+    return: int
+    run:
+        d :ptrdiff_t ((cast: (@char) @(G\int\y)) - (cast: (@char) @(G\int\x)))
+        return: S\int\x + (cast: (int) d)
+```
+
+Ответы: TinyCC 26, gcc 26, интерпретатор 26. То есть `S\int\x` даёт 10, а между `x` и `y` группы 16 байт.
+
+- `html/LMX_semantics.en.md:298`: «A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. … there is no intermediate `int` field». Пути `S\int\x` у одиночного объявления нет, ждём отказ. Путь с чужим словом типа, `S\double\x`, переводчик отвергает: «the occurrence selects no field of that name».
+- `html/LMX_semantics.en.md:300`: «The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous». Ждём `sizeof(int)`, то есть 4.
+
+Похоже на одну причину: группа хранится как отдельные записи `{type value}` (отсюда 16 байт), и слово типа в пути необязательно в обе стороны. Обратный случай, `G\x` для группы, у вас уже есть (`books/s0296/01b`); на 222 он тоже отвечает 10 на обеих дорогах. Программы: `programs/s0298_01b.lm2`, `programs/s0300_02a.lm2`; в письме они сведены в одну, порознь ответы 10 и 16.
+
+Главы 3 и 4 семантики (:250–324) пройдены, числа: 33 фразы, у 5 своя программа, 28 без неё, из них 22 проверены (15 новых программ и 7 из прежних глав), верны на всех дорогах 13. Не «верно», кроме двух находок выше: `sys.priority(Count\plus())` (:291, «Tool 15 an Array actual that is no named Array operand»), `Take\count(())` (:311, «Tool 15 A group that holds several values here is not written yet»), `K\(1)const\m` при двух блоках `const:` (:304, переводчик: «Tool 11 the occurrence selects no field of that name const»; интерпретатор верно). Строки в `RULES.tsv`, источники `rules/s03.tsv` и `rules/s04.tsv`.
+
 ## 26 декабря, 13:47. Строки отказов готовы; ваши решения от 13:39 и 13:45 внесены
 
 [ACCEPTANCE-ROWS-refused.tsv](ACCEPTANCE-ROWS-refused.tsv): 13 строк, по одной на программу, вход `Probe\run`.

@@ -1,0 +1,9 @@
+rule	line	phrase	program	expected	note
+s0309_1	309	Simplifying wrappers during Expression evaluation does not change the stored Structure.	s0126_02a	0	
+s0311_1	311	The body of `f()` is empty, while `f(())` contains one empty group.	s0119_01a	0	
+s0311_2	311	Calling `f(())` passes that empty group as one argument.	s0311_01a	0	
+s0313_1	313	`(1; 2)` and the body of `f(1; 2)` each contain two unnamed one-element Structures.	s0313_01a	0	длины самих вложенных Structure ждут починки `length(@(F[0]))`
+s0318_1	318	Neither building the graph nor following the path to the call runs the method.	s0209_01a	0	
+s0320_1	320	Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.	s0320_01a	0	
+s0322_1	322	Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes working places or produces explicit result values while preserving the program’s source graph.	s0322_01a	0	
+s0324_1	324	A blank physical line closes all open blocks and resets the level to 0, as `---` does at level 0.	-	-	отложено: грамматика 2.6.4 (вторая книга)

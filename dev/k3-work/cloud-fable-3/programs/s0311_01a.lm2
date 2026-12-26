@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:311: «Calling f(()) passes that empty group as one argument»
+Take:
+    g :@
+    return: int
+    count:
+        return: (cast: (int) length(g)) + 5
+Probe:
+    return: int
+    run:
+        if: Take\count(()) != 5
+            return: 1
+        return: 0

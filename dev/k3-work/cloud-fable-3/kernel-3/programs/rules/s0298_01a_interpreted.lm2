@@ -1,0 +1,34 @@
+# LMX_semantics.en.md:298: «A single S: x :int 10 stores the named record {int 10} directly under S; the value path is S\x»
+S:
+    x :int 10
+Probe:
+    return: int
+    run:
+        if: S\x != 10
+            return: 1
+        if: length(@S) != 1
+            return: 2
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

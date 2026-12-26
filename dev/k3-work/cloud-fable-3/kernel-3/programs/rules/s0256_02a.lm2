@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:256: «Storage can grow by adding regions without moving existing records. Array element storage may be resized separately from its stable descriptor.»
+S:
+    x :int 7
+Probe:
+    return: int
+    run:
+        p :@int @(S\x)
+        more :[]int [1 2 3]
+        pm :@[]int @more
+        big :[50000]int
+        big[49999] := 5
+        more := big
+        if: p != @(S\x) || p@ != 7
+            return: 1
+        if: length(pm) != 50000 || pm[49999] != 5
+            return: 2
+        return: 0

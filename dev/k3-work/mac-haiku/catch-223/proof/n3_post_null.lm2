@@ -1,0 +1,64 @@
+# `post:` whose maker's method fails by an implicit failure with NO catch (LMX_semantics :1849, :1852; :1834 for the post's
+# undelivered and answer). The made Thread asks AskedNull for a read through a null pointer. What the asker gathers is 7 when
+# `undelivered:` runs, the value when `answer:` runs, and nothing when neither does; the root returns what the made Thread gathered
+# (9 when nothing came in 4000 turns). Before the change and after it, the exit must be the same.
+AskerNull:
+    got :int 0
+    begin:
+        who :@
+        x :int
+        ask:
+            post:
+                ask:
+                    who\AskedNull\read\to(x)
+                answer:
+                    AskerNull\take\accept
+                undelivered:
+                    AskerNull\got := AskerNull\got + 7
+    take:
+        value :int
+        accept:
+            AskerNull\got := AskerNull\got + value
+    total:
+        return: int
+        of:
+            return: AskerNull\got
+AskedNull:
+    read:
+        x :int
+        return: int
+        to:
+            p :@int 0
+            return: p@ + x
+NullSeen:
+    total :int 0
+    take:
+        value :int
+        accept:
+            NullSeen\total := value
+PostNull:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostNull\turns := PostNull\turns + 1
+        if: PostNull\turns > 4000
+            return: 9
+        if: PostNull\turns = 1
+            worker :@KernelLmx sys.thread(@AskerNull)
+            PostNull\worker := worker
+            post:
+                ask:
+                    worker\begin\ask(Thread\ref_lmx\current(), 4)
+        if: NullSeen\total = 0
+            if: PostNull\turns % 50 = 0
+                asked :@ PostNull\worker
+                post:
+                    ask:
+                        asked\total\of()
+                    answer:
+                        NullSeen\take\accept
+            sys.endturn()
+        return: NullSeen\total
+end: PostNull

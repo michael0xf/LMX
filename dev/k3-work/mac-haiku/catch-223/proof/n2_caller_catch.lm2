@@ -1,0 +1,18 @@
+# The catch is in the caller, not in the method (LMX_semantics :1849, :1852): N's method reads through a null pointer and has no
+# catch of its own; the implicit failure `interpreter` goes up to Probe's `catch: interpreter:`. Before the change it was a refusal.
+N:
+    v :int
+    return: int
+    read:
+        p :@int 0
+        return: p@ + v
+Probe:
+    return: int
+    run:
+        r :int 0
+        ---
+            r := N\read(0)
+            catch:
+                interpreter:
+                    r := 7
+        return: r - 7

@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        p :@int 0
+        r :int 0
+        r := p@
+        return: r

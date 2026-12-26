@@ -14,6 +14,9 @@ def same(a, b):
 # «not … yet» (Opus's rule, 26 Dec) and the exit-15 gap (`Tool 15`, «not written yet») both say the form is not ready
 UNWRITTEN = re.compile(r'\bnot\b[^.;]*?\byet\b|not written|not interpreted|not yet|не написан|^Tool 15\b')
 def judge(expected, t, i):
+    # invalid C from the translator is «иначе» whatever the interpreter says (Opus, 26 Dec): the program must get an answer or a refusal in words, not a compiler error
+    if norm(t).startswith('TinyCC'):
+        return 'иначе'
     if re.fullmatch(r'-?\d+', expected):
         hit = [x == expected or x.startswith(expected + ' ') and not UNWRITTEN.search(x) for x in (norm(t), norm(i))]
         if all(hit):

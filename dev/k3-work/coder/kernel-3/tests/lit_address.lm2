@@ -1,0 +1,19 @@
+# lit_address.lm2 (coder, 26 December 2026): a number written into a `@` place is the address itself (LMX_semantics :1966), in a method and in a field of data; `:@int` too
+LitAddress:
+    import: @layout
+    Box:
+        q :@ 4
+        n :@ 0
+    return: int
+    run:
+        p :@ 4
+        z :@ 0
+        t :@int 4
+        if: (cast: (uintptr_t) p) != 4U || z != 0
+            return: 1
+        if: (cast: (uintptr_t) t) != 4U
+            return: 2
+        if: (cast: (uintptr_t) Box\q) != 4U || Box\n != 0
+            return: 3
+        return: 0
+end: LitAddress

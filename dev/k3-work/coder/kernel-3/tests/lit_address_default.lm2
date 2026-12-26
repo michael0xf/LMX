@@ -1,0 +1,12 @@
+# lit_address_default.lm2 (coder, 26 December 2026): an input whose default is the address 4 takes it when nothing is passed
+LitAddressDefault:
+    import: @layout
+    frame:
+        p :@ 4
+        return: int
+        seen:
+            return: (cast: (int) (cast: (uintptr_t) p))
+    return: int
+    run:
+        return: LitAddressDefault\frame\seen() - 4
+end: LitAddressDefault

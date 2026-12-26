@@ -106,3 +106,8 @@ admit_untyped_address	admit_untyped_address.lm2	AdmitUntyped\run	0	an untyped ad
 admit_bare_address	admit_bare_address.lm2	BareAddress\run	0	a bare `@` address handed to `@Path`: local, field, element of `@@`; read and write through it
 bare_path_value	bare_path_value.lm2	BarePathValue\run	refused:11 a named block that has no value stands where a value is due; for the address of a Structure write @(path)	a path to a Structure of data is no value
 root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	`:@ @X` at the root read by a method of a program, the target above and below
+lit_address	lit_address.lm2	LitAddress\run	0	a number in a `@` place is the address: method, data field, `:@int`, `:@ 0`
+lit_address_root	../programs/lit_address_root.lm2	LitAddressRoot\run	0	the same at the root, read by a method
+lit_address_model	lit_address_model.lm2	LitAddressModel\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a number is no Structure of the Model
+interpreter_lit_address	interpreter_lit_address.lm2	InterpreterLitAddress\run	0	interpreted from the text
+lit_address_default	lit_address_default.lm2	LitAddressDefault\run	0	an input whose default is the address 4

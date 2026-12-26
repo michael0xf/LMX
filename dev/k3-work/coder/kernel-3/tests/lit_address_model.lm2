@@ -1,0 +1,10 @@
+# lit_address_model.lm2 (coder, 26 December 2026): a number is no Structure of the Model's layout: a place `:@Model` does not take it
+Model:
+    n :int 1
+LitAddressModel:
+    import: @layout
+    return: int
+    run:
+        m :@Model 4
+        return: 0
+end: LitAddressModel

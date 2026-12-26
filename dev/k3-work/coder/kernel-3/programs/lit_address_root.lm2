@@ -1,0 +1,10 @@
+# lit_address_root.lm2 (coder, 26 December 2026): the same numbers written at the root, read by a method of a program
+p :@ 4
+z :@ 0
+t :@int 4
+LitAddressRoot:
+    return: int
+    run:
+        if: (cast: (uintptr_t) p) != 4U || z != 0 || (cast: (uintptr_t) t) != 4U
+            return: 1
+        return: 0

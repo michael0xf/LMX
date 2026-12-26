@@ -1,0 +1,6 @@
+# case	test file	entry	expected exit	note
+adm_var_warn	adm_var_warn.lm2	Probe\run	0	admission: a variable number (value unknown here) into a pointer place: admitted; W2 words by check_words.sh
+adm_size_t	adm_size_t.lm2	Probe\run	0	admission: a size_t variable into a pointer place: admitted; W2 words by check_words.sh
+adm_assign	adm_assign.lm2	Probe\run	0	admission: a variable assigned into a pointer place: admitted; W2 words by check_words.sh
+adm_slip	adm_slip.lm2	Probe\run	0	admission: a field value through a record into a pointer place: admitted; W2 words by check_words.sh
+adm_literal_refused	adm_literal_refused.lm2	Probe\run	0	probe: a literal 16384 into a pointer place (admitted, quiet: no W2 words)

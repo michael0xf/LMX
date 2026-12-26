@@ -5,3 +5,5 @@ field_read_loop	../programs/field_read_loop.lm2	FieldReadLoop\run	7	a field chan
 field_read_null	../programs/field_read_null.lm2	FieldReadNull\run	abort	a field behind a null pointer ends in the words of the interpreter
 field_store_null	../programs/field_store_null.lm2	FieldStoreNull\run	abort	a store through a null pointer ends in the same words
 field_path_null	../programs/field_path_null.lm2	FieldPathNull\run	abort	a null pointer in the middle of a path ends in the same words
+field_slot_replaced	../programs/field_slot_replaced.lm2	FieldSlotReplaced\run	4	a slot replaced under a compiled reader: 4 before it, nothing is promised of the read after it
+interpreter_field_slot	interpreter_field_slot.lm2	InterpreterFieldSlot\run	0	the same in the interpreter: the field is found no more and it says so; the new name is read

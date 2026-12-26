@@ -1,6 +1,6 @@
 # The address of an Array's elements is read once (mac-opus, 26 December 2026)
 
-For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Nothing is written in the kernel yet; to be read by `opus`, and by `speed` for the place where the two works meet.
+For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Read and approved by `opus`, 26 December; `speed` has it for the place where the two works meet. Nothing is written in the kernel yet.
 
 **What is slow.** `a[i]` is written `((T *)(a->storage))[i]`. A compiler of C reads `a->storage` again at each turn, because a call in the loop, or a store of a byte, may have changed it, and it does not vectorize. By the figures of `cloud-sonnet-3` (222, clang): the sieve 1.62 of C, 1.31 with the address read once, 0.99 with the count for `running` taken away too; the merge sort 1.81, 1.09, 0.94.
 
@@ -9,7 +9,7 @@ For kernel 225, after `../field-read`, `../path-read`, `../pointer-index`. Nothi
 **The rule.** The translator writes a local `lm_sN := (cast: (@T) a\storage)` and uses it for `a[i]` where nothing between the two can move the elements:
 
 1. A local Array of written extents, `buf :[1000]int`: once, after the Array is made. Its length cannot change.
-2. An input or a local of any other Array: once before a loop, where the loop, with all loops inside it, holds no call of a method, no assignment of a whole Array, and no store into the name `a` itself. A call of C (`c.name`) counts as a call.
+2. An input or a local of any other Array: once before a loop, where the loop, with all loops inside it, holds no call of a method, no assignment of a whole Array, no store into the name `a` itself, and no store through a pointer to an Array or into a field that holds one (`p@ := …`, `S\xs := …`), for that may be this Array under another name (the condition of `opus`). A store of an element, `p[i] := v`, is no reason. A call of C (`c.name`) counts as a call. In doubt the text stays as it is.
 3. Everywhere else the text stays as it is.
 
 The question of case 2 is asked of the outermost loop first, so nested loops take the address once.

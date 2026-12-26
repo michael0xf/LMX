@@ -1,0 +1,111 @@
+include: "<share/port_policy.h>"
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# No client parameter selects a local path, a role or the key slot.
+# Only the authenticated owner callback reaches this module.
+TreeShare:
+    import: @layout
+    import: @MixDirectory
+    policy:
+        raw :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        read:
+            if: c.strcmp(id "exports") != 0
+                return: 0
+            share :@KernelLmx door.field\read(arena action "share")
+            field :[12]char
+            c.snprintf(@field[0] 12U "slot%d" TreeChannel\State\actor)
+            value :@KernelLmx door.field\text(arena share @field[0])
+            if: value = 0 || length(value) > 64U || c.memchr(value\storage 0 length(value)) != 0
+                return: 0
+            words :[65]char
+            c.memcpy(@words[0] value\storage length(value))
+            words[length(value)] := 0
+            p :@char @words[0]
+            mask :int 0
+            while: p[0] != 0
+                if: p[0] = ' '
+                    p += 1U
+                    continue
+                n :size_t c.strcspn(p " ")
+                bit :int 0
+                if: n = 3U && c.strncmp(p "see" n) = 0
+                    bit := 1
+                if: n = 4U && c.strncmp(p "read" n) = 0
+                    bit := 2
+                if: n = 5U && c.strncmp(p "write" n) = 0
+                    bit := 4
+                if: n = 6U && c.strncmp(p "launch" n) = 0
+                    bit := 8
+                if: bit = 0
+                    return: 0
+                mask := mask | bit
+                p += n
+            return: mask
+    grant:
+        return: int
+        mask:
+            actor :int TreeChannel\State\actor
+            root :@char c.nc_export_path()
+            if: actor < 1 || actor > 5 || root = 0 || root[0] = 0
+                return: 0
+            buf :[4096]char
+            size :size_t c.nc_policy_read(@buf[0] 4096U)
+            rights :int door.message\send(@buf[0] size 0 @(policy\read))
+            if: rights < 1 || rights > 15
+                return: 0
+            if: TreeChannel\State\role = 'r'
+                return: rights & 3
+            return: rights
+    places:
+        s :@Service
+        mask :int
+        return: @c.cJSON
+        list:
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddBoolToObject(out "ok" 1)
+            c.cJSON_AddNumberToObject(out "mask" mask)
+            c.cJSON_AddStringToObject(out "owner" s\name)
+            names :@c.cJSON c.cJSON_AddArrayToObject(out "machines")
+            if: c.getenv("LMX_WWM_TREE") != 0
+                link :@Link s\links
+                while: link != 0
+                    if: link\refs > 0
+                        c.cJSON_AddItemToArray(names c.cJSON_CreateString(link\name))
+                    link := (cast: (@Link) link\next)
+            return: out
+    request:
+        s :@Service
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        serve:
+            if: s\secured = 0 || TreeChannel\State\input = 0
+                return: MixWire.error\make("Paired machine required" 0)
+            mask :int grant\mask()
+            if: c.strcmp(op "fsPlaces") = 0
+                return: places\list(s mask)
+            need :int 0
+            if: c.strcmp(op "fsList") = 0
+                need := 1
+            if: c.strcmp(op "fsRead") = 0
+                need := 2
+            if: c.strcmp(op "fsWrite") = 0 || c.strcmp(op "fsRename") = 0 || c.strcmp(op "fsMkdir") = 0 || c.strcmp(op "fsDelete") = 0
+                need := 4
+            if: c.strcmp(op "termOpen") = 0 || c.strcmp(op "termPoll") = 0 || c.strcmp(op "termClose") = 0
+                need := 8
+            if: need = 0
+                return: MixWire.error\make("Unknown machine operation" 0)
+            if: (mask & need) = 0
+                if: need = 1
+                    return: MixWire.error\make("Directory listing not allowed" 0)
+                if: need = 2
+                    return: MixWire.error\make("Reading files not allowed" 0)
+                if: need = 4
+                    return: MixWire.error\make("Writing files not allowed" 0)
+                return: MixWire.error\make("Starting programs not allowed" 0)
+            return: MixWire.error\make("Operation unavailable" 0)

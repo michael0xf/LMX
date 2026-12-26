@@ -161,6 +161,8 @@ TreeClient:
                 return: 1
             if: Settings\role = 0
                 return: 0
+            if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
+                return: TreeProxy\State\rootKeys != 0
             if: Settings\role = 2
                 return: 1
             return: c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "createStock") = 0
@@ -180,6 +182,13 @@ TreeClient:
                 return: MixWire.error\make("denied" 0)
             id :[33]char
             c.strcpy(@id[0] token)
+            if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
+                machine :@char MixWire.string\read(args "machine")
+                if: machine = 0 || (machine[0] != 0 && MixDirectory.valid\name(machine) = 0)
+                    return: MixWire.error\make("Select a machine" 0)
+                if: machine[0] = 0
+                    machine := 0
+                return: TreeProxy.packet\send(@id[0] args machine)
             path :@char MixWire.string\read(args "path")
             if: path = 0 && MixWire.field\get(args "path") != 0
                 return: MixWire.error\make("badPath" 0)
@@ -321,6 +330,10 @@ TreeOwner:
         input :@char
         return: @char
         run:
+            op :@char MixWire.string\read(args "op")
+            if: op != 0 && (c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0)
+                result :@c.cJSON TreeShare.request\serve((cast: (@Service) raw) op args)
+                return: MixWire.local\reply(id result)
             return: MapDocumentMessage.request\send((cast: (@Service) raw) id args input)
     listener:
         return: int

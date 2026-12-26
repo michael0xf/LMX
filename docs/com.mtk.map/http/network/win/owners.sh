@@ -34,7 +34,7 @@ for kind in tree orders stock; do
     extra=door
     if [ "$kind" = tree ]; then
         sed -n '/^TreeOwner:/,/^TreeProxy:/ { /^TreeProxy:/!p; }' "$network/tree.lm2" > "$src/tree.lm2"
-        cp "$here/owner.lm2" "$src/"
+        cp "$here/owner.lm2" "$network/share/policy.lm2" "$src/"
         cp "$network/../shared/secure/vault.lm2" "$src/"
         sed -e 's/c.getenv("LMX_TREE_JOURNAL_KEYS")/c.mv_env(0)/g' -e 's/c.getenv("LMX_TREE_JOURNAL_DATA")/c.mv_env(1)/g' "$network/journal.lm2" > "$src/journal.lm2"
         printf '%s\n' 'WindowsTree.start\run()' > "$src/program.lm2"

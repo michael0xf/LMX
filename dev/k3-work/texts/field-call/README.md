@@ -15,3 +15,14 @@ The contract: `dev/k3-actors/fable/CALL-THROUGH-A-FIELD-20261225.md`. For kernel
 `h :@S @(Box\addition\add)`, `h(3 4)` gives 34 compiled already: a call through a VARIABLE of a signature is written. What is missing is the PLACE: a field declared with the address of a method stays a declaration, not a record, so it can be neither read, nor stored into, nor called.
 
 Order of the work: (1) the place is read; (2) it is stored into; (3) the call by path, `:@S` and bare `@` with a written method; (4) through a pointer; (5) the interpreter's same four; (6) the words of what stays refused. Still to be written as rows: an input left out while the holder has a field of the same name, `f :@ 0`, two instances, merge with the target outside and inside. Open, not guessed: named actuals through a bare `@`.
+
+## What the place must hold (tried 25 December, 21:58)
+
+Trial: `Builder\arena_structure_at_to_int\aimed` taught to take the path of a method for a bare `@` (`open/builder-bare-method.patch`, over 218; not for the kernel yet). The field becomes one record, and the walk's ordinary read and store of a pointer place serve it at once: `h :@ Box\held` is translated, `Box\held := k` too.
+
+**But the record holds the address of the method's NODE in the graph, and compiled code needs its MACHINE address.** `open/field_call_same_address.lm2`: `k :@ @(Box\go\of)` is the machine address; `Box\held = k` is false before a store and true after `Box\held := k` (exit 21, due 31). A call through the place as it stands would jump into the graph. So the builder's step must not go in alone: today such a program is refused by words, with it alone it would be a crash.
+
+In the interpreter both kinds are known already: a place of a named signature holds the node, an address that is no record of the arena is called as machine code (interpreter.lm2, `signed`), and a method taken as a bare `@` gives its machine code (interpreter.lm2:3396).
+
+Proposed (mine, not ruled): the translator writes, at the start of the program, one line for each such field whose written method has machine code: the place takes the function's address (the entry of the method where it has hidden formals), before any code of the program runs. Then a read is one load, nothing is looked up at a call, a stored address and a written one are the same kind, and a program without such fields pays nothing. A method without machine code keeps its node, and only the interpreter calls it. `sys.toLmx` must then print a machine address back as the path that was written: by the table of rows, which holds address and name.
+The other way, turning a node into code at every call, costs a search at every call: against the author's word on cheap checks.

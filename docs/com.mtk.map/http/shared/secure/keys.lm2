@@ -147,3 +147,61 @@ MixPins:
                     c.sodium_free(secret)
             c.close(dir)
             return: block
+
+# Local operator only. The candidate is read once and the very same bytes
+# are committed with O_EXCL. No key received over HTTP can become a pin.
+MixPair:
+    import: @layout
+    fingerprint:
+        pk :@byte
+        return: int
+        show:
+            digest :[16]byte
+            hex :[33]char
+            if: c.crypto_generichash(@digest[0] 16U pk 32U 0 0U) != 0
+                return: 0
+            c.sodium_bin2hex(@hex[0] 33U @digest[0] 16U)
+            return: c.puts(@hex[0]) >= 0 && c.fflush(c.stdout) = 0
+    confirm:
+        dir :int
+        slot :@char
+        return: int
+        run:
+            pk :[32]byte
+            if: slot = 0
+                if: MixPins.file\read(dir "public" @pk[0]) = 0
+                    return: 0
+                return: fingerprint\show(@pk[0])
+            if: c.strlen(slot) != 1U || slot[0] < '1' || slot[0] > '5' || c.isatty(0) = 0 || c.isatty(1) = 0
+                return: 0
+            if: MixPins.file\read(dir "candidate" @pk[0]) = 0
+                return: 0
+            name :[16]char
+            c.snprintf(@name[0] 16U "%s.pub" slot)
+            c.printf("Peer %s fingerprint: " slot)
+            if: fingerprint\show(@pk[0]) = 0
+                return: 0
+            saved :[32]byte
+            if: MixPins.file\read(dir @name[0] @saved[0])
+                if: c.sodium_memcmp(@pk[0] @saved[0] 32U) != 0
+                    c.fputs("Peer key changed. Existing pin retained.\n" c.stderr)
+                    return: 0
+                c.puts("Already pinned.")
+                return: 1
+            c.puts("Compare with the peer over an independent channel. Type YES to pin.")
+            c.fflush(c.stdout)
+            answer :[16]char
+            if: c.fgets(@answer[0] 16 c.stdin) = 0 || c.strcmp(@answer[0] "YES\n") != 0
+                return: 0
+            return: MixPins.file\create(dir @name[0] @pk[0]) && c.fsync(dir) = 0
+    local:
+        keys :@char
+        slot :@char
+        return: int
+        run:
+            dir :int MixPins.trust\directory(keys)
+            if: dir < 0
+                return: 0
+            ok :int confirm\run(dir slot)
+            c.close(dir)
+            return: ok

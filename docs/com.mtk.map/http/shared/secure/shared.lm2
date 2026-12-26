@@ -112,6 +112,13 @@ MixShared:
                 return: 2
             if: mode != 0 && c.strcmp(mode "keygen") = 0
                 return: 1 - MixLink.start\create(keys)
+            if: mode != 0 && c.strcmp(mode "fingerprint") = 0
+                return: 1 - MixPair.local\run(keys 0)
+            if: mode != 0 && c.strcmp(mode "pin") = 0
+                slot :@char c.getenv("LMX_MIX_SLOT")
+                if: slot = 0
+                    return: 2
+                return: 1 - MixPair.local\run(keys slot)
             ip :@char c.getenv("LMX_MIX_IP")
             if: ip = 0
                 ip := "127.0.0.1"

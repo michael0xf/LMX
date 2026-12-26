@@ -41,6 +41,8 @@ L3 поддерживает изменение графа, структурны�
 <a id="native-l2-addresses"></a>
 **Нативный L2.** Транслятор разрешает имена, учитывает модификаторы объявлений и проверяет известные ему требования до выпуска кода. После компиляции L2 работает с адресами, смещениями и готовыми значениями. Там, где Structure известна транслятору, поиска по именам во время исполнения нет. Шаг по имени через место, Structure которого становится известна только при исполнении, находит поле один раз, сравнивая адреса имён, и дальше использует найденный адрес. Обработки модификаторов и автоматических проверок нет. Для `const: a :int 5` значение `5` можно подставить прямо в вычисление. Обращаться к графу за `a` или за `const` не требуется.
 
+Значение, прочитанное через шаг по имени, который находит поле при исполнении, имеет тип, который задаёт его место в выражении: принимающее место или второй операнд. Запись поля хранит адрес своего типа, и при поиске он один раз сравнивается с заданным. Если тип тот же, дальше идёт обычное чтение. Если типы разные, преобразование выбирается при поиске по таблице преобразований актора, который исполняет код: у каждого актора она своя и может меняться. Принимающее место берёт любой маршрут, который допускает таблица; ко второму операнду значение приводится, только если расширяется до его типа без потери. Выбранный маршрут действует, пока таблица не изменилась. Если маршрута нет, обращение завершается отказом, в котором названы поле и оба типа. Литерал или `nil` рядом с таким чтением берёт тип поля. Если тип не задан ничем, транслятор отказывает, и тип пишет программа. Годность значения, пришедшего при исполнении, проверяет не обращение, а `test`: на этапе тестирования сборки, при `satisfies` и там, где программа выполняет проверку сама, в том числе из нативного кода.
+
 Если программа явно читает или изменяет граф, нативный L2 выполняет соответствующую операцию с памятью. Чтение и запись не отслеживаются. Имена полей остаются данными графа. Новая реализация начинает действовать после [явной компиляции](#explicit-compilation) и `endturn`.
 
 Обёртки общие для обоих уровней: интерпретатор не вводит второй набор проверок. Например, [индекс массива](#structure-index) проверяется по текущей длине. Указатель L3 на элемент хранит ссылку на дескриптор массива и явный индекс, поэтому перемещение хранилища не требует переписывать все такие указатели. Соседние индексы сводятся к одному линейному индексу и одной проверке. Детали собраны в [разделе адресных операций](L2_spec_ru.md#lowlevel-address).
@@ -141,6 +143,8 @@ A check that the program itself writes (`satisfies`, `required`, `test`) is its 
 
 <a id="native-l2-addresses"></a>
 **Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. Where the translator knows the Structure, it performs no runtime name lookup. A step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. It performs no modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
+
+A value read through a step by name that finds its field at runtime has the type that its position in the expression states: the receiving place or the other operand. The field's record holds the address of its type, and that address is compared with the stated type once, when the field is found. When the types are the same, each read is an ordinary load. When they differ, the conversion is selected when the field is found, from the conversion table of the actor running the code: each actor has its own table, and it can change. A receiving place takes any route the table permits; the value is converted to the other operand's type only when it widens to that type without loss. The selected route holds while the table is unchanged. Without a route the access fails and names the field and both types. A literal or `nil` next to such a read takes the field's type. When nothing states a type, the translator refuses and the program writes the type. Whether a value that arrives at runtime is fit is checked by `test`, not by the access: in the build's test phase, during `satisfies`, and wherever the program runs the check itself, native code included.
 
 An explicit graph read or write in the program becomes the corresponding memory operation. Native L2 tracks neither reads nor writes. Field names remain graph data. An updated implementation takes effect after [explicit compilation](#explicit-compilation) and `endturn`.
 
@@ -5054,6 +5058,32 @@ Total:
 Без метки `break`, `continue` и `redo` выбирают ближайший активный цикл, а `retry` — ближайший активный блок `retryable`. Вложенный цикл не перехватывает `retry`, а блок `retryable` не перехватывает переходы цикла. Тело цикла сохраняется в графе без скрытого блока `retryable`.
 
 Видимая метка позволяет выбрать внешнюю область. Для `continue` и `redo` нужен цикл, для `retry` — блок `retryable`. Переход `break` с меткой может завершить и другую область, если та допускает такой выход. Если допустимой цели нет, переход ошибочен.
+
+<a id="transfer-labels"></a>
+В CODE голова, которая ничего не называет и единственным полем которой служит цикл или блок `retryable`, даёт этой области имя; `break`, `continue`, `redo` и `retry` с этим именем выбирают её.
+
+```lmx
+outer: while: i < 3
+    i += 1
+    j :int 0
+    while: j < 3
+        j += 1
+        if: j = 2
+            continue: outer
+        n += 1
+```
+
+Здесь `continue: outer` изнутри внутреннего цикла завершает проход внешнего. Метка видна из текста внутри своей области. Цикл можно написать и строкой ниже, на уровень глубже `outer:`: граф будет тем же. Объявленное имя сохраняет свой смысл: если `outer` — метод, такая форма его вызывает.
+
+У цикла с постусловием метку несёт голова тела. `until` — отдельный блок: в графе он и тело остаются соседними полями одного уровня, как `if` и `else`, а телом цикла предыдущую Structure делает сам `until`, когда выполняется.
+
+```lmx
+grow:
+    n := n * 2
+until: n > 100
+```
+
+Здесь `redo: grow` начинает тело заново, `continue: grow` переходит к проверке условия, а `break: grow` завершает цикл. Объявленное имя и здесь сохраняет свой смысл.
 [EN]
 Control methods determine when and how often to execute the supplied body. Being part of a body does not itself require every field to run immediately. Labels identify visible transition targets; mentioning one neither calls its body nor adds an implicit jump.
 
@@ -5104,6 +5134,32 @@ With `redo`, execution returns to the start of the same body. The step, element 
 Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
+
+<a id="transfer-labels"></a>
+In CODE a head that names nothing, whose only field is a loop or a `retryable` block, gives that region its name; `break`, `continue`, `redo` and `retry` with that name select it.
+
+```lmx
+outer: while: i < 3
+    i += 1
+    j :int 0
+    while: j < 3
+        j += 1
+        if: j = 2
+            continue: outer
+        n += 1
+```
+
+Here `continue: outer` ends the pass of the outer loop from inside the inner one. The label is visible from the text inside its region. The loop can also stand on the next line, one level deeper than `outer:`; the graph is the same. A declared name keeps its meaning: where `outer` is a method, the form is its call.
+
+For a loop with a postcondition the label is the head of the body. `until` is a block of its own: in the graph it and the body remain neighbouring fields of one level, as `if` and `else` do, and `until` takes the preceding Structure as the loop body when it runs.
+
+```lmx
+grow:
+    n := n * 2
+until: n > 100
+```
+
+Here `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop. A declared name keeps its meaning here too.
 
 @@ exits | Выходы и finally | Exits and finally | 8.8; 19.7; 19.10; 19.11.2; 19.13
 [RU]

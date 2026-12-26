@@ -74,6 +74,7 @@ NcWindow:
         note :@char 0
         quit :int 0
         phase :int 0
+        pathPan :int -1
         across :int 0
         skipIndex :int 0
         group :int 0
@@ -887,9 +888,8 @@ NcWindow:
                 if: k = 2000
                     text :@char NcConsole\text\key()
                     if: text[0] = 'y' || text[0] = 'Y'
-                        if: NcConsole\measure\length(State\source) <= NcConsole\device\width() && NcConsole\measure\length(State\target) <= NcConsole\device\width() && NcConsole\device\height() >= 10
-                            plan\accept()
-                            State\phase := 2
+                        plan\accept()
+                        State\phase := 2
                 return: 1
             if: State\phase = 3 && k = 2000
                 answer :@char NcConsole\text\key()
@@ -1514,15 +1514,14 @@ NcWindow:
                 origin := "Group"
             c.snprintf(@buf[0] 512U "%s  %s" origin label)
             NcConsole\line\put(y 0 w 5 @buf[0])
-            NcConsole\line\put(y + 1 0 w 3 State\source)
-            NcConsole\line\put(y + 2 0 w 3 State\target)
+            NcConsole\path\show(y + 1 w State\source State\pathPan)
+            NcConsole\path\show(y + 2 w State\target State\pathPan)
             if: State\phase = 1
+                NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
+                if: State\group
+                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel   Up/Down Inspect")
                 if: NcConsole\measure\length(State\source) > w || NcConsole\measure\length(State\target) > w
-                    NcConsole\line\put(y + 3 0 w 5 "Enlarge terminal to inspect both names    Esc Cancel")
-                else:
-                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
-                    if: State\group
-                        NcConsole\line\put(y + 3 0 w 4 "Y Confirm   Up/Down Inspect   Esc Cancel")
+                    NcConsole\line\put(y + 3 0 w 4 "Y Confirm  Esc Cancel  Left/Right Scroll")
             if: State\phase = 2
                 c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
                 if: State\group
@@ -1588,6 +1587,25 @@ NcWindow:
         k :int
         return: int
         press:
+            if: k >= 1105 && k <= 1108
+                w :int NcConsole\device\width()
+                longest :int NcConsole\measure\length(State\source)
+                other :int NcConsole\measure\length(State\target)
+                if: other > longest
+                    longest := other
+                limit :int longest - w + 2
+                if: State\pathPan < 0 || State\pathPan > limit
+                    State\pathPan := limit
+                if: k = 1107
+                    State\pathPan -= w / 2
+                if: k = 1108
+                    State\pathPan += w / 2
+                if: k = 1105 || State\pathPan < 0
+                    State\pathPan := 0
+                if: k = 1106 || State\pathPan >= limit
+                    State\pathPan := -1
+                return: 1
+            State\pathPan := -1
             if: State\group
                 return: grouped\press(k)
             if: State\phase = 4
@@ -1612,9 +1630,6 @@ NcWindow:
                 return: 1
             text :@char NcConsole\text\key()
             if: State\phase = 1 && (text[0] = 'y' || text[0] = 'Y')
-                if: NcConsole\measure\length(State\source) > NcConsole\device\width() || NcConsole\measure\length(State\target) > NcConsole\device\width() || NcConsole\device\height() < 10
-                    State\note := "Enlarge terminal to inspect both names"
-                    return: 1
                 if: State\op = 9
                     State\phase := 0
                     return: reader\close((cast: (@Page) State\reader))
@@ -2406,6 +2421,13 @@ NcWindow:
             State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
             NcConsole\frame\begin()
             if: w < 24 || h < 10
+                if: State\phase = 1
+                    NcConsole\line\put(0 0 w 5 planTitle\name())
+                    NcConsole\path\show(1 w State\source State\pathPan)
+                    NcConsole\path\show(2 w State\target State\pathPan)
+                    NcConsole\line\put(h - 1 0 w 4 "Y Yes  Esc Cancel")
+                    NcConsole\cursor\finish(-1 0)
+                    return: 1
                 NcConsole\line\put(0 0 w 5 "Resize   F10 Quit")
                 NcConsole\cursor\finish(-1 0)
                 return: 0

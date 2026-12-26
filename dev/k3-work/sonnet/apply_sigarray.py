@@ -28,6 +28,42 @@ rep('''        ---
         state_record_to_int:
             state :@WalkState
 ''', '''        ---
+        state_type_text_to_int_words:
+            state :@WalkState
+            type :@KernelLmx
+            text :@LowerText
+            return: int
+            # the TYPE of an input as a person writes it, `@[2]int`, for the words of a refusal; 0 written
+            said:
+                arena :@KernelArena state\\arena
+                shown :@KernelLmx type
+                while: shown != 0
+                    if: Walk\\arena_type_to_int\\pointer(arena shown) != 0
+                        LowerOut\\text_char_to_int\\put(text '@')
+                        shown := Walk\\arena_type_to_ref_lmx\\target(arena shown)
+                        continue
+                    if: Walk\\arena_type_to_int\\array(arena shown) = 0
+                        break
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) shown\\storage)
+                    shape :@KernelLmx (cast: (@KernelLmx) (fields\\axes)@)
+                    axis :size_t 0U
+                    while: shape != 0 && axis < length(shape)
+                        extent :@byte (cast: (@byte) Records\\owner_index_to_ref\\read(shape axis))
+                        LowerOut\\text_char_to_int\\put(text '[')
+                        if: Records\\value\\type_of(extent) = Types\\arena_to_ref_lmx\\size(arena)
+                            LowerOut\\text_number_to_int\\write(text (cast: (@size_t) extent)[0])
+                        LowerOut\\text_char_to_int\\put(text ']')
+                        axis := axis + 1U
+                    shown := (cast: (@KernelLmx) (fields\\target)@)
+                if: shown = 0
+                    return: 0
+                named :@KernelLmx Types\\arena_type_to_ref_lmx\\system_name(arena shown)
+                if: named = 0
+                    LowerOut\\text_word_to_int\\add(text "Structure")
+                else:
+                    LowerOut\\text_lmx_to_int\\add(text named)
+                return: 0
+        ---
         state_group_size_to_ref_lmx:
             state :@WalkState
             group :@KernelLmx
@@ -58,6 +94,35 @@ rep('''        ---
                 if: Walk\\arena_type_to_int\\array(arena type) != 0
                     return: type
                 return: 0
+        ---
+        state_signature_to_ref_lmx:
+            state :@WalkState
+            group :@KernelLmx
+            cell :@@
+            return: @KernelLmx
+            # the pointer TYPE of the signature that the head of the input's declaration names (`f :@Contract`): a name of a signature is no TYPE of the table. 0 where the head names none
+            pointed:
+                arena :@KernelArena state\\arena
+                declared_name :@KernelLmx 0
+                head :@KernelLmx Builder\\arena_place_declared_to_ref_lmx\\head(arena cell @declared_name)
+                if: head = 0 || Records\\value\\type_of((cast: (@byte) head)) != Types\\arena_to_ref_lmx\\characters(arena) || length(head) < 2U
+                    return: 0
+                marked :@char (cast: (@char) head\\storage)
+                if: marked[0] != '@' || marked[1] = '@'
+                    return: 0
+                name :@KernelLmx Names\\arena_bytes_count\\intern(arena marked + 1U length(head) - 1U)
+                if: name = 0
+                    return: 0
+                kept_origin :@KernelLmx state\\origin
+                state\\origin := group
+                shape :@KernelLmx Walk\\state_name_to_ref_lmx\\signature(state name)
+                state\\origin := kept_origin
+                if: shape = 0
+                    return: 0
+                described :@KernelLmx Walk\\state_owner_to_ref_lmx\\described(state shape)
+                if: described = 0
+                    return: 0
+                return: Builder\\arena_type_count\\pointers(arena described 1 0)
         ---
         state_signature_to_int:
             state :@WalkState
@@ -104,12 +169,12 @@ rep('''        ---
                         if: theirs = 0
                             LowerOut\\text_word_to_int\\add(why "no Array")
                         else:
-                            WalkText\\arena_type_text_to_int\\spelled(arena theirs why)
+                            Walk\\state_type_text_to_int_words\\said(state theirs why)
                         LowerOut\\text_word_to_int\\add(why " and the method ")
                         if: ours = 0
                             LowerOut\\text_word_to_int\\add(why "no Array")
                         else:
-                            WalkText\\arena_type_text_to_int\\spelled(arena ours why)
+                            Walk\\state_type_text_to_int_words\\said(state ours why)
                         LowerOut\\text_word_to_int\\add(why " (LMX_semantics 7.5)")
                         LowerOut\\text_char_to_int\\put(why '\\0')
                         said :@KernelLmx Names\\arena_bytes_count\\intern(arena (cast: (@char) why\\bytes) why\\used)
@@ -145,7 +210,8 @@ before("closes :int Walk\\state_into_value_text_to_int\\opening(state receiving 
 before("closes :int Walk\\state_into_value_text_to_int\\opening(state place_into inner + 1U text)", "place_into", "inner + 1U", "unfit_assigned")
 before("closes :int Walk\\state_into_value_text_to_int\\opening(state declared_as (cast: (@@) pair\\storage) + 1U text)", "declared_as", "(cast: (@@) pair\\storage) + 1U", "unfit_paired")
 before("closes :int Walk\\state_into_value_text_to_int\\opening(state receiving_declared inner + 2U text)", "receiving_declared", "inner + 2U", "unfit_declared", 2)
-before("closes :int Walk\\state_into_value_text_to_int\\opening(state formal_into (cast: (@@) values[at]) text)", "formal_into", "(cast: (@@) values[at])", "unfit_actual")
+before("closes :int Walk\\state_into_value_text_to_int\\opening(state formal_into (cast: (@@) values[at]) text)", "signature_into", "(cast: (@@) values[at])", "unfit_actual")
+rep("unfit_actual1 :int Walk\\state_signature_to_int\\kept(state signature_into (cast: (@@) values[at]))", "signature_into :@KernelLmx formal_into\n                        if: signature_into = 0\n                            signature_into := Walk\\state_signature_to_ref_lmx\\pointed(state group formal_cell)\n                        unfit_actual1 :int Walk\\state_signature_to_int\\kept(state signature_into (cast: (@@) values[at]))")
 before("closes :int Walk\\state_into_value_text_to_int\\opening(state state\\piece_value_type given text)", "state\\piece_value_type", "given", "unfit_piece")
 p.write_bytes(s.replace("\n", nl).encode("utf-8"))
 print("applied sigarray")

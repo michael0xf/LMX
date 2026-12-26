@@ -1,0 +1,6 @@
+sig_array_pointer	../programs/sig_array_pointer.lm2	Probe\run	6	a pointer to an Array among the inputs of a signature (s1081)
+sig_array_value	../programs/sig_array_value.lm2	Probe\run	6	an Array by value among the inputs of a signature, the same TYPE
+sig_array_pointer_differs	../programs/sig_array_pointer_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the dimensions at the target of a pointer differ (7.5)
+sig_array_value_differs	../programs/sig_array_value_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	[2] against [3] by value
+sig_array_argument_differs	../programs/sig_array_argument_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method passed as an argument to an input of the signature
+sig_array_assigned_differs	../programs/sig_array_assigned_differs.lm2	Probe\run	refused:11 the method does not satisfy the signature of the place in Probe\run	the method assigned to a place of the signature

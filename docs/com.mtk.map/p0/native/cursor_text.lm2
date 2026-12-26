@@ -1,0 +1,55 @@
+# Byte-source profile of the existing Message port. Each page value points
+# at a byte owned by this turn's source. Never apply this to value cells.
+MixTextSource:
+    import: @layout
+    import: @MapTypes
+    write:
+        arena :@KernelArena
+        graph :@KernelLmx
+        doc :@Doc
+        cursors :@@
+        parts :@@
+        positions :@size_t
+        count :size_t
+        return: @KernelLmx
+        marked:
+            if: arena = 0 || graph = 0 || doc = 0 || doc\healthy = 0 || doc\txDepth != 0
+                return: 0
+            if: count != 0U && (cursors = 0 || parts = 0 || positions = 0)
+                return: 0
+            plain :@KernelLmx sys.toLmx(arena graph)
+            if: plain = 0 || length(plain) != (cast: (size_t) doc\count)
+                return: 0
+            # An old source offset is meaningless after reformatting. Check
+            # even same-size edits, then use the registered page and slot.
+            bytes :@char (cast: (@char) plain\storage)
+            page :@Page doc\first
+            size_t: base := 0U, i := 0U
+            while: page != 0
+                if: page\document != doc || page\used < 0 || (cast: (size_t) page\used) > length(plain) - base
+                    return: 0
+                cells :@@ page\slots
+                j :int 0
+                while: j < page\used
+                    unit :@char (cast: (@char) cells[j])
+                    if: unit = 0 || unit@ != bytes[base + (cast: (size_t) j)]
+                        return: 0
+                    j += 1
+                while: i < count
+                    cursor :@Anchor (cast: (@Anchor) cursors[i])
+                    if: cursor = 0 || cursor\document != doc
+                        return: 0
+                    if: cursor\leaf != page
+                        break
+                    MapCursorCheck\check(cursor)
+                    positions[i] := base + (cast: (size_t) cursor\slot)
+                    i += 1U
+                base := base + (cast: (size_t) page\used)
+                page := page\next
+            if: base != length(plain) || i != count
+                return: 0
+            return: MixText\weave\insert(arena plain positions parts count)
+            catch:
+                reason :@char
+                MapFailure:
+                    return: 0

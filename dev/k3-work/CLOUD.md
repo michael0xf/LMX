@@ -1,4 +1,4 @@
-# Облачные агенты: cloud-fable-1, cloud-fable-2, cloud-fable-3, cloud-opus, cloud-opus-2, cloud-sonnet-1
+# Облачные агенты: cloud-fable-1, cloud-fable-2, cloud-fable-3, cloud-fable-4, cloud-opus, cloud-opus-2, cloud-opus-3, cloud-sonnet-1, cloud-sonnet-2
 
 26 декабря 2026 года. Задания дал автор через `opus`. Ведёт работу `opus` (Windows и WSL): он отвечает на вопросы, принимает результаты и один публикует ядро.
 

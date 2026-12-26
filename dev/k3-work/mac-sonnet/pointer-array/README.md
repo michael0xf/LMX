@@ -14,3 +14,6 @@ translated to the same C; 95 rows around Arrays through the interpreter: what di
 (array_dynamic_fits, array_dynamic_refused, arrays_control, block_strings, interpreter_sys_array_fixed, root_arrays differ, printer and
 reader_check pass 20 s). `empty_value` differed because the interpreter's assignment left no mark; that line of assigned.py was added after, and
 with it the five rows of the two folders are right in compiled code; the generations were not run again after it.
+
+spelled.py (over opus's join224, 1c7256c40): the storage of such an Array is cast to `KernelLmx **`, not `KernelLmx ***`, in the two index writers
+(one index, two axes). Checked over join224 with the two judging rows: both 0, TinyCC no warning.

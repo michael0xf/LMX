@@ -1,0 +1,57 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# ONE FILE THROUGH THE CIRCLE (opus, kernel 225): text -> graph -> the writer of sys.toLmx -> text -> graph, and the two graphs are compared (tests/pair.lm2 asking
+# cloud-opus-3's alike.lm2). The file is LMX_JUDGE_FILE, relative to LMX_KERNEL_TEST_ROOT. One line is printed: `JUDGE verdict code words`; the verdicts are
+# unread, refused (the first reading), unwritten (the writer's code), reread (the written text is refused), differs, equal.
+Judge:
+    import: @layout
+    said:
+        const: verdict :@char
+        code :int
+        const: words :@char
+        return: int
+        line:
+            c.printf("JUDGE %s %d %s\n" verdict code words)
+            c.fflush(c.stdout)
+            return: 0
+    ---
+    return: int
+    run:
+        root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        path :@char Platform\name\environment("LMX_JUDGE_FILE")
+        if: root = 0 || path = 0
+            return: 2
+        size :size_t 0U
+        bytes :@char TestFile\root_path_out_count\read(root path @size)
+        if: bytes = 0
+            return: Judge\said\line("unread" 0 "")
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0 || Names\arena\own_spellings(arena) != 0
+            return: 2
+        refusal :@P0Document 0
+        graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena bytes size @refusal)
+        if: graph = 0
+            if: refusal = 0
+                return: Judge\said\line("refused" 0 "")
+            return: Judge\said\line("refused" refusal\code refusal\message)
+        written :@KernelLmx 0
+        failing :@KernelLmx 0
+        failed :int Writer\arena_structure_to_int\refusal(arena graph @written @failing 1)
+        if: failed != 0 || written = 0
+            return: Judge\said\line("unwritten" failed "")
+        again :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena (cast: (@char) written\storage) length(written) @refusal)
+        if: again = 0
+            if: refusal = 0
+                return: Judge\said\line("reread" 0 "")
+            return: Judge\said\line("reread" refusal\code refusal\message)
+        rules :[4]int
+        k :size_t 0U
+        while: k < 4U
+            rules[k] := 0
+            k := k + 1U
+        if: Pair\arena_left_right_rules\equal(arena graph again @rules[0]) = 0
+            return: Judge\said\line("differs" 0 "")
+        return: Judge\said\line("equal" 0 "")
+end: Judge

@@ -1,0 +1,34 @@
+TextReply:
+    read:
+        x :@char
+        return: @char
+        same:
+            return: x
+
+TextReplyCheck:
+    import: @layout
+    turns :int 0
+    status :int 9
+    receive:
+        value :@char
+        take:
+            TextReplyCheck\status := 3
+    ---
+    return: int
+    run:
+        TextReplyCheck\turns += 1
+        if: TextReplyCheck\turns = 1
+            direct :@char TextReply\read\same("abc")
+            if: direct[1] != 'b'
+                return: 1
+            me :@KernelLmx Thread\ref_lmx\current()
+            post:
+                ask:
+                    me\TextReply\read\same("abc")
+                answer:
+                    TextReplyCheck\receive\take
+                undelivered:
+                    TextReplyCheck\status := 0
+        if: TextReplyCheck\status = 9 && TextReplyCheck\turns < 500
+            sys.endturn()
+        return: TextReplyCheck\status

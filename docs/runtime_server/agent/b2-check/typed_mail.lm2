@@ -1,0 +1,109 @@
+TypedTarget:
+    ordered:
+        first :int
+        second :int
+        return: int
+        take:
+            return: 10 * first + second
+    fraction:
+        x :double
+        return: double
+        add:
+            return: x + 0.25
+    toggle:
+        x :bool
+        return: bool
+        invert:
+            return: !x
+    text:
+        x :@char
+        return: int
+        second:
+            return: x[1]
+    array:
+        x :[]int
+        return: int
+        sum:
+            return: x[0] + x[2]
+    checked:
+        x :int
+        return: int
+        read:
+            throws: invalid
+            if: x < 0
+                throw: invalid(x, 17)
+            return: x
+
+TypedMail:
+    import: @layout
+    turns :int 0
+    results :int 0
+    integral:
+        value :int
+        expected :int
+        flag :int
+        take:
+            if: value = expected
+                TypedMail\results := TypedMail\results | flag
+    fractional:
+        value :double
+        take:
+            if: value = 0.75
+                TypedMail\results := TypedMail\results | 4
+    boolean:
+        value :bool
+        take:
+            if: value
+                TypedMail\results := TypedMail\results | 8
+    ---
+    return: int
+    run:
+        TypedMail\turns += 1
+        if: TypedMail\turns = 1
+            me :@KernelLmx Thread\ref_lmx\current()
+            flag :bool 0
+            xs :[]int [2 3 5]
+            post:
+                ask:
+                    me\TypedTarget\ordered\take(3, 7)
+                answer:
+                    TypedMail\integral\take(37, 1)
+            post:
+                ask:
+                    me\TypedTarget\ordered\take(second := 7, first := 3)
+                answer:
+                    TypedMail\integral\take(37, 2)
+            post:
+                ask:
+                    me\TypedTarget\fraction\add(0.5)
+                answer:
+                    TypedMail\fractional\take
+            post:
+                ask:
+                    me\TypedTarget\toggle\invert(flag)
+                answer:
+                    TypedMail\boolean\take
+            post:
+                ask:
+                    me\TypedTarget\text\second("abc")
+                answer:
+                    TypedMail\integral\take(98, 16)
+            post:
+                ask:
+                    me\TypedTarget\array\sum(xs)
+                answer:
+                    TypedMail\integral\take(7, 32)
+            post:
+                ask:
+                    me\TypedTarget\checked\read(-4)
+                catch:
+                    received :int
+                    reason :int
+                    invalid:
+                        if: received = -4 && reason = 17
+                            TypedMail\results := TypedMail\results | 64
+        if: TypedMail\results = 127
+            return: 0
+        if: TypedMail\turns < 500
+            sys.endturn()
+        return: 1 + TypedMail\results

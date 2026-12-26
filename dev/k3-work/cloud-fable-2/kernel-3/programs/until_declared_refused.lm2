@@ -1,0 +1,13 @@
+# A DECLARED NAME KEEPS ITS MEANING BEFORE `until:` TOO (html/LMX_semantics #transfer-labels: «For a loop with a postcondition the label is the head of the body … A declared name
+# keeps its meaning here too»): `outer` is a method, whatever its body holds, so the record is its call with the block handed to it, and the `until:` after it has no body to take
+UntilDeclaredRefused:
+    return: int
+    @: piece
+    outer:
+        piece()
+    run:
+        n :int 0
+        outer:
+            n += 1
+        until: n > 2
+        return: n

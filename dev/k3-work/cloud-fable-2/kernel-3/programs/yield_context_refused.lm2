@@ -1,0 +1,9 @@
+# A PRODUCER WITH A `context:` PLACE is refused by its words: such a place is reached by its address (FROM-OPUS, 26 December 12:51, condition 1)
+YieldContextRefused:
+    return: int
+    next:
+        context: x :int 5
+        yield: x
+        return: 9
+    run:
+        return: YieldContextRefused\next()

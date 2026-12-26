@@ -1,0 +1,15 @@
+# the measure beside cost_producer.lm2: the same 30 000 001 calls and the same sum, by a method that has no `yield`. Exit 1
+CostStep:
+    i :int
+    return: int
+    next:
+        return: i + 1
+CostPlain:
+    return: int
+    run:
+        sum :int 0
+        k :int 0
+        while: k < 30000001
+            sum := (sum + CostStep\next(k)) % 1000
+            k += 1
+        return: sum % 100

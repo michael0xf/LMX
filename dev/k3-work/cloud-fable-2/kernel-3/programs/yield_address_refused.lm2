@@ -1,0 +1,11 @@
+# A METHOD WITH `yield` THAT TAKES THE ADDRESS OF ONE OF ITS PLACES is refused by its words, wherever the address is taken: after the `yield` the place stands elsewhere, and a
+# write through the address taken before would go nowhere (FROM-OPUS, 26 December 12:49 and 12:51, condition 1)
+YieldAddressRefused:
+    return: int
+    next:
+        n :int 5
+        yield: n
+        p :@int @n
+        return: p@
+    run:
+        return: YieldAddressRefused\next()

@@ -1,0 +1,25 @@
+# A CALL OF THE PRODUCER MADE WHILE ITS ACTIVATION RUNS BEGINS ANOTHER (html/LMX_semantics #suspension). The outer activation has gone on from its `yield` and calls the method
+# again: that call is a new activation, which ends without a `yield`; the outer one then yields again, and the next call goes on in it. An activation that ends leaves nothing:
+# the call after it begins anew. 0, or the number of the first part that is wrong
+YieldDeep:
+    depth :int
+    return: int
+    next:
+        if: depth = 0
+            return: 5
+        yield: 1
+        inner :int YieldDeep\next(0)
+        yield: inner + 1
+        return: 9
+YieldRecursive:
+    return: int
+    run:
+        if: YieldDeep\next(1) != 1
+            return: 1
+        if: YieldDeep\next(7) != 6
+            return: 2
+        if: YieldDeep\next(7) != 9
+            return: 3
+        if: YieldDeep\next(0) != 5 || YieldDeep\next(1) != 1 || YieldDeep\next(0) != 6
+            return: 4
+        return: 0

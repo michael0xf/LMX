@@ -1,0 +1,8 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :[]int [2 7]
+        source :@ @a
+        v :@ source@[0]
+        return: v != 0

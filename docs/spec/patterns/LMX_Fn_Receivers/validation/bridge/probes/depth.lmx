@@ -1,0 +1,9 @@
+Input:
+    depth :int 0
+    return: int
+    read:
+        return: depth
+Probe:
+    return: int
+    run:
+        return: Input\read() = Input\read(0)

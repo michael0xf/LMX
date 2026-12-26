@@ -1,0 +1,9 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :[2]int [1 2]
+        b :[]int [1 2]
+        ta :lmx type(a)
+        tb :lmx type(b)
+        return: ta = tb

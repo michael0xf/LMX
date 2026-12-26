@@ -1,0 +1,10 @@
+A:
+    x :int 7
+    y :double 8.0
+Probe:
+    import: @layout
+    return: int
+    run:
+        a :lmx @A
+        sys.name(a[0]) := "other"
+        return: 1

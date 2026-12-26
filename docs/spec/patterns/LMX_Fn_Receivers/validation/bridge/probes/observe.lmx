@@ -1,0 +1,8 @@
+Sample:
+    value :int 7
+Use:
+    object :@
+Probe:
+    return: int
+    run:
+        return: satisfies(@Sample @Sample @Use)

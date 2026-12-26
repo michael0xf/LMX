@@ -1,0 +1,10 @@
+A:
+    x :int 7
+    y :double 8.0
+Probe:
+    return: int
+    run:
+        a :lmx @A
+        slot :lmx a[0]
+        name :[]char sys.name(slot)
+        return: (cast: (int) length(name))

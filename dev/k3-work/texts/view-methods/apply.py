@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER: a pointer to a Structure that holds methods (over 700447ced0, after ../nested-rows/apply.py and ../field-call/apply.py). Exact lines, each once.
+# apply.py KERNELFOLDER: a pointer to a Structure that holds methods (over kernel 221, 18faae8e54). Exact lines, each once.
 import sys
 D=sys.argv[1]+'/'
 def edit(f,pairs):

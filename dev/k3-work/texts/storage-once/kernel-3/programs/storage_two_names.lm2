@@ -1,0 +1,20 @@
+# one Array under two names in a loop: a store through one is read through the other, 1 2 4 8 16 and the 2 of the third turn
+Two:
+    a :@[]int
+    b :@[]int
+    return: int
+    run:
+        i :int 1
+        sum :int 1
+        while: i < 5
+            a[i] := b[i - 1] * 2
+            sum := sum + b[i]
+            i := i + 1
+        return: sum
+StorageTwoNames:
+    import: @layout
+    return: int
+    run:
+        xs :[]int [1 0 0 0 0]
+        return: Two\run(@xs, @xs) + xs[1]
+end: StorageTwoNames

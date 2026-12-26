@@ -1,0 +1,18 @@
+# a loop that makes no turn over a null place reads no address
+None:
+    a :@[]int
+    n :int
+    return: int
+    run:
+        i :int 0
+        sum :int 0
+        while: i < n
+            sum := sum + a[i]
+            i := i + 1
+        return: sum
+StorageNoTurnNull:
+    import: @layout
+    return: int
+    run:
+        return: None\run(0, 0) + 7
+end: StorageNoTurnNull

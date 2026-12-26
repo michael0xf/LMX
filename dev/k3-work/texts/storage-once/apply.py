@@ -180,14 +180,10 @@ edit('walk.lm2',[(r"""                Memory\address\free(state\call_from)
             return: int
             # `lm_base1 :@int 0`, then `if: a != 0` and the address: a loop that makes no turn may stand over a null pointer
             local:
-                arena :@KernelArena state\arena
-                pointer :@KernelLmx Builder\arena_type_count\pointers(arena element 1U 0)
-                if: pointer = 0
-                    return: 2
                 spelled_text :@LowerText LowerOut\to_ref_text\new()
                 if: spelled_text = 0
                     return: 2
-                spelled :int Walk\state_model_text_to_int\spelled(state pointer spelled_text)
+                spelled :int Walk\state_name_type_text_to_int_still\pointer_type(state name element spelled_text)
                 if: spelled != 0
                     LowerOut\text_to_int\release(spelled_text)
                     # a TYPE that the text cannot spell keeps its reads as they were
@@ -221,9 +217,17 @@ edit('walk.lm2',[(r"""                Memory\address\free(state\call_from)
         state_name_type_text_to_int_still:
             state :@WalkState
             name :@KernelLmx
-            pointer :@KernelLmx
+            element :@KernelLmx
             text :@LowerText
             return: int
+            # the TYPE of the address of an element: a pointer to an Array is that Array's record in C, one level. 0; what the speller answered; 1 where memory is short
+            pointer_type:
+                if: Walk\state_array_pointer_to_int\is(state element) != 0
+                    return: LowerOut\text_word_to_int\add(text "@@KernelLmx")
+                pointer :@KernelLmx Builder\arena_type_count\pointers(state\arena element 1U 0)
+                if: pointer = 0
+                    return: 1
+                return: Walk\state_model_text_to_int\spelled(state pointer text)
             # the address of the elements of the Array `name`: its local where a loop gave it one, else the read of its storage. 0; what the speller of the TYPE answered; 1 where memory is short
             address:
                 number :size_t Walk\state_name_to_size_t_still\number(state name)
@@ -231,33 +235,54 @@ edit('walk.lm2',[(r"""                Memory\address\free(state\call_from)
                     return: (cast: (int) (LowerOut\text_word_to_int\add(text "lm_base") != 0 || LowerOut\text_number_to_int\write(text number) != 0))
                 if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
                     return: 1
-                spelled :int Walk\state_model_text_to_int\spelled(state pointer text)
+                spelled :int pointer_type()
                 if: spelled != 0
                     return: spelled
                 return: (cast: (int) (LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage))") != 0))
         ---
         state_slot_indent_text_to_int:
 """),
-(r"""                    if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
+(r"""                    held_pointer :@KernelLmx Builder\arena_type_count\pointers(arena held_element 1U 0)
+                    if: held_pointer = 0
                         return: 2
-                    held_spelled :int Walk\state_model_text_to_int\spelled(state held_pointer text)
+                    if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
+                        return: 2
+                    held_spelled :int 0
+                    if: Walk\state_array_pointer_to_int\is(state held_element) != 0
+                        # a pointer to an Array is that Array's record in C: one level
+                        held_spelled := LowerOut\text_word_to_int\add(text "@@KernelLmx")
+                    else:
+                        held_spelled := Walk\state_model_text_to_int\spelled(state held_pointer text)
                     if: held_spelled = 1
                         return: 2
                     if: held_spelled != 0
                         return: Walk\state_form_to_int\note(state "an Array whose element TYPE the text route cannot spell" 0)
                     if: LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))") != 0
                         return: 2
-""",r"""                    held_spelled :int Walk\state_name_type_text_to_int_still\address(state base held_pointer text)
+""",r"""                    held_spelled :int Walk\state_name_type_text_to_int_still\address(state base held_element text)
                     if: held_spelled = 1
                         return: 2
                     if: held_spelled != 0
                         return: Walk\state_form_to_int\note(state "an Array whose element TYPE the text route cannot spell" 0)
 """),
-(r"""                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[(") != 0
-""",r"""                if: Walk\state_name_type_text_to_int_still\address(state base pointer text) != 0 || LowerOut\text_word_to_int\add(text "[(") != 0
+(r"""                pointer :@KernelLmx Builder\arena_type_count\pointers(arena element 1U 0)
+                if: pointer = 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(text "((cast: (") != 0
+                    return: 2
+                pointer_spelled :int 0
+                if: Walk\state_array_pointer_to_int\is(state element) != 0
+                    pointer_spelled := LowerOut\text_word_to_int\add(text "@@KernelLmx")
+                else:
+                    pointer_spelled := Walk\state_model_text_to_int\spelled(state pointer text)
+                if: pointer_spelled != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[(") != 0
+""",r"""                if: Walk\state_name_type_text_to_int_still\address(state base element text) != 0 || LowerOut\text_word_to_int\add(text "[(") != 0
 """),
-(r"""                    if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state whole_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text deep_base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0
-""",r"""                    if: Walk\state_name_type_text_to_int_still\address(state deep_base whole_pointer text) != 0 || LowerOut\text_word_to_int\add(text "[") != 0
+(r"""                    whole_pointer :@KernelLmx Builder\arena_type_count\pointers(arena whole_element 1U 0)
+                    if: whole_pointer = 0
+                        return: 2
+                    if: LowerOut\text_word_to_int\add(text "((cast: (") != 0 || Walk\state_model_text_to_int\spelled(state whole_pointer text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0 || LowerOut\text_name_to_int\add(text deep_base) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0
+""",r"""                    if: Walk\state_name_type_text_to_int_still\address(state deep_base whole_element text) != 0 || LowerOut\text_word_to_int\add(text "[") != 0
 """),
 (r"""                    LowerOut\text_count_to_int\spaces(text indent)
                     LowerOut\text_lmx_to_int\add(text name)
@@ -280,6 +305,8 @@ edit('walk.lm2',[(r"""                Memory\address\free(state\call_from)
                         if: outcome != 0
                             return: outcome
                         at := at + 1U
+                    if: said = Builder\cells\word_while
+                        return: Walk\state_region_from_indent_text_to_int_label\ended(state body 1U indent + 4U text)
                     return: 0
 """,r"""                        outcome :int Walk\state_slot_indent_text_to_int_piece\statement(state inner + at indent + 4U text)
                         if: outcome != 0
@@ -287,5 +314,6 @@ edit('walk.lm2',[(r"""                Memory\address\free(state\call_from)
                         at := at + 1U
                     if: said = Builder\cells\word_while
                         Walk\state_slot_indent_text_to_int_still\closed(state slot 0U 0)
+                        return: Walk\state_region_from_indent_text_to_int_label\ended(state body 1U indent + 4U text)
                     return: 0
 """)])

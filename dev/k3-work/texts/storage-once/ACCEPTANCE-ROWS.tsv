@@ -1,0 +1,6 @@
+storage_two_names	../programs/storage_two_names.lm2	StorageTwoNames\run	33	one Array under two names in a loop: a store through one is read through the other, 1 2 4 8 16 and the 2 of the third turn
+storage_resized_inside	../programs/storage_resized_inside.lm2	StorageResizedInside\run	45	a loop that resizes its Array takes no address before it: 0 + 1 + ... + 9
+storage_longer_between	../programs/storage_longer_between.lm2	StorageLongerBetween\run	36	an Array assigned a longer one between two loops: each loop takes its own address, 6 + 30
+storage_name_given_another	../programs/storage_name_given_another.lm2	StorageNameGivenAnother\run	31	a place for an Array is given another one inside the loop: 1, then 10 and 20
+storage_nested	../programs/storage_nested.lm2	StorageNested\run	90	nested loops over an Array of two axes and a vector: 1*1 + 2*2 + 3*3 + 4*1 + 5*2 + 6*3 = 46, and the stores 44
+storage_no_turn_null	../programs/storage_no_turn_null.lm2	StorageNoTurnNull\run	7	a loop that makes no turn over a null place reads no address

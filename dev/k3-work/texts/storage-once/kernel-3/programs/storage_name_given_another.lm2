@@ -1,0 +1,21 @@
+# a place for an Array is given another one inside the loop: 1, then 10 and 20
+Swap:
+    a :@[]int
+    b :@[]int
+    return: int
+    run:
+        i :int 0
+        sum :int 0
+        while: i < 3
+            sum := sum + a[i]
+            a := b
+            i := i + 1
+        return: sum
+StorageNameGivenAnother:
+    import: @layout
+    return: int
+    run:
+        xs :[]int [1 2 3]
+        ys :[]int [5 10 20]
+        return: Swap\run(@xs, @ys)
+end: StorageNameGivenAnother

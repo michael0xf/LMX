@@ -22,4 +22,8 @@ The question of case 2 is asked of the outermost loop first, so nested loops tak
 
 **Measure.** The six pairs of `cloud-sonnet-3`, before and after, on one machine.
 
-**State, 26 December, 17:15.** Case 2 is written; case 1 is not. Two generations build. One run on a busy Mac, clang -O2, before and after, the answers the same: the merge sort 2.58 s and 1.53, the sieve 2.55 and 2.28. In the sieve the outermost loop is not taken, for the TYPE of a local declared in the loop (`m :size_t p * p`) is not found from before it. The matrix is not measured yet. Not proved: generations by the usual script, the rows named above.
+**State, 26 December, 18:40.** Case 2 is written and lies over the join of 224 (34ffc4039) after `../field-read`, `../path-read`, `../pointer-index`, which lie there as they were; case 1 is not written. Six rows of its own are right, with fifteen of the three parts, by the second generation over the join. In the loop that calls `sys.resize`, and in the one that gives the name another Array, no address is taken before it.
+
+One run on a busy Mac, clang -O2, the answers the same: the merge sort 2.58 s before (over 223) and 1.56 (over the join), the sieve 2.55 and 2.30, the matrix 7.16 and 7.04, which is no gain: its price is the count for `running`. In the sieve the outermost loop is not taken, for the TYPE of a local declared in the loop (`m :size_t p * p`) is not found from before it.
+
+Not proved yet: the generations over the join (in the queue), the neighbours.

@@ -27,3 +27,9 @@ Next: `S\xs[i]`, `(S\xs)[i]` and `p\xs[i]` as places.
 ## Step 2 (26 December): the interpreter
 
 Asked the same programs, it had one fault: a store into the owner's Array by a method called from outside went into the graph for good, where a number's does not. An Array was left out of the working places that a call takes at its entry (`started`), and of the list of names behind it, for its name in the text is `xs[`. Both mended: twelve programs, all right (interpreter_array_places). It reads and stores `Box\xs[i]`, `(Box\xs)[i]`, `p\xs[i]` and `(\xs)[i]` as it stands; the compiled road does not yet.
+
+## Step 3 (26 December): the elements by a path, compiled
+
+`S\xs[i]`, `(S\xs)[i]`, `p\xs[i]`, `(p\xs)[i]`, `(\xs)[i]`: one method (`state_slot_text_to_int_array\element`), asked for every node before its other writings; the header is read in the slot of the field, `((cast: (@T) ((cast: (@KernelLmx) read(S, k, ..)))\storage))[i]`, and the same text is read, stored into and addressed. Eight rows, all right by a kernel of one step. Kernel 221 wrote C that does not build for four of them.
+By words: an Array of several axes that is a field; an index of more than one number.
+Open: a method called from outside copies the owner's Array at each call, also where nothing writes it. For a large table that is read only this is dear (the rule of 10 %): to be left out where no text of the owner writes the Array or takes its address.

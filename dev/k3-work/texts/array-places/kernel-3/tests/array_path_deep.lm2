@@ -1,0 +1,19 @@
+# an Array of double in a Structure inside another
+ArrayPathDeep:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        deep:
+            ys :[2]double [0.5 1.5]
+        graph:
+            return: int
+            set:
+                (\xs)[1] := 7
+                return: (\xs)[1]
+        ---
+    return: int
+    run:
+        Box\deep\ys[1] := 2.5
+        return: (cast: (int) (Box\deep\ys[1] * 2.0))
+end: ArrayPathDeep

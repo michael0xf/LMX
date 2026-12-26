@@ -55,7 +55,12 @@ lay("graph_transfer.lm2", """        source_destination_graph_eternal_roots:
                 at :size_t 0U
                 while: at < length(sources)
                     each :@KernelLmx (cast: (@KernelLmx) list[at])
-                    if: Records\\value\\type_of((cast: (@byte) each)) != Types\\arena_to_ref_lmx\\structure(source_arena)
+                    # a Structure by the family of its TYPE, as the copy of a graph takes it (context_value)
+                    of_each :@KernelLmx 0
+                    held_by :@KernelArena GraphTransfer\\arena_address\\find(source_arena (cast: (@byte) each))
+                    if: held_by != 0
+                        of_each := GraphTransfer\\owner_value\\description(held_by (cast: (@byte) each))
+                    if: of_each = 0 || ((cast: (@KernelTypeFields) of_each\\storage))\\family != Types\\arena_to_ref_lmx\\structure(source_arena)
                         why@ := 3
                         return: 0
                     room := room + length(each)

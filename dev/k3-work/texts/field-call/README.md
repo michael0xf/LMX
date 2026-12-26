@@ -106,3 +106,7 @@ RP34, the whole table on macOS (generations equal): 1167 of 1169, the 24 rows of
 - refused_rows_c: the look at a group's fields changed the walk's count of the methods of a name (`state\named`), and a call of a name that nobody declares went on with no method. The count is given back.
 - parser_random: «a nearer method shadows the place of an owner» was too wide: a group that has a method of the place's name does not read the place, but must hand it on to those it calls. Taken back; the cause is mended where it lies, in what a group NEEDS: the name of its own method is a declaration, and a name behind `c.` (`c.sqrt`) is no name of LMX.
 The whole table again: RP35.
+
+## Proof RP35 (26 December, 02:43): the whole table on macOS over 220 (700447ced0), nested-rows and field-call
+
+Generations equal. **1169 of 1169**: the 1145 rows of 220 and the 24 of this part. The kernel's own C differs from that of plain 220's tool in 26 lines: `L1EmitExpr\push\body` and `\push_operation\body` lose the hidden formal `lm_body` that they never read. Linux: not run.

@@ -163,11 +163,11 @@ TreeShare:
             if: c.strcmp(op "fsPlaces") = 0
                 return: places\list(s mask @rules)
             need :int 0
-            if: c.strcmp(op "fsList") = 0
+            if: c.strcmp(op "fsList") = 0 || c.strcmp(op "fsStat") = 0
                 need := 1
             if: c.strcmp(op "fsRead") = 0
                 need := 2
-            if: c.strcmp(op "fsWrite") = 0 || c.strcmp(op "fsRename") = 0 || c.strcmp(op "fsMkdir") = 0 || c.strcmp(op "fsDelete") = 0
+            if: c.strcmp(op "fsCheck") = 0 || c.strcmp(op "fsWrite") = 0 || c.strcmp(op "fsRename") = 0 || c.strcmp(op "fsMkdir") = 0 || c.strcmp(op "fsDelete") = 0
                 need := 4
             if: c.strcmp(op "termOpen") = 0 || c.strcmp(op "termPoll") = 0 || c.strcmp(op "termClose") = 0
                 need := 8

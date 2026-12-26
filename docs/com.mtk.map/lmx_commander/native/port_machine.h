@@ -212,10 +212,11 @@ static void nm_forgot(void) {
 static int nm_finished(cJSON *r,long long next,int done) {
     if (!nm_ok(r) || cJSON_GetNumberValue(cJSON_GetObjectItemCaseSensitive(r,"next"))!=(double)next ||
         !!cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(r,"done"))!=done) return 0;
-    if (done && nm_plan.op==4) {
+    if (done && (nm_plan.op==4 || nm_plan.op==6)) {
         char *version=nm_string(r,"version");
         if (!version || strlen(version)!=32) return 0;
-        strcpy(nm_edited.version,version);
+        if (nm_plan.op==6) strcpy(nm_plan.dst.version,version);
+        else strcpy(nm_edited.version,version);
     }
     return 1;
 }

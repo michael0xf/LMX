@@ -86,13 +86,15 @@ static int nm_directory(const char *path) {
 static int nm_identity(const CmdFsStat *a,const CmdFsStat *b) {
     return a->st_dev==b->st_dev && a->st_ino==b->st_ino;
 }
+static int nm_equal(const CmdFsStat *a,const CmdFsStat *b) {
+    return nm_identity(a,b) && a->st_size==b->st_size &&
+           a->st_mtim.tv_sec==b->st_mtim.tv_sec && a->st_mtim.tv_nsec==b->st_mtim.tv_nsec &&
+           a->st_ctim.tv_sec==b->st_ctim.tv_sec && a->st_ctim.tv_nsec==b->st_ctim.tv_nsec;
+}
 static int nm_unchanged(void) {
     NmFile *f=&nm_file;
-    CmdFsStat now,*a=&f->stamp;
-    return f->upload && f->fd>=0 && !fstat(f->fd,&now) &&
-           nm_identity(a,&now) && now.st_size==a->st_size &&
-           now.st_mtim.tv_sec==a->st_mtim.tv_sec && now.st_mtim.tv_nsec==a->st_mtim.tv_nsec &&
-           now.st_ctim.tv_sec==a->st_ctim.tv_sec && now.st_ctim.tv_nsec==a->st_ctim.tv_nsec;
+    CmdFsStat now;
+    return f->upload && f->fd>=0 && !fstat(f->fd,&now) && nm_equal(&f->stamp,&now);
 }
 static int nm_named(int dir,const char *name,int fd) {
     CmdFsStat opened,named;
@@ -217,6 +219,16 @@ static int nm_append(long long offset,const char *hex) {
     f->received+=(long long)done;
     return 1;
 }
+static CmdFsStat nm_receipt;
+static int nm_recorded;
+static int nm_verified(const char *path) {
+    CmdFsStat check;
+    int ok=nm_recorded && nm_parent(path) &&
+           !fstatat(nm_file.dir,nm_file.leaf,&check,AT_SYMLINK_NOFOLLOW) &&
+           nm_equal(&nm_receipt,&check);
+    nm_abandon();
+    return ok;
+}
 static int nm_publish(void) {
     NmFile *f=&nm_file;
     CmdFsStat st;
@@ -225,6 +237,12 @@ static int nm_publish(void) {
         nc_rename_exclusive(f->dir,f->part,f->dir,f->leaf)) return 0;
     if (f->preview) nm_view.published=1;
     f->part[0]=0;
+    /* Windows finalizes the write time on close. Bind the receipt to the
+       published name and the file we actually wrote. */
+    close(f->fd);
+    f->fd=-1;
+    nm_recorded=!fstatat(f->dir,f->leaf,&nm_receipt,AT_SYMLINK_NOFOLLOW) &&
+                nm_identity(&st,&nm_receipt) && nm_receipt.st_size==f->received;
     nm_abandon();
     return 1;
 }

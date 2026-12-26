@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:291: «A computed string is used in the same way, and its expression runs once»
+Count:
+    n :int 0
+    return: @char
+    plus:
+        Count\n += 1
+        return: "+"
+Probe:
+    return: int
+    run:
+        a :int sys.priority("+")
+        b :int sys.priority(Count\plus())
+        if: a != b
+            return: 1
+        if: Count\n != 1
+            return: 2
+        return: 0

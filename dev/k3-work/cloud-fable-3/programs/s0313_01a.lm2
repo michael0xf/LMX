@@ -1,0 +1,14 @@
+# LMX_semantics.en.md:313: «(1; 2) and the body of f(1; 2) each contain two unnamed one-element Structures»
+F(1; 2)
+P: (1; 2)
+One(1, 2)
+Probe:
+    return: int
+    run:
+        if: length(@F) != 2
+            return: 1
+        if: length(@P) != 1
+            return: 2
+        if: length(@One) != 2
+            return: 3
+        return: 0

@@ -94,6 +94,24 @@ rule_s0247_03a	../programs/rules/s0247_03a.lm2	Probe\run	0	LMX_semantics.en.md:2
 rule_s0247_03a_interpreted	../programs/rules/s0247_03a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0247_03b	../programs/rules/s0247_03b.lm2	Probe\run	0	LMX_semantics.en.md:247: the result is converted separately to the receiving place’s type
 rule_s0247_03b_interpreted	../programs/rules/s0247_03b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0256_02a	../programs/rules/s0256_02a.lm2	Probe\run	0	LMX_semantics.en.md:256: Storage can grow by adding regions without moving existing records. Array element storage may be resized separately from its stable descriptor.
+rule_s0256_02a_interpreted	../programs/rules/s0256_02a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0265_01a	../programs/rules/s0265_01a.lm2	Probe\run	0	LMX_semantics.en.md:265: `f(1)` records Structure f containing one atom, 1. The record is not marked as a call or declaration: its use depends on its semantic role.
+rule_s0265_01a_interpreted	../programs/rules/s0265_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0275_03a	../programs/rules/s0275_03a.lm2	Probe\run	0	LMX_semantics.en.md:275: Case and Unicode bytes are preserved. … The token `` `a+b` `` is one five-byte name.
+rule_s0275_03a_interpreted	../programs/rules/s0275_03a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0298_01a	../programs/rules/s0298_01a.lm2	Probe\run	0	LMX_semantics.en.md:298: A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`.
+rule_s0298_01a_interpreted	../programs/rules/s0298_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0300_02b	../programs/rules/s0300_02b.lm2	Probe\run	0	LMX_semantics.en.md:300: Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
+rule_s0300_02b_interpreted	../programs/rules/s0300_02b_interpreted.lm2	-	0	the same in the interpreter
+rule_s0304_01a	../programs/rules/s0304_01a.lm2	Probe\run	0	LMX_semantics.en.md:304: Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures.
+rule_s0304_01a_interpreted	../programs/rules/s0304_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0313_01a	../programs/rules/s0313_01a.lm2	Probe\run	0	LMX_semantics.en.md:313: `(1; 2)` and the body of `f(1; 2)` each contain two unnamed one-element Structures.
+rule_s0313_01a_interpreted	../programs/rules/s0313_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0320_01a	../programs/rules/s0320_01a.lm2	Probe\run	0	LMX_semantics.en.md:320: Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain…
+rule_s0320_01a_interpreted	../programs/rules/s0320_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0322_01a	../programs/rules/s0322_01a.lm2	Probe\run	0	LMX_semantics.en.md:322: Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes worki…
+rule_s0322_01a_interpreted	../programs/rules/s0322_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1940_01a	../programs/rules/s1940_01a.lm2	Probe\run	0	LMX_semantics.en.md:1940: A reference to a Structure also differs from a reference to the cell that stores that reference.
 rule_s1940_01a_interpreted	../programs/rules/s1940_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s1942_01a	../programs/rules/s1942_01a.lm2	Probe\run	0	LMX_semantics.en.md:1942: Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`.

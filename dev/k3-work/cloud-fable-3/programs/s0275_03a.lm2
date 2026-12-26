@@ -1,0 +1,17 @@
+# LMX_semantics.en.md:275: «Case and Unicode bytes are preserved. Backticks that shield a token are part of its name ... The token `a+b` is one five-byte name.»
+S:
+    a :int 1
+    A :int 2
+    `a` :int 3
+    `a+b` :int 4
+Probe:
+    return: int
+    run:
+        w :[]char sys.name(`a+b`)
+        if: S\a != 1 || S\A != 2
+            return: 1
+        if: S\`a` != 3 || S\`a+b` != 4
+            return: 2
+        if: length(w) != 5
+            return: 3
+        return: 0

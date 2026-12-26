@@ -1,0 +1,7 @@
+# LMX_semantics.en.md:298, the neighbour: «there is no intermediate int field»: the path S\int\x names no field of a single declaration, a refusal is due
+S:
+    x :int 10
+Probe:
+    return: int
+    run:
+        return: S\int\x

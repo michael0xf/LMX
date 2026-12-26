@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:304 with :300, the neighbour: two const blocks at one level, the second selected by its occurrence
+K:
+    const: n :int 3
+    const:
+        m :int 4
+Probe:
+    return: int
+    run:
+        if: K\(0)const\n != 3
+            return: 1
+        if: K\(1)const\m != 4
+            return: 2
+        return: 0

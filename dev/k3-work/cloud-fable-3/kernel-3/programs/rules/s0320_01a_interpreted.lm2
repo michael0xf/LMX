@@ -1,0 +1,39 @@
+# LMX_semantics.en.md:320: «S\count selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer
+# type and stored address remain distinguishable from the address of the pointer variable.»
+S:
+    count :int 7
+    p :@int 0
+Probe:
+    return: int
+    run:
+        if: S\count != 7 || S\p != 0
+            return: 1
+        S\p := @(S\count)
+        if: S\p != @(S\count) || (S\p)@ != 7
+            return: 2
+        if: (cast: (@) @(S\p)) = (cast: (@) S\p)
+            return: 3
+        return: 0
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+RuleDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RuleDriver\result := value
+    ---
+    return: int
+    start:
+        RuleDriver\turns += 1
+        if: RuleDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    RuleDriver\receive\put
+        if: RuleDriver\turns < 20 && RuleDriver\result = 126
+            sys.endturn()
+        return: RuleDriver\result
+RuleDriver\start()

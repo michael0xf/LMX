@@ -1,0 +1,11 @@
+# LMX_semantics.en.md:298: «A single S: x :int 10 stores the named record {int 10} directly under S; the value path is S\x»
+S:
+    x :int 10
+Probe:
+    return: int
+    run:
+        if: S\x != 10
+            return: 1
+        if: length(@S) != 1
+            return: 2
+        return: 0

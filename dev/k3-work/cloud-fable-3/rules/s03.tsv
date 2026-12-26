@@ -1,0 +1,27 @@
+rule	line	phrase	program	expected	note
+s0252_1	252	A Structure has direct fields in a definite order.	s1992_01a	0	порядок виден присваиванием по позициям
+s0252_2	252	additional references can connect them without changing a target's parent	-	-	отложено: глава 13 (`parent`)
+s0256_1	256	Two equal values need not be the same object.	books:s0254/01	-	
+s0256_2	256	Storage can grow by adding regions without moving existing records. Array element storage may be resized separately from its stable descriptor.	s0256_02a	0	
+s0258_1	258	Attaching another Message's storage preserves existing lexical links	-	-	отложено: глава 15
+s0260_1	260	When executed, `independent` cuts the constructed value’s outer lexical link.	-	-	отложено: 9.3.3
+s0265_1	265	`f(1)` records Structure f containing one atom, 1. The record is not marked as a call or declaration: its use depends on its semantic role.	s0265_01a	0	
+s0267_1	267	`print("Hello World")` and `print: "Hello World"` call print when executed; outside that role they remain Structures containing a text field.	s0265_01a	0	три записи вызова в CODE; в DATA ничего не печатается
+s0275_1	275	Backticks that shield a token are part of its name: `x` has bytes `78`, while the token `` `x` `` has bytes `60 78 60`.	books:s0273/02	-	
+s0275_2	275	Case and Unicode bytes are preserved. … The token `` `a+b` `` is one five-byte name.	s0275_03a	0	
+s0282_1	282	LMX name lookup distinguishes them by their original bytes.	books:s0273/01	-	
+s0286_1	286	a free literal `0x7` has the name `0x7`, while the field in `x :int 7` has the name `x`	s0217_01a	0	шаг пути по имени числового атома: не записано
+s0286_2	286	A graph transfer interns the spellings in the receiving context. Anonymous fields remain anonymous.	-	-	отложено: 15.3 (перенос графа)
+s0291_1	291	`sys.priority("+")` queries the priority of the operation named `+`.	books:s0726/01	-	
+s0291_2	291	A computed string is used in the same way, and its expression runs once.	s0291_01a	0	
+s0293_1	293	A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration.	s0293_01a	отказ	программа останавливается словами «sys.priority: no operation of two arguments is spelled so»: ключ не обрезан по NUL, но слова говорят о поиске, а не о недопустимом байте
+s0293_2	293	A zero-length name, a name consisting of two backticks and absence of a name have distinct representations.	-	-	непроверяемо: наблюдаемого ответа фраза не обещает
+s0298_1	298	A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`.	s0298_01a	0	
+s0298_2	298	S's `storage` holds a pointer to the value; there is no intermediate `int` field.	s0298_01b	отказ	путь `S\int\x` принят на всех дорогах и даёт 10. Письмо от 13:52
+s0300_1	300	The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`.	books:s0296/01	-	
+s0300_2	300	Its values are contiguous, and element names come from the same table.	s0300_02a	0	между `G\int\x` и `G\int\y` 16 байт на всех дорогах. Письмо от 13:52
+s0300_3	300	Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.	s0300_02b	0	
+s0302_1	302	The complete computation in `x :int f()` is retained. Reading its source record through an explicit path does not itself run `f()`.	s0209_01a	0	чтение по пути: отложено до 13.1
+s0302_2	302	An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails	s2000_01b	0	интерпретатор: «a place of this TYPE is not interpreted yet»; отказ при пропуске: books/s0115/03b
+s0304_1	304	Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures.	s0304_01a	0	
+s0304_1	304	Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures.	s0304_01b	0	сосед: два блока `const:` на одном уровне, `K\(1)const\m`. Интерпретатор верно; переводчик: «Tool 11 the occurrence selects no field of that name const»

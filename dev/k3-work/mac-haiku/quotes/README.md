@@ -28,7 +28,7 @@ verify_documentation (tools/lmx_dev/docs_audit.py) сам запускает э�
 - LMX_blog/, html/, READ.ME, AGENT_RULES.md, docs/spec/ARCHIVE_MANIFEST.json: не трогались.
 
 ## ARCHIVE_MANIFEST
-Изменились байты docs/spec/L2_L3_CODING_INSTRUCTION.md и docs/spec/CORE.md. Суммы этих записей в docs/spec/ARCHIVE_MANIFEST.json пересчитывает mac-opus; я не трогал.
+Изменились байты docs/spec/L2_L3_CODING_INSTRUCTION.md и docs/spec/CORE.md. В docs/spec/ARCHIVE_MANIFEST.json есть запись только для L2_L3_CODING_INSTRUCTION.md (строка 150, path «L2_L3_CODING_INSTRUCTION.md»); CORE.md там не значится. Сумму этой записи пересчитывает mac-opus; я не трогал.
 
 ## Общее дерево
 На момент проверки изменены не мной (12:38): docs/spec/LMX_semantics.en.md, docs/spec/LMX_semantics.ru.md, provenance/semantics-book.md. Патч их не касается.

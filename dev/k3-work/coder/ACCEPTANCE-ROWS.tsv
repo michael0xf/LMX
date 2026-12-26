@@ -123,3 +123,6 @@ array_default_omitted	../programs/array_default_omitted.lm2	Probe\run	11	an omit
 return_group_refused	../programs/return_group_refused.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	a group is no number result
 address_of_method_group	../programs/address_of_method_group.lm2	Probe\run	0	`@X` of a Structure with a result and a method
 address_of_group_with_method	../programs/address_of_group_with_method.lm2	Probe\run	0	`@X` of a Structure with a method
+model_result_null	../programs/model_result_null.lm2	Probe\run	refused:15 a pointer to a Structure that declares a result and holds a method is not written yet	`:@Calc 0` refused by words
+model_result_init	../programs/model_result_init.lm2	Probe\run	refused:15 a local that points to a Structure of the source	`:@Calc @Calc` refused by words
+model_result_input	../programs/model_result_input.lm2	Probe\run	refused:15 an input of the group has no TYPE text for the header of its functions	an input `:@Calc` refused by words

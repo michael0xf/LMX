@@ -1,0 +1,15 @@
+# root_owner_read.lm2 (coder, 26 December 2026): a method sees a root place assigned after start (plan 33)
+q :int 5
+m:
+    return: int
+    get:
+        return: q
+Probe:
+    return: int
+    run:
+        if: x != 5 || y != 9
+            return: 1
+        return: 0
+x :int m\get()
+q := 9
+y :int m\get()

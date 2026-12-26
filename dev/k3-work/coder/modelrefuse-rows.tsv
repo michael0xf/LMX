@@ -1,0 +1,3 @@
+model_result_null	../programs/model_result_null.lm2	Probe\run	refused:15 a pointer to a Structure that declares a result and holds a method is not written yet	`:@Calc 0` refused by words
+model_result_init	../programs/model_result_init.lm2	Probe\run	refused:15 a local that points to a Structure of the source	`:@Calc @Calc` refused by words
+model_result_input	../programs/model_result_input.lm2	Probe\run	refused:15 an input of the group has no TYPE text for the header of its functions	an input `:@Calc` refused by words

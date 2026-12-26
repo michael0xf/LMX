@@ -1,0 +1,15 @@
+# root_owner_write.lm2 (coder, 26 December 2026): a method writes a root place and the root sees it (plan 33)
+q :int 5
+m:
+    return: int
+    put:
+        q := 7
+        return: 0
+Probe:
+    return: int
+    run:
+        if: q != 7 || s != 7
+            return: 1
+        return: 0
+r :int m\put()
+s :int q

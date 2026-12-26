@@ -1,0 +1,6 @@
+Probe:
+    value :int 4
+    return: int
+    run:
+        value :int 9
+        return: (0)value * 10 + \value

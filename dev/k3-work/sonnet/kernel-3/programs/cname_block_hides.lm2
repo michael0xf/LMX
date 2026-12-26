@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        r :int 0
+        ---
+            r :int 7
+            if: r != 7
+                return: 1
+        return: r

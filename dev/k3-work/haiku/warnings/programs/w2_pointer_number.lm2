@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        n :int 0
+        p :@int n
+        return: 0
+Probe\run()

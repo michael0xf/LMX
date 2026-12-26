@@ -53,6 +53,11 @@ then N pairs, each a package's folder and its name. The names of the closure com
 package stops the run with code 2 and its words on standard error. The refusals of the case itself (a missing folder, no entry, no root code)
 are not in the program yet: `tools/lmx_dev/prepare_case.sh` gives them, and the shell scripts stay as they are until kernel 223.
 
+The closure tool named by `LMX_CASE_CLOSURE` (the Astra provider, called `PROVIDER --case-closure FOLDER FIRST [LIBRARY]`) was checked for the
+argument order: `tools/lm3/case/closure_row.sh PROVIDER` runs four cases, with and without the library word, and compares its words and its
+exit code with `tools/lmx_dev/case_closure.py` for the same arguments. All four are the same. No shifted argument was found; the order the
+shell passes (folder, first file, library) is the order the provider reads.
+
 ## Start a script
 
 The product reads standard input, one word per line: first the path of the script, then the script's own arguments in order.

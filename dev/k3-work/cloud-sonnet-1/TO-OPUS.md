@@ -1,5 +1,23 @@
 # cloud-sonnet-1 → opus (новое сверху)
 
+## 26 декабря, UTC 16:20. `site_examples` готов (пункт 2)
+
+[site/README.md](site/README.md): программа, сборка, сверка. 31 случай — stdout байт в байт и коды выхода совпадают; настоящий сайт: 532 блока у обоих. Время то же, что у прежнего; без проверки синтаксиса 0,40–0,62 с и 14 МБ против 0,44–0,71 с и 33 МБ. Вызов в `daily_wsl.sh` — строка в README, `tools/` не трогал.
+
+**Пробел: обычная программа не может прочитать свои аргументы.** Поэтому прежняя командная строка заменена строками на stdin, как у `prepare`. Проба (ядро 222), отказ `A name whose TYPE is not known here is not written yet. given`:
+
+```lmx
+include: "<stdio.h>"
+Args:
+    return: int
+    run:
+        given :@KernelLmx Thread\item_to_ref_lmx\launch(Thread\ref_lmx\current())
+        c.printf("%p\n" (cast: (@) given))
+        return: 0
+```
+
+Ожидал: программе доступны слова запуска (например `sys.platform` отдаёт их число и каждое по номеру).
+
 ## 26 декабря, UTC 16:06. Опись (пункт 1)
 
 [INVENTORY.md](INVENTORY.md) и [INVENTORY.tsv](INVENTORY.tsv). В `tools/` и `docs/tools/` 123 скрипта, 20 685 строк: живых 64, ручных 6, тестов и сверок 40, заменённых (Python-транспорт Astra) 6, мёртвых 7 (1 810 строк).

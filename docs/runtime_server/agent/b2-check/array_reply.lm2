@@ -1,0 +1,56 @@
+ArrayReply:
+    read:
+        x :@char
+        return: []char
+        copy:
+            data :[3]char
+            data[0] := x[0]
+            data[1] := x[1]
+            data[2] := x[2]
+            return: data
+
+ArrayReplyCheck:
+    import: @layout
+    turns :int 0
+    answers :int 0
+    refused :int 0
+    receive:
+        value :[]char
+        flag :int
+        take:
+            if: length(value) = 3U && value[0] = 'a' && value[1] = 'b' && value[2] = 'c'
+                ArrayReplyCheck\answers := ArrayReplyCheck\answers | flag
+    ---
+    return: int
+    run:
+        ArrayReplyCheck\turns += 1
+        if: ArrayReplyCheck\turns = 1
+            direct :[]char ArrayReply\read\copy("abc")
+            if: length(direct) != 3U || direct[0] != 'a' || direct[1] != 'b' || direct[2] != 'c'
+                return: 1
+            me :@KernelLmx Thread\ref_lmx\current()
+            other :@ sys.thread(@ArrayReply)
+            if: other = 0
+                return: 4
+            post:
+                ask:
+                    me\ArrayReply\read\copy("abc")
+                answer:
+                    ArrayReplyCheck\receive\take(1)
+                undelivered:
+                    ArrayReplyCheck\refused := ArrayReplyCheck\refused | 1
+            post:
+                ask:
+                    other\read\copy("abc")
+                answer:
+                    ArrayReplyCheck\receive\take(2)
+                undelivered:
+                    ArrayReplyCheck\refused := ArrayReplyCheck\refused | 2
+        if: ArrayReplyCheck\answers = 3
+            return: 0
+        if: ArrayReplyCheck\refused = 3
+            return: 2
+        if: ArrayReplyCheck\turns < 500
+            Platform\ms\milliseconds(1U)
+            sys.endturn()
+        return: 9

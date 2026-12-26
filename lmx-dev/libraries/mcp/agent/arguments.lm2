@@ -1,0 +1,149 @@
+include: "<cJSON.h>"
+include: "<float.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Validate data against the method's own input list before invoking it.
+# Success returns an owned array in declaration order. A refusal is an
+# owned object with an error string. Neither result borrows from the request.
+AgentArguments:
+    issue:
+        partial :@c.cJSON
+        format :@char
+        name :@char
+        kind :@char
+        return: @c.cJSON
+        refuse:
+            c.cJSON_Delete(partial)
+            text :[2048]char
+            size :int c.snprintf(@text[0] 2048U format name kind)
+            result :@c.cJSON c.cJSON_CreateObject()
+            if: size < 0 || size >= 2048
+                c.cJSON_AddStringToObject(result "error" "Argument name too long")
+            else:
+                c.cJSON_AddStringToObject(result "error" @text[0])
+            return: result
+    scalar:
+        kind :@char
+        input :@c.cJSON
+        return: @c.cJSON
+        read:
+            if: c.strcmp(kind "[]char") = 0 || c.strcmp(kind "@char") = 0
+                if: c.cJSON_IsString(input) && c.strlen(input\valuestring) <= 4096U
+                    return: c.cJSON_CreateString(input\valuestring)
+                return: 0
+            if: c.strcmp(kind "bool") = 0
+                if: c.cJSON_IsBool(input)
+                    return: c.cJSON_CreateBool(c.cJSON_IsTrue(input))
+                return: 0
+            # The wire codec keeps decimals, exponents and long integer
+            # tokens as Raw. Never round them into the integer domain.
+            if: c.strcmp(kind "int") = 0
+                if: c.cJSON_IsNumber(input) && input\valuedouble = (cast: (double) input\valueint)
+                    return: c.cJSON_CreateNumber(input\valuedouble)
+                return: 0
+            if: c.strcmp(kind "uint") = 0
+                if: c.cJSON_IsNumber(input) && input\valuedouble >= 0.0 && input\valuedouble <= 4294967295.0
+                    if: input\valuedouble = (cast: (double) (cast: (uint) input\valuedouble))
+                        return: c.cJSON_CreateNumber(input\valuedouble)
+                return: 0
+            if: c.strcmp(kind "double") != 0 && c.strcmp(kind "float") != 0
+                return: 0
+            number :double 0.0
+            if: c.cJSON_IsNumber(input)
+                number := input\valuedouble
+            else:
+                if: c.cJSON_IsRaw(input) = 0 || input\valuestring = 0
+                    return: 0
+                token :@char input\valuestring
+                end :@char 0
+                number := c.strtod(token @end)
+                if: end = token || end[0] != 0
+                    return: 0
+                if: number = 0.0
+                    offset :size_t c.strspn(token "-0.")
+                    tail :char token[offset]
+                    if: tail != 0 && tail != 'e' && tail != 'E'
+                        return: 0
+            if: number != number || number > c.DBL_MAX || number < -c.DBL_MAX
+                return: 0
+            if: c.strcmp(kind "float") = 0
+                if: number > c.FLT_MAX || number < -c.FLT_MAX
+                    return: 0
+                if: number != 0.0 && (cast: (float) number) = 0.0
+                    return: 0
+            return: c.cJSON_CreateNumber(number)
+    value:
+        kind :@char
+        input :@c.cJSON
+        return: @c.cJSON
+        read:
+            if: c.strcmp(kind "[]int") != 0 && c.strcmp(kind "[]double") != 0 && c.strcmp(kind "[]bool") != 0
+                return: AgentArguments.scalar\read(kind input)
+            if: c.cJSON_IsArray(input) = 0 || c.cJSON_GetArraySize(input) > 1024
+                return: 0
+            result :@c.cJSON c.cJSON_CreateArray()
+            item :@c.cJSON input\child
+            while: item != 0
+                copy :@c.cJSON AgentArguments.scalar\read(kind + 2U, item)
+                if: c.cJSON_AddItemToArray(result copy) = 0
+                    c.cJSON_Delete(copy)
+                    c.cJSON_Delete(result)
+                    return: 0
+                item := item\next
+            return: result
+    bind:
+        signature :@c.cJSON
+        args :@c.cJSON
+        return: @c.cJSON
+        read:
+            inputs :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(signature "inputs")
+            if: c.cJSON_IsArray(inputs) = 0
+                return: AgentArguments.issue\refuse(0 "Invalid method signature" "" "")
+            named :int c.cJSON_IsObject(args)
+            if: args != 0 && named = 0 && c.cJSON_IsArray(args) = 0
+                return: AgentArguments.issue\refuse(0 "Expected arguments as an array or object" "" "")
+            cursor :@c.cJSON 0
+            if: args != 0
+                cursor := args\child
+            if: named
+                while: cursor != 0
+                    key :@char cursor\string
+                    row :@c.cJSON inputs\child
+                    while: row != 0
+                        label :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(row "name"))
+                        if: label != 0 && c.strcmp(label key) = 0
+                            break
+                        row := row\next
+                    if: row = 0
+                        return: AgentArguments.issue\refuse(0 "Unknown argument %s" key "")
+                    if: c.cJSON_GetObjectItemCaseSensitive(args key) != cursor
+                        return: AgentArguments.issue\refuse(0 "Duplicate argument %s" key "")
+                    cursor := cursor\next
+            result :@c.cJSON c.cJSON_CreateArray()
+            param :@c.cJSON inputs\child
+            while: param != 0
+                name :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(param "name"))
+                kind :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(param "type"))
+                if: name = 0 || kind = 0
+                    return: AgentArguments.issue\refuse(result "Invalid method signature" "" "")
+                input :@c.cJSON cursor
+                if: named
+                    input := c.cJSON_GetObjectItemCaseSensitive(args name)
+                else:
+                    if: cursor != 0
+                        cursor := cursor\next
+                if: input = 0
+                    if: c.cJSON_IsFalse(c.cJSON_GetObjectItemCaseSensitive(param "required"))
+                        input := c.cJSON_GetObjectItemCaseSensitive(param "default")
+                    if: input = 0
+                        return: AgentArguments.issue\refuse(result "Missing required argument %s (%s)" name kind)
+                copy :@c.cJSON AgentArguments.value\read(kind input)
+                if: c.cJSON_AddItemToArray(result copy) = 0
+                    c.cJSON_Delete(copy)
+                    return: AgentArguments.issue\refuse(result "Argument %s expects %s" name kind)
+                param := param\next
+            if: cursor != 0
+                return: AgentArguments.issue\refuse(result "Too many positional arguments" "" "")
+            return: result

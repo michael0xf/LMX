@@ -240,8 +240,8 @@ MessageValues:
         node :@KernelLmx
         depth :int
         return: @c.cJSON
-        # A list consists of literal values. Nested data of arbitrary JSON
-        # shape may also be sent as the single paramsJson string.
+        # A positional argument may itself be an array. Descend only into
+        # square brackets, with the same bound as for named fields.
         list:
             if: depth > 48
                 return: 0
@@ -258,7 +258,11 @@ MessageValues:
                     i := i + 1U
                     continue
                 marked := cell\kind = Printer\field\literal && cell\family = Types\arena_to_ref_lmx\characters(arena)
-                value :@c.cJSON MessageValues.atom\read(arena @cell)
+                value :@c.cJSON 0
+                if: cell\kind = Printer\field\square && Printer\arena_name_word\equals(arena cell\name "[")
+                    value := MessageValues.tree\list(arena, (cast: (@KernelLmx) cell\value), depth + 1)
+                else:
+                    value := MessageValues.atom\read(arena @cell)
                 if: value = 0 || c.cJSON_AddItemToArray(result value) = 0
                     c.cJSON_Delete(value)
                     c.cJSON_Delete(result)

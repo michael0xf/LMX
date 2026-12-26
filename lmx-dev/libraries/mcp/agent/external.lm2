@@ -1,0 +1,327 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+include: "<float.h>"
+
+# Called on the owner's turn. Untrusted code has no parent in the program,
+# no native bindings and no access to data other than the input records.
+# 218 has no step budget for Interpreter.run. Admit one bounded expression
+# before sys.fromLmx, with no method calls, paths, pointers, assignments or loops.
+AgentExternal:
+    import: @layout
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        text:
+            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(obj key))
+    issue:
+        message :@char
+        return: @c.cJSON
+        error:
+            result :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(result "error" message)
+            return: result
+    scalar:
+        kind :@char
+        return: int
+        supported:
+            return: (cast: (int) (kind != 0 && (c.strcmp(kind "int") = 0 || c.strcmp(kind "uint") = 0 || c.strcmp(kind "double") = 0 || c.strcmp(kind "float") = 0 || c.strcmp(kind "bool") = 0)))
+    input:
+        inputs :@c.cJSON
+        word :@char
+        size :size_t
+        return: int
+        index:
+            i :int 0
+            while: i < c.cJSON_GetArraySize(inputs)
+                name :@char AgentExternal.field\text(c.cJSON_GetArrayItem(inputs i) "name")
+                if: name != 0 && c.strlen(name) = size && c.strncmp(word name size) = 0
+                    return: i
+                i := i + 1
+            return: -1
+    source:
+        out :@LowerText
+        result_type :@char
+        inputs :@c.cJSON
+        text :@char
+        return: @char
+        # Only decimal literals and allowed operators are copied from
+        # the request. Every matched name becomes a local positional alias.
+        make:
+            if: text = 0 || c.strlen(text) > 1024U || c.strncmp(text "return:" 7U) != 0
+                return: "Expected return: followed by one expression (up to 1024 bytes)"
+            if: c.cJSON_IsArray(inputs) = 0 || c.cJSON_GetArraySize(inputs) > 32
+                return: "Text replacement supports up to 32 scalar inputs"
+            LowerOut\text_word_to_int\add(out "Isolated:\n")
+            i :int 0
+            while: i < c.cJSON_GetArraySize(inputs)
+                kind :@char AgentExternal.field\text(c.cJSON_GetArrayItem(inputs i) "type")
+                if: AgentExternal.scalar\supported(kind) = 0
+                    if: kind = 0 || (c.strcmp(kind "[]int") != 0 && c.strcmp(kind "[]char") != 0 && c.strcmp(kind "[]double") != 0 && c.strcmp(kind "[]bool") != 0)
+                        return: "Unsupported text replacement input"
+                LowerOut\text_word_to_int\add(out "    arg")
+                LowerOut\text_number_to_int\write(out (cast: (size_t) i))
+                LowerOut\text_word_to_int\add(out " :")
+                LowerOut\text_word_to_int\add(out kind)
+                LowerOut\text_char_to_int\put(out '\n')
+                i := i + 1
+            LowerOut\text_word_to_int\add(out "    return: ")
+            LowerOut\text_word_to_int\add(out result_type)
+            LowerOut\text_word_to_int\add(out "\n    run:\n        return:")
+            pos :size_t 7U
+            depth :int 0
+            tokens :int 0
+            integer_result :int (cast: (int) (c.strcmp(result_type "int") = 0 || c.strcmp(result_type "uint") = 0))
+            operand :int 1
+            unary :int 0
+            while: text[pos] != 0
+                ch :char text[pos]
+                pos := pos + 1U
+                if: ch = ' ' || ch = '\t'
+                    continue
+                tokens := tokens + 1
+                if: tokens > 64
+                    return: "Text replacement exceeds 64 tokens"
+                if: unary = 0
+                    LowerOut\text_char_to_int\put(out ' ')
+                if: operand = 0
+                    if: ch = ')' && depth > 0
+                        depth := depth - 1
+                    else:
+                        if: (ch = '!' || ch = '<' || ch = '>') && text[pos] = '='
+                            LowerOut\text_char_to_int\put(out ch)
+                            ch := '='
+                            pos := pos + 1U
+                        else:
+                            if: (ch = '&' || ch = '|') && text[pos] = ch
+                                LowerOut\text_char_to_int\put(out ch)
+                                pos := pos + 1U
+                            else:
+                                if: ch != '+' && ch != '-' && ch != '*' && ch != '<' && ch != '>' && ch != '='
+                                    return: "Expected arithmetic, comparison or logical operator"
+                                if: ch = '-' && text[pos] = '-'
+                                    return: "Decrement is not supported"
+                        operand := 1
+                    LowerOut\text_char_to_int\put(out ch)
+                    continue
+                if: ch = '-' || ch = '!'
+                    if: unary != 0
+                        return: "Use parentheses between unary operators"
+                    unary := 1
+                    LowerOut\text_char_to_int\put(out ch)
+                    continue
+                unary := 0
+                if: ch = '('
+                    depth := depth + 1
+                    if: depth > 8
+                        return: "Text replacement exceeds 8 levels of parentheses"
+                    LowerOut\text_char_to_int\put(out ch)
+                    continue
+                begin :size_t pos - 1U
+                if: Text\value\is_decimal_digit(ch) != 0
+                    while: Text\value\is_decimal_digit(text[pos]) != 0
+                        pos := pos + 1U
+                    size :size_t pos - begin
+                    if: (ch = '0' && size > 1U) || size > 10U || (size = 10U && c.strncmp(text + begin "4294967295" 10U) > 0)
+                        return: "Expected a decimal literal without leading zeroes up to 4294967295"
+                    if: text[pos] = '.'
+                        if: integer_result != 0
+                            return: "Floating literals require a floating or bool result"
+                        pos := pos + 1U
+                        first :size_t pos
+                        while: Text\value\is_decimal_digit(text[pos]) != 0
+                            pos := pos + 1U
+                        if: first = pos || pos - first > 9U
+                            return: "Expected 1 to 9 digits after the decimal point"
+                    LowerOut\text_bytes_count_to_int\add(out text + begin pos - begin)
+                else:
+                    if: Scan\character\is_word_start_byte(ch) = 0
+                        return: "Expected a decimal literal, input name or parenthesized expression"
+                    while: Text\value\is_word_byte(text[pos]) != 0
+                        pos := pos + 1U
+                    measured :int 0
+                    if: pos - begin = 6U && c.strncmp(text + begin "length(" 7U) = 0
+                        tokens := tokens + 3
+                        if: tokens > 64 || depth >= 8
+                            return: "Text replacement exceeds 64 tokens or 8 levels of parentheses"
+                        measured := 1
+                        pos := pos + 1U
+                        begin := pos
+                        while: Text\value\is_word_byte(text[pos]) != 0
+                            pos := pos + 1U
+                        if: begin = pos || text[pos] != ')'
+                            return: "Expected length(input)"
+                    index :int AgentExternal.input\index(inputs text + begin pos - begin)
+                    if: index < 0
+                        return: "Name not in method inputs"
+                    param :@char AgentExternal.field\text(c.cJSON_GetArrayItem(inputs index) "type")
+                    if: measured != 0
+                        if: param[0] != '['
+                            return: "length expects an array or string"
+                        pos := pos + 1U
+                        LowerOut\text_word_to_int\add(out "length(")
+                    else:
+                        if: param[0] = '['
+                            return: "Array and string inputs are only available as length(input)"
+                    # The kernel truncates a floating result through longlong.
+                    # An out-of-range value must never reach that conversion.
+                    if: integer_result != 0
+                        if: c.strcmp(param "double") = 0 || c.strcmp(param "float") = 0
+                            return: "Floating operands require a floating or bool result"
+                    LowerOut\text_word_to_int\add(out "arg")
+                    LowerOut\text_number_to_int\write(out (cast: (size_t) index))
+                    if: measured != 0
+                        LowerOut\text_char_to_int\put(out ')')
+                operand := 0
+            if: depth != 0 || operand != 0
+                return: "Incomplete expression"
+            if: LowerOut\text_char_to_int\put(out '\n') != 0
+                return: "Cannot allocate text"
+            return: 0
+    argument:
+        arena :@KernelArena
+        kind :@char
+        item :@c.cJSON
+        validate :int
+        return: @byte
+        # Validate with inert zero records. Real arguments come from the
+        # owner's checked positional array, never from the source bytes.
+        record:
+            # The only observable property of a sequence is its length.
+            # Pass the typed shape, leaving the private contents outside.
+            if: kind[0] = '['
+                element :@KernelLmx Literal\arena_spelled\system(arena kind + 2U)
+                if: element = 0
+                    return: 0
+                array :@KernelLmx Builder\arena_element_count_to_ref_lmx\array(arena element 1U 0)
+                size :size_t 0U
+                if: validate = 0
+                    if: c.strcmp(kind "[]char") = 0
+                        if: c.cJSON_IsString(item) = 0 || c.strlen(item\valuestring) > 4096U
+                            return: 0
+                        size := c.strlen(item\valuestring)
+                    else:
+                        if: c.cJSON_IsArray(item) = 0 || c.cJSON_GetArraySize(item) > 1024
+                            return: 0
+                        size := (cast: (size_t) c.cJSON_GetArraySize(item))
+                return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena array 0 size 0))
+            model :@KernelLmx Literal\arena_spelled\system(arena kind)
+            if: model = 0
+                return: 0
+            if: c.strcmp(kind "bool") = 0
+                if: validate = 0 && c.cJSON_IsBool(item) = 0
+                    return: 0
+                flag :int c.cJSON_IsTrue(item)
+                return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena model 0 (cast: (ulonglong) flag))
+            number :double 0.0
+            if: validate = 0
+                if: c.cJSON_IsNumber(item) = 0
+                    return: 0
+                number := item\valuedouble
+                if: number != number || number > c.DBL_MAX || number < -c.DBL_MAX
+                    return: 0
+            if: c.strcmp(kind "double") = 0
+                return: Records\arena_description_bytes_alignment_source\write(arena model sizeof(double) sys.alignof(double) @number)
+            if: c.strcmp(kind "float") = 0
+                if: number > c.FLT_MAX || number < -c.FLT_MAX
+                    return: 0
+                small :float (cast: (float) number)
+                return: Records\arena_description_bytes_alignment_source\write(arena model sizeof(float) sys.alignof(float) @small)
+            negative :int (cast: (int) (number < 0.0))
+            if: negative != 0
+                number := 0.0 - number
+            if: number > 4294967295.0 || number != (cast: (double) (cast: (uint) number))
+                return: 0
+            return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena model negative (cast: (ulonglong) number))
+    evaluate:
+        arena :@KernelArena
+        source :@LowerText
+        inputs :@c.cJSON
+        kind :@char
+        args :@c.cJSON
+        validate :int
+        return: @c.cJSON
+        run:
+            if: Types\arena_to_int\start(arena) != 0
+                return: AgentExternal.issue\error("Cannot initialize interpreter types")
+            body :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source\bytes source\used))
+            if: body = 0
+                return: AgentExternal.issue\error("Cannot allocate source")
+            graph :@KernelLmx sys.fromLmx(arena body)
+            if: graph = 0 || graph\parent != 0 || length(graph) != 1U
+                return: AgentExternal.issue\error("sys.fromLmx did not read the method")
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            if: group = 0 || length(group) < 2U
+                return: AgentExternal.issue\error("Missing interpreted method")
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            if: method = 0
+                return: AgentExternal.issue\error("Missing interpreted body")
+            count :int c.cJSON_GetArraySize(inputs)
+            if: validate = 0 && (c.cJSON_IsArray(args) = 0 || c.cJSON_GetArraySize(args) != count)
+                return: AgentExternal.issue\error("Text replacement needs all its inputs")
+            records :@KernelLmx Graph\arena_parent_count\create(arena 0 (cast: (size_t) count))
+            if: records = 0
+                return: AgentExternal.issue\error("Cannot allocate arguments")
+            slots :@@ (cast: (@@) records\storage)
+            i :int 0
+            while: i < count
+                param :@char AgentExternal.field\text(c.cJSON_GetArrayItem(inputs i) "type")
+                slots[i] := AgentExternal.argument\record(arena param c.cJSON_GetArrayItem(args i) validate)
+                if: slots[i] = 0
+                    return: AgentExternal.issue\error("Cannot encode argument")
+                i := i + 1
+            value :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: value = 0
+                return: AgentExternal.issue\error("Cannot allocate return value")
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method records value @rule)
+            if: flow != Interpreter\flows\returned || value\state != Static\states\known
+                if: rule != 0
+                    return: AgentExternal.issue\error(rule)
+                return: AgentExternal.issue\error("Interpreter did not return a value")
+            if: value\type != Literal\arena_spelled\system(arena kind)
+                return: AgentExternal.issue\error("Interpreter result has the wrong type")
+            answer :double 0.0
+            if: value\floating = 2
+                answer := (cast: (double) value\floated)
+                if: answer != answer || answer > c.DBL_MAX || answer < -c.DBL_MAX
+                    return: AgentExternal.issue\error("Non-finite result")
+            else:
+                answer := (cast: (double) value\magnitude)
+                if: value\negative != 0
+                    answer := 0.0 - answer
+            if: validate != 0
+                answer := 0.0
+            result :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(result "type" kind)
+            if: c.strcmp(kind "bool") = 0
+                c.cJSON_AddBoolToObject(result "result" (cast: (int) (answer != 0.0)))
+            else:
+                c.cJSON_AddNumberToObject(result "result" answer)
+            return: result
+    replacement:
+        text :@char
+        args :@c.cJSON
+        signature :@c.cJSON
+        validate :int
+        return: @c.cJSON
+        run:
+            kind :@char AgentExternal.field\text(signature "type")
+            if: AgentExternal.scalar\supported(kind) = 0
+                return: AgentExternal.issue\error("Text replacement supports int, uint, float, double and bool returns")
+            inputs :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(signature "inputs")
+            source :@LowerText LowerOut\to_ref_text\new()
+            if: source = 0
+                return: AgentExternal.issue\error("Cannot allocate source")
+            error :@char AgentExternal.source\make(source kind inputs text)
+            if: error != 0
+                LowerOut\text_to_int\release(source)
+                return: AgentExternal.issue\error(error)
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                LowerOut\text_to_int\release(source)
+                return: AgentExternal.issue\error("Cannot allocate interpreter arena")
+            reply :@c.cJSON AgentExternal.evaluate\run(arena source inputs kind args validate)
+            Arena\arena\release(arena)
+            LowerOut\text_to_int\release(source)
+            return: reply

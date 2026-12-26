@@ -1,0 +1,330 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Read trusted application modules with the kernel. The allowlist contains
+# paths only. No client input can reach this build step.
+Publish:
+    import: @layout
+    bytes:
+        arena :@KernelArena
+        name :@KernelLmx
+        return: @char
+        copy:
+            if: name = 0 || length(name) = 0U || length(name) > 256U
+                return: 0
+            n :size_t length(name)
+            if: c.memchr(name\storage 0 n) != 0
+                return: 0
+            out :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena n + 1U 1U))
+            if: out != 0
+                c.memcpy(out name\storage n)
+                out[n] := 0
+            return: out
+    word:
+        text :@char
+        return: int
+        valid:
+            if: text = 0 || text[0] = 0 || (text[0] >= '0' && text[0] <= '9')
+                return: 0
+            return: c.strspn(text "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") = c.strlen(text)
+    atom:
+        arena :@KernelArena
+        node :@KernelLmx
+        index :size_t
+        return: @char
+        read:
+            if: node = 0 || index >= length(node)
+                return: 0
+            cell :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) node\storage) + index @cell)
+            if: cell\kind != Printer\field\atom
+                return: 0
+            name :@char Publish.bytes\copy(arena cell\name)
+            if: Publish.word\valid(name) = 0
+                return: 0
+            return: name
+    # Ask for the TYPE even on an absent value, never read its value bytes.
+    formal:
+        arena :@KernelArena
+        slot :@CellAsked
+        row :@c.cJSON
+        return: int
+        read:
+            name :@char Publish.bytes\copy(arena slot\name)
+            key :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena slot\value Printer\part\type 0U)
+            kind :@char Publish.bytes\copy(arena key)
+            if: Publish.word\valid(name) = 0 || InvokeWriter.kind\supported(kind) = 0
+                return: 1
+            c.cJSON_AddStringToObject(row "name" name)
+            c.cJSON_AddStringToObject(row "type" kind)
+            written :int Printer\arena_value_to_int\written(arena slot\value)
+            c.cJSON_AddBoolToObject(row "required" (written = 0))
+            if: written
+                if: c.strcmp(kind "int") = 0
+                    c.cJSON_AddNumberToObject(row "default" (cast: (@int) slot\value)@)
+                if: c.strcmp(kind "uint") = 0
+                    c.cJSON_AddNumberToObject(row "default" (cast: (@uint) slot\value)@)
+                if: c.strcmp(kind "double") = 0
+                    c.cJSON_AddNumberToObject(row "default" (cast: (@double) slot\value)@)
+                if: c.strcmp(kind "float") = 0
+                    c.cJSON_AddNumberToObject(row "default" (cast: (@float) slot\value)@)
+                if: c.strcmp(kind "bool") = 0
+                    c.cJSON_AddBoolToObject(row "default" (cast: (@bool) slot\value)@)
+                if: c.cJSON_GetObjectItemCaseSensitive(row "default") = 0
+                    return: 1
+            return: 0
+    contract:
+        arena :@KernelArena
+        method :@KernelLmx
+        inputs :@c.cJSON
+        failures :@c.cJSON
+        return: int
+        read:
+            slots :@@ (cast: (@@) method\storage)
+            i :size_t 0U
+            while: i < length(method)
+                item :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @item)
+                if: item\kind = Printer\field\frame
+                    need :int Printer\arena_name_word\equals(arena item\name "required")
+                    if: need || Printer\arena_name_word\equals(arena item\name "throws")
+                        field :@KernelLmx (cast: (@KernelLmx) item\value)
+                        j :size_t 0U
+                        while: j < length(field)
+                            key :@char Publish.atom\read(arena field j)
+                            if: key = 0
+                                return: 1
+                            if: need
+                                arg :@c.cJSON inputs\child
+                                while: arg != 0
+                                    if: c.strcmp(InvokeWriter.field\text(arg "name") key) = 0
+                                        break
+                                    arg := arg\next
+                                if: arg = 0
+                                    return: 1
+                                c.cJSON_ReplaceItemInObjectCaseSensitive(arg "required" c.cJSON_CreateTrue())
+                            else:
+                                c.cJSON_AddItemToArray(failures c.cJSON_CreateString(key))
+                            j += 1U
+                i += 1U
+            return: 0
+    output:
+        arena :@KernelArena
+        node :@KernelLmx
+        return: @char
+        kind:
+            if: node = 0 || length(node) != 1U
+                return: 0
+            atom :@char Publish.atom\read(arena node 0U)
+            if: atom != 0
+                return: atom
+            item :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) node\storage) @item)
+            if: item\kind = Printer\field\frame && Printer\arena_name_word\equals(arena item\name "@")
+                target :@KernelLmx (cast: (@KernelLmx) item\value)
+                base :@char Publish.atom\read(arena target 0U)
+                if: length(target) = 1U && base != 0 && c.strcmp(base "char") = 0
+                    return: "@char"
+                return: 0
+            if: item\kind != Printer\field\composite
+                return: 0
+            parts :@KernelLmx (cast: (@KernelLmx) item\value)
+            if: length(parts) != 2U
+                return: 0
+            Graph\cell_asked\fill(arena (cast: (@@) parts\storage) @item)
+            if: item\kind != Printer\field\square || length((cast: (@KernelLmx) item\value)) != 0U
+                return: 0
+            element :@char Publish.atom\read(arena parts 1U)
+            if: element = 0
+                return: 0
+            result :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena 259U 1U))
+            if: result != 0
+                c.snprintf(result 259U "[]%s" element)
+            return: result
+    signature:
+        arena :@KernelArena
+        group :@KernelLmx
+        method :@KernelLmx
+        path :@char
+        entry :@c.cJSON
+        return: int
+        read:
+            c.cJSON_AddStringToObject(entry "name" path)
+            inputs :@c.cJSON c.cJSON_AddArrayToObject(entry "inputs")
+            failures :@c.cJSON c.cJSON_AddArrayToObject(entry "throws")
+            slots :@@ (cast: (@@) group\storage)
+            i :size_t 0U
+            while: i < length(group)
+                item :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @item)
+                if: item\kind = Printer\field\record
+                    row :@c.cJSON c.cJSON_CreateObject()
+                    c.cJSON_AddItemToArray(inputs row)
+                    if: Publish.formal\read(arena @item row)
+                        return: 1
+                else:
+                    if: item\kind != Printer\field\comment && item\kind != Printer\field\frame
+                        return: 1
+                i += 1U
+            output :@KernelLmx door.field\read(arena group "return")
+            kind :@char Publish.output\kind(arena output)
+            if: kind = 0 || InvokeWriter.kind\supported(kind) = 0
+                return: 1
+            c.cJSON_AddStringToObject(entry "type" kind)
+            allowed :int c.strcmp(kind "@char") != 0
+            c.cJSON_AddBoolToObject(entry "callable" allowed)
+            if: allowed = 0
+                c.cJSON_AddStringToObject(entry "reason" "An @char result is an address and cannot be sent by mail. Return []char by value.")
+            if: Publish.contract\read(arena method inputs failures)
+                return: 1
+            return: FailureWriter.model\read(arena method entry)
+    path:
+        arena :@KernelArena
+        root :@KernelLmx
+        path :@char
+        isMethod :int
+        rows :@c.cJSON
+        return: int
+        visit:
+            row :@c.cJSON rows\child
+            while: row != 0
+                if: c.strcmp(InvokeWriter.field\text(row "name") path) = 0
+                    return: 1
+                row := row\next
+            number :int c.cJSON_GetArraySize(rows)
+            row := c.cJSON_CreateObject()
+            c.cJSON_AddItemToArray(rows row)
+            node :@KernelLmx root
+            group :@KernelLmx 0
+            work :[257]char
+            c.strcpy(@work[0] path)
+            part :@char @work[0]
+            while: part != 0
+                dot :@char c.strchr(part '.')
+                if: dot != 0
+                    dot[0] := 0
+                if: Publish.word\valid(part) = 0
+                    return: 1
+                group := node
+                node := door.field\read(arena group part)
+                if: node = 0
+                    return: 1
+                part := 0
+                if: dot != 0
+                    part := dot + 1U
+            if: isMethod
+                if: group = root || Publish.signature\read(arena group node path row)
+                    return: 1
+                if: c.cJSON_IsFalse(c.cJSON_GetObjectItemCaseSensitive(row "callable"))
+                    return: 0
+                return: InvokeWriter.method\emit(row number)
+            c.cJSON_AddStringToObject(row "name" path)
+            return: BranchWriter.branch\emit(arena node path number)
+    table:
+        arena :@KernelArena
+        root :@KernelLmx
+        policy :@KernelLmx
+        manifest :@c.cJSON
+        label :@char
+        isMethod :int
+        return: int
+        make:
+            rows :@c.cJSON c.cJSON_AddArrayToObject(manifest label)
+            list :@KernelLmx door.field\read(arena policy label)
+            if: list = 0
+                return: 0
+            slots :@@ (cast: (@@) list\storage)
+            i :size_t 0U
+            while: i < length(list)
+                cell :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @cell)
+                if: cell\kind != Printer\field\comment
+                    if: cell\kind != Printer\field\literal || cell\family != Types\arena_to_ref_lmx\characters(arena)
+                        return: 1
+                    path :@char Publish.bytes\copy(arena (cast: (@KernelLmx) cell\value))
+                    if: path = 0 || Publish.path\visit(arena root path isMethod rows)
+                        c.fprintf(c.stderr "Unsupported or ambiguous %s path: %s\n" label path)
+                        return: 1
+                i += 1U
+            return: 0
+    model:
+        arena :@KernelArena
+        root :@KernelLmx
+        manifest :@c.cJSON
+        return: int
+        emit:
+            policy :@KernelLmx door.field\read(arena root "AgentAccess")
+            if: policy = 0
+                return: 1
+            # Reject unknown fields and repeated lists instead of silently
+            # dropping a misspelled policy or selecting a partial one.
+            slots :@@ (cast: (@@) policy\storage)
+            position :size_t 0U
+            while: position < length(policy)
+                item :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + position @item)
+                position += 1U
+                if: item\kind = Printer\field\comment
+                    continue
+                if: item\kind != Printer\field\frame
+                    return: 1
+                label :@char Publish.bytes\copy(arena item\name)
+                if: label = 0 || door.field\read(arena policy label) = 0
+                    return: 1
+                if: c.strcmp(label "peer") = 0
+                    peer :@KernelLmx door.field\text(arena policy label)
+                    if: peer = 0 || length(peer) != 5U || c.memcmp(peer\storage "apply" 5U) != 0
+                        return: 1
+                    c.cJSON_AddStringToObject(manifest "peer" "apply")
+                else:
+                    if: c.strcmp(label "branches") != 0 && c.strcmp(label "methods") != 0
+                        return: 1
+            c.puts("# Generated on the host from AgentAccess and the method DATA.")
+            c.puts("include: \"<cJSON.h>\"\ninclude: \"<stdio.h>\"\ninclude: \"<string.h>\"\ninclude: \"<float.h>\"\nAgentPublished:\n    import: @layout")
+            if: Publish.table\make(arena root policy manifest "branches" 0) || Publish.table\make(arena root policy manifest "methods" 1)
+                return: 1
+            InvokeWriter.dispatch\emit(manifest)
+            text :@char c.cJSON_PrintUnformatted(manifest)
+            if: text = 0
+                return: 1
+            # Preserve the JSON as a C string literal. The enclosing call
+            # consumes the literal's Mix marks, starting at the opening brace.
+            c.printf("    description:\n        return: @char\n        read:\n            return: c.strchr(\"")
+            i :size_t 0U
+            while: text[i] != 0
+                ch :char text[i]
+                if: ch = 123 || ch = 125 || ch = 34 || ch = 92
+                    c.printf("\\%03o" (cast: (int) ch))
+                else:
+                    c.putchar(ch)
+                i += 1U
+            c.puts("\" 123)")
+            c.cJSON_free(text)
+            return: 0
+    start:
+        return: int
+        run:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 1
+            size :size_t 0U
+            source :@char Platform\path_out_count\read("source.lm2" @size)
+            if: source = 0
+                return: 1
+            doc :@P0Document Reader\arena_source_count\read(arena source size)
+            status :int 1
+            if: doc != 0
+                if: doc\code != 0
+                    c.fprintf(c.stderr "source.lm2:%zu:%zu: %s\n" doc\line doc\column doc\message)
+                else:
+                    if: Builder\arena_root\graph(arena doc\root) = 0
+                        manifest :@c.cJSON c.cJSON_CreateObject()
+                        status := Publish.model\emit(arena doc\root manifest)
+                        c.cJSON_Delete(manifest)
+                Document\document\close(doc)
+            Memory\address\free(source)
+            Arena\arena\release(arena)
+            if: status
+                c.fputs("Cannot bind AgentAccess to the application\n" c.stderr)
+            return: status

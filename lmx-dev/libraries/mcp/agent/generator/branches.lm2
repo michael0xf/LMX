@@ -1,0 +1,210 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Build-time projections of an explicitly published data branch. Generate
+# ordinary reads of its initialized fields, never a dump of the owner. Test
+# predicates are compiled into calls but their names do not enter a reply.
+BranchWriter:
+    import: @layout
+    word:
+        arena :@KernelArena
+        name :@KernelLmx
+        out :@char
+        return: int
+        copy:
+            if: name = 0 || Printer\arena_name\composite(arena name) || length(name) = 0U || length(name) > 256U
+                return: 1
+            c.memcpy(out name\storage length(name))
+            out[length(name)] := 0
+            i :size_t 0U
+            while: i < length(name)
+                ch :char out[i]
+                if: (cast: (byte) ch) < 128U && (ch < 'A' || ch > 'Z') && (ch < 'a' || ch > 'z') && (ch < '0' || ch > '9') && ch != '_'
+                    return: 1
+                i += 1U
+            return: 0
+    predicate:
+        arena :@KernelArena
+        node :@KernelLmx
+        path :@char
+        offset :size_t
+        ordinal :int
+        return: int
+        # test: field @Structure\group\method
+        emit:
+            if: length(node) != 2U
+                return: 1
+            slots :@@ (cast: (@@) node\storage)
+            field :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena slots @field)
+            key :[257]char
+            if: field\kind != Printer\field\atom || BranchWriter.word\copy(arena field\name @key[0])
+                return: 1
+            ref :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena slots + 1U @ref)
+            if: ref\kind != Printer\field\frame || Printer\arena_name_word\equals(arena ref\name "\\") = 0
+                return: 1
+            target :@KernelLmx (cast: (@KernelLmx) ref\value)
+            parts :@@ (cast: (@@) target\storage)
+            if: length(target) < 2U
+                return: 1
+            c.printf("            if: ")
+            i :size_t 0U
+            while: i < length(target)
+                item :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena parts + i @item)
+                if: i = 0U
+                    if: item\kind != Printer\field\frame || Printer\arena_name_word\equals(arena item\name "@") = 0
+                        return: 1
+                    head :@KernelLmx (cast: (@KernelLmx) item\value)
+                    if: length(head) != 1U
+                        return: 1
+                    Graph\cell_asked\fill(arena (cast: (@@) head\storage) @item)
+                else:
+                    c.printf("\\")
+                part :[257]char
+                if: item\kind != Printer\field\atom || BranchWriter.word\copy(arena item\name @part[0])
+                    return: 1
+                c.printf("%s" @part[0])
+                i += 1U
+            c.printf("(%s\\%s) != 1\n" path @key[0])
+            c.printf("                c.cJSON_AddItemToArray(failed c.cJSON_CreateString(\"")
+            if: path[offset] != 0
+                i := offset + 1U
+                while: path[i] != 0
+                    if: path[i] = '\\'
+                        c.putchar('.')
+                    else:
+                        c.putchar(path[i])
+                    i += 1U
+                c.putchar('.')
+            c.printf("%s#%d\"))\n" @key[0] ordinal)
+            return: 0
+    scalar:
+        arena :@KernelArena
+        item :@c.CellAsked
+        key :@char
+        path :@char
+        mode :int
+        parent :int
+        depth :int
+        return: int
+        emit:
+            if: Printer\arena_value_to_int\written(arena item\value) = 0
+                return: 1
+            kind :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena item\value Printer\part\type 0U)
+            if: kind = 0
+                return: 1
+            format :@char 0
+            if: Printer\arena_name_word\equals(arena kind "int")
+                format := "%d"
+            if: Printer\arena_name_word\equals(arena kind "uint")
+                format := "%uU"
+            if: Printer\arena_name_word\equals(arena kind "float")
+                format := "%#.9gf"
+            if: Printer\arena_name_word\equals(arena kind "double")
+                format := "%#.17g"
+            boolean :int Printer\arena_name_word\equals(arena kind "bool")
+            if: boolean
+                format := "%d"
+            if: format = 0
+                return: 1
+            if: mode = 0
+                if: boolean
+                    c.printf("            c.cJSON_AddBoolToObject(node%d \"%s\" %s)\n" parent key path)
+                else:
+                    c.printf("            c.cJSON_AddNumberToObject(node%d \"%s\" (cast: (double) %s))\n" parent key path)
+            if: mode = 2
+                # The longest line fits 512 bytes: at most 128 spaces, a
+                # 256-byte name, the TYPE and one bounded scalar literal.
+                c.printf("            c.snprintf(@line[0] 512U \"%*s%s :%.*s %s\\n\" %s)\n" depth * 4 "" key (cast: (int) length(kind)) kind\storage format path)
+                c.printf("            LowerOut\\text_word_to_int\\add(text @line[0])\n")
+            return: 0
+    tree:
+        arena :@KernelArena
+        branch :@KernelLmx
+        path :@char
+        offset :size_t
+        mode :int
+        depth :int
+        serial :@int
+        return: int
+        emit:
+            if: depth > 32
+                return: 1
+            parent :int serial@
+            slots :@@ (cast: (@@) branch\storage)
+            i :size_t 0U
+            while: i < length(branch)
+                item :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @item)
+                i += 1U
+                if: item\kind = Printer\field\comment || item\kind = Printer\field\skip
+                    continue
+                if: item\kind = Printer\field\frame && Printer\arena_name_word\equals(arena item\name "test")
+                    if: mode = 1
+                        serial@ := serial@ + 1
+                        if: BranchWriter.predicate\emit(arena (cast: (@KernelLmx) item\value) path offset serial@)
+                            return: 1
+                    continue
+                key :[257]char
+                if: BranchWriter.word\copy(arena item\name @key[0])
+                    return: 1
+                child :[513]char
+                used :int c.snprintf(@child[0] 513U "%s\\%s" path @key[0])
+                if: used < 0 || used >= 513
+                    return: 1
+                if: item\kind = Printer\field\record
+                    if: mode != 1 && BranchWriter.scalar\emit(arena @item @key[0] @child[0] mode parent depth)
+                        return: 1
+                else:
+                    if: item\kind != Printer\field\frame
+                        return: 1
+                    if: mode = 0
+                        serial@ := serial@ + 1
+                        c.printf("            node%d :@c.cJSON c.cJSON_AddObjectToObject(node%d \"%s\")\n" serial@ parent @key[0])
+                    if: mode = 2
+                        c.printf("            LowerOut\\text_word_to_int\\add(text \"%*s%s:\\n\")\n" depth * 4 "" @key[0])
+                    if: BranchWriter.tree\emit(arena, (cast: (@KernelLmx) item\value), @child[0], offset, mode, depth + 1, serial)
+                        return: 1
+            return: 0
+    branch:
+        arena :@KernelArena
+        branch :@KernelLmx
+        path :@char
+        number :int
+        return: int
+        emit:
+            if: branch = 0 || path = 0 || path[0] = 0 || c.strlen(path) > 256U
+                return: 1
+            root :[257]char
+            i :size_t 0U
+            while: path[i] != 0
+                root[i] := path[i]
+                if: root[i] = '.'
+                    root[i] := '\\'
+                i += 1U
+            root[i] := 0
+            serial :int 0
+            c.printf("    branch%d:\n        return: @c.cJSON\n" number)
+            c.printf("        state:\n            node0 :@c.cJSON c.cJSON_CreateObject()\n")
+            if: BranchWriter.tree\emit(arena branch @root[0] i 0 0 @serial)
+                return: 1
+            c.printf("            return: node0\n")
+            c.printf("        test:\n            result :@c.cJSON c.cJSON_CreateObject()\n")
+            c.printf("            failed :@c.cJSON c.cJSON_AddArrayToObject(result \"failed\")\n")
+            serial := 0
+            if: BranchWriter.tree\emit(arena branch @root[0] i 1 0 @serial)
+                return: 1
+            c.printf("            c.cJSON_AddNumberToObject(result \"count\" %d)\n" serial)
+            c.printf("            c.cJSON_AddBoolToObject(result \"passed\" c.cJSON_GetArraySize(failed) = 0)\n")
+            c.printf("            return: result\n")
+            c.printf("        graph:\n            text :@LowerText LowerOut\\to_ref_text\\new()\n")
+            c.printf("            if: text = 0\n                return: 0\n            line :[512]char\n")
+            if: BranchWriter.tree\emit(arena branch @root[0] i 2 0 @serial)
+                return: 1
+            c.printf("            result :@c.cJSON 0\n            if: text\\failed = 0\n")
+            c.printf("                result := c.cJSON_CreateObject()\n")
+            c.printf("                c.cJSON_AddStringToObject(result \"graph\" text\\bytes)\n")
+            c.printf("            LowerOut\\text_to_int\\release(text)\n            return: result\n")
+            return: 0

@@ -1,0 +1,148 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Native entry points need concrete L2 calls. Generate one adapter per
+# published method, using the same metadata as the run-time argument check.
+InvokeWriter:
+    field:
+        row :@c.cJSON
+        key :@char
+        return: @char
+        text:
+            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(row key))
+    kind:
+        name :@char
+        return: int
+        supported:
+            if: name = 0
+                return: 0
+            return: c.strcmp(name "int") = 0 || c.strcmp(name "uint") = 0 || c.strcmp(name "float") = 0 || c.strcmp(name "double") = 0 || c.strcmp(name "bool") = 0 || c.strcmp(name "[]int") = 0 || c.strcmp(name "[]bool") = 0 || c.strcmp(name "[]double") = 0 || c.strcmp(name "[]char") = 0 || c.strcmp(name "@char") = 0
+    unpack:
+        kind :@char
+        i :int
+        scalar:
+            if: c.strcmp(kind "bool") = 0
+                c.printf("(cast: (bool) c.cJSON_IsTrue(item%d))\n" i)
+            else:
+                c.printf("(cast: (%s) item%d\\valuedouble)\n" kind i)
+        emit:
+            c.printf("            item%d :@c.cJSON c.cJSON_GetArrayItem(args %d)\n" i i)
+            if: c.strcmp(kind "@char") = 0
+                c.printf("            arg%d :@char item%d\\valuestring\n" i i)
+                return
+            if: kind[0] != '['
+                c.printf("            arg%d :%s " i kind)
+                InvokeWriter.unpack\scalar(kind i)
+                return
+            string :int c.strcmp(kind "[]char") = 0
+            if: string
+                c.printf("            size%d :size_t c.strlen(item%d\\valuestring)\n" i i)
+            else:
+                c.printf("            size%d :size_t (cast: (size_t) c.cJSON_GetArraySize(item%d))\n" i i)
+                c.printf("            item%d := item%d\\child\n" i i)
+            c.printf("            arg%d :[size%d]%s\n" i i kind + 2U)
+            c.printf("            i%d :size_t 0U\n            while: i%d < size%d\n" i i i)
+            c.printf("                arg%d[i%d] := " i i)
+            if: string
+                c.printf("item%d\\valuestring[i%d]\n" i i)
+            else:
+                InvokeWriter.unpack\scalar(kind + 2U, i)
+                c.printf("                item%d := item%d\\next\n" i i)
+            c.printf("                i%d += 1U\n" i)
+    pack:
+        kind :@char
+        emit:
+            c.printf("            c.cJSON_AddStringToObject(reply \"type\" \"%s\")\n" kind)
+            if: c.strcmp(kind "bool") = 0
+                c.puts("            c.cJSON_AddBoolToObject(reply \"result\" value)")
+                return
+            if: kind[0] != '['
+                if: c.strcmp(kind "float") = 0 || c.strcmp(kind "double") = 0
+                    c.puts("            if: value != value || value > c.DBL_MAX || value < -c.DBL_MAX")
+                    c.puts("                c.cJSON_Delete(reply)\n                return: AgentTools.issue\\refuse(\"Non-finite result\")")
+                c.puts("            c.cJSON_AddNumberToObject(reply \"result\" value)")
+                return
+            c.puts("            cursor :size_t 0U")
+            if: c.strcmp(kind "[]char") = 0
+                c.puts("            if: length(value) > 4096U")
+                c.puts("                c.cJSON_Delete(reply)\n                return: AgentTools.issue\\refuse(\"String result exceeds 4096 bytes\")")
+                c.puts("            buffer :[4097]char\n            while: cursor < length(value)")
+                c.puts("                if: value[cursor] = 0\n                    c.cJSON_Delete(reply)")
+                c.puts("                    return: AgentTools.issue\\refuse(\"Embedded NUL in result\")")
+                c.puts("                buffer[cursor] := value[cursor]\n                cursor += 1U")
+                c.puts("            buffer[cursor] := 0\n            c.cJSON_AddStringToObject(reply \"result\" @buffer[0])")
+                return
+            c.puts("            if: length(value) > 1024U")
+            c.puts("                c.cJSON_Delete(reply)\n                return: AgentTools.issue\\refuse(\"Array result exceeds 1024 items\")")
+            c.puts("            elements :@c.cJSON c.cJSON_AddArrayToObject(reply \"result\")")
+            c.puts("            while: cursor < length(value)")
+            if: c.strcmp(kind "[]bool") = 0
+                c.puts("                c.cJSON_AddItemToArray(elements c.cJSON_CreateBool(value[cursor]))")
+            else:
+                if: c.strcmp(kind "[]double") = 0
+                    c.puts("                if: value[cursor] != value[cursor] || value[cursor] > c.DBL_MAX || value[cursor] < -c.DBL_MAX")
+                    c.puts("                    c.cJSON_Delete(reply)\n                    return: AgentTools.issue\\refuse(\"Non-finite array element\")")
+                c.puts("                c.cJSON_AddItemToArray(elements c.cJSON_CreateNumber(value[cursor]))")
+            c.puts("                cursor += 1U")
+    method:
+        row :@c.cJSON
+        number :int
+        return: int
+        emit:
+            kind :@char InvokeWriter.field\text(row "type")
+            inputs :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(row "inputs")
+            c.printf("    method%d:\n        args :@c.cJSON\n        return: @c.cJSON\n        run:\n" number)
+            arg :@c.cJSON inputs\child
+            i :int 0
+            while: arg != 0
+                InvokeWriter.unpack\emit(InvokeWriter.field\text(arg "type") i)
+                i += 1
+                arg := arg\next
+            c.puts("            reply :@c.cJSON c.cJSON_CreateObject()")
+            c.printf("            value :%s " kind)
+            p :@char InvokeWriter.field\text(row "name")
+            while: p[0] != 0
+                if: p[0] = '.'
+                    c.putchar(92)
+                else:
+                    c.putchar(p[0])
+                p := p + 1U
+            c.putchar(40)
+            j :int 0
+            while: j < i
+                if: j
+                    c.putchar(32)
+                c.printf("arg%d" j)
+                j += 1
+            c.puts(")")
+            if: FailureWriter.entry\emit(row)
+                return: 1
+            InvokeWriter.pack\emit(kind)
+            c.puts("            return: reply")
+            return: 0
+    dispatch:
+        manifest :@c.cJSON
+        emit:
+            c.puts("    invoke:\n        path :@char\n        args :@c.cJSON\n        return: @c.cJSON\n        run:")
+            methods :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "methods")
+            row :@c.cJSON methods\child
+            i :int 0
+            while: row != 0
+                if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "callable"))
+                    c.printf("            if: c.strcmp(path \"%s\") = 0\n                return: AgentPublished.method%d\\run(args)\n" InvokeWriter.field\text(row "name") i)
+                row := row\next
+                i += 1
+            c.puts("            return: 0")
+            c.puts("    branch:\n        path :@char\n        op :@char\n        return: @c.cJSON\n        run:")
+            branches :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "branches")
+            row := branches\child
+            i := 0
+            while: row != 0
+                c.printf("            if: c.strcmp(path \"%s\") = 0\n" InvokeWriter.field\text(row "name"))
+                c.printf("                if: c.strcmp(op \"state\") = 0\n                    return: AgentPublished.branch%d\\state()\n" i)
+                c.printf("                if: c.strcmp(op \"graph\") = 0\n                    return: AgentPublished.branch%d\\graph()\n" i)
+                c.printf("                if: c.strcmp(op \"test\") = 0\n                    return: AgentPublished.branch%d\\test()\n" i)
+                row := row\next
+                i += 1
+            c.puts("            return: 0")

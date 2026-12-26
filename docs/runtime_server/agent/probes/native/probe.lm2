@@ -1,0 +1,58 @@
+include: "<stdio.h>"
+
+# Compare an ordinary compiled call with a letter to the same path.
+NativeProbe:
+    import: @layout
+    values:
+        return: int
+        first:
+            return: 10
+    alternate:
+        return: int
+        first:
+            return: 20
+    ---
+    answer :int 0
+    reply:
+        n :int
+        save:
+            NativeProbe\answer := n
+    ---
+    start:
+        return: int
+        run:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(me)
+            app :@KernelLmx door.field\read(arena root "NativeProbe")
+            group :@KernelLmx door.field\read(arena app "values")
+            if: group = 0
+                return: 1
+            left :@@ Walk\arena_named_to_ref_ref\found(arena group Names\arena_bytes_count\find(arena "first" 5U))
+            other :@KernelLmx door.field\read(arena app "alternate")
+            if: other = 0
+                return: 2
+            right :@@ Walk\arena_named_to_ref_ref\found(arena other Names\arena_bytes_count\find(arena "first" 5U))
+            if: left = 0 || right = 0 || left@ = right@
+                return: 2
+            before :int NativeProbe.values\first()
+            if: NativeProbe.alternate\first() != 20
+                return: 2
+            saved :@ left@
+            left@ := right@
+            right@ := saved
+            after :int NativeProbe.values\first()
+            post:
+                ask:
+                    me\NativeProbe\values\first()
+                answer:
+                    NativeProbe\reply\save()
+            Exchange\item_end\turned(me 1)
+            until :uint64_t sys.platform\uint64_t\read() + 1000U
+            while: NativeProbe\answer = 0 && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            c.printf("before=%d direct=%d post=%d\n" before after NativeProbe\answer)
+            if: before != 10 || after != 10 || NativeProbe\answer != 20
+                return: 3
+            return: 0

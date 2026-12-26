@@ -4,6 +4,16 @@
 # pieces (aisle 2) or pairs (aisle 3). The displayed value is the units in
 # the latest batch accepted in this session. The rows survive a restart.
 include: "<stdio.h>"
+AgentAccess:
+    peer: "apply"
+    branches: "Inventory"
+    methods: "BusinessModel.batch.receive" "BusinessModel.batch.pairs"
+
+Inventory:
+    value :int 0
+    test: value @BusinessModel\limits\lower
+    test: value @BusinessModel\limits\upper
+
 Batch:
     units :int 0
     lot :@char 0
@@ -79,16 +89,29 @@ BusinessModel:
             item\lot := 0
             item\depot := 0
             return: result
+    limits:
+        n :int
+        return: int
+        lower:
+            return: n >= 0
+        upper:
+            return: n <= 70
     batch:
         units :int
-        aisle :int
+        aisle :int 2
         return: int
+        pairs:
+            throws: Rejected
+            if: units < 0 || units > 35
+                throw: Rejected(units aisle)
+            return: BusinessModel\batch\receive(units * 2, aisle)
         receive:
+            throws: Rejected
             if: units < 0 || units > 70 || aisle < 2 || aisle > 9
-                return: -1
+                throw: Rejected(units aisle)
             database :@ db.sqlite\path_to_ref\open("stock.db")
             if: database = 0
-                return: -1
+                throw: Rejected(units aisle)
             result :int -1
             if: db.sqlite\db_text_to_int\exec(database BatchStore\sql\schema()) = 0
                 if: db.sqlite\db_text_to_int\exec(database "BEGIN IMMEDIATE") = 0
@@ -98,20 +121,7 @@ BusinessModel:
                     if: result < 0
                         db.sqlite\db_text_to_int\exec(database "ROLLBACK")
             db.sqlite\db_to_int\close(database)
-            if: result >= 0
-                AgentApp\value := result
+            if: result < 0
+                throw: Rejected(units aisle)
+            Inventory\value := result
             return: result
-
-AgentApp:
-    value :int 0
-    action:
-        x :int
-        return: int
-        apply:
-            return: BusinessModel\batch\receive(x 2)
-        alternate:
-            if: x < 0 || x > 35
-                return: -1
-            return: BusinessModel\batch\receive(x * 2, 3)
-        check:
-            return: x >= 0 && x <= 70

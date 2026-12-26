@@ -1,0 +1,80 @@
+include: "<stdio.h>"
+
+NamesProbe:
+    import: @layout
+    left:
+        x :int
+        return: int
+        first:
+            return: x + 10
+    right:
+        x :int
+        return: int
+        second:
+            return: x + 20
+    backup:
+        held:
+    ---
+    answer :int 0
+    reply:
+        n :int
+        save:
+            NamesProbe\answer := n
+    ---
+    send:
+        which :int
+        return: int
+        ask:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            NamesProbe\answer := 0
+            if: which = 1
+                post:
+                    ask:
+                        me\NamesProbe\left\first(7)
+                    answer:
+                        NamesProbe\reply\save()
+            else:
+                post:
+                    ask:
+                        me\NamesProbe\right\second(7)
+                    answer:
+                        NamesProbe\reply\save()
+            Exchange\item_end\turned(me 1)
+            until :uint64_t sys.platform\uint64_t\read() + 1000U
+            while: NamesProbe\answer = 0 && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            return: NamesProbe\answer
+    start:
+        return: int
+        run:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            app :@KernelLmx door.field\read(arena Thread\item_to_ref_lmx\graph(me) "NamesProbe")
+            left :@KernelLmx door.field\read(arena app "left")
+            right :@KernelLmx door.field\read(arena app "right")
+            backup :@KernelLmx door.field\read(arena app "backup")
+            if: left = 0 || right = 0 || backup = 0 || length(backup) != 1U
+                return: 1
+            a :@@ Walk\arena_named_to_ref_ref\found(arena left Names\arena_bytes_count\find(arena "first" 5U))
+            b :@@ Walk\arena_named_to_ref_ref\found(arena right Names\arena_bytes_count\find(arena "second" 6U))
+            if: a = 0 || b = 0 || NamesProbe.send\ask(1) != 17 || NamesProbe.send\ask(2) != 27
+                return: 2
+            if: NamesProbe.left\first(7) != 17 || NamesProbe.right\second(7) != 27
+                return: 2
+            saved :@@ (cast: (@@) backup\storage)
+            saved@ := a@
+            a@ := b@
+            if: Collection\arena_thread\collect(arena me) != 0
+                return: 3
+            if: door.field\read(arena left "first") != 0 || door.field\read(arena left "second") != b@ || door.field\read(arena backup "held") != 0
+                return: 4
+            first :int NamesProbe.send\ask(1)
+            second :int NamesProbe.send\ask(2)
+            a@ := saved@
+            restored :int NamesProbe.send\ask(1)
+            c.printf("first=%d second=%d restored=%d\n" first second restored)
+            if: first != 0 || second != 27 || restored != 17
+                return: 5
+            return: 0

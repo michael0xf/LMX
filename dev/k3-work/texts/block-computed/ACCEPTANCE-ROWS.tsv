@@ -1,0 +1,5 @@
+block_computed_call	../programs/block_computed_call.lm2	BlockComputedCall\run	refused:11	`S\int\x` of `int: x := F\g(), y := 20`: refused as `x :int F\g()` is; it gave the address as a number
+block_computed_sum	../programs/block_computed_sum.lm2	BlockComputedSum\run	refused:11	the same of an operation over a place
+block_computed_behind	../programs/block_computed_behind.lm2	BlockComputedBehind\run	refused:11	the same behind a pointer
+block_computed_method	../programs/block_computed_method.lm2	BlockComputedMethod\run	23	a method of the owner computes the value and reads it
+block_computed_closed	../programs/block_computed_closed.lm2	BlockComputedClosed\run	5	`x := 2 + 3` is a number of the graph

@@ -1,0 +1,13 @@
+# the same behind a pointer
+F:
+    return: int
+    g:
+        return: 3
+S:
+    int: x := F\g(), y := 20
+BlockComputedBehind:
+    return: int
+    run:
+        q :@S @S
+        return: q\x
+end: BlockComputedBehind

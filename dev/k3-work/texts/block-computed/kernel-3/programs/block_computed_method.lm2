@@ -1,0 +1,15 @@
+# a method of the owner computes the value and reads it
+F:
+    return: int
+    g:
+        return: 3
+S:
+    int: x := F\g(), y := 20
+    return: int
+    m:
+        return: x + y
+BlockComputedMethod:
+    return: int
+    run:
+        return: S\m()
+end: BlockComputedMethod

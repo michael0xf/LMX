@@ -1,0 +1,13 @@
+# the same of an operation over a place
+F:
+    return: int
+    g:
+        return: 3
+S:
+    k :int 4
+    int: x := k * 2, y := 20
+BlockComputedSum:
+    return: int
+    run:
+        return: S\int\x
+end: BlockComputedSum

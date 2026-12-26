@@ -1,3 +1,4 @@
 main 05ae3c39d2 (218). kernel/*.lm2 = the versions of BASE below plus (a) and the guards; merge file by file (git merge-file) onto main:
   walk: base b48bfb5518:dev/k3-work/fifth/fail2106/kernel/walk.lm2; layout, unit: base b48bfb5518:dev/k3-work/fifth/start2/kernel/*;
   arrays, thread, message, calls, interpreter: base 9685b27632:lmx-dev/kernel-3/kernel/*.
+Rows: tests/, ACCEPTANCE-ROWS.tsv; fail2106 rows too (array_dynamic_refused becomes 42 by the rule :2106).

@@ -77,9 +77,10 @@ immutable:
                     return: 1
                 thunk :@Thunk (cast: (@Thunk) thunks[row\shape])
                 # a call that the kernel makes into a program is a border: a failure raised inside does not leap past it, through the kernel's frames (FAILURE-LEAP)
-                before :@ Thread\catching_to_ref\linked(0)
+                held :@ThreadFields Thread\current_to_ref_ThreadFields\found()
+                before :@ Thread\catching_to_ref\linked(held, 0)
                 answer :int thunk(actuals result failure (row\entry) graph)
-                Thread\catching_to_int\passed(before)
+                Thread\catching_to_int\passed(held, before)
                 return: answer
         ---
         arena_graph_body:

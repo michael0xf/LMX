@@ -1,0 +1,66 @@
+# THE REFUSALS OF TRANSFERS WITH A NAME, in the interpreter (html/LMX_semantics #transfer-labels, #branches: «A transfer with no valid target is an error»): each is a letter of
+# its own that is refused in words, the statement after the transfer is not reached, and what is right after them is still served. `leaving` and `taken` leave a body handed to a
+# method: in `taken` the head over the loop is a declared method, so the record is its call and the name is no label
+LabelStray:
+    good :int 0
+    @: piece
+    handed:
+        piece()
+    one:
+        kind:
+            i :int 0
+            attempt: retryable:
+                i += 1
+                while: i < 3
+                    continue: attempt
+            LabelStray\good := 100
+        absent:
+            i :int 0
+            while: i < 9
+                i += 1
+                break: nowhere
+            LabelStray\good := 100
+        leaving:
+            tries :int 0
+            retryable:
+                tries += 1
+                LabelStray\handed:
+                    if: tries = 1
+                        retry
+            LabelStray\good := 100
+        taken:
+            i :int 0
+            handed: while: i < 3
+                i += 1
+                break: handed
+            LabelStray\good := 100
+        right:
+            n :int 0
+            i :int 0
+            outer: while: i < 3
+                i += 1
+                j :int 0
+                while: j < 3
+                    j += 1
+                    if: j = 2
+                        continue: outer
+                    n += 1
+            LabelStray\good := LabelStray\good + n
+LabelCounted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        LabelCounted\n := LabelCounted\n + 1
+        if: LabelCounted\n = 1
+            post:
+                ask:
+                    me\LabelStray\one\kind()
+                    me\LabelStray\one\absent()
+                    me\LabelStray\one\leaving()
+                    me\LabelStray\one\taken()
+                    me\LabelStray\one\right()
+        if: LabelCounted\n < 12
+            sys.endturn()
+        return: (cast: (int) (LabelStray\good != 3))
+LabelCounted\go()

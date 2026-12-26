@@ -1,0 +1,81 @@
+# the same in the interpreter: the method is called by a letter alone, and its answer is the value of the program (126: no answer came)
+LabelBlocks:
+    return: int
+    run:
+        # `retry: attempt` from a block inside the block
+        far :int 0
+        near :int 0
+        attempt: retryable:
+            far += 1
+            retryable:
+                near += 1
+                if: far = 1
+                    retry: attempt
+        if: far != 2 || near != 2
+            return: 1
+        # `break: leave` ends the block
+        steps :int 0
+        leave: retryable:
+            steps += 1
+            if: steps = 1
+                break: leave
+            steps += 100
+        steps += 10
+        if: steps != 11
+            return: 2
+        # from a loop in the block: `retry: send` restarts the block, `break: send` leaves it
+        tries :int 0
+        turns :int 0
+        send: retryable:
+            tries += 1
+            while: turns < 9
+                turns += 1
+                if: tries = 1
+                    retry: send
+                if: turns = 3
+                    break: send
+        if: tries != 2 || turns != 3
+            return: 3
+        # one name twice, one inside the other: the nearest block is taken
+        outside :int 0
+        inside :int 0
+        twice: retryable:
+            outside += 1
+            twice: retryable:
+                inside += 1
+                if: inside = 1
+                    retry: twice
+        if: outside != 1 || inside != 2
+            return: 4
+        # the head on a line of its own
+        deep :int 0
+        lower:
+            retryable:
+                deep += 1
+                if: deep < 3
+                    retry: lower
+        if: deep != 3
+            return: 5
+        return: 0
+RestartDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            RestartDriver\result := value
+    ---
+    return: int
+    start:
+        RestartDriver\turns += 1
+        if: RestartDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\LabelBlocks\run()
+                answer:
+                    RestartDriver\receive\put
+        if: RestartDriver\turns < 20 && RestartDriver\result = 126
+            sys.endturn()
+        return: RestartDriver\result
+RestartDriver\start()

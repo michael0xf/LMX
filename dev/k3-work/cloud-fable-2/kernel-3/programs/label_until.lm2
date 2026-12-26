@@ -1,0 +1,66 @@
+# THE BODY OF A LOOP WITH A POSTCONDITION IS NAMED BY ITS OWN HEAD (html/LMX_semantics #transfer-labels): «For a loop with a postcondition the label is the head of the body …
+# `redo: grow` starts the body again, `continue: grow` goes to the postcondition, and `break: grow` ends the loop.» 0, or the number of the first part that is wrong
+LabelUntil:
+    return: int
+    run:
+        n :int 1
+        bodies :int 0
+        once :int 1
+        grow:
+            bodies += 1
+            n := n * 2
+            k :int 0
+            while: k < 3
+                k += 1
+                if: once = 1
+                    once := 0
+                    redo: grow
+                if: k = 2
+                    continue: grow
+            n := 1000
+        until: n > 20
+        if: bodies != 5 || n != 32
+            return: 1
+        stop :int 0
+        halt:
+            stop += 1
+            j :int 0
+            while: j < 9
+                j += 1
+                if: stop = 3
+                    break: halt
+        until: stop = 100
+        if: stop != 3
+            return: 2
+        # a body whose head has one field, a loop: both regions bear the name, and a transfer takes the nearest, the loop inside. `break: turn` ends the `while:`, and the
+        # postcondition is still asked
+        j :int 0
+        rounds :int 0
+        turn: while: j < 9
+            j += 1
+            if: j = 2 || j = 5
+                continue: turn
+            if: j = 3 || j = 6
+                break: turn
+        until: ++rounds >= 2
+        if: j != 6 || rounds != 2
+            return: 3
+        # a head written over the body names the loop with the postcondition
+        i :int 0
+        m :int 0
+        passes :int 0
+        outer:
+            grow: while: i < 6
+                i += 1
+                if: i = 2
+                    continue: grow
+                if: i = 4
+                    break: grow
+                m += 1
+            passes += 1
+            if: passes = 3
+                break: outer
+        until: m > 100
+        if: i != 6 || m != 4 || passes != 3
+            return: 4
+        return: 0

@@ -1,0 +1,144 @@
+# Project the five format-2 row types and their lists into one owned DATA
+# graph. A page slot is a pure DATA value. Cursor and object edges were
+# reduced to IDs before this layer. A shared occurrence is copied by value.
+MapWire:
+    import: @layout
+    import: @MapTypes
+    encode:
+        arena :@KernelArena
+        owner :@KernelLmx
+        source :@KernelLmx
+        return: @KernelLmx
+        copy:
+            throws: copy(@MapThrows)
+            kind :@KernelLmx Records\value\type_of((cast: (@byte) source))
+            if: kind = Types\arena_to_ref_lmx\characters(arena)
+                text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena (cast: (@char) source\storage) length(source)))
+                text\parent := owner
+                return: text
+            n :size_t length(source)
+            result :@KernelLmx 0
+            list :int kind != Types\arena_to_ref_lmx\structure(arena)
+            if: list
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) kind\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena) || Arrays\arena_description\dense(arena kind) != Types\arena_to_ref_lmx\pointer(arena)
+                    throw: MapFailure((cast: (@char) "not a list of references"))
+                result := Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) owner n)
+                result\length := n
+            else:
+                result := Arrays.duplicate_fields_owner_to_ref_lmx\made(source owner)
+            slots :@@ (cast: (@@) source\storage)
+            into :@@ (cast: (@@) result\storage)
+            i :size_t 0U
+            while: i < n
+                child :@KernelLmx 0
+                if: list
+                    child := (cast: (@KernelLmx) slots[i])
+                else:
+                    atom :@byte (cast: (@byte) slots[i])
+                    if: Records\value\type_of(atom) = Types\arena_to_ref_lmx\pointer(arena)
+                        child := (cast: (@KernelLmx) (cast: (@@) atom)@)
+                ---
+                if: child != 0
+                    into[i] := (cast: (@) MapWire.encode\copy(arena result child))
+                i += 1U
+            return: result
+    write:
+        source :@MapSavedDocument
+        return: @KernelLmx
+        text:
+            throws: copy(@MapThrows)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            root :@KernelLmx MapWire.encode\copy(arena arena\root (cast: (@KernelLmx) source))
+            return: sys.toLmx(arena root)
+    # Lists contain either body values or records of one known layout. Keep
+    # the input graph immutable, rebuilding the four owner-local vectors.
+    sequence:
+        arena :@KernelArena
+        source :@KernelLmx
+        model :@KernelLmx
+        return: @
+        read:
+            throws: copy(@MapThrows)
+            if: Records\value\type_of((cast: (@byte) source)) != Types\arena_to_ref_lmx\structure(arena)
+                throw: MapFailure((cast: (@char) "expected snapshot list"))
+            rows :@ MixRows.new\create()
+            slots :@@ (cast: (@@) source\storage)
+            i :size_t 0U
+            while: i < length(source)
+                entry :@KernelLmx (cast: (@KernelLmx) slots[i])
+                if: model != 0
+                    entry := MapWire.row\read(arena entry model)
+                else:
+                    MapWire.check\value(arena entry)
+                MixRows.entry\push(rows entry)
+                i += 1U
+            return: rows
+    check:
+        arena :@KernelArena
+        node :@KernelLmx
+        value:
+            throws: copy(@MapThrows)
+            kind :@KernelLmx Records\value\type_of((cast: (@byte) node))
+            if: kind != Types\arena_to_ref_lmx\characters(arena) && kind != Types\arena_to_ref_lmx\structure(arena)
+                throw: MapFailure((cast: (@char) "expected DATA value"))
+    row:
+        arena :@KernelArena
+        source :@KernelLmx
+        model :@KernelLmx
+        return: @KernelLmx
+        read:
+            throws: copy(@MapThrows)
+            if: Records\value\type_of((cast: (@byte) source)) != Types\arena_to_ref_lmx\structure(arena) || length(source) != length(model)
+                throw: MapFailure((cast: (@char) "snapshot row shape"))
+            row :@KernelLmx Arrays.duplicate_fields_to_ref_lmx\made(model)
+            from :@@ (cast: (@@) source\storage)
+            into :@@ (cast: (@@) row\storage)
+            i :size_t 0U
+            while: i < length(row)
+                field :@KernelLmx Records\value\type_of((cast: (@byte) into[i]))
+                kind :@KernelLmx Records\value\type_of((cast: (@byte) from[i]))
+                if: field != Types\arena_to_ref_lmx\pointer(arena)
+                    if: field != kind
+                        throw: MapFailure((cast: (@char) "snapshot scalar"))
+                    into[i] := from[i]
+                else:
+                    node :@KernelLmx (cast: (@KernelLmx) from[i])
+                    dest :@@ (cast: (@@) into[i])
+                    name :@KernelLmx Names\arena_slot\lookup(arena @into[i])
+                    if: model = (cast: (@KernelLmx) @(MapTypes\MapSavedDocument))
+                        child :@KernelLmx 0
+                        if: Printer\arena_name_word\equals(arena name "items") != 0
+                            child := (cast: (@KernelLmx) @(MapTypes\MapSavedItem))
+                        if: Printer\arena_name_word\equals(arena name "scopes") != 0
+                            child := (cast: (@KernelLmx) @(MapTypes\MapSavedScope))
+                        if: Printer\arena_name_word\equals(arena name "anchors") != 0
+                            child := (cast: (@KernelLmx) @(MapTypes\MapSavedAnchor))
+                        dest@ := MapWire.sequence\read(arena node child)
+                    else:
+                        if: kind = field
+                            if: (cast: (@@) node)@ != 0
+                                throw: MapFailure((cast: (@char) "snapshot contains a live address"))
+                        else:
+                            item :@MapSavedItem (cast: (@MapSavedItem) row)
+                            if: model = (cast: (@KernelLmx) @(MapTypes\MapSavedItem)) && Printer\arena_name_word\equals(arena name "value") != 0 && item\valueKind = 1
+                                dest@ := MapWire.sequence\read(arena node @(MapTypes\MapSavedLinkStep))
+                            else:
+                                if: Printer\arena_name_word\equals(arena name "name") != 0 || Printer\arena_name_word\equals(arena name "head") != 0 || Printer\arena_name_word\equals(arena name "close") != 0
+                                    if: kind != Types\arena_to_ref_lmx\characters(arena)
+                                        throw: MapFailure((cast: (@char) "expected text key"))
+                                MapWire.check\value(arena node)
+                                dest@ := node
+                ---
+                i += 1U
+            return: row
+    input:
+        bytes :@KernelLmx
+        return: @MapSavedDocument
+        parse:
+            throws: copy(@MapThrows)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            root :@KernelLmx sys.fromLmx(arena bytes)
+            if: root = 0
+                throw: MapFailure((cast: (@char) "snapshot text"))
+            return: (cast: (@MapSavedDocument) MapWire.row\read(arena root @(MapTypes\MapSavedDocument)))

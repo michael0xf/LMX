@@ -142,14 +142,17 @@ MapTagCutPrepare:
             isMark :int row\isMark
             if: isMark != 0
                 mark :@ row\item
-                if: mark\partner != MapNil && MapCutLink\stays(row\right, MapCursor\position(mark\partner\cursor), position) = 0
-                    throw: MapFailure("cut separates paired anchors")
-                if: mark\childDocument != MapNil && MapCutLink\stays(row\right, MapCursor\position(mark\childDocument\head), position) = 0
-                    throw: MapFailure("cut separates anchor from child document")
+                if: mark\partner != MapNil
+                    if: MapCutLink\stays(row\right, MapCursor\position(mark\partner\cursor), position) = 0
+                        throw: MapFailure("cut separates paired anchors")
+                if: mark\childDocument != MapNil
+                    if: MapCutLink\stays(row\right, MapCursor\position(mark\childDocument\head), position) = 0
+                        throw: MapFailure("cut separates anchor from child document")
             ---
             if: isMark != 0 || row\item\kind = 1
-                if: row\item\scope != MapNil && MapCutLink\stays(row\right, MapCursor\position(row\item\scope\head), position) = 0
-                    throw: MapFailure("cut separates metadata from scope")
+                if: row\item\scope != MapNil
+                    if: MapCutLink\stays(row\right, MapCursor\position(row\item\scope\head), position) = 0
+                        throw: MapFailure("cut separates metadata from scope")
             ---
             if: row\item\kind != 1 && row\item\tag != MapNil
                 ownerSide :int (MapCursor\position(row\item\tag\cursor) >= position)

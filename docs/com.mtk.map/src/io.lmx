@@ -99,16 +99,13 @@ MapSnapshotExport:
             throw: MapFailure("snapshot range")
         result :@MapSavedDocument (merge(@MapSavedDocument, ()))
         result\revision := document\revision
-        result\body := MapVector\create()
+        # Locate the first cell once, then follow adjacent leaves.
+        result\body := MapTreeSnapshot\snapshot(document begin end)
         result\items := MapVector\create()
         result\scopes := MapVector\create()
         result\anchors := MapVector\create()
-        i :int begin
-        while: i < end
-            MapVector\push(result\body, MapTree\itemAt(document, i))
-            i += 1
         tags :@ MapQuery\range(document, begin := begin, end := end)
-        i := 0
+        i :int 0
         while: i < MapVector\size(tags)
             tag :@ MapVector\get(tags, i)
             if: tag\cursor\parserNode != MapNil || tag\tail\parserNode != MapNil
@@ -301,7 +298,8 @@ MapSnapshotImport:
     import:
         throws: copy(@MapThrows)
         MapSnapshotValidate\validate(snapshot, externalItems)
-        if: position < 0 || position > MapTree\length(document)
+        limit :int MapTree\length(document)
+        if: position < 0 || position > limit
             throw: MapFailure("snapshot destination")
         MapSize\sum(MapTree\length(document), MapVector\size(snapshot\body), document\scope\limit)
         mapping :@MapTableModel MapTable\create()

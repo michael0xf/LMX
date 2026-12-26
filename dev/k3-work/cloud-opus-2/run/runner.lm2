@@ -149,10 +149,7 @@ Runner:
         # the one line of this program's own file leaves the root, as the tool's own leaves it
         root\length := length(root) - 1U
         if: length(settings\mainArgs) > 4U
-            # room for a small program: the memory of the module then keeps its size while it runs, and the host puts the copy back into the same module
-            room :@ c.malloc(16777216U)
-            c.printf("ready %zu, room at %zu\n" (cast: (size_t) (cast: (uintptr_t) @(Runner\resumed\whole))) (cast: (size_t) (cast: (uintptr_t) room)))
-            c.free(room)
+            c.printf("ready %zu\n" (cast: (size_t) (cast: (uintptr_t) @(Runner\resumed\whole))))
             c.fflush(c.stdout)
             c._Exit(0)
         return: Runner\launched\program()

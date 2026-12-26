@@ -1,0 +1,5 @@
+F:
+    return: int
+    f:
+        return: 85
+c.printf("%d\n" F\f())

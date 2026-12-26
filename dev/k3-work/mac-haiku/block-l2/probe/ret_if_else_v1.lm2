@@ -1,0 +1,13 @@
+Box:
+    value :int
+    return: int
+    get:
+        if: value > 10
+            L2:
+                return: 1
+        else:
+            return: 2
+Probe:
+    return: int
+    run:
+        return: Box\get(21) * 10 + Box\get(4)

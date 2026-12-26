@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -35,6 +35,9 @@
+                 block :@WalkType (cast: (@WalkType) Memory\count_size\allocate(512U sizeof(WalkType)))
+                 cells :@@ (cast: (@@) Memory\count_size\allocate(512U sizeof(size_t)))
+                 if: ops = 0 || cells = 0
++                    if: ops != 0
++                        Operations\list_to_int\release(ops)
++                    Memory\address\free(block)
+                     Memory\address\free(cells)
+                     Memory\address\free(signs)
+                     Memory\address\free(state)

@@ -1,16 +1,19 @@
 # rows for tools/lmx_dev/acceptance_cases.tsv, with the programs of dev/k3-work/mac-haiku/array-count (mac-haiku, 25 December 2026): the count of a written list against the written extents of an Array. The rows dl_* and in_* are not touched: they fill from another Array.
 # case	test file	entry	expected exit	note
-ac_five_for_six	ac01_five_for_six.lm2	Probe\run	refused:11	five elements for [2][3]int are refused where the declaration is resolved, not at run
-ac_seven_for_six	ac02_seven_for_six.lm2	Probe\run	refused:11	seven elements for [2][3]int are refused where the declaration is resolved, not at run
-ac_six_for_six	ac03_six_for_six.lm2	Probe\run	5	six elements fill [2][3]int: the element of row 1, column 1 is 5
-ac_nested_written	ac04_nested_written.lm2	Probe\run	5	a nested written list of the written shape fills [2][3]int
+ac_five_for_six	ac01_five_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of five for [2][3]int: the refusal line with the name of the declaration
+ac_seven_for_six	ac02_seven_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of seven for [2][3]int: the refusal line with the name
+ac_six_for_six	ac03_six_for_six.lm2	Probe\run	5	a legal flat list of six: translates, the program returns 5
+ac_nested_written	ac04_nested_written.lm2	Probe\run	5	a legal list of two rows of three: translates, the program returns 5
 ac_assign_five	ac05_assign_five.lm2	Probe\run	refused:11	an assignment of five elements to a declared [2][3]int is refused
 ac_assign_six	ac06_assign_six.lm2	Probe\run	5	an assignment of six elements to a declared [2][3]int is right
-ac_open_three_five	ac07_open_three_five.lm2	Probe\run	refused:11	an open axis [][3]int with five elements: a remainder of 2, refused where the declaration is resolved (semantics :2064: "[][3]int: [1 2 3 4 5] cannot be repaired by padding or truncation")
+ac_open_three_five	ac07_open_three_five.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	an open axis [][3]int from five: remainder 2, refused where the declaration is resolved
 array_count_interpreter	kernel-3/tests/array_count_interpreter.lm2	ArrayCountInterpreter\run	0	the six cases of the interpreter: the refusal where the declaration or the assignment is resolved, not at run; the right ones give their values
-ac_first_unwritten_first	ac08_first_unwritten_first.lm2	Probe\run	refused:15	an unwritten form stays first: the bad declaration below it is not reached
-ac_three_correct_then_refused	ac09_three_correct_then_refused.lm2	Probe\run	refused:11	three legal declarations before the bad one: their notes are replaced; the refusal is the only line
-ac_two_refusals_first_wins	ac10_two_refusals.lm2	Probe\run	refused:11	two bad declarations: the first one (first) is the refusal
+ac_first_unwritten_first	ac08_first_unwritten_first.lm2	Probe\run	refused:11 the name is not declared missing_name	an undeclared name (a rule refusal, 11) above a bad array: the first refusal stays first
+ac_three_correct_then_refused	ac09_three_correct_then_refused.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	three legal declarations before the bad one: their notes are replaced, the refusal is the only line
+ac_two_refusals_first_wins	ac10_two_refusals.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ first	two bad declarations: the first one (first) is the refusal
 ac_three_correct	ac11_three_correct.lm2	Probe\run	15	three legal declarations (six flat, two rows of three, open six) translate: 5 + 5 + 5
-ac_stale_note	ac12_stale_note.lm2	Probe\run	15	a note of a correct declaration (six flat) above an unwritten form: the words printed must be the unwritten form's own
-ac_stale_control	ac12c_control.lm2	Probe\run	15	the same unwritten form alone: its own words
+ac_stale_note	ac12_stale_note.lm2	Probe\run	refused:11 the name is not declared missing_name	a correct declaration above a rule refusal: the rule's words stay, not the square note
+ac_stale_control	ac12c_control.lm2	Probe\run	refused:11 the name is not declared missing_name	the control of ac_stale_note: the undeclared name alone
+ac_stale_block	ac13_stale_note.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	the stale-note probe: a correct flat6 above an unwritten form (code 15): its words must stay
+ac_stale_block_control	ac13c_control.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	the control of ac_stale_block: root_block_length alone
+ac_first_note_first	ac08b_first_note_first.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	an unwritten form (code 15) above a bad array: the note stays first

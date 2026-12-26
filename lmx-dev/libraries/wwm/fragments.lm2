@@ -33,10 +33,10 @@ MixReader:
             d :@Doc MapTypes\Pool\documents
             since :int presence.MixPresence\clock\now() - presence.MixPresence\clock\ttl()
             while: d != 0
-                if: d\textPages && d\parent != 0 && (roles.MixAccess\ticket\mask(d peer) & 1) != 0
+                if: d\textPages && d\container != 0 && (roles.MixAccess\ticket\mask(d peer) & 1) != 0
                     p :@Doc d
                     while: p != 0 && p != root
-                        p := p\parent
+                        p := p\container
                     if: p = root
                         # Named shared documents remain discoverable after
                         # the last editor has left. An anonymous page is

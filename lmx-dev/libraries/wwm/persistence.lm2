@@ -130,7 +130,7 @@ MixJournal:
             if: State\reader = 0
                 return: 1
             # Receipt count no longer bounds the number of committed operations.
-            if: s\parent != 0 || State\writer = 0 || State\rows < 0
+            if: s\upstream != 0 || State\writer = 0 || State\rows < 0
                 return: 0
             State\replay := 1
             i :int 0

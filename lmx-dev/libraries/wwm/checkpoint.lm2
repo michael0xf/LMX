@@ -136,7 +136,7 @@ MixCheckpoint:
             if: item\link != 0
                 link :@Link (cast: (@Link) item\link)
                 mount :@c.cJSON c.cJSON_CreateObject()
-                if: mount = 0 || c.cJSON_AddStringToObject(mount "link" link\name) = 0 || c.cJSON_AddBoolToObject(mount "primary" (link\parent = (cast: (@) doc))) = 0
+                if: mount = 0 || c.cJSON_AddStringToObject(mount "link" link\name) = 0 || c.cJSON_AddBoolToObject(mount "primary" (link\mount = (cast: (@) doc))) = 0
                     c.cJSON_Delete(mount)
                     return: 0
                 return: mount
@@ -221,7 +221,7 @@ MixCheckpoint:
             first :int 1024
             here :@Doc MapTypes\Pool\documents
             while: here != 0
-                if: here\parent != 0 || (cast: (@) here) = s\root
+                if: here\container != 0 || (cast: (@) here) = s\root
                     if: first = 0 || here\healthy = 0 || here\published != here\revision
                         return: 0
                     first -= 1
@@ -290,7 +290,7 @@ MixCheckpoint:
             doc :@Doc (cast: (@Doc) docs[n])
             rev :int fields.MixWire\number\read(row "revision" -1)
             cells :@c.cJSON fields.MixWire\field\get(row "cells")
-            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (n > 0 && doc\parent = 0)
+            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (n > 0 && doc\container = 0)
                 return: 0
             if: fields.MixWire\field\get(row "profile") != 0
                 profile :@char fields.MixWire\string\read(row "profile")
@@ -321,9 +321,9 @@ MixCheckpoint:
                         if: at <= n || at >= count || c.cJSON_GetNumberValue(node) != (cast: (double) at)
                             return: 0
                         child :@Doc (cast: (@Doc) docs[at])
-                        if: child\parent != 0
+                        if: child\container != 0
                             return: 0
-                        child\parent := doc
+                        child\container := doc
                         value\child := docs[at]
                     else:
                         if: c.cJSON_IsNull(node) = 0
@@ -335,7 +335,7 @@ MixCheckpoint:
                                 return: 0
                             link\refs += 1
                             if: c.cJSON_IsTrue(fields.MixWire\field\get(node "primary"))
-                                link\parent := (cast: (@) doc)
+                                link\mount := (cast: (@) doc)
                             value\link := (cast: (@) link)
                 i += 1
                 node := node\next

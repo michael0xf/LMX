@@ -58,7 +58,7 @@ MixBranch:
                     c.memcpy(@buffer[pos] @part[0] (cast: (size_t) size))
                 if: here = 0
                     break
-                parent :@Doc here\parent
+                parent :@Doc here\container
                 if: parent = 0
                     break
                 index := MixBranch\index\find(parent here 0)
@@ -169,7 +169,7 @@ MixBranch:
                     return: fields.MixWire\error\make(problem 0)
                 doc\revision := 0
                 doc\published := 0
-                doc\parent := parent
+                doc\container := parent
             item :@Value store.MixStore\payload\take()
             if: item = 0
                 return: 0
@@ -181,7 +181,7 @@ MixBranch:
             out :@c.cJSON 0
             if: link != 0
                 link\refs += 1
-                link\parent := (cast: (@) parent)
+                link\mount := (cast: (@) parent)
             else:
                 out := store.MixStore\book\snapshot(doc)
             return: MixBranch\reply\pathOf(MixBranch\address\spell(0 slot base) out)
@@ -196,12 +196,12 @@ MixBranch:
             if: empty = 0 || MixBranch\bind\put(doc slot empty) = 0
                 return: 0
             link\refs -= 1
-            link\parent := 0
+            link\mount := 0
             if: link\refs != 0
                 other :@Doc MapTypes\Pool\documents
                 while: other != 0
                     if: MixBranch\index\find(other 0 link) >= 0
-                        link\parent := (cast: (@) other)
+                        link\mount := (cast: (@) other)
                         break
                     other := other\older
             return: MixBranch\reply\pathOf(c.strdup(path) 0)

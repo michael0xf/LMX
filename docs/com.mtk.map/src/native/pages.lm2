@@ -9,7 +9,7 @@ MapTypes:
         id :int 0
         scope :@Doc 0
         document :@Doc 0
-        parent :@Doc 0
+        container :@Doc 0
         nextId :int 1
         first :@Page 0
         last :@Page 0

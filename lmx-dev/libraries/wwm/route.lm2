@@ -38,7 +38,7 @@ MixRoute:
             result :@c.cJSON c.cJSON_CreateObject()
             name :@char s\name
             if: s\owner = 0
-                p :@Link s\parent
+                p :@Link s\upstream
                 name := p\name
             c.cJSON_AddBoolToObject(result "ok" 1)
             c.cJSON_AddBoolToObject(result "node" s\owner)
@@ -88,7 +88,7 @@ MixRoute:
                     return: fields.MixWire\failure\reply(id "noRoute")
                 if: c.strcmp(op "open") != 0 && c.strcmp(op "snapshot") != 0 && c.strcmp(op "address") != 0 && (s\secured = 0 || c.strcmp(op "resolve") != 0)
                     return: fields.MixWire\failure\reply(id "denied")
-                mount :@Doc (cast: (@Doc) link\parent)
+                mount :@Doc (cast: (@Doc) link\mount)
                 at :int branch.MixBranch\index\find(mount 0 link)
                 if: at < 0
                     return: fields.MixWire\failure\reply(id "noRoute")
@@ -102,7 +102,7 @@ MixRoute:
             if: s\secured
                 if: c.strcmp(op "resolve") != 0
                     return: fields.MixWire\failure\reply(id "denied")
-                parentDoc :@Doc (cast: (@Doc) link\parent)
+                parentDoc :@Doc (cast: (@Doc) link\mount)
                 index :int branch.MixBranch\index\find(parentDoc 0 link)
                 if: index < 0
                     return: fields.MixWire\failure\reply(id "noRoute")
@@ -122,7 +122,7 @@ MixRoute:
             c.cJSON_AddStringToObject(packet "_via" peer)
             c.cJSON_AddStringToObject(packet "_route" @next[0])
             if: c.strcmp(op "address") = 0 || c.strcmp(op "documents") = 0 || (c.getenv("LMX_WWM_TREE") != 0 && fields.MixWire\field\get(args "cursor") != 0 && c.strcmp(op "snapshot") = 0)
-                parent :@Doc (cast: (@Doc) link\parent)
+                parent :@Doc (cast: (@Doc) link\mount)
                 slot :int branch.MixBranch\index\find(parent 0 link)
                 prefix :@char branch.MixBranch\address\spell(parent slot base)
                 if: prefix = 0
@@ -301,16 +301,16 @@ MixRoute:
             if: s\owner = 0
                 if: s\name != s\peer
                     return: fields.MixWire\failure\reply(id "noRoute")
-                parent :@Link s\parent
+                parent :@Link s\upstream
                 return: fields.MixWire\remote\call(parent\ip parent\port parent\token id job\input)
             # An editor which gains a local root must keep its existing
             # cursors. Reserve ~ for handles issued through the new root.
-            if: s\parent != 0 && s\name = s\peer
+            if: s\upstream != 0 && s\name = s\peer
                 key :@char fields.MixWire\string\read(args "cursor")
                 if: key = 0
                     key := fields.MixWire\string\read(args "from")
                 if: key != 0 && key[0] != '~'
-                    upstream :@Link s\parent
+                    upstream :@Link s\upstream
                     return: fields.MixWire\remote\call(upstream\ip upstream\port upstream\token id job\input)
                 route := "~"
             return: MixRoute\walk\resolve(s job peer route base op)

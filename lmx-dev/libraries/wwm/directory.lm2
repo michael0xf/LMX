@@ -13,13 +13,13 @@ MixDirectory:
         token :@char 0
         next :@ 0
         refs :int 0
-        parent :@ 0
+        mount :@ 0
     Service:
         name :@char 0
         token :@char 0
         ip :@char 0
         port :int 0
-        parent :@Link 0
+        upstream :@Link 0
         peer :@char 0
         root :@ 0
         job :@ 0
@@ -200,7 +200,7 @@ MixDirectory:
         close:
             s\links := 0
             s\peers := 0
-            s\parent := 0
+            s\upstream := 0
             s\peer := 0
             s\owner := 0
             s\name := 0
@@ -231,8 +231,8 @@ MixDirectory:
                 return: MixDirectory\setup\close(s)
             parent :@char c.getenv("LMX_WWM_PARENT")
             if: parent != 0
-                s\parent := MixDirectory\find\link(s parent)
-                if: s\parent = 0
+                s\upstream := MixDirectory\find\link(s parent)
+                if: s\upstream = 0
                     return: MixDirectory\setup\close(s)
-            s\owner := (cast: (int) (s\parent = 0))
+            s\owner := (cast: (int) (s\upstream = 0))
             return: 1

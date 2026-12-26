@@ -10,6 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from business.check import call
+from test_keys import client_exe
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'shared/secure/tests'))
 from network import Cluster as Secure
 
@@ -58,6 +59,7 @@ class Cluster:
     def __init__(self, build, tmp):
         self.build = build
         self.tree = build / 'tree/product/lmx'
+        self.front = client_exe(self.tree)
         self.tmp = tmp
         self.ports = free_ports(('orders', 'stock', 'secure', 'commander', 'desk', 'root'))
         self.service = {name: key() for name in self.ports}
@@ -71,7 +73,7 @@ class Cluster:
         folder = self.tmp / name
         folder.mkdir(exist_ok=True)
         env = dict(PATH='', LMX_WWM_LOCAL='1', LMX_TREE_PORT=str(self.ports['root']), LMX_TREE_IP=IP,
-                   LMX_TREE_TOKEN=self.agent, LMX_TREE_AGENT=str(self.tree),
+                   LMX_TREE_TOKEN=self.agent, LMX_TREE_AGENT=str(self.front),
                    LMX_MIX_IP=IP, LMX_MIX_PORT=str(self.ports['secure']))
         if name in ('stock', 'desk'):
             env['LMX_TREE_AGENT_KEYS'] = str(self.secure.keys[2])
@@ -123,7 +125,7 @@ class Cluster:
         self.secure_call('revoke', subject=2)
 
     def client(self, actor):
-        config = dict(LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=str(self.tree), LMX_TREE_TOKEN=self.editor,
+        config = dict(LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=str(self.front), LMX_TREE_TOKEN=self.editor,
                       LMX_TREE_IP=IP, LMX_TREE_PORT=str(self.ports['root']),
                       LMX_MIX_IP=IP, LMX_MIX_PORT=str(self.ports['secure']))
         if actor:
@@ -144,7 +146,7 @@ class Cluster:
         self.owner('desk', 'close', cursor=c)
         self.owner('commander', 'attach', target='desk')
         self.layout = (self.build / 'commander/layout.lmx').read_text()
-        sp.run([self.tree], env=dict(PATH='', LMX_WWM_LOCAL='1', LMX_TREE_MODE='layout',
+        sp.run([self.front], env=dict(PATH='', LMX_WWM_LOCAL='1', LMX_TREE_MODE='layout',
                                     LMX_TREE_TOKEN=self.service['commander'],
                                     LMX_TREE_PORT=str(self.ports['commander'])),
                input=self.layout.encode(), check=True, timeout=60)

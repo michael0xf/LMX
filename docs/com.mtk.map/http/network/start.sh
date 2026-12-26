@@ -6,6 +6,8 @@ umask 077
 [ "$#" = 1 ] || { echo "usage: sh start.sh BUILD_DIRECTORY" >&2; exit 2; }
 build=$(realpath "$1")
 tree=$build/tree/product/lmx
+client=$build/client/lmx
+if [ ! -x "$client" ] || [ ! -f "$client.lmx" ]; then client=$tree; fi
 for exe in "$tree" "$build"/business/orders/product/lmx "$build"/business/stock/product/lmx "$build"/commander/lmx_commander; do
     [ -x "$exe" ] && [ -f "$exe.lmx" ] || { echo "Missing $exe or its .lmx" >&2; exit 2; }
 done
@@ -67,7 +69,7 @@ start_node() {
     ready "$1" "$node_pid"
 }
 admin() {
-    LMX_TREE_MODE=admin LMX_TREE_IP=${3:-$ip} LMX_TREE_PORT=$1 LMX_TREE_TOKEN=$2 "$tree"
+    LMX_TREE_MODE=admin LMX_TREE_IP=${3:-$ip} LMX_TREE_PORT=$1 LMX_TREE_TOKEN=$2 "$client"
 }
 # Validate startup replies without logging private data.
 confirmed() {
@@ -128,7 +130,7 @@ commander=$port
 admin "$commander" "$commander_owner" <<'COMMANDER' | confirmed 1 commander
 {"id":"linkDesk","op":"attach","target":"desk"}
 COMMANDER
-LMX_TREE_MODE=layout LMX_TREE_IP=$ip LMX_TREE_PORT=$commander LMX_TREE_TOKEN=$commander_owner "$tree" <"$build/commander/layout.lmx"
+LMX_TREE_MODE=layout LMX_TREE_IP=$ip LMX_TREE_PORT=$commander LMX_TREE_TOKEN=$commander_owner "$client" <"$build/commander/layout.lmx"
 root_owner=$(key)
 # The secure placeholder carries no usable identity or link to a private key.
 links="orders=$ip:$orders/$to_orders,stock=$ip:$stock/$to_stock,secure=$ip:$secure/unused-placeholder,commander=$ip:$commander/$to_commander"

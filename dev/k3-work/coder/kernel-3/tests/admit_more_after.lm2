@@ -1,0 +1,27 @@
+# admit_more_after.lm2 (coder, 26 December 2026): a Structure with the Model's places and one more after them is admitted
+include: "<stdio.h>"
+Result:
+    out :[]char ""
+    code :int 0
+Mine:
+    out :[]char ""
+    code :int 0
+    extra :int 0
+Probe:
+    import: @layout
+    return: int
+    fill:
+        result :@Result
+        return: int
+        run:
+            text :[]char "hello"
+            result\out := text
+            result\code := 7
+            return: 0
+    run:
+        n :int fill\run(result := @Mine)
+        if: n != 0
+            return: 2
+        if: Mine\code != 7
+            return: 3
+        return: 0

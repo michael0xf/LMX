@@ -153,3 +153,11 @@ Rule given whole (opus, 05:15): at every call, the actual's Structure against th
 
 ## 26 December, 05:45 — []Model piece proved: whole acceptance 1227/1227 PASS over the 221 tree (apply_sys.py + apply_elem.py), generations equal
 Share it. Next: the admission at a call (opus, 05:15), then descriptor.
+
+## 26 December, 06:10 — admission at a call: apply_admit.py (13 rows), whole table running; then the two gaps (asked mac-opus who takes the field Array and the pointer to Array), then descriptor
+
+## 26 December, 06:55 — apply_admit: whole over 18faae8e54 running (/tmp/k3-coder-aw); two expected reds refused_rows_a/b (two requests are admissions now, moved to rows admit_alias_shape, admit_same_fields_field — apply_admit.py updated). After the whole: re-run refused_rows_a/b and the two new rows on the same tool (fresh tree), share, tell opus. Then gap (a) `@[]Model` (translator: `of(@xs)` gives no Array for a Model element; `xs` without @ must be refused by words), interpreter path through pointer to Array.
+
+## 26 December, 07:36 — apply_admit with nested layouts (recursion in lacks): whole over 18faae8e54 running by the gcc tool (/tmp/k3-coder-aw2). First run 1252/1256: refused_rows_a/b and package_none expectations mended, pointer_path_other_refused was a real gap (now mended). Share after green; tell opus the hash. My finished /tmp run folders are removed.
+
+## 26 December, 08:30 — apply_admit proved: whole 1256/1258 (the two mended), then 173/173 selected rows on the mended kernel by the gcc tool. Share; next: `:@ @X` at the root (builder aimed, two lines go; rows: root and one level down, target above and below, both roads, text printed and read back), then haiku's bare @, then the gaps `@[]Model`, then descriptor.

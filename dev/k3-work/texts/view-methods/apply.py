@@ -75,8 +75,6 @@ edit('walk.lm2',[
                 field_cell :@@ 0
 '''),
 ('''                    state\\pathtype := Walk\\state_type_slot_to_ref_lmx\\step(state state\\pathtype step)
-                    state\\steptype := state\\pathtype
-                    Walk\\state_name_place_to_int\\row(state name 5)
 ''','''                    # a group of methods inside the Structure that a pointer points at
                     if: out\\container = 0 && state\\pathtype != 0 && state\\flat != 0
                         behind :@KernelLmx Walk\\state_model_to_ref_lmx\\of_type(state state\\pathtype 0)
@@ -92,8 +90,6 @@ edit('walk.lm2',[
                                 state\\pathtype := 0
                                 return: 0
                     state\\pathtype := Walk\\state_type_slot_to_ref_lmx\\step(state state\\pathtype step)
-                    state\\steptype := state\\pathtype
-                    Walk\\state_name_place_to_int\\row(state name 5)
 '''),
 ('''                if: field = Printer\\field\\atom
                     if: out\\container != 0

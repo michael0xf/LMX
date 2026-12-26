@@ -63,3 +63,8 @@ By words still: an Array place, a place above the Structure by its bare name, `c
 ## Proof RP40 (26 December, 04:28), macOS over 220 with nested-rows and field-call: apply.py of 60d9710b11
 
 Generations equal; 240 of 240: the 26 rows of this part, the 24 of field-call, the neighbours, and every row of the interpreter. The kernel's own C differs from plain 220's in the same 26 lines. Not run: the whole table, Linux.
+
+## Over the draft of 221 (join221 of 08887e3b09), by a kernel of one step
+
+One line had changed under this part (the step through a bare `@`); the anchor is shorter now and apply.py lies on 220 and on the draft alike; what it makes of 220 is the same. 20 of its rows were asked there: all as over 220.
+`merge` and `copy` of the language (over221/, two rows, need 221): an object made by `p :@Box merge(@Box ())` and the prototype are read and changed apart by the same methods, inner group and neighbour too (view_merged 0); `copy(@Box)` shares both records and methods with the original, so a write through either is seen through both (view_copied 0), by LMX_semantics 14.3.1 and :921.

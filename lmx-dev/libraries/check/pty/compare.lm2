@@ -1,3 +1,4 @@
+include: "<stdio.h>"
 include: "<string.h>"
 include: "<stdlib.h>"
 
@@ -6,6 +7,13 @@ ScreenRows:
     line:
         row :int
         text :@char
+        same:
+            if: check.terminal\failed()
+                return
+            copy :[32769]char
+            PseudoTerminal.frame\render(row @copy[0])
+            if: c.strcmp(@copy[0] text) != 0
+                PseudoTerminal.failure\report("Expected the complete line" text)
         starts:
             if: check.terminal\failed()
                 return
@@ -120,7 +128,36 @@ ScreenRows:
                 return
             a :@char c.strstr(body first)
             b :@char c.strstr(body second)
-            c3 :@char c.strstr(body third)
-            if: a = 0 || b = 0 || c3 = 0 || a >= b || b >= c3
+            c3 :@char 0
+            if: third != 0
+                c3 := c.strstr(body third)
+            if: a = 0 || b = 0 || a >= b || (third != 0 && (c3 = 0 || b >= c3))
                 PseudoTerminal.failure\report("Missing or unordered screen entries near" second)
             c.free(body)
+    # CSS foreground, ANSI background and exact bytes of the token.
+    color:
+        css :@char
+        role :@char
+        background :int
+        text :@char
+        verify:
+            if: role[0] = 0 || check.terminal\failed()
+                return
+            at :@char c.strstr(css role)
+            rgb :int -1
+            while: at != 0
+                at := at + c.strlen(role)
+                brace :@char c.strchr(at 123)
+                hex :[7]char
+                end :int 0
+                if: c.strchr(" ,\n\r\t\173" at[0]) != 0 && brace != 0
+                    c.sscanf(brace "\173 color: #%6[0123456789abcdefABCDEF]; \175%n" @hex[0] @end)
+                    if: end > 0 && c.strlen(@hex[0]) = 6U
+                        rgb := (cast: (int) c.strtol(@hex[0] 0 16))
+                at := c.strstr(at role)
+            if: rgb < 0
+                PseudoTerminal.failure\report("No hexadecimal CSS colour for selector" role)
+                return
+            bytes :[192]char
+            c.snprintf(@bytes[0] 192U "\033[38;2;%d;%d;%d;%dm%s" (rgb >> 16) ((rgb >> 8) & 255) (rgb & 255) background text)
+            PseudoTerminal.style\has(@bytes[0])

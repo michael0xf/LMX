@@ -17,7 +17,8 @@ sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.st
     "$here/viewer.lm2" "$here/trail.lm2" "$here/nested.lm2" \
     "$here/notes.lm2" "$here/records.lm2" "$here/archive.lm2" \
     "$here/names.lm2" "$here/long_prompt.lm2" \
-    "$here/terminals.lm2" "$here/editor.lm2" "$here/find.lm2" "$here/theme.lm2" "$here/apps.lm2"
+    "$here/terminals.lm2" "$here/editor.lm2" "$here/find.lm2" "$here/theme.lm2" "$here/apps.lm2" \
+    "$here/terminal.lm2" "$here/terminal_edges.lm2" "$here/source_pty.lm2"
 for test in "$@"; do
     echo "PTY $test (LMX)"
     run=$(mktemp -d /tmp/lmx.XXXXXXXX)

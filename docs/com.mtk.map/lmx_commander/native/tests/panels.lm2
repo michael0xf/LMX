@@ -12,15 +12,30 @@ Panels:
     test:
         return: int
         prepare:
+            return: folder\prepare(0)
+        open:
+            return: Panels.environment\start(0)
+    folder:
+        name :@char
+        return: int
+        prepare:
             work :@char c.getenv("CHECK_WORK")
-            if: work = 0 || c.chdir(work) != 0 || c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0
+            if: work = 0 || c.chdir(work) != 0
+                return: 0
+            if: name != 0 && (c.mkdir(name 448) != 0 || c.chdir(name) != 0)
+                return: 0
+            if: c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0
                 c.fputs("CHECK_WORK must be a fresh directory\n" c.stderr)
                 return: 0
             return: 1
-        open:
-            return: Panels.environment\start(0)
     environment:
         extra :@char
+        return: int
+        start:
+            return: variables\start(@extra (extra != 0))
+    variables:
+        items :@@char
+        count :int
         return: int
         start:
             home :[4096]char
@@ -28,7 +43,7 @@ Panels:
             if: c.getcwd(@home[5] 4091U) = 0
                 c.perror("CHECK_WORK")
                 return: 0
-            env :@@char (cast: (@@char) c.calloc(9U sizeof(@)))
+            env :@@char (cast: (@@char) c.calloc((8U + (cast: (size_t) count)) sizeof(@)))
             if: env = 0
                 return: 0
             env[0] := @home[0]
@@ -38,7 +53,10 @@ Panels:
             env[4] := "LESSHISTFILE=-"
             env[5] := "LMX_LEFT=Left"
             env[6] := "LMX_RIGHT=Right"
-            env[7] := extra
+            i :int 0
+            while: i < count
+                env[7 + i] := items[i]
+                i += 1
             pid :int PseudoTerminal.child\connect(c.getenv("CHECK_EXE") env)
             if: pid < 0
                 PseudoTerminal.failure\report("Cannot start Commander, check the absolute path CHECK_EXE" c.strerror(c.errno))

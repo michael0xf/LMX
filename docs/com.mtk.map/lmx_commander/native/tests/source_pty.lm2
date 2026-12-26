@@ -1,0 +1,79 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+SourcePtyCheck:
+    document:
+        css :@char
+        title :@char
+        verify:
+            check.screen\step("\033[B\033OR" title)
+            check.line\lacks(0 "\357\273\277")
+            check.line\lacks(0 "Reader ")
+            ScreenRows.content\both(0 "Глава:" "    ёж :int 42 # comment")
+            line :[32769]char
+            PseudoTerminal.rowText\build(6 @line[0] 1)
+            Panels.expect\that(c.strstr(@line[0] "    note: \"😀 \" # text") != 0 "Missing second cell of a wide glyph" title)
+            if: c.strstr(title ".txt") = 0
+                ScreenRows.color\verify(css ".lmx-token-head" 44 "Глава")
+                ScreenRows.color\verify(css ".lmx-token-punctuation" 44 ":")
+                ScreenRows.color\verify(css ".lmx-token-name" 44 "ёж")
+                ScreenRows.color\verify(css ".lmx-token-number" 44 "42")
+                ScreenRows.color\verify(css ".lmx-token-string" 44 "\"😀\"")
+                ScreenRows.color\verify(css ".lmx-token-comment" 44 "# comment")
+            else:
+                PseudoTerminal.style\lacks("\033[38;2;")
+            if: c.strstr(title ".lm2") != 0
+                PseudoTerminal.picture\save("source.txt")
+            check.screen\step("\033" "/demo/Right")
+    start:
+        return: int
+        run:
+            css :[131073]char
+            file :@c.FILE c.fopen("html/viewer.css" "rb")
+            if: file = 0
+                c.perror("html/viewer.css")
+                return: 1
+            n :size_t c.fread(@css[0] 1U 131072U file)
+            css[n] := 0
+            complete :int (c.fgetc(file) = c.EOF && c.ferror(file) = 0)
+            if: c.fclose(file) != 0 || complete = 0 || Panels.test\prepare() = 0
+                return: 1
+            body :@char "\357\273\277Глава:\r\n    ёж :int 42 # comment\r\n    note: \"😀\" # text\r\n"
+            if: Panels.file\put("Left/view.lm2" body) = 0 || Panels.file\put("Left/view.lm3" body) = 0 || Panels.file\put("Left/view.lmx" body) = 0 || Panels.file\put("Left/view.txt" body) = 0
+                return: 1
+            if: Panels.file\put("Left/x.lm2" "input:\n    value := call(42\n") = 0 || Panels.file\put("Left/y.LM3" "row:\n    a :: @Row\n    x := c.sqrt(4)\n") = 0
+                return: 1
+            big :@char (cast: (@char) c.malloc(1048585U))
+            if: big = 0
+                return: 1
+            c.memcpy(big "head: 17\n" 9U)
+            c.memset(big + 9 32 1048576U)
+            ok :int check.file\write("Left/z.lmx" big 1048585U)
+            c.free(big)
+            if: ok = 0 || Panels.test\open() = 0
+                return: 1
+            PseudoTerminal.raw\watch()
+            check.screen\step("" "view.lm2")
+            document\verify(@css[0] "View  /demo/Left/view.lm2")
+            document\verify(@css[0] "View  /demo/Left/view.lm3")
+            document\verify(@css[0] "View  /demo/Left/view.lmx")
+            document\verify(@css[0] "View  /demo/Left/view.txt")
+            check.screen\step("\033[B\033OR" "Reader ")
+            check.line\has(0 "call(42")
+            ScreenRows.color\verify(@css[0] ".lmx-token-call" 44 "call")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033[B\033OR" "c.sqrt(4)")
+            ScreenRows.color\verify(@css[0] ".lmx-token-signature" 44 "a")
+            ScreenRows.color\verify(@css[0] ".lmx-token-operator" 44 "::")
+            ScreenRows.color\verify(@css[0] ".lmx-token-door" 44 "c.sqrt")
+            check.screen\step("\033OR" "c.sqrt(4)")
+            check.line\lacks(0 "/demo/Right")
+            ScreenRows.color\verify(@css[0] ".lmx-token-door" 44 "c.sqrt")
+            check.screen\step("\033" "/demo/Left")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033[B\033OR" "head: 17")
+            check.line\lacks(0 "Reader ")
+            PseudoTerminal.style\lacks("\033[38;2;")
+            check.screen\step("\033" "/demo/Right")
+            return: check.terminal\close()

@@ -24,6 +24,7 @@ PseudoTerminal:
         root :@char 0
         capture :@char 0
         used :size_t 0U
+        changed :int 0
         steps :int 0
         rc :int 0
     ---
@@ -68,6 +69,7 @@ PseudoTerminal:
                 return: -1
             Device\rc := 0
             Device\steps := 0
+            Device\changed := 0
             if: exe = 0 || exe[0] != 47 || env = 0
                 return: -1
             Device\root := (cast: (@char) c.malloc(4096U))
@@ -137,19 +139,31 @@ PseudoTerminal:
             p[Device\used] := 0
     style:
         text :@char
+        ends:
+            n :size_t c.strlen(text)
+            if: Device\capture = 0 || n > Device\used || c.memcmp((Device\capture + (Device\used - n)) text n) != 0
+                failure\report("Unexpected terminal output suffix" text)
         has:
+            if: recorded\contains(text) = 0
+                failure\report("Missing terminal sequence in the current frame" text)
+        lacks:
+            if: recorded\contains(text)
+                failure\report("Unexpected terminal sequence in the current frame" text)
+    recorded:
+        text :@char
+        return: int
+        contains:
             if: Device\rc
-                return
+                return: 0
             frame :@char Device\capture
             if: frame = 0
                 failure\report("Enable terminal recording before sending keys" text)
-                return
+                return: 0
             next :@char c.strstr(frame "\033[2J")
             while: next != 0
                 frame := next + 4
                 next := c.strstr(frame "\033[2J")
-            if: c.strstr(frame text) = 0
-                failure\report("Missing terminal sequence in the current frame" text)
+            return: c.strstr(frame text) != 0
     read:
         ms :int
         return: int
@@ -168,9 +182,20 @@ PseudoTerminal:
                 return: -1
             size :size_t (cast: (size_t) n)
             recent\append(@bytes[0] size)
+            Device\changed := 1
             if: MixaVTerm\transfer\received((cast: (@c.VTerm) Device\screen) @bytes[0] size) != size
                 return: -1
             return: 1
+    # A child may block writing a frame before it can create the file.
+    # Leave that output available to the next screen expectation.
+    marker:
+        path :@char
+        wait:
+            end :size_t (Clock\size_t\now() + 7000U)
+            while: Device\rc = 0 && c.access(path c.F_OK) != 0
+                if: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) || read\poll(10) < 0
+                    failure\report("Missing file while reading the terminal" path)
+                    return
     # One rectangle per column keeps the empty second cell of a wide glyph
     # in a fixed-width snapshot. Whole-row reads omit that cell.
     cells:
@@ -306,6 +331,16 @@ PseudoTerminal:
             i :int 0
             if: Device\rc || row < 0 || row > Device\rows || text[0] = 0
                 return: 0
+            if: row = 0 && c.strchr(text 10) != 0
+                body :@char ScreenRows.page\copy(Device\rows)
+                if: body = 0
+                    return: 0
+                hit :@char c.strstr(body text)
+                while: hit != 0
+                    hits += 1
+                    hit := c.strstr(hit + c.strlen(text) text)
+                c.free(body)
+                return: hits
             line :[32769]char
             while: i < Device\rows
                 i += 1
@@ -344,15 +379,13 @@ PseudoTerminal:
             if: Device\steps = 1
                 ms := 30000U
             end :size_t (Clock\size_t\now() + ms)
-            changed :int 0
             while: Device\rc = 0 && Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
                 update :int read\poll(80)
                 if: update < 0
                     failure\report("Failed to read the terminal while waiting for" text)
                     return
-                if: update = 1
-                    changed := 1
-                if: update = 0 && changed && find\count(0 text) >= minimum
+                if: update = 0 && Device\changed && (text[0] = 0 || find\count(0 text) >= minimum)
+                    Device\changed := 0
                     return
                 status :int 0
                 if: c.waitpid(Device\pid @status c.WNOHANG) = Device\pid

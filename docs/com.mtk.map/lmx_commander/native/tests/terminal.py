@@ -1,4 +1,4 @@
-"""Black-box PTY test. Only the test driver runs Python."""
+"""PTY helper for the remaining Python drivers. The sample runs from terminal.lm2."""
 from pathlib import Path
 import fcntl
 import os
@@ -8,7 +8,6 @@ import select
 import struct
 import subprocess
 import sys
-import tempfile
 import termios
 import time
 import unicodedata
@@ -119,53 +118,3 @@ class Terminal:
                 self.app.wait()
             os.close(self.master)
             os.close(self.slave)
-
-
-def sample(exe, output):
-    with tempfile.TemporaryDirectory() as root:
-        tmp = Path(root)
-        for side in ('Left', 'Right'):
-            (tmp / side).mkdir()
-        (tmp / 'Left' / 'Входящие').mkdir()
-        (tmp / 'Left' / 'заказ.lmx').write_bytes(b'order:\n    id: "A17"\n')
-        (tmp / 'Right' / 'reply.lmx').touch()
-        test = Terminal(exe, tmp)
-        def view(name, expected):
-            frame = test.wait(expected)
-            if output:
-                Path(output, name + '.txt').write_bytes((frame + '\n').encode())
-            return frame
-        try:
-            files = view('files', 'заказ.lmx')
-            assert 'reply.lmx' in files and '1 Help' in files and '10 Quit' in files
-            test.send('\033[B\r')
-            test.wait('/Left/Входящие')
-            test.send('\r')
-            test.wait('заказ.lmx')
-            test.send('\033[20~')
-            test.wait('Меню')
-            test.send('\033')
-            test.wait('заказ.lmx')
-            test.send('\033[<0;57;1M')
-            view('tools', 'Калькулятор')
-            test.send('\033')
-            test.wait('заказ.lmx')
-            test.resize(56, 30)
-            portrait = view('portrait', 'Bottom')
-            assert 'Top' in portrait and '5 Copy' in portrait and '10 Quit' in portrait
-            test.send('Привет')
-            test.wait('Привет')
-            test.send('\x0f')
-            hidden = test.wait('Привет')
-            assert 'заказ.lmx' not in hidden and '> Привет' in hidden.splitlines()[-1]
-            test.send('\x0f')
-            test.wait('заказ.lmx')
-        finally:
-            test.close()
-    print('PASS: PTY, Mix menu, mouse, Unicode, resize, panel visibility and restoration')
-
-
-if __name__ == '__main__':
-    if not __debug__:
-        raise SystemExit('Run with assertions enabled')
-    sample(Path(sys.argv[1]).resolve(), sys.argv[2] if len(sys.argv) > 2 else None)

@@ -1,0 +1,162 @@
+include: "<check_pty.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+TerminalEdgesCheck:
+    workspace:
+        name :@char
+        return: int
+        prepare:
+            text :@char "include: \"example\"\n"
+            return: Panels.folder\prepare(name) && Panels.file\put("Left/Left.txt" text) && Panels.file\put("Right/Right.txt" text)
+    screen:
+        return: int
+        run:
+            # Split CSI, then UTF-8. The child waits for each real keystroke.
+            script :@char "set -eu\nstty raw -echo\nstty size > size\nnext() { dd bs=1 count=1 of=/dev/null 2>/dev/null; }\nprintf 'base\\033[?1049h\\033[2J\\033[3;'\n: > first\nnext\nprintf '5H\\320'\n: > second\nnext\nprintf '\\257'\nnext\nprintf '\\033[6n'\ndd bs=1 count=6 of=dsr 2>/dev/null\nprintf '\\033[?1049l'\nnext\n"
+            if: workspace\prepare("vt") = 0 || Panels.file\put("Left/vt.sh" script) = 0 || Panels.test\open() = 0
+                return: 1
+            PseudoTerminal.raw\watch()
+            check.screen\step("" "Left.txt")
+            check.window\resize(28 10)
+            check.screen\step("" "")
+            PseudoTerminal.input\send("pty sh vt.sh\r")
+            PseudoTerminal.marker\wait("Left/first")
+            Panels.expect\that(Panels.file\same("Left/size" "9 28\n") "Wrong PTY size" "9 28")
+            check.screen\step("" "sh vt.sh")
+            check.line\lacks(0 "base")
+            PseudoTerminal.input\send("1")
+            PseudoTerminal.marker\wait("Left/second")
+            check.screen\step("" "sh vt.sh")
+            check.line\lacks(0 "Я")
+            check.screen\step("2" "Я")
+            ScreenRows.line\same(4 "    Я")
+            PseudoTerminal.style\ends("\033[4;6H\033[?25h")
+            check.screen\step("3" "base")
+            Panels.expect\that(Panels.file\same("Left/dsr" "\033[3;6R") "Wrong cursor report" "Left/dsr")
+            ScreenRows.line\same(2 "base")
+            check.line\lacks(0 "Я")
+            check.screen\step("4" "")
+            return: check.terminal\close()
+    menu:
+        return: int
+        ordered:
+            if: check.terminal\failed()
+                return: 0
+            row :[32769]char
+            PseudoTerminal.frame\render(1 @row[0])
+            a :[16]char
+            b :[16]char
+            d :[16]char
+            if: c.sscanf(@row[0] "%*s%*s%15s%15s%15s" @a[0] @b[0] @d[0]) != 3
+                return: 0
+            return: c.strcmp(@a[0] "Commands") = 0 && c.strcmp(@b[0] "Terminals") = 0 && c.strcmp(@d[0] "Tools") = 0
+    switcher:
+        return: int
+        run:
+            system :c.CheckUname sys.c\zero(c.CheckUname)
+            root :[4096]char
+            if: workspace\prepare("order") = 0 || c.getcwd(@root[0] 4096U) = 0 || c.uname(@system) != 0 || Panels.test\open() = 0
+                return: 1
+            PseudoTerminal.raw\watch()
+            width :int 2 * ((cast: (int) c.strlen(@root[0])) + 16)
+            if: width < 160
+                width := 160
+            check.window\resize(width 24)
+            check.screen\step("" "Left.txt")
+            Panels.expect\that(menu\ordered() "Expected menu entries 3 to 5" "Commands Terminals Tools")
+            check.screen\step("\033[20~" "Меню")
+            check.line\lacks(0 "BOOKMARK")
+            check.line\lacks(0 "Закладка")
+            check.screen\step("\033" "Left.txt")
+            check.screen\step("\t\033b\033b" "Bookmark saved")
+            check.screen\step("\t\033b" "Bookmark saved")
+            check.screen\step("\t\033t" "★")
+            right :@char "★ /demo/Right"
+            left :@char "★ /demo/Left"
+            Panels.expect\that((check.occurrences\count(0 "★") = 2) "Expected two bookmark stars" "★")
+            ScreenRows.order\check(24 right left 0)
+            original :int 0
+            while: original <= 1
+                check.screen\step("\033[20~" "Меню")
+                check.screen\step("\033[F\r" "Сортировка")
+                check.screen\step("\033[B\033[B\033[B\r" "Исходный порядок")
+                if: original
+                    check.screen\step("\033[B\r" left)
+                    ScreenRows.order\check(24 right left 0)
+                else:
+                    check.screen\step("\r" left)
+                    ScreenRows.order\check(24 left right 0)
+                ScreenRows.content\both(0 "  1  Left" "  2  Right")
+                original += 1
+            check.screen\step("\033" "Right.txt")
+            check.screen\step("\017" ">")
+            check.screen\step("uname suffix\033[D\033[D\033[D\033[D\033[D\033[D\033[D\r" "[exit 0]")
+            reply :[512]char
+            c.snprintf(@reply[0] 512U "%s\n[exit 0]" system\sysname)
+            check.line\has(0 @reply[0])
+            ScreenRows.line\same(24 ">  suffix")
+            PseudoTerminal.style\ends("\033[24;3H\033[?25h")
+            check.screen\step("echo\033[F\r" "suffix\n[exit 0]")
+            check.line\has(0 "> echo suffix\nsuffix\n[exit 0]")
+            return: check.terminal\close()
+    sessions:
+        return: int
+        run:
+            script :@char "printf 'waiting\\n'\nwhile ! test -f done; do sleep .03; done\n"
+            if: workspace\prepare("sessions") = 0 || Panels.file\put("Left/watch.sh" script) = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(160 24)
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033b" "Bookmark saved")
+            check.screen\step("pty sh watch.sh\r" "waiting")
+            check.screen\step("\017" "Left.txt")
+            check.screen\step("pty cat -n\r" "cat -n")
+            check.screen\step("retained\r" "retained")
+            check.screen\step("\033t\033[B\033[B\033[B" "PTY #2")
+            ScreenRows.order\check(24 "PTY #1" "PTY #2" "★")
+            Panels.expect\that(Panels.file\put("Left/done" "") "Cannot release the background job" "Left/done")
+            check.screen\step("" "PTY #2")
+            ScreenRows.content\only(0 "★" "PTY #1")
+            check.screen\step("\r" "retained")
+            ScreenRows.content\only(0 "cat -n" "PTY #1")
+            check.screen\step("\004" "Left.txt")
+            check.screen\step("pty cat -n\r" "cat -n")
+            check.screen\step("\033t" "PTY #3")
+            check.line\lacks(0 "PTY #1")
+            check.line\lacks(0 "PTY #2")
+            check.screen\step("\033[B\033[B\r" "cat -n")
+            check.screen\step("\004" "Left.txt")
+            return: check.terminal\close()
+    environment:
+        return: int
+        run:
+            # Only test synthetic markers. Child commands never print values.
+            script :@char "test \"$KEEP_ME\" = yes || exit 1\ntest -z \"$LMX_WWM_TOKEN$LMX_WWM_LOCAL$LMX_TREE_TOKEN$LMX_WWM_LINKS$LMX_MIX_KEYS$LMX_COMMANDER_PIPE\" || exit 2\ntouch \"$1\"\n"
+            root :[4096]char
+            if: workspace\prepare("environment") = 0 || Panels.file\put("Left/probe.sh" script) = 0 || c.getcwd(@root[0] 4096U) = 0
+                return: 1
+            pipe :[4160]char
+            c.snprintf(@pipe[0] 4160U "LMX_COMMANDER_PIPE=%s/local" @root[0])
+            items :[7]@char
+            items[0] := "LMX_WWM_TOKEN=probe"
+            items[1] := "LMX_WWM_LOCAL=1"
+            items[2] := "LMX_TREE_TOKEN=probe"
+            items[3] := "LMX_WWM_LINKS=probe"
+            items[4] := "LMX_MIX_KEYS=probe"
+            items[5] := @pipe[0]
+            items[6] := "KEEP_ME=yes"
+            if: Panels.variables\start(@items[0] 7) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("sh probe.sh plain\r" "")
+            PseudoTerminal.marker\wait("Left/plain")
+            check.screen\step("pty sh probe.sh interactive\r" "")
+            PseudoTerminal.marker\wait("Left/interactive")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            return: screen\run() || switcher\run() || sessions\run() || environment\run()

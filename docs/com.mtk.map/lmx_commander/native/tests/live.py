@@ -8,6 +8,7 @@ from machine_console import ENTER, Terminal
 from check_editor import TREE, DOWN, END, ESC, F2, F4, press
 from check_collaboration import KEYS, session
 from check_collaboration_agent import agent
+from live_history import history
 from test_keys import commander_client
 
 UNDO, REDO, LEFT, UP, BACK = '\032', '\031', '\033[D', '\033[A', '\x7f'
@@ -149,6 +150,7 @@ def check(exe, tree, terminal=Terminal):
             proposals(a, b, tree, s)
             with view(exe, tree, s.port, KEYS['root'], terminal) as owner:
                 roles(a, b, owner, tree, s)
+            history(a, b)
             press(a, ESC, 'F4 Edit document')
             visible(b, 'People 1')
             press(b, ESC, 'F4 Edit document')

@@ -1,0 +1,264 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<time.h>"
+
+# F6 in a clean shared editor. Keep the selected page and the old text
+# independent of the live document. A heartbeat may still update the latter.
+NcRevisions:
+    State:
+        mode :int 0
+        page :@ 0
+        version :@ 0
+        skip :int 0
+        focus :int 0
+        base :int 0
+        selected :int 0
+        top :int 0
+        pan :int 0
+        more :int 0
+    ---
+    view:
+        return: int
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\page))
+            c.cJSON_Delete((cast: (@c.cJSON) State\version))
+            State\page := 0
+            State\version := 0
+            State\mode := 0
+            State\skip := 0
+            State\focus := 0
+            return: 1
+        open:
+            view\clear()
+            State\mode := 1
+            State\base := NcTree\State\revision
+            return: NcTree\query\send(17)
+        list:
+            c.cJSON_Delete((cast: (@c.cJSON) State\version))
+            State\version := 0
+            State\mode := 1
+            return: 1
+        writable:
+            mask :int NcShared\number\get((cast: (@c.cJSON) NcLive\State\data) "mask" 15)
+            return: mask >= 0 && (mask & 2) != 0
+    action:
+        req :@c.cJSON
+        op :int
+        return: @char
+        request:
+            if: op = 17
+                # Five visible rows plus the first row of the next page.
+                if: c.cJSON_AddNumberToObject(req "skip" State\skip) = 0 || c.cJSON_AddNumberToObject(req "limit" 6) = 0
+                    return: 0
+                return: "revisions"
+            if: c.cJSON_AddNumberToObject(req "revision" State\selected) = 0
+                return: 0
+            if: op = 18
+                return: "version"
+            if: op = 19 && c.cJSON_AddNumberToObject(req "baseRevision" State\base) != 0
+                return: "restore"
+            return: 0
+    outcome:
+        doc :@c.cJSON
+        op :int
+        return: int
+        receive:
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok"))
+                if: op = 17 && rev = State\base
+                    rows :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "revisions")
+                    if: c.cJSON_GetArraySize(rows) > State\focus
+                        c.cJSON_Delete((cast: (@c.cJSON) State\page))
+                        State\page := (cast: (@) doc)
+                        return: 1
+                if: op = 18 && rev = State\selected && NcTree\field\text(doc "text") != 0
+                    State\version := (cast: (@) doc)
+                    State\top := 0
+                    State\pan := 0
+                    State\mode := 2
+                    return: 1
+            why :@char NcTree\field\text(doc "error")
+            NcTree\State\result := "Revision unavailable"
+            if: (op = 17 && rev != State\base) || (why != 0 && c.strcmp(why "staleRevision") = 0)
+                NcTree\State\result := "Revision changed   F6 Reload history"
+            if: why != 0 && c.strcmp(why "denied") = 0
+                NcTree\State\result := "Access denied"
+            c.cJSON_Delete(doc)
+            return: view\clear()
+    data:
+        return: @c.cJSON
+        rows:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\page) "revisions")
+        row:
+            return: c.cJSON_GetArrayItem(data\rows() State\focus)
+    # Each entry describes the byte splice that produced this revision.
+    entry:
+        row :@c.cJSON
+        line :@char
+        format:
+            author :@char NcTree\field\text(row "author")
+            rev :int NcShared\number\get(row "revision" 2147483647)
+            when :int NcShared\number\get(row "time" 2147483647)
+            if: rev = 0
+                c.strcpy(line "0     Original")
+                return
+            if: author = 0
+                author := "-"
+            at :int NcShared\number\get(row "beginByte" 32768)
+            before :int NcShared\number\get(row "removed" 32768)
+            after :int NcShared\number\get(row "added" 32768)
+            stamp :c.time_t when
+            date :[32]char
+            c.strcpy(@date[0] "-")
+            if: when > 0 && c.gmtime(@stamp) != 0
+                c.strftime(@date[0] 32U "%Y-%m-%d %H:%M:%S" c.gmtime(@stamp))
+            c.snprintf(line 512U "%-5d %s  @%d -%d +%d   %s" rev @date[0] at before after author)
+    page:
+        width :int
+        draw:
+            NcConsole\line\put(1 0 width 46 "  Rev   Time (UTC)           Byte -old +new   Author")
+            rows :@c.cJSON data\rows()
+            i :int 0
+            line :[512]char
+            while: i < 5 && i < c.cJSON_GetArraySize(rows)
+                entry\format(c.cJSON_GetArrayItem(rows i) @line[0])
+                color :int 0
+                if: i = State\focus
+                    color := 6
+                    NcConsole\line\put(i + 2 0 2 6 ">")
+                NcConsole\line\put(i + 2 2 width - 2 color @line[0])
+                i += 1
+    preview:
+        width :int
+        height :int
+        draw:
+            line :[512]char
+            entry\format(data\row() @line[0])
+            NcConsole\line\put(1 0 width 46 @line[0])
+            text :@char NcTree\field\text((cast: (@c.cJSON) State\version) "text")
+            skip :int State\top
+            y :int 2
+            State\more := 0
+            while: y < height - 2
+                end :@char c.strchr(text 10)
+                if: skip > 0
+                    skip -= 1
+                else:
+                    if: end != 0
+                        end[0] := 0
+                    NcConsole\path\show(y width text State\pan 0)
+                    if: end != 0
+                        end[0] := '\n'
+                    y += 1
+                if: end = 0
+                    return
+                text := end + 1U
+            State\more := 1
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            title :[256]char
+            message :[256]char
+            c.snprintf(@title[0] 256U "Mix history   Rev %d   Page %d" State\base (1 + State\skip / 5))
+            help :@char "Up/Down Select   PgUp/PgDn Page   Enter View   Esc Editor"
+            info :@char ""
+            if: State\mode = 1
+                page\draw(width)
+                if: width < 60
+                    help := "Up/Down   Enter View   Esc Editor"
+                    author :@char NcTree\field\text(data\row() "author")
+                    if: author != 0 && author[0] != 0
+                        row :@c.cJSON data\row()
+                        at :int NcShared\number\get(row "beginByte" 32768)
+                        before :int NcShared\number\get(row "removed" 32768)
+                        after :int NcShared\number\get(row "added" 32768)
+                        c.snprintf(@message[0] 256U "%s   @%d -%d +%d" author at before after)
+                        info := @message[0]
+            else:
+                c.snprintf(@title[0] 256U "Preview revision %d   Current %d" State\selected NcTree\State\revision)
+                preview\draw(width height)
+                help := "Arrows Scroll   F2 Restore   Esc History"
+                if: State\selected = State\base || view\writable() = 0
+                    help := "Arrows Scroll   Read only   Esc History"
+                    State\mode := 2
+                if: State\mode = 3
+                    c.snprintf(@message[0] 256U "Restore revision %d as revision %d?" State\selected (State\base + 1))
+                    info := @message[0]
+                    help := "Y Restore   N Cancel"
+            if: State\base != NcTree\State\revision
+                info := "Revision changed"
+                help := "F6 Reload history   Esc Back"
+            if: NcLive\tick\busy()
+                help := "Waiting for owner"
+            if: NcShared\State\retry
+                help := "No reply   R Retry"
+            NcConsole\line\put(0 0 width 41 @title[0])
+            NcConsole\line\put(height - 2 0 width 5 info)
+            NcConsole\line\put(height - 1 0 width 46 help)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    select:
+        k :int
+        return: int
+        press:
+            count :int c.cJSON_GetArraySize(data\rows())
+            if: k = 13 && State\focus < count
+                State\selected := NcShared\number\get(data\row() "revision" State\base)
+                if: State\selected >= 0
+                    return: NcTree\query\send(18)
+            if: k = 1101 && State\focus > 0
+                State\focus -= 1
+                return: 1
+            if: k = 1102 && State\focus + 1 < count && State\focus < 4
+                State\focus += 1
+                return: 1
+            if: (k = 1101 || k = 1103) && State\skip > 0
+                State\skip -= 5
+                State\focus := 0
+                if: k = 1101
+                    State\focus := 4
+                return: NcTree\query\send(17)
+            if: (k = 1102 || k = 1104) && count > 5
+                State\skip += 5
+                State\focus := 0
+                return: NcTree\query\send(17)
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                if: State\mode = 1
+                    return: view\clear()
+                if: State\mode = 2
+                    return: view\list()
+                State\mode := 2
+                return: 1
+            if: k = 1006
+                return: view\open()
+            if: State\base != NcTree\State\revision
+                return: 1
+            if: State\mode = 1
+                return: select\press(k)
+            if: State\mode = 3
+                if: k = 2000
+                    answer :@char NcConsole\text\key()
+                    if: answer[0] = 'n' || answer[0] = 'N'
+                        State\mode := 2
+                    if: (answer[0] = 'y' || answer[0] = 'Y') && view\writable()
+                        return: NcTree\query\send(19)
+                return: 1
+            if: k = 1002 && State\selected != State\base && view\writable()
+                State\mode := 3
+            if: k = 1101 && State\top > 0
+                State\top -= 1
+            if: k = 1102 && State\more
+                State\top += 1
+            if: k = 1107 && State\pan > 0
+                State\pan -= 1
+            if: k = 1108 && State\pan < 65535
+                State\pan += 1
+            return: 1

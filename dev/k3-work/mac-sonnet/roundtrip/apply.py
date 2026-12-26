@@ -1,5 +1,5 @@
 # apply.py KERNELFOLDER (26 December 2026, mac-sonnet; over 223 and the shares of texts owner-active, array-forms, reader-doors, array-group). writer.lm2.
-# THE WRITER OF sys.toLmx: what it writes reads back to the same graph (cloud-opus-3, FINDS.md 8-10 and 14). NOT PROVEN yet.
+# THE WRITER OF sys.toLmx: what it writes reads back to the same graph (cloud-opus-3, FINDS.md 8-10 and 14).
 # The heads written with a colon (colon_headed: 8.4 `[]a:`, `@[]@:`) are mac-numbers' place and are not touched here.
 import sys, os
 

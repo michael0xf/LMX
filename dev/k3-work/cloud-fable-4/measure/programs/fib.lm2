@@ -1,0 +1,8 @@
+Fib:
+    n :int
+    return: int
+    of:
+        if: n < 2
+            return: n
+        return: Fib\of(n - 1) + Fib\of(n - 2)
+c.printf("fib(20) = %d\n" Fib\of(20))

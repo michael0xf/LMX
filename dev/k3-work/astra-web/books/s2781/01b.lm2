@@ -1,5 +1,6 @@
 Probe:
     return: int
     run:
+        throws: copy(@(hasPrefix\throws))
         s :[]char "abcd"
         return: hasPrefix(s "bc")

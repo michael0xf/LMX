@@ -7,5 +7,6 @@ F:
 Probe:
     return: int
     run:
+        throws: copy(@(partial\throws))
         fn :@ partial(@(F\calc), prefix := (120))
         return: fn(1)

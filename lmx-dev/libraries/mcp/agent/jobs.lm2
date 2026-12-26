@@ -1,0 +1,269 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<float.h>"
+include: "<cJSON.h>"
+include: "<dyad.h>"
+
+# Only the records in the child's arena. Neither the TCP stream nor
+# the request nor the application's dispatch table is a worker argument.
+AgentGuest:
+    import: @layout
+    worker:
+        arena :@KernelArena
+        lexical :@KernelLmx
+        result :@int
+        return: int
+        execute:
+            self :@KernelLmx Thread\ref_lmx\current()
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(self)
+            packet :@KernelLmx Thread\item_to_ref_lmx\graph(self)
+            slots :@@ (cast: (@@) packet\storage)
+            # Graph.create fills empty slots with absent records.
+            slots[3] := 0
+            slots[4] := 0
+            graph :@KernelLmx (cast: (@KernelLmx) slots[0])
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            records :@KernelLmx (cast: (@KernelLmx) slots[1])
+            kind :@KernelLmx (cast: (@KernelLmx) slots[2])
+            value :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: value = 0
+                return: 1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method records value @rule)
+            if: flow = Interpreter\flows\returned && value\state = Static\states\known
+                if: value\type != Literal\arena_spelled\system(arena (cast: (@char) kind\storage))
+                    rule := "Interpreter result has the wrong type"
+                else:
+                    answer :double 0.0
+                    if: value\floating = 2
+                        answer := (cast: (double) value\floated)
+                        if: answer != answer || answer > c.DBL_MAX || answer < -c.DBL_MAX
+                            rule := "Non-finite result"
+                    else:
+                        answer := (cast: (double) value\magnitude)
+                        if: value\negative != 0
+                            answer := 0.0 - answer
+                    if: rule = 0
+                        slots[3] := Records\arena_description_bytes_alignment_source\write(arena Literal\arena_spelled\system(arena "double") sizeof(double) sys.alignof(double) @answer)
+            if: slots[3] = 0
+                if: rule = 0
+                    rule := "Interpreter did not return a value"
+                    if: flow = Interpreter\flows\memory
+                        rule := "Interpreter out of memory"
+                slots[4] := Literal\arena_bytes_count\text(arena rule Memory\text\measure(rule))
+            finished :@size_t (cast: (@size_t) slots[5])
+            finished@ := Clock\size_t\now()
+            result@ := flow
+            Memory\flag_value\store(fields\success (cast: (int) (slots[3] != 0)))
+            Memory\flag_value\store(fields\running 0)
+            return: 0
+
+# Only the owner touches this list. Stop is a request. Read the result and
+# release the child only after its last turn and the join of its lane.
+AgentJobs:
+    import: @layout
+    import: http.*
+    head :@ 0
+    pending :@ 0
+    count :int 0
+    # Native continuation on the listener, never part of the child's graph.
+    # Slots 0..3 are next, arena, Thread and schedule. Slots 4..7 hold
+    # the stream, JSON id, LMX correlation and optional published target.
+    # Two size_t fields follow for the deadline and cancellation flag.
+    item:
+        job :@@
+        return: int
+        release:
+            child :@KernelLmx (cast: (@KernelLmx) job[2])
+            arena :@KernelArena (cast: (@KernelArena) job[1])
+            if: child != 0
+                parent :@KernelLmx Thread\ref_lmx\current()
+                if: Thread\item_to_ref_lmx\parent(child) = parent && Thread\parent_child\remove(parent child) != 0
+                    return: 1
+                if: ThreadMail\arena_item\close(arena child) != 0
+                    return: 1
+            if: Thread\arena_item\close_context(arena) != 0
+                return: 1
+            return: Ownership\arena\release(arena)
+        ready:
+            times :@size_t (cast: (@size_t) (job + 8U))
+            schedule :@KernelLmx (cast: (@KernelLmx) job[3])
+            if: RunningLane\schedule\ended(schedule) = 0
+                if: times[1] = 0 && (job[4] = 0 || Clock\deadline_now_to_int\passed(times[0] Clock\size_t\now()) != 0)
+                    now :ulong Clock\ulong\now()
+                    if: Thread\item_now_deadline\request((cast: (@KernelLmx) job[2]) now (cast: (size_t) now)) != 0
+                        return: -1
+                    times[1] := 1
+                return: 0
+            joined :int RunningLane\schedule\join(schedule)
+            if: joined = Manager\status\deferred
+                return: 0
+            if: joined != 0
+                return: -1
+            return: 1
+    value:
+        job :@@
+        return: @c.cJSON
+        read:
+            times :@size_t (cast: (@size_t) (job + 8U))
+            if: times[1]
+                return: AgentExternal.issue\error("Interpreter deadline exceeded")
+            packet :@KernelLmx Thread\item_to_ref_lmx\graph((cast: (@KernelLmx) job[2]))
+            slots :@@ (cast: (@@) packet\storage)
+            # A lane can finish after its deadline between two polls. It
+            # must not trigger a late call on the owner in that case.
+            finished :@size_t (cast: (@size_t) slots[5])
+            if: finished@ = 0U
+                return: AgentExternal.issue\error("Child stopped before completing its turn")
+            if: Clock\deadline_now_to_int\passed(times[0] finished@) != 0
+                return: AgentExternal.issue\error("Interpreter deadline exceeded")
+            if: slots[3] = 0
+                why :@char MessageValues.string\copy((cast: (@KernelLmx) slots[4]))
+                if: why = 0
+                    return: AgentExternal.issue\error("Child stopped without a result")
+                error :@c.cJSON AgentExternal.issue\error(why)
+                c.free(why)
+                return: error
+            kind :@KernelLmx (cast: (@KernelLmx) slots[2])
+            name :@char (cast: (@char) kind\storage)
+            number :@double (cast: (@double) slots[3])
+            answer :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(answer "type" name)
+            if: c.strcmp(name "bool") = 0
+                c.cJSON_AddBoolToObject(answer "result" (cast: (int) (number@ != 0.0)))
+            else:
+                c.cJSON_AddNumberToObject(answer "result" number@)
+            return: answer
+    launch:
+        arena :@KernelArena
+        packet :@KernelLmx
+        target :@char
+        return: @c.cJSON
+        start:
+            parent :@KernelLmx Thread\ref_lmx\current()
+            owner :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+            job :@@ (cast: (@@) c.calloc(1U 8U * sizeof(@) + 2U * sizeof(size_t)))
+            if: job = 0
+                Ownership\arena\release(arena)
+                return: AgentExternal.issue\error("Cannot allocate job")
+            job[1] := arena
+            child :@KernelLmx Thread\arena_graph_limit\create(arena packet 100000U)
+            job[2] := child
+            if: target != 0
+                job[7] := c.strdup(target)
+            if: child != 0 && (target = 0 || job[7] != 0) && Calls\arena_graph_body\put(arena packet @(AgentGuest\worker\execute)) = 0 && Thread\arena_parent_child\add(owner parent child) = 0
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+                job[3] := schedule
+                times :@size_t (cast: (@size_t) (job + 8U))
+                times[0] := Clock\size_t\now() + 250U
+                if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(arena schedule) = 0
+                    AgentJobs\pending := job
+                    job[0] := AgentJobs\head
+                    AgentJobs\head := job
+                    AgentJobs\count += 1
+                    return: c.cJSON_CreateObject()
+            status :int AgentJobs.item\release(job)
+            c.free((cast: (@char) job[7]))
+            c.free(job)
+            if: status != 0
+                return: AgentExternal.issue\error("Cannot release interpreter arena")
+            return: AgentExternal.issue\error("Cannot start interpreter Thread")
+    # Borrow the request only in this callback. Keep a copy of its id and
+    # follow the stream's lifetime on the one dyad event loop.
+    connection:
+        req :@Request
+        id :@c.cJSON
+        correlation :@char
+        return: int
+        defer:
+            job :@@ (cast: (@@) AgentJobs\pending)
+            AgentJobs\pending := 0
+            if: id != 0
+                job[5] := c.cJSON_Duplicate(id 1)
+            else:
+                job[6] := c.strdup(correlation)
+            if: (cast: (@c.cJSON) job[5]) = 0 && (cast: (@char) job[6]) = 0
+                return: http.reply\text(req 500 "Cannot copy id")
+            job[4] := req\stream
+            # One request per connection. Retire llhttp before adding the
+            # close callback so dyad cannot deliver the same DATA twice.
+            c.dyad_removeAllListeners((cast: (@c.dyad_Stream) job[4]) c.DYAD_EVENT_DATA)
+            c.dyad_addListener((cast: (@c.dyad_Stream) job[4]) c.DYAD_EVENT_CLOSE @(AgentJobs\event\closed) job)
+            req\sent := 1
+            return: 1
+    event:
+        e :@c.dyad_Event
+        closed:
+            job :@@ (cast: (@@) e\udata)
+            job[4] := 0
+    delivery:
+        job :@@
+        answer :@c.cJSON
+        return: int
+        send:
+            if: job[4] = 0
+                c.cJSON_Delete(answer)
+                return: 0
+            stream :@c.dyad_Stream (cast: (@c.dyad_Stream) job[4])
+            c.dyad_removeListener(stream c.DYAD_EVENT_CLOSE @(AgentJobs\event\closed) job)
+            req :@Request @(http\Request)
+            if: req\busy || c.dyad_getState(stream) != c.DYAD_STATE_CONNECTED
+                c.cJSON_Delete(answer)
+                c.dyad_close(stream)
+                return: 0
+            req\busy := 1
+            req\sent := 0
+            req\stream := stream
+            req\method := c.HTTP_POST
+            req\extra := "Cache-Control: no-store\r\n"
+            if: (cast: (@c.cJSON) job[5]) != 0
+                AgentWire.response\send(req (cast: (@c.cJSON) job[5]) 0 "" AgentWire.binding\result(answer))
+            else:
+                AgentWire.message\send(req (cast: (@char) job[6]) answer)
+            if: req\sent = 0
+                http.reply\text(req 500 "Serialization failed")
+            req\extra := 0
+            req\stream := 0
+            req\sent := 0
+            req\busy := 0
+            return: 0
+    queue:
+        closing :int
+        return: int
+        poll:
+            job :@@ (cast: (@@) AgentJobs\head)
+            hadJobs :int (cast: (int) (job != 0))
+            previous :@@ 0
+            while: job != 0
+                following :@@ (cast: (@@) job[0])
+                if: closing && job[4] != 0
+                    c.dyad_close((cast: (@c.dyad_Stream) job[4]))
+                ready :int AgentJobs.item\ready(job)
+                if: ready < 0
+                    return: 1
+                if: ready = 0
+                    previous := job
+                else:
+                    answer :@c.cJSON AgentJobs.value\read(job)
+                    if: AgentJobs.item\release(job) != 0
+                        c.cJSON_Delete(answer)
+                        return: 1
+                    if: previous = 0
+                        AgentJobs\head := following
+                    else:
+                        previous[0] := following
+                    AgentJobs\count -= 1
+                    if: job[4] != 0 && job[7] != 0
+                        answer := AgentTail.letter\send((cast: (@char) job[7]) answer)
+                    AgentJobs.delivery\send(job answer)
+                    c.cJSON_Delete((cast: (@c.cJSON) job[5]))
+                    c.free((cast: (@char) job[6]))
+                    c.free((cast: (@char) job[7]))
+                    c.free(job)
+                job := following
+            if: hadJobs && AgentJobs\count = 0
+                me :@KernelLmx Thread\ref_lmx\current()
+                if: Collection\arena_thread\collect(Thread\item_to_ref_KernelArena\arena(me) me) != 0
+                    return: 1
+            return: 0

@@ -1,5 +1,6 @@
 Probe:
     return: int
     run:
+        throws: copy(@(optional\throws)) copy(@(hasPrefix\throws))
         p :@ optional("a")
         return: hasPrefix("abc" p)

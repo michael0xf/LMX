@@ -1,0 +1,292 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# A replacement is either the body of run or a list of methods ending
+# with run. All methods have the published int inputs and return int.
+# Rebuild the source. No identifier, indentation or path from the caller
+# is copied into it. Only a previously declared method (including the
+# current one) can be called. There are no bindings to the host.
+AgentStatements:
+    import: @layout
+    word:
+        p :@char
+        return: size_t
+        size:
+            if: Text\value\is_decimal_digit(p[0])
+                return: 0U
+            return: c.strspn(p "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789")
+    # Slots 0..7 hold methods, 8 onwards hold inputs then visible locals.
+    symbol:
+        names :@@char
+        sizes :@size_t
+        methods :int
+        values :int
+        p :@char
+        n :size_t
+        return: int
+        find:
+            i :int 0
+            while: i < values
+                if: (i < methods || i >= 8) && sizes[i] = n && c.strncmp(p names[i] n) = 0
+                    return: i
+                i := i + 1
+            return: -1
+    alias:
+        out :@LowerText
+        index :int
+        return: int
+        emit:
+            if: index = 0
+                return: LowerOut\text_word_to_int\add(out "run")
+            if: index < 8
+                LowerOut\text_word_to_int\add(out "fn")
+            else:
+                LowerOut\text_word_to_int\add(out "v")
+            return: LowerOut\text_number_to_int\write(out (cast: (size_t) index))
+    # For a call with several arguments, a compound argument needs its
+    # own parentheses. At every other level read the complete expression.
+    expression:
+        out :@LowerText
+        names :@@char
+        sizes :@size_t
+        methods :int
+        values :int
+        count :int
+        cursor :@@char
+        depth :int
+        single :int
+        return: int
+        emit:
+            if: depth > 8
+                return: 1
+            p :@char cursor[0]
+            while: 1
+                p := p + c.strspn(p " ")
+                if: p[0] = '-' || p[0] = '!'
+                    LowerOut\text_char_to_int\put(out p[0])
+                    p := p + 1U
+                if: p[0] = '('
+                    LowerOut\text_char_to_int\put(out '(')
+                    p := p + 1U
+                    if: AgentStatements.expression\emit(out names sizes methods values count @p depth + 1 0)
+                        return: 1
+                    if: p[0] != ')'
+                        return: 1
+                    LowerOut\text_char_to_int\put(out ')')
+                    p := p + 1U
+                else:
+                    if: Text\value\is_decimal_digit(p[0])
+                        digits :size_t c.strspn(p "0123456789")
+                        if: digits > 10U || (digits = 10U && c.strncmp(p "2147483647" 10U) > 0) || (digits > 1U && p[0] = '0')
+                            return: 1
+                        LowerOut\text_bytes_count_to_int\add(out p digits)
+                        p := p + digits
+                    else:
+                        n :size_t AgentStatements.word\size(p)
+                        if: n = 0U
+                            return: 1
+                        index :int AgentStatements.symbol\find(names sizes methods values p n)
+                        if: index < 0
+                            return: 1
+                        p := p + n
+                        if: index >= 8
+                            AgentStatements.alias\emit(out index)
+                        else:
+                            if: p[0] != '('
+                                return: 1
+                            LowerOut\text_word_to_int\add(out "Isolated\\")
+                            AgentStatements.alias\emit(out index)
+                            LowerOut\text_char_to_int\put(out '(')
+                            p := p + 1U
+                            i :int 0
+                            while: i < count
+                                if: i > 0
+                                    if: p[0] != ' '
+                                        return: 1
+                                    LowerOut\text_char_to_int\put(out ' ')
+                                if: AgentStatements.expression\emit(out names sizes methods values count @p depth + 1 (cast: (int) (count > 1)))
+                                    return: 1
+                                i := i + 1
+                            p := p + c.strspn(p " ")
+                            if: p[0] != ')'
+                                return: 1
+                            LowerOut\text_char_to_int\put(out ')')
+                            p := p + 1U
+                if: single != 0
+                    break
+                p := p + c.strspn(p " ")
+                if: p[0] = 0 || p[0] = '\n' || p[0] = ')'
+                    break
+                ch :char p[0]
+                width :size_t 1U
+                if: ((ch = '!' || ch = '<' || ch = '>') && p[1] = '=') || ((ch = '&' || ch = '|') && p[1] = ch)
+                    width := 2U
+                else:
+                    if: ch != '+' && ch != '-' && ch != '*' && ch != '<' && ch != '>' && ch != '='
+                        return: 1
+                LowerOut\text_char_to_int\put(out ' ')
+                LowerOut\text_bytes_count_to_int\add(out p width)
+                LowerOut\text_char_to_int\put(out ' ')
+                p := p + width
+            cursor[0] := p
+            return: 0
+    source:
+        out :@LowerText
+        result_type :@char
+        inputs :@c.cJSON
+        text :@char
+        return: @char
+        make:
+            if: text = 0 || c.strlen(text) > 4096U
+                return: "Expected a method body of up to 4096 bytes"
+            if: result_type = 0 || c.strcmp(result_type "int") != 0 || c.cJSON_IsArray(inputs) = 0
+                return: "Statements require an int signature"
+            count :int c.cJSON_GetArraySize(inputs)
+            if: count > 32
+                return: "Expected at most 32 int inputs"
+            # Validation runs on the owner's turn, before there is a
+            # child arena. Release the scratch table even on a refusal.
+            names :@@char (cast: (@@char) Memory\count_size\allocate(72U sizeof(@)))
+            sizes :@size_t (cast: (@size_t) Memory\count_size\allocate(144U sizeof(size_t)))
+            issue :@char "Cannot allocate the method name table"
+            if: names != 0 && sizes != 0
+                issue := AgentStatements.body\emit(out inputs count text names sizes sizes + 72U)
+            Memory\address\free(names)
+            Memory\address\free(sizes)
+            return: issue
+    body:
+        out :@LowerText
+        inputs :@c.cJSON
+        count :int
+        text :@char
+        names :@@char
+        sizes :@size_t
+        levels :@size_t
+        return: @char
+        emit:
+            # Reserve slot zero until run is entered. Helpers can call
+            # themselves and earlier helpers, but cannot call forward.
+            methods :int 1
+            names[0] := ""
+            sizes[0] := 0U
+            values :int 8
+            LowerOut\text_word_to_int\add(out "Isolated:\n")
+            while: values < 8 + count
+                item :@c.cJSON c.cJSON_GetArrayItem(inputs values - 8)
+                kind :@char AgentExternal.field\text(item "type")
+                name :@char AgentExternal.field\text(item "name")
+                if: kind = 0 || c.strcmp(kind "int") != 0 || name = 0
+                    return: "Statements require int inputs"
+                names[values] := name
+                sizes[values] := c.strlen(name)
+                LowerOut\text_word_to_int\add(out "    ")
+                AgentStatements.alias\emit(out values)
+                LowerOut\text_word_to_int\add(out " :int\n")
+                values := values + 1
+            LowerOut\text_word_to_int\add(out "    return: int\n")
+            p :@char text
+            base :size_t 0U
+            next :size_t 0U
+            nested :int 0
+            started :int 0
+            main :int 0
+            lines :int 0
+            while: p[0] != 0
+                lines := lines + 1
+                if: lines > 64
+                    return: "Expected at most 64 lines"
+                if: c.strcspn(p "\n") > 128U
+                    return: "Expected at most 128 bytes on a line"
+                indent :size_t c.strspn(p " ")
+                p := p + indent
+                if: p[0] = '\n'
+                    p := p + 1U
+                    continue
+                n :size_t AgentStatements.word\size(p)
+                if: n = 0U || n > 64U
+                    return: "Expected a short statement or method name"
+                tail :@char p + n
+                if: indent = 0U && tail[0] = ':' && tail[1] = '\n'
+                    entry :int (cast: (int) (n = 3U && c.strncmp(p "run" 3U) = 0))
+                    if: main != 0 || nested != 0 || (methods >= 7 && entry = 0)
+                        return: "Expected up to six helpers followed by run"
+                    if: c.strncmp(p "if:" 3U) = 0 || c.strncmp(p "while:" 6U) = 0 || c.strncmp(p "return:" 7U) = 0
+                        return: "Expected an expression on the same line"
+                    values := 8 + count
+                    if: AgentStatements.symbol\find(names sizes methods values p n) >= 0
+                        return: "Duplicate method name"
+                    LowerOut\text_word_to_int\add(out "    ")
+                    if: entry != 0
+                        main := 1
+                        names[0] := "run"
+                        sizes[0] := 3U
+                        LowerOut\text_word_to_int\add(out "run")
+                    else:
+                        names[methods] := p
+                        sizes[methods] := n
+                        AgentStatements.alias\emit(out methods)
+                        methods := methods + 1
+                    LowerOut\text_word_to_int\add(out ":\n")
+                    base := 4U
+                    next := 4U
+                    nested := 1
+                    p := tail + 2U
+                    started := 1
+                    continue
+                if: started = 0
+                    LowerOut\text_word_to_int\add(out "    run:\n")
+                    started := 1
+                    main := 1
+                    if: AgentStatements.symbol\find(names sizes methods values "run" 3U) < 0
+                        names[0] := "run"
+                        sizes[0] := 3U
+                if: indent < base || indent > next || (nested != 0 && indent != next) || indent % 4U != 0U
+                    return: "Indent each block with four spaces"
+                nested := 0
+                next := indent
+                while: values > 8 + count && levels[values - 1] > indent
+                    values := values - 1
+                LowerOut\text_word_to_int\add(out "        ")
+                LowerOut\text_bytes_count_to_int\add(out "                                " indent - base)
+                local :int 0
+                if: c.strncmp(p "return: " 8U) = 0
+                    LowerOut\text_word_to_int\add(out "return: ")
+                    p := p + 8U
+                else:
+                    if: c.strncmp(p "while: " 7U) = 0 || c.strncmp(p "if: " 4U) = 0
+                        if: indent - base >= 32U
+                            return: "Expected at most eight nested blocks"
+                        if: p[0] = 'w'
+                            LowerOut\text_word_to_int\add(out "while: ")
+                        else:
+                            LowerOut\text_word_to_int\add(out "if: ")
+                        nested := 1
+                        next := indent + 4U
+                        p := tail + 2U
+                    else:
+                        index :int AgentStatements.symbol\find(names sizes methods values p n)
+                        tail := tail + c.strspn(tail " ")
+                        if: c.strncmp(tail ":int " 5U) = 0 && index < 0 && values < 40 + count
+                            local := 1
+                            names[values] := p
+                            sizes[values] := n
+                            levels[values] := indent
+                            AgentStatements.alias\emit(out values)
+                            LowerOut\text_word_to_int\add(out " :int ")
+                            p := tail + 5U
+                        else:
+                            if: c.strncmp(tail ":=" 2U) != 0 || index < 8 + count
+                                return: "Expected a local int declaration or assignment"
+                            AgentStatements.alias\emit(out index)
+                            LowerOut\text_word_to_int\add(out " := ")
+                            p := tail + 2U
+                if: AgentStatements.expression\emit(out names sizes methods values count @p 0 0) || (p[0] != 0 && p[0] != '\n')
+                    return: "Expected an integer expression using inputs, locals and declared methods only"
+                values := values + local
+                if: LowerOut\text_char_to_int\put(out '\n') != 0 || out\used > 16384U
+                    return: "Cannot construct the method within the source limit"
+                if: p[0] != 0
+                    p := p + 1U
+            if: main = 0 || nested != 0
+                return: "Expected a complete run body"
+            return: 0

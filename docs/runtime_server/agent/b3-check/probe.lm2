@@ -1,0 +1,133 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+AgentLane:
+    import: @layout
+    worker:
+        arena :@KernelArena
+        lexical :@KernelLmx
+        result :@int
+        return: int
+        execute:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+            if: fields = 0 || result = 0
+                return: 1
+            source :@char (cast: (@char) c.getenv("B3_SOURCE"))
+            if: source = 0
+                return: 2
+            graph :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source))))
+            if: graph = 0 || graph\parent != 0 || length(graph) != 1U
+                return: 3
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            value :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: value = 0
+                return: 4
+            rule :@char 0
+            c.puts("enter")
+            c.fflush(c.stdout)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule)
+            if: flow = Interpreter\flows\ended
+                c.puts("ended")
+            if: flow = Interpreter\flows\memory
+                c.puts("memory")
+            if: flow = Interpreter\flows\refused
+                c.puts("refused")
+            if: rule != 0
+                c.puts(rule)
+            if: flow = Interpreter\flows\returned
+                c.printf("value=%llu\n" value\magnitude)
+            c.fflush(c.stdout)
+            result@ := flow
+            Memory\flag_value\store(fields\success 1)
+            Memory\flag_value\store(fields\running 0)
+            return: 0
+    chain:
+        head :@KernelChunk
+        used :@size_t
+        return: size_t
+        capacity:
+            chunk :@KernelChunk head
+            cap :size_t 0U
+            while: chunk != 0
+                used@ := used@ + chunk\used
+                cap += chunk\capacity
+                chunk := chunk\next
+            return: cap
+    footprint:
+        label :@char
+        arena :@KernelArena
+        return: int
+        report:
+            used :size_t 0U
+            cap :size_t chain\capacity(arena\first @used)
+            cap += chain\capacity(arena\eternal_first @used)
+            if: arena\scratch != 0
+                cap += chain\capacity(arena\scratch\first @used)
+                cap += chain\capacity(arena\scratch\eternal_first @used)
+            c.printf("%s used=%zu capacity=%zu\n" label used cap)
+            return: 0
+    start:
+        return: int
+        run:
+            parent :@KernelLmx Thread\ref_lmx\current()
+            owner :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+            if: owner = 0
+                return: 10
+            children :size_t Thread\item_to_size_t\count(parent)
+            footprint\report("owner_before" owner)
+            i :int 0
+            while: i < 3
+                rc :int job\check(owner parent)
+                if: rc != 0
+                    return: rc
+                if: Thread\item_to_size_t\count(parent) != children
+                    return: 18
+                footprint\report("owner_after" owner)
+                i++
+            return: 0
+    job:
+        owner :@KernelArena
+        parent :@KernelLmx
+        return: int
+        check:
+            arena :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(owner) 4096U)
+            if: arena = 0
+                return: 11
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            child :@KernelLmx Thread\arena_graph_limit\create(arena graph 100000U)
+            if: child = 0 || Calls\arena_graph_body\put(arena graph @(worker\execute)) != 0 || Thread\arena_parent_child\add(owner parent child) != 0
+                return: 12
+            footprint\report("owner_added" owner)
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+            if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena schedule) != 0
+                return: 13
+            deadline :size_t (Clock\size_t\now() + 250U)
+            while: RunningLane\schedule\ended(schedule) = 0 && Clock\deadline_now_to_int\passed(deadline Clock\size_t\now()) = 0
+                Platform\ms\milliseconds(1U)
+            if: RunningLane\schedule\ended(schedule) = 0
+                now :ulong Clock\ulong\now()
+                c.puts("request")
+                c.fflush(c.stdout)
+                if: Thread\item_now_deadline\request(child now (cast: (size_t) now)) != 0
+                    return: 14
+            while: RunningLane\schedule\ended(schedule) = 0
+                Platform\ms\milliseconds(1U)
+            lane_join :int RunningLane\schedule\join(schedule)
+            while: lane_join = Manager\status\deferred
+                Platform\ms\milliseconds(1U)
+                lane_join := RunningLane\schedule\join(schedule)
+            if: lane_join != 0
+                return: 15
+            footprint\report("child" arena)
+            footprint\report("owner_joined" owner)
+            c.fflush(c.stdout)
+            if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(arena child) != 0
+                return: 16
+            if: Thread\arena_item\close_context(arena) != 0 || Ownership\arena\release(arena) != 0
+                return: 17
+            c.puts("released")
+            return: 0

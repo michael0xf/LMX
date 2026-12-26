@@ -1,5 +1,6 @@
 Probe:
     return: int
     run:
+        throws: copy(@(hasSuffix\throws))
         s :[]char "abcd"
         return: hasSuffix(s "bc")

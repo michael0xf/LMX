@@ -1,16 +1,26 @@
 name	family	program	line	column	kind	expected	verdict	first	table	rule	source	source_line
-partial	default	s2823/01a.lm2	10	15	call	13	не написано	1	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
-partial	default	s2823/01b.lm2	10	15	call	5	не написано	1	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
-partial	default	s2823/02a.lm2	10	15	call	6	не написано	1	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
-partial	default	s2823/02b.lm2	10	15	call	отказ нет входа x в остаточной сигнатуре	не написано	1	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
-partial	default	s2823/03a.lm2	10	15	call	90	не написано	1	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
-partial	default	s2823/03b.lm2	10	15	call	120	не написано	1	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
-partial	default	s2823/04a.lm2	11	15	call	10	не написано	1	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
-partial	default	s2823/04b.lm2	11	15	call	7	не написано	1	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
+partial	default	s2823/01a.lm2	10	24	throws	13	не написано	0	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
+partial	default	s2823/01a.lm2	11	15	call	13	не написано	0	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
+partial	default	s2823/01b.lm2	10	24	throws	5	не написано	0	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
+partial	default	s2823/01b.lm2	11	15	call	5	не написано	0	STATEMENTS.tsv	s2823_1	html/LMX_semantics.en.md	2825
+partial	default	s2823/02a.lm2	10	24	throws	6	не написано	0	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
+partial	default	s2823/02a.lm2	11	15	call	6	не написано	0	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
+partial	default	s2823/02b.lm2	10	24	throws	отказ нет входа x в остаточной сигнатуре	не написано	0	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
+partial	default	s2823/02b.lm2	11	15	call	отказ нет входа x в остаточной сигнатуре	не написано	0	STATEMENTS.tsv	s2823_2	html/LMX_semantics.en.md	2833
+partial	default	s2823/03a.lm2	10	24	throws	90	не написано	0	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
+partial	default	s2823/03a.lm2	11	15	call	90	не написано	0	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
+partial	default	s2823/03b.lm2	10	24	throws	120	не написано	0	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
+partial	default	s2823/03b.lm2	11	15	call	120	не написано	0	STATEMENTS.tsv	s2823_3	html/LMX_semantics.en.md	2835
+partial	default	s2823/04a.lm2	10	24	throws	10	не написано	0	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
+partial	default	s2823/04a.lm2	12	15	call	10	не написано	0	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
+partial	default	s2823/04b.lm2	10	24	throws	7	не написано	0	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
+partial	default	s2823/04b.lm2	12	15	call	7	не написано	0	STATEMENTS.tsv	s2823_4	html/LMX_semantics.en.md	2839
 types	default	s2177/04a.lm2	7	21	call	1	не написано	1	STATEMENTS.tsv	s2177_4	html/LMX_semantics.en.md	2193
 types	default	s2177/04b.lm2	7	21	call	0	не написано	1	STATEMENTS.tsv	s2177_4	html/LMX_semantics.en.md	2193
-names	default	s0211/01a.lm2	5	23	qualified	3	не написано	1	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
-names	default	s0211/01b.lm2	5	23	qualified	1	не написано	1	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
+names	default	s0211/01a.lm2	5	24	throws	3	не написано	0	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
+names	default	s0211/01a.lm2	6	23	qualified	3	не написано	0	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
+names	default	s0211/01b.lm2	5	24	throws	1	не написано	0	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
+names	default	s0211/01b.lm2	6	23	qualified	1	не написано	0	STATEMENTS.tsv	s0211_1	html/LMX_semantics.en.md	213
 slice	default	s0739/01a.lm2	4	43	throws	7	не написано	0	STATEMENTS.tsv	s0739_1	html/LMX_semantics.en.md	743
 slice	default	s0739/01b.lm2	4	43	throws	отказ размер источника не равен ни единице, ни размеру назначения	не написано	0	STATEMENTS.tsv	s0739_1	html/LMX_semantics.en.md	743
 scanl	default	s0739/02a.lm2	9	24	throws	19	не написано	0	STATEMENTS.tsv	s0739_2	html/LMX_semantics.en.md	761
@@ -21,42 +31,74 @@ replaceRange	default	s0739/03a.lm2	4	24	throws	35	не написано	0	STATEM
 replaceRange	default	s0739/03a.lm2	7	24	call	35	не написано	0	STATEMENTS.tsv	s0739_3	html/LMX_semantics.en.md	763
 splice	default	s0739/03b.lm2	4	24	throws	12	не написано	0	STATEMENTS.tsv	s0739_3	html/LMX_semantics.en.md	763
 splice	default	s0739/03b.lm2	7	24	call	12	не написано	0	STATEMENTS.tsv	s0739_3	html/LMX_semantics.en.md	763
-foldl	default	s2599/01a.lm2	11	17	call	13	не написано	1	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
-foldl	default	s2599/01b.lm2	11	17	call	15	не написано	1	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
-partial	default	s2607/02a.lm2	10	14	call	43	не написано	1	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
-partial	default	s2607/02b.lm2	10	14	call	40	не написано	1	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
-partial	default	s2607/03a.lm2	10	20	call	13	не написано	1	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
-partial	default	s2607/03b.lm2	10	20	call	23	не написано	1	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
-partial	default	s2643/01a.lm2	10	14	call	23	не написано	1	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
-partial	default	s2643/01b.lm2	10	14	call	отказ после заполнения префикса входов нет	не написано	1	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
-optional	default	s2643/02a.lm2	4	14	call	1	не написано	1	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
-hasPrefix	default	s2643/02a.lm2	5	17	call	1	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
-optional	default	s2643/02b.lm2	4	14	call	отказ у optional только левый операнд	не написано	1	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
-hasPrefix	default	s2643/02b.lm2	5	17	call	отказ у optional только левый операнд	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
-replaceRange	default	s2772/01a.lm2	6	18	call	7	не написано	1	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
-replaceRange	default	s2772/01b.lm2	6	18	call	9	не написано	1	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
-splice	default	s2772/02a.lm2	6	18	call	4	не написано	1	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
-splice	default	s2772/02b.lm2	6	18	call	8	не написано	1	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
-splice	default	s2772/03a.lm2	6	18	call	0	не написано	1	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
-splice	default	s2772/03b.lm2	6	18	call	1	не написано	1	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
-hasPrefix	default	s2781/01a.lm2	5	17	call	1	не написано	1	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
-hasPrefix	default	s2781/01b.lm2	5	17	call	0	не написано	1	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
-hasSuffix	default	s2781/02a.lm2	5	17	call	1	не написано	1	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
-hasSuffix	default	s2781/02b.lm2	5	17	call	0	не написано	1	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
-partial	default	s2790/01a.lm2	10	14	call	23	не написано	1	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
-partial	default	s2790/01a.lm2	11	14	call	23	не написано	1	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
-partial	default	s2790/01b.lm2	10	14	call	53	не написано	1	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
-partial	default	s2790/01b.lm2	11	14	call	53	не написано	1	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
-replaceRange	default	s2790/03a.lm2	6	18	call	3	не написано	1	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
-splice	default	s2790/03b.lm2	6	18	call	4	не написано	1	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
-partial	default	s2889/01a.lm2	10	14	call	1	не написано	1	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
-partial	default	s2889/01b.lm2	10	14	call	1	не написано	1	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
-partial	default	s2889/03a.lm2	11	14	call	12	не написано	1	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
-partial	default	s2889/03a.lm2	13	14	call	12	не написано	1	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
-partial	default	s2889/03b.lm2	11	14	call	42	не написано	1	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
-partial	default	s2889/03b.lm2	13	14	call	42	не написано	1	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
-partial	default	s2898/01a.lm2	10	14	call	37	не написано	1	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
-partial	default	s2898/01b.lm2	10	14	call	отказ захвачено больше аргументов, чем принимает цель	не написано	1	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
+foldl	default	s2599/01a.lm2	10	24	throws	13	не написано	0	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
+foldl	default	s2599/01a.lm2	12	17	call	13	не написано	0	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
+foldl	default	s2599/01b.lm2	10	24	throws	15	не написано	0	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
+foldl	default	s2599/01b.lm2	12	17	call	15	не написано	0	STATEMENTS.tsv	s2599_1	html/LMX_semantics.en.md	2605
+partial	default	s2607/02a.lm2	10	24	throws	43	не написано	0	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
+partial	default	s2607/02a.lm2	11	14	call	43	не написано	0	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
+partial	default	s2607/02b.lm2	10	24	throws	40	не написано	0	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
+partial	default	s2607/02b.lm2	11	14	call	40	не написано	0	STATEMENTS.tsv	s2607_2	html/LMX_semantics.en.md	2617
+partial	default	s2607/03a.lm2	10	24	throws	13	не написано	0	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
+partial	default	s2607/03a.lm2	11	20	call	13	не написано	0	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
+partial	default	s2607/03b.lm2	10	24	throws	23	не написано	0	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
+partial	default	s2607/03b.lm2	11	20	call	23	не написано	0	STATEMENTS.tsv	s2607_3	html/LMX_semantics.en.md	2619
+partial	default	s2643/01a.lm2	10	24	throws	23	не написано	0	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
+partial	default	s2643/01a.lm2	11	14	call	23	не написано	0	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
+partial	default	s2643/01b.lm2	10	24	throws	отказ после заполнения префикса входов нет	не написано	0	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
+partial	default	s2643/01b.lm2	11	14	call	отказ после заполнения префикса входов нет	не написано	0	STATEMENTS.tsv	s2643_1	html/LMX_semantics.en.md	2658
+optional	default	s2643/02a.lm2	4	24	throws	1	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+hasPrefix	default	s2643/02a.lm2	4	49	throws	1	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+optional	default	s2643/02a.lm2	5	14	call	1	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+hasPrefix	default	s2643/02a.lm2	6	17	call	1	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+optional	default	s2643/02b.lm2	4	24	throws	отказ у optional только левый операнд	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+hasPrefix	default	s2643/02b.lm2	4	49	throws	отказ у optional только левый операнд	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+optional	default	s2643/02b.lm2	5	14	call	отказ у optional только левый операнд	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+hasPrefix	default	s2643/02b.lm2	6	17	call	отказ у optional только левый операнд	не написано	0	STATEMENTS.tsv	s2643_2	html/LMX_semantics.en.md	2755
+replaceRange	default	s2772/01a.lm2	4	24	throws	7	не написано	0	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
+replaceRange	default	s2772/01a.lm2	7	18	call	7	не написано	0	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
+replaceRange	default	s2772/01b.lm2	4	24	throws	9	не написано	0	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
+replaceRange	default	s2772/01b.lm2	7	18	call	9	не написано	0	STATEMENTS.tsv	s2772_1	html/LMX_semantics.en.md	2774
+splice	default	s2772/02a.lm2	4	24	throws	4	не написано	0	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
+splice	default	s2772/02a.lm2	7	18	call	4	не написано	0	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
+splice	default	s2772/02b.lm2	4	24	throws	8	не написано	0	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
+splice	default	s2772/02b.lm2	7	18	call	8	не написано	0	STATEMENTS.tsv	s2772_2	html/LMX_semantics.en.md	2774
+splice	default	s2772/03a.lm2	4	24	throws	0	не написано	0	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
+splice	default	s2772/03a.lm2	7	18	call	0	не написано	0	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
+splice	default	s2772/03b.lm2	4	24	throws	1	не написано	0	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
+splice	default	s2772/03b.lm2	7	18	call	1	не написано	0	STATEMENTS.tsv	s2772_3	html/LMX_semantics.en.md	2776
+hasPrefix	default	s2781/01a.lm2	4	24	throws	1	не написано	0	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
+hasPrefix	default	s2781/01a.lm2	6	17	call	1	не написано	0	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
+hasPrefix	default	s2781/01b.lm2	4	24	throws	0	не написано	0	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
+hasPrefix	default	s2781/01b.lm2	6	17	call	0	не написано	0	STATEMENTS.tsv	s2781_1	html/LMX_semantics.en.md	2783
+hasSuffix	default	s2781/02a.lm2	4	24	throws	1	не написано	0	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
+hasSuffix	default	s2781/02a.lm2	6	17	call	1	не написано	0	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
+hasSuffix	default	s2781/02b.lm2	4	24	throws	0	не написано	0	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
+hasSuffix	default	s2781/02b.lm2	6	17	call	0	не написано	0	STATEMENTS.tsv	s2781_2	html/LMX_semantics.en.md	2783
+partial	default	s2790/01a.lm2	10	24	throws	23	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+partial	default	s2790/01a.lm2	11	14	call	23	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+partial	default	s2790/01a.lm2	12	14	call	23	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+partial	default	s2790/01b.lm2	10	24	throws	53	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+partial	default	s2790/01b.lm2	11	14	call	53	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+partial	default	s2790/01b.lm2	12	14	call	53	не написано	0	STATEMENTS.tsv	s2790_1	html/LMX_semantics.en.md	2794
+replaceRange	default	s2790/03a.lm2	4	24	throws	3	не написано	0	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
+replaceRange	default	s2790/03a.lm2	7	18	call	3	не написано	0	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
+splice	default	s2790/03b.lm2	4	24	throws	4	не написано	0	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
+splice	default	s2790/03b.lm2	7	18	call	4	не написано	0	STATEMENTS.tsv	s2790_3	html/LMX_semantics.en.md	2813
+partial	default	s2889/01a.lm2	10	24	throws	1	не написано	0	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
+partial	default	s2889/01a.lm2	11	14	call	1	не написано	0	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
+partial	default	s2889/01b.lm2	10	24	throws	1	не написано	0	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
+partial	default	s2889/01b.lm2	11	14	call	1	не написано	0	STATEMENTS.tsv	s2889_1	html/LMX_semantics.en.md	2891
+partial	default	s2889/03a.lm2	10	24	throws	12	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2889/03a.lm2	12	14	call	12	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2889/03a.lm2	14	14	call	12	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2889/03b.lm2	10	24	throws	42	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2889/03b.lm2	12	14	call	42	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2889/03b.lm2	14	14	call	42	не написано	0	STATEMENTS.tsv	s2889_3	html/LMX_semantics.en.md	2895
+partial	default	s2898/01a.lm2	10	24	throws	37	не написано	0	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
+partial	default	s2898/01a.lm2	11	14	call	37	не написано	0	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
+partial	default	s2898/01b.lm2	10	24	throws	отказ захвачено больше аргументов, чем принимает цель	не написано	0	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
+partial	default	s2898/01b.lm2	11	14	call	отказ захвачено больше аргументов, чем принимает цель	не написано	0	STATEMENTS.tsv	s2898_1	html/LMX_semantics.en.md	2909
 ->	default	s1140/01b.lm2	1	17	sign	42	не написано	0	STATEMENTS.tsv	s1140_1	html/LMX_semantics.en.md	1142
 ->	default	s1140/04a.lm2	7	26	sign	1	не написано	1	STATEMENTS.tsv	s1140_4	html/LMX_semantics.en.md	1171
 ->	default	s1140/04a.lm2	11	35	sign	1	не написано	1	STATEMENTS.tsv	s1140_4	html/LMX_semantics.en.md	1171

@@ -7,5 +7,6 @@ Calculator:
 Probe:
     return: int
     run:
+        throws: copy(@(partial\throws))
         f :@ partial(@(Calculator\value), prefix := (2 3))
         return: f()

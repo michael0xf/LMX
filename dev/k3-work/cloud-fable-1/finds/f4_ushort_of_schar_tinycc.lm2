@@ -1,0 +1,14 @@
+include: "<stdio.h>"
+F4:
+    p0 :schar
+    return: long
+    wide:
+        v :int 7
+        v := (cast: (ushort) (p0))
+        return: v
+Run:
+    return: int
+    run:
+        c.printf("%ld\n" F4\wide(-32))
+        return: 0
+Run\run()

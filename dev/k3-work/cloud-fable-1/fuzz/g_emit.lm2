@@ -85,7 +85,7 @@ Suffix:
         if: t = 9
             Put\text("ULL")
 
-# the name of a place: p an input, v a local, k a counter
+# the name of a place: p an input, v a local, k a counter; step 2: a a local Array, q a pointer to a Structure, s the sum
 VName:
     v :int
     put:
@@ -97,6 +97,12 @@ VName:
             Put\text("v")
         if: vk[v] = 2
             Put\text("k")
+        if: vk[v] = 3 || vk[v] = 4
+            Put\text("a")
+        if: vk[v] = 5
+            Put\text("q")
+        if: vk[v] = 6
+            Put\text("s")
         PutN\of(vi[v])
 
 OpText:
@@ -160,6 +166,81 @@ MName:
 #             one TYPE that stand side by side declared as a group `int: p0 p1`  («In all three examples, the Frame headed by `f` contains the same
 #             three ordered fields», html/LMX_grammar.en.md:343; «Within an expression, parentheses, short form and block form are fully equivalent»,
 #             html/LMX_semantics.en.md:531)
+
+# the name of a Structure of the root: the letter of the copy, B and its number
+BName:
+    b :int
+    put:
+        letter :[2]char
+        letter[0] := (cast: (char) (G\pfx))
+        letter[1] := '\0'
+        Put\text(@letter[0])
+        Put\text("B")
+        PutN\of(b)
+
+# a field as it is reached: by the name of its Structure (way 0) or through a pointer (the pointer's place + 1)
+FieldRef:
+    f :int
+    way :int
+    put:
+        fbox :@int G\fbox
+        fi :@int G\fi
+        if: way = 0
+            BName\put(fbox[f])
+        else:
+            VName\put(way - 1)
+        Put\text("\\f")
+        PutN\of(fi[f])
+
+# the written elements of an Array: [1, -2, 3]
+Elements:
+    values :@ulonglong
+    many :int
+    t :int
+    put:
+        Put\text("[")
+        i :int 0
+        while: i < many
+            if: i > 0
+                Put\text(", ")
+            EmArg\of(values[i] t)
+            i := i + 1
+        Put\text("]")
+
+# the Structures of the root with their fields
+EmBoxes:
+    of:
+        bfirst :@int G\bfirst
+        bnf :@int G\bnf
+        fk :@int G\fk
+        ft :@int G\ft
+        fn0 :@int G\fn0
+        finit :@ulonglong G\finit
+        fe0 :@ulonglong G\fe0
+        b :int 0
+        while: b < G\bn
+            BName\put(b)
+            Put\text(":\n")
+            f :int bfirst[b]
+            while: f < bfirst[b] + bnf[b]
+                Put\text("    f")
+                PutN\of(f - bfirst[b])
+                Put\text(" :")
+                if: fk[f] = 1
+                    Put\text("[]")
+                if: fk[f] = 2
+                    Put\text("[")
+                    PutN\of(fn0[f])
+                    Put\text("]")
+                TyName\put(ft[f])
+                Put\text(" ")
+                if: fk[f] = 0
+                    EmArg\of(finit[f] ft[f])
+                else:
+                    Elements\put((fe0 + f * 16) fn0[f] ft[f])
+                Put\text("\n")
+                f := f + 1
+            b := b + 1
 
 # the priority of what a node writes when it stands without brackets of its own: 100 an atom, a call, a conversion
 Level:
@@ -375,6 +456,26 @@ EmE:
             EmX\of(na[n] 99)
             Put\text(")")
             return
+        if: k = 8
+            FieldRef\put(na[n] nb[n])
+            return
+        if: k = 9
+            if: nc[n] = 0
+                VName\put(na[n])
+            else:
+                FieldRef\put(na[n] nd[n])
+            Put\text("[")
+            EmX\of(nb[n] 0)
+            Put\text("]")
+            return
+        if: k = 10
+            Put\text("length(")
+            if: nc[n] = 0
+                VName\put(na[n])
+            else:
+                FieldRef\put(na[n] nd[n])
+            Put\text(")")
+            return
         if: forms = 3 && mnin[nc[n]] > 0
             Put\text("(")
             MName\put(nc[n])
@@ -412,6 +513,8 @@ EmS:
         nd :@int G\nd
         nc :@int G\nc
         nx :@int G\nx
+        nt :@int G\nt
+        nf :@int G\nf
         vt :@int G\vt
         forms :int ((G\style / 9) % 4)
         dead :@int G\dead
@@ -511,6 +614,69 @@ EmS:
                         Put\text("return: ")
                     EmX\of(na[s] 0)
                     Put\text("\n")
+            if: k = 28
+                PutInd\of(level)
+                FieldRef\put(na[s] nd[s])
+                Put\text(" := ")
+                EmX\of(nb[s] 0)
+                Put\text("\n")
+            if: k = 29
+                PutInd\of(level)
+                if: nc[s] = 0
+                    VName\put(na[s])
+                else:
+                    FieldRef\put(na[s] nd[s])
+                Put\text("[")
+                EmX\of(nt[s] 0)
+                Put\text("] := ")
+                EmX\of(nb[s] 0)
+                Put\text("\n")
+            if: k = 30
+                PutInd\of(level)
+                if: nc[s] = 0
+                    VName\put(na[s])
+                else:
+                    FieldRef\put(na[s] nd[s])
+                Put\text(" := ")
+                if: nf[s] = 0
+                    VName\put(nb[s])
+                else:
+                    FieldRef\put(nb[s] nt[s])
+                Put\text("\n")
+            if: k = 31
+                EmArrDecl\of(s level)
+            if: k = 32
+                EmObs\of(s level)
+            if: k = 33
+                # a local Array observed: its length, then its elements one by one
+                PutInd\of(level)
+                VName\put(nb[s])
+                Put\text(" := (")
+                VName\put(nb[s])
+                Put\text(" * 31ULL) + (cast: (ulonglong) (length(")
+                VName\put(na[s])
+                Put\text(")))\n")
+                PutInd\of(level)
+                VName\put(nc[s])
+                Put\text(" := 0\n")
+                PutInd\of(level)
+                Put\text("while: ")
+                VName\put(nc[s])
+                Put\text(" < (cast: (int) (length(")
+                VName\put(na[s])
+                Put\text(")))\n")
+                PutInd\of(level + 1)
+                VName\put(nb[s])
+                Put\text(" := (")
+                VName\put(nb[s])
+                Put\text(" * 31ULL) + (cast: (ulonglong) (")
+                VName\put(na[s])
+                Put\text("[")
+                VName\put(nc[s])
+                Put\text("]))\n")
+                PutInd\of(level + 1)
+                VName\put(nc[s])
+                Put\text("++\n")
             if: k = 26
                 PutInd\of(level)
                 Put\text("break\n")
@@ -518,6 +684,96 @@ EmS:
                 PutInd\of(level)
                 Put\text("continue\n")
             s := nx[s]
+
+# the declaration of a local Array: `a0 :[]int [1, 2]`, `a0 :[3]int [1, 2, 3]`, or with a field `a0 :[]int q0\f1`
+EmArrDecl:
+    s :int
+    level :int
+    of:
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        vt :@int G\vt
+        vk :@int G\vk
+        vn0 :@int G\vn0
+        ve0 :@ulonglong G\ve0
+        v :int na[s]
+        PutInd\of(level)
+        VName\put(v)
+        Put\text(" :[")
+        if: vk[v] = 4
+            PutN\of(vn0[v])
+        Put\text("]")
+        TyName\put(vt[v])
+        Put\text(" ")
+        if: nc[s] = 0
+            Elements\put((ve0 + v * 16) vn0[v] vt[v])
+        else:
+            FieldRef\put(nb[s] nd[s])
+        Put\text("\n")
+
+# the observation of a Structure: every field is added to the sum, a number as it is, an Array as its length and its elements one by one.
+# Where the length of a field is left out (G\avoid 4) the loop counts to the written length, which the fields then keep
+EmObs:
+    s :int
+    level :int
+    of:
+        na :@int G\na
+        nb :@int G\nb
+        nd :@int G\nd
+        nc :@int G\nc
+        bfirst :@int G\bfirst
+        bnf :@int G\bnf
+        fk :@int G\fk
+        fn0 :@int G\fn0
+        f :int bfirst[na[s]]
+        while: f < bfirst[na[s]] + bnf[na[s]]
+            if: fk[f] = 0
+                PutInd\of(level)
+                VName\put(nb[s])
+                Put\text(" := (")
+                VName\put(nb[s])
+                Put\text(" * 31ULL) + (cast: (ulonglong) (")
+                FieldRef\put(f nd[s])
+                Put\text("))\n")
+            else:
+                if: (G\avoid & 4) = 0
+                    PutInd\of(level)
+                    VName\put(nb[s])
+                    Put\text(" := (")
+                    VName\put(nb[s])
+                    Put\text(" * 31ULL) + (cast: (ulonglong) (length(")
+                    FieldRef\put(f nd[s])
+                    Put\text(")))\n")
+                if: (G\avoid & 4) = 0 || fn0[f] > 0
+                    PutInd\of(level)
+                    VName\put(nc[s])
+                    Put\text(" := 0\n")
+                    PutInd\of(level)
+                    Put\text("while: ")
+                    VName\put(nc[s])
+                    Put\text(" < ")
+                    if: (G\avoid & 4) = 0
+                        Put\text("(cast: (int) (length(")
+                        FieldRef\put(f nd[s])
+                        Put\text(")))")
+                    else:
+                        PutN\of(fn0[f])
+                    Put\text("\n")
+                    PutInd\of(level + 1)
+                    VName\put(nb[s])
+                    Put\text(" := (")
+                    VName\put(nb[s])
+                    Put\text(" * 31ULL) + (cast: (ulonglong) (")
+                    FieldRef\put(f nd[s])
+                    Put\text("[")
+                    VName\put(nc[s])
+                    Put\text("]))\n")
+                    PutInd\of(level + 1)
+                    VName\put(nc[s])
+                    Put\text("++\n")
+            f := f + 1
 
 # a method: its group with the inputs and the result, then its body under the name f
 EmM:
@@ -557,12 +813,31 @@ EmM:
         Put\text("    return: ")
         TyName\put(mret[m])
         Put\text("\n    f:\n")
+        mcnt0 :@int G\mcnt0
+        msum :@int G\msum
+        vk :@int G\vk
         i := 0
         while: i < mncnt[m]
             Put\text("        ")
-            VName\put(mvar[m] + mnin[m] + mnloc[m] + i)
+            VName\put(mcnt0[m] + i)
             Put\text(" :int 0\n")
             i := i + 1
+        if: msum[m] >= 0
+            # step 2: the pointers to the Structures of the method, then its sum
+            v :int mvar[m] + mnin[m] + mnloc[m]
+            while: v < msum[m]
+                if: vk[v] = 5
+                    Put\text("        ")
+                    VName\put(v)
+                    Put\text(" :@")
+                    BName\put(vt[v])
+                    Put\text(" @")
+                    BName\put(vt[v])
+                    Put\text("\n")
+                v := v + 1
+            Put\text("        ")
+            VName\put(msum[m])
+            Put\text(" :ulonglong 0ULL\n")
         EmS\list(mbody[m] 2)
 
 # an actual of a call of the root, as a literal of the input's TYPE: a negative number is the negation of a literal, the lowest longlong is
@@ -639,6 +914,7 @@ EmProgram:
         mdead :@int G\mdead
         tdead :@int G\tdead
         G\pfx := 67
+        EmBoxes\of()
         G\faulton := 1
         m := 0
         while: m < G\mn
@@ -647,6 +923,7 @@ EmProgram:
             m := m + 1
         G\faulton := 0
         G\pfx := 73
+        EmBoxes\of()
         m := 0
         while: m < G\mn
             if: mdead[m] = 0
@@ -712,6 +989,7 @@ EmUnit:
         mdead :@int G\mdead
         tdead :@int G\tdead
         G\pfx := 67
+        EmBoxes\of()
         while: m < G\mn
             if: mdead[m] = 0
                 EmM\of(m)

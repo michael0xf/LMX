@@ -104,6 +104,10 @@ Leaf:
     return: int
     make:
         mvar :@int G\mvar
+        if: G\stage >= 2
+            second :int Leaf2\make()
+            if: second != 0
+                return: second
         if: G\avail > 0 && Pick\of(100) < 62
             return: Node\make(2 (mvar[G\cur] + Pick\of(G\avail)) 0 0)
         lit :int Lit\make()
@@ -175,8 +179,10 @@ Expr:
             return: conv
         if: r < 94
             cond :int Expr\make(depth - 1)
+            G\inchoice := G\inchoice + 1
             yes :int Expr\make(depth - 1)
             no :int Expr\make(depth - 1)
+            G\inchoice := G\inchoice - 1
             choice :int Node\make(5 cond yes 0)
             nd[choice] := no
             return: choice
@@ -216,6 +222,10 @@ Stmt:
         mvar :@int G\mvar
         mnin :@int G\mnin
         mnloc :@int G\mnloc
+        if: G\stage >= 2
+            second :int Stmt2\make()
+            if: second != 0
+                return: second
         r :int Pick\of(100)
         # the order of the random numbers is written out: the place first, then the value
         if: r < 36
@@ -283,6 +293,9 @@ Block:
             else:
                 nx[last] := s
             last := s
+            # a write of step 2 brings the observation of its Structure behind it
+            while: nx[last] != 0
+                last := nx[last]
             i := i + 1
         return: first
 
@@ -298,12 +311,15 @@ Method:
         mbody :@int G\mbody
         mlev :@int G\mlev
         mplain :@int G\mplain
+        msum :@int G\msum
+        mobs :@int G\mobs
         m :int G\mn
         G\cur := m
         G\plain := (cast: (int) (Pick\of(100) < 50))
         mplain[m] := G\plain
         G\loops := 0
         G\inloop := 0
+        G\inchoice := 0
         G\calls := 0
         mvar[m] := G\vn
         mlev[m] := 1
@@ -321,8 +337,30 @@ Method:
             Place\make(SomeType\of() 1 i)
             i := i + 1
         G\avail := nin
+        msum[m] := -1
+        mobs[m] := -1
+        if: G\stage >= 2
+            Method2\places()
+            msum[m] := G\usum
+            mobs[m] := G\uobs
+        mcnt0 :@int G\mcnt0
+        if: G\stage >= 2
+            mcnt0[m] := G\uobs
+        else:
+            mcnt0[m] := G\vn
         first :int 0
         last :int 0
+        if: G\stage >= 2
+            # the local Arrays are declared first: the first values of the other locals may read them
+            i := 0
+            while: i < G\narr
+                adecl :int ArrDecl\make(G\arr0 + i)
+                if: first = 0
+                    first := adecl
+                else:
+                    nx[last] := adecl
+                last := adecl
+                i := i + 1
         i := 0
         while: i < nloc
             decl :int Node\make(20 (mvar[m] + nin + i) Expr\make(3) 0)
@@ -337,7 +375,24 @@ Method:
         nx[last] := body
         while: nx[last] != 0
             last := nx[last]
-        final :int Node\make(25 Expr\make(3) 0 0)
+        result :int Expr\make(3)
+        if: G\stage >= 2
+            # every local Array and every Structure the method works on is observed once more, and the sum goes into the result
+            i := 0
+            while: i < G\narr
+                nx[last] := Node\make(33 (G\arr0 + i) G\usum G\uobs)
+                last := nx[last]
+                i := i + 1
+            nx[last] := Obs\make(G\ub0)
+            last := nx[last]
+            if: G\ub1 != G\ub0
+                nx[last] := Obs\make(G\ub1)
+                last := nx[last]
+            wide :int Node\make(6 result 0 0)
+            nt :@int G\nt
+            nt[wide] := 9
+            result := Node\make(4 Node\make(2 G\usum 0 0) wide 1)
+        final :int Node\make(25 result 0 0)
         nx[last] := final
         mbody[m] := first
         mncnt[m] := G\loops
@@ -372,6 +427,8 @@ Program:
         av :@ulonglong G\av
         mvar :@int G\mvar
         mnin :@int G\mnin
+        if: G\stage >= 2
+            Boxes\make()
         i :int 0
         while: i < methods
             Method\make()
@@ -391,3 +448,364 @@ Program:
                 G\tn := G\tn + 1
                 k := k + 1
             m := m + 1
+
+# STEP 2 OF START.md: Arrays, their length and indices, fields of Structures, pointers to Structures, writes through a pointer.
+# The lead's rule (FROM-OPUS.md, 26 December 11:09): after every write not only the written place is read but the fields beside it too (Obs),
+# the Arrays have every length from 0, and one place is written by more than one road (by the name of its Structure, through a pointer to it).
+
+# the Structures of the root: two or three, each of three to six fields, numbers and Arrays side by side
+Boxes:
+    make:
+        bfirst :@int G\bfirst
+        bnf :@int G\bnf
+        fk :@int G\fk
+        ft :@int G\ft
+        fbox :@int G\fbox
+        fi :@int G\fi
+        fn0 :@int G\fn0
+        finit :@ulonglong G\finit
+        fe0 :@ulonglong G\fe0
+        boxes :int 2 + Pick\of(2)
+        b :int 0
+        while: b < boxes
+            bfirst[b] := G\fn
+            fields :int 3 + Pick\of(4)
+            i :int 0
+            while: i < fields
+                f :int G\fn
+                G\fn := G\fn + 1
+                fbox[f] := b
+                fi[f] := i
+                t :int SomeType\of()
+                ft[f] := t
+                r :int Pick\of(100)
+                if: r < 50
+                    fk[f] := 0
+                    fn0[f] := 0
+                    finit[f] := Actual\of(t)
+                else:
+                    extent :int 0
+                    if: r < 80
+                        fk[f] := 1
+                        extent := Pick\of(6)
+                    else:
+                        fk[f] := 2
+                        extent := 1 + Pick\of(5)
+                    fn0[f] := extent
+                    e :int 0
+                    while: e < extent
+                        fe0[f * 16 + e] := Actual\of(t)
+                        e := e + 1
+                i := i + 1
+            bnf[b] := fields
+            b := b + 1
+        G\bn := boxes
+
+# a field of the Structures the method works on. want 0: a number; 1: an Array, of elements of the TYPE elem where elem is not -1.
+# -1 where there is no such field. Each field that fits takes the choice with the chance 1 in the count so far
+FieldOf:
+    want :int
+    elem :int
+    return: int
+    pick:
+        return: FieldLike\pick(want elem -1)
+
+# the same with the shape asked too: -1 any; 0 an Array without a fixed length; n > 0 an Array of the fixed length n
+FieldLike:
+    want :int
+    elem :int
+    shape :int
+    return: int
+    pick:
+        bfirst :@int G\bfirst
+        bnf :@int G\bnf
+        fk :@int G\fk
+        ft :@int G\ft
+        fn0 :@int G\fn0
+        found :int 0
+        chosen :int -1
+        pass :int 0
+        while: pass < 2
+            b :int G\ub0
+            if: pass = 1
+                b := G\ub1
+            if: pass = 0 || G\ub1 != G\ub0
+                f :int bfirst[b]
+                while: f < bfirst[b] + bnf[b]
+                    fits :int 0
+                    if: want = 0 && fk[f] = 0
+                        fits := 1
+                    if: want = 1 && fk[f] != 0 && (elem < 0 || ft[f] = elem)
+                        fits := 1
+                        if: shape = 0 && fk[f] != 1
+                            fits := 0
+                        if: shape > 0 && (fk[f] != 2 || fn0[f] != shape)
+                            fits := 0
+                    if: fits != 0
+                        found := found + 1
+                        if: Pick\of(found) = 0
+                            chosen := f
+                    f := f + 1
+            pass := pass + 1
+        return: chosen
+
+# a local Array of the method, of elements of the TYPE elem where elem is not -1; -1 where there is none
+ArrOf:
+    elem :int
+    return: int
+    pick:
+        return: ArrLike\pick(elem -1)
+
+ArrLike:
+    elem :int
+    shape :int
+    return: int
+    pick:
+        vt :@int G\vt
+        vk :@int G\vk
+        vn0 :@int G\vn0
+        found :int 0
+        chosen :int -1
+        i :int 0
+        while: i < G\narr
+            fits :int (cast: (int) (elem < 0 || vt[G\arr0 + i] = elem))
+            if: shape = 0 && vk[G\arr0 + i] != 3
+                fits := 0
+            if: shape > 0 && (vk[G\arr0 + i] != 4 || vn0[G\arr0 + i] != shape)
+                fits := 0
+            if: fits != 0
+                found := found + 1
+                if: Pick\of(found) = 0
+                    chosen := G\arr0 + i
+            i := i + 1
+        return: chosen
+
+# how a field of the Structure b is reached: 0 by the name of the Structure, else the method's pointer to it + 1
+WayTo:
+    b :int
+    force :int
+    return: int
+    of:
+        through :int G\up0
+        if: b != G\ub0
+            through := G\up1
+        if: force != 0
+            return: through + 1
+        if: Pick\of(100) < 50
+            return: through + 1
+        return: 0
+
+# the observation of a Structure: always through the pointer, because an element of a field is reached through it
+Obs:
+    b :int
+    return: int
+    make:
+        nd :@int G\nd
+        o :int Node\make(32 b G\usum G\uobs)
+        nd[o] := WayTo\of(b 1)
+        return: o
+
+# a leaf of step 2, or 0 where this draw gives none
+Leaf2:
+    return: int
+    make:
+        nd :@int G\nd
+        fbox :@int G\fbox
+        r :int Pick\of(100)
+        # a branch of ? : takes no element and no length where 64 is avoided: the interpreter of 222 says «a conditional whose other branch has
+        # no TYPE that is told without evaluating it is not interpreted yet»
+        if: r >= 14 && G\inchoice > 0 && (G\avoid & 64) != 0
+            return: 0
+        if: r < 14
+            f :int FieldOf\pick(0 -1)
+            if: f < 0
+                return: 0
+            way :int WayTo\of(fbox[f] 0)
+            return: Node\make(8 f way 0)
+        if: r < 22
+            index :int LitOf\make((cast: (ulonglong) (Pick\of(4))))
+            if: Pick\of(100) < 50
+                v :int ArrOf\pick(-1)
+                if: v >= 0
+                    return: Node\make(9 v index 0)
+            f2 :int FieldOf\pick(1 -1)
+            if: f2 < 0
+                return: 0
+            element :int Node\make(9 f2 index 1)
+            nd[element] := WayTo\of(fbox[f2] 1)
+            return: element
+        if: r < 26
+            if: Pick\of(100) < 50
+                v2 :int ArrOf\pick(-1)
+                if: v2 >= 0
+                    return: Node\make(10 v2 0 0)
+            if: (G\avoid & 4) != 0
+                return: 0
+            f3 :int FieldOf\pick(1 -1)
+            if: f3 < 0
+                return: 0
+            extent :int Node\make(10 f3 0 1)
+            nd[extent] := WayTo\of(fbox[f3] 0)
+            return: extent
+        return: 0
+
+# a statement of step 2, or 0 where this draw gives none. A write to a field brings the observation of its Structure behind it (nx)
+Stmt2:
+    return: int
+    make:
+        nd :@int G\nd
+        nt :@int G\nt
+        nf :@int G\nf
+        nw :@int G\nw
+        nx :@int G\nx
+        vt :@int G\vt
+        vk :@int G\vk
+        vn0 :@int G\vn0
+        ft :@int G\ft
+        fk :@int G\fk
+        fn0 :@int G\fn0
+        fbox :@int G\fbox
+        r :int Pick\of(100)
+        if: r < 10
+            f :int FieldOf\pick(0 -1)
+            if: f < 0
+                return: 0
+            way :int WayTo\of(fbox[f] 0)
+            value :int Expr\make(2)
+            w :int Node\make(28 f value 0)
+            nd[w] := way
+            nx[w] := Obs\make(fbox[f])
+            return: w
+        if: r < 18
+            index :int LitOf\make((cast: (ulonglong) (Pick\of(4))))
+            value2 :int Expr\make(2)
+            if: Pick\of(100) < 50
+                v :int ArrOf\pick(-1)
+                if: v >= 0
+                    w2 :int Node\make(29 v value2 0)
+                    nt[w2] := index
+                    nw[w2] := G\usum
+                    nx[w2] := Node\make(33 v G\usum G\uobs)
+                    return: w2
+            f2 :int FieldOf\pick(1 -1)
+            if: f2 < 0
+                return: 0
+            w3 :int Node\make(29 f2 value2 1)
+            nt[w3] := index
+            nd[w3] := WayTo\of(fbox[f2] 1)
+            nw[w3] := G\usum
+            nx[w3] := Obs\make(fbox[f2])
+            return: w3
+        if: r < 28
+            # an Array assigned to an Array: the destination is chosen first, then a source of the same TYPE of elements
+            to_field :int (cast: (int) (Pick\of(100) < 55))
+            dest :int -1
+            elem :int 0
+            shape :int -1
+            if: to_field != 0
+                dest := FieldOf\pick(1 -1)
+                if: dest < 0
+                    return: 0
+                elem := ft[dest]
+                if: (G\avoid & 16) != 0
+                    shape := 0
+                    if: fk[dest] = 2
+                        shape := fn0[dest]
+            else:
+                dest := ArrOf\pick(-1)
+                if: dest < 0
+                    return: 0
+                elem := vt[dest]
+                if: (G\avoid & 16) != 0
+                    shape := 0
+                    if: vk[dest] = 4
+                        shape := vn0[dest]
+            from_field :int (cast: (int) (Pick\of(100) < 40))
+            if: to_field = 0 && (G\avoid & 8) != 0
+                from_field := 0
+            if: to_field != 0 && (G\avoid & 32) != 0
+                from_field := 0
+            source :int -1
+            if: from_field != 0
+                source := FieldLike\pick(1 elem shape)
+            if: source < 0
+                from_field := 0
+                source := ArrLike\pick(elem shape)
+            if: source < 0
+                return: 0
+            w4 :int Node\make(30 dest source to_field)
+            nf[w4] := from_field
+            nw[w4] := G\usum
+            if: to_field != 0
+                nd[w4] := WayTo\of(fbox[dest] (G\avoid & 1))
+            if: from_field != 0
+                nt[w4] := WayTo\of(fbox[source] 0)
+            if: to_field != 0
+                nx[w4] := Obs\make(fbox[dest])
+            else:
+                nx[w4] := Node\make(33 dest G\usum G\uobs)
+            return: w4
+        return: 0
+
+# the places of step 2 of the method being made: its two Structures, local Arrays, pointers, the sum and the counter of the observations
+Method2:
+    places:
+        vn0 :@int G\vn0
+        ve0 :@ulonglong G\ve0
+        ft :@int G\ft
+        fk :@int G\fk
+        fn0 :@int G\fn0
+        G\ub0 := Pick\of(G\bn)
+        G\ub1 := Pick\of(G\bn)
+        G\narr := Pick\of(3)
+        G\arr0 := G\vn
+        i :int 0
+        while: i < G\narr
+            t :int SomeType\of()
+            fixed :int (cast: (int) (Pick\of(100) < 40))
+            extent :int Pick\of(9)
+            if: fixed != 0
+                extent := 1 + Pick\of(6)
+            # most local Arrays take the TYPE of the elements of a field, and more than half of those its whole shape too (a fixed length or
+            # none, and the length), so that the Array and the field can be assigned to each other
+            shaped :int Pick\of(100)
+            if: shaped < 75
+                like :int FieldOf\pick(1 -1)
+                if: like >= 0
+                    t := ft[like]
+                    if: shaped < 45
+                        fixed := (cast: (int) (fk[like] = 2))
+                        extent := fn0[like]
+            v :int Place\make(t (3 + fixed) i)
+            vn0[v] := extent
+            e :int 0
+            while: e < extent
+                ve0[v * 16 + e] := Actual\of(t)
+                e := e + 1
+            i := i + 1
+        G\up0 := Place\make(G\ub0 5 0)
+        G\up1 := G\up0
+        if: G\ub1 != G\ub0
+            G\up1 := Place\make(G\ub1 5 1)
+        G\usum := Place\make(9 6 0)
+        G\uobs := Place\make(4 2 0)
+        G\loops := 1
+
+# the declaration of a local Array: with its written elements, or with a field of the same TYPE of elements
+ArrDecl:
+    v :int
+    return: int
+    make:
+        nd :@int G\nd
+        nw :@int G\nw
+        vt :@int G\vt
+        fbox :@int G\fbox
+        d :int Node\make(31 v 0 0)
+        nw[d] := G\usum
+        if: (G\avoid & 8) = 0 && Pick\of(100) < 25
+            f :int FieldOf\pick(1 vt[v])
+            if: f >= 0
+                d := Node\make(31 v f 1)
+                nw[d] := G\usum
+                nd[d] := WayTo\of(fbox[f] 0)
+        return: d

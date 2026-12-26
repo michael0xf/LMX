@@ -16,7 +16,7 @@ export FUZZ_BUILD=$B
 rm -rf "$WORK"; mkdir -p "$WORK/out" || exit 2
 STYLE=${FUZZ_STYLE:-$((SEED % 72))}
 export FUZZ_STYLE=$STYLE FUZZ_ONE=$HERE/one.sh FUZZ_RED_STEP=$STEP FUZZ_RED_OUT=$WORK/out FUZZ_GIVEN=$WORK/cur FUZZ_KEEP=1
-echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} $WORK" | "$B/reduce/lmx" > "$WORK/reduce.out" 2>&1; rc=$?
+echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $WORK" | "$B/reduce/lmx" > "$WORK/reduce.out" 2>&1; rc=$?
 cat "$WORK/reduce.out"
 [ "$rc" = 0 ] || exit "$rc"
 # the reduced program through every road, for the report
@@ -26,7 +26,7 @@ F=$WORK/final/0
     echo "seed $SEED, step $STEP, writing $STYLE${FUZZ_FAULT:+, the control: the fault $FUZZ_FAULT is put into the copy C on purpose}"
     echo "the verdict of the reduced program: $(cut -d' ' -f2- "$F/verdict")"
     echo "--- the methods that are left (the copy C; the copy I is the same text under the names I...):"
-    awk '/^I[0-9]+:$/ || /^Ask:$/ { exit } seen { print } /^    r[0-9]+ :longlong 0$/ { last = 1 } /^C[0-9]+:$/ && !seen { seen = 1; print }' "$WORK/reduced.lm2"
+    awk '/^IB?[0-9]+:$/ || /^Ask:$/ { exit } seen { print } /^CB?[0-9]+:$/ && !seen { seen = 1; print }' "$WORK/reduced.lm2"
     echo "--- the calls of the root, the expected answer and the answers of the roads:"
     while read -r call want; do
         text=$(sed -n "s/^ *c.printf(\"c %d %lld\\\\n\" $call (cast: (longlong) (\(.*\))))\$/\1/p" "$WORK/reduced.lm2" | head -n 1)

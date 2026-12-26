@@ -1,0 +1,35 @@
+rule	line	phrase	program	expected	note
+g0343_1	343	In all three examples, the Frame headed by `f` contains the same three ordered fields. Commas can separate them explicitly: `f(a, b, c)`.	g0335_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0343_2	343	In CODE such a head can name a loop, as in `outer: while: i < 3`	s1754_01a	0	метка цикла не написана
+g0347_1	347	When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field. Those fields are not merged into the inline tail.	g0347_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0352_1	352	A group stays one field even when it is the only field supplied to a Frame. (таблица :354–360)	g0356_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0363_1	363	An empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`. A bracket opens an anonymous Structure wherever it stands, so `f: ()` is `f(())` and `f: () ()` is `f(()())`	g0363_01a	0	интерпретатор верно; C не собирается: «'H' undeclared». Письмо от 15:02
+g0363_1	363	An empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`. A bracket opens an anonymous Structure wherever it stands, so `f: ()` is `f(())` and `f: () ()` is `f(()())`	g0363_01b	0	сосед: одна запись `e1: ()`; то же
+g0371_1	371	Bare `f`, without a colon or attached body, remains one atom.	books:g0350/02	-	
+g0386_1	386	The first line gives `head` two fields. On the second line the semicolon ends the short `head` form before `arg1`. … The parenthesized example contains three anonymous child Structures with lengths 3, 2 and 2.	g0381_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0388_1	388	A semicolon closes only a short form opened on its own line; a line that a bracket continues is one line.	books:g0376/01	-	
+g0395_1	395	The same tree as `f(a b; (c d))`. … In both cases the parenthesized region contains two anonymous Structures, `(1)` and `(2)`.	g0391_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0408_1	408	Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`.	g0408_01a	0	
+g0410_1	410	One trailing separator is allowed, including at file root. Repeated separators such as `a,,c` … preserve a skipped position in every written form	g0410_01a	0	интерпретатор верно; переводчик читает данные как код: «Tool 15 A statement that is a bare word is not written yet»
+g0414_1	414	таблица «What a comma changes» (:414–420)	g0414_01a	0	
+g0422_1	422	Why is `a` separate in the fourth row? Another value, `b`, follows it directly.	books:g0376/02	-	
+g0431_1	431	In dotted notation, leading dots set the level; spaces and tabs between them do not change it. … A dedent returns to one of the established levels.	g0436_01a	0	
+g0433_1	433	`.5` at the start of a line is the number 0.5 at level 0, `..5` is the number `.5` at level 1, and the number 5 at level 1 is written `. 5`.	-	-	не проверено
+g0455_1	455	Increase by more than one — Invalid jump	g0455_01a	отказ	
+g0459_1	459	A deeper line after a scalar opens an anonymous Structure field.	g0459_01a	0	
+g0470_1	470	The consecutive levels 0 → 1 → 2 put `3` inside `twice`. … The marker at level 1 completes the empty `twice` Frame. The following level 2 creates an anonymous Structure containing `3` alongside it; both fields belong to `r`.	g0464_01a	0	
+g0484_1	484	Inside a bounded form, a continued physical line must be deeper than the line that opened it. Only a line beginning with the matching closer may return to the opener's level.	books:g0482/01,g0482/02	-	
+g0495_1	495	`D: ( … )` is `D(( … ))`: the bracket opens an anonymous Structure, as everywhere. It has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`.	g0487_01a	0	интерпретатор верно; C не собирается: «'D' undeclared»; тот же признак, что в письме от 15:02
+g0501_1	501	The opening `[` of an index must immediately follow the expression being indexed.	books:g0482/04	-	
+g0503_1	503	Indexing across the space in `f(a) [i]` or `m[i] [j]` is an error.	g0503_01a	отказ	слова переводчика: «return: takes one value; several are written as a group»; интерпретатор: «a return: of this form is not interpreted yet»
+g0527_1	527	A line containing only level dots, optionally followed by a comment, marks its own level K. … The root has three fields, `a`, an anonymous Structure containing `b`, and finally `c`.	books:g0525/01	-	
+g0555_1	555	The indented fences delimit two anonymous child sections within `match`. The final fence is at level 0 and completes `match` as a whole.	g0545_01a	0	интерпретатор: у головы два поля (хвост и Structure секций, как велит :347); C не собирается: «'pick' undeclared»
+g0562_1	562	In `end: head`, the parser retains an ordinary Frame at the level of that line. … `D` has three sibling fields headed by `Point`, `end` and `int`.	g0565_01a	0	
+g0575_1	575	The parser requires the matching `)` or `]` to complete a round or square form.	books:g0560/02	-	
+g0579_1	579	`return` in DATA describes a method’s result. In CODE, it returns from the method (раздел 2.6.3)	books:g0577/01,g0577/02,g0577/03,g0577/04,g0577/05	-	
+g0598_1	598	A blank physical line closes all open blocks to the current document root and resets the level counter to 0. … `Root` and `Next` are separate root fields. … A blank line adds no graph field.	g0598_01a	0	
+g0616_1	616	A line containing `#`, level dots or other text is not blank.	g0616_01a	0	
+g0627_1	627	In `#Draft:` the whole Structure and its nested fields are disabled.	books:g0621/01	-	
+g0631_1	631	Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.	g0631_01a	отказ	
+g0646_1	646	A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	books:g0621/02	-	
+g0653_1	653	Mix markup (раздел 2.8)	books:g0653/01,g0653/02,g0653/03,g0690/01	-	

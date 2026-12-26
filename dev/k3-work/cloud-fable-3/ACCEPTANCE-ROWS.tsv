@@ -30,6 +30,22 @@ rule_g0273_01a	../programs/rules/g0273_01a.lm2	Probe\run	0	LMX_grammar.en.md:270
 rule_g0273_01a_interpreted	../programs/rules/g0273_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_g0299_01a	../programs/rules/g0299_01a.lm2	Probe\run	0	LMX_grammar.en.md:288: A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters … After `x:` the text forms its body.
 rule_g0299_01a_interpreted	../programs/rules/g0299_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0408_01a	../programs/rules/g0408_01a.lm2	Probe\run	0	LMX_grammar.en.md:408: Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`.
+rule_g0408_01a_interpreted	../programs/rules/g0408_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0414_01a	../programs/rules/g0414_01a.lm2	Probe\run	0	LMX_grammar.en.md:414: таблица «What a comma changes» (:414–420)
+rule_g0414_01a_interpreted	../programs/rules/g0414_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0436_01a	../programs/rules/g0436_01a.lm2	Probe\run	0	LMX_grammar.en.md:431: In dotted notation, leading dots set the level; spaces and tabs between them do not change it. … A dedent returns to one of the established levels.
+rule_g0436_01a_interpreted	../programs/rules/g0436_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0459_01a	../programs/rules/g0459_01a.lm2	Probe\run	0	LMX_grammar.en.md:459: A deeper line after a scalar opens an anonymous Structure field.
+rule_g0459_01a_interpreted	../programs/rules/g0459_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0464_01a	../programs/rules/g0464_01a.lm2	Probe\run	0	LMX_grammar.en.md:470: The consecutive levels 0 → 1 → 2 put `3` inside `twice`. … The marker at level 1 completes the empty `twice` Frame. The following level 2 create…
+rule_g0464_01a_interpreted	../programs/rules/g0464_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0565_01a	../programs/rules/g0565_01a.lm2	Probe\run	0	LMX_grammar.en.md:562: In `end: head`, the parser retains an ordinary Frame at the level of that line. … `D` has three sibling fields headed by `Point`, `end` and `int`.
+rule_g0565_01a_interpreted	../programs/rules/g0565_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0598_01a	../programs/rules/g0598_01a.lm2	Probe\run	0	LMX_grammar.en.md:598: A blank physical line closes all open blocks to the current document root and resets the level counter to 0. … `Root` and `Next` are separate root f…
+rule_g0598_01a_interpreted	../programs/rules/g0598_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_g0616_01a	../programs/rules/g0616_01a.lm2	Probe\run	0	LMX_grammar.en.md:616: A line containing `#`, level dots or other text is not blank.
+rule_g0616_01a_interpreted	../programs/rules/g0616_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
 rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0101_01b	../programs/rules/s0101_01b.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
@@ -174,6 +190,8 @@ rule_s0902_01a	../programs/rules/s0902_01a.lm2	Probe\run	0	LMX_semantics.en.md:9
 rule_s0902_01a_interpreted	../programs/rules/s0902_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0906_01a	../programs/rules/s0906_01a.lm2	Probe\run	0	LMX_semantics.en.md:906: A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.
 rule_s0906_01a_interpreted	../programs/rules/s0906_01a_interpreted.lm2	-	0	the same in the interpreter
+rule_s0906_01b	../programs/rules/s0906_01b.lm2	Probe\run	0	LMX_semantics.en.md:906: This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its …
+rule_s0906_01b_interpreted	../programs/rules/s0906_01b_interpreted.lm2	-	0	the same in the interpreter
 rule_s0909_01a	../programs/rules/s0909_01a.lm2	Probe\run	0	LMX_semantics.en.md:909: A direct reference atom can resolve backward and upward through the visible lexical tree, including self and ancestors.
 rule_s0909_01a_interpreted	../programs/rules/s0909_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s0914_01a	../programs/rules/s0914_01a.lm2	Probe\run	0	LMX_semantics.en.md:914: A bare name and an explicit path to the same C use the same DATA

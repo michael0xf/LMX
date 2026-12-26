@@ -1,0 +1,15 @@
+# LMX_grammar.en.md:410: «One trailing separator is allowed … Repeated separators such as a,,c … preserve a skipped position in every written form … Positions are retained: a later field does not move into the skipped position.»
+H:
+    f(a,,c)
+    g(a, b,)
+    h(,b)
+Probe:
+    return: int
+    run:
+        if: length(@(H\f)) != 3
+            return: 1
+        if: length(@(H\g)) != 2
+            return: 2
+        if: length(@(H\h)) != 2
+            return: 3
+        return: 0

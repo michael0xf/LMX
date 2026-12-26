@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:386: «The first line gives head two fields. On the second line the semicolon ends the short head form before arg1 … The parenthesized example contains three anonymous child Structures with lengths 3, 2 and 2.»
+A:
+    head: arg0, arg1
+B:
+    head: arg0; arg1
+C:
+    box(a bc d; efgh sdf; ddg g)
+Probe:
+    return: int
+    run:
+        if: length(@(A\head)) != 2 || length(@A) != 1
+            return: 1
+        if: length(@(B\head)) != 1 || length(@B) != 2
+            return: 2
+        if: length(@(C\box)) != 3
+            return: 3
+        return: 0

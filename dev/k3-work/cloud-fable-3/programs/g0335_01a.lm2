@@ -1,0 +1,22 @@
+# LMX_grammar.en.md:343: «In all three examples, the Frame headed by f contains the same three ordered fields. Commas can separate them explicitly: f(a, b, c).»
+A:
+    f(a b c)
+B:
+    f: a b c
+C:
+    f:
+        a
+        b
+        c
+D:
+    f(a, b, c)
+Probe:
+    return: int
+    run:
+        if: length(@(A\f)) != 3 || length(@(B\f)) != 3
+            return: 1
+        if: length(@(C\f)) != 3 || length(@(D\f)) != 3
+            return: 2
+        if: length(@A) != 1 || length(@B) != 1 || length(@C) != 1
+            return: 3
+        return: 0

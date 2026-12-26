@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:431: «In dotted notation, leading dots set the level; spaces and tabs between them do not change it.»; пример :436 с точками
+Point:
+. int:
+.. x := 4
+.. y := 5
+Other:
+. k :int 6
+Probe:
+    return: int
+    run:
+        if: Point\int\x != 4 || Point\int\y != 5
+            return: 1
+        if: length(@Point) != 1
+            return: 2
+        if: Other\k != 6
+            return: 3
+        return: 0

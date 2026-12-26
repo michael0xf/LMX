@@ -1,0 +1,8 @@
+# LMX_grammar.en.md:631: «Neither #abc nor #) supplies a comment delimiter or a suitable Structure. Both are errors.»
+Root:
+    a :int 1
+    #abc
+Probe:
+    return: int
+    run:
+        return: Root\a

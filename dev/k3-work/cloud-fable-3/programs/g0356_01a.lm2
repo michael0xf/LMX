@@ -1,0 +1,17 @@
+# LMX_grammar.en.md:356: таблица «f() — No fields; f(()) — One empty Structure; f(a b) — Two fields; f((a b)) — One Structure containing two fields; f(a (1 2 3) b) — Three fields»
+H:
+    f0()
+    f1(())
+    f2(a b)
+    f3((a b))
+    f4(a (1 2 3) b)
+Probe:
+    return: int
+    run:
+        if: length(@(H\f0)) != 0 || length(@(H\f1)) != 1
+            return: 1
+        if: length(@(H\f2)) != 2 || length(@(H\f3)) != 1
+            return: 2
+        if: length(@(H\f4)) != 3
+            return: 3
+        return: 0

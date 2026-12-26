@@ -1,0 +1,16 @@
+# LMX_grammar.en.md:363: «An empty f: and an explicitly empty vertical body have the same empty Frame as f(). A bracket opens an anonymous Structure wherever it stands, so f: () is f(()) and f: () () is f(()())»
+H:
+    e0:
+    e1: ()
+    e2: () ()
+    last: 1
+Probe:
+    return: int
+    run:
+        if: length(@(H\e0)) != 0
+            return: 1
+        if: length(@(H\e1)) != 1 || length(@(H\e2)) != 2
+            return: 2
+        if: length(@H) != 4
+            return: 3
+        return: 0

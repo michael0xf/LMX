@@ -18,6 +18,27 @@ g0236_01a	0	0	0	222 80b4601155
 g0240_01a	0	0	0	222 80b4601155
 g0273_01a	0	0	0	222 80b4601155
 g0299_01a	0	0	0	222 80b4601155
+g0335_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f A statement that is a bare word is not written yet. a in C\f A statement that is a bare word is no	0	222 80b4601155
+g0347_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f	Tool 15 A statement that is a bare word is not written yet. a in H\f	0	222 80b4601155
+g0356_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	Tool 15 A statement that is a bare word is not written yet. a in H\f2 A statement that is a bare word is not written yet. a in H\f3 A statement that is a bare word is not written yet. a in H\f4	0	222 80b4601155
+g0363_01a	TinyCC refused bin/lmx.c:108177: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01a/d/bin/lmxg.c:108178:27: error: 'H' undeclared (first use in this function)	0	222 80b4601155
+g0363_01b	TinyCC refused bin/lmx.c:108171: error: 'H' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0363_01b/d/bin/lmxg.c:108172:38: error: 'H' undeclared (first use in this function)	0	222 80b4601155
+g0381_01a	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	Tool 15 A statement that is a bare word is not written yet. arg0 in A\head A statement that is a bare word is not written yet. arg0 in B\head A statement that is a bare word is not written yet. a in C\box	0	222 80b4601155
+g0391_01a	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	Tool 15 A statement that is a bare word is not written yet. a in A\f A statement that is a bare word is not written yet. a in B\f	0	222 80b4601155
+g0408_01a	0	0	0	222 80b4601155
+g0410_01a	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	Tool 15 A statement that is a bare word is not written yet. a in H\f A statement that is a bare word is not written yet. a in H\g A statement that is a bare word is not written yet. b in H\h	0	222 80b4601155
+g0414_01a	0	0	0	222 80b4601155
+g0436_01a	0	0	0	222 80b4601155
+g0455_01a	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	Tool 9 ./examples/probe.lm2:3: source level increase must be one step	222 80b4601155
+g0459_01a	0	0	0	222 80b4601155
+g0464_01a	0	0	0	222 80b4601155
+g0487_01a	TinyCC refused bin/lmx.c:108171: error: 'D' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0487_01a/d/bin/lmxg.c:108172:27: error: 'D' undeclared (first use in this function)	0	222 80b4601155
+g0503_01a	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	Tool 11 return: takes one value; several are written as a group run in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	no answer a call of a post was not made: a return: of this form is not interpreted yet	222 80b4601155
+g0545_01a	TinyCC refused bin/lmx.c:108171: error: 'pick' undeclared	gcc refused /home/user/lmx/build/cloud-fable-3/run/g0545_01a/d/bin/lmxg.c:108172:27: error: 'pick' undeclared (first use in this function)	0	222 80b4601155
+g0565_01a	0	0	0	222 80b4601155
+g0598_01a	0	0	0	222 80b4601155
+g0616_01a	0	0	0	222 80b4601155
+g0631_01a	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	Tool 9 ./examples/probe.lm2:4: unexpected character in field list	222 80b4601155
 s0101_01a	0	0	0	222 80b4601155
 s0101_01b	0	0	0	222 80b4601155
 s0105_01a	0	0	0	222 80b4601155
@@ -133,7 +154,7 @@ s0902_01a	0	0	0	222 80b4601155
 s0904_01a	TinyCC refused bin/lmx.c:108195: error: redeclaration of 'x'	gcc refused /home/user/lmx/build/cloud-fable-3/run/s0904_01a/d/bin/lmxg.c:108196:9: error: 'x' redeclared as different kind of symbol	0	222 80b4601155
 s0904_01b	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name ca	Tool 11 the name is declared more than once at this level; write (i)name x in Model\read the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name ca	no answer a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	222 80b4601155
 s0906_01a	0	0	0	222 80b4601155
-s0906_01b	4	4	4	222 80b4601155
+s0906_01b	0	0	0	222 80b4601155
 s0906_01c	Tool 15 A name that is not declared here is not written yet. later in S\read	Tool 15 A name that is not declared here is not written yet. later in S\read	no answer a call of a post was not made: a name that no place of the method has is not interpreted yet	222 80b4601155
 s0909_01a	0	0	0	222 80b4601155
 s0914_01a	0	0	0	222 80b4601155

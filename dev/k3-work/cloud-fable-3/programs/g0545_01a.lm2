@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:555: «The indented fences delimit two anonymous child sections within match. The final fence is at level 0 and completes match as a whole.» По :347 строки глубже хвоста value образуют отдельное поле, поэтому у pick два поля: value и Structure с двумя секциями.
+pick: value
+    ---
+        1
+        show: World
+    ---
+        2
+        show: Hello
+---
+after: 7
+Probe:
+    return: int
+    run:
+        if: length(@pick) != 2
+            return: 1
+        if: length(@after) != 1
+            return: 2
+        return: 0

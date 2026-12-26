@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:906: «A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.» Начальное значение входа называет вход, объявленный ниже (решение opus от 26 декабря 14:54: это верное поведение, фраза :906 дополнена).
+S:
+    a :int b
+    b :int 4
+    return: int
+    read:
+        return: a
+Probe:
+    return: int
+    run:
+        if: S\read() != 4
+            return: 1
+        if: S\read(b := 10) != 10
+            return: 2
+        return: 0

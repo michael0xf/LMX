@@ -1,0 +1,8 @@
+# LMX_grammar.en.md:363: «A bracket opens an anonymous Structure wherever it stands, so f: () is f(())». Сосед: одна такая запись в Structure.
+H:
+    e1: ()
+    last: 1
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@H)) - 2

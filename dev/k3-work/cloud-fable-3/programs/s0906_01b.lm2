@@ -1,4 +1,4 @@
-# LMX_semantics.en.md:906: «This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible». Сосед: a берёт значение у b, объявленного ниже.
+# LMX_semantics.en.md:906: «A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution.» Начальное значение входа называет вход, объявленный ниже (решение opus от 26 декабря 14:54: это верное поведение, фраза :906 дополнена).
 S:
     a :int b
     b :int 4
@@ -8,4 +8,8 @@ S:
 Probe:
     return: int
     run:
-        return: S\read()
+        if: S\read() != 4
+            return: 1
+        if: S\read(b := 10) != 10
+            return: 2
+        return: 0

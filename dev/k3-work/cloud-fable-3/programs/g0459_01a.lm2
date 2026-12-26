@@ -1,0 +1,9 @@
+# LMX_grammar.en.md:459: «A deeper line after a scalar opens an anonymous Structure field.»
+H:
+    5
+        6 7
+    8
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@H)) - 3

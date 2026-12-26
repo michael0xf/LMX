@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:598: «A blank physical line closes all open blocks to the current document root and resets the level counter to 0.»; :610: «Root and Next are separate root fields.»; :614: «A blank line adds no graph field.»
+Root:
+    Child:
+        Leaf:
+            value :int 1
+
+Next:
+    value :int 2
+
+
+Probe:
+    return: int
+    run:
+        if: Next\value != 2 || Root\Child\Leaf\value != 1
+            return: 1
+        if: length(@Root) != 1 || length(@Next) != 1
+            return: 2
+        return: 0

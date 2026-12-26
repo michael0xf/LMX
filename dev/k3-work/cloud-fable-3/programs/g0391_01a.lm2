@@ -1,0 +1,18 @@
+# LMX_grammar.en.md:395: «The same tree as f(a b; (c d)).» — f: a b, затем глубже строка «; c d»; :404: «In both cases the parenthesized region contains two anonymous Structures, (1) and (2).»
+A:
+    f: a b
+        ; c d
+B:
+    f(a b; (c d))
+C:
+    f(1; 2)
+Probe:
+    return: int
+    run:
+        if: length(@(A\f)) != length(@(B\f))
+            return: 1
+        if: length(@(B\f)) != 2
+            return: 2
+        if: length(@(C\f)) != 2
+            return: 3
+        return: 0

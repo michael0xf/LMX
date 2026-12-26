@@ -1,0 +1,7 @@
+# LMX_grammar.en.md:455: «Increase by more than one — Invalid jump»
+Point:
+... x :int 4
+Probe:
+    return: int
+    run:
+        return: 0

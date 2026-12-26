@@ -1,0 +1,16 @@
+# LMX_grammar.en.md:495: «D: ( … ) is D(( … )): the bracket opens an anonymous Structure, as everywhere. It has four fields: a, b, an anonymous Structure with the single field c, then d.»
+D: (
+    a
+    b
+        c
+    d
+)
+E: (a b)
+Probe:
+    return: int
+    run:
+        if: length(@D) != 1
+            return: 1
+        if: length(@E) != 1
+            return: 2
+        return: 0

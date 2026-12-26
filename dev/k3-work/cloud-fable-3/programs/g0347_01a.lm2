@@ -1,0 +1,13 @@
+# LMX_grammar.en.md:347: «When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field. Those fields are not merged into the inline tail.»
+H:
+    f: a b
+        c d
+    g: 1
+Probe:
+    return: int
+    run:
+        if: length(@(H\f)) != 3
+            return: 1
+        if: length(@H) != 2
+            return: 2
+        return: 0

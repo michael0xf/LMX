@@ -37,11 +37,14 @@ sh "$G/build_image.sh" "$OUT"
 | --- | --- | --- |
 | Linux | GCC или Clang | libnc_image.so |
 | macOS | Apple Clang | libnc_image.dylib |
-| Windows x64 | MinGW-w64 в MSYS2 или TinyCC | nc_image.dll |
+| Windows x64 | MinGW-w64 GCC, статическая libgcc | nc_image.dll |
 
-По умолчанию сценарий запускает системный `cc`. Для выбора компилятора
-служит `PLATFORM_CC`. Из Linux можно собрать DLL командой
-`IMAGE_TARGET=win PLATFORM_CC=x86_64-win32-tcc sh "$G/build_image.sh" "$OUT"`.
+На Linux и macOS сценарий запускает системный `cc`, в MSYS2 — `gcc`.
+Для выбора компилятора служит `PLATFORM_CC`. Из Linux можно собрать DLL
+командой `IMAGE_TARGET=win sh "$G/build_image.sh" "$OUT"`. Понадобится
+`x86_64-w64-mingw32-gcc`. Ключ `-static-libgcc` избавляет от зависимости
+от `libgcc_s_seh-1.dll`. Проверить цвета на Windows можно командой
+`py -3 -B gui/image_check.py C:\mix\nc_image.dll` из каталога native.
 Временная конфигурация выбирает переносимый код C. Исходники в
 `third_party` при этом остаются без изменений.
 

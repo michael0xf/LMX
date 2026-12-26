@@ -11,6 +11,9 @@
 #   - LM3_SOURCES=<folder> takes the kernel tree, the tools, the vendor, the crypto package and values.lm2 from a folder export instead of a
 #     commit, for a tool that has no COMMIT beside it (the tool 220 b/3, built from the export /tmp/k3-tree-opus-j220). The json package
 #     then comes from the runner's revision.
+#   - no git at the root of this script (a trial export: no .git of its own): every part, the runner and the json package included, is
+#     copied from that folder (tar), and the last line of the build names the folder and the kernel text sha256 (the sha256 of the list of
+#     the sha256 of each file of lmx-dev/kernel-3, sorted by path). A missing vendor/cjson stops a runner build, not a program build.
 # The tool is shared and can be rebuilt by another agent; the first line of the build names the sources it used. Everything is exported to a
 # temporary folder, removed when the script ends. The tool's companion files TOOL.c, TOOL.lmx and lmx.build must sit beside the tool.
 # LM3_TARGET=win makes a win32 product (OUT is the .exe), compiled by the win32 cross compiler WIN32_TCC (default: the one in WSL) with the
@@ -42,6 +45,26 @@ lm3_cc() {
         *) echo "lm3 build: CC=$CC is not tcc, gcc or clang" >&2; return 1 ;;
     esac
 }
+# The parts of the sources come one way for both cases (26 December, Opus's request): git archive of a commit when this script's root (REPO)
+# is a repository, which means a .git of its own (a folder inside another repository is not one); else a copy of the parts from the folder
+# REPO (tar). take REV DEST PATHS...: REV is the commit ("" for the folder). A failing archive or copy returns 2, and the caller stops.
+have_git() { [ -e "$REPO/.git" ] && git -c "safe.directory=*" -C "$REPO" rev-parse --git-dir > /dev/null 2>&1; }
+# sha256 of one file: sha256sum (Linux), or shasum (macOS)
+sha256_file() { if command -v sha256sum > /dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
+take() {
+    take_rev=$1; take_dest=$2; shift 2
+    take_tar=$T/take.tar
+    if have_git; then
+        [ -n "$take_rev" ] || { echo "no commit to take $* from" >&2; return 2; }
+        git -c "safe.directory=*" -C "$REPO" archive "$take_rev" -- "$@" > "$take_tar" || return 2
+    else
+        for take_p in "$@"; do
+            [ -e "$REPO/$take_p" ] || { echo "the folder $REPO has no $take_p" >&2; return 2; }
+        done
+        tar -C "$REPO" -c "$@" > "$take_tar" || return 2
+    fi
+    tar -x -C "$take_dest" -f "$take_tar" || return 2
+}
 [ -x "$TOOL" ] || { echo "no tool: $TOOL" >&2; exit 2; }
 for part in "$TOOL.c" "$TOOL.lmx" "$(dirname "$TOOL")/lmx.build"; do
     [ -r "$part" ] || { echo "short build needs the kernel tool's companion file: $part" >&2; exit 2; }
@@ -52,14 +75,22 @@ case $TARGET in
     *) echo "LM3_TARGET must be linux or win, not $TARGET" >&2; exit 2 ;;
 esac
 REV=${LM3_REV:-HEAD}
-# a folder export has no git: a program built from LM3_SOURCES needs no commit; a runner (archive of RUN, below) still needs one
-RUN=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$REV^{commit}" 2> /dev/null) || RUN=
+# RUN: the commit of REV when this script's root is a repository; empty for a folder (the parts then come from the folder, see take)
+RUN=
+if have_git; then
+    RUN=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$REV^{commit}") || { echo "no commit $REV in the repository" >&2; exit 2; }
+fi
+# FULL: the kernel's source as the messages name it; FULLREV: its commit (empty for a folder)
+FULLREV=
 if [ -n "${LM3_SOURCES:-}" ]; then
     SRC=$(cd "$LM3_SOURCES" 2>/dev/null && pwd) || { echo "no folder LM3_SOURCES: $LM3_SOURCES" >&2; exit 2; }
     FULL="folder $SRC"
-else
+elif have_git; then
     COMMIT=$(cat "$(dirname "$TOOL")/COMMIT") || { echo "no COMMIT beside the tool (or give LM3_SOURCES=<folder>)" >&2; exit 2; }
-    FULL=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$COMMIT^{commit}") || { echo "no commit $COMMIT in the repository" >&2; exit 2; }
+    FULLREV=$(git -c "safe.directory=*" -C "$REPO" rev-parse --verify "$COMMIT^{commit}") || { echo "no commit $COMMIT in the repository" >&2; exit 2; }
+    FULL=$FULLREV
+else
+    FULL="folder $REPO"
 fi
 T=$(mktemp -d /tmp/lm3-build.XXXXXX) || exit 2
 trap 'rm -rf "$T"' EXIT
@@ -84,17 +115,18 @@ if [ -n "${LM3_SOURCES:-}" ]; then
     cp -r "$SRC/lmx-dev/libraries/crypto/." "$T/lmx-dev/libraries/crypto/" || exit 2
     # the export's crypto package names no SHA-256 source (kernel 220's cases name none; the runner's hash door needs it): the runner's
     # revision gives the package, as it gives the json package and vendor/cjson below
-    git -c "safe.directory=*" -C "$REPO" archive "$RUN" -- lmx-dev/libraries/crypto | tar -x -C "$T" || exit 2
+    take "$RUN" "$T" lmx-dev/libraries/crypto || exit 2
     cp -r "$SRC/tools/lmx_dev" "$T/tools/" || exit 2
     cp -r "$SRC/third_party/lmx_c99_compact/vendor" "$T/third_party/lmx_c99_compact/" || exit 2
     # the export of kernel 220 holds no cJSON (vendor has decnumber, libbf, libsodium, sqlite3) while values.lm2 and wwm still name it: the runner's
-    # revision supplies vendor/cjson, the library the json package names (the same folder as in the repository)
-    if [ ! -d "$T/third_party/lmx_c99_compact/vendor/cjson" ]; then
-        git -c "safe.directory=*" -C "$REPO" archive "$RUN" -- third_party/lmx_c99_compact/vendor/cjson | tar -x -C "$T" || exit 2
+    # revision supplies vendor/cjson, the library the json package names (the same folder as in the repository); a program names no json
+    # package, so only a runner build takes it (a folder without it stops a runner build, and says so)
+    if [ ! -d "$T/third_party/lmx_c99_compact/vendor/cjson" ] && [ -z "${LM3_PROGRAM:-}" ]; then
+        take "$RUN" "$T" third_party/lmx_c99_compact/vendor/cjson || exit 2
         CJSON_FROM="the revision $RUN ($REV), which the folder lacks"
     fi
 else
-    git -c "safe.directory=*" -C "$REPO" archive "$FULL" -- lmx-dev/kernel-3 lmx-dev/libraries/door/json/values.lm2 lmx-dev/libraries/crypto tools/lmx_dev third_party/lmx_c99_compact/vendor | tar -x -C "$T" || exit 2
+    take "$FULLREV" "$T" lmx-dev/kernel-3 lmx-dev/libraries/door/json/values.lm2 lmx-dev/libraries/crypto tools/lmx_dev third_party/lmx_c99_compact/vendor || exit 2
 fi
 K3=$T/lmx-dev/kernel-3
 [ -d "$K3/kernel" ] && [ -d "$K3/tests" ] || { echo "no kernel-3 in $FULL" >&2; exit 2; }
@@ -107,13 +139,13 @@ if [ "${LM3_TREE:-0}" = 1 ]; then
     RUNNER_FROM="the working tree (LM3_TREE=1)"
     JSON_FROM="the working tree"
 else
-    git -c "safe.directory=*" -C "$REPO" archive "$RUN" -- tools/lm3/lm3.lm2 tools/lm3/pkg/json | tar -x -C "$T/rev" || exit 2
+    take "$RUN" "$T/rev" tools/lm3/lm3.lm2 tools/lm3/pkg/json || exit 2
     RUNNER_SRC=$T/rev/tools/lm3/lm3.lm2
     JSON_SRC=$T/rev/tools/lm3/pkg/json
-    RUNNER_FROM="$RUN ($REV)"
-    JSON_FROM="$RUN ($REV)"
+    if [ -n "$RUN" ]; then RUNNER_FROM="$RUN ($REV)"; else RUNNER_FROM="folder $REPO"; fi
+    JSON_FROM=$RUNNER_FROM
     if [ -z "${LM3_SOURCES:-}" ]; then
-        git -c "safe.directory=*" -C "$REPO" archive "$FULL" -- tools/lm3/pkg/json | tar -x -C "$T" || exit 2
+        take "$FULLREV" "$T" tools/lm3/pkg/json || exit 2
         JSON_SRC=$T/tools/lm3/pkg/json
         JSON_FROM="$FULL"
     fi
@@ -182,3 +214,8 @@ fi
 # Linux has no extension (lmx3 reads lmx3.lmx); win32 is lmx.exe, which reads lmx.lmx (the runner's message names the path it looked for).
 cp "$T/case/product/lmx.lmx" "${OUT%.exe}.lmx" || exit 6
 echo "BUILT: $OUT (target $TARGET; kernel source $FULL; runner $RUNNER_FROM; json $JSON_FROM)"
+if [ -z "$RUN" ]; then
+    # no git: the kernel's text is named by the sha256 of the list of the sha256 of each file of lmx-dev/kernel-3, sorted by path
+    ( cd "$K3" && find . -type f | LC_ALL=C sort | while read -r kf; do printf '%s  %s\n' "$(sha256_file "$kf")" "$kf"; done ) > "$T/kernel.sums" || exit 6
+    echo "built from $FULL, kernel text sha256 $(sha256_file "$T/kernel.sums")"
+fi

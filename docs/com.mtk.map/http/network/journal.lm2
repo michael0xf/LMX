@@ -4,6 +4,9 @@ include: "<share/port_policy.h>"
 include: "<share/port_share.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
+include: "checkpoint.lm2"
+include: "history.lm2"
+include: "persistence.lm2"
 
 # Reuse the vault's durable commit boundary with directories dedicated
 # to this root. This journal has no identity or state from sealed branches.
@@ -23,8 +26,8 @@ TreeJournal:
                 return: MixVault.start\create(keys data)
             if: MixVault.start\open(keys data) = 0
                 return: 0
-            MixJournal.setup\set(@(MixVault.log\append) @(MixVault.row\next) MixVault.scan\count())
-            MixHistory.setup\set(@(TreeJournal.page\store) @(TreeJournal.page\load))
+            persistence.MixJournal\setup\set(@(MixVault.log\append) @(MixVault.row\next) MixVault.scan\count())
+            history.MixHistory\setup\set(@(TreeJournal.page\store) @(TreeJournal.page\load))
             every :int 256
             config :@char c.getenv("LMX_TREE_COMPACT")
             if: config != 0
@@ -33,7 +36,7 @@ TreeJournal:
                 every := c.atoi(config)
                 if: every > 4096
                     return: 0
-            return: MixCheckpoint.setup\enable(@(MixVault.generation\begin) @(TreeJournal.switchFiles\commit) every)
+            return: checkpoint.MixCheckpoint\setup\enable(@(MixVault.generation\begin) @(TreeJournal.switchFiles\commit) every)
     # A receipt changes on every file block, independently of document
     # revisions. Its private section shares the owner's journal directory.
     transfers:
@@ -67,16 +70,10 @@ TreeJournal:
                 c.sodium_bin2hex(name 49U @nonce[0] 24U)
                 c.snprintf(name + 48 16U ".%09d" (cast: (int) size))
                 fd :int c.mv_open(dir name 1 0)
-                if: fd < 0
-                    ok := MixVault.failure\storage()
-                else:
-                    ok := MixVault.bytes\write(fd cipher (cast: (int) size + 16U)) && c.mv_sync(fd) = 0
-                    if: ok = 0
-                        MixVault.failure\storage()
-                    else:
-                        ok := c.mv_named(dir fd name)
-                    if: c.mv_close(fd) != 0 || (ok && c.mv_sync_dir(dir) != 0)
-                        ok := MixVault.failure\storage()
+                ok := fd >= 0
+                if: ok
+                    ok := MixVault.bytes\write(fd cipher (cast: (int) size + 16U)) && c.mv_sync(fd) = 0 && c.mv_named(dir fd name)
+                    ok := c.mv_close(fd) = 0 && ok && c.mv_sync_dir(dir) = 0
             c.free(cipher)
             if: ok
                 return: c.strdup(name)
@@ -90,7 +87,6 @@ TreeJournal:
                 return: 0
             fd :int c.mv_open(MixVault\State\data data 0 n + 16)
             if: fd < 0
-                c.fputs("Cannot read a Mix snapshot or history page. Check its size, permissions and backup.\n" c.stderr)
                 return: 0
             size :size_t (cast: (size_t) n)
             cipher :@byte (cast: (@byte) c.malloc(size + 16U))
@@ -104,7 +100,6 @@ TreeJournal:
                 out[n] := 0
                 return: out
             c.free(out)
-            c.fputs("Mix snapshot or history page failed verification. Restore the original page from backup.\n" c.stderr)
             return: 0
     switchFiles:
         return: int
@@ -113,9 +108,9 @@ TreeJournal:
                 return: 0
             # Only after publication may we retire the previous snapshot.
             # A failed unlink merely leaves an unreachable encrypted file.
-            old :@c.cJSON (cast: (@c.cJSON) MixHistory\State\current)
-            MixHistory\State\current := MixHistory\State\pending
-            MixHistory\State\pending := 0
+            old :@c.cJSON (cast: (@c.cJSON) history.MixHistory\State\current)
+            history.MixHistory\State\current := history.MixHistory\State\pending
+            history.MixHistory\State\pending := 0
             if: old != 0
                 ref :@c.cJSON old\child
                 while: ref != 0

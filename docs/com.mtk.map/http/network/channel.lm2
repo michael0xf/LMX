@@ -2,14 +2,19 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
 include: "<port_tree_relay.h>"
+include: "directory.lm2"
+include: "documents.lm2"
+include: "exchange.lm2"
+include: "fields.lm2"
+include: "store.lm2"
 
 # One document owner turn at a time. No identities from message fields.
 # A forwarder can deliver only a nested H or Q. It cannot call the document.
 TreeChannel:
     import: @layout
     import: http.*
-    import: @MixDirectory
-    import: @MixData
+    import: @directory.MixDirectory
+    import: @store.MixData
     Operation:
         service :@
         id :@char
@@ -42,7 +47,7 @@ TreeChannel:
             # Document-only channels have no file, shell, delegation or
             # tree management capability, even for an editor of a text.
             if: role = 'a' || role = 'd'
-                if: c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || c.strcmp(op "resolve") = 0
+                if: c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || fields.MixWire\readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || c.strcmp(op "resolve") = 0
                     return: 1
                 if: role = 'a'
                     return: 0
@@ -50,7 +55,7 @@ TreeChannel:
                     return: 1
             if: role != 'r' && role != 'd'
                 return: 0
-            return: c.strcmp(op "members") = 0 || c.strcmp(op "imageGet") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "presence") = 0 || c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
+            return: c.strcmp(op "members") = 0 || c.strcmp(op "imageGet") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0 || fields.MixWire\readQuery\matches(op) || c.strcmp(op "presence") = 0 || c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "address") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "resolve") = 0 || c.strcmp(op "node") = 0
     message:
         client :@
         arena :@KernelArena
@@ -59,18 +64,18 @@ TreeChannel:
         return: int
         handle:
             s :@Service (cast: (@Service) client)
-            args :@c.cJSON MixExchange.params\read(arena action)
+            args :@c.cJSON exchange.MixExchange\params\read(arena action)
             if: args = 0
                 return: 0
-            op :@char MixWire.string\read(args "op")
+            op :@char fields.MixWire\string\read(args "op")
             textOnly :int 1
             if: State\role = 'd' && op != 0 && c.strcmp(op "edit") = 0
-                textOnly := MixWire.field\get(args "beginByte") != 0 && MixWire.field\get(args "endByte") != 0
-            if: textOnly && MixWire.field\get(args "_via") = 0 && MixWire.field\get(args "_route") = 0 && MixWire.field\get(args "_base") = 0 && allowed\check(State\role op)
+                textOnly := fields.MixWire\field\get(args "beginByte") != 0 && fields.MixWire\field\get(args "endByte") != 0
+            if: textOnly && fields.MixWire\field\get(args "_via") = 0 && fields.MixWire\field\get(args "_route") = 0 && fields.MixWire\field\get(args "_base") = 0 && allowed\check(State\role op)
                 run :@Apply (cast: (@Apply) State\apply)
                 State\output := run((cast: (@) s) id args State\input)
             else:
-                State\output := MixWire.failure\reply(id "denied")
+                State\output := fields.MixWire\failure\reply(id "denied")
             c.cJSON_Delete(args)
             return: State\output != 0
     forward:
@@ -83,7 +88,7 @@ TreeChannel:
             if: stop = 0 || (stop[1] != 'H' && stop[1] != 'Q')
                 return: 0
             stop[0] := 0
-            link :@Link MixDirectory.find\link(s text)
+            link :@Link directory.MixDirectory\find\link(s text)
             stop[0] := ':'
             if: link = 0 || link\refs <= 0
                 return: 0
@@ -100,7 +105,7 @@ TreeChannel:
         request :@char
         return: @char
         run:
-            s :@Service @(MixDirectory.Service)
+            s :@Service @(directory.MixDirectory\Service)
             if: actor < 1 || actor > 5 || State\input != 0
                 return: 0
             roles :@char MixPins\State\roles
@@ -156,7 +161,7 @@ TreeChannel:
                 return: 1
             if: reply = 0
                 return: http.reply\text(req 403 "denied")
-            s :@Service @(MixDirectory.Service)
+            s :@Service @(directory.MixDirectory\Service)
             job :@Job (cast: (@Job) s\job)
             if: job != 0 && job\finish
                 http.control\drain(req)
@@ -181,13 +186,13 @@ TreeChannel:
             MixPins\State\roles := roles
             if: MixLink.start\owner(keys) = 0
                 return: 0
-            MixDocuments\Contacts\names := MixPins\State\names
-            MixDocuments\Contacts\roles := roles
+            documents.MixDocuments\Contacts\names := MixPins\State\names
+            documents.MixDocuments\Contacts\roles := roles
             State\apply := (cast: (@) callback)
             State\bound := bound
             MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
-            MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
-            MixDirectory\Service\secured := 1
+            exchange.MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
+            directory.MixDirectory\Service\secured := 1
             c.dyad_setTickInterval(0.02)
             http.Request\maximum := 139264
             return: 1
@@ -196,7 +201,7 @@ TreeChannel:
 # transferred in the background at a time for each waiting client.
 TreeTransit:
     import: @layout
-    import: @MixDirectory
+    import: @directory.MixDirectory
     begin:
         stream :@c.dyad_Stream
         link :@Link

@@ -21,7 +21,9 @@ app=$root/docs/com.mtk.map/http/app
 cd "$root"
 lib=$root/lmx-dev/libraries
 cp "$app/http.lm2" "$app/../address.lm2" "$lib/door/json/values.lm2" \
-    "$lib/wwm/"*.lm2 "$here/../../../rights/"*.lm2 "$modules/"
+    "$here/../../../rights/"*.lm2 "$modules/"
+# wwm is a package of several files, in its own folder
+mkdir "$out/src/wwm" && cp "$lib/wwm/"*.lm2 "$out/src/wwm/"
 sh docs/com.mtk.map/src/native/bind.sh "$modules"
 if [ "$#" -gt 0 ]; then
     program=$(realpath "$1")
@@ -36,7 +38,7 @@ fi
 mkdir "$out/src/door" "$out/src/crypto"
 cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
 cp "$lib/door/door.lm2" "$out/src/door/"
-sed 's/^    packages: modules$/& door crypto/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
+sed 's/^    packages: modules$/& door crypto wwm/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
 (cd "$out" && "$tool" "$out/recipe.lm2" "$out/src" "$program" "$out/product")
 . tools/lmx_dev/target_row.sh
 . tools/lmx_dev/packages.sh

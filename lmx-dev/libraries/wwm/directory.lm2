@@ -75,7 +75,7 @@ MixDirectory:
         link:
             if: name = 0
                 return: 0
-            return: MixDirectory.list\named(s\links name)
+            return: MixDirectory\list\named(s\links name)
     equal:
         key :@char
         candidate :@char
@@ -99,11 +99,11 @@ MixDirectory:
             if: s\token = 0 || token = 0
                 return: 0
             result :@char 0
-            if: MixDirectory.equal\test(s\token token)
+            if: MixDirectory\equal\test(s\token token)
                 result := s\name
             item :@Link s\peers
             while: item != 0
-                if: MixDirectory.equal\test(item\token token)
+                if: MixDirectory\equal\test(item\token token)
                     result := item\name
                 item := (cast: (@Link) item\next)
             return: result
@@ -133,7 +133,7 @@ MixDirectory:
                 if: pair = 0
                     return: 0
                 pair[0] := 0
-                if: MixDirectory.valid\name(p) = 0 || c.strcmp(p s\name) = 0
+                if: MixDirectory\valid\name(p) = 0 || c.strcmp(p s\name) = 0
                     return: 0
                 first :@Link s\peers
                 ip :@char 0
@@ -166,16 +166,16 @@ MixDirectory:
                             return: 0
                         key := 0
                     else:
-                        if: slash = 0 || MixDirectory.local\allowed(ip) = 0
+                        if: slash = 0 || MixDirectory\local\allowed(ip) = 0
                             return: 0
                         slash[0] := 0
                         key := slash + 1U
-                    port := MixDirectory.valid\port(number)
-                    if: port <= 0 || MixDirectory.valid\address(ip) = 0
+                    port := MixDirectory\valid\port(number)
+                    if: port <= 0 || MixDirectory\valid\address(ip) = 0
                         return: 0
-                if: (s\secured = 0 && MixDirectory.valid\key(key) = 0) || MixDirectory.list\named(first p) != 0
+                if: (s\secured = 0 && MixDirectory\valid\key(key) = 0) || MixDirectory\list\named(first p) != 0
                     return: 0
-                if: outgoing = 0 && MixDirectory.access\peer(s key) != 0
+                if: outgoing = 0 && MixDirectory\access\peer(s key) != 0
                     return: 0
                 model :@KernelLmx (cast: (@KernelLmx) @Link)
                 item :@Link (cast: (@Link) Arrays.duplicate_fields_to_ref_lmx\made(model))
@@ -215,24 +215,24 @@ MixDirectory:
         start:
             s\name := c.getenv("LMX_WWM_SERVICE")
             s\token := c.getenv("LMX_WWM_TOKEN")
-            if: MixDirectory.valid\name(s\name) = 0 || (s\secured = 0 && MixDirectory.valid\key(s\token) = 0)
-                return: MixDirectory.setup\close(s)
+            if: MixDirectory\valid\name(s\name) = 0 || (s\secured = 0 && MixDirectory\valid\key(s\token) = 0)
+                return: MixDirectory\setup\close(s)
             s\ip := c.getenv("LMX_WWM_BIND")
             if: s\ip = 0
                 s\ip := "127.0.0.1"
-            if: s\secured = 0 && (MixDirectory.local\allowed(s\ip) = 0 || c.getenv("LMX_TREE_CHANNEL") != 0)
-                return: MixDirectory.setup\close(s)
+            if: s\secured = 0 && (MixDirectory\local\allowed(s\ip) = 0 || c.getenv("LMX_TREE_CHANNEL") != 0)
+                return: MixDirectory\setup\close(s)
             number :@char c.getenv("LMX_WWM_PORT")
             if: number != 0
-                s\port := MixDirectory.valid\port(number)
-            if: s\port < 0 || MixDirectory.valid\address(s\ip) = 0
-                return: MixDirectory.setup\close(s)
-            if: MixDirectory.entries\load(s c.getenv("LMX_WWM_LINKS") 1) = 0 || MixDirectory.entries\load(s c.getenv("LMX_WWM_PEERS") 0) = 0
-                return: MixDirectory.setup\close(s)
+                s\port := MixDirectory\valid\port(number)
+            if: s\port < 0 || MixDirectory\valid\address(s\ip) = 0
+                return: MixDirectory\setup\close(s)
+            if: MixDirectory\entries\load(s c.getenv("LMX_WWM_LINKS") 1) = 0 || MixDirectory\entries\load(s c.getenv("LMX_WWM_PEERS") 0) = 0
+                return: MixDirectory\setup\close(s)
             parent :@char c.getenv("LMX_WWM_PARENT")
             if: parent != 0
-                s\parent := MixDirectory.find\link(s parent)
+                s\parent := MixDirectory\find\link(s parent)
                 if: s\parent = 0
-                    return: MixDirectory.setup\close(s)
+                    return: MixDirectory\setup\close(s)
             s\owner := (cast: (int) (s\parent = 0))
             return: 1

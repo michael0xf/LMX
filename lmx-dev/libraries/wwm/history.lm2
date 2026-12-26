@@ -1,6 +1,9 @@
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "fields.lm2"
+include: "inverse.lm2"
+include: "presence.lm2"
 
 # The authenticated checkpoint holds the newest page reference. Each page
 # owns its predecessor's reference. Reading never changes the live log.
@@ -41,7 +44,7 @@ MixHistory:
         meta :@c.cJSON
         return: @c.cJSON
         open:
-            ref :@char MixWire.string\read(meta "older")
+            ref :@char fields.MixWire\string\read(meta "older")
             if: ref = 0
                 return: 0
             raw :@char blob\get(ref)
@@ -49,7 +52,7 @@ MixHistory:
                 return: 0
             part :@c.cJSON c.cJSON_Parse(raw)
             c.free(raw)
-            if: c.cJSON_IsArray(MixWire.field\get(part "edits")) = 0
+            if: c.cJSON_IsArray(fields.MixWire\field\get(part "edits")) = 0
                 c.cJSON_Delete(part)
                 return: 0
             return: part
@@ -60,13 +63,13 @@ MixHistory:
             meta :@c.cJSON (cast: (@c.cJSON) doc\collaboration)
             if: meta = 0 || State\writer = 0
                 return: 1
-            edits :@c.cJSON MixWire.field\get(meta "edits")
+            edits :@c.cJSON fields.MixWire\field\get(meta "edits")
             remaining :int c.cJSON_GetArraySize(edits)
-            count :int MixWire.number\read(meta "archived" 0)
+            count :int fields.MixWire\number\read(meta "archived" 0)
             while: remaining >= 128
                 part :@c.cJSON c.cJSON_CreateObject()
                 rows :@c.cJSON c.cJSON_AddArrayToObject(part "edits")
-                prev :@char MixWire.string\read(meta "older")
+                prev :@char fields.MixWire\string\read(meta "older")
                 if: rows = 0 || (prev != 0 && c.cJSON_AddStringToObject(part "older" prev) = 0)
                     c.cJSON_Delete(part)
                     return: 0
@@ -100,16 +103,16 @@ MixHistory:
         doc :@Doc
         return: int
         all:
-            meta :@c.cJSON MixPresence.document\meta(doc)
-            return: MixWire.number\read(meta "archived" 0) + c.cJSON_GetArraySize(MixEdits.log\rows(doc))
+            meta :@c.cJSON presence.MixPresence\document\meta(doc)
+            return: fields.MixWire\number\read(meta "archived" 0) + c.cJSON_GetArraySize(inverse.MixEdits\log\rows(doc))
     cursor:
         doc :@Doc
         holder :@@
         skip :int
         return: @c.cJSON
         seek:
-            meta :@c.cJSON MixPresence.document\meta(doc)
-            rows :@c.cJSON MixEdits.log\rows(doc)
+            meta :@c.cJSON presence.MixPresence\document\meta(doc)
+            rows :@c.cJSON inverse.MixEdits\log\rows(doc)
             n :int c.cJSON_GetArraySize(rows)
             while: skip >= n
                 skip -= n
@@ -119,7 +122,7 @@ MixHistory:
                 c.cJSON_Delete((cast: (@c.cJSON) holder[0]))
                 holder[0] := (cast: (@) part)
                 meta := part
-                rows := MixWire.field\get(part "edits")
+                rows := fields.MixWire\field\get(part "edits")
                 n := c.cJSON_GetArraySize(rows)
                 if: n != 64
                     return: 0
@@ -132,8 +135,8 @@ MixHistory:
         prior:
             meta :@c.cJSON (cast: (@c.cJSON) holder[0])
             if: meta = 0
-                meta := MixPresence.document\meta(doc)
-            rows :@c.cJSON MixWire.field\get(meta "edits")
+                meta := presence.MixPresence\document\meta(doc)
+            rows :@c.cJSON fields.MixWire\field\get(meta "edits")
             if: rows\child != row
                 return: row\prev
             part :@c.cJSON page\open(meta)
@@ -141,7 +144,7 @@ MixHistory:
             holder[0] := (cast: (@) part)
             if: part = 0
                 return: 0
-            rows := MixWire.field\get(part "edits")
+            rows := fields.MixWire\field\get(part "edits")
             if: c.cJSON_GetArraySize(rows) != 64
                 return: 0
             head :@c.cJSON rows\child
@@ -155,7 +158,7 @@ MixHistory:
         span :@int
         return: int
         project:
-            edits :@c.cJSON MixEdits.log\rows(doc)
+            edits :@c.cJSON inverse.MixEdits\log\rows(doc)
             n :int c.cJSON_GetArraySize(edits)
             issue :int 0
             if: base < doc\revision - n
@@ -167,9 +170,9 @@ MixHistory:
                 if: issue < 0
                     return: -1
             row :@c.cJSON edits\child
-            while: row != 0 && MixWire.number\read(row "revision" 0) <= base
+            while: row != 0 && fields.MixWire\number\read(row "revision" 0) <= base
                 row := row\next
-            return: MixEdits.range\follow(row span) || issue
+            return: inverse.MixEdits\range\follow(row span) || issue
     disk:
         doc :@Doc
         base :int
@@ -178,13 +181,13 @@ MixHistory:
         n :int
         return: int
         follow:
-            meta :@c.cJSON MixPresence.document\meta(doc)
+            meta :@c.cJSON presence.MixPresence\document\meta(doc)
             remaining :int doc\revision - n - base
             pageData :@c.cJSON 0
-            if: remaining > MixWire.number\read(meta "archived" 0)
+            if: remaining > fields.MixWire\number\read(meta "archived" 0)
                 return: -1
             while: remaining > 0
-                ref :@char MixWire.string\read(meta "older")
+                ref :@char fields.MixWire\string\read(meta "older")
                 if: ref = 0 || c.cJSON_AddItemToArray(refs c.cJSON_CreateString(ref)) = 0
                     c.cJSON_Delete(pageData)
                     return: -1
@@ -199,14 +202,14 @@ MixHistory:
             head :@c.cJSON refs\child
             link :@c.cJSON head\prev
             while: link != 0
-                rows :@c.cJSON MixWire.field\get(pageData "edits")
+                rows :@c.cJSON fields.MixWire\field\get(pageData "edits")
                 if: c.cJSON_GetArraySize(rows) != 64
                     c.cJSON_Delete(pageData)
                     return: -1
                 row :@c.cJSON rows\child
-                while: row != 0 && MixWire.number\read(row "revision" 0) <= base
+                while: row != 0 && fields.MixWire\number\read(row "revision" 0) <= base
                     row := row\next
-                if: MixEdits.range\follow(row span)
+                if: inverse.MixEdits\range\follow(row span)
                     issue := 1
                 c.cJSON_Delete(pageData)
                 if: link = head
@@ -229,11 +232,11 @@ MixHistory:
         create :int
         return: @c.cJSON
         get:
-            meta :@c.cJSON MixPresence.document\meta(doc)
-            users :@c.cJSON MixWire.field\get(meta "stacks")
+            meta :@c.cJSON presence.MixPresence\document\meta(doc)
+            users :@c.cJSON fields.MixWire\field\get(meta "stacks")
             if: users = 0 && create
                 users := c.cJSON_AddObjectToObject(meta "stacks")
-            user :@c.cJSON MixWire.field\get(users peer)
+            user :@c.cJSON fields.MixWire\field\get(users peer)
             if: user = 0 && create
                 user := c.cJSON_AddObjectToObject(users peer)
             return: user
@@ -249,18 +252,18 @@ MixHistory:
         row :@c.cJSON
         return: int
         push:
-            if: MixWire.field\get(row "spent") != 0
+            if: fields.MixWire\field\get(row "spent") != 0
                 return: 1
-            who :@char MixWire.string\read(row "peer")
+            who :@char fields.MixWire\string\read(row "peer")
             if: who = 0
                 return: 0
             user :@c.cJSON heads\get(doc who 1)
-            key :@char label\key(c.cJSON_IsTrue(MixWire.field\get(row "inverse")))
-            previous :int MixWire.number\read(user key -1)
+            key :@char label\key(c.cJSON_IsTrue(fields.MixWire\field\get(row "inverse")))
+            previous :int fields.MixWire\number\read(user key -1)
             if: user = 0 || c.cJSON_AddNumberToObject(row "previous" previous) = 0
                 return: 0
             c.cJSON_DeleteItemFromObjectCaseSensitive(user key)
-            return: c.cJSON_AddNumberToObject(user key MixWire.number\read(row "revision" -1)) != 0
+            return: c.cJSON_AddNumberToObject(user key fields.MixWire\number\read(row "revision" -1)) != 0
     stack:
         doc :@Doc
         peer :@char
@@ -271,11 +274,11 @@ MixHistory:
                 if: user != 0
                     c.cJSON_DeleteItemFromObjectCaseSensitive(user "redo")
             else:
-                if: MixWire.field\get(target "previous") != 0
+                if: fields.MixWire\field\get(target "previous") != 0
                     saved :@c.cJSON heads\get(doc peer 0)
-                    key :@char label\key(c.cJSON_IsTrue(MixWire.field\get(target "inverse")))
+                    key :@char label\key(c.cJSON_IsTrue(fields.MixWire\field\get(target "inverse")))
                     c.cJSON_DeleteItemFromObjectCaseSensitive(saved key)
-                    if: c.cJSON_AddNumberToObject(saved key MixWire.number\read(target "previous" -1)) = 0
+                    if: c.cJSON_AddNumberToObject(saved key fields.MixWire\number\read(target "previous" -1)) = 0
                         c._Exit(6)
     stackTop:
         doc :@Doc
@@ -284,14 +287,14 @@ MixHistory:
         return: @c.cJSON
         find:
             user :@c.cJSON heads\get(doc peer 0)
-            rev :int MixWire.number\read(user label\key(redo) -1)
+            rev :int fields.MixWire\number\read(user label\key(redo) -1)
             if: rev < 0
                 return: 0
             part :@c.cJSON 0
             row :@c.cJSON cursor\seek(doc (cast: (@@) @part) doc\revision - rev)
             c.cJSON_Delete((cast: (@c.cJSON) State\scratch))
             State\scratch := (cast: (@) part)
-            if: row = 0 || MixWire.number\read(row "revision" -1) != rev || MixWire.field\get(row "previous") = 0
+            if: row = 0 || fields.MixWire\number\read(row "revision" -1) != rev || fields.MixWire\field\get(row "previous") = 0
                 if: part = 0
                     part := c.cJSON_CreateObject()
                     State\scratch := (cast: (@) part)

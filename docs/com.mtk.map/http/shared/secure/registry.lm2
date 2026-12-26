@@ -1,13 +1,15 @@
 include: "<cJSON.h>"
 include: "<stdio.h>"
 include: "<string.h>"
+include: "cursor.lm2"
+include: "store.lm2"
 
 # A selected Mix document is one protected object. Its siblings are outside
 # this listener. Tickets are local: possession of an id or cursor proves nothing.
 MixRoster:
     import: @layout
     import: @MixAuthority
-    import: @MixData
+    import: @store.MixData
     State:
         first :@ 0
     ---
@@ -94,10 +96,10 @@ MixRoster:
                     ticket\revoked := 1
                     name :[64]char
                     c.snprintf(@name[0] 64U "%d_%d:" who ticket\slot)
-                    h :@Handle MixData\State\handles
+                    h :@Handle store.MixData\State\handles
                     while: h != 0
                         if: h\peer != 0 && c.strcmp(h\peer @name[0]) = 0
-                            MixCursor.release\close(h)
+                            cursor.MixCursor\release\close(h)
                         h := h\older
                 who += 1
             return: 1

@@ -2,13 +2,18 @@ include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "checkpoint.lm2"
+include: "directory.lm2"
+include: "fields.lm2"
+include: "route.lm2"
+include: "store.lm2"
 
 # Storage is chosen by the application. The replay input contains only
 # local operations. In particular the router must never replay a relay.
 MixJournal:
     import: @layout
-    import: @MixDirectory
-    import: @MixData
+    import: @directory.MixDirectory
+    import: @store.MixData
     AppendRecord:
         text :@char
         return: int
@@ -36,17 +41,17 @@ MixJournal:
         op :@char
         return: int
         changes:
-            return: c.strcmp(op "reserveReceipts") = 0 || c.strcmp(op "importBegin") = 0 || c.strcmp(op "importChunk") = 0 || c.strcmp(op "importFinish") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
+            return: c.strcmp(op "importBegin") = 0 || c.strcmp(op "importChunk") = 0 || c.strcmp(op "importFinish") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
     reply:
         job :@Job
         result :@c.cJSON
         return: @char
         local:
-            if: State\writer != 0 && c.cJSON_IsTrue(MixWire.field\get(result "ok"))
-                op :@char MixWire.string\read((cast: (@c.cJSON) job\parameters) "op")
+            if: State\writer != 0 && c.cJSON_IsTrue(fields.MixWire\field\get(result "ok"))
+                op :@char fields.MixWire\string\read((cast: (@c.cJSON) job\parameters) "op")
                 if: op != 0 && request\changes(op)
                     job\recorded := 1
-            return: MixWire.local\reply(job\id result)
+            return: fields.MixWire\local\reply(job\id result)
     record:
         s :@Service
         job :@Job
@@ -75,13 +80,13 @@ MixJournal:
         item :@c.cJSON
         return: int
         apply:
-            owner :@char MixWire.string\read(item "owner")
-            peer :@char MixWire.string\read(item "peer")
-            id :@char MixWire.string\read(item "id")
-            input :@char MixWire.string\read(item "input")
-            expected :@char MixWire.string\read(item "result")
-            args :@c.cJSON MixWire.field\get(item "params")
-            op :@char MixWire.string\read(args "op")
+            owner :@char fields.MixWire\string\read(item "owner")
+            peer :@char fields.MixWire\string\read(item "peer")
+            id :@char fields.MixWire\string\read(item "id")
+            input :@char fields.MixWire\string\read(item "input")
+            expected :@char fields.MixWire\string\read(item "result")
+            args :@c.cJSON fields.MixWire\field\get(item "params")
+            op :@char fields.MixWire\string\read(args "op")
             if: owner = 0 || c.strcmp(owner s\name) != 0 || peer = 0 || id = 0 || input = 0 || expected = 0 || op = 0 || request\changes(op) = 0
                 return: 0
             job :@Job (cast: (@Job) s\job)
@@ -91,9 +96,9 @@ MixJournal:
             job\id := id
             job\input := input
             job\parameters := (cast: (@) args)
-            State\stamp := MixWire.number\read(item "stamp" 0)
-            State\legacy := MixWire.field\get(item "layout") = 0
-            reply :@char MixRoute.request\serve(s job)
+            State\stamp := fields.MixWire\number\read(item "stamp" 0)
+            State\legacy := fields.MixWire\field\get(item "layout") = 0
+            reply :@char route.MixRoute\request\serve(s job)
             State\legacy := 0
             job\id := 0
             job\input := 0
@@ -134,8 +139,8 @@ MixJournal:
                 if: item = 0
                     return: 0
                 ok :int 0
-                if: i = 0 && MixWire.field\get(item "checkpoint") != 0
-                    i := MixCheckpoint.restore\load(s item State\rows)
+                if: i = 0 && fields.MixWire\field\get(item "checkpoint") != 0
+                    i := checkpoint.MixCheckpoint\restore\load(s item State\rows)
                     ok := i > 0
                 else:
                     ok := row\apply(s item)
@@ -144,4 +149,4 @@ MixJournal:
                 if: ok = 0
                     return: 0
             State\replay := 0
-            return: MixCheckpoint.turn\flush(s)
+            return: checkpoint.MixCheckpoint\turn\flush(s)

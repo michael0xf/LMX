@@ -2,14 +2,22 @@ include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<dyad.h>"
 include: "<cJSON.h>"
+include: "checkpoint.lm2"
+include: "directory.lm2"
+include: "exchange.lm2"
+include: "peer.lm2"
+include: "persistence.lm2"
+include: "receipts.lm2"
+include: "route.lm2"
+include: "store.lm2"
 
 # The root is the single Message owner. A turn receives a sequence number,
 # never a pointer borrowed from a foreign arena. The decoded arguments and
 # response belong to the owner until the synchronous HTTP handler returns.
 MapDocumentMessage:
     import: @layout
-    import: @MixData
-    import: @MixDirectory
+    import: @store.MixData
+    import: @directory.MixDirectory
     saved:
         entry :@ 0
     ---
@@ -30,7 +38,7 @@ MapDocumentMessage:
                 return: s\root != 0
             if: n != job\sequence || job\parameters = 0
                 return: 0
-            job\output := MixRoute.request\serve(s job)
+            job\output := route.MixRoute\request\serve(s job)
             return: job\output != 0
     answer:
         n :int
@@ -58,9 +66,9 @@ MapDocumentMessage:
             job\output := 0
             post:
                 ask:
-                    me\MapDocumentMessage\turn\apply(n)
+                    me\wwm\MapDocumentMessage\turn\apply(n)
                 answer:
-                    MapDocumentMessage\answer\accepted
+                    wwm\MapDocumentMessage\answer\accepted
             # This dedicated listener has one outstanding request. Honour
             # the end of the submitting turn, the owner and its answer.
             Exchange\item_end\turned(me 1)
@@ -75,61 +83,60 @@ MapDocumentMessage:
                 c.free(output)
                 return: 0
             return: output
-wwm:
-    import: @MixDirectory
-    import: @MixData
-    import: @layout
-    import: http.*
-    post:
-        port :int
-        token :@char
-        body :@char
-        return: @char
-        send:
-            return: MixPeer.post\send(port token body)
-    remote:
-        ip :@char
-        port :int
-        token :@char
-        body :@char
-        return: @char
-        send:
-            return: MixPeer.remote\send(ip port token body)
-    start:
-        return: int
-        run:
-            s :@Service @(MixDirectory.Service)
-            if: MixDirectory.setup\start(s) = 0
-                c.fputs("Check LMX_WWM_SERVICE, TOKEN, BIND, PORT and links.\n" c.stderr)
-                return: 2
-            job :@Job @(MixData.Job)
-            s\job := (cast: (@) job)
-            MapDocumentMessage\saved\entry := (cast: (@) s)
-            if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run((cast: (@) s) 0) = 0
-                return: 3
-            if: MixJournal.restore\load(s) = 0
-                c.fputs("Cannot restore the Mix root journal.\n" c.stderr)
-                return: 6
-            http.Request\maximum := 139264
-            status :int 0
-            port :int http.endpoint\listen(s\ip, s\port, @(MixExchange.client\handle), (cast: (@) s))
-            if: port <= 0
-                status := 4
-            else:
-                c.dyad_setUpdateTimeout(0.02)
-                c.printf("%d\n" port)
-                c.fflush(c.stdout)
-                me :@KernelLmx Thread\ref_lmx\current()
-                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
-                while: http.loop\poll() > 0
-                    if: job\sequence - job\turns >= 16
-                        job\turns := job\sequence
-                        if: Collection\arena_thread\collect(arena me) != 0
-                            status := 5
-                            break
-                http.loop\close()
-            MixCheckpoint.finish\close()
-            MixStore.storage\close()
-            MixReceipts.storage\close(s)
-            MixDirectory.setup\close(s)
-            return: status
+import: @directory.MixDirectory
+import: @store.MixData
+import: @layout
+import: http.*
+post:
+    port :int
+    token :@char
+    body :@char
+    return: @char
+    send:
+        return: peer.MixPeer\post\send(port token body)
+remote:
+    ip :@char
+    port :int
+    token :@char
+    body :@char
+    return: @char
+    send:
+        return: peer.MixPeer\remote\send(ip port token body)
+start:
+    return: int
+    run:
+        s :@Service @(directory.MixDirectory\Service)
+        if: directory.MixDirectory\setup\start(s) = 0
+            c.fputs("Check LMX_WWM_SERVICE, TOKEN, BIND, PORT and links.\n" c.stderr)
+            return: 2
+        job :@Job @(store.MixData\Job)
+        s\job := (cast: (@) job)
+        MapDocumentMessage\saved\entry := (cast: (@) s)
+        if: receipts.MixReceipts\storage\open(s) = 0 || MapDocumentMessage\action\run((cast: (@) s) 0) = 0
+            return: 3
+        if: persistence.MixJournal\restore\load(s) = 0
+            c.fputs("Cannot restore the Mix root journal.\n" c.stderr)
+            return: 6
+        http.Request\maximum := 139264
+        status :int 0
+        port :int http.endpoint\listen(s\ip, s\port, @(exchange.MixExchange\client\handle), (cast: (@) s))
+        if: port <= 0
+            status := 4
+        else:
+            c.dyad_setUpdateTimeout(0.02)
+            c.printf("%d\n" port)
+            c.fflush(c.stdout)
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            while: http.loop\poll() > 0
+                if: job\sequence - job\turns >= 16
+                    job\turns := job\sequence
+                    if: Collection\arena_thread\collect(arena me) != 0
+                        status := 5
+                        break
+            http.loop\close()
+        checkpoint.MixCheckpoint\finish\close()
+        store.MixStore\storage\close()
+        receipts.MixReceipts\storage\close(s)
+        directory.MixDirectory\setup\close(s)
+        return: status

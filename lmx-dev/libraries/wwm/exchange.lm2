@@ -3,12 +3,14 @@ include: "<stdio.h>"
 include: "<string.h>"
 include: "<unistd.h>"
 include: "<cJSON.h>"
+include: "directory.lm2"
+include: "store.lm2"
 
 MixExchange:
-    import: @MixDirectory
+    import: @directory.MixDirectory
     import: http.*
     import: @layout
-    import: @MixData
+    import: @store.MixData
     Input:
         raw :@
         return: int
@@ -43,13 +45,13 @@ MixExchange:
         handle:
             req :@Request http.request\read(client)
             s :@Service (cast: (@Service) req\userData)
-            args :@c.cJSON MixExchange.params\read(arena action)
+            args :@c.cJSON MixExchange\params\read(arena action)
             if: args = 0
                 return: http.reply\text(req 422 "Expected wwm parameters")
             input :@char c.strndup(req\body req\size)
             output :@char 0
             if: input != 0
-                output := MapDocumentMessage.request\send(s id args input)
+                output := wwm.MapDocumentMessage\request\send(s id args input)
                 c.free(input)
             c.cJSON_Delete(args)
             if: output = 0
@@ -81,7 +83,7 @@ MixExchange:
                         return: 0
                     media := 1
                 p := value + c.strlen(value) + 1U
-            return: MixDirectory.access\peer(s token)
+            return: directory.MixDirectory\access\peer(s token)
     httpCall:
         s :@Service
         req :@Request
@@ -112,10 +114,10 @@ MixExchange:
             http.response\header(req "Cache-Control" "no-store")
             if: req\query != 0
                 return: http.reply\text(req 400 "Unexpected query")
-            name :@char MixExchange.access\peer(s req)
+            name :@char MixExchange\access\peer(s req)
             if: name = 0 || name[0] = 0
                 return: http.reply\text(req 403 "Access denied")
             s\peer := name
-            result :int MixExchange.httpCall\process(s req)
+            result :int MixExchange\httpCall\process(s req)
             s\peer := 0
             return: result

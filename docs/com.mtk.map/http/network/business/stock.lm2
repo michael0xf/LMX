@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "fields.lm2"
 
 BusinessModel:
     import: @layout
@@ -21,10 +22,10 @@ BusinessModel:
         args :@c.cJSON
         return: int
         insert:
-            key :@char MixWire.string\read(args "number")
-            depot :@char MixWire.string\read(args "sku")
-            n :int MixWire.number\read(args "qty" -1)
-            aisle :int MixWire.number\read(args "aisle" 2)
+            key :@char fields.MixWire\string\read(args "number")
+            depot :@char fields.MixWire\string\read(args "sku")
+            n :int fields.MixWire\number\read(args "qty" -1)
+            aisle :int fields.MixWire\number\read(args "aisle" 2)
             if: n < 0 || n > 70 || aisle < 2 || aisle > 9
                 return: -2
             codes :@char "ABC0123456789"

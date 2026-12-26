@@ -87,7 +87,8 @@ def rooted(lines):
     """the post paths of wwm.lm2 begin at the root: what stood under the wrapper is under the package `wwm` there"""
     text = "\n".join(lines)
     for old, new in (("me\\MapDocumentMessage\\turn\\apply(", "me\\wwm\\MapDocumentMessage\\turn\\apply("),
-                     (" MapDocumentMessage\\answer\\accepted", " wwm\\MapDocumentMessage\\answer\\accepted")):
+                     # the path of the `answer:` of a post ends its line; the direct call `...accepted(n)` is a name and stays
+                     (" MapDocumentMessage\\answer\\accepted\n", " wwm\\MapDocumentMessage\\answer\\accepted\n")):
         assert text.count(old) == 1, ("wwm.lm2: a post path", old, text.count(old))
         text = text.replace(old, new)
     return text.split("\n")

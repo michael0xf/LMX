@@ -1,12 +1,19 @@
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "branch.lm2"
+include: "fields.lm2"
+include: "presence.lm2"
+include: "roles.lm2"
+include: "store.lm2"
+include: "text_blocks.lm2"
+include: "text_flow.lm2"
 
 # Queries inspect the owner's current turn without allocating a cursor,
 # recording a receipt or transferring unrelated pages.
 MixReader:
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     reply:
         revision :int
         return: @c.cJSON
@@ -24,9 +31,9 @@ MixReader:
             out :@c.cJSON reply\make(root\revision)
             docs :@c.cJSON c.cJSON_AddArrayToObject(out "documents")
             d :@Doc MapTypes\Pool\documents
-            since :int MixPresence.clock\now() - MixPresence.clock\ttl()
+            since :int presence.MixPresence\clock\now() - presence.MixPresence\clock\ttl()
             while: d != 0
-                if: d\textPages && d\parent != 0 && (MixAccess.ticket\mask(d peer) & 1) != 0
+                if: d\textPages && d\parent != 0 && (roles.MixAccess\ticket\mask(d peer) & 1) != 0
                     p :@Doc d
                     while: p != 0 && p != root
                         p := p\parent
@@ -34,14 +41,14 @@ MixReader:
                         # Named shared documents remain discoverable after
                         # the last editor has left. An anonymous page is
                         # advertised only while it has a live editor.
-                        label :@char MixWire.string\read((cast: (@c.cJSON) d\collaboration) "title")
-                        handle :@Handle MixData\State\handles
+                        label :@char fields.MixWire\string\read((cast: (@c.cJSON) d\collaboration) "title")
+                        handle :@Handle store.MixData\State\handles
                         while: label = 0 && handle != 0
-                            if: MixPresence.active\test(d handle since) && (MixAccess.ticket\mask(d handle\peer) & 1) != 0
+                            if: presence.MixPresence\active\test(d handle since) && (roles.MixAccess\ticket\mask(d handle\peer) & 1) != 0
                                 break
                             handle := handle\older
                         if: label != 0 || handle != 0
-                            path :@char MixBranch.address\spell(d -1 base)
+                            path :@char branch.MixBranch\address\spell(d -1 base)
                             if: path != 0
                                 row :@c.cJSON c.cJSON_CreateObject()
                                 c.cJSON_AddStringToObject(row "path" path)
@@ -57,18 +64,18 @@ MixReader:
         who :@char
         return: int
         find:
-            h :@Handle MixData\State\handles
-            since :int MixPresence.clock\now() - MixPresence.clock\ttl()
+            h :@Handle store.MixData\State\handles
+            since :int presence.MixPresence\clock\now() - presence.MixPresence\clock\ttl()
             while: h != 0
-                if: MixPresence.active\test(doc h since) && (MixAccess.ticket\mask(doc h\peer) & 1) != 0 && c.strcmp(MixPresence.display\name(h\peer) who) = 0
+                if: presence.MixPresence\active\test(doc h since) && (roles.MixAccess\ticket\mask(doc h\peer) & 1) != 0 && c.strcmp(presence.MixPresence\display\name(h\peer) who) = 0
                     return: h\caret
                 h := h\older
             readers :@c.cJSON (cast: (@c.cJSON) doc\readers)
             if: readers != 0
                 item :@c.cJSON readers\child
                 while: item != 0
-                    if: MixWire.number\read(item "seen" 0) > since && (MixAccess.ticket\mask(doc item\string) & 1) != 0 && c.strcmp(MixPresence.display\name(item\string) who) = 0
-                        return: MixWire.number\read(item "caret" -1)
+                    if: fields.MixWire\number\read(item "seen" 0) > since && (roles.MixAccess\ticket\mask(doc item\string) & 1) != 0 && c.strcmp(presence.MixPresence\display\name(item\string) who) = 0
+                        return: fields.MixWire\number\read(item "caret" -1)
                     item := item\next
             return: -1
     fragment:
@@ -80,35 +87,35 @@ MixReader:
         return: @c.cJSON
         get:
             if: doc\textPages = 0
-                return: MixWire.error\make("notText" 0)
+                return: fields.MixWire\error\make("notText" 0)
             if: c.strcmp(op "watch") = 0
-                since :int MixWire.number\read(args "since" -1)
+                since :int fields.MixWire\number\read(args "since" -1)
                 if: since < 0
-                    return: MixWire.error\make("badRevision" doc\revision)
+                    return: fields.MixWire\error\make("badRevision" doc\revision)
                 event :@c.cJSON reply\make(doc\revision)
                 c.cJSON_AddBoolToObject(event "changed" since != doc\revision)
-                author :@char MixWire.string\read(MixPresence.document\meta(doc) "author")
+                author :@char fields.MixWire\string\read(presence.MixPresence\document\meta(doc) "author")
                 if: author != 0
                     c.cJSON_AddStringToObject(event "lastAuthor" author)
                 if: h = 0
-                    MixReaders.touch\update(doc peer -1)
+                    presence.MixReaders\touch\update(doc peer -1)
                 return: event
-            if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0 || MixWire.field\get(args "atByte") != 0
-                blocks :@c.cJSON MixBlocks.adapter\open(doc)
+            if: fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0 || fields.MixWire\field\get(args "atByte") != 0
+                blocks :@c.cJSON text_blocks.MixBlocks\adapter\open(doc)
                 if: blocks = 0
-                    return: MixWire.error\make("badText" doc\revision)
-                result :@c.cJSON MixBlocks.fragment\read(doc h peer args blocks)
-                if: blocks != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                    return: fields.MixWire\error\make("badText" doc\revision)
+                result :@c.cJSON text_blocks.MixBlocks\fragment\read(doc h peer args blocks)
+                if: blocks != fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
                     c.cJSON_Delete(blocks)
                 return: result
             source :[32769]char
             starts :[4097]int
-            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            n :int text_flow.MixTextFlow\source\load(doc @source[0] @starts[0])
             if: n < 0
-                return: MixWire.error\make("badText" doc\revision)
-            a :int MixWire.number\read(args "beginByte" -1)
-            b :int MixWire.number\read(args "endByte" -1)
-            who :@char MixWire.string\read(args "around")
+                return: fields.MixWire\error\make("badText" doc\revision)
+            a :int fields.MixWire\number\read(args "beginByte" -1)
+            b :int fields.MixWire\number\read(args "endByte" -1)
+            who :@char fields.MixWire\string\read(args "around")
             if: who != 0 || (a < 0 && b < 0 && h != 0)
                 at :int -1
                 if: who != 0
@@ -116,26 +123,26 @@ MixReader:
                 else:
                     at := h\caret
                 if: at < 0
-                    return: MixWire.error\make("unknownCursor" doc\revision)
-                radius :int MixWire.number\read(args "radius" 128)
+                    return: fields.MixWire\error\make("unknownCursor" doc\revision)
+                radius :int fields.MixWire\number\read(args "radius" 128)
                 if: radius < 0 || radius > 4096
-                    return: MixWire.error\make("badRange" doc\revision)
+                    return: fields.MixWire\error\make("badRange" doc\revision)
                 a := at - radius
                 b := at + radius
                 if: a < 0
                     a := 0
                 if: b > n
                     b := n
-                while: a > 0 && MixTextFlow.boundary\valid(@source[0] a) = 0
+                while: a > 0 && text_flow.MixTextFlow\boundary\valid(@source[0] a) = 0
                     a -= 1
-                while: b < n && MixTextFlow.boundary\valid(@source[0] b) = 0
+                while: b < n && text_flow.MixTextFlow\boundary\valid(@source[0] b) = 0
                     b += 1
-            if: a < 0 || b < a || b > n || MixTextFlow.boundary\valid(@source[0] a) = 0 || MixTextFlow.boundary\valid(@source[0] b) = 0
-                return: MixWire.error\make("badPosition" doc\revision)
+            if: a < 0 || b < a || b > n || text_flow.MixTextFlow\boundary\valid(@source[0] a) = 0 || text_flow.MixTextFlow\boundary\valid(@source[0] b) = 0
+                return: fields.MixWire\error\make("badPosition" doc\revision)
             if: b - a > 8198
-                return: MixWire.error\make("limit" doc\revision)
+                return: fields.MixWire\error\make("limit" doc\revision)
             if: h = 0
-                MixReaders.touch\update(doc peer a)
+                presence.MixReaders\touch\update(doc peer a)
             source[b] := 0
             out :@c.cJSON reply\make(doc\revision)
             c.cJSON_AddStringToObject(out "text" @source[a])

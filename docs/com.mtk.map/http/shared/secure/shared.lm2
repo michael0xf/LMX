@@ -4,6 +4,7 @@ include: "<string.h>"
 include: "<sys/stat.h>"
 include: "<dyad.h>"
 include: "<sodium/utils.h>"
+include: "directory.lm2"
 
 # Dedicated protected /wwm service. It has no legacy password or routing
 # handler. Select the branch by its owner's pinned public identity and port.
@@ -125,8 +126,8 @@ MixShared:
             numeric :@char c.getenv("LMX_MIX_PORT")
             port :int 0
             if: numeric != 0
-                port := MixDirectory.valid\port(numeric)
-            if: port < 0 || MixDirectory.valid\address(ip) = 0
+                port := directory.MixDirectory\valid\port(numeric)
+            if: port < 0 || directory.MixDirectory\valid\address(ip) = 0
                 return: 2
             if: mode = 0 || c.strcmp(mode "client") = 0
                 if: MixLink.start\client(keys) = 0

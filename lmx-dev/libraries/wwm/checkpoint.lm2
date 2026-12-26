@@ -1,15 +1,23 @@
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "cursor.lm2"
+include: "directory.lm2"
+include: "fields.lm2"
+include: "history.lm2"
+include: "persistence.lm2"
+include: "receipts.lm2"
+include: "store.lm2"
+include: "text_flow.lm2"
 
 # An owner checkpoint is a prefix of the journal. Only the caller supplies
 # the generation switch. No filesystem, transport or vault dependency here.
 MixCheckpoint:
     import: @layout
-    import: @MixDirectory
-    import: @MixData
+    import: @directory.MixDirectory
+    import: @store.MixData
     import: @MapTypes
-    import: @MixReceipts
+    import: @receipts.MixReceipts
     Switch:
         return: int
     Transition :: @Switch
@@ -34,52 +42,16 @@ MixCheckpoint:
             return: Policy\durable != 0
     finish:
         close:
-            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\scratch))
-            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\current))
-            c.cJSON_Delete((cast: (@c.cJSON) MixHistory\State\pending))
-            MixHistory\State\scratch := 0
-            MixHistory\State\current := 0
-            MixHistory\State\pending := 0
+            c.cJSON_Delete((cast: (@c.cJSON) history.MixHistory\State\scratch))
+            c.cJSON_Delete((cast: (@c.cJSON) history.MixHistory\State\current))
+            c.cJSON_Delete((cast: (@c.cJSON) history.MixHistory\State\pending))
+            history.MixHistory\State\scratch := 0
+            history.MixHistory\State\current := 0
+            history.MixHistory\State\pending := 0
             c.free(Policy\durable)
             Policy\durable := 0
             Policy\delta := 0
             Policy\saved := 0
-    # A single owner turn publishes the three indexes together. Their
-    # entries still point at the same documents and the same reply bytes.
-    capacity:
-        s :@Service
-        requested :int
-        return: int
-        grow:
-            state :@Ledger (cast: (@Ledger) s\ledger)
-            if: requested < 4096 || requested % 4096 != 0 || requested < state\capacity || state\held != 0U
-                return: 0
-            if: requested = state\capacity
-                return: 1
-            n :size_t (cast: (size_t) requested)
-            slots :@@char (cast: (@@char) c.calloc(n * 2U sizeof(@)))
-            scopes :@@ (cast: (@@) c.calloc(n sizeof(@)))
-            flags :@byte 0
-            if: Policy\durable != 0
-                flags := (cast: (@byte) c.calloc(n 1U))
-            if: slots = 0 || scopes = 0 || (Policy\durable != 0 && flags = 0)
-                c.free(slots)
-                c.free(scopes)
-                c.free(flags)
-                return: 0
-            c.memcpy(slots state\slots state\end * sizeof(@))
-            c.memcpy(scopes state\scopes state\end / 2U * sizeof(@))
-            if: flags != 0
-                c.memcpy(flags Policy\durable state\end / 2U)
-                c.free(Policy\durable)
-                Policy\durable := flags
-            c.free(state\slots)
-            c.free(state\scopes)
-            state\slots := slots
-            state\scopes := scopes
-            state\used += (n - (cast: (size_t) state\capacity)) * 2U * sizeof(@)
-            state\capacity := requested
-            return: 1
     output:
         row :@c.cJSON
         ok :int
@@ -96,12 +68,12 @@ MixCheckpoint:
             # inline images, history or receipt. Publish the blob before
             # the authenticated checkpoint record carrying its reference.
             if: c.strlen(payload) > 150000U
-                ref :@char MixHistory.blob\put(payload)
+                ref :@char history.MixHistory\blob\put(payload)
                 c.cJSON_free(payload)
                 if: ref = 0
                     return: 0
                 link :@c.cJSON c.cJSON_CreateObject()
-                saved :int link != 0 && c.cJSON_AddStringToObject(link "blob" ref) != 0 && MixHistory.snapshot\remember(ref 1)
+                saved :int link != 0 && c.cJSON_AddStringToObject(link "blob" ref) != 0 && history.MixHistory\snapshot\remember(ref 1)
                 c.free(ref)
                 if: saved = 0
                     c.cJSON_Delete(link)
@@ -110,19 +82,19 @@ MixCheckpoint:
                 c.cJSON_Delete(link)
                 if: payload = 0
                     return: 0
-            result :int MixJournal.io\write(payload)
+            result :int persistence.MixJournal\io\write(payload)
             c.cJSON_free(payload)
             return: result
     input:
         return: @c.cJSON
         read:
-            row :@c.cJSON MixJournal.input\read()
-            if: row = 0 || MixWire.field\get(row "blob") = 0
+            row :@c.cJSON persistence.MixJournal\input\read()
+            if: row = 0 || fields.MixWire\field\get(row "blob") = 0
                 return: row
-            ref :@char MixWire.string\read(row "blob")
+            ref :@char fields.MixWire\string\read(row "blob")
             raw :@char 0
-            if: ref != 0 && MixHistory.snapshot\remember(ref 0)
-                raw := MixHistory.blob\get(ref)
+            if: ref != 0 && history.MixHistory\snapshot\remember(ref 0)
+                raw := history.MixHistory\blob\get(ref)
             c.cJSON_Delete(row)
             if: raw = 0
                 return: 0
@@ -180,7 +152,7 @@ MixCheckpoint:
                 return: output\write(row 0)
             if: doc\textPages && (c.cJSON_AddStringToObject(row "profile" "lmx") = 0 || c.cJSON_AddNumberToObject(row "pageBytes" doc\textPages) = 0)
                 return: output\write(row 0)
-            if: MixHistory.archive\save(doc) = 0
+            if: history.MixHistory\archive\save(doc) = 0
                 return: output\write(row 0)
             if: doc\collaboration != 0 && c.cJSON_AddItemReferenceToObject(row "collaboration" (cast: (@c.cJSON) doc\collaboration)) = 0
                 return: output\write(row 0)
@@ -189,7 +161,7 @@ MixCheckpoint:
                 return: output\write(row 0)
             i :int 0
             while: i < doc\count
-                value :@c.cJSON cell\encode(docs count doc MixStore.slot\read(doc i))
+                value :@c.cJSON cell\encode(docs count doc store.MixStore\slot\read(doc i))
                 if: value = 0 || c.cJSON_AddItemToArray(cells value) = 0
                     c.cJSON_Delete(value)
                     return: output\write(row 0)
@@ -264,10 +236,7 @@ MixCheckpoint:
                 return: 0
             row :@c.cJSON c.cJSON_CreateObject()
             ok :int row != 0 && c.cJSON_AddNumberToObject(row "checkpoint" 1) != 0 && c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddNumberToObject(row "docs" count) != 0
-            ok := ok && c.cJSON_AddNumberToObject(row "cursors" MixData\State\live) != 0 && c.cJSON_AddNumberToObject(row "serial" MixData\State\serial) != 0 && c.cJSON_AddNumberToObject(row "receipts" Policy\saved) != 0
-            state :@Ledger (cast: (@Ledger) s\ledger)
-            if: state\capacity > 4096
-                ok := ok && c.cJSON_AddNumberToObject(row "receiptSlots" state\capacity) != 0
+            ok := ok && c.cJSON_AddNumberToObject(row "cursors" store.MixData\State\live) != 0 && c.cJSON_AddNumberToObject(row "serial" store.MixData\State\serial) != 0 && c.cJSON_AddNumberToObject(row "receipts" Policy\saved) != 0
             if: output\write(row ok) = 0
                 return: 0
             i :int first
@@ -275,7 +244,7 @@ MixCheckpoint:
                 if: page\write(@docs[first] count (cast: (@Doc) docs[i])) = 0
                     return: 0
                 i += 1
-            h :@Handle MixData\State\handles
+            h :@Handle store.MixData\State\handles
             i := 0
             while: h != 0
                 if: h\peer != 0
@@ -283,7 +252,7 @@ MixCheckpoint:
                         return: 0
                     i += 1
                 h := h\older
-            if: i != MixData\State\live || ledger\write(s @docs[first] count) = 0 || commit() = 0
+            if: i != store.MixData\State\live || ledger\write(s @docs[first] count) = 0 || commit() = 0
                 return: 0
             Policy\delta := 0
             return: 1
@@ -296,18 +265,18 @@ MixCheckpoint:
             if: Policy\durable = 0
                 return: 1
             state :@Ledger (cast: (@Ledger) s\ledger)
-            if: state\held != 0U || state\end < 2U || state\end > (cast: (size_t) state\capacity) * 2U
+            if: state\held != 0U || state\end < 2U || state\end > 8192U
                 return: 0
             flags :@byte Policy\durable
             flags[state\end / 2U - 1U] := 1
-            Policy\saved += 1 - MixReceipts.window\advance(s flags 1)
+            Policy\saved += 1 - receipts.MixReceipts\window\advance(s flags 1)
             Policy\delta += 1
             return: 1
         transient:
-            MixReceipts.window\advance(s Policy\durable 0)
+            receipts.MixReceipts\window\advance(s Policy\durable 0)
             return: 1
         flush:
-            if: Policy\durable != 0 && Policy\every > 0 && Policy\delta >= Policy\every && MixJournal\State\replay = 0
+            if: Policy\durable != 0 && Policy\every > 0 && Policy\delta >= Policy\every && persistence.MixJournal\State\replay = 0
                 return: image\write(s)
             return: 1
     restorePage:
@@ -319,15 +288,15 @@ MixCheckpoint:
         return: int
         load:
             doc :@Doc (cast: (@Doc) docs[n])
-            rev :int MixWire.number\read(row "revision" -1)
-            cells :@c.cJSON MixWire.field\get(row "cells")
+            rev :int fields.MixWire\number\read(row "revision" -1)
+            cells :@c.cJSON fields.MixWire\field\get(row "cells")
             if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (n > 0 && doc\parent = 0)
                 return: 0
-            if: MixWire.field\get(row "profile") != 0
-                profile :@char MixWire.string\read(row "profile")
+            if: fields.MixWire\field\get(row "profile") != 0
+                profile :@char fields.MixWire\string\read(row "profile")
                 if: profile = 0 || c.strcmp(profile "lmx") != 0 || n = 0 || cells\child = 0
                     return: 0
-                doc\textPages := MixWire.number\read(row "pageBytes" 1024)
+                doc\textPages := fields.MixWire\number\read(row "pageBytes" 1024)
                 if: doc\textPages < 1 || doc\textPages > 32768
                     return: 0
             items :[4096]@
@@ -336,7 +305,7 @@ MixCheckpoint:
             while: node != 0
                 if: i >= doc\limit
                     return: 0
-                value :@Value MixStore.payload\take()
+                value :@Value store.MixStore\payload\take()
                 if: value = 0
                     return: 0
                 items[i] := (cast: (@) value)
@@ -358,23 +327,23 @@ MixCheckpoint:
                         value\child := docs[at]
                     else:
                         if: c.cJSON_IsNull(node) = 0
-                            target :@char MixWire.string\read(node "link")
+                            target :@char fields.MixWire\string\read(node "link")
                             if: target = 0
                                 return: 0
-                            link :@Link MixDirectory.find\link(s target)
+                            link :@Link directory.MixDirectory\find\link(s target)
                             if: link = 0
                                 return: 0
                             link\refs += 1
-                            if: c.cJSON_IsTrue(MixWire.field\get(node "primary"))
+                            if: c.cJSON_IsTrue(fields.MixWire\field\get(node "primary"))
                                 link\parent := (cast: (@) doc)
                             value\link := (cast: (@) link)
                 i += 1
                 node := node\next
-            if: i > 0 && MixStore.change\apply(doc 0 0 0 @items[0] i) = 0
+            if: i > 0 && store.MixStore\change\apply(doc 0 0 0 @items[0] i) = 0
                 return: 0
             doc\revision := rev
             doc\published := rev
-            meta :@c.cJSON MixWire.field\get(row "collaboration")
+            meta :@c.cJSON fields.MixWire\field\get(row "collaboration")
             if: meta != 0
                 if: c.cJSON_IsObject(meta) = 0 || (doc\textPages = 0 && n != 0)
                     return: 0
@@ -388,21 +357,21 @@ MixCheckpoint:
         row :@c.cJSON
         return: int
         load:
-            n :int MixWire.number\read(row "doc" -1)
-            at :int MixWire.number\read(row "at" -1)
-            bias :int MixWire.number\read(row "bias" -1)
-            peer :@char MixWire.string\read(row "peer")
-            key :@char MixWire.string\read(row "key")
+            n :int fields.MixWire\number\read(row "doc" -1)
+            at :int fields.MixWire\number\read(row "at" -1)
+            bias :int fields.MixWire\number\read(row "bias" -1)
+            peer :@char fields.MixWire\string\read(row "peer")
+            key :@char fields.MixWire\string\read(row "key")
             if: n < 0 || n >= count || at < 0 || bias < 0 || bias > 1 || peer = 0 || key = 0
                 return: 0
             doc :@Doc (cast: (@Doc) docs[n])
             if: at > doc\count
                 return: 0
-            h :@Handle MixCursor.open\acquire(doc peer "" at bias)
+            h :@Handle cursor.MixCursor\open\acquire(doc peer "" at bias)
             if: h = 0
                 return: 0
-            h\offset := MixWire.number\read(row "offset" 0)
-            if: MixTextFlow.point\valid(doc at h\offset) = 0
+            h\offset := fields.MixWire\number\read(row "offset" 0)
+            if: text_flow.MixTextFlow\point\valid(doc at h\offset) = 0
                 return: 0
             c.free(h\key)
             h\key := c.strdup(key)
@@ -418,40 +387,39 @@ MixCheckpoint:
         row :@c.cJSON
         return: int
         load:
-            peer :@char MixWire.string\read(row "peer")
-            id :@char MixWire.string\read(row "id")
-            input :@char MixWire.string\read(row "input")
-            result :@char MixWire.string\read(row "result")
+            peer :@char fields.MixWire\string\read(row "peer")
+            id :@char fields.MixWire\string\read(row "id")
+            input :@char fields.MixWire\string\read(row "input")
+            result :@char fields.MixWire\string\read(row "result")
             if: peer = 0 || id = 0 || input = 0 || result = 0
                 return: 0
-            old :@char MixReceipts.request\lookup(s peer id input)
+            old :@char receipts.MixReceipts\request\lookup(s peer id input)
             if: old != 0
                 c.free(old)
                 return: 0
-            if: MixWire.field\get(row "scope") != 0
-                n :int MixWire.number\read(row "scope" -1)
+            if: fields.MixWire\field\get(row "scope") != 0
+                n :int fields.MixWire\number\read(row "scope" -1)
                 if: n < 0 || n >= count
                     return: 0
-                MixReceipts.bind\set(s docs[n])
-            return: MixReceipts.result\save(s result) && turn\mark(s)
+                receipts.MixReceipts\bind\set(s docs[n])
+            return: receipts.MixReceipts\result\save(s result) && turn\mark(s)
     restore:
         s :@Service
         header :@c.cJSON
         rows :int
         return: int
         load:
-            owner :@char MixWire.string\read(header "owner")
-            if: Policy\durable = 0 || MixWire.number\read(header "checkpoint" -1) != 1 || owner = 0 || c.strcmp(owner s\name) != 0
+            owner :@char fields.MixWire\string\read(header "owner")
+            if: Policy\durable = 0 || fields.MixWire\number\read(header "checkpoint" -1) != 1 || owner = 0 || c.strcmp(owner s\name) != 0
                 return: 0
-            count :int MixWire.number\read(header "docs" -1)
-            live :int MixWire.number\read(header "cursors" -1)
-            serial :int MixWire.number\read(header "serial" -1)
-            saved :int MixWire.number\read(header "receipts" -1)
-            reserved :int MixWire.number\read(header "receiptSlots" 4096)
-            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > reserved || reserved > 2147479552
+            count :int fields.MixWire\number\read(header "docs" -1)
+            live :int fields.MixWire\number\read(header "cursors" -1)
+            serial :int fields.MixWire\number\read(header "serial" -1)
+            saved :int fields.MixWire\number\read(header "receipts" -1)
+            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > 4096
                 return: 0
             length :int count + live + saved
-            if: length >= rows || capacity\grow(s reserved) = 0
+            if: length >= rows
                 return: 0
             docs :[1024]@
             docs[0] := s\root
@@ -478,6 +446,6 @@ MixCheckpoint:
                 if: ok = 0
                     return: 0
                 i += 1
-            MixData\State\serial := serial
+            store.MixData\State\serial := serial
             Policy\delta := 0
             return: 1 + length

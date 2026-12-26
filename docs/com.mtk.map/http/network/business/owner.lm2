@@ -3,6 +3,9 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<dyad.h>"
 include: "<cJSON.h>"
+include: "directory.lm2"
+include: "exchange.lm2"
+include: "fields.lm2"
 
 # One listener, one SQLite connection, append-only business records. Unlike
 # editable Mix text these rows accept only the service's own create command.
@@ -10,7 +13,7 @@ BusinessOwner:
     import: @layout
     import: http.*
     import: @db.sqlite
-    import: @MixDirectory
+    import: @directory.MixDirectory
     state:
         database :@ 0
     ---
@@ -78,7 +81,7 @@ BusinessOwner:
                 return: -1
             if: count >= 4096
                 return: -4
-            wanted :int MixWire.number\read(args "baseRevision" count)
+            wanted :int fields.MixWire\number\read(args "baseRevision" count)
             if: wanted < 0
                 return: -2
             if: wanted != count
@@ -120,10 +123,10 @@ BusinessOwner:
             at :int -1
             if: path != 0
                 if: MixPath.text\canonical(path) = 0
-                    return: MixWire.error\make("badPath" 0)
+                    return: fields.MixWire\error\make("badPath" 0)
                 at := service.decimal\read(path 0 4095)
                 if: at < 0
-                    return: MixWire.error\make("noRoute" 0)
+                    return: fields.MixWire\error\make("noRoute" 0)
             stmt :@ db.sqlite\db_text_to_ref\prepare(database BusinessModel.sql\rows())
             if: stmt = 0
                 return: 0
@@ -135,7 +138,7 @@ BusinessOwner:
                 return: 0
             if: at >= n
                 c.cJSON_Delete(cells)
-                return: MixWire.error\make("noRoute" n)
+                return: fields.MixWire\error\make("noRoute" n)
             obj :@c.cJSON BusinessOwner\result\ok(owner n)
             if: obj = 0 || c.cJSON_AddItemToObject(obj "cells" cells) = 0
                 c.cJSON_Delete(cells)
@@ -149,26 +152,26 @@ BusinessOwner:
         input :@char
         return: @c.cJSON
         run:
-            op :@char MixWire.string\read(args "op")
-            path :@char MixWire.string\read(args "path")
-            if: op = 0 || (path = 0 && MixWire.field\get(args "path") != 0)
-                return: MixWire.error\make("invalidRequest" 0)
-            if: MixWire.field\get(args "cursor") != 0 || MixWire.field\get(args "from") != 0
-                return: MixWire.error\make("unknownCursor" 0)
-            via :@char MixWire.string\read(args "_via")
-            route :@char MixWire.string\read(args "_route")
+            op :@char fields.MixWire\string\read(args "op")
+            path :@char fields.MixWire\string\read(args "path")
+            if: op = 0 || (path = 0 && fields.MixWire\field\get(args "path") != 0)
+                return: fields.MixWire\error\make("invalidRequest" 0)
+            if: fields.MixWire\field\get(args "cursor") != 0 || fields.MixWire\field\get(args "from") != 0
+                return: fields.MixWire\error\make("unknownCursor" 0)
+            via :@char fields.MixWire\string\read(args "_via")
+            route :@char fields.MixWire\string\read(args "_route")
             sender :[1089]char
             peer :@char s\peer
             if: via != 0 || route != 0
                 if: s\peer = s\name || via = 0 || route = 0 || c.strlen(via) > 1024U || c.strlen(route) > 1024U
-                    return: MixWire.error\make("denied" 0)
+                    return: fields.MixWire\error\make("denied" 0)
                 c.snprintf(@sender[0] 1089U "%s/%s" s\peer via)
                 peer := @sender[0]
             database :@ BusinessOwner\state\database
             if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0
                 return: BusinessOwner\view\snapshot(database s\name path)
             if: c.strcmp(op BusinessModel.sql\command()) != 0 || path != 0
-                return: MixWire.error\make("denied" 0)
+                return: fields.MixWire\error\make("denied" 0)
             if: db.sqlite\db_text_to_int\exec(database "BEGIN IMMEDIATE") != 0
                 return: 0
             outcome :int BusinessOwner\write\insert(database peer id input args)
@@ -176,15 +179,15 @@ BusinessOwner:
                 return: BusinessOwner\result\ok(s\name outcome)
             db.sqlite\db_text_to_int\exec(database "ROLLBACK")
             if: outcome = 0
-                return: MixWire.error\make("duplicate" 0)
+                return: fields.MixWire\error\make("duplicate" 0)
             if: outcome = -2
-                return: MixWire.error\make("invalidRequest" 0)
+                return: fields.MixWire\error\make("invalidRequest" 0)
             if: outcome = -3
-                return: MixWire.error\make("idConflict" 0)
+                return: fields.MixWire\error\make("idConflict" 0)
             if: outcome = -4
-                return: MixWire.error\make("limit" 0)
+                return: fields.MixWire\error\make("limit" 0)
             if: outcome <= -5
-                return: MixWire.error\make("staleRevision" (-5 - outcome))
+                return: fields.MixWire\error\make("staleRevision" (-5 - outcome))
             return: 0
     protected:
         raw :@
@@ -197,7 +200,7 @@ BusinessOwner:
             value :@c.cJSON BusinessOwner\dispatch\run(s id args input)
             if: value = 0
                 return: 0
-            return: MixWire.local\reply(id value)
+            return: fields.MixWire\local\reply(id value)
     message:
         raw :@
         arena :@KernelArena
@@ -207,14 +210,14 @@ BusinessOwner:
         handle:
             req :@Request http.request\read(raw)
             s :@Service (cast: (@Service) req\userData)
-            args :@c.cJSON MixExchange.params\read(arena action)
+            args :@c.cJSON exchange.MixExchange\params\read(arena action)
             if: args = 0
                 return: http.reply\text(req 422 "Expected wwm parameters")
             input :@char c.strndup(req\body req\size)
             body :@char 0
             if: input != 0
                 value :@c.cJSON BusinessOwner\dispatch\run(s id args input)
-                body := MixWire.local\reply(id value)
+                body := fields.MixWire\local\reply(id value)
                 c.free(input)
             c.cJSON_Delete(args)
             if: body = 0
@@ -231,7 +234,7 @@ BusinessOwner:
             http.response\header(req "Cache-Control" "no-store")
             if: s\secured
                 return: TreeChannel.site\handle(raw)
-            peer :@char MixExchange.access\peer(s req)
+            peer :@char exchange.MixExchange\access\peer(s req)
             if: req\query != 0 || peer = 0
                 return: http.reply\text(req 403 "Access denied")
             if: http.route\get(req "/wwm")
@@ -254,8 +257,8 @@ BusinessOwner:
         run:
             if: TreePort.process\start() = 0
                 return: 5
-            s :@Service @(MixDirectory.Service)
-            if: TreeChannel.listener\setup((cast: (@) @(BusinessOwner.protected\run)) 8192U) = 0 || MixDirectory.setup\start(s) = 0
+            s :@Service @(directory.MixDirectory\Service)
+            if: TreeChannel.listener\setup((cast: (@) @(BusinessOwner.protected\run)) 8192U) = 0 || directory.MixDirectory\setup\start(s) = 0
                 return: 2
             database :@ BusinessModel.connection\open()
             if: database = 0
@@ -267,6 +270,6 @@ BusinessOwner:
             port :int http.endpoint\listen(s\ip, s\port, @(BusinessOwner\site\handle), (cast: (@) s))
             rc :int service.listener\run(port database)
             BusinessOwner\state\database := 0
-            MixDirectory.setup\close(s)
+            directory.MixDirectory\setup\close(s)
             MixLink.endpoints\close()
             return: rc

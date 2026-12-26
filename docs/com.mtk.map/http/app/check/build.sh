@@ -28,10 +28,14 @@ for package in ${EXTRA_PACKAGES:-}; do
         own="$own $package"
         continue
     fi
-    cp "$from/"*.lm2 "$OUT/src/modules/" || exit 2
+    # wwm is a package of several files: each is a root by its name, taken by `include:` from wwm.lm2; its C modules of bind.sh stand in modules
     if [ "$package" = wwm ]; then
+        mkdir -p "$OUT/src/wwm" && cp "$from/"*.lm2 "$OUT/src/wwm/" || exit 2
         sh "$ROOT/docs/com.mtk.map/src/native/bind.sh" "$OUT/src/modules" || exit 2
+        own="$own wwm"
+        continue
     fi
+    cp "$from/"*.lm2 "$OUT/src/modules/" || exit 2
 done
 recipe=$APP/check/recipe.lm2
 program=$sources/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}

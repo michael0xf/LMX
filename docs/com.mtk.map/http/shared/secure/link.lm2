@@ -1,6 +1,7 @@
 include: "<sodium/utils.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
+include: "peer.lm2"
 
 # Single-owner event loop, no shared keys or replay cache between processes.
 # Wire format: one ASCII purpose byte, then canonical unpadded base64url.
@@ -310,7 +311,7 @@ MixLink:
             # "v1" is a public legacy HTTP field, never a credential.
             reply :@char 0
             if: outer = 0
-                reply := MixPeer.transport\send(ip port "v1" frame)
+                reply := peer.MixPeer\transport\send(ip port "v1" frame)
             else:
                 # Only the endpoint keys see the inner request and reply.
                 # The router receives the configured name and one opaque frame.

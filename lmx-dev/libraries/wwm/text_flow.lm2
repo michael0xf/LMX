@@ -1,5 +1,11 @@
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "fields.lm2"
+include: "inverse.lm2"
+include: "store.lm2"
+include: "text_blocks.lm2"
+include: "text_bulk.lm2"
+include: "text_profile.lm2"
 
 # Page boundaries are not text positions. An editor owns a page anchor and
 # a UTF-8 byte offset. Translate through the actual splice, never through
@@ -7,7 +13,7 @@ include: "<cJSON.h>"
 MixTextFlow:
     import: @layout
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     pack:
         starts :@size_t
         count :int
@@ -44,10 +50,10 @@ MixTextFlow:
                 return: 1
             if: doc\textPages = 0 || at < 0 || at >= doc\count
                 return: 0
-            blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            blocks :@c.cJSON fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
             if: blocks != 0
-                return: at = 0 && MixBlocks.boundary\valid(blocks offset)
-            cell :@Value MixStore.slot\read(doc at)
+                return: at = 0 && text_blocks.MixBlocks\boundary\valid(blocks offset)
+            cell :@Value store.MixStore\slot\read(doc at)
             node :@c.cJSON c.cJSON_Parse(cell\text)
             text :@char c.cJSON_GetStringValue(node)
             ok :int text != 0 && MixTextFlow\boundary\valid(text offset)
@@ -62,7 +68,7 @@ MixTextFlow:
             n :int 0
             i :int 0
             while: i < doc\count
-                cell :@Value MixStore.slot\read(doc i)
+                cell :@Value store.MixStore\slot\read(doc i)
                 if: cell = 0 || cell\text = 0
                     return: -1
                 node :@c.cJSON c.cJSON_Parse(cell\text)
@@ -132,7 +138,7 @@ MixTextFlow:
             slots :[256]int
             offsets :[256]int
             n :int 0
-            h :@Handle MixData\State\handles
+            h :@Handle store.MixData\State\handles
             while: h != 0
                 anchor :@Anchor (cast: (@Anchor) h\anchor)
                 if: anchor != 0 && anchor\document = doc
@@ -140,7 +146,7 @@ MixTextFlow:
                     slot :int count
                     offset :int 0
                     if: old < doc\count
-                        absolute :int MixBulk.coordinate\map(starts[old] + h\offset begin end added anchor\bias matches)
+                        absolute :int text_bulk.MixBulk\coordinate\map(starts[old] + h\offset begin end added anchor\bias matches)
                         slot := 0
                         while: slot + 1 < count && after[slot + 1] <= absolute
                             slot += 1
@@ -152,19 +158,19 @@ MixTextFlow:
                 h := h\older
             problem :@char 0
             if: at < 0
-                problem := MixStore.batch\write(doc doc\revision 0 doc\count cells 0)
+                problem := store.MixStore\batch\write(doc doc\revision 0 doc\count cells 0)
             else:
-                problem := MixStore.batch\write(doc doc\revision at 1 cells 1)
+                problem := store.MixStore\batch\write(doc doc\revision at 1 cells 1)
             if: problem != 0
                 return: problem
-            MixBulk.readers\move(doc begin end added matches)
+            text_bulk.MixBulk\readers\move(doc begin end added matches)
             while: n > 0
                 n -= 1
                 h := (cast: (@Handle) refs[n])
                 if: at < 0
                     MapCursorMove\move((cast: (@Anchor) h\anchor) slots[n])
                 h\offset := offsets[n]
-                h\caret := MixBulk.coordinate\map(h\caret begin end added 1 matches)
+                h\caret := text_bulk.MixBulk\coordinate\map(h\caret begin end added 1 matches)
             return: 0
     splice:
         doc :@Doc
@@ -221,7 +227,7 @@ MixTextFlow:
                         resize := 1
                 if: resize = 0
                     failed :@char MixTextFlow\publish\apply(doc starts begin end added cells at 0)
-                    return: MixEdits.append\record(doc old begin end text added failed)
+                    return: inverse.MixEdits\append\record(doc old begin end text added failed)
             joined :[32769]char
             c.memcpy(@joined[0] old (cast: (size_t) begin))
             c.memcpy(@joined[begin] text (cast: (size_t) added))
@@ -229,16 +235,16 @@ MixTextFlow:
             arena :@KernelArena Arena\chunk_size\create(4096U)
             if: arena = 0
                 return: "limit"
-            if: MixTextNetwork.raw\enabled(doc)
-                pages := MixTextNetwork.plain\page(@joined[0])
+            if: text_profile.MixTextNetwork\raw\enabled(doc)
+                pages := text_profile.MixTextNetwork\plain\page(@joined[0])
             else:
-                pages := MixTextNetwork.parts\build(arena @joined[0] doc\textPages)
+                pages := text_profile.MixTextNetwork\parts\build(arena @joined[0] doc\textPages)
             Arena\arena\release(arena)
             if: pages = 0
                 return: "badTextPage"
             result :@char MixTextFlow\publish\apply(doc starts begin end added pages -1 0)
             c.cJSON_Delete(pages)
-            return: MixEdits.append\record(doc old begin end text added result)
+            return: inverse.MixEdits\append\record(doc old begin end text added result)
             catch:
                 reason :@char
                 MapFailure:
@@ -267,11 +273,11 @@ MixTextFlow:
         change:
             if: revision != doc\revision
                 return: "staleRevision"
-            if: doc\textPages = 0 || MixWire.field\get(args "cells") != 0 || MixWire.field\get(args "remove") != 0
+            if: doc\textPages = 0 || fields.MixWire\field\get(args "cells") != 0 || fields.MixWire\field\get(args "remove") != 0
                 return: "badEdit"
-            begin :int MixWire.number\read(args "beginByte" -1)
-            end :int MixWire.number\read(args "endByte" -1)
-            text :@char MixWire.string\read(args "text")
+            begin :int fields.MixWire\number\read(args "beginByte" -1)
+            end :int fields.MixWire\number\read(args "endByte" -1)
+            text :@char fields.MixWire\string\read(args "text")
             old :[32769]char
             starts :[4097]int
             size :int MixTextFlow\source\load(doc @old[0] @starts[0])

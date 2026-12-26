@@ -1,13 +1,18 @@
 include: "<cJSON.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
+include: "fields.lm2"
+include: "persistence.lm2"
+include: "store.lm2"
+include: "text_flow.lm2"
+include: "text_plan.lm2"
 
 # The owner keeps the canonical bytes in its usual cells. No graph or
 # request pointer survives the turn. The profile belongs to the document.
 MixTextNetwork:
     import: @layout
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     parts:
         arena :@KernelArena
         bytes :@char
@@ -19,11 +24,11 @@ MixTextNetwork:
                 return: 0
             starts :[1024]size_t
             step :size_t 1U
-            if: MixJournal\State\legacy
+            if: persistence.MixJournal\State\legacy
                 step := (cast: (size_t) target)
-            n :int MixTextPlan\layout\split(arena bytes size step @starts[0] 1024)
-            if: n > 1 && MixJournal\State\legacy = 0
-                n := MixTextFlow.pack\join(@starts[0] n size (cast: (size_t) target))
+            n :int text_plan.MixTextPlan\layout\split(arena bytes size step @starts[0] 1024)
+            if: n > 1 && persistence.MixJournal\State\legacy = 0
+                n := text_flow.MixTextFlow\pack\join(@starts[0] n size (cast: (size_t) target))
             if: n = 0
                 return: 0
             out :@c.cJSON c.cJSON_CreateArray()
@@ -51,7 +56,7 @@ MixTextNetwork:
         doc :@Doc
         return: int
         enabled:
-            return: c.cJSON_IsTrue(MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "plainText"))
+            return: c.cJSON_IsTrue(fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "plainText"))
     plain:
         value :@char
         return: @c.cJSON
@@ -69,11 +74,11 @@ MixTextNetwork:
         args :@c.cJSON
         return: @c.cJSON
         pages:
-            profile :@char MixWire.string\read(args "profile")
-            text :@char MixWire.string\read(args "text")
-            target :int MixWire.number\read(args "pageBytes" 1024)
+            profile :@char fields.MixWire\string\read(args "profile")
+            text :@char fields.MixWire\string\read(args "text")
+            target :int fields.MixWire\number\read(args "pageBytes" 1024)
             if: profile != 0 && c.strcmp(profile "text") = 0
-                return: MixTextNetwork.plain\page(text)
+                return: MixTextNetwork\plain\page(text)
             if: profile = 0 || c.strcmp(profile "lmx") != 0 || text = 0 || target < 1 || target > 32768
                 return: 0
             arena :@KernelArena Arena\chunk_size\create(4096U)
@@ -91,20 +96,20 @@ MixTextNetwork:
         accept:
             if: Types\arena_to_int\start(arena) != 0
                 return: 0
-            graph :@KernelLmx MixTextPlan\source\read(arena bytes c.strlen(bytes))
+            graph :@KernelLmx text_plan.MixTextPlan\source\read(arena bytes c.strlen(bytes))
             if: graph = 0
                 return: 0
             if: doc\count = 1
                 return: 1
-            old :@Value MixStore.slot\read(doc at)
+            old :@Value store.MixStore\slot\read(doc at)
             if: old = 0 || old\text = 0
                 return: 0
             node :@c.cJSON c.cJSON_Parse(old\text)
             before :@char c.cJSON_GetStringValue(node)
             ok :int 0
             if: before != 0
-                prev :@KernelLmx MixTextPlan\source\read(arena before c.strlen(before))
-                ok := MixTextPlan\names\stable(arena prev arena graph)
+                prev :@KernelLmx text_plan.MixTextPlan\source\read(arena before c.strlen(before))
+                ok := text_plan.MixTextPlan\names\stable(arena prev arena graph)
             c.cJSON_Delete(node)
             return: ok
     edit:
@@ -120,7 +125,7 @@ MixTextNetwork:
             if: arena = 0
                 return: 0
             ok :int 1
-            if: MixTextNetwork.raw\enabled(doc) = 0
+            if: MixTextNetwork\raw\enabled(doc) = 0
                 ok := MixTextNetwork\local\accept(arena doc at text)
             Arena\arena\release(arena)
             return: ok

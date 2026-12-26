@@ -4,13 +4,18 @@ include: "<stdio.h>"
 include: "<string.h>"
 include: "<unistd.h>"
 include: "<sodium/utils.h>"
+include: "cursor.lm2"
+include: "directory.lm2"
+include: "fields.lm2"
+include: "receipts.lm2"
+include: "store.lm2"
 
 # A single local owner, not a forwarding listener. No incoming identity,
 # route, ACL or storage field can be injected through the operation payload.
 MixGuard:
     import: @layout
-    import: @MixDirectory
-    import: @MixData
+    import: @directory.MixDirectory
+    import: @store.MixData
     import: @MapTypes
     State:
         service :@ 0
@@ -24,10 +29,10 @@ MixGuard:
     start:
         return: int
         init:
-            s :@Service @(MixDirectory.Service)
+            s :@Service @(directory.MixDirectory\Service)
             s\owner := 1
             State\service := s
-            if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run(s 0) = 0
+            if: receipts.MixReceipts\storage\open(s) = 0 || wwm.MapDocumentMessage\action\run(s 0) = 0
                 return: 0
             # At most one new revision per committed receipt (4096 slots).
             State\history := (cast: (@@char) c.calloc(4097U sizeof(@)))
@@ -67,7 +72,7 @@ MixGuard:
                     return: 0
                 word :[32]char
                 c.snprintf(@word[0] 32U " %s " name)
-                if: c.strstr(permitted @word[0]) = 0 || MixWire.field\get(args name) != item
+                if: c.strstr(permitted @word[0]) = 0 || fields.MixWire\field\get(args name) != item
                     return: 0
                 item := item\next
             return: 1
@@ -109,7 +114,7 @@ MixGuard:
             rows :@@char State\history
             if: revision < 1 || revision > 4096 || rows[revision] != 0
                 return: 0
-            cells :@c.cJSON MixWire.field\get(out "cells")
+            cells :@c.cJSON fields.MixWire\field\get(out "cells")
             if: c.cJSON_IsArray(cells) = 0
                 return: 0
             row :@c.cJSON version\make(revision actor c.cJSON_Duplicate(cells 1))
@@ -124,7 +129,7 @@ MixGuard:
         return: @c.cJSON
         read:
             if: revision < 0 || revision > current || revision > 4096
-                return: MixWire.error\make("unknownRevision" current)
+                return: fields.MixWire\error\make("unknownRevision" current)
             if: revision = 0
                 return: version\make(0 1 c.cJSON_CreateArray())
             rows :@@char State\history
@@ -142,16 +147,16 @@ MixGuard:
             if: c.strcmp(op "members") = 0
                 return: MixRoster.people\describe(actor)
             if: c.strcmp(op "grant") = 0 || c.strcmp(op "revoke") = 0
-                subject :int MixWire.number\read(args "subject" -1)
+                subject :int fields.MixWire\number\read(args "subject" -1)
                 issued :int 0
                 if: c.strcmp(op "grant") = 0
-                    issued := MixRoster.issue\create(actor subject MixWire.number\read(args "mask" -1))
+                    issued := MixRoster.issue\create(actor subject fields.MixWire\number\read(args "mask" -1))
                 else:
                     issued := MixRoster.withdraw\revoke(actor subject)
                 if: issued < 0
                     return: 0
                 if: issued = 0
-                    denial :@c.cJSON MixWire.error\make("denied" 0)
+                    denial :@c.cJSON fields.MixWire\error\make("denied" 0)
                     if: denial != 0
                         c.cJSON_DeleteItemFromObjectCaseSensitive(denial "revision")
                     return: denial
@@ -159,19 +164,19 @@ MixGuard:
                 c.cJSON_AddBoolToObject(ack "ok" 1)
                 return: ack
             handle :@Handle 0
-            if: MixWire.field\get(args "cursor") != 0
-                key :@char MixWire.string\read(args "cursor")
+            if: fields.MixWire\field\get(args "cursor") != 0
+                key :@char fields.MixWire\string\read(args "cursor")
                 if: key = 0
-                    return: MixWire.error\make("unknownCursor" 0)
-                handle := MixCursor.lookup\find(peer key)
+                    return: fields.MixWire\error\make("unknownCursor" 0)
+                handle := cursor.MixCursor\lookup\find(peer key)
                 if: handle = 0
-                    return: MixWire.error\make("unknownCursor" 0)
+                    return: fields.MixWire\error\make("unknownCursor" 0)
             s :@Service (cast: (@Service) State\service)
             doc :@Doc (cast: (@Doc) s\root)
             if: c.strcmp(op "history") = 0
-                return: historical\read(MixWire.number\read(args "revision" -1) doc\revision)
+                return: historical\read(fields.MixWire\number\read(args "revision" -1) doc\revision)
             before :int doc\revision
-            out :@c.cJSON MixCursor.operation\apply(doc handle peer "" op args)
+            out :@c.cJSON cursor.MixCursor\operation\apply(doc handle peer "" op args)
             # A blind writer may change the document but must not receive
             # the cells. Keep the new version inside the owner before redaction.
             if: doc\revision != before
@@ -200,8 +205,8 @@ MixGuard:
         replay :int
         return: @char
         decide:
-            id :@char MixWire.string\read(args "id")
-            op :@char MixWire.string\read(args "op")
+            id :@char fields.MixWire\string\read(args "id")
+            op :@char fields.MixWire\string\read(args "op")
             if: id = 0 || id[0] = 0 || c.strlen(id) > 64U || c.strspn(id "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") != c.strlen(id)
                 return: failure\deny()
             if: grammar\valid(args op) = 0 || policy\allows(mask op) = 0
@@ -212,7 +217,7 @@ MixGuard:
             c.snprintf(@identity[0] 16U "%d" actor)
             width :int c.snprintf(@peer[0] 64U "%d_%d:" actor ticket\slot)
             s :@Service (cast: (@Service) State\service)
-            old :@char MixReceipts.request\lookup(s @identity[0] id text)
+            old :@char receipts.MixReceipts\request\lookup(s @identity[0] id text)
             if: old != 0
                 answer :@char 0
                 if: c.strncmp(old @peer[0] (cast: (size_t) width)) = 0
@@ -227,20 +232,20 @@ MixGuard:
                             answer := failure\deny()
                 c.free(old)
                 return: answer
-            if: MixReceipts.storage\pending(s) = 0
+            if: receipts.MixReceipts\storage\pending(s) = 0
                 return: failure\stop()
             # Keep the last four slots and enough bytes for four withdrawals.
             # No fresh grants or failed attempts can consume this reserve.
-            ledger :@MixReceipts.Ledger (cast: (@MixReceipts.Ledger) s\ledger)
+            ledger :@receipts.MixReceipts\Ledger (cast: (@receipts.MixReceipts\Ledger) s\ledger)
             if: ledger\end >= 8184U || ledger\used + ledger\held > 28311552U
                 allowed :int 0
                 if: c.strcmp(op "revoke") = 0
-                    subject :int MixWire.number\read(args "subject" -1)
+                    subject :int fields.MixWire\number\read(args "subject" -1)
                     target :@MixAuthority.Ticket MixRoster.slot\current(subject)
                     if: subject > 1 && target != 0 && MixRoster.user\rights(subject) != 0
                         allowed := (actor = 1 || actor = target\issuer)
                 if: allowed = 0
-                    MixReceipts.result\save(s 0)
+                    receipts.MixReceipts\result\save(s 0)
                     return: c.strdup("{\"ok\":false,\"error\":\"receiptLimit\"}")
             value :@c.cJSON action\apply(actor mask @peer[0] op args)
             if: value = 0
@@ -254,7 +259,7 @@ MixGuard:
             if: tmp = 0
                 return: failure\stop()
             c.snprintf(tmp space "%s%s" @peer[0] result)
-            if: MixReceipts.result\save(s tmp) = 0
+            if: receipts.MixReceipts\result\save(s tmp) = 0
                 return: failure\stop()
             if: replay = 0
                 c.snprintf(tmp space "%d\n%s\n%s" actor text result)

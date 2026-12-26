@@ -3,6 +3,8 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
 include: "<sodium/utils.h>"
+include: "directory.lm2"
+include: "fields.lm2"
 
 # The console and the read-only text port share a client, never a cached
 # document. Only the operator supplies the endpoints and pinned identities.
@@ -33,9 +35,9 @@ TreeClient:
                 Settings\ip := "127.0.0.1"
             Settings\token := c.getenv("LMX_TREE_TOKEN")
             port :@char c.getenv("LMX_TREE_PORT")
-            if: port = 0 || MixDirectory.valid\address(Settings\ip) = 0
+            if: port = 0 || directory.MixDirectory\valid\address(Settings\ip) = 0
                 return: 0
-            Settings\port := MixDirectory.valid\port(port)
+            Settings\port := directory.MixDirectory\valid\port(port)
             if: Settings\port < 1
                 return: 0
             if: TreeProxy.client\setup() = 0
@@ -47,8 +49,8 @@ TreeClient:
             Settings\protectedIp := c.getenv("LMX_MIX_IP")
             if: Settings\protectedIp = 0
                 Settings\protectedIp := "127.0.0.1"
-            if: MixDirectory.valid\address(Settings\protectedIp) && MixSodium.start\ready() && MixLink.start\client(keys)
-                Settings\protectedPort := MixDirectory.valid\port(number)
+            if: directory.MixDirectory\valid\address(Settings\protectedIp) && MixSodium.start\ready() && MixLink.start\client(keys)
+                Settings\protectedPort := directory.MixDirectory\valid\port(number)
             return: 1
     # Decode the literal from MixWire.packet, including its octal escapes.
     # The correlation and envelope have already been checked by remote.call.
@@ -87,10 +89,10 @@ TreeClient:
         viaRoot:
             if: TreeProxy\State\rootKeys != 0
                 return: TreeProxy.route\send(id args)
-            packet :@char MixWire.packet\render(id args 1)
+            packet :@char fields.MixWire\packet\render(id args 1)
             if: packet = 0
                 return: 0
-            body :@char MixWire.remote\call(Settings\ip Settings\port Settings\token id packet)
+            body :@char fields.MixWire\remote\call(Settings\ip Settings\port Settings\token id packet)
             c.free(packet)
             if: body = 0
                 return: 0
@@ -117,18 +119,18 @@ TreeClient:
         return: @c.cJSON
         invoke:
             if: Settings\protectedPort < 1
-                return: MixWire.error\make("denied" 0)
+                return: fields.MixWire\error\make("denied" 0)
             # Members is a separate authenticated operation. Its receipt
             # cannot collide with a panel id (at most 32 bytes).
             msg :[128]char
             c.snprintf(@msg[0] 128U "{\"id\":\"members_%s\",\"op\":\"members\"}" id)
             member :@c.cJSON channel\direct(@msg[0])
             if: member = 0
-                return: MixWire.error\make("offline" 0)
-            rights :int MixWire.number\read(member "mask" 0)
+                return: fields.MixWire\error\make("offline" 0)
+            rights :int fields.MixWire\number\read(member "mask" 0)
             c.cJSON_Delete(member)
             if: rights <= 0 || (rights & 1) = 0
-                return: MixWire.error\make("denied" 0)
+                return: fields.MixWire\error\make("denied" 0)
             c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
             c.cJSON_DeleteItemFromObjectCaseSensitive(args "sealed")
             text :@char c.cJSON_PrintUnformatted(args)
@@ -138,11 +140,11 @@ TreeClient:
                 c.cJSON_free(text)
             if: out = 0
                 return: 0
-            if: c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+            if: c.cJSON_IsTrue(fields.MixWire\field\get(out "ok"))
                 c.cJSON_AddBoolToObject(out "sealed" 1)
                 c.cJSON_AddNumberToObject(out "mask" rights)
                 c.cJSON_AddStringToObject(out "owner" "secure")
-                c.cJSON_AddStringToObject(out "path" MixWire.string\read(mount "path"))
+                c.cJSON_AddStringToObject(out "path" fields.MixWire\string\read(mount "path"))
             return: out
     admission:
         args :@c.cJSON
@@ -152,7 +154,7 @@ TreeClient:
             key :@c.cJSON args\child
             while: key != 0
                 name :@char key\string
-                if: name = 0 || name[0] = '_' || MixWire.field\get(args name) != key
+                if: name = 0 || name[0] = '_' || fields.MixWire\field\get(args name) != key
                     return: 0
                 if: Settings\role = 0 && (c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0) && c.strcmp(name "baseRevision") = 0
                     key := key\next
@@ -169,22 +171,22 @@ TreeClient:
                 if: Settings\role = 0 && c.strcmp(op "revisions") = 0 && (c.strcmp(name "skip") = 0 || c.strcmp(name "limit") = 0)
                     key := key\next
                     continue
-                if: Settings\role = 0 && MixWire.readQuery\matches(op) && (c.strcmp(name "atByte") = 0 || c.strcmp(name "around") = 0 || c.strcmp(name "radius") = 0 || c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "since") = 0)
+                if: Settings\role = 0 && fields.MixWire\readQuery\matches(op) && (c.strcmp(name "atByte") = 0 || c.strcmp(name "around") = 0 || c.strcmp(name "radius") = 0 || c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "since") = 0)
                     key := key\next
                     continue
                 if: Settings\role = 0 && c.strcmp(name "id") != 0 && c.strcmp(name "op") != 0 && c.strcmp(name "path") != 0 && c.strcmp(name "revision") != 0
                     return: 0
                 key := key\next
-            if: c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0
+            if: c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || fields.MixWire\readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0 || c.strcmp(op "revisions") = 0 || c.strcmp(op "version") = 0
                 return: 1
             if: Settings\role = 0
                 return: 0
             if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
                 return: TreeProxy\State\rootKeys != 0
-            if: Settings\role = 2 || c.strcmp(op "receiptStatus") = 0 || c.strcmp(op "reserveReceipts") = 0
+            if: Settings\role = 2
                 return: 1
             if: c.strcmp(op "create") = 0
-                profile :@char MixWire.string\read(args "profile")
+                profile :@char fields.MixWire\string\read(args "profile")
                 return: profile != 0 && (c.strcmp(profile "text") = 0 || c.strcmp(profile "lmx") = 0)
             if: c.strcmp(op "rename") = 0 || c.strcmp(op "members") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0
                 return: 1
@@ -197,32 +199,32 @@ TreeClient:
         args :@c.cJSON
         return: @c.cJSON
         run:
-            op :@char MixWire.string\read(args "op")
-            token :@char MixWire.string\read(args "id")
+            op :@char fields.MixWire\string\read(args "op")
+            token :@char fields.MixWire\string\read(args "id")
             if: op = 0 || token = 0 || token[0] = 0 || c.strlen(token) > 32U || c.strspn(token "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") != c.strlen(token)
-                return: MixWire.error\make("invalidRequest" 0)
+                return: fields.MixWire\error\make("invalidRequest" 0)
             if: admission\check(args op) = 0
                 if: Settings\role = 0 && (c.strcmp(op "edit") = 0 || c.strcmp(op "createStock") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "grant") = 0 || c.strcmp(op "revoke") = 0)
-                    proposal :@c.cJSON MixWire.error\make("confirmationRequired" 0)
+                    proposal :@c.cJSON fields.MixWire\error\make("confirmationRequired" 0)
                     c.cJSON_AddBoolToObject(proposal "proposal" 1)
                     return: proposal
-                return: MixWire.error\make("denied" 0)
+                return: fields.MixWire\error\make("denied" 0)
             id :[33]char
             c.strcpy(@id[0] token)
             if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
-                machine :@char MixWire.string\read(args "machine")
-                if: machine = 0 || (machine[0] != 0 && MixDirectory.valid\name(machine) = 0)
-                    return: MixWire.error\make("Select a machine" 0)
+                machine :@char fields.MixWire\string\read(args "machine")
+                if: machine = 0 || (machine[0] != 0 && directory.MixDirectory\valid\name(machine) = 0)
+                    return: fields.MixWire\error\make("Select a machine" 0)
                 if: machine[0] = 0
                     machine := 0
                 return: TreeProxy.packet\send(@id[0] args machine)
-            path :@char MixWire.string\read(args "path")
-            if: path = 0 && MixWire.field\get(args "path") != 0
-                return: MixWire.error\make("badPath" 0)
+            path :@char fields.MixWire\string\read(args "path")
+            if: path = 0 && fields.MixWire\field\get(args "path") != 0
+                return: fields.MixWire\error\make("badPath" 0)
             if: path != 0 && path[0] = 0
                 c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
                 path := 0
-            sealed :int c.cJSON_IsTrue(MixWire.field\get(args "sealed"))
+            sealed :int c.cJSON_IsTrue(fields.MixWire\field\get(args "sealed"))
             result :@c.cJSON 0
             if: sealed || c.strcmp(op "history") = 0
                 # Never put the cursor, text or historical revision into
@@ -238,21 +240,21 @@ TreeClient:
                 c.cJSON_Delete(check)
             else:
                 c.cJSON_DeleteItemFromObjectCaseSensitive(args "id")
-                if: MixWire.field\get(args "cursor") != 0
+                if: fields.MixWire\field\get(args "cursor") != 0
                     c.cJSON_DeleteItemFromObjectCaseSensitive(args "path")
                     path := 0
                 result := request\viaRoot(@id[0] args)
                 c.cJSON_AddStringToObject(args "id" @id[0])
-            if: result = 0 || c.cJSON_IsTrue(MixWire.field\get(result "ok")) = 0
+            if: result = 0 || c.cJSON_IsTrue(fields.MixWire\field\get(result "ok")) = 0
                 return: result
-            if: c.cJSON_IsTrue(MixWire.field\get(result "sealed"))
+            if: c.cJSON_IsTrue(fields.MixWire\field\get(result "sealed"))
                 privateResult :@c.cJSON privateBranch\invoke(args @id[0] result)
                 c.cJSON_Delete(result)
                 return: privateResult
             if: sealed
                 c.cJSON_Delete(result)
-                return: MixWire.error\make("noRoute" 0)
-            if: MixWire.field\get(result "path") = 0 && path != 0
+                return: fields.MixWire\error\make("noRoute" 0)
+            if: fields.MixWire\field\get(result "path") = 0 && path != 0
                 c.cJSON_AddStringToObject(result "path" path)
             return: result
     # Publish a copy of the Commander's own source document as a child.
@@ -287,7 +289,7 @@ TreeClient:
             c.cJSON_Delete(args)
             if: out = 0
                 return: 5
-            ok :int c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+            ok :int c.cJSON_IsTrue(fields.MixWire\field\get(out "ok"))
             c.cJSON_Delete(out)
             if: ok = 0
                 return: 5
@@ -331,7 +333,7 @@ TreeClient:
                 if: args != 0
                     out := command\run(args)
                 else:
-                    out := MixWire.error\make("invalidRequest" 0)
+                    out := fields.MixWire\error\make("invalidRequest" 0)
                 c.cJSON_Delete(args)
                 text :@char c.cJSON_PrintUnformatted(out)
                 c.cJSON_Delete(out)
@@ -349,7 +351,7 @@ TreeClient:
             return: 0
 
 TreeOwner:
-    import: @MixDirectory
+    import: @directory.MixDirectory
     action:
         raw :@
         id :@char
@@ -357,11 +359,11 @@ TreeOwner:
         input :@char
         return: @char
         run:
-            op :@char MixWire.string\read(args "op")
+            op :@char fields.MixWire\string\read(args "op")
             if: op != 0 && (c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0)
                 result :@c.cJSON TreeShare.request\serve((cast: (@Service) raw) op args)
-                return: MixWire.local\reply(id result)
-            return: MapDocumentMessage.request\send((cast: (@Service) raw) id args input)
+                return: fields.MixWire\local\reply(id result)
+            return: wwm.MapDocumentMessage\request\send((cast: (@Service) raw) id args input)
     listener:
         return: int
         start:
@@ -381,7 +383,7 @@ TreeProxy:
         setup:
             keys :@char c.getenv("LMX_TREE_CHANNEL")
             if: keys = 0
-                return: MixDirectory.local\allowed(TreeClient\Settings\ip) && MixDirectory.valid\key(TreeClient\Settings\token)
+                return: directory.MixDirectory\local\allowed(TreeClient\Settings\ip) && directory.MixDirectory\valid\key(TreeClient\Settings\token)
             if: c.getenv("LMX_WWM_LOCAL") != 0
                 return: 0
             State\rootKeys := MixPins.session\open(keys 0)
@@ -397,16 +399,16 @@ TreeProxy:
             if: target != 0
                 inner := MixPins.destination\open(c.getenv("LMX_TREE_CHANNEL") target)
                 if: inner = 0
-                    return: MixWire.error\make("untrustedOwner" 0)
+                    return: fields.MixWire\error\make("untrustedOwner" 0)
                 outer := State\rootKeys
-            data :@char MixWire.packet\render(id args 1)
+            data :@char fields.MixWire\packet\render(id args 1)
             response :@char MixLink.exchange\call(inner outer target TreeClient\Settings\ip TreeClient\Settings\port data)
             if: outer != 0
                 c.sodium_free(inner)
             if: data != 0
                 c.sodium_memzero(data c.strlen(data))
                 c.free(data)
-            body :@char MixWire.correlation\check(response id)
+            body :@char fields.MixWire\correlation\check(response id)
             if: body = 0
                 return: 0
             result :@c.cJSON TreeClient.unpack\read(body)
@@ -440,13 +442,13 @@ TreeProxy:
         field :@char
         return: @c.cJSON
         send:
-            if: MixDirectory.valid\name(target) = 0
-                return: MixWire.error\make("noRoute" 0)
+            if: directory.MixDirectory\valid\name(target) = 0
+                return: fields.MixWire\error\make("noRoute" 0)
             copy :@c.cJSON c.cJSON_Duplicate(args 1)
             if: copy = 0
                 return: 0
             if: field != 0
-                key :@char MixWire.string\read(args field)
+                key :@char fields.MixWire\string\read(args field)
                 slash :@char c.strchr(key '/')
                 c.cJSON_DeleteItemFromObjectCaseSensitive(copy field)
                 c.cJSON_AddStringToObject(copy field slash + 1U)
@@ -454,15 +456,15 @@ TreeProxy:
                 n :size_t c.strlen(mount)
                 if: n = 0U || c.strncmp(path mount n) != 0 || (path[n] != 0 && path[n] != '.')
                     c.cJSON_Delete(copy)
-                    return: MixWire.error\make("noRoute" 0)
+                    return: fields.MixWire\error\make("noRoute" 0)
                 c.cJSON_DeleteItemFromObjectCaseSensitive(copy "path")
                 if: path[n] != 0
                     c.cJSON_AddStringToObject(copy "path" path + n + 1U)
             result :@c.cJSON packet\send(id copy target)
             c.cJSON_Delete(copy)
-            if: result = 0 || c.cJSON_IsTrue(MixWire.field\get(result "ok")) = 0
+            if: result = 0 || c.cJSON_IsTrue(fields.MixWire\field\get(result "ok")) = 0
                 return: result
-            local :@char MixWire.string\read(result "cursor")
+            local :@char fields.MixWire\string\read(result "cursor")
             if: local != 0
                 name :[1200]char
                 c.snprintf(@name[0] 1200U "%s/%s" target local)
@@ -470,19 +472,19 @@ TreeProxy:
                 c.cJSON_AddStringToObject(result "cursor" @name[0])
             # A direct encrypted request uses paths local to the remote
             # owner. Return the root's spelling for every listed document.
-            docs :@c.cJSON MixWire.field\get(result "documents")
+            docs :@c.cJSON fields.MixWire\field\get(result "documents")
             if: mount != 0 && c.cJSON_IsArray(docs)
                 row :@c.cJSON docs\child
                 while: row != 0
-                    part :@char MixWire.string\read(row "path")
+                    part :@char fields.MixWire\string\read(row "path")
                     combined :[8200]char
                     if: part = 0 || part[0] = 0 || c.strspn(part "0123456789.") != c.strlen(part) || c.snprintf(@combined[0] 8200U "%s.%s" mount part) > 8192
                         c.cJSON_Delete(result)
-                        return: MixWire.error\make("badPath" 0)
+                        return: fields.MixWire\error\make("badPath" 0)
                     c.cJSON_DeleteItemFromObjectCaseSensitive(row "path")
                     c.cJSON_AddStringToObject(row "path" @combined[0])
                     row := row\next
-            relative :@char MixWire.string\read(result "path")
+            relative :@char fields.MixWire\string\read(result "path")
             if: mount != 0 && relative != 0
                 full :[8200]char
                 length :int c.snprintf(@full[0] 8200U "%s" mount)
@@ -497,31 +499,31 @@ TreeProxy:
         args :@c.cJSON
         return: @c.cJSON
         send:
-            op :@char MixWire.string\read(args "op")
-            path :@char MixWire.string\read(args "path")
+            op :@char fields.MixWire\string\read(args "op")
+            path :@char fields.MixWire\string\read(args "path")
             field :@char "cursor"
-            cursor :@char MixWire.string\read(args field)
+            cursor :@char fields.MixWire\string\read(args field)
             if: cursor = 0
                 field := "from"
-                cursor := MixWire.string\read(args field)
+                cursor := fields.MixWire\string\read(args field)
             if: cursor != 0
                 slash :@char c.strchr(cursor '/')
                 if: slash = 0 || c.strcmp(cursor "secure/") = 0
                     return: packet\send(id args 0)
                 name :@char c.strndup(cursor (cast: (size_t) (slash - cursor)))
-                if: MixDirectory.valid\name(name) = 0
+                if: directory.MixDirectory\valid\name(name) = 0
                     c.free(name)
-                    return: MixWire.error\make("unknownCursor" 0)
+                    return: fields.MixWire\error\make("unknownCursor" 0)
                 info :@c.cJSON 0
                 prefix :@char 0
                 if: c.strcmp(op "address") = 0 || c.strcmp(op "snapshot") = 0
                     info := resolve\get(id 0 name)
-                    prefix := MixWire.string\read(info "path")
-                    owner :@char MixWire.string\read(info "target")
+                    prefix := fields.MixWire\string\read(info "path")
+                    owner :@char fields.MixWire\string\read(info "target")
                     if: prefix = 0 || owner = 0 || c.strcmp(owner name) != 0
                         c.free(name)
                         c.cJSON_Delete(info)
-                        return: MixWire.error\make("noRoute" 0)
+                        return: fields.MixWire\error\make("noRoute" 0)
                 answer :@c.cJSON mounted\send(id args name prefix path field)
                 c.cJSON_Delete(info)
                 c.free(name)
@@ -531,21 +533,21 @@ TreeProxy:
             # Bind new contents to an explicit parent cursor. A lookup
             # alone must not choose the recipient of a new document.
             if: c.strcmp(op "create") = 0
-                return: MixWire.error\make("useParentCursor" 0)
+                return: fields.MixWire\error\make("useParentCursor" 0)
             hint :@c.cJSON resolve\get(id path 0)
-            if: hint = 0 || c.cJSON_IsTrue(MixWire.field\get(hint "ok")) = 0 || c.cJSON_IsTrue(MixWire.field\get(hint "sealed"))
+            if: hint = 0 || c.cJSON_IsTrue(fields.MixWire\field\get(hint "ok")) = 0 || c.cJSON_IsTrue(fields.MixWire\field\get(hint "sealed"))
                 return: hint
-            target :@char MixWire.string\read(hint "target")
-            mount :@char MixWire.string\read(hint "path")
+            target :@char fields.MixWire\string\read(hint "target")
+            mount :@char fields.MixWire\string\read(hint "path")
             result :@c.cJSON 0
             if: target = 0
                 if: c.strcmp(op "createOrder") = 0 || c.strcmp(op "createStock") = 0
-                    result := MixWire.error\make("noRoute" 0)
+                    result := fields.MixWire\error\make("noRoute" 0)
                 else:
                     result := packet\send(id args 0)
             else:
                 if: mount = 0 || (c.strcmp(op "createOrder") = 0 && c.strcmp(target "orders") != 0) || (c.strcmp(op "createStock") = 0 && c.strcmp(target "stock") != 0)
-                    result := MixWire.error\make("noRoute" 0)
+                    result := fields.MixWire\error\make("noRoute" 0)
                 else:
                     result := mounted\send(id args target mount path 0)
             c.cJSON_Delete(hint)

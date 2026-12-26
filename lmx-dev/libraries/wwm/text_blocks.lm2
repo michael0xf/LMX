@@ -2,18 +2,27 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
 include: "<port_wwm_bytes.h>"
+include: "fields.lm2"
+include: "fragments.lm2"
+include: "history.lm2"
+include: "inverse.lm2"
+include: "presence.lm2"
+include: "store.lm2"
+include: "text_bulk.lm2"
+include: "text_flow.lm2"
+include: "versions.lm2"
 
 # A large plain text has one logical page and many physical blocks. The
 # block length precedes its UTF-8 payload so skipping a block does not read
 # any of the text. A split never adds a newline or converts CRLF to LF.
 MixBlocks:
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     owner:
         doc :@Doc
         return: @c.cJSON
         locate:
-            return: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            return: fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
     item:
         text :@char
         bytes :int
@@ -57,7 +66,7 @@ MixBlocks:
                 return: blocks
             source :[32769]char
             starts :[4097]int
-            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            n :int text_flow.MixTextFlow\source\load(doc @source[0] @starts[0])
             if: n < 0
                 return: 0
             blocks := c.cJSON_CreateArray()
@@ -161,7 +170,7 @@ MixBlocks:
         pos :int
         return: @c.cJSON
         make:
-            out :@c.cJSON MixReader.reply\make(doc\revision)
+            out :@c.cJSON fragments.MixReader\reply\make(doc\revision)
             window\fill(owner\locate(doc) pos 4096 out 1)
             return: out
     fragment:
@@ -172,40 +181,40 @@ MixBlocks:
         blocks :@c.cJSON
         return: @c.cJSON
         read:
-            a :int MixWire.number\read(args "beginByte" -1)
-            b :int MixWire.number\read(args "endByte" -1)
-            pos :int MixWire.number\read(args "atByte" -1)
-            who :@char MixWire.string\read(args "around")
+            a :int fields.MixWire\number\read(args "beginByte" -1)
+            b :int fields.MixWire\number\read(args "endByte" -1)
+            pos :int fields.MixWire\number\read(args "atByte" -1)
+            who :@char fields.MixWire\string\read(args "around")
             if: who != 0
-                pos := MixReader.point\find(doc who)
+                pos := fragments.MixReader\point\find(doc who)
                 if: pos < 0
-                    return: MixWire.error\make("unknownCursor" doc\revision)
+                    return: fields.MixWire\error\make("unknownCursor" doc\revision)
             else:
                 if: pos < 0 && a < 0 && b < 0 && h != 0
                     pos := h\caret
             out :@c.cJSON 0
             if: pos >= 0
-                radius :int MixWire.number\read(args "radius" 128)
+                radius :int fields.MixWire\number\read(args "radius" 128)
                 if: radius < 0 || radius > 4096
-                    return: MixWire.error\make("badRange" doc\revision)
-                out := MixReader.reply\make(doc\revision)
+                    return: fields.MixWire\error\make("badRange" doc\revision)
+                out := fragments.MixReader\reply\make(doc\revision)
                 window\fill(blocks pos radius out 0)
-                a := MixWire.number\read(out "beginByte" 0)
+                a := fields.MixWire\number\read(out "beginByte" 0)
             else:
                 if: a < 0 || b < a || boundary\valid(blocks a) = 0 || boundary\valid(blocks b) = 0
-                    return: MixWire.error\make("badPosition" doc\revision)
+                    return: fields.MixWire\error\make("badPosition" doc\revision)
                 if: b - a > 8198
-                    return: MixWire.error\make("limit" doc\revision)
+                    return: fields.MixWire\error\make("limit" doc\revision)
                 part :[8199]char
                 if: slice\read(blocks a b @part[0]) = 0
-                    return: MixWire.error\make("badPosition" doc\revision)
-                out := MixReader.reply\make(doc\revision)
+                    return: fields.MixWire\error\make("badPosition" doc\revision)
+                out := fragments.MixReader\reply\make(doc\revision)
                 c.cJSON_AddStringToObject(out "text" @part[0])
                 c.cJSON_AddNumberToObject(out "bytes" size\get(blocks))
                 c.cJSON_AddNumberToObject(out "beginByte" a)
                 c.cJSON_AddNumberToObject(out "endByte" b)
             if: h = 0
-                MixReaders.touch\update(doc peer a)
+                presence.MixReaders\touch\update(doc peer a)
             return: out
     # The splice touches only the blocks intersecting the two endpoints
     # and blocks removed in full. It never shifts the untouched suffix.
@@ -282,11 +291,11 @@ MixBlocks:
         row :@c.cJSON
         return: int
         row:
-            before :@char MixWire.string\read(row "before")
-            after :@char MixWire.string\read(row "after")
-            removed :int MixEdits.bytes\count(row "before")
-            added :int MixEdits.bytes\count(row "after")
-            starts :@c.cJSON MixWire.field\get(row "matches")
+            before :@char fields.MixWire\string\read(row "before")
+            after :@char fields.MixWire\string\read(row "after")
+            removed :int inverse.MixEdits\bytes\count(row "before")
+            added :int inverse.MixEdits\bytes\count(row "after")
+            starts :@c.cJSON fields.MixWire\field\get(row "matches")
             i :int c.cJSON_GetArraySize(starts)
             if: i = 0
                 return: -1
@@ -308,12 +317,12 @@ MixBlocks:
         row :@c.cJSON
         return: int
         row:
-            before :@char MixWire.string\read(row "before")
-            removed :int MixEdits.bytes\count(row "before")
-            added :int MixEdits.bytes\count(row "after")
-            starts :@c.cJSON MixWire.field\get(row "matches")
+            before :@char fields.MixWire\string\read(row "before")
+            removed :int inverse.MixEdits\bytes\count(row "before")
+            added :int inverse.MixEdits\bytes\count(row "after")
+            starts :@c.cJSON fields.MixWire\field\get(row "matches")
             if: starts = 0
-                a :int MixWire.number\read(row "beginByte" -1)
+                a :int fields.MixWire\number\read(row "beginByte" -1)
                 return: splice\write(blocks a a + added before)
             i :int c.cJSON_GetArraySize(starts)
             if: i = 0
@@ -333,7 +342,7 @@ MixBlocks:
         revision :int
         return: @c.cJSON
         copy:
-            if: revision < 0 || revision > doc\revision || doc\revision - revision > MixHistory.count\all(doc)
+            if: revision < 0 || revision > doc\revision || doc\revision - revision > history.MixHistory\count\all(doc)
                 return: 0
             # Immutable payloads are shared for the duration of this turn.
             # Rewinding replaces whole nodes, never the referenced children.
@@ -347,16 +356,16 @@ MixBlocks:
             if: result = 0 || revision = doc\revision
                 return: result
             part :@c.cJSON 0
-            row :@c.cJSON MixHistory.cursor\seek(doc (cast: (@@) @part) 0)
+            row :@c.cJSON history.MixHistory\cursor\seek(doc (cast: (@@) @part) 0)
             current :int doc\revision
             while: current > revision
-                if: row = 0 || MixWire.number\read(row "revision" -1) != current || rewind\row(result row) = 0
+                if: row = 0 || fields.MixWire\number\read(row "revision" -1) != current || rewind\row(result row) = 0
                     c.cJSON_Delete(result)
                     result := 0
                     break
                 current -= 1
                 if: current > revision
-                    row := MixHistory.advance\prior(doc (cast: (@@) @part) row)
+                    row := history.MixHistory\advance\prior(doc (cast: (@@) @part) row)
             c.cJSON_Delete(part)
             return: result
     # Find the common prefix or suffix without flattening either version.
@@ -418,8 +427,8 @@ MixBlocks:
             text :@char (cast: (@char) c.malloc((cast: (size_t) (m - suffix - a + 1))))
             if: text = 0 || slice\read(prior a m - suffix text) = 0
                 c.free(text)
-                return: MixWire.error\make("limit" doc\revision)
-            out :@c.cJSON MixBulk.change\apply(doc peer peer "restore" a n - suffix text 0)
+                return: fields.MixWire\error\make("limit" doc\revision)
+            out :@c.cJSON text_bulk.MixBulk\change\apply(doc peer peer "restore" a n - suffix text 0)
             c.free(text)
             return: out
     version:
@@ -429,23 +438,23 @@ MixBlocks:
         args :@c.cJSON
         return: @c.cJSON
         read:
-            rev :int MixWire.number\read(args "revision" -1)
-            if: c.strcmp(op "restore") = 0 && MixWire.number\read(args "baseRevision" -1) != doc\revision
-                return: MixWire.error\make("staleRevision" doc\revision)
+            rev :int fields.MixWire\number\read(args "revision" -1)
+            if: c.strcmp(op "restore") = 0 && fields.MixWire\number\read(args "baseRevision" -1) != doc\revision
+                return: fields.MixWire\error\make("staleRevision" doc\revision)
             blocks :@c.cJSON owner\locate(doc)
             prior :@c.cJSON past\copy(doc blocks rev)
             if: prior = 0
-                return: MixWire.error\make("unknownRevision" doc\revision)
+                return: fields.MixWire\error\make("unknownRevision" doc\revision)
             out :@c.cJSON 0
             if: c.strcmp(op "version") = 0
                 part :@c.cJSON 0
                 row :@c.cJSON 0
-                if: MixHistory.count\all(doc) > doc\revision - rev
-                    row := MixHistory.cursor\seek(doc (cast: (@@) @part) doc\revision - rev)
-                out := MixReader.reply\make(rev)
-                MixVersions.describe\add(row out)
+                if: history.MixHistory\count\all(doc) > doc\revision - rev
+                    row := history.MixHistory\cursor\seek(doc (cast: (@@) @part) doc\revision - rev)
+                out := fragments.MixReader\reply\make(rev)
+                versions.MixVersions\describe\add(row out)
                 c.cJSON_DeleteItemFromObjectCaseSensitive(out "beginByte")
-                window\fill(prior MixWire.number\read(args "atByte" 0) 4096 out 0)
+                window\fill(prior fields.MixWire\number\read(args "atByte" 0) 4096 out 0)
                 c.cJSON_AddBoolToObject(out "large" 1)
                 c.cJSON_Delete(part)
             else:

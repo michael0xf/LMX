@@ -2,12 +2,19 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<time.h>"
 include: "<cJSON.h>"
+include: "fields.lm2"
+include: "offers.lm2"
+include: "persistence.lm2"
+include: "roles.lm2"
+include: "store.lm2"
+include: "text_blocks.lm2"
+include: "text_flow.lm2"
 
 # Only the document owner observes presence. A caret is a byte boundary in
 # the text view. Heartbeats never move a durable page handle or take an id.
 MixPresence:
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     clock:
         return: int
         now:
@@ -54,60 +61,60 @@ MixPresence:
         return: @c.cJSON
         read:
             if: h = 0 || doc\textPages = 0
-                return: MixWire.error\make("unknownCursor" 0)
-            rev :int MixWire.number\read(args "baseRevision" -1)
+                return: fields.MixWire\error\make("unknownCursor" 0)
+            rev :int fields.MixWire\number\read(args "baseRevision" -1)
             now :int clock\now()
-            left :int c.cJSON_IsTrue(MixWire.field\get(args "leave"))
+            left :int c.cJSON_IsTrue(fields.MixWire\field\get(args "leave"))
             out :@c.cJSON 0
             if: rev = doc\revision || left
-                caret :int MixWire.number\read(args "caret" h\caret)
+                caret :int fields.MixWire\number\read(args "caret" h\caret)
                 if: left = 0 && caret != h\caret
                     source :[32769]char
                     starts :[4097]int
-                    blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                    blocks :@c.cJSON fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
                     valid :int 0
                     if: blocks != 0
-                        valid := MixBlocks.boundary\valid(blocks caret)
+                        valid := text_blocks.MixBlocks\boundary\valid(blocks caret)
                     else:
-                        valid := MixTextFlow.source\load(doc @source[0] @starts[0]) >= 0 && MixTextFlow.boundary\valid(@source[0] caret)
+                        valid := text_flow.MixTextFlow\source\load(doc @source[0] @starts[0]) >= 0 && text_flow.MixTextFlow\boundary\valid(@source[0] caret)
                     if: valid = 0
-                        return: MixWire.error\make("badPosition" doc\revision)
+                        return: fields.MixWire\error\make("badPosition" doc\revision)
                     h\caret := caret
                 out := c.cJSON_CreateObject()
                 c.cJSON_AddBoolToObject(out "ok" 1)
                 c.cJSON_AddNumberToObject(out "revision" doc\revision)
             else:
-                if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
-                    out := MixBlocks.snapshot\make(doc h\caret)
+                if: fields.MixWire\field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
+                    out := text_blocks.MixBlocks\snapshot\make(doc h\caret)
                 else:
-                    out := MixStore.book\snapshot(doc)
+                    out := store.MixStore\book\snapshot(doc)
             h\seen := now
             if: left
                 h\seen := 0
-            authorName :@char MixWire.string\read(document\meta(doc) "author")
+            authorName :@char fields.MixWire\string\read(document\meta(doc) "author")
             if: authorName = 0
                 authorName := ""
             c.cJSON_AddStringToObject(out "lastAuthor" authorName)
             c.cJSON_AddNumberToObject(out "caret" h\caret)
-            mask :int MixAccess.ticket\mask(doc h\peer)
+            mask :int roles.MixAccess\ticket\mask(doc h\peer)
             c.cJSON_AddNumberToObject(out "mask" mask)
             if: (mask & 2) != 0
-                MixOffers.preview\show(doc out)
+                offers.MixOffers\preview\show(doc out)
             people :@c.cJSON c.cJSON_AddArrayToObject(out "people")
             since :int now - clock\ttl()
-            p :@Handle MixData\State\handles
+            p :@Handle store.MixData\State\handles
             while: p != 0
-                if: active\test(doc p since) && (MixAccess.ticket\mask(doc p\peer) & 1) != 0
+                if: active\test(doc p since) && (roles.MixAccess\ticket\mask(doc p\peer) & 1) != 0
                     row :@c.cJSON c.cJSON_CreateObject()
                     c.cJSON_AddStringToObject(row "name" display\name(p\peer))
                     c.cJSON_AddNumberToObject(row "caret" p\caret)
                     if: mask = 15
                         c.cJSON_AddStringToObject(row "subject" p\peer)
                     c.cJSON_AddBoolToObject(row "self" p = h)
-                    c.cJSON_AddNumberToObject(row "mask" MixAccess.ticket\mask(doc p\peer))
+                    c.cJSON_AddNumberToObject(row "mask" roles.MixAccess\ticket\mask(doc p\peer))
                     c.cJSON_AddItemToArray(people row)
                 p := p\older
-            MixReaders.extras\add(doc h since mask people out)
+            MixReaders\extras\add(doc h since mask people out)
             return: out
 
 # A path-based text client has no page handle. Keep its last observed
@@ -115,28 +122,28 @@ MixPresence:
 # interval as a panel caret. It never holds a document open by itself.
 MixReaders:
     import: @MapTypes
-    import: @MixData
+    import: @store.MixData
     touch:
         doc :@Doc
         peer :@char
         caret :int
         return: int
         update:
-            if: MixJournal\State\replay
+            if: persistence.MixJournal\State\replay
                 return: 0
             if: doc\readers = 0
                 doc\readers := (cast: (@) c.cJSON_CreateObject())
             readers :@c.cJSON (cast: (@c.cJSON) doc\readers)
-            old :@c.cJSON MixWire.field\get(readers peer)
+            old :@c.cJSON fields.MixWire\field\get(readers peer)
             if: caret < 0
-                caret := MixWire.number\read(old "caret" 0)
+                caret := fields.MixWire\number\read(old "caret" 0)
             c.cJSON_DeleteItemFromObjectCaseSensitive(readers peer)
-            now :int MixPresence.clock\now()
-            since :int now - MixPresence.clock\ttl()
+            now :int MixPresence\clock\now()
+            since :int now - MixPresence\clock\ttl()
             item :@c.cJSON readers\child
             while: item != 0
                 next :@c.cJSON item\next
-                if: MixWire.number\read(item "seen" 0) <= since
+                if: fields.MixWire\number\read(item "seen" 0) <= since
                     c.cJSON_DeleteItemFromObjectCaseSensitive(readers item\string)
                 item := next
             if: c.cJSON_GetArraySize(readers) < 128
@@ -154,9 +161,9 @@ MixReaders:
             if: data != 0
                 row :@c.cJSON data\child
                 while: row != 0
-                    old :int MixWire.number\read(row "caret" 0)
+                    old :int fields.MixWire\number\read(row "caret" 0)
                     c.cJSON_DeleteItemFromObjectCaseSensitive(row "caret")
-                    c.cJSON_AddNumberToObject(row "caret" MixTextFlow.shift\map(old a b added 1))
+                    c.cJSON_AddNumberToObject(row "caret" text_flow.MixTextFlow\shift\map(old a b added 1))
                     row := row\next
     panel:
         doc :@Doc
@@ -164,9 +171,9 @@ MixReaders:
         since :int
         return: int
         open:
-            h :@Handle MixData\State\handles
+            h :@Handle store.MixData\State\handles
             while: h != 0
-                if: MixPresence.active\test(doc h since) && c.strcmp(name h\peer) = 0
+                if: MixPresence\active\test(doc h since) && c.strcmp(name h\peer) = 0
                     return: 1
                 h := h\older
             return: 0
@@ -178,26 +185,26 @@ MixReaders:
         people :@c.cJSON
         out :@c.cJSON
         add:
-            list :@c.cJSON MixOffers.list\get(doc)
+            list :@c.cJSON offers.MixOffers\list\get(doc)
             offer :@c.cJSON list\child
             own :@c.cJSON c.cJSON_AddArrayToObject(out "myProposals")
             while: offer != 0
-                if: c.strcmp(viewer\peer MixWire.string\read(offer "peer")) = 0
-                    c.cJSON_AddItemToArray(own c.cJSON_CreateNumber(MixWire.number\read(offer "proposalId" 0)))
+                if: c.strcmp(viewer\peer fields.MixWire\string\read(offer "peer")) = 0
+                    c.cJSON_AddItemToArray(own c.cJSON_CreateNumber(fields.MixWire\number\read(offer "proposalId" 0)))
                 offer := offer\next
             data :@c.cJSON (cast: (@c.cJSON) doc\readers)
             if: data != 0
                 item :@c.cJSON data\child
                 while: item != 0
                     peer :@char item\string
-                    rights :int MixAccess.ticket\mask(doc peer)
-                    if: rights > 0 && MixWire.number\read(item "seen" 0) > since && panel\open(doc peer since) = 0
+                    rights :int roles.MixAccess\ticket\mask(doc peer)
+                    if: rights > 0 && fields.MixWire\number\read(item "seen" 0) > since && panel\open(doc peer since) = 0
                         row :@c.cJSON c.cJSON_CreateObject()
-                        c.cJSON_AddStringToObject(row "name" MixPresence.display\name(peer))
+                        c.cJSON_AddStringToObject(row "name" MixPresence\display\name(peer))
                         if: mask = 15
                             c.cJSON_AddStringToObject(row "subject" peer)
                         c.cJSON_AddBoolToObject(row "self" 0)
                         c.cJSON_AddNumberToObject(row "mask" rights)
-                        c.cJSON_AddNumberToObject(row "caret" MixWire.number\read(item "caret" 0))
+                        c.cJSON_AddNumberToObject(row "caret" fields.MixWire\number\read(item "caret" 0))
                         c.cJSON_AddItemToArray(people row)
                     item := item\next

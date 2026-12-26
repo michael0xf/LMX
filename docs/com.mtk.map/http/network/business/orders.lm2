@@ -1,6 +1,7 @@
 include: "<stdio.h>"
 include: "<string.h>"
 include: "<cJSON.h>"
+include: "fields.lm2"
 
 # Only the generated store binds an Order for insertion. This view never
 # receives a database name, a field name or a SQL fragment from the caller.
@@ -23,9 +24,9 @@ BusinessModel:
         args :@c.cJSON
         return: int
         insert:
-            key :@char MixWire.string\read(args "number")
-            sku :@char MixWire.string\read(args "sku")
-            n :int MixWire.number\read(args "qty" -1)
+            key :@char fields.MixWire\string\read(args "number")
+            sku :@char fields.MixWire\string\read(args "sku")
+            n :int fields.MixWire\number\read(args "qty" -1)
             if: n < 1 || n > 9999
                 return: -2
             codes :@char "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"

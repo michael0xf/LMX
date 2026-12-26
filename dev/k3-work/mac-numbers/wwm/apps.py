@@ -64,14 +64,18 @@ joined() {
     done
 }
 '''
-edit("docs/com.mtk.map/http/network/win/build.sh", [(
+# the panel and agent clients of both hosts join parts of wwm into one folder (kernel 222: client.sh holds what win/build.sh had)
+edit("docs/com.mtk.map/http/network/client.sh", [(
     '''cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
 ''', '''cp "$lib/crypto/crypto.lm2" "$out/src/crypto/"
 ''' + JOIN + '''joined "$modules/"*.lm2
 ''')])
 edit("docs/com.mtk.map/http/network/win/owners.sh", [(
     '''    modules=$(cd "$src" && for file in *.lm2; do [ "$file" = program.lm2 ] || echo "$file"; done)
-''', JOIN + '''    joined "$src/"*.lm2
+''', JOIN + r'''    # in this flat form wwm.lm2 is one module: its roots but MapDocumentMessage stand under the root `wwm` again, the post paths with them
+    awk 'done != 1 && seen && /^(import|post|remote|start):/ { print "wwm:"; done = 1 } /^MapDocumentMessage:$/ { seen = 1 } done { print (length($0) ? "    " $0 : $0); next } { print }' "$src/wwm.lm2" |
+        sed -e 's/me\\wwm\\MapDocumentMessage/me\\MapDocumentMessage/' -e 's/ wwm\\MapDocumentMessage\\answer/ MapDocumentMessage\\answer/' >"$src/wwm.joined" && mv "$src/wwm.joined" "$src/wwm.lm2" || exit 2
+    joined "$src/"*.lm2
     modules=$(cd "$src" && for file in *.lm2; do [ "$file" = program.lm2 ] || echo "$file"; done)
 ''')])
 

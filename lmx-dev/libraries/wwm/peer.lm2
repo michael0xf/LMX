@@ -8,6 +8,7 @@ include: "<port_wwm_connect.h>"
 include: "<sys/socket.h>"
 include: "<sys/select.h>"
 include: "<llhttp.h>"
+include: "directory.lm2"
 
 # After a connection is established, sending and receiving share one
 # deadline even if the other end sends only one byte at a time.
@@ -64,9 +65,9 @@ MixPeer:
         all:
             offset :size_t 0U
             while: offset < size
-                if: MixPeer.ready\wait(fd 1 deadline) = 0
+                if: MixPeer\ready\wait(fd 1 deadline) = 0
                     return: 0
-                sent :longlong (cast: (longlong) c.send(fd, bytes + offset, size - offset, MixPeer.flags\send()))
+                sent :longlong (cast: (longlong) c.send(fd, bytes + offset, size - offset, MixPeer\flags\send()))
                 if: sent < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
                     continue
                 if: sent <= 0LL
@@ -79,7 +80,7 @@ MixPeer:
         body :@char
         return: @char
         send:
-            return: MixPeer.remote\send("127.0.0.1" port token body)
+            return: MixPeer\remote\send("127.0.0.1" port token body)
     remote:
         ip :@char
         port :int
@@ -87,9 +88,9 @@ MixPeer:
         body :@char
         return: @char
         send:
-            if: ip = 0 || MixDirectory.local\allowed(ip) = 0
+            if: ip = 0 || directory.MixDirectory\local\allowed(ip) = 0
                 return: 0
-            return: MixPeer.transport\send(ip port token body)
+            return: MixPeer\transport\send(ip port token body)
     transport:
         ip :@char
         port :int
@@ -109,7 +110,7 @@ MixPeer:
             if: kind = 6
                 opening := "["
                 closing := "]"
-            if: c.strcmp(token "v1") != 0 && (MixDirectory.local\allowed(ip) = 0 || MixDirectory.valid\key(token) = 0)
+            if: c.strcmp(token "v1") != 0 && (directory.MixDirectory\local\allowed(ip) = 0 || directory.MixDirectory\valid\key(token) = 0)
                 return: 0
             n :size_t c.strlen(body)
             if: n = 0U || n > 131072U
@@ -126,8 +127,8 @@ MixPeer:
             result :@char 0
             if: now != 0U
                 deadline :uint64_t now + 5000U
-                if: MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
-                    result := MixPeer.reply\read(fd deadline)
+                if: MixPeer\write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer\write\all(fd deadline body n)
+                    result := MixPeer\reply\read(fd deadline)
             c.close(fd)
             return: result
     # llhttp validates the entire frame. Accept a single HTTP/1.1 200 with
@@ -180,7 +181,7 @@ MixPeer:
             size :size_t 0U
             limit :size_t 4210688U
             while: size < limit
-                if: MixPeer.ready\wait(fd 0 deadline) = 0
+                if: MixPeer\ready\wait(fd 0 deadline) = 0
                     return: 0
                 got :longlong (cast: (longlong) c.recv(fd, packet + size, limit - size, 0))
                 if: got < 0LL && (c.errno = c.EINTR || c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK)
@@ -197,7 +198,7 @@ MixPeer:
                 if: rc != c.HPE_PAUSED || c.llhttp_get_error_pos(@parser) != packet + size
                     return: 0
                 packet[size] := 0
-                return: MixPeer.content\copy(packet)
+                return: MixPeer\content\copy(packet)
             return: 0
     reply:
         fd :int
@@ -208,6 +209,6 @@ MixPeer:
             packet :@char (cast: (@char) c.malloc(4210689U))
             if: packet = 0
                 return: 0
-            body :@char MixPeer.response\read(fd deadline packet)
+            body :@char MixPeer\response\read(fd deadline packet)
             c.free(packet)
             return: body

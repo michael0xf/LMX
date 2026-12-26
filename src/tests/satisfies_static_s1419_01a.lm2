@@ -1,0 +1,69 @@
+# satisfies, the book program s1419/01a (dev/k3-work/astra-web/books/s1419/01a.lm2): module Sat141901a.
+# run gives what its Probe\run gives; check is 0 where run gives the expected value (books/STATEMENTS.tsv: 1)
+# and the interpreter gives it too (own_expected, from calls214's c_nested_call.lm2). mac-haiku, 25 December 2026, for mac.
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+Sat141901aModel:
+    x :int 0
+    y :int 0
+Sat141901aSample:
+    extra :int 27
+    x :int 6
+Sat141901aUse:
+    item :@Sat141901aModel
+    return: int
+    read:
+        return: item\x
+Sat141901a:
+    import: @layout
+    own_expected:
+        group_name :@char
+        method_name :@char
+        expected :ulonglong
+        return: int
+        # 1 where the interpreter gives the expected known value of the method of the program's own graph
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value
+            if: arena\turn_ended != 0
+                flow := Interpreter\flows\ended
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            # a value with a sign is not the expected one, whatever its magnitude
+            if: right != 0 && value\negative != 0
+                right := 0
+                Platform\text\line("the value is negative")
+            if: right = 0
+                if: flow = Interpreter\flows\ended
+                    Platform\text\line("ended")
+                if: rule != 0
+                    Platform\text\line(rule)
+                if: rule = 0 && flow != Interpreter\flows\ended && value\negative = 0
+                    c.printf("no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\n" flow value\state value\magnitude expected)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        return: satisfies(@Sat141901aSample, @Sat141901aModel, @(Sat141901aUse\read))
+    check:
+        if: Sat141901a\run() != 1
+            return: 1
+        if: Sat141901a\own_expected\gives("Sat141901a" "run" 1ULL) = 0
+            return: 101
+        return: 0
+end: Sat141901a

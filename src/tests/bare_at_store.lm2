@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# bare_at_store.lm2 (coder, 26 December 2026): the place `:@ @X` is a void pointer (LMX_semantics :1919, :2981): the address of a Structure of another TYPE is stored
+# into it later with no match asked, and it is read back; the record the graph builder makes for the written `@X` does not give the place the TYPE `@X`
+SharedValue:
+    value :int 7
+OtherValue:
+    first :int 5
+    second :int 9
+SharedPair:
+    left :@ @SharedValue
+BareStore:
+    return: int
+    run:
+        SharedPair\left := @OtherValue
+        o :@ SharedPair\left
+        s :@ @OtherValue
+        if: o != s
+            return: 1
+        return: 0
+    ---

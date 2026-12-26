@@ -1,0 +1,12 @@
+# `merge(@M ())` gives a deep copy: a write through it does not reach the model (semantics 14.3.3); shared parts stay shared
+Model:
+    x :int 5
+Holder:
+    a :@ @Model
+    b :@ @Model
+Probe:
+    return: int
+    run:
+        made :@ (merge(@Holder ()))
+        made\a\x := 7
+        return: Model\x * 100 + made\b\x

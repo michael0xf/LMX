@@ -164,6 +164,47 @@ immutable:
                         stop := stop - 1U
                     if: LowerOut\text_word_bytes_count_to_int\once(out "include: " bytes stop) != 0
                         return: 1
+                # the include lines of a root `L2:` block (explicit, among the root fields) are the file's own, as those of the root
+                b_items :@@ (cast: (@@) holder\storage)
+                b_at :size_t 0U
+                while: b_at < length(holder)
+                    b_cell :@@ (b_items + b_at)
+                    b_at := b_at + 1U
+                    if: Records\value\type_of((cast: (@byte) b_cell@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena b_cell) "L2") = 0
+                        continue
+                    b_block :@KernelLmx (cast: (@KernelLmx) b_cell@)
+                    c_items :@@ (cast: (@@) b_block\storage)
+                    c_at :size_t 0U
+                    while: c_at < length(b_block)
+                        c_cell :@@ (c_items + c_at)
+                        c_at := c_at + 1U
+                        if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena c_cell) "include") = 0
+                            continue
+                        c_whole :@KernelLmx WalkText\arena_slot_to_lmx\item(arena c_cell)
+                        if: c_whole = 0
+                            return: 2
+                        c_bytes :@char (cast: (@char) c_whole\storage)
+                        c_n :size_t length(c_whole)
+                        c_lt :size_t 0U
+                        while: c_lt < c_n && c_bytes[c_lt] != '<'
+                            c_lt := c_lt + 1U
+                        c_gt :size_t c_lt
+                        while: c_gt < c_n && c_bytes[c_gt] != '>'
+                            c_gt := c_gt + 1U
+                        if: c_lt >= c_n || c_gt >= c_n
+                            return: 2
+                        c_open :size_t c_lt
+                        while: c_open > 0U && c_bytes[c_open] != '"'
+                            c_open := c_open - 1U
+                        c_close :size_t c_gt
+                        while: c_close < c_n && c_bytes[c_close] != '"'
+                            c_close := c_close + 1U
+                        if: c_bytes[c_open] != '"' || c_close >= c_n
+                            return: 2
+                        if: LowerOut\text_word_bytes_count_to_int\once(out "include: " c_bytes + c_open c_close - c_open + 1U) != 0
+                            return: 1
                 return: 0
         ---
         text_above_out_to_int:
@@ -463,7 +504,7 @@ immutable:
                     if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
                         if: name = 0
                             return: 0
-                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue throws throw catch") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
+                        if: Printer\arena_name_word\equals(arena name "return") = 0 && (Walk\lmx_text_to_int\among(name "if else while break continue throws throw catch L2") != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0)
                             return: 0
                     at := at + 1U
                 return: 1
@@ -484,7 +525,7 @@ immutable:
                         continue
                     if: name = 0
                         return: 1
-                    if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch") != 0
+                    if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch L2") != 0
                         return: 1
                     bytes :@char (cast: (@char) name\storage)
                     i :size_t 0U

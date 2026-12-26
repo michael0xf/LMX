@@ -386,6 +386,7 @@ immutable:
                 if: arena\natives_sealed != 0
                     bound_already := arena\kernel_end
                 NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
+                NativeRows\arena\completed(arena)
                 arena\program_graph := root
                 if: doored != 0
                     if: Door\arena_to_int\opened(arena) != 0

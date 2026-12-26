@@ -1,0 +1,23 @@
+# the labels are those of the signature
+FieldCallNamed:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@ @(addition\add)
+    return: int
+    run:
+        return: Box\handler(b := 3 a := 4)
+end: FieldCallNamed

@@ -652,9 +652,26 @@ immutable:
                     if: Names\arena_slot\lookup(arena cells + at) = label
                         seen := seen + 1U
                     at := at + 1U
-                if: seen != 1U
+                if: seen != 1U && (cast: (@) Builder\arena_level_name_to_ref_lmx\only(arena structure label)) != child
                     return: 0
                 return: label
+        ---
+        state_holder_slot_child_to_int:
+            state :@WriterState
+            holder :@KernelLmx
+            slot :@@
+            child :@KernelLmx
+            return: int
+            # 1 where the name of child, a field of the Structure that is printed, leads the Builder to child from the cell at slot of holder
+            told:
+                arena :@KernelArena state\page\arena
+                root :@KernelLmx (state\forms + 0U)\node
+                word :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state root (cast: (@) child))
+                if: word = 0 || child\parent != root
+                    return: 0
+                answered :int 0
+                found :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 word @answered)
+                return: (cast: (int) (answered = 1 && found = child))
         ---
         state_holder_slot_target_mention_to_int:
             state :@WriterState
@@ -670,6 +687,12 @@ immutable:
             pathed:
                 arena :@KernelArena state\page\arena
                 root :@KernelLmx (state\forms + 0U)\node
+                # the machine address of a method in a field declared with one: the text names the method (kernel/native_rows.lm2)
+                if: Arena\arena_address\held_value(arena target) = 0 && target != 0 && mention = 0
+                    if: slot != 0 && NativeRows\arena_address_to_ref_lmx\declared(arena slot@) != 0
+                        coded_method :@KernelLmx NativeRows\arena_address_to_ref_lmx\coded(arena (cast: (@) target))
+                        if: coded_method != 0
+                            target := (cast: (@) coded_method)
                 if: Arena\arena_address\held_value(arena target) = 0
                     return: 2
                 # a pointer to what is no Structure (the characters of a string, a value's record) is written as before: the path is for a named Structure or method
@@ -750,7 +773,10 @@ immutable:
                         else:
                             # the target stands later in the printed Structure itself, which has no name in the text: from a cell standing directly in it the scope
                             # sign leads there, `@(\B)` (LMX_grammar 6.1; LMX_semantics :920); from a cell of a Structure inside it no writing is given yet
-                            if: below != 0U
+                            by_name :int 0
+                            if: below != 0U && mention = 0 && slot != 0
+                                by_name := Writer\state_holder_slot_child_to_int\told(state holder slot first)
+                            if: below != 0U && by_name = 0
                                 # said with its cell and its target (fable_pc: no writing goes «one level up»): the enclosing named Structure prints it, there the ancestor has its name
                                 if: state\saved != 0 && slot != 0
                                     from_name :@KernelLmx Names\arena_slot\lookup(arena slot)
@@ -759,7 +785,7 @@ immutable:
                                         c.fprintf(c.stderr "sys.toLmx: the cell %.*s points at %.*s, declared later, and no named Structure inside the printed one holds both: print the named Structure that holds them\n" (cast: (int) length(from_name)) (cast: (@char) from_name\storage) (cast: (int) length(to_name)) (cast: (@char) to_name\storage))
                                 return: 1
                             start := 0U
-                            ahead := 1
+                            ahead := (cast: (int) (by_name = 0))
                 # steps from the start down to the target; each name one in its Structure, and the first one hidden by no nearer level
                 index :size_t depth - 1U - start
                 parent_of :@KernelLmx root
@@ -774,7 +800,9 @@ immutable:
                     each :size_t 0U
                     while: each < length(nearer)
                         if: Names\arena_slot\lookup(arena held + each) = head && held[each] != (cast: (@) up[index])
-                            return: 1
+                            told_here :int 0
+                            if: slot = 0 || mention != 0 || Builder\arena_level_name_told_to_ref_lmx\lexical(arena holder Records\arena_list_slot_to_size_t\index(arena holder slot) 0 1 head @told_here) != up[index] || told_here != 1
+                                return: 1
                         each := each + 1U
                     nearer := nearer\parent
                 # one step is `@S`; the address of a whole path of several is `@(a\b)`, for a prefix `@` binds before `\` (html/LMX_grammar 6.1)

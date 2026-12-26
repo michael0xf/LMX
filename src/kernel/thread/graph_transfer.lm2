@@ -105,7 +105,7 @@ immutable:
                     return: sets
                 ---
             create:
-                if: scratch = 0 || source = 0 || destination = 0 || source = destination
+                if: scratch = 0 || source = 0 || destination = 0
                     return: 0
                 if: Types\arena_to_ref_KernelArena\canonical(source) != Types\arena_to_ref_KernelArena\canonical(destination)
                     return: 0

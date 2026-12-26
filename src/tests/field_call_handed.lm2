@@ -1,0 +1,27 @@
+# the pointer is an input of the calling method
+FieldCallHanded:
+    import: @layout
+    addition:
+        a :int
+        return: int
+        add:
+            return: a * 10
+    other:
+        b :int
+        return: int
+        sum:
+            return: b + 1
+    ---
+    Box:
+        n :int 5
+        f :@ @(addition\add)
+    asked:
+        given :@Box
+        k :int
+        return: int
+        of:
+            return: given\f(k)
+    return: int
+    run:
+        return: asked\of(@Box 7)
+end: FieldCallHanded

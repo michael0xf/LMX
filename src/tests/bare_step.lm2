@@ -1,0 +1,8 @@
+Source:
+    x :int 4
+    y :int 8
+Probe:
+    return: int
+    run:
+        s :@ @Source
+        return: s\x

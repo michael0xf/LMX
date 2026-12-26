@@ -12,6 +12,8 @@
    Keep all Win32 handles pointer-sized, including HPCON on 64-bit systems. */
 typedef struct {
     HANDLE process, job, input, output, console;
+    const char *io_call;
+    DWORD io_error;
 } NcWinProcess;
 static NcWinProcess nc_processes[19];
 
@@ -183,9 +185,13 @@ static int nc_win_create(int slot, const WCHAR *exe, WCHAR *line, const WCHAR *c
         TerminateProcess(p->process, 255);
         goto done;
     }
+    p->io_call = NULL;
+    p->io_error = 0;
     ok = 1;
 done:
     nc_win_drop(&pi.hThread);
+    /* ConPTY owns the input reader and output writer now. Keep the
+       opposite ends (p->input and p->output) for the session. */
     for (i = 0; i < 3; ++i) nc_win_drop(&child[i]);
     if (initialized) release(startup.attributes);
     free(startup.attributes);
@@ -262,12 +268,20 @@ static int nc_win_size(int slot, int rows, int cols) {
 static void nc_win_eof(int slot) {
     if (slot > 0 && slot <= 18) nc_win_drop(&nc_processes[slot].input);
 }
+/* Snapshot before any handle cleanup or process-status query can
+   overwrite the calling thread's Win32 error. Zero denotes a local
+   decision (already closed, EOF), never a fabricated WriteFile error. */
+static int nc_win_failure(NcWinProcess *p, const char *call, DWORD error) {
+    p->io_call = call;
+    p->io_error = error;
+    return -1;
+}
 static int nc_win_read(int slot, char *data, int count) {
     NcWinProcess *p;
     DWORD ready = 0, n = 0;
     if (slot <= 0 || slot > 18 || count <= 0) return -1;
     p = &nc_processes[slot];
-    if (!p->output) return -1;
+    if (!p->output) return nc_win_failure(p,"output closed",0);
     if (p->job && WaitForSingleObject(p->process, 0) == WAIT_OBJECT_0) {
         nc_win_drop(&p->job);
         nc_win_drop(&p->input);
@@ -279,21 +293,24 @@ static int nc_win_read(int slot, char *data, int count) {
         if (thread) {
             p->console = NULL;
             CloseHandle(thread);
-        } else return -1;
+        } else return nc_win_failure(p,"CreateThread",GetLastError());
     }
-    if (!PeekNamedPipe(p->output, NULL, 0, NULL, &ready, NULL)) return -1;
+    if (!PeekNamedPipe(p->output, NULL, 0, NULL, &ready, NULL))
+        return nc_win_failure(p,"PeekNamedPipe",GetLastError());
     if (!ready) return 0;
     if (ready > (DWORD)count) ready = count;
-    return ReadFile(p->output, data, ready, &n, NULL) && n ? (int)n : -1;
+    if (!ReadFile(p->output, data, ready, &n, NULL))
+        return nc_win_failure(p,"ReadFile",GetLastError());
+    return n ? (int)n : nc_win_failure(p,"EOF",0);
 }
 static int nc_win_write(int slot, const char *data, int count) {
     DWORD n = 0;
-    HANDLE h;
     if (slot <= 0 || slot > 18 || count <= 0) return -1;
-    h = nc_processes[slot].input;
-    if (!h) return -1;
-    if (WriteFile(h, data, (DWORD)count, &n, NULL)) return (int)n;
-    return GetLastError() == ERROR_PIPE_BUSY ? 0 : -1;
+    NcWinProcess *p = &nc_processes[slot];
+    if (!p->input) return nc_win_failure(p,"input closed",0);
+    if (WriteFile(p->input, data, (DWORD)count, &n, NULL)) return (int)n;
+    DWORD error = GetLastError();
+    return error == ERROR_PIPE_BUSY ? 0 : nc_win_failure(p,"WriteFile",error);
 }
 static int nc_win_wait(int slot, int cancel) {
     NcWinProcess *p;

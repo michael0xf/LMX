@@ -1,7 +1,9 @@
-"""POSIX. A real PTY outlives one authenticated Commander client."""
+"""A real PTY or ConPTY outlives one authenticated Commander client."""
 from pathlib import Path
 from shutil import which
 from tempfile import TemporaryDirectory
+import os
+import subprocess
 import sys
 import time
 
@@ -9,8 +11,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from check_machine import network, panel, policy
 
 
-def test(exe, base):
-    program = which('cat')
+def test(exe, base, fixture=None):
+    if os.name == 'nt' and not fixture:
+        fixture = base / 'machine_echo.exe'
+        source = Path(__file__).resolve().parents[3] / 'lmx_commander/native/tests/machine_echo.c'
+        subprocess.run([os.environ.get('CC') or 'tcc', source, '-o', fixture],
+                       check=True, timeout=60)
+    program = fixture or which('cat')
     assert program
     with network(exe, base, str(Path(program).resolve())) as (_, doc, config):
         with panel(exe, config) as ask:
@@ -19,30 +26,39 @@ def test(exe, base):
             assert not ask('termOpen', **spec)['ok']
             policy(doc, 'launch')
             opened = ask('termOpen', **spec)
+            if os.name == 'nt':
+                print('ConPTY start', {k: opened[k] for k in ('initialCode', 'initialQueryError',
+                      'win32', 'processCode', 'endReason', 'alive') if k in opened}, flush=True)
             assert opened['ok'] and opened['alive'] and not opened['input'], opened
             active = dict(name='editor', instance=opened['instance'])
             payload = b'still here\r'
             request = dict(active, rows=27, cols=93, offset=0, input=0, data=payload.hex())
-            # Ignore the reply and end the client process.
-            ask('termPoll', **request)
+            # End this client. Retry from the original position even
+            # though the owner has already acknowledged the first line.
+            sent = ask('termPoll', **request)
+            assert sent['ok'] and sent['input'] == len(payload), sent
 
         with panel(exe, config) as ask:
             resumed = ask('termOpen', name='editor', offset=0)
             assert resumed['ok'] and resumed['instance'] == active['instance'], resumed
-            assert resumed['input'] == len(payload)
+            assert resumed['input'] == len(payload), resumed
             replay = ask('termPoll', **request)
-            assert replay['input'] == len(payload)
+            assert replay['ok'] and replay['input'] == len(payload), replay
             data = b''
             for _ in range(50):
                 reply = ask('termPoll', offset=len(data), **active)
                 assert reply['ok'] and not reply['gap'] and reply['offset'] == len(data), reply
                 data += bytes.fromhex(reply['data'])
                 assert len(data) == reply['next']
-                if data.count(b'still here') >= 2:
+                if (b'reply:still here' in data if fixture else data.count(b'still here') >= 2):
                     break
+                assert reply['alive'], reply
                 time.sleep(.01)
-            # One echo from the terminal driver and one from cat.
-            assert data.count(b'still here') == 2, data
+            if fixture:
+                assert data.count(b'reply:still here') == 1, (reply, data)
+            else:
+                # One echo from the terminal driver and one from cat.
+                assert data.count(b'still here') == 2, data
             policy(doc, 'see')
             assert not ask('termPoll', offset=len(data), **active)['ok']
             policy(doc, 'launch')
@@ -58,4 +74,5 @@ if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('enable assertions')
     with TemporaryDirectory() as path:
-        test(Path(sys.argv[1]).resolve(), Path(path))
+        test(Path(sys.argv[1]).resolve(), Path(path).resolve(),
+             Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None)

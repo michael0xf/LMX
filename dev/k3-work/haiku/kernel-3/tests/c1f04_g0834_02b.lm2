@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        x :int 4
+        ptr :@int @(x + 1)
+        ptr@ := 9
+        return: x

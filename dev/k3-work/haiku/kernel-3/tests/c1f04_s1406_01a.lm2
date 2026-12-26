@@ -1,0 +1,11 @@
+Measure:
+    n :int 1
+Check:
+    item :@
+    return: int
+    positive:
+        return: item\n > 0
+Probe:
+    return: int
+    run:
+        return: Check\positive(@Measure)

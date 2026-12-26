@@ -1,0 +1,41 @@
+# admit_bare_address.lm2 (coder, 26 December 2026): the address held by a bare `@` place, a field and an element of `@@`, handed to an input that asks `@Path`: reads and writes through it reach the Structure
+BareAddress:
+    import: @layout
+    Path:
+        n :int 4
+    Holder:
+        left :@ @Path
+    frame:
+        p :@Path
+        return: int
+        seen:
+            return: p\n
+    write:
+        p :@Path
+        return: int
+        put:
+            p\n := p\n + 1
+            return: 0
+    return: int
+    run:
+        x :@ @Path
+        if: BareAddress\frame\seen(x) != 4
+            return: 1
+        BareAddress\write\put(x)
+        if: BareAddress\Path\n != 5
+            return: 2
+        BareAddress\write\put(Holder\left)
+        if: BareAddress\frame\seen(Holder\left) != 6
+            return: 3
+        all :@@ (cast: (@@) c.calloc(1U sizeof(@)))
+        all[0] := @Path
+        BareAddress\write\put(all[0])
+        v :int BareAddress\frame\seen(all[0])
+        c.free(all)
+        if: v != 7 || BareAddress\Path\n != 7
+            return: 4
+        y :@ @(BareAddress\Path)
+        if: BareAddress\frame\seen(y) != 7
+            return: 5
+        return: 0
+end: BareAddress

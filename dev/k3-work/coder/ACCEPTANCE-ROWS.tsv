@@ -103,3 +103,5 @@ root_bare_pointer	root_bare_pointer.lm2	RootBarePointer\run	0	`:@ @X` in the roo
 root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
 interpreter_root_bare	interpreter_root_bare.lm2	InterpreterRootBare\run	0	the same declarations read by the interpreter from the text
 admit_untyped_address	admit_untyped_address.lm2	AdmitUntyped\run	0	an untyped address is taken where the input asks a Model
+admit_bare_address	admit_bare_address.lm2	BareAddress\run	0	a bare `@` address handed to `@Path`: local, field, element of `@@`; read and write through it
+bare_path_value	bare_path_value.lm2	BarePathValue\run	refused:11 a named block that has no value stands where a value is due; for the address of a Structure write @(path)	a path to a Structure of data is no value

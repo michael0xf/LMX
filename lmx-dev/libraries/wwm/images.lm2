@@ -1,5 +1,6 @@
 include: "<cJSON.h>"
 include: "<string.h>"
+include: "<port_wwm_bytes.h>"
 
 # Attachments belong to a document, never to a pathname on the owner's
 # machine. A complete image is immutable so old revisions can refer to it.
@@ -30,6 +31,29 @@ MixImages:
                     return: 0
                 i += 1
             return: 1
+    # Check the final part before publishing it. The prefix and a rejected
+    # final block can be retried independently with no partial image visible.
+    checksum:
+        blocks :@c.cJSON
+        final :@char
+        crc :@char
+        return: int
+        compute:
+            c.strcpy(crc "00000000")
+            raw :[8193]char
+            block :@c.cJSON blocks\child
+            while: block != 0
+                n :int c.lmx_wwm_hex_read(c.cJSON_GetStringValue(block) @raw[0] 8192)
+                if: n <= 0
+                    return: 0
+                c.lmx_wwm_crc32(crc @raw[0] n)
+                block := block\next
+            if: final != 0
+                n :int c.lmx_wwm_hex_read(final @raw[0] 8192)
+                if: n <= 0
+                    return: 0
+                c.lmx_wwm_crc32(crc @raw[0] n)
+            return: 1
     request:
         doc :@Doc
         args :@c.cJSON
@@ -57,6 +81,8 @@ MixImages:
                 bytes := MixWire.number\read(item "bytes" 0)
                 name := MixWire.string\read(item "name")
             data :@char 0
+            crc :[9]char
+            crc[0] := 0
             if: put
                 # Exactly one initial block reserves the declared size. Only
                 # the authenticated sender can continue its own upload.
@@ -87,6 +113,14 @@ MixImages:
                         return: MixWire.error\make("denied" 0)
                     if: size != bytes || c.strcmp(name title) != 0 || part != c.cJSON_GetArraySize(blocks)
                         return: MixWire.error\make("badImage" 0)
+                # Older senders have no crc32 field. Their recorded
+                # acknowledgements must still replay byte for byte.
+                if: MixWire.field\get(args "crc32") != 0
+                    expected :@char MixWire.string\read(args "crc32")
+                    if: part * 8192 + count != size || expected = 0 || checksum\compute(blocks data @crc[0]) = 0 || c.strcmp(expected @crc[0]) != 0
+                        if: id = 0
+                            c.cJSON_Delete(item)
+                        return: MixWire.error\make("badChecksum" doc\revision)
                 block :@c.cJSON c.cJSON_CreateString(data)
                 if: block = 0 || c.cJSON_AddItemToArray(blocks block) = 0
                     c.cJSON_Delete(block)
@@ -102,11 +136,15 @@ MixImages:
                 if: id = 0 || part * 8192 >= bytes || c.cJSON_GetArraySize(blocks) * 8192 < bytes
                     return: MixWire.error\make("badImage" 0)
                 data := c.cJSON_GetStringValue(c.cJSON_GetArrayItem(blocks part))
+                if: (part + 1) * 8192 >= bytes && checksum\compute(blocks 0 @crc[0]) = 0
+                    return: MixWire.error\make("badImage" 0)
             out :@c.cJSON MixReader.reply\make(doc\revision)
             c.cJSON_AddNumberToObject(out "imageId" id)
             c.cJSON_AddNumberToObject(out "part" part)
             c.cJSON_AddNumberToObject(out "bytes" bytes)
             c.cJSON_AddStringToObject(out "name" name)
+            if: crc[0] != 0
+                c.cJSON_AddStringToObject(out "crc32" @crc[0])
             if: put = 0
                 c.cJSON_AddStringToObject(out "hex" data)
             return: out

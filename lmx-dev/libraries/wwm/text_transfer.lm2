@@ -1,0 +1,186 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<port_wwm_bytes.h>"
+
+# Each owner has one unfinished upload per destination. It is journaled
+# with the parent but is neither a document nor addressable by readers.
+MixTransfer:
+    import: @MapTypes
+    import: @MixDirectory
+    import: @MixData
+    start:
+        meta :@c.cJSON
+        args :@c.cJSON
+        upload :@char
+        return: @c.cJSON
+        open:
+            label :@char MixWire.string\read(args "title")
+            size :int MixWire.number\read(args "bytes" -1)
+            if: MixDocuments.title\valid(label) = 0
+                return: MixWire.error\make("badTitle" 0)
+            if: size < 0 || size > 67108864
+                return: MixWire.error\make("limit" 0)
+            old :@c.cJSON MixWire.field\get(meta "transfer")
+            if: old != 0 && c.strcmp(upload MixWire.string\read(old "upload")) = 0
+                if: size != MixWire.number\read(old "bytes" -1) || c.strcmp(label MixWire.string\read(old "title")) != 0
+                    return: MixWire.error\make("badUpload" 0)
+                return: progress\reply(MixWire.number\read(old "received" 0))
+            fresh :@c.cJSON c.cJSON_CreateObject()
+            if: fresh = 0 || c.cJSON_AddStringToObject(fresh "upload" upload) = 0 || c.cJSON_AddStringToObject(fresh "title" label) = 0 || c.cJSON_AddNumberToObject(fresh "bytes" size) = 0 || c.cJSON_AddArrayToObject(fresh "blocks") = 0
+                c.cJSON_Delete(fresh)
+                return: 0
+            c.cJSON_DeleteItemFromObjectCaseSensitive(meta "transfer")
+            if: c.cJSON_AddItemToObject(meta "transfer" fresh) = 0
+                c._Exit(6)
+            return: progress\reply(0)
+    progress:
+        n :int
+        return: @c.cJSON
+        reply:
+            out :@c.cJSON MixReader.reply\make(0)
+            c.cJSON_AddNumberToObject(out "received" n)
+            return: out
+    chunk:
+        stage :@c.cJSON
+        args :@c.cJSON
+        blocks :@c.cJSON
+        return: @c.cJSON
+        append:
+            offset :int MixWire.number\read(args "offset" -1)
+            size :int MixWire.number\read(stage "bytes" -1)
+            received :int MixWire.number\read(stage "received" 0)
+            part :[12292]char
+            tail :@char MixWire.string\read(stage "tail")
+            held :int 0
+            if: tail != 0
+                held := c.lmx_wwm_hex_read(tail @part[0] 3)
+                if: held < 0
+                    return: MixWire.error\make("badUpload" 0)
+            n :int c.lmx_wwm_hex_read(MixWire.string\read(args "data") @part[held] 12288)
+            if: offset < 0 || offset > received || n < 1 || n > size - offset
+                return: MixWire.error\make("badChunk" 0)
+            if: offset < received
+                # A retried part may have been split in the middle of a
+                # UTF-8 character. Check both complete bytes and the carry.
+                prior :[12292]char
+                finished :int received - held
+                copied :int n
+                if: offset + n > received
+                    return: MixWire.error\make("badChunk" 0)
+                if: offset + copied > finished
+                    copied := finished - offset
+                if: copied < 0
+                    copied := 0
+                if: copied > 0 && MixBlocks.slice\read(blocks offset offset + copied @prior[0]) = 0
+                    return: MixWire.error\make("badChunk" 0)
+                if: copied < n
+                    c.memcpy(@prior[copied] @part[offset + copied - finished] (cast: (size_t) (n - copied)))
+                if: c.memcmp(@prior[0] @part[held] (cast: (size_t) n)) != 0
+                    return: MixWire.error\make("badChunk" 0)
+                return: progress\reply(received)
+            total :int n + held
+            complete :int c.lmx_wwm_utf8_prefix(@part[0] total)
+            if: complete < 0 || (offset + n = size && complete != total)
+                return: MixWire.error\make("badText" 0)
+            carry :[7]char
+            c.lmx_wwm_hex_write(@part[complete] total - complete @carry[0])
+            part[complete] := 0
+            if: complete > 0
+                # Coalesce short writes. Even one-byte transfers cannot
+                # turn a document into millions of separate allocations.
+                first :@c.cJSON blocks\child
+                if: first != 0 && MixBlocks.width\get(first\prev) + complete <= 12288
+                    last :@c.cJSON first\prev
+                    joined :[12289]char
+                    c.strcpy(@joined[0] MixBlocks.body\get(last))
+                    c.strcpy(@joined[MixBlocks.width\get(last)] @part[0])
+                    if: c.cJSON_ReplaceItemViaPointer(blocks last MixBlocks.item\make(@joined[0] MixBlocks.width\get(last) + complete)) = 0
+                        return: 0
+                else:
+                    if: c.cJSON_AddItemToArray(blocks MixBlocks.item\make(@part[0] complete)) = 0
+                        return: 0
+            c.cJSON_DeleteItemFromObjectCaseSensitive(stage "tail")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(stage "received")
+            if: c.cJSON_AddNumberToObject(stage "received" offset + n) = 0 || c.cJSON_AddStringToObject(stage "tail" @carry[0]) = 0
+                c._Exit(6)
+            return: progress\reply(offset + n)
+    input:
+        s :@Service
+        parent :@Doc
+        op :@char
+        args :@c.cJSON
+        base :@char
+        return: @c.cJSON
+        run:
+            upload :@char MixWire.string\read(args "upload")
+            if: parent\textPages || upload = 0 || c.strlen(upload) != 32U || c.strspn(upload "0123456789abcdef") != 32U
+                return: MixWire.error\make("badUpload" 0)
+            meta :@c.cJSON MixPresence.document\meta(parent)
+            if: c.strcmp(op "importBegin") = 0
+                return: start\open(meta args upload)
+            stage :@c.cJSON MixWire.field\get(meta "transfer")
+            if: stage = 0 || c.strcmp(upload MixWire.string\read(stage "upload")) != 0
+                return: MixWire.error\make("badUpload" 0)
+            blocks :@c.cJSON MixWire.field\get(stage "blocks")
+            if: c.strcmp(op "importChunk") = 0
+                return: chunk\append(stage args blocks)
+            expected :@char MixWire.string\read(args "crc32")
+            size :int MixWire.number\read(stage "bytes" -1)
+            if: MixWire.number\read(stage "received" 0) != size || MixBlocks.size\get(blocks) != size
+                return: MixWire.error\make("badChunk" 0)
+            crc :[9]char
+            MixBlocks.checksum\compute(blocks @crc[0])
+            if: expected = 0 || c.strcmp(expected @crc[0]) != 0
+                return: MixWire.error\make("badChecksum" 0)
+            params :@c.cJSON c.cJSON_CreateObject()
+            if: params = 0 || c.cJSON_AddStringToObject(params "title" MixWire.string\read(stage "title")) = 0 || c.cJSON_AddStringToObject(params "profile" "text") = 0 || c.cJSON_AddStringToObject(params "text" "") = 0
+                c._Exit(6)
+            slot :int parent\count
+            out :@c.cJSON MixBranch.child\add(s parent "create" params base)
+            c.cJSON_Delete(params)
+            if: c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+                cell :@Value MixStore.slot\read(parent slot)
+                doc :@Doc (cast: (@Doc) cell\child)
+                # Move the prepared chain into its final home. No copies of
+                # the finished document are kept on the parent or on wire.
+                if: c.cJSON_AddItemToObject(MixPresence.document\meta(doc) "blocks" c.cJSON_DetachItemViaPointer(stage blocks)) = 0
+                    c._Exit(6)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(meta "transfer")
+                c.cJSON_DeleteItemFromObjectCaseSensitive(out "cells")
+                c.cJSON_AddNumberToObject(out "bytes" size)
+                c.cJSON_AddStringToObject(out "crc32" @crc[0])
+            return: out
+    send:
+        doc :@Doc
+        op :@char
+        args :@c.cJSON
+        blocks :@c.cJSON
+        return: @c.cJSON
+        read:
+            n :int MixBlocks.size\get(blocks)
+            out :@c.cJSON 0
+            if: c.strcmp(op "exportBegin") = 0
+                crc :[9]char
+                MixBlocks.checksum\compute(blocks @crc[0])
+                out := MixReader.reply\make(doc\revision)
+                c.cJSON_AddStringToObject(out "crc32" @crc[0])
+            else:
+                if: MixWire.number\read(args "baseRevision" -1) != doc\revision
+                    return: MixWire.error\make("staleRevision" doc\revision)
+                a :int MixWire.number\read(args "offset" -1)
+                limit :int MixWire.number\read(args "limit" 12288)
+                if: a < 0 || a > n || limit < 1 || limit > 12288
+                    return: MixWire.error\make("badRange" doc\revision)
+                if: n - a < limit
+                    limit := n - a
+                raw :[12289]char
+                hex :[24577]char
+                if: MixBlocks.slice\read(blocks a a + limit @raw[0]) = 0
+                    return: MixWire.error\make("badRange" doc\revision)
+                c.lmx_wwm_hex_write(@raw[0] limit @hex[0])
+                out := MixReader.reply\make(doc\revision)
+                c.cJSON_AddNumberToObject(out "offset" a)
+                c.cJSON_AddStringToObject(out "data" @hex[0])
+            c.cJSON_AddNumberToObject(out "bytes" n)
+            return: out

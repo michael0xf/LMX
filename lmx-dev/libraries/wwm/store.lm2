@@ -191,6 +191,8 @@ MixStore:
         doc :@Doc
         return: @c.cJSON
         snapshot:
+            if: doc\textPages && MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
+                return: MixBlocks.snapshot\make(doc 0)
             result :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddBoolToObject(result "ok" 1)
             c.cJSON_AddNumberToObject(result "revision" doc\revision)

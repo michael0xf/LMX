@@ -96,6 +96,25 @@ MixEdits:
     # Project the original half-open range through the following splices.
     # Insertions on the two outer edges belong to the neighbouring text.
     # If someone wrote inside the range preserve the union for comparison.
+    site:
+        span :@int
+        a :int
+        b :int
+        n :int
+        return: int
+        follow:
+            if: b <= span[0] && (a != b || a != span[0] || span[0] != span[1])
+                span[0] += n - (b - a)
+                span[1] += n - (b - a)
+            else:
+                if: a < span[1] || (a = span[0] && span[0] = span[1])
+                    if: a < span[0]
+                        span[0] := a
+                    if: b > span[1]
+                        span[1] := b
+                    span[1] += n - (b - a)
+                    return: 1
+            return: 0
     range:
         next :@c.cJSON
         span :@int
@@ -103,20 +122,23 @@ MixEdits:
         follow:
             conflict :int 0
             while: next != 0
-                a :int MixWire.number\read(next "beginByte" 0)
-                b :int a + bytes\count(next "before")
-                n :int bytes\count(next "after")
-                if: b <= span[0] && (a != b || a != span[0] || span[0] != span[1])
-                    span[0] += n - (b - a)
-                    span[1] += n - (b - a)
-                else:
-                    if: a < span[1] || (a = span[0] && span[0] = span[1])
+                removed :int bytes\count(next "before")
+                added :int bytes\count(next "after")
+                matches :@c.cJSON MixWire.field\get(next "matches")
+                if: matches = 0
+                    a :int MixWire.number\read(next "beginByte" 0)
+                    if: site\follow(span a a + removed added)
                         conflict := 1
-                        if: a < span[0]
-                            span[0] := a
-                        if: b > span[1]
-                            span[1] := b
-                        span[1] += n - (b - a)
+                else:
+                    first :@c.cJSON matches\child
+                    m :@c.cJSON first\prev
+                    while: m != 0
+                        a :int m\valueint
+                        if: site\follow(span a a + removed added)
+                            conflict := 1
+                        if: m = first
+                            break
+                        m := m\prev
                 next := next\next
             return: conflict
     change:
@@ -159,6 +181,8 @@ MixEdits:
                 return: MixWire.error\make("nothingToUndo" doc\revision)
             if: MixWire.field\get(target "revision") = 0
                 return: MixWire.error\make("historyUnavailable" doc\revision)
+            if: MixWire.field\get(target "matches") != 0 || MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
+                return: MixBulk.inverse\run(doc peer op args target)
             span :[2]int
             span[0] := MixWire.number\read(target "beginByte" 0)
             span[1] := span[0] + bytes\count(target "after")

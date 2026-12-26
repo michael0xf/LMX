@@ -23,8 +23,11 @@ MixVersions:
                 c.cJSON_AddStringToObject(out "editor" MixPresence.display\name(MixWire.string\read(row "peer")))
                 c.cJSON_AddStringToObject(out "op" MixWire.string\read(row "op"))
                 c.cJSON_AddNumberToObject(out "beginByte" MixWire.number\read(row "beginByte" 0))
-                c.cJSON_AddNumberToObject(out "removed" MixEdits.bytes\count(row "before"))
-                c.cJSON_AddNumberToObject(out "added" MixEdits.bytes\count(row "after"))
+                count :int c.cJSON_GetArraySize(MixWire.field\get(row "matches"))
+                if: count = 0
+                    count := 1
+                c.cJSON_AddNumberToObject(out "removed" count * MixEdits.bytes\count(row "before"))
+                c.cJSON_AddNumberToObject(out "added" count * MixEdits.bytes\count(row "after"))
     page:
         doc :@Doc
         args :@c.cJSON
@@ -93,6 +96,8 @@ MixVersions:
         row :@c.cJSON
         return: int
         back:
+            if: MixWire.field\get(row "matches") != 0
+                return: MixBlocks.rewindSmall\row(text n row)
             a :int MixWire.number\read(row "beginByte" -1)
             removed :int MixEdits.bytes\count(row "before")
             added :int MixEdits.bytes\count(row "after")
@@ -111,6 +116,8 @@ MixVersions:
         args :@c.cJSON
         return: @c.cJSON
         read:
+            if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0
+                return: MixBlocks.version\read(doc peer op args)
             rev :int MixWire.number\read(args "revision" -1)
             source :[32769]char
             starts :[4097]int

@@ -1,0 +1,245 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<port_wwm_bytes.h>"
+
+# Search is literal, case-sensitive and non-overlapping. Carry just the
+# unmatched suffix into the next block. A match crossing a physical block
+# boundary counts exactly once even when both end in a UTF-8 character.
+MixSearch:
+    import: @MapTypes
+    scan:
+        blocks :@c.cJSON
+        query :@char
+        pos :int
+        backwards :int
+        matches :@c.cJSON
+        at :@int
+        return: int
+        read:
+            width :int (cast: (int) c.strlen(query))
+            n :int 0
+            chosen :int -1
+            wrap :int -1
+            start :int 0
+            carry :int 0
+            previous :char 0
+            buffer :[36865]char
+            item :@c.cJSON blocks\child
+            while: item != 0
+                size :int MixBlocks.width\get(item)
+                if: size < 0 || size > 32768
+                    return: -1
+                c.memcpy(@buffer[carry] MixBlocks.body\get(item) (cast: (size_t) (size + 1)))
+                end :int carry + size
+                index :int 0
+                while: index <= end - width
+                    hit :@char c.strstr(@buffer[index] query)
+                    if: hit = 0
+                        break
+                    here :int (cast: (int) (hit - @buffer[0]))
+                    offset :int start + here
+                    index := here + width
+                    if: query[0] = '\n'
+                        left :char previous
+                        if: here > 0
+                            left := buffer[here - 1]
+                        if: left = '\r'
+                            continue
+                    if: query[width - 1] = '\r'
+                        right :char buffer[index]
+                        if: index = end && item\next != 0
+                            next :@char MixBlocks.body\get(item\next)
+                            right := next[0]
+                        if: right = '\n'
+                            continue
+                    if: backwards
+                        wrap := offset
+                        if: offset < pos
+                            chosen := offset
+                    else:
+                        if: n = 0
+                            wrap := offset
+                        if: chosen < 0 && offset >= pos
+                            chosen := offset
+                    if: matches != 0
+                        if: n >= 65536 || c.cJSON_AddItemToArray(matches c.cJSON_CreateNumber(offset)) = 0
+                            return: -1
+                    n += 1
+                carry := end - index
+                if: carry >= width
+                    carry := width - 1
+                start += end - carry
+                if: end > carry
+                    previous := buffer[end - carry - 1]
+                if: carry > 0
+                    c.memmove(@buffer[0] @buffer[end - carry] (cast: (size_t) carry))
+                item := item\next
+            if: chosen < 0
+                chosen := wrap
+            at[0] := chosen
+            return: n
+    find:
+        doc :@Doc
+        blocks :@c.cJSON
+        args :@c.cJSON
+        query :@char
+        return: @c.cJSON
+        read:
+            size :int MixBlocks.size\get(blocks)
+            back :int c.cJSON_IsTrue(MixWire.field\get(args "backward"))
+            pos :int MixWire.number\read(args "fromByte" 0)
+            if: pos < 0
+                return: MixWire.error\make("badPosition" doc\revision)
+            at :int -1
+            count :int scan\read(blocks query pos back 0 @at)
+            if: count < 0
+                return: MixWire.error\make("badText" doc\revision)
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddBoolToObject(out "found" at >= 0)
+            c.cJSON_AddNumberToObject(out "bytes" size)
+            c.cJSON_AddNumberToObject(out "count" count)
+            if: at >= 0
+                c.cJSON_AddNumberToObject(out "beginByte" at)
+                c.cJSON_AddNumberToObject(out "endByte" at + (cast: (int) c.strlen(query)))
+            return: out
+    # A replacement refers to what was shown. Find the occurrences on the
+    # named revision, then project each interval through intervening edits.
+    # Newly typed occurrences are never substituted by a stale request.
+    collect:
+        doc :@Doc
+        current :@c.cJSON
+        args :@c.cJSON
+        query :@char
+        base :int
+        wanted :@c.cJSON
+        return: @char
+        read:
+            old :@c.cJSON current
+            if: base != doc\revision
+                old := MixBlocks.past\copy(doc current base)
+                if: old = 0
+                    return: "staleRevision"
+            issue :@char 0
+            if: c.cJSON_IsTrue(MixWire.field\get(args "all"))
+                at :int -1
+                if: scan\read(old query 0 0 wanted @at) < 0
+                    issue := "limit"
+            else:
+                a :int MixWire.number\read(args "beginByte" -1)
+                n :int (cast: (int) c.strlen(query))
+                part :[4097]char
+                if: a < 0 || a > MixBlocks.size\get(old) - n || MixBlocks.boundary\valid(old a) = 0 || MixBlocks.boundary\valid(old a + n) = 0 || MixBlocks.slice\read(old a a + n @part[0]) = 0 || c.strcmp(@part[0] query) != 0
+                    issue := "noMatch"
+                else:
+                    if: c.cJSON_AddItemToArray(wanted c.cJSON_CreateNumber(a)) = 0
+                        issue := "limit"
+            if: old != current
+                c.cJSON_Delete(old)
+            return: issue
+    plan:
+        doc :@Doc
+        current :@c.cJSON
+        base :int
+        query :@char
+        wanted :@c.cJSON
+        matches :@c.cJSON
+        skipped :@c.cJSON
+        shifted :@c.cJSON
+        return: @char
+        make:
+            n :int (cast: (int) c.strlen(query))
+            m :@c.cJSON wanted\child
+            while: m != 0
+                span :[2]int
+                span[0] := m\valueint
+                span[1] := span[0] + n
+                conflict :int 0
+                if: base != doc\revision
+                    conflict := MixHistory.span\project(doc base @span[0])
+                    if: conflict < 0
+                        return: "historyUnavailable"
+                    part :[4097]char
+                    if: span[1] - span[0] != n || MixBlocks.slice\read(current span[0] span[1] @part[0]) = 0 || c.strcmp(@part[0] query) != 0 || MixBlocks.boundary\valid(current span[0]) = 0 || MixBlocks.boundary\valid(current span[1]) = 0
+                        conflict := 1
+                if: conflict
+                    if: c.cJSON_AddItemToArray(skipped c.cJSON_CreateNumber(m\valueint)) = 0 || c.cJSON_AddItemToArray(shifted c.cJSON_CreateNumber(span[0])) = 0
+                        return: "limit"
+                else:
+                    if: c.cJSON_AddItemToArray(matches c.cJSON_CreateNumber(span[0])) = 0
+                        return: "limit"
+                m := m\next
+            return: 0
+    replace:
+        doc :@Doc
+        peer :@char
+        args :@c.cJSON
+        current :@c.cJSON
+        query :@char
+        return: @c.cJSON
+        apply:
+            base :int MixWire.number\read(args "baseRevision" -1)
+            if: base < 0 || base > doc\revision
+                return: MixWire.error\make("staleRevision" doc\revision)
+            text :@char MixWire.string\read(args "text")
+            if: text = 0 || c.strlen(text) > 4096U || c.lmx_wwm_utf8_prefix(text (cast: (int) c.strlen(text))) != (cast: (int) c.strlen(text))
+                return: MixWire.error\make("badText" doc\revision)
+            rev :int doc\revision
+            wanted :@c.cJSON c.cJSON_CreateArray()
+            matches :@c.cJSON c.cJSON_CreateArray()
+            skipped :@c.cJSON c.cJSON_CreateArray()
+            shifted :@c.cJSON c.cJSON_CreateArray()
+            issue :@char "limit"
+            if: wanted != 0 && matches != 0 && skipped != 0 && shifted != 0
+                issue := collect\read(doc current args query base wanted)
+            if: issue = 0
+                issue := plan\make(doc current base query wanted matches skipped shifted)
+            if: issue = 0
+                issue := MixBulk.publish\commit(doc current query text matches)
+            count :int c.cJSON_GetArraySize(matches)
+            if: issue = 0 && count > 0
+                m :@c.cJSON shifted\child
+                while: m != 0
+                    pos :int MixBulk.coordinate\map(m\valueint 0 (cast: (int) c.strlen(query)) (cast: (int) c.strlen(text)) 0 matches)
+                    c.cJSON_SetNumberValue(m pos)
+                    m := m\next
+            c.cJSON_Delete(wanted)
+            c.cJSON_Delete(matches)
+            if: issue != 0
+                c.cJSON_Delete(skipped)
+                c.cJSON_Delete(shifted)
+                return: MixWire.error\make(issue rev)
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            if: rev = doc\revision
+                count := 0
+            else:
+                caret :int MixEdits.sign\commit(doc peer peer "replace" 0)
+                c.cJSON_AddNumberToObject(out "caret" caret)
+                if: MixWire.field\get(args "cursor") = 0
+                    MixReaders.touch\update(doc peer caret)
+            c.cJSON_AddNumberToObject(out "bytes" MixBlocks.size\get(current))
+            c.cJSON_AddNumberToObject(out "changed" count)
+            c.cJSON_AddItemToObject(out "skipped" skipped)
+            c.cJSON_AddItemToObject(out "skippedAt" shifted)
+            return: out
+    request:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            query :@char MixWire.string\read(args "query")
+            if: query = 0 || query[0] = 0 || c.strlen(query) > 4096U || c.lmx_wwm_utf8_prefix(query (cast: (int) c.strlen(query))) != (cast: (int) c.strlen(query))
+                return: MixWire.error\make("badQuery" doc\revision)
+            current :@c.cJSON MixBlocks.adapter\open(doc)
+            if: current = 0
+                return: MixWire.error\make("badText" doc\revision)
+            out :@c.cJSON 0
+            if: c.strcmp(op "find") = 0
+                out := find\read(doc current args query)
+            else:
+                out := replace\apply(doc peer args current query)
+            if: current != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                c.cJSON_Delete(current)
+            return: out

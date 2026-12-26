@@ -5,6 +5,7 @@ from pathlib import Path
 from struct import pack
 from subprocess import run
 from tempfile import TemporaryDirectory
+from zlib import crc32
 
 from check_collaboration import session, tree
 from test_keys import system_env
@@ -26,6 +27,7 @@ def check(exe, scratch):
     journal = dict(LMX_TREE_JOURNAL_KEYS=str(keys), LMX_TREE_JOURNAL_DATA=str(data), LMX_TREE_COMPACT='7')
     run([exe], env=dict(system_env(), LMX_TREE_MODE='journal-init', **journal), check=True, timeout=30)
     body = bitmap()
+    checksum = f'{crc32(body):08x}'
     name = 'рисунок.bmp'
     text = 'a :int 1'
     parts = [body[i:i+8192].hex() for i in range(0, len(body), 8192)]
@@ -43,8 +45,14 @@ def check(exe, scratch):
         next_block = dict(common, part=1, hex=parts[1], imageId=image)
         s.editor('bob', 'imagePut', **next_block, error='denied')
         for i, block in enumerate(parts[1:], 1):
-            reply = s.editor('alice', 'imagePut', **dict(common, imageId=image, part=i, hex=block))
+            request = dict(common, imageId=image, part=i, hex=block)
+            if i == len(parts)-1:
+                s.editor('alice', 'imagePut', **request, crc32='00000000', error='badChecksum')
+                s.editor('bob', 'imageGet', imageId=image, part=0, error='badImage')
+                request['crc32'] = checksum
+            reply = s.editor('alice', 'imagePut', **request)
             assert reply['part'] == i and len(json.dumps(reply)) < 256, reply
+        assert reply['crc32'] == checksum
         s.editor('alice', 'imagePut', **next_block, error='badImage')
         s.verify(text, 0)
         print('PASS image upload, exact retry and immutable blocks; no text revision')
@@ -70,6 +78,7 @@ def check(exe, scratch):
         for i, expected in enumerate(parts):
             got = again.editor('bob', 'imageGet', imageId=image, part=i)
             assert got['name'] == name and got['bytes'] == len(body) and got['hex'] == expected
+        assert got['crc32'] == checksum
         print('PASS byte-identical image after journal restart:', len(body), 'bytes')
 
 

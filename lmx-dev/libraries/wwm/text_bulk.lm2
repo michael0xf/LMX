@@ -1,0 +1,314 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<port_wwm_bytes.h>"
+
+# A row can represent the same replacement at several disjoint positions.
+# Positions are ascending offsets on the input revision. Apply right to
+# left so a splice never invalidates the coordinates still to be processed.
+MixBulk:
+    import: @MapTypes
+    import: @MixData
+    import: @layout
+    coordinate:
+        pos :int
+        begin :int
+        end :int
+        added :int
+        bias :int
+        matches :@c.cJSON
+        return: int
+        map:
+            if: matches = 0
+                return: MixTextFlow.shift\map(pos begin end added bias)
+            first :@c.cJSON matches\child
+            m :@c.cJSON first\prev
+            value :int pos
+            while: m != 0
+                a :int m\valueint
+                value := MixTextFlow.shift\map(value a a + (end - begin) added bias)
+                if: m = first
+                    break
+                m := m\prev
+            return: value
+    readers:
+        doc :@Doc
+        begin :int
+        end :int
+        added :int
+        matches :@c.cJSON
+        move:
+            if: matches = 0
+                MixReaders.shift\move(doc begin end added)
+                return
+            first :@c.cJSON matches\child
+            m :@c.cJSON first\prev
+            while: m != 0
+                a :int m\valueint
+                MixReaders.shift\move(doc a a + (end - begin) added)
+                if: m = first
+                    break
+                m := m\prev
+    # Multi-site edits reuse the original LMX admission check and the
+    # placement of page anchors. The single published layout is final.
+    small:
+        doc :@Doc
+        blocks :@c.cJSON
+        matches :@c.cJSON
+        removed :int
+        added :int
+        return: @char
+        publish:
+            source :[32769]char
+            starts :[4097]int
+            if: MixTextFlow.source\load(doc @source[0] @starts[0]) < 0
+                return: "badText"
+            n :int MixBlocks.size\get(blocks)
+            if: n > 32767 || MixBlocks.slice\read(blocks 0 n @source[0]) = 0
+                return: "limit"
+            pages :@c.cJSON 0
+            if: MixTextNetwork.raw\enabled(doc)
+                pages := MixTextNetwork.plain\page(@source[0])
+            else:
+                arena :@KernelArena Arena\chunk_size\create(4096U)
+                if: arena = 0
+                    return: "limit"
+                pages := MixTextNetwork.parts\build(arena @source[0] doc\textPages)
+                Arena\arena\release(arena)
+            if: pages = 0
+                return: "badTextPage"
+            issue :@char MixTextFlow.publish\apply(doc @starts[0] 0 removed added pages -1 matches)
+            c.cJSON_Delete(pages)
+            return: issue
+            catch:
+                reason :@char
+                MapFailure:
+                    c.cJSON_Delete(pages)
+                    return: "ownerFailure"
+    large:
+        doc :@Doc
+        matches :@c.cJSON
+        removed :int
+        added :int
+        publish:
+            # The physical blocks do not participate in Map cursor indexing.
+            # The single page's externally visible revision still belongs
+            # to MapTree and is published exactly once per turn.
+            MapTreeBegin\begin(doc 1)
+            doc\dirty := 1
+            MapTreeCommit\commit(doc)
+            MapOwnerPublish\publish(doc)
+            readers\move(doc 0 removed added matches)
+            h :@Handle MixData\State\handles
+            while: h != 0
+                anchor :@Anchor (cast: (@Anchor) h\anchor)
+                if: anchor != 0 && anchor\document = doc
+                    if: MapCursorPosition\position(anchor) = 0
+                        h\offset := coordinate\map(h\offset 0 removed added anchor\bias matches)
+                    h\caret := coordinate\map(h\caret 0 removed added 1 matches)
+                h := h\older
+            catch:
+                reason :@char
+                MapFailure:
+                    c._Exit(6)
+    # Validate the full plan before touching a live block. Record only
+    # one pair of strings however many sites are in this replacement.
+    publish:
+        doc :@Doc
+        blocks :@c.cJSON
+        before :@char
+        after :@char
+        matches :@c.cJSON
+        return: @char
+        commit:
+            n :int MixBlocks.size\get(blocks)
+            removed :int (cast: (int) c.strlen(before))
+            added :int (cast: (int) c.strlen(after))
+            count :int c.cJSON_GetArraySize(matches)
+            if: count = 0 || c.strcmp(before after) = 0
+                return: 0
+            limit :int 67108864
+            big :int blocks = MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            if: big = 0
+                limit := 32767
+            if: added > removed && count > (limit - n) / (added - removed)
+                return: "limit"
+            first :@c.cJSON matches\child
+            m :@c.cJSON first
+            last :int 0
+            while: m != 0
+                a :int m\valueint
+                if: a < last || a > n - removed || MixBlocks.boundary\valid(blocks a) = 0 || MixBlocks.boundary\valid(blocks a + removed) = 0
+                    return: "badPosition"
+                last := a + removed
+                m := m\next
+            m := first\prev
+            while: m != 0
+                a :int m\valueint
+                if: MixBlocks.splice\write(blocks a a + removed after) = 0
+                    c._Exit(6)
+                if: m = first
+                    break
+                m := m\prev
+            if: big
+                large\publish(doc matches removed added)
+            else:
+                issue :@char small\publish(doc blocks matches removed added)
+                if: issue != 0
+                    return: issue
+            row :@c.cJSON c.cJSON_CreateObject()
+            if: row = 0 || c.cJSON_AddStringToObject(row "before" before) = 0 || c.cJSON_AddStringToObject(row "after" after) = 0 || c.cJSON_AddNumberToObject(row "beginByte" first\valueint) = 0 || c.cJSON_AddNumberToObject(row "revision" doc\revision) = 0 || c.cJSON_AddNumberToObject(row "time" MixJournal\State\stamp) = 0 || c.cJSON_AddItemToArray(MixEdits.log\rows(doc) row) = 0
+                c._Exit(6)
+            if: count > 1 && c.cJSON_AddItemToObject(row "matches" c.cJSON_Duplicate(matches 1)) = 0
+                c._Exit(6)
+            return: 0
+    change:
+        doc :@Doc
+        peer :@char
+        author :@char
+        op :@char
+        begin :int
+        end :int
+        text :@char
+        target :@c.cJSON
+        return: @c.cJSON
+        apply:
+            blocks :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+            rev :int doc\revision
+            if: begin < 0 || end < begin || end > MixBlocks.size\get(blocks) || text = 0
+                return: MixWire.error\make("badEdit" rev)
+            size :int (cast: (int) c.strlen(text))
+            if: c.lmx_wwm_utf8_prefix(text size) != size
+                return: MixWire.error\make("badText" rev)
+            before :@char (cast: (@char) c.malloc((cast: (size_t) (end - begin + 1))))
+            matches :@c.cJSON c.cJSON_CreateArray()
+            if: before = 0 || MixBlocks.slice\read(blocks begin end before) = 0 || matches = 0 || c.cJSON_AddItemToArray(matches c.cJSON_CreateNumber(begin)) = 0
+                c.free(before)
+                c.cJSON_Delete(matches)
+                return: MixWire.error\make("limit" rev)
+            issue :@char publish\commit(doc blocks before text matches)
+            c.cJSON_Delete(matches)
+            c.free(before)
+            if: issue != 0
+                return: MixWire.error\make(issue rev)
+            caret :int begin + size
+            if: rev != doc\revision
+                caret := MixEdits.sign\commit(doc peer author op target)
+            if: c.strcmp(op "patch") = 0
+                MixReaders.touch\update(doc peer begin)
+                return: MixReader.reply\make(doc\revision)
+            out :@c.cJSON MixBlocks.snapshot\make(doc caret)
+            c.cJSON_AddNumberToObject(out "caret" caret)
+            return: out
+    selection:
+        doc :@Doc
+        h :@Handle
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: MixWire.field\get(args "remove") != 0 || MixWire.field\get(args "cells") != 0
+                return: MixWire.error\make("badEdit" doc\revision)
+            span :[2]int
+            span[0] := MixWire.number\read(args "beginByte" -1)
+            span[1] := MixWire.number\read(args "endByte" -1)
+            rev :int MixWire.number\read(args "baseRevision" -1)
+            if: rev != doc\revision
+                if: rev < 0 || rev > doc\revision || h = 0 || span[0] < 0 || span[1] < span[0] || span[1] > 67108864 || MixHistory.span\project(doc rev @span[0]) != 0
+                    return: MixWire.error\make("staleRevision" doc\revision)
+            out :@c.cJSON change\apply(doc peer peer op span[0] span[1] MixWire.string\read(args "text") 0)
+            if: h != 0 && c.cJSON_IsTrue(MixWire.field\get(out "ok"))
+                h\caret := MixWire.number\read(out "caret" h\caret)
+                c.cJSON_AddStringToObject(out "cursor" h\key)
+                c.cJSON_AddNumberToObject(out "position" 0)
+                c.cJSON_AddNumberToObject(out "offset" h\offset)
+            return: out
+    # Undo is one more atomic plan, on the same stack as ordinary edits.
+    # Preflight every occurrence. On overlap return its location before
+    # changing any of the other occurrences.
+    inverse:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        target :@c.cJSON
+        return: @c.cJSON
+        run:
+            current :@c.cJSON MixBlocks.adapter\open(doc)
+            matches :@c.cJSON c.cJSON_CreateArray()
+            if: current = 0 || matches = 0
+                return: MixWire.error\make("limit" doc\revision)
+            out :@c.cJSON undo\apply(doc peer op args target current matches)
+            c.cJSON_Delete(matches)
+            if: current != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                c.cJSON_Delete(current)
+            return: out
+    undo:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        target :@c.cJSON
+        current :@c.cJSON
+        matches :@c.cJSON
+        return: @c.cJSON
+        apply:
+            base :int MixWire.number\read(target "revision" -1)
+            before :@char MixWire.string\read(target "before")
+            after :@char MixWire.string\read(target "after")
+            added :int MixEdits.bytes\count(target "after")
+            delta :int added - MixEdits.bytes\count(target "before")
+            original :@c.cJSON MixWire.field\get(target "matches")
+            m :@c.cJSON 0
+            if: original != 0
+                m := original\child
+            i :int 0
+            while: i = 0 || m != 0
+                span :[2]int
+                span[0] := MixWire.number\read(target "beginByte" 0)
+                if: m != 0
+                    span[0] := m\valueint + i * delta
+                    m := m\next
+                span[1] := span[0] + added
+                conflict :int MixHistory.span\project(doc base @span[0])
+                if: conflict < 0
+                    return: MixWire.error\make("historyUnavailable" doc\revision)
+                if: conflict
+                    n :int span[1] - span[0]
+                    if: n < 0 || span[0] < 0 || span[1] > MixBlocks.size\get(current)
+                        return: MixWire.error\make("badRange" doc\revision)
+                    check :@char (cast: (@char) c.malloc((cast: (size_t) (n + 1))))
+                    if: check = 0 || MixBlocks.slice\read(current span[0] span[1] check) = 0
+                        c.free(check)
+                        return: MixWire.error\make("limit" doc\revision)
+                    if: c.strcmp(check after) != 0
+                        if: original = 0 && c.cJSON_IsTrue(MixWire.field\get(args "force"))
+                            c.free(check)
+                            return: change\apply(doc peer peer op span[0] span[1] before target)
+                        fail :@c.cJSON MixWire.error\make("overlap" doc\revision)
+                        c.cJSON_AddNumberToObject(fail "beginByte" span[0])
+                        c.cJSON_AddNumberToObject(fail "endByte" span[1])
+                        if: n <= 8192 && added <= 8192 && c.strlen(before) <= 8192U
+                            c.cJSON_AddStringToObject(fail "before" before)
+                            c.cJSON_AddStringToObject(fail "after" after)
+                            c.cJSON_AddStringToObject(fail "current" check)
+                        if: original != 0
+                            c.cJSON_AddBoolToObject(fail "compound" 1)
+                        c.free(check)
+                        return: fail
+                    c.free(check)
+                if: c.cJSON_AddItemToArray(matches c.cJSON_CreateNumber(span[0])) = 0
+                    return: MixWire.error\make("limit" doc\revision)
+                i += 1
+            issue :@char publish\commit(doc current after before matches)
+            if: issue != 0
+                return: MixWire.error\make(issue doc\revision)
+            caret :int MixEdits.sign\commit(doc peer peer op target)
+            out :@c.cJSON 0
+            if: current = MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                out := MixBlocks.snapshot\make(doc caret)
+            else:
+                out := MixStore.book\snapshot(doc)
+            c.cJSON_AddNumberToObject(out "caret" caret)
+            return: out

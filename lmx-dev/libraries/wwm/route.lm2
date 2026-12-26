@@ -246,6 +246,10 @@ MixRoute:
                 return: MixWire.failure\reply(id "noRoute")
             if: s\secured && c.strcmp(op "resolve") = 0
                 return: MixWire.local\reply(id MixRoute.member\describe(s))
+            if: c.strcmp(op "importBegin") = 0 || c.strcmp(op "importChunk") = 0 || c.strcmp(op "importFinish") = 0
+                if: c.strcmp(s\name peer) != 0 || (cast: (@) doc) != s\root
+                    return: MixWire.failure\reply(id "denied")
+                return: MixJournal.reply\local(job MixTransfer.input\run(s doc op args base))
             if: c.strcmp(op "create") = 0 || c.strcmp(op "attach") = 0
                 if: MixWire.field\get(args "title") != 0 && c.strcmp(s\name peer) != 0
                     return: MixWire.failure\reply(id "denied")
@@ -358,7 +362,8 @@ MixRoute:
                 MixReceipts.result\save(s "outcomeUnknown")
             else:
                 stored :int MixReceipts.result\save(s result)
-                if: job\recorded && (stored = 0 || MixCheckpoint.turn\mark(s) = 0 || MixCheckpoint.turn\flush(s) = 0)
+                defer :int operation != 0 && (c.strcmp(operation "importBegin") = 0 || c.strcmp(operation "importChunk") = 0)
+                if: job\recorded && (stored = 0 || MixCheckpoint.turn\mark(s) = 0 || (defer = 0 && MixCheckpoint.turn\flush(s) = 0))
                     c.fputs("Cannot checkpoint the Mix root journal. The owner stopped.\n" c.stderr)
                     c._Exit(6)
             if: job\recorded = 0

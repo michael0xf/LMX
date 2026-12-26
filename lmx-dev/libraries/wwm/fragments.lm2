@@ -93,6 +93,14 @@ MixReader:
                 if: h = 0
                     MixReaders.touch\update(doc peer -1)
                 return: event
+            if: MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks") != 0 || MixWire.field\get(args "atByte") != 0
+                blocks :@c.cJSON MixBlocks.adapter\open(doc)
+                if: blocks = 0
+                    return: MixWire.error\make("badText" doc\revision)
+                result :@c.cJSON MixBlocks.fragment\read(doc h peer args blocks)
+                if: blocks != MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "blocks")
+                    c.cJSON_Delete(blocks)
+                return: result
             source :[32769]char
             starts :[4097]int
             n :int MixTextFlow.source\load(doc @source[0] @starts[0])

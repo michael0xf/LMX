@@ -1,0 +1,5 @@
+tests	group_occurrence.lm2	old: field_later_signed.lm2 group_occurrence.lm2 	new: group_occurrence.lm2 
+tests	group_occurrence_written.lm2	old: field_later_signed.lm2 group_occurrence_written.lm2 	new: group_occurrence_written.lm2 
+tests	group_pointer.lm2	old: field_later_signed.lm2 group_pointer.lm2 	new: group_pointer.lm2 
+tests	root_bare_pointer.lm2	old: const_binding.lm2 context_forward.lm2 root_bare_pointer.lm2 	new: root_bare_pointer.lm2 
+tests	typed_head_group.lm2	old: field_later_signed.lm2 sljit_emit.lm2 typed_head_group.lm2 	new: sljit_emit.lm2 typed_head_group.lm2 

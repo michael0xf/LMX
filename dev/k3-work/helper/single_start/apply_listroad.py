@@ -358,10 +358,13 @@ GROUPS_NEW = r'''        # THE LIST ROAD (opus, 26 December 2026; design: dev/k3
 
 INCLUDE_ANCHOR = 'include: "<stddef.h>"\n'
 # opus, 26 December: the includes of every product are the same lines for all kernels, so a POSIX header written bare here reached the Windows
-# products (the win32 cross runtime has no unistd.h). fcntl.h and sys/wait.h are POSIX only: written under the default branch, as platform.lm2
-# writes unistd.h. unistd.h and stdint.h are already in the kernel (platform.lm2 default branch, arena.lm2), so they are not written again.
+# products (the win32 cross runtime has no unistd.h). fcntl.h and sys/wait.h are POSIX only: written under os: as platform.lm2 writes its POSIX
+# headers. The win branch is written too: a branch that is not written takes the default's lines (the translator did so: sys/wait.h reached
+# the win branch of the header). unistd.h and stdint.h are already in the kernel (platform.lm2 default branch, arena.lm2): not written again.
 INCLUDE_NEW = ('include: "<stddef.h>"\n'
                'os:\n'
+               '    win:\n'
+               '        include: "<fcntl.h>"\n'
                '    default:\n'
                '        include: "<fcntl.h>"\n'
                '        include: "<sys/wait.h>"\n')

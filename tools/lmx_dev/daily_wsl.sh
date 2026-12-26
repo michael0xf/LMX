@@ -119,6 +119,16 @@ main() {
         say "- the clean-clone check: not run, seed/linux/lmx.c and src/ are not laid yet"
     fi
 
+    # 1b. the prepare program of tools/lm3, from the same clean clone: built by the seed's tool, with the default compiler (CC is unset here:
+    # it holds the tool's flags, which tools/lm3/build.sh does not take as a name). The second step of tools/lm3/clean_clone_check.sh.
+    if [ -z "$ONLY_CASES" ] && [ -x "$W/clean/build/seed/2/lmx" ]; then
+        start=$(date +%s)
+        env -u CC LM3_SOURCES="$W/tree" LM3_PROGRAM="$W/tree/tools/lm3/case/prepare.lm2" LM3_ENTRY='Prepare\run' sh "$W/tree/tools/lm3/build.sh" "$W/clean/build/seed/2/lmx" "$W/prepare-program" > "$run/prepare-build.log" 2>&1
+        pcode=$?
+        if [ "$pcode" = 0 ]; then say "- the prepare program of tools/lm3 builds from the clean clone with the seed's tool ($(($(date +%s) - start)) s)"
+        else red "the prepare program: exit $pcode, $(tail -n 1 "$run/prepare-build.log" | cut -c1-160) (prepare-build.log)"; fi
+    fi
+
     # 2. the generations of the kernel
     start=$(date +%s)
     bash "$W/tree/tools/lmx_dev/generations_wsl.sh" "$W/tree" "$W/gens" > "$run/generations.log" 2>&1

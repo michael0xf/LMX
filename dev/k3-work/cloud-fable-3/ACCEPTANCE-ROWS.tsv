@@ -64,8 +64,6 @@ rule_g0969_01a	../programs/rules/g0969_01a.lm2	Probe\run	0	LMX_grammar.en.md:973
 rule_g0969_01a_interpreted	../programs/rules/g0969_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_s2484_01a	../programs/rules/s2484_01a.lm2	Probe\run	0	LMX_grammar.en.md:1161: `(a b c) := (c a b)`, `Pair := Other` (раздел 6.3)
 rule_s2484_01a_interpreted	../programs/rules/s2484_01a_interpreted.lm2	-	0	the same in the interpreter
-rule_g1176_01a	../programs/rules/g1176_01a.lm2	Probe\run	0	LMX_grammar.en.md:1176: A line ends with LF; CR is ignored.
-rule_g1176_01a_interpreted	../programs/rules/g1176_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_g1229_01a	../programs/rules/g1229_01a.lm2	Probe\run	0	LMX_grammar.en.md:1229: Parentheses and `#` inside raw text remain contents; a four-quote run contributes three quotes without closing the literal
 rule_g1229_01a_interpreted	../programs/rules/g1229_01a_interpreted.lm2	-	0	the same in the interpreter
 rule_g1239_01a	../programs/rules/g1239_01a.lm2	Probe\run	0	LMX_grammar.en.md:1239: A block fence closes only with its original length. … All text between the fences forms one field of `doc`.

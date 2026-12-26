@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# deferred_recursion: a receiver that calls itself and runs the input in each activation has a place in each: 12
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    step :@
+    depth :int
+    return: int
+    read:
+        step()
+        if: depth < 1
+            inner :int Keep\read(item :int Source\next(), 1)
+        return: item
+DEFERRED_RECURSION:
+    import: @layout
+    return: int
+    run:
+        first :int Keep\read(item :int Source\next(), 0)
+        return: first * 10 + Source\n

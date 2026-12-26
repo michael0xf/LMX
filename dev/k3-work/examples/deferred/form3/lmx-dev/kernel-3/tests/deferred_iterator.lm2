@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# deferred_iterator: the iterator of 7.7.1: demo gives 12 and leaves position 3, so 123
+cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+numbers:
+    position :int 0
+    return: int
+    next:
+        throws: Stop
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    demo:
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
+            item *= 2
+            total += item
+        return: total
+DEFERRED_ITERATOR:
+    import: @layout
+    return: int
+    run:
+        total :int numbers\demo()
+        return: total * 10 + numbers\position

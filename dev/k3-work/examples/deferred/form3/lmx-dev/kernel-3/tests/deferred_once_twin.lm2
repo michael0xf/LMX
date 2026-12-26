@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# deferred_once_twin: the declaration written where step() stood: 1
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    step :@
+    return: int
+    read:
+        item :int Source\next()
+        return: item
+DEFERRED_ONCE_TWIN:
+    import: @layout
+    return: int
+    run:
+        return: Keep\read(item :int Source\next())

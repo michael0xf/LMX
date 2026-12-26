@@ -24,6 +24,27 @@ static NmPlan nm_plan;
 static NmEnd nm_edited;
 static int nm_editing;
 
+/* Keep type-ahead for the panel that is awaiting a reply. The current
+ * operation never consumes a future confirmation from this queue. */
+typedef struct { int key,x,y; char bytes[8]; } NmKey;
+static NmKey nm_keys[256];
+static unsigned nm_first,nm_count;
+static void nm_discard_keys(void) { nm_count=nm_first=0; }
+static void nm_defer(int k,const char *text,int x,int y) {
+    if (nm_count>=256) return;
+    NmKey *item=&nm_keys[(nm_first+nm_count++)%256];
+    item->key=k; item->x=x; item->y=y;
+    memcpy(item->bytes,text,8);
+}
+static int nm_take(char *text,int *x,int *y) {
+    if (!nm_count) return 0;
+    NmKey *item=&nm_keys[nm_first++%256];
+    nm_count--;
+    memcpy(text,item->bytes,8);
+    *x=item->x; *y=item->y;
+    return item->key;
+}
+
 static void nm_wait(void) {
 #ifdef _WIN32
     Sleep(1);

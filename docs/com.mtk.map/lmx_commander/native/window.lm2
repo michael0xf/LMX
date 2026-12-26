@@ -81,6 +81,10 @@ NcWindow:
         phase :int 0
         pathPan :int -1
         machineJob :int 0
+        waitSide :int -1
+        polling :int 0
+        waitSince :uint64_t 0U
+        interrupted :int 0
         across :int 0
         skipIndex :int 0
         group :int 0
@@ -1569,8 +1573,6 @@ NcWindow:
                     NcConsole\line\put(y + 3 0 w 4 "Y Confirm  Esc Cancel  Left/Right Scroll")
             if: State\machineJob
                 job :@c.NmPlan c.nm_job()
-                if: State\phase = 2
-                    NcConsole\line\put(y + 3 0 w 1 c.nb_status())
                 if: State\phase = 3
                     NcConsole\line\put(y 0 w 5 job\message)
                     NcConsole\line\put(y + 3 0 w 4 "R Retry   Esc Cancel")
@@ -1643,6 +1645,8 @@ NcWindow:
         k :int
         return: int
         press:
+            if: State\machineJob && State\phase = 2
+                return: NcMachine.waiting\press(k)
             if: k >= 1105 && k <= 1108
                 w :int NcConsole\device\width()
                 longest :int NcConsole\measure\length(State\source)
@@ -2567,6 +2571,10 @@ NcWindow:
                     NcRemoteTerm.menu\paint(prompt + 1 w h)
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
+            if: State\machineJob && State\phase = 2
+                NcConsole\line\put(prompt 0 w 1 c.nb_status())
+                NcConsole\cursor\finish(-1 0)
+                return: 1
             if: State\phase > 0
                 return: operation\paint()
             if: State\note != 0
@@ -3231,14 +3239,16 @@ NcWindow:
             dirty :int 1
             while: State\quit = 0
                 if: dirty
-                    painted :int surface\draw()
+                    painted :int NcMachine.wait\draw()
                     dirty := 0
                 pause :int 60
                 if: State\phase = 2
                     pause := 0
                 if: State\results && NcFind\State\running
                     pause := 0
-                k :int NcConsole\event\read(pause)
+                k :int c.nm_take(NcConsole\Screen\keys @(NcConsole\Screen\mouseX) @(NcConsole\Screen\mouseY))
+                if: k = 0
+                    k := NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
                     if: State\note != 0
@@ -3250,7 +3260,12 @@ NcWindow:
                     dirty := NcFind\drive\step()
                 left :@Page side\get(0)
                 right :@Page side\get(1)
-                if: NcRemoteTerm.tick\pump()
+                if: State\phase = 0 && State\interrupted = 0
+                    State\polling := 1
+                    if: NcRemoteTerm.tick\pump()
+                        dirty := 1
+                    State\polling := 0
+                if: NcMachine.wait\finish()
                     dirty := 1
                 if: NcEmbed\owner\pump(left\sample)
                     dirty := 1

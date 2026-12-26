@@ -39,3 +39,10 @@ The author, 25 December (relayed by opus): only LMX is made faster. This list sa
 | `family_types` interpreted | 12 s | 105 M of 120 M name asks by `state_group_label_marker_to_int`: the group's tree walked again for every label |
 | book_e120, e121 interpreted | ~6 s | ~97 % is the program's start |
 | a step of an interpreted loop | 35 µs | small questions about what a cell means (speed/interp/TURN.md); fable_pc's conditions stand |
+
+## 26 December: a script that calls C (kernel 221)
+
+The docs check in LM3 built a method's list of outer names anew at almost every call: after each C call through a door
+the lists were dropped. With `aged` in their place (`speed/aged/apply.py`): lists built 170 631 -> 37. A clock on this
+machine is no judge (one kernel gave 312 to 470 s in one hour): count, or take instructions.
+A runner of `tools/lm3` takes its kernel from the TOOL, not from `LM3_SOURCES`.

@@ -513,26 +513,26 @@ s2207/01a.lm2	STATEMENTS.tsv	2	2	не написано	(ждёт)				Tool 11 a s
 s2207/01b.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2207/02a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2207/02b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s2232/01a.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
-s2232/01b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s2232/02a.lm2	STATEMENTS.tsv	11	11	так	(ждёт)				11	11	(ждёт)	(ждёт)	(ждёт)
-s2232/02b.lm2	STATEMENTS.tsv	7	7	так	(ждёт)				7	7	(ждёт)	(ждёт)	(ждёт)
-s2232/03a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s2232/03b.lm2	STATEMENTS.tsv	отказ неоднозначное имя n требует номера вхождения	отказ неоднозначное имя n требует номера вхождения	так	(ждёт)				Tool 11 the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	(ждёт)	(ждёт)	(ждёт)
-s2255/01a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s2255/01b.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
-s2255/02a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s2255/02b.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
-s2255/03a.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+s2232/01a.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
+s2232/01b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s2232/02a.lm2	STATEMENTS.tsv	11	11	так	так	нет	-		11	11	11	11	так
+s2232/02b.lm2	STATEMENTS.tsv	7	7	так	так	нет	-		7	7	7	7	так
+s2232/03a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s2232/03b.lm2	STATEMENTS.tsv	отказ неоднозначное имя n требует номера вхождения	отказ неоднозначное имя n требует номера вхождения	так	так	нет	-		Tool 11 the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	Tool 11 the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	?
+s2255/01a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s2255/01b.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
+s2255/02a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s2255/02b.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
+s2255/03a.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 s2255/03b.lm2	STATEMENTS.tsv	отказ у выбранной ветви нет метода black	отказ у выбранной ветви нет метода black	не написано	(ждёт)				Tool 15 A call of a method reached through a path is not written yet. black in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s2255/04a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s2255/04b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s2293/01a.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-s2293/01b.lm2	STATEMENTS.tsv	20	20	так	(ждёт)				20	20	(ждёт)	(ждёт)	(ждёт)
+s2255/04a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s2255/04b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s2293/01a.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
+s2293/01b.lm2	STATEMENTS.tsv	20	20	так	так	нет	-		20	20	20	20	так
 s2311/01a.lm2	STATEMENTS.tsv	4	4	иначе	(ждёт)				TinyCC 1 bin/lmx.c:106339: error: redeclaration of 'value'	4	(ждёт)	(ждёт)	(ждёт)
-s2311/01b.lm2	STATEMENTS.tsv	отказ неоднозначное имя value без номера вхождения	отказ неоднозначное имя value без номера вхождения	так	(ждёт)				Tool 11 the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	(ждёт)	(ждёт)	(ждёт)
-s2311/01c.lm2	STATEMENTS.tsv	4	4	так	(ждёт)				4	4	(ждёт)	(ждёт)	(ждёт)
-s2311/01d.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+s2311/01b.lm2	STATEMENTS.tsv	отказ неоднозначное имя value без номера вхождения	отказ неоднозначное имя value без номера вхождения	так	так	нет	-		Tool 11 the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	Tool 11 the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)	?
+s2311/01c.lm2	STATEMENTS.tsv	4	4	так	так	нет	-		4	4	4	4	так
+s2311/01d.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 s2327/01a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2327/01b.lm2	STATEMENTS.tsv	отказ у фиксированного массива нет capacity	отказ у фиксированного массива нет capacity	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2344/01a.lm2	STATEMENTS.tsv	2	2	не написано	(ждёт)				Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` length in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
@@ -547,41 +547,41 @@ s2360/01a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 A c
 s2360/01b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	0	(ждёт)	(ждёт)	(ждёт)
 s2370/03a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2370/03b.lm2	STATEMENTS.tsv	отказ несколько вхождений одной ссылки	отказ несколько вхождений одной ссылки	не написано	(ждёт)				Tool 11 the sys operations are not written in this slice (section 7l) at the name \	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s2370/05a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-s2370/05b.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s2383/01a.lm2	STATEMENTS.tsv	97	97	так	(ждёт)				97	97	(ждёт)	(ждёт)	(ждёт)
-s2383/01b.lm2	STATEMENTS.tsv	98	98	так	(ждёт)				98	98	(ждёт)	(ждёт)	(ждёт)
-s2402/01a.lm2	STATEMENTS.tsv	3	3	так	(ждёт)				3	3	(ждёт)	(ждёт)	(ждёт)
-s2402/01b.lm2	STATEMENTS.tsv	отказ слева от присваивания нет доступного для записи места	отказ слева от присваивания нет доступного для записи места	так	(ждёт)				Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
+s2370/05a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+s2370/05b.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s2383/01a.lm2	STATEMENTS.tsv	97	97	так	так	нет	-		97	97	97	97	так
+s2383/01b.lm2	STATEMENTS.tsv	98	98	так	так	нет	-		98	98	98	98	так
+s2402/01a.lm2	STATEMENTS.tsv	3	3	так	так	нет	-		3	3	3	3	так
+s2402/01b.lm2	STATEMENTS.tsv	отказ слева от присваивания нет доступного для записи места	отказ слева от присваивания нет доступного для записи места	так	так	нет	вердикт 221 устарел (ответы те же)		Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet	Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet	не написано
 s2402/02a.lm2	STATEMENTS.tsv	77	77	не написано	(ждёт)				77	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2402/02b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				0	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s2408/02a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
+s2408/02a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
 s2408/02b.lm2	STATEMENTS.tsv	отказ запись через привязку const	отказ запись через привязку const	не написано	(ждёт)				Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)	(ждёт)	(ждёт)	(ждёт)
 s2408/03a.lm2	STATEMENTS.tsv	отказ изменение immutable	отказ изменение immutable	?	(ждёт)				Tool 11 the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the place is immutable: nothing writes it (LMX_semantics :1548)	(ждёт)	(ждёт)	(ждёт)
-s2408/03b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s2433/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s2433/01b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
-s2433/02a.lm2	STATEMENTS.tsv	41	41	так	(ждёт)				41	41	(ждёт)	(ждёт)	(ждёт)
-s2433/02b.lm2	STATEMENTS.tsv	14	14	так	(ждёт)				14	14	(ждёт)	(ждёт)	(ждёт)
-s2433/03a.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	8	(ждёт)	(ждёт)	(ждёт)
-s2433/03b.lm2	STATEMENTS.tsv	отказ interpreter при разных длинах во время присваивания	отказ interpreter при разных длинах во время присваивания	так	(ждёт)				собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	(ждёт)	(ждёт)	(ждёт)
+s2408/03b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s2433/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s2433/01b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
+s2433/02a.lm2	STATEMENTS.tsv	41	41	так	так	нет	-		41	41	41	41	так
+s2433/02b.lm2	STATEMENTS.tsv	14	14	так	так	нет	-		14	14	14	14	так
+s2433/03a.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	8	8 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	8	так
+s2433/03b.lm2	STATEMENTS.tsv	отказ interpreter при разных длинах во время присваивания	отказ interpreter при разных длинах во время присваивания	так	так	нет	-		собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs, in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter	?
 s2433/04a.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2433/04b.lm2	STATEMENTS.tsv	отказ правая ось 2 не совпадает с 3 и не равна единице	отказ правая ось 2 не совпадает с 3 и не равна единице	не написано	(ждёт)				Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s2499/01a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s2499/01b.lm2	STATEMENTS.tsv	5	5	так	(ждёт)				5	5	(ждёт)	(ждёт)	(ждёт)
+s2499/01a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s2499/01b.lm2	STATEMENTS.tsv	5	5	так	так	нет	-		5	5	5	5	так
 s2499/02a.lm2	STATEMENTS.tsv	7	7	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2499/02b.lm2	STATEMENTS.tsv	8	8	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2499/03a.lm2	STATEMENTS.tsv	9	9	иначе	(ждёт)				Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system T	9	(ждёт)	(ждёт)	(ждёт)
-s2499/03b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s2499/04a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1 · Tool every method is walked, for: the graph has no text to compare	1 · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
-s2499/04b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0 · Tool every method is walked, for: the graph has no text to compare	0 · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
+s2499/03b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s2499/04a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1 · Tool every method is walked, for: the graph has no text to compare	1 · Tool every method is walked, for: the graph has no text to compare	1 · Tool every method is walked, for: the graph has no text to compare	1 · Tool every method is walked, for: the graph has no text to compare	так
+s2499/04b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0 · Tool every method is walked, for: the graph has no text to compare	0 · Tool every method is walked, for: the graph has no text to compare	0 · Tool every method is walked, for: the graph has no text to compare	0 · Tool every method is walked, for: the graph has no text to compare	так
 s2542/01a.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. y in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2542/01b.lm2	STATEMENTS.tsv	5	5	не написано	(ждёт)				Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s2560/01a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
 s2560/01b.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
 s2560/01c.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
 s2560/01d.lm2	STATEMENTS.tsv	0	0	не написано	(ждёт)				Tool 15 every method is walked, for: the graph has no text to compare a merge of two sources in code Holder in Probe\run	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet · Tool every method is walked, for: the graph has no text to compare	(ждёт)	(ждёт)	(ждёт)
-s2575/01a.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
+s2575/01a.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
 s2575/01b.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	9	(ждёт)	(ждёт)	(ждёт)
 s2599/01a.lm2	STATEMENTS.tsv	13	13	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s2599/01b.lm2	STATEMENTS.tsv	15	15	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
@@ -615,8 +615,8 @@ s2823/03a.lm2	STATEMENTS.tsv	90	90	не написано	(ждёт)				Tool 15 t
 s2823/03b.lm2	STATEMENTS.tsv	120	120	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s2823/04a.lm2	STATEMENTS.tsv	10	10	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s2823/04b.lm2	STATEMENTS.tsv	7	7	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
-s2823/06a.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент x	отказ отсутствует обязательный аргумент x	так	(ждёт)				Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	(ждёт)	(ждёт)	(ждёт)
-s2823/06b.lm2	STATEMENTS.tsv	9	9	так	(ждёт)				9	9	(ждёт)	(ждёт)	(ждёт)
+s2823/06a.lm2	STATEMENTS.tsv	отказ отсутствует обязательный аргумент x	отказ отсутствует обязательный аргумент x	так	так	нет	-		Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input	?
+s2823/06b.lm2	STATEMENTS.tsv	9	9	так	так	нет	-		9	9	9	9	так
 s2889/01a.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s2889/01b.lm2	STATEMENTS.tsv	1	1	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
 s2889/03a.lm2	STATEMENTS.tsv	12	12	не написано	(ждёт)				Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for	(ждёт)	(ждёт)	(ждёт)
@@ -639,18 +639,18 @@ s3001/01a.lm2	STATEMENTS.tsv	7	переводчик: не написано; ин
 s3001/01b.lm2	STATEMENTS.tsv	отказ required, в этом вызове не передан явный аргумент a	отказ required, в этом вызове не передан явный аргумент a	не написано	(ждёт)				Tool 11 the call leaves out an input that the method reads and that has no value operand in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @	(ждёт)	(ждёт)	(ждёт)
 s3020/01a.lm2	STATEMENTS.tsv	неверная программа (нет canonical_chunk_size), см. 01c	11	непроверяемо	(ждёт)			программа исправлена в books/; ожидание 11 по исправленной программе	0	0	(ждёт)	(ждёт)	(ждёт)
 s3020/01b.lm2	STATEMENTS.tsv	неверная программа (нет canonical_chunk_size), см. 01d	10	непроверяемо	(ждёт)			программа исправлена в books/; ожидание 10 по исправленной программе	0	0	(ждёт)	(ждёт)	(ждёт)
-s3020/01c.lm2	STATEMENTS.tsv	11	11	так	(ждёт)				11	11	(ждёт)	(ждёт)	(ждёт)
-s3020/01d.lm2	STATEMENTS.tsv	10	10	так	(ждёт)				10	10	(ждёт)	(ждёт)	(ждёт)
-s3054/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s3054/01b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
-s3054/02a.lm2	STATEMENTS.tsv	6	6	так	(ждёт)				6	6	(ждёт)	(ждёт)	(ждёт)
-s3054/02b.lm2	STATEMENTS.tsv	8	8	так	(ждёт)				8	8	(ждёт)	(ждёт)	(ждёт)
-s3085/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s3085/01b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
+s3020/01c.lm2	STATEMENTS.tsv	11	11	так	так	нет	-		11	11	11	11	так
+s3020/01d.lm2	STATEMENTS.tsv	10	10	так	так	нет	-		10	10	10	10	так
+s3054/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s3054/01b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
+s3054/02a.lm2	STATEMENTS.tsv	6	6	так	так	нет	-		6	6	6	6	так
+s3054/02b.lm2	STATEMENTS.tsv	8	8	так	так	нет	-		8	8	8	8	так
+s3085/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s3085/01b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
 s3085/02a.lm2	STATEMENTS.tsv	9	9	не написано	(ждёт)				Tool 11 a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
 s3085/02b.lm2	STATEMENTS.tsv	3	3	не написано	(ждёт)				Tool 11 a named block that has no value stands where a value is due Source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a merge of two sources in code is not interpreted yet	(ждёт)	(ждёт)	(ждёт)
-s3097/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
-s3097/01b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
+s3097/01a.lm2	STATEMENTS.tsv	1	1	так	так	нет	-		1	1	1	1	так
+s3097/01b.lm2	STATEMENTS.tsv	0	0	так	так	нет	-		0	0	0	0	так
 s3097/02a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)
 s3097/02b.lm2	STATEMENTS.tsv	0	0	так	(ждёт)				0	0	(ждёт)	(ждёт)	(ждёт)
 s3129/01a.lm2	STATEMENTS.tsv	1	1	так	(ждёт)				1	1	(ждёт)	(ждёт)	(ждёт)

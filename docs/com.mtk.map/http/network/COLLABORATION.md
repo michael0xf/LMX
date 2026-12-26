@@ -141,9 +141,7 @@ py -3 -B docs\com.mtk.map\http\network\demo_collaboration.py C:\mix\window\lmx_c
 C=docs/com.mtk.map/lmx_commander/native
 T="$B/tree/product/lmx"
 sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$T" || exit 1
-for check in _revoke _history _images; do
-    python3 -B "$N/check_collaboration$check.py" "$T" || exit 1
-done
+python3 -B "$N/check_collaboration_images.py" "$T" || exit 1
 python3 -B "$N/check_collaboration_random.py" "$T" --steps 360 --seed 751 --replay
 python3 -B "$C/tests/live.py" "$B/commander/lmx_commander" "$T"
 python3 -B "$C/tests/live_random.py" "$B/commander/lmx_commander" "$T" --seed 221 --rounds 12

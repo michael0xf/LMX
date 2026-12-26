@@ -14,7 +14,7 @@ if [ "$(basename "$base")" = tree ] && [ -x "$base/../client/lmx" ]; then
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 sh lmx-dev/libraries/check/build.sh "$tool" "$out" "$(cat "$here/program.lm2")" "$here/mix.lm2"
-[ "$#" -gt 0 ] || set -- presence undo roles proposals text agent documents
+[ "$#" -gt 0 ] || set -- presence undo roles proposals text agent documents revoke mounted text_pages history history_pages
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
@@ -26,6 +26,8 @@ for name in "$@"; do
     intervals=default
     case "$name" in
         documents) intervals="1000 3" ;;
+        revoke) intervals="0 4" ;;
+        text_pages) intervals="default 5" ;;
     esac
     for interval in $intervals; do
         n=$((n + 1))

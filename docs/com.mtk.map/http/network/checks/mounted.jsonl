@@ -1,0 +1,11 @@
+{"requests":10,"deskRoles":"root/alice=edit,root/agent=read"}
+["root",{"id":"mix1","op":"attach","target":"desk"},{"ok":true,"path":"0"}]
+["desk",{"id":"doc","op":"create","profile":"lmx","text":"a :int 1"},{"ok":true,"revision":0,"profile":"lmx","pageBytes":1024,"cells":["a :int 1"],"path":"0"}]
+["alice",{"id":"mix2","op":"open","path":"0.0"},{"ok":true,"revision":0,"profile":"lmx","pageBytes":1024,"cells":["a :int 1"],"cursor":"desk/c1","position":0,"offset":0,"bias":"right","owner":"desk"}]
+["alice",{"id":"mix3","op":"presence","baseRevision":0,"cursor":"desk/c1","caret":7},{"ok":true,"revision":0,"lastAuthor":"","caret":7,"mask":3,"people":[{"name":"alice","caret":7,"self":true,"mask":3}],"myProposals":[],"owner":"desk"}]
+["agent",{"id":"mix4","op":"documents","path":"0"},{"ok":true,"revision":1,"documents":[{"path":"0.0","revision":0}]}]
+["agent",{"id":"mix5","op":"fragment","path":"0.0","around":"alice","radius":1},{"ok":true,"revision":0,"text":" 1","beginByte":6,"endByte":8,"bytes":8,"owner":"desk"}]
+["agent",{"id":"sameRead","op":"snapshot","path":"0.0"},{"ok":true,"revision":0,"profile":"lmx","pageBytes":1024,"cells":["a :int 1"],"owner":"desk"}]
+["desk",{"id":"block","op":"setRole","path":"0","subject":"root/agent","role":"none"},{"ok":true,"revision":0,"subject":"root/agent","mask":0,"owner":"desk"}]
+["agent",{"id":"sameRead","op":"snapshot","path":"0.0"},{"ok":false,"error":"denied","revision":0}]
+["agent",{"id":"mix6","op":"documents","path":"0"},{"ok":true,"revision":1,"documents":[]}]

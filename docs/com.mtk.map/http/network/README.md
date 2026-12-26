@@ -168,7 +168,7 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 
 [Проверка восстановления](check_restart.py) применяет изменения, завершает корень принудительно и запускает снова. Она проверяет локальные и удалённые курсоры, повтор правки, снятие ссылки и отбрасывание хвоста после последней сохранённой записи. Повторный прогон проверяет оба поколения, привязку курсоров и запись после снимка.
 
-[Два редактора](check_text_pages.py) открывают соседние [страницы LMX](../../../../lmx-dev/libraries/wwm/README.md#страницы-стандартного-текста-lmx), меняют их по курсорам и продолжают работу после перезапуска владельца. В том же дереве остаётся обычный документ. Сценарий выполняется с повтором журнала и с загрузкой контрольной точки.
+[Два редактора](checks/text_pages.jsonl) открывают соседние [страницы LMX](../../../../lmx-dev/libraries/wwm/README.md#страницы-стандартного-текста-lmx), меняют их по курсорам и продолжают работу после перезапуска владельца. В том же дереве остаётся обычный документ. Сценарий выполняется с повтором журнала и с загрузкой контрольной точки.
 
 [Смена границ](check_reflow.py) проверяет сохранность курсоров при делении и объединении страниц и замену выделения через перевод строки. [Два экземпляра Commander](check_editor.py) открывают текст через корень на соседней службе, правят его в двух терминалах и сравнивают редакции после конфликта. [Клавиши редактора](../../lmx_commander/native/TREE.md#совместная-правка-текста).
 
@@ -179,7 +179,7 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 
     python3 -B check_reflow.py /path/to/tree/product/lmx
     python3 -B check_editor.py /path/to/commander/lmx_commander /path/to/tree/product/lmx
-    python3 -B check_text_pages.py /path/to/tree/product/lmx
+    (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx text_pages)
     python3 -B check_restart.py /path/to/tree/product/lmx
     python3 -B check_compact.py /path/to/tree/product/lmx
 

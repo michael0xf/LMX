@@ -1,0 +1,9 @@
+{"requests":8,"compact":"8"}
+["root",{"id":"mix1","op":"create","profile":"lmx","text":{"lineOf":"x","bytes":4000},"pageBytes":8192},{"ok":true,"revision":0,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"x","bytes":4000}],"path":"0"}]
+["alice",{"id":"mix2","op":"open","path":"0"},{"ok":true,"revision":0,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"x","bytes":4000}],"cursor":"c1","position":0,"offset":0,"bias":"right","owner":"root"}]
+["bob",{"id":"mix3","op":"open","path":"0"},{"ok":true,"revision":0,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"x","bytes":4000}],"cursor":"c2","position":0,"offset":0,"bias":"right","owner":"root"}]
+["alice",{"id":"mix4","op":"edit","cursor":"c1","baseRevision":0,"text":{"fill":"yx","bytes":4000},"beginByte":11,"endByte":4011},{"ok":true,"revision":1,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"yx","bytes":4000}],"cursor":"c1","position":0,"offset":0,"bias":"right","owner":"root"},{"edits":72}]
+["alice",{"id":"mix76","op":"snapshot","cursor":"c1"},{"ok":true,"revision":72,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"x","bytes":4000}],"cursor":"c1","position":0,"offset":0,"bias":"right","owner":"root","path":"0"},{"restart":true}]
+["bob",{"id":"mix77","op":"snapshot","cursor":"c2"},{"ok":true,"revision":72,"profile":"lmx","pageBytes":8192,"cells":[{"lineOf":"x","bytes":4000}],"cursor":"c2","position":0,"offset":0,"bias":"right","owner":"root","path":"0"}]
+["bob",{"id":"mix78","op":"version","cursor":"c2","revision":1},{"ok":true,"revision":1,"text":{"lineOf":"y","bytes":4000},"time":"published","author":"alice","editor":"alice","op":"edit","beginByte":11,"removed":4000,"added":4000,"owner":"root"}]
+["alice",{"id":"mix79","op":"version","cursor":"c1","revision":0},{"ok":true,"revision":0,"text":{"lineOf":"x","bytes":4000},"time":0,"author":"","op":"initial","beginByte":0,"removed":0,"added":0,"owner":"root"}]

@@ -13,6 +13,8 @@ MixTest:
     State:
         port :int 0
         agent :int 0
+        desk :int 0
+        stamps :[128]double
         owner :@ 0
         exe :@char 0
     ---
@@ -36,6 +38,8 @@ MixTest:
                 return: "EEEEEEEEEEEEEEEEEEEEEEEE"
             if: c.strcmp(actor "bob") = 0
                 return: "BBBBBBBBBBBBBBBBBBBBBBBB"
+            if: c.strcmp(actor "desk") = 0
+                return: "DDDDDDDDDDDDDDDDDDDDDDDD"
             if: c.strcmp(actor "root") = 0
                 return: "AAAAAAAAAAAAAAAAAAAAAAAA"
             if: c.strcmp(actor "agent") = 0
@@ -62,6 +66,30 @@ MixTest:
             State\agent := check.program\start(1 c.getenv("CHECK_CLIENT") env)
             c.cJSON_Delete(env)
             return: State\agent
+    # The mounted tree is a separate owner. Direct requests use its own
+    # administrative key, forwarded requests use the root-to-desk link.
+    link:
+        roles :@char
+        return: int
+        mount:
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "desk")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("desk"))
+            c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "root=KKKKKKKKKKKKKKKKKKKKKKKK")
+            c.cJSON_AddStringToObject(env "LMX_WWM_ROLES" roles)
+            started :int check.program\start(2 State\exe env)
+            c.cJSON_Delete(env)
+            if: started = 0
+                return: 0
+            State\desk := check.child\port(2)
+            if: State\desk <= 0
+                return: 0
+            address :[96]char
+            c.snprintf(@address[0] 96U "desk=127.0.0.1:%d/KKKKKKKKKKKKKKKKKKKKKKKK" State\desk)
+            return: c.cJSON_AddStringToObject((cast: (@c.cJSON) State\owner) "LMX_WWM_LINKS" @address[0]) != 0
     setup:
         fixture :@c.cJSON
         return: int
@@ -82,7 +110,8 @@ MixTest:
                     return: 0
                 c.cJSON_AddStringToObject(env "LMX_TREE_JOURNAL_KEYS" "keys")
                 c.cJSON_AddStringToObject(env "LMX_TREE_JOURNAL_DATA" "data")
-                c.cJSON_AddStringToObject(env "LMX_TREE_COMPACT" compact)
+                if: c.strcmp(compact "default") != 0
+                    c.cJSON_AddStringToObject(env "LMX_TREE_COMPACT" compact)
                 c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "journal-init")
                 if: check.program\start(0 State\exe env) = 0 || check.child\finish(0) = 0
                     return: 0
@@ -99,6 +128,9 @@ MixTest:
             ttl :@char string\get(fixture "ttl")
             if: ttl != 0
                 c.cJSON_AddStringToObject(env "LMX_WWM_PRESENCE_TTL" ttl)
+            deskRoles :@char string\get(fixture "deskRoles")
+            if: deskRoles != 0 && link\mount(deskRoles) = 0
+                return: 0
             return: owner\start()
     # Decode only the LMX string containing the JSON reply. A double
     # backslash is literal and must not hide the following digits.
@@ -170,42 +202,97 @@ MixTest:
                 return: 0
             c.snprintf(body size "message:\n    id: \"%s\"\n    expression:\n        wwm:\n            paramsJson: %s\n" id literal)
             c.free(literal)
-            result :@char check.http\post(State\port "/wwm" tokenValue "application/lmx" body 200)
+            port :int State\port
+            if: c.strcmp(actor "desk") = 0
+                port := State\desk
+            result :@char check.http\post(port "/wwm" tokenValue "application/lmx" body 200)
             c.free(body)
             if: result = 0
                 return: 0
             answer :@c.cJSON packet\decode(result id)
             c.free(result)
             return: answer
-    # Expand a long run from its byte count in the fixture, for both the
-    # transmitted text and the independent expectation after restarting.
+    # Byte runs in sample inputs and expected values are expanded independently.
     sample:
-        value :@c.cJSON
+        parent :@c.cJSON
+        key :@char
+        turn :int
         return: int
         expand:
-            if: value = 0 || c.cJSON_IsObject(value) = 0
+            value :@c.cJSON 0
+            if: key != 0
+                value := field\get(parent key)
+            else:
+                value := c.cJSON_GetArrayItem(parent 0)
+            if: c.cJSON_IsObject(value) = 0
                 return: 1
             size :@c.cJSON field\get(value "xBytes")
-            if: c.cJSON_IsNumber(size) = 0 || size\valueint < 1 || size\valueint > 32768
+            letters :@char "x"
+            prefix :@char ""
+            tail :@char ""
+            if: size = 0
+                size := field\get(value "bytes")
+                if: size = 0
+                    return: 1
+                letters := string\get(value "fill")
+                if: letters = 0
+                    letters := string\get(value "lineOf")
+                    prefix := "a :[]char \""
+                    tail := "\""
+            if: letters = 0 || letters[0] = 0 || c.cJSON_IsNumber(size) = 0 || size\valueint < 1 || size\valueint > 32768
                 return: 0
             n :size_t (cast: (size_t) size\valueint)
-            data :@char (cast: (@char) c.malloc(n + 1U))
+            at :size_t (cast: (size_t) turn) % c.strlen(letters)
+            data :@char (cast: (@char) c.malloc(n + 32U))
             if: data = 0
                 return: 0
-            c.memset(data 120 n)
-            data[n] := 0
+            c.strcpy(data prefix)
+            c.memset(data + c.strlen(prefix) letters[at] n)
+            c.strcpy(data + c.strlen(prefix) + n tail)
             replacement :@c.cJSON c.cJSON_CreateString(data)
             c.free(data)
             if: replacement = 0
                 return: 0
-            c.cJSON_DeleteItemFromObjectCaseSensitive(value "xBytes")
-            value\type := replacement\type
-            value\valuestring := replacement\valuestring
-            replacement\valuestring := 0
-            c.cJSON_Delete(replacement)
+            if: key = 0
+                return: c.cJSON_ReplaceItemInArray(parent 0 replacement)
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(parent key replacement)
+    # A publication time must remain positive, ordered and identical in the
+    # list, the version and the reopened journal. Revision zero stays literal.
+    clock:
+        expected :@c.cJSON
+        reply :@c.cJSON
+        return: int
+        one:
+            mark :@char string\get(expected "time")
+            if: mark = 0
+                return: 1
+            stamp :@c.cJSON field\get(reply "time")
+            v :@c.cJSON field\get(expected "revision")
+            if: c.strcmp(mark "published") != 0 || c.cJSON_IsNumber(stamp) = 0 || stamp\valuedouble <= 0 || v = 0 || v\valueint < 1 || v\valueint >= 128
+                return: 0
+            n :int v\valueint
+            i :int 1
+            while: i < 128
+                prev :double State\stamps[i]
+                if: prev > 0 && ((i <= n && prev > stamp\valuedouble) || (i >= n && prev < stamp\valuedouble))
+                    return: 0
+                i += 1
+            State\stamps[n] := stamp\valuedouble
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(expected "time" c.cJSON_Duplicate(stamp 0))
+        verify:
+            if: clock\one(expected reply) = 0
+                return: 0
+            list :@c.cJSON field\get(expected "revisions")
+            other :@c.cJSON field\get(reply "revisions")
+            i :int 0
+            while: i < c.cJSON_GetArraySize(list)
+                if: clock\one(c.cJSON_GetArrayItem(list i) c.cJSON_GetArrayItem(other i)) = 0
+                    return: 0
+                i += 1
             return: 1
     step:
         row :@c.cJSON
+        turn :int
         number :int
         return: int
         run:
@@ -218,12 +305,21 @@ MixTest:
             if: actor = 0 || op = 0 || id = 0 || c.cJSON_IsObject(expected) = 0
                 c.fprintf(c.stderr "Invalid request or expected object in fixture line %d\n" number)
                 return: 0
-            if: c.cJSON_IsTrue(field\get(info "restart")) && owner\start() = 0
-                return: 0
-            first :@c.cJSON c.cJSON_GetArrayItem(field\get(expected "cells") 0)
-            if: sample\expand(field\get(msg "text")) = 0
-                return: 0
-            if: field\get(first "xBytes") != 0 && sample\expand(first) = 0
+            if: c.cJSON_IsTrue(field\get(info "restart"))
+                if: c.cJSON_IsTrue(field\get(info "alternate")) && string\get((cast: (@c.cJSON) State\owner) "LMX_TREE_COMPACT") != 0
+                    check.child\kill(0)
+                    if: c.access("data/vault.alt" c.F_OK) != 0
+                        c.perror("Missing alternate checkpoint after stopping the owner")
+                        return: 0
+                if: owner\start() = 0
+                    return: 0
+            label :[48]char
+            if: turn > 0
+                c.snprintf(@label[0] 48U "%s-%d" id turn)
+                id := @label[0]
+                c.cJSON_ReplaceItemInObjectCaseSensitive(msg "baseRevision" c.cJSON_CreateNumber(turn))
+                c.cJSON_ReplaceItemInObjectCaseSensitive(expected "revision" c.cJSON_CreateNumber(turn + 1))
+            if: sample\expand(msg "text" turn) = 0 || sample\expand(expected "text" turn) = 0 || sample\expand(field\get(expected "cells") 0 turn) = 0
                 return: 0
             wait :int c.cJSON_IsTrue(field\get(info "expiry"))
             deadline :uint64_t sys.platform\uint64_t\read() + 6000U
@@ -240,7 +336,8 @@ MixTest:
                     c.cJSON_Delete(reply)
                     pass += 1
                     continue
-                good :int check.answer\same(op number expected reply)
+                valid :int clock\verify(expected reply)
+                good :int check.answer\same(op number expected reply) && valid
                 c.cJSON_Delete(reply)
                 if: good = 0
                     c.fprintf(c.stderr "First mismatch for %s at %s (%s).\n" actor op id)
@@ -265,7 +362,19 @@ MixTest:
                     c.fprintf(c.stderr "Expected %d requests, found only %d.\n" n i)
                     return: 1
                 row :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
-                rc :int step\run(row i + 2)
+                edits :@c.cJSON field\get(c.cJSON_GetArrayItem(row 3) "edits")
+                rc :int 1
+                if: edits = 0
+                    rc := step\run(row 0 i + 2)
+                else:
+                    limit :int edits\valueint
+                    rc := limit > 0 && limit <= 1024
+                    turn :int 0
+                    while: rc && turn < limit
+                        copy :@c.cJSON c.cJSON_Duplicate(row 1)
+                        rc := step\run(copy turn i + 2)
+                        c.cJSON_Delete(copy)
+                        turn += 1
                 c.cJSON_Delete(row)
                 if: rc = 0
                     return: 1
@@ -275,7 +384,7 @@ MixTest:
                 return: 1
             if: State\agent && check.child\finish(1) = 0
                 return: 1
-            c.printf("PASS %d requests\n" n)
+            c.printf("PASS %d case rows\n" n)
             return: 0
         run:
             code :int start\suite()

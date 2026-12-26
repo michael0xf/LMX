@@ -1,0 +1,46 @@
+/* Drag backwards from the second cell of 字 to the start of the first
+   line. The intervening directory on the right must never be copied. */
+static int nc_test_selection(void) {
+    static int step;
+    const NcFrame *f=ui.frame;
+    SDL_Event e={0};
+    float x=3.5f*ui.cw*ui.logicalW/ui.px,y=4.5f*ui.ch*ui.logicalH/ui.py;
+    switch (step) {
+    case 0:
+        if (!nc_test_has("漢字")) return 1;
+        nc_test_key(SDLK_INSERT,SDL_KMOD_CTRL);
+        break;
+    case 1: {
+        char *s=SDL_GetClipboardText();
+        nc_test_assert(s && !strcmp(s,"mix-probe"),"copy child cursor line");
+        SDL_free(s);
+        SDL_SetModState(SDL_KMOD_SHIFT);
+        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
+        e.button.x=x; e.button.y=y;
+        nc_test_assert(SDL_PushEvent(&e),"start terminal selection");
+        break;
+    }
+    case 2:
+        nc_test_assert(ui.select==1 && ui.anchor==4*f->cols+2,"wide cell");
+        e.type=SDL_EVENT_MOUSE_MOTION;
+        e.motion.x=1; e.motion.y=y-ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"extend selection");
+        break;
+    case 3:
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
+        e.button.x=1; e.button.y=y-ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"copy selection");
+        break;
+    case 4: {
+        SDL_SetModState(SDL_KMOD_NONE);
+        char *s=SDL_GetClipboardText();
+        nc_test_assert(ui.select==2 && s && !strcmp(s,"mix-probe\n漢字"),"two lines from PTY only");
+        SDL_free(s);
+        puts("PASS Shift+drag two PTY lines, wide glyph and Ctrl+Insert");
+        break;
+    }
+    default: return 0;
+    }
+    ++step;
+    return 1;
+}

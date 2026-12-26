@@ -130,48 +130,61 @@ static void nc_test_drive(void) {
         nc_test_assert(nc_test_has("Меню"),"F9");
         nc_test_key(SDLK_ESCAPE,0); break;
     case 3:
-        e.type=SDL_EVENT_TEXT_EDITING; e.edit.text="preedit";
+        e.type=SDL_EVENT_TEXT_EDITING; e.edit.text="漢e\xcc\x81字"; e.edit.start=3; e.edit.length=1;
         nc_test_assert(SDL_PushEvent(&e),"composition"); break;
     case 4:
-        nc_test_assert(ui.editing && !nc_test_has("preedit"),"preedit never committed");
+        nc_test_assert(ui.editing && !nc_test_has("漢"),"preedit never committed");
+        {
+            const NcFrame *f=ui.frame;
+            int x=(f->x+3)*ui.cw,y=(f->y+1)*ui.ch-1;
+            unsigned *pix=ui.canvas->pixels;
+            nc_test_assert(f->y>=0 && x<ui.px && y<ui.py &&
+                pix[y*(ui.canvas->pitch/4)+x]==0xffffff55,"IME caret after wide and combined text");
+        }
+        nc_test_key(SDLK_RETURN,0);
+        e.type=SDL_EVENT_TEXT_EDITING; e.edit.text="";
+        nc_test_assert(SDL_PushEvent(&e),"IME cancel");
+        break;
+    case 5:
+        nc_test_assert(!ui.editing && !nc_test_has("漢"),"cancelled composition");
         e.type=SDL_EVENT_TEXT_INPUT; e.text.text="Привет漢";
         nc_test_assert(SDL_PushEvent(&e),"commit"); break;
-    case 5:
+    case 6:
         nc_test_assert(nc_test_has("Привет漢") && !ui.editing,"UTF-8 text");
         nc_test_assert(SDL_SetClipboardText("clip\n"),"clipboard");
         nc_test_key(SDLK_INSERT,SDL_KMOD_SHIFT); break;
-    case 6:
+    case 7:
         nc_test_assert(nc_test_has("Привет漢clip"),"clipboard or unexpected Enter");
         nc_test_key(SDLK_EQUALS,SDL_KMOD_CTRL); break;
-    case 7:
+    case 8:
         nc_test_assert(ui.height==ui.initial+1,"zoom");
         nc_test_assert(SDL_SetWindowSize(ui.window,600,880),"resize");
         SDL_SyncWindow(ui.window);
         e.type=SDL_EVENT_WINDOW_RESIZED;
         nc_test_assert(SDL_PushEvent(&e),"resize event"); break;
-    case 8:
+    case 9:
         nc_test_assert(nc_test_has("Top") && nc_test_has("Bottom"),"portrait");
         nc_test_assert(SDL_SaveBMP(ui.canvas,"portrait.bmp"),"portrait snapshot");
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
         e.button.x=2; e.button.y=3;
         nc_test_assert(SDL_PushEvent(&e),"click"); break;
-    case 9:
+    case 10:
         nc_test_assert(nc_test_has("Сортировка"),"panel menu");
         nc_test_key(SDLK_ESCAPE,0); break;
-    case 10:
+    case 11:
         nc_test_assert(ui.panels && ui.stacked,"two vertical panels");
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN; e.button.button=SDL_BUTTON_LEFT;
         e.button.x=80; e.button.y=(ui.divider+1.5f)*ui.ch*ui.logicalH/ui.py;
         nc_test_assert(SDL_PushEvent(&e),"start divider"); break;
-    case 11:
+    case 12:
         nc_test_assert(ui.drag,"capture divider");
         e.type=SDL_EVENT_MOUSE_MOTION; e.motion.x=80; e.motion.y=ui.logicalH/3;
         nc_test_assert(SDL_PushEvent(&e),"move divider"); break;
-    case 12:
+    case 13:
         nc_test_assert(ui.split<450 && ui.divider<ui.total/2,"adjust divider");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP; e.button.button=SDL_BUTTON_LEFT;
         nc_test_assert(SDL_PushEvent(&e),"release divider"); break;
-    case 13:
+    case 14:
         nc_test_assert(!ui.drag,"release");
         puts("PASS SDL panels, menu, IME, clipboard, zoom, portrait, mouse, divider");
         nc_test_key(SDLK_F10,0); break;

@@ -17,7 +17,7 @@ typedef struct {
     float scale;
     const NcFrame *frame;
     char *input,*editing;
-    int offset;
+    int offset,editStart,editLength,terminalSelection;
     int select,anchor,extent,editor;
     int split,divider,stacked,total,drag,panels;
     SDL_Cursor *ew,*ns;
@@ -127,20 +127,45 @@ static int nc_utf8(const char *s) {
     for (int k=1;k<n;++k) if ((s[k]&192)!=128) return 0;
     return n;
 }
+/* Use the width table of the same bundled libvterm that draws the PTY.
+   SDL reports cursor and selection in characters, not UTF-8 bytes. */
+extern int vterm_unicode_width(uint32_t cp);
+static int nc_preedit(int x,int y,int right) {
+    const char *s=ui.editing;
+    int caret=-1,index=0;
+    while (s && *s) {
+        const char *first=s;
+        int begin=index++,span=vterm_unicode_width(SDL_StepUTF8(&s,NULL));
+        if (span<1) span=1;
+        while (*s) {
+            const char *next=s;
+            if (vterm_unicode_width(SDL_StepUTF8(&next,NULL))!=0) break;
+            s=next; ++index;
+        }
+        if (ui.editStart>=begin && ui.editStart<index) caret=x;
+        int w=span*ui.cw;
+        if (x+w>right) break;
+        int chosen=ui.editStart>=0 && index>ui.editStart &&
+                   begin-ui.editStart<ui.editLength && ui.editLength>0;
+        nc_fill(x,y,w,ui.ch,chosen?0xff005f91:0xff1e3652);
+        nc_draw(x,y,w,first,(int)(s-first),0xffffffff);
+        nc_fill(x,y+ui.ch-2,w,1,0xffffffff);
+        x+=w;
+    }
+    if (caret<0) caret=x;
+    return caret+ui.cw>right?right-ui.cw:caret;
+}
 static void nc_caret(const NcFrame *f) {
     if (f->y<0 || f->x<0) return;
     int x=f->x*ui.cw,y=f->y*ui.ch;
-    if (ui.editing) {
-        const char *s=ui.editing;
-        while (*s && x+ui.cw<=ui.px) {
-            int n=nc_utf8(s);
-            if (!n) break;
-            int w=(n>=3?2:1)*ui.cw;
-            nc_fill(x,y,w,ui.ch,0xff1e3652);
-            nc_draw(x,y,w,s,n,0xffffffff);
-            nc_fill(x,y+ui.ch-2,w,1,0xffffffff);
-            s+=n; x+=w;
+    if (ui.editing && *ui.editing) {
+        int right=f->cols;
+        const NcCell *row=f->cells+f->y*f->cols;
+        if (row[f->x].role==NC_VT) {
+            right=f->x;
+            while (right<f->cols && row[right].role==NC_VT) ++right;
         }
+        x=nc_preedit(x,y,right*ui.cw);
     }
     nc_fill(x,y+ui.ch-2,ui.cw,2,0xffffff55);
     SDL_Rect r={x*ui.logicalW/ui.px,y*ui.logicalH/ui.py,
@@ -157,7 +182,7 @@ void nc_present(const NcFrame *f) {
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
         NcInk ink=nc_cell_ink(p,f->light);
-        if (ui.select && i>=lo && i<=hi) ink=(NcInk){0,0xa0dfff};
+        if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || p->role==NC_VT)) ink=(NcInk){0,0xa0dfff};
         nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
         if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
@@ -174,25 +199,31 @@ void nc_present(const NcFrame *f) {
 static void nc_copy(void) {
     const NcFrame *f=ui.frame;
     if (!f || f->failed) return;
-    int start=ui.anchor,end=ui.extent;
+    int start=ui.anchor,end=ui.extent,terminal=ui.terminalSelection;
     if (!ui.select) {
         if (f->y<0) return;
         start=f->y*f->cols; end=start+f->cols-1;
+        terminal=f->cells[start+f->x].role==NC_VT;
     }
     if (end<start) { int t=start; start=end; end=t; }
     if (start<0 || end>=f->rows*f->cols) return;
     char *s=malloc(f->used+(size_t)(end-start+1)+f->rows+1);
     if (!s) return;
     size_t at=0;
+    int last=-1;
     for (int i=start;i<=end;++i) {
         const NcCell *p=f->cells+i;
+        if (terminal && p->role!=NC_VT) continue;
+        int row=i/f->cols;
+        if (last>=0 && row!=last) {
+            while (at && s[at-1]==' ') --at;
+            s[at++]='\n';
+        }
+        last=row;
         if (p->len) { memcpy(s+at,f->text+p->off,p->len); at+=p->len; }
         else if (p->width) s[at++]=' ';
-        if (i==end || i%f->cols==f->cols-1) {
-            while (at && s[at-1]==' ') --at;
-            if (i!=end) s[at++]='\n';
-        }
     }
+    while (at && s[at-1]==' ') --at;
     s[at]=0;
     SDL_SetClipboardText(s);
     free(s);
@@ -201,7 +232,7 @@ static int nc_next_text(char *out) {
     while (ui.input && ui.input[ui.offset]) {
         const char *s=ui.input+ui.offset;
         int n=nc_utf8(s);
-        if (ui.editor && (*s=='\n' || *s=='\r')) {
+        if (ui.editor==1 && (*s=='\n' || *s=='\r')) {
             ui.offset+=(*s=='\r' && s[1]=='\n')?2:1;
             return 13;
         }
@@ -232,6 +263,7 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     if (ctrl && (k==SDLK_MINUS || k==SDLK_KP_MINUS)) return nc_zoom(ui.height-1);
     if (ctrl && k==SDLK_0) return nc_zoom(ui.initial);
     if ((ctrl && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_C)) { nc_copy(); return 0; }
+    if (ui.select==2) ui.select=0;
     if (((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
         char *text=SDL_GetClipboardText();
         int code=nc_queue(text,out);
@@ -315,10 +347,13 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_KEY_DOWN: return nc_key_event(&e.key,out);
     case SDL_EVENT_TEXT_EDITING:
         free(ui.editing);
-        ui.editing=e.edit.text?strdup(e.edit.text):NULL;
+        ui.editing=e.edit.text && *e.edit.text?strdup(e.edit.text):NULL;
+        ui.editStart=e.edit.start; ui.editLength=e.edit.length;
+        ui.select=0;
         nc_repaint(); break;
     case SDL_EVENT_TEXT_INPUT:
         free(ui.editing); ui.editing=NULL;
+        ui.select=0;
         return nc_queue(e.text.text,out);
     case SDL_EVENT_MOUSE_WHEEL: {
         float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
@@ -331,7 +366,11 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
             if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
             if (SDL_GetModState()&SDL_KMOD_SHIFT) {
-                ui.select=1; ui.anchor=ui.extent=*y*ui.cols+*x; nc_repaint();
+                const NcFrame *f=ui.frame;
+                if (!f || f->failed || f->cols!=ui.cols || *y>=f->rows) break;
+                ui.select=1; ui.anchor=ui.extent=*y*ui.cols+*x;
+                ui.terminalSelection=f->cells[ui.anchor].role==NC_VT;
+                nc_repaint();
             } else { ui.select=0; return 1202; }
         }
         break;

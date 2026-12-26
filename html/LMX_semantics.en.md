@@ -1743,7 +1743,7 @@ After `continue` the loop proceeds as if execution had reached the end of the bo
 
 With `redo`, execution returns to the start of the same body. The step, element retrieval and condition test all lie outside it. If execution reaches `redo` every time, the body repeats indefinitely.
 
-Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
+Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block. A `return` written in a body that is handed to a method leaves the method in whose text the body is written, as it does in the body of a `while`.
 
 A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
@@ -2458,6 +2458,8 @@ A source declaration `novalue :int` has no initialized payload to receive a grap
 Given `i :int -1` in the graph, `S\i := 0` updates the record. A separate slot operation can replace the address of an absence record with that of another valid record. For `i :int f()` the path `S\i` reaches the retained computation. It has no ready integer payload to update.
 
 Graph editing does not automatically refresh native methods. Where changed source needs new machine code, explicit compilation and the [endturn boundary](#explicit-compilation) apply. Frame writes remain unpublished unless an explicit operation writes the graph.
+
+The graph is written in three ways: by a path that begins with `\`, by an index, or through the lexical environment, where the first name of the path is not declared in the frame. The leading `\` is the surest. A Structure made in the frame, the result of `merge` included, lasts as long as the frame: unless it is written into the graph explicitly, it goes with the call.
 
 <a id="regression-obligations"></a>
 These distinctions also explain inspection: ordinary execution leaves written methods and groups present; copy retains original target addresses; merge preserves sharing through its copy map; and changing a logical place does not change its source declaration. Executable graph data and native methods remain the two parts of one program, without a second working program graph.
@@ -3953,9 +3955,9 @@ Source-graph `uninit:T` does not prove that the active frame place has no value.
 <a id="computed-field-address"></a>
 #### 17.3.11. Initializers, names, and explicit paths
 
-Call entry supplies arguments to the selected DATA places. It has no separate pass that executes every initializer or gathers future CODE locals. The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` precedes `makeValue()`.
+Call entry supplies arguments to the selected DATA places and, in the frame of the called method, evaluates the computed defaults of the unsupplied inputs that the method reads. It has no separate pass that executes every initializer or gathers future CODE locals. Then the first reached CODE instruction executes. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` precedes `makeValue()`.
 
-A ready primitive declaration is already a typed value record. A computed declaration retains its written expression. An unused computed input does not execute. When an own computed place is first demanded by a bare name—or by `@x`—its written expression obtains the value for that logical place. Subsequent reads use its current value. This local state remains separate from the graph.
+A ready primitive declaration is already a typed value record. A computed declaration retains its written expression. An unused computed input does not execute. A computed input that the method reads, by its name or by `@x`, obtains its value at the entry, as said above; a computed CODE local obtains it when its declaration is reached. Subsequent reads use the current value. This local state remains separate from the graph.
 
 Explicit paths inspect the written record. Given `field :int 5`, `D\field` yields the stored int value. Given `field :int f()`, the graph retains the original computation at `D\field`: the path returns that record and does not call f. Likewise, `D\S` for `S: merge: A B` reads the written Structure without performing merge. Evaluating a path's base, index, occurrence, or slice bounds remains ordinary expression work; it does not execute the selected record.
 

@@ -1086,11 +1086,11 @@ The entire path is attached. Leading `\` selects lexical scope, as in `\state`. 
 
 For a kernel package or a file named in `include`, put a single dot before the first field and a backslash (`\`) before each subsequent field. Examples include `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock` and `parts.Parser\read`. Use `math.*` or `sys.*` to name the whole package, as in `import: math.*`.
 
-An ordinary user Structure with the same name retains its own paths, such as `net\layers`.
+An ordinary user Structure with the same name retains its own paths, such as `net\layers`. The name of a package is written with the dot everywhere, in the package's own file too; an input, a field or a local of the same name does not hide it.
 
 One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
-`include` makes a file accessible in the [namespace](LMX_semantics.en.md#binding-places) where the directive appears. The graph retains the `include` cell, so actors share the library without copying it. The file itself is a Structure named after the file, with the directory and extension removed. Each entry at the root is a field of that Structure. After `include: "parts.lm2"`, write `parts.Parser\read`, `parts.limit` or `parts.const\size`. After `include: "../math.lm2"`, write `math.transform\pffft\pffft_transform_t`. A kernel package uses the same syntax even when no `include` is present. An input, field or local variable named `parts` cannot hide `parts.limit`. A bare name does not search included files.
+`include` makes a file accessible in the [namespace](LMX_semantics.en.md#binding-places) where the directive appears. The graph retains the `include` cell, so actors share the library without copying it. The file itself is a Structure named after the file, with the directory and extension removed. Each entry at the root is a field of that Structure. The file does not wrap itself in a Structure of that name. Each file of a package is such a root: a folder does not become a Structure of its files, and what one file connects serves that file alone. After `include: "parts.lm2"`, write `parts.Parser\read`, `parts.limit` or `parts.const\size`. After `include: "../math.lm2"`, write `math.transform\pffft\pffft_transform_t`. A kernel package uses the same syntax even when no `include` is present. An input, field or local variable named `parts` cannot hide `parts.limit`. A bare name does not search included files.
 
 Suppose `parts.lm2` contains a variable and a block of constants.
 

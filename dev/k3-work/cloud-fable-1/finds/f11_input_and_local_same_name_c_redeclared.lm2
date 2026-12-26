@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+F11:
+    p0 :int
+    return: int
+    f:
+        p0 :int 50
+        return: (0)p0 * 100 + (1)p0
+Run:
+    return: int
+    run:
+        c.printf("%d\n" F11\f(7))
+        return: 0
+Run\run()

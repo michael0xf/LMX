@@ -27,7 +27,7 @@ Typed:
             k :int nk[n]
             if: k = 1 || k = 6
                 nw[n] := nt[n]
-            if: k = 2
+            if: k = 2 || k = 11
                 nw[n] := vt[na[n]]
             if: k = 3
                 if: nc[n] = 4
@@ -263,6 +263,9 @@ Ev:
             return: nv[n]
         if: k = 2
             return: vval[na[n]]
+        if: k = 11
+            vdv :@ulonglong G\vdv
+            return: vdv[na[n]]
         if: k = 3
             x :ulonglong Ev\of(na[n])
             pt :int Prom\of(nw[na[n]])

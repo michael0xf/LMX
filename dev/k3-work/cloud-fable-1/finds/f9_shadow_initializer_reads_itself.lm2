@@ -1,0 +1,46 @@
+include: "<stdio.h>"
+Out:
+    done :int 0
+    r :longlong -1
+C0:
+    p0 :int
+    return: long
+    f:
+        v :int 1
+        w :int 0
+        if: p0 > 3
+            v :int v + 100
+            w := v
+        return: v * 1000 + w
+I0:
+    p0 :int
+    return: long
+    f:
+        v :int 1
+        w :int 0
+        if: p0 > 3
+            v :int v + 100
+            w := v
+        return: v * 1000 + w
+Ask:
+    sel :int
+    take:
+        Out\r := I0\f(7)
+        Out\done := 1
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            c.printf("c %ld\n" C0\f(7))
+            c.fflush(c.stdout)
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        c.printf("i %lld\n" Out\r)
+        return: 0
+Main\go()

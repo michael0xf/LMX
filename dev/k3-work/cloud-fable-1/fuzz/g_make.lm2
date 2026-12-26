@@ -132,6 +132,7 @@ Expr:
         mlev :@int G\mlev
         mplain :@int G\mplain
         mvar :@int G\mvar
+        vdef :@int G\vdef
         nx :@int G\nx
         nt :@int G\nt
         nd :@int G\nd
@@ -204,7 +205,12 @@ Expr:
                 last :int 0
                 i :int 0
                 while: i < mnin[callee]
-                    actual :int Expr\make(1)
+                    actual :int 0
+                    # step 3: an input that has a value of its own is left out of some calls
+                    if: G\stage >= 3 && vdef[mvar[callee] + i] != 0 && Pick\of(100) < 45
+                        actual := Node\make(11 (mvar[callee] + i) 0 0)
+                    else:
+                        actual := Expr\make(1)
                     if: first = 0
                         first := actual
                     else:
@@ -349,6 +355,19 @@ Method:
         while: i < nloc
             Place\make(SomeType\of() 1 i)
             i := i + 1
+        if: G\stage >= 3
+            # STEP 3 OF START.md, the first part: an input with a value of its own. «An admitted explicit argument sets the input value;
+            # its original initializer is skipped» and «The selected implementation supplies the initial value for a new place of its
+            # own» (html/LMX_semantics.en.md, 7.6.2)
+            vdef :@int G\vdef
+            vdv :@ulonglong G\vdv
+            vt2 :@int G\vt
+            i := 0
+            while: i < nin
+                if: Pick\of(100) < 40
+                    vdef[mvar[m] + i] := 1
+                    vdv[mvar[m] + i] := Actual\of(vt2[mvar[m] + i])
+                i := i + 1
         G\avail := nin
         msum[m] := -1
         mobs[m] := -1
@@ -438,6 +457,9 @@ Program:
         tm :@int G\tm
         targ :@int G\targ
         av :@ulonglong G\av
+        ao :@int G\ao
+        vdef :@int G\vdef
+        vdv :@ulonglong G\vdv
         mvar :@int G\mvar
         mnin :@int G\mnin
         if: G\stage >= 2
@@ -455,7 +477,12 @@ Program:
                 targ[t] := G\avn
                 j :int 0
                 while: j < mnin[m]
-                    av[G\avn] := Actual\of(vt[mvar[m] + j])
+                    ao[G\avn] := 0
+                    if: G\stage >= 3 && vdef[mvar[m] + j] != 0 && Pick\of(100) < 45
+                        ao[G\avn] := 1
+                        av[G\avn] := vdv[mvar[m] + j]
+                    else:
+                        av[G\avn] := Actual\of(vt[mvar[m] + j])
                     G\avn := G\avn + 1
                     j := j + 1
                 G\tn := G\tn + 1

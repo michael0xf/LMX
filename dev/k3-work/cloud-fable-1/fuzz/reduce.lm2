@@ -37,6 +37,7 @@ R:
     b_tdead :@int 0
     b_nv :@ulonglong 0
     b_av :@ulonglong 0
+    b_ao :@int 0
 
 RInit:
     return: int
@@ -60,8 +61,9 @@ RInit:
         R\b_mdead := c.calloc(places 4U)
         R\b_tdead := c.calloc(places 4U)
         R\b_av := c.calloc(places 8U)
+        R\b_ao := c.calloc(places 4U)
         R\base := c.calloc(600U 1U)
-        if: R\cand = 0 || R\b_nv = 0 || R\b_av = 0 || R\base = 0
+        if: R\cand = 0 || R\b_nv = 0 || R\b_av = 0 || R\b_ao = 0 || R\base = 0
             return: 2
         return: 0
 
@@ -83,6 +85,7 @@ Snap:
         c.memcpy(R\b_mdead G\mdead ((cast: (size_t) (G\mn)) * 4U))
         c.memcpy(R\b_tdead G\tdead ((cast: (size_t) (G\tn)) * 4U))
         c.memcpy(R\b_av G\av ((cast: (size_t) (G\avn)) * 8U))
+        c.memcpy(R\b_ao G\ao ((cast: (size_t) (G\avn)) * 4U))
     ---
     back:
         n :size_t (cast: (size_t) (R\b_nn))
@@ -100,6 +103,7 @@ Snap:
         c.memcpy(G\mdead R\b_mdead ((cast: (size_t) (G\mn)) * 4U))
         c.memcpy(G\tdead R\b_tdead ((cast: (size_t) (G\tn)) * 4U))
         c.memcpy(G\av R\b_av ((cast: (size_t) (G\avn)) * 8U))
+        c.memcpy(G\ao R\b_ao ((cast: (size_t) (G\avn)) * 4U))
 
 # an expression is walked: every node of it is marked as used, a place read is counted, a called method is marked as reached; with
 # gather the nodes go to the list of candidates, a parent before its children
@@ -469,6 +473,7 @@ Actuals:
         targ :@int G\targ
         tdead :@int G\tdead
         av :@ulonglong G\av
+        ao :@int G\ao
         mnin :@int G\mnin
         t :int 0
         while: t < G\tn
@@ -480,6 +485,8 @@ Actuals:
                     while: want <= 1ULL
                         if: av[at] > 1ULL
                             Snap\save()
+                            # an actual that was left out is written from here on
+                            ao[at] := 0
                             av[at] := want
                             if: Check\of() != 0
                                 R\kept := R\kept + 1

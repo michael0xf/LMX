@@ -368,9 +368,12 @@ EmActuals:
         nx :@int G\nx
         mvar :@int G\mvar
         mnin :@int G\mnin
+        nk :@int G\nk
         actuals :int ((G\style / 3) % 3)
         count :int mnin[m]
         i :int 0
+        written :int 0
+        broken :int 0
         while: i < count
             at :int i
             if: actuals = 2
@@ -380,12 +383,17 @@ EmActuals:
             while: j < at
                 a := nx[a]
                 j := j + 1
-            if: i > 0
-                Put\text(", ")
-            if: actuals != 0
-                VName\put(mvar[m] + at)
-                Put\text(" := ")
-            EmX\of(a 11)
+            if: nk[a] = 11
+                # left out: «Once an argument breaks that order, all remaining arguments in the call must be named» (7.6)
+                broken := 1
+            else:
+                if: written > 0
+                    Put\text(", ")
+                if: actuals != 0 || broken != 0
+                    VName\put(mvar[m] + at)
+                    Put\text(" := ")
+                EmX\of(a 11)
+                written := written + 1
             i := i + 1
 
 # a node without brackets of its own
@@ -839,25 +847,32 @@ EmM:
         MName\put(m)
         Put\text(":\n")
         i :int 0
-        if: ((G\style / 9) % 4) = 3
-            # the inputs of one TYPE that stand side by side are one group; the order of the inputs stays
-            while: i < mnin[m]
+        vdef :@int G\vdef
+        vdv :@ulonglong G\vdv
+        grouped :int (cast: (int) (((G\style / 9) % 4) = 3))
+        while: i < mnin[m]
+            if: grouped != 0 && vdef[mvar[m] + i] = 0
+                # the inputs of one TYPE that stand side by side are one group; the order of the inputs stays. An input with a value of
+                # its own is written alone
                 Put\text("    ")
                 TyName\put(vt[mvar[m] + i])
                 Put\text(":")
                 j :int i
-                while: j < mnin[m] && vt[mvar[m] + j] = vt[mvar[m] + i]
+                while: j < mnin[m] && vt[mvar[m] + j] = vt[mvar[m] + i] && vdef[mvar[m] + j] = 0
                     Put\text(" ")
                     VName\put(mvar[m] + j)
                     j := j + 1
                 Put\text("\n")
                 i := j
-        else:
-            while: i < mnin[m]
+            else:
                 Put\text("    ")
                 VName\put(mvar[m] + i)
                 Put\text(" :")
                 TyName\put(vt[mvar[m] + i])
+                if: vdef[mvar[m] + i] != 0
+                    Put\text(" (")
+                    EmArg\of(vdv[mvar[m] + i] vt[mvar[m] + i])
+                    Put\text(")")
                 Put\text("\n")
                 i := i + 1
         Put\text("    return: ")
@@ -927,20 +942,27 @@ EmCall:
         mvar :@int G\mvar
         mnin :@int G\mnin
         m :int tm[t]
+        ao :@int G\ao
         actuals :int ((G\style / 3) % 3)
         MName\put(m)
         Put\text("\\f(")
         i :int 0
+        written :int 0
+        broken :int 0
         while: i < mnin[m]
             at :int i
             if: actuals = 2
                 at := mnin[m] - 1 - i
-            if: i > 0
-                Put\text(", ")
-            if: actuals != 0
-                VName\put(mvar[m] + at)
-                Put\text(" := ")
-            EmArg\of(av[targ[t] + at] vt[mvar[m] + at])
+            if: ao[targ[t] + at] != 0
+                broken := 1
+            else:
+                if: written > 0
+                    Put\text(", ")
+                if: actuals != 0 || broken != 0
+                    VName\put(mvar[m] + at)
+                    Put\text(" := ")
+                EmArg\of(av[targ[t] + at] vt[mvar[m] + at])
+                written := written + 1
             i := i + 1
         Put\text(")")
 

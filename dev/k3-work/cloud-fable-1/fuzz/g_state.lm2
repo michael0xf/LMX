@@ -24,6 +24,7 @@ include: "<string.h>"
 #                 30 an Array assigned to an Array (the destination nc, na, nd; the source nf 0 a local Array or 1 a field, nb, nt how)
 #                 31 a local Array declared (na the place; nc 0 with its written elements, 1 with the field nb reached as nd says, 2 with the local Array nb)
 #                 32 a Structure observed: every field of it is added to the sum of the method (na the Structure, nd how, nb the sum's place, nc a counter)
+#                 11 an actual that the call leaves out: the input takes its own value (na the input's place); step 3
 #                 33 a local Array observed: its length and its elements are added to the sum (na the Array, nb the sum's place, nc a counter)
 #   For 29 .. 31 nw holds the sum's place of the method: where the book promises no answer for the statement it becomes `sum ^= 1`.
 #   nx is the next statement of a body, or the next actual of a call. nw is the TYPE of an expression, set by Typed\all.
@@ -58,6 +59,9 @@ G:
     vk :@int 0
     vi :@int 0
     vval :@ulonglong 0
+    # step 3: an input may have a value of its own for the calls that leave it out: vdef 1 where it has, vdv the value (of the input's TYPE)
+    vdef :@int 0
+    vdv :@ulonglong 0
     vn0 :@int 0
     vlen :@int 0
     ve0 :@ulonglong 0
@@ -102,6 +106,8 @@ G:
     texp :@ulonglong 0
     avn :int 0
     av :@ulonglong 0
+    # ao 1 where the call of the root leaves that actual out (av then holds the input's own value, which the method takes)
+    ao :@int 0
     # while the answers are computed: ub the node where the book promises no answer (0 none, -1 too many steps), ubk why (1 the count of a
     # shift, 2 its left side, 0 anything else), flow 0 on 1 return 2 break 3 continue, em the method that runs, astk the actuals being gathered
     ub :int 0
@@ -170,6 +176,8 @@ GInit:
         G\vk := c.calloc(places 4U)
         G\vi := c.calloc(places 4U)
         G\vval := c.calloc(places 8U)
+        G\vdef := c.calloc(places 4U)
+        G\vdv := c.calloc(places 8U)
         G\vn0 := c.calloc(places 4U)
         G\vlen := c.calloc(places 4U)
         G\ve0 := c.calloc(places * 16U 8U)
@@ -201,10 +209,11 @@ GInit:
         G\targ := c.calloc(places 4U)
         G\texp := c.calloc(places 8U)
         G\av := c.calloc(places 8U)
+        G\ao := c.calloc(places 4U)
         G\astk := c.calloc(4096U 8U)
         G\cap := 8388608U
         G\out := c.malloc(G\cap)
-        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0 || G\ve = 0 || G\fe = 0 || G\mobs = 0
+        if: G\nk = 0 || G\nv = 0 || G\vval = 0 || G\out = 0 || G\astk = 0 || G\av = 0 || G\ao = 0 || G\vdef = 0 || G\vdv = 0 || G\ve = 0 || G\fe = 0 || G\mobs = 0
             return: 2
         return: 0
 
@@ -375,4 +384,6 @@ Place:
         vt[me] := t
         vk[me] := kind
         vi[me] := index
+        vdef :@int G\vdef
+        vdef[me] := 0
         return: me

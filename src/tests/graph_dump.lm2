@@ -640,6 +640,10 @@ GraphDump:
                             Memory\address\free(exact_place)
                             return
                         Memory\address\free(exact_place)
+                # a pointer that a number was typed to, `@: second := 0`: the address it holds, as the number was written. A bare `@` has no target whose size could be asked
+                if: family = Types\arena_to_ref_lmx\pointer(arena)
+                    typed_value\add(type literal)
+                    return
                 target :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena literal)
                 if: target = 0
                     target := (cast: (@KernelLmx) (type_fields\target)@)

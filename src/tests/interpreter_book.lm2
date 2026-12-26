@@ -1,0 +1,87 @@
+include: "<stddef.h>"
+
+# interpreter_book (examples, 26 December 2026): the blocks of the book asked of the interpreter; the number of the case that failed, 0 where all are right
+InterpreterBook:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterBook\text_expected\gives("Price:\n    return: int\n    run:\n        member :int 1\n        return: (member = 1) ? 2 : 10\n---\nmain:\n    return: int\n    run:\n        return: Price\\run()\n" 2 0) = 0
+            return: 1
+        if: InterpreterBook\text_expected\gives("Guard:\n    d :int\n    return: int\n    accepts:\n        return: d != 0 && 12 / d > 2\n---\nmain:\n    return: int\n    run:\n        return: Guard\\accepts(0)\n" 0 0) = 0
+            return: 2
+        if: InterpreterBook\text_expected\gives("Write:\n    return: int\n    run:\n        x :int 5\n        p :@int @x\n        p@ := 7\n        return: x\n---\nmain:\n    return: int\n    run:\n        return: Write\\run()\n" 7 0) = 0
+            return: 3
+        if: InterpreterBook\text_expected\gives("Default:\n    value :int\n    factor :int 2\n    return: int\n    multiply:\n        return: value * factor\n\nScaleBy:\n    return: int\n    run:\n        return: Default\\multiply(7) + Default\\multiply(factor := 0, value := 7)\n---\nmain:\n    return: int\n    run:\n        return: ScaleBy\\run()\n" 14 0) = 0
+            return: 4
+        if: InterpreterBook\text_expected\gives("Doc:\n    first: 1\n    # продолжение\n    second: 2\n---\nmain:\n    return: int\n    run:\n        return: (cast: (int) length(@Doc))\n" 3 0) = 0
+            return: 5
+        if: InterpreterBook\text_expected\gives("Doc: \"text{)}text{mix}\"\n---\nmain:\n    return: int\n    run:\n        return: (cast: (int) length(@Doc))\n" 2 0) = 0
+            return: 6
+        if: InterpreterBook\text_expected\gives("Width: 8 + 2\n\nHeight: 3 + 1\n\nArea: Width * Height\n\nCalculation:\n    return: int\n    run:\n        return: 2 * Area + 5\n---\nmain:\n    return: int\n    run:\n        return: Calculation\\run()\n" 85 0) = 0
+            return: 7
+        if: InterpreterBook\text_expected\gives("PointRefs:\n    return: int\n    run:\n        x :int 3\n        y :int 3\n        p :@int @x\n        q :@int @x\n        p@ := 8\n        p := @y\n        p@ := 5\n        return: q@ * 10 + p@\n---\nmain:\n    return: int\n    run:\n        return: PointRefs\\run()\n" 85 0) = 0
+            return: 8
+        if: InterpreterBook\text_expected\gives("Data:\n    length :int 40\n    width :int 7\n\nHeaderProbe:\n    return: size_t\n    count:\n        return: length(@Data)\n---\nmain:\n    return: int\n    run:\n        return: HeaderProbe\\count()\n" 2 0) = 0
+            return: 9
+        if: InterpreterBook\text_expected\gives("OneBranch:\n    return: int\n    run:\n        n :int 0\n        value :int (n = 0 ? 7 : 42 / n)\n        return: value\n---\nmain:\n    return: int\n    run:\n        return: OneBranch\\run()\n" 7 0) = 0
+            return: 10
+        if: InterpreterBook\text_expected\gives("WindowPixel:\n    return: int\n    run:\n        halfWidth :int (8 * 24)\n        halfHeight :int (4 * 24)\n        return: halfWidth * halfWidth + halfHeight * halfHeight <= 256 * 256\n---\nmain:\n    return: int\n    run:\n        return: WindowPixel\\run()\n" 1 0) = 0
+            return: 11
+        if: InterpreterBook\text_expected\gives("AdvanceIndex:\n    return: int\n    run:\n        values :[]int [2 7]\n        i :int 0\n        old :int values[i++]++\n        return: 100 * i + 10 * old + values[0]\n---\nmain:\n    return: int\n    run:\n        return: AdvanceIndex\\run()\n" 123 0) = 0
+            return: 12
+        if: InterpreterBook\text_expected\gives("SumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs + rhs\n---\nmain:\n    return: int\n    run:\n        return: SumContext\\sum(2, 3)\n" 5 0) = 0
+            return: 13
+        if: InterpreterBook\text_expected\gives("DecimalPair:\n    tens :int\n    units :int\n    return: int\n    encode:\n        return: 10 * tens + units\n\nPositions:\n    return: int\n    run:\n        return: DecimalPair\\encode(units := 4, tens := 7)\n---\nmain:\n    return: int\n    run:\n        return: Positions\\run()\n" 74 0) = 0
+            return: 14
+        if: InterpreterBook\text_expected\gives("Shared:\n    x :int 1\n    return: int\n    read:\n        return: x\n    update:\n        read(8)\n        return: x\n---\nmain:\n    return: int\n    run:\n        return: Shared\\update()\n" 1 0) = 0
+            return: 15
+        if: InterpreterBook\text_expected\gives("CodeGraph:\n    return: int\n    readSource:\n        return: CodeGraph\\run\\(0)int\\local\n    run:\n        local :int 5\n        local := 9\n        sourceValue :int readSource()\n        return: local * 10 + sourceValue\n---\nmain:\n    return: int\n    run:\n        return: CodeGraph\\run()\n" 95 0) = 0
+            return: 16
+        if: InterpreterBook\text_expected\gives("DispatchSize:\n    size_t: count := 1000, groupSize := 64\n    return: size_t\n    groups:\n        full :size_t (count / groupSize)\n        if: count % groupSize != 0\n            return: full + 1\n        return: full\n---\nmain:\n    return: int\n    run:\n        return: DispatchSize\\groups()\n" 16 0) = 0
+            return: 17
+        if: InterpreterBook\text_expected\gives("FrameOffset:\n    return: int\n    run:\n        period :int 20\n        elapsed :int 125\n        return: elapsed % period\n---\nmain:\n    return: int\n    run:\n        return: FrameOffset\\run()\n" 5 0) = 0
+            return: 18
+        if: InterpreterBook\text_expected\gives("Advance:\n    return: int\n    run:\n        i :int 3\n        before :int i++\n        after :int ++i\n        return: 10 * before + after\n---\nmain:\n    return: int\n    run:\n        return: Advance\\run()\n" 35 0) = 0
+            return: 19
+        if: InterpreterBook\text_expected\gives("PrefixLength:\n    return: int\n    run:\n        text :[]char \"7x\"\n        i :int 0\n        while: i < length(text) && text[i] >= 48 && text[i] <= 57\n            i += 1\n        return: i\n---\nmain:\n    return: int\n    run:\n        return: PrefixLength\\run()\n" 1 0) = 0
+            return: 20
+        if: InterpreterBook\text_expected\gives("Find:\n    return: int\n    run:\n        squares :[]int [1 4 9 16 25]\n        return: squares[2]\n---\nmain:\n    return: int\n    run:\n        return: Find\\run()\n" 9 0) = 0
+            return: 21
+        if: InterpreterBook\text_expected\gives("SumRange:\n    return: int\n    run:\n        squares :[]int [1 4 9 16 25]\n        i :int 2\n        total :int 0\n        while: i < 5\n            total += squares[i]\n            i += 1\n        return: total\n---\nmain:\n    return: int\n    run:\n        return: SumRange\\run()\n" 50 0) = 0
+            return: 22
+        if: InterpreterBook\text_expected\gives("CounterValue:\n    present :int\n    count :int\n    return: int\n    read:\n        return: present ? count : 42\n---\nmain:\n    return: int\n    run:\n        zero :int CounterValue\\read(1 0)\n        seven :int CounterValue\\read(1 7)\n        missing :int CounterValue\\read(0 0)\n        return: (zero = 0 && seven = 7 && missing = 42 ? 1 : 0)\n" 1 0) = 0
+            return: 23
+        if: InterpreterBook\text_expected\gives("SumSignature :: (int: a b; return: int)\n\nSumContext:\n    int: lhs rhs\n    return: int\n    sum:\n        return: lhs + rhs\n\nsumPtr :@SumSignature @(SumContext\\sum)\n---\nmain:\n    return: int\n    run:\n        first :int sumPtr(b := 3, a := 2)\n        second :int SumContext\\sum(rhs := 3, lhs := 2)\n        return: first * 10 + second\n" 55 0) = 0
+            return: 24
+        return: 0

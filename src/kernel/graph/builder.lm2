@@ -112,6 +112,8 @@ immutable:
                         if: failed = 0
                             failed := Builder\arena_structure_at_to_int\aimed(arena at declared_at)
                         if: failed = 0
+                            failed := Builder\arena_structure_at_to_int\blocked(arena at declared_at)
+                        if: failed = 0
                             failed := Builder\arena_level_index_to_int\typed(arena at declared_at)
                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
                             settled_out@ := settled_out@ + 1U
@@ -271,6 +273,147 @@ immutable:
                     two[1] := (cast: (@) record)
                 return: 0
         ---
+        arena_structure_at_word_bare_over_slot_declared_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            at :size_t
+            word :@KernelLmx
+            bare :int
+            over :@KernelLmx
+            slot :@@
+            declared :@KernelLmx
+            return: int
+            # the record of the address `@path` (over is the Frame `@`), declared in the cell at of structure, put into slot under the name declared, or under none; the TYPE is `@word`, or the bare `@`. 0,
+            # or 1 where memory is short
+            made:
+                marks :size_t 1U
+                # the code of a method computes its own values, and the translator writes them: only DATA takes the finished record
+                level :@KernelLmx structure
+                while: level != 0 && level\parent != 0
+                    held_level :@ (cast: (@) level)
+                    # a level that holds a method of its own is data, whatever result it declares: its fields are built here
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_level) != 0 && Builder\arena_level_to_int\holds_method(arena level) = 0
+                        return: 0
+                    level := level\parent
+                inner :@@ (cast: (@@) over\storage)
+                first :@@ inner
+                count :size_t 1U
+                if: Printer\arena_place\field(arena inner) = Printer\field\frame
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner) "\\") = 0
+                        return: 0
+                    steps :@KernelLmx (cast: (@KernelLmx) inner[0])
+                    first := (cast: (@@) steps\storage)
+                    count := length(steps)
+                # the first step is a Structure of that name, by the lexical levels of the declaration, the only one of its level
+                label :@KernelLmx Names\arena_slot\lookup(arena first)
+                if: label = 0
+                    return: 0
+                told_first :int 0
+                reached :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 label @told_first)
+                if: told_first != 1
+                    return: 0
+                step :size_t 1U
+                while: reached != 0 && step < count
+                    reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
+                    step := step + 1U
+                # the same where the TYPE names a signature, `f :@S @(Other\go)`, `S :: @Shape`: a group with a `return:`, by its own name or by its alias, over the path of a method
+                method_type :@KernelLmx 0
+                if: bare != 0
+                    if: reached = 0
+                        return: 0
+                    method_type := Types\arena_to_ref_lmx\pointer(arena)
+                else:
+                    if: reached != 0
+                        told_signature :int 0
+                        signature :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told_signature)
+                        if: signature = 0
+                            signature := Builder\arena_level_name_to_ref_lmx\signed(arena structure word)
+                        if: signature != 0 && Names\arena_address\lookup(arena (cast: (@) signature)) = 0 && (structure\parent = 0 || Builder\arena_level_to_int\holds_method(arena structure) != 0)
+                            return: 0
+                        if: signature != 0 && signature != reached && Builder\arena_level_name_to_ref_lmx\answers(arena signature 0) != 0
+                            signed_row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) signature 0 0 0 0)
+                            if: signed_row = 0
+                                return: 1
+                            method_type := Builder\arena_type_count\pointers(arena signed_row 1U 0)
+                            if: method_type = 0
+                                return: 1
+                if: method_type != 0
+                    reached_at :@ (cast: (@) reached)
+                    if: (UnitDeclarations\arena_slot_to_int\is_method(arena @reached_at) = 0 && Builder\arena_level_to_int\acts(arena reached) = 0) || Builder\arena_level_to_int\holds_method(arena reached) != 0
+                        if: bare = 0
+                            return: 0
+                        # a bare `@` over data is no address of a method: its record is made below, a void pointer with the address
+                        method_type := 0
+                if: method_type != 0
+                    # a method named at the root stays the code of the root: its address is that of its C function, which the code writes
+                    if: bare != 0 && structure\parent = 0
+                        return: 0
+                    method_at :@KernelLmx reached
+                    method_record :@byte Records\arena_description_source\write(arena method_type (cast: (@) @method_at))
+                    link :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 2U * sizeof(@) sys.alignof(@)))
+                    if: method_record = 0 || link = 0
+                        return: 1
+                    link[0] := (cast: (@) method_record)
+                    link[1] := arena\aimed_methods
+                    arena\aimed_methods := (cast: (@) link)
+                    computed_method :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 3U * sizeof(@) sys.alignof(@)))
+                    if: computed_method = 0
+                        return: 1
+                    computed_method[0] := (cast: (@) method_record)
+                    computed_method[1] := arena\aimed_addresses
+                    computed_method[2] := (cast: (@) (cast: (uintptr_t) 2U))
+                    arena\aimed_addresses := (cast: (@) computed_method)
+                    slot@ := (cast: (@) method_record)
+                    # the method written in the declaration stays known by the field's record, whatever is stored there later: its inputs give the labels of a call (CALL-THROUGH-A-FIELD-20261225.md)
+                    written_in :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                    field_name :@KernelLmx Names\arena_bytes_count\intern(arena "field" 5U)
+                    if: written_in = 0 || field_name = 0
+                        return: 1
+                    written_cells :@@ (cast: (@@) written_in\storage)
+                    written_cells[0] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) (cast: (@) @method_at)))
+                    if: written_cells[0] = 0 || Names\arena_slot_record\rename(arena written_cells field_name) != 0 || Tables\arena_key_value\native(arena (cast: (@) method_record) written_in) != 0
+                        return: 1
+                    if: declared = 0
+                        return: 0
+                    return: Names\arena_slot_record\rename(arena slot declared)
+                # the TYPE `@T` names the Structure that the path reaches, by the same levels
+                told_type :int 0
+                named_type :@KernelLmx 0
+                if: bare != 0
+                    named_type := reached
+                    told_type := 1
+                else:
+                    named_type := Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told_type)
+                if: told_type != 1 || reached = 0 || reached != named_type
+                    return: 0
+                type :@KernelLmx 0
+                if: bare != 0
+                    # a bare `@` written with a path stays a void pointer: the record takes its address, not its TYPE
+                    type := Types\arena_to_ref_lmx\pointer(arena)
+                else:
+                    row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0)
+                    if: row = 0
+                        return: 1
+                    type := Builder\arena_type_count\pointers(arena row marks 0)
+                if: type = 0
+                    return: 1
+                address :@KernelLmx reached
+                record :@byte Records\arena_description_source\write(arena type (cast: (@) @address))
+                if: record = 0
+                    return: 1
+                slot@ := (cast: (@) record)
+                if: bare != 0
+                    computed :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 3U * sizeof(@) sys.alignof(@)))
+                    if: computed = 0
+                        return: 1
+                    computed[0] := (cast: (@) record)
+                    computed[1] := arena\aimed_addresses
+                    computed[2] := (cast: (@) (cast: (uintptr_t) 1U))
+                    arena\aimed_addresses := (cast: (@) computed)
+                if: declared = 0
+                    return: 0
+                return: Names\arena_slot_record\rename(arena slot declared)
+        ---
         arena_structure_at_to_int:
             arena :@KernelArena
             structure :@KernelLmx
@@ -382,9 +525,6 @@ immutable:
                     if: written != 0 && Printer\arena_name_word\equals(arena written "@") != 0
                         bare := 1
                         marks := 1U
-                # in the root of a file the declaration stays the code of the root, as every bare `@` there: the writer of the root has no text for a finished record of a void pointer yet
-                if: bare != 0 && structure\parent = 0
-                    return: 0
                 if: bare = 0 && (word = 0 || marks != 1U || CDoor\arena_name_to_int\door(arena word) != 0)
                     return: 0
                 # the value: the Frame `@` over one name, or over the path of several steps `@(a\b)`
@@ -393,108 +533,45 @@ immutable:
                 over :@KernelLmx (cast: (@KernelLmx) cells[2])
                 if: length(over) != 1U
                     return: 0
-                # the code of a method computes its own values, and the translator writes them: only DATA takes the finished record
-                level :@KernelLmx structure
-                while: level != 0 && level\parent != 0
-                    held_level :@ (cast: (@) level)
-                    # a level that holds a method of its own is data, whatever result it declares: its fields are built here
-                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_level) != 0 && Builder\arena_level_to_int\holds_method(arena level) = 0
-                        return: 0
-                    level := level\parent
-                inner :@@ (cast: (@@) over\storage)
-                first :@@ inner
-                count :size_t 1U
-                if: Printer\arena_place\field(arena inner) = Printer\field\frame
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner) "\\") = 0
-                        return: 0
-                    steps :@KernelLmx (cast: (@KernelLmx) inner[0])
-                    first := (cast: (@@) steps\storage)
-                    count := length(steps)
-                # the first step is a Structure of that name, by the lexical levels of the declaration, the only one of its level
-                label :@KernelLmx Names\arena_slot\lookup(arena first)
-                if: label = 0
+                return: Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made(arena structure at word bare over slot declared)
+            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA
+            blocked:
+                block_slot :@@ (cast: (@@) structure\storage) + at
+                if: structure\parent = 0 || Records\value\type_of((cast: (@byte) block_slot@)) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_place\field(arena block_slot) != Printer\field\frame
                     return: 0
-                told_first :int 0
-                reached :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 label @told_first)
-                if: told_first != 1
+                head :@KernelLmx Names\arena_slot\lookup(arena block_slot)
+                if: head = 0 || Printer\arena_name_word\equals(arena head "@") = 0
                     return: 0
-                step :size_t 1U
-                while: reached != 0 && step < count
-                    reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
-                    step := step + 1U
-                # the same where the TYPE names a signature, `f :@S @(Other\go)`, `S :: @Shape`: a group with a `return:`, by its own name or by its alias, over the path of a method
-                method_type :@KernelLmx 0
-                if: bare != 0
-                    if: reached = 0
-                        return: 0
-                    method_type := Types\arena_to_ref_lmx\pointer(arena)
-                else:
-                    if: reached != 0
-                        told_signature :int 0
-                        signature :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told_signature)
-                        if: signature = 0
-                            signature := Builder\arena_level_name_to_ref_lmx\signed(arena structure word)
-                        if: signature != 0 && signature != reached && Builder\arena_level_name_to_ref_lmx\answers(arena signature 0) != 0
-                            signed_row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) signature 0 0 0 0)
-                            if: signed_row = 0
-                                return: 1
-                            method_type := Builder\arena_type_count\pointers(arena signed_row 1U 0)
-                            if: method_type = 0
-                                return: 1
-                if: method_type != 0
-                    reached_at :@ (cast: (@) reached)
-                    if: (UnitDeclarations\arena_slot_to_int\is_method(arena @reached_at) = 0 && Builder\arena_level_to_int\acts(arena reached) = 0) || Builder\arena_level_to_int\holds_method(arena reached) != 0
-                        if: bare = 0
-                            return: 0
-                        # a bare `@` over data is no address of a method: its record is made below, a void pointer with the address
-                        method_type := 0
-                if: method_type != 0
-                    method_at :@KernelLmx reached
-                    method_record :@byte Records\arena_description_source\write(arena method_type (cast: (@) @method_at))
-                    link :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 2U * sizeof(@) sys.alignof(@)))
-                    if: method_record = 0 || link = 0
+                block :@KernelLmx (cast: (@KernelLmx) block_slot@)
+                lines :@@ (cast: (@@) block\storage)
+                line :size_t 0U
+                while: line < length(block)
+                    here :@@ lines + line
+                    line := line + 1U
+                    if: Printer\arena_place\field(arena here) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here) ":=") = 0
+                        continue
+                    sides :@KernelLmx (cast: (@KernelLmx) here@)
+                    two :@@ (cast: (@@) sides\storage)
+                    if: length(sides) != 2U || Printer\arena_place\field(arena two) != Printer\field\atom || Printer\arena_place\field(arena two + 1U) != Printer\field\frame
+                        continue
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena two + 1U) "@") = 0 || length((cast: (@KernelLmx) two[1])) != 1U
+                        continue
+                    if: Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made(arena structure at 0 1 (cast: (@KernelLmx) two[1]) two + 1U 0) != 0
                         return: 1
-                    link[0] := (cast: (@) method_record)
-                    link[1] := arena\aimed_methods
-                    arena\aimed_methods := (cast: (@) link)
-                    slot@ := (cast: (@) method_record)
-                    # the method written in the declaration stays known by the field's record, whatever is stored there later: its inputs give the labels of a call (CALL-THROUGH-A-FIELD-20261225.md)
-                    written_in :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
-                    field_name :@KernelLmx Names\arena_bytes_count\intern(arena "field" 5U)
-                    if: written_in = 0 || field_name = 0
-                        return: 1
-                    written_cells :@@ (cast: (@@) written_in\storage)
-                    written_cells[0] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) (cast: (@) @method_at)))
-                    if: written_cells[0] = 0 || Names\arena_slot_record\rename(arena written_cells field_name) != 0 || Tables\arena_key_value\native(arena (cast: (@) method_record) written_in) != 0
-                        return: 1
-                    return: Names\arena_slot_record\rename(arena slot declared)
-                # the TYPE `@T` names the Structure that the path reaches, by the same levels
-                told_type :int 0
-                named_type :@KernelLmx 0
-                if: bare != 0
-                    named_type := reached
-                    told_type := 1
-                else:
-                    named_type := Builder\arena_level_name_told_to_ref_lmx\lexical(arena structure at 0 1 word @told_type)
-                if: told_type != 1 || reached = 0 || reached != named_type
-                    return: 0
-                type :@KernelLmx 0
-                if: bare != 0
-                    # a bare `@` written with a path stays a void pointer: the record takes its address, not its TYPE
-                    type := Types\arena_to_ref_lmx\pointer(arena)
-                else:
-                    row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) reached 0 0 0 0)
-                    if: row = 0
-                        return: 1
-                    type := Builder\arena_type_count\pointers(arena row marks 0)
-                if: type = 0
-                    return: 1
-                address :@KernelLmx reached
-                record :@byte Records\arena_description_source\write(arena type (cast: (@) @address))
-                if: record = 0
-                    return: 1
-                slot@ := (cast: (@) record)
-                return: Names\arena_slot_record\rename(arena slot declared)
+                return: 0
+        ---
+        arena_address_record_to_int:
+            arena :@KernelArena
+            record :@byte
+            return: int
+            # where the record holds an address that the Builder computed: 1 of data, 2 of a method; 0 for a number that was written
+            aimed:
+                link :@@ (cast: (@@) arena\aimed_addresses)
+                while: link != 0
+                    if: link[0] = (cast: (@) record)
+                        return: (cast: (int) (cast: (uintptr_t) link[2]))
+                    link := (cast: (@@) link[1])
+                return: 0
         ---
         char_to_int:
             first :char
@@ -514,7 +591,7 @@ immutable:
                 while: on < length(level)
                     if: Printer\arena_place\field(arena acting + on) = Printer\field\frame
                         verb :@KernelLmx Names\arena_slot\lookup(arena acting + on)
-                        if: verb != 0 && (Printer\arena_name_word\equals(arena verb ":=") != 0 || CDoor\arena_name_to_int\door(arena verb) != 0)
+                        if: verb != 0 && (Walk\lmx_text_to_int\among(verb ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --") != 0 || CDoor\arena_name_to_int\door(arena verb) != 0)
                             return: 1
                     on := on + 1U
                 return: 0
@@ -593,7 +670,9 @@ immutable:
                                 if: Records\value\type_of((cast: (@byte) sides[1])) != Types\arena_to_ref_lmx\structure(arena)
                                     return: 0
                                 right :@KernelLmx (cast: (@KernelLmx) sides[1])
-                                # a signature written where its alias stands has no name of its own, and the text of the program could not spell the TYPE of the record: the field stays as written
+                                # a signature written where its alias stands, `S :: (int: a b; return: int)`, has no name of its own: its TYPE is written by the alias (Printer state_value type)
+                                if: Printer\arena_place\field(arena sides + 1U) = Printer\field\group && answers(arena right 0) != 0
+                                    return: right
                                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena sides + 1U) "@") = 0
                                     return: 0
                                 if: length(right) != 1U
@@ -1090,7 +1169,7 @@ immutable:
                 count :size_t length(word)
                 if: count > 2U && ((cast: (@char) word\storage))[count - 1U] = '*' && ((cast: (@char) word\storage))[count - 2U] = '.'
                     told@ := 1
-                    ats :size_t Builder\word\ats(word)
+                    ats :size_t Builder\arena_word_to_size_t\ats(arena word)
                     if: ats >= count - 2U
                         return: 0
                     package :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + ats count - 2U - ats)
@@ -1130,7 +1209,7 @@ immutable:
                 if: word = 0
                     return: 0
                 if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
-                    ats :size_t Builder\word\ats(word)
+                    ats :size_t Builder\arena_word_to_size_t\ats(arena word)
                     if: (marked = 0 && ats = 0U) || ats >= length(word)
                         return: 0
                     bare :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + ats length(word) - ats)
@@ -2083,7 +2162,7 @@ immutable:
                             made := Builder\arena_type_count\pointers(arena made square_kind - 1U template)
                         i := i - 1U
                         continue
-                    ats :size_t Builder\word\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
+                    ats :size_t Builder\arena_word_to_size_t\ats(arena Names\arena_slot\lookup(arena @slots[i - 1U]))
                     if: ats != 0U
                         made := Builder\arena_type_count\pointers(arena made ats template)
                         i := i - 1U
@@ -2241,7 +2320,7 @@ immutable:
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0U
-                ats :size_t Builder\word\ats(name)
+                ats :size_t Builder\arena_word_to_size_t\ats(arena name)
                 if: ats > 1U || length(name) != ats + 1U || ((cast: (@char) name\storage)[ats]) != '['
                     return: 0U
                 return: ats + 1U
@@ -2253,9 +2332,9 @@ immutable:
             # a head word as a TYPE: the @s it starts with are pointers to the system TYPE it goes on with, and a run of @
             # alone is a bare pointer taken as often as written
             base:
-                if: word = 0
+                if: Builder\arena_word_to_ref_char\text(arena word) = 0
                     return: 0
-                ats :size_t Builder\word\ats(word)
+                ats :size_t Builder\arena_word_to_size_t\ats(arena word)
                 if: ats = 0U
                     return: Types\arena_spelling\system(arena word)
                 if: ats = length(word)
@@ -2265,14 +2344,27 @@ immutable:
                     return: 0
                 return: Builder\arena_type_count\pointers(arena Types\arena_spelling\system(arena named) ats 0)
         ---
-        word:
+        arena_word_to_ref_char:
+            arena :@KernelArena
+            word :@KernelLmx
+            return: @char
+            # THE text of a word, for every reader of a head by its bytes: 0 where what stands there is no word. A head can be a TYPE of one Structure
+            # (a path) as that Structure, a settled TYPE as its description, or the value of a cell that is no TYPE at all (a literal): their storage
+            # is pointers or a value, and their bytes are no name
+            text:
+                if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: (cast: (@char) word\storage)
+        ---
+        arena_word_to_size_t:
+            arena :@KernelArena
             word :@KernelLmx
             return: size_t
-            # the number of @ a word starts with
+            # the number of @ a word starts with; 0 for what is no word
             ats:
-                if: word = 0
+                bytes :@char Builder\arena_word_to_ref_char\text(arena word)
+                if: bytes = 0
                     return: 0U
-                bytes :@char (cast: (@char) word\storage)
                 i :size_t 0U
                 while: i < length(word) && bytes[i] = '@'
                     i := i + 1U

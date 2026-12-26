@@ -1,0 +1,53 @@
+# root_bare_printed.lm2 (coder, 26 December 2026): the records that `:@ @X` makes, in the root and one level down, hold their targets, are written by the graph's writer and read back the same
+RootBarePrinted:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        one :@KernelLmx RootBarePrinted\arena_source\built(arena "X:\n    n :int 5\nA :@ @X\nB :@ @Z\nG:\n    C :@ @X\n    D :@ @Z\nZ:\n    n :int 9\n")
+        if: one = 0 || length(one) != 5U
+            return: 2
+        cells :@@ (cast: (@@) one\storage)
+        group :@KernelLmx (cast: (@KernelLmx) cells[3])
+        under :@@ (cast: (@@) group\storage)
+        held :@ cells[1]
+        if: Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\pointer(arena) || ((cast: (@@) held))@ != cells[0]
+            return: 3
+        held := cells[2]
+        if: Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\pointer(arena) || ((cast: (@@) held))@ != cells[4]
+            return: 4
+        held := under[0]
+        if: Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\pointer(arena) || ((cast: (@@) held))@ != cells[0]
+            return: 5
+        held := under[1]
+        if: Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\pointer(arena) || ((cast: (@@) held))@ != cells[4]
+            return: 6
+        left :@KernelLmx Writer\arena_structure\text(arena one)
+        if: left = 0
+            return: 7
+        whole :@LowerText LowerOut\to_ref_text\new()
+        if: whole = 0 || LowerOut\text_bytes_count_to_int\add(whole (cast: (@char) left\storage) length(left)) != 0 || LowerOut\text_char_to_int\put(whole '\0') != 0
+            return: 8
+        two :@KernelLmx RootBarePrinted\arena_source\built(arena (cast: (@char) whole\bytes))
+        LowerOut\text_to_int\release(whole)
+        if: two = 0
+            return: 9
+        right :@KernelLmx Writer\arena_structure\text(arena two)
+        if: right = 0 || length(right) != length(left) || Memory\left_right_count\compare((cast: (@char) left\storage) (cast: (@char) right\storage) length(left)) != 0
+            return: 10
+        Arena\arena\release(arena)
+        return: 0
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+    ---

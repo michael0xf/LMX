@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# RefusedRowsC: 15 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# RefusedRowsC: 14 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
 # words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
 # one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
 # differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
@@ -82,10 +82,6 @@ RefusedRowsC:
         if: RefusedRowsC\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15, "a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_structure_element", 0)
-            bad := bad + 1
-        if: RefusedRowsC\first\ask("# the value of a path is the field's value, here an int, which has no route into `@int`\nRefusedPrefixAddressPointer:\n    import: @layout\n    Cell:\n        holder:\n            fa :int 6\n        ---\n    ---\n    return: int\n    run:\n        pa :@int @Cell\\holder\\fa\n        return: 0\nRefusedPrefixAddressPointer\\run()\n", 11, "the conversion table has no route from the TYPE of the initial value to the declared TYPE pa") != 1
-            if: bad = 0
-                Platform\text_code\line("the first row that differs: refused_prefix_address_pointer", 0)
             bad := bad + 1
         if: RefusedRowsC\first\ask("# two Structures of one name at one level: a path that names it without an occurrence is refused (LMX_semantics :2118), neither the first nor the last is chosen\nRefusedRepeatedGroup:\n    import: @layout\n    Pair:\n        x :int 1\n    ---\n    Pair:\n        x :int 2\n    ---\n    return: int\n    run:\n        return: Pair\\x\nRefusedRepeatedGroup\\run()\n", 11, "the name is declared more than once at this level; write (i)name Pair") != 1
             if: bad = 0

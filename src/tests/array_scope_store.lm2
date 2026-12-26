@@ -1,0 +1,19 @@
+# `(\xs)[1] := 7` in a method changes the graph
+ArrayScopeStore:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        deep:
+            ys :[2]double [0.5 1.5]
+        graph:
+            return: int
+            set:
+                (\xs)[1] := 7
+                return: (\xs)[1]
+        ---
+    return: int
+    run:
+        Box\graph\set()
+        return: Box\xs[1]
+end: ArrayScopeStore

@@ -1,0 +1,11 @@
+# bare_path_value.lm2 (coder, 26 December 2026): `@Ops\Path` is `(@Ops)\Path`, the Structure itself, which is no value; its address is written `@(Ops\Path)`
+BarePathValue:
+    import: @layout
+    Ops:
+        Path:
+            n :int 4
+    return: int
+    run:
+        x :@ @Ops\Path
+        return: 0
+end: BarePathValue

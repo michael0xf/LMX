@@ -270,6 +270,13 @@ immutable:
                 if: address = 0
                     Platform\text\abort("a call through a field that holds no method")
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                hidden_link :@@ 0
+                if: arena != 0
+                    hidden_link := (cast: (@@) arena\code_hidden)
+                while: hidden_link != 0
+                    if: hidden_link[0] = address
+                        Platform\text\abort("a call through a place that holds a method which takes places of the levels around it, where the call does not know them, is not written yet for compiled code")
+                    hidden_link := (cast: (@@) hidden_link[1])
                 # inside the functions of the program: code, by two comparisons; anything else is asked of the arena
                 if: arena != 0 && arena\code_from != 0U && (cast: (size_t) (cast: (uintptr_t) address)) >= arena\code_from && (cast: (size_t) (cast: (uintptr_t) address)) <= arena\code_to
                     return: 0
@@ -305,6 +312,13 @@ immutable:
                     place :@@ (cast: (@@) link[0])
                     code :@ Interpreter\arena_method_to_ref\fielded(arena (cast: (@KernelLmx) place[0]))
                     if: code != 0
+                        if: Interpreter\arena_method_to_ref\hidden(arena (cast: (@KernelLmx) place[0])) = code
+                            known :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
+                            if: known = 0
+                                Platform\no_local_memory\end()
+                            known[0] := code
+                            known[1] := arena\code_hidden
+                            arena\code_hidden := (cast: (@) known)
                         place[0] := code
                     link := (cast: (@@) link[1])
                 arena\aimed_methods := 0

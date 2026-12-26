@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# sys.translate while running reaches the library of numbers, which stands above the translated Structure: its path leads to the root of the running graph. A
+# method with `**` and a method with `decimal + decimal` are translated; where SLJIT builds the whole unit, its answer is compared with the number the text gives.
+# A refusal of SLJIT is no failure here; a refusal of the translation is, and so is machine code that answers otherwise.
+TranslateNumbers:
+    import: @layout
+    ShapeEntry:
+        thread :@
+        own :@
+        return: int
+    Entry :: @ShapeEntry
+    ran:
+        source :@char
+        expected :int
+        return: int
+        of:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 1
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 2
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: length(answer\errors) != 0U || answer\l1 = 0
+                if: length(answer\errors) != 0U
+                    items :@@ (cast: (@@) answer\errors\storage)
+                    row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+                    said :@char Tool\word\text(row\rule)
+                    c.printf("refused: %s\n" said)
+                return: 3
+            lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+            if: lowered = 0
+                return: 4
+            fault :int 0
+            code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
+            if: code = 0 || fault != 0
+                c.printf("translated; no machine code (%d)\n" fault)
+                return: 0
+            f :@Entry code
+            got :int f((cast: (@) Thread\ref_lmx\current()), (cast: (@) graph))
+            if: got != expected
+                c.printf("machine code answers %d, expected %d\n" got expected)
+                return: 5
+            c.printf("translated and run by machine code: %d\n" got)
+            return: 0
+    ---
+    return: int
+    run:
+        powered :int ran\of("Probe:\n    import: @layout\n    g_powered:\n        int: a b\n        return: int\n        powered:\n            return: a ** 2 + b\n    ---\nProbe\\g_powered\\powered(3, 4)\n" 13)
+        if: powered != 0
+            return: 10 + powered
+        summed :int ran\of("Probe:\n    import: @layout\n    g_summed:\n        int: a b\n        return: int\n        summed:\n            half :decimal 0.5\n            twice :decimal half + half\n            want :decimal 1\n            if: twice = want\n                return: a + b\n            return: 0\n    ---\nProbe\\g_summed\\summed(3, 4)\n" 7)
+        if: summed != 0
+            return: 20 + summed
+        return: 0

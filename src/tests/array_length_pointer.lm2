@@ -1,0 +1,20 @@
+# the same behind a pointer
+Grid:
+    columns :[]int [10 20 30]
+    cells :[5]int [1 3 4 2 0]
+    line :@char "abcd"
+    inner:
+        deep :[4]int [1 2 3 4]
+    size:
+        return: int
+        own:
+            return: (cast: (int) length(columns))
+        path:
+            return: (cast: (int) length(Grid\columns))
+ArrayLengthPointer:
+    import: @layout
+    return: int
+    run:
+        p :@Grid @Grid
+        return: (cast: (int) (length(p\columns) * 10U + length(p\cells)))
+end: ArrayLengthPointer

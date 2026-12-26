@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# A STORE THROUGH A FIELD THAT POINTS TO NUMBERS, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterPointerField:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: pointer_field_line
+        if: InterpreterPointerField\text_expected\gives("Zl1:\n    State:\n        line :@char 0\n        nums :@int 0\n    ---\n    return: int\n    run:\n        text :[4]char\n        State\\line := @text[0]\n        State\\line[0] := 0\n        return: 0\n" 0U) = 0
+            wrong := wrong + 1
+            c.printf("0 WRONG\n")
+        # 1: pointer_field_store
+        if: InterpreterPointerField\text_expected\gives("Zl2:\n    State:\n        line :@char 0\n        nums :@int 0\n    ---\n    return: int\n    run:\n        nums :[4]int\n        State\\nums := @nums[0]\n        State\\nums[1] := 7\n        State\\nums[0] := 3\n        State\\nums[1] += 1\n        return: State\\nums[0] * 10 + State\\nums[1]\n" 38U) = 0
+            wrong := wrong + 2
+            c.printf("1 WRONG\n")
+        # 2: pointer_field_address
+        if: InterpreterPointerField\text_expected\gives("Zl3:\n    State:\n        line :@char 0\n        nums :@int 0\n    ---\n    return: int\n    run:\n        nums :[4]int\n        State\\nums := @nums[0]\n        State\\nums[2] := 5\n        q :@int @(State\\nums[2])\n        q@ := 6\n        return: nums[2]\n" 6U) = 0
+            wrong := wrong + 4
+            c.printf("2 WRONG\n")
+        # 3: pointer_field_behind
+        if: InterpreterPointerField\text_expected\gives("Zl4:\n    State:\n        line :@char 0\n        nums :@int 0\n    ---\n    return: int\n    run:\n        nums :[4]int\n        nums[1] := 0\n        p :@State @State\n        p\\nums := @nums[0]\n        p\\nums[1] := 9\n        return: nums[1]\n" 9U) = 0
+            wrong := wrong + 8
+            c.printf("3 WRONG\n")
+        # 4: pointer_field_method
+        if: InterpreterPointerField\text_expected\gives("Zl5:\n    State:\n        line :@char 0\n        nums :@int 0\n    ---\n    fill:\n        to :@int\n        return: int\n        it:\n            State\\nums := to\n            State\\nums[1] := 8\n            return: 0\n    ---\n    return: int\n    run:\n        nums :[4]int\n        fill\\it(@nums[0])\n        return: nums[1]\n" 8U) = 0
+            wrong := wrong + 16
+            c.printf("4 WRONG\n")
+        # 5: the address of an element of an Array
+        if: InterpreterPointerField\text_expected\gives("Box:\n    xs :[3]int [1 2 3]\nM:\n    return: int\n    run:\n        q :@int @(Box\\xs[1])\n        q@ := 9\n        return: Box\\xs[1]\n" 9U) = 0
+            wrong := wrong + 32
+            c.printf("5 WRONG\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterPointerField

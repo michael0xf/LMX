@@ -1,0 +1,61 @@
+include: "<stddef.h>"
+
+# THE FIRST PROGRAM OF THE BOOK AND ITS NEIGHBOURS, IN THE INTERPRETER: prints the sum of the marks of the programs that are wrong
+InterpreterFrontObserver:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        wrong :int 0
+        # 0: the page
+        if: InterpreterFrontObserver\text_expected\gives("observer:\n    int: last := 0, total := 0\n    return: int\n    events:\n        value :int\n        @:\n            first := @remember\n            second := @accumulate\n        remember:\n            last := value\n        accumulate:\n            total += value\n        notify:\n            first(value)\n            second(value)\n    demo:\n        events\\notify(3)\n        events\\notify(8)\n        return: total\nM:\n    return: int\n    run:\n        return: observer\\demo()\n" 11U) = 0
+            wrong := wrong + 1
+            c.printf("0: the page\n")
+        # 1: last after it
+        if: InterpreterFrontObserver\text_expected\gives("observer:\n    int: last := 0, total := 0\n    return: int\n    events:\n        value :int\n        @:\n            first := @remember\n            second := @accumulate\n        remember:\n            last := value\n        accumulate:\n            total += value\n        notify:\n            first(value)\n            second(value)\n    demo:\n        events\\notify(3)\n        events\\notify(8)\n        return: last\nM:\n    return: int\n    run:\n        return: observer\\demo()\n" 8U) = 0
+            wrong := wrong + 2
+            c.printf("1: last after it\n")
+        # 2: single declarations
+        if: InterpreterFrontObserver\text_expected\gives("observer:\n    int: last := 0, total := 0\n    return: int\n    events:\n        value :int\n        first :@ @remember\n        second :@ @accumulate\n        remember:\n            last := value\n        accumulate:\n            total += value\n        notify:\n            first(value)\n            second(value)\n    demo:\n        events\\notify(3)\n        events\\notify(8)\n        return: total\nM:\n    return: int\n    run:\n        return: observer\\demo()\n" 11U) = 0
+            wrong := wrong + 4
+            c.printf("2: single declarations\n")
+        # 3: direct calls
+        if: InterpreterFrontObserver\text_expected\gives("observer:\n    int: last := 0, total := 0\n    return: int\n    events:\n        value :int\n        @:\n            first := @remember\n            second := @accumulate\n        remember:\n            last := value\n        accumulate:\n            total += value\n        notify:\n            remember(value)\n            accumulate(value)\n    demo:\n        events\\notify(3)\n        events\\notify(8)\n        return: total\nM:\n    return: int\n    run:\n        return: observer\\demo()\n" 11U) = 0
+            wrong := wrong + 8
+            c.printf("3: direct calls\n")
+        # 4: a block of one line
+        if: InterpreterFrontObserver\text_expected\gives("observer:\n    int: last := 0, total := 0\n    return: int\n    events:\n        value :int\n        @: second := @accumulate\n        remember:\n            last := value\n        accumulate:\n            total += value\n        notify:\n            second(value)\n    demo:\n        events\\notify(3)\n        events\\notify(8)\n        return: total\nM:\n    return: int\n    run:\n        return: observer\\demo()\n" 11U) = 0
+            wrong := wrong + 16
+            c.printf("4: a block of one line\n")
+        return: (cast: (int) (wrong != 0))
+end: InterpreterFrontObserver

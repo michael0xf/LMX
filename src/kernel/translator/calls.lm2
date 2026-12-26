@@ -35,6 +35,19 @@ immutable:
         # THE GRAPH FOR AN ENTRY whose signature says nothing of it: C calls the method by its address, and the running Thread has the graph. Where none can be given the program
         # stops by words, exit 16, before the method begins. A foreign thread is refused by the rule (LMX_semantics 15.5.1: it reaches an actor by mail). A Thread made by
         # sys.thread has a graph of its own, which the machine code, compiled for the places of the program's root, does not read: not written yet
+        # the graph of the product, where the methods of the kernel stand by their numbers, whatever graph `lexical` is of (a Thread of a graph read from a text
+        # while running has another root); where no start has noted it, the root of lexical
+        product_graph:
+            lexical :@KernelLmx
+            return: @KernelLmx
+            root:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena != 0
+                    product :@KernelLmx Types\arena_to_ref_KernelArena\canonical(arena)\program_graph
+                    if: product != 0
+                        return: product
+                return: Calls\lexical_graph\root(lexical)
+        ---
         method_to_ref_lmx:
             method :@char
             return: @KernelLmx

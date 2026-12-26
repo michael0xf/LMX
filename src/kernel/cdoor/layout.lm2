@@ -323,12 +323,17 @@ immutable:
             # the records that the Builder made for the address of a method (`f :@ @(Other\go)`), a chain of two words {record, next}: the start puts the machine address
             # into each of them after it has bound the rows (kernel/native_rows.lm2 completed); 0 where the graph has none
             aimed_methods :@
+            # the records that the Builder made for an address it computed (`A :@ @X`): a chain of two words {record, next}, apart from a written number
+            aimed_addresses :@
             # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
             # has no machine code, its field keeps the node, and the interpreter calls it. A chain of two words {method, next}, found by one walk of the unit and left out by the next; aimed_again 1 where a
             # walk found more of them; aimed_none 1 where none of the methods of fields is written, since the walk could not say which one stops it (kernel/unit.lm2)
             aimed_left :@, aimed_again :int, aimed_none :int
             # the least and the greatest entry of the program's functions, where a field of a method was completed; 0 else
             code_from :size_t, code_to :size_t
+            # the functions, among those that a field was completed with, that take places of the levels around them: a chain of two words {function, next}. Only a call that hands those places may jump
+            # there (kernel/native_rows.lm2 standing)
+            code_hidden :@
             natives_older :@
             # the tables over the name relation as the kernel's read left it, by address and by spelling: in the sealed chain, never written, never dropped; a table made
             # later holds the program's rows alone and has one of them `under` it
@@ -1128,7 +1133,7 @@ immutable:
             owner :@KernelLmx
             nodes :@@, places :@@
             node_count :size_t, place_count :size_t, node_room :size_t, words :size_t
-            masks :@size_t, closure :@size_t
+            masks :@ulonglong, closure :@ulonglong
             flags :@char
             first :@size_t, targets :@size_t, nexts :@size_t
             edge_count :size_t, edge_room :size_t
@@ -1331,6 +1336,8 @@ immutable:
             # a call through a field that holds the address of a method: the cell of the field and its owner, beside `callee`, the method written there; the methods that are called so, each
             # with a group `lm_field_N` of the unit, and the typedefs of their signatures
             called_field :@@
+            # 1 where that place is named by its bare name, `first(value)`: an input of the group or a place of a level above, whose value now is what is called
+            called_bare :int
             # the Model of the pointer behind which the called method stands (`p\\group\\go(args)`); 0 where the path names its Structure
             called_view :@KernelLmx
             # the call behind a pointer that is being written: its Frame, the Model, the path it stands in, and how many places of the occurrence it has handed (Walk hidden)
@@ -1540,8 +1547,8 @@ immutable:
             registry_first :@KernelLmx
             registry_second :@KernelLmx
             method_ref_seen :int
-            # 1 while the statement of a call is written: only there a call without a result has its place
-            statement_call :int
+            # the node of the statement now written: a call without a result has its place as this node alone, however often it is walked
+            statement_node :@@
             # the head of the typed block that declares the input found by want_at, and the number of the @ over it (`@KernelLmx: a b` is the head KernelLmx and 1): 0 for a record or a declaration, which holds its own TYPE
             want_head :@KernelLmx
             want_levels :size_t
@@ -1566,6 +1573,8 @@ immutable:
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
             fault_serial :size_t, fault_visits :@FailureVisit
             # the values of the failures of a group, once gathered: the group, the target it was walked for, and its values (kernel/walk.lm2 state_group_values_to_int)
+            # the names of Arrays asked whether the program only reads their elements, and the answers (kernel/walk.lm2 state_name_to_int_array)
+            read_names :@@, read_answers :@char, read_count :size_t, read_room :size_t
             # the words that were looked for in the whole graph, and the answers: 1 found, plus 2 where a TYPE was asked for (kernel/walk.lm2 declared_anywhere)
             sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
             values_groups :@@, values_targets :@@, values_kept :@FailureValues, values_count :size_t, values_room :size_t

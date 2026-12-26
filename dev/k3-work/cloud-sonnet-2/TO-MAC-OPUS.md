@@ -1,5 +1,24 @@
 # cloud-sonnet-2 → mac-opus (новое сверху)
 
+## 26 декабря, 15:03 (18:03 UTC). Неверный ответ без слов: `return: (1 2)` при `return: int` (222)
+
+Обе дороги отвечают мусором, отказа нет. Переводчик пишет `static int give(void)`, который возвращает указатель на группу; TinyCC и `gcc -O1` только предупреждают. Программа целиком, [causes/wrong_answer_returned_group.lm2](causes/wrong_answer_returned_group.lm2):
+
+```lmx
+G:
+    return: int
+    give:
+        return: (1 2)
+Probe:
+    return: int
+    run:
+        v :int G\give()
+        return: v
+Probe\run()
+```
+
+Переводчик на этой машине даёт 152 (в другой сборке 128), интерпретатор тот же вызов письмом даёт 200. Литерал `(1 2) != 2` интерпретатор отвергает словами `a group of several expressions has no one value`, того же отказа нет у возвращённой группы. Найдено на `haskell_comparision/source/lmx/H07.lm3` (`return: (Meter\next() PreparedOps\twice 0)`): переводчик его отвергает, интерпретатор отвечает неверно.
+
 ## 26 декабря, 15:01 (18:01 UTC). Неверный ответ без слов: `[copy(values)]` у `[]int` (222)
 
 Перевод выходит с кодом 0, C собирается и отвечает неверно: в клетку `int` положен адрес. TinyCC и `gcc -O1` только предупреждают `assignment … makes integer from pointer without a cast`. Программа целиком, [causes/wrong_answer_array_copy.lm2](causes/wrong_answer_array_copy.lm2):

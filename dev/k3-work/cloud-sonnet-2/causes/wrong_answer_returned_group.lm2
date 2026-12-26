@@ -1,0 +1,10 @@
+G:
+    return: int
+    give:
+        return: (1 2)
+Probe:
+    return: int
+    run:
+        v :int G\give()
+        return: v
+Probe\run()

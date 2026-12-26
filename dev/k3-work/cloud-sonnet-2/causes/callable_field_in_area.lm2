@@ -1,0 +1,9 @@
+Silent:
+    write:
+        return
+Probe:
+    log :@ @(Silent\write)
+    return: int
+    run:
+        return: 0
+Probe\run()

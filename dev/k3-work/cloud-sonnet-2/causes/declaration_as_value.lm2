@@ -1,0 +1,10 @@
+Factory:
+    return: @
+    create:
+        return: (cost :int 5)
+Probe:
+    return: int
+    run:
+        x :@ Factory\create()
+        return: 0
+Probe\run()

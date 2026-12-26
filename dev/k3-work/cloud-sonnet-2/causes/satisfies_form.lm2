@@ -1,0 +1,9 @@
+Marker:
+    auditable:
+Marked:
+    auditable:
+Probe:
+    return: int
+    run:
+        return: satisfies(@Marked, @Marker) != 0
+Probe\run()

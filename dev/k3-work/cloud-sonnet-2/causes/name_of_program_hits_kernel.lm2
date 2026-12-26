@@ -1,0 +1,10 @@
+Host:
+    n :int 1
+Box:
+    target :@ @Host
+Probe:
+    return: int
+    run:
+        x :@ @Box
+        return: 0
+Probe\run()

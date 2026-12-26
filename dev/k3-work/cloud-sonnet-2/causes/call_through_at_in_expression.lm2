@@ -1,0 +1,14 @@
+Source:
+    return: int
+    first:
+        return: 5
+Client:
+    read :@
+    return: int
+    execute:
+        return: read() * 2
+Probe:
+    return: int
+    run:
+        return: Client\execute(read := @(Source\first))
+Probe\run()

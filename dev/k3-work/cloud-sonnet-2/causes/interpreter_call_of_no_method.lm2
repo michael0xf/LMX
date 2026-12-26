@@ -1,0 +1,14 @@
+# road: interpreter
+Services:
+    return: int
+    answer:
+        return: 42
+Locator:
+    return: @
+    resolve:
+        return: Services\answer
+ZProbe:
+    locator :@ @Locator
+    return: int
+    run:
+        return: locator\resolve()()

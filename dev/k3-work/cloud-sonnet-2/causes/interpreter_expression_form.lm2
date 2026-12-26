@@ -1,0 +1,10 @@
+# road: interpreter
+Factory:
+    return: @
+    create:
+        return: (cost :int 5)
+ZProbe:
+    return: int
+    run:
+        x :@ Factory\create()
+        return: 0

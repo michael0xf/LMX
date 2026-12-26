@@ -1,0 +1,9 @@
+# road: interpreter
+Marker:
+    auditable:
+Marked:
+    auditable:
+ZProbe:
+    return: int
+    run:
+        return: satisfies(@Marked, @Marker) != 0

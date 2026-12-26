@@ -20,7 +20,7 @@ awk -F '\t' -v OFS='\t' -v out="$OUT" -v here="$HERE" '
     }
     function ok(a) { return a == "0" || index(a, "0 | Tool: ") == 1 }
     function number(a) { return a ~ /^[0-9]+($| \| |: )/ }
-    function short(a) { sub(/ \| Tool: .*/, "", a); return length(a) > 160 ? substr(a, 1, 157) "..." : a }
+    function short(a) { sub(/ \| Tool: .*/, "", a); return length(a) > 260 ? substr(a, 1, 257) "..." : a }
     END {
         for (k = 1; k <= files; k++) {
             f = order[k]; split(cases[f], ids, " "); id = (f in main) ? main[f] : ids[1]
@@ -36,7 +36,8 @@ awk -F '\t' -v OFS='\t' -v out="$OUT" -v here="$HERE" '
             else verdict = "не запускается: другая причина"
             if (f in book) verdict = "отказ: пример против книги (" book[f] ")"
             e = expected[f]; if (e == "") e = "-"
-            print f, cases[f], e, source[f], short(x[2]), short(x[3]), short(x[4]), verdict, (r == "" ? "-" : r)
+            shown = id; for (j = 1; j in ids; j++) if (ids[j] != id) shown = shown " " ids[j]
+            print f, shown, e, source[f], short(x[2]), short(x[3]), short(x[4]), verdict, (r == "" ? "-" : r)
         }
     }
 ' "$HERE/INVENTORY.tsv" "$([ -f "$HERE/book.tsv" ] && echo "$HERE/book.tsv" || echo /dev/null)" "$TASKS"

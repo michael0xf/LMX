@@ -1,0 +1,25 @@
+# road	words (a regular expression)	short program
+T	a length of what is no Array and no pointer to a Structure	length_of_at
+T	the name is not declared FxKernel	fxkernel
+T	A statement that is a bare word is not written yet	bare_word_statement
+T	the TYPE of a value that is no Array, as a value	type_of_no_array
+T	a step through a bare `@` with no written value	step_without_model
+T	A group that holds several values here	group_of_values
+T	A field named as an operand is not written yet	type_as_argument
+T	a field read through a bare pointer	field_through_at
+T	throws expression	throws_in_expression
+T	what is copied is no list and no method	throws_list_bare_name
+T	an operation whose operands only a conversion joins	call_through_at_in_expression
+T	a named block that has no value stands where a value is due .* @ (Registry|.*\\get)	block_without_value
+T	a named block that has no value stands where a value is due .* @ Demo\\run	address_of_structure_with_method
+T	This kind of path step is not written yet	path_after_call
+T	a counted step that is called	counted_step_called
+T	A declaration written as a value	declaration_as_value
+T	This form of satisfies is not written yet	satisfies_form
+T	a type word that is no system TYPE and no type of the unit at the name lm_shape_	callable_field_in_area
+I	holds no machine code of a method whose address is taken	interpreter_address_of_method
+I	call of what is not one method of the program is not interpreted	interpreter_call_of_no_method
+I	a length of what is no Array and no pointer to a Structure is not interpreted	interpreter_length
+I	an expression of this form is not interpreted	interpreter_expression_form
+I	a named block that has no value stands where a value is due	block_without_value
+I	this form of satisfies is not interpreted	interpreter_satisfies

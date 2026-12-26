@@ -1,0 +1,14 @@
+Services:
+    return: int
+    answer:
+        return: 42
+Locator:
+    return: @
+    resolve:
+        return: Services\answer
+Probe:
+    locator :@ @Locator
+    return: int
+    run:
+        return: locator\resolve()()
+Probe\run()

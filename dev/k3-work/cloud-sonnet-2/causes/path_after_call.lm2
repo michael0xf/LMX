@@ -1,0 +1,12 @@
+Options:
+    count :int
+    return: @
+    more:
+        \count += 1
+        return: @\
+Probe:
+    return: int
+    run:
+        x :@ Options\more()\more()
+        return: 0
+Probe\run()

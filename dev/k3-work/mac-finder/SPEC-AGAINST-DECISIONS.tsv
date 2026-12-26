@@ -1,6 +1,15 @@
-file:line	sentence	contradicts (DECISIONS item or book line)	note
-docs/spec/BRACKET_SUBPARSER.en.md:16	Square call `callable[a b]` receives one LMX argument; `callable(one)` passes one ordinary value.	docs/DECISIONS.md:817 (раздел 8, «Строка тела, переданная заранее, пишется в квадратных скобках; формы `callable[a b]` нет», 24 декабря)	Решение: формы callable[a b] нет; текст говорит, что она есть.
-docs/spec/BRACKET_SUBPARSER.ru.md:16	Квадратный вызов `callable[a b]` получает один аргумент LMX; `callable(one)` — одно обычное значение.	docs/DECISIONS.md:817 (та же запись)	Тот же конфликт, русская пара.
-docs/spec/L2_spec_en.md:328; docs/spec/kernel-implementation.en.md:334	A flat `[]int` of length 6 goes into `[2][3]int`, and one of length 5 or 7 does not. Compilation emits a `warning`, and the program is accepted.	docs/DECISIONS.md:657 («получатель с фиксированной длиной принимает только ровно такую») и :664 («`[2][3]int` принимает плоский массив ровно из шести»); docs/spec/ARRAY_STORAGE.en.md:342: «A length of 5 or 7 is refused.»	Внутри спецификации: ARRAY_STORAGE говорит «refused», L2 и kernel-implementation — «accepted» с предупреждением.
-docs/spec/L2_spec_ru.md:336; docs/spec/kernel-implementation.ru.md:321	Плоский `[]int` длины 6 в `[2][3]int` передаётся, а длины 5 или 7 — нет. Компиляция даёт `warning`, программа принимается.	docs/DECISIONS.md:664; docs/spec/ARRAY_STORAGE.ru.md:339 («Длина 5 или 7 отвергается»)	Та же пара, русские копии.
-html/LMX_grammar.en.md:1093 (книга, не docs/spec)	The graph retains the `include` cell, so actors share the library without copying it.	docs/DECISIONS.md:878 («результаты copy, merge, import и include существуют только в кадре»)	Книга и решение расходятся: граф хранит ячейку include. Решает автор/opus, не я.
+# SPEC-AGAINST-DECISIONS — заход 2: разделы 9, 11, 8, 12, 10, 6, 7 (docs/DECISIONS.md, main 5700163ba)
+# section 9: 5 items, 0 sentences found
+# section 11: 13 items, 0 sentences found
+# section 8: 13 items, 2 sentences found
+# section 12: 7 items, 0 sentences found
+# section 10: 12 items, 1 sentence found (уточнение, не полное противоречие)
+# section 6: 6 items, 0 sentences found
+# section 7: 6 items, 1 sentence found (спорно)
+# Метод: по каждому решению — ключевые слова из правила, до 4 совпадений на слово в docs/spec/*.md (без patterns/ и comparision/), прочитаны совпадения. Полного построчного чтения файлов нет: решение без совпадения считается «не найдено», а не «проверено».
+# Строки с раздела 5 (найдены ранее, не из этого захода): docs/spec/L2_spec_en.md:328, docs/spec/kernel-implementation.en.md:334, L2_spec_ru.md:336, kernel-implementation.ru.md:321 — против DECISIONS.md:657, :664 (ARRAY_STORAGE.en.md:342 говорит «refused»).
+section	file:line	sentence	item or book line contradicted	note
+section 8 / 809	docs/spec/L2_L3_CODING_INSTRUCTION.md:610	Evaluation order remains the written order; matching does not rename the candidate or reorder effects.	DECISIONS.md:809 «Порядок вычисления аргументов одного вызова не определён, как в C»	Конфликт в контексте вызова через ограниченную сигнатуру: текст говорит «написанный порядок», решение — «не определён».
+section 8 / 817	docs/spec/BRACKET_SUBPARSER.en.md:16; docs/spec/BRACKET_SUBPARSER.ru.md:16	Square call `callable[a b]` receives one LMX argument; `callable(one)` passes one ordinary value. / Квадратный вызов `callable[a b]` получает один аргумент LMX.	DECISIONS.md:817 «формы `callable[a b]` нет»	Прямое противоречие.
+section 10 / 929	docs/spec/LMX_semantics.en.md:66 (и копия в html/LMX_semantics.en.md)	The file's exit value is the last evaluated expression of the root body.	DECISIONS.md:929 «значение последнего оператора корня, которое никто не взял»; без маршрута в int — 0	Спецификация не отражает условие «никто не взял» и правило 0; уточнение, не отмена.
+section 7 / 749	docs/spec/LMX_semantics.en.md:2691 (и LMX_semantics.ru.md:2650)	For a loop with a postcondition the label is the head of the body.	DECISIONS.md:749 «Метка — голова, которая ничего не называет, над циклом или retryable»	Спорно: решение ставит метку над циклом, спецификация — голову тела.

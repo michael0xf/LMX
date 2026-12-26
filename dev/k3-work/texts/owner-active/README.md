@@ -18,3 +18,5 @@ A call through a pointer is not seen by it.
 Generations equal with ../array-forms on top (RP54, macOS), six parts over 222; the C of the kernel by the new tool is the C by its own, byte for byte. Asked by a kernel of one step: the four programs of step 1 (50, 87, 101, 95) compiled and in the interpreter; entered_helper refused by words; running, own_input_kept, owner_entered and immutable_frame_copy as before.
 
 The count behind step 2: of the 1358 rows, 241 have an inner group that takes a place of an outer one; all were translated and their direct calls judged. 64 copies are made by calls from outside, none of them can run while the owner is active; one is that of a method with an input of the name (own_input_kept, step 1); eight are entries, which step 2 leaves alone. So no right program of the table is refused by it.
+
+Rows by a kernel of one step holding all six parts: 88 asked, 88 right (the rows of owner-active, array-forms and array-pointers, and the neighbours: context, own_, owner, entry, plain_, percall, stale_, callback, hidden, shadow, signature, running, nested).

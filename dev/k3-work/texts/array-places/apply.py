@@ -225,3 +225,254 @@ edit('interpreter.lm2',[(r'''                        if: label != 0 && Printer\a
                     if: label != 0
                         listed :int 0
 ''')])
+# AN ELEMENT OF AN ARRAY THAT IS A FIELD, compiled: `S\xs[i]`, `(S\xs)[i]`, `p\xs[i]`, `(p\xs)[i]`, `(\xs)[i]`: the header stands in the field's slot, the element is counted in its storage. One axis; the
+# same text is read, stored into and addressed
+edit('walk.lm2',[(r'''                        if: met\hits = 1 && met\unknown = 0 && met\type != 0 && Walk\arena_type_to_int\number(arena met\type) != 0
+                            return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
+''',r'''                        if: met\hits = 1 && met\unknown = 0 && met\type != 0 && Walk\arena_type_to_int\number(arena met\type) != 0
+                            return: Walk\state_rule_to_int\refuse(state "the item indexed is a scalar")
+                        if: met\hits = 1 && met\cell != 0 && Walk\state_slot_to_int_array\held(state met\cell) != 0
+                            of_array :@KernelLmx met\type
+                            array_cell :@@ met\cell
+                            array_owner :@KernelLmx met\owner
+                            index_body :@KernelLmx (cast: (@KernelLmx) step@)
+                            if: length(index_body) != 1U || Walk\state_size_to_int\grown(state 1U) != 0
+                                return: Walk\state_form_to_int\note(state "square" "A square suffix `[..]` on a path step, with this number of steps, is not written yet.")
+                            index_type :@WalkType Walk\state_to_ref_type\cell(state)
+                            kept_index_callee :@KernelLmx state\callee
+                            index_outcome :int Walk\state_slot_out_to_int\type(state (cast: (@@) index_body\storage) index_type)
+                            state\top := state\top - 1U
+                            state\callee := kept_index_callee
+                            if: index_outcome != 0
+                                return: index_outcome
+                            of_fields :@KernelTypeFields (cast: (@KernelTypeFields) of_array\storage)
+                            of_shape :@KernelLmx (cast: (@KernelLmx) (of_fields\axes)@)
+                            if: of_shape = 0 || length(of_shape) != 1U
+                                state\wanted := base
+                                return: Walk\state_form_to_int\note(state "an element of an Array of several axes that is a field" 0)
+                            state\pathtype := (cast: (@KernelLmx) (of_fields\target)@)
+                            state\steptype := state\pathtype
+                            out\path_cell := array_cell
+                            out\path_owner := array_owner
+                            out\container := 0
+                            return: 0
+'''),
+(r'''        state_owner_slot_name_text_to_int:
+''',r'''        state_slot_text_to_int_array:
+            state :@WalkState
+            slot :@@
+            text :@LowerText
+            return: int
+            # the element of an Array field at slot, in any of its writings: 0 written; -1 where slot is none; else the note of the refusal, or 2
+            element:
+                arena :@KernelArena state\arena
+                if: state\flat = 0 || (Printer\arena_place\field(arena slot) != Printer\field\frame && Printer\arena_place\field(arena slot) != Printer\field\square)
+                    return: -1
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) body\storage)
+                path :@@ 0
+                index :@@ 0
+                name :@KernelLmx 0
+                steps :size_t 0U
+                if: word = 0
+                    return: -1
+                if: Printer\arena_name_word\equals(arena word "var[]") != 0
+                    # `(S\xs)[i]`: the path is whole
+                    if: length(body) != 2U
+                        return: -1
+                    path := cells
+                    index := cells + 1U
+                    if: Printer\arena_place\field(arena path) = Printer\field\group && length((cast: (@KernelLmx) path@)) = 1U
+                        path := (cast: (@@) (cast: (@KernelLmx) path@)\storage)
+                    if: Printer\arena_place\field(arena path) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena path) "\\") = 0
+                        return: -1
+                    # a path of one step, `\xs`, holds the Frame of the scope sign
+                    whole :@KernelLmx (cast: (@KernelLmx) path@)
+                    if: length(whole) = 1U
+                        inner :@@ (cast: (@@) whole\storage)
+                        name := Names\arena_slot\lookup(arena inner)
+                        if: Printer\arena_place\field(arena inner) != Printer\field\atom
+                            return: -1
+                        return: Walk\state_path_index_name_text_to_int\lexical(state path index name text)
+                    steps := length(whole) - 1U
+                    last :@@ (cast: (@@) whole\storage) + steps
+                    if: Printer\arena_place\field(arena last) != Printer\field\atom
+                        return: -1
+                    name := Names\arena_slot\lookup(arena last)
+                else:
+                    if: Printer\arena_name_word\equals(arena word "\\") = 0 || length(body) < 2U
+                        return: -1
+                    steps := length(body) - 1U
+                    last_step :@@ cells + steps
+                    bracket :@KernelLmx Names\arena_slot\lookup(arena last_step)
+                    if: Printer\arena_place\field(arena last_step) != Printer\field\square || bracket = 0 || Printer\arena_name\composite(arena bracket) != 0 || length(bracket) < 2U || ((cast: (@char) bracket\storage))[length(bracket) - 1U] != '['
+                        return: -1
+                    if: length((cast: (@KernelLmx) last_step@)) != 1U
+                        return: -1
+                    path := slot
+                    index := (cast: (@@) (cast: (@KernelLmx) last_step@)\storage)
+                    name := Names\arena_bytes_count\intern(arena (cast: (@char) bracket\storage) length(bracket) - 1U)
+                if: name = 0 || Walk\state_slot_to_int\lexical(state path) != 0
+                    return: -1
+                return: Walk\state_path_steps_index_name_text_to_int\stepped(state path steps index name text)
+        ---
+        state_path_index_name_text_to_int:
+            state :@WalkState
+            path :@@
+            index :@@
+            name :@KernelLmx
+            text :@LowerText
+            return: int
+            # `(\xs)[i]`: the field of the nearest level above the running method that holds the name
+            lexical:
+                owner :@KernelLmx 0
+                if: state\method != 0
+                    owner := Walk\method_group_to_ref_lmx\of(state state\method)
+                slot :@@ 0
+                while: owner != 0 && slot = 0
+                    slot := Walk\state_owner_name_to_ref_ref_array\field(state owner name)
+                    if: slot = 0
+                        owner := owner\parent
+                if: slot = 0
+                    return: -1
+                return: Walk\state_owner_slot_pointer_index_name_text_to_int\written(state owner slot 0 index name text)
+        ---
+        state_path_steps_index_name_text_to_int:
+            state :@WalkState
+            path :@@
+            steps :size_t
+            index :@@
+            name :@KernelLmx
+            text :@LowerText
+            return: int
+            # the steps before the Array's name lead to a Structure by their names, or are one pointer to one
+            stepped:
+                arena :@KernelArena state\arena
+                operands :@@ (cast: (@@) (cast: (@KernelLmx) path@)\storage)
+                owner :@KernelLmx 0
+                pointer :@KernelLmx 0
+                if: steps = 1U
+                    pointer := Walk\state_path_to_ref_lmx\pointer_word(state operands)
+                    state\wanted := pointer
+                    state\found := 0
+                    if: pointer != 0 && Walk\state_to_int\find(state) = 1
+                        owner := Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                if: owner = 0
+                    pointer := 0
+                    at :size_t 0U
+                    while: at < steps
+                        if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                            return: -1
+                        step_name :@KernelLmx Names\arena_slot\lookup(arena operands + at)
+                        state\named := 0
+                        if: at = 0U
+                            owner := Walk\state_name_to_ref_lmx\structure(state step_name)
+                        else:
+                            owner := Walk\state_holder_name_to_ref_lmx\level(state owner step_name)
+                        if: owner = 0 || state\named != 1
+                            return: -1
+                        at := at + 1U
+                slot :@@ Walk\state_owner_name_to_ref_ref_array\field(state owner name)
+                if: slot = 0
+                    return: -1
+                return: Walk\state_owner_slot_pointer_index_name_text_to_int\written(state owner slot pointer index name text)
+        ---
+        state_owner_name_to_ref_ref_array:
+            state :@WalkState
+            owner :@KernelLmx
+            name :@KernelLmx
+            return: @@
+            # the one field of owner that bears name, where it is a finished Array of the graph; 0 else
+            field:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) owner\storage)
+                at :size_t 0U
+                found :@@ 0
+                while: at < length(owner)
+                    if: Names\arena_slot\lookup(arena cells + at) = name && Printer\arena_place\field(arena cells + at) = Printer\field\record
+                        if: found != 0
+                            return: 0
+                        found := cells + at
+                    at := at + 1U
+                if: found = 0 || Walk\state_slot_to_int_array\finished(state found) = 0
+                    return: 0
+                return: found
+        ---
+        state_owner_slot_pointer_index_name_text_to_int:
+            state :@WalkState
+            owner :@KernelLmx
+            slot :@@
+            # the name of the pointer that holds the Structure; 0 where owner itself is meant
+            pointer :@KernelLmx
+            index :@@
+            name :@KernelLmx
+            text :@LowerText
+            return: int
+            written:
+                arena :@KernelArena state\arena
+                type :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                if: shape = 0 || length(shape) != 1U
+                    state\wanted := name
+                    return: Walk\state_form_to_int\note(state "an element of an Array of several axes that is a field" 0)
+                read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
+                if: read_call = 0
+                    return: Walk\state_form_to_int\note(state "graph_place_read" "Reading this place of the graph through a path is not written yet.")
+                if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0
+                    return: 2
+                spelled :int Walk\state_model_text_to_int\spelled(state (cast: (@KernelLmx) (fields\target)@) text)
+                if: spelled = 1
+                    return: 2
+                if: spelled != 0
+                    state\wanted := name
+                    return: Walk\state_form_to_int\note(state "graph_place_type" "The TYPE of this place of the graph is not written yet.")
+                if: LowerOut\text_word_to_int\add(text ") ((cast: (@KernelLmx) ") != 0
+                    return: 2
+                kept_callee :@KernelLmx state\callee
+                kept_bound :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\callee := read_call
+                if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                state\callee := 0
+                state\bind_callee := state\method
+                state\want_name := name
+                if: pointer != 0
+                    if: LowerOut\text_name_to_int\add(text pointer) != 0
+                        return: 2
+                else:
+                    noded :int Walk\state_owner_text_to_int\graph_node(state owner text)
+                    if: noded != 0
+                        return: noded
+                number :size_t Records\arena_list_slot_to_size_t\index(arena owner slot)
+                if: pointer = 0
+                    number := Walk\state_step_to_size_t\written(state owner number)
+                if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text "U, ") != 0
+                    return: 2
+                state\want_name := name
+                if: Walk\state_text_to_int\graph_names(state text) != 0 || LowerOut\text_word_to_int\add(text ")))\\storage))[") != 0
+                    return: 2
+                state\callee := kept_callee
+                state\bind_callee := kept_bound
+                state\want_name := kept_name
+                counted :int Walk\state_slot_text_to_int\node(state index text)
+                if: counted != 0
+                    return: counted
+                if: LowerOut\text_char_to_int\put(text ']') != 0
+                    return: 2
+                return: 0
+        ---
+        state_owner_slot_name_text_to_int:
+'''),
+(r'''                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: state\quoted != 0 && state\quoted = slot
+''',r'''                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                array_field :int Walk\state_slot_text_to_int_array\element(state slot text)
+                if: array_field != -1
+                    return: array_field
+                if: state\quoted != 0 && state\quoted = slot
+''')])

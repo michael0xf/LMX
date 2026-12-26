@@ -1,0 +1,23 @@
+# stores by a path and behind a pointer, an index counted at run, `+=`: 384, its last byte
+ArrayPathStore:
+    import: @layout
+    Box:
+        xs :[3]int [1 2 3]
+        n :int 5
+        deep:
+            ys :[2]double [0.5 1.5]
+        graph:
+            return: int
+            set:
+                (\xs)[1] := 7
+                return: (\xs)[1]
+        ---
+    return: int
+    run:
+        p :@Box @Box
+        i :int 1
+        p\xs[i] := 8
+        Box\xs[i + 1] := 4
+        Box\xs[0] += 2
+        return: Box\xs[0] * 100 + p\xs[1] * 10 + (p\xs)[2]
+end: ArrayPathStore

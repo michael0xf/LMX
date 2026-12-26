@@ -6,3 +6,11 @@ array_view_read	array_view_read.lm2	ArrayViewRead\run	123	the same behind a poin
 array_view_store	array_view_store.lm2	ArrayViewStore\run	123	a store behind a pointer is seen in the call only
 array_view_merged	array_view_merged.lm2	ArrayViewMerged\run	100	an object made by merge and its prototype: each method call takes the Array of its own
 interpreter_array_places	interpreter_array_places.lm2	InterpreterArrayPlaces\run	0	twelve programs with an Array that is a field, in the interpreter: methods that take it, places by a path, behind a pointer, stores by a leading backslash
+array_path_read	array_path_read.lm2	ArrayPathRead\run	2	`S\xs[i]` is read
+array_path_group	array_path_group.lm2	ArrayPathGroup\run	3	`(S\xs)[i]` is read
+array_pointer_read	array_pointer_read.lm2	ArrayPointerRead\run	2	`p\xs[i]` is read
+array_pointer_group	array_pointer_group.lm2	ArrayPointerGroup\run	3	`(p\xs)[i]` is read
+array_path_store	array_path_store.lm2	ArrayPathStore\run	128	stores by a path and behind a pointer, an index counted at run, `+=`: 384, its last byte
+array_scope_store	array_scope_store.lm2	ArrayScopeStore\run	7	`(\xs)[1] := 7` in a method changes the graph
+array_path_deep	array_path_deep.lm2	ArrayPathDeep\run	5	an Array of double in a Structure inside another
+array_path_address	array_path_address.lm2	ArrayPathAddress\run	6	the address of an element, and a store through it

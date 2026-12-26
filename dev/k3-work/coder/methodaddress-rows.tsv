@@ -1,0 +1,2 @@
+address_of_method_group	../programs/address_of_method_group.lm2	Probe\run	0	`@X` of a Structure with a result and a method
+address_of_group_with_method	../programs/address_of_group_with_method.lm2	Probe\run	0	`@X` of a Structure with a method

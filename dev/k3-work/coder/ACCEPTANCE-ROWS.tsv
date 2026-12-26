@@ -121,3 +121,5 @@ sys_fixed_dynamic	sys_fixed_dynamic.lm2	SysFixedDynamic\run	0	a dynamic Array st
 array_default_given	../programs/array_default_given.lm2	Probe\run	50	a given Array argument leaves its default uncomputed
 array_default_omitted	../programs/array_default_omitted.lm2	Probe\run	11	an omitted Array input takes its default, computed once
 return_group_refused	../programs/return_group_refused.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	a group is no number result
+address_of_method_group	../programs/address_of_method_group.lm2	Probe\run	0	`@X` of a Structure with a result and a method
+address_of_group_with_method	../programs/address_of_group_with_method.lm2	Probe\run	0	`@X` of a Structure with a method

@@ -98,3 +98,34 @@ formals or result 5 (14). Next: record fields (step 3 of SLJIT-SLICE3.md), offse
 
 Mended on the way: a row table is walked by the struct the C prints (`c.lm_native_row`), not the kernel's mirror, and a row with no path is skipped (both
 crashed the census on 8 texts).
+
+## 26 December: census again, and the two roads timed
+
+Census (the 100 programs of the sample that have methods; 221's carried modules; emitter 4628e0b464): **66 whole** (61 before, 4 before the slices), 488 of 750 methods. First thing in the way of the other 34: a local declaration 11, a refused call 6 (4 of them only in the census's own product, 1 the function-pointer formal, 1 `RootSlot\turn`), a record field 3, `%` 3, method formals 2, `lm_cx_x` 2, `/` 2, five others 1 each.
+
+"Whole" says every method is compiled, not that the program runs from a unit made while the program runs: see the last paragraph.
+
+Times (WSL, a loaded machine; the harness is `census/time/harness.py`: the program compiled statically, and the same text translated and compiled by SLJIT while it runs; 200 000 calls of its entry each way). Programs: `block_defaults`, `each_forms`, `linear_grouping`, `fold_bases`, `omitted_under_shadow`.
+
+| Road from text to result | Seconds |
+| --- | --- |
+| static: translate (the whole product, 5.5 MB of C, by the TinyCC-built tool) | 13.8 – 17.8 |
+| static: then TinyCC | 0.23 – 0.31 |
+| static: or gcc -O1 (about 320 MB of memory) | 34 – 48 |
+| static: run | under 0.01 |
+| while running: `sys.fromLmx` + `sys.translate` + `sys.fromLmx` (only the program), in a TinyCC-built product | 0.39 – 2.5 |
+| the same in a gcc -O1 product | 0.19 – 0.61 |
+| while running: SLJIT build | 0.0003 – 0.004; `each_forms` 0.047 – 0.135 |
+
+| One call of the entry, µs | C, TinyCC | SLJIT (TinyCC product) | C, gcc -O1 | SLJIT (gcc product) |
+| --- | --- | --- | --- | --- |
+| `each_forms` (the only one of the five with real work) | 8.9 | 11.1 | 3.1 | 4.1 |
+| `block_defaults` | 0.023 | 0.029 | folded away | 0.024 |
+| `linear_grouping` | 0.016 | 0.040 | folded away | 0.025 |
+| `fold_bases` | 0.055 | 0.035 | folded away | 0.023 |
+| `omitted_under_shadow` | 0.020 | 0.025 | folded away | 0.022 |
+
+- The programs have no inputs, so gcc works the four small ones out while compiling: their gcc column is no comparison. Repeated runs of `each_forms` gave SLJIT / C between 0.85 and 1.5.
+- While a program runs, nearly all of the road is the translation of the text; SLJIT's build is milliseconds. Machine code pays where one unit is run long or often.
+- gcc was run on these ten builds only, for this comparison.
+- **Open:** of 10 whole programs tried, 4 (`group_elements`, `group_pointer`, `throws_in_sum_control`, `test_data_group`) do not run from a unit made while running. Their entry takes the hidden formal `lm0_graph`. Passing the graph `sys.fromLmx` gives for the source: `group_elements` answers otherwise than C, the other three abort. Not yet separated: the graph is not the one the code counts its cells in, or the code is wrong.

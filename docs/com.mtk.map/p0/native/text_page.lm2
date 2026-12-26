@@ -11,6 +11,7 @@ MixTextPage:
         slots :@@ 0
         count :size_t 0U
         generation :size_t 0U
+        isolated :int 0
     ---
     block:
         page :@Block
@@ -45,6 +46,8 @@ MixTextPage:
                 return: 0
             standard :@KernelLmx sys.toLmx(fresh graph)
             if: standard = 0 || length(standard) != size || Memory\left_right_count\compare(standard\storage bytes size) != 0
+                return: 0
+            if: page\isolated != 0 && MixTextPlan\names\stable((cast: (@KernelArena) page\arena) (cast: (@KernelLmx) page\graph) fresh graph) = 0
                 return: 0
             count :size_t MixText\bindings\collect(fresh graph 0 0U)
             if: count > (cast: (size_t) -1) / sizeof(@)

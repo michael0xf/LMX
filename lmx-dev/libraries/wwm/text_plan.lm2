@@ -1,0 +1,153 @@
+include: "<stddef.h>"
+
+# Establish the context of the whole source before considering any LF.
+# A nontrivial dependency keeps the entire scope in one page. Splitting
+# is an optimisation, never a second grammar or a change to the spelling.
+MixTextPlan:
+    import: @layout
+    source:
+        arena :@KernelArena
+        bytes :@char
+        size :size_t
+        return: @KernelLmx
+        read:
+            if: arena = 0 || bytes = 0 || size = 0U || size > 2147483647U
+                return: 0
+            input :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes size))
+            if: input = 0
+                return: 0
+            graph :@KernelLmx sys.fromLmx(arena input)
+            if: graph = 0
+                return: 0
+            text :@KernelLmx sys.toLmx(arena graph)
+            if: text = 0 || length(text) != size || Memory\left_right_count\compare(text\storage bytes size) != 0
+                return: 0
+            return: graph
+    ---
+    # A record of a pointer TYPE can be a reference to an earlier root.
+    # A declaration still in the graph may also contain a name or call.
+    # Admit only closed values and a string literal with its attached marks.
+    row:
+        arena :@KernelArena
+        place :@@
+        return: int
+        closed:
+            kind :int Printer\arena_place\field(arena place)
+            if: kind = Printer\field\record
+                type :@KernelLmx Records\value\type_of((cast: (@byte) place@))
+                return: type = Types\arena_to_ref_lmx\integer(arena) || type = Types\arena_to_ref_lmx\characters(arena)
+            if: kind != Printer\field\declaration
+                return: 0
+            item :@KernelLmx (cast: (@KernelLmx) place@)
+            if: length(item) < 4U
+                return: 0
+            parts :@@ (cast: (@@) item\storage)
+            if: Printer\arena_place\field(arena parts + 2U) != Printer\field\literal
+                return: 0
+            k :size_t 3U
+            while: k < length(item)
+                if: Printer\arena_place\field(arena parts + k) != Printer\field\string_mark
+                    return: 0
+                k += 1U
+            return: 1
+    ---
+    scope:
+        arena :@KernelArena
+        graph :@KernelLmx
+        return: int
+        closed:
+            if: graph = 0 || length(graph) = 0U || length(graph) > 1024U
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            names :[1024]@
+            i :size_t 0U
+            while: i < length(graph)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                if: name = 0 || MixTextPlan\row\closed(arena cells + i) = 0
+                    return: 0
+                j :size_t 0U
+                while: j < i
+                    if: names[j] = (cast: (@) name)
+                        return: 0
+                    j += 1U
+                names[i] := name
+                i += 1U
+            return: 1
+    ---
+    # starts has room for capacity byte offsets. The last page ends at
+    # size. All others end just before the LF preceding the next start.
+    layout:
+        arena :@KernelArena
+        bytes :@char
+        size :size_t
+        target :size_t
+        starts :@size_t
+        capacity :int
+        return: int
+        split:
+            if: starts = 0 || capacity < 1 || target = 0U
+                return: 0
+            whole :@KernelLmx MixTextPlan\source\read(arena bytes size)
+            if: whole = 0
+                return: 0
+            starts[0] := 0U
+            if: capacity = 1 || size <= target || MixTextPlan\scope\closed(arena whole) = 0
+                return: 1
+            pages :int 1
+            size_t: i := 0U, roots := 1U, start := 0U
+            while: i < size
+                if: bytes[i] = '\n'
+                    roots += 1U
+                    if: i + 1U >= size || bytes[i + 1U] = ' ' || bytes[i + 1U] = '\t'
+                        return: 1
+                    if: i - start >= target && pages < capacity
+                        start := i + 1U
+                        starts[pages] := start
+                        pages += 1
+                i += 1U
+            if: roots != length(whole) || pages = 1
+                return: 1
+            cells :@@ (cast: (@@) whole\storage)
+            offset :size_t 0U
+            p :int 0
+            while: p < pages
+                start := starts[p]
+                end :size_t size
+                if: p + 1 < pages
+                    end := starts[p + 1] - 1U
+                part :@KernelLmx MixTextPlan\source\read(arena bytes + start end - start)
+                if: part = 0 || length(part) > roots - offset || MixTextPlan\scope\closed(arena part) = 0
+                    return: 1
+                local :@@ (cast: (@@) part\storage)
+                j :size_t 0U
+                while: j < length(part)
+                    if: Names\arena_slot\lookup(arena local + j) != Names\arena_slot\lookup(arena cells + offset)
+                        return: 1
+                    offset += 1U
+                    j += 1U
+                p += 1
+            if: offset != roots
+                return: 1
+            return: pages
+    ---
+    # A local edit must not introduce a dependency on a sibling, or shadow
+    # a name there. A structural change requires a new plan for the scope.
+    names:
+        leftArena :@KernelArena
+        left :@KernelLmx
+        rightArena :@KernelArena
+        right :@KernelLmx
+        return: int
+        stable:
+            if: left = 0 || right = 0 || length(left) != length(right) || MixTextPlan\scope\closed(rightArena right) = 0
+                return: 0
+            before :@@ (cast: (@@) left\storage)
+            after :@@ (cast: (@@) right\storage)
+            i :size_t 0U
+            while: i < length(left)
+                a :@KernelLmx Names\arena_slot\lookup(leftArena before + i)
+                b :@KernelLmx Names\arena_slot\lookup(rightArena after + i)
+                if: a = 0 || b = 0 || length(a) != length(b) || Memory\left_right_count\compare(a\storage b\storage length(a)) != 0
+                    return: 0
+                i += 1U
+            return: 1

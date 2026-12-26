@@ -37,15 +37,31 @@ SljitTime:
         own :@
         return: int
     Entry :: @ShapeEntry
+    # a program that ends its turn (`sys.endturn()`) begins again at the first line of the root, and that is this method: the code and the graph made once are kept
+    kept_code :@ 0
+    kept_graph :@ 0
     return: int
+    judged:
+        again :@Entry SljitTime\kept_code
+        answered :int again((cast: (@) Thread\ref_lmx\current()), SljitTime\kept_graph)
+        if: answered != %(expected)s
+            c.printf("SLJIT-OTHER %%d\n" answered)
+            return: 7
+        c.printf("SLJIT-SAME\n")
+        return: 0
     run:
+        if: SljitTime\kept_code != 0
+            return: SljitTime\judged()
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         source :@char "%(quoted)s"
         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         graph :@KernelLmx sys.fromLmx(arena text)
         if: graph = 0
             return: 2
+        before :long (cast: (long) c.clock())
         made :@KernelLmx sys.translate(graph)
+        c.printf("SLJIT-TIME translated in %%ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        c.fflush(c.stdout)
         if: made = 0
             return: 3
         answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
@@ -69,17 +85,19 @@ SljitTime:
         if: lowered = 0
             return: 5
         fault :int 0
+        before := (cast: (long) c.clock())
         code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
+        c.printf("SLJIT-TIME machine code in %%ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        c.fflush(c.stdout)
         if: code = 0 || fault != 0
             c.printf("SLJIT-NOCODE %%d\n" fault)
             return: 6
-        f :@Entry code
-        got :int f((cast: (@) Thread\ref_lmx\current()), (cast: (@) graph))
-        if: got != %(expected)s
-            c.printf("SLJIT-OTHER %%d\n" got)
-            return: 7
-        c.printf("SLJIT-SAME\n")
-        return: 0
+        SljitTime\kept_graph := (cast: (@) graph)
+        SljitTime\kept_code := code
+        before := (cast: (long) c.clock())
+        outcome :int SljitTime\judged()
+        c.printf("SLJIT-TIME ran in %%ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        return: outcome
 '''
 
 rows, originals, skipped = [], [], {}

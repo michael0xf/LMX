@@ -38,14 +38,15 @@ def rows(path):
 
 
 def expected(text):
-    word = text.split()[0] if text.split() else ""
-    m = re.fullmatch(r"refused:(\d+)", word)
+    # "refused:N" may be followed by the words the refusal must print; they are checked in the output, whitespace-normalised
+    head, _, phrase = text.strip().partition(" ")
+    m = re.fullmatch(r"refused:(\d+)", head)
     if m:
-        return ("refused", int(m.group(1)))
-    return ("exit", int(word))
+        return ("refused", int(m.group(1)), " ".join(phrase.split()))
+    return ("exit", int(head), "")
 
 
-def run_one(name, parts):
+def run_one(name, parts, check_words=False):
     file, entry, want_text = parts[1], parts[2], parts[3]
     want = expected(want_text)
     own_src = OWN / file
@@ -70,7 +71,8 @@ def run_one(name, parts):
     words = t.stdout.decode(errors="replace").replace("\n", " ")
     if want[0] == "refused":
         got = f"refused:{t.returncode}" if t.returncode else "translated"
-        ok = t.returncode == want[1]
+        said = " ".join(words.split())
+        ok = t.returncode == want[1] and (not check_words or want[2] == "" or want[2] in said)
         return name, want_text, got, "ok" if ok else "RED", words[:150]
     if t.returncode:
         return name, want_text, f"refused:{t.returncode}", "RED", words[:150]
@@ -105,7 +107,8 @@ def main():
             results.append((name, parts[3], "packages row: not run here", "SKIP", ""))
             print("\t".join(results[-1]), flush=True)
             continue
-        result = run_one(name, parts)
+        # the words of a refusal are checked for the own rows only; a shared row keeps its code (its text is a description)
+        result = run_one(name, parts, name in own)
         results.append(result)
         print("\t".join(result), flush=True)
         if not os.environ.get("KEEP"):

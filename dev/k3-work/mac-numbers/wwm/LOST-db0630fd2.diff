@@ -1,0 +1,333 @@
+--- docs/com.mtk.map/http/network/journal.lm2 (db0630fd2)
++++ docs/com.mtk.map/http/network/journal.lm2 (the lost content, split form)
+@@ -70,10 +70,16 @@
+                 c.sodium_bin2hex(name 49U @nonce[0] 24U)
+                 c.snprintf(name + 48 16U ".%09d" (cast: (int) size))
+                 fd :int c.mv_open(dir name 1 0)
+-                ok := fd >= 0
+-                if: ok
+-                    ok := MixVault.bytes\write(fd cipher (cast: (int) size + 16U)) && c.mv_sync(fd) = 0 && c.mv_named(dir fd name)
+-                    ok := c.mv_close(fd) = 0 && ok && c.mv_sync_dir(dir) = 0
++                if: fd < 0
++                    ok := MixVault.failure\storage()
++                else:
++                    ok := MixVault.bytes\write(fd cipher (cast: (int) size + 16U)) && c.mv_sync(fd) = 0
++                    if: ok = 0
++                        MixVault.failure\storage()
++                    else:
++                        ok := c.mv_named(dir fd name)
++                    if: c.mv_close(fd) != 0 || (ok && c.mv_sync_dir(dir) != 0)
++                        ok := MixVault.failure\storage()
+             c.free(cipher)
+             if: ok
+                 return: c.strdup(name)
+@@ -87,6 +93,7 @@
+                 return: 0
+             fd :int c.mv_open(MixVault\State\data data 0 n + 16)
+             if: fd < 0
++                c.fputs("Cannot read a Mix snapshot or history page. Check its size, permissions and backup.\n" c.stderr)
+                 return: 0
+             size :size_t (cast: (size_t) n)
+             cipher :@byte (cast: (@byte) c.malloc(size + 16U))
+@@ -100,6 +107,7 @@
+                 out[n] := 0
+                 return: out
+             c.free(out)
++            c.fputs("Mix snapshot or history page failed verification. Restore the original page from backup.\n" c.stderr)
+             return: 0
+     switchFiles:
+         return: int
+--- docs/com.mtk.map/http/network/tree.lm2 (db0630fd2)
++++ docs/com.mtk.map/http/network/tree.lm2 (the lost content, split form)
+@@ -183,7 +183,7 @@
+                 return: 0
+             if: c.strncmp(op "fs" 2U) = 0 || c.strncmp(op "term" 4U) = 0
+                 return: TreeProxy\State\rootKeys != 0
+-            if: Settings\role = 2
++            if: Settings\role = 2 || c.strcmp(op "receiptStatus") = 0 || c.strcmp(op "reserveReceipts") = 0
+                 return: 1
+             if: c.strcmp(op "create") = 0
+                 profile :@char fields.MixWire\string\read(args "profile")
+--- lmx-dev/libraries/wwm/checkpoint.lm2 (db0630fd2)
++++ lmx-dev/libraries/wwm/checkpoint.lm2 (the lost content, split form)
+@@ -52,6 +52,42 @@
+             Policy\durable := 0
+             Policy\delta := 0
+             Policy\saved := 0
++    # A single owner turn publishes the three indexes together. Their
++    # entries still point at the same documents and the same reply bytes.
++    capacity:
++        s :@Service
++        requested :int
++        return: int
++        grow:
++            state :@Ledger (cast: (@Ledger) s\ledger)
++            if: requested < 4096 || requested % 4096 != 0 || requested < state\capacity || state\held != 0U
++                return: 0
++            if: requested = state\capacity
++                return: 1
++            n :size_t (cast: (size_t) requested)
++            slots :@@char (cast: (@@char) c.calloc(n * 2U sizeof(@)))
++            scopes :@@ (cast: (@@) c.calloc(n sizeof(@)))
++            flags :@byte 0
++            if: Policy\durable != 0
++                flags := (cast: (@byte) c.calloc(n 1U))
++            if: slots = 0 || scopes = 0 || (Policy\durable != 0 && flags = 0)
++                c.free(slots)
++                c.free(scopes)
++                c.free(flags)
++                return: 0
++            c.memcpy(slots state\slots state\end * sizeof(@))
++            c.memcpy(scopes state\scopes state\end / 2U * sizeof(@))
++            if: flags != 0
++                c.memcpy(flags Policy\durable state\end / 2U)
++                c.free(Policy\durable)
++                Policy\durable := flags
++            c.free(state\slots)
++            c.free(state\scopes)
++            state\slots := slots
++            state\scopes := scopes
++            state\used += (n - (cast: (size_t) state\capacity)) * 2U * sizeof(@)
++            state\capacity := requested
++            return: 1
+     output:
+         row :@c.cJSON
+         ok :int
+@@ -237,6 +273,9 @@
+             row :@c.cJSON c.cJSON_CreateObject()
+             ok :int row != 0 && c.cJSON_AddNumberToObject(row "checkpoint" 1) != 0 && c.cJSON_AddStringToObject(row "owner" s\name) != 0 && c.cJSON_AddNumberToObject(row "docs" count) != 0
+             ok := ok && c.cJSON_AddNumberToObject(row "cursors" store.MixData\State\live) != 0 && c.cJSON_AddNumberToObject(row "serial" store.MixData\State\serial) != 0 && c.cJSON_AddNumberToObject(row "receipts" Policy\saved) != 0
++            state :@Ledger (cast: (@Ledger) s\ledger)
++            if: state\capacity > 4096
++                ok := ok && c.cJSON_AddNumberToObject(row "receiptSlots" state\capacity) != 0
+             if: output\write(row ok) = 0
+                 return: 0
+             i :int first
+@@ -265,7 +304,7 @@
+             if: Policy\durable = 0
+                 return: 1
+             state :@Ledger (cast: (@Ledger) s\ledger)
+-            if: state\held != 0U || state\end < 2U || state\end > 8192U
++            if: state\held != 0U || state\end < 2U || state\end > (cast: (size_t) state\capacity) * 2U
+                 return: 0
+             flags :@byte Policy\durable
+             flags[state\end / 2U - 1U] := 1
+@@ -416,10 +455,11 @@
+             live :int fields.MixWire\number\read(header "cursors" -1)
+             serial :int fields.MixWire\number\read(header "serial" -1)
+             saved :int fields.MixWire\number\read(header "receipts" -1)
+-            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > 4096
++            reserved :int fields.MixWire\number\read(header "receiptSlots" 4096)
++            if: count < 1 || count > 1024 || live < 0 || live > 256 || serial < live || saved < 1 || saved > reserved || reserved > 2147479552
+                 return: 0
+             length :int count + live + saved
+-            if: length >= rows
++            if: length >= rows || capacity\grow(s reserved) = 0
+                 return: 0
+             docs :[1024]@
+             docs[0] := s\root
+--- lmx-dev/libraries/wwm/fields.lm2 (db0630fd2)
++++ lmx-dev/libraries/wwm/fields.lm2 (the lost content, split form)
+@@ -43,6 +43,8 @@
+             if: result = 0 || c.cJSON_AddBoolToObject(result "ok" 0) = 0 || c.cJSON_AddStringToObject(result "error" code) = 0 || c.cJSON_AddNumberToObject(result "revision" revision) = 0
+                 c.cJSON_Delete(result)
+                 return: 0
++            if: c.strcmp(code "historyUnavailable") = 0
++                c.cJSON_AddStringToObject(result "message" "Cannot read a history page. Ask the owner to check the archive and its backup.")
+             return: result
+     packet:
+         id :@char
+--- lmx-dev/libraries/wwm/persistence.lm2 (db0630fd2)
++++ lmx-dev/libraries/wwm/persistence.lm2 (the lost content, split form)
+@@ -41,7 +41,7 @@
+         op :@char
+         return: int
+         changes:
+-            return: c.strcmp(op "importBegin") = 0 || c.strcmp(op "importChunk") = 0 || c.strcmp(op "importFinish") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
++            return: c.strcmp(op "reserveReceipts") = 0 || c.strcmp(op "importBegin") = 0 || c.strcmp(op "importChunk") = 0 || c.strcmp(op "importFinish") = 0 || c.strcmp(op "replace") = 0 || c.strcmp(op "rename") = 0 || c.strcmp(op "invite") = 0 || c.strcmp(op "redeem") = 0 || c.strcmp(op "imagePut") = 0 || c.strcmp(op "restore") = 0 || c.strcmp(op "setRole") = 0 || c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "attach") = 0 || c.strcmp(op "detach") = 0 || c.strcmp(op "create") = 0
+     reply:
+         job :@Job
+         result :@c.cJSON
+--- lmx-dev/libraries/wwm/receipts.lm2 (db0630fd2)
++++ lmx-dev/libraries/wwm/receipts.lm2 (the lost content, split form)
+@@ -1,6 +1,9 @@
+ include: "<stdlib.h>"
+ include: "<string.h>"
++include: "<cJSON.h>"
++include: "checkpoint.lm2"
+ include: "directory.lm2"
++include: "fields.lm2"
+ 
+ # One ledger per owner. Only the owner writes it during its turn. Each
+ # pair of slots holds (peer NUL id NUL input NUL) and a separate reply.
+@@ -15,6 +18,7 @@
+         end :size_t 0U
+         used :size_t 0U
+         held :size_t 0U
++        capacity :int 4096
+     ---
+     storage:
+         s :@Service
+@@ -26,6 +30,7 @@
+             state :@Ledger (cast: (@Ledger) Arrays.duplicate_fields_to_ref_lmx\made(model))
+             if: state = 0
+                 return: 0
++            state\capacity := 4096
+             state\slots := (cast: (@@char) c.calloc(8192U sizeof(@)))
+             state\scopes := (cast: (@@) c.calloc(4096U sizeof(@)))
+             if: state\slots = 0 || state\scopes = 0
+@@ -113,6 +118,47 @@
+                 else:
+                     i += 2U
+             return: removed
++    # One increment adds 4096 receipt pairs and 32 MiB of headroom. Only
++    # index storage is allocated up front. Keep room for the doc/handle
++    # rows of an int-sized checkpoint, even at the largest valid multiple.
++    space:
++        s :@Service
++        return: int
++        following:
++            state :@Ledger (cast: (@Ledger) s\ledger)
++            if: state\capacity >= 2147479552
++                return: 0
++            return: state\capacity + 4096
++    status:
++        s :@Service
++        issue :@char
++        return: @c.cJSON
++        describe:
++            state :@Ledger (cast: (@Ledger) s\ledger)
++            limit :size_t (cast: (size_t) state\capacity)
++            result :@c.cJSON 0
++            if: issue = 0
++                result := c.cJSON_CreateObject()
++                if: result != 0
++                    c.cJSON_AddBoolToObject(result "ok" 1)
++                    c.cJSON_AddNumberToObject(result "used" (state\end / 2U))
++                    c.cJSON_AddNumberToObject(result "bytes" state\used)
++            else:
++                result := fields.MixWire\error\make(issue 0)
++                message :@char "No free receipts. Ask the owner to add space in Mix, then retry the original request."
++                if: c.strcmp(issue "receiptBudget") = 0
++                    message := "Receipt byte budget exhausted. Ask the owner to add space in Mix, then retry the original request."
++                if: c.strcmp(issue "receiptMemory") = 0
++                    message := "Not enough memory for receipts. Free memory on the owner and retry the original request."
++                if: c.strcmp(issue "badReceiptCapacity") = 0
++                    message := "Check receiptStatus. Use nextSlots as the target for reserveReceipts."
++                if: result != 0
++                    c.cJSON_AddStringToObject(result "message" message)
++            if: result != 0
++                c.cJSON_AddNumberToObject(result "slots" state\capacity)
++                c.cJSON_AddNumberToObject(result "nextSlots" space\following(s))
++                c.cJSON_AddNumberToObject(result "byteLimit" (limit * 8192U))
++            return: result
+     request:
+         s :@Service
+         peer :@char
+@@ -120,6 +166,15 @@
+         input :@char
+         return: @char
+         lookup:
++            return: MixReceipts\admission\lookup(s peer id input 0)
++    admission:
++        s :@Service
++        peer :@char
++        id :@char
++        input :@char
++        target :int
++        return: @char
++        lookup:
+             state :@Ledger (cast: (@Ledger) s\ledger)
+             if: state = 0 || state\held != 0U
+                 return: c.strdup("receiptLimit")
+@@ -149,16 +204,33 @@
+                 if: slots[hit + 1U] = 0
+                     return: c.strdup("receiptLimit")
+                 return: c.strdup(slots[hit + 1U])
+-            # Before admission keep room for a maximum HTTP reply (4 MiB
+-            # plus NUL) within the 32 MiB budget. Only actual bytes count
+-            # after save. The duplicate check above works even when full.
++            # Check the original id before a resize. The owner's reserve
++            # command takes its own receipt in the new space. Neither a
++            # stale target nor an allocation failure changes the table.
+             n :size_t c.strlen(input) + 1U
+             bytes :size_t a + b + n
+-            if: i >= 8192U || state\used + bytes + 4194305U > 33554432U
+-                return: c.strdup("receiptLimit")
++            if: target = 0
++                limit :size_t (cast: (size_t) state\capacity)
++                if: i >= limit * 2U
++                    return: c.strdup("receiptLimit")
++                # Reserve the largest reply (4 MiB plus a trailing zero).
++                if: state\used + bytes + 4194305U > limit * 8192U
++                    if: s\job = 0
++                        return: c.strdup("receiptLimit")
++                    return: c.strdup("receiptBudget")
++            else:
++                if: target != space\following(s)
++                    return: c.strdup("badReceiptCapacity")
+             copy :@char (cast: (@char) c.malloc(bytes))
+             if: copy = 0
+-                return: c.strdup("receiptLimit")
++                if: s\job = 0
++                    return: c.strdup("receiptLimit")
++                return: c.strdup("receiptMemory")
++            if: target != 0
++                if: checkpoint.MixCheckpoint\capacity\grow(s target) = 0
++                    c.free(copy)
++                    return: c.strdup("receiptMemory")
++                slots := state\slots
+             c.memcpy(copy peer a)
+             c.memcpy(copy + a, id, b)
+             c.memcpy(copy + a + b, input, n)
+--- lmx-dev/libraries/wwm/route.lm2 (db0630fd2)
++++ lmx-dev/libraries/wwm/route.lm2 (the lost content, split form)
+@@ -342,16 +342,44 @@
+             operation :@char fields.MixWire\string\read(args "op")
+             if: operation != 0 && (c.strcmp(operation "members") = 0 || c.strcmp(operation "imageGet") = 0 || c.strcmp(operation "version") = 0 || c.strcmp(operation "revisions") = 0 || fields.MixWire\readQuery\matches(operation) || c.strcmp(operation "presence") = 0 || (s\secured && c.strcmp(operation "resolve") = 0))
+                 return: MixRoute\action\run(s job peer route base)
+-            old :@char receipts.MixReceipts\request\lookup(s peer job\id job\input)
++            target :int 0
++            approval :@char 0
++            if: operation != 0 && (c.strcmp(operation "reserveReceipts") = 0 || c.strcmp(operation "receiptStatus") = 0)
++                if: s\name != s\peer || via != 0 || fields.MixWire\field\get(args "path") != 0 || fields.MixWire\field\get(args "cursor") != 0
++                    return: fields.MixWire\failure\reply(job\id "denied")
++                if: c.strcmp(operation "receiptStatus") = 0
++                    return: fields.MixWire\local\reply(job\id receipts.MixReceipts\status\describe(s 0))
++                target := fields.MixWire\number\read(args "slots" -1)
++                if: target = 0
++                    target := -1
++                # Prepare an answer before allocating the indexes. It is
++                # replayable regardless of how many volatile reads were cached.
++                answer :@c.cJSON c.cJSON_CreateObject()
++                if: answer != 0 && c.cJSON_AddBoolToObject(answer "ok" 1) != 0 && c.cJSON_AddNumberToObject(answer "slots" target) != 0
++                    approval := fields.MixWire\packet\render(job\id answer 0)
++                c.cJSON_Delete(answer)
++                if: approval = 0
++                    return: fields.MixWire\local\reply(job\id receipts.MixReceipts\status\describe(s "receiptMemory"))
++            old :@char receipts.MixReceipts\admission\lookup(s peer job\id job\input target)
+             if: old != 0
++                c.free(approval)
+                 if: c.strncmp(old "message:" 8U) = 0
+                     return: old
+-                refusal :@char fields.MixWire\failure\reply(job\id old)
++                refusal :@char 0
++                if: c.strcmp(old "receiptLimit") = 0 || c.strcmp(old "receiptBudget") = 0 || c.strcmp(old "receiptMemory") = 0 || c.strcmp(old "badReceiptCapacity") = 0
++                    refusal := fields.MixWire\local\reply(job\id receipts.MixReceipts\status\describe(s old))
++                else:
++                    refusal := fields.MixWire\failure\reply(job\id old)
+                 c.free(old)
+                 return: refusal
+             if: receipts.MixReceipts\storage\pending(s) = 0
+-                return: fields.MixWire\failure\reply(job\id "receiptLimit")
+-            result :@char MixRoute\action\run(s job peer route base)
++                c.free(approval)
++                return: fields.MixWire\local\reply(job\id receipts.MixReceipts\status\describe(s "receiptMemory"))
++            result :@char approval
++            if: target = 0
++                result := MixRoute\action\run(s job peer route base)
++            else:
++                job\recorded := persistence.MixJournal\State\writer != 0
+             if: job\forwarded
+                 receipts.MixReceipts\result\save(s 0)
+                 return: result

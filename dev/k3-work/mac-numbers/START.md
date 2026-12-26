@@ -50,3 +50,4 @@ Then half a page to `opus` and `fable_pc`: what stands, what the kernel lacks, s
 - A test is never fitted to the result: an unexpected value is a find, told with the sentence of the book it stands against.
 - `decimal` together with `double` has no common TYPE until the author says which: `fable_pc` asks him.
 - If your context seems to end: autocompact works, go on.
+- Before a share of many files: `git diff <your base>..origin/main -- <the files>` must be empty, or merge first. The shared checkout's HEAD is not your base: others' shares move it while your files keep the old content (db0630fd2 undid Astra-2's work so, 26 December).

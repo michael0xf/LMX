@@ -1,0 +1,5 @@
+sig_default_signature	sig_default_signature.lm2	SigDefaultSignature\run	0	a value in the signature and none in the method
+sig_default_method	sig_default_method.lm2	SigDefaultMethod\run	0	a value in the method and none in the signature
+sig_default_const	sig_default_const.lm2	SigDefaultConst\run	0	const inputs and a text value with spaces
+sig_default_store	sig_default_store.lm2	SigDefaultStore\run	0	a store of a method that differs in its value only
+sig_return_pointer	sig_return_pointer.lm2	SigReturnPointer\run	0	a header with a pointer result stays a header

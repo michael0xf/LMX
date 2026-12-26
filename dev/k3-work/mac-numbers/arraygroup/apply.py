@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Inputs written as a group under one Array TYPE, `[]int: a b` (cloud-sonnet-2: 8 programs on «an input of the group has no TYPE text»): each is an Array formal like `a :[]int`,
 # written `lm_in_a :@KernelLmx` in the header and copied into the method's own Array.
-# The interpreter's road is not mended: the program's carried text writes the group `[]int(a, b)`, which reads back as one glued value (the names are no inputs there).
+# The interpreter's road needs writer/apply.py too (the carried text writes `[]int: a, b`).
 #   python3 -B apply.py TREE   (over kernel 223; stops if a block is not there)
 import pathlib, shutil, sys
 
@@ -96,6 +96,48 @@ once('''        state_head_to_ref_lmx:
 ''')
 t = t.replace("Walk\\state_head_to_ref_lmx\\arrayed(", "Walk\\state_word_to_ref_lmx_arrayed\\arrayed(")
 p.write_bytes(t.replace("\n", ends).encode("utf-8"))
+# THE INTERPRETER: the carried text writes the group as `[]int: a, b` (writer/apply.py), so its names are inputs as in a block headed by a system TYPE
+q = tree / "lmx-dev/kernel-3/kernel/interpreter.lm2"
+u = q.read_bytes().decode("utf-8")
+u_ends = "\r\n" if "\r\n" in u else "\n"
+u = u.replace("\r\n", "\n")
+old = '''                if: Printer\\arena_name_word\\equals(arena word "@@") != 0 || Types\\arena_spelling\\system(arena word) != 0 || viewing() != 0
+                    return: holder
+                return: 0
+            # the TYPE of the pointer that a head `@[…]…` writes'''
+assert u.count(old) == 1, u.count(old)
+u = u.replace(old, '''                if: Printer\\arena_name_word\\equals(arena word "@@") != 0 || Types\\arena_spelling\\system(arena word) != 0 || viewing() != 0
+                    return: holder
+                # `[]int: a b`, `[3]int: a b` hold the names of Arrays of one TYPE (a head that begins with a square)
+                if: Printer\\arena_name\\composite(arena word) != 0 && length(word) > 1U && Printer\\arena_place\\field(arena (cast: (@@) word\\storage)) = Printer\\field\\square
+                    return: holder
+                return: 0
+            # the TYPE of the pointer that a head `@[…]…` writes''')
+# the builder marks such a block a declaration: where it is a block of names, its names are the inputs, not its head
+old = '''                        if: Builder\\list_place_to_int\\cell(state\\list places + over) = Builder\\cells\\declaration
+'''
+assert u.count(old) == 3, u.count(old)
+u = u.replace(old, '''                        if: Builder\\list_place_to_int\\cell(state\\list places + over) = Builder\\cells\\declaration && Interpreter\\state_block_to_ref_lmx\\body(state places + over) = 0
+''')
+# an Array input of a block is taken as one declared alone: the callee gets its own copy (the single path hands it, the block path did not)
+old = '''                record :@byte Interpreter\\state_type_value_to_ref_byte\\record(state kind answer)
+                if: record = 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "a place of this TYPE is not interpreted yet")
+                return: Interpreter\\state_slot_name_record_to_int\\declare(state slot name record)
+        ---
+        # the place of the input at position, declared by the cell at slot'''
+assert u.count(old) == 1, u.count(old)
+u = u.replace(old, '''                record :@byte 0
+                if: Interpreter\\state_type_to_ref_lmx\\element(state kind) != 0
+                    record := Interpreter\\state_type_value_to_ref_byte_handed\\place(state kind answer)
+                else:
+                    record := Interpreter\\state_type_value_to_ref_byte\\record(state kind answer)
+                if: record = 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "a place of this TYPE is not interpreted yet")
+                return: Interpreter\\state_slot_name_record_to_int\\declare(state slot name record)
+        ---
+        # the place of the input at position, declared by the cell at slot''')
+q.write_bytes(u.replace("\n", u_ends).encode("utf-8"))
 if (here / "ACCEPTANCE-ROWS.tsv").exists():
     shutil.copytree(here / "tests", tree / "lmx-dev/kernel-3/tests", dirs_exist_ok=True)
     table = tree / "tools/lmx_dev/acceptance_cases.tsv"

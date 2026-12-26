@@ -1,0 +1,17 @@
+# a store into a place declared with a method takes a method that differs in its value only
+First:
+    n :int 1
+    return: int
+    take:
+        return: n
+Second:
+    n :int 9
+    return: int
+    take:
+        return: n + 100
+SigDefaultStore:
+    return: int
+    run:
+        p :@ @(First\take)
+        p := @(Second\take)
+        return: p(5) - 105

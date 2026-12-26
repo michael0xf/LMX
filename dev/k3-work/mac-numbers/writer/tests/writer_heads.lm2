@@ -1,0 +1,60 @@
+# A BLOCK OF NAMES UNDER A HEAD THAT IS NO PLAIN NAME stands before a colon: `[]int(a, b)` would be read back as a value of `[]int`. Each text is read, written (the expected
+# text), read again and written the same
+WriterHeads:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        if: WriterHeads\arena_source_expected\same(arena "Doc:\n    []int: a b\n" "Doc: []int: a, b") = 0
+            return: 2
+        if: WriterHeads\arena_source_expected\same(arena "Example:\n    [2]int: required available\n    return: int\n    run:\n        return: 1\n" "Example: [2]int: required, available; return(int) run(return(1))") = 0
+            return: 3
+        if: WriterHeads\arena_source_expected\same(arena "Example:\n    []int: required available\n    []Holder: b c\n    return: int\n" "Example: []int: required, available; []Holder: b, c; return(int)") = 0
+            return: 4
+        if: WriterHeads\arena_source_expected\same(arena "Example:\n    @[]int: required available\n    return: int\n" "Example: @[]int: required, available; return(int)") = 0
+            return: 5
+        if: WriterHeads\arena_source_expected\same(arena "Probe:\n    run:\n        @[]@: target := @Current, source := @Other\n" "Probe: run(@[]@: target := @Current, source := @Other)") = 0
+            return: 6
+        return: 0
+    arena_source_expected:
+        arena :@KernelArena
+        source :@char
+        expected :@char
+        return: int
+        same:
+            one :@KernelLmx WriterHeads\arena_source\built(arena source)
+            if: one = 0
+                return: 0
+            printed :@KernelLmx Writer\arena_structure\text(arena one)
+            if: printed = 0
+                return: 0
+            copied :@char (cast: (@char) Memory\count_size\allocate(length(printed) + 1U 1U))
+            if: copied = 0
+                return: 0
+            Memory\destination_source_count\copy(copied (cast: (@char) printed\storage) length(printed))
+            copied[length(printed)] := '\0'
+            if: Memory\text\measure(expected) != length(printed) || Memory\left_right_count\compare(copied expected length(printed)) != 0
+                Platform\text\line("the written text is not the expected one")
+                Platform\text\line(copied)
+                return: 0
+            two :@KernelLmx WriterHeads\arena_source\built(arena copied)
+            if: two = 0
+                return: 0
+            again :@KernelLmx Writer\arena_structure\text(arena two)
+            if: again = 0 || length(again) != length(printed) || Memory\left_right_count\compare((cast: (@char) again\storage) (cast: (@char) printed\storage) length(printed)) != 0
+                return: 0
+            return: 1
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+end: WriterHeads

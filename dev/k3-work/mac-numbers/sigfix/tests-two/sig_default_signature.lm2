@@ -1,0 +1,12 @@
+# a signature with a value against a method without one: the value is no part of the signature
+Template :: (x :int 5; return: int)
+Source:
+    n :int
+    return: int
+    take:
+        return: n
+SigDefaultSignature:
+    return: int
+    run:
+        f :@Template @(Source\take)
+        return: f(7) - 7

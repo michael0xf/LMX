@@ -149,6 +149,39 @@ async def search(exe):
             print('PASS MCP next/previous, concurrent replace-all, retry, single replacement, revocation')
 
 
+async def full(exe):
+    """The agent can retry a pending edit, only the owner can add slots."""
+    with session(exe, LMX_WWM_ROLES='alice=edit,bob=edit,agent=edit') as s:
+        s.create('a :int 1')
+        status = s.request('root', 'receiptStatus')
+        assert status['slots'] == 4096
+        for _ in range(status['slots'] - status['used']):
+            s.request('root', 'node')
+        access = dict(LMX_WWM_LOCAL='1', LMX_TREE_AGENT_TOKEN=KEYS['agent'])
+        async with connect(exe, s.port, **access) as client:
+            for name in ('receiptStatus', 'reserveReceipts'):
+                try:
+                    await client.call_tool(name, {})
+                except McpError as error:
+                    assert error.error.code == -32602
+                else:
+                    raise AssertionError(name)
+            edit = dict(path=s.path, beginByte=7, endByte=8, text='5',
+                        requestId='Wagent_000000000025', baseRevision=0)
+            response = await client.call_tool('patch', edit)
+            problem = response.structuredContent
+            assert response.isError and problem == json.loads(response.content[0].text)
+            assert problem['error'] == 'receiptLimit' and 'owner' in problem['message'], problem
+            assert problem['nextSlots'] == 8192
+            assert not (await call(client, 'watch', path=s.path, since=0))['changed']
+            assert (await call(client, 'fragment', path=s.path, beginByte=7, endByte=8))['text'] == '1'
+            s.request('root', 'reserveReceipts', slots=problem['nextSlots'])
+            done = await call(client, 'patch', **edit)
+            assert done['revision'] == 1 and done == await call(client, 'patch', **edit)
+            s.verify('a :int 5', 1)
+            print('PASS MCP receipt limit, live reads, owner-only extension and exact retry')
+
+
 async def channel(exe):
     with TemporaryDirectory() as folder:
         keys = make_keys(exe, folder)
@@ -173,4 +206,5 @@ if __name__ == '__main__':
     exe = tree()
     asyncio.run(check(exe))
     asyncio.run(search(exe))
+    asyncio.run(full(exe))
     asyncio.run(channel(exe))

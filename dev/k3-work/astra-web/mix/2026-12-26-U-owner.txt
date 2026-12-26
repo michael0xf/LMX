@@ -1,0 +1,59 @@
+У3 и У4. Linux x86-64, seed 21c040046, ядро 222
+TinyCC, Python MCP SDK 1.30.0. Команды из корня проекта.
+Задайте TOOL, TEMP и пути к исполняемым файлам двух сборок Commander.
+Проверки выполняются по одной.
+
+N=docs/com.mtk.map/http/network
+C=docs/com.mtk.map/lmx_commander/native
+sh "$N/build.sh" "$TOOL" "$TEMP/mix" tree
+sh "$N/client.sh" "$TOOL" "$TEMP/mix/client"
+TREE="$TEMP/mix/tree/product/lmx"
+
+У3
+python3 -B "$N/check_collaboration_receipts_full.py" "$TREE"
+sh "$N/check_receipt_memory.sh" "$TOOL"
+python3 -B "$N/mcp/check_sdk.py" "$TREE"
+python3 -B "$C/tests/live_receipts.py" "$TERM_COMMANDER" "$TREE"
+python3 -B "$C/tests/live_receipts.py" "$SDL_COMMANDER" "$TREE" --sdl
+
+PASS 4096 independent streams and legacy ids, refusal before execution, live reads, owner-only expansion, idempotent retry and one new revision
+PASS tail recovery with 4098 durable receipts and old replay barriers
+PASS snapshot recovery with 4098 durable receipts and old replay barriers
+PASS withdrawal after a second extension, original owner receipt still exact
+PASS byte budget has a separate diagnostic and online extension without a journal
+PASS failed index allocation kept all receipts, same owner accepted exact retry
+PASS MCP initialization, discovery, validation, polling and UTF-8 fragments
+PASS MCP proposal, author, edit, reconnect and exact retry, history and live revocation
+PASS MCP next/previous, concurrent replace-all, retry, single replacement, revocation
+PASS MCP receipt limit, live reads, owner-only extension and exact retry
+PASS MCP with an independent pinned channel and a read-only slot
+PASS draft retained, owner Q, cancel, Q Y, R and one successful F2
+PASS draft retained, owner Q, cancel, Q Y, R and one successful F2
+PASS secured host-panel channel, new size survives restart
+
+В режиме SDL использован тестовый экран. Проверка защищённой панели
+запрашивает состояние, выполняет увеличение и проверяет новый предел
+после запуска с тем же журналом. В проверке памяти отказывает последнее
+из трёх выделений. Запрос можно повторить в том же процессе.
+
+У4
+sh "$N/build.sh" "$TOOL" "$TEMP/disk" test-disk
+python3 -B "$N/check_collaboration_damage.py" "$TREE" "$TEMP/disk/tree/product/lmx"
+
+PASS truncated committed journal, marker and checkpoint refused before listen, only uncommitted tail discarded, original receipt and text restored
+PASS truncated external checkpoint page refused, full text and exact retry after repair
+PASS exchanged equal-size history pages refused on read and restore, latest revisions intact, both original pages readable after repair
+PASS short journal write then ENOSPC, no success response, accepted edit preserved, pending request applied exactly once
+PASS short marker write then ENOSPC, no success response, accepted edit preserved, pending request applied exactly once
+PASS short snapshot write then ENOSPC, no success response, accepted edit preserved, pending request applied exactly once
+
+ENOSPC воспроизведён после неполной записи в отдельной тестовой сборке.
+Настоящий диск не заполнялся. Для проверки порчи и восстановления
+использован обычный владелец. Повреждённые подтверждённые файлы тест
+восстанавливает по сохранённой копии и повторно сверяет прежний ответ.
+
+Дополнительно проверено хранилище Vault.
+PASS: owner lock, permissions, missing head, link, corruption, order, rollback and partial tail
+PASS: crash before and after log fsync, head fsync, rename and directory fsync
+PASS: maximum row, oversized input and detached journal
+PASS: ten generation stops, both directions and append after snapshot

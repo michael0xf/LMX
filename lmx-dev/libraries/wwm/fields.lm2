@@ -4,6 +4,11 @@ include: "<string.h>"
 
 # Wire values live for one HTTP request only.
 MixWire:
+    readQuery:
+        op :@char
+        return: int
+        matches:
+            return: c.strcmp(op "documents") = 0 || c.strcmp(op "fragment") = 0 || c.strcmp(op "watch") = 0
     field:
         obj :@c.cJSON
         key :@char

@@ -38,6 +38,7 @@ MixData:
         sequence :int 0
         turns :int 0
         recorded :int 0
+        forwarded :int 0
     ---
 
 MixStore:

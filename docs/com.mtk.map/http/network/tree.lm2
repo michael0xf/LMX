@@ -154,16 +154,16 @@ TreeClient:
                 name :@char key\string
                 if: name = 0 || name[0] = '_' || MixWire.field\get(args name) != key
                     return: 0
-                if: Settings\role = 0 && c.strcmp(op "propose") = 0 && (c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "text") = 0 || c.strcmp(name "baseRevision") = 0)
+                if: Settings\role = 0 && (c.strcmp(op "propose") = 0 || c.strcmp(op "patch") = 0) && (c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "text") = 0 || c.strcmp(name "baseRevision") = 0)
                     key := key\next
                     continue
-                if: Settings\role = 0 && MixReader.query\matches(op) && (c.strcmp(name "around") = 0 || c.strcmp(name "radius") = 0 || c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "since") = 0)
+                if: Settings\role = 0 && MixWire.readQuery\matches(op) && (c.strcmp(name "around") = 0 || c.strcmp(name "radius") = 0 || c.strcmp(name "beginByte") = 0 || c.strcmp(name "endByte") = 0 || c.strcmp(name "since") = 0)
                     key := key\next
                     continue
                 if: Settings\role = 0 && c.strcmp(name "id") != 0 && c.strcmp(name "op") != 0 && c.strcmp(name "path") != 0 && c.strcmp(name "revision") != 0
                     return: 0
                 key := key\next
-            if: c.strcmp(op "propose") = 0 || MixReader.query\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0
+            if: c.strcmp(op "patch") = 0 || c.strcmp(op "propose") = 0 || MixWire.readQuery\matches(op) || c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0
                 return: 1
             if: Settings\role = 0
                 return: 0
@@ -171,7 +171,7 @@ TreeClient:
                 return: TreeProxy\State\rootKeys != 0
             if: Settings\role = 2
                 return: 1
-            return: c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "presence") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "createStock") = 0
+            return: c.strcmp(op "setRole") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "presence") = 0 || c.strcmp(op "open") = 0 || c.strcmp(op "move") = 0 || c.strcmp(op "edit") = 0 || c.strcmp(op "close") = 0 || c.strcmp(op "createOrder") = 0 || c.strcmp(op "createStock") = 0
     command:
         args :@c.cJSON
         return: @c.cJSON

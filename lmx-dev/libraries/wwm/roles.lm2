@@ -51,7 +51,11 @@ MixAccess:
         peer :@char
         return: int
         mask:
-            return: initial\mask(peer)
+            assigned :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "roles")
+            n :int MixWire.number\read(assigned peer -1)
+            if: n < 0
+                n := initial\mask(peer)
+            return: n
     gate:
         doc :@Doc
         peer :@char
@@ -61,10 +65,50 @@ MixAccess:
             if: MixJournal\State\replay
                 return: 1
             mask :int ticket\mask(doc peer)
+            if: c.strcmp(op "setRole") = 0
+                return: mask = 15
+            if: c.strcmp(op "close") = 0
+                return: 1
             if: (mask & 1) = 0
                 return: 0
             if: c.strcmp(op "propose") = 0
                 return: (mask & 10) != 0
+            if: c.strcmp(op "patch") = 0
+                # The path-only writer requires an explicit grant even
+                # on an older owner where all panel keys could edit.
+                roles :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "roles")
+                return: (mask & 2) != 0 && (mask = 15 || c.getenv("LMX_WWM_ROLES") != 0 || MixWire.field\get(roles peer) != 0)
             if: c.strcmp(op "edit") = 0 || c.strcmp(op "undo") = 0 || c.strcmp(op "redo") = 0 || c.strcmp(op "accept") = 0 || c.strcmp(op "reject") = 0
                 return: (mask & 2) != 0
             return: 1
+    assign:
+        doc :@Doc
+        args :@c.cJSON
+        return: @c.cJSON
+        set:
+            name :@char MixWire.string\read(args "subject")
+            role :@char MixWire.string\read(args "role")
+            mask :int level\mask(role)
+            if: name = 0 || name[0] = 0 || c.strlen(name) > 1024U || mask < 0 || c.strspn(name "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-/") != c.strlen(name) || initial\mask(name) = 15
+                return: MixWire.error\make("badRole" doc\revision)
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            roles :@c.cJSON MixWire.field\get(meta "roles")
+            if: roles = 0
+                roles := c.cJSON_AddObjectToObject(meta "roles")
+            if: c.cJSON_GetArraySize(roles) >= 128 && MixWire.field\get(roles name) = 0
+                return: MixWire.error\make("limit" doc\revision)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(roles name)
+            if: c.cJSON_AddNumberToObject(roles name mask) = 0
+                c._Exit(6)
+            if: (mask & 10) = 0
+                items :@c.cJSON MixOffers.list\get(doc)
+                row :@c.cJSON items\child
+                while: row != 0
+                    if: c.strcmp(name MixWire.string\read(row "peer")) = 0 && MixWire.field\get(row "withdrawn") = 0
+                        c.cJSON_AddBoolToObject(row "withdrawn" 1)
+                    row := row\next
+            MixReceipts.scope\withdraw(@(MixDirectory.Service) (cast: (@) doc) name)
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddStringToObject(out "subject" name)
+            c.cJSON_AddNumberToObject(out "mask" mask)
+            return: out

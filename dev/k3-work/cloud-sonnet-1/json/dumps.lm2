@@ -1,0 +1,62 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# THE CHECK PROGRAM OF THE WRITER: standard input, one word a line: the indent (-1 none), ascii (1 or 0), the mode, then one file a line.
+# mode `files`: for each file the text json.dumps would give, then a zero byte; a file that is not JSON gives REFUSED and a zero byte.
+# mode `floats`: each line is a number; its repr, one a line.
+Dumps:
+    return: int
+    run:
+        cap :size_t 8192U
+        word :@char c.malloc(cap)
+        if: word = 0 || c.fgets(word (cast: (int) cap) c.stdin) = 0
+            return: 2
+        indent :long c.atol(word)
+        if: c.fgets(word (cast: (int) cap) c.stdin) = 0
+            return: 2
+        ascii :int c.atoi(word)
+        if: c.fgets(word (cast: (int) cap) c.stdin) = 0
+            return: 2
+        floats :int 0
+        if: c.strncmp(word "floats" 6U) = 0
+            floats := 1
+        number :@char c.malloc(192U)
+        if: number = 0
+            return: 2
+        while: c.fgets(word (cast: (int) cap) c.stdin) != 0
+            n :size_t c.strlen(word)
+            if: n > 0U && word[n - 1U] = '\n'
+                n := n - 1U
+                word[n] := '\0'
+            if: floats = 1
+                len :size_t JsonRepr\digits_of(c.strtod(word 0) number)
+                c.fwrite(number 1U len c.stdout)
+                c.fputc(10 c.stdout)
+            else:
+                size :size_t 0U
+                text :@char sys.platform\path_out_count\read(word @size)
+                if: text = 0
+                    c.fprintf(c.stderr "dumps: cannot read %s\n" word)
+                    return: 1
+                # the reader needs a zero after the bytes (strtod), and Platform gives exactly the count
+                whole :@char c.malloc(size + 1U)
+                if: whole = 0
+                    return: 1
+                c.memcpy(whole text size)
+                whole[size] := '\0'
+                sys.memory\address\free(text)
+                skip :size_t 0U
+                if: size >= 3U && c.memcmp(whole "\357\273\277" 3U) = 0
+                    skip := 3U
+                w :@byte JsonNew\state(indent ascii)
+                at :size_t 0U
+                if: JsonIn\copy(whole + skip size - skip w @at) != 0
+                    c.fwrite("REFUSED" 1U 7U c.stdout)
+                else:
+                    count :size_t 0U
+                    made :@char JsonTake\take(w @count)
+                    c.fwrite(made 1U count c.stdout)
+                c.fputc(0 c.stdout)
+                JsonValue\drop(w)
+                c.free(whole)
+        return: 0

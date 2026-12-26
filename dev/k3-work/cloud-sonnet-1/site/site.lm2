@@ -97,8 +97,12 @@ Kind:
             return: 0
         return: 1
     is_link:
-        one :[2]char
-        if: c.readlink(place @one[0] 1U) < 0
+        one :@char c.malloc(2U)
+        if: one = 0
+            c.exit(1)
+        got :long c.readlink(place one 1U)
+        c.free(one)
+        if: got < 0
             return: 0
         return: 1
 
@@ -427,6 +431,9 @@ Site:
         clen :size_t c.strlen(checkout)
         fail :int 0
         k2 :size_t zero
+        path :@char c.malloc(96U)
+        if: path = 0
+            return: 1
         while: k2 < npages && fail = 0
             page :@char pages[k2]
             rel :@char 0
@@ -510,9 +517,8 @@ Site:
                                     else:
                                         made := 1
                                 if: fail = 0
-                                    path :[96]char
-                                    c.snprintf(@path[0] 96U "%s/f%06zu.lm2" work nblocks)
-                                    out :@c.FILE c.fopen(@path[0] "wb")
+                                    c.snprintf(path 96U "%s/f%06zu.lm2" work nblocks)
+                                    out :@c.FILE c.fopen(path "wb")
                                     if: out = 0
                                         c.fputs("site_examples: cannot write a block\n" c.stderr)
                                         fail := 1
@@ -520,9 +526,9 @@ Site:
                                         if: c.fwrite(bytes + off 1U blen out) != blen || c.fclose(out) != 0
                                             c.fputs("site_examples: cannot write a block\n" c.stderr)
                                             fail := 1
-                                        pl :size_t c.strlen(@path[0])
+                                        pl :size_t c.strlen(path)
                                         argv := Text\grow(argv @acap alen + pl + 1U)
-                                        c.memcpy(argv + alen @path[0] pl + 1U)
+                                        c.memcpy(argv + alen path pl + 1U)
                                         alen := alen + pl + 1U
                     sys.memory\address\free(text)
             k2 := k2 + 1U
@@ -552,9 +558,8 @@ Site:
         if: made = 1
             gone :size_t 1U
             while: gone <= nblocks
-                old :[96]char
-                c.snprintf(@old[0] 96U "%s/f%06zu.lm2" work gone)
-                c.unlink(@old[0])
+                c.snprintf(path 96U "%s/f%06zu.lm2" work gone)
+                c.unlink(path)
                 gone := gone + 1U
             c.rmdir(work)
         if: fail != 0

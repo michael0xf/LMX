@@ -1,0 +1,99 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The same steps as programs/process_outputs.lm2 with the children of Windows (cmd /c), to be run on Windows: no row of the table names it. The lines of cmd
+# end in CR LF. The step of the zero byte is not here (cmd writes none). NOT RUN by its author: there is no Windows where it was written. 0 where every step
+# gave what it should, else the number of the step
+Both:
+    "cmd"
+    "/c"
+    "echo to-out& echo to-err>&2& exit /b 3"
+Big:
+    "cmd"
+    "/c"
+    "for /L %%i in (1,1,40000) do @(echo abcdefgh& echo xy>&2)"
+Slow:
+    "cmd"
+    "/c"
+    "echo before& echo early>&2& ping -n 20 127.0.0.1 >nul"
+Silent:
+    "cmd"
+    "/c"
+    "exit /b 0"
+Missing:
+    "no-such-program-at-all"
+Grand:
+    "cmd"
+    "/c"
+    "start /b ping -n 3 127.0.0.1 >nul"
+Empty:
+    tag :int 0
+Result:
+    status :int 0
+    code :int 0
+    out :@char 0
+    out_len :size_t 0U
+    err :@char 0
+    err_len :size_t 0U
+    reason :@char 0
+Steps:
+    import: @layout
+    return: int
+    run:
+        if: process.command\run(args := @Both environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 1
+        if: Result\status != 1 || Result\code != 3
+            return: 2
+        if: Result\reason = 0 || c.strlen(Result\reason) != 0U
+            return: 23
+        if: Result\out_len != 8U || c.strcmp(Result\out "to-out\r\n") != 0
+            return: 3
+        if: Result\err_len != 8U || c.strcmp(Result\err "to-err\r\n") != 0
+            return: 4
+        first :@char Result\out
+        # megabytes on both streams, the second one in the middle: a reader of one stream only would stand at a full pipe
+        if: process.command\run(args := @Big environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 60000U limit := 0U result := @Result) != 0
+            return: 5
+        if: Result\status != 1 || Result\code != 0
+            return: 6
+        if: Result\out_len != 400000U || Result\err_len != 160000U
+            return: 7
+        if: c.strlen(Result\out) != 400000U || c.memcmp(Result\out "abcdefgh\r\n" 10U) != 0 || c.memcmp(Result\out + 399990U "abcdefgh\r\n" 10U) != 0
+            return: 8
+        if: c.strlen(Result\err) != 160000U || c.memcmp(Result\err + 159996U "xy\r\n" 4U) != 0
+            return: 9
+        if: c.strcmp(first "to-out\r\n") != 0
+            return: 10
+        # the time limit: what had come before it
+        if: process.command\run(args := @Slow environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 1500U limit := 0U result := @Result) != 0
+            return: 11
+        if: Result\status != 3
+            return: 12
+        if: c.strncmp(Result\reason "timed out: " 11U) != 0
+            return: 24
+        if: Result\out_len != 8U || c.strcmp(Result\out "before\r\n") != 0 || Result\err_len != 7U || c.strcmp(Result\err "early\r\n") != 0
+            return: 13
+        if: process.command\run(args := @Silent environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 14
+        if: Result\status != 1 || Result\out = 0 || Result\err = 0 || Result\out_len != 0U || Result\err_len != 0U || c.strlen(Result\out) != 0U
+            return: 15
+        if: process.command\run(args := @Big environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 60000U limit := 100U result := @Result) != 0
+            return: 18
+        if: Result\status != 4 || Result\out_len > 100U || Result\err_len > 100U
+            return: 19
+        if: c.strncmp(Result\reason "too much output: " 17U) != 0
+            return: 25
+        if: process.command\run(args := @Missing environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
+            return: 20
+        if: Result\status != 5 || Result\out_len != 0U || Result\err_len != 0U || Result\out = 0 || c.strlen(Result\out) != 0U
+            return: 21
+        if: c.strncmp(Result\reason "not started: " 13U) != 0
+            return: 26
+        if: process.command\run(args := @Grand environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 500U limit := 0U result := @Result) != 0
+            return: 27
+        if: Result\status != 3 || c.strncmp(Result\reason "timed out: " 11U) != 0
+            return: 28
+        if: c.strcmp(first "to-out\r\n") != 0
+            return: 22
+        return: 0
+Steps\run()

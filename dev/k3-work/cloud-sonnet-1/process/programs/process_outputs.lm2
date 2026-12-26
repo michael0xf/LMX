@@ -3,7 +3,8 @@ include: "<string.h>"
 
 # What process.command\run gives back of the child's two streams (cloud-sonnet-1, 26 December 2026): both, together with the status and the code; megabytes on
 # both at once; what had come when the time limit ended the child; nothing; bytes with a zero among them; a limit; a program that is not there; and the texts
-# of an earlier run that stand after a later one. POSIX: the children are /bin/sh. 0 where every step gave what it should, else the number of the step
+# of an earlier run that stand after a later one; the words of the reason; a grandchild that holds a pipe after the child has ended. POSIX: the children are
+# /bin/sh. 0 where every step gave what it should, else the number of the step
 Both:
     "/bin/sh"
     "-c"
@@ -26,6 +27,10 @@ Zero:
     "printf 'a\\0b'"
 Missing:
     "/no/such/program"
+Grand:
+    "/bin/sh"
+    "-c"
+    "sleep 2 &"
 Empty:
     tag :int 0
 Result:
@@ -35,6 +40,7 @@ Result:
     out_len :size_t 0U
     err :@char 0
     err_len :size_t 0U
+    reason :@char 0
 Steps:
     import: @layout
     return: int
@@ -43,6 +49,8 @@ Steps:
             return: 1
         if: Result\status != 1 || Result\code != 3
             return: 2
+        if: Result\reason = 0 || c.strlen(Result\reason) != 0U
+            return: 23
         if: Result\out_len != 7U || c.strcmp(Result\out "to-out\n") != 0
             return: 3
         if: Result\err_len != 7U || c.strcmp(Result\err "to-err\n") != 0
@@ -66,6 +74,8 @@ Steps:
             return: 11
         if: Result\status != 3
             return: 12
+        if: c.strncmp(Result\reason "timed out: " 11U) != 0
+            return: 24
         if: Result\out_len != 7U || c.strcmp(Result\out "before\n") != 0 || Result\err_len != 6U || c.strcmp(Result\err "early\n") != 0
             return: 13
         if: process.command\run(args := @Silent environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
@@ -80,10 +90,18 @@ Steps:
             return: 18
         if: Result\status != 4 || Result\out_len > 100U || Result\err_len > 100U
             return: 19
+        if: c.strncmp(Result\reason "too much output: " 17U) != 0
+            return: 25
         if: process.command\run(args := @Missing environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 10000U limit := 0U result := @Result) != 0
             return: 20
         if: Result\status != 5 || Result\out_len != 0U || Result\err_len != 0U || Result\out = 0 || c.strlen(Result\out) != 0U
             return: 21
+        if: c.strncmp(Result\reason "not started: " 13U) != 0
+            return: 26
+        if: process.command\run(args := @Grand environment := @Empty unset := @Empty folder := @Empty input := @Empty has_input := 0 timeout := 500U limit := 0U result := @Result) != 0
+            return: 27
+        if: Result\status != 3 || Result\out_len != 0U || c.strncmp(Result\reason "timed out: " 11U) != 0
+            return: 28
         if: c.strcmp(first "to-out\n") != 0
             return: 22
         return: 0

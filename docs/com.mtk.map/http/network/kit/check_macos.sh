@@ -20,10 +20,8 @@ if [ "$#" = 3 ]; then
         "$python" -B "$here/check_window.py" "$kit/window"
     fi
 fi
-sh "$network/checks/run.sh" "$1" "$(mktemp -d)/check" "$tree" text
-for test in documents images; do
-    "$python" -B "$network/check_collaboration_$test.py" "$tree"
-done
+sh "$network/checks/run.sh" "$1" "$(mktemp -d)/check" "$tree" text documents
+"$python" -B "$network/check_collaboration_images.py" "$tree"
 if [ "${MIX_CHECK_SDK:-0}" = 1 ]; then
     "$python" -B "$network/mcp/check_sdk.py" "$tree"
 fi

@@ -14,7 +14,7 @@ if [ "$(basename "$base")" = tree ] && [ -x "$base/../client/lmx" ]; then
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 sh lmx-dev/libraries/check/build.sh "$tool" "$out" "$(cat "$here/program.lm2")" "$here/mix.lm2"
-[ "$#" -gt 0 ] || set -- presence undo roles proposals text
+[ "$#" -gt 0 ] || set -- presence undo roles proposals text agent documents
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
@@ -22,8 +22,16 @@ export CHECK_EXE="$tree" CHECK_CLIENT="$client"
 n=0
 for name in "$@"; do
     case "$name" in ''|*[!a-z0-9_]*) echo "Invalid case name $name" >&2; exit 2;; esac
-    n=$((n + 1))
-    echo "Mix $name"
-    mkdir "$work/$n"
-    CHECK_WORK="$work/$n" "$out/product/lmx" < "$here/$name.jsonl"
+    unset CHECK_COMPACT
+    intervals=default
+    case "$name" in
+        documents) intervals="1000 3" ;;
+    esac
+    for interval in $intervals; do
+        n=$((n + 1))
+        echo "Mix $name (compact $interval)"
+        mkdir "$work/$n"
+        if [ "$interval" != default ]; then export CHECK_COMPACT=$interval; fi
+        CHECK_WORK="$work/$n" "$out/product/lmx" < "$here/$name.jsonl"
+    done
 done

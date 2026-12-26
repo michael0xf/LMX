@@ -1,0 +1,165 @@
+include: "live.lm2"
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Loopback MCP checks. One JSON array per line:
+# credential, HTTP status, method, parameters, expected result.
+# "raw" sends a string or that many x bytes, with optional Origin.
+# "lmx" sends a literal message and looks for the listed reply fragments.
+CheckMcp:
+    key:
+        dst :@char
+        return: int
+        fresh:
+            bytes :[24]byte
+            source :@c.FILE c.fopen("/dev/urandom" "rb")
+            if: source = 0
+                return: 0
+            n :size_t c.fread(@bytes[0] 1U 24U source)
+            c.fclose(source)
+            if: n != 24U
+                return: 0
+            i :int 0
+            while: i < 24
+                c.snprintf(dst + i * 2 3U "%02x" (cast: (uint) bytes[i]))
+                i += 1
+            return: 1
+    # Nonempty objects select fields. Arrays have the expected order and
+    # cardinality. An empty object must really be empty (e.g. a ping).
+    compare:
+        want :@c.cJSON
+        got :@c.cJSON
+        return: int
+        matches:
+            if: want = 0 || got = 0
+                return: 0
+            if: c.cJSON_IsObject(want) && want\child != 0
+                if: c.cJSON_IsObject(got) = 0
+                    return: 0
+                field :@c.cJSON want\child
+                while: field != 0
+                    if: CheckMcp.compare\matches(field c.cJSON_GetObjectItemCaseSensitive(got field\string)) = 0
+                        return: 0
+                    field := field\next
+                return: 1
+            if: c.cJSON_IsArray(want)
+                if: c.cJSON_IsArray(got) = 0 || c.cJSON_GetArraySize(want) != c.cJSON_GetArraySize(got)
+                    return: 0
+                element :@c.cJSON want\child
+                value :@c.cJSON got\child
+                while: element != 0
+                    if: CheckMcp.compare\matches(element value) = 0
+                        return: 0
+                    element := element\next
+                    value := value\next
+                return: 1
+            return: c.cJSON_Compare(want got 1)
+    rpc:
+        response :@c.cJSON
+        want :@c.cJSON
+        isCall :int
+        line :int
+        return: int
+        verify:
+            id :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(response "id"))
+            version :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(response "jsonrpc"))
+            if: id = 0 || version = 0 || c.strcmp(id "one") != 0 || c.strcmp(version "2.0") != 0
+                return: 0
+            result :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(response "result")
+            if: isCall
+                content :@c.cJSON c.cJSON_GetArrayItem(c.cJSON_GetObjectItemCaseSensitive(result "content") 0)
+                text :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(content "text"))
+                if: text = 0
+                    return: 0
+                copy :@c.cJSON c.cJSON_ParseWithOpts(text 0 1)
+                same :int check.answer\same("MCP content" line c.cJSON_GetObjectItemCaseSensitive(result "structuredContent") copy)
+                c.cJSON_Delete(copy)
+                if: same = 0
+                    return: 0
+            return: CheckMcp.compare\matches(want result)
+    text:
+        want :@c.cJSON
+        reply :@char
+        return: int
+        verify:
+            if: c.strstr(reply "correlation: \042one\042") = 0 || c.cJSON_IsArray(want) = 0 || want\child = 0
+                return: 0
+            piece :@c.cJSON want\child
+            if: c.cJSON_IsString(piece) = 0 || (c.strcmp(piece\valuestring "failure:") = 0) != (c.strstr(reply "failure:") != 0)
+                return: 0
+            while: piece != 0
+                if: c.cJSON_IsString(piece) = 0 || c.strstr(reply piece\valuestring) = 0
+                    return: 0
+                piece := piece\next
+            return: 1
+    fixture:
+        port :int
+        readKey :@char
+        writeKey :@char
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            if: c.cJSON_IsArray(row) = 0
+                return: 0
+            role :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+            status :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            method :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 2))
+            params :@c.cJSON c.cJSON_GetArrayItem(row 3)
+            want :@c.cJSON c.cJSON_GetArrayItem(row 4)
+            if: role = 0 || c.cJSON_IsNumber(status) = 0 || method = 0 || params = 0
+                return: 0
+            key :@char 0
+            if: c.strcmp(role "read") = 0
+                key := readKey
+            if: c.strcmp(role "write") = 0
+                key := writeKey
+            if: c.strcmp(role "bad") = 0
+                key := "bad"
+            if: key = 0 && c.strcmp(role "none") != 0
+                return: 0
+            raw :int c.strcmp(method "raw") = 0
+            lmxText :int c.strcmp(method "lmx") = 0
+            media :@char "application/json"
+            origin :@char 0
+            body :@char 0
+            if: raw || lmxText
+                if: lmxText
+                    media := "application/lmx"
+                else:
+                    origin := c.cJSON_GetStringValue(want)
+                if: c.cJSON_IsString(params)
+                    body := c.strdup(params\valuestring)
+                if: raw && c.cJSON_IsNumber(params) && params\valueint > 0 && params\valueint <= 2097152
+                    size :size_t (cast: (size_t) params\valueint)
+                    body := (cast: (@char) c.malloc(size + 1U))
+                    if: body != 0
+                        c.memset(body 'x' size)
+                        body[size] := 0
+            else:
+                request :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(request "jsonrpc" "2.0")
+                if: status\valueint != 202
+                    c.cJSON_AddStringToObject(request "id" "one")
+                c.cJSON_AddStringToObject(request "method" method)
+                c.cJSON_AddItemReferenceToObject(request "params" params)
+                body := c.cJSON_PrintUnformatted(request)
+                c.cJSON_Delete(request)
+            reply :@char check.origin\post(port "/mcp" key media body status\valueint origin)
+            c.free(body)
+            if: reply = 0
+                return: 0
+            ok :int 1
+            if: status\valueint = 200 && raw = 0
+                if: lmxText
+                    ok := CheckMcp.text\verify(want reply)
+                else:
+                    answer :@c.cJSON c.cJSON_ParseWithOpts(reply 0 1)
+                    ok := CheckMcp.rpc\verify(answer want (c.strcmp(method "tools/call") = 0) line)
+                    c.cJSON_Delete(answer)
+                if: ok = 0
+                    c.fprintf(c.stderr "MCP line %d (%s) received %.500s\n" line method reply)
+            c.free(reply)
+            return: ok

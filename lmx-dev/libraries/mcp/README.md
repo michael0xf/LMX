@@ -38,10 +38,7 @@
 Запуск проверки из корня с путём к Tool в `TOOL` и новым каталогом `OUT`
 
 ```sh
-D=lmx-dev/libraries/mcp
-LMX_ACTIONS=1 PROGRAM="$D/actions/check/program.lm2" MODULES="$D/actions/check/counter.lm2" \
-    sh "$D/build.sh" "$TOOL" "$OUT"
-python3 -B "$D/actions/check/test.py" "$OUT"
+sh lmx-dev/libraries/mcp/actions/check.sh "$TOOL" "$OUT"
 ```
 
 ### Каталог доступных действий

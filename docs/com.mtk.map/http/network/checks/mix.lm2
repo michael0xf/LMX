@@ -74,6 +74,8 @@ MixTest:
             env :@c.cJSON c.cJSON_CreateObject()
             State\owner := env
             compact :@char string\get(fixture "compact")
+            if: compact != 0 && c.getenv("CHECK_COMPACT") != 0
+                compact := c.getenv("CHECK_COMPACT")
             if: compact != 0
                 if: c.mkdir("keys" 448) != 0 || c.mkdir("data" 448) != 0
                     c.perror("Cannot create private journal folders")

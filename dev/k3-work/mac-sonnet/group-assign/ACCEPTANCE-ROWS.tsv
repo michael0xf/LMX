@@ -1,2 +1,2 @@
-group_assign	group_assign.lm2	GroupAssign\run	0	a group assignment gives every place of its left its value
-interpreter_group_assign	interpreter_group_assign.lm2	InterpreterGroupAssign\run	0	the same in the interpreter; a right side that reads no value is refused
+group_assign_unset	group_assign_unset.lm2	GroupAssignUnset\run	0	a group assignment gives every place of its left its value, a place never written among them
+interpreter_group_assign_unset	interpreter_group_assign_unset.lm2	InterpreterGroupAssignUnset\run	0	the same in the interpreter; a right side that reads no value is refused

@@ -16,7 +16,7 @@ Swap:
             b := 2
         (a b) := (b a)
         return: 10 * a + b
-GroupAssign:
+GroupAssignUnset:
     return: int
     run:
         if: Plain\run() != 14
@@ -24,4 +24,4 @@ GroupAssign:
         if: Swap\run() != 21
             return: 2
         return: 0
-end: GroupAssign
+end: GroupAssignUnsetUnset

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `crypto`.
+Группа: `crypto`. [`crypto.sodium` · Согласование ключей в Mix](#crypto-kx).
 
 Согласование ключей получает общий секрет из своей закрытой и чужой открытой части. Функции box используют ключи сторон для защищённого обмена сообщениями; варианты beforenm/afternm позволяют отдельно подготовить и повторно использовать общее состояние.
 
@@ -713,17 +713,52 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-### Ключи направлений сеанса
+<a id="crypto-kx"></a>
+### Согласование ключей в Mix
 
-Клиентская и серверная формы получают отдельные ключи для приёма и передачи.
+При подключении к владельцу документа редактор выступает клиентом, владелец — сервером. Оба знают свою пару ключей и проверенный открытый ключ соседа. Закрытый ключ `sk` остаётся у его владельца. [Знакомство узлов](../../docs/com.mtk.map/http/network/RELAY.md#ключи) включает сверку отпечатков.
 
-| Аргументы | Назначение и применение |
-| --- | --- |
-| `pk`, `sk`, `seed` | Keypair записывает открытый ключ и секретный ключ; seed_keypair получает `seed` для воспроизводимой пары. |
-| `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session keys получает свою пару и открытый ключ другой стороны. |
-| `rx`, `tx` | Выходные ключи приёма и передачи: client `rx` соответствует server `tx`, client `tx` — server `rx`. Размеры ключей возвращают size-функции семейства. |
+Каждая сторона получает два ключа. Для сообщения редактора нужны `tx` на клиенте и `rx` на сервере. Для ответа нужны `tx` на сервере и `rx` на клиенте. Так устроен [обмен между узлами Mix](../../docs/com.mtk.map/http/shared/secure/keys.lm2#L116).
 
-- [`crypto.crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
+### Вызовы пакета `crypto.sodium`
+
+Добавьте в метод строку `import: @crypto.sodium` и вызовите `crypto.sodium\start\init()`. Отрицательный результат означает ошибку инициализации. В таблице слева — методы рабочего пакета, справа — подробная справка по соответствующим функциям библиотеки.
+
+| Вызов LMX | Назначение | Функция |
+| --- | --- | --- |
+| [`crypto.sodium\pair\generate(pk sk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L25) | Записывает новую пару в два буфера. | [`crypto_kx_keypair`](#crypto-kx-keypair) |
+| [`crypto.sodium\seededPair\generate(pk sk seed)`](../../lmx-dev/libraries/crypto/crypto.lm2#L43) | Воспроизводит пару по секретному блоку `seed`. | [`crypto_kx_seed_keypair`](#crypto-kx-seed-keypair) |
+| [`crypto.sodium\session\client(rx tx clientPk clientSk serverPk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L34) | Записывает ключи приёма и отправки клиента. | [`crypto_kx_client_session_keys`](#crypto-kx-client-session-keys) |
+| [`crypto.sodium\session\server(rx tx serverPk serverSk clientPk)`](../../lmx-dev/libraries/crypto/crypto.lm2#L36) | Записывает ключи приёма и отправки сервера. | [`crypto_kx_server_session_keys`](#crypto-kx-server-session-keys) |
+| [`crypto.sodium\kxSize\publicKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L47) | Размер открытого ключа `pk` в байтах. | [`crypto_kx_publickeybytes`](#crypto-kx-publickeybytes) |
+| [`crypto.sodium\kxSize\secretKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L49) | Размер закрытого ключа `sk` в байтах. | [`crypto_kx_secretkeybytes`](#crypto-kx-secretkeybytes) |
+| [`crypto.sodium\kxSize\seed()`](../../lmx-dev/libraries/crypto/crypto.lm2#L51) | Размер исходного блока `seed` в байтах. | [`crypto_kx_seedbytes`](#crypto-kx-seedbytes) |
+| [`crypto.sodium\kxSize\sessionKey()`](../../lmx-dev/libraries/crypto/crypto.lm2#L53) | Размер каждого из двух ключей `rx` и `tx` в байтах. | [`crypto_kx_sessionkeybytes`](#crypto-kx-sessionkeybytes) |
+| [`crypto.sodium\kxName\primitive()`](../../lmx-dev/libraries/crypto/crypto.lm2#L58) | Имя алгоритма `x25519blake2b`. Строка принадлежит библиотеке. | [`crypto_kx_primitive`](#crypto-kx-primitive) |
+
+Для `pk`, `sk`, `seed`, `rx` и `tx` выделяют отдельные буферы. Методам передают адреса первых байтов (`@byte`). Все четыре функции размера возвращают `size_t`. В этой версии каждое значение равно 32. Создание пары и согласование ключей возвращают `int`. Используйте результат только при коде 0.
+
+### Проверка двух направлений
+
+В [примере на LMX](../../lmx-dev/libraries/crypto/tests/kx.lm2) обе стороны работают в одном процессе, чтобы можно было сравнить результаты. Первые два вызова получают ключи каждой стороны. Затем программа попарно сравнивает ключи отправителя и получателя.
+
+```lm2
+if: crypto.sodium\session\client(clientRx clientTx clientPk clientSk serverPk) != 0
+    return: 1
+if: crypto.sodium\session\server(serverRx serverTx serverPk serverSk clientPk) != 0
+    return: 2
+if: c.sodium_memcmp(clientTx serverRx 32U) != 0 || c.sodium_memcmp(serverTx clientRx 32U) != 0
+    return: 3
+return: 0
+```
+
+[Сценарий проверки](../../lmx-dev/libraries/crypto/tests/kx.sh) проверяет все девять привязок. При коде 0 ключ отправителя совпал с ключом получателя в обоих направлениях. В сетевой программе роли разделены между двумя процессами. Сеансовые ключи по сети не пересылают.
+
+### Справочник адаптеров `crypto.libsodium`
+
+<a id="crypto-kx-client-session-keys"></a>
+
+- [`crypto.libsodium\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
 
   **Форма вызова [`crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6188):**
 
@@ -733,7 +768,7 @@
 
   **Реализация C:** [crypto_kx.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-34)
 
-  Источник: [crypto_kx.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6174)
+  Источник: [crypto_kx.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6188)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_71772a08077e8b9b).
 
@@ -741,7 +776,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155)
+<a id="crypto-kx-keypair"></a>
+
+- [`crypto.libsodium\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155)
 
   **Форма вызова [`crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6155):**
 
@@ -751,7 +788,7 @@
 
   **Реализация C:** [crypto_kx.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-23)
 
-  Источник: [crypto_kx.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6149)
+  Источник: [crypto_kx.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7d50767ae7769312).
 
@@ -759,7 +796,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337)
+<a id="crypto-kx-primitive"></a>
+
+- [`crypto.libsodium\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337)
 
   **Форма вызова [`crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6337):**
 
@@ -769,7 +808,7 @@
 
   **Реализация C:** [crypto_kx.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-140)
 
-  Источник: [crypto_kx.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6302)
+  Источник: [crypto_kx.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_151cc178675cf2b8).
 
@@ -777,7 +816,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279)
+<a id="crypto-kx-publickeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279)
 
   **Форма вызова [`crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7279):**
 
@@ -787,7 +828,7 @@
 
   **Реализация C:** [crypto_kx.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-116)
 
-  Источник: [crypto_kx.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6433)
+  Источник: [crypto_kx.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:7279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-7279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8748a7d48209f00e).
 
@@ -795,7 +836,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284)
+<a id="crypto-kx-secretkeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284)
 
   **Форма вызова [`crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7284):**
 
@@ -805,7 +848,7 @@
 
   **Реализация C:** [crypto_kx.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-122)
 
-  Источник: [crypto_kx.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6433)
+  Источник: [crypto_kx.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:7284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-7284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b776d79e737ce07).
 
@@ -813,7 +856,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169)
+<a id="crypto-kx-seed-keypair"></a>
+
+- [`crypto.libsodium\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169)
 
   **Форма вызова [`crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6169):**
 
@@ -823,7 +868,7 @@
 
   **Реализация C:** [crypto_kx.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-13)
 
-  Источник: [crypto_kx.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6160)
+  Источник: [crypto_kx.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ea00f13feea4d622).
 
@@ -831,7 +876,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289)
+<a id="crypto-kx-seedbytes"></a>
+
+- [`crypto.libsodium\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289)
 
   **Форма вызова [`crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7289):**
 
@@ -852,7 +899,7 @@
 
   **Реализация C:** [crypto_kx.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-128)
 
-  Источник: [crypto_kx.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6433)
+  Источник: [crypto_kx.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:7289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-7289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2e9791bb3578b8af).
 
@@ -860,7 +907,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
+<a id="crypto-kx-server-session-keys"></a>
+
+- [`crypto.libsodium\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206)
 
   **Форма вызова [`crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6206):**
 
@@ -870,7 +919,7 @@
 
   **Реализация C:** [crypto_kx.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-75)
 
-  Источник: [crypto_kx.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6192)
+  Источник: [crypto_kx.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cfdebc6301b469e8).
 
@@ -878,7 +927,9 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto.crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294)
+<a id="crypto-kx-sessionkeybytes"></a>
+
+- [`crypto.libsodium\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294)
 
   **Форма вызова [`crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7294):**
 
@@ -888,7 +939,7 @@
 
   **Реализация C:** [crypto_kx.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-134)
 
-  Источник: [crypto_kx.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6433)
+  Источник: [crypto_kx.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:7294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-7294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_36e6b0a8f6c1d4d3).
 

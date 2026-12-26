@@ -22,6 +22,8 @@
 
 ## Операции по назначению
 
+[`crypto.sodium` · Согласование ключей в Mix](crypto--key-exchange.ru.md#crypto-kx)
+
 | Раздел | Операций |
 | --- | ---: |
 | [Пароли и получение ключей](crypto--passwords.ru.md) | 191 |

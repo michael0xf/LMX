@@ -13,7 +13,7 @@ trap 'exit 1' HUP INT TERM
 printf '%s\n' 'recipe:' '    program: examples' '    product: "lmx.c"' '    checks:' > "$work/recipe.lm2"
 printf '%s\n' 'Probe\run()' > "$work/program.lm2"
 status=0
-for name in empty resize merge cursor pointer; do
+for name in empty resize merge cursor pointer linefield; do
     mkdir -p "$work/$name/examples" "$work/$name/out"
     cp "$here/probes/$name.lm2" "$work/$name/examples/"
     printf '\n%s\n' "$name"

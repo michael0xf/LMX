@@ -44,12 +44,18 @@ sh "$N/check_marks.sh" "$TOOL"
 | [merge двух моделей](../validation/native/probes/merge.lm2) | Объединение Item с Tag или Var | 15 · `a merge of two sources in code Item` |
 | [Поле cursor](../validation/native/probes/cursor.lm2) | Объявление поля с именованным начальным значением Nil | 15 · `the field is a declaration that is not one record cursor` |
 | [Вызов в условии](../validation/native/probes/pointer.lm2) | Обращение через Reader в условии | 11 · `a named block that has no value stands where a value is due Reader` |
+| [Индекс через поле line](../validation/native/probes/linefield.lm2) | Запись байта по указателю из поля `State\line` | 15 · `This kind of path step is not written yet. line` |
 
 В пробе для `MapCutCapture` достаточно одного поля `cursor :@Cursor Nil`
 и обращения `item\cursor`. На 221 тот же пример с начальным значением
 `0` переводится. В пробе редактора сохранено написание вызова из отказа.
 Для рабочего варианта в `NcLive.validity` результат сначала получает
 локальная переменная с явным типом, а проверка возвращает целое число.
+
+В пробе `linefield` Tool 221 отклоняет запись `State\line[0] := 0`.
+В [диалоге общего документа](../lmx_commander/native/documents.lm2)
+Commander сначала присваивает указатель локальной переменной
+`code :@char State\line`, затем записывает конец строки через `code[24] := 0`.
 
 [Опись методов](../validation/kernel_status.py) теперь пропускает повторяющиеся
 пары строк о полном обходе графа перед сообщением об ошибке. Для проверки

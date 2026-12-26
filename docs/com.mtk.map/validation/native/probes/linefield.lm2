@@ -1,0 +1,10 @@
+Probe:
+    State:
+        line :@char 0
+    ---
+    return: int
+    run:
+        text :[4]char
+        State\line := @text[0]
+        State\line[0] := 0
+        return: 0

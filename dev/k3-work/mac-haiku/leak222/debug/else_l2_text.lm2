@@ -1,0 +1,40 @@
+# DEBUG (else after an L2 block, interpreter road): one text case; the refusal words are the walk's, and the flow returns before the else.
+ElseProbe:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        words :@char 0
+        return: int
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    ---
+    return: int
+    run:
+        failed :int 0
+        if: ElseProbe\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 7\n        L2:\n            return: 1\n        else:\n            return: 2\n", 0, "an else: with no if: before it is not written yet") = 0
+            failed += 1
+        return: failed
+end: ElseProbe

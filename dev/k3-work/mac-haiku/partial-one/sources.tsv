@@ -1,0 +1,222 @@
+file	line	count	other_files
+docs/spec/LMX_semantics.en.md	4384	11	dev/archive/branches/wip__20261216__codex-luna-dot-docs-1213.patch | dev/archive/branches/wip__20261216__codex-sol-k2-choose-docs.patch | dev/archive/branches/wip__20261216__codex-sol-k2-dot-plan.patch | dev/archive/branches/wip__20261216__codex-terra-dot-receivers.patch | dev/archive/branches/wip__luna-dot-docs-1213.patch
+docs/spec/LMX_semantics.ru.md	4169	2	dev/k3-work/texts/html-review/partial-one-argument.patch | provenance/semantics-book.md
+docs/spec/comparision/SBCL_comparison/S02_comparision.md	133	1	tests/doc_examples/src/examples__SBCL_comparison__S02_comparision.b17.lm3
+docs/spec/comparision/SBCL_comparison/S10_comparision.md	116	0	
+docs/spec/comparision/SBCL_comparison/S22_comparision.md	164	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/S22_comparision.md	164	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/S22_comparision.md	164	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/S24_comparision.md	118	1	tests/doc_examples/src/examples__SBCL_comparison__S24_comparision.b12.lm3
+docs/spec/comparision/SBCL_comparison/alternatives/lmx/S02_core.lm3	13	1	tests/doc_examples/src/examples__SBCL_comparison__S02_comparision.b17.lm3
+docs/spec/comparision/SBCL_comparison/examples.json	325	0	
+docs/spec/comparision/SBCL_comparison/examples.json	355	0	
+docs/spec/comparision/SBCL_comparison/examples.json	2081	0	
+docs/spec/comparision/SBCL_comparison/examples.json	2085	0	
+docs/spec/comparision/SBCL_comparison/examples.json	3967	0	
+docs/spec/comparision/SBCL_comparison/examples.json	3967	0	
+docs/spec/comparision/SBCL_comparison/examples.json	3967	0	
+docs/spec/comparision/SBCL_comparison/examples.json	4024	0	
+docs/spec/comparision/SBCL_comparison/examples.json	4024	0	
+docs/spec/comparision/SBCL_comparison/examples.json	4024	0	
+docs/spec/comparision/SBCL_comparison/examples.json	4320	0	
+docs/spec/comparision/SBCL_comparison/examples.json	4382	0	
+docs/spec/comparision/SBCL_comparison/source/lmx/S02.lm3	13	1	tests/doc_examples/src/examples__SBCL_comparison__S02_comparision.b17.lm3
+docs/spec/comparision/SBCL_comparison/source/lmx/S22.lm3	47	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/source/lmx/S22.lm3	47	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/source/lmx/S22.lm3	47	1	tests/doc_examples/src/examples__SBCL_comparison__S22_comparision.b15.lm3
+docs/spec/comparision/SBCL_comparison/source/lmx/S24.lm3	17	1	tests/doc_examples/src/examples__SBCL_comparison__S24_comparision.b12.lm3
+docs/spec/comparision/SBCL_comparison/validation/lmx_acceptance_cases.json	923	0	
+docs/spec/comparision/SBCL_comparison/validation/reuse_revision.json	16	0	
+docs/spec/comparision/expected_results.json	160	0	
+docs/spec/comparision/expected_results.json	208	0	
+docs/spec/comparision/expected_results.json	251	0	
+docs/spec/comparision/expected_results.json	273	0	
+docs/spec/comparision/haskell_comparision/H03_comparision.md	62	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/comparision/haskell_comparision/H03_comparision.md	63	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/comparision/haskell_comparision/comparison_index.json	280	0	
+docs/spec/comparision/haskell_comparision/comparison_index.json	280	0	
+docs/spec/comparision/haskell_comparision/source/lmx/H03.lm3	12	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/comparision/haskell_comparision/source/lmx/H03.lm3	13	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/comparision/haskell_comparision/validation/fixtures.json	74	0	
+docs/spec/comparision/julia_comparison/J15_comparision.md	74	1	tests/doc_examples/src/examples__julia_comparison__J15_comparision.b13.lm3
+docs/spec/comparision/julia_comparison/J19_comparision.md	103	1	tests/doc_examples/src/examples__julia_comparison__J19_comparision.b14.lm3
+docs/spec/comparision/julia_comparison/J24_comparision.md	91	1	tests/doc_examples/src/examples__julia_comparison__J24_comparision.b16.lm3
+docs/spec/comparision/julia_comparison/examples.json	2124	0	
+docs/spec/comparision/julia_comparison/examples.json	2212	0	
+docs/spec/comparision/julia_comparison/examples.json	2791	0	
+docs/spec/comparision/julia_comparison/examples.json	2874	0	
+docs/spec/comparision/julia_comparison/examples.json	3681	0	
+docs/spec/comparision/julia_comparison/examples.json	3805	0	
+docs/spec/comparision/julia_comparison/source/lmx/J15.lm3	13	1	tests/doc_examples/src/examples__julia_comparison__J15_comparision.b13.lm3
+docs/spec/comparision/julia_comparison/source/lmx/J19.lm3	15	1	tests/doc_examples/src/examples__julia_comparison__J19_comparision.b14.lm3
+docs/spec/comparision/julia_comparison/source/lmx/J24.lm3	13	1	tests/doc_examples/src/examples__julia_comparison__J24_comparision.b16.lm3
+docs/spec/comparision/perl_comparison/P05_comparision.md	79	1	tests/doc_examples/src/examples__perl_comparison__P05_comparision.b12.lm3
+docs/spec/comparision/perl_comparison/P05_comparision.md	80	1	tests/doc_examples/src/examples__perl_comparison__P05_comparision.b12.lm3
+docs/spec/comparision/perl_comparison/P17_comparision.md	98	1	tests/doc_examples/src/examples__perl_comparison__P17_comparision.b16.lm3
+docs/spec/comparision/perl_comparison/P18_comparision.md	92	1	tests/doc_examples/src/examples__perl_comparison__P18_comparision.b17.lm3
+docs/spec/comparision/perl_comparison/examples.json	722	0	
+docs/spec/comparision/perl_comparison/examples.json	722	0	
+docs/spec/comparision/perl_comparison/examples.json	879	0	
+docs/spec/comparision/perl_comparison/examples.json	879	0	
+docs/spec/comparision/perl_comparison/examples.json	3721	0	
+docs/spec/comparision/perl_comparison/examples.json	4001	0	
+docs/spec/comparision/perl_comparison/examples.json	4106	0	
+docs/spec/comparision/perl_comparison/examples.json	4289	0	
+docs/spec/comparision/perl_comparison/source/lmx/P05.lm3	12	1	tests/doc_examples/src/examples__perl_comparison__P05_comparision.b12.lm3
+docs/spec/comparision/perl_comparison/source/lmx/P05.lm3	13	1	tests/doc_examples/src/examples__perl_comparison__P05_comparision.b12.lm3
+docs/spec/comparision/perl_comparison/source/lmx/P17.lm3	16	1	tests/doc_examples/src/examples__perl_comparison__P17_comparision.b16.lm3
+docs/spec/comparision/perl_comparison/source/lmx/P18.lm3	15	1	tests/doc_examples/src/examples__perl_comparison__P18_comparision.b17.lm3
+docs/spec/comparision/validation/primary_listings.json	34	0	
+docs/spec/comparision/validation/primary_listings.json	34	0	
+docs/spec/comparision/validation/primary_listings.json	68	0	
+docs/spec/comparision/validation/primary_listings.json	68	0	
+docs/spec/comparision/variants.json	256	0	
+docs/spec/comparision/variants.json	265	0	
+docs/spec/comparision/variants.json	265	0	
+docs/spec/comparision/variants.json	293	0	
+docs/spec/comparision/variants.json	318	0	
+docs/spec/comparision/variants.json	318	0	
+docs/spec/patterns/05_cloud_and_resilience/039_retry_comparision.en.md	31	1	tests/doc_examples/src/05_cloud_and_resilience__039_retry_comparision.en.b03.lm3
+docs/spec/patterns/05_cloud_and_resilience/039_retry_comparision.md	29	1	tests/doc_examples/src/05_cloud_and_resilience__039_retry_comparision.en.b03.lm3
+docs/spec/patterns/05_cloud_and_resilience/examples/lmx/039_retry.lm3	12	1	tests/doc_examples/src/05_cloud_and_resilience__039_retry_comparision.en.b03.lm3
+docs/spec/patterns/05_cloud_and_resilience/patterns.json	99	0	
+docs/spec/patterns/09_functional_computation/083_trampoline_comparision.en.md	7	0	
+docs/spec/patterns/09_functional_computation/083_trampoline_comparision.en.md	48	1	tests/doc_examples/src/09_functional_computation__083_trampoline_comparision.en.b05.lm3
+docs/spec/patterns/09_functional_computation/083_trampoline_comparision.md	7	0	
+docs/spec/patterns/09_functional_computation/083_trampoline_comparision.md	48	1	tests/doc_examples/src/09_functional_computation__083_trampoline_comparision.en.b05.lm3
+docs/spec/patterns/09_functional_computation/LMX_Design_Patterns.en.md	29	0	
+docs/spec/patterns/09_functional_computation/LMX_Design_Patterns.ru.md	29	0	
+docs/spec/patterns/09_functional_computation/examples/lmx/083_trampoline.lm3	12	1	tests/doc_examples/src/09_functional_computation__083_trampoline_comparision.en.b05.lm3
+docs/spec/patterns/09_functional_computation/examples/lmx/variants/085_currying_core.lm3	11	1	tests/doc_examples/src/09_functional_computation__examples__lmx__variants__085_currying_core.v06.lm3
+docs/spec/patterns/09_functional_computation/examples/lmx/variants/085_currying_core.lm3	12	1	tests/doc_examples/src/09_functional_computation__examples__lmx__variants__085_currying_core.v06.lm3
+docs/spec/patterns/09_functional_computation/patterns.json	363	0	
+docs/spec/patterns/09_functional_computation/patterns.json	364	0	
+docs/spec/patterns/09_functional_computation/patterns.json	376	0	
+docs/spec/patterns/09_functional_computation/patterns.json	438	0	
+docs/spec/patterns/09_functional_computation/patterns.json	522	0	
+docs/spec/patterns/10_algorithms/101_breadth_first_search_comparision.en.md	128	1	tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/101_breadth_first_search_comparision.en.md	136	2	tests/doc_examples/retired/src/10_algorithms__101_breadth_first_search_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/101_breadth_first_search_comparision.md	128	1	tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/101_breadth_first_search_comparision.md	136	2	tests/doc_examples/retired/src/10_algorithms__101_breadth_first_search_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.en.md	152	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.en.md	163	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.en.md	171	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.en.md	172	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.en.md	173	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.md	152	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.md	163	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.md	171	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.md	172	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/102_topological_sort_comparision.md	173	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.en.md	143	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.en.md	144	1	tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.en.md	145	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.md	143	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.md	144	1	tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/103_union_find_comparision.md	145	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/104_edit_distance_comparision.en.md	141	1	tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/104_edit_distance_comparision.en.md	152	2	tests/doc_examples/retired/src/10_algorithms__104_edit_distance_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/104_edit_distance_comparision.md	141	1	tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/104_edit_distance_comparision.md	152	2	tests/doc_examples/retired/src/10_algorithms__104_edit_distance_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.en.md	146	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.en.md	150	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.en.md	158	2	tests/doc_examples/retired/src/10_algorithms__105_dijkstra_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.md	146	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.md	150	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/105_dijkstra_comparision.md	158	2	tests/doc_examples/retired/src/10_algorithms__105_dijkstra_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/101_breadth_first_search.lm3	11	1	tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/101_breadth_first_search.lm3	19	2	tests/doc_examples/retired/src/10_algorithms__101_breadth_first_search_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__101_breadth_first_search_comparision.b14.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3	6	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3	17	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3	25	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3	26	1	tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3	27	2	tests/doc_examples/retired/src/10_algorithms__102_topological_sort_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__102_topological_sort_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/103_union_find.lm3	7	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/103_union_find.lm3	8	1	tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/103_union_find.lm3	9	2	tests/doc_examples/retired/src/10_algorithms__103_union_find_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__103_union_find_comparision.b17.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/104_edit_distance.lm3	20	1	tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/104_edit_distance.lm3	31	2	tests/doc_examples/retired/src/10_algorithms__104_edit_distance_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__104_edit_distance_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/105_dijkstra.lm3	6	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/105_dijkstra.lm3	10	1	tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/examples/lmx/105_dijkstra.lm3	18	2	tests/doc_examples/retired/src/10_algorithms__105_dijkstra_comparision.en.b09.lm3 | tests/doc_examples/src/10_algorithms__105_dijkstra_comparision.b15.lm3
+docs/spec/patterns/10_algorithms/patterns.json	206	0	
+docs/spec/patterns/10_algorithms/patterns.json	206	0	
+docs/spec/patterns/10_algorithms/patterns.json	290	0	
+docs/spec/patterns/10_algorithms/patterns.json	290	0	
+docs/spec/patterns/10_algorithms/patterns.json	312	0	
+docs/spec/patterns/10_algorithms/patterns.json	312	0	
+docs/spec/patterns/10_algorithms/patterns.json	387	0	
+docs/spec/patterns/10_algorithms/patterns.json	387	0	
+docs/spec/patterns/10_algorithms/patterns.json	387	0	
+docs/spec/patterns/10_algorithms/patterns.json	387	0	
+docs/spec/patterns/10_algorithms/patterns.json	387	0	
+docs/spec/patterns/10_algorithms/patterns.json	471	0	
+docs/spec/patterns/10_algorithms/patterns.json	471	0	
+docs/spec/patterns/10_algorithms/patterns.json	471	0	
+docs/spec/patterns/10_algorithms/patterns.json	471	0	
+docs/spec/patterns/10_algorithms/patterns.json	471	0	
+docs/spec/patterns/10_algorithms/patterns.json	493	0	
+docs/spec/patterns/10_algorithms/patterns.json	493	0	
+docs/spec/patterns/10_algorithms/patterns.json	493	0	
+docs/spec/patterns/10_algorithms/patterns.json	493	0	
+docs/spec/patterns/10_algorithms/patterns.json	493	0	
+docs/spec/patterns/10_algorithms/patterns.json	569	0	
+docs/spec/patterns/10_algorithms/patterns.json	569	0	
+docs/spec/patterns/10_algorithms/patterns.json	569	0	
+docs/spec/patterns/10_algorithms/patterns.json	657	0	
+docs/spec/patterns/10_algorithms/patterns.json	657	0	
+docs/spec/patterns/10_algorithms/patterns.json	657	0	
+docs/spec/patterns/10_algorithms/patterns.json	679	0	
+docs/spec/patterns/10_algorithms/patterns.json	679	0	
+docs/spec/patterns/10_algorithms/patterns.json	679	0	
+docs/spec/patterns/10_algorithms/patterns.json	749	0	
+docs/spec/patterns/10_algorithms/patterns.json	749	0	
+docs/spec/patterns/10_algorithms/patterns.json	830	0	
+docs/spec/patterns/10_algorithms/patterns.json	830	0	
+docs/spec/patterns/10_algorithms/patterns.json	851	0	
+docs/spec/patterns/10_algorithms/patterns.json	851	0	
+docs/spec/patterns/10_algorithms/patterns.json	920	0	
+docs/spec/patterns/10_algorithms/patterns.json	920	0	
+docs/spec/patterns/10_algorithms/patterns.json	920	0	
+docs/spec/patterns/10_algorithms/patterns.json	1004	0	
+docs/spec/patterns/10_algorithms/patterns.json	1004	0	
+docs/spec/patterns/10_algorithms/patterns.json	1004	0	
+docs/spec/patterns/10_algorithms/patterns.json	1026	0	
+docs/spec/patterns/10_algorithms/patterns.json	1026	0	
+docs/spec/patterns/10_algorithms/patterns.json	1026	0	
+docs/spec/patterns/LMX_Fn_Receivers/API.md	95	1	tests/doc_examples/src/LMX_Fn_Receivers__API.b20.lm3
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11054	0	
+docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_semantics.lmx	197	0	
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	242	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/patterns/LMX_examples_and_analogies.ru.md	243	1	tests/doc_examples/src/examples__haskell_comparision__H03_comparision.b04.lm3
+docs/spec/patterns/validation/statistics_20261122.json	4159	0	
+docs/spec/patterns/validation/statistics_20261122.json	4159	0	
+docs/spec/patterns/validation/statistics_20261122.json	4259	0	
+docs/spec/patterns/validation/statistics_20261122.json	4259	0	
+docs/spec/patterns/validation/statistics_20261122.json	4259	0	
+docs/spec/patterns/validation/statistics_20261122.json	4259	0	
+docs/spec/patterns/validation/statistics_20261122.json	4259	0	
+docs/spec/patterns/validation/statistics_20261122.json	4363	0	
+docs/spec/patterns/validation/statistics_20261122.json	4363	0	
+docs/spec/patterns/validation/statistics_20261122.json	4363	0	
+docs/spec/patterns/validation/statistics_20261122.json	4460	0	
+docs/spec/patterns/validation/statistics_20261122.json	4460	0	
+docs/spec/patterns/validation/statistics_20261122.json	4559	0	
+docs/spec/patterns/validation/statistics_20261122.json	4559	0	
+docs/spec/patterns/validation/statistics_20261122.json	4559	0	
+docs/spec/validation/grouping_review_20261124.json	102	0	
+html/LMX_semantics.en.md	2833	1	dev/k3-work/texts/html-review/partial-one-argument.patch
+html/LMX_semantics.ru.md	2834	1	dev/k3-work/texts/html-review/partial-one-argument.patch
+html/textbook/Kukushka_Martyshka.lmx	101	0	
+html/textbook/Kukushka_Martyshka.lmx	102	0	
+html/textbook/Kukushka_Martyshka.lmx	165	0	
+html/textbook/Kukushka_Martyshka.lmx	360	0	
+html/textbook/Kukushka_Martyshka.md	556	0	
+html/textbook/Kukushka_Martyshka.md	557	0	
+html/textbook/Kukushka_Martyshka.md	738	0	
+html/textbook/Kukushka_Martyshka.md	783	0	
+html/textbook/Kukushka_Martyshka.md	784	0	
+html/textbook/textbook.ru.md	1165	0	
+html/textbook/textbook.ru.md	1166	0	
+html/textbook/textbook.ru.md	1303	0	
+html/textbook/textbook.ru.md	1796	0	

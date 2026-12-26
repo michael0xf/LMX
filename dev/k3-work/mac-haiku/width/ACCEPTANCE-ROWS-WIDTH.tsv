@@ -1,0 +1,1 @@
+width_wide_33	width_wide_33.lm2	Wide\run	0	the 33 names of astra-1's wide program (machines/wide): Outer's n0 to n32, Inner\take reads n32; the table words of NeedTable are 64 bits (apply_width.py); on i386 it was 2 UBSan shift messages

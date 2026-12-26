@@ -1553,3 +1553,70 @@ L2_spec_en.md :18 — all to be brought to the new sentence from the canonical s
    byte-equal. The price measured by speed: one access to the same Structure, and one find.
 Not in these slices: a place WITH a Model whose candidate comes at run in another order (it keeps the Model's
 layout, as today); a primitive read with its TYPE checked while running.
+
+## The count, and the second step: a VALUE read through such a step (26 Dec; D, mine; put to the author, not answered; nothing run)
+
+**In main:** ccc69bf60c — 9.1.4 in both editions, the journal, plan item 37, these pages (checked by me on main).
+**fifth, slice 0:** «address → name» lies in the caller's arena, `sys.fromLmx` puts the names there, and it is
+called in a product that starts by its own text (his probe, PASS). The name of the program is turned into an
+address by `Names\arena_bytes_count\find`, never `intern`: a step creates nothing; no spelling in the arena means
+no such field, with no walk.
+
+**finder's count** (dev/k3-work/finder/BLIND-STEPS-2-20261226.tsv, 0d1fb239ae; the first table, 5ac1e4b665, took
+the place by its name over the whole file and is replaced). 3518 steps by name through places declared with a bare
+`:@` or `:lmx`, by the nearest declaration; members of a `@:` group are not counted (an undercount); the check of 20
+rows was by script. 665 have `(merge(@X …))` or `(copy(@X))` as their value and are known (he classed them «call»);
+2852 remain; 2025 of those read a VALUE, all in `.lmx` files (LMX_Fn_Receivers 665, com.mtk.map 1360). Where the
+reads stand (my script over his lines, rough): 956 inside a call's arguments (some are `length(…)`), 359 compared
+with a literal or nil, 292 compared with a place, 192 the right side of an assignment, 79 a return or a condition
+alone, 32 the value of a typed declaration, 30 arithmetic. The `.lm2` files of Mix take a typed view by a cast
+first (255 casts in 58 files).
+So point 3 of the approved scheme («a primitive value needs a typed pointer or a Model») is NOT a small limit: the
+author's own `.lmx` libraries read a value through a bare `@` about two thousand times.
+
+**The second step, proposed.** One principle: native code gives the value the interpreter gives, or refuses by
+words; never another value. And the TYPE is an address too, read once.
+1. A value read through such a step is compiled in the TYPE that its place in the expression states: the receiving
+   place (a declaration, an assignment, an input, a declared result) or the other operand of its operation. That
+   is the book's row «Consumer | The fields and operations it uses» (9.1.1).
+2. At the find the field's own TYPE is read with its address (9.1.2 «Matching reads field descriptions; a
+   converter runs when a value is converted») and compared with the stated one: the same — every read is a plain
+   load; another that the conversion table widens to it without loss — the conversion is kept with the address;
+   otherwise the failure at that access, by words that name the field and the two TYPEs.
+3. Next to a bare literal or nil (`outcome\ok = 0`, `heldState\top != 0`) the literal takes the operand's TYPE, as
+   it always does; the operand's class — integer, floating, address — is known at the find, and a comparison's
+   result is `int` whatever the class: the comparison is written for the three classes and the kept class chooses.
+4. Where nothing states a TYPE (both operands such reads, in arithmetic): refused by words; the program writes it.
+Asked of the author: whether to go this way. Not built before his word.
+
+**The author on my phrase «the TYPE is an address too» (26 Dec, my chat, word for word):** «так у нас тип и был
+просто адресом общего lmx описания типа, либо адресом конкретной структуры». So the second step brings NOTHING new
+to types: a record already holds the address of its TYPE (`{type value}`; the kernel compares TYPEs by address,
+`Records\value\type_of(…) = Types\arena_to_ref_lmx\characters(arena)`), and the stated TYPE of a place is an address
+of the same kind — the shared description for a primitive, the Structure for `@Point`. Point 2 of the second step
+is one comparison of two addresses at the find. In my text: do not present it as an idea; say «the TYPE's address,
+which the record holds already». His yes or no to the second step itself is still awaited.
+
+**The second step ANSWERED by the author (26 Dec, my chat, twice, word for word):** to my four points quoted back
+in full — «да, идем так»; and to «идти ли так — тип чтения задаёт место в выражении, сверка один раз при поиске,
+при несовпадении расширение без потери или отказ словами?» — «да». So the four points above are the rule.
+
+One point made exact by his own book, told to him, not asked: at a RECEIVING place (a declaration, an assignment,
+an input, a declared result) the value found is converted as a value of a known TYPE is converted at that place —
+html/LMX_semantics.en.md :227 «The built-in conversion between integer types keeps the low bits of the value and
+does not fail, as on the JVM … Converting `1.5 → i32` … requires an explicit numeric-profile rule». «Widens without
+loss, else refused» is the rule for the OTHER OPERAND of an operation, where the interpreter would compute in the
+common type of the two: there native code converts only when the common type is the operand's own, and refuses by
+words when it would be the field's. So native code gives the interpreter's value or refuses, never another value.
+
+**The slices of the second step (after slices 0-4):**
+5. The find also reads the address of the field's TYPE from its record, and the site keeps how the value is read:
+   a plain load (the same TYPE), a conversion (kept), or the failure by words with the field and the two TYPEs.
+6. The stated TYPE of a read: the receiving place; the other operand. Next to a bare literal or nil the class of
+   the field (integer, floating, address), kept at the find, chooses among three written comparisons.
+7. Nothing states a TYPE: refused at translation by words that ask for it.
+8. Rows, both roads equal: a read into a typed declaration (the same TYPE; an integer narrowed, low bits); an
+   argument of a typed input; a comparison with a typed place (widened; refused where the field is wider); with a
+   literal for each of the three classes (`outcome\ok = 0`, a floating field, `heldState\top != 0`); a return of a
+   declared result; a refusal for arithmetic of two such reads; s3387/01a as written (`message\units > 0`) now 1 on
+   both roads. The kernel's ready C byte-equal; the price by speed.

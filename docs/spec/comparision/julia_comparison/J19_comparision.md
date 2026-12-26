@@ -100,7 +100,7 @@ Example:
     return: @
     run:
         throws: copy(@(partial\throws)) copy(@(transpose\throws)) copy(@(map\throws)) copy(@(ChannelTotal\value\throws))
-        return: map(transpose(rows), partial(@(ChannelTotal\value), (baseline)))
+        return: map(transpose(rows), partial(@(ChannelTotal\value), [baseline]))
 ```
 
 [Полный исходник](source/lmx/J19.lm3). 333 непробельных символов; 14 непустых строк. Все объявления и Throws включены.

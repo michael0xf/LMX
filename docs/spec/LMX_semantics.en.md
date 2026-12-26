@@ -273,6 +273,8 @@ In the table, `S` is an array value or an existing reference to a Structure, and
 | `sys.storage(S)` | The pointer to element storage, the value of `storage` | `sys.storage()` — `sys.storage(D)` |
 | `sys.capacity(S)` | Dynamic Array only: length when no reserve entry exists; the optional capacity value otherwise. Inapplicable to fixed Arrays. | `sys.capacity()` — `sys.capacity(D)` |
 
+`length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.
+
 For every call form, its DATA `D` comes solely from the `parent` of the invoked target `C`, when present. A bare call resolves its name according to the declarations encountered during DATA traversal ([DATA traversal](#data-root-declaration-execution)). An inline body does not substitute another DATA. `call(@A @C)` supplies actuals A and does not replace D. R0 has no fabricated default D. Explicit arguments select other Structures, including the selected code itself. Colon and parenthesized method forms have the same contract. A name consumed as a value invokes nothing; CODE/Expression traversal of Structure nodes follows the [name/parent guard](#expression-structure-parent-guard). The service root `\` is a different operation and is not a zero-argument parent query.
 
 These resolved methods keep their contracts in DATA and CODE ([context invariance](#receiver-context-invariance)); a stored source form is not executed merely by inspection. With one occurrence, `D\parent`, `D\length` and `D\storage` select the written Structures just as `D\for` does; repeated names require the ordinary occurrence index. Paths gain no header pseudo-fields. The DATA namespace pass interprets root declarations and consumes explicitly specified `import`, `copy` and `merge` where their contracts require it; those three use standard CODE source arguments. It does not execute arbitrary DATA bodies. Code explicitly consumed by a method follows that method's contract ([rule](#data-root-declaration-execution)).
@@ -4381,7 +4383,7 @@ they are not turned into eager snapshots. If the original F does not read an
 optional field, the common wrapper does not read it either merely to form a vector. The origin of a default is kept: its lexical references, `\`, the actual DATA and
 access to the other places of the same target activation; copying the text of the
 initializer into a new DATA is not enough. Required case: F has inputs `x` and `y`,
-the default of `y` depends on `x`; `partial(F, prefix := (5))` with `y` omitted uses
+the default of `y` depends on `x`; `partial(F, prefix := [5])` with `y` omitted uses
 the accepted `x = 5` and the original meaning of the default.
 
 Removing `x` from the

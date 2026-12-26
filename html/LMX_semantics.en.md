@@ -596,6 +596,7 @@ Each reached operation occurrence runs once during one dynamic evaluation. Its c
 
 Logical operations retain short-circuiting: an unneeded branch is not evaluated. Neither `0 && (x := 1)` nor `1 || (x := 1)` writes x. A skipped call or user operation does not run later simply because traversal reaches its source record.
 
+<a id="assignment-in-actual"></a>
 #### 6.1.3. Assignment within an actual expression
 
 When `v := expression` forms the entire argument, the call supplies input `v` [by name](#named-actuals). Inside a larger expression the assignment writes to `v` in the receiving call. Its value contributes to the expression without taking a separate position in the argument list.
@@ -2338,6 +2339,8 @@ A Structure, including an Array, has the primary header `parent/length/storage`.
 
 Here S denotes a supplied Array value or an already obtained Structure reference, and D is the current launch's DATA. Nested control bodies do not substitute another default DATA, and an explicit-argument `call` does not replace it. The program’s root entry, R0, has no DATA from which to supply a default D. A query on CODE needs an explicit reference to that code.
 
+`length(S)` counts everything retained immediately in S: a comment and a Mix mark each count as one, as a field does.
+
 These are method calls, not header pseudo-fields in a path. `D\length`, `D\parent`, and `D\storage` select written user fields with those names. Repeated names use ordinary occurrence selection. The path `\field` starts in the method’s lexical scope.
 
 <a id="get-descriptor"></a>
@@ -2830,7 +2833,7 @@ A wrapper follows the [usual binding order](#binding-autofill). An explicit argu
 
 Explicit zero, `nil`, a null pointer, an empty Structure and an uninitialized value all differ from omission. Thus `required` checks that an argument was actually supplied to this call. DATA checks on entry and CODE checks when execution reaches the operation.
 
-Partial application supplies some arguments in advance. Suppose the default for `y` in `F(x, y)` depends on `x`. After `partial(F, prefix := (5))` the public signature lists only `y`, while the target activation retains `x` with the value `5`. Local factory fields of the same name do not affect the calculation.
+Partial application supplies some arguments in advance. Suppose the default for `y` in `F(x, y)` depends on `x`. After `partial(F, prefix := [5])` the public signature lists only `y`, while the target activation retains `x` with the value `5`. Local factory fields of the same name do not affect the calculation. One bound argument is written in square brackets, since parentheses around one expression do not change it. [Assignment within an actual expression](#assignment-in-actual).
 
 Why leave some inputs open? In [the drawing lesson (in Russian)](textbook/textbook.ru.md#bound-angle) one method multiplies an angle by a side number. Binding 90° or 120° gives two functions. Each needs only the side number.
 

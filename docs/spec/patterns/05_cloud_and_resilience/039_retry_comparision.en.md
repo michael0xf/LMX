@@ -28,7 +28,7 @@ RetryMessage:
     ---
     run:
         throws: copy(@(FxThrows\call)) copy(@(partial\throws)) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), (delay)))
+        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), [delay]))
 ```
 
 `retry` calls the supplied method, checks its result and decides whether to try again. `Http503` allows a retry only after status 503. `Wait` converts the completed attempt number into delays of 1 and 2.

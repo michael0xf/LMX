@@ -98,8 +98,8 @@ Application:
         return: int
         compare:
             throws: copy(@LibraryFailures)
-            angle90 :@AngleInput partial(@(ScaledAngle\compute), prefix := (90))
-            angle120 :@AngleInput partial(@(ScaledAngle\compute), prefix := (120))
+            angle90 :@AngleInput partial(@(ScaledAngle\compute), prefix := [90])
+            angle120 :@AngleInput partial(@(ScaledAngle\compute), prefix := [120])
             first :int angle90(1)
             third :int angle90(3)
             full :int angle120(3)
@@ -162,7 +162,7 @@ Application:
                 return: 0
             figure :@Shape Checked\select(shape)
             route :@Route (merge(@Route, ()))
-            angleOf :@AngleInput partial(@(ScaledAngle\compute), prefix := (figure\turn))
+            angleOf :@AngleInput partial(@(ScaledAngle\compute), prefix := [figure\turn])
             stroke :@StrokeInput partial(@(Corner\walk), prefix := (sine cosine))
             count :double stepsPerSide
             distance :double figure\distance / count
@@ -357,7 +357,7 @@ Application:
                 painter\output := output
                 painter\label := label
                 painter\route := route
-                rule :@KeyInput partial(@(EscapeRule\handle), prefix := (selfAddress))
+                rule :@KeyInput partial(@(EscapeRule\handle), prefix := [selfAddress])
                 # Регистрируем перо до того, как клавиатура сможет прислать Stop.
                 post:
                     ask:

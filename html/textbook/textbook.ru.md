@@ -1162,15 +1162,15 @@ Application:
         return: int
         compare:
             throws: copy(@LibraryFailures)
-            angle90 :@AngleInput partial(@(ScaledAngle\compute), prefix := (90))
-            angle120 :@AngleInput partial(@(ScaledAngle\compute), prefix := (120))
+            angle90 :@AngleInput partial(@(ScaledAngle\compute), prefix := [90])
+            angle120 :@AngleInput partial(@(ScaledAngle\compute), prefix := [120])
             first :int angle90(1)
             third :int angle90(3)
             full :int angle120(3)
             return: full - third = first
 ```
 
-Прочтём с правого конца первую строку, в которой встречается [`partial`](../operators/call.ru.md). В скобках после `prefix :=` лежит число 90. Его следует занести на первое из двух мест, предусмотренных для `ScaledAngle\compute`. Адрес самого метода мы указали чуть левее. Что же вернёт `partial`, если второго числа, на которое надо умножать, у неё до сих пор нет?
+Прочтём с правого конца первую строку, в которой встречается [`partial`](../operators/call.ru.md). В квадратных скобках после `prefix :=` лежит число 90: подготовленные заранее значения передают списком, а круглые скобки вокруг одного числа ничего не меняют, `(90)` — это просто 90. Его следует занести на первое из двух мест, предусмотренных для `ScaledAngle\compute`. Адрес самого метода мы указали чуть левее. Что же вернёт `partial`, если второго числа, на которое надо умножать, у неё до сих пор нет?
 
 Она вернёт адрес новой функции. Для вас у этой функции остался один вход `k`. Когда вы вызовете `angle90(3)`, к тройке слева пристроится уже приготовленное 90 и будет выполнено знакомое нам умножение. Такой приём называется *частичным применением*.
 
@@ -1300,7 +1300,7 @@ Application:
                 return: 0
             figure :@Shape Checked\select(shape)
             route :@Route (merge(@Route, ()))
-            angleOf :@AngleInput partial(@(ScaledAngle\compute), prefix := (figure\turn))
+            angleOf :@AngleInput partial(@(ScaledAngle\compute), prefix := [figure\turn])
             stroke :@StrokeInput partial(@(Corner\walk), prefix := (sine cosine))
             count :double stepsPerSide
             distance :double figure\distance / count
@@ -1793,7 +1793,7 @@ Application:
                 painter\output := output
                 painter\label := label
                 painter\route := route
-                rule :@KeyInput partial(@(EscapeRule\handle), prefix := (selfAddress))
+                rule :@KeyInput partial(@(EscapeRule\handle), prefix := [selfAddress])
                 # Регистрируем перо до того, как клавиатура сможет прислать Stop.
                 post:
                     ask:

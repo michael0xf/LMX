@@ -26,7 +26,7 @@ RetryMessage:
     ---
     run:
         throws: copy(@(FxThrows\call)) copy(@(partial\throws)) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), (delay)))
+        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), [delay]))
 ```
 
 `retry` вызывает переданный метод, проверяет результат и решает, нужна ли следующая попытка. Условие `Http503` разрешает повтор только после кода 503. `Wait` превращает номер завершённой попытки в задержки 1 и 2.

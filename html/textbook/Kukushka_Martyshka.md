@@ -553,8 +553,8 @@ int: target ScaledAngle\compute(90 3)
 Закрепим первый вход функции и получим два правила:
 
 ```lmx
-@: angle90 partial(@ScaledAngle\compute, prefix := (90))
-@: angle120 partial(@ScaledAngle\compute, prefix := (120))
+@: angle90 partial(@ScaledAngle\compute, prefix := [90])
+@: angle120 partial(@ScaledAngle\compute, prefix := [120])
 ```
 
 `partial` создаёт вызываемое значение с уже заданными первыми входами. `prefix` перечисляет эти значения. Исходная функция при создании правила не вычисляется.
@@ -735,7 +735,7 @@ EscapeRule:
 `keyboard` — полученный при запуске адрес актора клавиатуры. Мастерская передаёт ему события устройства. В CODE рисовальщика закрепляем его собственный адрес и регистрируем правило:
 
 ```lmx
-@: rule partial(@EscapeRule\handle, prefix := (selfAddress))
+@: rule partial(@EscapeRule\handle, prefix := [selfAddress])
 post:
     ask:
         keyboard\Registration\add(rule)
@@ -780,8 +780,8 @@ post:
 Для двух рисовальщиков подготовим разные правила общего угла:
 
 ```lmx
-@: angle90 partial(@ScaledAngle\compute, prefix := (90))
-@: angle120 partial(@ScaledAngle\compute, prefix := (120))
+@: angle90 partial(@ScaledAngle\compute, prefix := [90])
+@: angle120 partial(@ScaledAngle\compute, prefix := [120])
 ```
 
 Эти строки создают только правила угла.

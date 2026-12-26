@@ -149,7 +149,7 @@ TopoRow:
     return: int
     count:
         throws: copy(@(foldl\throws)) copy(@(partial\throws))
-        return: (foldl(row, (record(0)), partial(@(TopoCount\run), (state))))@
+        return: (foldl(row, (record(0)), partial(@(TopoCount\run), [state])))@
 
 TopoVisit:
     state :@
@@ -160,7 +160,7 @@ TopoVisit:
             throw: Stop()
         vertex :int state\queue[state\head]
         state\head += 1
-        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(TopoRemove\run), (state))))@
+        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(TopoRemove\run), [state])))@
         return: vertex
 
 TopoFunctional:
@@ -168,9 +168,9 @@ TopoFunctional:
     return: int
     run:
         throws: copy(@(map\throws)) copy(@(range\throws)) copy(@(collect\throws)) copy(@(partial\throws))
-        map(state\graph, partial(@(TopoRow\count), (state)))
-        map(range(0 state\n), partial(@(TopoEnqueue\run), (state)))
-        collect(partial(@(TopoVisit\next), (state)))
+        map(state\graph, partial(@(TopoRow\count), [state]))
+        map(range(0 state\n), partial(@(TopoEnqueue\run), [state]))
+        collect(partial(@(TopoVisit\next), [state]))
         return: 0
 ```
 

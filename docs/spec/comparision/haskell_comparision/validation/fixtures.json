@@ -71,7 +71,7 @@
           "variant": "Explicit saved actual through returned method",
           "invoke": "add5(1, saved := 25)",
           "expected_rejection": "unknown explicit formal; the returned callable only exposes p0, saved is not a formal",
-          "setup": "Obtain add5 with partial(@Addition\\add, prefix := (5)), then attempt the explicit saved actual."
+          "setup": "Obtain add5 with partial(@Addition\\add, prefix := [5]), then attempt the explicit saved actual."
         }
       ],
       "lmx_sources": {

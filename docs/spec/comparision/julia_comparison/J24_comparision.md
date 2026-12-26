@@ -88,7 +88,7 @@ Row:
     return: @
     expand:
         throws: copy(@(map\throws)) copy(@(compress\throws)) copy(@(partial\throws))
-        return: map(compress(right, x + right <= budget), partial(@(Pair\make), (x)))
+        return: map(compress(right, x + right <= budget), partial(@(Pair\make), [x]))
 
 Example:
     []int: left right

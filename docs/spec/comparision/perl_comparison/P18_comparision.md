@@ -89,7 +89,7 @@ Example:
     run:
         throws: copy(@(byteText\throws)) copy(@(replace\throws)) copy(@(partial\throws))
         state :@ (body :[]char replacement; changed :int 0)
-        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\make), (state)))
+        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\make), [state]))
         return: (out; state\changed)
 ```
 

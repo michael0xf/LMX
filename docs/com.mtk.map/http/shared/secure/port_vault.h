@@ -61,6 +61,7 @@ static int mv_read(int fd,void *p,int n) {
     do r=read(fd,p,n); while (r<0 && errno==EINTR);
     return (int)r;
 }
+#define mv_out_of_space (errno == ENOSPC || errno == EDQUOT)
 static int mv_write(int fd,const void *p,int n) {
     ssize_t r;
     do r=write(fd,p,n); while (r<0 && errno==EINTR);

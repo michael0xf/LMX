@@ -1,0 +1,27 @@
+# Only the test-disk build calls this in place of mv_write. A short
+# regular write succeeds, then the next system call sees a full disk.
+# The owner must not continue or return a success receipt.
+MixFullDisk:
+    State:
+        shortWrite :int 0
+    ---
+    call:
+        fd :int
+        data :@byte
+        n :int
+        return: int
+        write:
+            fault :@char c.getenv("MIX_TEST_FULL")
+            if: fault != 0
+                output :int fd = MixVault\State\file
+                staging :int MixVault\State\staging
+                hit :int output && staging = 0 && c.strcmp(fault "journal") = 0
+                hit := hit || (output && staging && c.strcmp(fault "snapshot") = 0)
+                hit := hit || (output = 0 && staging = 0 && c.strcmp(fault "marker") = 0)
+                if: hit
+                    if: State\shortWrite = 0 && n > 5
+                        State\shortWrite := 1
+                        return: (cast: (int) c.mv_write(fd data 5))
+                    c.errno := c.ENOSPC
+                    return: -1
+            return: (cast: (int) c.mv_write(fd data n))

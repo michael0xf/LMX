@@ -25,6 +25,17 @@ MixVault:
         slot :int 0
         staging :int 0
     ---
+    # Check the OS error immediately. Closing the file can overwrite it.
+    failure:
+        return: int
+        storage:
+            if: c.mv_out_of_space
+                c.fputs("Mix storage is full. Free space, restart the owner and retry any pending request with the same ID and bytes.\n" c.stderr)
+                c.fflush(c.stderr)
+            return: 0
+        damaged:
+            c.fputs("The committed Mix journal or snapshot is incomplete or damaged. Keep both directories and restore the matching files from backup.\n" c.stderr)
+            return: 0
     bytes:
         fd :int
         buf :@byte
@@ -60,9 +71,13 @@ MixVault:
         store:
             fd :int c.mv_open(State\keys name 1 0)
             if: fd < 0
-                return: 0
+                return: failure\storage()
             ok :int bytes\write(fd buf length) && c.mv_sync(fd) = 0
-            return: c.mv_close(fd) = 0 && ok
+            if: ok = 0
+                failure\storage()
+            if: c.mv_close(fd) != 0
+                return: failure\storage()
+            return: ok
     secret:
         return: int
         load:
@@ -108,9 +123,9 @@ MixVault:
             if: fixed\store("vault.next" blob 92) = 0
                 return: 0
             if: c.mv_publish(State\keys) = 0
-                return: 0
+                return: failure\storage()
             if: c.mv_sync_dir(State\keys) != 0
-                return: 0
+                return: failure\storage()
             c.memcpy(State\head State\tip 52U)
             State\total := State\seen
             return: 1
@@ -169,18 +184,18 @@ MixVault:
             while: State\seen < State\total
                 row :@char record\read()
                 if: row = 0
-                    return: 0
+                    return: failure\damaged()
                 c.sodium_memzero(row c.strlen(row))
                 c.free(row)
             if: c.sodium_memcmp(State\tip State\head 52U) != 0
-                return: 0
+                return: failure\damaged()
             # This prefix alone is committed. Only now discard any tail.
             actual :longlong c.mv_seek(State\file 0 c.SEEK_END)
             if: actual < State\size
-                return: 0
+                return: failure\damaged()
             if: actual > State\size
                 if: c.mv_truncate(State\file State\size) != 0 || c.mv_sync(State\file) != 0
-                    return: 0
+                    return: failure\storage()
             if: c.mv_discard(State\keys "vault.next") = 0
                 return: 0
             recovery\reset()
@@ -193,18 +208,20 @@ MixVault:
                 return: 0
             State\file := c.mv_open(State\data "vault.log" 1 0)
             if: State\file < 0 || c.mv_sync(State\file) != 0
-                return: 0
+                return: failure\storage()
             if: c.mv_sync_dir(State\data) != 0
-                return: 0
+                return: failure\storage()
             c.randombytes_buf(State\head 16U)
             recovery\reset()
             return: marker\publish()
         recover:
             State\key := (cast: (@byte) c.sodium_malloc(32U))
             if: State\key = 0 || secret\load() = 0 || marker\load() = 0
+                c.fputs("Cannot read the Mix key or commit marker. Check the original key directory and its backup.\n" c.stderr)
                 return: 0
             State\file := c.mv_open(State\data files\name(State\slot) 0 -1)
             if: State\file < 0
+                c.fputs("Cannot open the committed Mix journal or snapshot. Check the matching data directory and its permissions.\n" c.stderr)
                 return: 0
             return: journal\verify()
     setup:
@@ -303,7 +320,7 @@ MixVault:
                 return: 0
             State\file := c.mv_open(State\data target 1 0)
             if: State\file < 0
-                return: 0
+                return: failure\storage()
             c.randombytes_buf(State\head 16U)
             recovery\reset()
             State\total := 0
@@ -315,7 +332,7 @@ MixVault:
                 return: 0
             State\ready := 0
             if: c.mv_sync(State\file) != 0 || c.mv_sync_dir(State\data) != 0
-                return: 0
+                return: failure\storage()
             if: c.mv_named(State\data State\file files\name(State\slot)) = 0 || c.mv_seek(State\file 0 c.SEEK_END) != State\size
                 return: 0
             if: marker\publish() = 0
@@ -351,9 +368,9 @@ MixVault:
             if: c.mv_seek(State\file 0 c.SEEK_END) != State\size
                 return: 0
             if: bytes\write(State\file packet (n + 44)) = 0
-                return: 0
+                return: failure\storage()
             if: State\staging = 0 && c.mv_sync(State\file) != 0
-                return: 0
+                return: failure\storage()
             if: chain\advance(n) = 0
                 return: 0
             if: State\staging

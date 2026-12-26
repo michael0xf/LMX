@@ -98,6 +98,7 @@ static int mv_read(int fd,void *buf,int n) {
     DWORD done;
     return ReadFile(mv_files[fd],buf,n,&done,NULL)?(int)done:0;
 }
+#define mv_out_of_space (GetLastError() == ERROR_DISK_FULL || GetLastError() == ERROR_HANDLE_DISK_FULL)
 static int mv_write(int fd,const void *buf,int n) {
     DWORD done;
     return WriteFile(mv_files[fd],buf,n,&done,NULL)?(int)done:0;

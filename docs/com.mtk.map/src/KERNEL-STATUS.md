@@ -42,6 +42,14 @@ sh "$N/check_marks.sh" "$TOOL"
 | [copy(())](../validation/native/probes/empty.lm2) | Создание пустого вектора | 15 · `A group that holds several values here is not written yet. a` |
 | [sys.resize](../validation/native/probes/resize.lm2) | Вставка в вектор, сохранение имени | 11 · `the sys operations are not written in this slice (section 7l)` |
 | [merge двух моделей](../validation/native/probes/merge.lm2) | Объединение Item с Tag или Var | 15 · `a merge of two sources in code Item` |
+| [Поле cursor](../validation/native/probes/cursor.lm2) | Объявление поля с именованным начальным значением Nil | 15 · `the field is a declaration that is not one record cursor` |
+| [Вызов в условии](../validation/native/probes/pointer.lm2) | Обращение через Reader в условии | 11 · `a named block that has no value stands where a value is due Reader` |
+
+В пробе для `MapCutCapture` достаточно одного поля `cursor :@Cursor Nil`
+и обращения `item\cursor`. На 221 тот же пример с начальным значением
+`0` переводится. В пробе редактора сохранено написание вызова из отказа.
+Для рабочего варианта в `NcLive.validity` результат сначала получает
+локальная переменная с явным типом, а проверка возвращает целое число.
 
 [Опись методов](../validation/kernel_status.py) теперь пропускает повторяющиеся
 пары строк о полном обходе графа перед сообщением об ошибке. Для проверки

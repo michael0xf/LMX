@@ -1,0 +1,10 @@
+Cursor:
+    slot :int 0
+const: Nil :@ @Cursor
+Item:
+    cursor :@Cursor Nil
+Probe:
+    return: int
+    run:
+        item :@Item @Item
+        return: item\cursor != Nil

@@ -716,7 +716,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 <a id="crypto-kx"></a>
 ### Key exchange in Mix
 
-When an editor opens a document, the editor acts as the client and the owner as the server. Each party has its own key pair and the verified public key of the peer. Each secret key `sk` stays with its owner. The two operators [compare fingerprints](../../docs/com.mtk.map/http/network/RELAY.md#ключи) when pairing the nodes.
+When an editor opens a document, the editor acts as the client and the owner as the server. Each party has its own key pair and the verified public key of the peer. Each secret key `sk` stays with its owner. The two operators [compare fingerprints (in Russian)](../../docs/com.mtk.map/http/network/RELAY.md#ключи) when pairing the nodes.
 
 Each party derives two keys. The client sends an edit using its `tx` key and the server receives it using its `rx` key. The server sends a reply using its `tx` key and the client receives it using its `rx` key. See [the Mix implementation](../../docs/com.mtk.map/http/shared/secure/keys.lm2#L116).
 

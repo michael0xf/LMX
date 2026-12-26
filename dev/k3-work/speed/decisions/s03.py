@@ -22,3 +22,4 @@ GONE = [
 ("step-by-name-by-the-address-of-the-name-2", "уже в пунктах fable_pc за 26 декабря"),
 ("step-by-name-by-the-address-of-the-name-5", "уже в пунктах fable_pc за 26 декабря"),
 ]
+RENAME = {'lexical-name-visibility': 'declaration-introduces-a-name', 'q-coder-self-answers-20261204-3': 'exact-name-in-backticks', 'square-meaning-at-compile-7': 'dot-is-part-of-a-word', 'square-operation-first-3': 'one-namespace', 'forms-in-the-clean-graph-2': 'names-in-the-address-table', 'grammar-graph-methods-4': 'repeated-name-by-number', 'kernel-redesign': 'frame-fills-its-own-place', 'data-and-assignment': 'data-is-the-parent-of-code', 'grammar-graph-methods-3': 'retained-declaration-keeps-its-parent', 'grammar-graph-methods-5': 'movefield-moves-a-structure', 'kernel-redesign-2': 'doors-and-dotted-atoms'}

@@ -10,3 +10,4 @@ MOVED = ["lexical-name-visibility", "data-and-assignment", "data-and-assignment-
 GONE = [
 ("length-counts-every-cell", "уже в пунктах fable_pc за 26 декабря (ITEMS-25-26-DEC.md)"),
 ]
+RENAME = {'data-and-assignment-5': 'builder-makes-the-pure-graph', '2026-11-23-2': 'one-graph-is-executed', 'structures-are-data-3': 'builder-refuses-only-what-it-cannot-record', 'grammar-graph-methods-6': 'each-field-place-is-an-occurrence', 'forms-in-the-clean-graph': 'layout-is-not-stored', 'q-coder-self-answers-20261204-4': 'comments-stay-in-the-graph'}

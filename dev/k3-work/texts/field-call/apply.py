@@ -11,8 +11,10 @@ edit('layout.lm2',[('            natives_sealed :@\n','''            natives_sea
             # the records that the Builder made for the address of a method (`f :@ @(Other\\go)`), a chain of two words {record, next}: the start puts the machine address
             # into each of them after it has bound the rows (kernel/native_rows.lm2 completed); 0 where the graph has none
             aimed_methods :@
+            # the least and the greatest entry of the program's functions, where a field of a method was completed; 0 else
+            code_from :size_t, code_to :size_t
 ''')])
-edit('arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\aimed_methods := 0\n')])
+edit('arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\aimed_methods := 0\n                arena\\code_from := 0U\n                arena\\code_to := 0U\n')])
 edit('builder.lm2',[
 # a block of code of a language (`L2:`) with a `return:` in it is no method below the level
 ('"return if else while break continue throws throw catch post test os import"','"return if else while break continue throws throw catch post test os import L1 L2 L3"'),
@@ -32,14 +34,30 @@ edit('builder.lm2',[
                 # the value: the Frame `@` over one name, or over the path of several steps `@(a\\b)`
 '''),
 ('''                # the TYPE `@T` names the Structure that the path reaches, by the same levels
-''','''                if: bare != 0
+''','''                # the same where the TYPE names a signature, `f :@S @(Other\\go)`, `S :: @Shape`: a group with a `return:`, by its own name or by its alias, over the path of a method
+                method_type :@KernelLmx 0
+                if: bare != 0
                     if: reached = 0
                         return: 0
+                    method_type := Types\\arena_to_ref_lmx\\pointer(arena)
+                else:
+                    if: reached != 0
+                        signature :@KernelLmx Builder\\arena_level_name_to_ref_lmx\\upward(arena structure word)
+                        if: signature = 0
+                            signature := Builder\\arena_level_name_to_ref_lmx\\signed(arena structure word)
+                        if: signature != 0 && signature != reached && Builder\\arena_level_name_to_ref_lmx\\answers(arena signature 0) != 0
+                            signed_row :@KernelLmx Types\\arena_family_bytes_alignment_target_shape_requirements_template_rank\\intern(arena Types\\arena_to_ref_lmx\\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) signature 0 0 0 0)
+                            if: signed_row = 0
+                                return: 1
+                            method_type := Builder\\arena_type_count\\pointers(arena signed_row 1U 0)
+                            if: method_type = 0
+                                return: 1
+                if: method_type != 0
                     reached_at :@ (cast: (@) reached)
                     if: (UnitDeclarations\\arena_slot_to_int\\is_method(arena @reached_at) = 0 && Builder\\arena_level_to_int\\acts(arena reached) = 0) || Builder\\arena_level_to_int\\holds_method(arena reached) != 0
                         return: 0
                     method_at :@KernelLmx reached
-                    method_record :@byte Records\\arena_description_source\\write(arena Types\\arena_to_ref_lmx\\pointer(arena) (cast: (@) @method_at))
+                    method_record :@byte Records\\arena_description_source\\write(arena method_type (cast: (@) @method_at))
                     link :@@ (cast: (@@) Arena\\arena_count_alignment\\allocate(arena 2U * sizeof(@) sys.alignof(@)))
                     if: method_record = 0 || link = 0
                         return: 1
@@ -58,6 +76,23 @@ edit('native_rows.lm2',[('''        source_destination_from_to_to_int:
             # `@(Other\\go)` is one value wherever it is written; a method without machine code keeps its node, which only the interpreter calls. Asked once, after the rows are bound
             completed:
                 link :@@ (cast: (@@) arena\\aimed_methods)
+                # where the functions of the program lie, for the test of an address (address_to_int standing)
+                if: link != 0
+                    kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+                    kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                    program :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_program_rows)
+                    total :size_t kernel_count + ((cast: (@size_t) c.lm_program_row_count))@
+                    at :size_t 0U
+                    while: at < total
+                        row :@c.lm_native_row kernel + at
+                        if: at >= kernel_count
+                            row := program + (at - kernel_count)
+                        entry :size_t (cast: (size_t) (cast: (uintptr_t) row\\entry))
+                        if: entry != 0U && (arena\\code_from = 0U || entry < arena\\code_from)
+                            arena\\code_from := entry
+                        if: entry > arena\\code_to
+                            arena\\code_to := entry
+                        at := at + 1U
                 while: link != 0
                     place :@@ (cast: (@@) link[0])
                     code :@ Interpreter\\arena_method_to_ref\\fielded(arena (cast: (@KernelLmx) place[0]))
@@ -81,6 +116,11 @@ edit('layout.lm2',[('            piece_calls :int\n','''            piece_calls 
             called_owner :@KernelLmx
             # the Model of the pointer that the path of the call begins with, `p\\f(args)`; 0 where the path names the field's Structure itself
             called_model :@KernelLmx
+            # the pointer TYPE of the signature of the field and the method written in it, where the field is `f :@S`; through_text: 1 where through_call writes the actuals alone
+            called_shape :@KernelLmx, called_method :@KernelLmx
+            through_text :int
+            # the left side of the assignment that is written: a place to store into, not a value to read
+            left_slot :@@
             field_methods :@@
             # how many inputs the helper of each takes behind the word of the field
             field_inputs :@size_t
@@ -91,6 +131,10 @@ edit('unit.lm2',[('                state\\piece_calls := 0\n','''               
                 state\\called_field := 0
                 state\\called_owner := 0
                 state\\called_model := 0
+                state\\called_shape := 0
+                state\\called_method := 0
+                state\\through_text := 0
+                state\\left_slot := 0
                 state\\field_methods := 0
                 state\\field_inputs := 0
                 state\\field_count := 0U
@@ -114,6 +158,9 @@ edit('native_rows.lm2',[('''        arena:
                 if: address = 0
                     Platform\\text\\abort("a call through a field that holds no method")
                 arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+                # inside the functions of the program: code, by two comparisons; anything else is asked of the arena
+                if: arena != 0 && arena\\code_from != 0U && (cast: (size_t) (cast: (uintptr_t) address)) >= arena\\code_from && (cast: (size_t) (cast: (uintptr_t) address)) <= arena\\code_to
+                    return: 0
                 if: arena != 0 && Arena\\arena_address\\held_value(arena (cast: (@byte) address)) != 0
                     Platform\\text\\abort("a call through a field of a method that has no machine code in this program is not written yet for compiled code")
                 return: 0
@@ -134,6 +181,8 @@ edit('walk.lm2',[
                 field_cell :@@ 0
                 field_owner :@KernelLmx 0
                 field_model :@KernelLmx 0
+                field_shape :@KernelLmx 0
+                field_method :@KernelLmx 0
                 asked :c.CellAsked sys.c\\zero(c.CellAsked)
 '''),
 ('''                through :int 0
@@ -147,7 +196,14 @@ edit('walk.lm2',[
                         field_owner := group
                         callee := aimed
                         chosen := aimed
-                        group := Walk\\method_group_to_ref_lmx\\of(state aimed)
+                        field_shape := state\\called_shape
+                        field_method := aimed
+                        if: field_shape != 0
+                            # by the signature: as a call through a variable of it
+                            through := 1
+                            state\\found := field_shape
+                        else:
+                            group := Walk\\method_group_to_ref_lmx\\of(state aimed)
                         state\\named := 1
                     else:
                         # «call syntax requires a callable target» (html/LMX_semantics :452): a field of a number holds no method
@@ -168,6 +224,8 @@ edit('walk.lm2',[
                 state\\called_field := field_cell
                 state\\called_owner := field_owner
                 state\\called_model := field_model
+                state\\called_shape := field_shape
+                state\\called_method := field_method
                 state\\call_bound := bound
                 if: through != 0
 '''),
@@ -197,8 +255,21 @@ edit('walk.lm2',[
                 if: Printer\\arena_place\\field(arena met\\cell) != Printer\\field\\record
                     return: 0
                 value :@byte (cast: (@byte) (met\\cell)@)
-                if: Records\\value\\type_of(value) != Types\\arena_to_ref_lmx\\pointer(arena)
-                    return: 0
+                # a bare `@`, or a pointer to a signature: the field of a signature is called by its labels (state called_shape)
+                state\\called_shape := 0
+                its_type :@KernelLmx Records\\value\\type_of(value)
+                if: its_type != Types\\arena_to_ref_lmx\\pointer(arena)
+                    if: its_type = 0 || Walk\\arena_type_to_int\\pointer(arena its_type) = 0
+                        return: 0
+                    signature_type :@KernelLmx Walk\\arena_type_to_ref_lmx\\target(arena its_type)
+                    if: signature_type = 0
+                        return: 0
+                    signature_fields :@KernelTypeFields (cast: (@KernelTypeFields) signature_type\\storage)
+                    if: signature_fields = 0 || signature_fields\\family != Types\\arena_to_ref_lmx\\structure(arena)
+                        return: 0
+                    if: Walk\\state_group_to_int\\declares_result(state (cast: (@KernelLmx) (signature_fields\\target)@)) = 0
+                        return: 0
+                    state\\called_shape := its_type
                 held :@ ((cast: (@@) value))[0]
                 if: held = 0 || Arena\\arena_address\\held_value(arena (cast: (@byte) held)) = 0 || Records\\value\\type_of((cast: (@byte) held)) != Types\\arena_to_ref_lmx\\structure(arena)
                     return: 0
@@ -362,9 +433,12 @@ edit('walk.lm2',[
                 state\\called_field := 0
                 outcome :int Walk\\state_slot_out_to_int\\type(state slot cell)
                 state\\top := state\\top - 1U
-                if: outcome != 0 || state\\callee = 0
+                if: outcome != 0 || (state\\callee = 0 && state\\called_field = 0)
                     return: Walk\\state_form_to_int\\note(state "call_target" "A call whose target is not set here is not written yet.")
                 if: state\\called_field != 0
+                    field_shape :@KernelLmx state\\called_shape
+                    if: field_shape != 0
+                        state\\callee := state\\called_method
                     field_cell :@@ state\\called_field
                     field_owner :@KernelLmx state\\called_owner
                     field_model :@KernelLmx state\\called_model
@@ -381,7 +455,14 @@ edit('walk.lm2',[
                     if: given = 0
                         return: 2
                     state\\callee := written
-                    actuals :int Walk\\state_slot_text_to_int\\emit(state frame given)
+                    actuals :int 0
+                    if: field_shape != 0
+                        state\\found := field_shape
+                        state\\through_text := 1
+                        actuals := Walk\\state_slot_text_to_int\\through_call(state frame given)
+                        state\\through_text := 0
+                    else:
+                        actuals := Walk\\state_slot_text_to_int\\emit(state frame given)
                     if: actuals != 0
                         return: actuals
                     module :@KernelLmx Walk\\method_group_to_ref_lmx\\of(state written)
@@ -411,6 +492,8 @@ edit('walk.lm2',[
                         written_at := written_at + 1U
                     if: handed != state\\field_inputs[number]
                         state\\wanted := Names\\arena_address\\lookup(arena (cast: (@) written))
+                        if: field_shape != 0
+                            return: Walk\\state_form_to_int\\note(state "a field of a signature that holds a method of other inputs, or one that declares failures" 0)
                         return: Walk\\state_form_to_int\\note(state "a call through a field of a method that takes a place of an owner above it" 0)
                     # the C name of the helper, by its path, as an entry's is made
                     path :@LowerText LowerOut\\to_ref_text\\new()
@@ -619,7 +702,10 @@ edit('interpreter.lm2',[('''                    if: base != 0 && counted_call = 
                             if: Names\\arena_slot\\lookup(arena field_cells + field_at) = field_name && Printer\\arena_place\\field(arena field_cells + field_at) = Printer\\field\\record
                                 place := field_cells + field_at
                             field_at := field_at + 1U
-                        if: place != 0 && Records\\value\\type_of((cast: (@byte) place@)) = Types\\arena_to_ref_lmx\\pointer(arena)
+                        field_signature :@KernelLmx 0
+                        if: place != 0
+                            field_signature := Interpreter\\state_type_to_ref_lmx_record\\signature(state Records\\value\\type_of((cast: (@byte) place@)))
+                        if: place != 0 && (field_signature != 0 || Records\\value\\type_of((cast: (@byte) place@)) = Types\\arena_to_ref_lmx\\pointer(arena))
                             address :@byte (cast: (@byte) ((cast: (@@) place@))[0])
                             declared :@KernelLmx NativeRows\\arena_address_to_ref_lmx\\declared(arena place@)
                             if: address = 0
@@ -638,6 +724,9 @@ edit('interpreter.lm2',[('''                    if: base != 0 && counted_call = 
                                 field_labels :@KernelLmx 0
                                 if: declared != 0
                                     field_labels := declared\\parent
+                                # `f :@S`: the labels are the signature's
+                                if: field_signature != 0
+                                    field_labels := field_signature
                                 return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state callee actuals field_labels)
 ''')])
 edit('interpreter.lm2',[('''                    address :uintptr_t (cast: (uintptr_t) value\\magnitude)
@@ -699,4 +788,211 @@ edit('builder.lm2',[('''            # 1 where a cell of level is a method: a Str
                 return: 0
             # 1 where a cell of level is a method: a Structure under a name (no statement block, no sign) that has a `return:` of its own
             holds_method:
+''')])
+# STEP 7: A FIELD OF A NAMED SIGNATURE, `f :@S @(Other\go)`
+edit('builder.lm2',[('''            # as only, at level and then at every level above it
+            upward:
+''','''            # the group with a `return:` that name stands for as an alias at level or above it, `S :: @Shape`, `S :: @(Calls\\body)` (the group of that method): the
+            # nearest `::` of the name decides; 0 where there is none, or its right side is none of these
+            signed:
+                here :@KernelLmx level
+                while: here != 0
+                    lines :@@ (cast: (@@) here\\storage)
+                    line :size_t 0U
+                    while: line < length(here)
+                        if: Printer\\arena_place\\field(arena lines + line) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena lines + line) "::") != 0
+                            pair :@KernelLmx (cast: (@KernelLmx) (lines + line)@)
+                            sides :@@ (cast: (@@) pair\\storage)
+                            if: length(pair) = 2U && Printer\\arena_place\\field(arena sides) = Printer\\field\\atom && Names\\arena_slot\\lookup(arena sides) = name
+                                if: Records\\value\\type_of((cast: (@byte) sides[1])) != Types\\arena_to_ref_lmx\\structure(arena)
+                                    return: 0
+                                right :@KernelLmx (cast: (@KernelLmx) sides[1])
+                                # a signature written where its alias stands has no name of its own, and the text of the program could not spell the TYPE of the record: the field stays as written
+                                if: Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena sides + 1U) "@") = 0
+                                    return: 0
+                                if: length(right) != 1U
+                                    return: 0
+                                first :@@ (cast: (@@) right\\storage)
+                                count :size_t 1U
+                                if: Printer\\arena_place\\field(arena first) = Printer\\field\\frame
+                                    if: Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena first) "\\\\") = 0
+                                        return: 0
+                                    path :@KernelLmx (cast: (@KernelLmx) first@)
+                                    first := (cast: (@@) path\\storage)
+                                    count := length(path)
+                                met :@KernelLmx Builder\\arena_level_name_to_ref_lmx\\upward(arena here Names\\arena_slot\\lookup(arena first))
+                                step :size_t 1U
+                                while: met != 0 && step < count
+                                    met := Builder\\arena_level_name_to_ref_lmx\\only(arena met Names\\arena_slot\\lookup(arena first + step))
+                                    step := step + 1U
+                                if: met != 0 && answers(arena met 0) = 0 && met\\parent != 0
+                                    met := met\\parent
+                                return: met
+                        line := line + 1U
+                    here := here\\parent
+                return: 0
+            # level where it has a cell `return:`, as the walk asks it (Walk state_group_to_int declares_result); 0 where it has none
+            answers:
+                parts :@@ (cast: (@@) level\\storage)
+                part :size_t 0U
+                while: part < length(level)
+                    if: Printer\\arena_place\\field(arena parts + part) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena parts + part) "return") != 0
+                        return: level
+                    part := part + 1U
+                return: 0
+            # as only, at level and then at every level above it
+            upward:
+''')])
+edit('walk.lm2',[('''                if: outcome = 0 && (LowerOut\\text_lmx_to_int\\add(text name) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0)
+                    outcome := 2
+                at :size_t 0U
+''','''                # the actuals alone, for the helper of a field (call_text); an actual of its own writes its name
+                alone :int state\\through_text
+                state\\through_text := 0
+                if: outcome = 0 && ((alone = 0 && LowerOut\\text_lmx_to_int\\add(text name) != 0) || LowerOut\\text_char_to_int\\put(text '(') != 0)
+                    outcome := 2
+                at :size_t 0U
+''')])
+edit('walk.lm2',[('''                place_type :@KernelLmx state\\graph_type
+                place_text :@LowerText state\\graph_text
+''','''                # the place of a signature holds an address: no word of C names its TYPE, which the variable that takes it has
+                place_type :@KernelLmx Walk\\state_shape_to_ref_lmx\\placed(state state\\graph_type)
+                place_text :@LowerText state\\graph_text
+'''),
+('''        state_holder_name_cell_to_ref_lmx:
+''','''        state_shape_to_ref_lmx:
+            state :@WalkState
+            type :@KernelLmx
+            return: @KernelLmx
+            # the TYPE that the place of a graph is read and stored by: a bare pointer for a pointer to a signature, any other TYPE as it is
+            placed:
+                arena :@KernelArena state\\arena
+                if: type = 0 || Walk\\arena_type_to_int\\pointer(arena type) = 0
+                    return: type
+                target :@KernelLmx Walk\\arena_type_to_ref_lmx\\target(arena type)
+                if: target = 0 || target\\storage = 0 || Walk\\arena_type_to_int\\pointer(arena target) != 0
+                    return: type
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) target\\storage)
+                if: fields\\family != Types\\arena_to_ref_lmx\\structure(arena) || fields\\target = 0
+                    return: type
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\\target)@)
+                if: shape = 0 || Walk\\state_group_to_int\\declares_result(state shape) = 0
+                    return: type
+                return: Types\\arena_to_ref_lmx\\pointer(arena)
+        ---
+        state_holder_name_cell_to_ref_lmx:
+''')])
+edit('native_rows.lm2',[('''        address_to_int:
+            address :@
+            return: int
+            # A CALL THROUGH A FIELD''','''        address_to_ref:
+            address :@
+            return: @
+            # the address that a field of a signature holds, read into a place that compiled code calls: 0, or code; a method without machine code stops the program by words here
+            sent:
+                if: address != 0
+                    NativeRows\\address_to_int\\standing(address)
+                return: address
+        ---
+        address_to_int:
+            address :@
+            return: int
+            # A CALL THROUGH A FIELD''')])
+# the method written in a field is translated, though no code names it: the field holds its machine code
+edit('unit.lm2',[('''                # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry rea''','''                # the methods written in the fields of the program, `f :@ @(Other\\go)`: no code need name them, and the field takes their machine code
+                aimed_link :@@ (cast: (@@) state\\arena\\aimed_methods)
+                program_top :@KernelLmx state\\code_root
+                while: program_top != 0 && program_top\\parent != 0
+                    program_top := program_top\\parent
+                while: state\\protos = 0 && aimed_link != 0
+                    aimed_record :@@ (cast: (@@) aimed_link[0])
+                    aimed_one :@KernelLmx (cast: (@KernelLmx) aimed_record[0])
+                    aimed_top :@KernelLmx aimed_one
+                    while: aimed_top != 0 && aimed_top\\parent != 0
+                        aimed_top := aimed_top\\parent
+                    if: aimed_top != 0 && aimed_top = program_top
+                        kept_aimed :@KernelLmx state\\callee
+                        state\\callee := aimed_one
+                        if: Walk\\state_to_int\\reached(state) != 0 || Walk\\state_entry_to_int\\address(state aimed_one) != 0
+                            return: 1
+                        state\\callee := kept_aimed
+                    aimed_link := (cast: (@@) aimed_link[1])
+                # the methods of the work list, and once they are written the entries of the methods whose address is taken where their group has hidden formals, one group each; an entry rea''')])
+edit('walk.lm2',[('''                        state\\graph_type := graph_cell\\type
+                        return: Walk\\state_owner_leaf_text_to_int\\graph_place(state graph_cell\\path_owner graph_cell\\path_cell text)
+                    element_value := state\\byvalue
+''','''                        state\\graph_type := graph_cell\\type
+                        # an address of a signature is read to be called: what is no code stops here (kernel/native_rows.lm2 sent)
+                        if: slot != state\\left_slot && Walk\\state_shape_to_ref_lmx\\placed(state graph_cell\\type) != graph_cell\\type
+                            read_owner :@KernelLmx graph_cell\\path_owner
+                            read_cell :@@ graph_cell\\path_cell
+                            kept_sender :@KernelLmx state\\callee
+                            state\\callee := Walk\\state_text_text_text_to_ref_lmx\\library(state "NativeRows" "address_to_ref" "sent")
+                            if: state\\callee = 0 || Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0
+                                return: 2
+                            state\\callee := kept_sender
+                            sent_place :int Walk\\state_owner_leaf_text_to_int\\graph_place(state read_owner read_cell text)
+                            if: sent_place != 0
+                                return: sent_place
+                            if: LowerOut\\text_char_to_int\\put(text ')') != 0
+                                return: 2
+                            return: 0
+                        return: Walk\\state_owner_leaf_text_to_int\\graph_place(state graph_cell\\path_owner graph_cell\\path_cell text)
+                    element_value := state\\byvalue
+''')])
+edit('walk.lm2',[('''                    head :int Walk\\state_slot_indent_text_to_int\\expression(state inner indent text)
+                    if: head != 0
+                        return: head
+                    LowerOut\\text_word_to_int\\add(text " := ")
+''','''                    kept_left :@@ state\\left_slot
+                    state\\left_slot := inner
+                    head :int Walk\\state_slot_indent_text_to_int\\expression(state inner indent text)
+                    state\\left_slot := kept_left
+                    if: head != 0
+                        return: head
+                    LowerOut\\text_word_to_int\\add(text " := ")
+''')])
+edit('walk.lm2',[('''                number :size_t Records\\arena_list_slot_to_size_t\\index(arena model met\\cell)
+                field_type :@KernelLmx met\\type
+''','''                number :size_t Records\\arena_list_slot_to_size_t\\index(arena model met\\cell)
+                field_type :@KernelLmx Walk\\state_shape_to_ref_lmx\\placed(state met\\type)
+'''),
+('''                        if: pointed_model != 0
+                            return: Walk\\state_slot_owner_text_to_int\\pointed_field(state slot pointed_model text)
+''','''                        if: pointed_model != 0
+                            return: Walk\\state_slot_owner_text_to_int\\pointed_value(state slot pointed_model text)
+'''),
+('''            # `p\\n` for a pointer p of requirement `@Model` (owner is Model): the record of the field at the Model's index in the target, read as its TYPE; the same text is read, stored into and
+''','''            # the same read as a value: the address of a signature is asked for before compiled code may call it (kernel/native_rows.lm2 sent)
+            pointed_value:
+                arena :@KernelArena state\\arena
+                steps :@KernelLmx (cast: (@KernelLmx) slot@)
+                state\\wanted := Names\\arena_slot\\lookup(arena (cast: (@@) steps\\storage) + 1U)
+                state\\found := 0
+                seen :c.NameHit sys.c\\zero(c.NameHit)
+                seen\\level := 2
+                Walk\\state_container_limit_into_to_int\\scan(state owner (cast: (size_t) -1) @seen)
+                if: slot = state\\left_slot || seen\\hits != 1 || Walk\\state_shape_to_ref_lmx\\placed(state seen\\type) = seen\\type
+                    return: pointed_field()
+                kept :@KernelLmx state\\callee
+                state\\callee := Walk\\state_text_text_text_to_ref_lmx\\library(state "NativeRows" "address_to_ref" "sent")
+                if: state\\callee = 0 || Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0
+                    return: 2
+                state\\callee := kept
+                read :int pointed_field()
+                if: read != 0
+                    return: read
+                if: LowerOut\\text_char_to_int\\put(text ')') != 0
+                    return: 2
+                return: 0
+            # `p\\n` for a pointer p of requirement `@Model` (owner is Model): the record of the field at the Model's index in the target, read as its TYPE; the same text is read, stored into and
+''')])
+edit('interpreter.lm2',[('''                        if: Arena\\arena_address\\held_value(arena aimed_method) = 0
+                            return: NativeRows\\state_group_address_holder_to_int\\signed(state labels aimed_method actuals)
+''','''                        if: Arena\\arena_address\\held_value(arena aimed_method) = 0
+                            # the machine code of a method of this program, as a field gives it: the method is called as any other
+                            its_method :@KernelLmx NativeRows\\arena_address_to_ref_lmx\\coded(arena (cast: (@) aimed_method))
+                            if: its_method != 0
+                                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state its_method actuals labels)
+                            return: NativeRows\\state_group_address_holder_to_int\\signed(state labels aimed_method actuals)
 ''')])

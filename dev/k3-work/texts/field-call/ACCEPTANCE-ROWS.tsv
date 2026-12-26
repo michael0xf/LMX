@@ -13,3 +13,11 @@ field_call_omitted	field_call_omitted.lm2	FieldCallOmitted\run	37	an input left 
 field_call_owner	field_call_owner.lm2	FieldCallOwner\run	refused:15 a call through a field of a method that takes a place of an owner above it	a place that no address carries
 field_call_reads	field_call_reads.lm2	FieldCallReads\run	38	the method reads the graph
 field_call_stores	field_call_stores.lm2	FieldCallStores\run	98	a method of one store, with no result
+field_signed_direct	field_signed_direct.lm2	FieldSignedDirect\run	34	a field of a named signature, `f :@S`, is called by its path
+field_signed_named	field_signed_named.lm2	FieldSignedNamed\run	43	the labels are those of the signature
+field_signed_copied	field_signed_copied.lm2	FieldSignedCopied\run	34	the address is read into a variable and called there; no code names the method, and it is translated
+field_signed_changed	field_signed_changed.lm2	FieldSignedChanged\run	99	another method of the signature is stored while the program runs
+field_signed_pointer	field_signed_pointer.lm2	FieldSignedPointer\run	39	through a pointer to the Structure: read, stored, called
+field_signed_omitted	field_signed_omitted.lm2	FieldSignedOmitted\run	refused:15 an input left out of a call through a pointer to a signature	as through a variable of the signature
+field_signed_other	field_signed_other.lm2	FieldSignedOther\run	refused:15 a field of a signature that holds a method of other inputs, or one that declares failures	the signature and the method differ
+interpreter_field_signed	interpreter_field_signed.lm2	InterpreterFieldSigned\run	0	the same in the interpreter, the labels of the signature unlike the names of the methods

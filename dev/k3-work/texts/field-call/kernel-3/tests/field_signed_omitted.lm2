@@ -1,5 +1,5 @@
-# the labels are those of the signature
-FieldCallNamed:
+# an input left out of a call by a signature: refused by words
+FieldSignedOmitted:
     import: @layout
     Shape:
         a :int
@@ -24,5 +24,5 @@ FieldCallNamed:
         handler :@S @(addition\add)
     return: int
     run:
-        return: Box\handler(b := 3 a := 4)
-end: FieldCallNamed
+        return: Box\handler(3)
+end: FieldSignedOmitted

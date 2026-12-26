@@ -1,5 +1,5 @@
-# a field that holds the address of a method is called by its path
-FieldCallDirect:
+# another method of the signature is stored while the program runs
+FieldSignedChanged:
     import: @layout
     Shape:
         a :int
@@ -24,5 +24,7 @@ FieldCallDirect:
         handler :@S @(addition\add)
     return: int
     run:
-        return: Box\handler(3 4)
-end: FieldCallDirect
+        before :int Box\handler(9 4)
+        Box\handler := @(Box\taking\take)
+        return: before + Box\handler(9 4)
+end: FieldSignedChanged

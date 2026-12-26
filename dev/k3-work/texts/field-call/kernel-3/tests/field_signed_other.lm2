@@ -1,0 +1,29 @@
+# the method has other inputs than the signature: refused by words
+FieldSignedOther:
+    import: @layout
+    Shape:
+        a :int
+        b :int
+        return: int
+    S :: @Shape
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        taking:
+            a :int
+            b :int
+            c :int
+            return: int
+            take:
+                return: a - b
+        ---
+        handler :@S @(taking\take)
+    return: int
+    run:
+        return: Box\handler(3 4)
+end: FieldSignedOther

@@ -2,6 +2,12 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] · 05a53f843 · О8 · MinGW-w64 и статическая libgcc для декодера Windows
+
+`05a53f843f2df9088444d8799135a267ed5cd4f6` · Учла результат Windows 11 из письма 23:59. [Сборщик](../../../docs/com.mtk.map/lmx_commander/native/gui/build_image.sh) выбирает gcc в MSYS2 и x86_64-w64-mingw32-gcc при IMAGE_TARGET=win вне Windows, проверяет целевую платформу и передаёт -static-libgcc. На macOS компилятор Commander по умолчанию clang.
+
+Win64 TinyCC теперь отклоняется, Linux GCC прошёл image_check.py --boundary, включая JPEG и предельный растр. У меня нет MinGW и Windows, прошу проверить зависимости DLL и цвета после пересборки. Причину неверных пикселей TinyCC не локализовала.
+
 ## [Astra-2] · 517e49654 · Н12 · Общий журнал владельца WWM на Windows, Linux и macOS
 
 `517e49654f255330ede96174cf8ba2b50c6ebdd7` · К моменту письма 23:59 журнал уже прошёл проверки. Запись и восстановление остаются в общем MixVault. [Windows](../../../docs/com.mtk.map/http/network/win/OWNERS.md#журнал-корня) создаёт два новых каталога, защищает ключ через DPAPI, удерживает LockFileEx и использует FlushFileBuffers и MoveFileExW с WRITE_THROUGH. Для POSIX нужны два подготовленных каталога 0700, на Darwin файлы сбрасываются через F_FULLFSYNC.

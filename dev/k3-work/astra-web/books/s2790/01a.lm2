@@ -8,6 +8,6 @@ Probe:
     return: int
     run:
         throws: copy(@(partial\throws))
-        a :@ partial(@(Calculator\value), prefix := (2))
-        b :@ partial(@(Calculator\value), prefix := (5))
+        a :@ partial(@(Calculator\value), prefix := [2])
+        b :@ partial(@(Calculator\value), prefix := [5])
         return: a(3)

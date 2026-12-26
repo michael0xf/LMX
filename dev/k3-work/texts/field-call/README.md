@@ -96,8 +96,13 @@ Apply first `../nested-rows/apply.py`, then `apply.py`. The row of nested-rows i
 2. An address of a signature is asked for when it is READ into a place (`NativeRows\address_to_ref\sent`), for a call through a variable has no test of its own. Inside the functions of the program two comparisons; outside, the arena.
 A bare `@` read into a variable cannot be called in LMX, so it is not asked; given to C it may still be a node where the program has no code of the method.
 
-## Over kernel 220 (700447ced0), 26 December, 01:45
+## Over kernel 220 (700447ced0), 26 December, about 01:35
 
 RP33 over 219 gave equal generations and three reds, mine: executor, service_text, parser_service. A field of a method in an `immutable` owner had been written as the name of its function while it stayed a declaration; as a record it was printed as a NUMBER, the address in the translator's own process. It is written by the name again (row field_signed_fixed 99), and the three pass.
 On 220 every line was found. Two things of 220 it had to learn: the one resolver of names (`lexical`) for the signature and its alias; the translator's one list of what it may call (`NativeRows\address_to_int`, `\address_to_ref` added). A helper counts as written only when it is whole: a first try that was refused had left a call to nothing.
 By a kernel of one step 14 compiled rows are right. The whole table on macOS, both shares over 220: running.
+
+RP34, the whole table on macOS (generations equal): 1167 of 1169, the 24 rows of this part among them. Two fell, 139, both mine, both right on plain 220:
+- refused_rows_c: the look at a group's fields changed the walk's count of the methods of a name (`state\named`), and a call of a name that nobody declares went on with no method. The count is given back.
+- parser_random: «a nearer method shadows the place of an owner» was too wide: a group that has a method of the place's name does not read the place, but must hand it on to those it calls. Taken back; the cause is mended where it lies, in what a group NEEDS: the name of its own method is a declaration, and a name behind `c.` (`c.sqrt`) is no name of LMX.
+The whole table again: RP35.

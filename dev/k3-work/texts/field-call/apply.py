@@ -192,7 +192,10 @@ edit('walk.lm2',[
                 # A FIELD THAT HOLDS THE ADDRESS OF A METHOD, `Model\\f(args)`: the inputs, the labels, the result and the failures are those of the method written in its declaration; what is called is what
                 # the field holds when the call is reached (CALL-THROUGH-A-FIELD-20261225.md). A place of the method's own group is an input and stays one
                 if: state\\named != 1 && state\\flat != 0 && group != state\\group
+                    # the look at the group's fields counts what it meets: the count of the methods of the name stays as it was
+                    counted_named :int state\\named
                     aimed :@KernelLmx Walk\\state_holder_name_cell_to_ref_lmx\\aimed(state group name @field_cell)
+                    state\\named := counted_named
                     if: aimed != 0
                         field_owner := group
                         callee := aimed
@@ -214,6 +217,7 @@ edit('walk.lm2',[
                         state\\found := 0
                         Walk\\state_container_limit_into_to_int\\scan(state group (cast: (size_t) -1) @met_field)
                         state\\wanted := name
+                        state\\named := counted_named
                         if: met_field\\hits = 1 && met_field\\unknown = 0 && met_field\\type != 0 && Walk\\arena_type_to_int\\number(arena met_field\\type) != 0
                             return: Walk\\state_rule_to_int\\refuse(state "the name is no method and no place that holds one")
                 if: state\\named != 1
@@ -556,28 +560,20 @@ edit('walk.lm2',[('''        state_text_to_int:
                         return: 2
                 return: named_ref
 ''')])
-# a nearer METHOD of the name shadows the place of an owner above as a nearer place does
-edit('walk.lm2',[('''                    if: met\\hits != 0
-                        state\\wanted := saved
-                        return: 1
-                    holder := holder\\parent
-                state\\wanted := saved
-                return: 0
-''','''                    if: met\\hits != 0
-                        state\\wanted := saved
-                        return: 1
-                    # a method of the name in a nearer group is what the name means there: `sqrtContext\\sqrt` beside a field `sqrt` of the owner
-                    kept_named :int state\\named
-                    state\\named := 0
-                    nearer :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\level(state holder name)
-                    is_method :int (cast: (int) (state\\named = 1 && nearer != 0 && Walk\\state_slot_to_int\\callable(state (cast: (@@) @nearer)) != 0))
-                    state\\named := kept_named
-                    if: is_method != 0
-                        state\\wanted := saved
-                        return: 1
-                    holder := holder\\parent
-                state\\wanted := saved
-                return: 0
+# what a group NEEDS of an owner's places is what its code names: the name of its own method is a declaration there, and a name of C behind `c.` is no name of LMX. (A group that has a method
+# of the place's name may still hand the place on to those it calls, so the shadowing itself stays as it is: parser_random.)
+edit('walk.lm2',[('''                    cell_name :@KernelLmx Names\\arena_slot\\lookup(arena here)
+                    if: cell_name != 0 && Printer\\arena_name\\composite(arena cell_name) = 0 && length(cell_name) != 0U
+                        chars :@char (cast: (@char) cell_name\\storage)
+                        size :size_t length(cell_name)
+                        start :size_t 0U
+''','''                    cell_name :@KernelLmx Names\\arena_slot\\lookup(arena here)
+                    if: cell_name != 0 && Printer\\arena_name\\composite(arena cell_name) = 0 && length(cell_name) != 0U
+                        chars :@char (cast: (@char) cell_name\\storage)
+                        size :size_t length(cell_name)
+                        start :size_t 0U
+                        if: CDoor\\arena_name_to_int\\door(arena cell_name) != 0 || (depth = 1U && Printer\\arena_place\\field(arena here) = Printer\\field\\frame && UnitDeclarations\\arena_slot_to_int\\is_method(arena here) != 0)
+                            start := size
 ''')])
 edit('interpreter.lm2',[('''        # the machine code of a method of the source, where the running program holds it compiled and its C function takes nothing beside the values of its signature; 0 where it does not
         arena_method_to_ref:

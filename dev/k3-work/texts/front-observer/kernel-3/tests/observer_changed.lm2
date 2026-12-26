@@ -1,0 +1,24 @@
+# another method stored into the place before the call
+observer:
+    int: total := 0
+    return: int
+    events:
+        value :int
+        second :@ @plain
+        return: int
+        plain:
+            return: value * 2
+        thrice:
+            return: value * 3
+        notify:
+            return: second(value)
+    demo:
+        events\second := @(events\thrice)
+        return: events\notify(8)
+
+ObserverChanged:
+    import: @layout
+    return: int
+    run:
+        return: observer\demo()
+end: ObserverChanged

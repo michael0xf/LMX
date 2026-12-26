@@ -1,0 +1,21 @@
+# fib.lm2 (cloud-sonnet-3): Fibonacci by the doubled recursion, fib(36) forty-five times; the pair of fib.c
+Fib:
+    n :int
+    return: long
+    run:
+        if: n < 2
+            return: cast: (long) n
+        return: Fib\run(n - 1) + Fib\run(n - 2)
+
+Main:
+    import: @layout
+    return: int
+    run:
+        sum :long 0L
+        round :int 0
+        while: round < 45
+            sum := sum + Fib\run(36 - round % 2)
+            round := round + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

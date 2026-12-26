@@ -1,0 +1,61 @@
+include: "<stdint.h>"
+
+# levenshtein.lm2 (cloud-sonnet-3): the edit distance of two strings of 4000 letters with two rows, 40 pairs; the pair of levenshtein.c
+Distance:
+    a :@[]char
+    b :@[]char
+    n :size_t
+    prev :@[]int
+    cur :@[]int
+    return: int
+    run:
+        j :size_t 0U
+        while: j <= n
+            prev[j] := cast: (int) j
+            j := j + 1U
+        i :size_t 1U
+        while: i <= n
+            cur[0] := cast: (int) i
+            j := 1U
+            while: j <= n
+                cost :int 1
+                if: a[i - 1U] = b[j - 1U]
+                    cost := 0
+                best :int prev[j - 1U] + cost
+                if: prev[j] + 1 < best
+                    best := prev[j] + 1
+                if: cur[j - 1U] + 1 < best
+                    best := cur[j - 1U] + 1
+                cur[j] := best
+                j := j + 1U
+            j := 0U
+            while: j <= n
+                prev[j] := cur[j]
+                j := j + 1U
+            i := i + 1U
+        return: prev[n]
+
+Main:
+    import: @layout
+    return: int
+    run:
+        a :[4000]char
+        b :[4000]char
+        prev :[4001]int
+        cur :[4001]int
+        seed :uint32_t 1U
+        sum :long 0L
+        round :int 0
+        while: round < 40
+            i :size_t 0U
+            while: i < 4000U
+                seed := seed * 1103515245U + 12345U
+                a[i] := cast: (char) (97U + (seed >> 16U) % 4U)
+                seed := seed * 1103515245U + 12345U
+                b[i] := cast: (char) (97U + (seed >> 16U) % 4U)
+                i := i + 1U
+            sum := sum + cast: (long) Distance\run(@a, @b, 4000U, @prev, @cur)
+            round := round + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

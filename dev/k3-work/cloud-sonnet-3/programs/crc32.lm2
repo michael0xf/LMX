@@ -1,0 +1,56 @@
+include: "<stdint.h>"
+
+# crc32.lm2 (cloud-sonnet-3): CRC-32 by a table over 1000000 bytes, 400 rounds; the pair of crc32.c
+Table:
+    table :@[]uint32_t
+    return: int
+    run:
+        n :uint32_t 0U
+        while: n < 256U
+            c :uint32_t n
+            k :int 0
+            while: k < 8
+                if: (c & 1U) != 0U
+                    c := 3988292384U ^ (c >> 1U)
+                else:
+                    c := c >> 1U
+                k := k + 1
+            table[n] := c
+            n := n + 1U
+        return: 0
+
+Crc:
+    table :@[]uint32_t
+    data :@[]uint8_t
+    n :size_t
+    seed :uint32_t
+    return: uint32_t
+    run:
+        c :uint32_t seed ^ 4294967295U
+        i :size_t 0U
+        while: i < n
+            c := table[(c ^ cast: (uint32_t) data[i]) & 255U] ^ (c >> 8U)
+            i := i + 1U
+        return: c ^ 4294967295U
+
+Main:
+    import: @layout
+    return: int
+    run:
+        table :[256]uint32_t
+        data :[1000000]uint8_t
+        Table\run(@table)
+        seed :uint32_t 1U
+        i :size_t 0U
+        while: i < 1000000U
+            seed := seed * 1103515245U + 12345U
+            data[i] := cast: (uint8_t) (seed >> 16U)
+            i := i + 1U
+        crc :uint32_t 0U
+        round :int 0
+        while: round < 400
+            crc := Crc\run(@table, @data, 1000000U, crc)
+            round := round + 1
+        c.printf("%u\n" crc)
+        return: 0
+Main\run()

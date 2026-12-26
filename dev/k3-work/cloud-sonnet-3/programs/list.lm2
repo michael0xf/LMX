@@ -1,0 +1,75 @@
+include: "<stdint.h>"
+
+# list.lm2 (cloud-sonnet-3): a singly linked list of 1000 nodes in a shuffled order, walked, changed and reversed; the pair of list.c
+Node:
+    value :int 0
+    next :@Node 0
+
+Sum:
+    head :@Node
+    return: long
+    run:
+        s :long 0L
+        c :@Node head
+        while: c != 0
+            s := s + cast: (long) c\value
+            c := c\next
+        return: s
+
+Bump:
+    head :@Node
+    by :int
+    return: int
+    run:
+        c :@Node head
+        while: c != 0
+            c\value := c\value + by
+            c := c\next
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        nodes :[1000]Node
+        order :[1000]int
+        i :size_t 0U
+        while: i < 1000U
+            order[i] := cast: (int) i
+            i := i + 1U
+        seed :uint32_t 1U
+        i := 999U
+        while: i > 0U
+            seed := seed * 1103515245U + 12345U
+            j :size_t cast: (size_t) (seed >> 8U) % (i + 1U)
+            t :int order[i]
+            order[i] := order[j]
+            order[j] := t
+            i := i - 1U
+        i := 0U
+        while: i < 999U
+            p :@Node @nodes[order[i]]
+            q :@Node @nodes[order[i + 1U]]
+            p\value := order[i]
+            p\next := q
+            i := i + 1U
+        last :@Node @nodes[order[999]]
+        last\value := order[999]
+        head :@Node @nodes[order[0]]
+        sum :long 0L
+        round :int 0
+        while: round < 200000
+            Bump\run(head, round % 3)
+            sum := sum + Sum\run(head)
+            prev :@Node 0
+            cur :@Node head
+            while: cur != 0
+                nx :@Node cur\next
+                cur\next := prev
+                prev := cur
+                cur := nx
+            head := prev
+            round := round + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

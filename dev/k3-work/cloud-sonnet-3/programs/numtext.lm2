@@ -1,0 +1,66 @@
+include: "<stdint.h>"
+
+# numtext.lm2 (cloud-sonnet-3): 22000000 numbers written as decimal text and read back; the pair of numtext.c
+Write:
+    out :@[]char
+    v :long
+    return: size_t
+    run:
+        tmp :[24]char
+        n :size_t 0U
+        u :ulong cast: (ulong) v
+        if: v < 0L
+            u := 0UL - u
+        while: u >= 10UL
+            tmp[n] := cast: (char) (48UL + u % 10UL)
+            u := u / 10UL
+            n := n + 1U
+        tmp[n] := cast: (char) (48UL + u)
+        n := n + 1U
+        at :size_t 0U
+        if: v < 0L
+            out[at] := '-'
+            at := at + 1U
+        while: n > 0U
+            n := n - 1U
+            out[at] := tmp[n]
+            at := at + 1U
+        return: at
+
+Read:
+    text :@[]char
+    len :size_t
+    return: long
+    run:
+        i :size_t 0U
+        negative :int 0
+        if: text[0] = '-'
+            negative := 1
+            i := 1U
+        v :long 0L
+        while: i < len
+            v := v * 10L + cast: (long) (text[i] - '0')
+            i := i + 1U
+        if: negative != 0
+            return: 0L - v
+        return: v
+
+Main:
+    import: @layout
+    return: int
+    run:
+        text :[32]char
+        seed :uint32_t 1U
+        sum :long 0L
+        letters :size_t 0U
+        q :size_t 0U
+        while: q < 22000000U
+            seed := seed * 1103515245U + 12345U
+            v :long cast: (long) seed - 2147483648L
+            len :size_t Write\run(@text, v)
+            letters := letters + len
+            sum := sum + Read\run(@text, len)
+            q := q + 1U
+        c.printf("%ld %zu\n" sum letters)
+        return: 0
+Main\run()

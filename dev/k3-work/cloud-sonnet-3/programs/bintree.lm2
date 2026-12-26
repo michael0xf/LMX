@@ -1,0 +1,71 @@
+include: "<stdint.h>"
+
+# bintree.lm2 (cloud-sonnet-3): a binary search tree of 20000 keys built from a pool of nodes, then 14000000 look-ups; the pair of bintree.c
+Node:
+    key :int 0
+    left :@Node 0
+    right :@Node 0
+
+Insert:
+    root :@Node
+    n :@Node
+    return: int
+    run:
+        c :@Node root
+        while: c != 0
+            if: n\key < c\key
+                if: c\left = 0
+                    c\left := n
+                    return: 0
+                c := c\left
+            else:
+                if: c\right = 0
+                    c\right := n
+                    return: 0
+                c := c\right
+        return: 0
+
+Depth:
+    root :@Node
+    key :int
+    return: int
+    run:
+        c :@Node root
+        d :int 0
+        while: c != 0
+            d := d + 1
+            if: c\key = key
+                return: d
+            if: key < c\key
+                c := c\left
+            else:
+                c := c\right
+        return: 0 - d
+
+Main:
+    import: @layout
+    return: int
+    run:
+        nodes :[20000]Node
+        seed :uint32_t 1U
+        i :size_t 0U
+        while: i < 20000U
+            seed := seed * 1103515245U + 12345U
+            p :@Node @nodes[i]
+            p\key := cast: (int) ((seed >> 8U) % 100000U)
+            i := i + 1U
+        root :@Node @nodes[0]
+        i := 1U
+        while: i < 20000U
+            n :@Node @nodes[i]
+            Insert\run(root, n)
+            i := i + 1U
+        sum :long 0L
+        i := 0U
+        while: i < 14000000U
+            seed := seed * 1103515245U + 12345U
+            sum := sum + cast: (long) Depth\run(root, cast: (int) ((seed >> 8U) % 100000U))
+            i := i + 1U
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

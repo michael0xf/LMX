@@ -1,0 +1,53 @@
+include: "<stdint.h>"
+
+# wordcount.lm2 (cloud-sonnet-3): words, lines and letters of a text of 4000000 bytes, 100 rounds; the pair of wordcount.c
+Words:
+    text :@[]char
+    n :size_t
+    return: long
+    run:
+        words :long 0L
+        lines :long 0L
+        letters :long 0L
+        inside :int 0
+        i :size_t 0U
+        while: i < n
+            c :char text[i]
+            if: c = ' ' || c = '\n' || c = '\t'
+                if: c = '\n'
+                    lines := lines + 1L
+                inside := 0
+            else:
+                letters := letters + 1L
+                if: inside = 0
+                    words := words + 1L
+                    inside := 1
+            i := i + 1U
+        return: words * 1000000L + lines * 1000L + letters
+
+Main:
+    import: @layout
+    return: int
+    run:
+        text :[4000000]char
+        seed :uint32_t 1U
+        i :size_t 0U
+        while: i < 4000000U
+            seed := seed * 1103515245U + 12345U
+            r :uint32_t (seed >> 16U) % 40U
+            if: r < 6U
+                text[i] := ' '
+            else:
+                if: r = 6U
+                    text[i] := '\n'
+                else:
+                    text[i] := cast: (char) (97U + r % 26U)
+            i := i + 1U
+        sum :long 0L
+        round :int 0
+        while: round < 100
+            sum := sum + Words\run(@text, 4000000U - cast: (size_t) round)
+            round := round + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

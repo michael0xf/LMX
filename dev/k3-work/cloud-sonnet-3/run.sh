@@ -16,8 +16,8 @@
 #
 # Figures: $OUT/figures.tsv, one line for a pair, a compiler and a variant (c, l2 as written, or the cut): seconds are CPU
 # time (user + system), median, least and greatest of $RUNS; instructions are callgrind's; both ratios are to the C of the
-# pair built by the same compiler. A binary whose output or exit differs from the C's is said and left out: a wrong answer
-# matters more than any speed.
+# pair built by the same compiler; peak_kb is the greatest resident set of one more run (GNU time, `-` without it). A
+# binary whose output or exit differs from the C's is said and left out: a wrong answer matters more than any speed.
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
@@ -115,13 +115,18 @@ cpu() {
 spread() {
     printf '%s\n' "$@" | sort -g | awk '{v[NR] = $1} END {m = NR % 2 ? v[(NR + 1) / 2] : (v[NR / 2] + v[NR / 2 + 1]) / 2; printf "%.3f %.3f %.3f", m, v[1], v[NR]}'
 }
+peak() {
+    [ -x /usr/bin/time ] || { echo -; return; }
+    /usr/bin/time -f %M -o "$1.peak" "$1" > /dev/null 2> /dev/null
+    tail -n 1 "$1.peak"
+}
 ratio() { awk -v a="$1" -v b="$2" 'BEGIN {if (b > 0) printf "%.2f", a / b; else print "-"}'; }
 counted() {
     [ -f "$1.callgrind" ] && awk '/^(summary|totals):/ {n = $2; exit} END {print n + 0}' "$1.callgrind" || echo 0
 }
 
 figures=$OUT/figures.tsv
-printf 'program\tcompiler\tvariant\tseconds\tleast\tgreatest\ttime_ratio\tinstructions\tinstr_ratio\n' > "$figures"
+printf 'program\tcompiler\tvariant\tseconds\tleast\tgreatest\ttime_ratio\tinstructions\tinstr_ratio\tpeak_kb\n' > "$figures"
 for name in $names; do
     d=$OUT/$name
     for cc in $CC_LIST; do
@@ -136,7 +141,7 @@ for name in $names; do
         for v in $good; do
             read -r m lo hi <<< "$(spread $(cat "$d/$cc/$v.times"))"
             n=$(counted "$d/$cc/$v")
-            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$cc" "$v" "$m" "$lo" "$hi" "$(ratio "$m" "$cm")" "$n" "$(ratio "$n" "$ci")" >> "$figures"
+            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name" "$cc" "$v" "$m" "$lo" "$hi" "$(ratio "$m" "$cm")" "$n" "$(ratio "$n" "$ci")" "$(peak "$d/$cc/$v")" >> "$figures"
             tail -n 1 "$figures"
         done
     done

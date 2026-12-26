@@ -1,0 +1,24 @@
+include: "<stdint.h>"
+
+# localarr.lm2 (cloud-sonnet-3): 400000 calls of a method with a local Array of 1000 ints; the pair of localarr.c
+Work:
+    i :size_t
+    return: int
+    run:
+        buf :[1000]int
+        buf[i % 1000U] := cast: (int) (i % 7U)
+        return: buf[i % 1000U]
+
+Main:
+    import: @layout
+    return: int
+    run:
+        sum :long 0L
+        q :size_t 0U
+        while: q < 400000U
+            r :int Work\run(q)
+            sum := sum + cast: (long) r
+            q := q + 1U
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

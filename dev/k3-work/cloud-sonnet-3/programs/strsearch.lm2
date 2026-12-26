@@ -1,0 +1,45 @@
+include: "<stdint.h>"
+
+# strsearch.lm2 (cloud-sonnet-3): the plain search of a pattern of 8 letters in a text of 1000000 letters of four, 220 rounds; the pair of strsearch.c
+Count:
+    text :@[]char
+    n :size_t
+    pat :@[]char
+    m :size_t
+    return: long
+    run:
+        found :long 0L
+        i :size_t 0U
+        while: i + m <= n
+            j :size_t 0U
+            while: j < m && text[i + j] = pat[j]
+                j := j + 1U
+            if: j = m
+                found := found + 1L
+            i := i + 1U
+        return: found
+
+Main:
+    import: @layout
+    return: int
+    run:
+        text :[1000000]char
+        pat :[8]char
+        seed :uint32_t 1U
+        i :size_t 0U
+        while: i < 1000000U
+            seed := seed * 1103515245U + 12345U
+            text[i] := cast: (char) (97U + (seed >> 16U) % 4U)
+            i := i + 1U
+        sum :long 0L
+        round :int 0
+        while: round < 220
+            k :size_t 0U
+            while: k < 8U
+                pat[k] := text[cast: (size_t) round * 997U + k]
+                k := k + 1U
+            sum := sum + Count\run(@text, 1000000U, @pat, 8U)
+            round := round + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

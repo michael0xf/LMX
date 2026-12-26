@@ -1,0 +1,107 @@
+include: "<stdint.h>"
+
+# sha256.lm2 (cloud-sonnet-3): SHA-256 of 1000000 bytes, 220 rounds, each digest going into the data; the pair of sha256.c
+Constants:
+    k :@[]uint32_t
+    return: int
+    run:
+        values :[64]uint32_t [1116352408U 1899447441U 3049323471U 3921009573U 961987163U 1508970993U 2453635748U 2870763221U 3624381080U 310598401U 607225278U 1426881987U 1925078388U 2162078206U 2614888103U 3248222580U 3835390401U 4022224774U 264347078U 604807628U 770255983U 1249150122U 1555081692U 1996064986U 2554220882U 2821834349U 2952996808U 3210313671U 3336571891U 3584528711U 113926993U 338241895U 666307205U 773529912U 1294757372U 1396182291U 1695183700U 1986661051U 2177026350U 2456956037U 2730485921U 2820302411U 3259730800U 3345764771U 3516065817U 3600352804U 4094571909U 275423344U 430227734U 506948616U 659060556U 883997877U 958139571U 1322822218U 1537002063U 1747873779U 1955562222U 2024104815U 2227730452U 2361852424U 2428436474U 2756734187U 3204031479U 3329325298U]
+        i :size_t 0U
+        while: i < 64U
+            k[i] := values[i]
+            i := i + 1U
+        return: 0
+
+Block:
+    h :@[]uint32_t
+    k :@[]uint32_t
+    data :@[]uint8_t
+    at :size_t
+    return: int
+    run:
+        w :[64]uint32_t
+        t :size_t 0U
+        while: t < 16U
+            w[t] := (cast: (uint32_t) data[at + 4U * t] << 24U) | (cast: (uint32_t) data[at + 4U * t + 1U] << 16U) | (cast: (uint32_t) data[at + 4U * t + 2U] << 8U) | cast: (uint32_t) data[at + 4U * t + 3U]
+            t := t + 1U
+        while: t < 64U
+            x :uint32_t w[t - 15U]
+            y :uint32_t w[t - 2U]
+            s0 :uint32_t ((x >> 7U) | (x << 25U)) ^ ((x >> 18U) | (x << 14U)) ^ (x >> 3U)
+            s1 :uint32_t ((y >> 17U) | (y << 15U)) ^ ((y >> 19U) | (y << 13U)) ^ (y >> 10U)
+            w[t] := w[t - 16U] + s0 + w[t - 7U] + s1
+            t := t + 1U
+        a :uint32_t h[0]
+        b :uint32_t h[1]
+        c :uint32_t h[2]
+        d :uint32_t h[3]
+        e :uint32_t h[4]
+        f :uint32_t h[5]
+        g :uint32_t h[6]
+        z :uint32_t h[7]
+        t := 0U
+        while: t < 64U
+            big1 :uint32_t ((e >> 6U) | (e << 26U)) ^ ((e >> 11U) | (e << 21U)) ^ ((e >> 25U) | (e << 7U))
+            ch :uint32_t (e & f) ^ ((e ^ 4294967295U) & g)
+            t1 :uint32_t z + big1 + ch + k[t] + w[t]
+            big0 :uint32_t ((a >> 2U) | (a << 30U)) ^ ((a >> 13U) | (a << 19U)) ^ ((a >> 22U) | (a << 10U))
+            maj :uint32_t (a & b) ^ (a & c) ^ (b & c)
+            t2 :uint32_t big0 + maj
+            z := g
+            g := f
+            f := e
+            e := d + t1
+            d := c
+            c := b
+            b := a
+            a := t1 + t2
+            t := t + 1U
+        h[0] := h[0] + a
+        h[1] := h[1] + b
+        h[2] := h[2] + c
+        h[3] := h[3] + d
+        h[4] := h[4] + e
+        h[5] := h[5] + f
+        h[6] := h[6] + g
+        h[7] := h[7] + z
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        k :[64]uint32_t
+        h :[8]uint32_t
+        data :[1000064]uint8_t
+        Constants\run(@k)
+        seed :uint32_t 1U
+        i :size_t 0U
+        while: i < 1000000U
+            seed := seed * 1103515245U + 12345U
+            data[i] := cast: (uint8_t) (seed >> 16U)
+            i := i + 1U
+        data[1000000] := 128U
+        bits :uint32_t 8000000U
+        data[1000060] := cast: (uint8_t) (bits >> 24U)
+        data[1000061] := cast: (uint8_t) (bits >> 16U)
+        data[1000062] := cast: (uint8_t) (bits >> 8U)
+        data[1000063] := cast: (uint8_t) bits
+        round :int 0
+        while: round < 220
+            h[0] := 1779033703U
+            h[1] := 3144134277U
+            h[2] := 1013904242U
+            h[3] := 2773480762U
+            h[4] := 1359893119U
+            h[5] := 2600822924U
+            h[6] := 528734635U
+            h[7] := 1541459225U
+            at :size_t 0U
+            while: at < 1000064U
+                Block\run(@h, @k, @data, at)
+                at := at + 64U
+            data[cast: (size_t) round] := cast: (uint8_t) h[0]
+            round := round + 1
+        c.printf("%08x%08x%08x%08x\n" h[0] h[1] h[2] h[3])
+        return: 0
+Main\run()

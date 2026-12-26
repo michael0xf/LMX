@@ -1,0 +1,89 @@
+include: "<stdint.h>"
+
+# bfs.lm2 (cloud-sonnet-3): breadth-first search over a grid of 300x300 with a few long edges, 1000 starts; the pair of bfs.c
+Build:
+    first :@[]int
+    to :@[]int
+    side :int
+    return: int
+    run:
+        m :int 0
+        seed :uint32_t 7U
+        total :int side * side
+        v :int 0
+        while: v < total
+            first[v] := m
+            row :int v / side
+            col :int v % side
+            if: row > 0
+                to[m] := v - side
+                m := m + 1
+            if: row + 1 < side
+                to[m] := v + side
+                m := m + 1
+            if: col > 0
+                to[m] := v - 1
+                m := m + 1
+            if: col + 1 < side
+                to[m] := v + 1
+                m := m + 1
+            seed := seed * 1103515245U + 12345U
+            if: (seed >> 8U) % 100U = 0U
+                seed := seed * 1103515245U + 12345U
+                to[m] := cast: (int) ((seed >> 8U) % (cast: (uint32_t) total))
+                m := m + 1
+            v := v + 1
+        first[total] := m
+        return: m
+
+Search:
+    first :@[]int
+    to :@[]int
+    dist :@[]int
+    queue :@[]int
+    total :int
+    start :int
+    return: long
+    run:
+        i :int 0
+        while: i < total
+            dist[i] := -1
+            i := i + 1
+        head :int 0
+        tail :int 0
+        queue[tail] := start
+        tail := tail + 1
+        dist[start] := 0
+        sum :long 0L
+        while: head < tail
+            v :int queue[head]
+            head := head + 1
+            e :int first[v]
+            end_e :int first[v + 1]
+            while: e < end_e
+                w :int to[e]
+                if: dist[w] < 0
+                    dist[w] := dist[v] + 1
+                    queue[tail] := w
+                    tail := tail + 1
+                    sum := sum + cast: (long) dist[w]
+                e := e + 1
+        return: sum
+
+Main:
+    import: @layout
+    return: int
+    run:
+        first :[90001]int
+        to :[400000]int
+        dist :[90000]int
+        queue :[90000]int
+        Build\run(@first, @to, 300)
+        sum :long 0L
+        k :int 0
+        while: k < 1000
+            sum := sum + Search\run(@first, @to, @dist, @queue, 90000, k * 449 % 90000)
+            k := k + 1
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

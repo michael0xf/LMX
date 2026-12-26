@@ -1,0 +1,61 @@
+include: "<stdint.h>"
+
+# heap.lm2 (cloud-sonnet-3): a priority queue as a binary heap, 60000000 pushes and pops over a queue of 1024; the pair of heap.c
+Push:
+    h :@[]int
+    n :size_t
+    v :int
+    return: size_t
+    run:
+        i :size_t n
+        while: i > 0U
+            up :size_t (i - 1U) / 2U
+            if: h[up] <= v
+                break
+            h[i] := h[up]
+            i := up
+        h[i] := v
+        return: n + 1U
+
+Pop:
+    h :@[]int
+    n :size_t
+    return: int
+    run:
+        top :int h[0]
+        m :size_t n - 1U
+        v :int h[m]
+        i :size_t 0U
+        while: 2U * i + 1U < m
+            c :size_t 2U * i + 1U
+            if: c + 1U < m && h[c + 1U] < h[c]
+                c := c + 1U
+            if: h[c] >= v
+                break
+            h[i] := h[c]
+            i := c
+        h[i] := v
+        return: top
+
+Main:
+    import: @layout
+    return: int
+    run:
+        h :[2048]int
+        n :size_t 0U
+        seed :uint32_t 1U
+        sum :uint32_t 0U
+        while: n < 1024U
+            seed := seed * 1103515245U + 12345U
+            n := Push\run(@h, n, cast: (int) (seed >> 8U))
+        q :size_t 0U
+        while: q < 60000000U
+            top :int Pop\run(@h, n)
+            n := n - 1U
+            sum := sum * 31U + cast: (uint32_t) top
+            seed := seed * 1103515245U + 12345U
+            n := Push\run(@h, n, cast: (int) (seed >> 8U))
+            q := q + 1U
+        c.printf("%u\n" sum)
+        return: 0
+Main\run()

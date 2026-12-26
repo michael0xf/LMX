@@ -1,0 +1,51 @@
+include: "<stdint.h>"
+
+# hashtab.lm2 (cloud-sonnet-3): a table with keys, open addressing over 65536 slots, 30000 keys, 80000000 look-ups; the pair of hashtab.c
+Put:
+    keys :@[]uint32_t
+    vals :@[]int
+    key :uint32_t
+    val :int
+    return: int
+    run:
+        i :size_t cast: (size_t) ((key * 2654435761U) >> 16U)
+        while: keys[i] != 0U && keys[i] != key
+            i := (i + 1U) % 65536U
+        keys[i] := key
+        vals[i] := val
+        return: 0
+
+Get:
+    keys :@[]uint32_t
+    vals :@[]int
+    key :uint32_t
+    return: int
+    run:
+        i :size_t cast: (size_t) ((key * 2654435761U) >> 16U)
+        while: keys[i] != 0U
+            if: keys[i] = key
+                return: vals[i]
+            i := (i + 1U) % 65536U
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        keys :[65536]uint32_t
+        vals :[65536]int
+        seed :uint32_t 1U
+        i :int 0
+        while: i < 30000
+            seed := seed * 1103515245U + 12345U
+            Put\run(@keys, @vals, (seed >> 8U) % 100000U + 1U, i)
+            i := i + 1
+        sum :long 0L
+        q :size_t 0U
+        while: q < 80000000U
+            seed := seed * 1103515245U + 12345U
+            sum := sum + cast: (long) Get\run(@keys, @vals, (seed >> 8U) % 100000U + 1U)
+            q := q + 1U
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

@@ -1,0 +1,28 @@
+include: "<stdint.h>"
+
+# copyin.lm2 (cloud-sonnet-3): 400000 calls with an input `a :[]int` of 1000 ints, a copy for each call; the pair of copyin.c
+Take:
+    a :[]int
+    i :size_t
+    return: int
+    run:
+        return: a[i % 1000U]
+
+Main:
+    import: @layout
+    return: int
+    run:
+        data :[1000]int
+        k :size_t 0U
+        while: k < 1000U
+            data[k] := cast: (int) k
+            k := k + 1U
+        sum :long 0L
+        q :size_t 0U
+        while: q < 400000U
+            r :int Take\run(data, q)
+            sum := sum + cast: (long) r
+            q := q + 1U
+        c.printf("%ld\n" sum)
+        return: 0
+Main\run()

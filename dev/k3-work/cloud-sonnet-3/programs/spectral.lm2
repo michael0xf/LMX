@@ -1,0 +1,83 @@
+include: "<stdint.h>"
+include: "<math.h>"
+
+# spectral.lm2 (cloud-sonnet-3): spectral norm, n = 2000, forty power steps, the known benchmark; the pair of spectral.c
+A:
+    i :size_t
+    j :size_t
+    return: double
+    run:
+        ij :size_t i + j
+        return: 1.0 / cast: (double) (ij * (ij + 1U) / 2U + i + 1U)
+
+Av:
+    x :@[]double
+    y :@[]double
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            s :double 0.0
+            j :size_t 0U
+            while: j < n
+                s := s + A\run(i, j) * x[j]
+                j := j + 1U
+            y[i] := s
+            i := i + 1U
+        return: 0
+
+Atv:
+    x :@[]double
+    y :@[]double
+    n :size_t
+    return: int
+    run:
+        i :size_t 0U
+        while: i < n
+            s :double 0.0
+            j :size_t 0U
+            while: j < n
+                s := s + A\run(j, i) * x[j]
+                j := j + 1U
+            y[i] := s
+            i := i + 1U
+        return: 0
+
+AtAv:
+    x :@[]double
+    y :@[]double
+    t :@[]double
+    n :size_t
+    return: int
+    run:
+        Av\run(x, t, n)
+        Atv\run(t, y, n)
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        u :[2000]double
+        v :[2000]double
+        t :[2000]double
+        i :size_t 0U
+        while: i < 2000U
+            u[i] := 1.0
+            i := i + 1U
+        step :int 0
+        while: step < 40
+            AtAv\run(@u, @v, @t, 2000U)
+            AtAv\run(@v, @u, @t, 2000U)
+            step := step + 1
+        vbv :double 0.0
+        vv :double 0.0
+        i := 0U
+        while: i < 2000U
+            vbv := vbv + u[i] * v[i]
+            vv := vv + v[i] * v[i]
+            i := i + 1U
+        c.printf("%.9f\n" c.sqrt(vbv / vv))
+        return: 0
+Main\run()

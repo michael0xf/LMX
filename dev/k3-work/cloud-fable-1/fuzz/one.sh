@@ -8,6 +8,9 @@
 # program); `<seed> NOGEN` the generator gave no program. The numbers after SAME or DIFF: calls, then for each road how many answers agree.
 # The writing of a program is its seed modulo 72 (FUZZ_STYLE names another): 0 .. 35 are the writings of g_emit.lm2, and 36 .. 71 are the
 # same 36 with the program's file under a folder whose name is 160 letters long (the answer must not depend on the length of the path).
+# FUZZ_FAULT=<n> is the control of the tool itself: the n-th + of the program is written as - in the copy C alone, so the roads c and gc must
+# differ. FUZZ_GIVEN=<path without ending> takes a program that is written already (the reduction of a find), FUZZ_ROADS names the roads to go.
+# Beside the verdict the folder gets `shape` (which roads are ok and which bad, without numbers) and `diffcalls` (the calls that differ).
 # Environment: FUZZ_BUILD the folder of build.sh; FUZZ_METHODS, FUZZ_CALLS the size of a program; FUZZ_KEEP=1 keeps the folder of a program
 # that agreed (else only a differing one stays whole). FUZZ_GCC: 0 no gcc; full the whole product by gcc -O1 (the C of the kernel is in it,
 # some 13 seconds a program); 1, the default: gcc -O0 with `#pragma GCC optimize ("O1")` put before the first method of the program in a copy
@@ -15,7 +18,8 @@
 set -u
 SEED=$1; STEP=$2; OUT=$3
 HERE=$(cd "$(dirname "$0")" && pwd)
-REPO=$(cd "$HERE/../../../.." && pwd)
+# FUZZ_REPO: the root of the repository where this script is a copy that stands elsewhere (run.sh keeps a copy of it for a long run)
+REPO=${FUZZ_REPO:-$(cd "$HERE/../../../.." && pwd)}
 B=${FUZZ_BUILD:-$REPO/build/cloud-fable-1/fuzz}
 TOOL=${TOOL:-/home/mtk/k3-tool/lmx}
 R=${LMX_TCC_ROOT:-/home/mtk/.local/opt/lmx-tcc-jammy/root}
@@ -27,7 +31,15 @@ W=$D
 [ "$STYLE" -lt 36 ] || W=$D/a_folder_whose_name_is_one_hundred_and_sixty_letters_long_so_that_the_path_of_the_program_is_much_longer_than_the_path_of_any_other_program_of_this_run_xxxxxxxxxxxx
 rm -rf "$D"; mkdir -p "$W/sources/test" "$W/product" || exit 2
 verdict() { printf '%s %s\n' "$SEED" "$1" > "$D/verdict"; }
-echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
+if [ -n "${FUZZ_GIVEN:-}" ]; then
+    # the program is given (the reduction of a find): <FUZZ_GIVEN>.lm2, .unit, .expect
+    cp "$FUZZ_GIVEN.lm2" "$D/p.lm2" && cp "$FUZZ_GIVEN.unit" "$D/p.unit" && cp "$FUZZ_GIVEN.expect" "$D/p.expect" || { verdict "NOGEN the given program is not there"; exit 0; }
+else
+    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36)) ${FUZZ_FAULT:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
+fi
+ROADS=${FUZZ_ROADS:-c i gc gi j}
+wants() { case " $ROADS " in *" $1 "*) return 0 ;; esac; return 1; }
+shape() { printf '%s\n' "$1" > "$D/shape"; }
 printf 'recipe:\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
 cp "$D/p.lm2" "$W/sources/program.lm2"
 ( cd "$D" && timeout 300 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" > tool.out 2>&1 ); told=$?
@@ -37,6 +49,7 @@ if [ "$told" != 0 ]; then
         11|15) verdict "REFUSED $told $said (writing $STYLE)" ;;
         *) verdict "DIFF the tool's exit $told: $said (writing $STYLE)" ;;
     esac
+    shape "tool=$told $said"
     exit 0
 fi
 . "$REPO/tools/lmx_dev/target_row.sh"
@@ -46,12 +59,14 @@ run() { # <binary> <selector> <file>
     ( cd "$W/product" && echo "$2" | timeout 60 "$1" > "$D/$3" 2> "$D/$3.err" ); rc=$?
     [ "$rc" = 0 ] || notes="$notes $3:exit$rc"
 }
+if wants c || wants i; then
 if $TCC $CFLAGS -o "$W/product/lmx" "$W/product/lmx.c" $LIBS > "$D/tcc.out" 2>&1; then
-    run ./lmx -1 c.out; run ./lmx -2 i.out
+    run ./lmx -3 c.out; cp "$D/c.out" "$D/i.out"
 else
     notes="$notes tcc:refused"
 fi
-if [ "${FUZZ_GCC:-1}" != 0 ]; then
+fi
+if [ "${FUZZ_GCC:-1}" != 0 ] && { wants gc || wants gi; }; then
     GFLAGS=$(printf '%s' "$CFLAGS" | sed 's/ -Werror//g')
     if [ "${FUZZ_GCC:-1}" = full ]; then
         cp "$W/product/lmx.c" "$W/product/lmxg.c"; LEVEL=-O1
@@ -61,33 +76,42 @@ if [ "${FUZZ_GCC:-1}" != 0 ]; then
     fi
     if gcc $LEVEL $GFLAGS -o "$W/product/lmxg" "$W/product/lmxg.c" $LIBS > "$D/gcc.out" 2>&1; then
         cp "$W/product/lmx.lmx" "$W/product/lmxg.lmx"
-        run ./lmxg -1 gc.out; run ./lmxg -2 gi.out
+        run ./lmxg -3 gc.out; cp "$D/gc.out" "$D/gi.out"
     else
         notes="$notes gcc:refused"
     fi
 fi
-( cd "$B/jit" && timeout 120 ./lmx < "$D/p.unit" > "$D/j.raw" 2> "$D/j.err" ); rc=$?
-[ "$rc" = 0 ] || notes="$notes j:exit$rc"
-sed -n 's/^j [0-9]* \([0-9]*\) = \(.*\)$/j \1 \2/p' "$D/j.raw" > "$D/j.out"
+: > "$D/j.raw"
+if wants j; then
+    ( cd "$B/jit" && timeout 120 ./lmx < "$D/p.unit" > "$D/j.raw" 2> "$D/j.err" ); rc=$?
+    [ "$rc" = 0 ] || notes="$notes j:exit$rc"
+    sed -n 's/^j [0-9]* \([0-9]*\) = \(.*\)$/j \1 \2/p' "$D/j.raw" > "$D/j.out"
+fi
 calls=$(wc -l < "$D/p.expect")
 line=""
+form="tool=0"
 bad=0
+: > "$D/diffcalls"
 for road in c i gc gi j; do
-    [ -f "$D/$road.out" ] || { line="$line $road=-"; continue; }
+    wants "$road" && [ -f "$D/$road.out" ] || { line="$line $road=-"; continue; }
     letter=$road; case $road in gc) letter=c ;; gi) letter=i ;; esac
-    same=$(awk -v L="$letter" 'NR == FNR { want[$1] = $2; next } $1 == L && ($2 in want) { n++; if ($3 == want[$2]) s++ } END { printf "%d %d", s + 0, n + 0 }' "$D/p.expect" "$D/$road.out")
+    same=$(awk -v L="$letter" -v F="$D/diffcalls" 'NR == FNR { want[$1] = $2; next } $1 == L && ($2 in want) { n++; if ($3 == want[$2]) s++; else print $2 >> F } END { printf "%d %d", s + 0, n + 0 }' "$D/p.expect" "$D/$road.out")
     s=${same% *}; n=${same#* }
     line="$line $road=$s/$n"
-    [ "$s" = "$n" ] || bad=1
+    this=ok
+    [ "$s" = "$n" ] || this=bad
     # a road that answers must answer every call (the SLJIT road may leave calls out: it says NOCODE for them)
-    [ "$road" = j ] || [ "$n" = "$calls" ] || bad=1
+    [ "$road" = j ] || [ "$n" = "$calls" ] || this=bad
+    [ "$this" = ok ] || bad=1
+    form="$form $road=$this"
 done
+shape "$form$notes"
 nocode=$(grep -c ' NOCODE ' "$D/j.raw")
 refused=$(sed -n 's/^j [0-9]* - REFUSED //p' "$D/j.raw" | head -n 1 | cut -c1-120)
 [ -z "$notes" ] || bad=1
 if [ "$bad" = 0 ]; then
     verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${refused:+ jrefused=$refused}"
-    if [ "${FUZZ_KEEP:-0}" = 0 ]; then
+    if [ "${FUZZ_KEEP:-0}" = 0 ] && [ -z "${FUZZ_GIVEN:-}" ]; then
         mv "$D/verdict" "$OUT/$SEED.verdict" && rm -rf "$D" && mkdir -p "$D" && mv "$OUT/$SEED.verdict" "$D/verdict"
     fi
 else

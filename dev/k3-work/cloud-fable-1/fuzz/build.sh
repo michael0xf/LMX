@@ -1,6 +1,7 @@
 #!/bin/sh
-# build.sh [<out folder>] : builds the two programs of the tool with the kernel's tool and TinyCC.
+# build.sh [<out folder>] : builds the programs of the tool with the kernel's tool and TinyCC.
 #   <out>/gen/lmx   the generator (gen.lm2 with its parts g_*.lm2), a program of its own
+#   <out>/reduce/lmx  the reduction of a find (reduce.lm2 with the same parts)
 #   <out>/jit/lmx   the runner of the sys.translate road (jit.lm2), kernel code built with tests/sljit_emit.lm2 and the package sljit
 # TOOL is the kernel's tool with lmx.c, lmx.lmx and lmx.build beside it (default /home/mtk/k3-tool/lmx, as dev/k3-work/CLOUD.md says).
 # Exit: 0 both built; 2 not.
@@ -27,5 +28,6 @@ one() { # <name> <recipe word> <root line> <extra flags> <files...>
         || { echo "TinyCC refused $name:"; head -n 8 "$OUT/$name/compile.out"; exit 2; }
     echo "built $OUT/$name/lmx"
 }
-one gen program 'Gen\run()' "" "$HERE/gen.lm2" "$HERE/g_state.lm2" "$HERE/g_make.lm2" "$HERE/g_eval.lm2" "$HERE/g_emit.lm2"
+one gen program 'Gen\run()' "" "$HERE/gen.lm2" "$HERE/g_state.lm2" "$HERE/g_make.lm2" "$HERE/g_eval.lm2" "$HERE/g_emit.lm2" "$HERE/g_main.lm2"
+[ ! -f "$HERE/reduce.lm2" ] || one reduce program 'Reduce\run()' "" "$HERE/reduce.lm2" "$HERE/g_state.lm2" "$HERE/g_make.lm2" "$HERE/g_eval.lm2" "$HERE/g_emit.lm2" "$HERE/g_main.lm2"
 one jit packages 'JitRun.run()' "-I$REPO/third_party/sljit/sljit_src" "$HERE/jit.lm2" "$REPO/lmx-dev/kernel-3/tests/sljit_emit.lm2"

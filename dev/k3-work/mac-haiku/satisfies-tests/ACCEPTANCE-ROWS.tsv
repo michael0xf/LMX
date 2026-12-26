@@ -1,0 +1,10 @@
+# rows for tools/lmx_dev/acceptance_cases.tsv, the satisfies tests of six book programs (mac-haiku, 25 December 2026, for mac).
+# The entry is check of the module: exit 0 where run gives the book's expected value by both roads. Today satisfies is not written,
+# so these rows cannot pass until it is.
+# case	test file	entry	expected exit	note
+satisfies_static_s1081_02a	satisfies_static_s1081_02a.lm2	Sat108102a\check	0	satisfies, book s1081/02a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat108102a; satisfies is not written yet
+satisfies_static_s1081_02b	satisfies_static_s1081_02b.lm2	Sat108102b\check	0	satisfies, book s1081/02b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat108102b; satisfies is not written yet
+satisfies_static_s1414_01a	satisfies_static_s1414_01a.lm2	Sat141401a\check	0	satisfies, book s1414/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141401a; satisfies is not written yet
+satisfies_static_s1414_01b	satisfies_static_s1414_01b.lm2	Sat141401b\check	0	satisfies, book s1414/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141401b; satisfies is not written yet
+satisfies_static_s1419_01a	satisfies_static_s1419_01a.lm2	Sat141901a\check	0	satisfies, book s1419/01a: the value of its Probe\run is 1 (STATEMENTS.tsv); module Sat141901a; satisfies is not written yet
+satisfies_static_s1419_01b	satisfies_static_s1419_01b.lm2	Sat141901b\check	0	satisfies, book s1419/01b: the value of its Probe\run is 0 (STATEMENTS.tsv); module Sat141901b; satisfies is not written yet

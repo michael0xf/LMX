@@ -847,7 +847,7 @@ immutable:
                         gnodes[groups] := (cast: (@) guarded_method)
                         gbound[groups] := (cast: (@) 0)
                         gsinks[groups] := (cast: (@) guard_sink)
-                        entry_kind[groups] := 1
+                        entry_kind[groups] := 2
                         groups := groups + 1U
                         continue
                     if: done >= state\reach_count && entry_at < state\entry_count
@@ -999,6 +999,13 @@ immutable:
                                     heading := 1
                                 number := number + 1U
                         # the texts that hold the pointer: a group that needs it (its header gets the formal), and an entry, which makes it from its lexical
+                        # a guard of a covered call takes the graph where its method does
+                        if: entry_kind[holed] = 2
+                            of_guard :size_t 1U
+                            while: of_guard < state\reads_graph_room && heading = 0
+                                if: state\reads_graph[of_guard] != 0 && (cast: (@byte) state\reach[of_guard - 1U]) = (cast: (@byte) gnodes[holed])
+                                    heading := 1
+                                of_guard := of_guard + 1U
                         holding :int heading
                         if: entry_kind[holed] != 0
                             holding := 1

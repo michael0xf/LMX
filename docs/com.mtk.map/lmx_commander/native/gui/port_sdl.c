@@ -23,6 +23,7 @@ typedef struct {
     SDL_Cursor *ew,*ns;
 } NcGui;
 static NcGui ui;
+#include "picture.h"
 
 void nc_gui_family(const char *family) {
     if (family && family[0] && ui.count<64) ui.family[ui.count++]=family;
@@ -69,6 +70,7 @@ int nc_gui_geometry(int *w,int *h,int *px,int *py) {
     return 1;
 }
 void nc_gui_close(void) {
+    nc_collect_picture(1);
     if (ui.window) SDL_StopTextInput(ui.window);
     if (ui.font) nc_font_close(ui.font);
     if (ui.canvas) SDL_DestroySurface(ui.canvas);
@@ -161,6 +163,7 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
+    nc_blit_picture(f);
     nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
@@ -289,6 +292,7 @@ static void nc_repaint(void) {
 #include "../tests/sdl_drive.h"
 #endif
 int nc_gui_event(int wait,char *out,int *x,int *y) {
+    if (nc_collect_picture(0)) return 1201;
     int next=nc_next_text(out);
     if (next) return next;
     SDL_Event e;

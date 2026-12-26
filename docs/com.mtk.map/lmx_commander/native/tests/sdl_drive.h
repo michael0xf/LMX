@@ -26,10 +26,53 @@ static void nc_test_key(SDL_Keycode k,SDL_Keymod m) {
     e.type=SDL_EVENT_KEY_DOWN; e.key.key=k; e.key.mod=m;
     nc_test_assert(SDL_PushEvent(&e),"push key");
 }
+static int nc_test_photos(void) {
+    static int phase=0,index=0;
+    static const char *names[]={"a.bmp","b.gif","c.jpg","d.png","e.webp"};
+    if (phase==0) {
+        nc_test_key(SDLK_DOWN,0); ++phase;
+    } else if (phase==1) {
+        nc_test_key(SDLK_F3,0); ++phase;
+    } else if (phase==2) {
+        if (photo.worker) return 1;
+        const NcFrame *f=ui.frame;
+        nc_test_assert(f->imageX>0 && f->imageWidth<f->cols && nc_picture_ready(),"F3 opposite");
+        nc_test_assert(nc_test_has(names[index]) && nc_test_has("2 x 1"),"image header");
+        int x=(f->imageX+f->imageWidth/4)*ui.cw;
+        int y=(f->imageY+f->imageHeight/2)*ui.ch;
+        unsigned *pixels=ui.canvas->pixels;
+        nc_test_assert((pixels[y*(ui.canvas->pitch/4)+x]&0xffffff00)==0xffff0000,"left pixel");
+        if (++index<5) nc_test_key(SDLK_PAGEDOWN,0);
+        else { nc_test_key(SDLK_F3,0); ++phase; }
+    } else if (phase==3) {
+        nc_test_assert(ui.frame->imageX==0 && ui.frame->imageWidth==ui.cols,"F3 expand");
+        nc_test_key(SDLK_RETURN,0); ++phase;
+    } else if (phase==4) {
+        nc_test_assert(photo.actual && nc_test_has("1:1"),"actual pixels");
+        nc_test_key(SDLK_PAGEDOWN,0); ++phase;
+    } else if (phase==5) {
+        if (photo.worker) return 1;
+        nc_test_assert(nc_test_has("Invalid or unsupported image"),"damaged file");
+        nc_test_key(SDLK_PAGEUP,0); ++phase;
+    } else if (phase==6) {
+        if (photo.worker) return 1;
+        nc_test_assert(nc_picture_ready() && nc_test_has("2 x 1"),"recovery");
+        nc_test_key(SDLK_ESCAPE,0); ++phase;
+    } else if (phase==7) {
+        nc_test_assert(ui.frame->imageX>0,"back to opposite");
+        nc_test_key(SDLK_ESCAPE,0); ++phase;
+    } else if (phase==8) {
+        nc_test_assert(!nc_picture_active() && !ui.frame->imageWidth,"closed");
+        nc_test_key(SDLK_HOME,0); ++phase;
+        puts("PASS SDL F3 BMP GIF JPEG PNG WebP, expand, 1:1, invalid file and recovery");
+    } else return 0;
+    return 1;
+}
 static void nc_test_drive(void) {
     static int step,turns;
     if (++turns>500) nc_test_assert(0,"event loop did not make progress");
     if (SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) return;
+    if (nc_test_photos()) return;
     SDL_Event e={0};
     switch (++step) {
     case 1:

@@ -28,6 +28,23 @@ CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
 Она создаёт приложение подсистемы Windows. Для его запуска рядом с
 `lmx_commander.exe` и `lmx_commander.lmx` нужны `SDL3.dll` и `ncfont.dll`.
 
+## Сборка на Linux
+
+Установите [пакеты для своей оконной системы](SDL.md#linux). Задайте
+`N`, `G` и `OUT` как выше. Для сеанса только с X11 можно передать
+`NC_SDL_WAYLAND=OFF` первой команде.
+
+```sh
+sh "$G/build_sdl.sh" "$OUT"
+sh "$G/build_font_linux.sh" "$OUT"
+CC=tcc NC_SDL=1 sh "$N/build.sh" "$TOOL" "$OUT"
+"$OUT/lmx_commander"
+```
+
+Библиотеки ищутся в каталоге программы независимо от текущего каталога.
+Для проверки на машине без дисплея соберите SDL3 с `NC_SDL_HEADLESS=1`,
+затем запустите проверку из последнего раздела.
+
 ## Управление
 
 Окно использует [документ рабочего места](../../layout.lmx), прежние меню,

@@ -1,0 +1,156 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Invitations never replace peer authentication. The owner binds one
+# authenticated identity to one document, never to the parent or a sibling.
+MixDocuments:
+    import: @MapTypes
+    import: @MixData
+    import: @MixDirectory
+    title:
+        value :@char
+        return: int
+        valid:
+            if: value = 0 || value[0] = 0 || c.strlen(value) > 96U
+                return: 0
+            i :int 0
+            visible :int 0
+            while: value[i] != 0
+                b :int value[i] & 255
+                if: b < 32 || b = 127
+                    return: 0
+                if: b > 32
+                    visible := 1
+                i += 1
+            return: visible
+    view:
+        doc :@Doc
+        peer :@char
+        return: @c.cJSON
+        snapshot:
+            out :@c.cJSON MixStore.book\snapshot(doc)
+            if: out = 0
+                return: 0
+            if: doc\textPages
+                title :@char MixWire.string\read((cast: (@c.cJSON) doc\collaboration) "title")
+                if: title != 0
+                    c.cJSON_AddStringToObject(out "title" title)
+                return: out
+            cells :@c.cJSON MixWire.field\get(out "cells")
+            row :@c.cJSON cells\child
+            i :int 0
+            while: row != 0
+                if: c.cJSON_IsObject(row)
+                    item :@Value MixStore.slot\read(doc i)
+                    child :@Doc (cast: (@Doc) item\child)
+                    if: child != 0 && child\textPages
+                        label :@char MixWire.string\read((cast: (@c.cJSON) child\collaboration) "title")
+                        if: label != 0
+                            mask :int MixAccess.ticket\mask(child peer)
+                            c.cJSON_AddNumberToObject(row "mask" mask)
+                            if: mask & 1
+                                c.cJSON_AddStringToObject(row "title" label)
+                row := row\next
+                i += 1
+            return: out
+    member:
+        doc :@Doc
+        people :@c.cJSON
+        name :@char
+        since :int
+        add:
+            if: name = 0 || name[0] = 0
+                return
+            rights :int MixAccess.ticket\mask(doc name)
+            if: rights = 0
+                return
+            prev :@c.cJSON people\child
+            while: prev != 0
+                if: c.strcmp(name MixWire.string\read(prev "name")) = 0
+                    return
+                prev := prev\next
+            online :int MixReaders.panel\open(doc name since)
+            reader :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\readers) name)
+            if: MixWire.number\read(reader "seen" 0) > since
+                online := 1
+            row :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(row "name" name)
+            c.cJSON_AddNumberToObject(row "mask" rights)
+            c.cJSON_AddBoolToObject(row "online" online)
+            c.cJSON_AddItemToArray(people row)
+    members:
+        doc :@Doc
+        peer :@char
+        return: @c.cJSON
+        list:
+            mask :int MixAccess.ticket\mask(doc peer)
+            since :int MixPresence.clock\now() - MixPresence.clock\ttl()
+            out :@c.cJSON MixReader.reply\make(doc\revision)
+            c.cJSON_AddNumberToObject(out "mask" mask)
+            people :@c.cJSON c.cJSON_AddArrayToObject(out "people")
+            member\add(doc people peer since)
+            if: mask = 15
+                roles :@c.cJSON MixWire.field\get((cast: (@c.cJSON) doc\collaboration) "roles")
+                if: roles != 0
+                    entry :@c.cJSON roles\child
+                    while: entry != 0
+                        member\add(doc people entry\string since)
+                        entry := entry\next
+                server :@Service @(MixDirectory.Service)
+                assigned :@Link server\peers
+                while: assigned != 0
+                    member\add(doc people assigned\name since)
+                    assigned := (cast: (@Link) assigned\next)
+            h :@Handle MixData\State\handles
+            while: h != 0
+                if: MixPresence.active\test(doc h since)
+                    member\add(doc people h\peer since)
+                h := h\older
+            readers :@c.cJSON (cast: (@c.cJSON) doc\readers)
+            if: readers != 0
+                r :@c.cJSON readers\child
+                while: r != 0
+                    if: MixWire.number\read(r "seen" 0) > since
+                        member\add(doc people r\string since)
+                    r := r\next
+            return: out
+    change:
+        doc :@Doc
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            meta :@c.cJSON MixPresence.document\meta(doc)
+            if: c.strcmp(op "rename") = 0
+                label :@char MixWire.string\read(args "title")
+                if: title\valid(label) = 0
+                    return: MixWire.error\make("badTitle" doc\revision)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(meta "title")
+                if: c.cJSON_AddStringToObject(meta "title" label) = 0
+                    c._Exit(6)
+                return: MixReader.reply\make(doc\revision)
+            code :@char MixWire.string\read(args "code")
+            if: code = 0 || c.strlen(code) != 24U || c.strspn(code "0123456789abcdef") != 24U
+                return: MixWire.error\make("badInvite" 0)
+            now :int MixJournal\State\stamp
+            if: c.strcmp(op "invite") = 0
+                wanted :@char MixWire.string\read(args "role")
+                if: MixAccess.level\mask(wanted) <= 0
+                    return: MixWire.error\make("badRole" doc\revision)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(meta "invitation")
+                token :@c.cJSON c.cJSON_AddObjectToObject(meta "invitation")
+                if: token = 0 || c.cJSON_AddStringToObject(token "code" code) = 0 || c.cJSON_AddStringToObject(token "role" wanted) = 0 || c.cJSON_AddNumberToObject(token "issued" now) = 0
+                    c._Exit(6)
+                return: MixReader.reply\make(doc\revision)
+            stored :@c.cJSON MixWire.field\get(meta "invitation")
+            approved :@char MixWire.string\read(stored "code")
+            issued :int MixWire.number\read(stored "issued" 0)
+            if: approved = 0 || issued <= 0 || now < issued || now - issued >= 600 || c.strcmp(approved code) != 0 || MixAccess.initial\mask(peer) = 15
+                return: MixWire.error\make("badInvite" 0)
+            grant :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(grant "subject" peer)
+            c.cJSON_AddStringToObject(grant "role" MixWire.string\read(stored "role"))
+            answer :@c.cJSON MixAccess.assign\set(doc grant)
+            c.cJSON_Delete(grant)
+            return: answer

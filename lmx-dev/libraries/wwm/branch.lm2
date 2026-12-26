@@ -129,6 +129,10 @@ MixBranch:
             else:
                 cells :@c.cJSON MixWire.field\get(args "cells")
                 profile :@c.cJSON MixWire.field\get(args "profile")
+                label :@char MixWire.string\read(args "title")
+                if: MixWire.field\get(args "title") != 0
+                    if: profile = 0 || MixDocuments.title\valid(label) = 0
+                        return: MixWire.error\make("badTitle" 0)
                 if: profile != 0
                     if: cells != 0
                         return: MixWire.error\make("badProfile" 0)
@@ -146,6 +150,10 @@ MixBranch:
                 problem :@char MixStore.edit\replace(doc 0 0 0 cells)
                 if: profile != 0
                     c.cJSON_Delete(cells)
+                    if: label != 0
+                        meta :@c.cJSON MixPresence.document\meta(doc)
+                        if: c.cJSON_AddStringToObject(meta "title" label) = 0 || c.cJSON_AddBoolToObject(meta "privateDocument" 1) = 0
+                            return: MixWire.error\make("ownerFailure" 0)
                     doc\textPages := MixWire.number\read(args "pageBytes" 1024)
                     if: c.strcmp(c.cJSON_GetStringValue(profile) "text") = 0
                         doc\textPages := 32768

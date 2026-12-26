@@ -1,0 +1,36 @@
+# fable_pc's mends of 26 December, applied by assemble.py over the items: links that the book got later, items that were missing, moves, contract places
+G = "[Грамматика](../html/LMX_grammar.ru.md#%s)"; S = "[Семантика](../html/LMX_semantics.ru.md#%s)"
+def book(a, line):
+    items[a], n = re.subn(r"(?m)^\*\*В книге\.\*\*.*$", lambda m: "**В книге.** " + line, items[a]); assert n == 1, a
+def new(a, title, rule, day, line, after=None, section=None, key=None):
+    items[a] = '<a id="%s"></a>\n### %s\n\n**Правило.** %s\n**С какого дня.** %s.\n**В книге.** %s\n' % (a, title, rule, day, line)
+def move(a, to):
+    for n in order: order[n] = [x for x in order[n] if x != a]
+    for k in added: added[k] = [x for x in added[k] if x != a]
+    added[to].append(a)
+new("native-code-does-not-call-the-interpreter", "Скомпилированный код интерпретатор не вызывает", "Интерпретатор вызывает нативные методы, а нативный код интерпретатор не вызывает: тот — отдельный актор, и скомпилированная часть о нём не знает. Поэтому нативный вызов метода без машинного кода отвергается словами: нужны `sys.compile` и `endturn`, или Thread исполняется интерпретатором.", "18 декабря 2026 года", "Нет.\n**В договоре.** docs/spec/LMX_semantics.en.md:103.")
+added["native"].insert(added["native"].index("mode-is-chosen-at-endturn") + 1, "native-code-does-not-call-the-interpreter")
+new("grouper-unwraps-only-single-atoms", "Группировщик разворачивает только одиночные атомы", "Группа — не выражение и никогда не растворяется: обёртки из одного элемента снимаются, пока не появится атом, пустая группа или группа из нескольких полей.", "24 декабря 2026 года", S % "primitive-graph-values" + ".")
+added["expressions"].append("grouper-unwraps-only-single-atoms")
+new("unsuffixed-number-is-exact", "Число без суффикса получает по одной таблице тип, хранящий его значение точно, и операции над такими числами точны", "`0.1 + 0.2` — это 0.3, а не сумма `double` из C.", "17 и 20 декабря 2026 года", S % "primitive-graph-values" + ".")
+added["numbers"].append("unsuffixed-number-is-exact")
+x = items["builder-computes-static-addresses"]
+items["builder-computes-static-addresses"] = x.replace("при статических шагах и одном разрешении имён", "при четырёх условиях").replace("Цели, объявленные позже, доделываются в конце постройки.", "Только статические шаги; одно разрешение имён; цели, объявленные позже, доделываются в конце постройки; результат — обычная запись указателя.")
+for a in ("overflow-keeps-low-bits", "number-keeps-its-typed-spelling", "pointer-and-number-go-by-the-conversion-table"):
+    move(a, "numbers")
+move("waiting-wakes-where-it-pays", "actors")
+book("c-expressions-are-a-subset", "Нет.")
+items["until-else-neighbours"] = items["until-else-neighbours"].replace(" — для `until`; для `else` — нет.", ".")
+items["file-name-is-the-structure-name"] = items["file-name-is-the-structure-name"].replace("; о файлах пакета отдельной фразы нет.", ".")
+for a, anchor in (("return-in-a-supplied-body", "branches"), ("writing-into-the-graph", "frame-and-graph-assignment"), ("frame-structures-are-temporary", "frame-and-graph-assignment"),
+                  ("unused-initial-value-is-not-called", "computed-field-address"), ("default-is-computed-in-the-callee-frame", "computed-field-address"),
+                  ("graph-mutations-are-not-forbidden", "frame-and-graph-assignment"), ("common-type-comes-from-a-table", "operand-receiver"), ("test-takes-any-code", "test-receiver-contract"),
+                  ("free-name-requirements-only-when-provable", "binding-chain"), ("case-reaches-direct-children-only", "choose-type-branch")):
+    book(a, S % anchor + ".")
+for a in ("dot-is-the-first-step-into-a-package", "file-name-is-the-structure-name", "import-star-follows-a-package", "package-names-are-lower-case"):
+    book(a, G % "field-paths-and-updates" + ".")
+# the items of the kernel's construction: their place is the contract
+for a, where in (("graph-tool-repeats-a-graph-whole", "нет"), ("graph-tool-serves-the-kernel-start", "нет"), ("kernel-imprint-is-the-minimal-part", "нет"), ("imprint-is-the-same-generated-c", "нет"),
+                 ("l1-grammar-is-lmx", "нет"), ("mail-is-the-only-synchronisation", "docs/spec/CORE.md:731"), ("kernel-is-split-into-actors", "docs/spec/CORE.md:152"),
+                 ("r0-is-an-actor-like-any", "docs/spec/CORE.md:66"), ("review-principles", "нет")):
+    items[a] = items[a].rstrip() + "\n**В договоре.** %s.\n" % where.rstrip(".")

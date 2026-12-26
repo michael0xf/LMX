@@ -70,6 +70,7 @@ order[12].remove("conversion-table"); order[4].append("conversion-table")
 items["doors-to-other-languages"] = '<a id="doors-and-dotted-atoms"></a>\n' + items["doors-to-other-languages"].rstrip() + "\nТочка внутри имени не делает его путём: `c.sqrt` — один атом. О шаге через точку в пакет — [отдельный пункт](#dot-is-the-first-step-into-a-package).\n"
 order[3].remove("doors-and-dotted-atoms"); del items["doors-and-dotted-atoms"]
 items["no-order-beyond-c"] = items["no-order-beyond-c"].rstrip() + "\nО группировке и присваивании — [раздел «Выражения и присваивание»](#expressions).\n"
+exec((d / "mends.py").read_text(encoding="utf-8"))
 heads = [("Запись и парсер", 1, "grammar"), ("Выражения и присваивание", None, "expressions"), ("Граф и его построитель", 2, "graph"), ("Имена", 3, "names"),
          ("Типы и преобразования", 4, "types"), ("Указатели и Model", 5, "pointers"), ("Управление: циклы, переходы, метки, `until` и `else`, `retry`, `yield`", 6, "control"),
          ("Вызовы и ресиверы", 7, "calls"), ("Кадр и граф; `copy`, `merge`, `import`, `include`", 8, "composition"), ("Акторы, Thread, Message", 9, "actors"),
@@ -101,6 +102,8 @@ amap += ["", "## Слитые записи и пункты", ""] + ["- `%s` → 
 amap += ["", "## Переименованные якоря", ""] + ["- `%s` → `%s`" % x for x in foot["renamed"]]
 amap += ["", "## Строки finder, правило которых уже в пункте", ""] + ["- строка %d (`%s`) → `%s`" % (r, F[r - 1].split("\t")[0], a) for r, a in sorted(MAP.items())]
 amap += ["", "## Без цели", ""] + ["- `%s` — %s" % x for x in foot["gone"]] + ["- строка %d — %s" % x for x in sorted(NO_TARGET.items())]
+amap += ["", "## Записи q/ и девять последних строк speed", "", "- файлы `LMX_blog/q/` → `dev/k3-work/finder/Q-FILES-20261226.tsv`", "- строки 123, 127, 129, 150, 151, 152, 162, 169, 177 → `dev/k3-work/finder/speed-found-part5.tsv`: 123, 127, 162 — в книге; 129, 150, 169 — книга позже, пункта нет; 152 — не слова автора; 151, 177 — без пункта (названия отменённых видов оператора; `end:` покрыт пунктом `parser-does-not-wait-for-block-ends`)"]
+amap += ["", "## Пункты, чья ссылка ведёт в верный раздел, но имя якоря о правиле не говорит", "", "`round-short-and-block-forms-are-interchangeable` (assignment-inside-expression), `number-of-axes-is-bounded` (lmx-link)"]
 (d / "WHOLE.md").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
 (d / "LINKMAP.md").write_text("\n".join(amap) + "\n", encoding="utf-8", newline="\n")
 ids = re.findall(r'<a id="([^"]+)"', "\n".join(out))

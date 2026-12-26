@@ -45,6 +45,7 @@
 | `2026-12-24-questions-only-through-fable.md` | AGENT_RULES.md |
 | `2026-12-19-structure-assignment-is-group-assignment.md` | AGENTS.md |
 | `2026-12-12-types-primitives-arrays-pointers.md` | без цели: поручение или план своего дня |
+| `q/imprint-graph-and-squares-20261221.md` | AGENTS.md |
 
 ## Слитые записи и пункты
 
@@ -179,3 +180,12 @@
 - строка 30 — порядок работ
 - строка 50 — поручение написать тест
 - строка 118 — заменено решением от 26 декабря о таблице имён (names-lie-with-the-graph)
+
+## Записи q/ и девять последних строк speed
+
+- файлы `LMX_blog/q/` → `dev/k3-work/finder/Q-FILES-20261226.tsv`
+- строки 123, 127, 129, 150, 151, 152, 162, 169, 177 → `dev/k3-work/finder/speed-found-part5.tsv`: 123, 127, 162 — в книге; 129, 150, 169 — книга позже, пункта нет; 152 — не слова автора; 151, 177 — без пункта (названия отменённых видов оператора; `end:` покрыт пунктом `parser-does-not-wait-for-block-ends`)
+
+## Пункты, чья ссылка ведёт в верный раздел, но имя якоря о правиле не говорит
+
+`round-short-and-block-forms-are-interchangeable` (assignment-inside-expression), `number-of-axes-is-bounded` (lmx-link)

@@ -16,7 +16,7 @@ The contract: `dev/k3-actors/fable/CALL-THROUGH-A-FIELD-20261225.md`. For kernel
 
 Order of the work: (1) the place is read; (2) it is stored into; (3) the call by path, `:@S` and bare `@` with a written method; (4) through a pointer; (5) the interpreter's same four; (6) the words of what stays refused. Still to be written as rows: an input left out while the holder has a field of the same name, `f :@ 0`, two instances, merge with the target outside and inside. Open, not guessed: named actuals through a bare `@`.
 
-## What the place must hold (tried 25 December, 21:58)
+## What the place must hold (tried 25 December, about 21:53)
 
 Trial: `Builder\arena_structure_at_to_int\aimed` taught to take the path of a method for a bare `@` (`open/builder-bare-method.patch`, over 218; not for the kernel yet). The field becomes one record, and the walk's ordinary read and store of a pointer place serve it at once: `h :@ Box\held` is translated, `Box\held := k` too.
 
@@ -26,3 +26,14 @@ In the interpreter both kinds are known already: a place of a named signature ho
 
 Proposed (mine, not ruled): the translator writes, at the start of the program, one line for each such field whose written method has machine code: the place takes the function's address (the entry of the method where it has hidden formals), before any code of the program runs. Then a read is one load, nothing is looked up at a call, a stored address and a written one are the same kind, and a program without such fields pays nothing. A method without machine code keeps its node, and only the interpreter calls it. `sys.toLmx` must then print a machine address back as the path that was written: by the table of rows, which holds address and name.
 The other way, turning a node into code at every call, costs a search at every call: against the author's word on cheap checks.
+
+## Ruled by fable_pc (25 December, about 22:00), with my two remarks
+
+1. The place holds the machine entry, before any store. It is completed by the BUILD, not by lines of the translator at the start: then a text read later by `sys.fromLmx` has it too, and the graph is written once. A method without machine code keeps its node.
+   *Mine, by reading:* the machine code of a method is known by the arena's table `native`, `{row N}` (interpreter.lm2, `coded`). So the completion belongs where those rows are laid, after the graph is built. The tool lays none for a program that it translates, so there the walk still meets the node with its written path. To be looked at: what an own start (kernel 216 on) lays of that table.
+2. A compiled call through a place asks first what the word is: a node is never jumped into. It goes to the interpreter by the existing bridge, or is refused by words.
+   *Mine:* «inside the range of the rows' addresses» may only be the quick YES. Outside of it stand machine addresses too: `c.dlsym`, code made while the program runs, a function of C. So: inside, two comparisons, call; outside, ask the arena whether it holds that address: a node goes to the interpreter, anything else is called. The search is paid only by those.
+3. `sys.toLmx` prints the entry back as the written path by the table of rows. merge with the target inside the model: words (0 of 140 in Mix).
+4. Named actuals through a bare `@`: the names of the WRITTEN method select positions, on both roads.
+
+Rows to add: the field printed by `sys.toLmx` and built again to an equal graph; `Box\held = k` before any store; a method read from text at run, stored, called by compiled code; the field in a text read by `sys.fromLmx`; an address of `c.dlsym` stored and called; two named actuals in the other order, and the same after a method with other names is stored. To be measured: a call through a place in a loop, with the test and without.

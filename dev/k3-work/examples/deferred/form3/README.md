@@ -7,3 +7,7 @@ Astra s1242/05a, 05b, 06a, 06b, the iterator of 7.7.1 (demo 12, position 3 -> 12
 A held declaration that a method runs declares its place in that method's frame (its value computed where it is written); a second run writes the same place; the pieces the method runs see it (the body of 7.7.1); `parent` of the held declaration is the Structure where it is written; `step :@` takes a held declaration as `@: step` does. `interpreter_deferred.lm2` asks all seven programs of this folder: 2, 1, 4, 1, 123, 12, 1. Checked on macOS: generations 2 and 3 equal, the case and 72 rows of the interpreter and the pieces pass. Linux not run.
 
 The translator (way A) is not written yet; its rows are `ACCEPTANCE-ROWS.tsv`.
+
+## The translator, step 1: `apply_a.py`, over 219 (7c4fa9e4ae)
+
+`step :@` is the input `@: step` declares and takes a held declaration, when it is called too. With it the translator gives the iterator of 7.7.1 123, `06a` 4, `06b` 1, the twin 1 (rows `ACCEPTANCE-ROWS-POINTER.tsv`); 77 rows pass, generations equal, macOS. Still refused: `parent(step)` of a held declaration (`05a`, `05b`), and a receiver that reads the declared name (the recursion, the refusal of condition 3): that is the variant of the method, not written. The iterator keeps `item` in the frame of the method that writes the call, not of the receiver (condition 5): the answers are the same, the place is mended with the variant.

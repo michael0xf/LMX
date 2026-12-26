@@ -30,3 +30,9 @@ Next: the PLACES of the occurrence, read through p and handed as the hidden actu
 A method behind a pointer that uses fields of its Structure gets those of the OCCURRENCE: the group of the method is read through the pointer by the Model's indices, its owner is its parent (`\parent`, as many as the groups between), the field is that owner's cell by the Model's index; its address is the hidden actual. So after merge it is the copy's data, and after `copy` the original's, by fable_pc's ruling. view_call_own 8 (was words), view_own_store 87, _deep 135, _nested 16, _handed 6.
 By words still: a leading `\`; a method of the Structure that calls another one; a place above the Structure; a place with `context:`; an Array or another place that is not one record; a pointer that is no single name.
 Two occurrences of one Model: view_own_copy 15. A copy made by the kernel's own GraphTransfer (another arena, its field set to 7) and the prototype (5) are given to one method: 9 and 7, and a store through the copy leaves the prototype as it was. Not tried: `copy` and `merge` as the language writes them, which come with 221.
+
+## Proof RP37 (26 December, 03:18), macOS over 220 with nested-rows and field-call
+
+Generations equal; 156 of 156: the 18 rows of this part, the 24 of field-call, 114 neighbours. The kernel's own C differs from plain 220's in 26 lines, those of field-call.
+
+After it one fault was found and mended: an input that the call leaves out was read in the MODEL's place, so a copy with another value in it answered the prototype's. It is read in the occurrence now (view_left_out 38, view_left_copy 19; one step, not in RP37). An Array left out behind a pointer: words.

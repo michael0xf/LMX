@@ -414,3 +414,29 @@ edit('walk.lm2',[('''                        if: passed != 0U && LowerOut\\text_
                             index := index + 1U
                             continue
                         # A PLACE DECLARED WITH `context:` above the callee''')])
+# an input that a call behind a pointer leaves out reads its place in the OCCURRENCE, as the other places of the method do, never the Model's
+edit('walk.lm2',[('''                            if: formal_array = 0
+                                graph_part := Walk\\state_slot_text_to_int\\graph_input(state slot text)
+''','''                            behind_pointer :int (cast: (int) (slot != 0 && slot = state\\view_frame))
+                            if: behind_pointer != 0 && formal_array != 0
+                                state\\wanted := formal_name
+                                return: Walk\\state_form_to_int\\note(state "a call behind a pointer that leaves out an Array" 0)
+                            if: formal_array = 0
+                                if: behind_pointer = 0
+                                    graph_part := Walk\\state_slot_text_to_int\\graph_input(state slot text)
+                                if: behind_pointer != 0
+                                    # whether the input is a place of the graph is asked as for any call; the text is the occurrence's own
+                                    asked_text :@LowerText LowerOut\\to_ref_text\\new()
+                                    if: asked_text = 0
+                                        return: 2
+                                    graph_part := Walk\\state_slot_text_to_int\\graph_input(state slot asked_text)
+                                    LowerOut\\text_to_int\\release(asked_text)
+                                    if: graph_part = 0
+                                        state\\callee := saved
+                                        state\\want_name := formal_name
+                                        state\\want_cell := formal_cell
+                                        state\\want_holder := group
+                                        graph_part := Walk\\state_above_context_text_to_int\\occurrence_place(state group 0 text)
+                                        if: graph_part = 0 && LowerOut\\text_char_to_int\\put(text '@') != 0
+                                            return: 2
+''')])

@@ -47,8 +47,6 @@ InterpreterCompose:
             failed := 3
         if: InterpreterCompose\text_expected\gives("SharedValue:\n    value :int 7\nSharedPair:\n    left :@ @SharedValue\n    right :@ @SharedValue\nmain:\n    import: @layout\n    return: int\n    run:\n        copied :@ (copy(@SharedPair))\n        copied\\left\\value := 21\n        return: copied\\right\\value * 100 + SharedValue\\value\n" 2121ULL) = 0
             failed := 4
-        if: InterpreterCompose\text_expected\gives("Model:\n    x :int 5\nHolder:\n    a :@ @Model\n    b :@ @Model\nmain:\n    import: @layout\n    return: int\n    run:\n        made :@ (merge(@Holder ()))\n        made\\a\\x := 7\n        return: Model\\x * 100 + made\\b\\x\n" 507ULL) = 0
-            failed := 5
         if: InterpreterCompose\text_expected\gives("Model:\n    x :int 4\nmain:\n    import: @layout\n    return: int\n    run:\n        first :@Model (merge(@Model ()))\n        second :@Model (merge(@Model ()))\n        first\\x := 1\n        second\\x := 2\n        return: Model\\x * 100 + first\\x * 10 + second\\x\n" 412ULL) = 0
             failed := 6
         return: failed

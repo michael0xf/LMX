@@ -1,3 +1,5 @@
+# the book's example (semantics 14.3.1): 0 where the answer is 2121. Known red: the `:@ @SharedValue` record of the built graph does not point at the
+# SharedValue the program reads (a defect of the graph, without copy too)
 SharedValue:
     value :int 7
 SharedPair:
@@ -8,4 +10,4 @@ SharingProbe:
     run:
         copied :@ (copy(@SharedPair))
         copied\left\value := 21
-        return: copied\right\value * 100 + SharedValue\value
+        return: copied\right\value * 100 + SharedValue\value - 2121

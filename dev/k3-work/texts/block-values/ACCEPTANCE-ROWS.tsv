@@ -9,3 +9,5 @@ block_signs	block_signs.lm2	BlockSigns\run	97	a minus and a character
 block_folded	block_folded.lm2	BlockFolded\run	17	a value that the Builder computes
 block_address	block_address.lm2	BlockAddress\run	59	`@(Box\b)` and a store through it
 interpreter_block_values	interpreter_block_values.lm2	InterpreterBlockValues\run	0	eight programs of the same, in the interpreter
+block_long	block_long.lm2	BlockLong\run	27	a long number in a block, and a store over it
+block_text	block_text.lm2	BlockTextCheck\run	0	the saved text of a block and of 18446744073709551616.0 in a block, in code and in a comparison: printed, read back, the same; copied to another arena too

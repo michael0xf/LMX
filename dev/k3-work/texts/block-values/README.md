@@ -17,3 +17,12 @@
 ## Asked by a kernel of one step
 Ten programs compiled and eight in the interpreter, all right.
 A local variable of a Structure's own TYPE (`one :Box`) is refused by the language itself (LMX_semantics :408), so «a local Structure» is the pointer row.
+
+## What the generations caught (RP46: 3 and 4 differed in one line of the saved text)
+A number kept as its spelling (`18446744073709551616.0`, types.lm2:1373) is a record of the pointer family, and the first form of the Writer's line wrote it as an address. Now a spelling is never taken for one; row block_text asks it by intent. The same row showed that such a number in a block had stayed a spelling, so a store into it would have been lost again: numbers go through the one maker of a declared value (`arena_slots_count_type\value`), strings and 0 at a pointer through Admission, for that maker reads a string at a pointer as a number.
+
+## An Array in a block, `[3]int: a := [1 2 3]`
+Asked on this part and on plain 221: read, element by a path, store, behind a pointer: refused by words everywhere, no number in silence.
+
+The kernel's own C changes: places of its own blocks get the TYPE of their block (`size_t lm_d3 = 0U` for `int lm_d3 = 0`).
+Generations equal (RP48, C 8f480e0463d31bef). The whole table runs.

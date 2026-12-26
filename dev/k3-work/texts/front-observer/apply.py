@@ -408,12 +408,12 @@ edit('walk.lm2',[(r'''                            return: Walk\state_owner_text_
                         if: Records\value\type_of(held_value) = Types\arena_to_ref_lmx\pointer(arena)
                             return: LowerOut\text_char_to_int\put(text '0') * 2
                         source_text :@KernelLmx'''),
-(r'''                    if: length(pair) = 2U
-                        names_seen :int''',r'''                    if: length(pair) = 2U
-                        right_side :@byte (cast: (@byte) ((cast: (@@) pair\storage))[1])
+(r'''                        if: side_field = Printer\field\literal || side_field = Printer\field\record
+''',r'''                        right_side :@byte (cast: (@byte) ((cast: (@@) pair\storage))[1])
                         if: right_side != 0 && Records\value\type_of(right_side) = Types\arena_to_ref_lmx\pointer(arena)
                             return: LowerOut\text_char_to_int\put(text '0') * 2
-                        names_seen :int''')])
+                        if: side_field = Printer\field\literal || side_field = Printer\field\record
+''')])
 
 # a block of one line, `@:` over `first := @remember` alone, is headed by the `@`: a run of `@` ends where the one cell under it is an assignment. Every reader of such a run (seven)
 import re

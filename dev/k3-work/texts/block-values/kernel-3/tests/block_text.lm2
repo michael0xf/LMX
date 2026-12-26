@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# THE SAVED TEXT OF A BLOCK OF DATA AND OF A LONG NUMBER: the values of `double: d := 1` are records of the block's TYPE and are written by it; a number kept as its spelling (`18446744073709551616.0`, in a
+# block, in the code of a method and in a comparison) is written as spelled, never as an address; read back it prints the same
+BlockTextCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Long:\n    big :ldouble 18446744073709551616.0\n    double: d := 1, e := 18446744073709551616.0\n    size_t: n := 5\n    int: a := -5, b := 7\n    @char: s := \"ab\"\n    far:\n        return: int\n        it:\n            x :ldouble 2.0\n            y :ldouble 0.0\n            y := 18446744073709551616.0\n            if: x >= 18446744073709551616.0\n                return: 1\n            return: 0\n"
+        expected :@char "Long:\n    big :ldouble 1.8446744073709552e+19L\n    double: d := 1.0 e := 1.8446744073709552e+19\n    size_t: n := 5U\n    int: a := -5 b := 7\n    @char(s := \"ab\")\n    far: return(int) it(\n        x :ldouble 2.0L,\n        y :ldouble 0.0L,\n        y := 18446744073709551616.0,\n        if: x >= 18446744073709551616.0 (return(1)),\n        return: 0\n    )"
+        one :@KernelLmx BlockTextCheck\arena_source\built(arena source)
+        if: one = 0
+            return: 2
+        printed :@KernelLmx Writer\arena_structure\text(arena one)
+        if: printed = 0
+            return: 3
+        copied :@char (cast: (@char) Memory\count_size\allocate(length(printed) + 1U 1U))
+        if: copied = 0
+            return: 4
+        Memory\destination_source_count\copy(copied (cast: (@char) printed\storage) length(printed))
+        copied[length(printed)] := '\0'
+        if: Memory\text\measure(expected) != length(printed) || Memory\left_right_count\compare(copied expected length(printed)) != 0
+            Platform\text\line("the printed graph is not the expected one")
+            Platform\text\line(copied)
+            return: 5
+        two :@KernelLmx BlockTextCheck\arena_source\built(arena copied)
+        if: two = 0
+            return: 6
+        again :@KernelLmx Writer\arena_structure\text(arena two)
+        if: again = 0 || length(again) != length(printed) || Memory\left_right_count\compare((cast: (@char) again\storage) (cast: (@char) printed\storage) length(printed)) != 0
+            return: 7
+        # the graph copied into another arena of the same roots and the first one released: the values go with it, nothing hangs
+        canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+        source_arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        other :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: source_arena = 0 || other = 0
+            return: 8
+        three :@KernelLmx BlockTextCheck\arena_source\built(source_arena copied)
+        if: three = 0
+            return: 9
+        carried :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(source_arena other three 0)
+        if: carried = 0
+            return: 10
+        Arena\arena\release(source_arena)
+        kept :@KernelLmx Writer\arena_structure\text(other carried)
+        if: kept = 0 || length(kept) != length(printed) || Memory\left_right_count\compare((cast: (@char) kept\storage) (cast: (@char) printed\storage) length(printed)) != 0
+            Platform\text\line("the copy differs")
+            return: 11
+        Arena\arena\release(other)
+        Arena\arena\release(arena)
+        return: 0
+    arena_source:
+        arena :@KernelArena
+        source :@char
+        return: @KernelLmx
+        built:
+            document :@P0Document Reader\arena_source_count\read(arena source Memory\text\measure(source))
+            if: document = 0 || document\code != 0
+                return: 0
+            if: Builder\arena_root\graph(arena document\root) != 0
+                return: 0
+            return: document\root
+end: BlockTextCheck

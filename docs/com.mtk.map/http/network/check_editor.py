@@ -12,6 +12,7 @@ from machine_console import Terminal, ENTER
 
 TREE, ESC, DOWN = '\033n', '\033', '\033[B'
 F2, F4, F5, END = '\033OQ', '\033OS', '\033[15~', '\033[F'
+F10 = '\033[21~'
 
 
 def press(term, keys, expected):
@@ -28,6 +29,7 @@ def editor(exe, tree, port, token, direct=False):
         (root / 'Left/start.txt').touch()
         t = Terminal(exe, root, LMX_WWM_LOCAL='1', LMX_TREE_CLIENT=commander_client(tree),
                      LMX_TREE_TOKEN=token, LMX_TREE_PORT=str(port), LMX_TREE_IP='127.0.0.1')
+        complete = False
         try:
             t.wait('start.txt', timeout=45)
             press(t, TREE, '0   [desk]')
@@ -37,10 +39,16 @@ def editor(exe, tree, port, token, direct=False):
             frame = press(t, F4, 'Edit Mix')
             assert 'a :int 1' in frame and 'b :int 2' in frame and 'pageBytes' not in frame
             yield t
+            complete = True
         finally:
             try:
                 process = t.console if WINDOWS else t.app
-                if process.poll() is None:
+                if complete:
+                    # close() sends one F10. Exercise it both directly from
+                    # a clean editor and immediately after a standalone Esc.
+                    if not direct:
+                        t.send(ESC)
+                elif process.poll() is None:
                     # Also release a failed test while its draft is still open.
                     t.send(ESC)
                     t.read_output(.2)
@@ -84,6 +92,8 @@ def check(exe, tree):
             assert latest['revision'] == 2 and latest['cells'] == ['a :int 18', 'b :int 29'], latest
             press(a, F2, 'Draft kept')
             assert 'b :int 27' in press(a, F5, 'Overlapping')
+            press(a, F10, 'Discard draft?   Y Quit')
+            assert 'b :int 27' in press(a, ESC, 'Overlapping')
             press(a, ESC, 'Discard draft?')
             press(a, 'y', 'Draft closed')
             press(b, ESC, 'F4 Edit document')
@@ -98,8 +108,7 @@ def check(exe, tree):
             press(b, F2, 'Saved')
             current = call(port, admin, 'longread', 'snapshot', path='0.1')
             assert current['cells'] == [text.replace('{note}', 'ю{note}')], current
-            press(b, ESC, 'F4 Edit document')
-            print('PASS two Commanders through a second owner, F4, F2 split, conflict, F5 merge, overlapping drafts kept')
+        print('PASS two Commanders through a second owner, F4, F2 split, conflict, F5 merge, draft kept, F10 exit')
 
 
 if __name__ == '__main__':

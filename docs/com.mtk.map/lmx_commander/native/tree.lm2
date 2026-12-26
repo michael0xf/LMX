@@ -851,6 +851,10 @@ NcTreeDraft:
         height :int
         return: int
         draw:
+            if: State\discard = 2
+                NcConsole\line\put(0 0 width 41 "Discard draft?   Y Quit   Esc Cancel")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
             if: width < 36 || height < 9
                 NcConsole\line\put(0 0 width 5 "Resize to edit")
                 NcConsole\cursor\finish(-1 0)

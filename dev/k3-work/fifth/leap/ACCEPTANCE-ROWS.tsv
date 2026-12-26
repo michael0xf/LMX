@@ -6,3 +6,4 @@ leap_required	leap_required.lm2	LeapRequired\run	42	`required:` two calls below 
 leap_outward	leap_outward.lm2	LeapOutward\run	43	the handler's own failure goes outward
 leap_uncaught	leap_uncaught.lm2	LeapUncaught\run	abort	no catch: as before
 leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	refused:15 a call that can fail in the condition of a loop	not written yet
+leap_hidden	leap_hidden.lm2	LeapHidden\run	7	a place handed by address, changed below and read in the handler

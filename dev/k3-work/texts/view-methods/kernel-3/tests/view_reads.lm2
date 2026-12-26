@@ -1,0 +1,18 @@
+# fields before and after a group of methods, read through a pointer to the Structure
+ViewReads:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        m :int 6
+    return: int
+    run:
+        p :@Box @Box
+        return: p\n * 10 + p\m
+end: ViewReads

@@ -1,0 +1,32 @@
+# a Structure whose method of the same name has another body is of another layout: refused by words where an input takes it
+ViewOtherMethod:
+    import: @layout
+    Box:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a * 10 + b
+        ---
+        m :int 6
+    Other:
+        n :int 5
+        addition:
+            a :int
+            b :int
+            return: int
+            add:
+                return: a - b
+        ---
+        m :int 6
+    asked:
+        given :@Box
+        return: int
+        of:
+            return: given\n
+    return: int
+    run:
+        return: asked\of(@Other)
+end: ViewOtherMethod

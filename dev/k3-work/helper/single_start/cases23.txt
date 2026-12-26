@@ -1,0 +1,25 @@
+# The 23 cases of the measure (helper, 26 December 2026), from tools/lmx_dev/acceptance_cases.tsv of main (HEAD da5e1461f):
+# 20 plain cases that end with 0, 2 that are refused (test_expression: refused:15; refused_two_values: refused:11), and sqlite_two_threads (packages: db; exit 0).
+names
+occurrences
+callback
+path_store
+struct_occurrence
+base
+physical
+conversions
+lexer
+literal_typed
+printer
+arrays
+mark_byte
+places
+places_context
+places_graph
+mail
+memory
+static_rules
+graph_tables
+test_expression
+refused_two_values
+sqlite_two_threads

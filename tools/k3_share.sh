@@ -8,6 +8,8 @@
 set -u
 A=${1:-}; M=${2:-}; D=dev/k3-work/$A
 [ -n "$A" ] && [ -n "$M" ] || { echo "usage: tools/k3_share.sh AGENT \"message\""; exit 2; }
+# AGENT is the name of one folder: `.`, `..` or a `/` in it would take the folder of all or another place
+case $A in *[!A-Za-z0-9_-]*) echo "REFUSED, nothing is done: $A is no name of an agent's folder (letters, digits, - and _)"; exit 2 ;; esac
 cd "$(git rev-parse --show-toplevel)" || exit 2
 [ -d "$D" ] || { echo "no folder $D"; exit 2; }
 . tools/k3_take.sh || { echo "no tools/k3_take.sh"; exit 2; }
@@ -23,6 +25,8 @@ C=; for n in 1 2 3 4 5; do
   # what others changed in this folder since the checkout's HEAD is theirs: a file that is untouched here keeps the form of main, or this commit would take their change back; one
   # changed on both sides is for its owner to merge (24 December 2026: a share put an old copy over the author's patch)
   g diff --no-renames --name-only HEAD "$O" -- "$D" > "$T.theirs"; : > "$T.clash"
+  # a name that git writes in quotes (it holds a quote, a backslash or a control character) is not found below, and the change of another would be taken back
+  grep -q '^"' "$T.theirs" && { echo "STOP: main changed a file whose name git writes in quotes, nothing is pushed:"; grep '^"' "$T.theirs"; exit 8; }
   while IFS= read -r f; do
     W=; [ -f "$f" ] && W=$(git hash-object --path="$f" "$f")
     [ "$W" = "$(git rev-parse -q --verify "$O:$f" 2>/dev/null)" ] && continue

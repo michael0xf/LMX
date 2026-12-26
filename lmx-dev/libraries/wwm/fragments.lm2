@@ -1,0 +1,124 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Queries inspect the owner's current turn without allocating a cursor,
+# recording a receipt or transferring unrelated pages.
+MixReader:
+    import: @MapTypes
+    import: @MixData
+    query:
+        op :@char
+        return: int
+        matches:
+            return: c.strcmp(op "documents") = 0 || c.strcmp(op "fragment") = 0 || c.strcmp(op "watch") = 0
+    reply:
+        revision :int
+        return: @c.cJSON
+        make:
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddBoolToObject(out "ok" 1)
+            c.cJSON_AddNumberToObject(out "revision" revision)
+            return: out
+    documents:
+        root :@Doc
+        base :@char
+        peer :@char
+        return: @c.cJSON
+        list:
+            out :@c.cJSON reply\make(root\revision)
+            docs :@c.cJSON c.cJSON_AddArrayToObject(out "documents")
+            d :@Doc MapTypes\Pool\documents
+            since :int MixPresence.clock\now() - MixPresence.clock\ttl()
+            while: d != 0
+                if: d\textPages && d\parent != 0
+                    p :@Doc d
+                    while: p != 0 && p != root
+                        p := p\parent
+                    if: p = root
+                        handle :@Handle MixData\State\handles
+                        while: handle != 0
+                            if: MixPresence.active\test(d handle since)
+                                path :@char MixBranch.address\spell(d -1 base)
+                                if: path != 0
+                                    row :@c.cJSON c.cJSON_CreateObject()
+                                    c.cJSON_AddStringToObject(row "path" path)
+                                    c.cJSON_AddNumberToObject(row "revision" d\revision)
+                                    c.cJSON_AddItemToArray(docs row)
+                                    c.free(path)
+                                break
+                            handle := handle\older
+                d := d\older
+            return: out
+    point:
+        doc :@Doc
+        who :@char
+        return: int
+        find:
+            h :@Handle MixData\State\handles
+            since :int MixPresence.clock\now() - MixPresence.clock\ttl()
+            while: h != 0
+                if: MixPresence.active\test(doc h since) && c.strcmp(MixPresence.display\name(h\peer) who) = 0
+                    return: h\caret
+                h := h\older
+            return: -1
+    fragment:
+        doc :@Doc
+        h :@Handle
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        get:
+            if: doc\textPages = 0
+                return: MixWire.error\make("notText" 0)
+            if: c.strcmp(op "watch") = 0
+                since :int MixWire.number\read(args "since" -1)
+                if: since < 0
+                    return: MixWire.error\make("badRevision" doc\revision)
+                event :@c.cJSON reply\make(doc\revision)
+                c.cJSON_AddBoolToObject(event "changed" since != doc\revision)
+                author :@char MixWire.string\read(MixPresence.document\meta(doc) "author")
+                if: author != 0
+                    c.cJSON_AddStringToObject(event "lastAuthor" author)
+                return: event
+            source :[32769]char
+            starts :[4097]int
+            n :int MixTextFlow.source\load(doc @source[0] @starts[0])
+            if: n < 0
+                return: MixWire.error\make("badText" doc\revision)
+            a :int MixWire.number\read(args "beginByte" -1)
+            b :int MixWire.number\read(args "endByte" -1)
+            who :@char MixWire.string\read(args "around")
+            if: who != 0 || (a < 0 && b < 0 && h != 0)
+                at :int -1
+                if: who != 0
+                    at := point\find(doc who)
+                else:
+                    at := h\caret
+                if: at < 0
+                    return: MixWire.error\make("unknownCursor" doc\revision)
+                radius :int MixWire.number\read(args "radius" 128)
+                if: radius < 0 || radius > 4096
+                    return: MixWire.error\make("badRange" doc\revision)
+                a := at - radius
+                b := at + radius
+                if: a < 0
+                    a := 0
+                if: b > n
+                    b := n
+                while: a > 0 && MixTextFlow.boundary\valid(@source[0] a) = 0
+                    a -= 1
+                while: b < n && MixTextFlow.boundary\valid(@source[0] b) = 0
+                    b += 1
+            if: a < 0 || b < a || b > n || MixTextFlow.boundary\valid(@source[0] a) = 0 || MixTextFlow.boundary\valid(@source[0] b) = 0
+                return: MixWire.error\make("badPosition" doc\revision)
+            if: b - a > 8198
+                return: MixWire.error\make("limit" doc\revision)
+            source[b] := 0
+            out :@c.cJSON reply\make(doc\revision)
+            c.cJSON_AddStringToObject(out "text" @source[a])
+            c.cJSON_AddNumberToObject(out "beginByte" a)
+            c.cJSON_AddNumberToObject(out "endByte" b)
+            c.cJSON_AddNumberToObject(out "bytes" n)
+            return: out

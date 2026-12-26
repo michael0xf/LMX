@@ -1,0 +1,84 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# Random numbers with a bit in every place of the mantissa of ldouble, of a double and of a float: the fewest digits and the hexadecimal form that the kernel writes (kernel/numbers.lm2) are read
+# back by the C library to the same number, and one digit fewer is not. The exit: 0 all right; 1 some are not (how many is said). It holds for every width of ldouble: 53, 64 and 113 bits.
+WideCheck:
+    import: @layout
+    text_bits:
+        text :@char
+        bits :int
+        return: ldouble
+        # the number that C reads in the text at the width of bits
+        read:
+            if: bits = 24
+                return: (cast: (ldouble) c.strtof(text 0))
+            if: bits = 53
+                return: (cast: (ldouble) c.strtod(text 0))
+            return: c.strtold(text 0)
+    value_bits:
+        value :ldouble
+        bits :int
+        return: int
+        # 0 right; 1 the digits read back to another number; 2 one digit fewer would do; 3 the hexadecimal form reads back to another number
+        wrong:
+            text :[128]char
+            written :int Numbers\buffer_count_bits_value_to_int\shortest(@text[0] 96U bits value)
+            if: written <= 0
+                return: 1
+            back :ldouble text_bits\read(@text[0] bits)
+            if: back != value
+                return: 1
+            int: digits := 0, at := 0
+            while: text[at] != 0 && text[at] != 'e'
+                if: (text[at] >= '1' && text[at] <= '9') || (text[at] = '0' && digits != 0)
+                    digits := digits + 1
+                at := at + 1
+            if: digits > 1
+                c.snprintf(@text[0] 128U "%.*Lg" digits - 1 value)
+                back := text_bits\read(@text[0] bits)
+                if: back = value && written > digits + 1
+                    # zeros before a point are counted by the loop above and are no digits that could go
+                    return: 2
+            Numbers\buffer_value_to_int\hexadecimal(@text[0] value)
+            back := c.strtold(@text[0] 0)
+            if: back != value
+                return: 3
+            return: 0
+    return: int
+    run:
+        bits :int Memory\ldouble_format\digits()
+        seed :ulonglong 88172645463325252ULL
+        int: n := 0, failed := 0, first := 0, second := 0, third := 0
+        while: n < 3000
+            value :ldouble (cast: (ldouble) 0)
+            piece :int 0
+            while: piece < 4
+                seed := seed ^ (seed << 13U)
+                seed := seed ^ (seed >> 7U)
+                seed := seed ^ (seed << 17U)
+                value := value * (cast: (ldouble) 4294967296ULL) + (cast: (ldouble) (seed & 4294967295ULL))
+                piece := piece + 1
+            power :int (cast: (int) ((seed >> 40U) % 240ULL)) - 240
+            while: power < 0
+                value := value / (cast: (ldouble) 2)
+                power := power + 1
+            if: (n & 1) != 0
+                value := (cast: (ldouble) 0) - value
+            twice :double (cast: (double) value)
+            once :float (cast: (float) value)
+            int: a := value_bits\wrong(value bits), b := value_bits\wrong((cast: (ldouble) twice) 53), d := value_bits\wrong((cast: (ldouble) once) 24)
+            if: a != 0
+                first := first + 1
+            if: b != 0
+                second := second + 1
+            if: d != 0
+                third := third + 1
+            if: a + b + d != 0
+                failed := failed + 1
+            n := n + 1
+        c.printf("mantissa of %d bits, %d numbers: wrong as ldouble %d, as double %d, as float %d\n" bits n first second third)
+        if: failed != 0
+            return: 1
+        return: 0
+---

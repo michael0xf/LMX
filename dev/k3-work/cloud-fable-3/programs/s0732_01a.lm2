@@ -1,0 +1,13 @@
+# LMX_semantics.en.md:732: «Two equal strings give the same answer even when stored at different addresses»
+Probe:
+    return: int
+    run:
+        a :[]char "+"
+        b :[]char "+"
+        if: sys.priority(a) != sys.priority(b)
+            return: 1
+        if: sys.priority(a) != sys.priority("+")
+            return: 2
+        if: sys.priority("+") = sys.priority("*")
+            return: 3
+        return: 0

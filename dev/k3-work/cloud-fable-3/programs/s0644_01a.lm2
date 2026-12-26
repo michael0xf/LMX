@@ -1,0 +1,15 @@
+# LMX_semantics.en.md:644: «If all inputs of type T are omitted, specify the type explicitly, for example T := type(x)»: here T is named beside its inputs
+Same:
+    T :lmx
+    T: left right
+    return: T
+    first:
+        return: left
+Probe:
+    return: int
+    run:
+        n :int 3
+        r :int Same\first(T := type(n), left := 7, right := 8)
+        if: r != 7
+            return: 1
+        return: 0

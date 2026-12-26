@@ -1,0 +1,21 @@
+# LMX_semantics.en.md:680: «The producer runs on demand and is not called in an unused branch»
+Tally:
+    n :int 0
+Count:
+    return: int
+    next:
+        Tally\n += 1
+        return: Tally\n
+Probe:
+    return: int
+    run:
+        zero :int 0
+        one :int 1
+        a :int (zero ? Count\next() : 7)
+        b :int (one ? 8 : Count\next())
+        if: a != 7 || b != 8 || Tally\n != 0
+            return: 1
+        c :int (one ? Count\next() : 9)
+        if: c != 1 || Tally\n != 1
+            return: 2
+        return: 0

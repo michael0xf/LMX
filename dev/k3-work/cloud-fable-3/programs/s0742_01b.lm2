@@ -1,0 +1,12 @@
+# LMX_semantics.en.md:742 with :542, the neighbour: the initial value is the Array itself in one pair of brackets, a wrapper the grouper removes
+Probe:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        c :[3]int (a)
+        d :[]int (a)
+        if: c[0] != 1 || c[2] != 3
+            return: 1
+        if: length(d) != 3 || d[2] != 3
+            return: 2
+        return: 0

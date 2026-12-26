@@ -95,6 +95,22 @@ MapTagSetAttribute:
         MapTree\commit(tag\document)
         return: item
 
+# A zero-length tag may use one cursor twice. Writing the stored tail
+# bias through that alias would also overwrite the beginning's bias.
+MapTagBias:
+    head :@MapCursorModel
+    tail :@MapCursorModel
+    empty :int
+    beginBias :int
+    endBias :int
+    apply:
+        head\bias := beginBias
+        if: empty
+            tail\bias := beginBias
+        ---
+        else:
+            tail\bias := endBias
+
 MapTagResize:
     tag :@
     begin :int
@@ -118,10 +134,7 @@ MapTagResize:
         if: nextTail != tag\cursor
             MapCursor\move(nextTail, end)
         tag\empty := begin = end
-        tag\cursor\bias := tag\beginBias
-        tag\tail\bias := tag\endBias
-        if: begin = end
-            tag\tail\bias := tag\cursor\bias
+        MapTagBias\apply(tag\cursor, tag\tail, tag\empty, tag\beginBias, tag\endBias)
         # A collapsed pair keeps both identities and moves as one point.
         i :int 0
         while: i < MapVector\size(tag\attributes)
@@ -133,10 +146,7 @@ MapTagResize:
                         item\tail := MapCursor\create(document, end, tag\endBias)
                     if: item\tail != item\cursor
                         MapCursor\move(item\tail, end)
-                    item\cursor\bias := tag\beginBias
-                    item\tail\bias := tag\endBias
-                    if: begin = end
-                        item\tail\bias := item\cursor\bias
+                    MapTagBias\apply(item\cursor, item\tail, tag\empty, tag\beginBias, tag\endBias)
             ---
             i += 1
         MapTree\touch(document, oldBegin, oldEnd, kind := 2, itemId := tag\id)
@@ -217,6 +227,25 @@ MapTagRemove:
         MapTree\commit(document)
         return: tag
 
+# Compare current coordinates only. The caller checks document and identity.
+MapRangeRelation:
+    a :int
+    b :int
+    begin :int
+    end :int
+    relation :int
+    return: int
+    matches:
+        if: relation = 0
+            return: a >= begin && b <= end
+        if: relation = 1
+            return: a >= begin && a < end
+        if: relation = 2
+            return: a < end && b > begin
+        if: relation = 3
+            return: a <= begin && (b > begin || (a = b && a = begin))
+        return: 0
+
 # Return all matching starts in ascending current position; equal positions use
 # stable item ID. No index is hashed by a mutable address. relation 0=contained,
 # 1=start in half-open range, 2=overlap, 3=active at begin. local attributes are
@@ -243,16 +272,7 @@ MapQueryRange:
                 continue
             a :int MapCursor\position(item\cursor)
             b :int MapCursor\position(item\tail)
-            selected :int 0
-            if: relation = 0
-                selected := a >= begin && b <= end
-            if: relation = 1
-                selected := a >= begin && a < end
-            if: relation = 2
-                selected := a < end && b > begin
-            if: relation = 3
-                selected := a <= begin && (b > begin || (a = b && a = begin))
-            if: selected = 0
+            if: MapRangeRelation\matches(a b begin end relation) = 0
                 continue
             place :int 0
             while: place < MapVector\size(result)

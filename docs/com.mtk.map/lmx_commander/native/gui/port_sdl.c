@@ -1,0 +1,352 @@
+/* C ABI for the L2 device. The same C99 source is built with Commander
+   on all three platforms. SDL and the font backend are separate libraries. */
+#define SDL_MAIN_HANDLED
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
+#include <locale.h>
+#include <signal.h>
+#include "../port_frame.h"
+#include "font.h"
+
+typedef struct {
+    SDL_Window *window;
+    SDL_Surface *canvas;
+    void *font;
+    const char *family[64];
+    int count,initial,height,cw,ch,px,py,cols,rows,logicalW,logicalH;
+    float scale;
+    const NcFrame *frame;
+    char *input,*editing;
+    int offset;
+    int select,anchor,extent,editor;
+    int split,divider,stacked,total,drag,panels;
+    SDL_Cursor *ew,*ns;
+} NcGui;
+static NcGui ui;
+
+void nc_gui_family(const char *family) {
+    if (family && family[0] && ui.count<64) ui.family[ui.count++]=family;
+}
+static int nc_typeface(int height) {
+    float scale=SDL_GetWindowDisplayScale(ui.window);
+    if (!(scale>0 && scale<=8)) scale=1;
+    if (height<8) height=8;
+    if (height>48) height=48;
+    if (ui.font && height==ui.height && ui.scale==scale) return 1;
+    for (int i=0;i<=ui.count;++i) {
+        const char *family=i==ui.count?"monospace":ui.family[i];
+        int w=0,h=0;
+        void *face=nc_font_open(family,(int)(height*scale+.5f),&w,&h);
+        if (!face) continue;
+        if (w<=0 || h<=0 || w>1024 || h>1024) { nc_font_close(face); continue; }
+        if (ui.font) nc_font_close(ui.font);
+        ui.font=face; ui.height=height; ui.scale=scale;
+        ui.cw=(w+1)&~1; ui.ch=(h+1)&~1;
+        return 1;
+    }
+    fprintf(stderr,"Commander: no fixed-pitch system font\n");
+    return 0;
+}
+static int nc_size(void) {
+    int w,h;
+    if (!SDL_GetWindowSize(ui.window,&ui.logicalW,&ui.logicalH) ||
+        !SDL_GetWindowSizeInPixels(ui.window,&w,&h) || w<=0 || h<=0 ||
+        w>33554432/h || ui.logicalW<=0 || ui.logicalH<=0) return 0;
+    if (w!=ui.px || h!=ui.py) {
+        SDL_Surface *next=SDL_CreateSurface(w,h,SDL_PIXELFORMAT_ARGB8888);
+        if (!next) return 0;
+        if (ui.canvas) SDL_DestroySurface(ui.canvas);
+        ui.canvas=next; ui.px=w; ui.py=h;
+    }
+    ui.cols=w/ui.cw; ui.rows=h/ui.ch;
+    if (!ui.cols) ui.cols=1;
+    if (!ui.rows) ui.rows=1;
+    ui.select=0;
+    return 1;
+}
+int nc_gui_geometry(int *w,int *h,int *px,int *py) {
+    *w=ui.cols; *h=ui.rows; *px=ui.px; *py=ui.py;
+    return 1;
+}
+void nc_gui_close(void) {
+    if (ui.window) SDL_StopTextInput(ui.window);
+    if (ui.font) nc_font_close(ui.font);
+    if (ui.canvas) SDL_DestroySurface(ui.canvas);
+    if (ui.ew) SDL_DestroyCursor(ui.ew);
+    if (ui.ns) SDL_DestroyCursor(ui.ns);
+    if (ui.window) SDL_DestroyWindow(ui.window);
+    free(ui.editing); free(ui.input);
+    SDL_Quit();
+    memset(&ui,0,sizeof ui);
+}
+int nc_gui_open(int height) {
+#ifndef _WIN32
+    if (!setlocale(LC_CTYPE,"") || MB_CUR_MAX<4) setlocale(LC_CTYPE,"C.UTF-8");
+#ifdef __APPLE__
+    if (MB_CUR_MAX<4) setlocale(LC_CTYPE,"UTF-8");
+#endif
+    signal(SIGPIPE,SIG_IGN);
+#endif
+    ui.initial=height>=8 && height<=48?height:20;
+    SDL_SetMainReady();
+    if (SDL_Init(SDL_INIT_VIDEO)) {
+        ui.window=SDL_CreateWindow("LMX Commander",1152,720,
+            SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);
+        if (ui.window && nc_typeface(ui.initial) && nc_size() && SDL_StartTextInput(ui.window)) {
+            ui.split=500;
+            ui.ew=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_EW_RESIZE);
+            ui.ns=SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_NS_RESIZE);
+            return 1;
+        }
+    }
+    fprintf(stderr,"SDL3: %s\n",SDL_GetError());
+    nc_gui_close();
+    return 0;
+}
+static unsigned nc_pixel(unsigned c) {
+    static const unsigned ega[]={0,0xaa0000,0x00aa00,0xaa5500,0x0000aa,0xaa00aa,0x00aaaa,0xaaaaaa,
+        0x555555,0xff5555,0x55ff55,0xffff55,0x5555ff,0xff55ff,0x55ffff,0xffffff};
+    return 0xff000000u|(c>=NC_INDEX?ega[c&15]:c);
+}
+static void nc_fill(int x,int y,int width,int height,unsigned pixel) {
+    SDL_Rect r={x,y,width,height};
+    SDL_FillSurfaceRect(ui.canvas,&r,pixel);
+}
+static void nc_draw(int x,int y,int w,const char *s,int len,unsigned fg) {
+    if (x<0 || y<0 || x+w>ui.px || y+ui.ch>ui.py || !len || (len==1 && *s==' ')) return;
+    int stride=ui.canvas->pitch/4;
+    unsigned *dst=(unsigned *)ui.canvas->pixels+y*stride+x;
+    if (!nc_font_draw(ui.font,s,len,dst,stride,w,ui.ch,fg))
+        nc_font_draw(ui.font,"?",1,dst,stride,w,ui.ch,fg);
+}
+static int nc_utf8(const char *s) {
+    unsigned c=(unsigned char)*s;
+    int n=c<128?1:c>=194 && c<=223?2:c>=224 && c<=239?3:c>=240 && c<=244?4:0;
+    for (int k=1;k<n;++k) if ((s[k]&192)!=128) return 0;
+    return n;
+}
+static void nc_caret(const NcFrame *f) {
+    if (f->y<0 || f->x<0) return;
+    int x=f->x*ui.cw,y=f->y*ui.ch;
+    if (ui.editing) {
+        const char *s=ui.editing;
+        while (*s && x+ui.cw<=ui.px) {
+            int n=nc_utf8(s);
+            if (!n) break;
+            int w=(n>=3?2:1)*ui.cw;
+            nc_fill(x,y,w,ui.ch,0xff1e3652);
+            nc_draw(x,y,w,s,n,0xffffffff);
+            nc_fill(x,y+ui.ch-2,w,1,0xffffffff);
+            s+=n; x+=w;
+        }
+    }
+    nc_fill(x,y+ui.ch-2,ui.cw,2,0xffffff55);
+    SDL_Rect r={x*ui.logicalW/ui.px,y*ui.logicalH/ui.py,
+        ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
+    SDL_SetTextInputArea(ui.window,&r,0);
+}
+void nc_present(const NcFrame *f) {
+    ui.frame=f;
+    int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
+    int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
+    nc_fill(0,0,ui.px,ui.py,nc_pixel(nc_ink(40,f->light).bg));
+    for (int i=0;i<f->cols*f->rows;++i) {
+        const NcCell *p=f->cells+i;
+        if (!p->width) continue;
+        int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
+        NcInk ink=nc_cell_ink(p,f->light);
+        if (ui.select && i>=lo && i<=hi) ink=(NcInk){0,0xa0dfff};
+        nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
+        if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
+        if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
+        if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
+    }
+    nc_caret(f);
+    SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
+    if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
+}
+
+/* Copy plain UTF-8 from the frame. Ctrl+Insert copies the cursor line if
+   nothing is selected. Shift+drag selects without invoking the file action. */
+static void nc_copy(void) {
+    const NcFrame *f=ui.frame;
+    if (!f || f->failed) return;
+    int start=ui.anchor,end=ui.extent;
+    if (!ui.select) {
+        if (f->y<0) return;
+        start=f->y*f->cols; end=start+f->cols-1;
+    }
+    if (end<start) { int t=start; start=end; end=t; }
+    if (start<0 || end>=f->rows*f->cols) return;
+    char *s=malloc(f->used+(size_t)(end-start+1)+f->rows+1);
+    if (!s) return;
+    size_t at=0;
+    for (int i=start;i<=end;++i) {
+        const NcCell *p=f->cells+i;
+        if (p->len) { memcpy(s+at,f->text+p->off,p->len); at+=p->len; }
+        else if (p->width) s[at++]=' ';
+        if (i==end || i%f->cols==f->cols-1) {
+            while (at && s[at-1]==' ') --at;
+            if (i!=end) s[at++]='\n';
+        }
+    }
+    s[at]=0;
+    SDL_SetClipboardText(s);
+    free(s);
+}
+static int nc_next_text(char *out) {
+    while (ui.input && ui.input[ui.offset]) {
+        const char *s=ui.input+ui.offset;
+        int n=nc_utf8(s);
+        if (ui.editor && (*s=='\n' || *s=='\r')) {
+            ui.offset+=(*s=='\r' && s[1]=='\n')?2:1;
+            return 13;
+        }
+        if (!n || (unsigned char)*s<32 || *s==127) { ++ui.offset; continue; }
+        memcpy(out,s,n); out[n]=0; ui.offset+=n;
+        return 2000;
+    }
+    free(ui.input); ui.input=NULL; ui.offset=0;
+    return 0;
+}
+static int nc_queue(const char *value,char *out) {
+    if (!value || strlen(value)>1024*1024) return 0;
+    free(ui.input);
+    ui.input=strdup(value); ui.offset=0;
+    return nc_next_text(out);
+}
+static int nc_zoom(int height) {
+    return nc_typeface(height) && nc_size()?1201:0;
+}
+static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
+    SDL_Keycode k=event->key;
+    SDL_Keymod m=event->mod;
+    int alt=(m&SDL_KMOD_ALT)!=0,ctrl=(m&SDL_KMOD_CTRL)!=0;
+    if ((ui.editing && *ui.editing) || (alt && ctrl) || (m&SDL_KMOD_MODE)) return 0;
+    if (ctrl && (k==SDLK_EQUALS || k==SDLK_PLUS || k==SDLK_KP_PLUS)) return nc_zoom(ui.height+1);
+    if (ctrl && (k==SDLK_MINUS || k==SDLK_KP_MINUS)) return nc_zoom(ui.height-1);
+    if (ctrl && k==SDLK_0) return nc_zoom(ui.initial);
+    if ((ctrl && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_C)) { nc_copy(); return 0; }
+    if (((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
+        char *text=SDL_GetClipboardText();
+        int code=nc_queue(text,out);
+        SDL_free(text);
+        return code;
+    }
+    if (k>=SDLK_F1 && k<=SDLK_F10) return (alt && k<=SDLK_F2?1501:1001)+(int)(k-SDLK_F1);
+    if ((alt || ctrl) && event->scancode>=SDL_SCANCODE_A && event->scancode<=SDL_SCANCODE_Z)
+        return (alt?1397:1)+(int)(event->scancode-SDL_SCANCODE_A);
+    switch (k) {
+    case SDLK_RETURN: case SDLK_KP_ENTER: return 13;
+    case SDLK_ESCAPE: return 27;
+    case SDLK_BACKSPACE: return 8;
+    case SDLK_TAB: return (m&SDL_KMOD_SHIFT)?1111:9;
+    case SDLK_UP: return 1101;
+    case SDLK_DOWN: return 1102;
+    case SDLK_PAGEUP: return 1103;
+    case SDLK_PAGEDOWN: return 1104;
+    case SDLK_HOME: return 1105;
+    case SDLK_END: return 1106;
+    case SDLK_LEFT: return 1107;
+    case SDLK_RIGHT: return 1108;
+    case SDLK_INSERT: return 1109;
+    case SDLK_DELETE: return 1110;
+    default: return 0;
+    }
+}
+static int nc_hit(float x,float y,int *col,int *row) {
+    if (x<0 || y<0 || x>=ui.logicalW || y>=ui.logicalH) return 0;
+    *col=(int)(x*ui.px/ui.logicalW)/ui.cw;
+    *row=(int)(y*ui.py/ui.logicalH)/ui.ch;
+    if (*col>=ui.cols || *row>=ui.rows) return 0;
+    const NcFrame *f=ui.frame;
+    if (f && !f->failed && *row<f->rows && *col<f->cols && *col>0 &&
+        f->cells[*row*f->cols+*col].width==0) --*col;
+    return 1;
+}
+void nc_gui_modes(int editor,int panels) {
+    ui.editor=editor; ui.panels=panels;
+    if (!panels) ui.drag=0;
+}
+int nc_gui_part(int side,int total,int stacked,int extent) {
+    int min=stacked?3:12, cut=total*ui.split/1000;
+    if (2*min>total) min=total/2;
+    if (cut<min) cut=min;
+    if (cut>total-min) cut=total-min;
+    ui.divider=cut; ui.total=total; ui.stacked=stacked;
+    if (!extent) return side?cut:0;
+    if (ui.split==500) return total/2-!stacked;
+    return (side?total-cut:cut)-!stacked;
+}
+static int nc_on_divider(int x,int y) {
+    if (!ui.panels || y<2 || y>=ui.rows-1-ui.stacked) return 0;
+    return ui.stacked?y==ui.divider+1:x==ui.divider-1;
+}
+static void nc_repaint(void) {
+    if (ui.frame && !ui.frame->failed) nc_present(ui.frame);
+}
+#ifdef NC_SDL_TEST
+#include "../tests/sdl_drive.h"
+#endif
+int nc_gui_event(int wait,char *out,int *x,int *y) {
+    int next=nc_next_text(out);
+    if (next) return next;
+    SDL_Event e;
+#ifdef NC_SDL_TEST
+    nc_test_drive();
+#endif
+    if (!SDL_WaitEventTimeout(&e,wait)) return 0;
+    switch (e.type) {
+    case SDL_EVENT_QUIT: case SDL_EVENT_WINDOW_CLOSE_REQUESTED: return 1010;
+    case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
+        return nc_zoom(ui.height);
+    case SDL_EVENT_WINDOW_RESIZED: case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
+        return nc_size()?1201:0;
+    case SDL_EVENT_WINDOW_EXPOSED: nc_repaint(); break;
+    case SDL_EVENT_WINDOW_FOCUS_LOST:
+        free(ui.editing); ui.editing=NULL;
+        ui.select=ui.drag=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint(); break;
+    case SDL_EVENT_KEY_DOWN: return nc_key_event(&e.key,out);
+    case SDL_EVENT_TEXT_EDITING:
+        free(ui.editing);
+        ui.editing=e.edit.text?strdup(e.edit.text):NULL;
+        nc_repaint(); break;
+    case SDL_EVENT_TEXT_INPUT:
+        free(ui.editing); ui.editing=NULL;
+        return nc_queue(e.text.text,out);
+    case SDL_EVENT_MOUSE_WHEEL: {
+        float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
+        if (!dy) break;
+        if (SDL_GetModState()&SDL_KMOD_CTRL) return nc_zoom(ui.height+(dy>0?1:-1));
+        if (nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y)) return dy>0?1203:1204;
+        break;
+    }
+    case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
+            if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
+            if (SDL_GetModState()&SDL_KMOD_SHIFT) {
+                ui.select=1; ui.anchor=ui.extent=*y*ui.cols+*x; nc_repaint();
+            } else { ui.select=0; return 1202; }
+        }
+        break;
+    case SDL_EVENT_MOUSE_MOTION:
+        if (!nc_hit(e.motion.x,e.motion.y,x,y)) break;
+        if (ui.drag && ui.total) {
+            ui.split=(ui.stacked?*y-1:*x+1)*1000/ui.total;
+            if (ui.split<1) ui.split=1;
+            if (ui.split>999) ui.split=999;
+            return 1201;
+        }
+        SDL_SetCursor(nc_on_divider(*x,*y)?(ui.stacked?ui.ns:ui.ew):SDL_GetDefaultCursor());
+        if (ui.select==1) {
+            ui.extent=*y*ui.cols+*x;
+            nc_repaint();
+        }
+        break;
+    case SDL_EVENT_MOUSE_BUTTON_UP:
+        ui.drag=0;
+        if (ui.select==1) { ui.select=2; nc_copy(); }
+        break;
+    }
+    return 0;
+}

@@ -2420,15 +2420,15 @@ NcWindow:
                 i :int 0
                 while: i < 2
                     p :@Page side\get(i)
-                    p\x := i * (w / 2)
+                    p\x := c.nc_start_at(i w 0)
                     p\y := 2
-                    p\w := w / 2 - 1
+                    p\w := c.nc_part_size(i w 0)
                     p\h := space
                     if: State\stacked
                         p\x := 0
-                        p\y := 2 + i * (space / 2)
+                        p\y := 2 + c.nc_start_at(i space 1)
                         p\w := w
-                        p\h := space / 2
+                        p\h := c.nc_part_size(i space 1)
                     if: State\full
                         p\x := 0
                         p\y := 2

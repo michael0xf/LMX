@@ -47,3 +47,12 @@ foot["gone"].append(("type-with-expressions-is-a-template", "решение от
 # the third letter: the contract places of the two graph items
 items["graph-tool-serves-the-kernel-start"] = items["graph-tool-serves-the-kernel-start"].replace("**В договоре.** нет.", "**В договоре.** docs/spec/CORE.md:821; docs/spec/kernel-implementation.en.md:153.")
 items["builder-computes-static-addresses"] = items["builder-computes-static-addresses"].rstrip() + "\n**В договоре.** нет.\n"
+# every item the books do not hold says its place in the contract, or that there is none: mac-opus writes the missing sentences from these lines
+items["graph-tool-repeats-a-graph-whole"] = items["graph-tool-repeats-a-graph-whole"].replace("**В договоре.** нет.", "**В договоре.** docs/spec/kernel-implementation.en.md:153.")
+PLACE = {"reading-is-one-pass": "docs/spec/CORE.md:831", "one-pass-parser-sees-back-and-up": "docs/spec/CORE.md:831", "graph-is-data-not-code": "docs/spec/CORE.md:849",
+         "one-graph-no-start-or-shadow-parts": "docs/spec/CORE.md:58", "program-restores-its-graph-at-start": "docs/spec/kernel-implementation.en.md:157 (близко)", "another-thread-is-reached-by-post": "docs/spec/CORE.md:740"}
+def places():
+    for a in items:
+        if "**В книге.** Нет" in items[a] and "**В договоре.**" not in items[a]:
+            items[a] = items[a].rstrip() + "\n**В договоре.** %s.\n" % PLACE.get(a, "нет")
+places()

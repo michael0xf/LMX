@@ -1,0 +1,62 @@
+include: "actions.lm2"
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The public order below is also the existing local operation number.
+# All names, argument types and descriptions originate here.
+AppActions:
+    changed :int 0
+    table:
+        fill:
+            ui :@char "NcWindow.agent.dispatch"
+            McpActions.add\tool("describe" "NcApi.description.show" "describe" "" 0)
+            McpActions.add\tool("status" ui "status" "" 0)
+            McpActions.add\tool("list" ui "list side [offset=0 limit=32] (maximum limit 128)" "side:s offset:i? limit:i?" 0)
+            McpActions.add\tool("focus" ui "focus side" "side:s" 1)
+            McpActions.add\tool("cursor" ui "cursor side offset" "side:s offset:i" 1)
+            McpActions.add\tool("copy" ui "copy source target" "source:s target:s" 1)
+            McpActions.add\tool("move" ui "move source target" "source:s target:s" 1)
+            McpActions.add\tool("mkdir" ui "mkdir target" "target:s" 1)
+            McpActions.add\tool("delete" ui "delete source" "source:s" 1)
+            McpActions.add\tool("mixGrant" "NcShared.proposal.stage" "mixGrant subject mask" "subject:i mask:i" 1)
+            McpActions.add\tool("mixRevoke" "NcShared.proposal.stage" "mixRevoke subject" "subject:i" 1)
+            McpActions.add\tool("tree" "NcTree.agent.read" "tree" "" 0)
+            McpActions.add\tool("proposeInsert" "NcTree.proposal.stage" "proposeInsert text" "text:s" 1)
+    loop:
+        return: int
+        open:
+            return: mcp.setting\open(c.getenv("LMX_COMMANDER_MCP_PORT"))
+        pump:
+            AppActions\changed := 0
+            mcp.agent\poll()
+            return: AppActions\changed
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            # Never overwrite a local response waiting for a slow pipe reader.
+            if: NcApi\Wire\lengthOfReply != 0
+                return: AgentTools.issue\refuse("busy")
+            local :@char NcApi\Wire\reply
+            buf :@char (cast: (@char) c.malloc(262144U))
+            if: buf = 0
+                return: AgentTools.issue\refuse("busy")
+            NcApi\Wire\reply := buf
+            NcApi\Wire\redraw := 0
+            code :int NcApi\message\dispatch(name args)
+            NcApi\finish\response(code)
+            buf[NcApi\Wire\lengthOfReply] := 0
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(out "status" NcApi\Wire\status)
+            if: code < 0 || c.strcmp(NcApi\Wire\status "tooLarge") = 0
+                c.cJSON_AddStringToObject(out "error" NcApi\Wire\status)
+            c.cJSON_AddStringToObject(out "lmx" buf)
+            if: NcApi\Wire\redraw
+                AppActions\changed := 1
+            NcApi\Wire\reply := local
+            NcApi\Wire\lengthOfReply := 0
+            NcApi\Wire\failed := 0
+            c.free(buf)
+            return: out

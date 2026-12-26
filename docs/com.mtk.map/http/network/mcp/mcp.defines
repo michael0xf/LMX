@@ -1,0 +1,4 @@
+default.include=cjson
+default.include=./../win
+default.include=./../../../lmx_commander/native
+default.include=./../../../../../lmx-dev/libraries/wwm

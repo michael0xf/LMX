@@ -123,19 +123,9 @@ AgentServer:
                 return: 9
             return: 0
         open:
-            if: AgentKeys.opened
-                return: 0
-            if: http.Request\settings != 0
-                return: 6
-            if: AgentServer.start\keys() != 0
-                return: 9
-            http.Request\maximum := 73728
-            port :int http.application\listen(0, @(AgentServer.listener\handle), 0)
-            if: port = 0
-                c.fputs("Cannot listen on loopback\n" c.stderr)
-                AgentServer.start\clear()
-                return: 6
-            AgentKeys.opened := 1
+            port :int AgentServer.port\listen(0)
+            if: port <= 0
+                return: -port
             c.printf("http://127.0.0.1:%d/mcp\n" port)
             c.fflush(c.stdout)
             c.dyad_setUpdateTimeout(0.01)
@@ -163,3 +153,22 @@ AgentServer:
             if: status < 0
                 return: -status
             return: AgentServer.start\close()
+    port:
+        requested :int
+        return: int
+        listen:
+            if: AgentKeys.opened
+                return: 0
+            if: http.Request\settings != 0
+                return: -6
+            if: AgentServer.start\keys() != 0
+                return: -9
+            http.Request\maximum := 73728
+            port :int http.application\listen(requested, @(AgentServer.listener\handle), 0)
+            if: port = 0
+                c.fputs("Cannot listen on loopback\n" c.stderr)
+                AgentServer.start\clear()
+                return: -6
+            AgentKeys.opened := 1
+            c.dyad_setUpdateTimeout(0.0)
+            return: port

@@ -70,3 +70,19 @@ actions:
         status :int AgentServer.listener\handle(raw)
         AgentKeys.rights := 0
         return: status
+
+# A terminal application may choose its own loopback port and poll without
+# printing to the screen or waiting in the network event loop.
+setting:
+    value :@char
+    return: int
+    open:
+        if: value = 0
+            return: 0
+        n :size_t c.strlen(value)
+        if: n = 0U || n > 5U || c.strspn(value "0123456789") != n
+            return: -1
+        port :int c.atoi(value)
+        if: port < 1 || port > 65535
+            return: -1
+        return: AgentServer.port\listen(port)

@@ -18,12 +18,20 @@ if [ -z "$generator" ]; then
 fi
 generator=$(cd "$(dirname "$generator")" && pwd)/$(basename "$generator")
 cp "$description" "$work/service.lmx"
-(cd "$work" && "$generator" > generated.lm2)
-# Package the two generated inputs as ordinary LMX source. No reader, compiler
-# or service description is needed on the target machine.
-CC=${CC:-gcc} APPLICATION_ROOT="$work" MODULES=generated.lm2 PROGRAM=program.lm2 \
-    EXTRA_PACKAGES="db service" APP_PACKAGE= \
-    sh docs/com.mtk.map/http/app/check/build.sh "$tool" "$out"
+# A service description cannot enable an agent or select an extra module.
+if [ -n "${SERVICE_ACTIONS:-}" ]; then
+    cp "$SERVICE_ACTIONS" "$work/service_actions.lm2"
+    (cd "$work" && SERVICE_ACTIONS=1 "$generator" > generated.lm2)
+    CC=${CC:-gcc} APPLICATION_ROOT="$work" MODULES="generated.lm2 service_actions.lm2" \
+        PROGRAM=program.lm2 EXTRA_PACKAGES=service LMX_ACTIONS=1 \
+        sh lmx-dev/libraries/mcp/build.sh "$tool" "$out"
+else
+    unset SERVICE_ACTIONS
+    (cd "$work" && "$generator" > generated.lm2)
+    CC=${CC:-gcc} APPLICATION_ROOT="$work" MODULES=generated.lm2 PROGRAM=program.lm2 \
+        EXTRA_PACKAGES="db service" APP_PACKAGE= \
+        sh docs/com.mtk.map/http/app/check/build.sh "$tool" "$out"
+fi
 cp "$work/service.lmx" "$out/service.lmx"
 if [ ! -f "$out/src/program.lm2" ]; then
     cp "$work/program.lm2" "$out/src/program.lm2"

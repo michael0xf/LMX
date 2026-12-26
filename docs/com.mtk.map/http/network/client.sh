@@ -2,12 +2,21 @@
 # Shared source list for the POSIX and Windows panel and agent clients.
 # No owner event loop, language translator, document model or key provisioner.
 set -eu
-[ "$#" = 2 ] || exit 2
+[ "$#" = 2 ] || { [ "$#" = 3 ] && [ "$3" = mcp ] && [ "${TARGET:-}" != win ]; } || exit 2
 network=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$network/../../../.." && pwd -P)
 tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
-mkdir "$2"
-out=$(cd "$2" && pwd -P)
+if [ "${3:-}" = mcp ]; then
+    # Stage the very same client modules for the optional POSIX HTTP listener.
+    case $2 in /*) product=$2 ;; *) product=$PWD/$2 ;; esac
+    out=$(mktemp -d)
+    trap 'rm -rf "$out"' EXIT
+    trap 'exit 1' INT HUP TERM
+    out=$(cd "$out" && pwd -P)
+else
+    mkdir "$2"
+    out=$(cd "$2" && pwd -P)
+fi
 modules=$out/src/modules
 lib=$root/lmx-dev/libraries
 vendor=$root/third_party/lmx_c99_compact/vendor
@@ -56,6 +65,24 @@ joined() {
     done
 }
 joined "$modules/"*.lm2
+if [ "${3:-}" = mcp ]; then
+    # No stdin loop, admin startup, provisioner or operator credential fallback.
+    sed -e '/^    start:$/,/^TreeProxy:$/ { /^TreeProxy:$/!d; }' \
+        -e 's/c.lmx_tree_key_path(0)/c.getenv("LMX_TREE_AGENT_CHANNEL")/g' \
+        -e 's/c.getenv("LMX_TREE_TOKEN")/c.getenv("LMX_TREE_AGENT_TOKEN")/g' \
+        "$modules/tree.lm2" > "$out/tree.lm2"
+    mv "$out/tree.lm2" "$modules/tree.lm2"
+    # mcp/build.sh supplies the shared JSON reader and the crypto package.
+    rm "$modules/values.lm2"
+    python3 -I -B "$network/mcp/publish.py" > "$modules/app_actions.lm2"
+    cp "$network/mcp/program.lm2" "$modules/program.lm2"
+    cd "$root"
+    LMX_ACTIONS=1 PROGRAM=program.lm2 APPLICATION_ROOT=$modules \
+        MODULES="transport.lm2 fields.lm2 link.lm2 sodium.lm2 directory.lm2 tree.lm2 keys.lm2 app_actions.lm2" \
+        APP_PACKAGE=docs/com.mtk.map/http/network/mcp EXTRA_PACKAGES=crypto \
+        sh "$lib/mcp/build.sh" "$tool" "$product"
+    exit 0
+fi
 sed 's/^    packages: modules$/& crypto/' "$root/docs/com.mtk.map/validation/native/recipe.lm2" > "$out/recipe.lm2"
 "$tool" "$out/recipe.lm2" "$out/src" "$out/program.lm2" "$out"
 if [ "${TARGET:-}" = win ]; then exit 0; fi

@@ -1,0 +1,66 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "actions.lm2"
+
+AppActions:
+    # Only this owner has the connection and the current order buffers.
+    # Neither address is an argument of a message or a field in a reply.
+    database :@ 0
+    current :@ 0
+    listener:
+        raw :@
+        db :@
+        row :@Order
+        return: int
+        serve:
+            AppActions\database := db
+            AppActions\current := row
+            sent :int mcp.actions\handle(raw)
+            AppActions\current := 0
+            AppActions\database := 0
+            return: sent
+    table:
+        fill:
+            McpActions.add\tool("find" "OrderStore.row.find" "Find an order by id." "id:s" 0)
+            McpActions.add\tool("insert" "OrderStore.row.insert" "Create a new order." "id:s sku:s qty:i" 1)
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            item :@Order (cast: (@Order) AppActions\current)
+            if: item = 0 || AppActions\database = 0
+                return: AgentTools.issue\refuse("database unavailable")
+            id :@char AgentTools.field\text(args "id")
+            if: OrderStore.input\valid(id) = 0
+                return: AgentTools.issue\refuse("invalid id")
+            c.strcpy(item\id id)
+            status :int 0
+            if: c.strcmp(name "find") = 0
+                status := OrderStore.row\find(AppActions\database item)
+                if: status = 0
+                    return: AgentTools.issue\refuse("unknown order")
+            else:
+                if: c.strcmp(name "insert") != 0
+                    return: AgentTools.issue\refuse("unknown action")
+                sku :@char AgentTools.field\text(args "sku")
+                qty :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "qty")
+                if: OrderStore.input\valid(sku) = 0 || qty = 0
+                    return: AgentTools.issue\refuse("invalid order")
+                c.strcpy(item\sku sku)
+                decimal :[16]char
+                c.snprintf(@decimal[0] 16U "%d" qty\valueint)
+                item\qty := OrderStore.input\read_qty(@decimal[0])
+                if: item\qty < 0
+                    return: AgentTools.issue\refuse("invalid order")
+                status := OrderStore.row\insert(AppActions\database item)
+                if: status = 0
+                    return: AgentTools.issue\refuse("duplicate order")
+            if: status < 0
+                return: AgentTools.issue\refuse("database unavailable")
+            answer :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(answer "id" item\id)
+            c.cJSON_AddStringToObject(answer "sku" item\sku)
+            c.cJSON_AddNumberToObject(answer "qty" item\qty)
+            return: answer

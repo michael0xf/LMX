@@ -1,0 +1,119 @@
+include: "actions.lm2"
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sodium/randombytes.h>"
+include: "<sodium/utils.h>"
+
+# This is a client of an existing owner. An HTTP key never selects a WWM
+# identity or a panel mode. The common package posts the call to this actor.
+AppActions:
+    State:
+        stream :@char 0
+        serial :int 0
+    ---
+    start:
+        return: int
+        run:
+            channel :@char c.getenv("LMX_TREE_AGENT_CHANNEL")
+            token :@char c.getenv("LMX_TREE_AGENT_TOKEN")
+            if: c.getenv("LMX_TREE_CHANNEL") != 0 || c.getenv("LMX_TREE_TOKEN") != 0 || c.getenv("LMX_WWM_TOKEN") != 0 || c.getenv("LMX_MIX_KEYS") != 0
+                return: 2
+            if: channel != 0
+                if: channel[0] != '/' || token != 0
+                    return: 2
+            else:
+                if: token = 0
+                    return: 2
+            if: MixSodium.start\ready() = 0 || TreeClient.setup\load("agent") = 0
+                return: 2
+            seed :[8]byte
+            c.randombytes_buf(@seed[0] 8U)
+            hex :[17]char
+            c.sodium_bin2hex(@hex[0] 17U @seed[0] 8U)
+            State\stream := @hex[0]
+            code :int mcp.agent\run()
+            State\stream := 0
+            if: TreeProxy\State\rootKeys != 0
+                c.sodium_free(TreeProxy\State\rootKeys)
+                TreeProxy\State\rootKeys := 0
+            MixLink.endpoints\close()
+            return: code
+    # The schema has already checked field names, types and mandatory
+    # arguments. These choices are specific to document operations.
+    choice:
+        name :@char
+        args :@c.cJSON
+        return: int
+        valid:
+            path :@char AgentTools.field\text(args "path")
+            if: path != 0
+                n :size_t c.strlen(path)
+                if: n = 0U || n > 8192U || path[0] = '.' || path[n - 1U] = '.' || c.strstr(path "..") != 0 || c.strspn(path "0123456789.") != n
+                    return: 0
+            start :int MixWire.field\get(args "beginByte") != 0
+            if: c.strcmp(name "fragment") = 0
+                if: c.cJSON_GetArraySize(args) != 3
+                    return: 0
+                if: start
+                    return: MixWire.field\get(args "endByte") != 0
+                if: MixWire.field\get(args "radius") = 0
+                    return: 0
+                around :@char AgentTools.field\text(args "around")
+                return: (around != 0 && around[0] != 0) || MixWire.field\get(args "atByte") != 0
+            term :@char AgentTools.field\text(args "query")
+            if: term != 0 && term[0] = 0
+                return: 0
+            if: c.strcmp(name "replace") = 0
+                return: start != c.cJSON_IsTrue(MixWire.field\get(args "all"))
+            return: 1
+    # The owner's receipt compares bytes. Match the stdio adapter's sorted
+    # fields so an identical edit survives a reconnect or a different order.
+    ordered:
+        input :@c.cJSON
+        return: @c.cJSON
+        take:
+            out :@c.cJSON c.cJSON_CreateObject()
+            while: input\child != 0
+                first :@c.cJSON input\child
+                p :@c.cJSON first\next
+                while: p != 0
+                    if: c.strcmp(p\string first\string) < 0
+                        first := p
+                    p := p\next
+                field :@c.cJSON c.cJSON_DetachItemViaPointer(input first)
+                if: field = 0 || c.cJSON_AddItemToObject(out field\string field) = 0
+                    c.cJSON_Delete(field)
+                    c.cJSON_Delete(out)
+                    return: 0
+            return: out
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: choice\valid(name args) = 0
+                return: MixWire.error\make("invalidArguments" 0)
+            id :@char AgentTools.field\text(args "requestId")
+            ticket :[33]char
+            if: id = 0
+                if: State\serial = 2147483647
+                    return: MixWire.error\make("receiptLimit" 0)
+                State\serial += 1
+                c.snprintf(@ticket[0] 33U "W%s_%012d" State\stream State\serial)
+                id := @ticket[0]
+            raw :@c.cJSON c.cJSON_Duplicate(args 1)
+            if: raw = 0 || c.cJSON_AddStringToObject(raw "op" name) = 0 || c.cJSON_AddStringToObject(raw "id" id) = 0
+                c.cJSON_Delete(raw)
+                return: 0
+            c.cJSON_DeleteItemFromObjectCaseSensitive(raw "requestId")
+            request :@c.cJSON ordered\take(raw)
+            c.cJSON_Delete(raw)
+            if: request = 0
+                return: 0
+            answer :@c.cJSON TreeClient.command\run(request)
+            c.cJSON_Delete(request)
+            if: answer = 0
+                return: MixWire.error\make("outcomeUnknown" 0)
+            return: answer

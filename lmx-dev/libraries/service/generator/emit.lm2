@@ -1,4 +1,5 @@
 include: "<stdio.h>"
+include: "<stdlib.h>"
 include: "<string.h>"
 
 # The build reads service.lmx in its own directory. Only validated tokens and
@@ -146,6 +147,20 @@ ServiceWriter:
                 i := i + 1
             c.puts("            return: 1")
         handler:
+            # One code rule and one reader per numeric field for every adapter.
+            key :@ServiceField service.field\at(spec spec\keyIndex)
+            c.puts("    input:")
+            c.puts("        value :@char")
+            c.puts("        return: int")
+            c.puts("        valid:")
+            c.printf("            return: service.text\\valid(value \"%s\" %d %d)\n" spec\alphabet key\min key\max)
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                if: f\code = 0
+                    c.printf("        read_%s:\n" f\name)
+                    c.printf("            return: service.decimal\\read(value %d %d)\n" f\min f\max)
+                i := i + 1
             label :[33]char
             c.strcpy(@label[0] spec\record)
             if: label[0] >= 'A' && label[0] <= 'Z'
@@ -167,14 +182,21 @@ ServiceWriter:
             c.puts("            http.control\\drain(req)")
             c.puts("            return: http.reply\\text(req 200 \"finished\")")
             c.printf("        item :@%s @(%s)\n" spec\record spec\record)
-            i :int 0
+            i := 0
             while: i < spec\count
                 f :@ServiceField service.field\at(spec i)
                 if: f\code
                     c.printf("        buffer%d :[%d]char\n" i (f\max + 1))
                     c.printf("        item\\%s := @buffer%d[0]\n" f\name i)
                 i := i + 1
-            c.printf("        result :int %sSite\\request\\dispatch(req item)\n" spec\record)
+            if: c.getenv("SERVICE_ACTIONS") != 0
+                c.puts("        result :int 0")
+                c.puts("        if: http.route\\matches(req \"/mcp\")")
+                c.puts("            result := AppActions.listener\\serve(raw req\\userData item)")
+                c.puts("        else:")
+                c.printf("            result := %sSite\\request\\dispatch(req item)\n" spec\record)
+            else:
+                c.printf("        result :int %sSite\\request\\dispatch(req item)\n" spec\record)
             i := 0
             while: i < spec\count
                 f :@ServiceField service.field\at(spec i)
@@ -208,9 +230,9 @@ ServiceWriter:
                 c.puts("                if: form != 1")
                 ServiceWriter\model\missing(spec)
                 if: f\code
-                    c.printf("                if: service.text\\valid(item\\%s \"%s\" %d %d) = 0\n" f\name spec\alphabet f\min f\max)
+                    c.printf("                if: %sStore.input\\valid(item\\%s) = 0\n" spec\record f\name)
                 else:
-                    c.printf("                item\\%s := service.decimal\\read(@value%d[0] %d %d)\n" f\name i f\min f\max)
+                    c.printf("                item\\%s := %sStore.input\\read_%s(@value%d[0])\n" f\name spec\record f\name i)
                     c.printf("                if: item\\%s < 0\n" f\name)
                 c.printf("                    return: http.reply\\text(req 400 \"invalid %s\")\n" @label[0])
                 i := i + 1
@@ -220,10 +242,9 @@ ServiceWriter:
             c.puts("                if: saved = 0")
             c.printf("                    return: http.reply\\text(req 409 \"duplicate %s\")\n" @label[0])
             c.printf("                return: %sSite\\response\\send(req 201 item)\n" spec\record)
-            key :@ServiceField service.field\at(spec spec\keyIndex)
             c.printf("            key :@char http.route\\getUnder(req \"%s\")\n" spec\findPrefix)
             c.puts("            if: key != 0")
-            c.printf("                if: service.text\\valid(key \"%s\" %d %d) = 0\n" spec\alphabet key\min key\max)
+            c.printf("                if: %sStore.input\\valid(key) = 0\n" spec\record)
             c.printf("                    return: http.reply\\text(req 400 \"invalid %s\")\n" spec\key)
             c.printf("                c.strcpy(item\\%s key)\n" spec\key)
             c.printf("                found :int %sStore\\row\\find(req\\userData item)\n" spec\record)

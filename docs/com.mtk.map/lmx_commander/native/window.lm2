@@ -3312,7 +3312,8 @@ NcWindow:
             NcTree\Scratch\label := @label[0]
             NcTree\Scratch\peers := @peers[0]
             listening :int NcApi\tick\open()
-            if: listening < 0
+            network :int AppActions.loop\open()
+            if: listening < 0 || network < 0
                 State\note := "Cannot open local API"
             dirty :int 1
             while: State\quit = 0
@@ -3372,6 +3373,8 @@ NcWindow:
                         dirty := 1
                     else:
                         NcLive\tick\pump()
+                if: network > 0 && AppActions.loop\pump()
+                    dirty := 1
                 if: k = 0 && NcApi\tick\pump()
                     dirty := 1
                 if: NcSessions\tick\pump()
@@ -3394,6 +3397,8 @@ NcWindow:
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             NcTree\panel\close()
+            if: network > 0
+                mcp.agent\close()
             endpoint :int NcApi\tick\close()
             NcFind\results\close()
             logRows :@@char Journal\rows

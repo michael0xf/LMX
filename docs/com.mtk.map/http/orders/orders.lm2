@@ -74,6 +74,13 @@ OrderStore:
             if: item\qty < 0
                 return: -1
             return: 1
+    input:
+        value :@char
+        return: int
+        valid:
+            return: service.text\valid(value "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-" 1 32)
+        read_qty:
+            return: service.decimal\read(value 1 9999)
 
 OrderSite:
     import: @layout
@@ -95,7 +102,11 @@ OrderSite:
         item\id := @buffer0[0]
         buffer1 :[33]char
         item\sku := @buffer1[0]
-        result :int OrderSite\request\dispatch(req item)
+        result :int 0
+        if: http.route\matches(req "/mcp")
+            result := AppActions.listener\serve(raw req\userData item)
+        else:
+            result := OrderSite\request\dispatch(req item)
         item\id := 0
         item\sku := 0
         item\qty := 0
@@ -113,18 +124,18 @@ OrderSite:
                     return: http.reply\text(req 415 "form expected")
                 if: form != 1
                     return: http.reply\text(req 400 "expected id, sku, qty")
-                if: service.text\valid(item\id "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-" 1 32) = 0
+                if: OrderStore.input\valid(item\id) = 0
                     return: http.reply\text(req 400 "invalid order")
                 form := http.form\get(req "sku" item\sku 33U)
                 if: form != 1
                     return: http.reply\text(req 400 "expected id, sku, qty")
-                if: service.text\valid(item\sku "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-" 1 32) = 0
+                if: OrderStore.input\valid(item\sku) = 0
                     return: http.reply\text(req 400 "invalid order")
                 value2 :[5]char
                 form := http.form\get(req "qty" @value2[0] 5U)
                 if: form != 1
                     return: http.reply\text(req 400 "expected id, sku, qty")
-                item\qty := service.decimal\read(@value2[0] 1 9999)
+                item\qty := OrderStore.input\read_qty(@value2[0])
                 if: item\qty < 0
                     return: http.reply\text(req 400 "invalid order")
                 saved :int OrderStore\row\insert(req\userData item)
@@ -135,7 +146,7 @@ OrderSite:
                 return: OrderSite\response\send(req 201 item)
             key :@char http.route\getUnder(req "/orders/")
             if: key != 0
-                if: service.text\valid(key "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-" 1 32) = 0
+                if: OrderStore.input\valid(key) = 0
                     return: http.reply\text(req 400 "invalid id")
                 c.strcpy(item\id key)
                 found :int OrderStore\row\find(req\userData item)

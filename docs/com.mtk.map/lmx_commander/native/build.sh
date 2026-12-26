@@ -16,12 +16,12 @@ out=$(cd "$2" && pwd)
 dir=$(mktemp -d "$out/.commander.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
 trap 'exit 1' INT TERM HUP
-mkdir -p "$dir/src/modules" "$dir/bin"
+mkdir -p "$dir/src/modules" "$dir/product"
 for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window directory console embedded sessions switcher marks tools_ui operations api text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
+for name in window directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 case $(uname -s) in
@@ -48,8 +48,18 @@ for name in layout menus example; do
     od -An -v -tu1 "$docs/$name.lmx" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
     echo '0};'
 done >"$dir/assets.h"
-printf '%s\n' 'NcWindow.app\run()' > "$dir/program.lm2"
-"$tool" "$docs/../validation/native/recipe.lm2" "$dir/src" "$dir/program.lm2" "$dir/bin"
+lib=$root/lmx-dev/libraries
+app=$root/docs/com.mtk.map/http/app
+sh "$lib/mcp/actions/stage.sh" "$dir/src/modules"
+cp "$app/http.lm2" "$dir/src/modules/"
+for pkg in door mcp db; do
+    mkdir "$dir/src/$pkg"
+    cp "$lib/$pkg/$pkg.lm2" "$dir/src/$pkg/"
+done
+printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2"
+printf '%s\n' 'recipe:' '    packages: modules door mcp db' '    product: "lmx.c"' \
+    '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
+"$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
 . "$root/tools/lmx_dev/target_row.sh"
 if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
@@ -66,9 +76,28 @@ lmx_target "$row" "${ATOMIC:-}"
 case $target in
     mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE -I$here/mac" ;;
     linux) LIBS="-ldl $LIBS" ;;
+    # TinyCC's Windows assert.h has a single inclusion guard. Select
+    # SQLite's release assertions before the HTTP headers include it.
+    win) CFLAGS="$CFLAGS -DNDEBUG" ;;
 esac
 if [ "${LMX_COMPARE_FRAME:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_COMPARE"; fi
 vendor=$root/third_party/lmx_c99_compact/vendor
+. "$root/tools/lmx_dev/packages.sh"
+LMX_LIBRARIES=$vendor
+packages_machine() { printf '%s' "$target"; }
+packages_write "$app" http "$dir/rows" || exit 2
+packages_write "$lib/db" db "$dir/rows" || exit 2
+LMX_CSOURCES=
+packages_apply "$dir/rows"
+# Keep vendor warnings separate from the generated product's strict flags.
+vf=
+for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
+objects=
+for source in $LMX_CSOURCES; do
+    obj=$dir/$(basename "$source" .c).o
+    ${CC:-tcc} $vf -c -o "$obj" "$source"
+    objects="$objects $obj"
+done
 vt=$vendor/libvterm
 set --
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -88,7 +117,9 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/bin/lmx.c" "$vt/src/"*.c "$@" $LIBS
-mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
+    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects "$vt/src/"*.c "$@" $LIBS
+lmx_catalogue "$root" "$tool" "$dir/product"
+mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
+mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"
 mv -f "$dir/lmx_commander$suffix" "$out/lmx_commander$suffix"
 echo "built $out/lmx_commander$suffix"

@@ -4,6 +4,7 @@ include: "<string.h>"
 # Short declarations and full JSON schemas feed the same private, owner-local
 # registry. Only the public part of a permitted row goes on the wire.
 McpActions:
+    import: @layout
     rows :@ 0
     bad :int 0
     record:
@@ -131,6 +132,50 @@ McpActions:
                     return: 0
                 arg := arg\next
             return: 1
+    # Local, OS-authorized clients can use a flat message instead of an
+    # HTTP envelope. Its fields are copied out of a request-scoped arena.
+    packet:
+        data :@char
+        bytes :int
+        return: @c.cJSON
+        read:
+            if: data = 0 || bytes <= 0 || c.memchr(data 0 (cast: (size_t) bytes)) != 0
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            fields :@c.cJSON 0
+            if: Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena data (cast: (size_t) bytes))
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0 && length(doc\root) = 1U
+                        node :@KernelLmx door.field\read(arena doc\root "message")
+                        if: node != 0
+                            fields := MessageValues.tree\object(arena node 0)
+                    Document\document\close(doc)
+            Arena\arena\release(arena)
+            return: fields
+    # Zero-based position among application actions, excluding package tools.
+    local:
+        word :@char
+        msg :@c.cJSON
+        return: int
+        index:
+            rows :@c.cJSON McpActions.store\read()
+            if: word = 0 || rows = 0
+                return: -1
+            row :@c.cJSON rows\child
+            index :int 0
+            while: row != 0
+                if: c.strcmp(row\string "catalogue") != 0
+                    if: c.strcmp(row\string word) = 0
+                        schema :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(row "inputSchema")
+                        if: McpActions.arguments\valid(schema msg)
+                            return: index
+                        return: -1
+                    index += 1
+                row := row\next
+            return: -1
 
 # A single-use ticket crosses the mailbox. Only this owner can touch the
 # borrowed arguments. Invalidate the ticket before calling application code.

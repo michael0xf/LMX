@@ -1,0 +1,126 @@
+include: "<math.h>"
+
+# nbody.lm2 (cloud-sonnet-3): the five bodies of the known benchmark, 20000000 steps of 0.01; the pair of nbody.c
+# An Array of Structures is not passed into a method on kernel 222 (`@bodies` into `@[5]Body`: exit 15), so the loops over the
+# bodies stay in Main and a method takes pointers to one or two bodies.
+Body:
+    x :double 0.0
+    y :double 0.0
+    z :double 0.0
+    vx :double 0.0
+    vy :double 0.0
+    vz :double 0.0
+    mass :double 0.0
+
+Set:
+    b :@Body
+    x :double
+    y :double
+    z :double
+    vx :double
+    vy :double
+    vz :double
+    mass :double
+    return: int
+    run:
+        b\x := x
+        b\y := y
+        b\z := z
+        b\vx := vx * 365.24
+        b\vy := vy * 365.24
+        b\vz := vz * 365.24
+        b\mass := mass * 39.47841760435743
+        return: 0
+
+Kick:
+    a :@Body
+    b :@Body
+    dt :double
+    return: int
+    run:
+        dx :double a\x - b\x
+        dy :double a\y - b\y
+        dz :double a\z - b\z
+        d2 :double dx * dx + dy * dy + dz * dz
+        mag :double dt / (d2 * c.sqrt(d2))
+        a\vx := a\vx - dx * b\mass * mag
+        a\vy := a\vy - dy * b\mass * mag
+        a\vz := a\vz - dz * b\mass * mag
+        b\vx := b\vx + dx * a\mass * mag
+        b\vy := b\vy + dy * a\mass * mag
+        b\vz := b\vz + dz * a\mass * mag
+        return: 0
+
+Move:
+    b :@Body
+    dt :double
+    return: int
+    run:
+        b\x := b\x + dt * b\vx
+        b\y := b\y + dt * b\vy
+        b\z := b\z + dt * b\vz
+        return: 0
+
+Main:
+    import: @layout
+    return: int
+    run:
+        bodies :[5]Body
+        p0 :@Body @bodies[0]
+        p1 :@Body @bodies[1]
+        p2 :@Body @bodies[2]
+        p3 :@Body @bodies[3]
+        p4 :@Body @bodies[4]
+        Set\run(p0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0)
+        Set\run(p1, 4.84143144246472090230, -1.16032004402742838, -0.103622044471123109, 0.00166007664274403694, 0.00769901118419740425, -0.0000690460016972063023, 0.000954791938424326609)
+        Set\run(p2, 8.34336671824457987, 4.12479856412430479, -0.403523417114321381, -0.00276742510726862411, 0.00499852801234917238, 0.0000230417297573763929, 0.000285885980666130812)
+        Set\run(p3, 12.894369562139131, -15.111151401698631, -0.223307578892655734, 0.00296460137564761618, 0.00237847173959480950, -0.0000296589568540237562, 0.0000436624404335156298)
+        Set\run(p4, 15.3796971148509165, -25.9193146099879641, 0.179258772950371181, 0.00268067772490389322, 0.00162824170038242295, -0.0000951592254519715870, 0.0000515138902046611451)
+        px :double 0.0
+        py :double 0.0
+        pz :double 0.0
+        i :size_t 0U
+        while: i < 5U
+            px := px + bodies[i]\vx * bodies[i]\mass
+            py := py + bodies[i]\vy * bodies[i]\mass
+            pz := pz + bodies[i]\vz * bodies[i]\mass
+            i := i + 1U
+        bodies[0]\vx := 0.0 - px / 39.47841760435743
+        bodies[0]\vy := 0.0 - py / 39.47841760435743
+        bodies[0]\vz := 0.0 - pz / 39.47841760435743
+        turn :int 0
+        while: turn < 2
+            e :double 0.0
+            i := 0U
+            while: i < 5U
+                e := e + 0.5 * bodies[i]\mass * (bodies[i]\vx * bodies[i]\vx + bodies[i]\vy * bodies[i]\vy + bodies[i]\vz * bodies[i]\vz)
+                j :size_t i + 1U
+                while: j < 5U
+                    dx :double bodies[i]\x - bodies[j]\x
+                    dy :double bodies[i]\y - bodies[j]\y
+                    dz :double bodies[i]\z - bodies[j]\z
+                    e := e - bodies[i]\mass * bodies[j]\mass / c.sqrt(dx * dx + dy * dy + dz * dz)
+                    j := j + 1U
+                i := i + 1U
+            c.printf("%.9f\n" e)
+            if: turn = 0
+                n :int 0
+                while: n < 20000000
+                    i := 0U
+                    while: i < 5U
+                        a :@Body @bodies[i]
+                        j :size_t i + 1U
+                        while: j < 5U
+                            b :@Body @bodies[j]
+                            Kick\run(a, b, 0.01)
+                            j := j + 1U
+                        i := i + 1U
+                    i := 0U
+                    while: i < 5U
+                        m :@Body @bodies[i]
+                        Move\run(m, 0.01)
+                        i := i + 1U
+                    n := n + 1
+            turn := turn + 1
+        return: 0
+Main\run()

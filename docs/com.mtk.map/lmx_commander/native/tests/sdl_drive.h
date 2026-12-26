@@ -112,11 +112,12 @@ static int nc_test_editor(void) {
     ++phase;
     return 1;
 }
+#include "sdl_vim.h"
 static void nc_test_drive(void) {
     static int step,turns;
     if (++turns>500) nc_test_assert(0,"event loop did not make progress");
     if (SDL_HasEvents(SDL_EVENT_FIRST,SDL_EVENT_LAST)) return;
-    if (nc_test_photos() || nc_test_editor()) return;
+    if (nc_test_photos() || nc_test_editor() || nc_test_vim()) return;
     SDL_Event e={0};
     switch (++step) {
     case 1:

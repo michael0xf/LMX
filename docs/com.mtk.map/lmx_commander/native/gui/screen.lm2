@@ -8,3 +8,22 @@
             record :@Job NcSessions\slots\find(id)
             if: record != 0
                 c.nc_vt_row((cast: (@c.VTerm) record\vt) row y x width)
+    # Only the selected child receives this geometry. Keep hidden PTYs intact.
+    viewport:
+        id :int
+        rows :int
+        cols :int
+        return: int
+        fit:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0 || record\vt = 0
+                return: 0
+            rows := NcSessions\geometry\clamp(rows 256)
+            cols := NcSessions\geometry\clamp(cols 512)
+            if: rows != record\height || cols != record\width
+                if: NcSessions\terminal\size(record\output rows cols) != 0
+                    return: 0
+                MixaVTerm\size\fit((cast: (@c.VTerm) record\vt) rows cols)
+                record\height := rows
+                record\width := cols
+            return: 1

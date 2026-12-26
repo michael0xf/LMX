@@ -1,0 +1,42 @@
+# Bind the SDL session view at the existing window's paint and input boundaries.
+$0 ~ /^    [a-zA-Z]+:$/ { section=$1 }
+section=="State:" && $1=="active" {
+    print "        dockId :int 0"
+    print "        dockSide :int 0"
+    state++
+}
+section=="console:" && $0=="            if: id > 0" {
+    print
+    print "                resized :int NcSessions\\viewport\\fit(id h w)"
+    full++
+    next
+}
+section=="surface:" && $0=="                        result :int panel\\paint(p (i = State\\side))" {
+    print "                        if: State\\dockId > 0 && State\\dockSide = i"
+    print "                            dock\\paint(p)"
+    print "                        else:"
+    print "    " $0
+    pane++
+    next
+}
+section=="surface:" && $1=="focused" {
+    print "            if: State\\dockId > 0 && State\\side = State\\dockSide"
+    print "                NcConsole\\cursor\\finish(State\\caretY State\\caretX)"
+    print "                return: 1"
+    caret++
+}
+section=="event:" && $0=="            if: k = 1201" {
+    print "            if: State\\dockId > 0 || State\\active > 0"
+    print "                if: dockInput\\handle(k)"
+    print "                    return: 1"
+    input++
+}
+$0=="                if: NcSessions\\tick\\pump()" {
+    print
+    print "                    if: State\\dockId > 0 && NcSessions\\job\\alive(State\\dockId) = 0"
+    print "                        State\\dockId := 0"
+    pump++
+    next
+}
+{print}
+END {if (state!=1 || full!=1 || pane!=1 || caret!=1 || input!=1 || pump!=1) exit 2}

@@ -1,0 +1,87 @@
+    # A live session is a view over the invoking page. Neither file list
+    # is closed, so both paths, selections and history survive a round trip.
+    dock:
+        p :@Page
+        paint:
+            id :int State\dockId
+            focused :int State\side = State\dockSide
+            State\caretY := -1
+            NcConsole\line\put(p\y p\x p\w (1 - focused) NcSessions\text\name(id))
+            if: NcSessions\viewport\fit(id (p\h - 1) p\w) = 0
+                NcConsole\line\put(p\y + 1 p\x p\w 5 "Resize failed")
+                return
+            row :int 0
+            while: row < p\h - 1
+                NcSessions\display\paint(id row (p\y + 1 + row) p\x p\w)
+                row += 1
+            x :int NcSessions\job\x(id)
+            y :int NcSessions\job\y(id)
+            if: focused && x >= 0 && y >= 0 && x < p\w && y < p\h - 1
+                State\caretX := p\x + x
+                State\caretY := p\y + 1 + y
+    dockInput:
+        k :int
+        return: int
+        handle:
+            if: k = 1201
+                if: State\dockId = 0
+                    resized :int NcSessions\viewport\fit(State\active (NcConsole\device\height() - 1) NcConsole\device\width())
+                return: 1
+            if: k = 1510
+                if: State\dockId = 0
+                    State\dockId := State\active
+                    State\dockSide := State\side
+                    State\full := 0
+                    State\shown := 1
+                else:
+                    State\active := State\dockId
+                    State\side := State\dockSide
+                    State\dockId := 0
+                    State\shown := 0
+                    fitted :int NcSessions\viewport\fit(State\active (NcConsole\device\height() - 1) NcConsole\device\width())
+                return: 1
+            if: State\dockId > 0
+                if: k = 15 || k = 1416
+                    State\dockId := 0
+                    State\active := 0
+                    if: k = 1416
+                        return: terminals\show(side\get(State\side))
+                    return: 1
+                if: k = 1511
+                    State\side := 1 - State\side
+                    State\active := 0
+                    if: State\side = State\dockSide
+                        State\active := State\dockId
+                    return: 1
+                if: k = 1202
+                    view :@Page side\get(State\dockSide)
+                    x :int NcConsole\device\mouseX()
+                    y :int NcConsole\device\mouseY()
+                    if: y >= view\y && y < view\y + view\h && x >= view\x && x < view\x + view\w
+                        State\side := State\dockSide
+                        State\active := State\dockId
+                        return: 1
+                    if: State\active > 0 && y >= 2 && y < NcConsole\device\height() - 1
+                        State\side := 1 - State\dockSide
+                        State\active := 0
+                        return: 1
+                    State\active := 0
+                if: State\active = 0
+                    if: k = 9
+                        State\side := State\dockSide
+                        State\active := State\dockId
+                        return: 1
+                    if: (k >= 1101 && k <= 1106) || k = 1203 || k = 1204
+                        return: 0
+                    # A command that may reuse either panel removes only the view.
+                    State\dockId := 0
+                    return: 0
+            if: k = 15 || k = 1416
+                return: 0
+            if: k >= 1001 && k <= 1009
+                sent :int NcSessions\keyboard\send(State\active (256 + k - 1000) 0 0)
+                return: 1
+            if: k = 1111
+                back :int NcSessions\keyboard\send(State\active 2 0 1)
+                return: 1
+            return: child\forward(k)

@@ -226,6 +226,8 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     SDL_Keymod m=event->mod;
     int alt=(m&SDL_KMOD_ALT)!=0,ctrl=(m&SDL_KMOD_CTRL)!=0;
     if ((ui.editing && *ui.editing) || (alt && ctrl) || (m&SDL_KMOD_MODE)) return 0;
+    if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
+    if (ctrl && k==SDLK_TAB) return 1511;
     if (ctrl && (k==SDLK_EQUALS || k==SDLK_PLUS || k==SDLK_KP_PLUS)) return nc_zoom(ui.height+1);
     if (ctrl && (k==SDLK_MINUS || k==SDLK_KP_MINUS)) return nc_zoom(ui.height-1);
     if (ctrl && k==SDLK_0) return nc_zoom(ui.initial);

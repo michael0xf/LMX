@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+
+# sljit_decimal (helper, 27 December 2026; the row that opus and sonnet asked for): decimal by value in the code SLJIT makes. Three sides, as in
+# sljit_addresses.lm2: the C of this program (the tool compiles it; `check` answers 0 where every check holds), the code SLJIT makes from the same
+# text through sys.translate and SljitUnit\compile\made (the harness of census/run_whole.py: its answer must be 0 too), and the interpreter (see
+# the note in the report). The text takes no c.decContext of its own: `+` calls the library itself. packages: number; sljit
+SljitDecimal:
+    add:
+        left :decimal
+        right :decimal
+        return: decimal
+        run:
+            return: left + right
+    ---
+    scale:
+        value :decimal
+        times :int
+        return: decimal
+        run:
+            return: value * times
+    ---
+    less:
+        a :decimal
+        b :decimal
+        return: int
+        run:
+            if: a < b
+                return: 1
+            return: 0
+    ---
+    same:
+        a :decimal
+        b :decimal
+        return: int
+        run:
+            if: a = b
+                return: 1
+            return: 0
+    ---
+    local_copy:
+        return: int
+        run:
+            x :decimal 2.5
+            y :decimal x
+            x := y + 1.25
+            if: x != 3.75 || y != 2.5
+                return: 1
+            return: 0
+    ---
+    check:
+        return: int
+        run:
+            a :decimal 0.1
+            b :decimal 0.2
+            third :decimal 0.3
+            if: SljitDecimal\local_copy\run() != 0
+                return: 1
+            if: SljitDecimal\less\run(a b) != 1 || SljitDecimal\less\run(b a) != 0
+                return: 2
+            total :decimal SljitDecimal\add\run(a b)
+            if: total != third
+                return: 3
+            nested :decimal SljitDecimal\add\run(SljitDecimal\add\run(a b) third)
+            if: nested != 0.6
+                return: 4
+            scaled :decimal SljitDecimal\scale\run(third 2)
+            if: scaled != 0.6
+                return: 5
+            if: SljitDecimal\same\run(total third) != 1 || SljitDecimal\same\run(a b) != 0
+                return: 6
+            return: 0

@@ -1,0 +1,35 @@
+# types of the catalogue (src/reflection.lmx) written into the program, as the library has it: 1
+RxTypesInto:
+    source :@
+    output :@[]lmx
+    return: []lmx
+    types:
+        sys.resize(output, length(source))
+        i :int 0
+        while: i < length(source)
+            output[i] := type(source[i]@)
+            i += 1
+        return: output@
+
+# The public allocation form shares the same observation loop with the explicit
+# output-buffer profile. No descriptor body is copied or turned into an int.
+RxTypes:
+    source :@
+    return: []lmx
+    types:
+        output :[]lmx []
+        return: RxTypesInto\types(source, @output)
+RxTypes:
+    source :@
+    return: []lmx
+    types:
+        output :[]lmx []
+        return: RxTypesInto\types(source, @output)
+Record:
+    first :int 8
+    second :double 3.5
+Probe:
+    return: int
+    run:
+        refs :[]lmx RxTypes\types(@Record)
+        return: length(refs) = 2 && refs[0] = type(Record\first)

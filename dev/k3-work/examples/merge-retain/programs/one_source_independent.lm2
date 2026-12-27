@@ -1,0 +1,12 @@
+# one source: the branch under independent is not copied silently either
+independent:
+    immutable:
+        Branch:
+            x :int 8
+Holder:
+    link :@ @Branch
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder ()))
+        return: (cast: (int) (m\link = @Branch))

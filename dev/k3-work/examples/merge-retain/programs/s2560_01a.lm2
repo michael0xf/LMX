@@ -1,0 +1,13 @@
+independent:
+    immutable:
+    Branch:
+        x :int 8
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch))

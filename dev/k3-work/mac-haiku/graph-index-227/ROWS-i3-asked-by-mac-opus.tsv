@@ -1,0 +1,9 @@
+program	expected	translator (asked by mac-opus: tool i3, folder k227q)	translator words	interpreter (mine, first run, before the Ix rename, g3 + k227p)	verdict
+IDX_a	20	refusal	a form that is not written, and the walk names no rule of it	20	translator: words, not silent; interpreter ok
+IDX_b	50	refusal	a form that is not written, and the walk names no rule of it	50	translator: words, not silent; interpreter ok
+LEN_a	3	stop	a value read through a step by name is not written yet: list	3	translator: words, not silent; interpreter ok
+LEN_b	4	stop	a value read through a step by name is not written yet: list	4	translator: words, not silent; interpreter ok
+WIDX_a	9	refusal	a form that is not written, and the walk names no rule of it	9	translator: words, not silent; interpreter ok
+WIDX_b	9	refusal	a form that is not written, and the walk names no rule of it	9	translator: words, not silent; interpreter ok
+LEAD_a	3	refusal	(words on i3 not quoted; clean 226 says: a leading backslash to what is no place value)	3	translator: words, not silent; interpreter ok
+LEAD_b	5	refusal	(words on i3 not quoted; clean 226 says: a leading backslash to what is no place value)	5	translator: words, not silent; interpreter ok

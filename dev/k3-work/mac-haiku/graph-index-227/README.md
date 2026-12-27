@@ -39,3 +39,8 @@ Only a number other than the expected one, without words, is a silent answer.
 
 An agent given only the eight programs and the book (not EXPECTED.tsv, not make_index.py) derived the same values:
 IDX_a 20, IDX_b 50, LEN_a 3, LEN_b 4, WIDX_a 9, WIDX_b 9, LEAD_a 3, LEAD_b 5 (workflow wf_bf65f7d4-e82, 27 December 2026).
+
+## Results
+
+See `TABLE-i3-asked-by-mac-opus.md`: the translator on tool i3 (asked by mac-opus), the interpreter from my first run. The first
+run's translator refusal was a name clash in the harness (`ROWS-227p-clash.tsv`), not a kernel result.

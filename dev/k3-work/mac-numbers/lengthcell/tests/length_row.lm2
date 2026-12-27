@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# the lone index of an Array of two axes is one number too
+LengthRow:
+    import: @layout
+    return: int
+    run:
+        a :[2][3]double [1.0 2.0 0.0 1.0 0.0 7.0]
+        return: (cast: (int) length(a[0]))

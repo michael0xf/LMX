@@ -1,0 +1,2 @@
+length_cell	length_cell.lm2	LengthCell\run	refused:15 a length of what is no Array and no pointer to a Structure	a number has no length; the translator wrote C that did not compile
+length_row	length_row.lm2	LengthRow\run	refused:15 a length of what is no Array and no pointer to a Structure	the same for the lone index of an Array of two axes

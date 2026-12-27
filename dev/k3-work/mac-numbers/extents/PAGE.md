@@ -1,0 +1,28 @@
+# The extents of an Array inside a method (mac-numbers, 27 December; for fable_pc, for 228)
+
+Opus asks before any code. Read: `html/LMX_semantics.en.md` :2079–2097, :2182–2189; `arrays.lm2` :606–615, :827–850. Probed on release 225, on the translator and on the interpreter. Nothing changed.
+
+**Where the extents lie.** Not in the Array record (`parent`, `length`, `storage`) but in its TYPE: the description's `axes`, one cell per axis, a size or «absent». An input of open extents takes the ACTUAL's description (`duplicate_source_to_ref_lmx`: `create(type_of(source), …)`), so `m :[][]double` given `a :[2][3]double` has the TYPE `[2][3]double` while the method runs. No hidden input, as with every Array. A computed `[rows][cols]` actual has its local TYPE filled; an actual of open extents keeps them unknown (:2093: one of them may be derived by exact division). (The copy, by reading.)
+
+**By the book.**
+- `length(m)`: «`length(array)` is the total element count, not the first dimension» (:2182).
+- `m[i]`: «A single Array index is always linear» (:2182): an element, not a row. So `length(m[i])` is a length of a number and is refused (mended now, `lengthcell/`).
+- `m[i][j]`: one flat Array with known strides (:2189), `k = i*d1 + j`, checked once against `0 <= k < length`, not each coordinate (:2184–2186); an unknown axis gives «the ordinary diagnostic when coordinate access needs them» (:2189, :2093).
+- No word of the book lets a program ASK an extent.
+
+**Today.**
+
+| | translator | interpreter |
+| --- | --- | --- |
+| `length(m)`, `m[5]` | work | `m[5]` works |
+| `m[1][2]`, open input (also from a computed actual) | «an index with an outside value (not a size) is not written yet» | «inner extent is open is not interpreted yet» |
+| `[3][2]` actual to `[2][3]` formal | refused | — |
+| `[6]` actual to `[][]` formal | admitted (no rank check) | — |
+| `:@double` actual (a raw address) | «an Array actual that is no named Array» | «a place of this TYPE …» |
+
+**Proposed.**
+1. Both roads: where the formal's axis is open, the strides are read from the record's TYPE at run time; `k = i*d1 + j`, the one check against `length`; an unknown `d1` is the diagnostic at that access. The number of coordinates is the formal's rank; a `[6]` actual in a `[][]` formal has no `d1`, so `m[i][j]` diagnoses there.
+2. A raw address stays no Array: no record, no TYPE, no `length`; refused as now, with better words.
+3. No new language word. `math.linear` (norm needs only flat cells; slogdet needs n; cond m and n) asks the extents through a kernel method that reads the TYPE, not visible to programs.
+
+**For fable_pc to say:** (a) is rule 1 right, the check once on the flat index; (b) may `math.linear` ask extents through a kernel method, or does the author want a way for every program to ask one (the book has none); (c) should a `[6]` actual to a `[][]` formal be refused at admission instead.

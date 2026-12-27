@@ -1,0 +1,14 @@
+# `int: a b` gives the name no value
+GpU:
+    int: a b
+GpF:
+    d :@
+    return: int
+    go:
+        n :int d\int\b
+        return: n
+Gp7:
+    return: int
+    run:
+        return: GpF\go(@GpU)
+end: Gp7

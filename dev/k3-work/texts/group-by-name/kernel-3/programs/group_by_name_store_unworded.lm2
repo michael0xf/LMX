@@ -1,0 +1,15 @@
+# a store without the word
+GpS:
+    int: a := 5, b := 7
+GpF:
+    d :@
+    return: int
+    go:
+        d\b := 4
+        return: 0
+Gp4:
+    return: int
+    run:
+        GpF\go(@GpS)
+        return: GpS\int\b
+end: Gp4

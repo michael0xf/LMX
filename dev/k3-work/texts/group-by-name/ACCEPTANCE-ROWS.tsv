@@ -1,0 +1,9 @@
+group_by_name_read	../programs/group_by_name_read.lm2	Gp1\run	7	a field of `int: a := 5, b := 7` read by name through an input `d :@`
+group_by_name_unworded	../programs/group_by_name_unworded.lm2	Gp2\run	abort	the same without the word of the group: the program stops and names the path to write
+group_by_name_store	../programs/group_by_name_store.lm2	Gp3\run	4	a store into it
+group_by_name_store_unworded	../programs/group_by_name_store_unworded.lm2	Gp4\run	abort	a store without the word
+group_by_name_loop	../programs/group_by_name_loop.lm2	Gp5\run	87	two Structures in turn at one place of the code: the kept find is not used for the other one
+group_by_name_double	../programs/group_by_name_double.lm2	Gp6\run	6	a double, and an int stored into it by the conversion table
+group_by_name_no_value	../programs/group_by_name_no_value.lm2	Gp7\run	abort	`int: a b` gives the name no value
+group_by_name_no_field	../programs/group_by_name_no_field.lm2	Gp8\run	abort	no such name in the group
+group_by_name_immutable	../programs/group_by_name_immutable.lm2	Gp9\run	abort	the group stands under `immutable`

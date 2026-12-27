@@ -1,0 +1,25 @@
+# two Structures in turn at one place of the code: the kept find is not used for the other one
+GpS:
+    int: a := 5, b := 7
+GpT:
+    pad :int 1
+    int: b := 20
+    double: w := 1.5
+GpF:
+    d :@
+    return: int
+    go:
+        n :int d\int\b
+        d\int\b := n + 1
+        return: n
+Gp5:
+    return: int
+    run:
+        i :int 0
+        s :int 0
+        while: i < 3
+            s := s + GpF\go(@GpS)
+            s := s + GpF\go(@GpT)
+            i := i + 1
+        return: s
+end: Gp5

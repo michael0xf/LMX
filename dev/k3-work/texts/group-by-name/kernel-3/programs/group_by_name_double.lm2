@@ -1,0 +1,20 @@
+# a double, and an int stored into it by the conversion table
+GpS:
+    int: a := 5, b := 7
+GpT:
+    pad :int 1
+    int: b := 20
+    double: w := 1.5
+GpF:
+    d :@
+    return: int
+    go:
+        x :double d\double\w
+        d\double\w := 3
+        y :double d\double\w
+        return: (cast: (int) (x * 2.0 + y))
+Gp6:
+    return: int
+    run:
+        return: GpF\go(@GpT)
+end: Gp6

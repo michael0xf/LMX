@@ -1,6 +1,6 @@
 kept_same	../programs/kept_same.lm2	KeptSame\run	70	one place, one Structure, ten turns: the find is made once and used again
-kept_other	../programs/kept_other.lm2	KeptOther\run	74	one place, two Structures by turns, the field at another number in each: 7 + 30 + 7 + 30
-kept_replaced	../programs/kept_replaced.lm2	KeptReplaced\run	37	the record of the field is replaced between two turns by one of the same name: the kept find fails its proof, 7 + 30
-kept_moved	../programs/kept_moved.lm2	KeptMoved\run	8	two records change places between two turns: the number holds another record, so the search is made anew and finds the same field, 7, and then 1 by its own name
-kept_type	../programs/kept_type.lm2	KeptType\run	15	one place, a field of another TYPE in the second Structure: an int read plainly, a short by the table: 7 + 8
-kept_literal	../programs/kept_literal.lm2	KeptLiteral\run	2	a comparison with a literal at one place over two Structures: 7 > 5, 30 > 5
+kept_other	../programs/kept_other.lm2	Go\run	74	one place, two Structures by turns, the field at another number in each: 7 + 30 + 7 + 30
+kept_replaced	../programs/kept_replaced.lm2	Go\run	37	the record of the field is replaced between two turns by one of the same name: the kept find fails its proof, 7 + 30
+kept_moved	../programs/kept_moved.lm2	Go\run	8	two records change places between two turns: the number holds another record, so the search is made anew and finds the same field, 7, and then 1 by its own name
+kept_type	../programs/kept_type.lm2	Go\run	15	one place, a field of another TYPE in the second Structure: an int read plainly, a short by the table: 7 + 8
+kept_literal	../programs/kept_literal.lm2	Go\run	2	a comparison with a literal at one place over two Structures: 7 > 5, 30 > 5

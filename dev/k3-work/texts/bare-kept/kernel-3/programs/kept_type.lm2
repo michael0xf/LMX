@@ -1,18 +1,25 @@
 # one place, a field of another TYPE in the second Structure: an int read plainly, a short by the table: 7 + 8
 KeptType:
+    item :@
+    other :@
     return: int
-    run:
-        c_text :[]char "Row:\n    n :short 8\n"
-        c :@ sys.fromLmx(c_text)
-        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
-        a :@ sys.fromLmx(a_text)
-        item :@ a
+    over:
         sum :int 0
         i :int 0
         while: i < 2
             x :int item\Row\n
             sum := sum + x
-            item := c
+            held :@ item
+            item := other
+            other := held
             i := i + 1
         return: sum
-end: KeptType
+Go:
+    return: int
+    run:
+        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
+        a :@ sys.fromLmx(a_text)
+        b_text :[]char "Row:\n    n :short 8\n"
+        b :@ sys.fromLmx(b_text)
+        return: KeptType\over(a b)
+end: Go

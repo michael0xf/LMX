@@ -697,4 +697,14 @@ edit('walk.lm2',[(r""""Names\\arena_structure_bytes_count_spelled_place_to_ref"
                 if: LowerOut\text_word_to_int\add(text ", ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) real)) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
                     return: 2
                 return: 0
+"""),
+(r"""                # in C an Array is already the address of its descriptor: `@u` of an Array held by its place is written `u`
+""",r"""                # `@(p\field)` of a Structure found by name: what the find gives is its address already
+                if: state\flat != 0 && length(holder) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "@") != 0
+                    aimed :@@ (cast: (@@) holder\storage)
+                    while: Printer\arena_place\field(arena aimed) = Printer\field\group && length((cast: (@KernelLmx) aimed@)) = 1U
+                        aimed := (cast: (@@) ((cast: (@KernelLmx) aimed@))\storage)
+                    if: Printer\arena_place\field(arena aimed) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena aimed) "\\") != 0 && Walk\state_holder_to_ref_lmx_stated\type(state (cast: (@KernelLmx) aimed@)) = 0 && Walk\state_unknown_path_to_int\named(state (cast: (@KernelLmx) aimed@)) != 0
+                        return: Walk\state_unknown_path_to_int\written(state (cast: (@KernelLmx) aimed@) text)
+                # in C an Array is already the address of its descriptor: `@u` of an Array held by its place is written `u`
 """)])

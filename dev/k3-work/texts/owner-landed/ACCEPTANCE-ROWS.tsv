@@ -1,0 +1,7 @@
+owner_landed_value	../programs/owner_landed_value.lm2	OwnerLandedValue\run	7	a method of another owner called straight under `catch: interpreter:` fails: the catch takes it (opus)
+owner_landed_record_after	../programs/owner_landed_record_after.lm2	OwnerLandedRecordAfter\run	113	after it no record of the frame that was left is found: 40 of the graph and 3
+owner_landed_no_failure	../programs/owner_landed_no_failure.lm2	OwnerLandedNoFailure\run	142	no failure: the answer comes through, and the stranger below finds the working place
+owner_landed_twice	../programs/owner_landed_twice.lm2	OwnerLandedTwice\run	21	three turns
+owner_landed_two_failures	../programs/owner_landed_two_failures.lm2	OwnerLandedTwoFailures\run	73	a failure that the method declares and the one of the system, each by its own branch
+owner_landed_both_ways	../programs/owner_landed_both_ways.lm2	OwnerLandedBothWays\run	7	the same method called under the catch and beside it: two functions
+owner_landed_procedure	../programs/owner_landed_procedure.lm2	OwnerLandedProcedure\run	7	a method with no answer

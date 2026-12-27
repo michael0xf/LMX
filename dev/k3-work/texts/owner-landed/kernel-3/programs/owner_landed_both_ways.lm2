@@ -1,0 +1,40 @@
+# the same method called under the catch and beside it: two functions
+FrBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            base := base + 100
+            y :int FrAside\pass\on(by)
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: y + target[0]
+FrAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FrBox\inner\raise(x)
+OwnerLandedBothWays:
+    return: int
+    run:
+        x :int 0
+        ---
+            x := FrBox\outer\broken(1)
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        y :int 0
+        if: x != 7
+            y := FrBox\outer\broken(1)
+        return: x + y
+end: OwnerLandedBothWays

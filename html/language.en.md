@@ -94,3 +94,11 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 **Embedding LMX.** The compact LMX kernel can be embedded in any program capable of calling C functions in a shared library. LMX itself provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter. An installer is available for the embeddable version.
 
 **The library API.** A C or Python application can store data in LMX. To change a setting, the program looks up a field by name, assigns a new value and saves the document. In a table it can find rows by key and add up a column. In a Mix document it can set a bookmark and copy a passage along with its annotations. [Embedding LMX. C and Python API](read.html?doc=c-api&lang=en).
+
+## How much space does LMX take?
+
+The compact embeddable LMX kernel takes up about **9 MB**. The full build, including all the libraries listed on this site, takes up **less than 50 MB**.
+
+Both editions include the third-party libraries they need. You can run either edition without installing additional dependencies.
+
+Use `nographics` to build a terminal-only version of LMX. It runs on a server without a graphical desktop.

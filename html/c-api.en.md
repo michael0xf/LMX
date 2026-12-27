@@ -196,9 +196,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Embedded LMX takes up about **8 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
+Embedded LMX takes up about **9 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
 
-Even if you download every library in the LMX catalog, budget **50 MB at most** for the complete set. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 Let’s ask the agent for an estimate first. It can start with the same search we’d use ourselves.
 

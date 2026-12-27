@@ -3,9 +3,9 @@ include: "<cJSON.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
-# Two independent conversations. Each request carries only the submitted
-# question. Neither side can read paths, the other draft or the environment
-# through a response. The network port has no access to Commander actions.
+# One independent request slot per panel. Only the submitted question and
+# an explicitly attached earlier exchange cross the network. The transport
+# has no access to Commander actions, files or the conversation list.
 NcAgent:
     import: @layout
     Slots:
@@ -66,28 +66,43 @@ NcAgent:
             if: turn = 0
                 return: ""
             return: turn\answer
+    message:
+        messages :@c.cJSON
+        role :@char
+        content :@char
+        return: int
+        add:
+            entry :@c.cJSON c.cJSON_CreateObject()
+            if: entry = 0
+                return: 0
+            if: c.cJSON_AddStringToObject(entry "role" role) = 0 || c.cJSON_AddStringToObject(entry "content" content) = 0 || c.cJSON_AddItemToArray(messages entry) = 0
+                c.cJSON_Delete(entry)
+                return: 0
+            return: 1
     payload:
         modelName :@char
         question :@char
+        prior :@char
+        reply :@char
         return: @char
         build:
             root :@c.cJSON c.cJSON_CreateObject()
             if: root = 0
                 return: 0
             messages :@c.cJSON c.cJSON_AddArrayToObject(root "messages")
-            message :@c.cJSON c.cJSON_CreateObject()
-            if: messages = 0 || message = 0 || c.cJSON_AddItemToArray(messages message) = 0
-                c.cJSON_Delete(message)
-                c.cJSON_Delete(root)
-                return: 0
+            ok :int messages != 0
+            if: ok && prior != 0
+                ok := reply != 0 && message\add(messages "user" prior) && message\add(messages "assistant" reply)
             json :@char 0
-            if: c.cJSON_AddStringToObject(root "model" modelName) != 0 && c.cJSON_AddBoolToObject(root "stream" 1) != 0 && c.cJSON_AddStringToObject(message "role" "user") != 0 && c.cJSON_AddStringToObject(message "content" question) != 0
+            if: ok && message\add(messages "user" question) && c.cJSON_AddStringToObject(root "model" modelName) != 0 && c.cJSON_AddBoolToObject(root "stream" 1) != 0
                 json := c.cJSON_PrintUnformatted(root)
             c.cJSON_Delete(root)
             return: json
     request:
         id :int
         question :@char
+        prior :@char
+        reply :@char
         return: int
         start:
             turn :@Turn slot\ensure(id)
@@ -101,7 +116,7 @@ NcAgent:
             if: endpoint = 0 || endpoint[0] = 0 || modelName = 0 || modelName[0] = 0
                 c.strcpy(turn\answer "No agent profile")
                 return: 0
-            json :@char payload\build(modelName question)
+            json :@char payload\build(modelName question prior reply)
             if: json != 0
                 turn\stream := c.nc_talk_start(endpoint json)
                 c.free(json)

@@ -47,6 +47,8 @@ TerminalChecks:
                 return: FindCheck.start\run()
             if: c.strcmp(name "theme") = 0
                 return: ThemeCheck.start\run()
+            if: c.strcmp(name "chat_history") = 0
+                return: ChatHistory.start\run()
             if: c.strcmp(name "chat_protocol") = 0
                 return: ChatProtocol.start\run()
             if: c.strcmp(name "chat_stream") = 0

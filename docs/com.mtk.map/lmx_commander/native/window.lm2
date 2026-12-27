@@ -12,11 +12,12 @@ NcWindow:
         chatId :int 0
         chatFrom :@ 0
         chatFull :int 0
-        chatDraft :@char 0
-        chatSuffix :int 0
         chatCaret :int 0
-        chatQuestion :@char 0
-        chatTop :int 0
+        chatFirst :@ 0
+        chatCurrent :@ 0
+        chatPending :@ 0
+        chatCount :int 0
+        chatChoice :int -1
         resumeNotes :int 0
         machine :@ 0
         rootPath :@char 0
@@ -54,6 +55,16 @@ NcWindow:
         y :int 0
         w :int 0
         h :int 0
+    Conversation:
+        older :@ 0
+        number :int 0
+        draft :@char 0
+        suffix :int 0
+        messages :@@char 0
+        count :int 0
+        selected :int 0
+        top :int 0
+        attach :int -1
     Journal:
         rows :@@char 0
         commands :int 0
@@ -2600,19 +2611,81 @@ NcWindow:
             return: nameSearch\close()
     # The overlay never takes ownership of the directory, editor or provider.
     # A request keeps its original page id even when Ctrl+U swaps the pages.
+    # Conversations belong to a page, not its current position. Index zero
+    # in the picker starts a fresh dialog. The rest are newest first.
+    chatList:
+        p :@Page
+        index :int
+        return: @Conversation
+        at:
+            dialog :@Conversation (cast: (@Conversation) p\chatFirst)
+            while: dialog != 0 && index > 1
+                dialog := (cast: (@Conversation) dialog\older)
+                index -= 1
+            return: dialog
+    conversation:
+        p :@Page
+        return: int
+        create:
+            draft :@char (cast: (@char) c.calloc(4096U 1U))
+            if: draft = 0
+                return: 0
+            dialog :@Conversation (cast: (@Conversation) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Conversation)))
+            if: dialog = 0
+                c.free(draft)
+                return: 0
+            dialog\draft := draft
+            dialog\older := p\chatFirst
+            p\chatCount += 1
+            dialog\number := p\chatCount
+            p\chatFirst := dialog
+            p\chatCurrent := dialog
+            return: 1
+        menu:
+            NcConsole\line\put(p\y p\x p\w 1 "Выбрать разговор")
+            height :int p\h - 2
+            top :int 0
+            if: p\chatChoice >= height
+                top := p\chatChoice - height + 1
+            row :int 0
+            dialog :@Conversation chatList\at(p top)
+            label :[512]char
+            while: row < height && top + row <= p\chatCount
+                color :int 40
+                if: top + row = p\chatChoice
+                    color := 41
+                if: top + row = 0
+                    NcConsole\line\put(p\y + row + 1 p\x p\w color "Новый разговор")
+                else:
+                    title :@char dialog\draft
+                    if: dialog\count > 0
+                        messages :@@char dialog\messages
+                        title := messages[0]
+                    if: title[0] = 0
+                        title := "Диалог"
+                    mark :@char " "
+                    if: dialog = p\chatCurrent
+                        mark := "*"
+                    if: dialog = p\chatPending
+                        mark := "…"
+                    c.snprintf(@label[0] 512U "%s #%d  %s" mark dialog\number title)
+                    NcConsole\line\put(p\y + row + 1 p\x p\w color @label[0])
+                    dialog := (cast: (@Conversation) dialog\older)
+                row += 1
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Enter Open   Esc Back")
+            return: 1
     chatPanel:
         p :@Page
         source :@Page
         return: int
         show:
-            if: p\chatDraft = 0
-                p\chatDraft := (cast: (@char) c.calloc(4096U 1U))
-                if: p\chatDraft = 0
-                    State\note := "Cannot open chat"
-                    return: 1
+            if: p\chatCurrent = 0 && conversation\create(p) = 0
+                State\note := "Cannot open chat"
+                return: 1
             p\chatFrom := source
             p\chatFull := State\full
             p\chat := 1
+            p\chatChoice := -1
             State\full := 0
             State\side := (p = State\right)
             return: 1
@@ -2630,27 +2703,83 @@ NcWindow:
             return: 1
         release:
             NcAgent\response\release(p\chatId)
-            c.free(p\chatDraft)
-            c.free(p\chatQuestion)
+            dialog :@Conversation (cast: (@Conversation) p\chatFirst)
+            while: dialog != 0
+                messages :@@char dialog\messages
+                i :int dialog\count * 2
+                while: i > 0
+                    i -= 1
+                    c.free(messages[i])
+                c.free(messages)
+                c.free(dialog\draft)
+                dialog := (cast: (@Conversation) dialog\older)
             return: 1
+        finish:
+            # Copy even a partial answer into the conversation that sent
+            # the question, regardless of the page or dialog now on screen.
+            dialog :@Conversation (cast: (@Conversation) p\chatPending)
+            messages :@@char dialog\messages
+            at :int dialog\count * 2 - 1
+            c.strcpy(messages[at] NcAgent\view\text(p\chatId))
+            small :@char (cast: (@char) c.realloc(messages[at] (c.strlen(messages[at]) + 1U)))
+            if: small != 0
+                messages[at] := small
+            p\chatPending := 0
+            return: 1
+        tick:
+            changed :int NcAgent\response\tick(p\chatId)
+            if: NcAgent\response\busy(p\chatId) = 0
+                return: chat\finish(p)
+            return: changed
         send:
-            if: p\chatDraft[0] = 0 || NcAgent\response\busy(p\chatId)
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
+            if: dialog\draft[0] = 0
                 return: 1
-            question :@char c.strdup(p\chatDraft)
-            if: question = 0
-                State\note := "Cannot copy question"
+            if: p\chatPending != 0
+                State\note := "Wait for the reply or stop it in the active conversation"
                 return: 1
-            p\chatTop := 0
-            if: NcAgent\request\start(p\chatId question) = 0
+            # Reserve both history entries before submitting. Never lose
+            # the previous answer, draft or selection if starting fails.
+            if: dialog\count >= 100000000
+                State\note := "Start a new conversation"
+                return: 1
+            at :int dialog\count * 2
+            messages :@@char (cast: (@@char) c.realloc(dialog\messages (cast: (size_t) (at + 2)) * sizeof(@)))
+            if: messages = 0
+                State\note := "Cannot extend chat history"
+                return: 1
+            dialog\messages := messages
+            question :@char c.strdup(dialog\draft)
+            answer :@char (cast: (@char) c.malloc(65536U))
+            if: question = 0 || answer = 0
                 c.free(question)
+                c.free(answer)
+                State\note := "Cannot store question and answer"
+                return: 1
+            prior :@char 0
+            reply :@char 0
+            if: dialog\attach >= 0
+                prior := messages[dialog\attach * 2]
+                reply := messages[dialog\attach * 2 + 1]
+            if: NcAgent\request\start(p\chatId question prior reply) = 0
+                c.free(question)
+                c.free(answer)
                 State\note := NcAgent\view\text(p\chatId)
                 return: 1
-            c.free(p\chatQuestion)
-            p\chatQuestion := question
-            p\chatDraft[0] := 0
-            p\chatSuffix := 0
+            messages[at] := question
+            messages[at + 1] := answer
+            dialog\selected := dialog\count
+            dialog\count += 1
+            dialog\attach := -1
+            dialog\top := 0
+            dialog\draft[0] := 0
+            dialog\suffix := 0
+            p\chatPending := dialog
             return: 1
         paint:
+            if: p\chatChoice >= 0
+                return: conversation\menu(p)
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
             id :int p\chatId
             selected :int (p = side\get(State\side))
             source :@Page (cast: (@Page) p\chatFrom)
@@ -2663,16 +2792,26 @@ NcWindow:
                 if: leaf != 0 && leaf[1] != 0
                     subject := leaf + 1
             header :[512]char
-            c.snprintf(@header[0] 512U "Чат · %s · %s" NcAgent\view\profile(id) subject)
+            position :int dialog\selected
+            if: dialog\count > 0
+                position += 1
+            c.snprintf(@header[0] 512U "Чат #%d · %d/%d · %s · %s" dialog\number position dialog\count NcAgent\view\profile(id) subject)
             NcConsole\line\put(p\y p\x p\w selected @header[0])
             row :int p\y + 1
             bottom :int p\y + p\h - 2
-            if: p\chatQuestion != 0 && row + 1 < bottom
-                NcConsole\line\put(row p\x p\w 4 p\chatQuestion)
-                row += 1
+            answer :@char ""
+            if: dialog\count > 0
+                messages :@@char dialog\messages
+                if: row + 1 < bottom
+                    NcConsole\line\put(row p\x p\w 4 messages[dialog\selected * 2])
+                    row += 1
+                if: p\chatPending = dialog && position = dialog\count
+                    answer := NcAgent\view\text(id)
+                else:
+                    answer := messages[dialog\selected * 2 + 1]
             # Treat the reply as untrusted plain text. Split lines before
             # wrapping in display cells through the normal console writer.
-            reply :@char c.strdup(NcAgent\view\text(id))
+            reply :@char c.strdup(answer)
             if: reply != 0
                 rest :@char reply
                 skipped :int 0
@@ -2683,7 +2822,7 @@ NcWindow:
                     while: row < bottom
                         part :@char rest
                         cells :int NcConsole\span\cells(@rest part p\w 0)
-                        if: skipped < p\chatTop && (rest[0] != 0 || end != 0)
+                        if: skipped < dialog\top && (rest[0] != 0 || end != 0)
                             skipped += 1
                         else:
                             NcConsole\line\put(row p\x p\w 40 part)
@@ -2693,10 +2832,10 @@ NcWindow:
                     if: end = 0
                         break
                     rest := end + 1
-                p\chatTop := skipped
+                dialog\top := skipped
                 c.free(reply)
-            text :@char p\chatDraft
-            at :int (cast: (int) c.strlen(text)) - p\chatSuffix
+            text :@char dialog\draft
+            at :int (cast: (int) c.strlen(text)) - dialog\suffix
             last :char text[at]
             text[at] := 0
             start :@char text
@@ -2707,34 +2846,81 @@ NcWindow:
             text[at] := last
             NcConsole\line\put(bottom p\x 2 4 "? ")
             NcConsole\line\put(bottom (p\x + 2) (p\w - 2) 3 start)
-            hint :@char "Enter Send   F3 Zoom   Esc Back"
-            if: NcAgent\response\busy(id)
-                hint := "Esc Stop   F3 Zoom"
+            hint :@char "Enter Send   F2 Chats   F3 Zoom   Esc Back"
+            info :[128]char
+            if: dialog\count > 0
+                hint := "Enter Send  F2 Chats  PgUp/Dn  F4 Attach"
+            if: p\chatPending = dialog
+                hint := "Esc Stop   F2 Chats   F3 Zoom   PgUp/Dn"
+            if: p\chatPending != 0 && p\chatPending != dialog
+                pending :@Conversation (cast: (@Conversation) p\chatPending)
+                c.snprintf(@info[0] 128U "F2 Chats   Waiting for #%d" pending\number)
+                hint := @info[0]
+            if: dialog\attach >= 0
+                c.snprintf(@info[0] 128U "+%d  F4 Detach   Enter Send   F2 Chats" (dialog\attach + 1))
+                hint := @info[0]
             NcConsole\line\put((bottom + 1) p\x p\w 46 hint)
             return: 1
     chatKey:
         p :@Page
         k :int
         return: int
+        pick:
+            if: k = 27 || k = 1002 || k = 1397
+                p\chatChoice := -1
+                return: 1
+            if: k = 1101 && p\chatChoice > 0
+                p\chatChoice -= 1
+            if: k = 1102 && p\chatChoice < p\chatCount
+                p\chatChoice += 1
+            if: k = 1105
+                p\chatChoice := 0
+            if: k = 1106
+                p\chatChoice := p\chatCount
+            if: k = 13
+                if: p\chatChoice = 0
+                    if: conversation\create(p) = 0
+                        State\note := "Cannot open chat"
+                        return: 1
+                else:
+                    p\chatCurrent := chatList\at(p p\chatChoice)
+                p\chatChoice := -1
+            return: 1
         press:
+            if: p\chatChoice >= 0
+                return: chatKey\pick(p k)
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
             if: k = 27
-                if: NcAgent\response\busy(p\chatId)
+                if: p\chatPending = dialog
                     NcAgent\response\stop(p\chatId)
-                    return: 1
+                    return: chat\finish(p)
                 if: State\full
                     State\full := 0
                     return: 1
                 return: chat\close(p)
+            if: k = 1002
+                p\chatChoice := 0
             if: k = 1003
                 State\full := 1 - State\full
+            if: k = 1004 && dialog\count > 0 && p\chatPending = 0
+                if: dialog\attach >= 0
+                    dialog\attach := -1
+                else:
+                    dialog\attach := dialog\selected
             if: k = 13
                 return: chat\send(p)
-            if: k = 1101 && p\chatTop > 0
-                p\chatTop -= 1
+            if: k = 1103 && dialog\selected > 0
+                dialog\selected -= 1
+                dialog\top := 0
+            if: k = 1104 && dialog\selected + 1 < dialog\count
+                dialog\selected += 1
+                dialog\top := 0
+            if: k = 1101 && dialog\top > 0
+                dialog\top -= 1
             if: k = 1102
-                p\chatTop += 1
+                dialog\top += 1
             if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
-                p\chatSuffix := inputLine\edit(p\chatDraft p\chatSuffix k)
+                dialog\suffix := inputLine\edit(dialog\draft dialog\suffix k)
             return: 1
     panel:
         p :@Page
@@ -2958,6 +3144,9 @@ NcWindow:
                 NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\chat
+                if: focused\chatChoice >= 0
+                    NcConsole\cursor\finish(-1 0)
+                    return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
                 return: 1
             if: State\popup = 0 && State\shown && focused\mode = 13
@@ -3780,9 +3969,9 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
-                if: left\chatDraft != 0 && NcAgent\response\tick(left\chatId)
+                if: left\chatPending != 0 && chat\tick(left)
                     dirty := 1
-                if: right\chatDraft != 0 && NcAgent\response\tick(right\chatId)
+                if: right\chatPending != 0 && chat\tick(right)
                     dirty := 1
                 if: NcMachine.scan\tick()
                     dirty := 1

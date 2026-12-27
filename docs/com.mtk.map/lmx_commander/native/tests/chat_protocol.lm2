@@ -71,3 +71,75 @@ ChatProtocol:
             Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Unexpected extra request" "chat")
             c.close(listener)
             return: check.terminal\close()
+
+# Turn selection is local. Even after a draft switch, only F4 opts in to
+# sending one previous exchange. A reply must never follow the keyboard.
+ChatHistory:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "private") = 0
+                return: 1
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            if: listener < 0
+                return: 1
+            url :[128]char
+            c.snprintf(@url[0] 128U "LMX_CHAT_2_URL=http://127.0.0.1:%d/chat" port)
+            extra :[2]@char
+            extra[0] := @url[0]
+            extra[1] := "LMX_CHAT_2_MODEL=local"
+            if: Panels.variables\start(@extra[0] 2) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033aПервый\r" "Esc Stop")
+            first :int ChatStream.server\accept(listener "Первый")
+            Panels.expect\that(first >= 0 "Missing initial question" "chat")
+            check.screen\step("" "Первая часть")
+            check.screen\step("кот!\033[D\033OQ" "Новый разговор")
+            check.line\has(0 "Выбрать разговор")
+            check.screen\step("\rчерновик" "? черновик")
+            check.line\has(0 "Чат #2")
+            check.line\lacks(0 "Первая часть")
+            check.screen\step("\r" "Wait for the reply")
+            check.line\has(0 "? черновик")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Hidden request was replaced" "chat")
+            ChatProtocol.answer\finish(first "data: {\"choices\":[{\"delta\":{\"content\":\" получена\"}}]}\n\ndata: [DONE]\n\n")
+            check.screen\step("" "Enter Send")
+            check.line\lacks(0 "получена")
+            check.screen\step("\025\033OQ\033[F\rы" "? коты!")
+            check.line\has(0 "Первая часть получена")
+            check.screen\step("\r" "Esc Stop")
+            second :int ChatStream.server\receive(listener "{\"model\":\"local\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"коты!\"}]}")
+            Panels.expect\that(second >= 0 "Previous turn was sent without F4" "chat")
+            ChatProtocol.answer\finish(second "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"choices\":[{\"message\":{\"content\":\"Ответ два\"}}]}")
+            check.screen\step("" "Ответ два")
+            check.line\has(0 "2/2")
+            check.screen\step("\033[5~" "Первая часть получена")
+            check.line\has(0 "1/2")
+            check.screen\step("\033OS" "+1  F4 Detach")
+            check.screen\step("\033[6~" "Ответ два")
+            check.screen\step("\033OS" "F4 Attach")
+            check.screen\step("\033[5~\033OSдальше" "? дальше")
+            check.screen\step("\033OQ\033[B\r" "? черновик")
+            check.line\lacks(0 "F4 Detach")
+            check.screen\step("\033OQ" "Новый разговор")
+            check.screen\step("\033" "? черновик")
+            check.screen\step("\033OQ\033[F\r" "? дальше")
+            check.line\has(0 "+1  F4 Detach")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "History browsing sent a request" "chat")
+            check.screen\step("\r" "Esc Stop")
+            third :int ChatStream.server\receive(listener "{\"model\":\"local\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Первый\"},{\"role\":\"assistant\",\"content\":\"Первая часть получена\"},{\"role\":\"user\",\"content\":\"дальше\"}]}")
+            Panels.expect\that(third >= 0 "Attached the wrong exchange" "chat")
+            ChatProtocol.answer\finish(third "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"Обрыв\"}}]}\n\n")
+            check.screen\step("" "[Response interrupted]")
+            check.line\lacks(0 "F4 Detach")
+            check.screen\step("\033[5~" "Ответ два")
+            check.screen\step("\033[6~" "Обрыв")
+            check.line\has(0 "[Response interrupted]")
+            check.screen\step("\033" "Left.txt")
+            check.screen\step("\033a" "Обрыв")
+            check.line\has(0 "3/3")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Question retried automatically" "chat")
+            c.close(listener)
+            return: check.terminal\close()

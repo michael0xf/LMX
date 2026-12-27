@@ -1,0 +1,19 @@
+# the same, and the method answers the input
+SfD:
+    pad :int 1
+    make :@ 0
+SfX:
+    v :int 4
+SfS:
+    d :@
+    f :@
+    return: @
+    sets:
+        d\make := f
+        return: d
+Sf2:
+    return: int
+    run:
+        SfS\sets(@SfD @SfX)
+        return: SfD\make = @SfX
+end: Sf2

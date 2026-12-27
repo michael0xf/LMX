@@ -26,3 +26,14 @@ Proof, over the owner record and the parts of 226: generations equal; 298 neighb
 ## Mended on the way: `length` of an Array field by name
 
 `o :@ 0`, `o := @Rec`, `length(o\arr)` with `arr :[]int [1 2 3]` (mac-haiku, A_length_Z of `array-by-name-227`): the released 226 writes C that does not compile («member reference base type 'void'»). With this part the C compiles and the program stops by words, «a value read through a step by name is not written yet: arr»; the interpreter gives 3. The number itself belongs to 228, the Array fields by name.
+
+## Two halves, 27 December, the evening
+
+`apply.py` is the whole part; `apply_value.py` and then `apply_unsure.py` give the same kernel byte for byte.
+
+- `apply_value.py`: a place whose written value has no known model is stepped through by name.
+- `apply_unsure.py`: the written value tells the model only where the text of the method proves it.
+
+THE PRICE, one translation of the forms of Mix by itself, thousand million instructions: 70.5 without the part, 158.0 with the first half, 174.7 with both. So the first half is the dear one. All of the difference is in `state_method_name_number_to_ref_lmx\\carried` (counted by a profile): as many gatherings of the values of failures, 393 where there were 390, each three times as dear. WHY is a guess, not measured: the TYPE of a value of `throw:` read through such a place is not known, and the search does not stop at the first one found. To be measured over the part of `speed` that remembers the answers of `carried`.
+
+NOT for 228 until then. `lmx-operator` of `examples` lies over the whole part and waits with it.

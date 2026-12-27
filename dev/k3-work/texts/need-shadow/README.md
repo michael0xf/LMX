@@ -6,4 +6,6 @@ For kernel 228, after `asked-by`. Found by `opus`: refused by the released 226 a
 
 So any program with a variable at its root named like a local of a kernel method can meet it, once the address of a method that reaches it is taken.
 
-NOT KNOWN YET: which of the two reads sets the need, the scan of the body (`state_table_to_int\scan`) or its closure over the calls. To be measured, not read.
+THE MEND. `state_table_to_int\scan` collects what the text of a group needs. A place that the group, or one between it and the owner, declares anew is now taken out of what the scan has set (`state_shadow_to_int\between`). What comes to it from the methods it calls is not touched. With it `nk1` answers 0. Which word of the text set the bit was not looked for.
+
+Generations equal in the stack for 228, five rows of five.

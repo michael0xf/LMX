@@ -24,3 +24,9 @@ By the matrix of mac-haiku (`dev/k3-work/mac-haiku/store-by-name-227`, 71 rows, 
 
 - `o\n += 1` and `++o\n` (W9a, W9b: 33 and 33), and a group, `(o\a o\b) := (1 2)` (W9c: 12). The book, 14.2: a compound operation takes the old value of the place and stores to the same place by the rules of `:=`, so a field found by name is no exception.
 - W4d and W8c (27 and 9).
+
+## For 228 without `../bare-local`, 27 December
+
+Numbers 38 and 39 of `size_t_to_ref_char_group`. The thirteen rows of ACCEPTANCE-ROWS.tsv store through a LOCAL of no known model, which only `../bare-local` lets in: without it all thirteen are refused by words, as 227 does. They come with it.
+
+ACCEPTANCE-ROWS-228.tsv has the two that stand alone, an input `d :@` and `d\\field := address`: 226 and 227 write C that does not compile, with the part both answer 1.

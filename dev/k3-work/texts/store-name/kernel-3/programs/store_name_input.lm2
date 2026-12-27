@@ -1,0 +1,19 @@
+# an address stored into a field found by name in an input `d :@`: the C did not compile, «assignment to cast is illegal» (226, 227)
+SfD:
+    pad :int 1
+    make :@ 0
+SfX:
+    v :int 4
+SfS:
+    d :@
+    f :@
+    return: int
+    sets:
+        d\make := f
+        return: 0
+Sf1:
+    return: int
+    run:
+        SfS\sets(@SfD @SfX)
+        return: SfD\make = @SfX
+end: Sf1

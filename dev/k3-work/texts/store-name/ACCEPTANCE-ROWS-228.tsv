@@ -1,0 +1,2 @@
+store_name_input	../programs/store_name_input.lm2	Sf1\run	1	an address stored into a field found by name in an input `d :@`: the C did not compile, «assignment to cast is illegal» (226, 227)
+store_name_input_answer	../programs/store_name_input_answer.lm2	Sf2\run	1	the same, and the method answers the input

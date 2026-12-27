@@ -65,3 +65,7 @@ Generations equal. The forms of Mix: 70.69 thousand million instructions, 68.88 
 NOT READY: the C of the forms of Mix does not compile with it, «assignment to cast is illegal». 40 methods of fields are written for the first time, and one of them stores an address into a field found by name, `dictionary\constructor := factory`. That C is wrong in 226 and 227 as well (a program of seven lines shows it); it is the place of `../store-name`, which has to be laid and asked.
 
 The refusal `lm_shape_30`/`lm_shape_32` («a declaration spells a type word…») is NOT of this part, though I said so: the clean 227 gives it too by a tool of the first generation. The TYPE is `Calls_Host`.
+
+## Ready for 228, 27 December, the evening
+
+Over 227 with left-known, root-group and its delta, assembly-refusal, asked-by, need-shadow, and with store-name, pointer-input, alias-typedef after it: generations equal, C 400cd676d8c97400, 21 rows of 21, the forms of Mix 70.47 thousand million instructions (68.7 by the clean 227), their C compiles and the run answers 0. It needs store-name and pointer-input: without them the C of the forms of Mix does not compile.

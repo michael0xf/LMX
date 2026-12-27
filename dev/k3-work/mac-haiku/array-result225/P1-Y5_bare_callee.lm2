@@ -1,0 +1,17 @@
+FxStdJoinLike:
+    @: parts
+    return: @
+    join:
+        return: parts
+FxTextJoinLike:
+    parts :@
+    separator :[]char ""
+    return: []char
+    join:
+        return: (FxStdJoinLike\join(parts))@
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxTextJoinLike\join)
+        return: method != 0
+AstraKernelStatus\run()

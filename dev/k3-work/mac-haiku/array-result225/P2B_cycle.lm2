@@ -1,0 +1,18 @@
+FxStdCycle:
+    items :@
+    int: count rejectNegative := 0
+    return: @[]char
+    cycle:
+        return: items
+FxTextCycle:
+    items :[]char
+    int: count rejectNegative := 0
+    return: []char
+    cycle:
+        return: (FxStdCycle\cycle(items count rejectNegative))@
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxTextCycle\cycle)
+        return: method != 0
+AstraKernelStatus\run()

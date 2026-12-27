@@ -1,0 +1,5 @@
+program	tool	exit	silent14	labels	first reason
+A_bare_callee	patched225	15	no	FxTextJoinLike\join	an Array result from a value that is no Array var@
+A_bare_callee	overlay225	15	no	FxTextJoinLike\join	an Array result from a value that is no Array var@
+B_declared_model	patched225	0	no	-	-
+B_declared_model	overlay225	0	no	-	-

@@ -1,0 +1,7 @@
+variant	exit	words	product files
+M1_two_groups	0	-	lmx.c lmx.lmx
+M2_two_groups_bare	0	-	lmx.c lmx.lmx
+M3_one_group	0	-	lmx.c lmx.lmx
+M4_one_group_space	0	-	lmx.c lmx.lmx
+M5_two_groups_space	0	-	lmx.c lmx.lmx
+M6_one_group_plain_model	0	-	lmx.c lmx.lmx

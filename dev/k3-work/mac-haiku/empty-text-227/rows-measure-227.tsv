@@ -1,0 +1,11 @@
+tool	set	road	case	expected	got	verdict	note
+mended	fix	compiled	FixNothing	0	0	match	-
+mended	fix	compiled	FixGiven	97	97	match	-
+mended	fix	compiled	FixLenNothing	4	4	match	-
+mended	fix	interpreted	FixNothing	0	0	differs	flow 2, state 0
+mended	fix	interpreted	FixGiven	97	97	match	flow 1, state 1
+mended	fix	interpreted	FixLenNothing	4	0	differs	flow 2, state 0
+mended	sep	compiled	SepNothing	0	0	match	-
+mended	sep	compiled	SepGiven	2	2	match	-
+mended	sep	interpreted	SepNothing	0	0	match	flow 1, state 1
+mended	sep	interpreted	SepGiven	2	2	match	flow 1, state 1

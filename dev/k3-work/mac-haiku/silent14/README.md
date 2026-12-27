@@ -9,3 +9,5 @@ The mend (five blocks): no ask for a label group of 0 (24796 gets label_group !=
 The mend adds no ask and changes no refusal rule. The returns still give 1, and the note keeps only the first form it is given (6636 to 6638).
 Apply: python3 -B apply.py KERNELFOLDER (the folder holding walk.lm2). It refuses unless walk.lm2 has the sha256 of 677f60eed, writes nothing on refusal, and prints "applied 5 of 5 blocks".
 Checked: on a fresh archive of 677f60eed the result equals the patched copy (walk.lm2 sha256 7878a9e8...); a second run refuses. Evidence: rows/rows-225.tsv, neighbours-225.tsv, build/mac-haiku/lldb-case/.
+The four memory places (asks, root, apart, and the note's own text) are reachable only when an allocation fails, that is, only when memory runs short; no legal program reaches them (memory-sites.md).
+Four neighbours (interpreter_signature_field, interpreter_signatures, path_through_root, root_method_bare) carry the kernel text in their lmx.lmx; their first difference is the first block of the mend, so they differ only by the version of the kernel text.

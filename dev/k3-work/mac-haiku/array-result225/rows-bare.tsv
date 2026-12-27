@@ -1,0 +1,9 @@
+program	tool	exit	labels	first reason
+P1_join	patched225	15	FxTextJoin\join	an Array result from a value that is no Array var@
+P1_join	overlay225	15	FxTextJoin\join	an Array result from a value that is no Array var@
+P2_cycle	patched225	15	FxTextCycle\cycle	an Array result from a value that is no Array var@
+P2_cycle	overlay225	15	FxTextCycle\cycle	an Array result from a value that is no Array var@
+P3_padLeft	patched225	15	FxTextPad\padLeft	an Array result from a value that is no Array var@
+P3_padLeft	overlay225	15	FxTextPad\padLeft	an Array result from a value that is no Array var@
+P4_padRight	patched225	15	FxTextPad\padRight	an Array result from a value that is no Array var@
+P4_padRight	overlay225	15	FxTextPad\padRight	an Array result from a value that is no Array var@

@@ -1,0 +1,23 @@
+FxSequencePad:
+    text :@
+    width :int
+    fill :@
+    right :int
+    return: @[]char
+    pad:
+        return: text
+FxTextPad:
+    text :[]char
+    width :int
+    fill :[]char " "
+    return: []char
+    padLeft:
+        return: (FxSequencePad\pad(text width fill 0))@
+    padRight:
+        return: (FxSequencePad\pad(text width fill 1))@
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxTextPad\padRight)
+        return: method != 0
+AstraKernelStatus\run()

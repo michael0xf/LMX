@@ -1,0 +1,63 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# mac-haiku (27 December 2026): the interpreted twin of tests/endturn_past_catch.lm2 (opus's letter). The program is the test's own, and
+# EndturnTwinIn runs EndturnPastCatch\run through the interpreter twice on the same arena, printing each flow by its number (interpreter.lm2
+# flows: returned 1, ended 8). The first call's turn ends (sys.endturn), so its flow is `ended`; the compiled road answers 0 on the next turn.
+EndturnPastState:
+    turns :int 0
+EndturnFailing:
+    n :int
+    return: int
+    run:
+        throws: Broken
+        if: n = 1
+            throw: Broken()
+        sys.endturn()
+        return: 3
+EndturnPastCatch:
+    import: @layout
+    return: int
+    run:
+        if: EndturnPastState\turns != 0
+            return: 0
+        EndturnPastState\turns := 1
+        EndturnFailing\run(0)
+        c.exit(6)
+        catch:
+            Broken:
+                c.exit(7)
+        return: 8
+EndturnTwinIn:
+    import: @layout
+    # the flow of one call of a method of this program, through the interpreter; printed by its number, with the turn's state and the value
+    flow_of:
+        group_name :@char
+        method_name :@char
+        return: int
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+        if: group = 0
+            Platform\text\line("the group of the method is not in the program")
+            return: 0
+        method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+        if: method = 0
+            Platform\text\line("the method is not in its group")
+            return: 0
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: value = 0
+            return: 0
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+        c.printf("%s %s: flow %d, turn ended %d, value state %d, negative %d, magnitude %llu\n" group_name method_name flow arena\turn_ended value\state value\negative value\magnitude)
+        Memory\address\free(value)
+        return: flow
+    check:
+        return: int
+        first :int EndturnTwinIn\flow_of("EndturnPastCatch" "run")
+        second :int EndturnTwinIn\flow_of("EndturnPastCatch" "run")
+        return: 0
+end: EndturnTwinIn

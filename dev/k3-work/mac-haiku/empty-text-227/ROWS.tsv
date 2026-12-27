@@ -1,0 +1,11 @@
+section	row	expectation	225 plain, compiled	227 mended, compiled	225 plain, interpreted	227 mended, interpreted	program	note
+1 library groups (first)	RxPatternOwner: @: engine := 0, config := 0 -> engine :@ 0, config :@ 0	the same answers before and after, name by name (catalogue probe, translator and LM3)	pending	pending	pending	pending	docs/spec/patterns/LMX_Fn_Receivers, kernel_status probe	mac-opus's decision; path-through-group change, in work
+1 library groups (first)	RxCursorOwner: @: engine := 0, state := 0 -> engine :@ 0, state :@ 0	the same answers before and after	pending	pending	pending	pending	as above	owner\state is bound by parent(), not by merge: checked by the Structure reached
+1 library groups (first)	FxArrayIndexDefaults: int: hasReduction := 0, hasStop := 0 -> hasReduction :int 0, hasStop :int 0	the same answers before and after	pending	pending	pending	pending	as above	read as heldContext\hasReduction, heldContext\hasStop
+2 empty default	separator :[]char "", nothing given	0	refused, 11 (block_form)	0	0	0	measure_empty.py sep: SepNothing	the case of the join's separator
+2 empty default	separator :[]char "", given ", "	2	refused, 11 (block_form)	2	2	2	measure_empty.py sep: SepGiven	
+2 empty default	buf :[4]char "", given "abc"	97 (buf[0] = 'a')	97	97	97	97	measure_empty.py fix: FixGiven	the filling of a fixed extent is not run when the caller gives the text
+2 empty default	buf :[4]char "", nothing given	0 (buf[0] = 0)	0	0	refused, flow 2 (see section 3)	refused, flow 2 (see section 3)	measure_empty.py fix: FixNothing	
+2 empty default	buf :[4]char "", length, nothing given	4	4	4	refused, flow 2 (see section 3)	refused, flow 2 (see section 3)	measure_empty.py fix: FixLenNothing	
+2 empty default	join ("a" "b" "c"), nothing given / ", "	"abc" length 3 / "a, b, c" length 7	not measured	not measured	not measured	not measured	examples' grouped-value call	the library's join is refused by the walk (bare @ Array result): examples' rule, not the mend
+3 interpreter gap (last)	buf :[4]char "", nothing given, by the interpreter	0 (as the compiled road)	n/a	n/a	refused: "a place of this TYPE is not interpreted yet"	refused: the same	measure_empty.py fix, interpreted road	a gap of the interpreter of its own, the same before and after the mend; not part of the mend

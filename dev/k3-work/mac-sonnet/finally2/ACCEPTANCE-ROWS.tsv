@@ -1,0 +1,4 @@
+finally_refused_failure	finally_refused_failure.lm2	FinallyRefusedFailure\run	2	a failure caught in the scope: the handler, then the action; the value of return is taken before the action (was a refusal until slice 2)
+finally_failures	finally_failures.lm2	FinallyFailures\run	0	finally, slice 2: failures out of the method and to handlers, values thrown, a throw of an action
+finally_refused_catch	finally_refused_catch.lm2	FinallyRefusedCatch\run	refused:11 a `catch:` inside the action of a `finally:` is not written yet	a handler inside the action
+catch_two_blocks	catch_two_blocks.lm2	CatchTwoBlocks\run	0	two blocks with `catch: interpreter:` in one method are translated (the first join227 refused it)

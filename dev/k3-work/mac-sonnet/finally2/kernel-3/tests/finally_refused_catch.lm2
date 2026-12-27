@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# a `catch:` inside the action of a `finally:`: refused for now (the action is written at every exit, its labels would be written twice)
+FinallyRefusedCatch:
+    return: int
+    Calls:
+        return: int
+        boom:
+            throws: Lost
+            throw: Lost()
+    run:
+        x :int 0
+        finally:
+            x := FinallyRefusedCatch\Calls\boom()
+            catch:
+                Lost:
+                    x := 2
+        return: x
+end: FinallyRefusedCatch

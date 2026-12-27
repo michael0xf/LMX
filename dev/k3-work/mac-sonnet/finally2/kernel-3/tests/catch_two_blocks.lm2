@@ -1,0 +1,25 @@
+# two blocks with `catch: interpreter:` in one method (opus, 27 December: the first join227 refused it with a TYPE that nothing declares)
+CatchTwoBlocks:
+    Calls:
+        return: int
+        one:
+            return: 1
+        two:
+            return: 2
+    return: int
+    run:
+        x :int 0
+        ---
+            x := CatchTwoBlocks\Calls\one()
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        ---
+            x := CatchTwoBlocks\Calls\two()
+            catch:
+                interpreter:
+                    x := 8
+        ---
+        return: x - 2
+end: CatchTwoBlocks

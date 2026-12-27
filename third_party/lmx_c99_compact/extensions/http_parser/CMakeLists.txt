@@ -4,18 +4,8 @@ if(NOT COMMAND lmx_c99_target)
 endif()
 set(_http_root "${CMAKE_CURRENT_LIST_DIR}")
 set(_http_view "${CMAKE_CURRENT_BINARY_DIR}/generated/llhttp")
-find_package(Python3 3.8 COMPONENTS Interpreter REQUIRED)
-file(GLOB_RECURSE _http_inputs CONFIGURE_DEPENDS "${LMX_VENDOR_DIR}/llhttp/*")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-    ${_http_inputs} "${_http_root}/cmake/prepare_view.py"
-    "${_http_root}/provenance/llhttp.json")
-execute_process(COMMAND "${Python3_EXECUTABLE}" "${_http_root}/cmake/prepare_view.py"
-    --source "${LMX_VENDOR_DIR}/llhttp" --output "${_http_view}"
-    RESULT_VARIABLE _http_view_status OUTPUT_VARIABLE _http_view_log
-    ERROR_VARIABLE _http_view_error)
-if(NOT _http_view_status EQUAL 0)
-    message(FATAL_ERROR "Cannot prepare pinned llhttp C99 view: ${_http_view_error}")
-endif()
+include(cmake/prepare_view.cmake)
+lmx_llhttp_view("${LMX_VENDOR_DIR}/llhttp" "${_http_view}")
 add_library(lmx_llhttp STATIC "${_http_view}/src/api.c"
     "${_http_view}/src/http.c" "${_http_view}/src/llhttp.c")
 add_library(LMX::llhttp ALIAS lmx_llhttp)

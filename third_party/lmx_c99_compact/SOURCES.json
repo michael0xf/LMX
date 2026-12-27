@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "181 components in the full current C99 collection; independent immutable graph code/data shared by reference; sources and API catalogue retained separately from runtime selection.",
+  "scope": "184 source entries, including the POSIX Trilogy client and two independently selectable components shared with mongo-c-driver. Entries can refer to the same files. Historical build results refer to the snapshots they name.",
   "archives": "Distribution archives are not bundled. Recorded hashes identify the archived originals; a repository URL alone is not a download of those bytes.",
   "notices": "Upstream source comments remain intact. Generated build views/adapters are separate from original vendor inputs. Alternative licenses remain alternatives, not cumulative obligations.",
   "integration_license": "LICENSE.integration (0BSD); embeddings has its own MIT license; third-party files retain their individual licenses.",
@@ -926,7 +926,7 @@
       ],
       "version": "v0.3.3",
       "commit": "9d6d2112335080312ef8c36667fa717ded4f7daf",
-      "license": "MIT",
+      "license": "MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive",
       "urls": [
         "https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz"
       ],
@@ -2879,7 +2879,9 @@
       "version": "1.0.0-lmx",
       "commit": null,
       "license": "MIT",
-      "urls": [],
+      "urls": [
+        "https://github.com/michael0xf/LMX/tree/8e7609e23efb571c0a3c18d65f0ca7084f167966/third_party/lmx_c99_compact/extensions/embeddings"
+      ],
       "licenses_notices": [
         "extensions/embeddings/LICENSE"
       ],
@@ -3516,13 +3518,15 @@
       ],
       "version": "1.34.9",
       "commit": null,
-      "license": "MIT",
+      "license": "MIT with ISC and BSD-3-Clause notices. Apple dnsinfo.h is APSL-2.0 and excluded from the portable package.",
       "urls": [
         "https://c-ares.org/",
         "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz"
       ],
       "licenses_notices": [
-        "vendor/cares/LICENSE.md"
+        "vendor/cares/LICENSE.md",
+        "vendor/cares/AUTHORS",
+        "vendor/cares/src/lib/thirdparty/apple/dnsinfo.h"
       ],
       "source_archives": [
         {
@@ -8515,6 +8519,57 @@
         "generated_headers_regenerated": false,
         "release_metadata_difference": "VERSION.txt records NNABLA_VERSION 1.38.0.dev1 and API_LEVEL 45, but the committed headers used by this C99 build contain NN_NNABLA_VERSION 1.34.0.dev1 and NN_API_LEVEL 44. Release tag, metadata and compiled interface are recorded separately."
       }
+    },
+    {
+      "id": "mysql:trilogy",
+      "paths": [
+        "vendor/trilogy"
+      ],
+      "version": "1d57606eb0fd",
+      "commit": "1d57606eb0fd1d2404a68775d63e06d6b88b5933",
+      "license": "MIT",
+      "urls": [
+        "https://github.com/trilogy-libraries/trilogy/tree/1d57606eb0fd1d2404a68775d63e06d6b88b5933"
+      ],
+      "licenses_notices": [
+        "vendor/trilogy/LICENSE"
+      ],
+      "source_archives": [],
+      "profile": "POSIX with OpenSSL 3. Two local changes recorded in vendor/trilogy/UPSTREAM.md."
+    },
+    {
+      "id": "text_paths:utf8proc",
+      "paths": [
+        "vendor/mongo_c_driver/src/utf8proc-2.11.3"
+      ],
+      "version": "2.11.3",
+      "commit": null,
+      "license": "MIT AND Unicode data notice",
+      "urls": [
+        "https://github.com/mongodb/mongo-c-driver/tree/2.5.9/src/utf8proc-2.11.3"
+      ],
+      "licenses_notices": [
+        "vendor/mongo_c_driver/src/utf8proc-2.11.3/LICENSE.md"
+      ],
+      "source_archives": [],
+      "shared_with": "databases:mongo_c_driver"
+    },
+    {
+      "id": "text_hash_extra:uthash",
+      "paths": [
+        "vendor/mongo_c_driver/src/uthash/uthash-2.3.0"
+      ],
+      "version": "2.3.0",
+      "commit": null,
+      "license": "BSD-1-Clause",
+      "urls": [
+        "https://github.com/mongodb/mongo-c-driver/tree/2.5.9/src/uthash/uthash-2.3.0"
+      ],
+      "licenses_notices": [
+        "vendor/mongo_c_driver/src/uthash/uthash-2.3.0/LICENSE"
+      ],
+      "source_archives": [],
+      "shared_with": "databases:mongo_c_driver"
     }
   ],
   "prebuilt_dependencies": [
@@ -8713,14 +8768,20 @@
     }
   },
   "retention_policy": {
-    "scope": "All regular-file bytes in the full third_party tree; no per-library cap",
+    "scope": "Historical 2026-11-30 inventory of the full tree",
     "constraint": "3 * (tests + examples + short_documentation) <= build_sources_and_required_inputs",
     "separate_categories": [
       "licenses_and_notices",
       "required_prebuilt_binaries"
     ],
     "inventory": "../../docs/c99_archive/THIRD_PARTY_RETENTION_2026-11-30.json",
-    "removed": "../../docs/c99_archive/THIRD_PARTY_REMOVED_2026-11-30.json"
+    "removed": "../../docs/c99_archive/THIRD_PARTY_REMOVED_2026-11-30.json",
+    "portable": {
+      "recipe": "portable/CMakeLists.txt",
+      "scope": "Each new source package separately, uncompressed bytes, including origin metadata in extras",
+      "constraint": "5 * extras <= build_inputs",
+      "excluded": "licenses and mandatory notices"
+    }
   },
   "runtime_adapter_audit": {
     "date": "2026-11-30",

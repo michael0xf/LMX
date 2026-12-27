@@ -75,7 +75,7 @@ mkdir "$dir/src/install"
     cat "$lib/install/transport.lm2"
     sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
 } >"$dir/src/install/install.lm2"
-sh "$lib/install/embed.sh" "$dir/install_list.h"
+sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.lmx}" "${INSTALL_PUB:-$lib/install/modules.pub}"
 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
 case $target in
     linux|mac) with_db=${LMX_DB_CLIENTS:-1} ;;

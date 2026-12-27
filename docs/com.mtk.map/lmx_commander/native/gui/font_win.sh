@@ -3,6 +3,7 @@
 set -eu
 [ "$#" = 1 ] || { echo 'usage: sh font_win.sh OUTPUT_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "${NC_FONT_TTF+x}" ]; then exec sh "$here/font_stb.sh" win "$1"; fi
 mkdir -p "$1"
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) cxx=g++ ;;

@@ -2,12 +2,11 @@
 
 [Русский](README_RU.md) · Edition of **30 November 2026**
 
-[SOURCES.json](SOURCES.json) lists the base collection. The build also includes a [MySQL client](#mysql-trilogy) for POSIX. This directory contains sources, CMake targets, adapters, examples and tests.
-
+The [source registry](SOURCES.json) has **184 entries** including [MySQL Trilogy](#mysql-trilogy) and two selectable components shared with mongo-c-driver. [Portable source packages](portable/README.ru.md) · [Build languages](BUILD_LANGUAGES.ru.md) · [Licenses and nested components](LICENSES.ru.md) (in Russian).
 
 ## Update: complete collection and LMX catalogue
 
-The base inventory has **181 components**, including NNabla C Runtime 1.38.0. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the previous **180-component** build and **138/138 passing checks**. The 30 November revision passed a fresh [headless build with 147/147 CTest checks](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json) after pruning. The default graphics-enabled profile and [NNabla sanitizer verification](extensions/nnabla_c_runtime/VERIFICATION.json) keep their separate scopes.
+The 30 November inventory had **181 components**, including NNabla C Runtime 1.38.0. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the previous **180-component** build and **138/138 passing checks**. The 30 November revision passed a fresh [headless build with 147/147 CTest checks](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json) after pruning. The default graphics-enabled profile and [NNabla sanitizer verification](extensions/nnabla_c_runtime/VERIFICATION.json) keep their separate scopes.
 
 | Added group | Contents | Targets |
 |---|---|---|

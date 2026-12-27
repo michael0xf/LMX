@@ -2,12 +2,11 @@
 
 [English](README.md) · Редакция от **30 ноября 2026 года**
 
-В [SOURCES.json](SOURCES.json) перечислены компоненты базовой коллекции. Дополнительно в сборку входит [клиент MySQL](#mysql-trilogy) для POSIX. Здесь находятся исходники, цели CMake, адаптеры, примеры и тесты.
-
+В В [реестре исходников](SOURCES.json) **184 записи**, включая [MySQL Trilogy](#mysql-trilogy) и две библиотеки из mongo-c-driver, доступные отдельно. [Компактные пакеты](portable/README.ru.md) · [Языки сборки](BUILD_LANGUAGES.ru.md) · [Лицензии и вложенные компоненты](LICENSES.ru.md).
 
 ## Обновление: полная коллекция и каталог LMX
 
-В базовой описи **181 компонент**, включая NNabla C Runtime 1.38.0. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает прежнюю общую сборку **180 компонентов** и **138/138 успешных проверок**. Редакция от 30 ноября прошла [свежую сборку без графики и 147/147 CTest](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json). Графический профиль по умолчанию и [sanitizer-проверка NNabla](extensions/nnabla_c_runtime/VERIFICATION.json) имеют отдельные границы проверки.
+В описи от 30 ноября был **181 компонент**, включая NNabla C Runtime 1.38.0. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает прежнюю общую сборку **180 компонентов** и **138/138 успешных проверок**. Редакция от 30 ноября прошла [свежую сборку без графики и 147/147 CTest](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json). Графический профиль по умолчанию и [sanitizer-проверка NNabla](extensions/nnabla_c_runtime/VERIFICATION.json) имеют отдельные границы проверки.
 
 | Добавленная группа | Состав | Targets |
 |---|---|---|

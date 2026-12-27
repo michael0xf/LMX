@@ -83,6 +83,16 @@ db_licenses() {
         db_notice 'libmongoc' mongo_c_driver/src/libmongoc/THIRD_PARTY_NOTICES
         db_notice 'libbson (including jsonsl)' mongo_c_driver/src/libbson/THIRD_PARTY_NOTICES
         db_notice 'utf8proc and Unicode data' mongo_c_driver/src/utf8proc-2.11.3/LICENSE.md
+        if grep -aFq 'c-ares SRV/TXT lookup' "$@"; then
+            db_notice 'c-ares (MIT)' cares/LICENSE.md
+            awk '/^ [*] Copyright/ && !seen[$0]++' cares/include/*.h cares/src/lib/*.[ch] cares/src/lib/*/*.[ch]
+            for file in inet_ntop inet_net_pton ares_sortaddrinfo; do
+                notice "cares/src/lib/$file.c" 'Copyright' '^ [*]/'
+            done
+            if [ "$target" = mac ]; then
+                notice cares/src/lib/thirdparty/apple/dnsinfo.h 'Copyright.*Apple' '^ [*]/'
+            fi
+        fi
         db_notice 'OpenSSL 3' "${LMX_OPENSSL_NOTICE:-$ssl}"
         # OpenSSL may be built without compression. Test for the
         # zstd error table, not MongoDB's "zstd not compiled in".

@@ -19,6 +19,12 @@ export TOOL="$HOME/lmx-tool/lmx"
 
 ## Подготовка системы
 
+Для окна с одним доверенным моноширинным шрифтом задайте перед сборкой
+`export NC_FONT_TTF=/path/to/mono.ttf`. Тогда [растеризатор C99](../../../lmx_commander/native/gui/FONTS.md)
+включит шрифт в `ncfont`. В Linux пакеты `libfontconfig1-dev`, `libfreetype-dev`,
+`libharfbuzz-dev` и `fonts-dejavu-core` для этого порта не требуются.
+Для сложного формирования глифов и подстановки шрифтов оставьте системный порт.
+
 **Linux.** Для Debian или Ubuntu установите пакеты для сборки SDL3, шрифтов
 и X11. Сеанс Wayland может запускать эту сборку через XWayland.
 

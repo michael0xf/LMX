@@ -3,6 +3,7 @@
 set -eu
 [ "$#" = 1 ] || { echo 'usage: sh gui/build_font_linux.sh OUT' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
+if [ "${NC_FONT_TTF+x}" ]; then exec sh "$here/font_stb.sh" linux "$1"; fi
 mkdir -p "$1"
 flags=$(pkg-config --cflags fontconfig freetype2 harfbuzz)
 libs=$(pkg-config --libs fontconfig freetype2 harfbuzz)

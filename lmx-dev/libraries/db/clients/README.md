@@ -31,6 +31,14 @@ sh docs/com.mtk.map/lmx_commander/native/build.sh "$TOOL" "$D/bin"
 
 Временные файлы и архивы хранятся в build/db-clients-ОС-архитектура. Переменная LMX_DB_BUILD меняет каталог, LMX_DB_JOBS задаёт число параллельных заданий. При смене SDK выберите новый каталог. Для короткой разработки Commander без серверных клиентов служит LMX_DB_CLIENTS=0.
 
+## Поиск серверов MongoDB
+
+В Linux клиент `mongodb+srv://` запрашивает SRV и TXT через статическую [c-ares 1.34.9](https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz) из [дерева проекта](../../../../third_party/lmx_c99_compact/vendor/cares). [Адаптер C99](../../../../third_party/lmx_c99_compact/extensions/databases/cmake/mongoc_cares.h) передаёт драйверу адреса, порты, минимальный TTL из SRV и параметры одной записи TXT. Проверку доменов и применение параметров выполняет libmongoc. Для работы нужны настройки DNS и доступ к серверу DNS. Системные библиотеки libcares и libresolv в Linux для этой сборки не нужны.
+
+Для системного механизма укажите `LMX_DB_CARES=OFF` при запуске сборки. В macOS это исходный режим. Включить встроенный вариант можно через `LMX_DB_CARES=ON`. Переменную принимает [сценарий сборки](build.sh), для прямого вызова CMake служит `-DLMX_DB_CARES=ON` или `OFF`. SQLite, PostgreSQL и MySQL этим переключателем не управляются.
+
+Основная [лицензия c-ares](../../../../third_party/lmx_c99_compact/vendor/cares/LICENSE.md) — MIT. Дополнительные условия ISC из `inet_ntop.c` и `inet_net_pton.c` и BSD-3-Clause из `ares_sortaddrinfo.c` включены в [уведомления комплекта](../../../../docs/com.mtk.map/http/network/kit/licenses.sh). При включении c-ares в macOS используется также заголовок Apple `dnsinfo.h` под APSL 2.0.
+
 ## Своё приложение
 
 Добавьте db к packages рецепта. После перевода передайте в packages_apply файл строк пакетов и путь к сгенерированному C, как в [check.sh](check.sh). Если Tool вывел включение lmx_clients.h, сборщик добавит нужные архивы в LIBS. Программа, использующая только db.sqlite, обходится без дополнительной сборки. При собственной компоновке добавьте путь к этой папке в заголовочные пути и подставьте вывод sh lmx-dev/libraries/db/clients/build.sh после объектов программы. Для CMake предусмотрена цель lmx_server_clients.

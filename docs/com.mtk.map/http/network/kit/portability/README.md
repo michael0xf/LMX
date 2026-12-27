@@ -40,10 +40,18 @@ sh docs/com.mtk.map/http/network/kit/portability/check.sh "$TOOL" linux "$LINUX"
 | Источник | Что добавляется при компоновке |
 |---|---|
 | libpq и BSON | Работа с локалями, строками, адресами и сигналами |
-| MongoDB | Запросы DNS через `libresolv.so.2`, разбор записей `ns_initparse` и `ns_parserr`, блокировки потоков и векторный ввод-вывод |
+| MongoDB | По умолчанию статическая c-ares. С `LMX_DB_CARES=OFF` сохраняются `libresolv.so.2`, `ns_initparse` и `ns_parserr`. В обоих случаях используются блокировки потоков и векторный ввод-вывод |
 | Статические libssl и libcrypto | Функции сокетов, потоков и контекстов, системная энтропия, разделяемая память, поиск символов через `dlopen` и `dlsym` |
 | Zstandard из дерева | В [сборке C99](../../../../../../third_party/lmx_c99_compact/extensions/archives/generated/zstd.c) трассировка выключена. Четыре слабые ссылки `ZSTD_trace_*` из внешней библиотеки не нужны. |
 | miniz | Позиции в больших файлах, время и даты ZIP через `fseeko64`, `ftello64`, `mktime` и `utime` |
+
+В [сборке c-ares](../../../../../../lmx-dev/libraries/db/clients/CMakeLists.txt) для Linux исключён выбор `arc4random_buf` из glibc 2.36. С SDK Debian 12 проверена ветвь `getrandom`. Все 16 дополнительных имён сопоставлены с объектами статического архива через `nm -Au`. Разрешение ограничено `terminal/lmx_commander`.
+
+| Файлы c-ares | Функции |
+|---|---|
+| ares_event_epoll, ares_event_wake_pipe, ares_event_configchg | `epoll_create1`, `epoll_ctl`, `epoll_wait`, `pipe2`, `inotify_init1`, `inotify_add_watch` |
+| ares_iface_ips, ares_getaddrinfo, ares_getnameinfo | `freeifaddrs`, `getifaddrs`, `if_indextoname`, `if_nametoindex`, `getservbyname_r`, `getservbyport_r` |
+| ares_rand, ares_buf, ares_str | `getrandom`, `srand`, `setvbuf`, `memmem` |
 
 Проверка на Debian 13 отвергла пять имён версии `GLIBC_2.38` в Commander с клиентами. Это `__isoc23_sscanf`, `__isoc23_strtol`, `__isoc23_strtoul`, `strlcpy` и `strlcat`. При повторной сборке клиентов с заголовками и статическими библиотеками Debian 12 configure PostgreSQL выбрал собственные реализации последних двух функций. В остальных пяти программах комплекта зависимости от клиентов нет.
 

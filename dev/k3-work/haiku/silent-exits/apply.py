@@ -1,0 +1,63 @@
+"""apply.py (haiku, 27 Dec 2026): the silent exits of kernel/tool.lm2, the first six (finder's SILENT-EXITS-227.tsv, code 2, lines 91, 98, 196, 199, 206, 214).
+Form (opus, 27 Dec): c.printf("tool: ... \n", value) before the return. Rule: can the value be 0 here (then no length), is it still alive here (print before free).
+Usage: python3 -I -B apply.py <folder that holds tool.lm2>. Each pair replaces its old text exactly once (asserted before the write)."""
+import sys
+
+p = sys.argv[1] + "/tool.lm2"
+with open(p, encoding="utf-8", newline="") as f:
+    s = f.read()
+
+PAIRS = [
+    (r"""                if: arena = 0 || launch = 0
+                    return: 2
+""", r"""                if: arena = 0 || launch = 0
+                    c.printf("tool: the start has no arena or no launch values from its caller\n")
+                    return: 2
+"""),
+    (r"""                if: arguments = 0 || length(arguments) < 5U
+                    return: 2
+""", r"""                got_launch :ulong 0UL
+                if: arguments != 0
+                    got_launch := (cast: (ulong) length(arguments))
+                if: arguments = 0 || length(arguments) < 5U
+                    c.printf("tool: the start was given %lu launch values; the single start needs five, the list road takes three or four\n", got_launch)
+                    return: 2
+"""),
+    (r"""                if: arena = 0 || arguments = 0 || (length(arguments) != 3U && length(arguments) != 4U)
+                    return: 2
+""", r"""                given_list :ulong 0UL
+                if: arguments != 0
+                    given_list := (cast: (ulong) length(arguments))
+                if: arena = 0 || arguments = 0 || (length(arguments) != 3U && length(arguments) != 4U)
+                    c.printf("tool: the list road takes three or four launch values: the list file, the seconds and, for four, the places; it got %lu\n", given_list)
+                    return: 2
+"""),
+    (r"""                if: ListPosix\supported\run() = 0
+                    return: 2
+""", r"""                if: ListPosix\supported\run() = 0
+                    c.printf("tool: the list road needs POSIX calls: this Windows tool refuses it\n")
+                    return: 2
+"""),
+    (r"""                    Memory\address\free(seconds_text)
+                    return: 2
+""", r"""                    Memory\address\free(seconds_text)
+                    c.printf("tool: the list road cannot read its list file name or its seconds from the launch values\n")
+                    return: 2
+"""),
+    (r"""                        Memory\address\free(seconds_text)
+                        return: 2
+""", r"""                        c.printf("tool: the seconds of the list road are not digits: %s\n", seconds_text)
+                        Memory\address\free(seconds_text)
+                        return: 2
+"""),
+]
+
+applied = 0
+for old, new in PAIRS:
+    assert s.count(old) == 1, (s.count(old), old[:90])
+    s = s.replace(old, new)
+    applied += 1
+
+with open(p, "w", encoding="utf-8", newline="") as f:
+    f.write(s)
+print("pairs applied: %d of %d" % (applied, len(PAIRS)))

@@ -1,0 +1,3 @@
+slot_type_s2177_05a	slot_type_s2177_05a.lm2	SlotTypeS2177A\run	17	book s2177/05a: a raw view puts another record into the slot; type(S\x) reads it
+slot_type_s2177_05b	slot_type_s2177_05b.lm2	SlotTypeS2177B\run	7	book s2177/05b: without the write the TYPEs differ
+slot_type_fields_differ	slot_type_fields_differ.lm2	SlotTypeFieldsDiffer\run	0	the TYPEs of an int field and a double field differ, read at run

@@ -1,0 +1,8 @@
+Current:
+    value :int 7
+Other:
+    value :double 2.5
+SlotTypeFieldsDiffer:
+    return: int
+    run:
+        return: type(Current\value) = type(Other\value)

@@ -41,26 +41,38 @@ lay('walk.lm2', '''        state_node_out_to_int:
                     return: 0
                 found :int 0
                 unfit :int 0
-                # (the `1 = 1` in front: a `satisfies` that stands as a statement of its own is no unused comparison for the C compiler)
-                if: LowerOut\text_word_to_int\add(text "(1 = 1") != 0
+                inner :@@ (cast: (@@) consumer\storage)
+                # one check is its call alone, so that a check that throws is an ordinary call; more are joined by `&&` behind a `1 = 1`, which keeps a
+                # `satisfies` that stands as a statement from being an unused comparison for the C compiler
+                checks_count :size_t 0U
+                at :size_t 0U
+                while: at < length(consumer)
+                    one :@KernelLmx Names\arena_slot\lookup(arena inner + at)
+                    if: Printer\arena_place\field(arena inner + at) = Printer\field\frame && one != 0 && Printer\arena_name_word\equals(arena one "test") != 0
+                        checks_count := checks_count + 1U
+                    at := at + 1U
+                alone :int (cast: (int) (checks_count = 1U))
+                if: alone = 0 && LowerOut\text_word_to_int\add(text "(1 = 1") != 0
                     LowerOut\text_to_int\release(text)
                     return: 0
-                inner :@@ (cast: (@@) consumer\storage)
-                at :size_t 0U
+                at := 0U
                 while: at < length(consumer)
                     head :@KernelLmx Names\arena_slot\lookup(arena inner + at)
                     kind :int Printer\arena_place\field(arena inner + at)
                     at := at + 1U
                     if: kind = Printer\field\frame && head != 0 && Printer\arena_name_word\equals(arena head "test") != 0
                         form :@KernelLmx (cast: (@KernelLmx) inner[at - 1U])
-                        if: Walk\state_form_to_int_check\written(state form candidate_word Walk\state_slot_to_ref_lmx_addressed\structure(state cells) found text) != 0
+                        if: Walk\state_form_to_int_check\written(state form candidate_word Walk\state_slot_to_ref_lmx_addressed\structure(state cells) alone text) != 0
                             unfit := 1
                         found := 1
                     else:
                         if: kind = Printer\field\frame && (head = 0 || Printer\arena_name_word\equals(arena head ":@") = 0)
                             unfit := 1
                 root :@KernelLmx 0
-                if: found != 0 && unfit = 0 && LowerOut\text_word_to_int\add(text ")") = 0
+                closed :int 0
+                if: alone = 0
+                    closed := LowerOut\text_word_to_int\add(text ")")
+                if: found != 0 && unfit = 0 && closed = 0
                     document :@P0Document Reader\arena_source_count\read(arena (cast: (@char) text\bytes) text\used)
                     if: document != 0
                         if: document\code = 0
@@ -94,7 +106,7 @@ lay('walk.lm2', '''        state_node_out_to_int:
             form :@KernelLmx
             candidate :@KernelLmx
             owned :@KernelLmx
-            found :int
+            alone :int
             text :@LowerText
             return: int
             written:
@@ -115,7 +127,7 @@ lay('walk.lm2', '''        state_node_out_to_int:
                     return: 1
                 path :@@ (cast: (@@) over\storage)
                 label :@KernelLmx Names\arena_slot\lookup(arena path)
-                if: LowerOut\text_word_to_int\add(text " && ") != 0
+                if: alone = 0 && LowerOut\text_word_to_int\add(text " && ") != 0
                     return: 1
                 if: Printer\arena_place\field(arena path) = Printer\field\atom && label != 0
                     if: LowerOut\text_lmx_to_int\add(text label) != 0

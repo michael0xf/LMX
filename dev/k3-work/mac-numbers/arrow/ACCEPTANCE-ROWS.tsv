@@ -1,0 +1,3 @@
+arrow_values	arrow_values.lm2	ArrowValues\run	0	`->` as a value, s1140/04a 05a 05b
+arrow_values_interpreted	arrow_values_interpreted.lm2	-	0	the same interpreted
+required_named	required_named.lm2	RequiredNamed\run	refused:11 the call does not supply a required input	s1140/04b: a name in `required:`

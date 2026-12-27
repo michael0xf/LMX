@@ -1,0 +1,33 @@
+# a written group where data is due: a pointer input takes the written Structure, `length` its fields (LMX_semantics :851, :662)
+Group:
+    items :@
+    return: int
+    count:
+        return: (cast: (int) length(items))
+Receive:
+    items :@
+    tail :int
+    return: int
+    count:
+        return: (cast: (int) (10 * length(items))) + tail
+Held:
+    required: data :lmx
+    return: int
+    present:
+        return: 1
+GroupValues:
+    return: int
+    run:
+        if: (cast: (int) length(((3 7)))) != 2
+            return: 1
+        if: Group\count((((1 2 3)))) != 3
+            return: 2
+        if: Group\count(((()))) != 0
+            return: 3
+        if: Receive\count((1 2) 4) != 24
+            return: 4
+        if: Receive\count(() 4) != 4
+            return: 5
+        if: Held\present(()) != 1
+            return: 6
+        return: 0

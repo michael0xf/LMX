@@ -1,0 +1,3 @@
+group_values	group_values.lm2	GroupValues\run	0	groups as data: s0115/01a, s0536/02a, s0652, s1198
+group_values_interpreted	group_values_interpreted.lm2	-	0	the same interpreted
+group_numeric_refused	group_numeric_refused.lm2	GroupNumericRefused\run	refused:15 A group of several parts used where one operand is expected	a numeric consumer refuses a group

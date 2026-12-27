@@ -1,0 +1,54 @@
+Group:
+    items :@
+    return: int
+    count:
+        return: (cast: (int) length(items))
+Receive:
+    items :@
+    tail :int
+    return: int
+    count:
+        return: (cast: (int) (10 * length(items))) + tail
+Held:
+    required: data :lmx
+    return: int
+    present:
+        return: 1
+Check:
+    return: int
+    run:
+        if: (cast: (int) length(((3 7)))) != 2
+            return: 1
+        if: Group\count((((1 2 3)))) != 3
+            return: 2
+        if: Group\count(((()))) != 0
+            return: 3
+        if: Receive\count((1 2) 4) != 24
+            return: 4
+        if: Receive\count(() 4) != 4
+            return: 5
+        if: Held\present(()) != 1
+            return: 6
+        return: 0
+Out:
+    done :int 0
+    r :int 9
+Ask:
+    sel :int
+    take:
+        Out\r := Check\run()
+        Out\done := 1
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 0))
+Main\go()

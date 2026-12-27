@@ -37,6 +37,8 @@ immutable:
                 arena\listed := 0
                 arena\allocated := 0U
                 arena\collected := 0U
+                arena\suspended := 0
+                arena\producers := 0
                 arena\kernel_end := 0U
                 arena\free_names := 0
                 arena\own_product := 0

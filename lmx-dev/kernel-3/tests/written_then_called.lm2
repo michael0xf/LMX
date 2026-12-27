@@ -1,0 +1,13 @@
+# a place written by a path, then the method called by its path reads it through its neighbour: the value of the place, not the declared one
+Part:
+    n :int 3
+    return: int
+    two:
+        return: n
+    read:
+        return: two() + 1
+Probe:
+    return: int
+    run:
+        Part\n := 5
+        return: Part\read()

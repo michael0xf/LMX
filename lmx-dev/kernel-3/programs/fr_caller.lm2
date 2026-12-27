@@ -1,0 +1,11 @@
+One:
+    return: int
+    run:
+        return: 1
+Probe:
+    return: int
+    run:
+        b :[8]int
+        b[3] := 4
+        r :int One\run()
+        return: b[3] + r

@@ -1,0 +1,13 @@
+One:
+    return: int
+    run:
+        b :[1000000]char
+        i :int 500000
+        return: b[i]
+Probe:
+    return: int
+    run:
+        i :int 0
+        while: i < 500
+            i := i + 1 + One\run()
+        return: i - 400

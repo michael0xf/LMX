@@ -1,0 +1,15 @@
+# a store through a null pointer ends in the same words
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldStoreNull:
+    import: @layout
+    return: int
+    run:
+        b :@Body 0
+        b\n := 5
+        return: b\n
+end: FieldStoreNull

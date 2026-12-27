@@ -1,0 +1,9 @@
+# the first slice of `yield` refuses, by its words, a `yield` in the body of `for:`: the counter of the loop is a local of a block that the slice does not keep
+YieldLoopRefused:
+    return: int
+    next:
+        for: (i :int 0) (i < 3) i++
+            yield: i
+        return: 9
+    run:
+        return: YieldLoopRefused\next()

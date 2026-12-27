@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+independent:
+    Branch:
+        x :int 8
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+MERGE_COPY_INDEPENDENT:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch))

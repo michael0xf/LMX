@@ -5,7 +5,8 @@ Probe:
         x :ldouble 0.1
         d :double 0.1
         wide :ldouble d
-        if: x = wide
+        # where ldouble is no wider than double (Apple arm64) the two are one value
+        if: x = wide && sizeof(ldouble) > sizeof(double)
             return: 1
         y :ldouble 0.1L
         if: x != y

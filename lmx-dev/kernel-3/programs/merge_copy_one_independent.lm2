@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# one source, one qualifier: copied
+independent:
+    Branch:
+        x :int 8
+Holder:
+    link :@ @Branch
+MERGE_COPY_ONE_INDEPENDENT:
+    return: int
+    run:
+        m :@ (merge(@Holder ()))
+        return: (cast: (int) (m\link = @Branch))

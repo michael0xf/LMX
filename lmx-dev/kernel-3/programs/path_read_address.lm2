@@ -1,0 +1,13 @@
+# the address of a place four steps down, a store through it seen by the path: 60 + 1
+S:
+    n :int 1
+    T:
+        U:
+            v :int 2
+PathReadAddress:
+    return: int
+    run:
+        p :@int @(S\T\U\v)
+        p@ := 6
+        return: S\T\U\v * 10 + S\n
+end: PathReadAddress

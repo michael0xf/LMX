@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        i :int 3
+        t :[2]int [i 4]
+        n :int 4
+        u :[n]int
+        return: t[0] * 10 + t[1] + length(u) + u[0]

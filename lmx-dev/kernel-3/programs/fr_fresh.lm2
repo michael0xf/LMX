@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        i :int 0
+        s :int 0
+        while: i < 10
+            b :[4]int
+            b[1] += i
+            s := s + b[1] + b[0]
+            i := i + 1
+        return: s

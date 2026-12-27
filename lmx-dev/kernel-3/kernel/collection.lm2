@@ -83,6 +83,11 @@ immutable:
                             input :@DoorInput (cast: (@DoorInput) arena\door)
                             if: state_value_ref_to_int\push(state (cast: (@) input\lane)) != 0
                                 return: 1
+                        # the suspended activations (kernel/turn.lm2): the links of their list, each with its occurrence and its Array of words
+                        if: arena\suspended != 0 && state_value_ref_to_int\push(state (cast: (@) arena\suspended)) != 0
+                            return: 1
+                        if: arena\producers != 0 && state_value_ref_to_int\push(state (cast: (@) arena\producers)) != 0
+                            return: 1
                         return: 0
                     ---
                 state_box:

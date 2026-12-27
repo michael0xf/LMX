@@ -12,6 +12,96 @@ immutable:
                     return: 0
                 return: fields\success
         ---
+        # SUSPENDED ACTIVATIONS (html/LMX_semantics 10.4, #suspension: «`yield` returns a produced value while suspending its activation. The activation retains its inputs,
+        # namespace, and working values for resumption. They are neither published into the graph nor reloaded from source on resumption»). What an activation retains is an
+        # Array of words of the arena of the Thread that runs it. It hangs on the occurrence of its method (the node of the method in the graph of that Thread) by a link of the
+        # list that the field `suspended` of the arena of the Thread holds: a Structure of four cells, the occurrence, the Array, the next link, and the lexical reference that the activation
+        # began with. The collector takes the list for a root of that arena, so the Array lives over the end of a turn («A suspended continuation retains its references»),
+        # also while its activation runs. It is frame, not graph: nothing of the graph names it.
+        # Word 0 of the Array is the number of the `yield` the activation stands at, 0 while it runs and after it has ended; word 1 is the number it went on from, word 2 the
+        # lexical reference given back with it; the places follow, two words each. The link stays with its occurrence: a later activation of the occurrence takes the record of one that has ended. The compiled method writes
+        # the words and reads them back (walk.lm2 state_slot_indent_text_to_int_yield)
+        occurrence_to_ref_lmx:
+            occurrence :@KernelLmx
+            return: @KernelLmx
+            # the link of the occurrence in the list of the Thread that runs, 0 where it has none
+            linked:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || occurrence = 0
+                    return: 0
+                link :@KernelLmx (cast: (@KernelLmx) arena\suspended)
+                while: link != 0
+                    cells :@@ (cast: (@@) link\storage)
+                    if: (cast: (@byte) cells[0]) = (cast: (@byte) occurrence)
+                        return: link
+                    link := (cast: (@KernelLmx) cells[2])
+                return: 0
+            # the suspended activation of the occurrence goes on: its Array, where the number of its `yield` has gone from word 0 into word 1, so that a call of the method made
+            # while it runs begins another activation. 0 where the occurrence has no suspended activation
+            resumed:
+                link :@KernelLmx Turn\occurrence_to_ref_lmx\linked(occurrence)
+                if: link = 0
+                    return: 0
+                kept :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) link\storage))[1])
+                words :@size_t (cast: (@size_t) kept\storage)
+                if: words[0] = 0U
+                    return: 0
+                words[1] := words[0]
+                words[0] := 0U
+                # the lexical reference that the activation began with, which the link keeps («A suspended producer retains its bindings; a later caller of `next` does not
+                # replace them», LMX_semantics 17.3)
+                words[2] := (cast: (size_t) (cast: (uintptr_t) ((cast: (@@) link\storage))[3]))
+                return: kept
+        ---
+        occurrence_words_lexical_to_ref_lmx:
+            occurrence :@KernelLmx
+            words :size_t
+            lexical :@KernelLmx
+            return: @KernelLmx
+            # the activation that runs is suspended: the Array of `words` words of the occurrence, made here where it has none, with the lexical reference of the activation in
+            # its link. The record of an activation that runs or has ended is taken: what it retained went back to its places when it went on. 0 where memory is short, or
+            # where another activation of the occurrence stands suspended: two at once are not written yet
+            suspended:
+                link :@KernelLmx Turn\occurrence_to_ref_lmx\linked(occurrence)
+                if: link != 0
+                    held :@@ (cast: (@@) link\storage)
+                    standing :@KernelLmx (cast: (@KernelLmx) held[1])
+                    if: ((cast: (@size_t) standing\storage))[0] != 0U
+                        return: 0
+                    if: length(standing) = words
+                        held[3] := (cast: (@) lexical)
+                        return: standing
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || occurrence = 0
+                    return: 0
+                axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+                if: axes = 0
+                    return: 0
+                extents :@@ (cast: (@@) axes\storage)
+                extents[0] := (cast: (@) Arrays\to_ref_byte\open())
+                description :@KernelLmx Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\size(arena) axes)
+                if: description = 0
+                    return: 0
+                made :@KernelLmx Arrays\arena_description_parent_count_source\create(arena description 0 words 0)
+                if: made = 0
+                    return: 0
+                Memory\destination_value_count\fill(made\storage, 0, words * sizeof(size_t))
+                if: link != 0
+                    taken :@@ (cast: (@@) link\storage)
+                    taken[1] := (cast: (@) made)
+                    taken[3] := (cast: (@) lexical)
+                    return: made
+                hung :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, 4U)
+                if: hung = 0
+                    return: 0
+                hung_cells :@@ (cast: (@@) hung\storage)
+                hung_cells[0] := (cast: (@) occurrence)
+                hung_cells[1] := (cast: (@) made)
+                hung_cells[2] := arena\suspended
+                hung_cells[3] := (cast: (@) lexical)
+                arena\suspended := (cast: (@) hung)
+                return: made
+        ---
         item_now_body_status:
             item :@KernelLmx
             now :ulong

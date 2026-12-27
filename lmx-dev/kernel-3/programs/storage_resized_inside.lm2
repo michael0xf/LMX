@@ -1,0 +1,18 @@
+# a loop that resizes its Array takes no address before it: 0 + 1 + ... + 9
+StorageResizedInside:
+    import: @layout
+    return: int
+    run:
+        xs :[]int [0]
+        i :int 0
+        while: i < 10
+            sys.resize(xs (cast: (size_t) i) + 1U)
+            xs[i] := i
+            i := i + 1
+        sum :int 0
+        i := 0
+        while: i < 10
+            sum := sum + xs[i]
+            i := i + 1
+        return: sum
+end: StorageResizedInside

@@ -1,0 +1,26 @@
+# a text given to a throw is read by the handler as a []char of its own length (LMX_semantics 10.3.2 and 10.3.3): "text" has length 4 and reason[1] is 'e' (101).
+# The handler compares inside and returns 0 where both hold, else 1 (a value under 256: the exit status keeps every bit of it).
+ProbeFailures:
+    MapFailure
+
+ProbeCheck:
+    size :int
+    return: int
+    check:
+        throws: copy(@ProbeFailures)
+        if: size < 0
+            throw: MapFailure("text")
+        return: size
+
+Probe:
+    return: int
+    run:
+        bad :int ProbeCheck\check(-1)
+        return: 0
+        catch:
+            reason :[]char
+            MapFailure:
+                if: (cast: (int) length(reason)) = 4 && (cast: (int) reason[1]) = 101
+                    return: 0
+                return: 1
+Probe\run()

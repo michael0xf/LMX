@@ -1,0 +1,14 @@
+Fill:
+    v :int
+    return: int
+    run:
+        w :[8]int
+        r :int w[3]
+        w[3] := v
+        return: r + 1
+Probe:
+    return: int
+    run:
+        a :int Fill\run(5)
+        b :int Fill\run(7)
+        return: a * 10 + b

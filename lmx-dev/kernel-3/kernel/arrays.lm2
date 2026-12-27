@@ -323,10 +323,15 @@ immutable:
                     slots :@@ (cast: (@@) item\storage)
                     at :size_t filled
                     while: at < count
-                        one :@KernelLmx Arrays\instance_owner_to_ref_lmx\made(arena model item)
+                        one :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena model item)
                         if: one = 0
                             return: 1
                         slots[at] := one
+                        at += 1U
+                    at := filled
+                    while: at < count
+                        if: Arrays\arena_instance_to_int\named(arena model (cast: (@KernelLmx) slots[at])) != 0
+                            return: 1
                         at += 1U
                     return: 0
                 stored :@KernelLmx Arrays\arena_description\stored(arena description)
@@ -509,10 +514,15 @@ immutable:
                 elements :@@ (cast: (@@) made\storage)
                 at :size_t 0U
                 while: at < count
-                    instance :@KernelLmx Arrays\instance_owner_to_ref_lmx\made(arena structure made)
+                    instance :@KernelLmx Arrays\instance_owner_to_ref_lmx\bare(arena structure made)
                     if: instance = 0
                         return: 0
                     elements[at] := instance
+                    at := at + 1U
+                at := 0U
+                while: at < count
+                    if: Arrays\arena_instance_to_int\named(arena structure (cast: (@KernelLmx) elements[at])) != 0
+                        return: 0
                     at := at + 1U
                 return: made
         ---
@@ -523,7 +533,7 @@ immutable:
             structure :@KernelLmx
             owner :@KernelLmx
             return: @KernelLmx
-            made:
+            bare:
                 if: arena = 0 || structure = 0 || owner = 0
                     return: 0
                 fields :@@ (cast: (@@) structure\storage)
@@ -545,11 +555,25 @@ immutable:
                             into[index] := Records\arena_description_source\write(arena kind child)
                         if: into[index] = 0
                             return: 0
-                    named :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
-                    if: named != 0 && Names\arena_slot_record\bind(arena @into[index] named) != 0
-                        return: 0
                     index := index + 1U
                 return: instance
+        ---
+        # the names of the places of an instance that `bare` made, taken from the Model cell by cell. 0, or 1 where memory is short
+        arena_instance_to_int:
+            arena :@KernelArena
+            structure :@KernelLmx
+            instance :@KernelLmx
+            return: int
+            named:
+                fields :@@ (cast: (@@) structure\storage)
+                into :@@ (cast: (@@) instance\storage)
+                index :size_t 0U
+                while: index < length(structure)
+                    name :@KernelLmx Names\arena_slot\lookup(arena @fields[index])
+                    if: name != 0 && Names\arena_slot_record\bind(arena @into[index] name) != 0
+                        return: 1
+                    index := index + 1U
+                return: 0
         ---
         # `xs[k] := m`: the fields of the source are written into the element by position (LMX_semantics #pointer-assignment, «A declared Structure name on either side | Its fields are assigned by
         # position»). The element keeps its identity, its parent and its names; a field that is a Structure of its own takes the source's fields the same way
@@ -626,6 +650,13 @@ immutable:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
                 if: arena = 0 || source = 0
                     Platform\text\abort("lmx: merge: there is nothing to copy from\n")
+                if: Records\value\type_of((cast: (@byte) source)) = Types\arena_to_ref_lmx\structure(arena)
+                    one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                    if: one = 0
+                        Platform\text\abort("lmx: merge: there is no memory for its sources\n")
+                    cells :@@ (cast: (@@) one\storage)
+                    cells[0] := (cast: (@) source)
+                    return: Arrays\merged_list_to_ref_lmx\made(one)
                 made :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena arena source 0)
                 if: made = 0
                     Platform\text\abort("lmx: merge: the copy could not be made\n")
@@ -679,6 +710,8 @@ immutable:
                         Platform\text\abort("lmx: merge: a later source that carries code is not written yet\n")
                     if: why = 4
                         Platform\text\abort("lmx: merge: a name that two fields of the model or of one source bear is not written yet\n")
+                    if: why = 5
+                        Platform\text\abort("lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet\n")
                     Platform\text\abort("lmx: merge: the copy could not be made\n")
                 return: made
         ---

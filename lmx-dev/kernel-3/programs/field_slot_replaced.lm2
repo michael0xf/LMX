@@ -1,0 +1,19 @@
+# a slot is replaced under a compiled reader of `b\n`: 4 before it. After the edit the compiled read is promised nothing (it takes what the slot holds now); the interpreter refuses by words
+# (../tests/interpreter_field_slot.lm2)
+Body:
+    x :int 3
+    n :int 4
+D:
+    y :int 8
+FieldSlotReplaced:
+    return: int
+    run:
+        b :@Body @Body
+        slots :@[]@ @Body
+        before :int b\n
+        slots[1] := @(D\y)
+        after :int b\n
+        if: after != 4 && after != 8
+            return: 1
+        return: before
+end: FieldSlotReplaced

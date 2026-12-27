@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# a counted condition with a `break` in a block of the body: the loop must end there, not begin its next piece
+CountedBreak:
+    return: int
+    run:
+        t :size_t 0U
+        seen :int 0
+        while: t < 100000U
+            if: t = 7U
+                break
+            t := t + 1U
+        if: t != 7U
+            return: 1
+        k :size_t 0U
+        while: k < 3U
+            j :size_t 0U
+            while: j < 100000U
+                if: j = 5U
+                    if: k = 1U
+                        break
+                    seen := seen + 1
+                j := j + 1U
+            k := k + 1U
+        if: seen != 2
+            return: 2
+        return: 0
+end: CountedBreak

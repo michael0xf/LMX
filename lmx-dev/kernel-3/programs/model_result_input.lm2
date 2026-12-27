@@ -1,0 +1,15 @@
+# model_result_input.lm2 (coder, 26 December 2026): a pointer to a Structure with a result and a method is refused by words, no C that does not build (plan 29)
+Calc:
+    return: int
+    base :int 3
+    run:
+        return: base
+Take:
+    p :@Calc
+    return: int
+    seen:
+        return: p\base
+Probe:
+    return: int
+    run:
+        return: Take\seen(@Calc) - 3

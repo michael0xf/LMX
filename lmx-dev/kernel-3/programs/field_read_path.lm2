@@ -1,0 +1,17 @@
+# the address of a field, and a path through a pointer field, `b\next\next\a`: 9 + 5; it ended with words that the graph holds no such place
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldReadPath:
+    import: @layout
+    return: int
+    run:
+        b :@Body @Body
+        p :@int @(b\n)
+        p@ := 9
+        b\next := b
+        return: b\next\n + b\next\next\a
+end: FieldReadPath

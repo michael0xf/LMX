@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# a call of the root that succeeds, with a catch: 7
+Fail:
+    value :int
+    return: int
+    attempt:
+        throws: Bad
+        if: value = 0
+            throw: Bad()
+        return: value
+r :int 1
+r := Fail\attempt(7)
+Fail\attempt(1)
+catch:
+    Bad:
+        r := 5
+return: r

@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        b :[3]int
+        c :[5]int
+        d :[3]int
+        return: length(c) + d[1]

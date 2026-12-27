@@ -1,0 +1,10 @@
+Holder:
+    p :@int 0
+Probe:
+    return: int
+    run:
+        w :[4]int
+        w[1] := 5
+        Holder\p := @w[0]
+        q :@int Holder\p
+        return: q[1]

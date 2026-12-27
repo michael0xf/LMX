@@ -1,0 +1,13 @@
+# TWO SUSPENDED ACTIVATIONS OF ONE OCCURRENCE are not written yet: the method calls itself, the inner activation is suspended at its `yield`, and the outer one, which runs
+# on, comes to a `yield` of its own. The program is stopped there by words, not answered wrongly (FROM-OPUS, 26 December 12:51, condition 4)
+YieldTwice:
+    depth :int
+    return: int
+    next:
+        if: depth > 0
+            got :int YieldTwice\next(depth - 1)
+            yield: got + 10
+        yield: 1
+        return: 0
+    run:
+        return: YieldTwice\next(1)

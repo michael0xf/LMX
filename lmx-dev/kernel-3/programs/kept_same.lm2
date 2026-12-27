@@ -1,0 +1,14 @@
+# one place, one Structure, ten turns: the find is made once and used again
+KeptSame:
+    return: int
+    run:
+        a_text :[]char "Row:\n    n :int 7\n    m :int 1\n"
+        a :@ sys.fromLmx(a_text)
+        sum :int 0
+        i :int 0
+        while: i < 10
+            x :int a\Row\n
+            sum := sum + x
+            i := i + 1
+        return: sum
+end: KeptSame

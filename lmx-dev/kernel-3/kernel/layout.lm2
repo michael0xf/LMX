@@ -354,6 +354,12 @@ immutable:
             # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice
             waits :@
             wait_last :ulonglong
+            # the suspended activations of the Thread of this arena (kernel/turn.lm2 occurrence_to_ref_lmx): the first link of their list, 0 where there is none. The
+            # collector takes it for a root (kernel/collection.lm2 state_arena waiting)
+            suspended :@
+            # the same for the activations that the interpreter runs (kernel/interpreter.lm2 state_method_to_ref_lmx_yield): a list of its own, for a frame of the interpreter
+            # and the words of a compiled method are not one record
+            producers :@
             # the letters that leave at the end of this turn (ExchangeLeaving), in their order
             leaving :@
             leaving_last :@
@@ -870,6 +876,13 @@ immutable:
             # a label on its way out to the region of that name (LMX_semantics #transfer-labels)
             region_label :@KernelLmx
             flow_label :@KernelLmx
+            # `yield` (LMX_semantics #suspension): the list that the statement which suspends the running activation stands in and its number there; the list and the number
+            # that an activation which goes on is led to, 0 once it is reached; and the `yield` that was last asked whether the slice writes it
+            yield_list :@KernelLmx
+            yield_at :size_t
+            seek_list :@KernelLmx
+            seek_at :size_t
+            yield_checked :@@
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
             # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
@@ -935,6 +948,8 @@ immutable:
             aimed_type :@KernelLmx
             # the name of the failure that is on its way to its handler
             thrown :@KernelLmx
+            # the words of the rule that raised the implicit failure `interpreter`, 0 where none did: a failure that no catch takes ends with them (LMX_semantics :1852)
+            failure_rule :@char
             # the values it carries, in their order
             payload :@StaticValue, payload_count :size_t
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -1374,6 +1389,13 @@ immutable:
             field_inputs :@size_t
             field_count :size_t, field_room :size_t
             field_shapes :@LowerText
+            # the constant tables of the unit, one for each local Array that its method only reads (kernel/walk.lm2 array_local)
+            constants :@LowerText
+            constant_count :size_t
+            # the bytes of the frame Arrays of the method being written, from its first framed declaration
+            framed_method :@KernelLmx
+            framed_first :@@
+            framed_bytes :size_t
             # 1 once a head of the unit's methods is classified to the TYPE `decimal` (or an Array or pointer of it): the module `Decimal` then brings its include: lines with no method of it reached
             decimal_met :int
             # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
@@ -1400,6 +1422,11 @@ immutable:
             ctx_any :int
             # 1 while the owner of an active place is asked for: the graph of calls then holds the methods called and nothing else (state_node_ref_size_size_to_int_path)
             calls_alone :int
+            # how many first items of the root are the kernel's own text, carried unchanged; 0 where that is not known
+            kept_items :size_t
+            # the direct calls of a group and the closure of an owner, each gathered once (walk.lm2 state_node_kind_to_size_t_active): a table of act_room places, a power of two, and the groups
+            act_key :@size_t, act_from :@size_t, act_to :@size_t, act_used :size_t, act_room :size_t, act_stamp :size_t
+            act_cells :@@, act_cells_count :size_t, act_cells_room :size_t
             ctx_groups :@@
             ctx_count :size_t
             ctx_room :size_t
@@ -1649,6 +1676,13 @@ immutable:
             heads_serial :size_t
             # the number of the local Arrays written so far: the names of their pieces (lm_a1, lm_x1, lm_e1) stand apart in a method
             array_serial :size_t
+            # the loop whose Arrays have the addresses of their elements in locals (lm_base1 ...), those Arrays by their names, and the numbers of the locals: one loop at a time, the outermost
+            # the paths by name whose value goes to a place of a stated TYPE (LMX_semantics 9.1.4): their Structures, those TYPEs, and the number of the locals that take a converted value
+            stated_holders :@@, stated_types :@@
+            stated_count :size_t, stated_room :size_t, stated_serial :size_t, stated_steps :size_t
+            stated_beside :int
+            still_slot :@@, still_names :@@
+            still_count :size_t, still_room :size_t, still_from :size_t, still_serial :size_t
             # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
             # return of the root has been written
             ret_word :int, ret_done :int
@@ -1658,6 +1692,8 @@ immutable:
             form_name :@KernelLmx
             # of a refused call of a name, the level the name was asked at: the words are chosen where the refusal is printed (Walk state_group_name_to_ref_char)
             form_group :@KernelLmx
+            # the cell of the call whose refusal is told: it does not declare the name it calls
+            form_slot :@@
             # the statement being written when the first form not written was met (the shadow tells its source)
             statement_cell :@@, form_statement :@@
             # the variable of a group that the count of its variables is asked for (Walk state_container_cell_size_to_int before): the one at the position want_at is kept in want_cell while want_on is 1

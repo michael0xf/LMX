@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# WHAT STANDS UNDER `@` IN length, AND AN ELEMENT THAT IS A STRUCTURE (finds of cloud-fable-3, s0119, s0524; FINDS-RULES 17; LMX_semantics :119-124, :524;
+# grammar :30, :363, :459, :745). 0 where all is so, the number of the check otherwise
+LengthUnderF1(())
+LengthUnderF3((a b))
+LengthUnderDef:
+    x :int 5
+    return: int
+    bump:
+        extra :int 3
+        x := x + extra
+        return: x
+LengthUnderHolder:
+    Document:
+        leaf: 1
+    end: heading
+LengthUnderH:
+    e0:
+    e1: ()
+    e2: () ()
+    last: 1
+LengthUnderDeep:
+    5
+        6 7
+    8
+LengthUnderAddress:
+    return: int
+    run:
+        if: length(LengthUnderF1[0]) != 0U
+            return: 1
+        if: length(LengthUnderF3[0]) != 2U
+            return: 2
+        if: length(@(LengthUnderF1[0])) != 0U
+            return: 3
+        if: length(@(LengthUnderF3[0])) != 2U
+            return: 4
+        before :size_t length(@LengthUnderDef)
+        if: before = 0U
+            return: 5
+        inner :size_t length(@(LengthUnderDef\bump))
+        if: inner = 0U
+            return: 6
+        if: LengthUnderDef\bump() != 8 || LengthUnderDef\bump(10) != 13
+            return: 7
+        if: length(@LengthUnderDef) != before || length(@(LengthUnderDef\bump)) != inner
+            return: 8
+        if: length(@LengthUnderHolder) != 2U
+            return: 9
+        if: length(@(LengthUnderH\e0)) != 0U || length(@(LengthUnderH\e1)) != 1U || length(@(LengthUnderH\e2)) != 2U
+            return: 10
+        if: length(@LengthUnderH) != 4U
+            return: 11
+        if: length(@LengthUnderDeep) != 3U
+            return: 12
+        return: 0
+end: LengthUnderAddress

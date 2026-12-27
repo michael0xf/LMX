@@ -514,6 +514,30 @@ immutable:
                         fields :@KernelTypeFields (cast: (@KernelTypeFields) declared\storage)
                         if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
                             has_value := 1
+                # a local Array of the frame (`lm_fr1 :[64]uint32_t`, no values): the reader made it a record whose value is the Array
+                if: Printer\arena_place\field(arena cell) = Printer\field\record
+                    held :@byte Printer\arena_slot_to_ref_byte\recorded(arena cell)
+                    held_type :@KernelLmx Records\value\type_of(held)
+                    held_fields :@KernelTypeFields (cast: (@KernelTypeFields) held_type\storage)
+                    if: held_fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_value_to_int\written(arena held) = 0
+                        element :@KernelLmx Arrays\arena_description\dense(arena held_type)
+                        system :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena element)
+                        element_c :@char 0
+                        if: system != 0
+                            element_c := L1Text\ctype\of((cast: (@char) system\storage), length(system))
+                        if: element_c != 0 && variable != 0
+                            digits :@LowerText LowerOut\to_ref_text\new()
+                            if: digits = 0 || LowerOut\text_number_to_int\write(digits length((cast: (@KernelLmx) held))) != 0
+                                failed := 1
+                                return: 1
+                            word\add(element_c)
+                            word\add(" ")
+                            bytes\add((cast: (@char) variable\storage) length(variable))
+                            word\add("[")
+                            bytes\add(digits\bytes digits\used)
+                            word\add("];\n")
+                            LowerOut\text_to_int\release(digits)
+                            return: 0
                 line :@char L1EmitDecl\declaration_text(arena := arena, declared_cell := cell, refused_rule := refused_rule, refused_node := refused_node)
                 if: line = 0
                     failed := 1

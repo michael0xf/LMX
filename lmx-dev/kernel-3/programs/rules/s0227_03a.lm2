@@ -4,5 +4,5 @@ Probe:
     run:
         whole :int 16777216
         f :float whole
-        back :int f
+        back :int (cast: (int) f)
         return: back - 16777216

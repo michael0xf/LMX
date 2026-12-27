@@ -39,6 +39,27 @@ immutable:
                     i := i + 1U
                 return: 0
         ---
+        text_count_written:
+            const: text :@char
+            count :size_t
+            return: int
+            # 1 where the word is a number C99 writes: with a point or an exponent a floating number, else an integer in its base with a known suffix (`08`, `0x`, `12abc` are none)
+            number:
+                hex :int (cast: (int) (count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')))
+                fraction :int 0
+                i :size_t 0U
+                while: i < count
+                    if: text[i] = '.' || (hex = 0 && (text[i] = 'e' || text[i] = 'E')) || (hex != 0 && (text[i] = 'p' || text[i] = 'P'))
+                        fraction := 1
+                    i := i + 1U
+                if: fraction != 0
+                    real :ldouble 0
+                    return: (cast: (int) (Literal\text_count_value\floating(text count @real) != 0))
+                radix :uint 0U
+                digits :ulonglong 0
+                ending :int 0
+                return: (cast: (int) (Literal\text_count_radix_value_suffix\integer(text count @radix @digits @ending) != 0))
+        ---
         text_count_value:
             const: text :@char
             count :size_t

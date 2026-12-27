@@ -1,0 +1,13 @@
+# model_result_null.lm2 (coder, 26 December 2026): a pointer to a Structure with a result and a method is refused by words, no C that does not build (plan 29)
+Calc:
+    return: int
+    base :int 3
+    run:
+        return: base
+Probe:
+    return: int
+    run:
+        r :@Calc 0
+        if: r != 0
+            return: 1
+        return: 0

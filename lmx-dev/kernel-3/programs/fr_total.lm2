@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        a :[750]int
+        b :[750]int
+        a[0] := 1
+        b[749] := 2
+        return: a[0] + b[749]

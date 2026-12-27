@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        d :[2]double [1.5 2.5]
+        z :[]size_t [7 8]
+        c :[]char [97 0 99]
+        i :int 1
+        return: a[i][2] + (cast: (int) (d[i] * 2.0)) * 10 + (cast: (int) z[0]) + length(c) * 20 + c[2] - c[1]

@@ -1,0 +1,18 @@
+# A PRODUCER THAT NAMES A PLACE OF AN OWNER ABOVE ITS GROUP is refused by its words: that place is the owner's, reached through a hidden input that a later caller would give
+# anew, and it may end before the activation goes on (html/LMX_semantics 17.3: «A suspended producer retains its bindings; a later caller of `next` does not replace them»;
+# FROM-OPUS, 26 December 12:51, condition 2)
+YieldOwnerBox:
+    base :int 40
+    inner:
+        return: int
+        next:
+            yield: base
+            return: base + 1
+    outer:
+        return: int
+        asked:
+            return: inner\next() + inner\next()
+YieldOwnerRefused:
+    return: int
+    run:
+        return: YieldOwnerBox\outer\asked()

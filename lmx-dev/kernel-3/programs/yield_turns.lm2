@@ -1,0 +1,33 @@
+# A SUSPENDED ACTIVATION LIVES OVER THE END OF A TURN (html/LMX_semantics :3068, :3072): «A value remains live while reachable from the Message root, active arguments, retained
+# places, results, continuations or explicitly retained references … A suspended continuation retains its references.» The root ends its turn by `sys.endturn()` and begins again
+# at its first line (17.7); the producer goes on where it stood: 1, 3, 6, then its end, 103
+YieldSum:
+    limit :int
+    return: int
+    next:
+        i :int 0
+        sum :int 0
+        while: i < limit
+            i += 1
+            sum += i
+            yield: sum
+        return: 100 + i
+YieldBox:
+    turns :int 0
+    wrong :int 0
+    return: int
+    go:
+        YieldBox\turns := YieldBox\turns + 1
+        got :int YieldSum\next(3)
+        if: YieldBox\turns = 1 && got != 1
+            YieldBox\wrong := 1
+        if: YieldBox\turns = 2 && got != 3
+            YieldBox\wrong := 2
+        if: YieldBox\turns = 3 && got != 6
+            YieldBox\wrong := 3
+        if: YieldBox\turns = 4 && got != 103
+            YieldBox\wrong := 4
+        if: YieldBox\turns < 4
+            sys.endturn()
+        return: YieldBox\wrong
+YieldBox\go()

@@ -46,6 +46,7 @@ immutable:
                 state\flat := 1
                 state\holes := 1
                 state\own_start := arena\own_product
+                state\kept_items := unchanged
                 # the asker that gives no place for the checks has the walk refuse them: it can execute none
                 state\tests_wanted := 0
                 if: tests != 0
@@ -117,6 +118,11 @@ immutable:
                 state\field_count := 0U
                 state\field_room := 0U
                 state\field_shapes := 0
+                state\constants := 0
+                state\constant_count := 0U
+                state\framed_method := 0
+                state\framed_first := 0
+                state\framed_bytes := 0U
                 state\piece_widest := 0U
                 state\decimal_met := 0
                 state\piece_count := 0U
@@ -449,6 +455,9 @@ immutable:
                             outcome := 2
                         field_at := field_at + 1U
                 if: outcome = 0 && declarations != 0 && state\field_shapes != 0 && LowerOut\text_bytes_count_to_int\add(declarations state\field_shapes\bytes state\field_shapes\used) != 0
+                    outcome := 2
+                # the tables are of the file and are printed from the text of its methods (L1Unit), not from the header part
+                if: outcome = 0 && methods != 0 && state\constants != 0 && LowerOut\text_bytes_count_to_int\add(methods state\constants\bytes state\constants\used) != 0
                     outcome := 2
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
@@ -2312,7 +2321,7 @@ immutable:
                         return: 1
                     if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0
                         return: 1
-                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch L2") != 0
+                    if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := += -= *= /= %= &= |= ^= <<= >>= **= ++ -- var++ var-- ++var --var throws throw catch L2") != 0
                         return: 1
                     j := j + 1U
                 return: 0
@@ -2814,6 +2823,8 @@ immutable:
                     Memory\address\free(state\head_places\kinds)
                     Memory\address\free(state\head_places)
                     state\head_places := 0
+                if: outcome = 0
+                    outcome := Walk\state_body_text_to_int_yield\headed(state body_text made)
                 LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
                 LowerOut\text_to_int\release(body_text)
                 if: outcome != 0 && outcome != 2 && state\foreign_said != 0 && state\form_name = state\foreign_said_name

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# strings_length.lm2 (coder, 26 December 2026): a declared Array of char with a written text that holds a zero byte, "a\0b". The Array is the record of its literal and
+# has the record's own length, 3, not the length up to the zero byte, 1 (LMX_semantics 3.4 and 12.1; char_array_text.lm2 has the same declaration without a zero byte).
+# run returns the length: 3 expected.
+Probe:
+    import: @layout
+    return: int
+    run:
+        k :[]char "a\0b"
+        return: (cast: (int) length(k))

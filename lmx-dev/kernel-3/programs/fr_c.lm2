@@ -1,0 +1,7 @@
+include: "<stdio.h>"
+Probe:
+    return: int
+    run:
+        b :[16]char
+        c.snprintf(@b[0] 16U "%d" 42)
+        return: b[0] + b[1]

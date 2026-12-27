@@ -1,0 +1,14 @@
+# a null pointer in the middle of a path ends in the same words
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldPathNull:
+    import: @layout
+    return: int
+    run:
+        b :@Body @Body
+        return: b\next\n
+end: FieldPathNull

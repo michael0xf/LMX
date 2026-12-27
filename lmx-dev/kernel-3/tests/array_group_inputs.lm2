@@ -1,0 +1,14 @@
+# inputs written as a group under one Array TYPE are Array formals, copied: the caller's Array stays
+Example:
+    []int: required available
+    return: int
+    run:
+        required[0] := required[0] + 1
+        return: cast: (int) length(required) * 100 + length(available) * 10 + required[0]
+ArrayGroupInputs:
+    return: int
+    run:
+        r :[]int [5]
+        s :[]int [7 8]
+        got :int Example\run(required := r, available := s)
+        return: got - 126 + r[0] - 5

@@ -6,6 +6,12 @@ include: "<stddef.h>"
 # the kernel's own comes later as a field of the recipe (the lead, 18 and 19 December 2026).
 immutable:
     Target:
+        # THE MOST BYTES THE ARRAYS OF ONE METHOD TAKE IN ITS C FRAME (dev/k3-actors/fable/LOCAL-ARRAY-STORAGE-20261226.md, slice A). A Thread has
+        # 8 MiB of stack on every platform (Platform thread_stack; the link of the WebAssembly build). A method that keeps an Array in its frame
+        # calls no method of LMX, so this is added once, at the deepest point of any recursion: 4096 bytes, 1/2048 of the stack. Were the rule of
+        # no calls lifted, this is the depth it would leave a method that calls itself: about 2000 levels
+        frame_arrays:
+            bytes :size_t 4096U
         # THE TABLE OF TARGETS: one row is a branch name of `os:` with the C condition that tells it. `default:` has no row:
         # it is what is left, and what a target takes where its branch lacks a method or has no include lines. No other
         # place tests a target by its name: each asks here. A further platform is one row

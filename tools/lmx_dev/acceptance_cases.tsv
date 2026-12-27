@@ -1212,7 +1212,7 @@ l2_block_return_under_if	l2_block_return_under_if.lm2	L2BlockProbe\run	12	a retu
 l2_block_throws	l2_block_throws.lm2	L2BlockProbe\run	7	a throw inside, caught by the caller
 l2_block_code_after	l2_block_code_after.lm2	L2BlockProbe\run	44	the block changes an input, the code goes on after it
 l2_block_root_include	l2_block_root_include.lm2	L2BlockProbe\run	5	a root L2 with an include
-l2_block_l1_refused	l2_block_l1_refused.lm2	L2BlockProbe\run	refused:15 A call of a method reached through a path is not written yet.	a block L1 in the code of a method
+l2_block_l1_refused	l2_block_l1_refused.lm2	L2BlockProbe\run	refused:15 The program has no method of this name. L1 in L2BlockBox\get	a block L1 in the code of a method
 l2_block_else_after	l2_block_else_after.lm2	L2BlockProbe\run	refused:11 an else: with no if: before it is not written yet	else after the block belongs to no if
 l2_block_until_after	l2_block_until_after.lm2	L2BlockProbe\run	refused:11 until closes no block	until after the block closes no loop
 l2_block_prototype	l2_block_prototype.lm2	L2BlockProbe\run	refused:11 an L2: block in a registry (layout, tls, prototype) is not written yet	a block L2 in a prototype
@@ -1224,7 +1224,7 @@ refused_type_pointer_array	refused_type_pointer_array.lm2	TypePointerArray\run	0
 root_bare_data	root_bare_data.lm2	RootBareData\run	0	a bare `@` record in the root of a file is admitted
 root_bare_path	root_bare_path.lm2	RootBarePath\run	0	a bare `@` record in the root of a file is admitted
 field_unwritten	field_unwritten.lm2	FieldUnwritten\run	0	a field names a method that cannot be written, and nothing calls it: the program is whole without its machine code
-field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet	the same with a compiled call through the field: the code needs the method
+field_unwritten_called	field_unwritten_called.lm2	FieldUnwrittenCalled\run	abort	a field read through a bare pointer is written now; the program hands 0 for the document, and the read fails by words
 field_unwritten_beside	field_unwritten_beside.lm2	FieldUnwrittenBeside\run	34	a second field of the same Structure whose method can be written keeps its machine code and is called
 field_unwritten_reaches	field_unwritten_reaches.lm2	FieldUnwrittenReaches\run	47	a method of a field that cannot be written calls a good one, which a third field needs; another calls the bad one and goes with it
 field_unwritten_address	field_unwritten_address.lm2	FieldUnwrittenAddress\run	34	a method of a field takes the address of one that cannot be written, and code calls a third as usual
@@ -1328,7 +1328,7 @@ admit_alias_shape	admit_alias_shape.lm2	ShapeLocal\run	0	a target of another nam
 admit_same_fields_field	admit_same_fields_field.lm2	RefusedSameFieldsField\run	0	a Structure with the fields of the Model is admitted into the field
 admit_same_fields_return	admit_same_fields_return.lm2	RefusedSameFieldsReturn\run	0	a Structure with the fields of the Model is admitted as a result
 admit_same_fields_initial	admit_same_fields_initial.lm2	RefusedSameFieldsInitial\run	0	a Structure with the fields of the Model is admitted as an initial value
-f04_k1_s1406_01a	c1f04_s1406_01a.lm2	Probe\run	refused:15 a field read through a bare pointer, whose Structure is not named at the place, is not written yet in Check\positive	F04 K1: the Structure comes from the call (exit 15)
+f04_k1_s1406_01a	c1f04_s1406_01a.lm2	Probe\run	1	F04 K1: a value found by name beside a literal (LMX_semantics :1410): the book gives 1
 f04_k2_s2113_04a	c1f04_s2113_04a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor
 f04_k2_s2207_01a	c1f04_s2207_01a.lm2	Probe\run	refused:15 the sys operations are not written in this slice	F04 K2: sys.descriptor then sys.resize
 bug1_exact	bug1_exact.lm2	FieldProbe\run	0	bug 1 (KERNEL-STATUS, the program word for word): an element of an Array through a pointer field that is an input; the program must end 0, it ends 139 on 220
@@ -2190,3 +2190,174 @@ sig_default_method	sig_default_method.lm2	SigDefaultMethod\run	0	a value in the 
 sig_default_const	sig_default_const.lm2	SigDefaultConst\run	0	const inputs and a text value with spaces
 sig_default_store	sig_default_store.lm2	SigDefaultStore\run	0	a store of a method that differs in its value only
 sig_return_pointer	sig_return_pointer.lm2	SigReturnPointer\run	0	a header with a pointer result stays a header
+handed_if	handed_if.lm2	Probe\run	0	an input only handed to a neighbour that reads it inside if: (LMX_semantics :1230)
+written_then_called	written_then_called.lm2	Probe\run	6	a place written by a path and read through a neighbour of the method called by its path
+answer_add	answer_add.lm2	Probe\run	0	answer: to a method whose body is += alone
+answer_step	answer_step.lm2	Probe\run	0	answer: to a method whose body is ++ alone
+field_read_kinds	../programs/field_read_kinds.lm2	FieldReadKinds\run	136	fields of three TYPEs behind a pointer: read, stored, `+=`, `++`, an element of a text: 30 + 8 + 98
+field_read_group	../programs/field_read_group.lm2	FieldReadGroup\run	24	a member of a group behind a pointer is stored into the graph: 12 + 12
+field_read_path	../programs/field_read_path.lm2	FieldReadPath\run	14	the address of a field, and a path through a pointer field, `b\next\next\a`: 9 + 5; it ended with words that the graph holds no such place
+field_read_loop	../programs/field_read_loop.lm2	FieldReadLoop\run	7	a field changed in a loop: 4 + 0 + 1 + 2
+field_read_null	../programs/field_read_null.lm2	FieldReadNull\run	abort	a field behind a null pointer ends in the words of the interpreter
+field_store_null	../programs/field_store_null.lm2	FieldStoreNull\run	abort	a store through a null pointer ends in the same words
+field_path_null	../programs/field_path_null.lm2	FieldPathNull\run	abort	a null pointer in the middle of a path ends in the same words
+field_slot_replaced	../programs/field_slot_replaced.lm2	FieldSlotReplaced\run	4	a slot replaced under a compiled reader: 4 before it, nothing is promised of the read after it
+interpreter_field_slot	interpreter_field_slot.lm2	InterpreterFieldSlot\run	0	the same in the interpreter: the field is found no more and it says so; the new name is read
+path_read_kinds	../programs/path_read_kinds.lm2	PathReadKinds\run	13	a field, a member of a group and a field of a nested Structure by the name: read and stored, 4 + 3 + 6
+path_read_address	../programs/path_read_address.lm2	PathReadAddress\run	61	the address of a place four steps down, a store through it seen by the path: 60 + 1
+path_read_loop	../programs/path_read_loop.lm2	PathReadLoop\run	2	a deep place changed in a loop: 2 + 300, the last two digits
+pointer_index_field	../programs/pointer_index_field.lm2	PointerIndexField\run	refused:15	`b[1]\n` for a pointer to one Structure: refused by words; it gave C that does not build
+pointer_index_value	../programs/pointer_index_value.lm2	PointerIndexValue\run	refused:15	the same without a field
+pointer_index_array	../programs/pointer_index_array.lm2	PointerIndexArray\run	94	the control: an element of an Array of Structures is read and stored by its field, 90 + 4
+storage_two_names	../programs/storage_two_names.lm2	StorageTwoNames\run	33	one Array under two names in a loop: a store through one is read through the other, 1 2 4 8 16 and the 2 of the third turn
+storage_resized_inside	../programs/storage_resized_inside.lm2	StorageResizedInside\run	45	a loop that resizes its Array takes no address before it: 0 + 1 + ... + 9
+storage_longer_between	../programs/storage_longer_between.lm2	StorageLongerBetween\run	36	an Array assigned a longer one between two loops: each loop takes its own address, 6 + 30
+storage_name_given_another	../programs/storage_name_given_another.lm2	StorageNameGivenAnother\run	31	a place for an Array is given another one inside the loop: 1, then 10 and 20
+storage_nested	../programs/storage_nested.lm2	StorageNested\run	90	nested loops over an Array of two axes and a vector: 1*1 + 2*2 + 3*3 + 4*1 + 5*2 + 6*3 = 46, and the stores 44
+storage_no_turn_null	../programs/storage_no_turn_null.lm2	StorageNoTurnNull\run	7	a loop that makes no turn over a null place reads no address
+writer_heads	writer_heads.lm2	WriterHeads\run	0	a block under `[]int`, `[2]int`, `@[]int`, `@[]@` is written before a colon and read back the same
+array_group_inputs	array_group_inputs.lm2	ArrayGroupInputs\run	0	[]int: a b as inputs
+array_group_inputs_interpreted	array_group_inputs_interpreted.lm2	-	0	the same by a letter
+root_caught	../programs/root_caught.lm2	-	5	examples: a call of the root catches its failures or is rejected
+root_passed	../programs/root_passed.lm2	-	7	examples: a call of the root catches its failures or is rejected
+root_uncaught	../programs/root_uncaught.lm2	-	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	examples: a call of the root catches its failures or is rejected
+alias_path_root	alias_path_root.lm2	AliasPathRoot\run	0	signature aliases by a path at the root, with a root call beside them
+undeclared_head_refused	../programs/undeclared_head_refused.lm2	UndeclaredHeadRefused\run	refused:15 The program has no method of this name. orbit in UndeclaredHeadRefused\run	a head that nothing declares, with a block of two fields: the call of a name that the program does not declare, told as that
+until_declared_refused	../programs/until_declared_refused.lm2	UntilDeclaredRefused\run	refused:11 until closes no block	a declared method whose body is one call, before until: the record is its call, and the until has no body
+yield_resumed	../programs/yield_resumed.lm2	YieldResumed\run	0	yield suspends its activation and the next call goes on in it with the inputs and the locals it had; an exit ends it and the call after begins anew; two producers in turn
+yield_turns	../programs/yield_turns.lm2	-	0	a suspended activation lives over three ends of a turn: 1, 3, 6 and its end
+yield_loop_refused	../programs/yield_loop_refused.lm2	YieldLoopRefused\run	refused:15 or `until:` is not written yet. yield in YieldLoopRefused\next	the first slice: a yield in the body of for: is refused by its words
+yield_reference_refused	../programs/yield_reference_refused.lm2	YieldReferenceRefused\run	refused:15 that is no scalar of a system TYPE is seen is not written yet. numbers in YieldReferenceRefused\next	the first slice: a yield where a place that is no scalar is seen is refused by its words
+yield_catch_refused	../programs/yield_catch_refused.lm2	YieldCatchRefused\run	refused:15 that holds a `catch:` is not written yet. yield in YieldCatchRefused\next	the first slice: a yield in a method that holds a catch: is refused by its words
+yield_address_refused	../programs/yield_address_refused.lm2	YieldAddressRefused\run	refused:15 that takes the address of one of its places is not written yet. n in YieldAddressRefused\next	a method with a yield that takes the address of one of its places is refused by its words, also where the address is taken after the yield
+yield_owner_refused	../programs/yield_owner_refused.lm2	YieldOwnerRefused\run	refused:15 that names a place of an owner above its group is not written yet. base in	a producer that names a place of an owner above its group is refused by its words
+yield_context_refused	../programs/yield_context_refused.lm2	YieldContextRefused\run	refused:15 that has to do with a `context:` place is not written yet. yield in YieldContextRefused\next	a producer with a context: place is refused by its words
+yield_two_suspended	../programs/yield_two_suspended.lm2	YieldTwice\run	16	two suspended activations of one occurrence: the program is stopped by words at the second yield (the exit of a failure nobody took)
+yield_recursive	../programs/yield_recursive.lm2	YieldRecursive\run	0	a call of the producer made while its activation runs begins another; an activation that ended leaves nothing
+yield_frame	yield_frame.lm2	YieldFrame\run	0	what a suspended activation retains is frame, not graph: sys.toLmx writes the same bytes of the producer's Structure before its first call and while it stands suspended, and the Thread has the cells it had
+yield_resumed_interpreted	../programs/yield_resumed_interpreted.lm2	-	0	yield in the interpreter: the same answers as the translator gives on yield_resumed
+yield_recursive_interpreted	../programs/yield_recursive_interpreted.lm2	-	0	yield in the interpreter: a call made while the activation runs begins another, as on yield_recursive
+yield_letters_interpreted	../programs/yield_letters_interpreted.lm2	-	0	a suspended activation of the interpreter lives from letter to letter over the ends of turns; the refusals of the first slice are the translator's
+yield_stop	../programs/yield_stop.lm2	YieldStop\run	0	an iterator yields its elements and completes by throw: Stop, taken by catch: Stop in the while: of its caller; the call after it begins anew
+yield_stop_interpreted	../programs/yield_stop_interpreted.lm2	-	0	the same in the interpreter
+model_result_null	../programs/model_result_null.lm2	Probe\run	refused:15 a pointer to a Structure that declares a result and holds a method is not written yet	`:@Calc 0` refused by words
+model_result_init	../programs/model_result_init.lm2	Probe\run	refused:15 a local that points to a Structure of the source	`:@Calc @Calc` refused by words
+model_result_input	../programs/model_result_input.lm2	Probe\run	refused:15 an input of the group has no TYPE text for the header of its functions	an input `:@Calc` refused by words
+ro_read	../programs/ro_read.lm2	Probe\run	33	a local Array only read: a constant of the unit (item 39)
+ro_written	../programs/ro_written.lm2	Probe\run	53	an element written: an Array of the arena
+ro_passed	../programs/ro_passed.lm2	Probe\run	1	handed to a method: an Array of the arena
+ro_index_of_written	../programs/ro_index_of_written.lm2	Probe\run	73	read inside the index of a written element
+ro_types	../programs/ro_types.lm2	Probe\run	222	int of two axes, double, size_t, char with a zero byte inside: constants
+ro_twice	../programs/ro_twice.lm2	Probe\run	24	the same list twice in one method and in another
+ro_string	../programs/ro_string.lm2	Probe\run	181	a char Array written as a string, a longer extent filled with zeros
+ro_megabyte	../programs/ro_megabyte.lm2	Probe\run	100	an Array of a megabyte of zeros in a method called 500 times: the arena (no written value, no constant)
+ro_frame	../programs/ro_frame.lm2	Probe\run	38	a value from the frame and a computed extent: Arrays of the arena
+ro_writes	../programs/ro_writes.lm2	Probe\run	111	elements written in other ways (two axes, +=, ++, an address handed over): Arrays of the arena
+throw_caught	../programs/throw_caught.lm2	Probe\run	1	a text given to a throw is the payload of the catch's place: the handler runs (LMX_semantics 10.3.2, 10.3.3)
+throw_read	../programs/throw_read.lm2	Probe\run	0	the handler reads the payload as a []char of its own length 4 and reason[1] = 'e' (101); compares inside, returns 0
+strings_length	../programs/strings_length.lm2	Probe\run	3	a literal with a zero byte in a declaration: its length is the record's, 3, not strlen
+strings_after_zero	../programs/strings_after_zero.lm2	Probe\run	98	the byte past the zero byte of a literal declaration: 98 (control)
+strings_input	../programs/strings_input.lm2	Probe\run	3	a literal with a zero byte given to a []char input: its length is the record's, 3, not strlen
+strings_input_name	../programs/strings_input_name.lm2	Probe\run	3	the same through the name of an input (control)
+strings_input_sysname	../programs/strings_input_sysname.lm2	Probe\run	3	the same through sys.name (control)
+sys_name_variable_v3	../programs/sys_name_variable_v3.lm2	Probe\run	3	a literal given to an Array input through a pointer to a signature: the entry takes the given Array (lm_in_s); the method's length is 3
+c225_n2_caller_catch	c225_n2_caller_catch.lm2	C225N2\check	0	the catch of an implicit failure in the caller (item 7 v5 and group v4); interpreter
+c225_s1852_01a	c225_s1852_01a.lm2	C225S1852A\check	0	s1852/01a: the catch of an implicit failure; interpreter
+c225_s1852_01c	c225_s1852_01c.lm2	C225S1852C\check	0	s1852/01c: the catch of an implicit failure; interpreter
+c225_t1_division	c225_t1_division.lm2	C225T1DIV\check	0	t1: division by zero caught by the interpreter's catch; translator does not catch it (LMX_semantics :3632)
+c225_t2_remainder	c225_t2_remainder.lm2	C225T2REM\check	0	t2: remainder by zero caught by the interpreter's catch; translator does not catch it (:3632)
+c225_t5_null_read	c225_t5_null_read.lm2	C225T5NULLRD\check	0	t5: a null read caught by the interpreter's catch; translator does not catch it (:3632)
+c225_t6_null_write	c225_t6_null_write.lm2	C225T6NULLWR\check	0	t6: a null write caught by the interpreter's catch; translator does not catch it (:3632)
+c225_s1834_02a_interp	c225_s1834_02a_interp.lm2	C225S1834I\check	0	s1834/02a group catch with its interpreter road (group v4)
+c225_merge_null_catch	c225_merge_null_catch.lm2	C225MERGE\check	0	a merge with a null source inside a catch; interpreter
+c225_s1834_02a_tr	c225_s1834_02a_tr.lm2	Probe\run	0	s1834/02a: a group catch that the translator now accepts (group v4): the translator row, exit 0
+length_under_address	length_under_address.lm2	LengthUnderAddress\run	0	length of an element that is a Structure, of its address, and of a method under @
+interpreter_length_under_address	interpreter_length_under_address.lm2	InterpreterLengthUnderAddress\run	0	the same in the interpreter
+writer_reads_back	writer_reads_back.lm2	WriterReadsBack\run	0	what sys\toLmx writes reads back: signed numeral under a tighter sign, a field deeper than a declaration, a comment before a sign, a group under @, plain cells after a value
+bare_value_declared	../programs/bare_value_declared.lm2	BareValueDeclared\run	7	a value found by name goes to a declared place of its own TYPE
+bare_value_assigned	../programs/bare_value_assigned.lm2	BareValueAssigned\run	8	the same into an assigned place
+bare_value_returned	../programs/bare_value_returned.lm2	BareValueReturned\run	7	the same as the result
+bare_value_input	../programs/bare_value_input.lm2	BareValueInput\run	9	the same into an input of a method
+bare_value_converted	../programs/bare_value_converted.lm2	BareValueConverted\run	63	by the table: int to double, short and longlong to a narrower integer by the low bits: 14 + 44 + 5
+bare_value_deep	../programs/bare_value_deep.lm2	BareValueDeep\run	14	a value two steps down, and length of the Structure beside it: 9 + 5
+bare_value_missing	../programs/bare_value_missing.lm2	BareValueMissing\run	abort	no field of the name fails at the access, by its words
+bare_value_structure	../programs/bare_value_structure.lm2	BareValueStructure\run	abort	a Structure has no route to an int: the words name the field and both TYPEs
+bare_value_fraction	../programs/bare_value_fraction.lm2	BareValueFraction\run	abort	a double field has no route to an int place: it needs an explicit rule (2.6); stands with the change of mac-numbers in ConversionTable admits
+bare_beside_integer	../programs/bare_beside_integer.lm2	BareBesideInteger\run	11	an int field found by name beside an integer literal, on either side: 1 + 2 + 8, and not below 7
+bare_beside_floating	../programs/bare_beside_floating.lm2	BareBesideFloating\run	15	a double field beside 2.4, 2.5 and 3, an unsigned byte beside 199
+bare_beside_typed	../programs/bare_beside_typed.lm2	BareBesideTyped\run	112	beside a long place the int field widens: above 5, and 5 + 7
+bare_beside_narrower	../programs/bare_beside_narrower.lm2	BareBesideNarrower\run	abort	a longlong field beside an int place would lose: the words name the field and both TYPEs
+bare_beside_bare	../programs/bare_beside_bare.lm2	BareBesideBare\run	refused:15	two values found by name in one operation: nothing states a TYPE
+bare_beside_zero	../programs/bare_beside_zero.lm2	BareBesideZero\run	1	a Structure found by name is an address and not 0
+bare_input_positive	../programs/bare_input_positive.lm2	BareInputPositive\run	1	s1406/01a of the book check: `item\n > 0` through an input `:@`
+bare_beside_unsigned	../programs/bare_beside_unsigned.lm2	BareBesideUnsigned\run	213	an unsigned byte fits an int beside it: 200 + 5; an unsigned int fits a longlong: 7 + 1
+float_into_int	float_into_int.lm2	FloatIntoInt\run	refused:11 the conversion table has no route from double to int32_t	s0221/01b
+float_into_int_interpreted	float_into_int_interpreted.lm2	-	1	the same interpreted: the post is refused with the same words
+written_fraction	written_fraction.lm2	WrittenFraction\run	refused:11 the conversion table has no route from a written number with a fraction to int	x := 1.5
+written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\run	refused:9 1.5 has a fraction	x :int 1.5
+written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:9 08 is no number	s0056/01d
+written_no_number_operand	written_no_number_operand.lm2	WrittenNoNumberOperand\run	refused:11 a written number is no number	x := 12abc
+written_whole_numbers	written_whole_numbers.lm2	WrittenWholeNumbers\run	0	what stays: whole numbers, floating places, cast:, free numbers in data
+broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+scalar_broadcast	../programs/scalar_broadcast.lm2	SCALAR_BROADCAST\run	refused:15 A field named as an operand is not written yet in this position	examples: the value of a declaration is taken whole or refused by words
+list_extra	../programs/list_extra.lm2	LIST_EXTRA\run	refused:15 A statement that is a literal is not written yet	examples: the value of a declaration is taken whole or refused by words
+plain_group	../programs/plain_group.lm2	PLAIN_GROUP\run	6	examples: the value of a declaration is taken whole or refused by words
+plain_bare	../programs/plain_bare.lm2	PLAIN_BARE\run	7	examples: the value of a declaration is taken whole or refused by words
+interpreted_program_names	../programs/interpreted_program_names.lm2	-	56	interpreted: a Structure named as a kernel module, and a call through a pointer field
+item10_p1_tr	item10_p1_tr.lm2	Probe\run	0	translator road of p1_pairs: runs: the step returns 2015, Probe returns 0
+item10_p1_in	item10_p1_in.lm2	C10P1In\check	0	interpreter road of p1_pairs: gives the expected value 0
+item10_p2_tr	item10_p2_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p2_const_assign: const binding written by its bare name: refused by the const rule
+item10_p2_in	item10_p2_in.lm2	C10P2In\check	0	interpreter road of p2_const_assign: returns no value (refused); the words are printed by the module
+item10_p3_tr	item10_p3_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p3_const_incr: const binding incremented by its bare name: refused by the const rule
+item10_p3_in	item10_p3_in.lm2	C10P3In\check	0	interpreter road of p3_const_incr: returns no value (refused); the words are printed by the module
+item10_p4_tr	item10_p4_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p4_const_pair_incr: composite occurrence under const, ++: refused by the const rule
+item10_p4_in	item10_p4_in.lm2	C10P4In\check	0	interpreter road of p4_const_pair_incr: returns no value (refused); the words are printed by the module
+item10_p5_tr	item10_p5_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p5_const_pair_decr: composite occurrence under const, --: refused by the const rule
+item10_p5_in	item10_p5_in.lm2	C10P5In\check	0	interpreter road of p5_const_pair_decr: returns no value (refused); the words are printed by the module
+item10_p6_tr	item10_p6_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p6_const_pair_plus: composite occurrence under const, +=: refused by the const rule
+item10_p6_in	item10_p6_in.lm2	C10P6In\check	0	interpreter road of p6_const_pair_plus: returns no value (refused); the words are printed by the module
+item10_p7_tr	item10_p7_tr.lm2	Probe\run	0	translator road of p7_explicit_incr: explicit path through const (LMX_semantics :2453): runs, Probe returns 0
+item10_p7_in	item10_p7_in.lm2	C10P7In\check	0	interpreter road of p7_explicit_incr: gives the expected value 0
+item10_p8_tr	item10_p8_tr.lm2	Probe\run	0	translator road of p8_explicit_assign: explicit path through const (LMX_semantics :2453): runs, Probe returns 0
+item10_p8_in	item10_p8_in.lm2	C10P8In\check	0	interpreter road of p8_explicit_assign: gives the expected value 0
+item10_p9_tr	item10_p9_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p9_expr_composite: composite assignment inside an expression under const: refused by the const rule
+item10_p9_in	item10_p9_in.lm2	C10P9In\check	0	interpreter road of p9_expr_composite: returns no value (refused); the words are printed by the module
+item10_p10_tr	item10_p10_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p10_expr_bare: bare name written inside an expression under const: refused by the const rule
+item10_p10_in	item10_p10_in.lm2	C10P10In\check	0	interpreter road of p10_expr_bare: returns no value (refused); the words are printed by the module
+item10_p11_tr	item10_p11_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road of p11_double_paren: composite under two wrappers under const: the translator refuses by the const rule; the interpreter has no such form yet (placeholder, no words required)
+item10_p11_in	item10_p11_in.lm2	C10P11In\check	0	interpreter road of p11_double_paren: returns no value (refused); the words are printed by the module
+kept_same	../programs/kept_same.lm2	KeptSame\run	70	one place, one Structure, ten turns: the find is made once and used again
+kept_other	../programs/kept_other.lm2	Go\run	74	one place, two Structures by turns, the field at another number in each: 7 + 30 + 7 + 30
+kept_replaced	../programs/kept_replaced.lm2	Go\run	37	the record of the field is replaced between two turns by one of the same name: the kept find fails its proof, 7 + 30
+kept_moved	../programs/kept_moved.lm2	Go\run	8	two records change places between two turns: the number holds another record, so the search is made anew and finds the same field, 7, and then 1 by its own name
+kept_type	../programs/kept_type.lm2	Go\run	15	one place, a field of another TYPE in the second Structure: an int read plainly, a short by the table: 7 + 8
+kept_literal	../programs/kept_literal.lm2	Go\run	2	a comparison with a literal at one place over two Structures: 7 > 5, 30 > 5
+p12a_tr	p12a_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road: (0)value := 8 under a const block of the method: the translator refuses by the const rule, naming value
+p12a_in	p12a_in.lm2	C12AIn\check	0	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the log
+p12b_tr	p12b_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	translator road: the bare value := 8 under the same const block (control): refused by the const rule, naming value
+p12b_in	p12b_in.lm2	C12BIn\check	0	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the log
+kept_second	../programs/kept_second.lm2	Go\run	14	a second field `n` is put in after the find: compiled code still reads the one it found, 7 + 7 (LMX_semantics 9.1.3: the mapping does not track graph changes); a new search would refuse
+running_counted	../programs/running_counted.lm2	RunningCounted\run	0	-
+running_counted_nested	../programs/running_counted_nested.lm2	RunningCountedNested\run	0	-
+two_axes_in_loop	../programs/two_axes_in_loop.lm2	TwoAxesInLoop\run	0	-
+counted_break	../programs/counted_break.lm2	CountedBreak\run	0	-
+ro_input	../programs/ro_input.lm2	Probe\run	88	the default of an Array input is no constant: with the actual and without it, twice
+fr_calls	../programs/fr_calls.lm2	Probe\run	194	a local Array written and read in 4000 calls: in the frame
+fr_fresh	../programs/fr_fresh.lm2	Probe\run	45	a declaration in a loop is zeros again at every turn
+fr_values	../programs/fr_values.lm2	Probe\run	84	written values, two axes, a string, +=, ++ in the frame
+fr_recursion	../programs/fr_recursion.lm2	Probe\run	100	a method that calls itself keeps the arena
+fr_caller	../programs/fr_caller.lm2	Probe\run	5	a method that calls another keeps the arena: the callee may read the name as a hidden input
+fr_c	../programs/fr_c.lm2	Probe\run	102	an element address of a local Array handed to a function of C
+fr_stored	../programs/fr_stored.lm2	Probe\run	5	its address stored in the graph: the arena
+fr_again	../programs/fr_again.lm2	Probe\run	11	two calls one after another see no old values
+fr_branch	../programs/fr_branch.lm2	Probe\run	33	a declaration in a branch
+fr_total	../programs/fr_total.lm2	Probe\run	3	above the bytes of a method (target.lm2) the next Array stays in the arena
+fr_input	../programs/fr_input.lm2	Probe\run	77	a written default of an Array input is a fresh place of the arena at every call
+merge_retain_beside	../programs/merge_retain_beside.lm2	MERGE_RETAIN_BESIDE\run	abort	examples: both qualifiers, the empty one over the branch (LMX_semantics 14.3.3): retaining is not written, refused at the merge
+merge_retain_nested	../programs/merge_retain_nested.lm2	MERGE_RETAIN_NESTED\run	abort	examples: both qualifiers, nested: refused at the merge
+merge_retain_one_source	../programs/merge_retain_one_source.lm2	MERGE_RETAIN_ONE_SOURCE\run	abort	examples: one source: refused as of several
+merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPENDENT\run	0	examples: one qualifier alone is no retention: the branch is copied
+merge_copy_one_source	../programs/merge_copy_one_source.lm2	MERGE_COPY_ONE_SOURCE\run	3	examples: one source with no qualifier: a copy, as before
+merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	examples: one source, one qualifier: copied
+ro_unwritten	../programs/ro_unwritten.lm2	Probe\run	5	Arrays with no written value, never read, only their length, one element read: no constant

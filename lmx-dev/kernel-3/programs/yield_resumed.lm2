@@ -1,0 +1,54 @@
+# `yield` SUSPENDS ITS ACTIVATION, AND THE NEXT CALL GOES ON IN IT (html/LMX_semantics 10.4 :1903-1905): «`yield` returns a produced value while suspending its activation. The
+# activation retains its inputs, namespace, and working values for resumption … Producer inputs are fixed when that activation begins. A later caller of `next` does not replace
+# them with its own dynamic context.» An exit that ends the activation ends it for good: the call after it begins a new one. 0, or the number of the first part that is wrong
+YieldOnce:
+    n :int
+    return: int
+    next:
+        if: n > 0
+            yield: n
+        return: 42
+YieldCount:
+    limit :int
+    return: int
+    next:
+        i :int 0
+        sum :int 0
+        while: i < limit
+            i += 1
+            sum += i
+            yield: sum
+        return: 100 + i
+YieldOther:
+    step :int
+    return: int
+    next:
+        at :int 0
+        while: 1
+            at += step
+            yield: at
+YieldResumed:
+    return: int
+    run:
+        # the book's pair (s1888/04a, 04b): 7, then the same activation goes on with its own input 7 and answers 42; the third call is a new activation
+        if: YieldOnce\next(7) != 7
+            return: 1
+        if: YieldOnce\next(9) != 42
+            return: 2
+        if: YieldOnce\next(0) != 42
+            return: 3
+        if: YieldOnce\next(5) != 5
+            return: 4
+        if: YieldOnce\next(0) != 42
+            return: 5
+        # a loop that yields: the locals stay, the limit is the first call's
+        if: YieldCount\next(3) != 1 || YieldCount\next(99) != 3 || YieldCount\next(99) != 6
+            return: 6
+        if: YieldCount\next(99) != 103
+            return: 7
+        if: YieldCount\next(2) != 1 || YieldCount\next(0) != 3 || YieldCount\next(0) != 102
+            return: 8
+        # two producers taken in turn: each occurrence has its own activation
+        if: YieldOther\next(10) != 10 || YieldCount\next(5) != 1 || YieldOther\next(1) != 20 || YieldCount\next(0) != 3 || YieldOther\next(1) != 30
+            return: 9
+        return: 0

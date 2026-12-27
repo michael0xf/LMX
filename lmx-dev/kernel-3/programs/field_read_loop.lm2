@@ -1,0 +1,18 @@
+# a field changed in a loop: 4 + 0 + 1 + 2
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldReadLoop:
+    import: @layout
+    return: int
+    run:
+        b :@Body @Body
+        k :int 0
+        while: k < 3
+            b\n := b\n + k
+            k := k + 1
+        return: b\n
+end: FieldReadLoop

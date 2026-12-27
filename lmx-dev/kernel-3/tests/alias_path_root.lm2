@@ -1,0 +1,27 @@
+# aliases of signatures given by a path at the root, one with a method of its own; the acceptance calls AliasPathRoot\run() at the root, which is what broke them
+sigs:
+    no_args:
+        return: int
+        run:
+            return: 11
+    one:
+        x :int
+        return: int
+NoArgs :: @(sigs\no_args)
+One :: @(sigs\one)
+Add:
+    x :int
+    return: int
+    run:
+        return: x + 1
+AliasPathRoot:
+    return: int
+    run:
+        x :@NoArgs 0
+        if: x != 0
+            return: 1
+        y :@NoArgs @(sigs\no_args\run)
+        if: y = 0
+            return: 2
+        f :@One @(Add\run)
+        return: y() + f(2) - 14

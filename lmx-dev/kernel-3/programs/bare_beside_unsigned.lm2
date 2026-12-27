@@ -1,0 +1,10 @@
+# an unsigned byte fits an int beside it: 200 + 5; an unsigned int fits a longlong: 7 + 1
+BareBesideUnsigned:
+    return: int
+    run:
+        text :[]char "Row:\n    u :uchar 200\n    w :uint 7\n"
+        doc :@ sys.fromLmx(text)
+        m :int 5
+        big :longlong 1LL
+        return: m + doc\Row\u + (cast: (int) (big + doc\Row\w))
+end: BareBesideUnsigned

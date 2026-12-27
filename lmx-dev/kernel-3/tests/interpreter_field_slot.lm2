@@ -1,0 +1,48 @@
+include: "<stddef.h>"
+
+# A SLOT OF THE GRAPH IS REPLACED UNDER A POINTER, IN THE INTERPRETER (asked by fable_pc, 26 December 2026; LMX_semantics 9.1.4, 1514, 1541). The interpreter looks a path up in the graph as it
+# stands: the field `n` whose slot now holds the record of another name is found no more, and it says so. Compiled code (field_slot_replaced.lm2) keeps the number of the field that it was made
+# with: it is promised nothing of the edit before `sys.compile` and `sys.endturn`
+InterpreterFieldSlot:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterFieldSlot\text_expected\gives("Body:\n    x :int 3\n    n :int 4\nD:\n    y :int 8\nmain:\n    return: int\n    run:\n        b :@Body @Body\n        slots :@[]@ @Body\n        return: b\\n\n" 4ULL) = 0
+            return: 1
+        if: InterpreterFieldSlot\text_expected\gives("Body:\n    x :int 3\n    n :int 4\nD:\n    y :int 8\nmain:\n    return: int\n    run:\n        b :@Body @Body\n        slots :@[]@ @Body\n        slots[1] := @(D\\y)\n        return: b\\n\n" 0ULL "a path that names no one value is not interpreted yet") = 0
+            return: 2
+        if: InterpreterFieldSlot\text_expected\gives("Body:\n    x :int 3\n    n :int 4\nD:\n    y :int 8\nmain:\n    return: int\n    run:\n        b :@Body @Body\n        slots :@[]@ @Body\n        slots[1] := @(D\\y)\n        return: b\\y\n" 8ULL) = 0
+            return: 3
+        return: 0
+end: InterpreterFieldSlot

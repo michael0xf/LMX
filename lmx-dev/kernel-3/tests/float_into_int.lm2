@@ -1,0 +1,7 @@
+# s0221/01b: no route of the initial table takes a double into an int32_t (LMX_semantics 2.6)
+FloatIntoInt:
+    return: int
+    run:
+        source :double 1.5
+        destination :int32_t source
+        return: destination

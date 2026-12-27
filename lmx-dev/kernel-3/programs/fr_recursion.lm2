@@ -1,0 +1,14 @@
+Deep:
+    n :int
+    return: int
+    run:
+        buf :[1000]int
+        buf[0] := n
+        if: n = 0
+            return: buf[0]
+        r :int Deep\run(n - 1)
+        return: r + buf[0]
+Probe:
+    return: int
+    run:
+        return: Deep\run(3000) % 200

@@ -1,0 +1,18 @@
+Pick:
+    n :int
+    return: int
+    run:
+        s :int 0
+        if: n > 0
+            w :[4]int
+            w[n] := n
+            s := w[n] + w[0]
+        else:
+            u :[4]int [1 2 3 4]
+            u[0] := 9
+            s := u[0] + u[3]
+        return: s
+Probe:
+    return: int
+    run:
+        return: Pick\run(2) * 10 + Pick\run(0)

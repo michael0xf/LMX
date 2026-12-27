@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# a failure of a call of the root, caught there: 5
+Fail:
+    value :int
+    return: int
+    attempt:
+        throws: Bad
+        if: value = 0
+            throw: Bad()
+        return: value
+r :int 1
+Fail\attempt(0)
+catch:
+    Bad:
+        r := 5
+return: r

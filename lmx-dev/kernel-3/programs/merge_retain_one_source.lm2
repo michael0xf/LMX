@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# one source: the branch under independent is not copied silently either
+independent:
+    immutable:
+        Branch:
+            x :int 8
+Holder:
+    link :@ @Branch
+MERGE_RETAIN_ONE_SOURCE:
+    return: int
+    run:
+        m :@ (merge(@Holder ()))
+        return: (cast: (int) (m\link = @Branch))

@@ -20,6 +20,8 @@ KERNEL, TOOL, RUNNER = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 REPO = pathlib.Path('.').resolve()
 HERE = (REPO / os.environ.get('MT_FOLDER', 'dev/k3-work/mac-haiku/store-by-name-227')).resolve()
 OUT = REPO / 'build/mac-haiku' / HERE.name
+if not str(KERNEL).startswith(str(REPO / 'build' / 'mac-haiku')):
+    sys.exit('run_store.py: the kernel copy must be under build/mac-haiku (its tests folder is cleaned before each case)')
 EXP = {}
 for line in (HERE / 'EXPECTED.tsv').read_text(encoding='utf-8').split('\n')[1:]:
     if line:
@@ -31,19 +33,51 @@ def clean(text):
     return text.replace('\t', ' ').replace('\n', ' ')[:300]
 
 
-def entry_of(name):
-    for line in (HERE / 'programs' / f'{name}.lm2').read_text(encoding='utf-8').split('\n'):
-        if line.startswith('end: '):
-            return line[5:].strip() + '\\run'
-    return 'Probe\\run'
+TESTS = KERNEL / 'tests'
+# the files of the kernel's tests folder in the commit: the released 226 by default; LMX_TESTS_COMMIT names another commit (for 227)
+TESTS_COMMIT = os.environ.get('LMX_TESTS_COMMIT', 'd52cb02c7')
+KEEP = {os.path.basename(p) for p in subprocess.run(
+    ['git', 'ls-tree', '--name-only', TESTS_COMMIT, 'lmx-dev/kernel-3/tests/'], cwd=REPO, stdout=subprocess.PIPE,
+    text=True, check=True).stdout.split('\n') if p}
+
+
+def clean_tests():
+    # before each case, the kernel copy's tests keep only the files of the commit (mac-opus, 27 December 2026)
+    removed = 0
+    for f in TESTS.iterdir():
+        if f.is_file() and f.name not in KEEP:
+            f.unlink()
+            removed += 1
+    print(f'tests: {removed} files not in {TESTS_COMMIT} removed', file=sys.stderr)
+
+
+def cap(name):
+    return name[0].upper() + name[1:]
+
+
+def entry_name(text):
+    return next((line[5:].strip() for line in text.split('\n') if line.startswith('end: ')), None)
+
+
+def renamed_text(text, entry, name):
+    # the main Structure is named by the file name, not Probe: the entry of the program is renamed to the capitalized file name
+    if entry is None or entry == cap(name):
+        return text
+    return re.sub(r'\b' + re.escape(entry) + r'\b', cap(name), text)
 
 
 def road_a(name):
     folder = OUT / 'A' / name
     folder.mkdir(parents=True, exist_ok=True)
+    clean_tests()
+    program = (HERE / 'programs' / f'{name}.lm2').read_text(encoding='utf-8')
+    entry = entry_name(program)
+    source = OUT / 'src' / name / f'{name}.lm2'
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(renamed_text(program, entry, name), encoding='utf-8', newline='\n')
     run = subprocess.run(
         [sys.executable, '-B', 'dev/k3-work/mac-haiku/block-l2/run_case_full.py', str(KERNEL), str(TOOL),
-         str(HERE / 'programs' / f'{name}.lm2'), entry_of(name), str(folder)],
+         str(source), (cap(name) if entry else 'Probe') + '\\run', str(folder)],
         cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=1800)
     text = run.stdout
     tool = re.search(r'^tool: (\d+) (.*)$', text, re.M)
@@ -66,7 +100,11 @@ def road_a(name):
 def road_b(name):
     folder = OUT / 'B' / name
     folder.mkdir(parents=True, exist_ok=True)
-    script = HERE / 'twins' / f'{name}.lm3'
+    program = (HERE / 'programs' / f'{name}.lm2').read_text(encoding='utf-8')
+    script = OUT / 'src' / name / f'{name}.lm3'
+    script.parent.mkdir(parents=True, exist_ok=True)
+    script.write_text(renamed_text((HERE / 'twins' / f'{name}.lm3').read_text(encoding='utf-8'), entry_name(program), name),
+                      encoding='utf-8', newline='\n')
     run = subprocess.run([str(RUNNER)], cwd=folder, input=f'{script}\n', stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, timeout=600)
     lines = [l.strip() for l in run.stdout.splitlines() if l.strip()]

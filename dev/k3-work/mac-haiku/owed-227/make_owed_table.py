@@ -59,9 +59,13 @@ def main():
             'verdict_compiled': verdict(exp, tkind, tval), 'verdict_interpreted': verdict(exp, ikind, ival),
             'role': m['role'], 'occ': OCC.get(m['form'], 0),
         })
+    clash = {r['program'] for r in load(M / 'CLASH-19.tsv')}
+    for row in rows:
+        row['recheck_on_227'] = ('declared also in a foreign file: recheck on 227' if row['program'] in clash
+                                 else 'verified: no root name declared in a foreign file')
     rows.sort(key=lambda x: (-x['occ'], x['program']))
     fields = ['form_id', 'form', 'program', 'book_section', 'expected', 'compiled', 'interpreted', 'words',
-              'verdict_compiled', 'verdict_interpreted', 'role']
+              'verdict_compiled', 'verdict_interpreted', 'role', 'recheck_on_227']
     with open(M / 'TABLE.tsv', 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=fields, delimiter='\t', extrasaction='ignore')
         w.writeheader()

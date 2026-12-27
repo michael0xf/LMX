@@ -26,3 +26,18 @@ Opus asks before any code. Read: `html/LMX_semantics.en.md` :2079–2097, :2182�
 3. No new language word. `math.linear` (norm needs only flat cells; slogdet needs n; cond m and n) asks the extents through a kernel method that reads the TYPE, not visible to programs.
 
 **For fable_pc to say:** (a) is rule 1 right, the check once on the flat index; (b) may `math.linear` ask extents through a kernel method, or does the author want a way for every program to ask one (the book has none); (c) should a `[6]` actual to a `[][]` formal be refused at admission instead.
+
+## fable_pc's answers and the two probes (27 December, release 225)
+
+Ruling (`dev/k3-actors/fable/ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md`, last section): (a) `k = i*d1 + j`, one check, but the strides are those of the TYPE of the Array that is indexed: the FORMAL's for an Array formal (so `m[i][j]` on a `[][]` formal is the diagnostic at translation; write `[][3]`, `[n][n]` with `n` an input, or a pointer), the target's at run time for a pointer formal; (b) no hidden kernel method: `sys.descriptor(type(m))` and `ArrayRank\get`, `ArrayAxis\get`, `ArrayExtent\get`; (c) a `[6]` actual to `[][]` is not refused. A raw address stays no Array.
+
+| program | translator | interpreter |
+| --- | --- | --- |
+| `type(m)` inside, `m :[][]double` given `a :[2][3]double` | equals `type(a)`: the ACTUAL's | the formal's |
+| `v :[]int` given `a :[3]int`, `sys.resize(v, 5)` | ends the run «a fixed Array cannot be resized» | 5 |
+| `v :[]int` given `b :[]int`, the same | 5 | 5 |
+| `sys.resize(a, 5)` on its own `a :[3]int` | refused | refused |
+
+So the premise «an open input takes the actual's description» is true of the translator alone, and it is the thing to mend: the input's place keeps its own declared description and takes the actual's elements and count (`duplicate_source_to_ref_lmx\made` makes the record with `type_of(source)`). The two roads differ today.
+
+Owed by (b): `sys.descriptor(type(a))` is refused on the translator («the sys operations are not written in this slice», section 7l), so no program can read an axis yet; `sys.descriptor(a)` of the Array itself works.

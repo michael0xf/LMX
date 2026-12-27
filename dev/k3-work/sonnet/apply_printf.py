@@ -361,8 +361,8 @@ FORMATS = r'''        ---
                 passed :size_t 0U
                 at :size_t 0U
                 whole :size_t Memory\text\measure(key)
+                opened :size_t 0U
                 while: at < whole
-                    from :size_t at
                     while: at < whole && key[at] != ' '
                         at := at + 1U
                     words := words + 1U
@@ -370,10 +370,10 @@ FORMATS = r'''        ---
                 at := 0U
                 index :size_t 0U
                 while: at < whole && index + 2U < words
-                    from := at
+                    opened := at
                     while: at < whole && key[at] != ' '
                         at := at + 1U
-                    if: index > 0U && (at - from < 3U || key[from] != 'c' || key[from + 1U] != '.')
+                    if: index > 0U && (at - opened < 3U || key[opened] != 'c' || key[opened + 1U] != '.')
                         passed := passed + 1U
                     index := index + 1U
                     at := at + 1U

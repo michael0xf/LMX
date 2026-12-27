@@ -1,0 +1,309 @@
+group	file_line	call	array_name	declared_at_line	declaration
+3 server	docs/com.mtk.map/http/network/checks/damage.lm2:24	"c.snprintf(@(State\text[0]) 4200U """" word)"	word	168	word :[4001]char
+3 server	docs/com.mtk.map/http/network/checks/damage.lm2:81	"c.cJSON_AddStringToObject(msg """" word)"	word	168	word :[4001]char
+3 server	docs/com.mtk.map/http/network/checks/link.lm2:258	c.strstr(text old)	text	11	text :[400]char
+3 server	docs/com.mtk.map/http/network/checks/link.lm2:326	c.strlen(word)	word	244	word :[64]char
+3 server	docs/com.mtk.map/http/network/checks/link.lm2:327	c.strcpy(name\word(i) word)	word	244	word :[64]char
+3 server	docs/com.mtk.map/http/network/checks/link.lm2:355	c.strdup(cursor)	cursor	12	cursor :[2]@char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:76	c.free(data)	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:78	c.memset(data lead[0] (cast: (size_t) turn))	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:82	c.strcpy(data prefix)	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:83	c.strlen(data)	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:99	c.cJSON_CreateString(data)	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:100	c.free(data)	data	610	data :[16385]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:326	"c.snprintf(@label[0] 48U """" id turn)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:330	"c.snprintf(@label[0] 48U """" id turn)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:406	"c.snprintf(@label[0] 48U """" id State\refused)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:411	"c.snprintf(@tag[0] 128U """" id pass)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:420	"c.snprintf(@tag[0] 128U """" id pass)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:442	"c.fprintf(c.stderr """" actor op id)"	id	537	id :[64]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:587	"c.strcmp(line """")"	line	627	line :[262145]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:641	c.strlen(header)	header	16	header :[109]char
+3 server	docs/com.mtk.map/http/network/checks/mix.lm2:643	c.strcpy(@(State\header[0]) header)	header	16	header :[109]char
+3 server	docs/com.mtk.map/http/network/checks/mix_session.lm2:121	c.strlen(stream)	stream	15	stream :[24]char
+3 server	docs/com.mtk.map/http/network/checks/mix_session.lm2:123	c.strcpy(@(State\stream[0]) stream)	stream	15	stream :[24]char
+3 server	docs/com.mtk.map/http/network/checks/model.lm2:382	c.strdup(cursor)	cursor	29	cursor :[2]@char
+3 server	docs/com.mtk.map/http/network/checks/network/tree_panels.lm2:102	"c.strcmp(keys """")"	keys	22	keys :[4096]char
+3 server	docs/com.mtk.map/http/network/checks/pins.lm2:30	c.cJSON_AddItemToArray(args c.cJSON_CreateString(argument))	args	13	args :[]@char [app nil]
+3 server	docs/com.mtk.map/http/network/checks/pins.lm2:32	"c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("""")))"	args	13	args :[]@char [app nil]
+3 server	docs/com.mtk.map/http/network/checks/pins.lm2:34	c.cJSON_Delete(args)	args	13	args :[]@char [app nil]
+3 server	docs/com.mtk.map/http/network/checks/relay.lm2:93	c.strcmp(@(State\op[0]) op)	op	27	op :[40]char
+3 server	docs/com.mtk.map/http/network/checks/session.lm2:121	"c.snprintf(@number[0] 16U """" port)"	port	74	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:44	"c.snprintf(@peers[0] 128U """" bob agent)"	bob	167	bob :[49]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:44	"c.snprintf(@peers[0] 128U """" bob agent)"	agent	168	agent :[49]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:51	"c.cJSON_AddStringToObject(env """" root)"	root	166	root :[49]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:59	c.strlen(port)	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:59	"c.strspn(port """")"	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:59	c.strlen(port)	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:59	c.atoi(port)	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:59	c.atoi(port)	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/demo/demo.lm2:61	c.strcpy(@(State\port[0]) port)	port	14	port :[16]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:107	c.strchr(line 10)	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:114	"c.sscanf(line """" @key[3] @extra[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:115	"c.fprintf(c.stderr """" app line)"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:162	c.strchr(line 10)	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:169	"c.strstr(line """")"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:169	"c.sscanf(line """" @token[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:175	"c.sscanf(line """" @dll[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:180	"c.sscanf(line """" @member[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:180	"c.sscanf(line """" @member[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:187	"c.strstr(line """")"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:188	"c.sscanf(line """" @token[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:191	"c.strstr(line """")"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:193	"c.strstr(line """")"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/portability/dependencies.lm2:197	"c.sscanf(line """" @section[0] @symbol[0])"	line	43	line :[16384]char
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:42	"c.cJSON_AddStringToObject(env """" home)"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:43	"c.cJSON_AddStringToObject(env """" root)"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:44	"c.cJSON_AddStringToObject(env """" """")"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:45	"c.cJSON_AddStringToObject(env """" root)"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:46	"c.cJSON_AddStringToObject(env """" root)"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:47	"c.cJSON_AddStringToObject(env """" """")"	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:53	c.cJSON_Delete(env)	env	23	"env :[]@char [@profile[0] @base[0] """" """" """" """" c.CHECK_LANG nil]"
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:110	c.access(path c.F_OK)	path	57	path :[64]char
+3 server	docs/com.mtk.map/http/network/kit/screens.lm2:112	c.opendir(path)	path	57	path :[64]char
+3 server	docs/com.mtk.map/http/network/pair/check.lm2:35	c.memcmp(saved (saved + 64) 64U)	saved	76	saved :[224]char
+3 server	docs/com.mtk.map/http/network/pair/check.lm2:35	c.memcmp(saved (saved + 128) 32U)	saved	76	saved :[224]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:126	"c.snprintf(@msg[0] 128U """" id)"	id	212	id :[33]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:159	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:162	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:165	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:168	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:168	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:168	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:168	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:171	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:171	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:174	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:177	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:177	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:177	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:177	"c.strcmp(name """")"	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:515	c.free(name)	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:523	c.strcmp(owner name)	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:524	c.free(name)	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/network/tree.lm2:529	c.free(name)	name	428	name :[35]char
+3 server	docs/com.mtk.map/http/shared/secure/keys.lm2:53	c.openat(dir name (c.O_RDONLY | c.O_NOFOLLOW | c.O_CLOEXEC | c.O_NONBLOCK))	name	110	name :[16]char
+3 server	docs/com.mtk.map/http/shared/secure/keys.lm2:63	c.openat(dir name (c.O_WRONLY | c.O_CREAT | c.O_EXCL | c.O_NOFOLLOW | c.O_CLOEXEC) 0600)	name	110	name :[16]char
+3 server	docs/com.mtk.map/http/shared/secure/keys.lm2:68	c.unlinkat(dir name 0)	name	110	name :[16]char
+3 server	docs/com.mtk.map/http/shared/secure/keys.lm2:200	c.crypto_generichash(@digest[0] 16U pk 32U 0 0U)	pk	79	pk :[32]byte
+3 server	docs/com.mtk.map/http/shared/secure/link.lm2:62	c.memcpy(dest + 7U prior n)	prior	204	prior :[72]byte
+3 server	docs/com.mtk.map/http/shared/secure/link.lm2:191	c.sodium_memcmp(tag prior 24U)	prior	204	prior :[72]byte
+3 server	docs/com.mtk.map/http/shared/secure/tests/race.lm2:167	c.strdup(cursor)	cursor	6	cursor :[6]@char
+2 Commander	docs/com.mtk.map/lmx_commander/examples/mcp_handler.lm2:117	"c.strcmp(name """")"	name	20	name :[65]char
+2 Commander	docs/com.mtk.map/lmx_commander/examples/mcp_handler.lm2:122	"c.strcmp(name """")"	name	20	name :[65]char
+2 Commander	docs/com.mtk.map/lmx_commander/examples/mcp_handler.lm2:124	"c.strcmp(name """")"	name	20	name :[65]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/documents.lm2:325	c.strlen(line)	line	202	line :[8257]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/documents.lm2:345	"c.snprintf(line 8257U """" member\label(State\selected))"	line	202	line :[8257]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/documents.lm2:350	c.strlen(line)	line	202	line :[8257]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/documents.lm2:351	c.strcat(line ch)	line	202	line :[8257]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/revisions.lm2:125	"c.strcpy(line """")"	line	144	line :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/revisions.lm2:137	"c.snprintf(line 512U """" rev @date[0] at before after author)"	line	144	line :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/shared.lm2:137	c.read(fd @raw[0] 16U)	fd	102	fd :[4]int
+2 Commander	docs/com.mtk.map/lmx_commander/native/shared.lm2:138	c.close(fd)	fd	102	fd :[4]int
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/api.lm2:93	"c.snprintf(@body[0] 1024U """" root src root dst)"	root	184	root :[128]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/api.lm2:93	"c.snprintf(@body[0] 1024U """" root src root dst)"	root	184	root :[128]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/api.lm2:98	"c.snprintf(@prefix[0] 23U """" root)"	root	184	root :[128]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/api.lm2:99	c.strlen(root)	root	184	root :[128]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/api.lm2:111	c.strlen(root)	root	184	root :[128]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/live/editor.lm2:121	c.strlen(bytes)	bytes	140	bytes :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/live/editor.lm2:123	c.strcat(bytes (name + 1))	bytes	140	bytes :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/live/editor.lm2:129	c.strlen(bytes)	bytes	140	bytes :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/live/editor.lm2:130	c.strcat(bytes codes[i])	bytes	140	bytes :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/live/liverun.lm2:181	c.cJSON_Parse(line)	line	133	line :[32768]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/console.lm2:120	c.atoi(number)	number	51	number :[64]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/console.lm2:123	"c.strspn(number """")"	number	51	number :[64]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/machine.lm2:9	"c.snprintf(old 32768U """" id)"	old	40	old :[32768]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/machine.lm2:12	"c.strcat(old """")"	old	40	old :[32768]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/machine.lm2:14	"c.snprintf(saved 32768U """" prefix old)"	saved	41	saved :[32768]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/machine/machine.lm2:14	"c.snprintf(saved 32768U """" prefix old)"	old	40	old :[32768]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/paths.lm2:42	"c.printf("""" path code)"	path	55	path :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/paths.lm2:86	"c.snprintf(@buf[0] 512U """" huge)"	huge	187	huge :[201]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/paths.lm2:87	"c.snprintf(@expected[0] 512U """" huge)"	huge	187	huge :[201]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/paths.lm2:135	"c.snprintf(@last[0] 256U """" huge)"	huge	187	huge :[201]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tests/shared.lm2:63	"c.strcmp(keys """")"	keys	9	keys :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:239	c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW)	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:242	c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW)	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:244	c.openat(parent name (c.O_RDONLY | c.O_NOFOLLOW | c.O_NONBLOCK | c.O_CLOEXEC))	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:413	c.strdup(name)	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:703	"c.snprintf(out room """" @time[0] name)"	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/tools_ui.lm2:729	"c.snprintf(out room """" symbol n name (width - cells) """" @bar[0] @time[0])"	name	317	name :[134]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:156	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:156	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:185	c.strcmp(keys[at] key)	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:187	c.strcmp(keys[at + 1] key)	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:207	c.strdup(key)	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:305	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:307	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:307	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:309	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:311	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:313	"c.strncmp(key """" 4U)"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:315	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:317	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:320	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:334	c.strrchr(key '/')	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:338	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:340	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:342	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:344	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:346	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:348	"c.strncmp(key """" 4U)"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:474	c.strlen(line)	line	518	line :[4096]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:707	"c.snprintf(out 512U """" (i + 1) key NcPins\label\name(key))"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:1072	c.memcpy(data + pos buf (cast: (size_t) n))	buf	551	buf :[4100]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:1595	c.nb_title(label)	label	3310	label :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:1602	"c.snprintf(@buf[0] 512U """" origin label)"	label	3310	label :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:1815	"c.snprintf(@key[0] 260U """" label)"	label	3310	label :[512]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2026	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2167	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2167	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2170	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2181	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2250	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2253	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2255	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2257	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2260	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2262	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2662	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2667	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2670	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2673	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2688	"c.snprintf(State\details 1024U """" key)"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2696	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2698	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2700	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2702	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2704	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2706	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2708	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2710	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2712	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2714	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2716	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2718	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2720	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2722	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2724	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2726	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2728	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2777	c.strlen(key)	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2781	c.strncmp(words key n)	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2789	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2789	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2801	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2801	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2802	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2804	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2804	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2805	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2807	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2863	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2865	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2867	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2880	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2897	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2897	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2898	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2902	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2902	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2904	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2907	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2909	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2911	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2913	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2913	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2915	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2915	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2919	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2924	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2928	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2930	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2930	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2931	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2932	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2934	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2936	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2938	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2940	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2942	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2944	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2946	"c.strcmp(key """")"	key	1814	key :[260]char
+2 Commander	docs/com.mtk.map/lmx_commander/native/window.lm2:2948	"c.strcmp(key """")"	key	1814	key :[260]char
+1 kernel	lmx-dev/kernel-3/kernel/interpreter_numbers.lm2:46	c.strncmp(rows[at]\path path size)	path	68	path :[128]char
+1 kernel	lmx-dev/kernel-3/kernel/interpreter_numbers.lm2:54	c.strncmp(rows[at]\path path size)	path	68	path :[128]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:124	c.GetFileAttributesA(path)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:135	c._fullpath(to path 4096U)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:151	c.readlink(path @link 1U)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:158	c.realpath(path to)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:349	c.free(path)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:369	c.free(path)	path	497	path :[4096]char
+4 libraries	lmx-dev/libraries/catalogue/catalogue.lm2:546	c.memcpy(buffer + at word\storage n)	n	316	n :[12]size_t
+4 libraries	lmx-dev/libraries/check/fixtures.lm2:34	c.fread(data 1U size file)	data	12	data :[32]@char
+4 libraries	lmx-dev/libraries/check/fixtures.lm2:34	c.fread(data 1U size file)	size	13	size :[32]size_t
+4 libraries	lmx-dev/libraries/check/pty/pty.lm2:116	c.execve(exe args env)	args	68	args :[2]@char
+4 libraries	lmx-dev/libraries/check/pty/pty.lm2:293	c.memcpy(line @raw[0] (n + 1U))	line	330	line :[32769]char
+4 libraries	lmx-dev/libraries/check/pty/zip.lm2:24	c.mz_zip_writer_add_mem(archive name value c.strlen(value) level)	name	50	name :[128]char
+4 libraries	lmx-dev/libraries/check/pty/zip.lm2:26	"c.fprintf(c.stderr """" name)"	name	50	name :[128]char
+4 libraries	lmx-dev/libraries/check/tests/pressure.lm2:19	c.read(fd data left)	data	43	data :[98304]char
+4 libraries	lmx-dev/libraries/check/tests/pressure.lm2:21	c.write(fd data left)	data	43	data :[98304]char
+4 libraries	lmx-dev/libraries/install/install.lm2:81	c.strncmp(p prefix n)	p	255	p :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:85	c.strchr(p 10)	p	255	p :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:93	c.strlen(p)	p	255	p :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:99	"c.strpbrk(p """")"	p	255	p :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:193	"c.fprintf(c.stderr """" source)"	source	390	source :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:202	"c.fprintf(c.stderr """" source)"	source	390	source :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:207	"c.fprintf(c.stderr """" source trial\serial previous\serial)"	source	390	source :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:327	c.li_regular(path)	path	428	path :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:329	"c.li_open(path """")"	path	428	path :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:401	c.li_folder(path)	path	428	path :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:401	"c.li_join(@mark[0] path """")"	path	428	path :[4096]char
+4 libraries	lmx-dev/libraries/install/install.lm2:655	c.memcpy(p arg\storage length(arg))	p	255	p :[4096]char
+4 libraries	lmx-dev/libraries/mcp/actions/actions.lm2:113	c.cJSON_GetStringValue(key)	key	38	key :[65]char
+4 libraries	lmx-dev/libraries/mcp/agent/external.lm2:390	c.cJSON_GetObjectItemCaseSensitive(routes path)	path	349	path :[257]char
+4 libraries	lmx-dev/libraries/mcp/agent/external.lm2:399	"c.cJSON_AddStringToObject(args """" path)"	path	349	path :[257]char
+4 libraries	lmx-dev/libraries/mcp/agent/generator/branches.lm2:114	"c.printf("""" parent key path)"	key	40	key :[257]char
+4 libraries	lmx-dev/libraries/mcp/agent/generator/branches.lm2:116	"c.printf("""" parent key path)"	key	40	key :[257]char
+4 libraries	lmx-dev/libraries/mcp/agent/generator/branches.lm2:120	"c.printf("""" depth * 4 """" key (cast: (int) length(kind)) kind\storage format path)"	key	40	key :[257]char
+4 libraries	lmx-dev/libraries/process/live/live.lm2:68	c.pipe(fds)	fds	155	fds :[]int [-1 -1 -1 -1 -1 -1]
+4 libraries	lmx-dev/libraries/process/live/live.lm2:83	c.execve(exe args vars)	args	115	args :[2]@char
+4 libraries	lmx-dev/libraries/process/live/live.lm2:102	c.kill(pid c.SIGKILL)	pid	16	pid :[12]int
+4 libraries	lmx-dev/libraries/process/live/live.lm2:103	c.waitpid(pid 0 0)	pid	16	pid :[12]int
+4 libraries	lmx-dev/libraries/process/live/live.lm2:177	c.kill(pid c.SIGKILL)	pid	16	pid :[12]int
+4 libraries	lmx-dev/libraries/process/live/live.lm2:178	c.waitpid(pid 0 0)	pid	16	pid :[12]int
+4 libraries	lmx-dev/libraries/process/live/live.lm2:221	c.waitpid(pid @status c.WNOHANG)	pid	16	pid :[12]int
+4 libraries	lmx-dev/libraries/process/live/live.lm2:263	c.write(fd data count)	data	19	data :[12]@char
+4 libraries	lmx-dev/libraries/process/live/live.lm2:308	c.memmove(data data + Slots\skip[slot] (cast: (size_t) used))	data	19	data :[12]@char
+4 libraries	lmx-dev/libraries/wwm/images.lm2:47	"c.strcpy(crc """")"	crc	89	crc :[9]char
+4 libraries	lmx-dev/libraries/wwm/images.lm2:54	c.lmx_wwm_crc32(crc @raw[0] n)	crc	89	crc :[9]char
+4 libraries	lmx-dev/libraries/wwm/images.lm2:60	c.lmx_wwm_crc32(crc @raw[0] n)	crc	89	crc :[9]char
+4 libraries	lmx-dev/libraries/wwm/inverse.lm2:33	c.strndup(source (cast: (size_t) n))	source	199	source :[32769]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:32	c.cJSON_AddItemToArray(part c.cJSON_CreateNumber(bytes))	part	208	part :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:32	c.cJSON_AddItemToArray(part c.cJSON_CreateString(text))	part	208	part :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:32	c.cJSON_CreateString(text)	text	154	text :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:33	c.cJSON_Delete(part)	part	208	part :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:248	c.strlen(text)	text	154	text :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:255	c.memcpy(joined + (begin - start) text (cast: (size_t) added))	text	154	text :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:299	c.cJSON_GetArraySize(starts)	starts	68	starts :[4097]int
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:327	c.cJSON_GetArraySize(starts)	starts	68	starts :[4097]int
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:369	c.cJSON_Delete(part)	part	208	part :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:429	c.free(text)	text	154	text :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:432	c.free(text)	text	154	text :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_blocks.lm2:459	c.cJSON_Delete(part)	part	208	part :[8199]char
+4 libraries	lmx-dev/libraries/wwm/text_flow.lm2:232	c.memcpy(@joined[0] old (cast: (size_t) begin))	old	259	old :[32769]char

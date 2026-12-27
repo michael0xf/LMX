@@ -211,7 +211,8 @@ methods = r'''        # A COUNTED LOOP RUNS IN PIECES (dev/k3-work/speed/polled/
                     weight := 1U
                 if: weight > (cast: (size_t) Thread\poll\work)
                     weight := (cast: (size_t) Thread\poll\work)
-                piece :size_t (cast: (size_t) Thread\poll\work) / weight
+                # one turn more than fits: a full piece leaves the budget below 0, so the flag is read after every one, as often as without pieces
+                piece :size_t (cast: (size_t) Thread\poll\work) / weight + 1U
                 LowerOut\text_count_to_int\spaces(text indent)
                 LowerOut\text_word_to_int\add(text "lm_p")
                 LowerOut\text_number_to_int\write(text indent)

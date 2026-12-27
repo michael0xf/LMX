@@ -1,5 +1,5 @@
 M=/tmp/k3-speed-lt-a; R=/mnt/c/Nyasha_Planet/LMX; rm -rf "${M:?}"; mkdir -p $M/src $M/out; ulimit -s 524288
-NEW=/tmp/k3-coder-fast-speed-lt/generations/b/3/lmx
+NEW=/tmp/k3-coder-fast-speed-pl/generations/b/3/lmx
 printf 'recipe:\n    product: "lmx.c"\n    checks:\n' > $M/src/recipe.lm2; cp $R/dev/k3-work/speed/listtree/addr.lm2 $M/src/program.lm2
 $NEW $M/src/recipe.lm2 $M/src $M/src/program.lm2 $M/out > $M/tool.log 2>&1 || { tail -3 $M/tool.log; exit 1; }
 python3 -I - $M/out/lmx.c <<PY

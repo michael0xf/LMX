@@ -125,3 +125,62 @@ no behaviour of today's kernel; the author is told, not asked.
    The trial build is the judge, for the 2343 undecided as well.
 4. Our own texts write a group of one as the single form (`@char: t` in our test becomes `t :@char`); a group
    of one written by a user stays a level by the general rule.
+
+## Two more places, found by mac-haiku (27 December; D, mine; I read the library and ran one read-only count, nothing else)
+
+mac-opus brought two places outside my list of three (`dev/k3-work/mac-haiku/path-group-227/CANDIDATES.tsv`).
+Both are mended to single declarations, by the same sentence of the redesign rules (§4 :63).
+
+**A correction of my own count first.** My script of this morning saw only a group written on one line
+(`@: engine := 0, config := 0`). A group written as a block — the head alone on its line, the members beneath —
+is the same group, and the script missed it. Counted again with both writings (`docs/spec/patterns`, without the
+assembled `LMX_Receivers.lmx`): 15 Structures hold a block-form group; of those named in `merge(@…)`, `copy(@…)`
+or `:@Owner` there is one, `FxRetryPostJob`. The four profiles are among the 15 and are named by nobody inside the
+library. The other ten (`FxGroupBy`, `FxAllOf`, `FxEquals`, `FxStdWindows`, `FxStdGroupAdjacent`,
+`FxSequenceDifference`, `FxTrimMember`, `FxTrimInputs`, `RxSelectAt`, and the test's `FxAdapterUnused`) I did not
+open; mac-haiku's table judges them.
+
+**1. `FxRetryPostJob`** (`src/coreComparisonGroups.lmx:151-155`): applies. The instance is made at :338
+(`job :@ (merge(@FxRetryPostJob, ()))`); the four members of the `@:` block are written by path (:340 `job\request`,
+:341 `job\retryOn`, :343 `job\delay`, :347 `job\complete`) and read by path (:170 `\request`, :239 `job\complete`,
+:256 `job\retryOn`, :269 `job\delay`). The fifth pointer field of the same Structure, `finalResult :@ 0`, is
+already single. Right text: `request :@ 0`, `retryOn :@ 0`, `delay :@ 0`, `complete :@ 0`.
+
+**2. The profile blocks** (`src/array_expression_ops.lmx:249-273`, `start`, `kernel`, `reduce` in the four
+`FxArray…Profile`): applies. They are neither a sample nor a list of inputs. The library's comment above them
+(:235-237) reads «Ordinary declarations copied into operation contexts; names are library DATA», the contract page
+(`docs/spec/TENSOR_EXPRESSIONS.md:315`) calls such fragments «код описаний LMX, предназначенный для подключения к
+существующему контексту методов», and the library's own methods read exactly these names by path through the
+context: `context\kernel` (:96), `heldContext\start` (:176), `heldContext\reduce` (:189). So the names must be
+entries of the context, which a member of a group is not.
+
+- It is the case already decided as `FxArrayIndexDefaults`: the same untyped owner, the same method
+  (`FxArrayIndexedCell\at` reads `hasReduction` :174, `start` :176, `hasStop` :179, `reduce` :189 in a row), and
+  `FxArrayIndexDefaults` has no use but its copy into these four profiles. «The defaults apply, the profiles are a
+  doubt» contradicts itself.
+- An untyped owner is a doubt about a READER (which Structure arrives). It is no doubt about a DECLARATION whose
+  purpose is written beside it.
+- The form. `start :@ @(FxArrayInitialStart\make)` (the library has 983 lines `:@ @(`); `` kernel :@ `*` ``,
+  `` reduce :@ `+` ``, `reduce :@ min`. The value is carried over as written: the rule's own example,
+  `int: a := 5` → `a :int 5`, moves the TYPE and the name only. A backtick-quoted token is a name (grammar :166-175),
+  and a single pointer declaration with a name for its value has precedents (`heldContext :@ context`). There is no
+  precedent of a backtick name in that place, so the edited file goes through the syntax check; a refusal comes
+  back to me with its words, and nobody invents a form.
+- NOT judged here: whether `min` and `` `*` `` as values of a pointer need `@(…)`. The question is the same before
+  and after the mend and is no part of it.
+- The contract page writes the same four profiles with `@: kernel := …, reduce := …` (`TENSOR_EXPRESSIONS.md:288,
+  :294, :300, :306`). It is mended in the same change, so that the page and the library show one writing: a user
+  who copies the page's profile into a context gets fields the library's readers cannot reach.
+
+**The 26 fields read through `heldContext`.** The readers stay as written: `heldContext\x` is right. What the rule
+asks lies on the declaring side: a Structure the library offers as such a context declares those fields singly.
+In the library that side is `FxArrayIndexDefaults` and the four profiles. Of the other names, eight have no
+declaration in `src` at all (`reductionCount`, `mapToState`, `readRhs`, `admit`, `copyValue`, `solve`, `layout`,
+`finish`): the caller declares them. Six have declarations I did not sort (`multiply`, `hasResult`, `term`,
+`empty`, `identity`, `stop`; `hasResult` is single at `generic_functions.lmx:361`).
+
+**The 402 pairs of mac-haiku's table.** A match by the member's name is a candidate and nothing more, and nobody
+edits by it. A place is mended when the library itself makes the instance (as in 1) or writes the declaration's
+purpose beside it (as in 2). For the rest the judge is the kernel: the refusal at translation for a path whose
+Structure is known, and the step by name found at run (plan item 37) for a path through a bare `@`, on a tree by
+which the library's programs really run.

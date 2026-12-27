@@ -174,3 +174,6 @@ Share it. Next: the admission at a call (opus, 05:15), then descriptor.
 
 ## 26 December, 21:12
 Laid for 225: 10b6d0f56 (apply_modelrefuse.py). Now: apply_rootowner.py over 224 (a705e6c4e): nine root programs green, interpreter_root_owner added, selection of 193 rows (scratch rootsel.txt: rows whose program declares a place of the root) running; page ROOT-OWNER.md. Kernel 224 is /home/mtk/k3-tool. Find for opus: a signature alias with a method of its own in a program gives "'NoArgs' undeclared" (given to mac-numbers). mac-numbers took `return: (a; b)` with a Structure result (examples/opus), I have no code for it beyond apply_returngroup.py (the refusal).
+
+## 26 December, 21:57
+Laid for 226: ac5a67a1f (apply_rootowner.py over a705e6c4e; root owner, Arrays, computed declarations; 193/193 rows with a root place; interpreter both roads). Opus and fable_pc: a method writes the root's place while root code runs (17.2, 17.3.4). A letter to a worker whose method reads a root place is not made on plain 224 either ("a name that no place of the method has is not interpreted yet"): told opus. Kernel 224 = /home/mtk/k3-tool. Next by opus' earlier word: step after a call or a group `a\f(3)\g(7)`, `(copy(S))\x`; six book programs s1406/s1414/s1419.

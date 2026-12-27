@@ -1,0 +1,21 @@
+StRec:
+    pad :int 1
+    n :int 3
+    d :double 0.5
+    link :@ @StIn
+    to :@int 0
+    c :char 'a'
+    last :int 6
+StIn:
+    v :int 4
+StOther:
+    n :int 5
+    pad :int 2
+StNoField:
+    return: int
+    run:
+        o :@ 0
+        o := @StRec
+        o\missing := 9
+        return: 1
+end: StNoField

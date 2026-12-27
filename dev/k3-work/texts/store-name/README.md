@@ -1,0 +1,13 @@
+# A store into a field found by name, `p\n := value` (mac-opus, 27 December 2026)
+
+For kernel 227, over `../bare-local`. The rule of `fable_pc`: WALK-NOTES-20261222.md, the end. Before, such a store gave C that does not build.
+
+- The value is computed into a local of its own TYPE; the field is found as for a read, with the same kept find; the field TAKES the value by the route of the table of the arena that runs, from the TYPE of the value to the TYPE of the field. 9 into a double is 9.0. No route: the program stops by words, with both TYPEs.
+- A field of an address takes a written 0; a bare one any address; `:@int` the address of an int.
+- A field that is a Structure or an Array takes no value by name: words.
+- Only `:=`. `p\n += 1`, `++p\n` and the group form are refused at translation.
+- Where the TYPE of the field is that of the value it is kept beside the find, and the next store is a comparison and a copy. A store by a route asks the table each time: a program may change it.
+
+`kernel/names.lm2` `slot_bytes_count_spelled_value_kept_to_int\stored`, `kernel/walk.lm2` `state_slot_indent_text_to_int_named\stored`; the list of carried methods takes the number 37.
+
+Not asked yet: a field under `immutable:` and `const:` (the matrix of mac-haiku asks it). Rows: `ACCEPTANCE-ROWS.tsv`, eleven, right on both roads.

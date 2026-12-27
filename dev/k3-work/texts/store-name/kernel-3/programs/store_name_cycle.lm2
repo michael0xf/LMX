@@ -1,0 +1,27 @@
+StRec:
+    pad :int 1
+    n :int 3
+    d :double 0.5
+    link :@ @StIn
+    to :@int 0
+    c :char 'a'
+    last :int 6
+StIn:
+    v :int 4
+StOther:
+    n :int 5
+    pad :int 2
+StCycle:
+    return: int
+    run:
+        o :@ 0
+        o := @StRec
+        i :int 0
+        while: i < 4
+            o := @StRec
+            if: i % 2 = 1
+                o := @StOther
+            o\n := i + 5
+            i := i + 1
+        return: StRec\n * 10 + StOther\n
+end: StCycle

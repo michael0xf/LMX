@@ -1,0 +1,11 @@
+store_name_int	../programs/store_name_int.lm2	StInt\run	97	an int into an int; the neighbours stay
+store_name_double	../programs/store_name_double.lm2	StDouble\run	18	an int into a field that is a double: 9.0 and not the bytes of 9
+store_name_from_double	../programs/store_name_from_double.lm2	StFromDouble\run	abort	a double into an int: the table has no route, a loss is written by `cast:`
+store_name_char	../programs/store_name_char.lm2	StChar\run	66	an int into a char
+store_name_address	../programs/store_name_address.lm2	StAddress\run	8	an address into a bare field
+store_name_null	../programs/store_name_null.lm2	StNull\run	1	a written 0 into a field of an address
+store_name_typed	../programs/store_name_typed.lm2	StTyped\run	8	the address of an int into `:@int`
+store_name_through	../programs/store_name_through.lm2	StThrough\run	9	through a field that is a pointer
+store_name_no_route	../programs/store_name_no_route.lm2	StNoRoute\run	abort	an address into an int: words
+store_name_no_field	../programs/store_name_no_field.lm2	StNoField\run	abort	no field of the name: words
+store_name_cycle	../programs/store_name_cycle.lm2	StCycle\run	78	one store in a cycle meets two Structures by turns

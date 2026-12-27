@@ -1,0 +1,23 @@
+case	test file	entry	expected exit	note
+item10_p1_tr	item10_p1_tr.lm2	Probe\run	0	translator road of p1_pairs: runs: the step returns 2015, Probe returns 0
+item10_p1_in	item10_p1_in.lm2	C10P1In\check	0	interpreter road of p1_pairs: gives the expected value 0
+item10_p2_tr	item10_p2_tr.lm2	Probe\run	11	translator road of p2_const_assign: const binding written by its bare name: refused by the const rule
+item10_p2_in	item10_p2_in.lm2	C10P2In\check	0	interpreter road of p2_const_assign: returns no value (refused); the words are printed by the module
+item10_p3_tr	item10_p3_tr.lm2	Probe\run	11	translator road of p3_const_incr: const binding incremented by its bare name: refused by the const rule
+item10_p3_in	item10_p3_in.lm2	C10P3In\check	0	interpreter road of p3_const_incr: returns no value (refused); the words are printed by the module
+item10_p4_tr	item10_p4_tr.lm2	Probe\run	11	translator road of p4_const_pair_incr: composite occurrence under const, ++: refused by the const rule
+item10_p4_in	item10_p4_in.lm2	C10P4In\check	0	interpreter road of p4_const_pair_incr: returns no value (refused); the words are printed by the module
+item10_p5_tr	item10_p5_tr.lm2	Probe\run	11	translator road of p5_const_pair_decr: composite occurrence under const, --: refused by the const rule
+item10_p5_in	item10_p5_in.lm2	C10P5In\check	0	interpreter road of p5_const_pair_decr: returns no value (refused); the words are printed by the module
+item10_p6_tr	item10_p6_tr.lm2	Probe\run	11	translator road of p6_const_pair_plus: composite occurrence under const, +=: refused by the const rule
+item10_p6_in	item10_p6_in.lm2	C10P6In\check	0	interpreter road of p6_const_pair_plus: returns no value (refused); the words are printed by the module
+item10_p7_tr	item10_p7_tr.lm2	Probe\run	0	translator road of p7_explicit_incr: explicit path through const (LMX_semantics :2453): runs, Probe returns 0
+item10_p7_in	item10_p7_in.lm2	C10P7In\check	0	interpreter road of p7_explicit_incr: gives the expected value 0
+item10_p8_tr	item10_p8_tr.lm2	Probe\run	0	translator road of p8_explicit_assign: explicit path through const (LMX_semantics :2453): runs, Probe returns 0
+item10_p8_in	item10_p8_in.lm2	C10P8In\check	0	interpreter road of p8_explicit_assign: gives the expected value 0
+item10_p9_tr	item10_p9_tr.lm2	Probe\run	11	translator road of p9_expr_composite: composite assignment inside an expression under const: refused by the const rule
+item10_p9_in	item10_p9_in.lm2	C10P9In\check	0	interpreter road of p9_expr_composite: returns no value (refused); the words are printed by the module
+item10_p10_tr	item10_p10_tr.lm2	Probe\run	11	translator road of p10_expr_bare: bare name written inside an expression under const: refused by the const rule
+item10_p10_in	item10_p10_in.lm2	C10P10In\check	0	interpreter road of p10_expr_bare: returns no value (refused); the words are printed by the module
+item10_p11_tr	item10_p11_tr.lm2	Probe\run	11	translator road of p11_double_paren: composite under two wrappers under const: the translator refuses by the const rule; the interpreter has no such form yet (placeholder, no words required)
+item10_p11_in	item10_p11_in.lm2	C10P11In\check	0	interpreter road of p11_double_paren: returns no value (refused); the words are printed by the module

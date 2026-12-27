@@ -1,0 +1,15 @@
+# Row p6 (item 10): (k)v += 2 inside the frame that declares both fields under const. Expected: refused as p4.
+Pair:
+    const:
+        field :int 10
+        field :int 20
+    return: int
+    step:
+        (1)field += 2
+        return: (1)field
+Probe:
+    return: int
+    run:
+        if: Pair\step() != 22
+            return: 1
+        return: 0

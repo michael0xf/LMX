@@ -1,0 +1,23 @@
+case	test file	entry	expected exit	tool	program exit	words	verdict
+item10_p1_tr	item10_p1_tr.lm2	Probe\run	0	0	0		PASS
+item10_p1_in	item10_p1_in.lm2	C10P1In\check	0	0	0		PASS
+item10_p2_tr	item10_p2_tr.lm2	Probe\run	11	11	none		PASS
+item10_p2_in	item10_p2_in.lm2	C10P2In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p3_tr	item10_p3_tr.lm2	Probe\run	11	11	none		PASS
+item10_p3_in	item10_p3_in.lm2	C10P3In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p4_tr	item10_p4_tr.lm2	Probe\run	11	11	none		PASS
+item10_p4_in	item10_p4_in.lm2	C10P4In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p5_tr	item10_p5_tr.lm2	Probe\run	11	11	none		PASS
+item10_p5_in	item10_p5_in.lm2	C10P5In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p6_tr	item10_p6_tr.lm2	Probe\run	11	11	none		PASS
+item10_p6_in	item10_p6_in.lm2	C10P6In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p7_tr	item10_p7_tr.lm2	Probe\run	0	0	0		PASS
+item10_p7_in	item10_p7_in.lm2	C10P7In\check	0	0	0		PASS
+item10_p8_tr	item10_p8_tr.lm2	Probe\run	0	0	0		PASS
+item10_p8_in	item10_p8_in.lm2	C10P8In\check	0	0	0		PASS
+item10_p9_tr	item10_p9_tr.lm2	Probe\run	11	11	none		PASS
+item10_p9_in	item10_p9_in.lm2	C10P9In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p10_tr	item10_p10_tr.lm2	Probe\run	11	11	none		PASS
+item10_p10_in	item10_p10_in.lm2	C10P10In\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+item10_p11_tr	item10_p11_tr.lm2	Probe\run	11	11	none		PASS
+item10_p11_in	item10_p11_in.lm2	C10P11In\check	0	0	0	no value: the run did not return | an assignment of this form is not interpreted yet	PASS

@@ -1,6 +1,6 @@
 # The result of a `merge` in DATA is held by its owner (mac-opus, 27 December 2026)
 
-The design, nothing written yet. The rule is of `fable_pc`: COMPILED-CODE-AND-THE-GRAPH-20261224.md, the last section, two answers of the night of 26 December. `LMX_semantics` 7.2 (:1010), 14.3, 17.2 (:3686), 17.3.11.
+The design; nothing of the kernel is written yet. The rule is of `fable_pc`: COMPILED-CODE-AND-THE-GRAPH-20261224.md, the last section, two answers of the night of 26 December. `LMX_semantics` 7.2 (:1010), 14.3, 17.2 (:3686), 17.3.11.
 
 **One test for every question.** Put an ordinary place of the owner, `k :int 5`, where `Combined: merge(@A @B)` stands. Each answer must be the same; the moment of the making alone differs.
 
@@ -27,7 +27,18 @@ For kernel 227, by the word of `opus`, over coder's part of 226. The root hands 
 - A letter finds no frame of the root: the method begins a slot of its own, so each entry composes anew. This is what coder's part does for an ordinary place.
 - An entry from C into a method that takes a place of the root is refused there today, and so it is here.
 
-To be asked of the code before anything is written: the list is of cells that hold a value, and `Combined` is a Structure, so whether an index of it passes through the header, the call and `spot` as the others do. If it does not, the question goes to coder.
+### Asked of the code (27 December, 06:10; read in the kernel of 227 with the owner-record, not run)
+
+- `Combined` does not pass as it stands. `state_root_place_to_size_t\next` walks the list of places of the root (`PlaceList`, `state_places_ensure`), and that list holds declarations and records alone; a Structure whose body is `merge(..)` is a group there.
+- The three mechanisms ask one and the same list: coder's hidden inputs of the root, the table of needs (`NeedTable\places`), and the owner-record (`state_owner_to_int_doubtful\brought`). So ONE new entry of the list serves all three, and no fourth mechanism is written.
+- The entry: the name `Combined`, the TYPE `@Combined`, a first value of 0, a mark «composed». Only where the body of the Structure has a written `merge`; a `copy` keeps its own way.
+- What is to be added beside the entry:
+  1. the scan of needs: `Combined\x` needs the place by its first step; a bare name inside `Combined` that its `merge` gives needs it too, and the scan does not know that today;
+  2. the use: `Combined\x` and such a bare name are written as a step through the place, after a call that composes where the place is 0. The refusal at the step of a path («a path into a Structure written as a `merge`») goes, and so does the copy at the head of a method, `lm_c_<name>`, which takes each name by itself before the first line of the method: that is why a store into the source before the first use is not seen (row 3, 5 for 7);
+  3. the interpreter: the same entry in the list of the names of an activation, kind 5 of the owner-record.
+- coder changes the scan of needs once more in 226 (`apply_rootneed.py`), so step 1 is written over the commit of 226 and not before.
+
+The programs are of mac-haiku: `dev/k3-work/mac-haiku/merge-held/`.
 
 ## Slices
 

@@ -37,6 +37,8 @@ SOURCE_SUFFIXES = LMX_SUFFIXES | {
 DOCUMENT_SUFFIXES = {".md", ".txt"} | SOURCE_SUFFIXES
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
 DOWNLOAD_SUFFIXES = {".pdf", ".xlsx"}
+# Release files are served directly, even signatures and extensionless checksums.
+DOWNLOADS_ROOT = Path("html/downloads")
 PUBLISHED_SUFFIXES = DOCUMENT_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES
 # Bulk-copy readable bindings, while other source files require a public link.
 BINDING_SUFFIXES = {".md", ".txt"} | LMX_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES
@@ -161,7 +163,8 @@ def local_document(href, source, base, reader=False):
     relative = Path(unquote(url.path[len(site.path):]))
     resolved = (ROOT / relative).resolve()
     if (not resolved.is_relative_to(ROOT) or
-            (relative.suffix.lower() not in PUBLISHED_SUFFIXES
+            (not resolved.is_relative_to(ROOT / DOWNLOADS_ROOT)
+             and relative.suffix.lower() not in PUBLISHED_SUFFIXES
              and not str(relative).lower().endswith((".h.in", ".h.generic")))):
         return None
     relative = resolved.relative_to(ROOT)
@@ -320,7 +323,7 @@ def search_publication_inputs(root=None, filters=None, candidates=None):
         reason = None
         if name == SOURCE_FILES_MANIFEST or name == Path("sitemap.xml"):
             reason = "generated_navigation_or_source_provenance"
-        elif name.suffix.lower() in binary:
+        elif name.is_relative_to(DOWNLOADS_ROOT) or name.suffix.lower() in binary:
             reason = "binary_download_or_image"
         else:
             with (root / name).open("rb") as stream:
@@ -1393,7 +1396,7 @@ def staged_search_inputs(target):
             continue
         if name == SOURCE_FILES_MANIFEST:
             reason = "generated_navigation_or_source_provenance"
-        elif name.suffix.lower() in binary:
+        elif name.is_relative_to(DOWNLOADS_ROOT) or name.suffix.lower() in binary:
             reason = "binary_download_or_image"
         else:
             with path.open("rb") as stream:

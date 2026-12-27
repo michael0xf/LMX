@@ -36,6 +36,20 @@ class SearchPublicationTests(unittest.TestCase):
         self.assertEqual(reasons["image.png"], "binary_download_or_image")
         self.assertEqual(reasons["html/source-files.json"], "generated_navigation_or_source_provenance")
 
+    def test_release_files_have_direct_links_but_no_reader_or_search_entries(self):
+        page = self.put("html/verify-downloads.ru.md", b"# Verify")
+        names = ("tool.zip", "tool.zip.sig", "SHA256SUMS", "key.pem", "modules.pub", "modules.lmx")
+        files = [self.put("html/downloads/226/" + name, b"x" * 64) for name in names]
+        for path in files:
+            href = path.relative_to("html").as_posix()
+            self.assertEqual(site.local_document(href, page, "https://example.org/LMX/", reader=True), path)
+        filters = {"include": [], "exclude": []}
+        for inputs in (site.search_publication_inputs(self.root, filters, [page, *files]),
+                       site.staged_search_inputs(self.root)):
+            self.assertEqual(inputs["paths"], [page.as_posix()])
+            self.assertEqual({entry["path"] for entry in inputs["exclusions"]},
+                             {path.as_posix() for path in files})
+
     def test_current_git_blob_proof_pins_lmx_but_never_guesses_changed_content(self):
         body = b"root:\n    x :int 42\n"
         names = [self.put("examples/exact.lmx", body), self.put("examples/changed.lm2", body + b"# changed\n")]

@@ -1,0 +1,28 @@
+Left:
+    v :int 3
+Right:
+    v :int 4
+PointerBox:
+    held :@ @Left
+    inner:
+        return: int
+        turn:
+            before :int (cast: (@Left) held)\v
+            held := @Right
+            return: before
+    outer:
+        return: int
+        twice:
+            first :int PointerAside\pass\on()
+            second :int PointerAside\pass\on()
+            return: first * 10 + second
+PointerAside:
+    pass:
+        return: int
+        on:
+            return: PointerBox\inner\turn()
+RecordPointer:
+    return: int
+    run:
+        return: PointerBox\outer\twice()
+end: RecordPointer

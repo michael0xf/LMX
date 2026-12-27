@@ -98,7 +98,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 The compact kernel takes up about **9 MB** on Linux x86-64. Once unpacked, the library occupies 8.87 MB, the terminal Commander kit 32.06 MB, and the kit with both window and terminal editions 52.28 MB.
 
-The kernel and terminal Commander run without installing additional libraries. The window edition uses the system font libraries FreeType, HarfBuzz and Fontconfig. The translator and C compiler can be installed together when you want to build programs.
+The kernel and terminal Commander run without installing additional libraries. The window edition uses the system font libraries FreeType, HarfBuzz and Fontconfig. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 
 Use `nographics` to build a terminal-only version of LMX. It can run on a server without a graphical desktop.
 

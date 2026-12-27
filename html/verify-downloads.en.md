@@ -16,14 +16,17 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 |---|---|---|
 | Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
 | Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
-| MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
+| Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
 | Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
 | LMX Tool translator | [Linux x86-64 · 3.55 MB](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip.sig) |
 
 Both Commander editions were built with GCC. They include SQLite and clients for MySQL, PostgreSQL and MongoDB. Configure your own server and account details.
 
+The player works on its own in a terminal. To install it for terminal Commander, run `./mix install list --online --yes` and then `./mix install add player 226-r2 --online --yes`. The window edition plays MP3 files directly.
+
 Use `mix about` in Commander or `lmx about` in the translator for the full MIT license and author contact details.
 
+<a id="compiler"></a>
 ## Translator and GCC
 
 On Linux x86-64 you can install the translator with GCC from Commander. The first command fetches the signed catalogue. The second previews the installation plan. The third confirms the download. The installer reuses a matching version of GCC installed through this manager.

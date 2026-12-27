@@ -7,8 +7,115 @@ def edit(f,pairs):
         if t.count(a)!=1: sys.exit('%s: %d times: %s'%(f,t.count(a),a[:120]))
         t=t.replace(a,b)
     open(D+f,'w',encoding='utf-8').write(t)
+edit('layout.lm2',[(r"""            catching :@@, raised :@int
+""",r"""            catching :@@, raised :@int
+            # the innermost record of an active place of an owner (OwnerPlace, in the C frame of the entry that made the place), 0 where none is linked
+            owners :@@
+"""),
+(r"""        # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
+""",r"""        # AN ACTIVE PLACE OF AN OWNER, a local of the entry that made the place (kernel/thread.lm2 owner_index_made_record_to_ref): the record linked before it, the Structure of the owner in the
+        # graph, the number of the place in it, and the address of the place
+        OwnerPlace:
+            before :@, owner :@, index :size_t, place :@
+        # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
+"""),
+(r"""            guard_callee :@KernelLmx, fault_guarded :int
+""",r"""            guard_callee :@KernelLmx, fault_guarded :int
+            # the records of the entry being written: their lines, and 1 while the hidden places of an entry are written
+            record_lines :@LowerText, record_making :int
+""")])
+edit('message.lm2',[(r"""                    thread\catching := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+""",r"""                    thread\catching := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                    thread\owners := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+""")])
+edit('thread.lm2',[(r"""        raised_to_int:
+            fields :@ThreadFields
+""",r"""        # THE RECORD OF AN OWNER'S ACTIVE PLACES (LMX_semantics 17.2, «The active frame of `outer` supplies the place»; plan item 33). The entry of a method that makes a place of an owner links its
+        # record for the time of the call; an entry reached below it, by an address or from a stranger's method, finds the place there. The nearest record is that of the innermost activation
+        owners_to_ref:
+            fields :@ThreadFields
+            return: @
+            top:
+                if: fields = 0
+                    return: 0
+                return: (fields\owners)@
+        owners_to_int:
+            fields :@ThreadFields
+            before :@
+            return: int
+            # the call is over, or a guard was leapt to: the records linked since are no more
+            back:
+                if: fields != 0
+                    (fields\owners)@ := before
+                return: 0
+        owner_index_made_record_to_ref:
+            fields :@ThreadFields
+            owner :@
+            index :size_t
+            made :@
+            record :@OwnerPlace
+            return: @
+            # the active place `index` of the Structure owner; where none is active, the one just made, whose record is linked
+            active:
+                if: fields = 0
+                    return: made
+                at :@OwnerPlace (cast: (@OwnerPlace) (fields\owners)@)
+                while: at != 0
+                    if: at\owner = owner && at\index = index
+                        return: at\place
+                    at := (cast: (@OwnerPlace) at\before)
+                record\before := (fields\owners)@
+                record\owner := owner
+                record\index := index
+                record\place := made
+                (fields\owners)@ := (cast: (@) record)
+                return: made
+        raised_to_int:
+            fields :@ThreadFields
+"""),
+(r"""                (fields\catching)@ := 0
+                return: status\ok
+""",r"""                (fields\catching)@ := 0
+                (fields\owners)@ := 0
+                return: status\ok
+"""),
+(r"""                (fields\catching)@ := 0
+                return: (fields\body_status)@
+""",r"""                (fields\catching)@ := 0
+                (fields\owners)@ := 0
+                return: (fields\body_status)@
+""")])
 edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
-""",r"""        # THE DOUBTFUL CALL OF AN OWNER (LMX_semantics 17.2, «The active frame of `outer` supplies the place»): the owner, while active, comes by direct calls to a group outside it that calls a method of
+""",r"""        state_owner_place_to_int_doubtful:
+            state :@WalkState
+            owner :@KernelLmx
+            place :@KernelLmx
+            return: int
+            # the groups that stand in the node `place`, at any depth, and take a place of the owner, added to ctx_groups: 0, or 1 where memory is short
+            takers:
+                cells :@@ (cast: (@@) place\storage)
+                sources :@@ (cast: (@@) owner\storage)
+                at :size_t 0U
+                while: at < length(place)
+                    if: Printer\arena_place\field(state\arena cells + at) = Printer\field\frame && Unit\state_slot_to_int\holds_method(state cells + at) != 0
+                        group :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        takes :int 0
+                        one :size_t 0U
+                        while: takes = 0 && one < length(owner)
+                            label :@KernelLmx Names\arena_slot\lookup(state\arena sources + one)
+                            if: label != 0 && Printer\arena_place\field(state\arena sources + one) = Printer\field\record
+                                before :size_t state\ctx_count
+                                takes := Walk\state_owner_to_int\needed(state owner group label)
+                                state\ctx_count := before
+                            one := one + 1U
+                        if: takes != 0 && Walk\state_node_size_size_to_int_reach\add(state group state\ctx_count 0U) != 0
+                            return: 1
+                        if: Walk\state_owner_place_to_int_doubtful\takers(state owner group) != 0
+                            return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        # THE DOUBTFUL CALL OF AN OWNER (LMX_semantics 17.2, «The active frame of `outer` supplies the place»): the owner, while active, comes by direct calls to a group outside it that calls a method of
         # its own. That call hands no place on, so the place is to be found in the record of the owner; both roads ask it here
         state_owner_to_int_doubtful:
             state :@WalkState
@@ -34,27 +141,17 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 kept_alone :int state\calls_alone
                 state\calls_alone := 1
                 answer :int 0
-                if: Walk\state_node_kind_mark_to_int_active\closed(state owner 2U base) = 0
-                    here :size_t Walk\state_node_kind_to_size_t_active\place(state owner 2U)
-                    at :size_t 0U
-                    last :size_t 0U
-                    if: here < state\act_room
-                        at := state\act_from[here]
-                        last := state\act_to[here]
+                here :size_t Walk\state_node_kind_to_size_t_active\place(state owner 5U)
+                if: here < state\act_room && state\act_key[here] = 0U
+                    answer := Walk\state_owner_to_int_doubtful\gathered(state owner 0)
+                    state\ctx_count := base
+                    here := Walk\state_node_kind_to_size_t_active\place(state owner 5U)
+                if: answer = 0 && here < state\act_room
+                    at :size_t state\act_from[here]
+                    last :size_t state\act_to[here]
                     while: answer = 0 && at < last
-                        reading :@KernelLmx (cast: (@KernelLmx) state\act_cells[at])
+                        answer := Walk\state_owner_to_int\needed(state owner (cast: (@KernelLmx) state\act_cells[at]) place)
                         at := at + 1U
-                        if: Walk\state_owner_to_int_doubtful\inside(state owner reading) = 0
-                            if: Walk\state_node_kind_mark_to_int_active\called(state reading 1U base) = 0
-                                each :size_t base
-                                while: answer = 0 && each < state\ctx_count
-                                    met :@KernelLmx (cast: (@KernelLmx) state\ctx_groups[each])
-                                    each := each + 1U
-                                    if: met != owner && Walk\state_owner_to_int_doubtful\inside(state owner met) != 0
-                                        until_met :size_t state\ctx_count
-                                        answer := Walk\state_owner_to_int\needed(state owner met place)
-                                        state\ctx_count := until_met
-                            state\ctx_count := base
                 state\ctx_count := base
                 state\calls_alone := kept_alone
                 state\want_name := kept_name
@@ -69,6 +166,43 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 state\named := kept_named
                 state\callee := kept_method
                 return: answer
+            # the groups of the owner that take a place of it and that a group outside it calls, which the owner reaches: read once, kept as the entry of kind 5; 0, or 1 where memory is short. An owner no
+            # place of which is taken by a group in it, and nearly every one is such, asks for no closure of calls. `place` is not read
+            gathered:
+                own :size_t state\ctx_count
+                if: Walk\state_owner_place_to_int_doubtful\takers(state owner owner) != 0
+                    return: 1
+                until_takers :size_t state\ctx_count
+                kept_front :size_t own
+                if: until_takers != own
+                    if: Walk\state_node_kind_mark_to_int_active\closed(state owner 2U until_takers) != 0
+                        return: 1
+                    here :size_t Walk\state_node_kind_to_size_t_active\place(state owner 2U)
+                    if: here >= state\act_room
+                        return: 1
+                    at :size_t state\act_from[here]
+                    last :size_t state\act_to[here]
+                    while: at < last
+                        reading :@KernelLmx (cast: (@KernelLmx) state\act_cells[at])
+                        at := at + 1U
+                        if: Walk\state_owner_to_int_doubtful\inside(state owner reading) != 0
+                            continue
+                        if: Walk\state_node_kind_mark_to_int_active\called(state reading 1U until_takers) != 0
+                            return: 1
+                        each :size_t until_takers
+                        while: each < state\ctx_count
+                            one :size_t kept_front
+                            while: one < until_takers && state\ctx_groups[one] != state\ctx_groups[each]
+                                one := one + 1U
+                            if: one < until_takers
+                                moved :@ state\ctx_groups[one]
+                                state\ctx_groups[one] := state\ctx_groups[kept_front]
+                                state\ctx_groups[kept_front] := moved
+                                kept_front := kept_front + 1U
+                            each := each + 1U
+                        state\ctx_count := until_takers
+                state\ctx_count := kept_front
+                return: (cast: (int) (Walk\state_node_kind_mark_to_int_active\keep(state owner 5U own) != 0))
             # 1 where the node `place` is the owner or stands in it, at any depth
             inside:
                 above :@KernelLmx place
@@ -77,6 +211,212 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 return: (cast: (int) (above != 0))
         ---
         state_owner_to_int_hidden:
+"""),
+(r"""                if: at = 33U
+                    return: "Records\\owner_entry_to_ref_lmx"
+""",r"""                if: at = 33U
+                    return: "Records\\owner_entry_to_ref_lmx"
+                if: at = 34U
+                    return: "Thread\\owners_to_ref"
+                if: at = 35U
+                    return: "Thread\\owners_to_int"
+                if: at = 36U
+                    return: "Thread\\owner_index_made_record_to_ref"
+"""),
+(r"""                if: Walk\state_owner_to_int\needed(state owner group place) = 0
+                    return: 0
+                if: Walk\state_shadow_to_int\between(state group owner place) = 0
+                    return: 1
+                return: passed()
+""",r"""                if: Walk\state_owner_to_int\needed(state owner group place) = 0
+                    # a group of the owner that does not take the place itself holds it and hands it on, where a stranger may call back for it
+                    if: group = owner || Walk\state_owner_to_int_doubtful\inside(state owner group) = 0
+                        return: 0
+                    return: Walk\state_owner_to_int_doubtful\brought(state owner place)
+                if: Walk\state_shadow_to_int\between(state group owner place) = 0
+                    return: 1
+                return: passed()
+"""),
+(r"""                        if: Walk\state_owner_to_int\needed(state above Walk\method_group_to_ref_lmx\of(state state\callee) state\want_name) = 0
+                            index := index + 1U
+                            continue
+                        if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+""",r"""                        # an entry makes the places of an owner that is no active one, or finds them (state_entry_text_to_int)
+                        if: entered != 0
+                            if: foreign = 0
+                                state\wanted := state\want_name
+                                return: Walk\state_form_to_int\note(state "a method called back from outside its owner, which takes a place of another owner above the caller too" 0)
+                            index := index + 1U
+                            continue
+                        if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
+"""),
+(r"""                if: caller = 0 && state\r0 != 0 && state\method = state\code_root
+                    caller := state\code_root
+                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)\parent
+""",r"""                entered :int 0
+                if: slot != 0
+                    entered := Walk\state_callee_to_int_entered\due(state state\callee)
+                if: caller = 0 && state\r0 != 0 && state\method = state\code_root
+                    caller := state\code_root
+                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)\parent
+"""),
+(r"""                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state state\callee) passed text 0U)
+                if: taken != 0
+                    return: taken
+""",r"""                handed_from :size_t text\used
+                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state state\callee) passed text 0U)
+                if: taken != 0
+                    return: taken
+                if: entered != 0
+                    if: text\used != handed_from || Walk\state_holder_to_int_faults\any(state Walk\method_group_to_ref_lmx\of(state state\callee)) != 0 || Walk\state_callee_to_int\guarded(state state\callee) != 0
+                        state\wanted := Names\arena_address\lookup(arena (cast: (@) state\callee))
+                        return: Walk\state_form_to_int\note(state "a method called back from outside its owner that can fail, takes a place by context: or stands under a catch" 0)
+                    return: 0
+"""),
+(r"""                            LowerOut\text_to_int\release(held_text)
+                            LowerOut\text_to_int\release(line_text)
+                            LowerOut\text_to_int\release(value_text)
+                            if: forwarded != 0
+""",r"""                            if: state\record_making != 0 && Walk\state_owner_to_int_doubtful\brought(state above state\want_name) != 0
+                                recorded_line :int Walk\state_owner_index_serial_text_to_int\recorded(state above index held_serial held_text mark text)
+                                if: recorded_line != 0
+                                    return: recorded_line
+                            LowerOut\text_to_int\release(held_text)
+                            LowerOut\text_to_int\release(line_text)
+                            LowerOut\text_to_int\release(value_text)
+                            if: forwarded != 0
+"""),
+(r"""        state_entry_text_to_int:
+""",r"""        state_owner_index_serial_text_to_int:
+            state :@WalkState
+            owner :@KernelLmx
+            index :size_t
+            serial :size_t
+            type :@LowerText
+            from :size_t
+            text :@LowerText
+            return: int
+            # the address of the place just made, that stands in text after from, goes into the lines of the records, `lm_aN :@T (cast: (@T) active(lm_held, OWNER, INDEX, ADDRESS, @lm_rN))`, and the call takes
+            # lm_aN: 0 written, 1 refused, 2 where memory is short
+            recorded:
+                if: state\record_lines = 0
+                    state\record_lines := LowerOut\to_ref_text\new()
+                lines :@LowerText state\record_lines
+                active :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owner_index_made_record_to_ref" "active")
+                if: lines = 0
+                    return: 2
+                if: active = 0
+                    return: Walk\state_form_to_int\note(state "the record of an owner without the kernel's Thread" 0)
+                if: LowerOut\text_word_to_int\add(lines "    lm_r") != 0 || LowerOut\text_number_to_int\write(lines serial) != 0 || LowerOut\text_word_to_int\add(lines " :c.OwnerPlace\n    lm_a") != 0 || LowerOut\text_number_to_int\write(lines serial) != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(lines " :@") != 0 || LowerOut\text_bytes_count_to_int\add(lines type\bytes type\used) != 0 || LowerOut\text_word_to_int\add(lines " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(lines type\bytes type\used) != 0 || LowerOut\text_word_to_int\add(lines ") ") != 0
+                    return: 2
+                kept_current :@KernelLmx state\callee
+                kept_want :@KernelLmx state\want_name
+                kept_wanted :@KernelLmx state\wanted
+                kept_marking :int state\owner_marking
+                kept_reached :size_t state\reached_number
+                state\callee := active
+                state\owner_marking := 1
+                answer :int Walk\state_slot_text_to_int\named_path(state 0 lines)
+                if: answer = 0 && LowerOut\text_word_to_int\add(lines "(lm_held, (cast: (@) ") != 0
+                    answer := 2
+                if: answer = 0
+                    answer := Walk\state_owner_text_to_int\graph_node(state owner lines)
+                state\callee := kept_current
+                state\want_name := kept_want
+                state\wanted := kept_wanted
+                state\owner_marking := kept_marking
+                state\reached_number := kept_reached
+                if: answer != 0
+                    return: answer
+                if: LowerOut\text_word_to_int\add(lines "), ") != 0 || LowerOut\text_number_to_int\write(lines index) != 0 || LowerOut\text_word_to_int\add(lines "U, (cast: (@) ") != 0 || LowerOut\text_bytes_count_to_int\add(lines text\bytes + from text\used - from) != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(lines "), @lm_r") != 0 || LowerOut\text_number_to_int\write(lines serial) != 0 || LowerOut\text_word_to_int\add(lines "))\n") != 0
+                    return: 2
+                text\used := from
+                if: LowerOut\text_word_to_int\add(text "lm_a") != 0 || LowerOut\text_number_to_int\write(text serial) != 0
+                    return: 2
+                return: 0
+        ---
+        # A CALL FROM OUTSIDE AN OWNER THAT MAY BE ACTIVE goes to the entry of the method, the function that stands behind its address: it finds the places of the owner or makes them
+        state_callee_to_int_entered:
+            state :@WalkState
+            callee :@KernelLmx
+            return: int
+            due:
+                if: state\flat = 0 || callee = 0 || Walk\state_node_root_to_int\kernel_cell(state callee) != 0
+                    return: 0
+                group :@KernelLmx Walk\method_group_to_ref_lmx\of(state callee)
+                if: group = 0
+                    return: 0
+                above :@KernelLmx group\parent
+                while: above != 0 && above\parent != 0
+                    if: Walk\state_owner_to_int_doubtful\inside(state above state\group) = 0
+                        cells :@@ (cast: (@@) above\storage)
+                        at :size_t 0U
+                        while: at < length(above)
+                            label :@KernelLmx Names\arena_slot\lookup(state\arena cells + at)
+                            if: label != 0 && Printer\arena_place\field(state\arena cells + at) = Printer\field\record
+                                if: Walk\state_owner_to_int_doubtful\brought(state above label) != 0 && Walk\state_owner_to_int_hidden\taken(state above group label) != 0
+                                    return: 1
+                            at := at + 1U
+                    above := above\parent
+                return: 0
+        ---
+        state_entry_text_to_int:
+"""),
+(r"""                outcome :int Walk\state_slot_text_to_int\hidden(state 0 call)
+                state\want_at := 0U
+""",r"""                state\record_making := 1
+                state\record_lines := 0
+                outcome :int Walk\state_slot_text_to_int\hidden(state 0 call)
+                state\want_at := 0U
+                state\record_making := 0
+"""),
+(r"""                if: state\guarded_count = 0U
+                    LowerOut\text_bytes_count_to_int\add(made call\bytes call\used)
+""",r"""                if: state\guarded_count = 0U && state\record_lines = 0
+                    LowerOut\text_bytes_count_to_int\add(made call\bytes call\used)
+"""),
+(r"""                    state\callee := 0
+                    skip :size_t 4U
+""",r"""                    state\callee := 0
+                    if: state\record_lines != 0
+                        state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owners_to_ref" "top")
+                        if: state\callee = 0
+                            return: Walk\state_form_to_int\note(state "the record of an owner without the kernel's Thread" 0)
+                        if: LowerOut\text_word_to_int\add(made "    lm_top :@ ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held)\n") != 0
+                            return: 2
+                        state\callee := 0
+                        if: LowerOut\text_bytes_count_to_int\add(made state\record_lines\bytes state\record_lines\used) != 0
+                            return: 2
+                    skip :size_t 4U
+"""),
+(r"""                    if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n") != 0
+                        return: 2
+                    state\callee := 0
+                    if: answer_end > answered""",r"""                    if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n") != 0
+                        return: 2
+                    state\callee := 0
+                    if: state\record_lines != 0
+                        state\callee := Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owners_to_int" "back")
+                        if: state\callee = 0 || LowerOut\text_word_to_int\add(made "    ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_top)\n") != 0
+                            return: 2
+                        state\callee := 0
+                        LowerOut\text_to_int\release(state\record_lines)
+                        state\record_lines := 0
+                    if: answer_end > answered"""),
+(r"""                pathed :int named_path()
+                state\guard_callee := 0
+""",r"""                pathed :int 0
+                if: Walk\state_callee_to_int_entered\due(state state\callee) != 0
+                    if: Walk\state_entry_to_int\keep(state state\callee) != 0 || Walk\state_to_int\reached(state) != 0
+                        return: 2
+                    pathed := Walk\state_entry_text_to_int\name(state state\callee text)
+                else:
+                    pathed := named_path()
+                state\guard_callee := 0
 """)])
 edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)
@@ -114,4 +454,16 @@ edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                             aside_made :int Interpreter\state_slot_name_record_to_int\declare(state aside_slot aside_label aside_own)
                             if: aside_made != Interpreter\flows\next
                                 return: aside_made
+"""),
+(r"""                    guarding := (turn\catching)@
+""",r"""                    guarding := (turn\catching)@
+                    owning := (turn\owners)@
+"""),
+(r"""                guarding :@ 0
+""",r"""                guarding :@ 0
+                owning :@ 0
+"""),
+(r"""                    (turn\catching)@ := guarding
+""",r"""                    (turn\catching)@ := guarding
+                    (turn\owners)@ := owning
 """)])

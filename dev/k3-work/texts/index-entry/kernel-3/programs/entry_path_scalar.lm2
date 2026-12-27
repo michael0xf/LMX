@@ -1,0 +1,10 @@
+# entry 0 is an int, which has no fields: refused at translation
+Rec:
+    x :int 3
+    y :longlong 10
+EntryPathScalar:
+    return: int
+    run:
+        p :@Rec @Rec
+        return: p[0]\x
+end: EntryPathScalar

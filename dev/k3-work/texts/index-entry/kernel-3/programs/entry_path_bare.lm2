@@ -1,0 +1,13 @@
+# the same through a bare pointer, the index computed: 8 + 1
+Rec:
+    In:
+        x :int 8
+    x :int 3
+EntryPathBare:
+    return: int
+    run:
+        p :@ @Rec
+        i :int 0
+        x :int p[i]\x
+        return: x + 1
+end: EntryPathBare

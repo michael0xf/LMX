@@ -1,0 +1,11 @@
+# `p@\x` is the field of the Structure, 3; `p[0]\x` that of its entry 0, 8
+Rec:
+    In:
+        x :int 8
+    x :int 3
+EntryPathTwo:
+    return: int
+    run:
+        p :@Rec @Rec
+        return: p@\x * 10 + p[0]\x
+end: EntryPathTwo

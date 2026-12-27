@@ -1,0 +1,5 @@
+entry_path_two	../programs/entry_path_two.lm2	EntryPathTwo\run	38	`p@\x` is the field of the Structure, 3; `p[0]\x` that of its entry 0, 8
+entry_path_bare	../programs/entry_path_bare.lm2	EntryPathBare\run	9	the same through a bare pointer, the index computed: 8 + 1
+entry_path_scalar	../programs/entry_path_scalar.lm2	EntryPathScalar\run	refused:11 the entry that the index takes is a scalar	entry 0 is an int, which has no fields: refused at translation
+entry_path_scalar_run	../programs/entry_path_scalar_run.lm2	EntryPathScalarRun\run	abort	the same with a computed index: the words come at run
+entry_path_deep	../programs/entry_path_deep.lm2	EntryPathDeep\run	16	two steps beyond the entry, a comparison too

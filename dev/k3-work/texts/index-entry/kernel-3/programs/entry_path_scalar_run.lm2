@@ -1,0 +1,11 @@
+# the same with a computed index: the words come at run
+Rec:
+    x :int 3
+    y :longlong 10
+EntryPathScalarRun:
+    return: int
+    run:
+        p :@Rec @Rec
+        i :int 1
+        return: p[i]\x
+end: EntryPathScalarRun

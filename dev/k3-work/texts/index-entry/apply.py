@@ -7,13 +7,18 @@ def edit(f,pairs):
         if t.count(a)!=1: sys.exit('%s: %d times: %s'%(f,t.count(a),a[:120]))
         t=t.replace(a,b)
     open(D+f,'w',encoding='utf-8').write(t)
+edit('layout.lm2',[(r"""            stated_beside :int
+""",r"""            stated_beside :int
+            # 1 while the text of `p[i]` is written as the head of a path: the Structure that the entry is
+            entry_through :int
+""")])
 edit('records.lm2',[(r"""        owner_index_to_ref:
             owner :@KernelLmx
             index :size_t
             return: @
 """,r"""        # ENTRY i OF THE STRUCTURE THAT A POINTER HOLDS, `p[i]` (LMX_semantics 15.1.1: «A Structure serves as a sequence of `@` entries through ordinary length and indexing»): the slot, read from the
         # header each time, for the table of the entries moves when the Structure grows. A null pointer and an index beyond length fail here, by words
-        owner_index_to_ref_ref:
+        owner_entry_to_ref_ref:
             owner :@KernelLmx
             index :longlong
             return: @@
@@ -24,6 +29,19 @@ edit('records.lm2',[(r"""        owner_index_to_ref:
                     Platform\text\abort("an index beyond the length of the Structure that the pointer holds")
                 return: (cast: (@@) owner\storage) + (cast: (size_t) index)
             ---
+        # the Structure that entry i is, for a step beyond it, `p[i]\x`
+        owner_entry_to_ref_lmx:
+            owner :@KernelLmx
+            index :longlong
+            return: @KernelLmx
+            structured:
+                slot :@@ Records\owner_entry_to_ref_ref\entry(owner index)
+                if: slot@ = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+                    Platform\text\abort("the entry that the index takes is a scalar: it has no fields")
+                return: (cast: (@KernelLmx) slot@)
+            ---
         owner_index_to_ref:
             owner :@KernelLmx
             index :size_t
@@ -32,7 +50,9 @@ edit('records.lm2',[(r"""        owner_index_to_ref:
 edit('walk.lm2',[(r"""                    return: "Names\\structure_bytes_count_kept_to_ref_ref"
 """,r"""                    return: "Names\\structure_bytes_count_kept_to_ref_ref"
                 if: at = 32U
-                    return: "Records\\owner_index_to_ref_ref"
+                    return: "Records\\owner_entry_to_ref_ref"
+                if: at = 33U
+                    return: "Records\\owner_entry_to_ref_lmx"
 """),
 (r"""        state_base_text_to_int_cells:
 """,r"""        # `p[i]` where p is a pointer, bare (`:@`) or of a Model (`:@Body`), to a Structure of the graph: its entry i
@@ -67,6 +87,39 @@ edit('walk.lm2',[(r"""                    return: "Names\\structure_bytes_count_
                 state\wanted := kept_wanted
                 state\found := kept_found
                 return: answer
+            # 1 where the node is `p[i]` and what is known when the program is translated, the Structure of p and a written i, says that the entry is no Structure or that there is none
+            scalar:
+                arena :@KernelArena state\arena
+                if: Walk\state_slot_to_int_entry\indexed(state slot) = 0
+                    return: 0
+                index :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\storage)
+                digits :@KernelLmx Names\arena_slot\lookup(arena index)
+                if: Printer\arena_place\field(arena index) != Printer\field\literal || digits = 0 || length(digits) = 0U || length(digits) > 9U
+                    return: 0
+                number :size_t 0U
+                at :size_t 0U
+                while: at < length(digits)
+                    digit :char (cast: (@char) digits\storage)[at]
+                    if: digit < '0' || digit > '9'
+                        return: 0
+                    number := number * 10U + (cast: (size_t) (digit - '0'))
+                    at := at + 1U
+                label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                kept_wanted :@KernelLmx state\wanted
+                kept_found :@KernelLmx state\found
+                model :@KernelLmx 0
+                state\wanted := Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) length(label) - 1U)
+                state\found := 0
+                if: state\wanted != 0 && Walk\state_to_int\find(state) = 1 && state\found != 0
+                    model := Walk\state_model_to_ref_lmx\of_type(state state\found 0)
+                state\wanted := kept_wanted
+                state\found := kept_found
+                if: model = 0
+                    return: 0
+                if: number >= length(model)
+                    return: 1
+                stands :int Printer\arena_place\field(arena (cast: (@@) model\storage) + number)
+                return: (cast: (int) (stands = Printer\field\record || stands = Printer\field\declaration))
             # 1 where the node is `p[i]@`, what the entry aims at
             value:
                 arena :@KernelArena state\arena
@@ -106,7 +159,10 @@ edit('walk.lm2',[(r"""                    return: "Names\\structure_bytes_count_
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 label :@KernelLmx Names\arena_slot\lookup(arena slot)
-                entered :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref_ref" "entry")
+                entered :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Records" "owner_entry_to_ref_ref" "entry")
+                if: state\entry_through != 0
+                    entered := Walk\state_text_text_text_to_ref_lmx\library(state "Records" "owner_entry_to_ref_lmx" "structured")
+                state\entry_through := 0
                 if: entered = 0 || label = 0
                     return: Walk\state_form_to_int\note(state "an entry of a Structure by its number without the kernel's reader" 0)
                 kept_to :@KernelLmx state\callee
@@ -646,7 +702,41 @@ edit('walk.lm2',[(r"""                    return: "Names\\structure_bytes_count_
                         return: Walk\state_form_to_int\note(state "nothing states the TYPE of the value that an entry of a Structure holds: take it into a declared place first" 0)
                     state\stated_beside := (cast: (int) (Walk\state_holder_to_ref_lmx_stated\type(state (cast: (@KernelLmx) slot)) != 0))
                     return: Walk\state_holder_type_text_to_int_stated\written(state holder entry_as text)
-""")])
+"""),
+(r"""                at :size_t 0U
+                while: at < length(holder)
+                    if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                        return: 0
+                    at := at + 1U
+                # exactly where the walk has refused it before""",r"""                # `p[i]\x`: the entry is the head, and what it holds is found out while running
+                headed :int Walk\state_slot_to_int_entry\indexed(state operands)
+                at :size_t 0U
+                if: headed != 0
+                    at := 1U
+                while: at < length(holder)
+                    if: Printer\arena_place\field(arena operands + at) != Printer\field\atom
+                        return: 0
+                    at := at + 1U
+                if: headed != 0
+                    return: 1
+                # exactly where the walk has refused it before"""),
+(r"""                if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
+                    return: 2
+                headed :int Walk\state_slot_text_to_int\node(state operands text)
+""",r"""                if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
+                    return: 2
+                headed :int 0
+                if: Walk\state_slot_to_int_entry\indexed(state operands) != 0
+                    state\entry_through := 1
+                    headed := Walk\state_slot_text_to_int_entry\slot_of(state operands text)
+                else:
+                    headed := Walk\state_slot_text_to_int\node(state operands text)
+"""),
+(r"""                    state\pathtype := Types\arena_to_ref_lmx\lmx_pointer(arena)
+                    stated_here :@KernelLmx""",r"""                    if: Walk\state_slot_to_int_entry\scalar(state operands) != 0
+                        return: Walk\state_rule_to_int\refuse(state "the entry that the index takes is a scalar: it has no fields")
+                    state\pathtype := Types\arena_to_ref_lmx\lmx_pointer(arena)
+                    stated_here :@KernelLmx""")])
 edit('interpreter.lm2',[(r"""                if: kind = 0 && more = 0U && Records\value\type_of(record) = Types\arena_to_ref_lmx\lmx_pointer(arena)
 """,r"""                if: kind = 0 && more = 0U && (Records\value\type_of(record) = Types\arena_to_ref_lmx\lmx_pointer(arena) || Interpreter\state_type_to_int_entry\aimed(state Records\value\type_of(record)) != 0)
 """),
@@ -675,14 +765,32 @@ edit('interpreter.lm2',[(r"""                if: kind = 0 && more = 0U && Record
                 sign :@KernelLmx Operations\list_name_to_ref_lmx\sign(state\list Names\arena_slot\lookup(arena slot))
                 if: sign = 0 || Printer\arena_name_word\equals(arena sign "@") = 0
                     return: 0
-                under :@@ (cast: (@@) holder\storage)
-                label :@KernelLmx Names\arena_slot\lookup(arena under)
-                if: Printer\arena_place\field(arena under) != Printer\field\square || label = 0 || Printer\arena_name\composite(arena label) != 0 || length(label) < 2U
+                return: Interpreter\state_slot_to_int_entry\indexed(state (cast: (@@) holder\storage))
+            # 1 where the node is `p[i]` of such a place
+            indexed:
+                arena :@KernelArena state\arena
+                label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: Printer\arena_place\field(arena slot) != Printer\field\square || label = 0 || Printer\arena_name\composite(arena label) != 0 || length(label) < 2U
                     return: 0
                 found :@@ Interpreter\state_name_to_ref_ref\visible(state Names\arena_bytes_count\intern(arena (cast: (@char) label\storage) length(label) - 1U))
                 if: found = 0 || found@ = 0
                     return: 0
                 return: Interpreter\state_type_to_int_entry\aimed(state Records\value\type_of((cast: (@byte) found@)))
+            # the Structure that the entry of `p[i]` is, into state stepped_to
+            stepped:
+                arena :@KernelArena state\arena
+                into :int Interpreter\state_slot_to_int\element(state slot)
+                if: into != Interpreter\flows\next
+                    return: into
+                entry :@byte (cast: (@byte) ((cast: (@@) state\target))[0])
+                if: entry = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
+                if: Arena\arena_address\held_value(arena entry) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                if: Records\value\type_of(entry) != Types\arena_to_ref_lmx\structure(arena)
+                    return: Interpreter\state_rule_to_int\refuse(state "the entry that the index takes is a scalar: it has no fields")
+                state\stepped_to := (cast: (@KernelLmx) entry)
+                return: Interpreter\flows\next
         ---
         # whether a place of this TYPE points to a Structure of the graph, so that `p[i]` is its entry i (LMX_semantics 15.1.1): a bare `@`, or a pointer to a Structure that is no record of the kernel
         state_type_to_int_entry:
@@ -740,4 +848,25 @@ edit('interpreter.lm2',[(r"""                if: kind = 0 && more = 0U && Record
                     state\aimed_type := 0
                     return: Interpreter\flows\next
                 return: Interpreter\state_slot_to_int\aimed_at_by(state (cast: (@@) holder\storage))
-            # the place that the pointer points at""")])
+            # the place that the pointer points at"""),
+(r"""                    # `xs :@[]Model`: the pointer to the Array is read as the Array is, by the path of its elements
+""",r"""                    # `p[i]\x`: the entry of the Structure that p points to, and a step into it
+                    if: Interpreter\state_type_to_int_entry\aimed(state Records\value\type_of((cast: (@byte) found@))) != 0
+                        into :int Interpreter\state_slot_to_int_entry\stepped(state steps)
+                        if: into != Interpreter\flows\next
+                            return: into
+                        return: -1
+                    # `xs :@[]Model`: the pointer to the Array is read as the Array is, by the path of its elements
+"""),
+(r"""                # the computed step has been done: the names behind it are those of what it points at
+                if: state\stepped_to != 0
+                    from_step :@KernelLmx state\stepped_to
+""",r"""                # `p[i]\x` of a pointer to a Structure goes from its entry i
+                if: state\stepped_to = 0 && Interpreter\state_slot_to_int_entry\indexed(state steps) != 0
+                    into :int Interpreter\state_slot_to_int_entry\stepped(state steps)
+                    if: into != Interpreter\flows\next
+                        return: into
+                # the computed step has been done: the names behind it are those of what it points at
+                if: state\stepped_to != 0
+                    from_step :@KernelLmx state\stepped_to
+""")])

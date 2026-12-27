@@ -1,0 +1,10 @@
+# depth_no_input (examples, 228)
+Plain:
+    x :int 0
+    return: int
+    id:
+        return: x
+Probe:
+    return: int
+    run:
+        return: .(2) Plain\id(1)

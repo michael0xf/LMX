@@ -1,0 +1,34 @@
+# depth_statement_letter (examples, 228)
+Note:
+    x :int 0
+    depth :int 0
+    seen :int 0
+    put:
+        Note\seen := x * 10 + depth
+Probe:
+    return: int
+    run:
+        .(3) Note\put(5)
+        return: Note\seen
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

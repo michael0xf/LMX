@@ -24,3 +24,15 @@ lmx_operand_neg_letter	../programs/lmx_operand_neg_letter.lm2	-	251	-x is -S (th
 lmx_operand_declarations	../programs/lmx_operand_declarations.lm2	Probe\run	refused:11 a named block that has no value	a block of declarations has no value
 lmx_operand_unproven	../programs/lmx_operand_unproven.lm2	Probe\run	refused:15 The TYPE `lmx` (a link) in this operation is not written yet	the target is not proven: the translator refuses, naming the step
 lmx_operand_unproven_letter	../programs/lmx_operand_unproven_letter.lm2	-	8	the target is not proven: the translator refuses, naming the step (the interpreter, by a letter)
+depth_operand	../programs/depth_operand.lm2	Probe\run	33	`1 + .(2) Scale\by(3)` is `1 + Scale\by(3, depth := 2)`
+depth_operand_letter	../programs/depth_operand_letter.lm2	-	33	`1 + .(2) Scale\by(3)` is `1 + Scale\by(3, depth := 2)` (the interpreter, by a letter)
+depth_statement	../programs/depth_statement.lm2	Probe\run	53	a statement with a depth
+depth_statement_letter	../programs/depth_statement_letter.lm2	-	53	a statement with a depth (the interpreter, by a letter)
+depth_once	../programs/depth_once.lm2	Probe\run	141	the depth is obtained once
+depth_once_letter	../programs/depth_once_letter.lm2	-	141	the depth is obtained once (the interpreter, by a letter)
+depth_own_name	../programs/depth_own_name.lm2	Probe\run	186	a caller's own `depth` does not reach the method; without the modifier the default
+depth_own_name_letter	../programs/depth_own_name_letter.lm2	-	186	a caller's own `depth` does not reach the method; without the modifier the default (the interpreter, by a letter)
+depth_unused	../programs/depth_unused.lm2	Probe\run	42	an unused branch obtains nothing
+depth_unused_letter	../programs/depth_unused_letter.lm2	-	42	an unused branch obtains nothing (the interpreter, by a letter)
+depth_no_input	../programs/depth_no_input.lm2	Probe\run	refused:11 the call names an input the method does not have	a method with no input `depth`
+depth_no_input_letter	../programs/depth_no_input_letter.lm2	-	126	a method with no input `depth` (the interpreter, by a letter)

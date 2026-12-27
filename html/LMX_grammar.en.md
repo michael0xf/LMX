@@ -1202,7 +1202,7 @@ Structured:
     value :int other
 ```
 
-In `Plain\int\value` the value is known. The field `value` stores the pair `{int 5}`. In `Structured\int\value` we have the name `other` in place of a number. Until that name is resolved, the entire form `value :int other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
+In `Plain\value` the value is known. The field `value` stores the pair `{int 5}`. In `Structured\value` we have the name `other` in place of a number. Until that name is resolved, the entire form `value :int other` is kept. A reader thus finds either a [typed value](LMX_semantics.en.md#type-reference-layout) or a form still to be evaluated.
 
 The tree keeps field order, nesting, heads, comments and Mix marks. Indentation, fences and separators guide its construction. When writing the tree back, `sys.toLmx` applies standard formatting.
 

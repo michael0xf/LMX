@@ -2504,3 +2504,28 @@ the refusal is added, and one row that the two readings answer differently: `Rec
   Structure: the entry), and the machine's step where the target is a dense C value (a scalar, a pointer, a record
   of the layout). The walk tells the two by the predicate `p\x` already uses. Condition: the kernel's C byte-equal
   by two tools, before and after the form.
+
+**Section 65, `cast:` over an entry and over a found value (27 Dec, night; mac-opus, for index-entry in 226; D,
+mine; read, nothing run).** His case: `Body: x :int 3, n :int 4`, `b :@Body @Body`; he took `x :int b[1]` for 4
+(«the place names the TYPE and the value of the record is read») and asked what `(cast: (int) b[1])` gives; he
+proposed that a numeric `cast:` read the record's value, and a pointer `cast:` take the record's address.
+Ruled: one rule — `cast:` converts the VALUE of its operand and never removes a pointer level; what the operand is
+decides, not the TYPE asked.
+- `b[1]` is an address, of the known TYPE `@`, in every position (section 48; the author, 25 Dec, «да», and
+  1 Dec «Перегружать смысл присваивания не будем»; :2033 «Pointer levels are not removed merely to fit an argument
+  type»). So his premise is not the rule: `x :int b[1]` is an address offered to an int place, refused by the
+  ordinary words of admission (no route from `@` to int in the actor's table); the value is `x :int b[1]@`, 4.
+  The library writes it so: `at :int indices[i]@` beside `values :@ groups[group]`.
+- `(cast: (int) b[1])` and `(cast: (size_t) b[1])` are the machine cast of the address (L2 spec :940 «a machine
+  cast, not a checked L3 conversion or proof of range»): the address as a number, as the kernel does itself
+  (address_table.lm2 :20, `(cast: (size_t) met[i]) >> 3U`). The value: `(cast: (int) b[1]@)`, 4; a double 3.5
+  gives 3. `(cast: (@int) b[1])` retypes the address, as now.
+- A value found while running (`doc\Row\n` by name; `p[i]@` through a bare `:@`): his point 1 taken. A numeric
+  `cast:` names the TYPE of its result and does not require the field to have it: the value is read in its own
+  TYPE, found once with the field, and machine-cast; the conversion for the pair is kept at the find. It is the
+  machine cast, not a route of the actor's table (a `cast:` is not an admission). Both roads 7.
+- A `cast:` to a pointer TYPE over a by-name step converts the field's VALUE (an address held in the field,
+  retyped); the address of the record is written `@(doc\Row\n)`. His point 2 holds for an entry only.
+- A `cast:` states the TYPE of its result, so `(cast: (int) item\n) + 1` is ordinary arithmetic above it: the
+  program's second way out of the exact-match refusal; the refusal's words may name it beside «declare a place».
+Rows: the six writings above for `@Body` and for a bare `:@`; `x :int b[1]` refused; both roads the same.

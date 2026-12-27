@@ -1,0 +1,14 @@
+# a text into an entry through `:@ElRec`
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElModelText:
+    return: int
+    run:
+        p :@ElRec @ElRec
+        p[0] := "xy"
+        return: 1
+end: ElModelText

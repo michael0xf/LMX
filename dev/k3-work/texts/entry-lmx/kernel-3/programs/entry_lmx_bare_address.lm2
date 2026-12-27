@@ -1,0 +1,15 @@
+# the address of a Structure into an entry through `:@`: it stands there
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElBareAddress:
+    return: int
+    run:
+        p :@ @ElRec
+        p[1] := @ElNew
+        q :@ElNew p[1]
+        return: q\x + 1
+end: ElBareAddress

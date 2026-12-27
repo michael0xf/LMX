@@ -1,0 +1,14 @@
+# a text into an entry through `:lmx`
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkText:
+    return: int
+    run:
+        p :lmx @ElRec
+        p[0] := "xy"
+        return: 1
+end: ElLinkText

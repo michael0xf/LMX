@@ -1,0 +1,15 @@
+# the address of a declared Array through `:@`: stored
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElBareArray:
+    return: int
+    run:
+        t :[]char "abc"
+        p :@ @ElRec
+        p[1] := @t
+        return: (cast: (int) (p[1] = @t)) + 6
+end: ElBareArray

@@ -1,0 +1,14 @@
+# a number into an entry through `:lmx`
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkNumber:
+    return: int
+    run:
+        p :lmx @ElRec
+        p[0] := 7
+        return: 1
+end: ElLinkNumber

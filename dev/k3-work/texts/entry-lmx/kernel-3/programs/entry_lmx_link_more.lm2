@@ -1,0 +1,14 @@
+# `++p[1]` moves no address in the graph
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkMore:
+    return: int
+    run:
+        p :@ @ElRec
+        ++p[1]
+        return: 1
+end: ElLinkMore

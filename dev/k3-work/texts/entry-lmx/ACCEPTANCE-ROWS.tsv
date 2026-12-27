@@ -1,0 +1,16 @@
+entry_lmx_link_number	../programs/entry_lmx_link_number.lm2	ElLinkNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:lmx`
+entry_lmx_link_text	../programs/entry_lmx_link_text.lm2	ElLinkText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:lmx`
+entry_lmx_link_address	../programs/entry_lmx_link_address.lm2	ElLinkAddress\run	9	the address of a Structure into an entry through `:lmx`: it stands there
+entry_lmx_link_array	../programs/entry_lmx_link_array.lm2	ElLinkArray\run	7	the address of a declared Array through `:lmx`: stored
+entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@`
+entry_lmx_bare_text	../programs/entry_lmx_bare_text.lm2	ElBareText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:@`
+entry_lmx_bare_address	../programs/entry_lmx_bare_address.lm2	ElBareAddress\run	9	the address of a Structure into an entry through `:@`: it stands there
+entry_lmx_bare_array	../programs/entry_lmx_bare_array.lm2	ElBareArray\run	7	the address of a declared Array through `:@`: stored
+entry_lmx_model_number	../programs/entry_lmx_model_number.lm2	ElModelNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@ElRec`
+entry_lmx_model_text	../programs/entry_lmx_model_text.lm2	ElModelText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:@ElRec`
+entry_lmx_model_address	../programs/entry_lmx_model_address.lm2	ElModelAddress\run	9	the address of a Structure into an entry through `:@ElRec`: it stands there
+entry_lmx_model_array	../programs/entry_lmx_model_array.lm2	ElModelArray\run	7	the address of a declared Array through `:@ElRec`: stored
+entry_lmx_link_past	../programs/entry_lmx_link_past.lm2	ElLinkPast\run	abort	an index equal to the length through `:lmx` stops by words
+entry_lmx_link_step	../programs/entry_lmx_link_step.lm2	ElLinkStep\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`p[0] += 1` moves no address in the graph
+entry_lmx_group_number	../programs/entry_lmx_group_number.lm2	ElGroupNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the group form asks it too
+entry_lmx_link_more	../programs/entry_lmx_link_more.lm2	ElLinkMore\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`++p[1]` moves no address in the graph

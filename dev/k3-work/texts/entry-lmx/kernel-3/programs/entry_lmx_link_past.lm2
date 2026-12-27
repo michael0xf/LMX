@@ -1,0 +1,15 @@
+# an index equal to the length through `:lmx` stops by words
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkPast:
+    return: int
+    run:
+        p :lmx @ElRec
+        i :int 2
+        p[i] := @ElNew
+        return: 1
+end: ElLinkPast

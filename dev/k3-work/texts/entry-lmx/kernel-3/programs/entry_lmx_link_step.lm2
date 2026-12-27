@@ -1,0 +1,14 @@
+# `p[0] += 1` moves no address in the graph
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkStep:
+    return: int
+    run:
+        p :@ @ElRec
+        p[1] += 1
+        return: 1
+end: ElLinkStep

@@ -50,6 +50,7 @@ static int cmd_check_link(int src, const char *a, int dst, const char *b, int fl
 #define linkat cmd_check_link
 HEADER
 cp "$port/port_operations.h" "$work/shim/native_operations.h"
+mkdir -p "$work/ports" && cp "$port/../ports/rename_exclusive.h" "$work/ports/"
 "${CC:-tcc}" $CFLAGS -I"$work/shim" -o "$work/bin/lmx" "$work/bin/lmx.c" $LIBS
 (
     cd "$work/run"

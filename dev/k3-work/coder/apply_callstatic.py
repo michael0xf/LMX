@@ -133,7 +133,21 @@ GROUPS = '''        # THE CALL OF A WRITTEN TARGET: `call(@C)`, `call(args := @A
             return: int
             own_word:
                 found :@KernelLmx Walk\\state_name_to_ref_lmx\\structure(state name)
-                return: (cast: (int) (found = 0 || found = holder))
+                if: found = 0 || found = holder
+                    return: 1
+                # another statement `call(...)` of the program is found by this name too: its cells are `@`, `code :=`, `args :=` or a name, which no method named call holds
+                arena :@KernelArena state\\arena
+                if: length(found) = 0U || length(found) > 2U
+                    return: 0
+                cells :@@ (cast: (@@) found\\storage)
+                at :size_t 0U
+                while: at < length(found)
+                    field :int Printer\\arena_place\\field(arena cells + at)
+                    head :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: field != Printer\\field\\atom && (field != Printer\\field\\frame || head = 0 || (Printer\\arena_name_word\\equals(arena head "@") = 0 && Printer\\arena_name_word\\equals(arena head ":=") = 0))
+                        return: 0
+                    at := at + 1U
+                return: 1
         ---
         # the written path of an address: `@A`, `@(A\\B)`, `@A\\B`
         state_slot_text_to_int_path:
@@ -214,3 +228,19 @@ sub('''                arena :@KernelArena state\\arena
 
 p.write_bytes(s.replace('\n', '\r\n' if b'\r\n' in b else '\n').encode('utf-8'))
 print('applied callstatic')
+# the rows
+HERE = pathlib.Path(__file__).resolve().parent
+rows = [r for r in (HERE / 'callstatic-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
+for r in rows:
+    f = r.split('\t')[1]
+    (tree / 'lmx-dev/kernel-3/tests').mkdir(parents=True, exist_ok=True)
+    (tree / 'lmx-dev/kernel-3/tests' / f).write_bytes((HERE / 'kernel-3/tests' / f).read_bytes().replace(b'\r\n', b'\n'))
+q = tree / 'tools/lmx_dev/acceptance_cases.tsv'
+if q.exists():
+    b = q.read_bytes()
+    nl = '\r\n' if b'\r\n' in b else '\n'
+    lines = b.decode('utf-8').replace('\r\n', '\n').rstrip('\n').split('\n')
+    have = {line.split('\t')[0] for line in lines}
+    lines += [r for r in rows if r.split('\t')[0] not in have]
+    q.write_bytes((nl.join(lines) + nl).encode('utf-8'))
+print('callstatic rows written')

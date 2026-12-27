@@ -1,0 +1,2 @@
+call_written	call_written.lm2	CallWritten\run	0	call of a written target by value, named, supplied and as a statement, by the translator
+call_translate	call_translate.lm2	CallTranslate\run	0	call of a written target under sys.translate, value and statement

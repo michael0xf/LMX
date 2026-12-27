@@ -1,2 +1,4 @@
 lexical_parent_moved	../programs/lexical_parent_moved.lm2	Probe\run	1	parent(@(A\Item)) after sys.changeParent, with no layout imported
 lexical_parent_kept	../programs/lexical_parent_kept.lm2	Probe\run	0	the same, the other sentence of the book
+lexical_parent_step	../programs/lexical_parent_step.lm2	Probe\run	2	parent(step) of an input that holds a Structure, with no layout imported
+lexical_parent_step_one	../programs/lexical_parent_step_one.lm2	Probe\run	1	the same, one call

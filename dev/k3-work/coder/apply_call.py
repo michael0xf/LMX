@@ -113,6 +113,7 @@ table = HERE / 'call-rows.tsv'
 rows = [r for r in table.read_text(encoding='utf-8').splitlines() if r]
 for r in rows:
     f = r.split('\t')[1]
+    (tree / 'lmx-dev/kernel-3/tests').mkdir(parents=True, exist_ok=True)
     (tree / 'lmx-dev/kernel-3/tests' / f).write_bytes((HERE / 'kernel-3/tests' / f).read_bytes().replace(b'\r\n', b'\n'))
 q = tree / 'tools/lmx_dev/acceptance_cases.tsv'
 b = q.read_bytes()

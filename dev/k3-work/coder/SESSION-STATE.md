@@ -229,3 +229,12 @@ opus: interpreter refused a POINTER to an Array (arrayed follows the pointer). D
 
 ## 27 December, 13:09
 Delta now also skips an input of an automatic TYPE (`value :T`, is_type); ptrgen.sh takes decnumber from join227; running all 260 rows (b031c57qd). Then k3_share and one hash to opus.
+
+## 27 December, 13:39
+227 delta accepted (a1eabd0ad), whole 227 table running at opus's. 228: g228gen.sh over WSL /tmp/k3-tree-opus-j227a with apply_call, apply_callstatic (+row call_written), apply_parent (+2 rows), apply_post (+row post_node), running (bixaw7g6l). After: share; then re-base on opus's 227 commit; then `call(p)` of a pointer target; lexical parent `A\Item` as an actual (finder GROUPS-228.md section 14: s2360 done by apply_parent, s1242 step still).
+
+## 27 December, 14:04
+228 build over j227a: 6/7 first; call_written failed because another `call(...)` statement was found as a Structure named call (own_word now accepts a frame whose cells are @ / := / name). Rows extended: call(p), s1242 05a/05b (parent fix covers them), call_translate (sys.translate, run by the built tool after). Found, pre-existing: `bare()` of a root method with no result from a group is refused "a method reached through a path". Then share and report to opus.
+
+## 27 December, 14:12
+Base now WSL /tmp/k3-tree-opus-j227b (0d2f0eff4). Build bobqc7gfj: three 228 shares (call+callstatic / parent / post) with rows. Share each as soon as green. Then probe prg/cf_18 (book 7.2.2 example, expect 12), cf_19 (call(code) of an input pointer with no signature).

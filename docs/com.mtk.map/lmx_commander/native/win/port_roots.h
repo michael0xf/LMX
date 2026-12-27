@@ -3,6 +3,9 @@
 
 /* TinyCC has no knownfolders.h. Resolve the two Shell/COM calls at run
  * time so the Windows port keeps its existing import libraries. */
+#ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
+#define LOAD_LIBRARY_SEARCH_SYSTEM32 0x00000800 /* absent from TinyCC's headers */
+#endif
 typedef HRESULT (WINAPI *NrKnownFolder)(const GUID *,DWORD,HANDLE,WCHAR **);
 typedef void (WINAPI *NrFreeFolder)(void *);
 

@@ -268,3 +268,6 @@ Fifth share, piece for mac: apply_rowcall.py (calls.lm2: Calls\arena_formals_cou
 
 ## 27 December, 17:19
 Asked opus: runtime conversion of a given value to the input's TYPE exists only in the interpreter (state-bound): A1 exact TYPE only, refused otherwise (advised), or A2 move conversions out. Waiting. call(code) without actuals needs no conversion but needs the call's result TYPE from its context at translation.
+
+## 27 December, 17:20
+opus: A1 now for compiled call(code)/code() (same TYPE or pointer to Structure as `modeled`, else words «the conversion table has no route … at a call by a record» with both TYPEs). Letters (mac's): same TYPE by the pieces without interpreter; other TYPE: translator converts at the actual as a direct call, else keep the interpreter; never a refusal in place of an answer (told mac). A2 for 229, its own share, rows of all numbers: conversions into a module without state (a conversion is a route of the actor's table: one place everybody asks).

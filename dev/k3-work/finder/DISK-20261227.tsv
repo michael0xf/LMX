@@ -1,0 +1,1646 @@
+path	where	size_bytes	last_written	owner	in_use
+/tmp/k3-223-tool	WSL	13103104	2026-12-26 21:55	unknown (no agent in name)	not in use
+/tmp/k3-acc31-launch.log	WSL	0	2026-12-21 19:11	unknown (no agent in name)	not in use
+/tmp/k3-acc31-out	WSL	98304	2026-12-21 19:12	unknown (no agent in name)	not in use
+/tmp/k3-acc32-out	WSL	98304	2026-12-21 19:31	unknown (no agent in name)	not in use
+/tmp/k3-ai-breaks.room.out	WSL	4096	2026-12-24 23:07	unknown (no agent in name)	not in use
+/tmp/k3-ai-control.room.out	WSL	4096	2026-12-24 22:52	unknown (no agent in name)	not in use
+/tmp/k3-ai-debug.room.out	WSL	4096	2026-12-24 22:53	unknown (no agent in name)	not in use
+/tmp/k3-ai-main-run.room.out	WSL	4096	2026-12-24 22:25	unknown (no agent in name)	not in use
+/tmp/k3-ai-main.room.out	WSL	4096	2026-12-24 22:20	unknown (no agent in name)	not in use
+/tmp/k3-ai-probe.room.out	WSL	4096	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-ai-probecases.room.out	WSL	4096	2026-12-24 22:56	unknown (no agent in name)	not in use
+/tmp/k3-ai-probecases2.room.out	WSL	4096	2026-12-24 22:59	unknown (no agent in name)	not in use
+/tmp/k3-ai-probecases3.room.out	WSL	4096	2026-12-24 23:01	unknown (no agent in name)	not in use
+/tmp/k3-ai-run1.room.out	WSL	4096	2026-12-24 23:06	unknown (no agent in name)	not in use
+/tmp/k3-alias-run.room.out	WSL	4096	2026-12-24 23:50	unknown (no agent in name)	not in use
+/tmp/k3-alias-run2.room.out	WSL	4096	2026-12-24 23:56	unknown (no agent in name)	not in use
+/tmp/k3-base214.room.out	WSL	4096	2026-12-25 12:23	unknown (no agent in name)	not in use
+/tmp/k3-bell	WSL	11239424	2026-12-23 21:50	unknown (no agent in name)	not in use
+/tmp/k3-bell-run	WSL	16666624	2026-12-23 21:54	unknown (no agent in name)	not in use
+/tmp/k3-bell-tool1	WSL	4640768	2026-12-23 21:50	unknown (no agent in name)	not in use
+/tmp/k3-bigint-catch	WSL	262144	2026-12-27 06:42	unknown (no agent in name)	not in use
+/tmp/k3-bigint-count	WSL	757760	2026-12-27 06:08	unknown (no agent in name)	not in use
+/tmp/k3-bigint-gdb	WSL	33812480	2026-12-27 06:00	unknown (no agent in name)	not in use
+/tmp/k3-bigint-gdb.run.out	WSL	4096	2026-12-27 06:00	unknown (no agent in name)	not in use
+/tmp/k3-bigint-gdb2.run.out	WSL	4096	2026-12-27 06:02	unknown (no agent in name)	not in use
+/tmp/k3-bigint-len	WSL	221184	2026-12-27 06:25	unknown (no agent in name)	not in use
+/tmp/k3-bigint-matrix	WSL	4943872	2026-12-27 05:14	unknown (no agent in name)	not in use
+/tmp/k3-bigint-matrix.run.out	WSL	4096	2026-12-27 05:29	unknown (no agent in name)	not in use
+/tmp/k3-bigint-msan	WSL	135168	2026-12-27 04:45	unknown (no agent in name)	not in use
+/tmp/k3-bigint-msan.run.out	WSL	4096	2026-12-27 04:57	unknown (no agent in name)	not in use
+/tmp/k3-bigint-probe	WSL	27947008	2026-12-27 05:51	unknown (no agent in name)	not in use
+/tmp/k3-bigint-probe.run.out	WSL	4096	2026-12-27 05:42	unknown (no agent in name)	not in use
+/tmp/k3-bigint-probe2.run.out	WSL	4096	2026-12-27 05:56	unknown (no agent in name)	not in use
+/tmp/k3-bisect-mend-1505	WSL	75825152	2026-12-23 15:07	unknown (no agent in name)	not in use
+/tmp/k3-calls.30orYg	WSL	9261056	2026-12-24 00:16	unknown (no agent in name)	not in use
+/tmp/k3-calls.9BpWVl	WSL	8032256	2026-12-23 20:42	unknown (no agent in name)	not in use
+/tmp/k3-calls.CT4E8O	WSL	13008896	2026-12-25 21:51	unknown (no agent in name)	not in use
+/tmp/k3-calls.LYAC1f	WSL	9261056	2026-12-24 00:14	unknown (no agent in name)	not in use
+/tmp/k3-calls.S8Vl0X	WSL	7966720	2026-12-23 20:42	unknown (no agent in name)	not in use
+/tmp/k3-calls.pWmmGN	WSL	8032256	2026-12-23 20:27	unknown (no agent in name)	not in use
+/tmp/k3-calls.tO7c9m	WSL	7966720	2026-12-23 20:27	unknown (no agent in name)	not in use
+/tmp/k3-casefield-prepare	WSL	2453504	2026-12-26 19:36	unknown (no agent in name)	not in use
+/tmp/k3-casefield-prepare.lmx	WSL	36864	2026-12-26 19:36	unknown (no agent in name)	not in use
+/tmp/k3-cast	WSL	16384	2026-12-27 02:06	unknown (no agent in name)	not in use
+/tmp/k3-cast-acc	WSL	389013504	2026-12-27 03:52	unknown (no agent in name)	not in use
+/tmp/k3-cast-t2	WSL	2357112832	2026-12-26 22:18	unknown (no agent in name)	not in use
+/tmp/k3-cast-t2-out	WSL	49680384	2026-12-26 22:18	unknown (no agent in name)	not in use
+/tmp/k3-catch15.run.out	WSL	4096	2026-12-27 06:42	unknown (no agent in name)	not in use
+/tmp/k3-clash-out.txt	WSL	4096	2026-12-26 19:36	unknown (no agent in name)	not in use
+/tmp/k3-classA3	WSL	8192	2026-12-27 06:24	unknown (no agent in name)	not in use
+/tmp/k3-classA3.run.out	WSL	0	2026-12-27 06:21	unknown (no agent in name)	not in use
+/tmp/k3-closure-diff.tsv	WSL	4096	2026-12-26 19:45	unknown (no agent in name)	not in use
+/tmp/k3-cmp	WSL	49152	2026-12-24 20:49	unknown (no agent in name)	not in use
+/tmp/k3-coder-228	WSL	370073600	2026-12-27 14:38	coder	not in use
+/tmp/k3-coder-acc311	WSL	745631744	2026-12-26 20:22	coder	not in use
+/tmp/k3-coder-agb	WSL	107544576	2026-12-27 15:56	coder	not in use
+/tmp/k3-coder-agc	WSL	58785792	2026-12-27 16:00	coder	not in use
+/tmp/k3-coder-astra.2Hx9Po	WSL	4096	2026-12-26 02:40	coder	not in use
+/tmp/k3-coder-astra.78ySnq	WSL	4096	2026-12-26 02:40	coder	not in use
+/tmp/k3-coder-astra.lpEBHx	WSL	4096	2026-12-26 02:40	coder	not in use
+/tmp/k3-coder-astra.ymVWew	WSL	4096	2026-12-26 02:39	coder	not in use
+/tmp/k3-coder-awk-test	WSL	749568	2026-12-27 02:52	coder	not in use
+/tmp/k3-coder-b226	WSL	253493248	2026-12-27 03:37	coder	not in use
+/tmp/k3-coder-b226.out	WSL	4096	2026-12-27 03:40	coder	not in use
+/tmp/k3-coder-b45	WSL	3747840	2026-12-26 23:24	coder	not in use
+/tmp/k3-coder-baseprobe-haiku	WSL	14766080	2026-12-25 02:06	coder	not in use
+/tmp/k3-coder-bs203-haiku	WSL	16707584	2026-12-24 23:15	coder	not in use
+/tmp/k3-coder-census-check	WSL	386555904	2026-12-27 02:09	coder	not in use
+/tmp/k3-coder-census-check2	WSL	67678208	2026-12-27 04:02	coder	not in use
+/tmp/k3-coder-census-check2.out	WSL	4096	2026-12-27 04:02	coder	not in use
+/tmp/k3-coder-clashtest	WSL	20480	2026-12-26 19:25	coder	not in use
+/tmp/k3-coder-clean	WSL	2432454656	2026-12-27 03:00	coder	not in use
+/tmp/k3-coder-clean3	WSL	2447011840	2026-12-27 10:03	coder	not in use
+/tmp/k3-coder-cond-base	WSL	22306816	2026-12-27 10:42	coder	not in use
+/tmp/k3-coder-cond-base.log	WSL	4096	2026-12-27 10:42	coder	not in use
+/tmp/k3-coder-ct-test	WSL	40960	2026-12-27 02:49	coder	not in use
+/tmp/k3-coder-daily.dB4hi7	WSL	1657397248	2026-12-24 21:49	coder	not in use
+/tmp/k3-coder-dc	WSL	11767808	2026-12-26 19:28	coder	not in use
+/tmp/k3-coder-dec	WSL	76021760	2026-12-27 06:00	coder	not in use
+/tmp/k3-coder-dec-test	WSL	28672	2026-12-27 05:50	coder	not in use
+/tmp/k3-coder-dump-call	WSL	75534336	2026-12-27 05:17	coder	not in use
+/tmp/k3-coder-exp3	WSL	405504	2026-12-27 08:20	coder	not in use
+/tmp/k3-coder-f225-judge	WSL	13291520	2026-12-26 18:32	coder	not in use
+/tmp/k3-coder-f225-judge4	WSL	15818752	2026-12-26 18:59	coder	not in use
+/tmp/k3-coder-f225-sig	WSL	47386624	2026-12-26 18:19	coder	not in use
+/tmp/k3-coder-f225-sig3	WSL	38281216	2026-12-26 18:33	coder	not in use
+/tmp/k3-coder-f225-sig4	WSL	47390720	2026-12-26 19:01	coder	not in use
+/tmp/k3-coder-f225-sqlite	WSL	24600576	2026-12-26 16:57	coder	not in use
+/tmp/k3-coder-f225-sqlite-gcc	WSL	24600576	2026-12-26 17:05	coder	not in use
+/tmp/k3-coder-fam204-haiku	WSL	1787162624	2026-12-25 01:08	coder	not in use
+/tmp/k3-coder-fast-base214	WSL	40747008	2026-12-25 12:17	coder	not in use
+/tmp/k3-coder-fast-base215	WSL	41201664	2026-12-25 13:19	coder	not in use
+/tmp/k3-coder-fast-base73681	WSL	4452352	2026-12-23 18:20	coder	not in use
+/tmp/k3-coder-fast-base88	WSL	25346048	2026-12-23 17:46	coder	not in use
+/tmp/k3-coder-fast-bell	WSL	39038976	2026-12-23 21:50	coder	not in use
+/tmp/k3-coder-fast-ctB	WSL	82448384	2026-12-26 16:34	coder	not in use
+/tmp/k3-coder-fast-fcmain	WSL	29708288	2026-12-21 22:39	coder	not in use
+/tmp/k3-coder-fast-h204b	WSL	37363712	2026-12-24 23:19	coder	not in use
+/tmp/k3-coder-fast-h204fix	WSL	37376000	2026-12-24 23:44	coder	not in use
+/tmp/k3-coder-fast-h204fix2	WSL	37376000	2026-12-24 23:51	coder	not in use
+/tmp/k3-coder-fast-h217c20	WSL	41279488	2026-12-25 14:07	coder	not in use
+/tmp/k3-coder-fast-h217m216	WSL	41566208	2026-12-25 16:36	coder	not in use
+/tmp/k3-coder-fast-haiku-b335	WSL	36724736	2026-12-22 07:48	coder	not in use
+/tmp/k3-coder-fast-haiku-d8	WSL	42782720	2026-12-24 00:23	coder	not in use
+/tmp/k3-coder-fast-haiku-doc2	WSL	21385216	2026-12-22 09:51	coder	not in use
+/tmp/k3-coder-fast-haiku-doc3	WSL	24752128	2026-12-22 09:58	coder	not in use
+/tmp/k3-coder-fast-haiku-group-of	WSL	30715904	2026-12-24 01:39	coder	not in use
+/tmp/k3-coder-fast-haiku-group-of2	WSL	30715904	2026-12-24 01:58	coder	not in use
+/tmp/k3-coder-fast-haiku-h4a	WSL	33480704	2026-12-22 07:06	coder	not in use
+/tmp/k3-coder-fast-haiku-kl2	WSL	22134784	2026-12-22 06:40	coder	not in use
+/tmp/k3-coder-fast-haiku-kl3	WSL	25935872	2026-12-22 06:45	coder	not in use
+/tmp/k3-coder-fast-haiku-kl4	WSL	22134784	2026-12-22 06:49	coder	not in use
+/tmp/k3-coder-fast-haiku-kl5	WSL	25948160	2026-12-22 06:54	coder	not in use
+/tmp/k3-coder-fast-haiku-m50	WSL	40095744	2026-12-24 00:07	coder	not in use
+/tmp/k3-coder-fast-haiku-mac56	WSL	43749376	2026-12-24 00:32	coder	not in use
+/tmp/k3-coder-fast-haiku-mend	WSL	4198400	2026-12-23 15:02	coder	not in use
+/tmp/k3-coder-fast-haiku-pu	WSL	31424512	2026-12-22 07:16	coder	not in use
+/tmp/k3-coder-fast-haiku-pu2	WSL	26284032	2026-12-22 07:38	coder	not in use
+/tmp/k3-coder-fast-haiku-rm	WSL	294883328	2026-12-22 15:23	coder	not in use
+/tmp/k3-coder-fast-haiku-rule	WSL	4112384	2026-12-23 13:39	coder	not in use
+/tmp/k3-coder-fast-haiku-rule2	WSL	55291904	2026-12-23 13:48	coder	not in use
+/tmp/k3-coder-fast-haiku-sd3	WSL	55324672	2026-12-23 13:21	coder	not in use
+/tmp/k3-coder-fast-helper-ai	WSL	37236736	2026-12-24 22:04	coder	not in use
+/tmp/k3-coder-fast-helper-ai-main	WSL	37236736	2026-12-24 22:20	coder	not in use
+/tmp/k3-coder-fast-helper-l1c	WSL	512589824	2026-12-26 14:36	coder	not in use
+/tmp/k3-coder-fast-helper-p7	WSL	106868736	2026-12-27 11:21	coder	not in use
+/tmp/k3-coder-fast-helper-p7d	WSL	116633600	2026-12-27 11:47	coder	not in use
+/tmp/k3-coder-fast-helper-root	WSL	227868672	2026-12-27 17:48	coder	not in use
+/tmp/k3-coder-fast-helper-told227	WSL	106946560	2026-12-27 10:07	coder	not in use
+/tmp/k3-coder-fast-helper-trial24	WSL	291442688	2026-12-24 21:15	coder	not in use
+/tmp/k3-coder-fast-hmain	WSL	38473728	2026-12-25 00:15	coder	not in use
+/tmp/k3-coder-fast-j220	WSL	130113536	2026-12-26 00:49	coder	not in use
+/tmp/k3-coder-fast-j221	WSL	137723904	2026-12-26 04:09	coder	not in use
+/tmp/k3-coder-fast-j221c	WSL	146403328	2026-12-26 06:11	coder	not in use
+/tmp/k3-coder-fast-j222	WSL	153473024	2026-12-26 09:49	coder	not in use
+/tmp/k3-coder-fast-j222b	WSL	153518080	2026-12-26 10:29	coder	not in use
+/tmp/k3-coder-fast-j223	WSL	184717312	2026-12-26 13:30	coder	not in use
+/tmp/k3-coder-fast-j223b	WSL	7352320	2026-12-26 13:31	coder	not in use
+/tmp/k3-coder-fast-j223c	WSL	175702016	2026-12-26 14:50	coder	not in use
+/tmp/k3-coder-fast-j224e	WSL	182878208	2026-12-26 20:24	coder	not in use
+/tmp/k3-coder-fast-j225b	WSL	237101056	2026-12-26 22:02	coder	not in use
+/tmp/k3-coder-fast-j225c	WSL	7811072	2026-12-26 22:52	coder	not in use
+/tmp/k3-coder-fast-j225d	WSL	207536128	2026-12-27 00:26	coder	not in use
+/tmp/k3-coder-fast-j226	WSL	237256704	2026-12-27 04:01	coder	not in use
+/tmp/k3-coder-fast-j226b	WSL	266498048	2026-12-27 04:40	coder	not in use
+/tmp/k3-coder-fast-j226c	WSL	178900992	2026-12-27 07:31	coder	not in use
+/tmp/k3-coder-fast-j226e	WSL	198586368	2026-12-27 09:21	coder	not in use
+/tmp/k3-coder-fast-j227a	WSL	271872000	2026-12-27 13:31	coder	not in use
+/tmp/k3-coder-fast-j227b	WSL	245280768	2026-12-27 13:57	coder	not in use
+/tmp/k3-coder-fast-j227c	WSL	214003712	2026-12-27 15:48	coder	in use
+/tmp/k3-coder-fast-limbase	WSL	25440256	2026-12-23 17:52	coder	not in use
+/tmp/k3-coder-fast-limnew	WSL	25473024	2026-12-23 17:58	coder	not in use
+/tmp/k3-coder-fast-limtypes	WSL	25485312	2026-12-23 18:13	coder	not in use
+/tmp/k3-coder-fast-limtypes2	WSL	4460544	2026-12-23 18:19	coder	not in use
+/tmp/k3-coder-fast-listA	WSL	8192	2026-12-26 16:24	coder	not in use
+/tmp/k3-coder-fast-listB	WSL	7507968	2026-12-26 16:28	coder	not in use
+/tmp/k3-coder-fast-listC	WSL	19279872	2026-12-26 16:43	coder	not in use
+/tmp/k3-coder-fast-listD	WSL	47665152	2026-12-26 16:50	coder	not in use
+/tmp/k3-coder-fast-listE	WSL	47665152	2026-12-26 17:10	coder	not in use
+/tmp/k3-coder-fast-listM	WSL	47665152	2026-12-26 17:32	coder	not in use
+/tmp/k3-coder-fast-listN	WSL	47665152	2026-12-26 18:18	coder	not in use
+/tmp/k3-coder-fast-listO	WSL	7507968	2026-12-26 18:56	coder	not in use
+/tmp/k3-coder-fast-listP	WSL	7507968	2026-12-26 19:05	coder	not in use
+/tmp/k3-coder-fast-listQ	WSL	47689728	2026-12-26 19:18	coder	not in use
+/tmp/k3-coder-fast-listR	WSL	47689728	2026-12-26 19:28	coder	not in use
+/tmp/k3-coder-fast-macmend2	WSL	12365824	2026-12-23 20:53	coder	not in use
+/tmp/k3-coder-fast-own-check	WSL	12050432	2026-12-22 22:38	coder	not in use
+/tmp/k3-coder-fast-rt202311	WSL	73277440	2026-12-23 20:23	coder	not in use
+/tmp/k3-coder-fast-speed-ask	WSL	110784512	2026-12-27 14:02	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-ca	WSL	110489600	2026-12-27 15:47	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-cak	WSL	110493696	2026-12-27 16:16	coder/speed (name: speed)	in use
+/tmp/k3-coder-fast-speed-cl	WSL	110718976	2026-12-27 10:27	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-hash	WSL	61366272	2026-12-26 15:53	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-idx	WSL	108367872	2026-12-27 02:09	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-j227	WSL	109768704	2026-12-27 14:40	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-kept	WSL	104017920	2026-12-26 22:17	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-kept225	WSL	108302336	2026-12-27 00:28	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-le	WSL	110833664	2026-12-27 07:01	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-lib	WSL	108294144	2026-12-27 00:01	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-lt	WSL	97533952	2026-12-26 17:54	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-pl	WSL	104513536	2026-12-26 21:54	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-plb	WSL	104681472	2026-12-26 20:26	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-tg	WSL	110936064	2026-12-27 09:08	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-wl	WSL	110813184	2026-12-27 12:50	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-speed-wp	WSL	110723072	2026-12-27 11:20	coder/speed (name: speed)	not in use
+/tmp/k3-coder-fast-succ1	WSL	4526080	2026-12-23 20:49	coder	not in use
+/tmp/k3-coder-fast-succ2	WSL	4616192	2026-12-23 20:57	coder	not in use
+/tmp/k3-coder-fast-t226a	WSL	145043456	2026-12-27 01:22	coder	not in use
+/tmp/k3-coder-fast-t226b	WSL	85733376	2026-12-27 01:38	coder	not in use
+/tmp/k3-coder-fast-t226c	WSL	73334784	2026-12-27 06:50	coder	not in use
+/tmp/k3-coder-fast-t226d	WSL	90042368	2026-12-27 07:17	coder	not in use
+/tmp/k3-coder-fast-t227c	WSL	159059968	2026-12-27 11:15	coder	not in use
+/tmp/k3-coder-fast-t227d	WSL	74510336	2026-12-27 11:33	coder	not in use
+/tmp/k3-coder-fast-t227e	WSL	77180928	2026-12-27 11:46	coder	not in use
+/tmp/k3-coder-fast-t227f	WSL	129392640	2026-12-27 11:58	coder	not in use
+/tmp/k3-coder-fast-t227g	WSL	112398336	2026-12-27 12:45	coder	not in use
+/tmp/k3-coder-fast-t228a	WSL	110309376	2026-12-27 16:15	coder	not in use
+/tmp/k3-coder-fast-t228g	WSL	73469952	2026-12-27 18:00	coder	in use
+/tmp/k3-coder-fast-t261	WSL	47706112	2026-12-26 00:30	coder	not in use
+/tmp/k3-coder-fast-t270	WSL	58642432	2026-12-26 01:59	coder	not in use
+/tmp/k3-coder-fast-t271	WSL	86544384	2026-12-26 02:41	coder	not in use
+/tmp/k3-coder-fast-t272	WSL	89034752	2026-12-26 02:51	coder	not in use
+/tmp/k3-coder-fast-t273	WSL	57602048	2026-12-26 03:41	coder	not in use
+/tmp/k3-coder-fast-t274	WSL	61485056	2026-12-26 03:55	coder	not in use
+/tmp/k3-coder-fast-t275	WSL	68157440	2026-12-26 04:29	coder	not in use
+/tmp/k3-coder-fast-t276	WSL	68890624	2026-12-26 04:45	coder	not in use
+/tmp/k3-coder-fast-t280	WSL	67596288	2026-12-26 06:35	coder	not in use
+/tmp/k3-coder-fast-t281	WSL	74399744	2026-12-26 06:52	coder	not in use
+/tmp/k3-coder-fast-t282	WSL	75825152	2026-12-26 07:22	coder	not in use
+/tmp/k3-coder-fast-t283	WSL	76349440	2026-12-26 07:47	coder	not in use
+/tmp/k3-coder-fast-t284	WSL	77881344	2026-12-26 08:07	coder	not in use
+/tmp/k3-coder-fast-t285	WSL	115924992	2026-12-26 08:26	coder	not in use
+/tmp/k3-coder-fast-t286	WSL	84987904	2026-12-26 08:43	coder	not in use
+/tmp/k3-coder-fast-t290	WSL	66498560	2026-12-26 10:52	coder	not in use
+/tmp/k3-coder-fast-t291	WSL	66146304	2026-12-26 11:16	coder	not in use
+/tmp/k3-coder-fast-t292	WSL	87453696	2026-12-26 11:31	coder	not in use
+/tmp/k3-coder-fast-t293	WSL	64741376	2026-12-26 11:54	coder	not in use
+/tmp/k3-coder-fast-t300	WSL	94830592	2026-12-26 14:01	coder	not in use
+/tmp/k3-coder-fast-t301	WSL	93626368	2026-12-26 14:34	coder	not in use
+/tmp/k3-coder-fast-t311	WSL	68739072	2026-12-26 19:59	coder	not in use
+/tmp/k3-coder-fast-t312	WSL	80773120	2026-12-26 20:49	coder	not in use
+/tmp/k3-coder-fast-t313	WSL	88686592	2026-12-26 21:08	coder	not in use
+/tmp/k3-coder-fast-trial	WSL	38473728	2026-12-25 00:21	coder	not in use
+/tmp/k3-coder-fast-trial2	WSL	3216769024	2026-12-23 15:56	coder	not in use
+/tmp/k3-coder-fast-trial31	WSL	25251840	2026-12-23 17:19	coder	not in use
+/tmp/k3-coder-fast-u_215	WSL	41140224	2026-12-25 13:14	coder	not in use
+/tmp/k3-coder-fast-u_admission	WSL	18829312	2026-12-25 12:23	coder	not in use
+/tmp/k3-coder-fast-u_all	WSL	6856704	2026-12-25 12:25	coder	not in use
+/tmp/k3-coder-fast-u_all2	WSL	6856704	2026-12-25 12:27	coder	not in use
+/tmp/k3-coder-fast-u_all3	WSL	6856704	2026-12-25 12:29	coder	not in use
+/tmp/k3-coder-fast-u_all4	WSL	6856704	2026-12-25 12:31	coder	not in use
+/tmp/k3-coder-fast-u_all5	WSL	6856704	2026-12-25 12:32	coder	not in use
+/tmp/k3-coder-fast-u_all6	WSL	40697856	2026-12-25 12:36	coder	not in use
+/tmp/k3-coder-fast-u_all7	WSL	6856704	2026-12-25 12:45	coder	not in use
+/tmp/k3-coder-fast-u_all8	WSL	6856704	2026-12-25 12:57	coder	not in use
+/tmp/k3-coder-fast-u_all9	WSL	40685568	2026-12-25 12:59	coder	not in use
+/tmp/k3-coder-fast-uncalled227	WSL	1679687680	2026-12-27 17:02	coder	not in use
+/tmp/k3-coder-fast-uncalled227base	WSL	54165504	2026-12-27 17:22	coder	not in use
+/tmp/k3-coder-fault-new	WSL	63172608	2026-12-23 11:51	coder	not in use
+/tmp/k3-coder-fifth-226	WSL	51568640	2026-12-27 00:35	coder	not in use
+/tmp/k3-coder-fifth-226.log	WSL	4096	2026-12-27 00:40	coder	not in use
+/tmp/k3-coder-fifth-226o	WSL	42434560	2026-12-27 01:45	coder	not in use
+/tmp/k3-coder-fifth-226o-n	WSL	117817344	2026-12-27 00:42	coder	not in use
+/tmp/k3-coder-fifth-226o-n.log	WSL	4096	2026-12-27 00:42	coder	not in use
+/tmp/k3-coder-fifth-226o.log	WSL	20480	2026-12-27 01:45	coder	not in use
+/tmp/k3-coder-fifth-227	WSL	51638272	2026-12-27 01:55	coder	not in use
+/tmp/k3-coder-fifth-227.log	WSL	4096	2026-12-27 02:02	coder	not in use
+/tmp/k3-coder-fifth-227o	WSL	6156288	2026-12-27 02:26	coder	not in use
+/tmp/k3-coder-fifth-227o.log	WSL	8192	2026-12-27 02:26	coder	not in use
+/tmp/k3-coder-fifth-cnt	WSL	51519488	2026-12-27 05:35	coder	not in use
+/tmp/k3-coder-fifth-cnt.log	WSL	4096	2026-12-27 05:42	coder	not in use
+/tmp/k3-coder-fifth-cnto	WSL	57204736	2026-12-27 05:58	coder	not in use
+/tmp/k3-coder-fifth-cnto.log	WSL	4096	2026-12-27 05:58	coder	not in use
+/tmp/k3-coder-fifth-d3	WSL	49647616	2026-12-26 23:30	coder	not in use
+/tmp/k3-coder-fifth-d3.log	WSL	4096	2026-12-26 23:37	coder	not in use
+/tmp/k3-coder-fifth-d3run	WSL	14815232	2026-12-26 23:38	coder	not in use
+/tmp/k3-coder-fifth-dbg2	WSL	47579136	2026-12-26 19:44	coder	not in use
+/tmp/k3-coder-fifth-dbg2.log	WSL	4096	2026-12-26 19:48	coder	not in use
+/tmp/k3-coder-fifth-dsc	WSL	3846144	2026-12-26 22:16	coder	not in use
+/tmp/k3-coder-fifth-dsc.log	WSL	4096	2026-12-26 22:16	coder	not in use
+/tmp/k3-coder-fifth-g	WSL	49278976	2026-12-26 19:06	coder	not in use
+/tmp/k3-coder-fifth-g.log	WSL	4096	2026-12-26 19:12	coder	not in use
+/tmp/k3-coder-fifth-gf	WSL	4952064	2026-12-26 19:36	coder	not in use
+/tmp/k3-coder-fifth-gf.log	WSL	8192	2026-12-26 19:36	coder	not in use
+/tmp/k3-coder-fifth-go	WSL	329662464	2026-12-26 19:18	coder	not in use
+/tmp/k3-coder-fifth-go.log	WSL	4096	2026-12-26 19:18	coder	not in use
+/tmp/k3-coder-fifth-gp	WSL	54030336	2026-12-27 16:01	coder	not in use
+/tmp/k3-coder-fifth-gp-rows	WSL	176201728	2026-12-27 16:49	coder	not in use
+/tmp/k3-coder-fifth-gp.log	WSL	4096	2026-12-27 16:05	coder	not in use
+/tmp/k3-coder-fifth-gpd	WSL	24084480	2026-12-27 12:48	coder	not in use
+/tmp/k3-coder-fifth-gpd.log	WSL	4096	2026-12-27 12:49	coder	not in use
+/tmp/k3-coder-fifth-grp	WSL	52912128	2026-12-27 11:20	coder	not in use
+/tmp/k3-coder-fifth-grp.log	WSL	4096	2026-12-27 11:26	coder	not in use
+/tmp/k3-coder-fifth-grp2	WSL	28385280	2026-12-27 11:15	coder	not in use
+/tmp/k3-coder-fifth-grp2.log	WSL	4096	2026-12-27 11:15	coder	not in use
+/tmp/k3-coder-fifth-grpr	WSL	5738496	2026-12-27 11:43	coder	not in use
+/tmp/k3-coder-fifth-grpr.log	WSL	8192	2026-12-27 11:43	coder	not in use
+/tmp/k3-coder-fifth-i225	WSL	49291264	2026-12-26 19:55	coder	not in use
+/tmp/k3-coder-fifth-i225.log	WSL	4096	2026-12-26 20:00	coder	not in use
+/tmp/k3-coder-fifth-i226	WSL	8232960	2026-12-26 20:26	coder	not in use
+/tmp/k3-coder-fifth-i226.log	WSL	4096	2026-12-26 20:26	coder	not in use
+/tmp/k3-coder-fifth-i227	WSL	49680384	2026-12-26 20:28	coder	not in use
+/tmp/k3-coder-fifth-i227.log	WSL	4096	2026-12-26 20:32	coder	not in use
+/tmp/k3-coder-fifth-i227o	WSL	11964416	2026-12-26 21:07	coder	not in use
+/tmp/k3-coder-fifth-i227o.log	WSL	16384	2026-12-26 21:07	coder	not in use
+/tmp/k3-coder-fifth-idx	WSL	3641344	2026-12-26 21:59	coder	not in use
+/tmp/k3-coder-fifth-idx.log	WSL	4096	2026-12-26 21:59	coder	not in use
+/tmp/k3-coder-fifth-idx10	WSL	51556352	2026-12-27 07:04	coder	not in use
+/tmp/k3-coder-fifth-idx10.log	WSL	4096	2026-12-27 07:08	coder	not in use
+/tmp/k3-coder-fifth-idx10r-9	WSL	102473728	2026-12-27 07:11	coder	not in use
+/tmp/k3-coder-fifth-idx10r-9.log	WSL	4096	2026-12-27 07:11	coder	not in use
+/tmp/k3-coder-fifth-idx10r-f	WSL	3768320	2026-12-27 07:16	coder	not in use
+/tmp/k3-coder-fifth-idx10r-f.log	WSL	4096	2026-12-27 07:16	coder	not in use
+/tmp/k3-coder-fifth-idx9	WSL	23453696	2026-12-27 06:41	coder	not in use
+/tmp/k3-coder-fifth-idx9.log	WSL	4096	2026-12-27 06:42	coder	not in use
+/tmp/k3-coder-fifth-if	WSL	47587328	2026-12-26 18:50	coder	not in use
+/tmp/k3-coder-fifth-if.log	WSL	4096	2026-12-26 18:57	coder	not in use
+/tmp/k3-coder-fifth-imp	WSL	53903360	2026-12-27 12:16	coder	not in use
+/tmp/k3-coder-fifth-imp-one	WSL	24428544	2026-12-27 12:10	coder	not in use
+/tmp/k3-coder-fifth-imp-one.log	WSL	4096	2026-12-27 12:12	coder	not in use
+/tmp/k3-coder-fifth-imp-rows1	WSL	8335360	2026-12-27 12:16	coder	not in use
+/tmp/k3-coder-fifth-imp-rows2	WSL	24465408	2026-12-27 12:32	coder	not in use
+/tmp/k3-coder-fifth-imp.log	WSL	4096	2026-12-27 12:20	coder	not in use
+/tmp/k3-coder-fifth-ind	WSL	51531776	2026-12-27 03:05	coder	not in use
+/tmp/k3-coder-fifth-ind.log	WSL	4096	2026-12-27 03:12	coder	not in use
+/tmp/k3-coder-fifth-ind10	WSL	52981760	2026-12-27 09:31	coder	not in use
+/tmp/k3-coder-fifth-ind10.log	WSL	4096	2026-12-27 09:35	coder	not in use
+/tmp/k3-coder-fifth-ind10r	WSL	4329472	2026-12-27 09:42	coder	not in use
+/tmp/k3-coder-fifth-ind10r.log	WSL	4096	2026-12-27 09:42	coder	not in use
+/tmp/k3-coder-fifth-ind9	WSL	51589120	2026-12-27 08:40	coder	not in use
+/tmp/k3-coder-fifth-ind9.log	WSL	4096	2026-12-27 08:47	coder	not in use
+/tmp/k3-coder-fifth-ind9r	WSL	43077632	2026-12-27 08:48	coder	not in use
+/tmp/k3-coder-fifth-ind9r.log	WSL	4096	2026-12-27 08:48	coder	not in use
+/tmp/k3-coder-fifth-indo	WSL	18812928	2026-12-27 04:49	coder	not in use
+/tmp/k3-coder-fifth-indo-n	WSL	27680768	2026-12-27 03:22	coder	not in use
+/tmp/k3-coder-fifth-indo-n.log	WSL	4096	2026-12-27 03:22	coder	not in use
+/tmp/k3-coder-fifth-indo.log	WSL	24576	2026-12-27 04:50	coder	not in use
+/tmp/k3-coder-fifth-indr	WSL	43020288	2026-12-27 03:28	coder	not in use
+/tmp/k3-coder-fifth-indr.log	WSL	4096	2026-12-27 03:28	coder	not in use
+/tmp/k3-coder-fifth-len225	WSL	2744320	2026-12-27 01:12	coder	not in use
+/tmp/k3-coder-fifth-len225.log	WSL	4096	2026-12-27 01:12	coder	not in use
+/tmp/k3-coder-fifth-lt-rows1	WSL	446005248	2026-12-27 16:00	coder	not in use
+/tmp/k3-coder-fifth-lt2	WSL	54231040	2026-12-27 16:40	coder	in use
+/tmp/k3-coder-fifth-lt2-one	WSL	24535040	2026-12-27 17:31	coder	not in use
+/tmp/k3-coder-fifth-lt2-rows1	WSL	48762880	2026-12-27 16:40	coder	not in use
+/tmp/k3-coder-fifth-lt2-rows2	WSL	15421440	2026-12-27 18:05	coder	not in use
+/tmp/k3-coder-fifth-lt2.log	WSL	4096	2026-12-27 16:50	coder	not in use
+/tmp/k3-coder-fifth-mn	WSL	8511488	2026-12-27 18:30	coder	in use
+/tmp/k3-coder-fifth-mn-rows1	WSL	91049984	2026-12-27 18:30	coder	in use
+/tmp/k3-coder-fifth-mn.log	WSL	4096	2026-12-27 18:30	coder	not in use
+/tmp/k3-coder-fifth-ptr	WSL	2904064	2026-12-27 10:39	coder	not in use
+/tmp/k3-coder-fifth-ptr.log	WSL	4096	2026-12-27 10:39	coder	not in use
+/tmp/k3-coder-fifth-q18	WSL	2670592	2026-12-26 21:55	coder	not in use
+/tmp/k3-coder-fifth-q18.log	WSL	4096	2026-12-26 21:55	coder	not in use
+/tmp/k3-coder-fifth-rcp	WSL	8699904	2026-12-26 23:08	coder	not in use
+/tmp/k3-coder-fifth-rownew	WSL	12992512	2026-12-26 21:15	coder	not in use
+/tmp/k3-coder-fifth-rownew.log	WSL	4096	2026-12-26 21:15	coder	not in use
+/tmp/k3-coder-fifth-rowold	WSL	12988416	2026-12-26 21:16	coder	not in use
+/tmp/k3-coder-fifth-rowold.log	WSL	4096	2026-12-26 21:16	coder	not in use
+/tmp/k3-coder-fifth-st	WSL	49668096	2026-12-26 22:31	coder	not in use
+/tmp/k3-coder-fifth-st.log	WSL	4096	2026-12-26 22:39	coder	not in use
+/tmp/k3-coder-fifth-st3	WSL	14999552	2026-12-26 22:55	coder	not in use
+/tmp/k3-coder-fifth-st3.log	WSL	4096	2026-12-26 22:55	coder	not in use
+/tmp/k3-coder-fifth-st4	WSL	56287232	2026-12-26 22:57	coder	not in use
+/tmp/k3-coder-fifth-st4.log	WSL	4096	2026-12-26 22:57	coder	not in use
+/tmp/k3-coder-fifth-sto	WSL	94588928	2026-12-26 22:42	coder	not in use
+/tmp/k3-coder-fifth-sto.log	WSL	4096	2026-12-26 22:42	coder	not in use
+/tmp/k3-coder-fifth-sto2	WSL	13021184	2026-12-26 22:45	coder	not in use
+/tmp/k3-coder-fifth-sto2.log	WSL	4096	2026-12-26 22:45	coder	not in use
+/tmp/k3-coder-fifth-sto3	WSL	9252864	2026-12-26 22:47	coder	not in use
+/tmp/k3-coder-fifth-sto3.log	WSL	4096	2026-12-26 22:47	coder	not in use
+/tmp/k3-coder-fifth-t9	WSL	353263616	2026-12-27 09:06	coder	not in use
+/tmp/k3-coder-fifth-t9.log	WSL	4096	2026-12-27 09:06	coder	not in use
+/tmp/k3-coder-fifth-ta	WSL	49737728	2026-12-26 23:54	coder	not in use
+/tmp/k3-coder-fifth-ta.log	WSL	4096	2026-12-27 00:01	coder	not in use
+/tmp/k3-coder-fifth-tar	WSL	15691776	2026-12-27 01:10	coder	not in use
+/tmp/k3-coder-fifth-tar-n.log	WSL	4096	2026-12-27 00:10	coder	not in use
+/tmp/k3-coder-fifth-tar.log	WSL	20480	2026-12-27 01:10	coder	not in use
+/tmp/k3-coder-fifth-x	WSL	49717248	2026-12-26 21:42	coder	not in use
+/tmp/k3-coder-fifth-x.log	WSL	4096	2026-12-26 21:49	coder	not in use
+/tmp/k3-coder-fifth-y	WSL	49737728	2026-12-26 22:01	coder	not in use
+/tmp/k3-coder-fifth-y.log	WSL	4096	2026-12-26 22:05	coder	not in use
+/tmp/k3-coder-fifth-z	WSL	49680384	2026-12-26 22:59	coder	not in use
+/tmp/k3-coder-fifth-z.log	WSL	4096	2026-12-26 23:08	coder	not in use
+/tmp/k3-coder-final	WSL	296214528	2026-12-27 08:09	coder	not in use
+/tmp/k3-coder-five-judge	WSL	15839232	2026-12-26 19:33	coder	not in use
+/tmp/k3-coder-five-sig	WSL	47443968	2026-12-26 19:34	coder	not in use
+/tmp/k3-coder-g2	WSL	17866752	2026-12-26 19:42	coder	not in use
+/tmp/k3-coder-gdb	WSL	12288	2026-12-26 19:18	coder	not in use
+/tmp/k3-coder-h11-acc-new	WSL	80953344	2026-12-24 03:14	coder	not in use
+/tmp/k3-coder-h11-tr-base	WSL	36450304	2026-12-24 03:14	coder	not in use
+/tmp/k3-coder-h12-acc-base	WSL	89919488	2026-12-24 03:26	coder	not in use
+/tmp/k3-coder-h12-acc-new	WSL	89919488	2026-12-24 03:23	coder	not in use
+/tmp/k3-coder-h12-tr-base	WSL	122302464	2026-12-24 03:25	coder	not in use
+/tmp/k3-coder-h12-tr-new	WSL	122306560	2026-12-24 03:26	coder	not in use
+/tmp/k3-coder-h13-acc-new	WSL	181452800	2026-12-24 03:33	coder	not in use
+/tmp/k3-coder-h13-tr-base	WSL	122302464	2026-12-24 03:35	coder	not in use
+/tmp/k3-coder-h13-tr-new	WSL	122433536	2026-12-24 03:35	coder	not in use
+/tmp/k3-coder-h14-acc-new	WSL	181456896	2026-12-24 03:39	coder	not in use
+/tmp/k3-coder-h14-dbg	WSL	27267072	2026-12-24 03:42	coder	not in use
+/tmp/k3-coder-h14-tr-base	WSL	122302464	2026-12-24 03:40	coder	not in use
+/tmp/k3-coder-h14-tr-new	WSL	122441728	2026-12-24 03:41	coder	not in use
+/tmp/k3-coder-h14d-one	WSL	8392704	2026-12-24 03:48	coder	not in use
+/tmp/k3-coder-h14d-three	WSL	4501504	2026-12-24 03:57	coder	not in use
+/tmp/k3-coder-h14d-two	WSL	22016000	2026-12-24 03:50	coder	not in use
+/tmp/k3-coder-h15-acc	WSL	183885824	2026-12-24 03:52	coder	not in use
+/tmp/k3-coder-h15-base-dbg	WSL	4534272	2026-12-24 03:58	coder	not in use
+/tmp/k3-coder-h15-tr-base	WSL	123961344	2026-12-24 03:55	coder	not in use
+/tmp/k3-coder-h15-tr-new	WSL	123985920	2026-12-24 03:56	coder	not in use
+/tmp/k3-coder-h16-tr-base	WSL	123961344	2026-12-24 04:40	coder	not in use
+/tmp/k3-coder-h16-tr-new	WSL	99889152	2026-12-24 04:42	coder	not in use
+/tmp/k3-coder-h217-reds	WSL	363413504	2026-12-25 14:27	coder	not in use
+/tmp/k3-coder-h217m216-reds	WSL	312619008	2026-12-25 16:43	coder	not in use
+/tmp/k3-coder-h4-acc-base	WSL	62046208	2026-12-24 02:12	coder	not in use
+/tmp/k3-coder-h4-acc-new	WSL	110268416	2026-12-24 02:13	coder	not in use
+/tmp/k3-coder-h4-tr-base	WSL	120377344	2026-12-24 02:14	coder	not in use
+/tmp/k3-coder-h4-tr-new	WSL	120598528	2026-12-24 02:15	coder	not in use
+/tmp/k3-coder-h6-acc-new	WSL	119365632	2026-12-24 02:30	coder	not in use
+/tmp/k3-coder-h6-tr-new	WSL	120668160	2026-12-24 02:28	coder	not in use
+/tmp/k3-coder-h7-acc-new	WSL	119369728	2026-12-24 02:42	coder	not in use
+/tmp/k3-coder-h8-acc-new	WSL	120721408	2026-12-24 02:45	coder	not in use
+/tmp/k3-coder-h9-acc-new	WSL	167485440	2026-12-24 02:49	coder	not in use
+/tmp/k3-coder-h9-tr-base	WSL	121769984	2026-12-24 02:51	coder	not in use
+/tmp/k3-coder-h9-tr-new	WSL	122056704	2026-12-24 02:51	coder	not in use
+/tmp/k3-coder-haiku-219tc	WSL	5967872	2026-12-26 01:11	coder	not in use
+/tmp/k3-coder-haiku-220acc	WSL	746979328	2026-12-26 02:29	coder	not in use
+/tmp/k3-coder-haiku-220acc1	WSL	6082560	2026-12-26 02:31	coder	not in use
+/tmp/k3-coder-haiku-222-cases	WSL	62263296	2026-12-26 11:14	coder	not in use
+/tmp/k3-coder-haiku-223-cases	WSL	86753280	2026-12-26 11:28	coder	not in use
+/tmp/k3-coder-haiku-adf-091309	WSL	14209024	2026-12-26 09:13	coder	not in use
+/tmp/k3-coder-haiku-adm-084757	WSL	373514240	2026-12-26 08:57	coder	not in use
+/tmp/k3-coder-haiku-adm-nat	WSL	58343424	2026-12-25 23:23	coder	not in use
+/tmp/k3-coder-haiku-adm-probe	WSL	18563072	2026-12-25 23:24	coder	not in use
+/tmp/k3-coder-haiku-adm3-090302	WSL	125722624	2026-12-26 09:04	coder	not in use
+/tmp/k3-coder-haiku-bqacc	WSL	551010304	2026-12-25 23:16	coder	not in use
+/tmp/k3-coder-haiku-bug-ref	WSL	39780352	2026-12-26 02:37	coder	not in use
+/tmp/k3-coder-haiku-bug1-220	WSL	17674240	2026-12-26 02:41	coder	not in use
+/tmp/k3-coder-haiku-bug1-b	WSL	12124160	2026-12-26 02:39	coder	not in use
+/tmp/k3-coder-haiku-bug1-c	WSL	12124160	2026-12-26 02:40	coder	not in use
+/tmp/k3-coder-haiku-bug1-d	WSL	17674240	2026-12-26 02:40	coder	not in use
+/tmp/k3-coder-haiku-bug1-ref	WSL	12124160	2026-12-26 02:34	coder	not in use
+/tmp/k3-coder-haiku-bug1-trial	WSL	20246528	2026-12-26 02:42	coder	not in use
+/tmp/k3-coder-haiku-bug1f-220	WSL	12124160	2026-12-26 02:44	coder	not in use
+/tmp/k3-coder-haiku-bug1f-trial	WSL	12124160	2026-12-26 02:44	coder	not in use
+/tmp/k3-coder-haiku-bug2d-024525	WSL	16384	2026-12-26 02:45	coder	not in use
+/tmp/k3-coder-haiku-bug2d-024542	WSL	27680768	2026-12-26 02:46	coder	not in use
+/tmp/k3-coder-haiku-cast225	WSL	30302208	2026-12-27 03:36	coder	not in use
+/tmp/k3-coder-haiku-cast225b	WSL	32952320	2026-12-27 03:52	coder	not in use
+/tmp/k3-coder-haiku-cast226	WSL	28229632	2026-12-27 03:37	coder	not in use
+/tmp/k3-coder-haiku-cast226b	WSL	33652736	2026-12-27 03:53	coder	not in use
+/tmp/k3-coder-haiku-diag-nat	WSL	93929472	2026-12-25 22:54	coder	not in use
+/tmp/k3-coder-haiku-diag-probe	WSL	18538496	2026-12-25 23:01	coder	not in use
+/tmp/k3-coder-haiku-emit-042049	WSL	16384	2026-12-26 04:20	coder	not in use
+/tmp/k3-coder-haiku-emit-043915	WSL	35323904	2026-12-26 04:40	coder	not in use
+/tmp/k3-coder-haiku-emit-044046	WSL	32768	2026-12-26 04:40	coder	not in use
+/tmp/k3-coder-haiku-emit-044056	WSL	11624448	2026-12-26 04:41	coder	not in use
+/tmp/k3-coder-haiku-exact-025334	WSL	11624448	2026-12-26 02:58	coder	not in use
+/tmp/k3-coder-haiku-extra-nat	WSL	31297536	2026-12-25 23:17	coder	not in use
+/tmp/k3-coder-haiku-extra-probe	WSL	18563072	2026-12-25 23:18	coder	not in use
+/tmp/k3-coder-haiku-extra2-nat	WSL	27058176	2026-12-25 23:19	coder	not in use
+/tmp/k3-coder-haiku-extra2-probe	WSL	18558976	2026-12-25 23:19	coder	not in use
+/tmp/k3-coder-haiku-fixacc	WSL	461111296	2026-12-25 22:10	coder	not in use
+/tmp/k3-coder-haiku-fixacc2	WSL	11853824	2026-12-25 22:11	coder	not in use
+/tmp/k3-coder-haiku-fixacc3	WSL	455700480	2026-12-25 22:51	coder	not in use
+/tmp/k3-coder-haiku-fixdiag	WSL	27025408	2026-12-25 22:12	coder	not in use
+/tmp/k3-coder-haiku-fixexp	WSL	11341824	2026-12-25 21:16	coder	not in use
+/tmp/k3-coder-haiku-fixexp3	WSL	13516800	2026-12-25 21:18	coder	not in use
+/tmp/k3-coder-haiku-fixexp3p	WSL	18522112	2026-12-25 21:19	coder	not in use
+/tmp/k3-coder-haiku-fixexp4	WSL	18522112	2026-12-25 21:20	coder	not in use
+/tmp/k3-coder-haiku-fixexp5	WSL	47468544	2026-12-25 21:25	coder	not in use
+/tmp/k3-coder-haiku-fixexp5p	WSL	18522112	2026-12-25 21:25	coder	not in use
+/tmp/k3-coder-haiku-fixexpc	WSL	22659072	2026-12-25 21:26	coder	not in use
+/tmp/k3-coder-haiku-fixred	WSL	45289472	2026-12-25 21:12	coder	not in use
+/tmp/k3-coder-haiku-fld2all-061302	WSL	270970880	2026-12-26 06:23	coder	not in use
+/tmp/k3-coder-haiku-fld3all-063026	WSL	258633728	2026-12-26 06:34	coder	not in use
+/tmp/k3-coder-haiku-fld5-071135	WSL	133513216	2026-12-26 07:16	coder	not in use
+/tmp/k3-coder-haiku-fld6-074829	WSL	52953088	2026-12-26 07:55	coder	not in use
+/tmp/k3-coder-haiku-fld7all-073517	WSL	258633728	2026-12-26 07:38	coder	not in use
+/tmp/k3-coder-haiku-fld8all-074350	WSL	258633728	2026-12-26 07:48	coder	not in use
+/tmp/k3-coder-haiku-fldall-055226	WSL	135421952	2026-12-26 05:55	coder	not in use
+/tmp/k3-coder-haiku-fldall2-055604	WSL	270966784	2026-12-26 06:06	coder	not in use
+/tmp/k3-coder-haiku-fldva-054237	WSL	46231552	2026-12-26 05:43	coder	not in use
+/tmp/k3-coder-haiku-fldw-054957	WSL	32768	2026-12-26 05:50	coder	not in use
+/tmp/k3-coder-haiku-fldw2-055008	WSL	32768	2026-12-26 05:50	coder	not in use
+/tmp/k3-coder-haiku-fldw3-055028	WSL	14131200	2026-12-26 05:51	coder	not in use
+/tmp/k3-coder-haiku-fuc-fld8-075636	WSL	6193152	2026-12-26 08:02	coder	not in use
+/tmp/k3-coder-haiku-fuc-j221-075634	WSL	6193152	2026-12-26 08:01	coder	not in use
+/tmp/k3-coder-haiku-gate-065151	WSL	67022848	2026-12-26 06:53	coder	not in use
+/tmp/k3-coder-haiku-j221va-052841	WSL	43950080	2026-12-26 05:29	coder	not in use
+/tmp/k3-coder-haiku-jfall-081031	WSL	20480	2026-12-26 08:12	coder	not in use
+/tmp/k3-coder-haiku-jfall2-081948	WSL	264814592	2026-12-26 08:22	coder	not in use
+/tmp/k3-coder-haiku-join-031713	WSL	155795456	2026-12-26 03:27	coder	not in use
+/tmp/k3-coder-haiku-join2-033103	WSL	155783168	2026-12-26 03:33	coder	not in use
+/tmp/k3-coder-haiku-join3-033719	WSL	155774976	2026-12-26 03:39	coder	not in use
+/tmp/k3-coder-haiku-join4-034728	WSL	155783168	2026-12-26 03:49	coder	not in use
+/tmp/k3-coder-haiku-join5-035207	WSL	155783168	2026-12-26 03:54	coder	not in use
+/tmp/k3-coder-haiku-join6	WSL	155795456	2026-12-26 04:06	coder	not in use
+/tmp/k3-coder-haiku-join7	WSL	155795456	2026-12-26 04:12	coder	not in use
+/tmp/k3-coder-haiku-joinemit-044609	WSL	20480	2026-12-26 04:47	coder	not in use
+/tmp/k3-coder-haiku-joinemit2-050425	WSL	203563008	2026-12-26 05:07	coder	not in use
+/tmp/k3-coder-haiku-lit-084436	WSL	40960	2026-12-26 08:44	coder	not in use
+/tmp/k3-coder-haiku-lit2-084511	WSL	14192640	2026-12-26 08:47	coder	not in use
+/tmp/k3-coder-haiku-m221-082710	WSL	334872576	2026-12-26 08:32	coder	not in use
+/tmp/k3-coder-haiku-newacc	WSL	716963840	2026-12-26 00:27	coder	not in use
+/tmp/k3-coder-haiku-nm-092637	WSL	85082112	2026-12-26 09:28	coder	not in use
+/tmp/k3-coder-haiku-nm2-093402	WSL	85082112	2026-12-26 09:36	coder	not in use
+/tmp/k3-coder-haiku-quote-nat	WSL	508198912	2026-12-25 22:29	coder	not in use
+/tmp/k3-coder-haiku-quote-probe	WSL	15020032	2026-12-25 22:31	coder	not in use
+/tmp/k3-coder-haiku-rr-025137	WSL	16384	2026-12-26 02:51	coder	not in use
+/tmp/k3-coder-haiku-rr-025155	WSL	87580672	2026-12-26 02:52	coder	not in use
+/tmp/k3-coder-haiku-rr2-025854	WSL	142282752	2026-12-26 03:01	coder	not in use
+/tmp/k3-coder-haiku-rr3-030454	WSL	142274560	2026-12-26 03:06	coder	not in use
+/tmp/k3-coder-haiku-va-051141	WSL	43106304	2026-12-26 05:12	coder	not in use
+/tmp/k3-coder-haiku-w2-095446	WSL	85082112	2026-12-26 09:56	coder	not in use
+/tmp/k3-coder-haiku182	WSL	189108224	2026-12-24 06:43	coder	not in use
+/tmp/k3-coder-haiku182b	WSL	14745600	2026-12-24 06:46	coder	not in use
+/tmp/k3-coder-haiku182c	WSL	14745600	2026-12-24 06:50	coder	not in use
+/tmp/k3-coder-hand	WSL	75554816	2026-12-27 05:29	coder	not in use
+/tmp/k3-coder-hand-test	WSL	32768	2026-12-27 05:19	coder	not in use
+/tmp/k3-coder-helper-driver-trial	WSL	56684544	2026-12-26 10:12	coder	not in use
+/tmp/k3-coder-ix	WSL	175529984	2026-12-27 06:59	coder	not in use
+/tmp/k3-coder-ix-gen	WSL	106496	2026-12-27 06:42	coder	not in use
+/tmp/k3-coder-ix227	WSL	241528832	2026-12-27 15:59	coder	not in use
+/tmp/k3-coder-j223	WSL	66011136	2026-12-26 14:17	coder	not in use
+/tmp/k3-coder-judge-prep-new	WSL	863621120	2026-12-26 11:47	coder	not in use
+/tmp/k3-coder-judge-prep-old	WSL	863584256	2026-12-26 11:47	coder	not in use
+/tmp/k3-coder-ks-test	WSL	32768	2026-12-27 04:15	coder	not in use
+/tmp/k3-coder-ks226	WSL	14192640	2026-12-27 07:57	coder	not in use
+/tmp/k3-coder-l1	WSL	5603328	2026-12-27 04:02	coder	not in use
+/tmp/k3-coder-list3	WSL	17588224	2026-12-26 19:35	coder	not in use
+/tmp/k3-coder-lit4	WSL	129048576	2026-12-26 14:18	coder	not in use
+/tmp/k3-coder-lm3acc-list-test	WSL	73302016	2026-12-26 18:31	coder	not in use
+/tmp/k3-coder-lm3acc-single-test	WSL	73252864	2026-12-26 18:30	coder	not in use
+/tmp/k3-coder-lm3acc50-list	WSL	937283584	2026-12-26 18:48	coder	not in use
+/tmp/k3-coder-lm3acc50-single	WSL	936857600	2026-12-26 18:43	coder	not in use
+/tmp/k3-coder-lm3list-prep	WSL	249856000	2026-12-26 17:48	coder	not in use
+/tmp/k3-coder-lm3list-runs	WSL	1162539008	2026-12-26 20:40	coder	not in use
+/tmp/k3-coder-ma	WSL	96768000	2026-12-26 11:46	coder	not in use
+/tmp/k3-coder-merge-test	WSL	28672	2026-12-27 06:24	coder	not in use
+/tmp/k3-coder-min	WSL	191488000	2026-12-27 07:13	coder	not in use
+/tmp/k3-coder-mkdump-test	WSL	28672	2026-12-27 04:05	coder	not in use
+/tmp/k3-coder-mx2	WSL	264720384	2026-12-27 07:01	coder	not in use
+/tmp/k3-coder-mx2b	WSL	405504	2026-12-27 07:05	coder	not in use
+/tmp/k3-coder-new-exp.txt	WSL	4096	2026-12-27 08:20	coder	not in use
+/tmp/k3-coder-old-exp.txt	WSL	4096	2026-12-27 08:20	coder	not in use
+/tmp/k3-coder-opus-re	WSL	13336576	2026-12-27 13:04	coder	not in use
+/tmp/k3-coder-opus-rf	WSL	9949184	2026-12-27 13:04	coder	not in use
+/tmp/k3-coder-opus-seed	WSL	152776704	2026-12-27 16:14	coder	not in use
+/tmp/k3-coder-opus-seedacc-509	WSL	355065856	2026-12-23 21:14	coder	not in use
+/tmp/k3-coder-opuspkg	WSL	339648512	2026-12-27 09:25	coder	not in use
+/tmp/k3-coder-own-203-haiku	WSL	5320704	2026-12-25 00:36	coder	not in use
+/tmp/k3-coder-pkg-text	WSL	85082112	2026-12-26 05:48	coder	not in use
+/tmp/k3-coder-plain	WSL	59387904	2026-12-27 11:37	coder	not in use
+/tmp/k3-coder-prep	WSL	2621440	2026-12-27 01:42	coder	not in use
+/tmp/k3-coder-prg	WSL	743690240	2026-12-26 23:43	coder	not in use
+/tmp/k3-coder-process-probe	WSL	16207872	2026-12-26 04:33	coder	not in use
+/tmp/k3-coder-process-probe3	WSL	36155392	2026-12-26 04:47	coder	not in use
+/tmp/k3-coder-r221	WSL	34000896	2026-12-26 09:36	coder	not in use
+/tmp/k3-coder-r222	WSL	26112000	2026-12-26 09:28	coder	not in use
+/tmp/k3-coder-refused-words	WSL	119668736	2026-12-26 07:11	coder	not in use
+/tmp/k3-coder-report-c34-s141823	WSL	434221056	2026-12-23 14:23	coder	not in use
+/tmp/k3-coder-report-head	WSL	2512551936	2026-12-23 12:49	coder	not in use
+/tmp/k3-coder-rest226b	WSL	27852800	2026-12-27 05:31	coder	not in use
+/tmp/k3-coder-rest226b.done	WSL	20480	2026-12-27 05:31	coder	not in use
+/tmp/k3-coder-rest226b.tsv	WSL	208896	2026-12-27 05:31	coder	not in use
+/tmp/k3-coder-rf	WSL	105836544	2026-12-26 17:44	coder	not in use
+/tmp/k3-coder-rf2	WSL	112160768	2026-12-26 18:28	coder	not in use
+/tmp/k3-coder-rfsel	WSL	128135168	2026-12-26 18:30	coder	not in use
+/tmp/k3-coder-ro3	WSL	171098112	2026-12-26 20:26	coder	not in use
+/tmp/k3-coder-ro4	WSL	297246720	2026-12-26 22:02	coder	not in use
+/tmp/k3-coder-root-check	WSL	77533184	2026-12-26 05:05	coder	not in use
+/tmp/k3-coder-rosel	WSL	108425216	2026-12-26 21:35	coder	not in use
+/tmp/k3-coder-rtma-203322	WSL	46989312	2026-12-23 20:34	coder	not in use
+/tmp/k3-coder-rtreg-203003	WSL	47476736	2026-12-23 20:30	coder	not in use
+/tmp/k3-coder-run7	WSL	118169600	2026-12-26 19:52	coder	not in use
+/tmp/k3-coder-run7m	WSL	118030336	2026-12-26 22:25	coder	not in use
+/tmp/k3-coder-rw-test	WSL	26611712	2026-12-27 02:46	coder	not in use
+/tmp/k3-coder-six-judge	WSL	15839232	2026-12-26 19:47	coder	not in use
+/tmp/k3-coder-six-sig	WSL	47443968	2026-12-26 19:48	coder	not in use
+/tmp/k3-coder-speed-cakacc	WSL	26440835072	2026-12-27 18:31	coder	in use
+/tmp/k3-coder-speed-cakacc.log	WSL	4096	2026-12-27 18:22	coder	not in use
+/tmp/k3-coder-speed-lt-acc	WSL	26992640	2026-12-26 19:24	coder	not in use
+/tmp/k3-coder-speed-pl-acc	WSL	6758400	2026-12-26 21:50	coder	not in use
+/tmp/k3-coder-sr203-haiku	WSL	16478208	2026-12-24 22:54	coder	not in use
+/tmp/k3-coder-sr203-mut	WSL	16482304	2026-12-24 23:09	coder	not in use
+/tmp/k3-coder-sr203-new	WSL	54685696	2026-12-24 23:01	coder	not in use
+/tmp/k3-coder-sr203-new1	WSL	16482304	2026-12-24 22:59	coder	not in use
+/tmp/k3-coder-sr203-old	WSL	65884160	2026-12-24 22:56	coder	not in use
+/tmp/k3-coder-sr203-probes	WSL	38215680	2026-12-24 23:04	coder	not in use
+/tmp/k3-coder-st1h-trb	WSL	125276160	2026-12-24 05:02	coder	not in use
+/tmp/k3-coder-st1h-trn	WSL	100958208	2026-12-24 05:04	coder	not in use
+/tmp/k3-coder-st1h2-trb	WSL	125276160	2026-12-24 05:28	coder	not in use
+/tmp/k3-coder-st1h2-trn	WSL	100958208	2026-12-24 05:31	coder	not in use
+/tmp/k3-coder-st3c-trb	WSL	125276160	2026-12-24 05:07	coder	not in use
+/tmp/k3-coder-st3c-trn	WSL	100958208	2026-12-24 05:09	coder	not in use
+/tmp/k3-coder-st3c2-trb	WSL	125276160	2026-12-24 05:32	coder	not in use
+/tmp/k3-coder-st3c2-trn	WSL	100958208	2026-12-24 05:33	coder	not in use
+/tmp/k3-coder-st4c-trb	WSL	125276160	2026-12-24 05:11	coder	not in use
+/tmp/k3-coder-st4c-trn	WSL	100958208	2026-12-24 05:12	coder	not in use
+/tmp/k3-coder-st4c2-trb	WSL	125276160	2026-12-24 05:35	coder	not in use
+/tmp/k3-coder-st4c2-trn	WSL	100958208	2026-12-24 05:37	coder	not in use
+/tmp/k3-coder-step2-n	WSL	28327936	2026-12-23 10:56	coder	not in use
+/tmp/k3-coder-tb	WSL	75505664	2026-12-27 03:53	coder	not in use
+/tmp/k3-coder-test-summary	WSL	35151872	2026-12-26 03:48	coder	not in use
+/tmp/k3-coder-text-forms	WSL	43892736	2026-12-26 04:55	coder	not in use
+/tmp/k3-coder-text-forms2	WSL	30052352	2026-12-26 04:57	coder	not in use
+/tmp/k3-coder-text-forms3	WSL	49123328	2026-12-26 04:59	coder	not in use
+/tmp/k3-coder-text-forms4	WSL	16494592	2026-12-26 05:01	coder	not in use
+/tmp/k3-coder-texts	WSL	27074560	2026-12-26 05:22	coder	not in use
+/tmp/k3-coder-texts-ew	WSL	35041280	2026-12-26 05:43	coder	not in use
+/tmp/k3-coder-tfsel	WSL	109666304	2026-12-26 22:40	coder	not in use
+/tmp/k3-coder-trial-fam-haiku	WSL	1775824896	2026-12-25 01:45	coder	not in use
+/tmp/k3-coder-trial-prep-old	WSL	1443844096	2026-12-26 03:19	coder	not in use
+/tmp/k3-coder-trial-prep-prog	WSL	1446154240	2026-12-26 03:24	coder	not in use
+/tmp/k3-coder-trialprobe-haiku	WSL	14766080	2026-12-25 02:02	coder	not in use
+/tmp/k3-coder-two	WSL	39981056	2026-12-26 21:52	coder	not in use
+/tmp/k3-coder-two.log	WSL	4096	2026-12-26 21:52	coder	not in use
+/tmp/k3-coder-verify	WSL	242991104	2026-12-26 23:44	coder	not in use
+/tmp/k3-coder-verify3	WSL	39145472	2026-12-27 00:32	coder	not in use
+/tmp/k3-coder-verify4	WSL	126697472	2026-12-27 00:36	coder	not in use
+/tmp/k3-coder-w2	WSL	2744320	2026-12-26 23:25	coder	not in use
+/tmp/k3-coder-w222	WSL	265768960	2026-12-26 14:15	coder	not in use
+/tmp/k3-coder-w3	WSL	2764800	2026-12-27 00:17	coder	not in use
+/tmp/k3-coder-win203-haiku	WSL	1357742080	2026-12-24 22:52	coder	not in use
+/tmp/k3-coder-win204-haiku	WSL	122601472	2026-12-25 00:46	coder	not in use
+/tmp/k3-coder-win32-listO	WSL	4096	2026-12-26 18:57	coder	not in use
+/tmp/k3-coder-win32-listQ	WSL	8192	2026-12-26 19:23	coder	not in use
+/tmp/k3-coder-win32-listR	WSL	4096	2026-12-26 19:34	coder	not in use
+/tmp/k3-copy-today.room.out	WSL	4096	2026-12-24 19:14	unknown (no agent in name)	not in use
+/tmp/k3-count15.run.out	WSL	4096	2026-12-27 06:16	unknown (no agent in name)	not in use
+/tmp/k3-ctl-cmp	WSL	12288	2026-12-24 21:03	unknown (no agent in name)	not in use
+/tmp/k3-ctl-run.room.out	WSL	4096	2026-12-24 21:03	unknown (no agent in name)	not in use
+/tmp/k3-decq-151614	WSL	13975552	2026-12-23 15:16	unknown (no agent in name)	not in use
+/tmp/k3-diffpos.txt	WSL	4096	2026-12-24 19:32	unknown (no agent in name)	not in use
+/tmp/k3-doors-182807	WSL	45060096	2026-12-23 18:31	unknown (no agent in name)	not in use
+/tmp/k3-doors-e356-184032.log	WSL	4096	2026-12-23 18:40	unknown (no agent in name)	not in use
+/tmp/k3-doors-e356-184038.log	WSL	4096	2026-12-23 18:43	unknown (no agent in name)	not in use
+/tmp/k3-doors-fix-185157	WSL	61882368	2026-12-23 18:55	unknown (no agent in name)	not in use
+/tmp/k3-doors-fix-185157.log	WSL	4096	2026-12-23 18:55	unknown (no agent in name)	not in use
+/tmp/k3-dump-arrays.txt	WSL	8192	2026-12-24 22:13	unknown (no agent in name)	not in use
+/tmp/k3-e-sets	WSL	163840	2026-12-24 20:55	unknown (no agent in name)	not in use
+/tmp/k3-endturn	WSL	26279936	2026-12-23 17:42	unknown (no agent in name)	not in use
+/tmp/k3-endturn-run-174730	WSL	86925312	2026-12-23 17:47	unknown (no agent in name)	not in use
+/tmp/k3-endturn-run-174730.log	WSL	4096	2026-12-23 17:49	unknown (no agent in name)	not in use
+/tmp/k3-endturn-tool-last.txt	WSL	4096	2026-12-23 17:47	unknown (no agent in name)	not in use
+/tmp/k3-examples-153827	WSL	5132288	2026-12-23 15:38	unknown (no agent in name)	not in use
+/tmp/k3-examples2-153903	WSL	302944256	2026-12-23 15:52	unknown (no agent in name)	not in use
+/tmp/k3-examples2-153903.summary	WSL	12288	2026-12-23 15:52	unknown (no agent in name)	not in use
+/tmp/k3-examples97-155327	WSL	275701760	2026-12-23 16:04	unknown (no agent in name)	not in use
+/tmp/k3-examples97-155327.summary	WSL	12288	2026-12-23 16:04	unknown (no agent in name)	not in use
+/tmp/k3-examples97c-161304	WSL	496685056	2026-12-23 16:27	unknown (no agent in name)	not in use
+/tmp/k3-examples97c-161304.summary	WSL	4096	2026-12-23 16:27	unknown (no agent in name)	not in use
+/tmp/k3-f225	WSL	1215840256	2026-12-26 19:36	unknown (no agent in name)	not in use
+/tmp/k3-f225-all.out	WSL	0	2026-12-26 16:25	unknown (no agent in name)	not in use
+/tmp/k3-f225-sqlite-gcc.log	WSL	4096	2026-12-26 17:05	unknown (no agent in name)	not in use
+/tmp/k3-f225-sqlite.log	WSL	4096	2026-12-26 16:57	unknown (no agent in name)	not in use
+/tmp/k3-fable-after-163722	WSL	86708224	2026-12-23 16:38	unknown (no agent in name)	not in use
+/tmp/k3-fable-ctrl-152107	WSL	3747840	2026-12-23 15:21	unknown (no agent in name)	not in use
+/tmp/k3-fable3-1-201014	WSL	8499200	2026-12-23 20:10	unknown (no agent in name)	not in use
+/tmp/k3-fast-ai-gen.room.out	WSL	4096	2026-12-24 22:04	unknown (no agent in name)	not in use
+/tmp/k3-fast-trial-all.room.out	WSL	4096	2026-12-24 21:34	unknown (no agent in name)	not in use
+/tmp/k3-fast-trial24.room.out	WSL	4096	2026-12-24 21:15	unknown (no agent in name)	not in use
+/tmp/k3-fifth-225	WSL	968601600	2026-12-26 20:24	fifth	not in use
+/tmp/k3-fifth-225-build.sh	WSL	4096	2026-12-26 19:43	fifth	not in use
+/tmp/k3-fifth-225-cc	WSL	4096	2026-12-26 22:25	fifth	not in use
+/tmp/k3-fifth-225-dbg.sh	WSL	4096	2026-12-26 19:48	fifth	not in use
+/tmp/k3-fifth-225-run.sh	WSL	4096	2026-12-26 18:57	fifth	not in use
+/tmp/k3-fifth-225-run223.sh	WSL	4096	2026-12-26 19:39	fifth	not in use
+/tmp/k3-fifth-225-t.sh	WSL	4096	2026-12-26 22:17	fifth	not in use
+/tmp/k3-fifth-225t	WSL	968593408	2026-12-26 22:25	fifth	not in use
+/tmp/k3-fifth-226	WSL	974897152	2026-12-27 00:41	fifth	not in use
+/tmp/k3-fifth-227	WSL	979349504	2026-12-27 02:03	fifth	not in use
+/tmp/k3-fifth-both.out	WSL	8192	2026-12-27 16:49	fifth	not in use
+/tmp/k3-fifth-both.sh	WSL	8192	2026-12-27 15:33	fifth	not in use
+/tmp/k3-fifth-calls51.sh	WSL	4096	2026-12-26 19:34	fifth	not in use
+/tmp/k3-fifth-calls51.tsv	WSL	8192	2026-12-26 19:42	fifth	not in use
+/tmp/k3-fifth-cg	WSL	45101056	2026-12-27 11:08	fifth	not in use
+/tmp/k3-fifth-cg.sh	WSL	4096	2026-12-27 10:51	fifth	not in use
+/tmp/k3-fifth-check_forms.log	WSL	4096	2026-12-27 16:59	fifth	not in use
+/tmp/k3-fifth-check_storage.log	WSL	4096	2026-12-27 17:05	fifth	not in use
+/tmp/k3-fifth-chk	WSL	7106560	2026-12-27 09:25	fifth	not in use
+/tmp/k3-fifth-chkg	WSL	7098368	2026-12-27 13:51	fifth	not in use
+/tmp/k3-fifth-chkj	WSL	7233536	2026-12-27 12:05	fifth	not in use
+/tmp/k3-fifth-cmp.sh	WSL	4096	2026-12-26 22:43	fifth	not in use
+/tmp/k3-fifth-cnt	WSL	979636224	2026-12-27 05:49	fifth	not in use
+/tmp/k3-fifth-cnt-cc	WSL	4096	2026-12-27 06:44	fifth	not in use
+/tmp/k3-fifth-cnt-main	WSL	2370347008	2026-12-27 06:45	fifth	not in use
+/tmp/k3-fifth-cnt-pat	WSL	6840320	2026-12-27 05:58	fifth	not in use
+/tmp/k3-fifth-cost.sh	WSL	4096	2026-12-27 09:19	fifth	not in use
+/tmp/k3-fifth-ct.sh	WSL	4096	2026-12-27 03:57	fifth	not in use
+/tmp/k3-fifth-ct2.sh	WSL	8192	2026-12-27 05:28	fifth	not in use
+/tmp/k3-fifth-d3	WSL	977408000	2026-12-26 23:30	fifth	not in use
+/tmp/k3-fifth-d3.sh	WSL	4096	2026-12-26 23:28	fifth	not in use
+/tmp/k3-fifth-dbg2	WSL	968593408	2026-12-26 19:44	fifth	not in use
+/tmp/k3-fifth-fin.sh	WSL	4096	2026-12-27 12:32	fifth	not in use
+/tmp/k3-fifth-fullout.sh	WSL	4096	2026-12-27 14:19	fifth	not in use
+/tmp/k3-fifth-g	WSL	968876032	2026-12-26 19:27	fifth	not in use
+/tmp/k3-fifth-g226.sh	WSL	4096	2026-12-27 00:35	fifth	not in use
+/tmp/k3-fifth-gates.sh	WSL	4096	2026-12-27 12:22	fifth	not in use
+/tmp/k3-fifth-gbq	WSL	24576	2026-12-27 05:42	fifth	not in use
+/tmp/k3-fifth-gck.py	WSL	4096	2026-12-27 05:28	fifth	not in use
+/tmp/k3-fifth-given.sh	WSL	4096	2026-12-26 19:05	fifth	not in use
+/tmp/k3-fifth-givenfam.sh	WSL	4096	2026-12-26 19:23	fifth	not in use
+/tmp/k3-fifth-gj	WSL	4096	2026-12-26 20:27	fifth	not in use
+/tmp/k3-fifth-gp	WSL	642822144	2026-12-27 15:41	fifth	not in use
+/tmp/k3-fifth-gp-rows.log	WSL	12288	2026-12-27 16:49	fifth	not in use
+/tmp/k3-fifth-gp.sh	WSL	4096	2026-12-27 11:45	fifth	not in use
+/tmp/k3-fifth-gp2.sh	WSL	4096	2026-12-27 13:51	fifth	not in use
+/tmp/k3-fifth-gp228.sh	WSL	4096	2026-12-27 14:37	fifth	not in use
+/tmp/k3-fifth-gpd-w	WSL	13389824	2026-12-27 14:49	fifth	not in use
+/tmp/k3-fifth-gpd.sh	WSL	4096	2026-12-27 12:40	fifth	not in use
+/tmp/k3-fifth-gpq	WSL	20480	2026-12-27 13:10	fifth	not in use
+/tmp/k3-fifth-gpt.sh	WSL	4096	2026-12-27 12:52	fifth	not in use
+/tmp/k3-fifth-gpt2.sh	WSL	4096	2026-12-27 13:20	fifth	not in use
+/tmp/k3-fifth-gpt3.sh	WSL	4096	2026-12-27 14:09	fifth	not in use
+/tmp/k3-fifth-groupcases.txt	WSL	4096	2026-12-27 05:28	fifth	not in use
+/tmp/k3-fifth-groupcases2.txt	WSL	32768	2026-12-27 05:28	fifth	not in use
+/tmp/k3-fifth-grp	WSL	977166336	2026-12-27 11:28	fifth	not in use
+/tmp/k3-fifth-grp-rows.tsv	WSL	4096	2026-12-27 11:20	fifth	not in use
+/tmp/k3-fifth-grp.sh	WSL	4096	2026-12-27 11:19	fifth	not in use
+/tmp/k3-fifth-grp2.sh	WSL	4096	2026-12-27 11:11	fifth	not in use
+/tmp/k3-fifth-i225	WSL	973316096	2026-12-26 19:55	fifth	not in use
+/tmp/k3-fifth-i225.sh	WSL	4096	2026-12-26 19:54	fifth	not in use
+/tmp/k3-fifth-i225.tsv	WSL	8192	2026-12-26 20:22	fifth	not in use
+/tmp/k3-fifth-i226	WSL	973307904	2026-12-26 20:26	fifth	not in use
+/tmp/k3-fifth-i226.sh	WSL	4096	2026-12-26 20:25	fifth	not in use
+/tmp/k3-fifth-i227	WSL	977403904	2026-12-26 20:34	fifth	not in use
+/tmp/k3-fifth-i227.sh	WSL	4096	2026-12-26 20:27	fifth	not in use
+/tmp/k3-fifth-i227.tsv	WSL	8192	2026-12-26 21:13	fifth	not in use
+/tmp/k3-fifth-idx.sh	WSL	4096	2026-12-26 21:55	fifth	not in use
+/tmp/k3-fifth-idx10	WSL	974901248	2026-12-27 07:09	fifth	not in use
+/tmp/k3-fifth-idx10.sh	WSL	4096	2026-12-27 07:02	fifth	not in use
+/tmp/k3-fifth-idx9	WSL	979656704	2026-12-27 06:41	fifth	not in use
+/tmp/k3-fifth-idx9.sh	WSL	4096	2026-12-27 06:23	fifth	not in use
+/tmp/k3-fifth-idxq	WSL	36864	2026-12-27 06:42	fifth	not in use
+/tmp/k3-fifth-if	WSL	973041664	2026-12-26 19:34	fifth	not in use
+/tmp/k3-fifth-imp	WSL	28528640	2026-12-27 12:16	fifth	not in use
+/tmp/k3-fifth-imp-rows1.log	WSL	4096	2026-12-27 12:16	fifth	not in use
+/tmp/k3-fifth-imp-rows2.log	WSL	4096	2026-12-27 12:32	fifth	not in use
+/tmp/k3-fifth-imp.sh	WSL	4096	2026-12-27 12:05	fifth	not in use
+/tmp/k3-fifth-imv	WSL	28672	2026-12-27 12:39	fifth	not in use
+/tmp/k3-fifth-ind	WSL	979374080	2026-12-27 03:40	fifth	not in use
+/tmp/k3-fifth-ind.sh	WSL	4096	2026-12-27 02:29	fifth	not in use
+/tmp/k3-fifth-ind10	WSL	981954560	2026-12-27 09:35	fifth	not in use
+/tmp/k3-fifth-ind10-rows.tsv	WSL	4096	2026-12-27 09:31	fifth	not in use
+/tmp/k3-fifth-ind10.sh	WSL	4096	2026-12-27 09:25	fifth	not in use
+/tmp/k3-fifth-ind2.sh	WSL	4096	2026-12-27 03:03	fifth	not in use
+/tmp/k3-fifth-ind9	WSL	979673088	2026-12-27 08:48	fifth	not in use
+/tmp/k3-fifth-ind9.sh	WSL	4096	2026-12-27 07:14	fifth	not in use
+/tmp/k3-fifth-indc	WSL	32768	2026-12-27 05:38	fifth	not in use
+/tmp/k3-fifth-indc.sh	WSL	4096	2026-12-27 05:28	fifth	not in use
+/tmp/k3-fifth-indk	WSL	28672	2026-12-27 07:09	fifth	not in use
+/tmp/k3-fifth-indk.sh	WSL	4096	2026-12-27 07:02	fifth	not in use
+/tmp/k3-fifth-indq	WSL	32768	2026-12-27 05:17	fifth	not in use
+/tmp/k3-fifth-indq.sh	WSL	4096	2026-12-27 05:13	fifth	not in use
+/tmp/k3-fifth-indq2.sh	WSL	4096	2026-12-27 05:14	fifth	not in use
+/tmp/k3-fifth-indr.sh	WSL	4096	2026-12-27 03:25	fifth	not in use
+/tmp/k3-fifth-indr10	WSL	86016	2026-12-27 09:42	fifth	not in use
+/tmp/k3-fifth-indr9	WSL	81920	2026-12-27 08:48	fifth	not in use
+/tmp/k3-fifth-j228	WSL	7249920	2026-12-27 14:36	fifth	not in use
+/tmp/k3-fifth-len225.sh	WSL	4096	2026-12-27 01:11	fifth	not in use
+/tmp/k3-fifth-lt	WSL	7249920	2026-12-27 16:11	fifth	not in use
+/tmp/k3-fifth-lt-rows1.log	WSL	4096	2026-12-27 15:38	fifth	not in use
+/tmp/k3-fifth-lt2	WSL	1000644608	2026-12-27 17:59	fifth	not in use
+/tmp/k3-fifth-lt2-one.log	WSL	4096	2026-12-27 17:31	fifth	not in use
+/tmp/k3-fifth-lt2-rows1.log	WSL	4096	2026-12-27 16:40	fifth	not in use
+/tmp/k3-fifth-lt2-rows2.log	WSL	12288	2026-12-27 18:05	fifth	not in use
+/tmp/k3-fifth-lt2.out	WSL	4096	2026-12-27 18:05	fifth	not in use
+/tmp/k3-fifth-lt2.sh	WSL	8192	2026-12-27 16:22	fifth	not in use
+/tmp/k3-fifth-m-227	WSL	7106560	2026-12-27 16:56	fifth	not in use
+/tmp/k3-fifth-m-new	WSL	7122944	2026-12-27 16:58	fifth	not in use
+/tmp/k3-fifth-measure.sh	WSL	4096	2026-12-27 16:56	fifth	not in use
+/tmp/k3-fifth-mix	WSL	396570624	2026-12-27 16:54	fifth	not in use
+/tmp/k3-fifth-mn	WSL	7413760	2026-12-27 18:18	fifth	not in use
+/tmp/k3-fifth-mn-rows1.log	WSL	4096	2026-12-27 18:30	fifth	not in use
+/tmp/k3-fifth-mn.out	WSL	4096	2026-12-27 18:14	fifth	in use
+/tmp/k3-fifth-mn.sh	WSL	4096	2026-12-27 18:03	fifth	in use
+/tmp/k3-fifth-mnt	WSL	30924800	2026-12-27 18:27	fifth	in use
+/tmp/k3-fifth-ptr	WSL	981954560	2026-12-27 10:38	fifth	not in use
+/tmp/k3-fifth-ptr.sh	WSL	4096	2026-12-27 10:31	fifth	not in use
+/tmp/k3-fifth-rcp.sh	WSL	4096	2026-12-26 23:04	fifth	not in use
+/tmp/k3-fifth-rep	WSL	977408000	2026-12-26 21:54	fifth	not in use
+/tmp/k3-fifth-rep.sh	WSL	4096	2026-12-26 21:54	fifth	not in use
+/tmp/k3-fifth-row.sh	WSL	4096	2026-12-26 21:14	fifth	not in use
+/tmp/k3-fifth-runb.sh	WSL	4096	2026-12-27 14:09	fifth	not in use
+/tmp/k3-fifth-s1	WSL	16384	2026-12-27 18:10	fifth	not in use
+/tmp/k3-fifth-s1-before.out	WSL	4096	2026-12-27 17:52	fifth	not in use
+/tmp/k3-fifth-s1.sh	WSL	4096	2026-12-27 18:03	fifth	in use
+/tmp/k3-fifth-st	WSL	972955648	2026-12-26 22:41	fifth	not in use
+/tmp/k3-fifth-st.sh	WSL	4096	2026-12-26 22:30	fifth	not in use
+/tmp/k3-fifth-st2.sh	WSL	4096	2026-12-26 22:43	fifth	not in use
+/tmp/k3-fifth-st3.sh	WSL	4096	2026-12-26 22:47	fifth	not in use
+/tmp/k3-fifth-st4.sh	WSL	4096	2026-12-26 22:55	fifth	not in use
+/tmp/k3-fifth-steps.log	WSL	0	2026-12-27 06:47	fifth	not in use
+/tmp/k3-fifth-steps.log.patterns.rest	WSL	0	2026-12-27 05:58	fifth	not in use
+/tmp/k3-fifth-steps.log.probes	WSL	4096	2026-12-27 05:44	fifth	not in use
+/tmp/k3-fifth-steps.log.services	WSL	0	2026-12-27 06:44	fifth	not in use
+/tmp/k3-fifth-steps.log.table	WSL	8192	2026-12-27 05:57	fifth	not in use
+/tmp/k3-fifth-steps.partial-old-patch	WSL	4096	2026-12-27 05:26	fifth	not in use
+/tmp/k3-fifth-stop3.sh	WSL	4096	2026-12-26 20:27	fifth	not in use
+/tmp/k3-fifth-t9-cases.txt	WSL	4096	2026-12-27 08:59	fifth	not in use
+/tmp/k3-fifth-t9-files.txt	WSL	4096	2026-12-27 08:59	fifth	not in use
+/tmp/k3-fifth-t9-main	WSL	2374746112	2026-12-27 09:14	fifth	not in use
+/tmp/k3-fifth-t9-pat	WSL	6852608	2026-12-27 09:06	fifth	not in use
+/tmp/k3-fifth-t9.sh	WSL	4096	2026-12-27 08:46	fifth	not in use
+/tmp/k3-fifth-ta	WSL	977412096	2026-12-27 00:09	fifth	not in use
+/tmp/k3-fifth-ta.sh	WSL	4096	2026-12-26 23:11	fifth	not in use
+/tmp/k3-fifth-ta2.sh	WSL	4096	2026-12-26 23:53	fifth	not in use
+/tmp/k3-fifth-ta225.sh	WSL	4096	2026-12-27 01:54	fifth	not in use
+/tmp/k3-fifth-tarows.sh	WSL	4096	2026-12-27 00:09	fifth	not in use
+/tmp/k3-fifth-x	WSL	977412096	2026-12-26 21:56	fifth	not in use
+/tmp/k3-fifth-x228.sh	WSL	4096	2026-12-26 21:40	fifth	not in use
+/tmp/k3-fifth-y	WSL	977428480	2026-12-26 22:09	fifth	not in use
+/tmp/k3-fifth-y228.sh	WSL	4096	2026-12-26 22:00	fifth	not in use
+/tmp/k3-fifth-ydesc.sh	WSL	4096	2026-12-26 22:08	fifth	not in use
+/tmp/k3-fifth-z	WSL	977395712	2026-12-26 22:59	fifth	not in use
+/tmp/k3-fifth-z228.sh	WSL	4096	2026-12-26 22:57	fifth	not in use
+/tmp/k3-gate	WSL	49086464	2026-12-19 17:34	unknown (no agent in name)	not in use
+/tmp/k3-gate10.room.out	WSL	4096	2026-12-24 21:55	unknown (no agent in name)	not in use
+/tmp/k3-gateB	WSL	83271680	2026-12-20 11:54	unknown (no agent in name)	not in use
+/tmp/k3-gen2-run-gate.log	WSL	4096	2026-12-20 15:06	unknown (no agent in name)	not in use
+/tmp/k3-grp-153201	WSL	83816448	2026-12-23 15:32	unknown (no agent in name)	not in use
+/tmp/k3-grp-153201.sn.summary	WSL	4096	2026-12-23 15:32	unknown (no agent in name)	not in use
+/tmp/k3-grp-last.txt	WSL	4096	2026-12-23 15:32	unknown (no agent in name)	not in use
+/tmp/k3-h-a.c	WSL	4415488	2026-12-24 14:43	unknown (no agent in name)	not in use
+/tmp/k3-h-b.c	WSL	4415488	2026-12-24 14:43	unknown (no agent in name)	not in use
+/tmp/k3-h-defB.txt	WSL	159744	2026-12-24 00:57	unknown (no agent in name)	not in use
+/tmp/k3-h-defN.txt	WSL	77824	2026-12-24 00:57	unknown (no agent in name)	not in use
+/tmp/k3-h-files-base.txt	WSL	4096	2026-12-24 00:58	unknown (no agent in name)	not in use
+/tmp/k3-h-files-new.txt	WSL	4096	2026-12-24 00:58	unknown (no agent in name)	not in use
+/tmp/k3-h-k13-diff.txt	WSL	4096	2026-12-24 03:36	unknown (no agent in name)	not in use
+/tmp/k3-h-kdiff.txt	WSL	798720	2026-12-24 01:52	unknown (no agent in name)	not in use
+/tmp/k3-h-p1.c	WSL	4415488	2026-12-24 14:47	unknown (no agent in name)	not in use
+/tmp/k3-h-p2.c	WSL	4415488	2026-12-24 14:47	unknown (no agent in name)	not in use
+/tmp/k3-h-t.c	WSL	4415488	2026-12-24 14:47	unknown (no agent in name)	not in use
+/tmp/k3-h204b.room.out	WSL	4096	2026-12-24 23:23	unknown (no agent in name)	not in use
+/tmp/k3-h204fix.room.out	WSL	4096	2026-12-24 23:47	unknown (no agent in name)	not in use
+/tmp/k3-h204fix2.room.out	WSL	4096	2026-12-24 23:55	unknown (no agent in name)	not in use
+/tmp/k3-haiku-219-defref.tsv	WSL	5693440	2026-12-26 01:10	haiku	not in use
+/tmp/k3-haiku-219-hunks.txt	WSL	4096	2026-12-26 01:10	haiku	not in use
+/tmp/k3-haiku-219-kdiff.txt	WSL	4096	2026-12-26 01:10	haiku	not in use
+/tmp/k3-haiku-219fagen	WSL	67530752	2026-12-26 01:06	haiku	not in use
+/tmp/k3-haiku-219ref	WSL	28012544	2026-12-26 00:49	haiku	not in use
+/tmp/k3-haiku-219refgen	WSL	64954368	2026-12-26 01:03	haiku	not in use
+/tmp/k3-haiku-219rfa	WSL	28020736	2026-12-26 00:49	haiku	not in use
+/tmp/k3-haiku-220ref	WSL	28835840	2026-12-26 02:37	haiku	not in use
+/tmp/k3-haiku-220refgen	WSL	54538240	2026-12-26 01:46	haiku	not in use
+/tmp/k3-haiku-220rfa	WSL	28872704	2026-12-26 02:22	haiku	not in use
+/tmp/k3-haiku-220rfagen	WSL	54595584	2026-12-26 01:49	haiku	not in use
+/tmp/k3-haiku-223-checks.log	WSL	4096	2026-12-26 11:28	haiku	not in use
+/tmp/k3-haiku-223-checks.log.acc	WSL	4096	2026-12-26 11:28	haiku	not in use
+/tmp/k3-haiku-223-checks.log.gen	WSL	4096	2026-12-26 11:26	haiku	not in use
+/tmp/k3-haiku-223-checks.log.words	WSL	4096	2026-12-26 11:28	haiku	not in use
+/tmp/k3-haiku-223-gen	WSL	45481984	2026-12-26 11:21	haiku	not in use
+/tmp/k3-haiku-223-tree	WSL	30425088	2026-12-26 11:28	haiku	not in use
+/tmp/k3-haiku-224	WSL	8364032	2026-12-26 22:00	haiku	not in use
+/tmp/k3-haiku-224-tool	WSL	55185408	2026-12-26 20:28	haiku	not in use
+/tmp/k3-haiku-225	WSL	208896	2026-12-27 00:53	haiku	not in use
+/tmp/k3-haiku-225-tool	WSL	14876672	2026-12-27 00:33	haiku	not in use
+/tmp/k3-haiku-226	WSL	987136	2026-12-27 06:29	haiku	not in use
+/tmp/k3-haiku-226-tool	WSL	15691776	2026-12-27 03:12	haiku	not in use
+/tmp/k3-haiku-227	WSL	28598272	2026-12-27 16:07	haiku	in use
+/tmp/k3-haiku-adm-084423	WSL	29569024	2026-12-26 08:44	haiku	not in use
+/tmp/k3-haiku-adm3-085817	WSL	29573120	2026-12-26 08:58	haiku	not in use
+/tmp/k3-haiku-adm3gen-085817	WSL	44572672	2026-12-26 08:58	haiku	not in use
+/tmp/k3-haiku-admgen-084423	WSL	44572672	2026-12-26 08:44	haiku	not in use
+/tmp/k3-haiku-all	WSL	610304	2026-12-26 15:00	haiku	not in use
+/tmp/k3-haiku-analysis	WSL	212885504	2026-12-27 01:38	haiku	not in use
+/tmp/k3-haiku-b.sorted	WSL	6983680	2026-12-27 10:58	haiku	not in use
+/tmp/k3-haiku-b.split	WSL	6983680	2026-12-27 10:48	haiku	not in use
+/tmp/k3-haiku-base	WSL	27672576	2026-12-25 23:43	haiku	not in use
+/tmp/k3-haiku-cands.txt	WSL	8192	2026-12-27 10:58	haiku	not in use
+/tmp/k3-haiku-cast	WSL	109543424	2026-12-26 22:32	haiku	not in use
+/tmp/k3-haiku-cnt-after	WSL	43118592	2026-12-26 00:10	haiku	not in use
+/tmp/k3-haiku-cnt-before	WSL	40542208	2026-12-26 00:07	haiku	not in use
+/tmp/k3-haiku-control	WSL	102400	2026-12-27 01:12	haiku	not in use
+/tmp/k3-haiku-ctl	WSL	134770688	2026-12-26 01:31	haiku	not in use
+/tmp/k3-haiku-ctl2	WSL	72732672	2026-12-26 02:16	haiku	not in use
+/tmp/k3-haiku-emit-041639	WSL	28631040	2026-12-26 04:16	haiku	not in use
+/tmp/k3-haiku-emitgen-041639	WSL	43532288	2026-12-26 04:16	haiku	not in use
+/tmp/k3-haiku-f04	WSL	27885568	2026-12-25 23:34	haiku	not in use
+/tmp/k3-haiku-f04gen	WSL	42860544	2026-12-25 23:36	haiku	not in use
+/tmp/k3-haiku-fix-218	WSL	61980672	2026-12-25 21:49	haiku	not in use
+/tmp/k3-haiku-fix-218b	WSL	322748416	2026-12-25 22:07	haiku	not in use
+/tmp/k3-haiku-fix-bq	WSL	322805760	2026-12-25 22:55	haiku	not in use
+/tmp/k3-haiku-fix-red	WSL	322473984	2026-12-25 21:18	haiku	not in use
+/tmp/k3-haiku-fixdiag.tsv	WSL	4096	2026-12-25 22:11	haiku	not in use
+/tmp/k3-haiku-fixgen218b	WSL	42778624	2026-12-25 22:03	haiku	not in use
+/tmp/k3-haiku-fixgen218c	WSL	42795008	2026-12-25 22:31	haiku	not in use
+/tmp/k3-haiku-fixgenbq	WSL	42840064	2026-12-25 23:01	haiku	not in use
+/tmp/k3-haiku-flake	WSL	195465216	2026-12-27 16:13	haiku	in use
+/tmp/k3-haiku-flake-probe	WSL	7151616	2026-12-27 14:51	haiku	not in use
+/tmp/k3-haiku-fld-053819	WSL	28827648	2026-12-26 05:38	haiku	not in use
+/tmp/k3-haiku-fld2-060731	WSL	28815360	2026-12-26 06:07	haiku	not in use
+/tmp/k3-haiku-fld2gen-060731	WSL	44269568	2026-12-26 06:07	haiku	not in use
+/tmp/k3-haiku-fld3-062434	WSL	28815360	2026-12-26 06:24	haiku	not in use
+/tmp/k3-haiku-fld3gen-062434	WSL	44433408	2026-12-26 06:25	haiku	not in use
+/tmp/k3-haiku-fld5-065450	WSL	28815360	2026-12-26 06:54	haiku	not in use
+/tmp/k3-haiku-fld5-065503	WSL	28815360	2026-12-26 06:55	haiku	not in use
+/tmp/k3-haiku-fld5-065516	WSL	28815360	2026-12-26 06:55	haiku	not in use
+/tmp/k3-haiku-fld5gen-065516	WSL	44433408	2026-12-26 07:02	haiku	not in use
+/tmp/k3-haiku-fld6-071713	WSL	28819456	2026-12-26 07:17	haiku	not in use
+/tmp/k3-haiku-fld6gen-071713	WSL	44445696	2026-12-26 07:18	haiku	not in use
+/tmp/k3-haiku-fld7-072257	WSL	28815360	2026-12-26 07:22	haiku	not in use
+/tmp/k3-haiku-fld7gen-072257	WSL	44433408	2026-12-26 07:27	haiku	not in use
+/tmp/k3-haiku-fld8-073830	WSL	28815360	2026-12-26 07:38	haiku	not in use
+/tmp/k3-haiku-fld8-073841	WSL	28819456	2026-12-26 07:38	haiku	not in use
+/tmp/k3-haiku-fld8gen-073841	WSL	44433408	2026-12-26 07:39	haiku	not in use
+/tmp/k3-haiku-fldgen-053819	WSL	44269568	2026-12-26 05:38	haiku	not in use
+/tmp/k3-haiku-fuzz	WSL	380506112	2026-12-27 01:45	haiku	not in use
+/tmp/k3-haiku-gate-063532	WSL	28815360	2026-12-26 06:35	haiku	not in use
+/tmp/k3-haiku-gategen-063532	WSL	44433408	2026-12-26 06:44	haiku	not in use
+/tmp/k3-haiku-genbase	WSL	42815488	2026-12-25 23:48	haiku	not in use
+/tmp/k3-haiku-gennew	WSL	42930176	2026-12-25 23:58	haiku	not in use
+/tmp/k3-haiku-hunt	WSL	14817550336	2026-12-27 13:30	haiku	not in use
+/tmp/k3-haiku-j221-052104	WSL	28753920	2026-12-26 05:29	haiku	not in use
+/tmp/k3-haiku-j221gen-052104	WSL	44269568	2026-12-26 05:22	haiku	not in use
+/tmp/k3-haiku-jf-080238	WSL	28819456	2026-12-26 08:02	haiku	not in use
+/tmp/k3-haiku-jfgen-080238	WSL	44433408	2026-12-26 08:05	haiku	not in use
+/tmp/k3-haiku-join	WSL	28446720	2026-12-26 03:25	haiku	not in use
+/tmp/k3-haiku-join.tar	WSL	14417920	2026-12-26 03:08	haiku	not in use
+/tmp/k3-haiku-joingen-030841	WSL	44212224	2026-12-26 03:12	haiku	not in use
+/tmp/k3-haiku-joingen2-032749	WSL	44212224	2026-12-26 03:27	haiku	not in use
+/tmp/k3-haiku-joingen3-033412	WSL	44212224	2026-12-26 03:34	haiku	not in use
+/tmp/k3-haiku-joingen4-034342	WSL	44212224	2026-12-26 03:43	haiku	not in use
+/tmp/k3-haiku-joingen5-034941	WSL	44212224	2026-12-26 03:49	haiku	not in use
+/tmp/k3-haiku-joingen6-035504	WSL	44212224	2026-12-26 03:58	haiku	not in use
+/tmp/k3-haiku-joingen7-040709	WSL	44212224	2026-12-26 04:07	haiku	not in use
+/tmp/k3-haiku-joingen8-044137	WSL	44212224	2026-12-26 04:41	haiku	not in use
+/tmp/k3-haiku-kend-053202	WSL	28745728	2026-12-26 05:32	haiku	not in use
+/tmp/k3-haiku-kendgen-053202	WSL	44269568	2026-12-26 05:32	haiku	not in use
+/tmp/k3-haiku-lmv	WSL	28618752	2026-12-26 03:40	haiku	not in use
+/tmp/k3-haiku-lmvgen-034007	WSL	43577344	2026-12-26 03:40	haiku	not in use
+/tmp/k3-haiku-m221-082330	WSL	29556736	2026-12-26 08:28	haiku	not in use
+/tmp/k3-haiku-m221gen-082330	WSL	44560384	2026-12-26 08:23	haiku	not in use
+/tmp/k3-haiku-new	WSL	27938816	2026-12-26 00:15	haiku	not in use
+/tmp/k3-haiku-nm-091700	WSL	29577216	2026-12-26 09:17	haiku	not in use
+/tmp/k3-haiku-nm2-092929	WSL	29577216	2026-12-26 09:29	haiku	not in use
+/tmp/k3-haiku-nm2gen-092929	WSL	44593152	2026-12-26 09:29	haiku	not in use
+/tmp/k3-haiku-nmgen-091700	WSL	44593152	2026-12-26 09:19	haiku	not in use
+/tmp/k3-haiku-otherwise	WSL	626688	2026-12-26 10:31	haiku	not in use
+/tmp/k3-haiku-p226.split	WSL	6983680	2026-12-27 10:48	haiku	not in use
+/tmp/k3-haiku-plain226.c	WSL	6983680	2026-12-27 10:48	haiku	not in use
+/tmp/k3-haiku-reduce	WSL	46235648	2026-12-27 00:04	haiku	not in use
+/tmp/k3-haiku-route-054832	WSL	126976	2026-12-26 05:49	haiku	not in use
+/tmp/k3-haiku-route-prog	WSL	17104896	2026-12-26 07:23	haiku	not in use
+/tmp/k3-haiku-rr	WSL	28692480	2026-12-26 02:52	haiku	not in use
+/tmp/k3-haiku-rrgen-024638	WSL	43659264	2026-12-26 02:48	haiku	not in use
+/tmp/k3-haiku-rrgen2-025317	WSL	43659264	2026-12-26 02:54	haiku	not in use
+/tmp/k3-haiku-rrgen3-030137	WSL	43659264	2026-12-26 03:01	haiku	not in use
+/tmp/k3-haiku-s.sorted	WSL	6983680	2026-12-27 10:58	haiku	not in use
+/tmp/k3-haiku-uncalled	WSL	82276352	2026-12-27 18:00	haiku	not in use
+/tmp/k3-haiku-user-053117	WSL	6156288	2026-12-26 05:31	haiku	not in use
+/tmp/k3-haiku-v1	WSL	27930624	2026-12-26 00:31	haiku	not in use
+/tmp/k3-haiku-v1gen	WSL	67219456	2026-12-26 00:39	haiku	not in use
+/tmp/k3-haiku-w2-094834	WSL	29577216	2026-12-26 09:48	haiku	not in use
+/tmp/k3-haiku-w2-222	WSL	30425088	2026-12-26 11:14	haiku	not in use
+/tmp/k3-haiku-w2-checks.log	WSL	4096	2026-12-26 11:14	haiku	not in use
+/tmp/k3-haiku-w2-checks.log.acc	WSL	4096	2026-12-26 11:14	haiku	not in use
+/tmp/k3-haiku-w2-checks.log.gen	WSL	4096	2026-12-26 11:02	haiku	not in use
+/tmp/k3-haiku-w2-checks.log.words	WSL	4096	2026-12-26 11:14	haiku	not in use
+/tmp/k3-haiku-w2-gen.log	WSL	0	2026-12-26 10:46	haiku	not in use
+/tmp/k3-haiku-w2-gen2	WSL	45469696	2026-12-26 10:58	haiku	not in use
+/tmp/k3-haiku-w2gen-094834	WSL	44605440	2026-12-26 09:51	haiku	not in use
+/tmp/k3-helper-books-after.out	WSL	4096	2026-12-27 10:40	helper	not in use
+/tmp/k3-helper-books-after.room	WSL	4096	2026-12-27 10:19	helper	not in use
+/tmp/k3-helper-books-before.out	WSL	4096	2026-12-27 10:39	helper	not in use
+/tmp/k3-helper-books-before.room	WSL	4096	2026-12-27 10:19	helper	not in use
+/tmp/k3-helper-books-tcc.sh	WSL	4096	2026-12-27 10:39	helper	not in use
+/tmp/k3-helper-books228	WSL	22888448	2026-12-27 18:04	helper	in use
+/tmp/k3-helper-cand-tool	WSL	15650816	2026-12-27 18:00	helper	in use
+/tmp/k3-helper-chain.log	WSL	4096	2026-12-27 09:40	helper	not in use
+/tmp/k3-helper-chain2.log	WSL	4096	2026-12-27 10:19	helper	not in use
+/tmp/k3-helper-chain3.log	WSL	0	2026-12-27 10:15	helper	not in use
+/tmp/k3-helper-clean3.out	WSL	4096	2026-12-27 10:05	helper	not in use
+/tmp/k3-helper-cond-base.log	WSL	4096	2026-12-27 10:40	helper	not in use
+/tmp/k3-helper-fam-226c.out	WSL	4096	2026-12-27 10:55	helper	not in use
+/tmp/k3-helper-fam-books	WSL	7921664	2026-12-27 11:55	helper	not in use
+/tmp/k3-helper-fam-tcc.sh	WSL	4096	2026-12-27 11:55	helper	not in use
+/tmp/k3-helper-full	WSL	76877824	2026-12-27 16:10	helper	not in use
+/tmp/k3-helper-full2	WSL	46264320	2026-12-27 17:23	helper	not in use
+/tmp/k3-helper-full3	WSL	77619200	2026-12-27 17:34	helper	not in use
+/tmp/k3-helper-j228	WSL	57425920	2026-12-27 14:24	helper	not in use
+/tmp/k3-helper-lm3-218-20261225-218.driver.log	WSL	32768	2026-12-25 20:35	helper	not in use
+/tmp/k3-helper-lm3-218-20261225-218.extra.log	WSL	8192	2026-12-25 20:37	helper	not in use
+/tmp/k3-helper-lm3-218-20261225-218.trial-build.log	WSL	8192	2026-12-25 20:40	helper	not in use
+/tmp/k3-helper-lm3-218-20261225-218.trial2-build.log	WSL	16384	2026-12-25 20:41	helper	not in use
+/tmp/k3-helper-lm3-218-20261225-218.trial3-build.log	WSL	16384	2026-12-25 20:43	helper	not in use
+/tmp/k3-helper-p7	WSL	56528896	2026-12-27 11:21	helper	not in use
+/tmp/k3-helper-p7-chain.log	WSL	4096	2026-12-27 11:12	helper	not in use
+/tmp/k3-helper-p7-fam.out	WSL	4096	2026-12-27 11:34	helper	not in use
+/tmp/k3-helper-p7-fam.room	WSL	4096	2026-12-27 11:34	helper	not in use
+/tmp/k3-helper-p7-start.out	WSL	4096	2026-12-27 11:21	helper	not in use
+/tmp/k3-helper-p7a-fam.out	WSL	4096	2026-12-27 11:20	helper	not in use
+/tmp/k3-helper-p7a-fastlog.txt	WSL	4096	2026-12-27 11:20	helper	not in use
+/tmp/k3-helper-p7b-chain.log	WSL	4096	2026-12-27 11:34	helper	not in use
+/tmp/k3-helper-p7d	WSL	56545280	2026-12-27 11:47	helper	not in use
+/tmp/k3-helper-p7d-chain.log	WSL	4096	2026-12-27 11:57	helper	not in use
+/tmp/k3-helper-p7d-fam.out	WSL	4096	2026-12-27 11:57	helper	not in use
+/tmp/k3-helper-p7d-fam.room	WSL	4096	2026-12-27 11:57	helper	not in use
+/tmp/k3-helper-p7d-start.out	WSL	4096	2026-12-27 11:47	helper	not in use
+/tmp/k3-helper-plain.out	WSL	4096	2026-12-27 11:37	helper	not in use
+/tmp/k3-helper-plainwait.log	WSL	0	2026-12-27 11:21	helper	not in use
+/tmp/k3-helper-printf	WSL	12288	2026-12-27 12:22	helper	not in use
+/tmp/k3-helper-root	WSL	77787136	2026-12-27 18:28	helper	not in use
+/tmp/k3-helper-tests-227	WSL	1511424	2026-12-27 10:41	helper	not in use
+/tmp/k3-helper-told	WSL	56532992	2026-12-27 10:07	helper	not in use
+/tmp/k3-helper-told-books	WSL	7921664	2026-12-27 10:39	helper	not in use
+/tmp/k3-helper-told-start2.out	WSL	4096	2026-12-27 10:07	helper	not in use
+/tmp/k3-hexfloat-b	WSL	52744192	2026-12-23 20:45	unknown (no agent in name)	not in use
+/tmp/k3-hexfloat-f	WSL	16224256	2026-12-23 20:46	unknown (no agent in name)	not in use
+/tmp/k3-hmain-acc.room.out	WSL	4096	2026-12-25 00:18	unknown (no agent in name)	not in use
+/tmp/k3-hmain.room.out	WSL	4096	2026-12-25 00:17	unknown (no agent in name)	not in use
+/tmp/k3-in-puts.txt	WSL	4096	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-in-qgrp.txt	WSL	4096	2026-12-27 13:36	unknown (no agent in name)	not in use
+/tmp/k3-interp-run.room.out	WSL	4096	2026-12-24 19:18	unknown (no agent in name)	not in use
+/tmp/k3-j	WSL	576417792	2026-12-27 03:48	unknown (no agent in name)	not in use
+/tmp/k3-j162	WSL	10919936	2026-12-23 21:56	unknown (no agent in name)	not in use
+/tmp/k3-j162-tool1	WSL	4640768	2026-12-23 21:56	unknown (no agent in name)	not in use
+/tmp/k3-jump-last.txt	WSL	4096	2026-12-23 16:49	unknown (no agent in name)	not in use
+/tmp/k3-keys-new	WSL	52920320	2026-12-26 22:42	unknown (no agent in name)	not in use
+/tmp/k3-keys-old	WSL	52912128	2026-12-26 22:39	unknown (no agent in name)	not in use
+/tmp/k3-kmeasure-183656.out	WSL	4096	2026-12-23 18:38	unknown (no agent in name)	not in use
+/tmp/k3-kmeasure-183656.tsv	WSL	4096	2026-12-23 18:37	unknown (no agent in name)	not in use
+/tmp/k3-last226	WSL	20480	2026-12-27 07:50	unknown (no agent in name)	not in use
+/tmp/k3-last226.run.out	WSL	4096	2026-12-27 07:52	unknown (no agent in name)	not in use
+/tmp/k3-lencheck.run.out	WSL	4096	2026-12-27 06:25	unknown (no agent in name)	not in use
+/tmp/k3-listR-start.out	WSL	4096	2026-12-26 19:28	unknown (no agent in name)	not in use
+/tmp/k3-lit225	WSL	415764480	2026-12-27 01:39	unknown (no agent in name)	not in use
+/tmp/k3-lit225c	WSL	375652352	2026-12-27 02:02	unknown (no agent in name)	not in use
+/tmp/k3-long226	WSL	12288	2026-12-27 05:29	unknown (no agent in name)	not in use
+/tmp/k3-long226.run.out	WSL	4096	2026-12-27 05:30	unknown (no agent in name)	not in use
+/tmp/k3-loops-j153-193339	WSL	73510912	2026-12-23 19:34	unknown (no agent in name)	not in use
+/tmp/k3-loops-j154-193339.log	WSL	4096	2026-12-23 19:33	unknown (no agent in name)	not in use
+/tmp/k3-loops-j154-last.txt	WSL	4096	2026-12-23 19:35	unknown (no agent in name)	not in use
+/tmp/k3-loops1e8-j153b-183923	WSL	14692352	2026-12-23 18:39	unknown (no agent in name)	not in use
+/tmp/k3-loops1e8-j154-183905	WSL	14766080	2026-12-23 18:39	unknown (no agent in name)	not in use
+/tmp/k3-measure-j150-163722	WSL	144576512	2026-12-23 16:38	unknown (no agent in name)	not in use
+/tmp/k3-measure-j150-163722.summary	WSL	4096	2026-12-23 16:39	unknown (no agent in name)	not in use
+/tmp/k3-memdbg.run.out	WSL	4096	2026-12-27 07:36	unknown (no agent in name)	not in use
+/tmp/k3-mend-control.room.out	WSL	4096	2026-12-24 23:10	unknown (no agent in name)	not in use
+/tmp/k3-mend-control2.room.out	WSL	4096	2026-12-24 23:11	unknown (no agent in name)	not in use
+/tmp/k3-mend-proof.room.out	WSL	4096	2026-12-24 23:08	unknown (no agent in name)	not in use
+/tmp/k3-mmap-sweep	WSL	114688	2026-12-27 06:48	unknown (no agent in name)	not in use
+/tmp/k3-mmap-sweep.run.out	WSL	4096	2026-12-27 06:48	unknown (no agent in name)	not in use
+/tmp/k3-mode	WSL	36864	2026-12-24 20:58	unknown (no agent in name)	not in use
+/tmp/k3-mutants	WSL	26624000	2026-12-22 19:27	unknown (no agent in name)	not in use
+/tmp/k3-night-stack1g.out	WSL	4096	2026-12-27 04:26	unknown (no agent in name)	not in use
+/tmp/k3-night224	WSL	708202496	2026-12-27 01:14	unknown (no agent in name)	not in use
+/tmp/k3-night225	WSL	903917568	2026-12-27 01:54	unknown (no agent in name)	not in use
+/tmp/k3-nn.txt	WSL	2441216	2026-12-24 19:30	unknown (no agent in name)	not in use
+/tmp/k3-none	WSL	40960	2026-12-27 07:18	unknown (no agent in name)	not in use
+/tmp/k3-none.run.out	WSL	4096	2026-12-27 07:28	unknown (no agent in name)	not in use
+/tmp/k3-none2	WSL	40960	2026-12-27 07:35	unknown (no agent in name)	not in use
+/tmp/k3-none2.run.out	WSL	4096	2026-12-27 07:36	unknown (no agent in name)	not in use
+/tmp/k3-ns.txt	WSL	24576	2026-12-24 19:32	unknown (no agent in name)	not in use
+/tmp/k3-nt.txt	WSL	2457600	2026-12-24 19:30	unknown (no agent in name)	not in use
+/tmp/k3-opus-a	WSL	61440	2026-12-27 04:40	opus	not in use
+/tmp/k3-opus-a.a	WSL	4096	2026-12-27 09:43	opus	not in use
+/tmp/k3-opus-a.c	WSL	4096	2026-12-27 09:43	opus	not in use
+/tmp/k3-opus-a.o	WSL	4096	2026-12-27 09:43	opus	not in use
+/tmp/k3-opus-aga	WSL	56598528	2026-12-27 15:47	opus	not in use
+/tmp/k3-opus-al	WSL	11001856	2026-12-26 22:17	opus	not in use
+/tmp/k3-opus-apt.log	WSL	8192	2026-12-27 08:17	opus	not in use
+/tmp/k3-opus-apt2.log	WSL	8192	2026-12-25 23:44	opus	not in use
+/tmp/k3-opus-asan	WSL	184147968	2026-12-26 08:23	opus	not in use
+/tmp/k3-opus-b	WSL	61440	2026-12-27 04:40	opus	not in use
+/tmp/k3-opus-b45n.txt	WSL	4096	2026-12-26 23:16	opus	not in use
+/tmp/k3-opus-base	WSL	8192	2026-12-27 13:45	opus	not in use
+/tmp/k3-opus-bt.txt	WSL	4096	2026-12-27 13:37	opus	not in use
+/tmp/k3-opus-bt1	WSL	0	2026-12-27 13:37	opus	not in use
+/tmp/k3-opus-bt1.txt	WSL	4096	2026-12-27 13:38	opus	not in use
+/tmp/k3-opus-bt2	WSL	0	2026-12-27 13:37	opus	not in use
+/tmp/k3-opus-bt2.txt	WSL	4096	2026-12-27 13:38	opus	not in use
+/tmp/k3-opus-bt3	WSL	0	2026-12-27 13:37	opus	not in use
+/tmp/k3-opus-bt3.txt	WSL	4096	2026-12-27 13:38	opus	not in use
+/tmp/k3-opus-c99.txt	WSL	15929344	2026-12-27 04:07	opus	not in use
+/tmp/k3-opus-cf1	WSL	59236352	2026-12-26 12:34	opus	not in use
+/tmp/k3-opus-clean227	WSL	102510592	2026-12-27 16:24	opus	not in use
+/tmp/k3-opus-cmdc227	WSL	1705369600	2026-12-27 15:33	opus	not in use
+/tmp/k3-opus-cmp223	WSL	29736960	2026-12-26 14:43	opus	not in use
+/tmp/k3-opus-cnt	WSL	136863744	2026-12-26 21:18	opus	not in use
+/tmp/k3-opus-coll	WSL	31522816	2026-12-27 10:44	opus	not in use
+/tmp/k3-opus-copy.sha	WSL	163840	2026-12-27 16:30	opus	not in use
+/tmp/k3-opus-cost	WSL	1462087680	2026-12-27 02:21	opus	not in use
+/tmp/k3-opus-cost.out	WSL	4096	2026-12-27 15:46	opus	not in use
+/tmp/k3-opus-cost2	WSL	1462665216	2026-12-27 05:43	opus	not in use
+/tmp/k3-opus-cost3	WSL	1463336960	2026-12-27 07:50	opus	not in use
+/tmp/k3-opus-cost3.sh	WSL	4096	2026-12-27 07:37	opus	not in use
+/tmp/k3-opus-crash.out	WSL	4096	2026-12-27 15:31	opus	not in use
+/tmp/k3-opus-dbc	WSL	313786368	2026-12-27 15:57	opus	not in use
+/tmp/k3-opus-dbclients	WSL	22458368	2026-12-27 09:10	opus	not in use
+/tmp/k3-opus-dbg	WSL	18243584	2026-12-27 13:41	opus	not in use
+/tmp/k3-opus-dd-programs	WSL	4096	2026-12-26 17:05	opus	not in use
+/tmp/k3-opus-dd-tests	WSL	4096	2026-12-26 17:05	opus	not in use
+/tmp/k3-opus-door	WSL	57344	2026-12-26 13:59	opus	not in use
+/tmp/k3-opus-ee-223	WSL	6303744	2026-12-27 04:56	opus	not in use
+/tmp/k3-opus-ee-t313	WSL	6774784	2026-12-27 04:56	opus	not in use
+/tmp/k3-opus-es-bareroot	WSL	6991872	2026-12-27 04:57	opus	not in use
+/tmp/k3-opus-es-compact	WSL	6991872	2026-12-27 04:57	opus	not in use
+/tmp/k3-opus-et225d	WSL	13656064	2026-12-27 04:56	opus	not in use
+/tmp/k3-opus-et226	WSL	7000064	2026-12-27 04:55	opus	not in use
+/tmp/k3-opus-et226b	WSL	7016448	2026-12-27 04:57	opus	not in use
+/tmp/k3-opus-f926-224	WSL	589824	2026-12-27 00:01	opus	not in use
+/tmp/k3-opus-f926-225d	WSL	589824	2026-12-27 00:01	opus	not in use
+/tmp/k3-opus-ft	WSL	51924992	2026-12-27 16:06	opus	not in use
+/tmp/k3-opus-fuzz	WSL	95330304	2026-12-26 13:43	opus	not in use
+/tmp/k3-opus-fuzz223	WSL	72179712	2026-12-26 19:31	opus	not in use
+/tmp/k3-opus-fuzz224	WSL	151695360	2026-12-26 19:04	opus	not in use
+/tmp/k3-opus-fuzz225	WSL	41283584	2026-12-26 22:50	opus	not in use
+/tmp/k3-opus-fuzz225d	WSL	106852352	2026-12-26 23:31	opus	not in use
+/tmp/k3-opus-fuzz226	WSL	177246208	2026-12-27 02:49	opus	not in use
+/tmp/k3-opus-fz225.sh	WSL	4096	2026-12-26 22:50	opus	not in use
+/tmp/k3-opus-fz225d.sh	WSL	4096	2026-12-26 23:30	opus	not in use
+/tmp/k3-opus-fz226.sh	WSL	4096	2026-12-27 02:48	opus	not in use
+/tmp/k3-opus-g1fall	WSL	39710720	2026-12-27 14:14	opus	not in use
+/tmp/k3-opus-g1nogf	WSL	73015296	2026-12-27 13:53	opus	not in use
+/tmp/k3-opus-hang	WSL	123965440	2026-12-26 21:14	opus	not in use
+/tmp/k3-opus-hang.out	WSL	4096	2026-12-27 13:39	opus	not in use
+/tmp/k3-opus-hid	WSL	27734016	2026-12-27 02:47	opus	not in use
+/tmp/k3-opus-hid2	WSL	13828096	2026-12-27 02:48	opus	not in use
+/tmp/k3-opus-hid3	WSL	40960	2026-12-27 02:49	opus	not in use
+/tmp/k3-opus-hid4	WSL	49152	2026-12-27 02:56	opus	not in use
+/tmp/k3-opus-hid5	WSL	13824000	2026-12-27 02:57	opus	not in use
+/tmp/k3-opus-hid6	WSL	19148800	2026-12-27 02:58	opus	not in use
+/tmp/k3-opus-hid7	WSL	49152	2026-12-27 03:10	opus	not in use
+/tmp/k3-opus-hid8	WSL	40960	2026-12-27 03:12	opus	not in use
+/tmp/k3-opus-hid9	WSL	6930432	2026-12-27 03:18	opus	not in use
+/tmp/k3-opus-hidA	WSL	13987840	2026-12-27 03:30	opus	not in use
+/tmp/k3-opus-hidB	WSL	36855808	2026-12-27 12:54	opus	not in use
+/tmp/k3-opus-hidBB	WSL	14004224	2026-12-27 04:45	opus	not in use
+/tmp/k3-opus-hidH	WSL	7053312	2026-12-27 04:08	opus	not in use
+/tmp/k3-opus-hidI	WSL	7061504	2026-12-27 06:21	opus	not in use
+/tmp/k3-opus-hidK	WSL	14012416	2026-12-27 05:21	opus	not in use
+/tmp/k3-opus-hidL	WSL	61440	2026-12-27 11:42	opus	not in use
+/tmp/k3-opus-hidM	WSL	61489152	2026-12-27 07:15	opus	not in use
+/tmp/k3-opus-hidO	WSL	32768	2026-12-27 04:39	opus	not in use
+/tmp/k3-opus-hidP	WSL	9719808	2026-12-27 04:45	opus	not in use
+/tmp/k3-opus-hidQ	WSL	19410944	2026-12-27 06:58	opus	not in use
+/tmp/k3-opus-hidR	WSL	20480	2026-12-27 13:06	opus	not in use
+/tmp/k3-opus-hidT	WSL	48627712	2026-12-27 04:03	opus	not in use
+/tmp/k3-opus-hidU	WSL	32768	2026-12-27 04:04	opus	not in use
+/tmp/k3-opus-hidV	WSL	671744	2026-12-27 13:56	opus	not in use
+/tmp/k3-opus-hidW	WSL	20578304	2026-12-27 05:30	opus	not in use
+/tmp/k3-opus-hidX	WSL	11153408	2026-12-27 05:33	opus	not in use
+/tmp/k3-opus-hidY	WSL	73728	2026-12-27 09:43	opus	not in use
+/tmp/k3-opus-hidZ	WSL	24576	2026-12-27 10:52	opus	not in use
+/tmp/k3-opus-hidn226	WSL	36864	2026-12-27 14:11	opus	not in use
+/tmp/k3-opus-hidn226r	WSL	9728000	2026-12-27 15:58	opus	not in use
+/tmp/k3-opus-hidn226t	WSL	19402752	2026-12-27 15:48	opus	not in use
+/tmp/k3-opus-hidn227	WSL	36864	2026-12-27 14:11	opus	not in use
+/tmp/k3-opus-hidn227r	WSL	7315456	2026-12-27 15:58	opus	not in use
+/tmp/k3-opus-hidn227t	WSL	14577664	2026-12-27 15:48	opus	not in use
+/tmp/k3-opus-ix227	WSL	57622528	2026-12-27 15:46	opus	not in use
+/tmp/k3-opus-ix227.log	WSL	4096	2026-12-27 16:04	opus	not in use
+/tmp/k3-opus-j222-first.tsv	WSL	28672	2026-12-26 09:39	opus	not in use
+/tmp/k3-opus-kl	WSL	6885376	2026-12-26 12:30	opus	not in use
+/tmp/k3-opus-l1	WSL	49152	2026-12-27 09:21	opus	not in use
+/tmp/k3-opus-lab	WSL	8196096	2026-12-26 14:02	opus	not in use
+/tmp/k3-opus-lmx-tcc-227	WSL	2760704	2026-12-27 16:06	opus	not in use
+/tmp/k3-opus-m8c222	WSL	39669760	2026-12-26 09:17	opus	not in use
+/tmp/k3-opus-m8c222b	WSL	39944192	2026-12-26 09:58	opus	not in use
+/tmp/k3-opus-m8c223	WSL	41074688	2026-12-26 12:26	opus	not in use
+/tmp/k3-opus-m8c223d	WSL	41201664	2026-12-26 13:58	opus	not in use
+/tmp/k3-opus-m8c224	WSL	43147264	2026-12-26 19:00	opus	not in use
+/tmp/k3-opus-m8c225	WSL	47677440	2026-12-26 22:49	opus	not in use
+/tmp/k3-opus-m8c225d	WSL	47677440	2026-12-26 23:29	opus	not in use
+/tmp/k3-opus-m8c226	WSL	47677440	2026-12-27 02:47	opus	not in use
+/tmp/k3-opus-m8c227	WSL	52125696	2026-12-27 15:23	opus	not in use
+/tmp/k3-opus-m8e	WSL	50343936	2026-12-27 07:51	opus	not in use
+/tmp/k3-opus-m8t227e	WSL	51814400	2026-12-27 11:58	opus	not in use
+/tmp/k3-opus-m8t227g	WSL	51834880	2026-12-27 13:48	opus	not in use
+/tmp/k3-opus-mix228g	WSL	54497280	2026-12-27 18:18	opus	in use
+/tmp/k3-opus-msan	WSL	1130496	2026-12-26 22:52	opus	not in use
+/tmp/k3-opus-net18	WSL	1648812032	2026-12-26 09:10	opus	not in use
+/tmp/k3-opus-net222	WSL	1650503680	2026-12-26 10:49	opus	not in use
+/tmp/k3-opus-net222.run.sh	WSL	4096	2026-12-26 10:33	opus	not in use
+/tmp/k3-opus-net223.run.sh	WSL	4096	2026-12-26 15:22	opus	not in use
+/tmp/k3-opus-net323.run.sh	WSL	4096	2026-12-26 16:32	opus	not in use
+/tmp/k3-opus-old.list	WSL	8192	2026-12-26 10:10	opus	not in use
+/tmp/k3-opus-pc	WSL	27000832	2026-12-27 09:23	opus	not in use
+/tmp/k3-opus-pg	WSL	4096	2026-12-27 14:31	opus	not in use
+/tmp/k3-opus-pgc	WSL	13406208	2026-12-26 19:01	opus	not in use
+/tmp/k3-opus-pkg	WSL	333848576	2026-12-27 09:24	opus	not in use
+/tmp/k3-opus-pr1	WSL	19914752	2026-12-26 14:57	opus	not in use
+/tmp/k3-opus-prep	WSL	38580224	2026-12-27 16:09	opus	not in use
+/tmp/k3-opus-prof	WSL	26746880	2026-12-26 21:18	opus	not in use
+/tmp/k3-opus-prof2	WSL	115568640	2026-12-26 21:30	opus	not in use
+/tmp/k3-opus-pubchk	WSL	6909952	2026-12-27 00:31	opus	not in use
+/tmp/k3-opus-q222.log	WSL	4096	2026-12-26 09:02	opus	not in use
+/tmp/k3-opus-q222b.log	WSL	4096	2026-12-26 09:49	opus	not in use
+/tmp/k3-opus-q223.log	WSL	4096	2026-12-26 12:15	opus	not in use
+/tmp/k3-opus-q223b.log	WSL	4096	2026-12-26 13:30	opus	not in use
+/tmp/k3-opus-q223c.log	WSL	4096	2026-12-26 13:33	opus	not in use
+/tmp/k3-opus-q224.log	WSL	4096	2026-12-26 17:25	opus	not in use
+/tmp/k3-opus-q224b.log	WSL	4096	2026-12-26 17:28	opus	not in use
+/tmp/k3-opus-q224c.log	WSL	4096	2026-12-26 18:10	opus	not in use
+/tmp/k3-opus-q224d.log	WSL	4096	2026-12-26 18:40	opus	not in use
+/tmp/k3-opus-q224e.log	WSL	4096	2026-12-26 19:20	opus	not in use
+/tmp/k3-opus-q225.log	WSL	4096	2026-12-26 22:00	opus	not in use
+/tmp/k3-opus-q225b.log	WSL	4096	2026-12-26 22:02	opus	not in use
+/tmp/k3-opus-q225c.log	WSL	4096	2026-12-26 22:52	opus	not in use
+/tmp/k3-opus-q225d.log	WSL	4096	2026-12-26 22:56	opus	not in use
+/tmp/k3-opus-q225e.log	WSL	4096	2026-12-27 00:26	opus	not in use
+/tmp/k3-opus-q226.log	WSL	4096	2026-12-27 02:13	opus	not in use
+/tmp/k3-opus-q226b.log	WSL	4096	2026-12-27 04:40	opus	not in use
+/tmp/k3-opus-q226c.log	WSL	4096	2026-12-27 07:31	opus	not in use
+/tmp/k3-opus-q226e.log	WSL	4096	2026-12-27 07:56	opus	not in use
+/tmp/k3-opus-q227a.log	WSL	4096	2026-12-27 13:31	opus	not in use
+/tmp/k3-opus-q227b.log	WSL	4096	2026-12-27 13:57	opus	not in use
+/tmp/k3-opus-q227c.log	WSL	4096	2026-12-27 14:32	opus	not in use
+/tmp/k3-opus-re.log	WSL	4096	2026-12-27 13:04	opus	not in use
+/tmp/k3-opus-red.txt	WSL	4096	2026-12-26 23:16	opus	not in use
+/tmp/k3-opus-rel225	WSL	1645993984	2026-12-27 06:00	opus	not in use
+/tmp/k3-opus-rel226	WSL	1699627008	2026-12-27 12:02	opus	not in use
+/tmp/k3-opus-rf.log	WSL	4096	2026-12-27 13:04	opus	not in use
+/tmp/k3-opus-rg	WSL	25829376	2026-12-26 14:50	opus	not in use
+/tmp/k3-opus-rg.log	WSL	4096	2026-12-26 14:58	opus	not in use
+/tmp/k3-opus-root1	WSL	38805504	2026-12-27 11:52	opus	not in use
+/tmp/k3-opus-root2	WSL	29089792	2026-12-27 11:53	opus	not in use
+/tmp/k3-opus-root3	WSL	38776832	2026-12-27 12:11	opus	not in use
+/tmp/k3-opus-rrb	WSL	38248448	2026-12-26 12:38	opus	not in use
+/tmp/k3-opus-rt2	WSL	82640896	2026-12-26 13:18	opus	not in use
+/tmp/k3-opus-rt3	WSL	195878912	2026-12-26 23:59	opus	not in use
+/tmp/k3-opus-runP.sh	WSL	4096	2026-12-27 04:45	opus	not in use
+/tmp/k3-opus-runQ.sh	WSL	4096	2026-12-27 04:45	opus	not in use
+/tmp/k3-opus-samec	WSL	1533779968	2026-12-27 05:13	opus	not in use
+/tmp/k3-opus-seed.log	WSL	4096	2026-12-27 16:29	opus	not in use
+/tmp/k3-opus-st.JZn46U	WSL	4096	2026-12-26 14:17	opus	not in use
+/tmp/k3-opus-st.RNQ4KP	WSL	4096	2026-12-26 14:17	opus	not in use
+/tmp/k3-opus-stress-1.out	WSL	4096	2026-12-26 14:13	opus	not in use
+/tmp/k3-opus-stress-2.out	WSL	4096	2026-12-26 14:14	opus	not in use
+/tmp/k3-opus-stress1.log	WSL	4096	2026-12-26 23:31	opus	not in use
+/tmp/k3-opus-stress2.log	WSL	4096	2026-12-26 23:33	opus	not in use
+/tmp/k3-opus-stress3.log	WSL	4096	2026-12-26 23:36	opus	not in use
+/tmp/k3-opus-svc222	WSL	1781907456	2026-12-26 09:24	opus	not in use
+/tmp/k3-opus-svc222b	WSL	1782280192	2026-12-26 10:04	opus	not in use
+/tmp/k3-opus-svc223	WSL	1791791104	2026-12-26 12:36	opus	not in use
+/tmp/k3-opus-svc223d	WSL	1792016384	2026-12-26 14:07	opus	not in use
+/tmp/k3-opus-svc223m	WSL	1794023424	2026-12-26 15:17	opus	not in use
+/tmp/k3-opus-svc224	WSL	1798881280	2026-12-26 20:40	opus	not in use
+/tmp/k3-opus-svc224.log	WSL	0	2026-12-26 20:09	opus	not in use
+/tmp/k3-opus-svc225	WSL	1827041280	2026-12-26 22:33	opus	not in use
+/tmp/k3-opus-svc225.log	WSL	0	2026-12-26 22:14	opus	not in use
+/tmp/k3-opus-svc225d	WSL	1827106816	2026-12-26 23:28	opus	not in use
+/tmp/k3-opus-svc225d.log	WSL	0	2026-12-26 23:05	opus	not in use
+/tmp/k3-opus-svc226	WSL	1830920192	2026-12-27 02:39	opus	not in use
+/tmp/k3-opus-svc226.log	WSL	0	2026-12-27 02:19	opus	not in use
+/tmp/k3-opus-svc226b	WSL	1831120896	2026-12-27 05:15	opus	not in use
+/tmp/k3-opus-svc226b.log	WSL	0	2026-12-27 05:14	opus	not in use
+/tmp/k3-opus-svc226e	WSL	1830375424	2026-12-27 07:52	opus	not in use
+/tmp/k3-opus-svc226e.log	WSL	0	2026-12-27 07:37	opus	not in use
+/tmp/k3-opus-svc226f	WSL	1835622400	2026-12-27 09:02	opus	not in use
+/tmp/k3-opus-svc226f.log	WSL	0	2026-12-27 08:10	opus	not in use
+/tmp/k3-opus-svcc227	WSL	1910046720	2026-12-27 15:27	opus	not in use
+/tmp/k3-opus-svct227e	WSL	1842163712	2026-12-27 12:12	opus	not in use
+/tmp/k3-opus-sw	WSL	24576	2026-12-27 09:09	opus	not in use
+/tmp/k3-opus-t222	WSL	13099008	2026-12-26 09:09	opus	not in use
+/tmp/k3-opus-t222.log	WSL	4096	2026-12-25 06:58	opus	not in use
+/tmp/k3-opus-t222b	WSL	13103104	2026-12-26 09:54	opus	not in use
+/tmp/k3-opus-t223	WSL	13762560	2026-12-26 12:21	opus	not in use
+/tmp/k3-opus-t224	WSL	14782464	2026-12-26 18:45	opus	not in use
+/tmp/k3-opus-t224e	WSL	14782464	2026-12-26 20:09	opus	not in use
+/tmp/k3-opus-t225	WSL	15327232	2026-12-26 22:06	opus	not in use
+/tmp/k3-opus-t225d	WSL	32751616	2026-12-27 05:04	opus	not in use
+/tmp/k3-opus-t226	WSL	15691776	2026-12-27 02:19	opus	not in use
+/tmp/k3-opus-t226a.log	WSL	4096	2026-12-27 01:22	opus	not in use
+/tmp/k3-opus-t226b	WSL	15720448	2026-12-27 04:45	opus	not in use
+/tmp/k3-opus-t226b.log	WSL	4096	2026-12-27 01:38	opus	not in use
+/tmp/k3-opus-t226c	WSL	15249408	2026-12-27 06:58	opus	not in use
+/tmp/k3-opus-t226c.log	WSL	4096	2026-12-27 06:50	opus	not in use
+/tmp/k3-opus-t226d.log	WSL	4096	2026-12-27 07:17	opus	not in use
+/tmp/k3-opus-t226e	WSL	15265792	2026-12-27 07:37	opus	not in use
+/tmp/k3-opus-t226e-tcc	WSL	15736832	2026-12-27 07:45	opus	not in use
+/tmp/k3-opus-t226f	WSL	33116160	2026-12-27 11:59	opus	not in use
+/tmp/k3-opus-t227a.log	WSL	4096	2026-12-27 10:36	opus	not in use
+/tmp/k3-opus-t227b.log	WSL	4096	2026-12-27 11:00	opus	not in use
+/tmp/k3-opus-t227c.log	WSL	4096	2026-12-27 11:15	opus	not in use
+/tmp/k3-opus-t227d.log	WSL	4096	2026-12-27 11:33	opus	not in use
+/tmp/k3-opus-t227e.log	WSL	4096	2026-12-27 11:46	opus	not in use
+/tmp/k3-opus-t227f.log	WSL	4096	2026-12-27 11:58	opus	not in use
+/tmp/k3-opus-t227g.log	WSL	4096	2026-12-27 12:45	opus	not in use
+/tmp/k3-opus-t228a.log	WSL	4096	2026-12-27 16:15	opus	not in use
+/tmp/k3-opus-t228b.log	WSL	0	2026-12-27 16:47	opus	not in use
+/tmp/k3-opus-t228c.log	WSL	0	2026-12-27 17:15	opus	not in use
+/tmp/k3-opus-t228d.log	WSL	0	2026-12-27 18:10	opus	not in use
+/tmp/k3-opus-t228g.log	WSL	4096	2026-12-27 18:00	opus	not in use
+/tmp/k3-opus-t290.log	WSL	4096	2026-12-26 10:52	opus	not in use
+/tmp/k3-opus-t291.log	WSL	4096	2026-12-26 11:16	opus	not in use
+/tmp/k3-opus-t292.log	WSL	4096	2026-12-26 11:31	opus	not in use
+/tmp/k3-opus-t293.log	WSL	4096	2026-12-26 11:54	opus	not in use
+/tmp/k3-opus-t300.log	WSL	4096	2026-12-26 14:01	opus	not in use
+/tmp/k3-opus-t301.log	WSL	4096	2026-12-26 14:34	opus	not in use
+/tmp/k3-opus-t302.log	WSL	4096	2026-12-26 15:08	opus	not in use
+/tmp/k3-opus-t303.log	WSL	4096	2026-12-26 15:37	opus	not in use
+/tmp/k3-opus-t304.log	WSL	4096	2026-12-26 16:09	opus	not in use
+/tmp/k3-opus-t305.log	WSL	4096	2026-12-26 16:34	opus	not in use
+/tmp/k3-opus-t306.log	WSL	4096	2026-12-26 16:58	opus	not in use
+/tmp/k3-opus-t307.log	WSL	4096	2026-12-26 17:09	opus	not in use
+/tmp/k3-opus-t308.log	WSL	0	2026-12-26 17:21	opus	not in use
+/tmp/k3-opus-t309.log	WSL	0	2026-12-26 18:02	opus	not in use
+/tmp/k3-opus-t310.log	WSL	0	2026-12-26 18:59	opus	not in use
+/tmp/k3-opus-t311.log	WSL	4096	2026-12-26 19:59	opus	not in use
+/tmp/k3-opus-t312.log	WSL	4096	2026-12-26 20:49	opus	not in use
+/tmp/k3-opus-t313.log	WSL	4096	2026-12-26 21:08	opus	not in use
+/tmp/k3-opus-ta	WSL	26218496	2026-12-26 15:04	opus	not in use
+/tmp/k3-opus-ta.log	WSL	4096	2026-12-26 15:01	opus	not in use
+/tmp/k3-opus-tc-i_cast_name_paren	WSL	14184448	2026-12-26 15:56	opus	not in use
+/tmp/k3-opus-tc-i_cast_paren	WSL	14184448	2026-12-26 15:56	opus	not in use
+/tmp/k3-opus-tc-i_cast_plain	WSL	14184448	2026-12-26 15:56	opus	not in use
+/tmp/k3-opus-tc-i_cast_round	WSL	14184448	2026-12-26 15:56	opus	not in use
+/tmp/k3-opus-tc-i_choose	WSL	14184448	2026-12-26 15:30	opus	not in use
+/tmp/k3-opus-tc-i_choose_one	WSL	14184448	2026-12-26 15:30	opus	not in use
+/tmp/k3-opus-tc-i_len	WSL	14184448	2026-12-26 15:30	opus	not in use
+/tmp/k3-opus-tc-i_same	WSL	14184448	2026-12-26 15:30	opus	not in use
+/tmp/k3-opus-tm	WSL	17281024	2026-12-27 14:40	opus	not in use
+/tmp/k3-opus-w.c	WSL	4096	2026-12-27 10:00	opus	not in use
+/tmp/k3-opus-wait.sh	WSL	4096	2026-12-27 13:32	opus	not in use
+/tmp/k3-opus-wc	WSL	18083840	2026-12-27 13:42	opus	not in use
+/tmp/k3-opus-win11	WSL	1720918016	2026-12-26 09:20	opus	not in use
+/tmp/k3-opus-win222	WSL	1733828608	2026-12-26 10:51	opus	not in use
+/tmp/k3-opus-win225	WSL	1768980480	2026-12-27 00:51	opus	not in use
+/tmp/k3-opus-win226b	WSL	1781481472	2026-12-27 10:13	opus	not in use
+/tmp/k3-opus-win226c	WSL	1781919744	2026-12-27 11:50	opus	not in use
+/tmp/k3-opus-win227	WSL	1779535872	2026-12-27 16:18	opus	not in use
+/tmp/k3-own-a1.log	WSL	4096	2026-12-21 21:28	unknown (no agent in name)	not in use
+/tmp/k3-own-a1.log.builder_pair.out	WSL	0	2026-12-21 21:26	unknown (no agent in name)	not in use
+/tmp/k3-own-a1.log.kernel_lines.out	WSL	4096	2026-12-21 21:28	unknown (no agent in name)	not in use
+/tmp/k3-own-a1.log.l1_receivers.out	WSL	4096	2026-12-21 21:26	unknown (no agent in name)	not in use
+/tmp/k3-own-a1.log.reader_check.out	WSL	102400	2026-12-21 21:27	unknown (no agent in name)	not in use
+/tmp/k3-own-b2.log.kernel_lines.out	WSL	4096	2026-12-21 21:28	unknown (no agent in name)	not in use
+/tmp/k3-own-c1.log.kernel_lines.out	WSL	4096	2026-12-21 21:49	unknown (no agent in name)	not in use
+/tmp/k3-own-c1.log.printer.out	WSL	8192	2026-12-21 21:47	unknown (no agent in name)	not in use
+/tmp/k3-own-c1.log.reader_check.out	WSL	102400	2026-12-21 21:47	unknown (no agent in name)	not in use
+/tmp/k3-own-e1.log.lexer.out	WSL	0	2026-12-21 22:20	unknown (no agent in name)	not in use
+/tmp/k3-own-e1.log.reader_check.out	WSL	102400	2026-12-21 22:20	unknown (no agent in name)	not in use
+/tmp/k3-own-reader_check.out	WSL	102400	2026-12-21 21:25	unknown (no agent in name)	not in use
+/tmp/k3-own-running.out	WSL	4096	2026-12-21 21:24	unknown (no agent in name)	not in use
+/tmp/k3-p-p_call_only.err	WSL	4096	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p-p_call_only.out	WSL	0	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p-p_decl_only.err	WSL	0	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p-p_decl_only.out	WSL	4096	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p-p_full.err	WSL	0	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p-p_full.out	WSL	4096	2026-12-27 12:12	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_fopen.err	WSL	4096	2026-12-27 13:25	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_fopen.out	WSL	0	2026-12-27 13:25	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_puts.err	WSL	4096	2026-12-27 13:25	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_puts.out	WSL	0	2026-12-27 13:24	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_strlen.err	WSL	4096	2026-12-27 13:24	unknown (no agent in name)	not in use
+/tmp/k3-p3-p_strlen.out	WSL	0	2026-12-27 13:24	unknown (no agent in name)	not in use
+/tmp/k3-pd.log	WSL	0	2026-12-19 15:42	unknown (no agent in name)	not in use
+/tmp/k3-pd2.err	WSL	0	2026-12-19 15:42	unknown (no agent in name)	not in use
+/tmp/k3-pkg2-trans.json	WSL	20480	2026-12-19 19:11	unknown (no agent in name)	not in use
+/tmp/k3-places-run.log	WSL	4096	2026-12-19 17:05	unknown (no agent in name)	not in use
+/tmp/k3-places-trans.json	WSL	20480	2026-12-19 17:05	unknown (no agent in name)	not in use
+/tmp/k3-prep-words.log	WSL	4096	2026-12-27 01:42	unknown (no agent in name)	not in use
+/tmp/k3-prepare-main.sh	WSL	8192	2026-12-24 01:52	unknown (no agent in name)	not in use
+/tmp/k3-prn-c225	WSL	15335424	2026-12-27 08:16	unknown (no agent in name)	not in use
+/tmp/k3-prn-compare2.py	WSL	4096	2026-12-27 09:07	unknown (no agent in name)	not in use
+/tmp/k3-prn-compare3.py	WSL	4096	2026-12-27 09:55	unknown (no agent in name)	not in use
+/tmp/k3-prn-compare4.py	WSL	4096	2026-12-27 09:56	unknown (no agent in name)	not in use
+/tmp/k3-prn-compare5.py	WSL	4096	2026-12-27 09:56	unknown (no agent in name)	not in use
+/tmp/k3-prn-compare7.py	WSL	4096	2026-12-27 10:40	unknown (no agent in name)	not in use
+/tmp/k3-prn-i225	WSL	15343616	2026-12-27 08:16	unknown (no agent in name)	not in use
+/tmp/k3-prn-j225	WSL	15343616	2026-12-27 08:40	unknown (no agent in name)	not in use
+/tmp/k3-prn-m-stop.pids	WSL	4096	2026-12-27 09:34	unknown (no agent in name)	not in use
+/tmp/k3-prn-m225	WSL	15343616	2026-12-27 09:09	unknown (no agent in name)	not in use
+/tmp/k3-prn-n225	WSL	15343616	2026-12-27 09:37	unknown (no agent in name)	not in use
+/tmp/k3-prn-out	WSL	136790016	2026-12-27 10:25	unknown (no agent in name)	not in use
+/tmp/k3-prn-p-stop.pids	WSL	4096	2026-12-27 10:07	unknown (no agent in name)	not in use
+/tmp/k3-prn-p225	WSL	15343616	2026-12-27 09:58	unknown (no agent in name)	not in use
+/tmp/k3-prn-q225	WSL	15343616	2026-12-27 10:07	unknown (no agent in name)	not in use
+/tmp/k3-prn-r225	WSL	15351808	2026-12-27 10:24	unknown (no agent in name)	not in use
+/tmp/k3-prn-stop.pids	WSL	4096	2026-12-27 08:12	unknown (no agent in name)	not in use
+/tmp/k3-prn-strip-c	WSL	2617344	2026-12-27 08:18	unknown (no agent in name)	not in use
+/tmp/k3-prn-strip-i	WSL	2621440	2026-12-27 08:18	unknown (no agent in name)	not in use
+/tmp/k3-probe	WSL	8192	2026-12-24 21:20	unknown (no agent in name)	not in use
+/tmp/k3-probe-b	WSL	8192	2026-12-24 21:21	unknown (no agent in name)	not in use
+/tmp/k3-probe-d5.room.out	WSL	4096	2026-12-24 21:20	unknown (no agent in name)	not in use
+/tmp/k3-probe-d5b.room.out	WSL	4096	2026-12-24 21:21	unknown (no agent in name)	not in use
+/tmp/k3-probe-out	WSL	4096	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe-out2	WSL	4096	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe-rec1-195603	WSL	3993600	2026-12-23 19:56	unknown (no agent in name)	not in use
+/tmp/k3-probe-rec1c-195647	WSL	3993600	2026-12-23 19:57	unknown (no agent in name)	not in use
+/tmp/k3-probe.err	WSL	0	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe.out	WSL	0	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe2.err	WSL	0	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe2.out	WSL	0	2026-12-24 22:54	unknown (no agent in name)	not in use
+/tmp/k3-probe2A-195848	WSL	9523200	2026-12-23 19:58	unknown (no agent in name)	not in use
+/tmp/k3-probe2A-195848.log	WSL	4096	2026-12-23 19:58	unknown (no agent in name)	not in use
+/tmp/k3-probe2B-195848	WSL	9527296	2026-12-23 19:58	unknown (no agent in name)	not in use
+/tmp/k3-probe2B-195913	WSL	38801408	2026-12-23 20:05	unknown (no agent in name)	not in use
+/tmp/k3-probe2B-195913.log	WSL	4096	2026-12-23 20:02	unknown (no agent in name)	not in use
+/tmp/k3-process24	WSL	8192	2026-12-24 21:35	unknown (no agent in name)	not in use
+/tmp/k3-profile	WSL	12288	2026-12-23 18:46	unknown (no agent in name)	not in use
+/tmp/k3-q-q_method_c.err	WSL	0	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-q-q_method_c.out	WSL	4096	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-q-q_root_c_after_group.err	WSL	4096	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-q-q_root_c_after_group.out	WSL	0	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-q-q_root_method.err	WSL	0	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-q-q_root_method.out	WSL	4096	2026-12-27 13:35	unknown (no agent in name)	not in use
+/tmp/k3-reader-profile-gate.log	WSL	12288	2026-12-20 14:01	unknown (no agent in name)	not in use
+/tmp/k3-redzone	WSL	16384	2026-12-27 07:57	unknown (no agent in name)	not in use
+/tmp/k3-redzone-run1	WSL	16384	2026-12-27 08:08	unknown (no agent in name)	not in use
+/tmp/k3-redzone.run.out	WSL	4096	2026-12-27 08:07	unknown (no agent in name)	not in use
+/tmp/k3-redzone2.run.out	WSL	4096	2026-12-27 08:12	unknown (no agent in name)	not in use
+/tmp/k3-refusal-c1_cast_pointer_user_record-161450	WSL	10080256	2026-12-23 16:14	unknown (no agent in name)	not in use
+/tmp/k3-refusal-c2_cast_int_system_control-161441	WSL	10080256	2026-12-23 16:14	unknown (no agent in name)	not in use
+/tmp/k3-refusal-c4_group_formal_pointer_cast-161516	WSL	3887104	2026-12-23 16:15	unknown (no agent in name)	not in use
+/tmp/k3-refusal-c5_method_cast_record_pointer-161522	WSL	10080256	2026-12-23 16:15	unknown (no agent in name)	not in use
+/tmp/k3-refusal-c7_group_formal_pointer_cast_same_root-161554	WSL	10084352	2026-12-23 16:15	unknown (no agent in name)	not in use
+/tmp/k3-rerun226.run.out	WSL	4096	2026-12-27 05:15	unknown (no agent in name)	not in use
+/tmp/k3-rerun300-s0896.run.out	WSL	4096	2026-12-27 05:49	unknown (no agent in name)	not in use
+/tmp/k3-rerun300-s0896b.run.out	WSL	4096	2026-12-27 06:19	unknown (no agent in name)	not in use
+/tmp/k3-rerun300-s2560.run.out	WSL	4096	2026-12-27 06:28	unknown (no agent in name)	not in use
+/tmp/k3-rerun300.run.out	WSL	4096	2026-12-27 05:43	unknown (no agent in name)	not in use
+/tmp/k3-room	WSL	1531904	2026-12-24 06:36	unknown (no agent in name)	not in use
+/tmp/k3-room-test	WSL	8192	2026-12-23 21:26	unknown (no agent in name)	not in use
+/tmp/k3-room-test2	WSL	8192	2026-12-23 21:29	unknown (no agent in name)	not in use
+/tmp/k3-root-8fc-160415	WSL	14626816	2026-12-23 16:04	unknown (no agent in name)	not in use
+/tmp/k3-root-8fc-160436	WSL	3185635328	2026-12-23 16:12	unknown (no agent in name)	not in use
+/tmp/k3-root-8fc-last.txt	WSL	4096	2026-12-23 16:04	unknown (no agent in name)	not in use
+/tmp/k3-root-97-last.txt	WSL	4096	2026-12-23 15:53	unknown (no agent in name)	not in use
+/tmp/k3-root-chains-last.txt	WSL	4096	2026-12-23 16:17	unknown (no agent in name)	not in use
+/tmp/k3-root-doc3	WSL	17723392	2026-12-22 09:58	unknown (no agent in name)	not in use
+/tmp/k3-root-h31	WSL	224358400	2026-12-21 19:00	unknown (no agent in name)	not in use
+/tmp/k3-root-h32	WSL	224350208	2026-12-21 19:27	unknown (no agent in name)	not in use
+/tmp/k3-root-h4a	WSL	22859776	2026-12-22 07:06	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-1af02713a-103113	WSL	9179136	2026-12-23 10:31	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-518ab7b8d-110523	WSL	9289728	2026-12-23 11:05	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-58f3579a8-113011	WSL	9342976	2026-12-23 11:30	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-a707d4970-124047	WSL	9523200	2026-12-23 12:40	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-a707d4970-125312	WSL	9523200	2026-12-23 12:53	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-ad7049901-100728	WSL	9142272	2026-12-23 10:07	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-b7e65946e-080827	WSL	8912896	2026-12-23 08:08	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-baeb25e29-120312	WSL	9461760	2026-12-23 12:03	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-e24cc66e0-084130	WSL	8945664	2026-12-23 08:41	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-e5fce457d	WSL	8458240	2026-12-23 00:58	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-final	WSL	15622144	2026-12-22 15:33	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-j94	WSL	7237632	2026-12-22 15:59	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-j95	WSL	10137600	2026-12-22 16:41	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-main-c14900ef9	WSL	8597504	2026-12-23 03:08	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-mem-base-135611	WSL	9584640	2026-12-23 13:56	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-pairjoin	WSL	9678848	2026-12-22 16:17	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-rm	WSL	15585280	2026-12-22 15:27	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-rule-133900	WSL	9588736	2026-12-23 13:39	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-rule2-134756	WSL	9588736	2026-12-23 13:53	unknown (no agent in name)	not in use
+/tmp/k3-root-haiku-table-132737	WSL	9576448	2026-12-23 13:27	unknown (no agent in name)	not in use
+/tmp/k3-root-macsonnet-153715	WSL	14012416	2026-12-23 15:37	unknown (no agent in name)	not in use
+/tmp/k3-root-macsonnet-last.txt	WSL	4096	2026-12-23 15:37	unknown (no agent in name)	not in use
+/tmp/k3-root-pe	WSL	22859776	2026-12-22 07:21	unknown (no agent in name)	not in use
+/tmp/k3-root-pe2	WSL	22863872	2026-12-22 07:30	unknown (no agent in name)	not in use
+/tmp/k3-root-root_call_control.err	WSL	0	2026-12-27 11:57	unknown (no agent in name)	not in use
+/tmp/k3-root-root_call_control.out	WSL	4096	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cfile.err	WSL	4096	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cfile.out	WSL	0	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cond.err	WSL	0	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cond.out	WSL	4096	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cond_stmt.err	WSL	0	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-root-root_cond_stmt.out	WSL	4096	2026-12-27 11:58	unknown (no agent in name)	not in use
+/tmp/k3-routes-153319	WSL	1151905792	2026-12-23 15:52	unknown (no agent in name)	not in use
+/tmp/k3-routes-last.txt	WSL	4096	2026-12-23 15:33	unknown (no agent in name)	not in use
+/tmp/k3-rows-today.txt	WSL	4096	2026-12-24 20:53	unknown (no agent in name)	not in use
+/tmp/k3-rows-trial.txt	WSL	0	2026-12-24 20:53	unknown (no agent in name)	not in use
+/tmp/k3-rows225	WSL	12288	2026-12-27 03:09	unknown (no agent in name)	not in use
+/tmp/k3-run-candidates.room.out	WSL	4096	2026-12-24 19:57	unknown (no agent in name)	not in use
+/tmp/k3-run-next.room.out	WSL	4096	2026-12-24 19:29	unknown (no agent in name)	not in use
+/tmp/k3-run-next2.room.out	WSL	4096	2026-12-24 19:42	unknown (no agent in name)	not in use
+/tmp/k3-s0785	WSL	16384	2026-12-27 02:10	unknown (no agent in name)	not in use
+/tmp/k3-s3731	WSL	12288	2026-12-27 08:08	unknown (no agent in name)	not in use
+/tmp/k3-s3731.run.out	WSL	4096	2026-12-27 08:08	unknown (no agent in name)	not in use
+/tmp/k3-short-both.room.out	WSL	8192	2026-12-24 21:13	unknown (no agent in name)	not in use
+/tmp/k3-short-cmp	WSL	12288	2026-12-24 21:13	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-base-g1	WSL	11534336	2026-12-23 20:27	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-ext1	WSL	4161536	2026-12-23 20:23	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-inputs	WSL	86016	2026-12-23 20:38	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-m450	WSL	4231168	2026-12-23 21:28	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-m450b	WSL	12345344	2026-12-23 21:32	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-m450c	WSL	12492800	2026-12-23 21:35	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-m450d	WSL	12496896	2026-12-23 21:38	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-probe	WSL	11231232	2026-12-23 20:36	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-probe2	WSL	11231232	2026-12-23 20:38	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-s446	WSL	12251136	2026-12-23 20:51	unknown (no agent in name)	not in use
+/tmp/k3-sljit-int-tool	WSL	7577600	2026-12-23 20:25	unknown (no agent in name)	not in use
+/tmp/k3-sljit-st	WSL	3969024	2026-12-23 20:19	unknown (no agent in name)	not in use
+/tmp/k3-sonnet-census-corpus	WSL	44892160	2026-12-25 06:28	unknown (no agent in name)	not in use
+/tmp/k3-speed-ask-tree	WSL	56827904	2026-12-27 14:01	coder/speed (name: speed)	not in use
+/tmp/k3-speed-ca-tree	WSL	56598528	2026-12-27 15:43	coder/speed (name: speed)	not in use
+/tmp/k3-speed-cak-tree	WSL	56586240	2026-12-27 17:23	coder/speed (name: speed)	in use
+/tmp/k3-speed-cl-tree	WSL	377335808	2026-12-27 10:37	coder/speed (name: speed)	not in use
+/tmp/k3-speed-cr-keep	WSL	13787136	2026-12-27 14:59	coder/speed (name: speed)	not in use
+/tmp/k3-speed-cr.script	WSL	9748480	2026-12-27 15:31	coder/speed (name: speed)	not in use
+/tmp/k3-speed-hash-tree	WSL	90746880	2026-12-26 15:42	coder/speed (name: speed)	not in use
+/tmp/k3-speed-idx-tree	WSL	334548992	2026-12-27 02:18	coder/speed (name: speed)	not in use
+/tmp/k3-speed-j227-tree	WSL	56561664	2026-12-27 14:39	coder/speed (name: speed)	not in use
+/tmp/k3-speed-kept-tree	WSL	373510144	2026-12-26 22:28	coder/speed (name: speed)	not in use
+/tmp/k3-speed-kept225-tree	WSL	333533184	2026-12-27 00:35	coder/speed (name: speed)	not in use
+/tmp/k3-speed-le-tree	WSL	55390208	2026-12-27 07:01	coder/speed (name: speed)	not in use
+/tmp/k3-speed-leacc.log	WSL	4096	2026-12-27 08:07	coder/speed (name: speed)	not in use
+/tmp/k3-speed-lib-tree	WSL	333529088	2026-12-27 00:09	coder/speed (name: speed)	not in use
+/tmp/k3-speed-lt	WSL	20922368	2026-12-26 22:05	coder/speed (name: speed)	not in use
+/tmp/k3-speed-lt-acc.log	WSL	12288	2026-12-26 19:25	coder/speed (name: speed)	not in use
+/tmp/k3-speed-lt-tree	WSL	74518528	2026-12-26 17:59	coder/speed (name: speed)	not in use
+/tmp/k3-speed-lt0-tree	WSL	74518528	2026-12-26 19:39	coder/speed (name: speed)	not in use
+/tmp/k3-speed-mix	WSL	311296	2026-12-27 16:19	coder/speed (name: speed)	not in use
+/tmp/k3-speed-ph.script	WSL	6004736	2026-12-27 10:23	coder/speed (name: speed)	not in use
+/tmp/k3-speed-pl	WSL	54345728	2026-12-26 21:34	coder/speed (name: speed)	not in use
+/tmp/k3-speed-pl-acc.log	WSL	8192	2026-12-26 21:50	coder/speed (name: speed)	not in use
+/tmp/k3-speed-pl-tree	WSL	373645312	2026-12-26 21:59	coder/speed (name: speed)	not in use
+/tmp/k3-speed-plb-tree	WSL	373542912	2026-12-26 20:32	coder/speed (name: speed)	not in use
+/tmp/k3-speed-plq	WSL	23535616	2026-12-26 20:14	coder/speed (name: speed)	not in use
+/tmp/k3-speed-tg-tree	WSL	55394304	2026-12-27 09:08	coder/speed (name: speed)	not in use
+/tmp/k3-speed-tw-keep	WSL	761856	2026-12-27 06:10	coder/speed (name: speed)	not in use
+/tmp/k3-speed-wl-tree	WSL	377339904	2026-12-27 12:57	coder/speed (name: speed)	not in use
+/tmp/k3-speed-wp-tree	WSL	377339904	2026-12-27 11:27	coder/speed (name: speed)	not in use
+/tmp/k3-step2-new-fns.txt	WSL	45056	2026-12-23 11:04	unknown (no agent in name)	not in use
+/tmp/k3-stores	WSL	1740800	2026-12-24 19:34	unknown (no agent in name)	not in use
+/tmp/k3-stores2	WSL	69632	2026-12-24 19:35	unknown (no agent in name)	not in use
+/tmp/k3-stores3	WSL	49152	2026-12-24 19:57	unknown (no agent in name)	not in use
+/tmp/k3-succ2-tool1	WSL	4575232	2026-12-23 20:57	unknown (no agent in name)	not in use
+/tmp/k3-success-202924	WSL	16056320	2026-12-23 20:29	unknown (no agent in name)	not in use
+/tmp/k3-tae.err	WSL	0	2026-12-24 21:47	unknown (no agent in name)	not in use
+/tmp/k3-tae.out	WSL	4096	2026-12-24 21:47	unknown (no agent in name)	not in use
+/tmp/k3-tc-last.txt	WSL	4096	2026-12-23 16:56	unknown (no agent in name)	not in use
+/tmp/k3-timing.out	WSL	4096	2026-12-24 21:36	unknown (no agent in name)	not in use
+/tmp/k3-timing2.out	WSL	4096	2026-12-24 21:36	unknown (no agent in name)	not in use
+/tmp/k3-tlroot-190333	WSL	22650880	2026-12-23 19:03	unknown (no agent in name)	not in use
+/tmp/k3-tn.txt	WSL	24576	2026-12-24 19:30	unknown (no agent in name)	not in use
+/tmp/k3-tool32b-launch.log	WSL	0	2026-12-21 19:40	unknown (no agent in name)	not in use
+/tmp/k3-tree-opus-b45	WSL	54546432	2026-12-26 23:13	opus	not in use
+/tmp/k3-tree-opus-j222	WSL	48726016	2026-12-26 09:29	opus	not in use
+/tmp/k3-tree-opus-j222b	WSL	48730112	2026-12-26 10:08	opus	not in use
+/tmp/k3-tree-opus-j223	WSL	49532928	2026-12-26 12:44	opus	not in use
+/tmp/k3-tree-opus-j223b	WSL	49508352	2026-12-26 13:19	opus	not in use
+/tmp/k3-tree-opus-j223c	WSL	49541120	2026-12-26 14:09	opus	not in use
+/tmp/k3-tree-opus-j224e	WSL	53350400	2026-12-26 20:15	opus	not in use
+/tmp/k3-tree-opus-j225b	WSL	54571008	2026-12-26 22:48	opus	not in use
+/tmp/k3-tree-opus-j225c	WSL	54542336	2026-12-26 22:52	opus	not in use
+/tmp/k3-tree-opus-j225d	WSL	54579200	2026-12-27 00:17	opus	not in use
+/tmp/k3-tree-opus-j226	WSL	55369728	2026-12-27 03:45	opus	not in use
+/tmp/k3-tree-opus-j226b	WSL	55394304	2026-12-27 05:08	opus	not in use
+/tmp/k3-tree-opus-j226c	WSL	55500800	2026-12-27 07:48	opus	not in use
+/tmp/k3-tree-opus-j226e	WSL	55906304	2026-12-27 09:06	opus	not in use
+/tmp/k3-tree-opus-j227a	WSL	56909824	2026-12-27 13:49	opus	not in use
+/tmp/k3-tree-opus-j227b	WSL	56856576	2026-12-27 14:20	opus	not in use
+/tmp/k3-tree-opus-j227c	WSL	56553472	2026-12-27 15:29	opus	not in use
+/tmp/k3-tree-opus-t226a	WSL	55169024	2026-12-27 01:21	opus	not in use
+/tmp/k3-tree-opus-t226b	WSL	55132160	2026-12-27 01:37	opus	not in use
+/tmp/k3-tree-opus-t226c	WSL	55427072	2026-12-27 06:49	opus	not in use
+/tmp/k3-tree-opus-t226d	WSL	55459840	2026-12-27 07:17	opus	not in use
+/tmp/k3-tree-opus-t227b	WSL	56291328	2026-12-27 10:36	opus	not in use
+/tmp/k3-tree-opus-t227c	WSL	56414208	2026-12-27 11:01	opus	not in use
+/tmp/k3-tree-opus-t227d	WSL	56426496	2026-12-27 11:32	opus	not in use
+/tmp/k3-tree-opus-t227e	WSL	56463360	2026-12-27 11:45	opus	not in use
+/tmp/k3-tree-opus-t227f	WSL	56479744	2026-12-27 11:57	opus	not in use
+/tmp/k3-tree-opus-t227g	WSL	56852480	2026-12-27 12:44	opus	not in use
+/tmp/k3-tree-opus-t228a	WSL	56942592	2026-12-27 16:14	opus	not in use
+/tmp/k3-tree-opus-t228b	WSL	57016320	2026-12-27 16:48	opus	not in use
+/tmp/k3-tree-opus-t228c	WSL	57352192	2026-12-27 17:17	opus	not in use
+/tmp/k3-tree-opus-t228d	WSL	57794560	2026-12-27 18:10	opus	in use
+/tmp/k3-tree-opus-t228g	WSL	57708544	2026-12-27 17:50	opus	not in use
+/tmp/k3-tree-opus-t290	WSL	49086464	2026-12-26 10:46	opus	not in use
+/tmp/k3-tree-opus-t291	WSL	49152000	2026-12-26 11:16	opus	not in use
+/tmp/k3-tree-opus-t292	WSL	49180672	2026-12-26 11:31	opus	not in use
+/tmp/k3-tree-opus-t293	WSL	49258496	2026-12-26 11:53	opus	not in use
+/tmp/k3-tree-opus-t294	WSL	42553344	2026-12-26 12:07	opus	not in use
+/tmp/k3-tree-opus-t300	WSL	50233344	2026-12-26 13:43	opus	not in use
+/tmp/k3-tree-opus-t301	WSL	51761152	2026-12-26 14:33	opus	not in use
+/tmp/k3-tree-opus-t311	WSL	54059008	2026-12-26 19:58	opus	not in use
+/tmp/k3-tree-opus-t312	WSL	54009856	2026-12-26 20:48	opus	not in use
+/tmp/k3-tree-opus-t313	WSL	54206464	2026-12-26 21:06	opus	not in use
+/tmp/k3-trial-acc.room.out	WSL	4096	2026-12-25 00:25	unknown (no agent in name)	not in use
+/tmp/k3-trial-build.out	WSL	4096	2026-12-24 19:03	unknown (no agent in name)	not in use
+/tmp/k3-trial-build2.out	WSL	4096	2026-12-24 19:09	unknown (no agent in name)	not in use
+/tmp/k3-trial-named.room.out	WSL	4096	2026-12-24 19:18	unknown (no agent in name)	not in use
+/tmp/k3-trial.room.out	WSL	4096	2026-12-25 00:24	unknown (no agent in name)	not in use
+/tmp/k3-ts.txt	WSL	24576	2026-12-24 19:32	unknown (no agent in name)	not in use
+/tmp/k3-tt.txt	WSL	24576	2026-12-24 19:30	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-181635	WSL	19128320	2026-12-23 18:16	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-181817	WSL	14479360	2026-12-23 18:18	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-181925	WSL	22884352	2026-12-23 18:19	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-181925.log	WSL	4096	2026-12-23 18:20	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-182136.log	WSL	4096	2026-12-23 18:22	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-182450	WSL	35250176	2026-12-23 18:25	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-last.txt	WSL	4096	2026-12-23 18:24	unknown (no agent in name)	not in use
+/tmp/k3-turnlent-negative.log	WSL	4096	2026-12-23 18:26	unknown (no agent in name)	not in use
+/tmp/k3-twins	WSL	12288	2026-12-27 02:20	unknown (no agent in name)	not in use
+/tmp/k3-ulim.err	WSL	4096	2026-12-21 01:16	unknown (no agent in name)	not in use
+/tmp/k3-valgrind3	WSL	32768	2026-12-27 07:05	unknown (no agent in name)	not in use
+/tmp/k3-valgrind3.run.out	WSL	4096	2026-12-27 07:13	unknown (no agent in name)	not in use
+/tmp/k3-var-full-134531	WSL	15405056	2026-12-23 13:45	unknown (no agent in name)	not in use
+/tmp/k3-var-last.txt	WSL	4096	2026-12-23 16:52	unknown (no agent in name)	not in use
+/tmp/k3-var-layout	WSL	9592832	2026-12-23 13:41	unknown (no agent in name)	not in use
+/tmp/k3-var-layout-134531	WSL	15417344	2026-12-23 13:45	unknown (no agent in name)	not in use
+/tmp/k3-verify4-seven.log	WSL	4096	2026-12-27 00:39	unknown (no agent in name)	not in use
+/tmp/k3-vgdb	WSL	40960	2026-12-27 07:28	unknown (no agent in name)	not in use
+/tmp/k3-vgdb.run.out	WSL	4096	2026-12-27 07:15	unknown (no agent in name)	not in use
+/tmp/k3-vgdbg225	WSL	16891904	2026-12-27 07:18	unknown (no agent in name)	not in use
+/tmp/k3-whole-runs.room.out	WSL	4096	2026-12-24 19:20	unknown (no agent in name)	not in use
+/tmp/k3-whole-trial.room.out	WSL	28672	2026-12-24 20:48	unknown (no agent in name)	not in use
+/tmp/k3-win1-192810.res	WSL	4096	2026-12-23 19:33	unknown (no agent in name)	not in use
+/tmp/k3-win32-ten-last.txt	WSL	4096	2026-12-23 17:37	unknown (no agent in name)	not in use
+/tmp/k3-coder-fast-sonnetj8	WSL	55300096	2026-12-27 18:32	coder	not in use
+/tmp/k3-coder-fifth-mn-one	WSL	35999744	2026-12-27 18:38	coder	not in use
+/tmp/k3-coder-fifth-mn-rows2	WSL	3014656	2026-12-27 18:41	coder	in use
+/tmp/k3-coder-shadow3	WSL	56303616	2026-12-27 18:38	coder	in use
+/tmp/k3-coder-sonnet-j8	WSL	31268864	2026-12-27 18:41	sonnet (name: coder-sonnet)	not in use
+/tmp/k3-coder-sonnet-j8r	WSL	86020096	2026-12-27 18:41	sonnet (name: coder-sonnet)	not in use
+/tmp/k3-fifth-mn-one.log	WSL	4096	2026-12-27 18:38	fifth	not in use
+/tmp/k3-fifth-mn-rows2.log	WSL	4096	2026-12-27 18:38	fifth	not in use
+/tmp/k3-fifth-mn2.out	WSL	4096	2026-12-27 18:38	fifth	in use
+/tmp/k3-fifth-mn2.sh	WSL	4096	2026-12-27 18:18	fifth	in use
+/tmp/k3-fifth-one.sh	WSL	4096	2026-12-27 18:32	fifth	not in use
+/tmp/k3-opus-dbp	WSL	18853888	2026-12-27 18:41	opus	not in use
+/tmp/k3-sonnet-j8.out	WSL	4096	2026-12-27 18:41	unknown (no agent in name)	not in use
+/tmp/k3-sonnet-j8r.log	WSL	12288	2026-12-27 18:41	unknown (no agent in name)	not in use
+/tmp/k3-tree-sonnet-j8	WSL	31264768	2026-12-27 18:40	sonnet	not in use
+C:\Users\mtkra\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\LocalState\ext4.vhdx	Windows	373438808064	2026-12-27 18:12	WSL disk image (Ubuntu)	in use (WSL running)
+C:\Users\mtkra\AppData\Local\Temp\AA09B944-3CAF-4240-B0D7-8CCE000FF3EF\swap.vhdx	Windows	1279262720	2026-12-27 19:57	WSL swap	in use (WSL running)
+C:\Nyasha_Planet\LMX\build	Windows	1860375098	2026-12-27 08:51	owner by path: Nyasha_Planet (repo, worktrees, builds)	not checked
+C:\Nyasha_Planet\LMX\build2	Windows	78997435	2026-12-11 22:10	owner by path: Nyasha_Planet (repo, worktrees, builds)	not checked
+C:\Nyasha_Planet\worktrees	Windows	2193042536	2026-12-27 16:10	owner by path: Nyasha_Planet (repo, worktrees, builds)	not checked
+C:\Nyasha_Planet\history-backups	Windows	10282818075	2026-12-25 13:01	owner by path: Nyasha_Planet (repo, worktrees, builds)	not checked
+C:\Nyasha_Planet\LMX\.git	Windows	6211546557	2026-12-27 18:41	owner by path: Nyasha_Planet (repo, worktrees, builds)	not checked
+C:\Users\mtkra\AppData\Local\Temp\AndroidEmulator	Windows	0	2026-12-11 08:58	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\Diagnostics	Windows	919617	2026-12-17 15:55	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\DiagOutputDir	Windows	121643008	2026-04-07 03:15	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit	Windows	26826598	2026-12-26 01:53	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-221	Windows	27372365	2026-12-26 08:01	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-221b	Windows	27732892	2026-12-26 09:20	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-222	Windows	28519420	2026-12-26 10:51	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-225	Windows	45025539	2026-12-27 00:51	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-226	Windows	50551841	2026-12-27 10:12	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-226c	Windows	50588433	2026-12-27 11:49	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-kit-227	Windows	50053288	2026-12-27 16:18	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-release-225	Windows	0	2026-12-27 04:28	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\LMX-release-226	Windows	42326056	2026-12-27 12:03	owner by path: Temp kit folder	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\014410994115	Windows	0	2026-12-23 14:34	agent session 014410994115	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\096644988507	Windows	0	2026-12-17 11:16	agent session 096644988507	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\103367376037	Windows	0	2026-12-21 21:14	agent session 103367376037	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\115296970961	Windows	0	2026-12-21 21:11	agent session 115296970961	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\157713184807	Windows	2960571555	2026-12-23 13:47	agent session 157713184807	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\205011052117	Windows	2754068090	2026-12-25 19:34	agent session 205011052117	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\231308286014	Windows	0	2026-12-21 21:00	agent session 231308286014	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\248738976939	Windows	0	2026-12-21 08:10	agent session 248738976939	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\254110660051	Windows	5691	2026-12-11 05:52	agent session 254110660051	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\307285834735	Windows	0	2026-12-23 14:45	agent session 307285834735	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\312596476197	Windows	0	2026-12-23 14:43	agent session 312596476197	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\368611703907	Windows	0	2026-12-21 21:02	agent session 368611703907	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\401967248766	Windows	0	2026-12-23 14:46	agent session 401967248766	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\427285794013	Windows	939209867	2026-12-23 12:21	agent session 427285794013	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\448044879870	Windows	0	2026-12-23 14:46	agent session 448044879870	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\525608643312	Windows	0	2026-12-23 14:43	agent session 525608643312	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\609529612184	Windows	0	2026-12-23 14:41	agent session 609529612184	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\770930380328	Windows	0	2026-12-17 11:16	agent session 770930380328	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\815352889077	Windows	0	2026-12-23 14:39	agent session 815352889077	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\820556446835	Windows	0	2026-12-23 14:44	agent session 820556446835	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\855982031723	Windows	46339494	2026-12-21 20:59	agent session 855982031723	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\873277448712	Windows	0	2026-12-23 13:46	agent session 873277448712	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\909006130141	Windows	0	2026-12-18 11:03	agent session 909006130141	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\917004494066	Windows	312957584	2026-12-21 20:21	agent session 917004494066	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\923506079285	Windows	0	2026-12-21 20:58	agent session 923506079285	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\961677630875	Windows	0	2026-12-17 11:15	agent session 961677630875	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\s\982573830737	Windows	0	2026-12-21 20:21	agent session 982573830737	not checked
+C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f	Windows	6365068097	2026-12-23 14:45	agent session 6d92abb4660ab27f	not checked

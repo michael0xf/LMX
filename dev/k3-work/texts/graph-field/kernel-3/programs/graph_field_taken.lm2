@@ -1,0 +1,17 @@
+MNoK:
+    value :int 3
+    return: int
+    plus:
+        return: value + 1
+MNoKPair:
+    left :@ @MNoK
+Mnq:
+    return: int
+    run:
+        copied :@ (copy(@MNoKPair))
+        p :@ copied\left
+        copied\left := p
+        copied\left\value := 8
+        x :int p\value
+        return: x
+end: Mnq

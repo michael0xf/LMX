@@ -8,6 +8,8 @@ For kernel 227, over `../store-name`. The rule of `fable_pc`: WALK-NOTES-2026122
 - A path that ENDS at a bare field is an address: `c\left := @Other` through a copy was refused.
 - A TYPE written at the field, `left :@SharedValue`, is the direct step, no cost.
 
-NOT YET: a path with a call or an index in it, `x\left\method(1)`, `x\left\list[1]`, and a path that begins with `\`: as before, by the written value, KNOWN SILENT.
+By the matrix of mac-haiku (`dev/k3-work/mac-haiku/graph-field-227`, 37 rows on both roads, no silent answer): the bare field at the end of the known beginning is read as the `@` it is. It was cast to the TYPE of its written value, for which C has no name where the target has a method: refused through a copy.
 
-Eight rows right in compiled code. The neighbours, the twins and the matrix of mac-haiku are still to be run.
+NOT YET, refused by words: a call beyond such a field, `x\left\plus(1)` (4 in the interpreter). An index beyond it, `x\left\list[1]`, and a path that begins with `\` are still to be asked: they may go by the written value.
+
+Rows: `ACCEPTANCE-ROWS.tsv`, eleven.

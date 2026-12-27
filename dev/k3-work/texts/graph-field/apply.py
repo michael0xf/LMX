@@ -18,6 +18,11 @@ ed('walk.lm2',
 ''','''                                        if: behind != 0 && state\\bare_stop = 0
                                             state\\pathtype := behind
 '''),
+('''                        behind_field :@KernelLmx Walk\\state_bare_to_ref_lmx\\model(state met\\cell)
+                        if: behind_field != 0
+''','''                        behind_field :@KernelLmx Walk\\state_bare_to_ref_lmx\\model(state met\\cell)
+                        if: behind_field != 0 && state\\bare_stop = 0 && step + 1U < length(holder)
+'''),
 ('''                                if: behind_member != 0
                                     state\\pathtype := behind_member
 ''','''                                if: behind_member != 0 && state\\bare_stop = 0
@@ -147,7 +152,12 @@ ed('walk.lm2',
                 if: Names\\arena_address_record\\bind(state\\arena (cast: (@) begin) Names\\arena_address\\lookup(state\\arena (cast: (@) holder))) != 0
                     return: 2
                 cell :@ (cast: (@) begin)
-                return: Walk\\state_slot_text_to_int\\node(state (cast: (@@) @cell) text)
+                # the field at its end is read as the `@` it is, and not by the TYPE of its written value, which a target with methods has no name for in C
+                stop_before :int state\\bare_stop
+                state\\bare_stop := 1
+                begun_text :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) @cell) text)
+                state\\bare_stop := stop_before
+                return: begun_text
 '''),
 ('''                if: Walk\\state_bare_step_to_int\\of_step(state operands) = 0
                     return: 0

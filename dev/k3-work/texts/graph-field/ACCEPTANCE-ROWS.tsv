@@ -6,3 +6,6 @@ graph_field_copied	../programs/graph_field_copied.lm2	Gf5\run	35	through a copy;
 graph_field_typed	../programs/graph_field_typed.lm2	Gf6\run	3	a TYPE written at the field: the direct step
 graph_field_null	../programs/graph_field_null.lm2	Gf7\run	abort	the field holds 0: words
 graph_field_compared	../programs/graph_field_compared.lm2	Gf8\run	4	a comparison with a literal
+graph_field_method_target	../programs/graph_field_method_target.lm2	Probe\run	3	through a copy to a target that has a method (mac-haiku)
+graph_field_foreign	../programs/graph_field_foreign.lm2	Probe\run	5	another method changes the field, a third reads it through its input
+graph_field_taken	../programs/graph_field_taken.lm2	Mnq\run	8	the address in the field taken into a local, stored back, a store beyond it

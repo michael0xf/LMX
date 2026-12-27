@@ -1,0 +1,4 @@
+interpreter_method_node	../tests/interpreter_method_node.lm2	InterpreterMethodNode\run	0	a method with no machine code keeps its node; words where compiled code would get it
+method_node_twin	../programs/method_node_twin.lm2	MethodNodeAstraKernelStatus\run	1	the twin of mac-haiku, compiled
+method_node_twin_letter	../programs/method_node_twin_letter.lm2	-	1	the twin on the interpreter
+method_node_c_letter	../programs/method_node_c_letter.lm2	-	126	a method of no machine code given to C by the interpreter: words

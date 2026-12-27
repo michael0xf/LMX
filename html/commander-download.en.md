@@ -1,0 +1,53 @@
+# LMX Commander for the terminal
+
+Open two folders side by side, copy a file or invite someone to work on a document with you. All you need to start is a terminal. No compiler, Python, Node.js or browser is required.
+
+## Download and start
+
+1. Choose the ZIP for your system on the [releases page](https://github.com/michael0xf/LMX/releases). The name starts with `LMX-Commander-`, followed by the version and platform. If the archive is missing, that build has not been published yet.
+2. Extract the **entire** `LMX-Commander` folder to the location where you keep applications. Keep all files and subfolders together.
+3. In a terminal, change to the extracted folder. Run the check first, then start Commander.
+
+| System | Filename ending | Check | Start |
+| --- | --- | --- | --- |
+| Linux, 64-bit Intel or AMD | `linux-x86_64.zip` | `./mix check` | `./mix` |
+| Windows x64, PowerShell | `windows-x64.zip` | `.\mix.exe check` | `.\mix.exe` |
+| Mac with Apple silicon | `macos-arm64.zip` | `./mix check` | `./mix` |
+| Mac with an Intel processor | `macos-x86_64.zip` | `./mix check` | `./mix` |
+
+Linux requires glibc 2.38 or later and `libatomic.so.1`. If the check reports a missing or damaged file, extract the complete archive again into an empty folder. The check works offline and uses two temporary profiles on your computer. It leaves your own documents alone.
+
+## Ten keyboard shortcuts
+
+Open the destination folder in one panel. Select a file in the other, press **F5**, review both paths and press **Y** to copy. To run a command in the current folder, type it and press **Enter**.
+
+| Key | Action |
+| --- | --- |
+| Tab | Switch panels |
+| Enter | Open a folder or run the command you typed |
+| F3 | View a file |
+| F4 | Open the editor |
+| F2 | Save in the editor |
+| F5 | Copy to the other panel |
+| Alt+N | Open shared Mix documents |
+| Ctrl+O | Switch between the terminal and the panels |
+| Esc | Cancel or leave the viewer |
+| F10 | Exit Commander |
+
+## Work with someone on another computer
+
+Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\mix.exe` wherever you see `./mix`.
+
+1. The **owner** runs `./mix init` once, then `./mix offer 192.168.1.20`. On the second computer, the **guest** runs `./mix join 192.168.1.20`.
+2. The owner reads the 12 characters to the guest over the phone. The guest types them and tells the owner when `Code matches` appears. The guest types `YES` first, then the owner does the same. Wait for `Both machines pinned`. This pairs the computers. The owner still chooses who may use each document.
+3. The owner starts `./mix documents 192.168.1.20`, leaves it running and opens `./mix host-panel 192.168.1.20` in another terminal. The guest opens `./mix panel 192.168.1.20`. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
+4. The owner presses **Alt+N**, then **F7**, types a name and presses **Enter**. Press **F4** to edit, **F2** to save and **Esc** to return.
+5. Select the document, press **F8**, then **1**, and choose a permission. Use **1** for reading, **2** for suggesting changes or **3** for editing. Give the guest the complete single-use code, including the digits before the hyphen. It expires in ten minutes. The guest presses **Alt+N**, **F8**, **2**, types the code and presses **Enter**. To remove access, the owner presses **F9**, selects the guest and presses **Enter**, then **0**.
+
+Next time, repeat only step 3. To work alone, run `./mix init` once and use the owner's commands in step 3 with `127.0.0.1`.
+
+## Keys and updates
+
+Your profile lives in `$HOME/.lmx-machines` on Linux and Mac or `%LOCALAPPDATA%\LMX-Machines` on Windows. If you set `LMX_KIT_HOME`, that folder takes precedence. Keep it outside the application folder. **Never send anyone your profile, private keys or journal keys.** Use an invitation code to share a document.
+
+Save your work, close the panels and stop the document service with **Ctrl+C**. Keep a private backup of your entire profile, including the journal. Extract the new archive over the application folder and replace the old files. Run `./mix check` and restart the service as before. You can skip initialization and pairing. If the journal is busy, stop the previous service.

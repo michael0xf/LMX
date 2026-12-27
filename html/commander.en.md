@@ -4,7 +4,7 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[API for agents](agents.en.md) · [Using the terminal](#native) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
+[Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
 
 <a id="native"></a>
 ## Using the Linux terminal

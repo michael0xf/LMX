@@ -10,4 +10,6 @@ For kernel 227, over `../bare-local`. The rule of `fable_pc`: WALK-NOTES-2026122
 
 `kernel/names.lm2` `slot_bytes_count_spelled_value_kept_to_int\stored`, `kernel/walk.lm2` `state_slot_indent_text_to_int_named\stored`; the list of carried methods takes the number 37.
 
-Not asked yet: a field under `immutable:` and `const:` (the matrix of mac-haiku asks it). Rows: `ACCEPTANCE-ROWS.tsv`, eleven, right on both roads.
+- `immutable`: the Structure the field was found in is asked, with those above it, once for each Structure a store meets. The first form wrote there in silence (mac-haiku). `const` on the path does not forbid (LMX_semantics :2453).
+
+Rows: `ACCEPTANCE-ROWS.tsv`, thirteen. The matrix of mac-haiku, 71 programs on both roads: `dev/k3-work/mac-haiku/store-by-name-227`.

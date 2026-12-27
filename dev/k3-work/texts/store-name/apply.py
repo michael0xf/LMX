@@ -14,8 +14,17 @@ ed('names.lm2',('''        # THE VALUE OF A FIELD FOUND BY NAME (LMX_semantics 9
             spelled :@char
             value :@
             kept_type :@@
+            inside :@@
+            kept_free :@@
             return: int
+            # `inside` holds the Structure the field was found in, `kept_free` the one that was asked last whether it stands under `immutable`
             stored:
+                if: inside@ = 0 || kept_free@ != inside@
+                    if: inside@ != 0 && Modifiers\\arena_node_to_int\\frozen(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) (cast: (@KernelLmx) inside@)) != 0
+                        c.fputs("the place is immutable: nothing writes it (LMX_semantics :1548): " c.stderr)
+                        c.fwrite(bytes 1U count c.stderr)
+                        Platform\\text\\abort("\\n")
+                    kept_free@ := inside@
                 into :@KernelLmx 0
                 if: slot_of@ != 0
                     into := Records\\value\\type_of((cast: (@byte) slot_of@))
@@ -84,6 +93,11 @@ ed('walk.lm2',('''                if: at = 36U
                         return: Walk\\state_slot_indent_text_to_int_named\\stored(state inner indent text)
                 # the value of an assignment is converted to the TYPE of the place
                 # `xs[k] := m` of an Array that owns its instances'''),
+('''                if: Walk\\state_slot_to_int\\place(state place) = 0
+                    return: Walk\\state_rule_to_int\\refuse(state "the left side of an assignment is a place (E8;''','''                if: Printer\\arena_place\\field(arena place) = Printer\\field\\frame && place@ != 0 && Walk\\state_unknown_path_to_int\\named(state (cast: (@KernelLmx) place@)) != 0
+                    return: Walk\\state_form_to_int\\note(state "a field found by name among the places of a group assignment" 0)
+                if: Walk\\state_slot_to_int\\place(state place) = 0
+                    return: Walk\\state_rule_to_int\\refuse(state "the left side of an assignment is a place (E8;'''),
 ('''        # THE TYPE THAT A PLACE STATES GOES THROUGH ARITHMETIC to every found value under it''','''        # `p\\n := value`, n found by name: the value into a local of its own TYPE, then `stored(step(X, "n", N, the kept find), "n", N, "T", @lm_putK, @lm_putK_as)`: 0 written, 1 refused, 2 no memory
         state_slot_indent_text_to_int_named:
             state :@WalkState
@@ -140,6 +154,8 @@ ed('walk.lm2',('''                if: at = 36U
                         return: 2
                 if: LowerOut\\text_word_to_int\\add(state\\heads "    lm_put") != 0 || LowerOut\\text_number_to_int\\write(state\\heads serial) != 0 || LowerOut\\text_word_to_int\\add(state\\heads "_as :@ 0\\n") != 0
                     return: 2
+                if: LowerOut\\text_word_to_int\\add(state\\heads "    lm_put") != 0 || LowerOut\\text_number_to_int\\write(state\\heads serial) != 0 || LowerOut\\text_word_to_int\\add(state\\heads "_in :@ 0\\n") != 0
+                    return: 2
                 if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || LowerOut\\text_word_to_int\\add(text "lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text " := ") != 0
                     return: 2
                 if: pointer != 0 && LowerOut\\text_word_to_int\\add(text "(cast: (@) ") != 0
@@ -165,6 +181,7 @@ ed('walk.lm2',('''                if: at = 36U
                     return: before
                 if: Walk\\state_name_word_text_to_int_kept\\ended(state name "step" text) != 0
                     return: 2
+                find :size_t state\\stated_serial
                 if: LowerOut\\text_word_to_int\\add(text ", \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text name) != 0 || LowerOut\\text_word_to_int\\add(text "\\", ") != 0 || LowerOut\\text_number_to_int\\write(text length(name)) != 0 || LowerOut\\text_word_to_int\\add(text "U, \\"") != 0
                     return: 2
                 if: zero != 0
@@ -175,7 +192,9 @@ ed('walk.lm2',('''                if: at = 36U
                         return: 2
                     if: spelling != 0 && LowerOut\\text_lmx_to_int\\add(text spelling) != 0
                         return: 2
-                if: LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "), @lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "_as)\\n") != 0
+                if: LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "), @lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "_as, @lm_find") != 0
+                    return: 2
+                if: LowerOut\\text_number_to_int\\write(text find) != 0 || LowerOut\\text_word_to_int\\add(text "_in, @lm_put") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "_in)\\n") != 0
                     return: 2
                 return: 0
         ---

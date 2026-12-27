@@ -1,0 +1,15 @@
+FcBox:
+    go:
+        a :int
+        return: int
+        of:
+            return: a + 1
+    n :int 5
+    held :@ @(go\of)
+Fc1:
+    return: int
+    run:
+        h :@ FcBox\held
+        k :@ @(FcBox\go\of)
+        return: (cast: (int) (h = k)) + 1
+end: Fc1

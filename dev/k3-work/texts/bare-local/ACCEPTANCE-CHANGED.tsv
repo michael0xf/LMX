@@ -1,0 +1,2 @@
+bare_other	bare_other.lm2	Probe\run	2	another model stored: the field is found in it, as the interpreter answers; 1 before, the assumption withdrawn by fable_pc
+bare_none	bare_none.lm2	Probe\run	abort	a step through a place that holds 0: a null pointer by words, at run; refused at translation before

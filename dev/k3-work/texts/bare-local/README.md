@@ -19,4 +19,6 @@ Not written, refused by words: a bare condition `if: p\ok`, `!p\ok`, `p\a && p\b
 
 `state_cell_model_to_int_told\unsure`, asked by the two functions that tell the model of a written value; WalkState\told_depth ends `o := q`, `q := o`.
 
-Proof: two generations built, the rows right in compiled code; the interpreter asked of the six of the library, right. Equal generations, the neighbours and the cost are still to be run, over the commit of 226.
+Mended by its own proof: `h = k`, two bare places, was taken for a path by name, and the translator fell (`field_call_same`); an input did so in 225 too. A path is one whose sign is `\`.
+
+Proof, over the owner record and the parts of 226: generations equal; 298 neighbours, 292 as before: `bare_other` and `bare_none` change (`ACCEPTANCE-CHANGED.tsv`), `field_call_same` is mended since, three are known of the parts of 226; the rows of the owner record 21 of 21; cost 1.02 and 1.02 for all of it.

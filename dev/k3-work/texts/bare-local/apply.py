@@ -239,3 +239,17 @@ one('''            entry_through :int
             told_depth :int
 ''')
 open(p,'w',encoding='utf-8').write(t)
+
+# a path by name is a path: `h = k`, whose operands are names too, is none (it fell for an input `h :@` before this part)
+p=sys.argv[1]+'/walk.lm2'; t=open(p,encoding='utf-8').read()
+one('''                operands :@@ (cast: (@@) holder\\storage)
+                if: length(holder) < 2U
+                    return: 0
+                # `p[i]\\x`: the entry is the head''','''                operands :@@ (cast: (@@) holder\\storage)
+                if: length(holder) < 2U
+                    return: 0
+                joined :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) holder))
+                if: joined != 0 && Printer\\arena_name_word\\equals(arena joined "\\\\") = 0
+                    return: 0
+                # `p[i]\\x`: the entry is the head''')
+open(p,'w',encoding='utf-8').write(t)

@@ -17,3 +17,4 @@ bare_local_input_default	../programs/bare_local_input_default.lm2	Un3\run	3	the 
 bare_local_address_out	../programs/bare_local_address_out.lm2	Un4\run	5	the address of the place goes out and is written there
 bare_local_cycle	../programs/bare_local_cycle.lm2	Un5\run	16	one read in a cycle meets two Structures by turns
 bare_local_by_another	../programs/bare_local_by_another.lm2	Un6\run	5	the value comes from another bare place
+bare_local_two_names	../programs/bare_local_two_names.lm2	Fc1\run	2	`h = k`, both bare places: a comparison and no path

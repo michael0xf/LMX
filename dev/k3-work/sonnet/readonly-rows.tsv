@@ -5,7 +5,8 @@ ro_index_of_written	../programs/ro_index_of_written.lm2	Probe\run	73	read inside
 ro_types	../programs/ro_types.lm2	Probe\run	222	int of two axes, double, size_t, char with a zero byte inside: constants
 ro_twice	../programs/ro_twice.lm2	Probe\run	24	the same list twice in one method and in another
 ro_string	../programs/ro_string.lm2	Probe\run	181	a char Array written as a string, a longer extent filled with zeros
-ro_megabyte	../programs/ro_megabyte.lm2	Probe\run	100	an Array of a megabyte of zeros in a method called 500 times: a constant, the arena does not grow
+ro_megabyte	../programs/ro_megabyte.lm2	Probe\run	100	an Array of a megabyte of zeros in a method called 500 times: the arena (no written value, no constant)
 ro_frame	../programs/ro_frame.lm2	Probe\run	38	a value from the frame and a computed extent: Arrays of the arena
 ro_writes	../programs/ro_writes.lm2	Probe\run	111	elements written in other ways (two axes, +=, ++, an address handed over): Arrays of the arena
 ro_input	../programs/ro_input.lm2	Probe\run	88	the default of an Array input is no constant: with the actual and without it, twice
+ro_unwritten	../programs/ro_unwritten.lm2	Probe\run	5	Arrays with no written value, never read, only their length, one element read: no constant

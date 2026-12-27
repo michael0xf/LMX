@@ -161,6 +161,12 @@ patch("walk.lm2", [
                 class :@KernelLmx Types\\item_to_ref_lmx\\numeric(element)
                 if: system = 0 || (Walk\\arena_type_to_int\\integral(arena element) = 0 && (class = 0 || class != Types\\arena_to_ref_lmx\\floating_class(arena)))
                     return: -1
+                if: L1Text\\ctype\\of((cast: (@char) system\\storage), length(system)) = 0
+                    return: -1
+                # a constant is a written, finished value of a size the table takes: a local with no written value has nothing to lay down (zeros, made as
+                # before, or in the frame); so a decided constant always has its table
+                if: (listed = 0 && spelled = 0) || count > 1048576U
+                    return: -1
                 if: listed != 0 && spelled = 0 && cells = 0 && record = 0
                     return: -1
                 # every extent is a number written in the head, or is open and counted from the values: a computed one is evaluated in the frame

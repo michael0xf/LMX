@@ -100,6 +100,8 @@ s = rep(s, """                if: inside = 0
                     state\\framed_bytes := state\\framed_bytes + count * each
                     return: 0
 """)
+# the constant's condition (a written value, a size the table takes) is not the frame's: an Array of zeros may lie in the frame
+s = rep(s, "if: (listed = 0 && spelled = 0) || count > 1048576U\n", "if: framing = 0 && ((listed = 0 && spelled = 0) || count > 1048576U)\n")
 # 1b. the scan: `written` 0 read, 1 element written, 2 address taken, 3 under a call; the frame takes 0 and 1
 s = rep(s, """            skip :@@
             return: int

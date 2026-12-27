@@ -136,3 +136,10 @@ and each counts from the first cell: 17 806 calls make 899 084 of `left…below`
 - `tree.sh RUN [probe]`: a check tree of BASE with my files; `compare.sh RUN OLD NEW`: calls of two tools on it;
   `row0.sh RUN TOOL`: the probe tool on unlike cases.
 - `deep.c`: helper's sampler with the whole call chain; `report.py` (call tree, self time, askers), `incl.py`.
+
+## Пробовано и не берётся (третий раз не пробовать)
+
+- Хеш таблицы имён с сохранением соседства (`hash/`): на fib(20) −12 %, на самопереводе по времени не лучше, цепочки в разы длиннее.
+- Кэш ответов перед таблицей имён (`names/`): промахи L1 на astra_mcp и Commander те же, инструкций на 2-3 % больше.
+- Указатель имён корня вместо перебора (`index/`): то же самое, что уже даёт 67ab0678d, а кода больше.
+

@@ -1,0 +1,142 @@
+include: "<glob.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Exercise the real launcher, two independent builds and two directions of
+# exclusion. Port zero makes any conflict on the TCP port impossible.
+KitUpgrade:
+    import: @layout
+    State:
+        files :[32]@char
+        count :int 0
+        contacts :@ 0
+    ---
+    profile:
+        pattern :@char
+        save:
+            matches :c.glob_t
+            CheckFixture.guard\check(c.glob(pattern c.GLOB_MARK 0 @matches) = 0 "private test profile")
+            i :int 0
+            while: i < (cast: (int) matches\gl_pathc)
+                path :@char matches\gl_pathv[i]
+                # The owner may have its own empty uploads/ directory.
+                width :size_t c.strlen(path)
+                if: width > 0U && path[width - 1U] != 47
+                    n :int State\count
+                    CheckFixture.guard\check(n < 31 "fixture file limit")
+                    State\files[n] := c.strdup(path)
+                    CheckFixture.copy\read(n path)
+                    State\count += 1
+                i += 1
+            c.globfree(@matches)
+    contents:
+        all :int
+        verify:
+            i :int 0
+            while: i < State\count
+                file :@char State\files[i]
+                # The log and marker can advance after the new owner's first edit.
+                if: all || (c.strstr(file "/journal-data/") = 0 && c.strstr(file "/vault.head") = 0)
+                    CheckFixture.copy\same(i file)
+                i += 1
+    update:
+        return: int
+        install:
+            profile\save("profiles/*/.lmx-machines/*/*")
+            profile\save("profiles/*/.lmx-machines/exports.*")
+            command :@c.cJSON c.cJSON_Parse("[\"cp\",\"-R\",\"new/.\",\"installed version\"]")
+            reply :@char check.command\run(command 0 120000U 0)
+            c.cJSON_Delete(command)
+            if: reply = 0
+                return: 0
+            c.free(reply)
+            contents\verify(1)
+            State\contacts := KitCheck\State\peers
+            KitCheck\State\peers := c.cJSON_CreateObject()
+            return: 1
+    probe:
+        env :@c.cJSON
+        return: int
+        run:
+            exe :@char c.getenv("CHECK_PAIR")
+            nil :@char 0
+            argv :[]@char [exe "check" nil]
+            if: ProcessLive.command\open(6 exe @argv[0] env) = 0 || ProcessLive.limit\wait(6 0 0 120000) = 0
+                return: 0
+            contents\verify(1)
+            return: 1
+    overlap:
+        exe :@char
+        env :@c.cJSON
+        return: int
+        reject:
+            nil :@char 0
+            argv :[]@char [exe "documents" "127.0.0.1" "0" nil]
+            file :@c.FILE c.fopen("owner.err" "wb")
+            saved :int c.dup(2)
+            CheckFixture.guard\check(file != 0 && saved >= 0 && c.dup2(c.fileno(file) 2) = 2 "capture second owner's stderr")
+            ok :int ProcessLive.command\open(6 exe @argv[0] env)
+            c.dup2(saved 2)
+            c.close(saved)
+            c.fclose(file)
+            # Refusal must be the journal error, with no port published.
+            if: ok = 0 || ProcessLive.completion\wait(6 6 1) = 0
+                return: 0
+            CheckFixture.diagnostic\verify("Cannot open the Mix root journal.")
+            return: 1
+    step:
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            if: c.cJSON_IsArray(row) = 0
+                return: 0
+            action :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+            if: action != 0
+                if: c.strcmp(action "upgrade") = 0
+                    return: update\install()
+                if: c.strcmp(action "check") = 0
+                    return: probe\run(c.cJSON_GetArrayItem(row 1))
+                if: c.strcmp(action "exclusive") = 0
+                    exe :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 1))
+                    return: exe != 0 && overlap\reject(exe c.cJSON_GetArrayItem(row 2))
+                if: c.strcmp(action "unchanged") = 0
+                    contents\verify(1)
+                    return: 1
+            return: KitCheck.step\run(row line)
+    start:
+        return: int
+        suite:
+            root :@char c.getenv("CHECK_WORK")
+            if: root = 0 || c.chdir(root) != 0
+                return: 1
+            KitCheck\State\peers := c.cJSON_CreateObject()
+            header :@c.cJSON CheckLocal.table\read(root)
+            count :@c.cJSON KitCheck.field\get(header "steps")
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint < 1
+                return: 1
+            n :int count\valueint
+            c.cJSON_Delete(header)
+            i :int 0
+            while: i < n
+                row :@c.cJSON CheckLocal.table\read(root)
+                ok :int step\run(row (i + 2))
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Upgrade failed at line %d.\n" (i + 2))
+                    return: 1
+                i += 1
+            if: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin) || State\count = 0 || c.cJSON_Compare((cast: (@c.cJSON) State\contacts) (cast: (@c.cJSON) KitCheck\State\peers) 1) = 0
+                return: 1
+            contents\verify(0)
+            c.printf("PASS upgrade, %d steps, %d profile files, identities, policy, journal, permissions and exclusive access both ways.\n" n State\count)
+            return: 0
+        run:
+            code :int start\suite()
+            Transcript.cleanup\stop(1)
+            Transcript.cleanup\stop(0)
+            check.children\stop()
+            return: code

@@ -165,6 +165,16 @@ if [ "$#" -gt 0 ] && [ "$code" = 0 ]; then
             -o "$OUT/tool-gcc/lmx" "$OUT/tool-gcc/lmx.c" $LIBS > "$OUT/tool-gcc/compile.out" 2>&1 )
         [ "$?" = 0 ] && [ -x "$OUT/tool-gcc/lmx" ]
     }
+    # THE C BY THE SWITCHES OF ITS OWN BUILD FILE (27 December, Opus): whoever builds the tool from the seed compiles with `-Werror` of lmx.build. A `%s`
+    # given a KernelLmx passed TinyCC and the build above, and would have stopped the build from the seed. Two seconds, before the table.
+    strict_c() {
+        SW=$(sed -n 's/^default\.switches=//p' "$B/3/lmx.build")
+        gcc -fsyntax-only $SW "$B/3/lmx.c" > "$OUT/strict.out" 2>&1
+    }
+    if command -v gcc > /dev/null 2>&1 && ! strict_c; then
+        echo "=== THE C OF GENERATION 3 IS REFUSED BY gcc WITH THE SWITCHES OF ITS OWN lmx.build:"; grep -a 'error' "$OUT/strict.out" | head -6 | cut -c1-240
+        echo "verdict=REFUSED: gcc with the switches of lmx.build refuses the C" >> "$OUT/verdict.txt"; exit 1
+    fi
     TOOL_ACC="$B/3/lmx"
     TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx"))"
     if [ "${LMX_TOOL_CC:-gcc}" = tcc ]; then

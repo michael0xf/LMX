@@ -1,0 +1,61 @@
+name: Commander GCC release checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/commander-gcc.yml"]
+permissions:
+  contents: read
+env:
+  LMX_VERSION: 226-r2
+  HOSTCC: gcc
+  CC: gcc
+  LMX_DB_CLIENTS: "1"
+  LMX_DB_JOBS: "3"
+  K: docs/com.mtk.map/http/network/kit
+jobs:
+  arm64-gnu:
+    runs-on: ubuntu-22.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the host Tool from the checked-in seed
+        shell: bash
+        run: |
+          set -eu
+          test "$(uname -m)" = aarch64
+          gcc -dumpmachine
+          cmake --version
+          tool="$RUNNER_TEMP/tool"
+          mkdir "$tool"
+          echo "80d2e0d757f5389af9f59988b95ac6955a1b27129300640601fdbeff69c27982  seed/linux/lmx.lmx" | sha256sum -c -
+          cp seed/linux/lmx.{c,lmx,build} "$tool/"
+          sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
+          . tools/lmx_dev/target_row.sh
+          lmx_target "$tool/lmx.build" ""
+          gcc $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
+          "$tool/lmx" about | cmp LICENSE -
+          echo "TOOL=$tool/lmx" >> "$GITHUB_ENV"
+      - name: Assemble and check the native kit, all three server clients enabled
+        shell: bash
+        run: |
+          set -eu
+          export LMX_DB_BUILD="$RUNNER_TEMP/db"
+          sh "$K/release.sh" "$TOOL" "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum -c SHA256SUMS
+          unzip -q "LMX-Commander-$LMX_VERSION-linux-arm64-gnu.zip" -d "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check/LMX-Commander"
+          ./mix check
+          ./mix about | cmp "$GITHUB_WORKSPACE/LICENSE" -
+          test -s licenses/DB-NOTICES.txt
+          ./terminal/lmx_commander --db-clients | tee "$RUNNER_TEMP/clients.txt"
+          grep -E '^MySQL .*PostgreSQL .*MongoDB ' "$RUNNER_TEMP/clients.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commander-arm64-gnu-check
+          path: ${{ runner.temp }}/dist
+          if-no-files-found: error
+          compression-level: 0

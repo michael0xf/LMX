@@ -176,8 +176,9 @@ added:
 - **A refused text does not stop the start (D).** The reader runs at once, as he said; where it refuses, the
   Message carries the refusal, and the program that TAKES its parameters ends with the reader's words. A minimal
   program does not handle the Message at all («входящий не обрабатывает»), so a letter it never reads cannot be
-  what stops it. It is also what lets the programs be moved one by one, as the plan says: today's callers pass
-  paths with `/`, and a start that refused them would stop every program on the day the kernel changed.
+  what stops it. It is also what lets the programs be moved one by one, as the plan says: 29 `sh` and Python
+  files call the translator and the other tools with paths that hold `/` (finder's table, below), and a start
+  that refused them would stop each of those calls on the day the kernel changed.
   The other way, a refusal at the start before the program runs, I did not take; he may turn this.
 
 **How a program takes it: `receive`,** the form the book has for an actor that takes a letter as data
@@ -216,7 +217,7 @@ by `success` and the root's value.** «As today» in every line:
 | it sent the stub a final Message and came to its end | 1 | the value in the Message |
 | the root came to its end, no Message | 1 | the root's value where it has one (`7` stays 7), else 0 |
 | user code set `success` and ended the turn | 1 | 0, as today (`stub.lm2:68`) |
-| an uncaught failure | 0 | the failure code of the system, its words on the error stream, as today |
+| an uncaught failure | 0 | 16, its words on the error stream, as today (`thread.lm2:539-540`) |
 | stopped (`running` is 0) | 0 | as today |
 | the start could not begin | — | 70, as today |
 
@@ -312,10 +313,21 @@ As a document, and a path may hold a space:
 6. **An actor starts a program** (section 7), with the value of a Thread's main algorithm kept. Judge: rows on
    both roads.
 
-For finder, before slice 1: every place in the acceptance, the kernel's tests and `tools` that reads `launch`,
-`mainArgs` or `argv` (17 files of `lmx-dev/kernel-3/tests` name them), and every caller that hands a program
-words: which of those words the reader would refuse. And the exit codes of today by their cause, for the table of
-section 6.
+**finder's count, done** (`dev/k3-work/finder/LAUNCH-READERS-20261227.tsv`, 96687ba41; he read origin/main and
+ran nothing; I checked `thread.lm2:539-540` and `acceptance_by_tool_wsl.sh:260-262` against it):
+- The words are really read in six kernel files (`stub.lm2`, `tool.lm2`, `executor_mail.lm2`, `platform.lm2`,
+  `splice.lm2`, `install.lm2`) and four tests (`syntax_check`, `catalogue_rows`, `catalogue_calls`,
+  `executor_mail`). The other lines that name `launch` or `argv` are names of methods and slots.
+- None of the 2357 rows of the acceptance hands its program a word: the data come by the environment
+  (`LMX_KERNEL_TEST_ROOT`, `_MODULES`, `_CASE`, `_OUT`). So slice 1 cannot change a row, and the judge «the whole
+  table alike» is a judge of nothing broken, not of the new fields; the rows of slice 1 are its own.
+- 301 lines read the environment by a name. They go on as they are. The first Message carries the same
+  environment for the case they do not cover: a program started by another actor, whose environment is what its
+  starter gives it.
+- 29 `sh` and Python files hand words to an LMX program; by his order they are not touched.
+- The codes of today: 70 where the start cannot begin (`unit.lm2:553, :581`); the root's value at its end
+  (`stub.lm2:146`); 0 where `success` is set (`stub.lm2:92-93`); 16 for an uncaught failure; the translator's own
+  table (`tool.lm2:37-42`).
 
 ## Opus's two passages of 17.1, read against 15.4–15.11
 

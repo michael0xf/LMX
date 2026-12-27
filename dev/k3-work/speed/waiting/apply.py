@@ -10,7 +10,7 @@ def edit(name, a, b):
 edit("layout.lm2", "            aimed_addresses :@\n", """            aimed_addresses :@
             # the cells that still wait for a name (kernel/builder.lm2 arena_root_from): `structure, next, index, word`: word the one name an `owed` cell waits for, 0 where it is asked at every continuation
             waiting_cells :@
-            # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again
+            # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
             waiting_lost :int
 """)
 edit("arena.lm2", "                arena\\aimed_addresses := 0\n", "                arena\\aimed_addresses := 0\n                arena\\waiting_cells := 0\n                arena\\waiting_lost := 0\n")

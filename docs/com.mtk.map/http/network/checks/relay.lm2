@@ -94,6 +94,13 @@ MixRelay:
                 kind :int State\forced
                 State\forced := 0
                 return: kind
+            # model runs in a fork with its own copy of the initial seed.
+            if: State\random = 2
+                choice :int TestChoices.choice\below(100)
+                if: choice < 24
+                    kinds :[]int [2 1 3 4]
+                    return: kinds[choice / 6]
+                return: 0
             if: State\random
                 roll :int c.rand() % 100
                 if: roll < 24
@@ -132,7 +139,14 @@ MixRelay:
             if: kind = 1
                 return: 1
             if: kind = 2
-                c.poll(0 0U (5 + c.rand() % 51))
+                if: State\random = 2
+                    # random.uniform consumes two MT words, including forced delays.
+                    hi :uint32_t TestChoices.sample\word() >> 5
+                    lo :uint32_t TestChoices.sample\word() >> 6
+                    duration :int (cast: (int) ((hi * 67108864.0 + lo) * 50.0 / 9007199254740992.0))
+                    c.poll(0 0U (5 + duration))
+                else:
+                    c.poll(0 0U (5 + c.rand() % 51))
             answer :@char forward\once(request response)
             if: answer = 0
                 c.fputs("No reply from the test owner.\n" c.stderr)
@@ -180,6 +194,9 @@ MixRelay:
             if: c.strncmp(text "target " 7U) = 0
                 State\target := c.atoi(text + 7)
                 return: State\target > 0 && State\target < 65536
+            if: c.strcmp(text "model") = 0
+                State\random := 2
+                return: 1
             if: c.strncmp(text "random " 7U) = 0
                 c.srand((cast: (uint32_t) c.atoi(text + 7)))
                 State\random := 1

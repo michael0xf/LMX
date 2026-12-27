@@ -1,0 +1,371 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# All four clients use the real text API. Only the owner is restarted.
+MixLink:
+    import: @layout
+    State:
+        words :[256]char
+        text :[400]char
+        cursor :[2]@char
+        author :[100001]int
+        editor :[100001]int
+        revision :int 0
+        serial :int 0
+        receipts :int 0
+        restarts :int 0
+        offers :int 0
+        row :@ 0
+        faults :@ 0
+    ---
+    expect:
+        ok :int
+        name :@char
+        check:
+            if: ok = 0
+                c.fprintf(c.stderr "At revision %d, request %d: expected %s.\n" State\revision State\serial name)
+                MixRelay.control\close()
+                check.children\stop()
+                c.exit(1)
+    name:
+        who :int
+        return: @char
+        actor:
+            names :[]@char ["alice" "bob" "agent" "agent2"]
+            return: names[who]
+        word:
+            return: @(State\words[who * 64])
+    document:
+        return: @char
+        text:
+            c.snprintf(@(State\text[0]) 400U "a :[]char \"%s\"\nb :[]char \"%s\"\nc :[]char \"%s\"\nd :[]char \"%s\"" name\word(0) name\word(1) name\word(2) name\word(3))
+            return: @(State\text[0])
+    order:
+        command :@char
+        send:
+            expect\check(MixRelay.order\send(command) command)
+    memory:
+        slot :int
+        show:
+            # procfs reports size zero, so read status as a stream.
+            if: c.access("/proc/self/status" c.R_OK) = 0
+                path :[64]char
+                c.snprintf(@path[0] 64U "/proc/%d/status" ProcessLive\Slots\pid[slot])
+                source :@c.FILE c.fopen(@path[0] "r")
+                expect\check(source != 0 "live process status")
+                line :[512]char
+                size :int 0
+                while: c.fgets(@line[0] 512 source) != 0
+                    if: c.strncmp(@line[0] "VmRSS:" 6U) = 0
+                        size := c.atoi(@line[6])
+                        break
+                c.fclose(source)
+                expect\check(size > 0 "VmRSS")
+                c.fprintf(c.stderr "revision=%d slot=%d rss_KiB=%d\n" State\revision slot size)
+                if: slot > 0 && State\revision = 0 && c.strcmp(c.getenv("CHECK_CLIENT") MixSession\State\exe) != 0
+                    expect\check(size > 0 && size <= 65536 "client within 64 MiB")
+    packet:
+        who :int
+        op :@char
+        return: @c.cJSON
+        make:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            State\serial += 1
+            key :[32]char
+            c.snprintf(@key[0] 32U "Wsoak_%012d" State\serial)
+            c.cJSON_AddStringToObject(msg "id" @key[0])
+            c.cJSON_AddStringToObject(msg "op" op)
+            if: who < 2 && State\cursor[who] != 0
+                c.cJSON_AddStringToObject(msg "cursor" State\cursor[who])
+            else:
+                c.cJSON_AddStringToObject(msg "path" "0")
+            return: msg
+    send:
+        who :int
+        msg :@c.cJSON
+        durable :int
+        return: @c.cJSON
+        ask:
+            attempt :int 0
+            while: attempt < 16
+                attempt += 1
+                c.cJSON_Delete((cast: (@c.cJSON) State\row))
+                row :@c.cJSON check.dialog\json((who + 1) msg 60000)
+                State\row := row
+                order\send("status")
+                if: c.cJSON_IsTrue(MixSession.field\get(row "ok"))
+                    expect\check(MixRelay\State\lost = 0 "no lost receipt")
+                    State\receipts += durable
+                    c.cJSON_Delete(msg)
+                    return: row
+                error :@char MixSession.string\get(row "error")
+                expect\check(error != 0 && (c.strcmp(error "outcomeUnknown") = 0 || c.strcmp(error "offline") = 0) MixSession.string\get(msg "op"))
+                if: MixRelay\State\offline
+                    expect\check(MixRelay\State\lost && MixSession.owner\start() "owner restart after lost reply")
+                    target :[32]char
+                    c.snprintf(@target[0] 32U "target %d" MixSession.owner\port())
+                    order\send(@target[0])
+                    order\send("online")
+                    State\restarts += 1
+                    memory\show(0)
+            expect\check(0 "acknowledgment in 16 attempts")
+            return: 0
+    view:
+        who :int
+        return: @c.cJSON
+        presence:
+            msg :@c.cJSON packet\make(who "presence")
+            c.cJSON_AddNumberToObject(msg "baseRevision" State\revision)
+            c.cJSON_AddNumberToObject(msg "caret" 0)
+            return: send\ask(who msg 0)
+        watch:
+            msg :@c.cJSON packet\make(who "watch")
+            since :int State\revision
+            if: since > 0
+                since -= 1
+            c.cJSON_AddNumberToObject(msg "since" since)
+            return: send\ask(who msg 0)
+    inspect:
+        masks:
+            people :@c.cJSON MixSession.field\get(view\presence(0) "people")
+            expect\check(c.cJSON_GetArraySize(people) = 4 "four participants")
+            seen :int 0
+            i :int 0
+            while: i < 4
+                row :@c.cJSON c.cJSON_GetArrayItem(people i)
+                person :@char MixSession.string\get(row "name")
+                n :int 0
+                while: n < 4 && person != 0 && c.strcmp(person name\actor(n)) != 0
+                    n += 1
+                expect\check(person != 0 && n < 4 && MixProof.number\get(row "mask") = 3 + 6 * (n = 3) "roles 3/3/3/9")
+                seen := seen | (1 << n)
+                i += 1
+            expect\check(seen = 15 "distinct participants")
+        verify:
+            size :int (cast: (int) c.strlen(document\text()))
+            who :int 0
+            rev :int State\revision
+            while: who < 4
+                notice :@c.cJSON 0
+                if: who < 2
+                    notice := view\presence(who)
+                    expect\check(MixProof.number\get(notice "mask") = 3 "editor mask")
+                else:
+                    notice := view\watch(who)
+                    if: rev > 0
+                        MixProof.equal\verify(notice "lastAuthor" name\actor(State\author[rev]))
+                        expect\check(c.cJSON_IsTrue(MixSession.field\get(notice "changed")) "watch change")
+                    else:
+                        expect\check(c.cJSON_IsFalse(MixSession.field\get(notice "changed")) "initial watch")
+                expect\check(MixProof.number\get(notice "revision") = rev "current revision")
+                msg :@c.cJSON packet\make(who "fragment")
+                c.cJSON_AddNumberToObject(msg "beginByte" 0)
+                c.cJSON_AddNumberToObject(msg "endByte" size)
+                row :@c.cJSON send\ask(who msg 0)
+                expect\check(MixProof.number\get(row "revision") = rev && MixProof.number\get(row "bytes") = size "fragment")
+                MixProof.equal\verify(row "text" document\text())
+                who += 1
+        audit:
+            skip :int 0
+            while: skip <= State\revision
+                msg :@c.cJSON packet\make(0 "revisions")
+                c.cJSON_AddNumberToObject(msg "limit" 100)
+                c.cJSON_AddNumberToObject(msg "skip" skip)
+                page :@c.cJSON send\ask(0 msg 0)
+                rows :@c.cJSON MixSession.field\get(page "revisions")
+                n :int State\revision + 1 - skip
+                if: n > 100
+                    n := 100
+                expect\check(MixProof.number\get(page "revision") = State\revision && c.cJSON_GetArraySize(rows) = n "complete history")
+                i :int 0
+                while: i < n
+                    row :@c.cJSON c.cJSON_GetArrayItem(rows i)
+                    rev :int State\revision - skip - i
+                    expect\check(MixProof.number\get(row "revision") = rev "consecutive revisions")
+                    if: rev > 0
+                        MixProof.equal\verify(row "author" name\actor(State\author[rev]))
+                        MixProof.equal\verify(row "editor" name\actor(State\editor[rev]))
+                    i += 1
+                skip += n
+    # Random.sample(range(5, 3*steps//4 + 1), k) without materialising large ranges.
+    play:
+        steps :int
+        run:
+            n :int steps * 3 / 4 - 4
+            k :int 1 + steps / 300
+            if: k > 6
+                k := 6
+            stops :[6]int
+            i :int 0
+            while: i < k
+                pick :int TestChoices.choice\below(n)
+                j :int 0
+                while: j < i
+                    if: stops[j] = pick + 5
+                        pick := TestChoices.choice\below(n)
+                        j := 0
+                    else:
+                        j += 1
+                stops[i] := 5 + pick
+                i += 1
+            pool :[4]int
+            group :[4]int
+            while: State\revision < steps
+                if: State\revision % 4 = 0
+                    i := 0
+                    while: i < 4
+                        pool[i] := i
+                        i += 1
+                    i := 0
+                    while: i < 4
+                        pos :int TestChoices.choice\below((4 - i))
+                        group[i] := pool[pos]
+                        pool[pos] := pool[3 - i]
+                        i += 1
+                j :int 0
+                while: j < k && stops[j] != State\revision + 1
+                    j += 1
+                turn\change(group[State\revision % 4] (j < k))
+                if: State\revision % 100 = 0
+                    memory\show(0)
+            inspect\audit()
+            expect\check(State\restarts = k && State\receipts = 4 + steps + State\offers && MixRelay\State\duplicate > 0 && MixRelay\State\same > 0 "restart and receipt totals")
+    turn:
+        who :int
+        restart :int
+        change:
+            rev :int State\revision + 1
+            index :int TestChoices.choice\below(4)
+            letters :[]@char ["x" "y" "а" "б"]
+            letter :@char letters[TestChoices.choice\below(4)]
+            count :int TestChoices.choice\below(14) + 1
+            word :[64]char
+            c.snprintf(@word[0] 64U "%s%04d" name\actor(who) rev)
+            while: count > 0
+                c.strcat(@word[0] letter)
+                count -= 1
+            signer :int who
+            op :@char "edit"
+            if: who = 2
+                op := "patch"
+            if: who = 3
+                op := "propose"
+            msg :@c.cJSON packet\make(who op)
+            text :@char document\text()
+            old :@char name\word(index)
+            start :@char c.strstr(text old)
+            expect\check(start != 0 && c.strstr((start + c.strlen(old)) old) = 0 "unique old word")
+            pos :int (cast: (int) (start - text))
+            c.cJSON_AddNumberToObject(msg "beginByte" pos)
+            c.cJSON_AddNumberToObject(msg "endByte" (pos + c.strlen(old)))
+            c.cJSON_AddStringToObject(msg "text" @word[0])
+            c.cJSON_AddNumberToObject(msg "baseRevision" State\revision)
+            if: who = 3
+                offer :@c.cJSON send\ask(who msg 1)
+                State\offers += 1
+                signer := TestChoices.choice\below(2)
+                op := "accept"
+                msg := packet\make(signer op)
+                c.cJSON_AddNumberToObject(msg "baseRevision" State\revision)
+                c.cJSON_AddNumberToObject(msg "proposalId" MixProof.number\get(offer "proposalId"))
+            fault :@char 0
+            if: rev <= 4
+                fault := c.cJSON_GetStringValue(c.cJSON_GetArrayItem((cast: (@c.cJSON) State\faults) (rev - 1)))
+                expect\check(fault != 0 "four forced network conditions")
+            if: restart
+                fault := "drop_and_pause"
+            if: fault != 0
+                command :[80]char
+                c.snprintf(@command[0] 80U "%s %s" fault op)
+                order\send(@command[0])
+            confirmed :int MixRelay\State\same
+            row :@c.cJSON send\ask(signer msg 1)
+            expect\check(MixProof.number\get(row "revision") = rev && MixRelay\State\forced = 0 "one accepted change")
+            State\author[rev] := who
+            State\editor[rev] := signer
+            State\revision := rev
+            c.strcpy(old @word[0])
+            inspect\verify()
+            if: restart
+                expect\check(MixRelay\State\same > confirmed "identical receipt after restart")
+                inspect\masks()
+                c.fprintf(c.stderr "Restart at edit %d, same receipt and roles\n" rev)
+            if: c.getenv("CHECK_TRACE") != 0
+                c.printf("turn=%d %s %s %s\n" rev name\actor(who) name\actor(signer) document\text())
+                c.fflush(c.stdout)
+    client:
+        who :int
+        open:
+            env :@c.cJSON c.cJSON_CreateObject()
+            mode :@char "panel"
+            if: who >= 2
+                mode := "agent"
+            port :[16]char
+            c.snprintf(@port[0] 16U "%d" MixRelay\State\port)
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" mode)
+            c.cJSON_AddStringToObject(env "LMX_TREE_IP" "127.0.0.1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @port[0])
+            c.cJSON_AddStringToObject(env "LMX_TREE_TOKEN" MixSession.token\get(name\actor(who)))
+            expect\check(check.program\start((who + 1) c.getenv("CHECK_CLIENT") env) mode)
+            c.cJSON_Delete(env)
+    start:
+        return: int
+        run:
+            steps :int c.atoi(c.getenv("CHECK_STEPS"))
+            seed :uint32_t (cast: (uint32_t) c.strtoul(c.getenv("CHECK_SEED") 0 10))
+            fixture :@c.cJSON c.cJSON_Parse(c.getenv("CHECK_FIXTURE"))
+            expect\check(steps >= 8 && steps <= 100000 && fixture != 0 && MixSession.setup\open(fixture) "link setup")
+            State\faults := MixSession.field\get(fixture "faults")
+            values :@c.cJSON MixSession.field\get(fixture "text")
+            i :int 0
+            while: i < 4
+                word :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(values i))
+                expect\check(word != 0 && c.strlen(word) < 64U "initial word")
+                c.strcpy(name\word(i) word)
+                i += 1
+            msg :@c.cJSON c.cJSON_Parse("\173\"op\":\"create\",\"profile\":\"lmx\",\"pageBytes\":55}")
+            c.cJSON_AddStringToObject(msg "text" document\text())
+            row :@c.cJSON MixSession.invoke\exchange("root" msg "initial")
+            MixProof.snapshot\verify(row 0 document\text())
+            MixProof.equal\verify(row "path" "0")
+            c.cJSON_Delete(msg)
+            c.cJSON_Delete(row)
+            msg := c.cJSON_Parse("\173\"op\":\"setRole\",\"subject\":\"agent2\",\"role\":\"suggest\",\"path\":\"0\"}")
+            row := MixSession.invoke\exchange("root" msg "grant")
+            expect\check(c.cJSON_IsTrue(MixSession.field\get(row "ok")) && MixProof.number\get(row "mask") = 9 "suggest permission")
+            State\receipts := 2
+            c.cJSON_Delete(msg)
+            c.cJSON_Delete(row)
+            TestChoices.seed\start(seed)
+            expect\check(MixRelay.target\open(MixSession.owner\port()) > 0 "loopback relay")
+            order\send("model")
+            i := 0
+            while: i < 4
+                client\open(i)
+                i += 1
+            i := 0
+            while: i < 2
+                row := send\ask(i packet\make(i "open") 1)
+                MixProof.snapshot\verify(row 0 document\text())
+                cursor :@char MixSession.string\get(row "cursor")
+                expect\check(cursor != 0 "open cursor")
+                State\cursor[i] := c.strdup(cursor)
+                i += 1
+            inspect\verify()
+            inspect\masks()
+            i := 0
+            while: i < 5
+                memory\show(i)
+                i += 1
+            play\run(steps)
+            i := 0
+            while: i < 5
+                memory\show(i)
+                i += 1
+            expect\check(MixRelay.control\close() "relay stopped")
+            check.children\stop()
+            c.printf("PASS steps=%d requests=%d receipts=%d restarts=%d duplicate=%d same=%d\n" State\revision State\serial State\receipts State\restarts MixRelay\State\duplicate MixRelay\State\same)
+            return: 0

@@ -14,7 +14,7 @@ trap 'exit 1' HUP INT TERM
 lib=lmx-dev/libraries/check
 sh "$lib/pty/build.sh" "$1" "$work/build" 'MixRecovery.start\run()' \
     "$here/mix_session.lm2" "$lib/pty/loopback.lm2" "$here/relay.lm2" "$here/damage.lm2" \
-    "$here/proof.lm2" "$lib/fixtures.lm2" "$lib/../process/live/live.lm2" "$lib/../door/json/values.lm2"
+    "$here/proof.lm2" "$lib/fixtures.lm2" "$lib/choices.lm2" "$lib/../process/live/live.lm2" "$lib/../door/json/values.lm2"
 exercise() {
     mkdir "$work/$1"
     echo "Mix recovery $1"

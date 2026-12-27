@@ -13,5 +13,7 @@ for p in mix self empty; do for f in lmx.c lmx.lmx; do if cmp -s <(tail -n +3 $M
 tail -3 $M/a/mix/run.out | cut -c1-200
 W=/tmp/k3-speed-catcc; R0=/home/mtk/.local/opt/lmx-tcc-jammy/root; mkdir -p $W; printf "#!/bin/sh\nexec $R0/usr/bin/tcc -B$R0/usr/lib/x86_64-linux-gnu/tcc \"\$@\"\n" > $W/tcc; chmod +x $W/tcc
 export PATH=$W:/usr/lib/linux-tools/5.15.0-217-generic:$PATH ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-sh /tmp/k3-speed-228a/tools/lmx_dev/translate_cost.sh $M/a/lmx $M/b/lmx 2>&1
+rm -rf /tmp/k3-speed-ca-src; mkdir -p /tmp/k3-speed-ca-src; (cd $R && git archive d52cb02c7) | tar -x -C /tmp/k3-speed-ca-src
+(cd /tmp/k3-speed-ca-src && sh tools/lmx_dev/translate_cost.sh $M/a/lmx $M/b/lmx 2>&1); rm -rf /tmp/k3-speed-ca-src
+for p in mix empty; do for f in lmx.c lmx.lmx; do diff <(tail -n +3 $M/a/$p/$f) <(tail -n +3 $M/b/$p/$f) > /mnt/c/Users/mtkra/AppData/Local/Temp/claude/s/157713184807/scratchpad/$p-$f.diff; done; done
 rm -rf "$W" "${M:?}"

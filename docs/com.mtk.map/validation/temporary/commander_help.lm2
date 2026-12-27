@@ -1,0 +1,129 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+CommanderHelp:
+    import: @layout
+    document:
+        value :@char
+        save:
+            if: check.file\write("keys.lmx" value c.strlen(value)) = 0
+                HostInput.problem\fail("Cannot write private document")
+    graph:
+        saved :@char
+        messages :@c.cJSON
+        verify:
+            HelpHttp.get\read("/mcp/graph?root=unknown" 400)
+            doc :@char HelpHttp.get\read("/mcp/graph" 200)
+            part :@char HelpHttp.get\read("/mcp/graph?key=copy" 200)
+            if: c.strncmp(doc "document:" 9U) || c.strstr(doc "F5") = 0 || c.strncmp(part "item:" 5U) || c.strstr(part "F5") = 0 || c.strstr(part "F3") != 0
+                HostInput.problem\fail("Expected document and isolated copy item")
+            HelpHttp.get\read("/mcp/graph?key=missing" 404)
+            cut :@char c.strstr(doc "П")
+            if: cut = 0
+                HostInput.problem\fail("Missing split character")
+            size :size_t (cast: (size_t) (cut - doc)) + 1U
+            spec :[128]char
+            c.snprintf(@spec[0] 128U "Range: bytes=0-%zu" size - 1U)
+            left :@char HelpHttp.range\read(@spec[0] 0 206)
+            tag :@char HelpHttp.header\get("ETag")
+            tail :[128]char
+            c.snprintf(@tail[0] 128U "Range: bytes=%zu-" size)
+            right :@char HelpHttp.range\read(@tail[0] tag 206)
+            if: c.strlen(left) != size || c.strcmp(HelpHttp.join\text(left right) doc)
+                HostInput.problem\fail("Range split does not reconstruct the graph")
+            HelpHttp.range\read("Range: bytes=1-" 0 428)
+            HelpHttp.range\read("Range: bytes=8-2" 0 416)
+            HelpHttp.range\read("Range: bytes=0-1,3-4" 0 416)
+            HelpHttp.range\read("Range: bytes=18446744073709551616-" 0 416)
+            c.snprintf(@spec[0] 128U "Range: bytes=%zu-" c.strlen(doc))
+            HelpHttp.range\read(@spec[0] 0 416)
+            document\save(doc)
+            if: c.strcmp(HelpHttp.get\read("/mcp/graph" 200) doc)
+                HostInput.problem\fail("Round-trip changed the graph")
+            document\save(HostRewrite.rule\apply(c.strdup(saved) "F3" "F4"))
+            HelpHttp.range\read(@tail[0] tag 412)
+            live :@char HelpHttp.get\read("/mcp/graph" 200)
+            msg :@char HostRewrite.rule\apply(c.strdup(messages\child\next\valuestring) "list-1" "list-2")
+            if: c.strstr(live "F4") = 0 || c.strstr(HelpMessages.send\call(msg 200) "F3") = 0
+                HostInput.problem\fail("Expected live F4 and published F3")
+            document\save(saved)
+    article:
+        method :@char
+        path :@char
+        status :int
+        expected :@char
+        check:
+            text :@char HelpHttp.request\run(method path status 0 0U 0 0 0)
+            c.printf("%s %s %d %zu\n" method path status c.strlen(text))
+            if: c.strcmp(text expected)
+                HostInput.problem\fail(path)
+            c.free(text)
+    articles:
+        saved :@char
+        panel :@char
+        verify:
+            view :@char c.strstr(saved "text: \"")
+            if: view = 0
+                HostInput.problem\fail("Missing first article")
+            view := view + 7U
+            copy :@char c.strstr(view "text: \"")
+            if: copy = 0
+                HostInput.problem\fail("Missing second article")
+            copy := copy + 7U
+            if: c.strcmp(panel c.strndup(copy c.strcspn(copy "\"")))
+                HostInput.problem\fail("Panel differs from copy article")
+            article\check("GET" "/help/copy" 200 panel)
+            if: c.strcmp(HelpHttp.header\get("Content-Type") "text/plain; charset=utf-8")
+                HostInput.problem\fail("Article media type")
+            article\check("GET" "/help/view" 200 c.strndup(view c.strcspn(view "\"")))
+            article\check("HEAD" "/help/copy" 200 "")
+            if: c.strtoul(HelpHttp.header\get("Content-Length") 0 10) != c.strlen(panel)
+                HostInput.problem\fail("Incorrect HEAD length")
+            article\check("GET" "/help/missing" 404 "Unknown article")
+            article\check("GET" "/help/" 404 "")
+            article\check("POST" "/help/copy" 405 "")
+            if: c.strcmp(HelpHttp.header\get("Allow") "GET, HEAD")
+                HostInput.problem\fail("Incorrect Allow header")
+            if: c.strstr(saved "key: \"move\"") = 0
+                n :size_t c.strlen(saved)
+                while: n > 0U && c.strchr(" \t\r\n" saved[n - 1U]) != 0
+                    n -= 1U
+                saved[n] := 0
+                document\save(HelpHttp.join\text(saved "\n    item:\n        key: \"move\"\n        caption: \"F6\"\n        payload:\n            text: \"F6 — Перемещение.\"\n"))
+            article\check("GET" "/help/move" 200 "F6 — Перемещение.")
+            article\check("GET" "/help/copy" 200 panel)
+            document\save("other: \"empty\"\n")
+            article\check("GET" "/help/view" 500 "Invalid document")
+            if: c.remove("keys.lmx") != 0
+                HostInput.problem\fail("Cannot remove private document")
+            article\check("GET" "/help/view" 500 "Cannot read document")
+            article\check("POST" "/finish" 200 "finished")
+    start:
+        return: int
+        run:
+            banner :@char HostInput.file\read("startup")
+            rest :@char HostRewrite.rule\apply(banner "\r\n" "\n")
+            panel :@char c.strsep(@rest "\n")
+            port :@char c.strsep(@rest "\n")
+            endpoint :@char c.strsep(@rest "\n")
+            if: panel = 0 || port = 0 || endpoint = 0 || port[0] = 0 || c.strspn(port "0123456789") != c.strlen(port)
+                return: 1
+            HelpHttp\State\port := c.atoi(port)
+            address :[128]char
+            c.snprintf(@address[0] 128U "http://127.0.0.1:%d/mcp" HelpHttp\State\port)
+            if: HelpHttp\State\port <= 0 || HelpHttp\State\port > 65535 || c.strcmp(endpoint @address[0])
+                HostInput.problem\fail("Unexpected Commander endpoint")
+            c.printf("panel %s\n" panel)
+            saved :@char HostInput.file\read("keys.lmx")
+            marker :@c.FILE c.fopen("text_api.lmx" "rb")
+            if: marker != 0
+                c.fclose(marker)
+                HelpHttp\State\native := 1
+            messages :@c.cJSON HelpMessages.examples\load()
+            HelpMessages.table\verify(messages)
+            HelpCatalogue.graphs\verify()
+            graph\verify(saved messages)
+            c.puts("MCP endpoint OK: self-description, messages, invoke, panel, SQLite, graph, ranges, revision")
+            articles\verify(saved panel)
+            return: 0

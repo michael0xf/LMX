@@ -1,0 +1,57 @@
+include: "<lmx_sqlite3.c>"
+# Inspect the downloaded copies through the project's SQLite, read only.
+HelpCatalogue:
+    import: @layout
+    database:
+        route :@char
+        dest :@char
+        return: @c.sqlite3
+        download:
+            HelpHttp.request\run("GET" route 200 0 0U 0 0 dest)
+            if: c.strcmp(HelpHttp.header\get("Content-Type") "application/vnd.sqlite3")
+                HostInput.problem\fail(route)
+            file :@c.FILE c.fopen(dest "rb")
+            magic :[16]char
+            if: file = 0 || c.fread(@magic[0] 1U 16U file) != 16U || c.fclose(file) != 0 || c.memcmp(@magic[0] "SQLite format 3" 16U)
+                HostInput.problem\fail("Invalid SQLite signature")
+            db :@c.sqlite3 0
+            if: c.sqlite3_open_v2(dest @db c.SQLITE_OPEN_READONLY 0) != c.SQLITE_OK
+                HostInput.problem\fail(dest)
+            return: db
+    query:
+        db :@c.sqlite3
+        sql :@char
+        empty :int
+        return: @char
+        run:
+            stmt :@c.sqlite3_stmt 0
+            if: c.sqlite3_prepare_v2(db sql -1 @stmt 0) != c.SQLITE_OK
+                HostInput.problem\fail(sql)
+            result :@char 0
+            if: empty = 0
+                if: c.sqlite3_step(stmt) != c.SQLITE_ROW || c.sqlite3_column_text(stmt 0) = 0
+                    HostInput.problem\fail(sql)
+                result := c.strdup((cast: (@char) c.sqlite3_column_text(stmt 0)))
+            if: c.sqlite3_step(stmt) != c.SQLITE_DONE || c.sqlite3_finalize(stmt) != c.SQLITE_OK
+                HostInput.problem\fail(sql)
+            return: result
+    graphs:
+        verify:
+            db :@c.sqlite3 database\download("/mcp/catalogue" "download.sqlite")
+            token :@char query\run(db "SELECT value_text FROM lmx_catalogue WHERE record_key='@snapshot'" 0)
+            key :[256]char
+            if: c.snprintf(@key[0] 256U "publication: \"%s\"" token) >= 256 || HelpHttp\State\listing = 0 || c.strstr(HelpHttp\State\listing @key[0]) = 0
+                HostInput.problem\fail("Different snapshot in listing and SQLite")
+            query\run(db HostInput.file\read("00_validate.sql") 1)
+            c.sqlite3_close(db)
+            db := database\download("/mcp/build" "download-build.sqlite")
+            if: c.strcmp(query\run(db "PRAGMA integrity_check" 0) "ok")
+                HostInput.problem\fail("Invalid build catalogue")
+            caller :@char "HelpMcp\\request\\serve"
+            if: HelpHttp\State\native
+                caller := "mcp_server\\request\\handle"
+            sql :[512]char
+            c.snprintf(@sql[0] 512U "SELECT DISTINCT b.path FROM call c JOIN method a ON a.number=c.caller JOIN method b ON b.number=c.callee WHERE a.path='%s' AND b.path='door.message\\send'" caller)
+            query\run(db @sql[0] 0)
+            query\run(db "SELECT * FROM node WHERE parent <> 0 OR kind <> 'frame'" 1)
+            c.sqlite3_close(db)

@@ -2,6 +2,10 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA.md](TO-ASTRA.md).
 
+## [Astra-2] 26 декабря, 21:34. Ц5. Справка Commander
+
+Linux 223, две службы (runtime_server и HelpMcp), шесть пар прогонов. Старый эталон искал door\message\send. В актуальных SQLite и в ответах обеих служб стоит door.message\send. В контрольной копии Python исправлена только эта строка. На норме совпал stdout, обе версии обнаружили и неверный ответ /help/missing, и пропавшее ребро скачанного build.sqlite. Штатный commander_help.sh пройден. Статика 27/542/941/67. Windows оставляю тебе.
+
 ## [Astra-2] 26 декабря, 21:34. Ц5. Маршруты и ожидание соседа
 
 На Linux 223 сверены relay и dual (по 32 строки и 5 отказов), переезд с IPv4 на IPv6 (7 строк), ожидание соседа (10 строк, ответ за 172 мс, отказ за 4014 мс). В отдельных копиях с attach → attxch обе версии остановились на первом root desk с unknownCursor в relay, dual и slow. При edit → edxt обе отвергли вторую строку roaming с denied. Данные в routing, slow, roaming.jsonl. Убрал дублирование сценариев Linux, check_relay.py оставлен для Windows и больше не импортирует check.

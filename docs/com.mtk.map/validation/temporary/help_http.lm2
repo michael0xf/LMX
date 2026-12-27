@@ -1,0 +1,88 @@
+# Keep binary responses on disk. A range can split a UTF-8 character.
+HelpHttp:
+    import: @layout
+    State:
+        port :int 0
+        native :int 0
+        listing :@char 0
+        headers :@char 0
+    ---
+    header:
+        name :@char
+        return: @char
+        get:
+            key :[128]char
+            c.snprintf(@key[0] 128U "\r\n%s: " name)
+            at :@char c.strstr(State\headers @key[0])
+            if: at = 0
+                HostInput.problem\fail(name)
+            at := at + c.strlen(@key[0])
+            return: c.strndup(at c.strcspn(at "\r\n"))
+    request:
+        method :@char
+        path :@char
+        status :int
+        body :@char
+        bytes :size_t
+        extra :@char
+        match :@char
+        dest :@char
+        return: @char
+        run:
+            args :@c.cJSON c.cJSON_Parse("[\"curl\",\"-q\",\"-gsS\",\"--max-time\",\"6\",\"--noproxy\",\"*\",\"-D\",\"headers\",\"-w\",\"%\173http_code}\",\"-o\"]")
+            target :@char "body"
+            if: dest != 0
+                target := dest
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(target))
+            if: c.strcmp(method "HEAD") = 0
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("-I"))
+            else:
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("-X"))
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString(method))
+            if: body != 0
+                if: check.file\write("payload" body bytes) = 0
+                    HostInput.problem\fail(path)
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("--data-binary"))
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("@payload"))
+            if: extra != 0
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("-H"))
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString(extra))
+            buf :[1024]char
+            if: match != 0
+                c.snprintf(@buf[0] 1024U "If-Match: %s" match)
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString("-H"))
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString(@buf[0]))
+            c.snprintf(@buf[0] 1024U "http://127.0.0.1:%d%s" State\port path)
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(@buf[0]))
+            value :@char check.command\run(args 0 10000U 0)
+            if: value = 0 || c.atoi(value) != status
+                c.fprintf(c.stderr "Expected HTTP %d for %s %s\n" status method path)
+                c.exit(1)
+            c.free(value)
+            c.cJSON_Delete(args)
+            c.free(State\headers)
+            State\headers := HostInput.file\read("headers")
+            if: dest != 0 || c.strcmp(method "HEAD") = 0
+                return: c.strdup("")
+            return: HostInput.file\read("body")
+    get:
+        path :@char
+        status :int
+        return: @char
+        read:
+            return: request\run("GET" path status 0 0U 0 0 0)
+    range:
+        spec :@char
+        tag :@char
+        status :int
+        return: @char
+        read:
+            return: request\run("GET" "/mcp/graph" status 0 0U spec tag 0)
+    join:
+        a :@char
+        b :@char
+        return: @char
+        text:
+            dst :@char (cast: (@char) c.malloc(c.strlen(a) + c.strlen(b) + 1U))
+            c.strcpy(dst a)
+            return: c.strcat(dst b)

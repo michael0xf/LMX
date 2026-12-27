@@ -1,0 +1,125 @@
+# Derive the six messages from the service at runtime. Rows may edit a
+# selected example, but never supply a replacement for the whole descriptor.
+HelpMessages:
+    import: @layout
+    tools:
+        reply :@char
+        check:
+            if: HelpHttp\State\native = 0
+                if: c.strstr(reply "name: \"current\"") = 0 || c.strstr(reply "name: \"catalogue\"") = 0 || c.strstr(reply "name: \"select\"") = 0
+                    HostInput.problem\fail("Missing Commander tool")
+                return
+            field :@char c.strstr(reply "json: ")
+            if: field = 0
+                HostInput.problem\fail("Missing JSON table")
+            field := field + 6U
+            raw :@char HostRewrite.rule\apply(c.strndup(field c.strcspn(field "\r\n")) "\\\\173" "\173")
+            encoded :@c.cJSON c.cJSON_ParseWithOpts(raw 0 1)
+            if: c.cJSON_IsString(encoded) = 0
+                HostInput.problem\fail("Tools field is not a JSON string")
+            table :@c.cJSON HostInput.field\get(c.cJSON_ParseWithOpts(encoded\valuestring 0 1) "tools")
+            if: c.cJSON_GetArraySize(table) != 3 || c.strcmp(HostInput.string\get(table\child "name") "current") || c.strcmp(HostInput.string\get(table\child\next "name") "select") || c.strcmp(HostInput.string\get(table\child\prev "name") "catalogue")
+                HostInput.problem\fail("Unexpected Commander tool table")
+    send:
+        msg :@char
+        status :int
+        return: @char
+        call:
+            reply :@char HelpHttp.request\run("POST" "/mcp" status msg c.strlen(msg) "Content-Type: application/lmx" 0 0)
+            id :@char c.strstr(msg "id: \"")
+            if: id = 0 || c.strcmp(HelpHttp.header\get("Content-Type") "application/lmx")
+                HostInput.problem\fail(msg)
+            id := id + 5U
+            key :[128]char
+            tag :@char c.strndup(id c.strcspn(id "\""))
+            c.snprintf(@key[0] 128U "correlation: \"%s\"" tag)
+            if: tag[0] = 0 || c.strstr(reply @key[0]) = 0
+                HostInput.problem\fail(msg)
+            return: reply
+    examples:
+        return: @c.cJSON
+        load:
+            info :@char HelpHttp.get\read("/mcp" 200)
+            if: c.strstr(info "/mcp/graph?root=panel") = 0 || c.strstr(info "/mcp/catalogue") = 0 || c.strstr(info "/mcp/build") = 0
+                HostInput.problem\fail("Incomplete MCP description")
+            messages :@c.cJSON c.cJSON_CreateArray()
+            start :@char c.strstr(info "\140\140\140lmx\n")
+            while: start != 0
+                start := start + 7U
+                end :@char c.strstr(start "\n\140\140\140")
+                if: end = 0
+                    HostInput.problem\fail("Unterminated MCP example")
+                end[1] := 0
+                c.cJSON_AddItemToArray(messages c.cJSON_CreateString(start))
+                start := c.strstr(end + 4U "\140\140\140lmx\n")
+            if: c.cJSON_GetArraySize(messages) != 6
+                HostInput.problem\fail("Expected six advertised MCP messages")
+            c.free(info)
+            return: messages
+    table:
+        messages :@c.cJSON
+        verify:
+            first :@char HelpHttp.get\read("/mcp/graph?root=panel" 200)
+            tag :@char HelpHttp.header\get("ETag")
+            if: c.strstr(first "focus :int 1") = 0
+                HostInput.problem\fail("Expected initial panel focus 1")
+            rows :@c.cJSON HostInput.document\load("help_messages.json" 0)
+            if: c.cJSON_GetArraySize(rows) != 24
+                HostInput.problem\fail("Expected 24 MCP requests")
+            row :@c.cJSON rows\child
+            selected :@char 0
+            while: row != 0
+                source :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(messages row\child\valueint))
+                msg :@char c.strdup(source)
+                status :int row\child\next\valueint
+                mode :@char row\child\next\next\valuestring
+                rule :@c.cJSON row\child\next\next\next\child
+                while: rule != 0
+                    msg := HostRewrite.rule\apply(msg rule\child\valuestring rule\child\next\valuestring)
+                    rule := rule\next
+                if: c.strcmp(mode "clip") = 0
+                    at :@char HostRewrite.single\find(msg "                arguments:")
+                    at[0] := 0
+                if: status = 400 || status = 413 || status = 415 || c.strcmp(mode "duplicate") = 0
+                    media :@char "Content-Type: application/lmx"
+                    if: c.strcmp(mode "plain") = 0
+                        media := "Content-Type: text/plain"
+                    if: c.strcmp(mode "partial") = 0
+                        msg := "message:\n    id: \"partial"
+                    if: c.strcmp(mode "two") = 0
+                        msg := HelpHttp.join\text(msg messages\child\valuestring)
+                    if: c.strcmp(mode "extra") = 0
+                        msg := HelpHttp.join\text(msg "        current:\n")
+                    if: c.strcmp(mode "size") = 0
+                        size :size_t 8193U
+                        if: HelpHttp\State\native
+                            size := 131073U
+                        msg := (cast: (@char) c.calloc(size + 1U 1U))
+                        c.memset(msg ' ' size)
+                    if: HelpHttp\State\native = 0 && status != 415
+                        status := 400
+                    n :size_t c.strlen(msg)
+                    if: c.strcmp(mode "zero") = 0
+                        n += 1U
+                    HelpHttp.request\run("POST" "/mcp" status msg n media 0 0)
+                else:
+                    reply :@char send\call(msg status)
+                    expected :@c.cJSON row\child\prev\child
+                    while: expected != 0
+                        if: c.strstr(reply expected\valuestring) = 0
+                            HostInput.problem\fail(expected\valuestring)
+                        expected := expected\next
+                    if: c.strcmp(mode "listing") = 0
+                        HelpHttp\State\listing := reply
+                    if: c.strcmp(mode "lookup") = 0
+                        selected := HostRewrite.rule\apply(reply "lookup-1" "call-1")
+                    if: c.strcmp(mode "invoke") = 0 && (selected = 0 || c.strcmp(selected reply))
+                        HostInput.problem\fail("Invoke must match catalogue lookup")
+                    if: c.strcmp(mode "tools") = 0
+                        tools\check(reply)
+                    if: c.strcmp(mode "select") = 0
+                        panel :@char HelpHttp.get\read("/mcp/graph?root=panel" 200)
+                        if: c.strstr(panel "focus :int 0") = 0 || c.strcmp(tag HelpHttp.header\get("ETag")) = 0
+                            HostInput.problem\fail("Expected new panel focus and ETag")
+                        HelpHttp.request\run("GET" "/mcp/graph?root=panel" 412 0 0U "Range: bytes=2-" tag 0)
+                row := row\next

@@ -1,4 +1,4 @@
-# index entry, 1: p :@ on one Structure; p[1] is the address of the second record b
+# index entry, 1: p :@ on one Structure; p[1]@ is the value of record b
 Body:
     a :int 10
     b :int 20

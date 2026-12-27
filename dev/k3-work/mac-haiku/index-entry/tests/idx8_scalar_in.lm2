@@ -9,7 +9,7 @@ Probe:
     run:
         b :@Body @Body
         return: b[1]\n
-IdxRow12In:
+IdxRow13In:
     import: @layout
     own_expected:
         group_name :@char
@@ -78,7 +78,7 @@ IdxRow12In:
             return: 1
     return: int
     check:
-        if: IdxRow12In\own_expected\refuses("Probe" "run" 0ULL) = 0
+        if: IdxRow13In\own_expected\refuses("Probe" "run" 0ULL) = 0
             return: 101
         return: 0
-end: IdxRow12In
+end: IdxRow13In

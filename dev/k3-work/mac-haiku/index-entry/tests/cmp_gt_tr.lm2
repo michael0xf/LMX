@@ -1,0 +1,9 @@
+# index entry, new: p[0]@ > 5 on both roads
+Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        return: (cast: (int) (p[0]@ > 5))

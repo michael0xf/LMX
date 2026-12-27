@@ -1,4 +1,4 @@
-# index entry, 3: index equal to length(p): refused at run time (abort)
+# index entry, 3: index equal to length(p) (abort at translation, refusal at run time)
 Body:
     a :int 10
     b :int 20

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-# make_index_entry.py (mac-haiku, 26 December 2026): the programs and the acceptance rows of the index forms p[i] (mac-opus's eight points),
-# each program on both roads: pN_tr is the program as it is (the translator), pN_in is the program with an own_expected module of the sample
-# satisfies_static_s1081_02a (the interpreter: gives(expected) where a value is expected, refuses where the book gives a refusal).
-# Where the book does not say the expectation, the expected exit is "?" and the column question says what to decide.
+# make_index_entry.py (mac-haiku, 26 December 2026; fixed after mac-opus's answers the same day): the programs and the acceptance rows of
+# the index forms p[i] and of the comparisons on p[i]@, each on both roads. <name>_tr.lm2 is the program as it is (the translator);
+# <name>_in.lm2 is the same program with a module of own_expected that the interpreter runs (gives: the value; refuses: no value returned).
+# The translator's expected code is in the rows: the value, 134 for an abort, 15 for a form not written yet, `?` where no code is fixed.
 import pathlib
+
 root = pathlib.Path("/Users/mtk0xf/nyahska_planet/git/LMX")
 I = root / "dev/k3-work/mac-haiku/index-entry"
-PROG = I / "programs"
-TESTS = I / "tests"
+PROG, TESTS = I / "programs", I / "tests"
+PROG.mkdir(parents=True, exist_ok=True)
+TESTS.mkdir(parents=True, exist_ok=True)
 sample = (root / "lmx-dev/kernel-3/tests/satisfies_static_s1081_02a.lm2").read_text(encoding="utf-8")
 block = sample[sample.index("    own_expected:\n"):sample.index("    return: int\n    run:\n")]
 lines = block.splitlines()
@@ -26,9 +28,8 @@ own = "\n".join(lines + refuses) + "\n"
 INCLUDES = 'include: "<stdio.h>"\ninclude: "<stdlib.h>"\ninclude: "<string.h>"\n'
 
 PROGRAMS = {
-"idx1_untyped": ("1: p :@ on one Structure; p[1] is the address of the second record b", 20,
-  "is p[1]@ the value 20 of record b, as the reading of p[1] as the address of record 1 (LMX_semantics :2644, :2409) says? not written as an example",
-  """Body:
+"idx1_untyped": dict(what="1: p :@ on one Structure; p[1]@ is the value of record b", kind="value", value=20, tr="20",
+    question="answered by mac-opus: 20", body=r"""Body:
     a :int 10
     b :int 20
 Probe:
@@ -37,9 +38,8 @@ Probe:
         p :@ @Body
         return: p[1]@
 """),
-"idx1_typed": ("1: p :@Body on the same Structure: the same answer as p :@", 20,
-  "same question as idx1_untyped; the typed form p :@Body @Body is taken from :2407 (ptr :@Struct @Struct), not from a verbatim example",
-  """Body:
+"idx1_typed": dict(what="1: p :@Body on the same Structure: the same answer as p :@", kind="value", value=20, tr="20",
+    question="answered by mac-opus: 20", body=r"""Body:
     a :int 10
     b :int 20
 Probe:
@@ -48,9 +48,8 @@ Probe:
         p :@Body @Body
         return: p[1]@
 """),
-"idx2_type": ("2: type(p[i]@) for an int field, a nested Structure and an array field, in while: i < length(p)", 4,
-  "the book states type(x) as the declared type (:2210) and does not state type(p[i]@) on these three kinds of record; the expected count 4 is the number of records",
-  """Body:
+"idx2_type": dict(what="2: type(p[i]@) on int, nested and array fields, in while: i < length(p)", kind="value", value=4, tr="4",
+    question="answered by mac-opus: 4 (type(p[i]@) asks the record itself, :2210)", body=r"""Body:
     a :int 10
     inner:
         k :int 5
@@ -66,9 +65,8 @@ Probe:
             i := i + 1
         return: i
 """),
-"idx3a_length": ("3: index equal to length(p): refused at run time (abort)", None,
-  "the book says an out-of-range index fails with the implicit interpreter failure (:2183-2187); the abort words and the exit code are not stated: what must the row expect?",
-  """Body:
+"idx3a_length": dict(what="3: index equal to length(p) (abort at translation, refusal at run time)", kind="refusal", tr="134",
+    question="answered by mac-opus: abort 134, 'an index beyond the length of the Structure that the pointer holds'; interpreter refuses", body=r"""Body:
     a :int 10
     b :int 20
 Probe:
@@ -77,9 +75,8 @@ Probe:
         p :@ @Body
         return: p[length(p)]@
 """),
-"idx3b_negative": ("3: negative index: refused at run time, as the length case", None,
-  "the guide says a negative scalar index is invalid (guide :1223); the abort words and exit are not stated: what must the row expect?",
-  """Body:
+"idx3b_negative": dict(what="3: negative index (abort at translation, refusal at run time)", kind="refusal", tr="134",
+    question="answered by mac-opus: abort 134, the same words; interpreter refuses", body=r"""Body:
     a :int 10
     b :int 20
 Probe:
@@ -88,9 +85,8 @@ Probe:
         p :@ @Body
         return: p[0 - 1]@
 """),
-"idx4_null": ("4: p equal to 0: refused with words at run time", None,
-  "p := 0 sets null (:2031); the book says an impossible access through null throws (:3632) and the interpreter refuses with 'a dereference of a null pointer': which words and which exit does the row expect?",
-  """Body:
+"idx4_null": dict(what="4: p equal to 0 (abort at translation, refusal at run time)", kind="refusal", tr="134",
+    question="answered by mac-opus: abort 134, 'a dereference of a null pointer'; the interpreter gives the same words", body=r"""Body:
     a :int 10
 Probe:
     return: int
@@ -99,20 +95,18 @@ Probe:
         p := 0
         return: p[0]@
 """),
-"idx5_comment": ("5: a Structure with a comment cell: the comment counts in length", 3,
-  "the book says a comment counts as one cell (:2372, the author's answer of 26 December: all cells); whether S[i] numbering counts it is not stated",
-  """Body:
+"idx5_comment": dict(what="5: a Structure with a comment cell; length(@Body) counts the comment", kind="value", value=3, tr="3",
+    question="answered by mac-opus: the comment cell counts, 3; the form is length(@Body), not the bare name", body=r"""Body:
     a :int 10
     # the comment cell between the two fields
     b :int 20
 Probe:
     return: int
     run:
-        return: length(Body)
+        return: length(@Body)
 """),
-"idx6a_int": ("6: x :int p[i]@ with an int field into an int place", 10,
-  "the int field into the int place is admitted; the value 10 is the first field",
-  """Body:
+"idx6a_int": dict(what="6: x :int p[i]@ with an int field into an int place", kind="value", value=10, tr="10",
+    question="", body=r"""Body:
     a :int 10
     b :int 20
 Probe:
@@ -122,9 +116,8 @@ Probe:
         x :int p[0]@
         return: x
 """),
-"idx6b_short": ("6: x :int p[i]@ with a short field into an int place", 3,
-  "the book does not state short into int; the short element is shown only as @short pointer reads (sljit_pointers.lm2:177): admitted or refused?",
-  """Body:
+"idx6b_short": dict(what="6: x :int p[i]@ with a short field into an int place", kind="value", value=3, tr="3",
+    question="answered by mac-opus: short into int is admitted by the conversion table, 3", body=r"""Body:
     a :int 10
     s :short 3
 Probe:
@@ -134,9 +127,8 @@ Probe:
         x :int p[1]@
         return: x
 """),
-"idx6c_double": ("6: x :int p[i]@ with a double field into an int place: refused", None,
-  "the book does not state the double-into-int refusal; typing_samples.py admits it (a redesign sample); the translator's code and words are the open question",
-  """Body:
+"idx6c_double": dict(what="6: x :int p[i]@ with a double field into an int place (refused)", kind="refusal", tr="134",
+    question="answered by mac-opus: abort 134 with the route words and the type names; depends on numbers2 from mac-numbers", body=r"""Body:
     a :int 10
     d :double 2.5
 Probe:
@@ -146,9 +138,21 @@ Probe:
         x :int p[1]@
         return: x
 """),
-"idx7_assign": ("7: p[i] := address changes the record; the next read takes the new one", 9,
-  "the book shows Struct[2]:= [a b] writes that slot (:2120); p[0] := @Other as the address write is not stated as an example",
-  """Body:
+"idx7_assign": dict(what="7: p[0] := @(Other\\c) changes the record; the next read takes the new one", kind="value", value=9, tr="9",
+    question="answered by mac-opus: fixed to @(Other\\c), expected 9", body=r"""Body:
+    a :int 1
+    b :int 2
+Other:
+    c :int 9
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        p[0] := @(Other\c)
+        return: p[0]@
+"""),
+"idx7_refuse": dict(what="7: p[0] := @Other with Other a Structure: refused by right", kind="refusal", tr="?",
+    question="answered by mac-opus: refused by right; the code is open: 11 or 134?", body=r"""Body:
     a :int 1
     b :int 2
 Other:
@@ -160,35 +164,66 @@ Probe:
         p[0] := @Other
         return: p[0]@
 """),
-"idx8_scalar": ("8: b[1]\\n for b :@Body where record 1 is an int: refused at translation (a scalar has no fields)", None,
-  "the translator's words 'the item indexed is a scalar' exist in walk.lm2 (21551, 21957); the book does not state the form, the code or the words: which code does the row expect?",
-  """Body:
+"idx8_scalar": dict(what="8: b[1]\\n for b :@Body where record 1 is an int: refused at translation", kind="refusal", tr="15",
+    question="answered by mac-opus: refused:15 now, the words are not written yet (the path form past the record)", body=r"""Body:
     x :int 5
     y :int 6
 Probe:
     return: int
     run:
         b :@Body @Body
-        return: b[1]\\n
+        return: b[1]\n
+"""),
+"cmp_gt": dict(what="new: p[0]@ > 5 on both roads", kind="value", value=1, tr="1",
+    question="new (mac-opus): the comparison on an int field", body=r"""Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        return: (cast: (int) (p[0]@ > 5))
+"""),
+"cmp_add": dict(what="new: m + p[0]@ with m :long", kind="value", value=13, tr="13",
+    question="new (mac-opus): int into long in + admitted by the conversion table?", body=r"""Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        m :long 3
+        return: (cast: (int) (m + p[0]@))
+"""),
+"cmp_if": dict(what="new: if: 7 = p[0]@ on both roads", kind="value", value=1, tr="1",
+    question="new (mac-opus): the equality in if:", body=r"""Body:
+    a :int 7
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        if: 7 = p[0]@
+            return: 1
+        return: 0
 """),
 }
 
 rows = ["case\ttest file\tentry\texpected exit\tnote\tquestion"]
-for k, (name, (what, exp, question, body)) in enumerate(PROGRAMS.items(), start=1):
+for k, (name, spec) in enumerate(PROGRAMS.items(), start=1):
+    what, kind, body = spec["what"], spec["kind"], spec["body"]
     (PROG / f"{name}.lm2").write_text(f"# index entry, {what} (mac-haiku, 26 December 2026)\n" + body, encoding="utf-8")
     (TESTS / f"{name}_tr.lm2").write_text(f"# index entry, {what}\n" + body, encoding="utf-8")
     mod = f"IdxRow{k}In"
-    if exp is None:
+    if kind == "refusal":
         check = f'        if: {mod}\\own_expected\\refuses("Probe" "run" 0ULL) = 0\n            return: 101\n        return: 0\n'
-        in_note = "interpreter road: the book's refusal, no value returned (the words are printed by the module)"
-        tr_exp = "?"
+        in_note = "interpreter road: refuses (the book's refusal; no value returned)"
     else:
-        check = f'        if: {mod}\\own_expected\\gives("Probe" "run" {exp}ULL) = 0\n            return: 101\n        return: 0\n'
-        in_note = f"interpreter road: gives the expected value {exp}"
-        tr_exp = str(exp)
+        check = f'        if: {mod}\\own_expected\\gives("Probe" "run" {spec["value"]}ULL) = 0\n            return: 101\n        return: 0\n'
+        in_note = f"interpreter road: gives the expected value {spec['value']}"
     module = f"{mod}:\n    import: @layout\n" + own + "    return: int\n    check:\n" + check + f"end: {mod}\n"
     (TESTS / f"{name}_in.lm2").write_text(INCLUDES + body.rstrip("\n") + "\n" + module, encoding="utf-8")
-    rows.append("\t".join([f"{name}_tr", f"{name}_tr.lm2", "Probe\\run", tr_exp, f"translator road: {what}", question]))
-    rows.append("\t".join([f"{name}_in", f"{name}_in.lm2", f"{mod}\\check", "0", in_note, question]))
+    rows.append("\t".join([f"{name}_tr", f"{name}_tr.lm2", "Probe\\run", spec["tr"], f"translator road: {what}", spec["question"]]))
+    rows.append("\t".join([f"{name}_in", f"{name}_in.lm2", f"{mod}\\check", "0", in_note, spec["question"]]))
 (I / "ACCEPTANCE-ROWS.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
 print("programs:", len(PROGRAMS), "| rows:", len(rows) - 1)

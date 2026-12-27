@@ -1,4 +1,4 @@
-# index entry, 3: index equal to length(p): refused at run time (abort) (mac-haiku, 26 December 2026)
+# index entry, 3: index equal to length(p) (abort at translation, refusal at run time) (mac-haiku, 26 December 2026)
 Body:
     a :int 10
     b :int 20

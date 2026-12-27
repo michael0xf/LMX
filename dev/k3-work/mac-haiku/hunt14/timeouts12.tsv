@@ -1,0 +1,13 @@
+path	groups	lines	result	seconds	first line of the tool
+RxRepeated\repeated	75	1100	finished, exit 15	21	every method is walked, for:
+RxUtf8Text\utf8Text	60	990	finished, exit 11	37	every method is walked, for:
+RxByteText\byteText	60	990	finished, exit 11	34	every method is walked, for:
+RxRepeatOperands\times	76	1119	finished, exit 11	23	every method is walked, for:
+RxRepeatOperands\atLeast	76	1119	finished, exit 11	26	every method is walked, for:
+RxRepeatOperands\atMost	76	1119	finished, exit 11	21	every method is walked, for:
+RxOptionalOperand\optional	76	1108	finished, exit 11	24	every method is walked, for:
+FxSetProperty\setProperty	51	923	finished, exit 11	6	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength [in FxSeqReplaceRange\replaceRan
+FxRemoveProperty\removeProperty	50	914	finished, exit 11	5	the name is not declared FxKernel [in FxSeqRead\read]
+FxAsOperand\asOperand	61	1039	finished, exit 15	36	every method is walked, for:
+FxTranslate\translate	50	868	finished, exit 11	5	the name is not declared FxKernel [in FxSeqInfo\get]
+RxArrayView\arrayView	56	867	finished, exit 11	17	every method is walked, for:

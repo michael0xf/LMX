@@ -1,4 +1,4 @@
-# index entry, 4: p equal to 0: refused with words at run time
+# index entry, 4: p equal to 0 (abort at translation, refusal at run time)
 Body:
     a :int 10
 Probe:

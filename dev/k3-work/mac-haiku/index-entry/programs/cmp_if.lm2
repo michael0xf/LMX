@@ -1,0 +1,11 @@
+# index entry, new: if: 7 = p[0]@ on both roads (mac-haiku, 26 December 2026)
+Body:
+    a :int 7
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        if: 7 = p[0]@
+            return: 1
+        return: 0

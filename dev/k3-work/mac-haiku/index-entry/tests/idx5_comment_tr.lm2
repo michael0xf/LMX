@@ -1,4 +1,4 @@
-# index entry, 5: a Structure with a comment cell: the comment counts in length
+# index entry, 5: a Structure with a comment cell; length(@Body) counts the comment
 Body:
     a :int 10
     # the comment cell between the two fields
@@ -6,4 +6,4 @@ Body:
 Probe:
     return: int
     run:
-        return: length(Body)
+        return: length(@Body)

@@ -10,7 +10,7 @@ Probe:
     return: int
     run:
         p :@ @Body
-        p[0] := @Other
+        p[0] := @(Other\c)
         return: p[0]@
 IdxRow11In:
     import: @layout

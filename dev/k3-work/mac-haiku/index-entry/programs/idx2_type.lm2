@@ -1,4 +1,4 @@
-# index entry, 2: type(p[i]@) for an int field, a nested Structure and an array field, in while: i < length(p) (mac-haiku, 26 December 2026)
+# index entry, 2: type(p[i]@) on int, nested and array fields, in while: i < length(p) (mac-haiku, 26 December 2026)
 Body:
     a :int 10
     inner:

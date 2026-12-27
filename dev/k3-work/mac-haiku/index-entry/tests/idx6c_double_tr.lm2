@@ -1,4 +1,4 @@
-# index entry, 6: x :int p[i]@ with a double field into an int place: refused
+# index entry, 6: x :int p[i]@ with a double field into an int place (refused)
 Body:
     a :int 10
     d :double 2.5

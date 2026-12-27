@@ -1,4 +1,4 @@
-# index entry, 3: negative index: refused at run time, as the length case
+# index entry, 3: negative index (abort at translation, refusal at run time)
 Body:
     a :int 10
     b :int 20

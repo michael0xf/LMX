@@ -8,7 +8,7 @@ Body:
 Probe:
     return: int
     run:
-        return: length(Body)
+        return: length(@Body)
 IdxRow7In:
     import: @layout
     own_expected:

@@ -1,4 +1,4 @@
-# index entry, 7: p[i] := address changes the record; the next read takes the new one
+# index entry, 7: p[0] := @(Other\c) changes the record; the next read takes the new one
 Body:
     a :int 1
     b :int 2
@@ -8,5 +8,5 @@ Probe:
     return: int
     run:
         p :@ @Body
-        p[0] := @Other
+        p[0] := @(Other\c)
         return: p[0]@

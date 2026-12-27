@@ -1,0 +1,10 @@
+# index entry, new: m + p[0]@ with m :long
+Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        m :long 3
+        return: (cast: (int) (m + p[0]@))

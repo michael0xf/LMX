@@ -1,0 +1,61 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Exercise the installed application entry, not the build directory.
+ReleaseCheck:
+    step:
+        action :@char
+        name :@char
+        revision :@char
+        arg :@char
+        expected :int
+        needle :@char
+        expect:
+            args :@c.cJSON c.cJSON_CreateArray()
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_LOADER")))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("install"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(action))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(name))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(revision))
+            if: c.strcmp(action "add") = 0
+                dir :@char c.getenv("CHECK_FOLDER")
+                if: dir != 0
+                    c.cJSON_AddItemToArray(args c.cJSON_CreateString("--from"))
+                    c.cJSON_AddItemToArray(args c.cJSON_CreateString(dir))
+                else:
+                    c.cJSON_AddItemToArray(args c.cJSON_CreateString("--online"))
+            if: arg != 0
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString(arg))
+            reply :@char check.command\run(args 0 240000U expected)
+            if: reply = 0 || (needle != 0 && c.strstr(reply needle) = 0)
+                line :@char c.cJSON_PrintUnformatted(args)
+                c.fprintf(c.stderr "Failed release step %s\n" line)
+                if: reply != 0
+                    c.fprintf(c.stderr "%.1024s\n" reply)
+                c.exit(1)
+            c.free(reply)
+            c.cJSON_Delete(args)
+    start:
+        return: int
+        run:
+            v :@char c.getenv("CHECK_VERSION")
+            nextVersion :@char c.getenv("CHECK_UPDATE")
+            # Declining the plan must leave the app unavailable.
+            step\expect("add" "commander" v 0 0 "Add --yes")
+            step\expect("run" "commander" v "check" 2 0)
+            step\expect("add" "commander" v "--yes" 0 "Installed commander")
+            step\expect("run" "commander" v "check" 0 "OK: module loader help")
+            step\expect("add" "player" v "--yes" 0 "Installed player")
+            step\expect("run" "player" v "--check" 0 "LMX Player OK")
+            step\expect("add" "player" nextVersion "--yes" 0 "Installed player")
+            step\expect("run" "player" nextVersion "--check" 0 "LMX Player OK")
+            step\expect("remove" "player" nextVersion "--yes" 0 "Removed player")
+            step\expect("run" "player" nextVersion "--check" 2 0)
+            step\expect("run" "player" v "--check" 0 "LMX Player OK")
+            step\expect("remove" "player" v "--yes" 0 "Removed player")
+            step\expect("remove" "commander" v "--yes" 0 "Removed commander")
+            step\expect("run" "commander" v "check" 2 0)
+            c.puts("PASS compact loader, Commander, player, update, restore, removal.")
+            return: 0

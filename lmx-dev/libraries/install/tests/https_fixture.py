@@ -78,7 +78,10 @@ class Mirror(BaseHTTPRequestHandler):
             log.write(self.path.encode("ascii") + b"\n")
         allowed = ("/primary/modules.lmx", "/mirror/modules.lmx",
                    "/primary/release-1/toy.lm2", "/mirror/v1/toy.lm2",
-                   "/primary/main/toy.lm2", "/mirror/main/toy.lm2")
+                   "/primary/main/toy.lm2", "/mirror/main/toy.lm2",
+                   "/primary/commander.zip", "/mirror/commander.zip",
+                   "/primary/player.zip", "/mirror/player.zip",
+                   "/primary/update.zip", "/mirror/update.zip")
         if self.path not in allowed:
             self.send_error(404)
             return

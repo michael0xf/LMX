@@ -2618,3 +2618,31 @@ assigned anew and handed on as a value, with no step through them; the rule chan
 generations are not touched.
 So point 3 above no longer waits: the count is made, and the field of the graph goes by the same rule in 227
 (Opus gave it to mac-opus with the local), after the store by name.
+
+## 66. A bound of a slice below zero (27 Dec; Opus, from finder's GROUPS-228.md, group 11; D, mine; nothing run)
+
+`values :[4]int [2 4 6 8]`, `part :[]int values[-1:4]`, `return: part[0]` (g1004/01a), expected 8. finder's facts
+are of 226: the translator answers 8, the interpreter refuses «an index of this form». He found
+`docs/spec/CORE_SEQUENCES_REGEX.en.md:380` asking `0 <= begin` and marked the program as probably misreading the
+book. It does not; two profiles are written, and that sentence is of the other one.
+- **The bracket slice counts a negative bound from the end.** Semantics, «array-operations» (:756): «A negative
+  bound always counts from the last element of the array»; :2191: «In `array[-1:]`, the number `-1` specifies the
+  start of a slice. For a nonempty array this slice contains the last element. In `array[-1]`, the same number is
+  a scalar index, which cannot count from the end». The contract, `docs/spec/TERNARY_AND_SLICES.en.md:52`: «An
+  explicit negative bound counts from the end and is then clipped to the allowed boundary interval»; its table
+  (:219-226): the interval is `[0, N]` for a positive step and `[-1, N - 1]` for a negative one; a present bound:
+  «Add `N` if negative, then clip to the interval». So `values[-1:4]` over four elements is `[3:4]`, one element,
+  8. **The translator is right; the interpreter is the road to write.**
+- **The method `slice(source begin end)` is the strict profile.** TERNARY_AND_SLICES :131: «Existing
+  `slice(source begin end)` retains its strict profile: `0 <= begin <= end <= length`, no clipping and no from-end
+  negative bounds; invalid input fails with `ReceiverIndex`. Both profiles share the same selected-index traversal
+  and result construction». CORE_SEQUENCES :380 speaks of that method and of nothing else.
+- For the interpreter's slice (fifth): the contract's table as it stands. A bound out of range in brackets is
+  CLIPPED, never refused (`values[-9:99]` is the whole Array); a step of zero fails with `SequenceStep`; a single
+  index `values[-1]` does not count from the end and fails as any index out of range. Rows, both roads: `[-1:4]`
+  first element 8; `[1:4]` first element 4 (g1004/01b); `[-9:99]` length 4; `[::-1]` first element 8; `[:-1:-1]`
+  length 0 (the book's own example); `[0:4:0]` `SequenceStep`; `values[-1]` the index's failure;
+  `slice(values -1 4)` `ReceiverIndex`.
+- **g0771 is another sentence:** `values[flag ? 1 : 2:6]`, expected lengths 5 and 4. Grammar :783: «the semantic
+  analysis pairs the first colon with `?` and reads the second as the slice separator». By finder's table of 226
+  neither road answers it (the translator's C does not compile). Both owe it; it is not a question of bounds.

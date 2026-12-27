@@ -188,9 +188,13 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 until_takers :size_t state\ctx_count
                 kept_front :size_t own
                 if: until_takers != own
-                    if: Walk\state_node_kind_mark_to_int_active\closed(state owner 2U until_takers) != 0
+                    # what the kernel's text calls is the kernel's: for an owner of the program nothing is read behind it
+                    closure :size_t 2U
+                    if: state\kept_items != 0U && Walk\state_node_to_int_kernel\within(state owner) = 0
+                        closure := 3U
+                    if: Walk\state_node_kind_mark_to_int_active\closed(state owner closure until_takers) != 0
                         return: 1
-                    here :size_t Walk\state_node_kind_to_size_t_active\place(state owner 2U)
+                    here :size_t Walk\state_node_kind_to_size_t_active\place(state owner closure)
                     if: here >= state\act_room
                         return: 1
                     at :size_t state\act_from[here]

@@ -96,7 +96,14 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 ## How much space does LMX take?
 
-The compact kernel takes up about **9 MB** on Linux x86-64. Once unpacked, the 226-r2 library occupies 8.87 MB, the terminal Commander kit 32.06 MB, and the kit with both window and terminal editions 52.28 MB.
+| Linux x86-64 kit | ZIP archive | Unpacked |
+| --- | --- | --- |
+| LMX-Embedded 227-abi1-preview2 | 2.90 MB | 10.04 MB |
+| Terminal Commander 226-r2 | 10.30 MB | 32.06 MB |
+| Window and terminal Commander 226-r2 | 17.10 MB | 52.28 MB |
+| Loader library 226-r2 | 2.39 MB | 8.93 MB |
+
+The `liblmx.so` library itself takes up **9.93 MB** in the unpacked LMX-Embedded kit. The remaining files are headers, examples, the Python package, the verification program and licenses.
 
 The kernel and terminal Commander run without installing additional libraries. The window edition uses the system font libraries FreeType, HarfBuzz and Fontconfig. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 
@@ -104,12 +111,12 @@ Use `nographics` to build a terminal-only version of LMX. It can run on a server
 
 ## Download the compact LMX kernel
 
-**Preview 227-abi1-preview2.** The archive contains one 9.93 MB library, headers, C examples and a Python package. Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
+Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+[LMX-Embedded 227-abi1-preview2 with ABI 1 · Linux x86-64 · ZIP](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [Signature and checksum](verify-downloads.en.md#abi1)
 
 ### Loader from release 226-r2
 
 The archive includes a single library with the module loader API, a header, a verification example and licenses.
 
-[Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) · ZIP · [Signatures and checksums](verify-downloads.en.md)
+[Linux x86-64 · ZIP](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) · [Signatures and checksums](verify-downloads.en.md)

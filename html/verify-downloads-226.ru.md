@@ -14,17 +14,17 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 
 [Контрольные суммы SHA-256](downloads/226/SHA256SUMS) · [Подпись списка](downloads/226/SHA256SUMS.sig)
 
-| Программа | Архив | Подпись |
-|---|---|---|
-| Commander в окне и в терминале | [Linux x86-64 · 12,86 МБ](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip.sig) |
-| Commander в терминале | [Windows x64 · 7,89 МБ](downloads/226/LMX-Commander-226-windows-x64.zip) | [.sig](downloads/226/LMX-Commander-226-windows-x64.zip.sig) |
-| Commander в терминале | [Linux x86-64 · 8,29 МБ](downloads/226/LMX-Commander-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Commander-226-linux-x86_64.zip.sig) |
-| Commander в терминале | [Linux ARM64 · 10,18 МБ](downloads/226/LMX-Commander-226-linux-arm64.zip) | [.sig](downloads/226/LMX-Commander-226-linux-arm64.zip.sig) |
-| MP3-плеер | [Windows x64 · 0,85 МБ](downloads/226/LMX-Player-226-windows-x64.zip) | [.sig](downloads/226/LMX-Player-226-windows-x64.zip.sig) |
-| MP3-плеер | [Linux x86-64 · 0,91 МБ](downloads/226/LMX-Player-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Player-226-linux-x86_64.zip.sig) |
-| Встраиваемое ядро с интерфейсом загрузчика | [Windows x64 · 2,54 МБ](downloads/226/LMX-Embedded-226-windows-x64.zip) | [.sig](downloads/226/LMX-Embedded-226-windows-x64.zip.sig) |
-| Встраиваемое ядро с интерфейсом загрузчика | [Linux x86-64 · 2,39 МБ](downloads/226/LMX-Embedded-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Embedded-226-linux-x86_64.zip.sig) |
-| Загрузчик модулей | [Windows x64 · 1,40 МБ](downloads/226/LMX-Loader-226-windows-x64.zip) | [.sig](downloads/226/LMX-Loader-226-windows-x64.zip.sig) |
-| Загрузчик модулей | [Linux x86-64 · 1,50 МБ](downloads/226/LMX-Loader-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Loader-226-linux-x86_64.zip.sig) |
+| Программа | Архив ZIP | После распаковки | Подпись |
+|---|---|---|---|
+| Commander в окне и в терминале | [Linux x86-64 · 12,86 МБ](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip) | 52,02 МБ | [.sig](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip.sig) |
+| Commander в терминале | [Windows x64 · 7,89 МБ](downloads/226/LMX-Commander-226-windows-x64.zip) | 33,79 МБ | [.sig](downloads/226/LMX-Commander-226-windows-x64.zip.sig) |
+| Commander в терминале | [Linux x86-64 · 8,29 МБ](downloads/226/LMX-Commander-226-linux-x86_64.zip) | 34,32 МБ | [.sig](downloads/226/LMX-Commander-226-linux-x86_64.zip.sig) |
+| Commander в терминале | [Linux ARM64 · 10,18 МБ](downloads/226/LMX-Commander-226-linux-arm64.zip) | 29,84 МБ | [.sig](downloads/226/LMX-Commander-226-linux-arm64.zip.sig) |
+| MP3-плеер | [Windows x64 · 0,85 МБ](downloads/226/LMX-Player-226-windows-x64.zip) | 3,39 МБ | [.sig](downloads/226/LMX-Player-226-windows-x64.zip.sig) |
+| MP3-плеер | [Linux x86-64 · 0,91 МБ](downloads/226/LMX-Player-226-linux-x86_64.zip) | 3,46 МБ | [.sig](downloads/226/LMX-Player-226-linux-x86_64.zip.sig) |
+| Встраиваемое ядро с интерфейсом загрузчика | [Windows x64 · 2,54 МБ](downloads/226/LMX-Embedded-226-windows-x64.zip) | 11,39 МБ | [.sig](downloads/226/LMX-Embedded-226-windows-x64.zip.sig) |
+| Встраиваемое ядро с интерфейсом загрузчика | [Linux x86-64 · 2,39 МБ](downloads/226/LMX-Embedded-226-linux-x86_64.zip) | 8,93 МБ | [.sig](downloads/226/LMX-Embedded-226-linux-x86_64.zip.sig) |
+| Загрузчик модулей | [Windows x64 · 1,40 МБ](downloads/226/LMX-Loader-226-windows-x64.zip) | 5,30 МБ | [.sig](downloads/226/LMX-Loader-226-windows-x64.zip.sig) |
+| Загрузчик модулей | [Linux x86-64 · 1,50 МБ](downloads/226/LMX-Loader-226-linux-x86_64.zip) | 5,43 МБ | [.sig](downloads/226/LMX-Loader-226-linux-x86_64.zip.sig) |
 
 Команда `mix about` в Commander и `lmx about` в переводчике выводят полную лицензию MIT, имя автора и контакты.

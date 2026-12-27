@@ -13,7 +13,7 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 <a id="abi1"></a>
 ## Встраиваемая библиотека 227-abi1-preview2
 
-[LMX-Embedded с API 1 · Linux x86-64 · 2,90 МБ](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Открытый ключ](downloads/227-abi1-preview2/LMX-Ed25519.pem)
+[LMX-Embedded с API 1 · Linux x86-64 · ZIP 2,90 МБ](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · после распаковки 10,04 МБ · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Открытый ключ](downloads/227-abi1-preview2/LMX-Ed25519.pem)
 
 [SHA-256](downloads/227-abi1-preview2/SHA256SUMS) · [Подпись списка](downloads/227-abi1-preview2/SHA256SUMS.sig)
 
@@ -21,13 +21,13 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 
 [Контрольные суммы SHA-256](downloads/226-r2/SHA256SUMS) · [Подпись списка](downloads/226-r2/SHA256SUMS.sig)
 
-| Программа | Архив | Подпись |
-|---|---|---|
-| Commander в окне и в терминале | [Linux x86-64 · 17,10 МБ](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
-| Commander в терминале | [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
-| Commander в терминале | [Linux ARM64 · 10,48 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
-| MP3-плеер для терминала | [Linux x86-64 · 0,84 МБ](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
-| Встраиваемое ядро | [Linux x86-64 · 2,39 МБ](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
+| Программа | Архив ZIP | После распаковки | Подпись |
+|---|---|---|---|
+| Commander в окне и в терминале | [Linux x86-64 · 17,10 МБ](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | 52,28 МБ | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
+| Commander в терминале | [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | 32,06 МБ | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
+| Commander в терминале | [Linux ARM64 · 10,48 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | 32,88 МБ | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
+| MP3-плеер для терминала | [Linux x86-64 · 0,84 МБ](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | 1,99 МБ | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
+| Встраиваемое ядро | [Linux x86-64 · 2,39 МБ](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | 8,93 МБ | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
 
 Оба варианта Commander собраны GCC. В них входят SQLite и клиенты MySQL, PostgreSQL и MongoDB. Настройки сервера и учётные данные задаёт пользователь.
 

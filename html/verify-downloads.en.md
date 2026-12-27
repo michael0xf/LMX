@@ -13,7 +13,7 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 <a id="abi1"></a>
 ## Embedded library 227-abi1-preview2
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Public key](downloads/227-abi1-preview2/LMX-Ed25519.pem)
+[LMX-Embedded with ABI 1 · Linux x86-64 · ZIP 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · 10.04 MB unpacked · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Public key](downloads/227-abi1-preview2/LMX-Ed25519.pem)
 
 [SHA-256](downloads/227-abi1-preview2/SHA256SUMS) · [Checksum file signature](downloads/227-abi1-preview2/SHA256SUMS.sig)
 
@@ -21,13 +21,13 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 
 [SHA-256 checksums](downloads/226-r2/SHA256SUMS) · [Checksum file signature](downloads/226-r2/SHA256SUMS.sig)
 
-| Program | ZIP | Signature |
-|---|---|---|
-| Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
-| Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
-| Commander, terminal | [Linux ARM64 · 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
-| Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
-| Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
+| Program | ZIP archive | Unpacked | Signature |
+|---|---|---|---|
+| Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | 52.28 MB | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
+| Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | 32.06 MB | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
+| Commander, terminal | [Linux ARM64 · 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | 32.88 MB | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
+| Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | 1.99 MB | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
+| Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | 8.93 MB | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
 
 Both Commander editions were built with GCC. They include SQLite and clients for MySQL, PostgreSQL and MongoDB. Configure your own server and account details.
 

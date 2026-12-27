@@ -15,7 +15,7 @@ The LMX program determines which actions are available. In the [adapter example]
 <a id="availability"></a>
 ## Choosing a library
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+[LMX-Embedded with ABI 1 · Linux x86-64 · ZIP 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · 10.04 MB unpacked · [Signature and checksum](verify-downloads.en.md#abi1)
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
@@ -635,9 +635,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Embedded LMX takes up about **9 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
+Once unpacked, `liblmx.so` takes up **9.93 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
 
-Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+For comparison, the [window and terminal editions of Commander](verify-downloads.en.md) for Linux x86-64 come in a single 17.10 MB ZIP archive. Together they take up 52.28 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

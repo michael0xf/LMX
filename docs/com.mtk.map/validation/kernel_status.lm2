@@ -1,0 +1,206 @@
+include: "<process.h>"
+include: "<glob.h>"
+include: "<sys/stat.h>"
+include: "<sys/wait.h>"
+include: "<unistd.h>"
+
+# This one flat draft has an argument or a body per source line. The call
+# is made reachable for translation only. Never run the generated program.
+KernelStatus:
+    unit:
+        name :@char
+        text :@char
+        cases :@c.cJSON
+        names :@c.FILE
+        scan:
+            word :@char "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_"
+            group :@char 0
+            args :[4096]char
+            args[0] := 0
+            while: text != 0
+                line :@char c.strsep(@text "\n")
+                n :size_t c.strspn(line word)
+                if: n != 0U && line[n] = ':'
+                    line[n] := 0
+                    group := line
+                    args[0] := 0
+                    continue
+                if: c.strcmp(line "    ---") = 0
+                    args[0] := 0
+                    continue
+                if: c.strncmp(line "    " 4U) != 0 || group = 0
+                    continue
+                line := line + 4U
+                n := c.strspn(line word)
+                if: n = 0U
+                    continue
+                if: line[n] = ' ' && line[n + 1U] = ':'
+                    if: c.strlen(@args[0]) > 4090U
+                        HostInput.problem\fail(name)
+                    if: args[0] != 0
+                        c.strcat(@args[0] ", ")
+                    if: c.strstr(line ":[]char") != 0
+                        c.strcat(@args[0] "\"\"")
+                    else:
+                        c.strcat(@args[0] "0")
+                tail :@char line + n + 1U
+                blanks :size_t 0U
+                if: line[n] = ':'
+                    blanks := c.strspn(tail " ")
+                if: line[n] = ':' && tail[blanks] = 0
+                    line[n] := 0
+                    method :[1024]char
+                    if: c.snprintf(@method[0] 1024U "%s\\%s" group line) >= 1024
+                        HostInput.problem\fail(name)
+                    row :@c.cJSON c.cJSON_CreateObject()
+                    c.cJSON_AddStringToObject(row "module" name)
+                    c.cJSON_AddStringToObject(row "method" @method[0])
+                    c.cJSON_AddStringToObject(row "args" @args[0])
+                    c.cJSON_AddItemToArray(cases row)
+                    c.fprintf(names "%s\n" @method[0])
+    # Each process receives its own tree and output folder. The siblings
+    # share only the input graph and recipe, which the Tool reads unchanged.
+    probe:
+        row :@c.cJSON
+        number :int
+        return: int
+        run:
+            folder :[40]char
+            c.snprintf(@folder[0] 40U "case-%d" number)
+            if: c.mkdir(@folder[0] 448) || c.chdir(@folder[0]) || c.mkdir("examples" 448) || c.mkdir("bin" 448) || c.link("../map.lm2" "examples/map.lm2") || c.link("../recipe.lm2" "recipe.lm2")
+                return: 1
+            name :@char HostInput.string\get(row "method")
+            program :[8192]char
+            n :int c.snprintf(@program[0] 8192U "Probe:\n    return: int\n    run:\n        %s(%s)\n        return: 0\n        catch:\n            reason :[]char\n            MapFailure:\n                return: 1\nProbe\\run()\n" name HostInput.string\get(row "args"))
+            if: n <= 0 || n >= 8192 || check.file\write("program.lm2" @program[0] n) = 0
+                return: 1
+            cwd :[4096]char
+            root :@char c.getcwd(@cwd[0] 4096U)
+            cmd :[24576]char
+            n := c.snprintf(@cmd[0] 24576U "%s%c%s/recipe.lm2%c%s%c%s/program.lm2%c%s/bin" c.getenv("MAP_TOOL") 0 root 0 root 0 root 0 root)
+            if: root = 0 || n < 0 || n >= 24576
+                return: 1
+            int: status := 0, code := 0
+            output :@char 0
+            err :@char 0
+            size_t: used := 0U, errors := 0U
+            why :[512]char
+            rc :int c.lmx_command_call(5U @cmd[0] n + 1 0U 0 0U 0U 0 0U 0 0 0U 0 120000U 4194304U @status @code @output @used @err @errors @why[0] 512U)
+            if: rc != 0 || status != 1
+                c.fprintf(c.stderr "%s: Tool did not finish (status %d) %s\n" name status @why[0])
+                return: 1
+            result :@c.FILE c.fopen("partial" "w")
+            if: result = 0
+                return: 1
+            c.fprintf(result "%s\t%s\t" HostInput.string\get(row "module") name)
+            if: code = 0
+                slash :size_t c.strcspn(name "\\")
+                name[slash] := 0
+                marker :[128]char
+                c.snprintf(@marker[0] 128U "/*@ definition l_lm_program__%.18s" name)
+                product :@c.FILE c.fopen("bin/lmx.c" "r")
+                if: product = 0
+                    return: 1
+                line :@char 0
+                limit :size_t 0U
+                found :int 0
+                while: c.getline(@line @limit product) >= 0
+                    if: c.strstr(line @marker[0]) != 0
+                        found := 1
+                        break
+                if: found = 0
+                    c.fputs("check " result)
+                c.fputs("C\n" result)
+            else:
+                # Skip the Tool's repeated fallback pairs, not its diagnostic.
+                log :@char (cast: (@char) c.calloc(errors + used + 1U 1U))
+                if: errors != 0U
+                    c.memcpy(log err errors)
+                if: used != 0U
+                    c.memcpy(log + errors output used)
+                first :@char c.strsep(@log "\n")
+                second :@char c.strsep(@log "\n")
+                while: log != 0 && log[0] != 0 && c.strcmp(first + c.strspn(first " \t") "every method is walked, for:") = 0
+                    first := c.strsep(@log "\n")
+                    second := c.strsep(@log "\n")
+                c.fprintf(result "%d" code)
+                if: first != 0 && first[0] != 0
+                    c.fprintf(result " %s" first)
+                if: second != 0 && second[0] != 0
+                    c.fprintf(result " %s" second)
+                c.fputc(10 result)
+            return: c.fclose(result) != 0 || c.rename("partial" "result") != 0
+    start:
+        return: int
+        run:
+            folder :@char c.getenv("MAP_WORK")
+            slots :int c.atoi(c.getenv("MAP_JOBS"))
+            files :c.glob_t sys.c\zero(c.glob_t)
+            if: slots <= 0 || c.glob("docs/com.mtk.map/src/*.lmx" 0 0 @files) || files\gl_pathc != 18U
+                return: 1
+            c.globfree(@files)
+            cases :@c.cJSON c.cJSON_CreateArray()
+            path :[8192]char
+            c.snprintf(@path[0] 8192U "%s/map.lm2" folder)
+            graph :@c.FILE c.fopen(@path[0] "w")
+            c.snprintf(@path[0] 8192U "%s/names" folder)
+            names :@c.FILE c.fopen(@path[0] "w")
+            if: names = 0 || graph = 0
+                return: 1
+            order :@char c.strdup("contracts collections bytes placement storage cursor values dictionary tags scope anchors persistence_marks api io factory bunch_metadata concurrency transfer")
+            while: order != 0
+                name :@char c.strsep(@order " ")
+                c.snprintf(@path[0] 8192U "docs/com.mtk.map/src/%s.lmx" name)
+                raw :@char HostInput.file\read(@path[0])
+                if: c.strcmp(name c.getenv("MAP_SKIP")) != 0
+                    if: c.ftell(graph) != 0
+                        c.fputc(10 graph)
+                    c.fputs(raw graph)
+                    unit\scan(name raw cases names)
+                c.free(raw)
+            # The final blank line keeps grep's exit 1 distinct from a bad pattern.
+            c.fputc(10 names)
+            if: c.fclose(names) || c.fclose(graph) || c.chdir(folder) != 0
+                return: 1
+            recipe :@char "recipe:\n    program: examples\n    product: \"lmx.c\"\n    checks:\n"
+            if: check.file\write("recipe.lm2" recipe c.strlen(recipe)) = 0
+                return: 1
+            args :@c.cJSON c.cJSON_Parse("[\"grep\",\"-nP\",\"-e\"]")
+            pattern :[8192]char
+            if: c.snprintf(@pattern[0] 8192U "(?:%s)|^$" c.getenv("MAP_MATCH")) >= 8192
+                return: 1
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(@pattern[0]))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("names"))
+            selection :@char check.command\run(args 0 10000U 0)
+            if: selection = 0
+                return: 1
+            int: running := 0, done := 0, count := 0, failed := 0
+            while: selection != 0 || running > 0
+                while: selection != 0 && running < slots && failed = 0
+                    index :int c.atoi(c.strsep(@selection "\n"))
+                    if: index <= 0 || index > c.cJSON_GetArraySize(cases)
+                        continue
+                    pid :int c.fork()
+                    if: pid = 0
+                        c._exit(probe\run(c.cJSON_GetArrayItem(cases index - 1) count))
+                    if: pid < 0
+                        failed := 1
+                        break
+                    count += 1
+                    running += 1
+                if: running = 0
+                    break
+                status :int 0
+                if: c.waitpid(-1 @status 0) <= 0 || status != 0
+                    failed := 1
+                running -= 1
+                while: done < count && failed = 0
+                    c.snprintf(@path[0] 8192U "case-%d/result" done)
+                    if: c.access(@path[0] c.R_OK)
+                        break
+                    result :@char HostInput.file\read(@path[0])
+                    c.fputs(result c.stdout)
+                    c.fflush(c.stdout)
+                    c.free(result)
+                    done += 1
+            return: failed || done != count

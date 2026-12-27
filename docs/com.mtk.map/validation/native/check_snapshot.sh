@@ -12,7 +12,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir -p "$work/src/modules" "$work/out"
 sh "$map/src/native/bind.sh" "$work/src/modules"
-python3 -B "$map/src/native/bind_marks.py" "$work/src/modules"
+sh "$map/src/native/bind_marks.sh" "$tool" "$work/src/modules"
 cp "$here/check_snapshot.lm2" "$work/src/modules/"
 printf '%s\n' 'MixFull.start\run()' > "$work/program.lm2"
 cd "$work"

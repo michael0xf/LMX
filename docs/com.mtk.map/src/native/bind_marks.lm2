@@ -1,0 +1,152 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<cJSON.h>"
+
+# Bind the declarations of the page profile without running the editor.
+MapBinding:
+    import: @layout
+    State:
+        index :@ 0
+        models :@ 0
+        code :@ 0
+    ---
+    block:
+        text :@char
+        name :@char
+        move :int
+        return: @char
+        get:
+            key :[128]char
+            if: c.snprintf(@key[0] 128U "%s:\n" name) >= 128
+                HostInput.problem\fail(name)
+            at :@char text
+            start :@char 0
+            while: at[0] != 0
+                if: c.strncmp(at @key[0] c.strlen(@key[0])) = 0
+                    if: start != 0
+                        HostInput.problem\fail(name)
+                    start := at
+                at := c.strchr(at '\n')
+                if: at = 0
+                    break
+                at := at + 1
+            if: start = 0
+                HostInput.problem\fail(name)
+            end :@char start + c.strlen(@key[0])
+            while: end[0] = '\n' || c.strncmp(end "    " 4U) = 0
+                next :@char c.strchr(end '\n')
+                if: next = 0
+                    break
+                end := next + 1
+            if: end = start + c.strlen(@key[0])
+                HostInput.problem\fail(name)
+            value :@char c.strndup(start end - start)
+            if: move
+                c.memmove(start end c.strlen(end) + 1U)
+            return: value
+    member:
+        group :@char
+        name :@char
+        return: int
+        has:
+            p :@char group
+            n :size_t c.strlen(name)
+            while: p != 0
+                if: c.strncmp(p name n) = 0 && (p[n] = 0 || p[n] = ' ')
+                    return: 1
+                p := c.strchr(p ' ')
+                if: p != 0
+                    p := p + 1
+            return: 0
+    entry:
+        name :@char
+        source :@char
+        move :int
+        emit:
+            value :@char block\get(source name move)
+            index :@c.cJSON (cast: (@c.cJSON) State\index)
+            nested :int move
+            if: move = 0
+                list :@c.cJSON HostInput.field\get(index "models")
+                list := list\child
+                while: list != 0
+                    if: c.strcmp(list\valuestring name) = 0
+                        nested := 1
+                    list := list\next
+                rules :@c.cJSON HostInput.field\get(index "rules")
+                rules := rules\child
+                while: rules != 0
+                    if: c.strcmp(rules\string "*") = 0 || c.strcmp(rules\string "final") = 0 || member\has(rules\string name)
+                        rule :@c.cJSON rules\child
+                        while: rule != 0
+                            value := HostRewrite.rule\apply(value rule\child\valuestring rule\child\next\valuestring)
+                            rule := rule\next
+                    rules := rules\next
+                # Every call to a model method must have a mapped target.
+                rx :c.regex_t sys.c\zero(c.regex_t)
+                pattern :@char HostInput.string\get(index "unbound")
+                if: c.regcomp(@rx pattern c.REG_EXTENDED | c.REG_NOSUB) != 0 || c.regexec(@rx value 0U 0 0) = 0
+                    HostInput.problem\fail(name)
+                c.regfree(@rx)
+            if: nested
+                value := HostRewrite.rule\apply(value "^    import: @MapTypes\n" "")
+                value := HostRewrite.rule\apply(value "^(.+)" "    $1")
+                c.fputs(value (cast: (@c.FILE) State\models))
+            else:
+                value := HostRewrite.rule\apply(value "^([A-Za-z0-9_]+):\n" "$1:\n    import: @MapTypes\n")
+                c.fputs(value (cast: (@c.FILE) State\code))
+                c.fputc('\n' (cast: (@c.FILE) State\code))
+            c.free(value)
+    start:
+        return: int
+        run:
+            index :@c.cJSON HostInput.document\load("native/bind_marks.json" 0)
+            State\index := index
+            marks :@char HostInput.file\read("native/marks.lm2")
+            snapshot :@char HostInput.file\read("native/snapshot.lm2")
+            models :@char 0
+            code :@char 0
+            n :size_t 0U
+            m :size_t 0U
+            State\models := c.open_memstream(@models @n)
+            State\code := c.open_memstream(@code @m)
+            if: State\models = 0 || State\code = 0
+                return: 1
+            row :@c.cJSON HostInput.field\get(index "support")
+            row := row\child
+            while: row != 0
+                entry\emit(row\valuestring marks 1)
+                row := row\next
+            file :@c.cJSON HostInput.field\get(index "files")
+            file := file\child
+            while: file != 0
+                source :@char HostInput.file\read(file\string)
+                row := file\child
+                while: row != 0
+                    entry\emit(row\valuestring source 0)
+                    row := row\next
+                c.free(source)
+                file := file\next
+            if: c.fclose((cast: (@c.FILE) State\models)) || c.fclose((cast: (@c.FILE) State\code)) || c.chdir(c.getenv("MAP_BIND_OUT")) != 0
+                return: 1
+            pages :@char HostInput.file\read("pages.lm2")
+            HostRewrite.single\find(pages "        collaboration :@ 0")
+            HostRewrite.single\find(pages "        attributes :@ 0")
+            pages := HostRewrite.rule\apply(pages "        collaboration :@ 0" "        tags :@ 0\n        entries :@ 0\n        keys :@ 0\n$0")
+            pages := HostRewrite.rule\apply(pages "        attributes :@ 0" "        parserNode :@ 0\n$0")
+            pages := HostRewrite.rule\apply(pages "origin != 1" "(origin != 1 && origin != 2)")
+            models := HostRewrite.rule\apply(models "\n\n" "\n")
+            split :@char c.strstr(pages "    ---\n")
+            if: split = 0
+                return: 1
+            out :@c.FILE c.fopen("pages.lm2" "wb")
+            if: out = 0
+                return: 1
+            c.fwrite(pages 1U split - pages out)
+            c.fputs(models out)
+            c.fputs(split out)
+            if: c.ferror(out) || c.fclose(out) != 0
+                return: 1
+            return: 1 - (check.file\write("metadata.lm2" code m) && check.file\write("marks.lm2" marks c.strlen(marks)) && check.file\write("snapshot.lm2" snapshot c.strlen(snapshot)))

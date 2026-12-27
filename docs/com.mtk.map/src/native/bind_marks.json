@@ -1,0 +1,206 @@
+{
+  "support": [
+    "MapBoundScope",
+    "MapInk",
+    "MapTableModel",
+    "MapId",
+    "MapLinkModel"
+  ],
+  "files": {
+    "persistence_marks.lmx": [
+      "MapSavedDocument",
+      "MapSavedScope",
+      "MapSavedAnchor",
+      "MapSavedRange",
+      "MapSavedPair",
+      "MapSavedAnchorAt",
+      "MapSaveScope",
+      "MapSaveAnchors",
+      "MapRestoreScopes",
+      "MapRestoreAnchors"
+    ],
+    "io.lmx": [
+      "MapSavedItem",
+      "MapSavedItemKind",
+      "MapSavedLinkStep",
+      "MapSnapshotValue",
+      "MapSnapshotItem",
+      "MapSnapshotExport",
+      "MapSnapshotValidate",
+      "MapSnapshotImport"
+    ],
+    "bunch_metadata.lmx": [
+      "MapCutRow",
+      "MapCutAdmission",
+      "MapCutSide",
+      "MapCutLink",
+      "MapCutCoordinates",
+      "MapCutCapture",
+      "MapTagCutPrepare",
+      "MapCutExport"
+    ],
+    "storage.lmx": [
+      "MapTreeSnapshot"
+    ],
+    "cursor.lmx": [
+      "MapCursorSamePosition",
+      "MapCursorNext",
+      "MapCursorAnnotationsAt"
+    ],
+    "anchors.lmx": [
+      "MapActiveMarkModel",
+      "MapMarkBucketModel",
+      "MapMarkIndexModel",
+      "MapMarkScanModel",
+      "MapMarkBucket",
+      "MapMarkOpen",
+      "MapMarkFindOpen",
+      "MapMarkUnlink",
+      "MapMarkClose",
+      "MapMarkOrder",
+      "MapMarkScan"
+    ]
+  },
+  "models": [
+    "MapCutRow",
+    "MapCutAdmission",
+    "MapSavedDocument",
+    "MapSavedItem",
+    "MapSavedLinkStep",
+    "MapSavedScope",
+    "MapSavedAnchor",
+    "MapActiveMarkModel",
+    "MapMarkBucketModel",
+    "MapMarkIndexModel",
+    "MapMarkScanModel"
+  ],
+  "unbound": "Map(Vector|Cursor|Table|Size|Storage|Keys|Tree|Span)\\\\[A-Za-z0-9_]+\\(",
+  "rules": {
+    "*": [
+      ["MapNil", "0"],
+      ["@\\[\\]@", "@"],
+      ["@MapDocumentModel", "@Doc"],
+      ["@MapNodeModel", "@Page"],
+      ["@MapSpanModel", "@MapBoundScope"],
+      ["@MapCursorModel", "@Anchor"],
+      ["@MapItemModel", "@MapInk"]
+    ],
+    "MapSavedAnchor MapSavedItem MapSavedLinkStep": [
+      [":\\[\\]char \"\"", ":@ 0"]
+    ],
+    "MapSnapshotValue MapSnapshotItem MapSaveAnchors": [
+      ["key\\\\text", "key"],
+      ["Key\\\\text", "Key"]
+    ],
+    "MapSnapshotExport MapTagCutPrepare MapSaveAnchors MapRestoreAnchors MapSnapshotItem MapSnapshotValue MapSnapshotImport": [
+      ["(item|mark|owner|tag) :@([[:space:]])", "$1 :@MapInk$2"]
+    ],
+    "MapTreeSnapshot": [
+      ["document :@\n", "document :@Doc\n"],
+      ["location :@ ", "location :@Place "],
+      ["leaf :@ ", "leaf :@Page "],
+      ["length\\(leaf\\\\slots\\)", "leaf\\used"],
+      ["leaf\\\\slots\\[slot\\]\\\\value", "MapLive.cell\\read(leaf slot)"]
+    ],
+    "MapCutRow": [
+      ["item :@ ", "item :@MapInk "]
+    ],
+    "MapTagCutPrepare": [
+      ["current :@ ", "current :@Page "],
+      ["\\(cast: \\(@Page\\) current\\)", "current"],
+      ["row\\\\item\\\\value\\\\cursor", "MapLive.linked\\cursor(row\\item\\value)"]
+    ],
+    "MapSnapshotExport": [
+      ["MapQuery\\\\range\\(document, begin := begin, end := end\\)", "document\\tags"]
+    ],
+    "MapSnapshotValue": [
+      ["item\\\\value\\\\id", "MapLive.reference\\id(item\\value)"],
+      ["item\\\\value\\\\steps", "MapLive.link\\steps(item\\value)"],
+      ["original :@ ", "original :@MapSavedLinkStep "],
+      ["original\\\\key", "original\\name"],
+      ["step :@ ", "step :@MapSavedLinkStep "]
+    ],
+    "MapSnapshotValidate": [
+      ["MapIntegerRecord\\\\make", "MapIds.number\\make"],
+      ["(kind|category) :@int", "$1 :@MapId"],
+      ["(kind|category)@", "$1\\number"]
+    ],
+    "MapSnapshotImport": [
+      ["MapTree\\\\begin\\(document, 1\\)", "if: MapPages.reserve\\pages(2 + MixRows.list\\size(snapshot\\body) / 16) = 0\n            throw: MapFailure(\"snapshot capacity\")\n        MapTree\\begin(document, 1)"],
+      ["    import:\n", "    load:\n"],
+      ["key :@ ", "key :@MapId "],
+      ["key@", "key\\number"],
+      ["MapTag\\\\create\\(", "MapLive.interval\\tag("],
+      ["beginBias := row\\\\beginBias, endBias := row\\\\endBias", "0, row\\beginBias, row\\endBias"],
+      ["MapItem\\\\create\\(", "MapLive.attribute\\create("],
+      ["kind := row", "row"],
+      ["position := position", "position"],
+      ["local := row", "row"],
+      ["MapItem\\\\setValue", "MapLive.data\\setValue"],
+      ["value := MapSnapshotResolve\\\\resolve\\(keys values row\\\\targetId\\)", "value := MapTable\\getInt(mapping row\\targetId)"],
+      ["^                (keys|values) :@.*\n", ""],
+      ["restoredLink :@ ", "restoredLink :@MapLinkModel "],
+      ["value\\\\steps", "restoredLink\\steps"],
+      ["step :@ ", "step :@MapSavedLinkStep "],
+      ["@MapLinkStepModel", "@MapSavedLinkStep"],
+      ["step\\\\key", "step\\name"]
+    ],
+    "MapRestoreAnchors": [
+      ["MapAnchors\\\\create\\(", "MapLive.restore\\create("],
+      ["([,(] )[A-Za-z0-9_]+ := ", "$1"]
+    ],
+    "MapCursorSamePosition": [
+      ["(left|right) :@([[:space:]])", "$1 :@Anchor$2"],
+      ["page :@ ", "page :@Page "],
+      ["length\\(([a-zA-Z0-9_\\\\]+)\\\\slots\\)", "$1\\used"]
+    ],
+    "MapCursorAnnotationsAt MapCursorNext": [
+      ["cursor :@([[:space:]])", "cursor :@Anchor$1"],
+      ["(leaf|next|previous) :@([[:space:]])", "$1 :@Page$2"],
+      ["length\\(([a-zA-Z0-9_]+)\\\\slots\\)", "$1\\used"]
+    ],
+    "MapMarkOrder MapMarkScan MapMarkClose": [
+      ["(mark|beginMark|previous|tag) :@([[:space:]])", "$1 :@MapInk$2"]
+    ],
+    "MapMarkClose": [
+      ["MapKeys\\\\intern\\(state\\\\document, \"mark\"\\)", "MapNames.defaultKey\\get(state\\document)"],
+      ["MapTag\\\\createAt\\(", "MapLive.interval\\tag("],
+      ["beginBias := 1, endBias := 1, origin := 2, beginCursor := beginMark\\\\cursor, endCursor := mark\\\\cursor", "1, 1"]
+    ],
+    "MapMarkScan": [
+      ["MapTag\\\\remove\\(mark\\\\span, 2\\)", "MapLive.span\\remove(mark\\span)"]
+    ],
+    "final": [
+      ["throw: MapFailure\\((\".*\")\\)", "throw: MapFailure((cast: (@char) $1))"],
+      ["MapVector\\\\create\\(", "MixRows.new\\create("],
+      ["MapVector\\\\size\\(", "MixRows.list\\size("],
+      ["MapVector\\\\get\\(", "MixRows.at\\get("],
+      ["MapVector\\\\push\\(", "MixRows.entry\\push("],
+      ["MapVector\\\\insert\\(", "MixRows.slot\\insert("],
+      ["MapVector\\\\indexOf\\(", "MixRows.lookup\\indexOf("],
+      ["MapCursor\\\\check\\(", "MapCursorCheck\\check("],
+      ["MapCursor\\\\position\\(", "MapCursorPosition\\position("],
+      ["MapCursor\\\\annotationsAt\\(", "MapCursorAnnotationsAt\\annotationsAt("],
+      ["MapCursor\\\\create\\(", "MapLive.at\\cursor("],
+      ["MapCursor\\\\release\\(", "MapLive.drop\\release("],
+      ["MapCursor\\\\collectAt\\(", "MapLive.annotations\\collect("],
+      ["MapCursor\\\\next\\(", "MapCursorNext\\next("],
+      ["MapCursor\\\\samePosition\\(", "MapCursorSamePosition\\samePosition("],
+      ["MapTable\\\\create\\(", "MapIds.table\\create("],
+      ["MapTable\\\\putInt\\(", "MapIds.add\\putInt("],
+      ["MapTable\\\\getInt\\(", "MapIds.get\\getInt("],
+      ["MapSize\\\\sum\\(", "MapSizeSum\\sum("],
+      ["MapStorage\\\\moveAnchor\\(", "MapStorageMoveAnchor\\moveAnchor("],
+      ["MapStorage\\\\locate\\(", "MapStorageLocate\\locate("],
+      ["MapKeys\\\\intern\\(", "MapNames.key\\intern("],
+      ["MapTree\\\\insert\\(", "MapTreeInsert\\insert("],
+      ["MapTree\\\\itemAt\\(", "MapPages.location\\get("],
+      ["MapTree\\\\length\\(", "MapTreeLength\\length("],
+      ["MapTree\\\\begin\\(", "MapTreeBegin\\begin("],
+      ["MapTree\\\\commit\\(", "MapTreeCommit\\commit("],
+      ["MapSpan\\\\bounds\\(", "MapLive.bounds\\check("],
+      ["MapSpan\\\\create\\(", "MapLive.scope\\create("],
+      ["\\(merge\\(@([a-zA-Z0-9_]+),? \\(\\)\\)\\)", "MixRows.model\\make(@(MapTypes\\$1))"]
+    ]
+  }
+}

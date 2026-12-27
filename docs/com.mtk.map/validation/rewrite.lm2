@@ -1,0 +1,65 @@
+include: "<regex.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Host-side text binding. A replacement owns its input and returns an
+# owned string. The only substitutions in the template are $0, $1 and $2.
+HostRewrite:
+    rule:
+        source :@char
+        pattern :@char
+        replacement :@char
+        return: @char
+        apply:
+            rx :c.regex_t sys.c\zero(c.regex_t)
+            if: c.regcomp(@rx pattern c.REG_EXTENDED | c.REG_NEWLINE) != 0
+                HostInput.problem\fail(pattern)
+            matches :@c.regmatch_t (cast: (@c.regmatch_t) c.calloc(3U sizeof(c.regmatch_t)))
+            size :size_t 0U
+            result :@char 0
+            out :@c.FILE c.open_memstream(@result @size)
+            if: out = 0
+                HostInput.problem\fail("Cannot open a memory stream")
+            text :@char source
+            flags :int 0
+            while: 1
+                rc :int c.regexec(@rx text 3U matches flags)
+                none :int c.REG_NOMATCH
+                if: rc = none
+                    break
+                if: rc != 0 || matches\rm_eo <= matches\rm_so
+                    HostInput.problem\fail(pattern)
+                c.fwrite(text 1U matches\rm_so out)
+                i :int 0
+                while: replacement[i] != 0
+                    if: replacement[i] = '$' && replacement[i + 1] >= '0' && replacement[i + 1] <= '2'
+                        i += 1
+                        k :int replacement[i] - '0'
+                        piece :@c.regmatch_t matches + k
+                        if: piece\rm_so >= 0
+                            c.fwrite(text + piece\rm_so 1U piece\rm_eo - piece\rm_so out)
+                    else:
+                        c.fputc(replacement[i] out)
+                    i += 1
+                flags := c.REG_NOTBOL
+                last :int matches\rm_eo - 1
+                if: text[last] = '\n'
+                    flags := 0
+                text := text + matches\rm_eo
+            c.regfree(@rx)
+            c.free(matches)
+            c.fputs(text out)
+            if: c.ferror(out) || c.fclose(out) != 0
+                HostInput.problem\fail("Cannot write generated text")
+            c.free(source)
+            return: result
+    single:
+        source :@char
+        key :@char
+        return: @char
+        find:
+            start :@char c.strstr(source key)
+            if: start = 0 || c.strstr(start + c.strlen(key) key) != 0
+                HostInput.problem\fail(key)
+            return: start

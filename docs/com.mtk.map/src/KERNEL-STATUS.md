@@ -38,7 +38,7 @@ sh "$N/check_snapshot.sh" "$TOOL"
 
 [Страница](native/pages.lm2) хранит `anchors :[]@ []`. Убраны `MapLinks`
 и подстановки для длины и чтения привязки в [bind.awk](native/bind.awk).
-[bind_marks.py](native/bind_marks.py) больше не вырезает подготовку длины
+[bind_marks.lm2](native/bind_marks.lm2) больше не вырезает подготовку длины
 строк и не подменяет подсчёт привязок. В [подготовке разреза](bunch_metadata.lmx)
 уже стоит `length(page\anchors)`. Резерв и изменение длины при добавлении
 и удалении одной привязки по-прежнему нужны.
@@ -174,12 +174,12 @@ sh "$N/check_marks.sh" "$TOOL"
 Commander сначала присваивает указатель локальной переменной
 `code :@char State\line`, затем записывает конец строки через `code[24] := 0`.
 
-[Опись методов](../validation/kernel_status.py) теперь пропускает повторяющиеся
+[Опись методов](../validation/kernel_status.lm2) теперь пропускает повторяющиеся
 пары строк о полном обходе графа перед сообщением об ошибке. Для проверки
 перевода каждого метода без запуска искусственного вызова используйте
 
 ```sh
-python3 -B docs/com.mtk.map/validation/kernel_status.py "$TOOL" --match 'Map(SnapshotExport|RestoreAnchors|CutCapture|CutExport|MarkOpen|MarkClose|MarkScan)'
+sh docs/com.mtk.map/validation/kernel_status.sh "$TOOL" --match 'Map(SnapshotExport|RestoreAnchors|CutCapture|CutExport|MarkOpen|MarkClose|MarkScan)'
 ```
 
 ## Результаты на Tool 220 · 26 декабря
@@ -189,7 +189,7 @@ python3 -B docs/com.mtk.map/validation/kernel_status.py "$TOOL" --match 'Map(Sna
 [Проверка](../validation/native/check_forms.sh) читает все 18 исходников в порядке
 загрузки библиотеки, собирает и запускает [тест](../validation/native/mix_forms.lm2).
 На Linux x86-64 с TinyCC и GCC тесты напрямую вызывают 26 методов. Полный граф теперь
-проходит чтение вместе с `io.lmx`. Опись `kernel_status.py` находит 404 метода.
+проходит чтение вместе с `io.lmx`. Опись `kernel_status.lm2` находит 404 метода.
 Ниже сохранена первая опись на Tool 218, чтобы можно было сравнить отказы.
 
 ### Снимок и граница двух документов
@@ -262,7 +262,7 @@ python3 -B docs/com.mtk.map/validation/kernel_status.py "$TOOL" --match 'Map(Sna
 строки плана только для допустимого интервала. При пересечении границы
 тест проверяет, что поле стороны осталось нетронутым.
 
-При одиночном переводе через [kernel_status.py](../validation/kernel_status.py)
+При одиночном переводе через [kernel_status.lm2](../validation/kernel_status.lm2)
 на 220 `MapSnapshotValidate` проходит сравнение `snapshot\format` с 2
 и останавливается на `MapTable\create`. У `MapSnapshotExport` первый
 отказ на `length`, у `MapSaveScope`, `MapRestoreScopes` и `MapRestoreAnchors`
@@ -384,7 +384,7 @@ TinyCC и GCC собрали и исполнили [программу](../valid
 ```sh
 F=docs/com.mtk.map
 CC=tcc sh "$F/validation/native/check_forms.sh" "$TOOL"
-python3 "$F/validation/kernel_status.py" "$TOOL" --without-io --match 'MapNumberHash|MapLongIndexOf|MapLongRemove|MapBytesHash|MapWorld(Register|Bind|Address|Child)|MapAnchorAt|MapAnchors(Split|Inserted|Erased)|MapValueSame'
+sh "$F/validation/kernel_status.sh" "$TOOL" --without-io --match 'MapNumberHash|MapLongIndexOf|MapLongRemove|MapBytesHash|MapWorld(Register|Bind|Address|Child)|MapAnchorAt|MapAnchors(Split|Inserted|Erased)|MapValueSame'
 ```
 
 Из 13 выбранных вызовов пять дали определения C. Остальные восемь дали код
@@ -468,14 +468,18 @@ MapFactoryAdd с параллельной нагрузкой завершилс�
 | transfer | 7 | 0/0/7 | 0 | start, операция \|\| |
 | **Всего** | **392** | **25/10/357** | **7** | |
 
-[Скрипт](../validation/kernel_status.py) собирает один граф из исходных
+[Скрипт](../validation/kernel_status.lm2) собирает один граф из исходных
 текстов, по очереди делает достижимым каждое тело, перехватывает MapFailure.
 Каждая проба получает чистый каталог. Результат C требует определения группы
 в продукте. Проверка `--without-io` нужна для локализации общей ошибки.
+[Команда запуска](../validation/kernel_status.sh) собирает проверку на L2
+из корня проекта в Linux. Фильтр `--match` использует GNU grep с ключом
+`-P` по одному полному имени на строку. По умолчанию запускается один Tool.
+При `--jobs N` порядок результатов остаётся порядком исходных модулей.
 
 ```sh
-python3 docs/com.mtk.map/validation/kernel_status.py /path/to/lmx --jobs 2
-python3 docs/com.mtk.map/validation/kernel_status.py /path/to/lmx --without-io --match 'MapIntegerRecord|MapVectorOffset|MapSizeSum|MapTextPrefix|MapVectorSize|MapVectorClear|MapVectorReserve|MapVectorCapacity|MapLinkPrefix|MapBytesFoldAscii'
+sh docs/com.mtk.map/validation/kernel_status.sh /path/to/lmx --jobs 2
+sh docs/com.mtk.map/validation/kernel_status.sh /path/to/lmx --without-io --match 'MapIntegerRecord|MapVectorOffset|MapSizeSum|MapTextPrefix|MapVectorSize|MapVectorClear|MapVectorReserve|MapVectorCapacity|MapLinkPrefix|MapBytesFoldAscii'
 ```
 
 ## Что передать разработчикам ядра

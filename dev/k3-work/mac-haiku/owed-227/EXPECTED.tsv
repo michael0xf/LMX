@@ -47,8 +47,8 @@ L_method_unknown_c2	record
 L_method_unknown_c3	stop
 M_link_book	5
 M_link_c1	refusal
-M_link_c2	0
-M_link_c3	1
+M_link_c2	refusal
+M_link_c3	refusal
 M_link_s1	6
 M_link_s2	6
 M_link_s3	6

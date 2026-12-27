@@ -23,8 +23,8 @@ OVERRIDES = {
     'J_occurrence_c3': ('record', 'the book says an unresolved word is not a reference (7.1, lines 909-912), but not what its use does'),
     'L_method_unknown_c2': ('record', 'the book does not say what a DATA name without a TYPE does (5.5); the program returns 7 whatever arg is'),
     'M_link_c1': ('refusal', 'a link to a block of declarations only has no value: x + 1 is refused in words, as the bare Box + 1 is (mac-opus, 27 December 2026)'),
-    'M_link_c2': ('0', 'any reading gives the same answer: the operand is nonzero, a nonzero address or a nonzero value, and the logical not of a nonzero value is 0 (6.1, the prefix row at line 555)'),
-    'M_link_c3': ('1', 'any reading gives the same answer: the tested operand is nonzero, a nonzero address or a nonzero value, so the conditional (6.1, line 563) selects its first branch, 1'),
+    'M_link_c2': ('refusal', 'section 67: an operator over x answers as over the bare Box, and !Box is refused, so !x is refused in words (mac-opus, 27 December 2026); the interpreter answers 0 for it now, a change examples makes'),
+    'M_link_c3': ('refusal', 'section 67: an operator over x answers as over the bare Box, and Box ? 1 : 2 is refused, so x ? 1 : 2 is refused in words (mac-opus, 27 December 2026); the interpreter answers 1 for it now, a change examples makes'),
 }
 
 # mac-opus (27 December 2026): with a target that has a value, S: 2 + 3, the three forms answer alike; S as an operand is 5 (6.2.1, line 667)

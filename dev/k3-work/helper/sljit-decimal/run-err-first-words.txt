@@ -1,0 +1,1 @@
+a form is not written yet: a local of this TYPE a :decimal in SljitDecimal\check\run

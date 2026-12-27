@@ -1,0 +1,3 @@
+SLJIT-TIME translated in 407 ms
+SLJIT-TIME machine code in 0 ms
+SLJIT-NOCODE 15

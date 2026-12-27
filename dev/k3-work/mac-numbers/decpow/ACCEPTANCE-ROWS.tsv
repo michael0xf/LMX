@@ -1,0 +1,3 @@
+decimal_fraction_power	decimal_fraction_power.lm2	DecimalFraction\run	0	packages: number; a decimal raised to a fraction is a decimal
+decimal_fraction_power_interpreted	decimal_fraction_power_interpreted.lm2	-	0	packages: number; the same interpreted
+decimal_double_power	decimal_double_power.lm2	DecimalDoublePower\run	refused:15 a power of a decimal with a fractional exponent	packages: number; a double exponent on a decimal is refused

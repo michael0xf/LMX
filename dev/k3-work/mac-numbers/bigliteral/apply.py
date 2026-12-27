@@ -66,6 +66,21 @@ edit("walk.lm2", [(
                 if: left_side = 4 && Walk\\state_slot_to_int\\bigint_literal(state operands + 1U) != 0
 ''', 1)])
 
+# the program that asked for the refusal of a huge literal where `bigint` is written nowhere: the literal IS a bigint (:666), so what is refused now is the library that is not in the build
+table = tree / "tools/lmx_dev/acceptance_cases.tsv"
+if table.exists():
+    old = b"refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\\run"
+    new = b"refused:11 the library of this method is not among the components of the build (packages: number): number.bigint"
+    data = table.read_bytes()
+    assert data.count(old) == 1
+    table.write_bytes(data.replace(old, new))
+program = tree / "lmx-dev/kernel-3/programs/big_numeral_without_place.lm2"
+if program.exists():
+    data = program.read_bytes()
+    words = b"# a whole number past 2^64 with no bigint anywhere: refused by its own words"
+    assert data.count(words) == 1
+    program.write_bytes(data.replace(words, b"# a whole number past 2^64 is a bigint (LMX_semantics :666): with no number package in the build it is refused for the library"))
+
 if (here / "ACCEPTANCE-ROWS.tsv").exists():
     shutil.copytree(here / "tests", tree / "lmx-dev/kernel-3/tests", dirs_exist_ok=True)
     table = tree / "tools/lmx_dev/acceptance_cases.tsv"

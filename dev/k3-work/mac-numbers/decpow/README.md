@@ -1,0 +1,9 @@
+# `decimal ** fraction`: a decimal raised to a decimal (plan item 12; the design left it out of the first slice)
+
+`apply.py TREE` over `realsigns` (release 225): `lmx_decquad.c`, `number.lm2`, `operations.lm2`, `walk.lm2`, `interpreter_numbers.lm2`.
+
+- The power is the library's own `decNumberPower` in the context of decimal128 (34 digits): the two numbers go `decQuad` → `decNumber`, the result back. The exponent is an expression of TYPE `decimal`, or a fraction written there (read from its spelling, as any number beside a decimal). `**` and `**=`, both roads. A negative number to a fraction is NaN (it equals nothing), as C's `pow`; decNumberPower is within one unit of the last place.
+- A whole number written as the exponent keeps the old meaning (the product of n factors, design §4). A `double` or `float` exponent on a decimal stays refused: the conversion table has no route from double to decimal.
+- The glue: `decNumber.c`, `decimal64.c` and `decimal128.c` now stand in one unit with `decQuad.c`. The names that both hold are renamed around the include (`decFinalize`, `decNaNs`, `decBiStr`, `multies`, `bcdnum`), the macros that clash are undefined first (TinyCC stops on them), and the two tables that the decimal formats want under their own names are made again. No line of the library is touched.
+- Rows: `decimal_fraction_power`, `decimal_fraction_power_interpreted`, `decimal_double_power` (`packages: number`). √2 by `** 0.5` is `1.414213562373095048801688724209698`, as Python's decimal at 34 digits, under clang and TinyCC.
+- NOT in it (found here, older than this): the interpreter does not compare or compute a `decimal` with a fraction WRITTEN with more digits than a machine value holds (`y < 1.414213562373095048801688724209697` says "no row of the conversion table for these TYPEs: decimal" on release 225 too); the translator does. A declared place takes such a number.

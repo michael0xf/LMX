@@ -1,0 +1,8 @@
+DecimalDoublePower:
+    return: int
+    run:
+        x :decimal 4
+        e :double 0.5
+        y :decimal 0
+        y := x ** e
+        return: 0

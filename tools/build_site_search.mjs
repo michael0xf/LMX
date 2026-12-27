@@ -170,8 +170,10 @@ async function writeChanged(path, content, written) {
   await writeFile(temporary, content); await rename(temporary, path); written.push(path);
 }
 
-export async function buildIndex({root, output, paths, exclusions = [], controls = CONTROLS, inventoryDirectories = ['html', 'docs/core_catalog/bindings'], producers = PRODUCERS, buckets = 256}) {
-  root = resolve(root); output = resolve(output);
+// A staged site can contain generated documents but omit the checkout's build tools.
+export async function buildIndex({root, controlRoot = root, output, paths, exclusions = [], controls = CONTROLS,
+  inventoryDirectories = ['html', 'docs/core_catalog/bindings'], producers = PRODUCERS, buckets = 256}) {
+  root = resolve(root); controlRoot = resolve(controlRoot); output = resolve(output);
   if (!Number.isInteger(buckets) || buckets < 1 || buckets > 256) throw new Error('Invalid search bucket count');
   checkReaderPaths(paths);
   const written = [], shards = [], routing = Object.create(null), inputs = [], languages = {}, kinds = {};
@@ -179,7 +181,7 @@ export async function buildIndex({root, output, paths, exclusions = [], controls
   try { previous = JSON.parse(await readFile(join(output, 'manifest.json'), 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const controlInputs = [];
   for (const path of [...new Set([...controls, ...producers])].sort()) {
-    const bytes = await readFile(join(root, path)); controlInputs.push({path, bytes: bytes.length, sha256: digest(bytes)});
+    const bytes = await readFile(join(controlRoot, path)); controlInputs.push({path, bytes: bytes.length, sha256: digest(bytes)});
   }
   const producerHash = digest(json(controlInputs.filter(input => producers.includes(input.path))));
   const partitions = Array.from({length: buckets}, () => []);
@@ -258,8 +260,8 @@ export async function buildIndex({root, output, paths, exclusions = [], controls
     inputs_sha256: manifest.inputs_sha256, written: written.map(path => relative(root, path)), removed};
 }
 
-export async function checkIndex({root, output, paths}) {
-  root = resolve(root); output = resolve(output);
+export async function checkIndex({root, controlRoot = root, output, paths}) {
+  root = resolve(root); controlRoot = resolve(controlRoot); output = resolve(output);
   const bytes = await readFile(join(output, 'manifest.json'));
   const manifest = JSON.parse(bytes);
   if (manifest.format !== SEARCH_FORMAT || manifest.normalization !== NORMALIZATION) throw new Error('Unsupported search index version');
@@ -267,9 +269,11 @@ export async function checkIndex({root, output, paths}) {
   const changed = [];
   if (paths && JSON.stringify([...new Set(paths)].sort()) !== JSON.stringify(manifest.inputs.map(input => input.path)))
     changed.push('published text document inventory');
-  for (const entry of [...manifest.inputs, ...manifest.control_inputs]) {
-    try { if (digest(await readFile(join(root, entry.path))) !== entry.sha256) changed.push(entry.path); }
-    catch (error) { if (error.code === 'ENOENT') changed.push(entry.path); else throw error; }
+  for (const [base, entries] of [[root, manifest.inputs], [controlRoot, manifest.control_inputs]]) {
+    for (const entry of entries) {
+      try { if (digest(await readFile(join(base, entry.path))) !== entry.sha256) changed.push(entry.path); }
+      catch (error) { if (error.code === 'ENOENT') changed.push(entry.path); else throw error; }
+    }
   }
   const listing = await inventory(root, manifest.inventory.directories);
   if (listing.sha256 !== manifest.inventory.sha256) changed.push('publication file inventory');
@@ -285,9 +289,10 @@ async function main() {
   const args = process.argv.slice(2);
   const value = name => { const index = args.indexOf(name); return index < 0 ? null : args[index + 1]; };
   const root = resolve(value('--root') || '.'), output = resolve(value('--output') || join(root, 'html/search-index'));
+  const controlRoot = value('--control-root') || undefined;
   const inputs = value('--inputs') ? JSON.parse(await readFile(value('--inputs'), 'utf8')) : {};
-  const result = args.includes('--check') ? await checkIndex({root, output, paths: inputs.paths})
-    : await buildIndex({root, output, ...inputs});
+  const result = args.includes('--check') ? await checkIndex({root, controlRoot, output, paths: inputs.paths})
+    : await buildIndex({root, output, ...inputs, controlRoot});
   const report = value('--report'); if (report) { await mkdir(dirname(report), {recursive: true}); await writeFile(report, json(result)); }
   console.log(JSON.stringify(result));
 }

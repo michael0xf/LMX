@@ -1,0 +1,144 @@
+[
+  {
+    "ru": "Сеть, передача данных и защита соединения",
+    "en": "Networks, data transfer and connection security",
+    "items": {
+      "net": {"ru": "Скачать файл, передать пакет, открыть соединение", "en": "Download a file, send a packet or open a connection", "topic": "sockets", "reading_ru": "Чем отличаются TCP и UDP", "reading_en": "TCP and UDP compared"},
+      "net-http": {"ru": "Разобрать запрос HTTP по частям", "en": "Parse an HTTP request as it arrives", "topic": "http", "reading_ru": "Запрос и ответ", "reading_en": "Requests and responses"},
+      "net-dns": {"ru": "Узнать адрес по имени компьютера", "en": "Look up a host by name with DNS", "topic": "names-addresses", "reading_ru": "Кто отвечает на вопросы DNS", "reading_en": "Who answers a DNS query?"},
+      "net-discovery": {"ru": "Найти службы в местной сети", "en": "Discover services on the local network", "topic": "names-addresses", "reading_ru": "Как mDNS находит соседей", "reading_en": "Finding neighbours with mDNS"},
+      "net-event": {"ru": "Дождаться данных сразу от нескольких соединений", "en": "Wait for data on several connections", "topic": "events-async", "reading_ru": "Цикл событий", "reading_en": "The event loop"},
+      "net-ssh": {"ru": "Открыть сеанс SSH", "en": "Open an SSH session", "topic": "ssh-files", "reading_ru": "Как клиент узнаёт сервер", "reading_en": "How the client recognises the server"},
+      "net-tls": {"ru": "Установить защищённое соединение TLS", "en": "Establish a TLS connection", "topic": "ssh-files", "reading_ru": "Зачем проверять имя узла", "reading_en": "Why hostnames matter"},
+      "crypto-certificate": {"ru": "Прочитать и проверить сертификат", "en": "Read and verify a certificate", "topic": "public-key", "reading_ru": "Что подтверждает подпись", "reading_en": "What a signature proves"},
+      "crypto": {"ru": "Зашифровать сообщение или проверить подпись", "en": "Encrypt a message or verify a signature", "topic": "encryption", "reading_ru": "Какие данные видны снаружи", "reading_en": "What stays in plain sight?"},
+      "hash": {"ru": "Вычислить хеш блока данных", "en": "Hash a block of data", "topic": "maps-hashes", "reading_ru": "Как хеш ускоряет поиск", "reading_en": "How a hash speeds up lookup"},
+      "net-mqtt": {"ru": "Подписаться на сообщения по теме в MQTT", "en": "Subscribe to an MQTT topic", "topic": "mqtt", "reading_ru": "Кому достанется последнее сообщение", "reading_en": "Who gets the last message?"},
+      "net-can": {"ru": "Передать сообщение по шине CAN", "en": "Send a message over the CAN bus", "topic": "fieldbus", "reading_ru": "Кто первым займёт шину", "reading_en": "Who gets the bus first?"},
+      "net-modbus": {"ru": "Прочитать регистр прибора по Modbus", "en": "Read a device register over Modbus", "topic": "fieldbus", "reading_ru": "О чём договорились приборы", "reading_en": "How devices interpret bytes"},
+      "code-channel": {"ru": "Исправить ошибки при передаче данных", "en": "Correct transmission errors", "topic": "modems", "reading_ru": "Как передать биты сквозь шум", "reading_en": "Sending bits through noise"}
+    }
+  },
+  {
+    "ru": "Файлы, архивы и базы данных",
+    "en": "Files, archives and databases",
+    "items": {
+      "fs": {"ru": "Прочитать каталог или открыть файл во флеш-памяти", "en": "List a directory or open a file on flash storage", "topic": "files-paths", "reading_ru": "Куда попадают данные после записи", "reading_en": "Where the bytes go after a write"},
+      "os-path": {"ru": "Собрать путь из частей, найти каталог программы", "en": "Join paths or locate the program directory", "topic": "files-paths", "reading_ru": "Где начинается расширение файла", "reading_en": "Where a file extension begins"},
+      "archive": {"ru": "Сжать блок данных, упаковать или распаковать файлы", "en": "Compress a block of data or pack and unpack files", "topic": "archives", "reading_ru": "Что лежит в архиве", "reading_en": "Inside an archive"},
+      "db": {"ru": "Найти запись по ключу", "en": "Look up a record by key", "topic": "maps-hashes", "reading_ru": "Когда два ключа равны", "reading_en": "When two keys are equal"},
+      "db-client": {"ru": "Читать из трёх разных баз в одном цикле", "en": "Read three different databases with the same loop", "topic": "sql", "reading_ru": "Как читать результат по строкам", "reading_en": "Reading results one row at a time"},
+      "db-sql": {"ru": "Выполнить запрос SQL", "en": "Run an SQL query", "topic": "sql", "reading_ru": "Зачем нужны транзакции", "reading_en": "Why transactions matter"},
+      "db-sql-vector": {"ru": "Найти ближайшие векторы в SQLite", "en": "Find the nearest vectors in SQLite", "topic": "embeddings", "reading_ru": "Как измерить сходство", "reading_en": "Measuring similarity"},
+      "db-redis": {"ru": "Прочитать значение из Redis", "en": "Retrieve a value from Redis", "topic": "key-value", "reading_ru": "Два запроса до первого ответа", "reading_en": "Two requests before the first reply"},
+      "db-document": {"ru": "Выбрать документы из коллекции MongoDB", "en": "Select documents from a MongoDB collection", "topic": "document-database", "reading_ru": "Вложить запись или дать ссылку", "reading_en": "Embed a record or link to it?"},
+      "db-flash": {"ru": "Записать показания во флеш-память", "en": "Record readings in flash memory", "topic": "key-value", "reading_ru": "Что стоит хранить вместе", "reading_en": "What to store together"},
+      "document-config": {"ru": "Прочитать настройки из YAML, TOML или INI", "en": "Read settings from YAML, TOML or INI", "topic": "configuration", "reading_ru": "Как выбирается значение настройки", "reading_en": "Which setting wins?"},
+      "document-json": {"ru": "Разобрать документ JSON", "en": "Parse a JSON document", "topic": "json", "reading_ru": "Чем ноль отличается от null", "reading_en": "Zero, null and missing fields"},
+      "document-bson": {"ru": "Прочитать поля двоичного документа BSON", "en": "Read the fields of a binary BSON document", "topic": "binary-messages", "reading_ru": "Где записаны типы полей", "reading_en": "Where field types live"},
+      "document-binary": {"ru": "Упаковать данные в MessagePack, CBOR или Protocol Buffers", "en": "Pack data into MessagePack, CBOR or Protocol Buffers", "topic": "binary-messages", "reading_ru": "Как передать запись в байтах", "reading_en": "Turning a record into bytes"}
+    }
+  },
+  {
+    "ru": "Текст, веб-страницы, таблицы и печать",
+    "en": "Text, web pages, spreadsheets and printing",
+    "items": {
+      "text": {"ru": "Преобразовать число в строку, разобрать текст", "en": "Format a number or parse text", "topic": "unicode-text", "reading_ru": "Пять байтов для четырёх букв", "reading_en": "Five bytes for four letters"},
+      "text-unicode": {"ru": "Найти границы слов и точки разрыва строки", "en": "Find word and line breaks in Unicode text", "topic": "unicode-text", "reading_ru": "Что считать одним символом", "reading_en": "What counts as one character?"},
+      "text-search": {"ru": "Построить указатель для поиска в длинном тексте", "en": "Index a long text for fast searches", "topic": "unicode-text", "reading_ru": "Две записи одной буквы", "reading_en": "Two ways to write one letter"},
+      "text-regex": {"ru": "Найти совпадения по регулярному выражению", "en": "Match a regular expression", "topic": "patterns-parsing", "reading_ru": "Как устроен образец для поиска", "reading_en": "The anatomy of a pattern"},
+      "text-font": {"ru": "Получить очертания букв из файла шрифта", "en": "Read glyph outlines from a font file", "topic": "fonts", "reading_ru": "Чем буква отличается от глифа", "reading_en": "Letters and glyphs"},
+      "document-markup": {"ru": "Разобрать разметку Markdown, HTML или XML", "en": "Parse Markdown, HTML or XML markup", "topic": "markdown", "reading_ru": "Как Markdown обозначает структуру", "reading_en": "How Markdown marks structure"},
+      "document-html": {"ru": "Прочитать веб-страницу как документ HTML", "en": "Read a web page as an HTML document", "topic": "html-dom", "reading_ru": "Что сообщают теги", "reading_en": "What the tags tell us"},
+      "document-dom": {"ru": "Пройти по дереву элементов страницы", "en": "Walk the page’s document tree", "topic": "html-dom", "reading_ru": "Где происходит событие", "reading_en": "Where an event takes place"},
+      "document-css": {"ru": "Подобрать стили CSS для элемента", "en": "Match CSS styles to an element", "topic": "html-dom", "reading_ru": "От разметки к расположению на экране", "reading_en": "From markup to layout"},
+      "document-xml": {"ru": "Прочитать или записать XML", "en": "Read or write XML", "topic": "xml", "reading_ru": "Дерево или поток событий", "reading_en": "A tree or a stream of events?"},
+      "document-schema": {"ru": "Проверить документ по схеме", "en": "Validate a document against a schema", "topic": "xml", "reading_ru": "Чего не проверяет синтаксис", "reading_en": "What syntax alone cannot check"},
+      "document-xpath": {"ru": "Выбрать узлы по выражению XPath", "en": "Select nodes with XPath", "topic": "xml", "reading_ru": "Как найти ветвь в дереве", "reading_en": "Finding a branch in the tree"},
+      "document-sheet": {"ru": "Прочитать строки листа XLS или XLSX", "en": "Read rows from an XLS or XLSX worksheet", "topic": "spreadsheets", "reading_ru": "От каких ячеек зависит формула", "reading_en": "Which cells feed a formula?"},
+      "document-pdf": {"ru": "Создать отчёт или прочитать объекты PDF", "en": "Create a report or read PDF objects", "topic": "pdf-print", "reading_ru": "Где на странице начинается текст", "reading_en": "Text position and reading order"}
+    }
+  },
+  {
+    "ru": "Числа, матрицы, обработка сигналов и нейронные сети",
+    "en": "Numbers, matrices, signal processing and neural networks",
+    "items": {
+      "number-bigint": {"ru": "Посчитать факториал, который не помещается в машинное слово", "en": "Compute a factorial larger than a machine word", "topic": "big-integers", "reading_ru": "Где хранятся лишние разряды", "reading_en": "Making room for more digits"},
+      "number-decimal": {"ru": "Вести расчёты в десятичной системе", "en": "Calculate in decimal", "topic": "floating-point", "reading_ru": "Сложение десятичных дробей", "reading_en": "Adding decimal fractions"},
+      "number-fixed": {"ru": "Считать с фиксированной точкой", "en": "Use fixed-point arithmetic", "topic": "floating-point", "reading_ru": "Как выбрать шаг", "reading_en": "Choosing a step size"},
+      "number-float": {"ru": "Преобразовать числа с плавающей точкой", "en": "Convert floating-point numbers", "topic": "floating-point", "reading_ru": "Как записать 1,5 в binary16", "reading_en": "Writing 1.5 in binary16"},
+      "number-real": {"ru": "Выбрать точность вещественных вычислений", "en": "Choose the precision of real numbers", "topic": "floating-point", "reading_ru": "Когда округление меняет результат", "reading_en": "When rounding changes the result"},
+      "math": {"ru": "Извлечь корень или вычислить синус", "en": "Take a square root or calculate a sine", "topic": "elementary-functions", "reading_ru": "От угла к координатам", "reading_en": "From an angle to coordinates"},
+      "math-linear": {"ru": "Повернуть вектор, перемножить матрицы", "en": "Rotate a vector or multiply matrices", "topic": "vectors-transforms", "reading_ru": "Как матрица меняет координаты", "reading_en": "How a matrix transforms coordinates"},
+      "math-fit": {"ru": "Подобрать кривую по измерениям", "en": "Fit a curve to measurements", "topic": "optimization", "reading_ru": "Чем измерить ошибку", "reading_en": "Measuring the error"},
+      "math-spline": {"ru": "Провести плавную кривую по опорным точкам", "en": "Draw a smooth curve using control points", "topic": "splines", "reading_ru": "Как состыковать части кривой", "reading_en": "Joining curve segments"},
+      "math-filter": {"ru": "Уточнить оценку по показаниям датчика", "en": "Refine an estimate from sensor readings", "topic": "sensor-fusion", "reading_ru": "Как измерение поправляет прогноз", "reading_en": "How a reading corrects a prediction"},
+      "math-integrate": {"ru": "Найти площадь под кривой или интеграл по области", "en": "Find the area under a curve or integrate over a region", "topic": "integration", "reading_ru": "Что даёт одна трапеция", "reading_en": "What one trapezoid tells us"},
+      "math-ode": {"ru": "Решить систему дифференциальных уравнений", "en": "Solve a system of differential equations", "topic": "differential-equations", "reading_ru": "Зачем менять величину шага", "reading_en": "Why change the step size?"},
+      "math-optimize": {"ru": "Найти минимум функции", "en": "Minimise a function", "topic": "optimization", "reading_ru": "Почему поиск остановился", "reading_en": "Why the search stopped"},
+      "math-transform": {"ru": "Разложить сигнал по частотам или по вейвлетам", "en": "Decompose a signal into frequencies or wavelets", "topic": "fourier", "reading_ru": "От номера к частоте", "reading_en": "From an index to a frequency"},
+      "random": {"ru": "Получить случайные числа или последовательность Соболя", "en": "Generate random numbers or a Sobol sequence", "topic": "random-sampling", "reading_ru": "Откуда берётся следующее число", "reading_en": "Where the next number comes from"},
+      "tensor": {"ru": "Выполнить операции над многомерными массивами", "en": "Work with multidimensional arrays", "topic": "neural-networks", "reading_ru": "Тензоры и слои", "reading_en": "Tensors and layers"},
+      "ml": {"ru": "Обучить небольшую нейронную сеть или получить прогноз", "en": "Train a small neural network or make a prediction", "topic": "neural-networks", "reading_ru": "Как сеть учится на ошибках", "reading_en": "How a network learns from errors"},
+      "ml-embedding": {"ru": "Представить слова векторами", "en": "Represent words as vectors", "topic": "embeddings", "reading_ru": "Как у слова появляются координаты", "reading_en": "How a word gets coordinates"},
+      "ml-nnabla": {"ru": "Выполнить расчёт по готовой модели NNabla", "en": "Run a trained NNabla model", "topic": "neural-networks", "reading_ru": "От входных данных к прогнозу", "reading_en": "From inputs to predictions"}
+    }
+  },
+  {
+    "ru": "Карты, измерения, научные данные и орбиты",
+    "en": "Maps, measurements, scientific data and orbits",
+    "items": {
+      "geo": {"ru": "Вычислить расстояние на Земле или найти объект на карте", "en": "Measure a distance on Earth or find an object on a map", "topic": "geodesy", "reading_ru": "Сколько километров в одном градусе", "reading_en": "How long is one degree?"},
+      "geo-collision": {"ru": "Проверить, пересекаются ли две фигуры", "en": "Test two shapes for intersection", "topic": "spatial-index", "reading_ru": "Как сузить круг поиска", "reading_en": "Narrowing the search"},
+      "geo-tessellation": {"ru": "Разбить многоугольник на треугольники", "en": "Split a polygon into triangles", "topic": "collisions", "reading_ru": "Зачем делить контур на части", "reading_en": "Why split an outline into parts?"},
+      "document-map": {"ru": "Прочитать карту из редактора Tiled", "en": "Read a map from the Tiled editor", "topic": "tilemaps", "reading_ru": "Как собрать мир из клеток", "reading_en": "Building a world from tiles"},
+      "sensor": {"ru": "Объединить показания гироскопа и акселерометра", "en": "Combine gyroscope and accelerometer readings", "topic": "sensor-fusion", "reading_ru": "Как согласовать разные измерения", "reading_en": "Combining different measurements"},
+      "control": {"ru": "Отрегулировать систему по отклонению от заданного значения", "en": "Adjust a system to track a target value", "topic": "feedback-control", "reading_ru": "Зачем регулятору обратная связь", "reading_en": "Why a controller needs feedback"},
+      "document-matrix": {"ru": "Прочитать матрицу из файла MAT", "en": "Read a matrix from a MAT file", "topic": "scientific-arrays", "reading_ru": "О чём говорят размеры массива", "reading_en": "What array dimensions tell us"},
+      "document-hdf5": {"ru": "Открыть набор данных в иерархии HDF5", "en": "Open a dataset in an HDF5 hierarchy", "topic": "scientific-arrays", "reading_ru": "Данные и их описание", "reading_en": "Data and metadata"},
+      "document-table": {"ru": "Выбрать строки и столбцы таблицы HDF5", "en": "Select rows and columns of an HDF5 table", "topic": "scientific-arrays", "reading_ru": "Зачем делить массив на блоки", "reading_en": "Why split an array into chunks?"},
+      "image-hdf5": {"ru": "Извлечь изображение и палитру из HDF5", "en": "Extract an image and its palette from HDF5", "topic": "pixels", "reading_ru": "Как записать цвет пикселя", "reading_en": "Representing a pixel’s colour"},
+      "document-netcdf": {"ru": "Прочитать срез многомерного массива из netCDF", "en": "Read a slice of a multidimensional array from netCDF", "topic": "scientific-arrays", "reading_ru": "Как найти нужный слой", "reading_en": "Locating a layer"},
+      "astro": {"ru": "Пересчитать время и координаты для места наблюдения", "en": "Convert time and coordinates for an observing site", "topic": "astronomy", "reading_ru": "Одно мгновение на разных шкалах времени", "reading_en": "One instant on different time scales"},
+      "orbit": {"ru": "Рассчитать положение спутника на орбите", "en": "Calculate a satellite’s orbital position", "topic": "astronomy", "reading_ru": "Как модель описывает движение спутника", "reading_en": "Modelling satellite motion"}
+    }
+  },
+  {
+    "ru": "Изображения, графика, звук и видео",
+    "en": "Images, graphics, audio and video",
+    "items": {
+      "image": {"ru": "Прочитать, нарисовать или сохранить изображение", "en": "Read, draw or save an image", "topic": "pixels", "reading_ru": "Сколько места занимает картинка", "reading_en": "How much space does an image need?"},
+      "image-code": {"ru": "Создать QR-код и прочитать его с фотографии", "en": "Generate a QR code or read one from a photo", "topic": "barcodes", "reading_ru": "Как выровнять повёрнутый код", "reading_en": "Straightening a tilted code"},
+      "image-barcode": {"ru": "Прочитать метку Data Matrix", "en": "Read a Data Matrix code", "topic": "barcodes", "reading_ru": "Как клетки превращаются в сообщение", "reading_en": "Turning cells into a message"},
+      "image-capture": {"ru": "Получить кадр с камеры", "en": "Capture a camera frame", "topic": "video-frames", "reading_ru": "Сколько длится кадр", "reading_en": "How long is a frame?"},
+      "image-svg": {"ru": "Разобрать контуры векторного рисунка SVG", "en": "Parse paths in an SVG drawing", "topic": "raster-vector", "reading_ru": "Какая часть пикселя закрашена", "reading_en": "How much of a pixel is covered?"},
+      "image-tiff": {"ru": "Открыть многостраничный файл TIFF", "en": "Open a multipage TIFF file", "topic": "compression", "reading_ru": "Сжатие с потерями и без", "reading_en": "Lossy and lossless compression"},
+      "image-sprite": {"ru": "Загрузить спрайты и собрать их для отрисовки", "en": "Load sprites and batch them for drawing", "topic": "sprites", "reading_ru": "Зачем нужен атлас текстур", "reading_en": "Why use a texture atlas?"},
+      "image-scene": {"ru": "Прочитать трёхмерную сцену glTF или модель OBJ", "en": "Read a glTF scene or an OBJ model", "topic": "vectors-transforms", "reading_ru": "Как описать положение объекта", "reading_en": "Describing an object’s position"},
+      "image-gpu": {"ru": "Передать команды рисования графическому процессору", "en": "Send drawing commands to the GPU", "topic": "graphics-pipeline", "reading_ru": "Путь треугольника на экран", "reading_en": "How a triangle reaches the screen"},
+      "audio": {"ru": "Прочитать запись, синтезировать звук или включить воспроизведение", "en": "Decode a recording, synthesise sound or play audio", "topic": "audio-formats", "reading_ru": "Кодеки и контейнеры", "reading_en": "Codecs and containers"},
+      "audio-dsp": {"ru": "Отфильтровать сигнал или изменить частоту дискретизации", "en": "Filter a signal or change its sample rate", "topic": "filters", "reading_ru": "Откуда берутся новые отсчёты", "reading_en": "Where new samples come from"},
+      "audio-modem": {"ru": "Передать данные через динамик и микрофон", "en": "Send data through a speaker and microphone", "topic": "modems", "reading_ru": "Как приёмник находит ритм", "reading_en": "How a receiver finds the rhythm"},
+      "video": {"ru": "Прочитать видеопоток или записать последовательность кадров", "en": "Read a video stream or encode a sequence of frames", "topic": "video-frames", "reading_ru": "Когда пора менять кадр", "reading_en": "When to show the next frame"}
+    }
+  },
+  {
+    "ru": "Окна, устройства, память и инструменты программиста",
+    "en": "Windows, devices, memory and programming tools",
+    "items": {
+      "ui": {"ru": "Создать панель управления или открыть диалог выбора файла", "en": "Build a control panel or open a file chooser", "topic": "gui", "reading_ru": "Как показать, что команда принята", "reading_en": "Acknowledging a command"},
+      "ui-window": {"ru": "Создать окно и изменить его размер", "en": "Create and resize a window", "topic": "gui", "reading_ru": "Как поделить окно между панелями", "reading_en": "Dividing a window between panels"},
+      "ui-terminal": {"ru": "Показать экран терминала или отредактировать команду", "en": "Display a terminal screen or edit a command line", "topic": "terminal", "reading_ru": "Что помнит экран", "reading_en": "What the screen remembers"},
+      "io": {"ru": "Прочитать поток данных или записать его в память", "en": "Read a data stream or write it to memory", "topic": "files-paths", "reading_ru": "Что происходит при записи", "reading_en": "What happens during a write"},
+      "io-device": {"ru": "Прочитать сообщение от устройства HID", "en": "Read a report from an HID device", "topic": "gui", "reading_ru": "Устройства ввода и события", "reading_en": "Input devices and events"},
+      "io-input": {"ru": "Обработать нажатие клавиши или движение мыши", "en": "Handle a keystroke or mouse movement", "topic": "events-async", "reading_ru": "Как событие находит обработчик", "reading_en": "How an event reaches its handler"},
+      "os": {"ru": "Узнать параметры операционной системы", "en": "Query the operating system", "topic": "portable-c", "reading_ru": "Перенос программы на другую систему", "reading_en": "Porting a program"},
+      "os-time": {"ru": "Измерить время выполнения программы", "en": "Time a program", "topic": "events-async", "reading_ru": "Как ограничить время ожидания", "reading_en": "Limiting the wait"},
+      "os-thread": {"ru": "Запустить поток и согласовать доступ к общим данным", "en": "Start a thread and coordinate access to shared data", "topic": "threads-locks", "reading_ru": "Как теряется одно прибавление", "reading_en": "How an increment gets lost"},
+      "os-memory": {"ru": "Выделить память и вернуть её после работы", "en": "Allocate and release memory", "topic": "memory", "reading_ru": "Почему свободного места не хватает", "reading_en": "When free space is not enough"},
+      "seq": {"ru": "Выбрать контейнер для последовательности данных", "en": "Choose a container for a sequence of values", "topic": "arrays-lists", "reading_ru": "Массив, список или очередь", "reading_en": "Array, list or queue?"},
+      "code-jit": {"ru": "Собрать машинный код во время работы программы", "en": "Generate machine code at run time", "topic": "jit-executables", "reading_ru": "Когда окупается компиляция", "reading_en": "When compilation pays off"},
+      "code-test": {"ru": "Сравнить результат с ожидаемым значением", "en": "Check a result against the expected value", "topic": "portable-c", "reading_ru": "Почему совпадение начала строк обманчиво", "reading_en": "Why matching prefixes can fool you"}
+    }
+  }
+]

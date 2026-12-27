@@ -34,6 +34,7 @@
   const entries = {
     index: ["html/index.html", "html/index", "Project documents LMX", "Документы проекта LMX"],
     language: ["html/read.html", "html/language", "The LMX language", "Язык LMX"],
+    "c-api": ["html/read.html", "html/c-api", "Embedding LMX. C and Python API", "Встраиваемый LMX. API для C и Python"],
     agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
     microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
     tools: ["html/read.html", "html/tools", "LMX Tools", "LMX Tools"],
@@ -75,7 +76,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v61</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v63</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -171,7 +172,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=62", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=63", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -367,7 +368,7 @@
     // README files. Keep the explicit old html-relative routes working too.
     const pinned = address.searchParams.has("ref");
     const explicit = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc);
-    const legacyName = /^(index|introduction|catalog|language|agents|microservice|tools|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacyName = /^(index|introduction|catalog|language|c-api|agents|microservice|tools|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     const url = new URL(doc, explicit || !pinned && (doc.startsWith("operators/") || legacyName) ? htmlDir : site);
     if (!pinned && url.href.startsWith(htmlDir.href)) {
       const retired = /^(?:catalog|introduction)\.(en|ru)\.md$/.exec(url.pathname.slice(htmlDir.pathname.length));
@@ -441,6 +442,10 @@
     "index": [
       "LMX project documentation on the language, LMX Commander, agent APIs and microservices.",
       "Документация проекта LMX. Язык, LMX Commander, API для агентов и создание микросервисов."
+    ],
+    "c-api": [
+      "Embed LMX in C and Python applications, read and edit LMX documents and tables, and load additional libraries.",
+      "Как встроить LMX в программы на C и Python, читать и изменять документы и таблицы LMX и подключать дополнительные библиотеки."
     ],
     "agents": [
       "How an agent connects to an LMX application, discovers its tools and checks the result.",

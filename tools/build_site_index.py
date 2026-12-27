@@ -20,6 +20,8 @@ from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from build_c_api_catalog import refresh as refresh_c_api_catalog
 sys.path.insert(0, str(ROOT / "docs/core_catalog/tools"))
 from package_notation import package_path, source_path as package_source_path
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -113,7 +115,7 @@ def html_document_names(directory):
     return frozenset(p.name for p in directory.iterdir() if p.is_file()) if directory.is_dir() else frozenset()
 
 
-PROJECT_PAGES = ("language", "commander", "agents", "microservice",
+PROJECT_PAGES = ("language", "c-api", "commander", "agents", "microservice",
                  "tools", "paint", "db-navigator", "ssh", "ide", "math", "chat")
 
 
@@ -1408,8 +1410,8 @@ def staged_search_inputs(target):
 def rebuild_staged_search_index(target):
     """Replace the fat full-repo search index with a site-scoped one.
 
-    Document paths come from the staged tree; --root stays the repository so
-    control files (_config.yml, build tools) remain readable.
+    Index the rendered documents in the staged tree. Read the build tools
+    and control files from the checkout, which is never changed by staging.
     """
     target = Path(target)
     output = target / SEARCH_INDEX
@@ -1421,7 +1423,8 @@ def rebuild_staged_search_index(target):
         path = Path(temporary) / "inputs.json"
         path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8", newline="\n")
         command = ["node", str(ROOT / "tools/build_site_search.mjs"),
-                   "--root", str(ROOT), "--output", str(output), "--inputs", str(path)]
+                   "--root", str(target.resolve()), "--control-root", str(ROOT),
+                   "--output", str(output.resolve()), "--inputs", str(path)]
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
         if result.returncode:
             raise ValueError(result.stderr.strip() or result.stdout.strip())
@@ -1499,6 +1502,7 @@ def stage_site(target, docs, search_inputs):
     # Omit the committed full-repo search-index; rebuild a site-scoped one below.
     shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns(".DS_Store", "search-index"))
+    refresh_c_api_catalog(ROOT, destination=target)
     search_report = rebuild_staged_search_index(target)
     # Actions Pages deploys the artifact as static files; keep Jekyll off.
     (target / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
@@ -1605,6 +1609,8 @@ def main():
     help_count = check_method_help_pages()
     adapter_help = refresh_adapter_help(base) if args.refresh_adapter_help else None
     adapter_links = adapter_source_links(base, refresh=args.refresh_adapter_links or args.refresh_adapter_help)
+    if args.check or args.refresh_adapter_links or args.refresh_adapter_help or not output:
+        refresh_c_api_catalog(ROOT, check=args.check)
     # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to.
     # Validate every project-tree rebuild and staged copy against the same allowlist.
     count = check_jekyll_links(base)

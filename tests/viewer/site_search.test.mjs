@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {mkdtemp, mkdir, writeFile, readFile, rm, readdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {gzipSync} from 'node:zlib';
+import {gzipSync, gunzipSync} from 'node:zlib';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
@@ -147,6 +149,41 @@ test('Index replay is deterministic; input-only checks and incremental buckets p
     await assert.rejects(checkIndex(extraction),/transform.mjs/);
     assert.equal((await buildIndex(extraction)).reused_shards,0,'Changed extraction code must not inherit old producer evidence');
   }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('Generated catalog documents and inventory come from the stage, controls from the checkout', async()=>{
+  const dir=await mkdtemp(join(tmpdir(),'lmx-search-stage-'));
+  try{
+    const root=join(dir,'stage'),controlRoot=join(dir,'checkout'),output=join(root,'html/search-index');
+    const catalog='docs/core_catalog/bindings',doc=catalog+'/generated.md';
+    for(const base of [root,controlRoot]) await mkdir(join(base,catalog),{recursive:true});
+    await writeFile(join(root,doc),'# Published catalog\n');
+    await writeFile(join(controlRoot,doc),'# Old catalog\n');
+    await writeFile(join(controlRoot,'policy.json'),'{}');
+    await writeFile(join(controlRoot,'transform.mjs'),'// v1');
+    const inputs={paths:[doc],inventoryDirectories:[catalog],controls:['policy.json'],producers:['transform.mjs'],buckets:1};
+    const settings={root,controlRoot,output,...inputs};
+    const inputFile=join(dir,'inputs.json');
+    await writeFile(inputFile,JSON.stringify(inputs));
+    const script=fileURLToPath(new URL('../../tools/build_site_search.mjs',import.meta.url));
+    const cli=(...args)=>JSON.parse(execFileSync(process.execPath,
+      [script,'--root',root,'--control-root',controlRoot,'--inputs',inputFile,...args],{encoding:'utf8'}));
+    const first=cli();
+    assert.equal(cli('--check').manifest_sha256,first.manifest_sha256);
+    const manifest=JSON.parse(await readFile(join(output,'manifest.json')));
+    const shard=JSON.parse(gunzipSync(await readFile(join(output,manifest.shards[0].path))));
+    assert.equal(shard.documents[0].title,'Published catalog');
+    await writeFile(join(controlRoot,catalog,'unpublished.md'),'# Draft');
+    assert.equal((await checkIndex(settings)).result,'PASS');
+    await writeFile(join(root,doc),'# New catalog\n');
+    await assert.rejects(checkIndex(settings),/generated\.md/);
+    assert.equal((await buildIndex(settings)).reused_shards,0);
+    await writeFile(join(controlRoot,'transform.mjs'),'// v2');
+    await assert.rejects(checkIndex(settings),/transform\.mjs/);
+    assert.equal((await buildIndex(settings)).reused_shards,0);
+    await writeFile(join(root,catalog,'another.md'),'# Another');
+    await assert.rejects(checkIndex(settings),/publication file inventory/);
+  }finally{await rm(dir,{recursive:true,force:true});}
 });
 
 function domFixture() {

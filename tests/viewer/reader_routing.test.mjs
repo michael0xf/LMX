@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import * as sourceLinks from "../../html/source-links.mjs";
+import { canonicalViewerReference } from "../../html/navigation-trail.mjs";
+import { encodeTrailTuples, decodeTrailTuples } from "../../html/navigation-context-codec.mjs";
 
 const reader = readFileSync(new URL("../../html/reader.js", import.meta.url), "utf8");
 function between(start, stop) {
@@ -104,12 +106,40 @@ test("both editions render a stable project list and the language page links bac
       assert.ok(commander.includes('href="read.html?doc=tools&amp;lang=' + lang + '#' + section + '"'), section);
       assert.ok(tools.includes('id="md-' + section + '"'), section);
     }
-    const language = links(render("language", lang).split("<ol>").at(-1));
+    assert.ok(!contents.some(link => route(link) === "c-api"));
+    const page = render("language", lang);
+    const language = links(page.split("<ol>")[1].split("</ol>")[0]);
     assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",
-      `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
+      `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "c-api", "index.html"]);
+    const apiLink = `href="read.html?doc=c-api&amp;lang=${lang}"`;
+    assert.equal(page.split(apiLink).length - 1, 2);
+    assert.ok(page.slice(page.lastIndexOf("<p>")).includes(apiLink));
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang
     for (const link of [...contents.slice(0, 10), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
+  }
+});
+
+test("C API bookmarks, search paths and short links share one bilingual navigation entry", () => {
+  const { htmlDir, documentUrl } = routing();
+  const { entries } = runInNewContext(between("  const requestedKey =", "  const canonicalSources =")
+    + "\n({entries});", { page: "reader", requested: "c-api" });
+  const [readerPath, source, en, ru] = entries["c-api"];
+  assert.equal(readerPath, "html/read.html");
+  assert.equal(source, "html/c-api");
+  for (const [lang, title] of [["en", en], ["ru", ru]]) {
+    const file = `c-api.${lang}.md`;
+    assert.equal(documentUrl(file).href, new URL(file, htmlDir).href);
+    assert.equal(readFileSync(new URL("../../html/" + file, import.meta.url), "utf8").split(/\r?\n/, 1)[0], "# " + title);
+    const ref = `html/read.html?doc=c-api&lang=${lang}`;
+    for (const doc of ["c-api", file, "html/" + file]) {
+      const url = new URL(`read.html?doc=${doc}&lang=${lang}`, htmlDir);
+      assert.deepEqual(canonicalViewerReference(url, { htmlDir }), { ref, identity: "entry:c-api", fixedRoot: false });
+    }
+    const trail = [[ref, "line-9", title]];
+    const encoded = encodeTrailTuples(trail);
+    assert.equal(encoded, `v2:c-api.${lang};l9`);
+    assert.deepEqual(decodeTrailTuples(encoded), trail);
   }
 });
 

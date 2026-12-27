@@ -1,5 +1,9 @@
 # Рабочие задания и история поставок LMX
 
+## Встраиваемый LMX
+
+[C-ворота и пакет Python](LMX_C_API.ru.md) · [Проект заголовка](lmx_c_api/lmx.h) · Один счётчик из [C](lmx_c_api/example.c) и [Python](lmx_c_api/example.py). [Руководство по группам функций](../../html/c-api.ru.md).
+
 <a id="commander-apps"></a>
 ## Приложения LMX Commander
 

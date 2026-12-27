@@ -1,0 +1,13 @@
+rows 2358: different 10, same 2348
+different rows (case, added, dropped):
+  group_pointer (group_pointer.lm2): added: ; dropped: field_later_signed.lm2
+  group_occurrence (group_occurrence.lm2): added: ; dropped: field_later_signed.lm2
+  group_occurrence_written (group_occurrence_written.lm2): added: ; dropped: field_later_signed.lm2
+  kw_bare (../programs/kw_bare.lm2): added: ; dropped: dot_own_thread.lm2
+  kw_bare_compound (../programs/kw_bare_compound.lm2): added: ; dropped: dot_own_thread.lm2
+  bare_thread_path (../programs/bare_thread_path.lm2): added: ; dropped: dot_own_thread.lm2
+  include_package_own (include_package_own.lm2): added: ; dropped: bare_other.lm2
+  typed_head_group (typed_head_group.lm2): added: ; dropped: field_later_signed.lm2
+  group_pointer_sljit (group_pointer.lm2): added: ; dropped: field_later_signed.lm2
+  root_bare_pointer (root_bare_pointer.lm2): added: ; dropped: const_binding.lm2 context_forward.lm2
+refused rows (case, words):

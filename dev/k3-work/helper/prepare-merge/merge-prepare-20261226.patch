@@ -1,6 +1,13 @@
 --- a/tools/lmx_dev/acceptance_by_tool_wsl.sh
 +++ b/tools/lmx_dev/acceptance_by_tool_wsl.sh
-@@ -24,8 +24,10 @@
+@@ -18,14 +18,17 @@
+ #        Without cases: every line of the table. --jobs N runs N cases at once (default 8; one tool run holds about 200 MiB, and none starts while less than 1200 MiB are free).
+ #        --env-launch: the tool is a generation 1 (built by the Python bootstrap), which takes the four launch values from LMX_TOOL_* and not from its arguments.
+ # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
++# `case | PREPARE <first line of the preparation's own refusal>` (26 December: a refusal of the preparation is never the translator's REFUSED),
+ #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
+ #        output of the case).
+ #        LMX_KEEP=0 in the environment: a green case keeps its verdict, its outputs and one line of its class (product/lmx.c holds only the line that says
  #        kernel_end — a whole start — or nothing, a start by its own text); its product, sources and built files go as soon as it is judged. A red case
  #        keeps everything. For a table whose folder is only read for its sum (a whole table kept in full is some 8 GB).
  # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
@@ -13,7 +20,7 @@
  # the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
  [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
  set -u
-@@ -93,32 +95,24 @@
+@@ -93,32 +96,24 @@
  export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
  export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
  export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
@@ -62,7 +69,7 @@
  echo "=== prepare: $PREP_NOTE"
  # the switches and libraries: the lmx.build beside the tool, of the product that built it
  . "$HERE/target_row.sh"
-@@ -137,15 +131,11 @@
+@@ -137,15 +132,11 @@
  LMX_CASE_PACKAGES=
  case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
  export LMX_CASE_PACKAGES
@@ -80,6 +87,47 @@
      p_rc=$?
      echo "$(( ($(date +%s%N) - p0) / 1000000 ))" >> "$OUT/$name/prepare.ms"
      return $p_rc
+@@ -180,10 +171,12 @@
+ case "$expected" in
+     path:*) by_path=1; expected="${expected#path:}" ;;
+ esac
+-if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
++# a row whose file is not in the checkout is a preparation's input refusal (26 December: the preparation checks the file; the table says PREPARE)
++if [ ! -f "$SOURCES/tests/$file" ]; then result "PREPARE no file tests/$file in the checkout"; exit 0; fi
+ # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
+ # a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
+-not_prepared() { cat "$folder/prepare.err" >&2; result "REFUSED not prepared: $(grep -m1 . "$folder/prepare.err" | cut -c1-200)"; }
++# a refusal of the PREPARATION (26 December, opus): the table says `PREPARE <words>`, the preparation's own first line; never REFUSED, which is the translator's
++not_prepared() { cat "$folder/prepare.err" >&2; words=$(grep -m1 . "$folder/prepare.err" | cut -c1-200); result "PREPARE ${words:-no words from the preparation}"; }
+ prep "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
+ if [ "$ENVLAUNCH" = 1 ]; then
+     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
+@@ -354,6 +347,7 @@
+ grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'
+ pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
+ refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
++prepared=$(awk -F'\t' '$2 ~ /^PREPARE/' "$OUT/results.tsv" | wc -l)
+ tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
+ failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
+ own=$(awk -F'\t' '$2 ~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
+@@ -361,6 +355,8 @@
+ known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
+ echo "--- what the tool refused, every first line once with its count:"
+ awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
++echo "--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:"
++awk -F'\t' '$2 ~ /^PREPARE/ { sub(/^PREPARE /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
+ # the win32 branches: the tool's own C and that of the cases that reach an `os:` branch, compiled and linked, not run
+ sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/callback/product/lmx.c" "executor_mail=$OUT/executor_mail/product/lmx.c" \
+     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
+@@ -377,7 +373,7 @@
+     esac
+ done < "$LIST"
+ echo "=== prepare ($PREP): $n_p rows with packages $(awk "BEGIN { printf \"%.1f\", $tot_p / 1000 }") s; $n_o other rows $(awk "BEGIN { printf \"%.1f\", $tot_o / 1000 }") s"
+-echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
++echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $prepared refused by the preparation; $known known red; $na not applicable; the translator's own fault: $own"
+ # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
+ numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
+ echo "refusals told by the number alone: $numonly"
 --- a/tools/lmx_dev/tool_check_wsl.sh
 +++ b/tools/lmx_dev/tool_check_wsl.sh
 @@ -21,6 +21,8 @@
@@ -209,6 +257,27 @@
          return subprocess.run([SH, fwd(self.tools / 'prepare_case.sh'), fwd(self.kernel), fwd(self.sources), fwd(case_file), entry],
                                env=env, capture_output=True, text=True, timeout=600)
  
+@@ -191,5 +186,20 @@
+         self.assertEqual(sum(1 for line in lines if line.strip().startswith('sources:')), len(names))
+ 
+ 
++class PathsWithSpaces(Preparation):
++    """The program reads each input line whole (26 December): a folder whose path holds a space is one field, not two."""
++
++    def test_a_case_folder_with_a_space_is_one_field_of_the_program_input(self):
++        folder = self.kernel / 'my tests'
++        folder.mkdir()
++        case = folder / 'case.lm2'
++        case.write_text('Watchdog:\n', encoding='utf-8', newline='\n')
++        result = self.prepare(case, 'Watchdog\\run', recipe=KERNEL_RECIPE_TARGETS)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        program = (self.sources / 'program.lm2').read_text(encoding='utf-8')
++        self.assertEqual(program, 'Watchdog\\run()\n', 'the root line of the entry')
++        self.assertTrue((self.sources / 'test' / 'case.lm2').is_file(), 'the case file is taken from the folder with a space')
++
++
+ if __name__ == '__main__':
+     unittest.main()
 --- a/tools/lmx_dev/tests/test_packages.py
 +++ b/tools/lmx_dev/tests/test_packages.py
 @@ -50,6 +50,12 @@
@@ -276,7 +345,7 @@
  # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
  # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
  set -u
-@@ -23,48 +29,88 @@
+@@ -23,48 +29,93 @@
  # `-` in the table's entry column: the file is the program itself, with its own root lines (the table is read by tabs, and an empty column would vanish)
  [ "$ENTRY" = - ] && ENTRY=
  here=${LMX_DEV_TOOLS:-$(dirname "$0")}
@@ -294,7 +363,8 @@
 +}
  [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
  if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_.\\]*(' "$FILE"; then
-     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
+-    echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)"
++    echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)" >&2
      exit 20
  fi
  folder=$(cd "$(dirname "$FILE")" && pwd) || exit 2
@@ -312,10 +382,17 @@
  for package in $packages; do
      from=${LMX_PACKAGES:-$KERNEL3/../libraries}/$package
      [ -d "$from" ] || { echo "the case names the package $package and there is no folder $from" >&2; exit 2; }
-     if ls "$from"/*.lm2 > /dev/null 2>&1; then
-         mkdir -p "$SOURCES/$package" && cp "$from"/*.lm2 "$SOURCES/$package/" || exit 2
-     fi
+-    if ls "$from"/*.lm2 > /dev/null 2>&1; then
+-        mkdir -p "$SOURCES/$package" && cp "$from"/*.lm2 "$SOURCES/$package/" || exit 2
+-    fi
 -    packages_write "$from" "$package" "$SOURCES.packages" || exit 2
++    # the package's modules (*.lm2) and its operation libraries (*.lmx: the examples' request, 26 December, through opus): each extension is copied
++    # when the folder holds one; a folder with only one of them is copied all the same (no `ls` of both at once: one missing glob would refuse both)
++    for pkg_ext in lm2 lmx; do
++        if ls "$from"/*."$pkg_ext" > /dev/null 2>&1; then
++            mkdir -p "$SOURCES/$package" && cp "$from"/*."$pkg_ext" "$SOURCES/$package/" || exit 2
++        fi
++    done
 +    pkgpairs="$pkgpairs$from
 +$package
 +"
@@ -348,7 +425,8 @@
 +    rows=-
 +    if [ "$npkg" -gt 0 ]; then rows="$SOURCES.packages"; fi
 +    perr="$SOURCES.program.err"
-+    if needed=$({ printf '%s\n' "$folder" "$first" "${library:--}" "$rows" "$(packages_machine)" "${LMX_LIBRARIES:--}" "$npkg"; printf '%s' "$pkgpairs"; } | "$prog" 2> "$perr"); then
++    # the kernel's folder (26 December): the program's names of the kernel are never taken from the case's folder (the kernel has them)
++    if needed=$({ printf '%s\n' "$folder" "$first" "${library:--}" "$rows" "$(packages_machine)" "${LMX_LIBRARIES:--}" "${kernel_folder:--}" "$npkg"; printf '%s' "$pkgpairs"; } | "$prog" 2> "$perr"); then
 +        rm -f "$perr"
      else
 -        needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
@@ -420,6 +498,19 @@
  
  echo "== tool, four arguments"
  ( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
+@@ -198,7 +213,11 @@
+     . "$TOOLS/target_row.sh" || exit 2
+     lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
+     packages_apply "$T/case/sources.packages"
+-    if [ "$CCUSE" = tcc ]; then
++    if [ "$CCUSE" = tcc ] && [ "$(uname -s)" = Darwin ]; then
++        # macOS: host.sh's lmx_cc gives the Mac build its shims (mac_shim.h, the old atomic forms, no libatomic); a direct TinyCC call has none (26 December)
++        echo "== flags (target_row.sh, packages.sh) and TinyCC for macOS (host.sh lmx_cc)"
++        ( here=$TOOLS && . "$TOOLS/host.sh" && lmx_cc "$TCC" "$TCC_LIBDIR" "$T/case/product/lmx.c" "$T/case/product/lmx" "$CFLAGS" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
++    elif [ "$CCUSE" = tcc ]; then
+         echo "== flags (target_row.sh, packages.sh) and TinyCC"
+         ( ulimit -v $((1212 * 1024)) && exec timeout 600 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
+     else
 --- a/tools/lm3/README.md
 +++ b/tools/lm3/README.md
 @@ -50,13 +50,14 @@
@@ -445,24 +536,171 @@
  
 --- a/tools/lm3/case/case.lm2
 +++ b/tools/lm3/case/case.lm2
-@@ -3,7 +3,7 @@
+@@ -3,20 +3,29 @@
  include: "<string.h>"
  include: "<ctype.h>"
  include: "<unistd.h>"
 -# THE CLOSURE OF A CASE (helper, 26 December 2026): tools/lmx_dev/case_closure.py written in LMX, the module of tools/lm3/case/prepare.lm2.
+-# Case\closure(folder first library) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order:
 +# THE CLOSURE OF A CASE (helper, 26 December 2026): the former tools/lmx_dev/case_closure.py (retired 26 December 2026), written in LMX, the module of tools/lm3/case/prepare.lm2.
- # Case\closure(folder first library) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order:
++# Case\closure(folder first library kernel) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order
++# (26 December: kernel is the kernel's folder or empty; a name the kernel declares at its root is never taken from the folder; the kernel's files are never taken):
  # text mode (CRLF and a lone CR are LF); a line whose first non-blank character is # is dropped (blanks here: space and tab); the kept lines are joined by LF;
  # a string literal on one line becomes "" (one match at a time; a backslash escapes the byte after it); a head is a line of spaces, a name, a colon and blanks;
-@@ -54,6 +54,7 @@
+ # a module is a head with an upper-case first letter whose heads above are all modifiers (const context required immutable independent uninit), the other
+ # heads are inner; a name is an identifier not preceded by an identifier character and directly followed by a backslash; the closure starts at the first
+ # file, pops a stack LIFO, and takes the owner (the first file) of each module the current file names, when the module is no inner head of the current file
+ # and no taken file defines it, in the order of the modules' first definitions.
++# A CLASH (26 December, opus): a module that two or more files of the folder declare at their root is not taken by name order. The first line of the
++# case's first file names the file it takes, as `# with: FILE;` (FILE declares the module). No such line, or two declarers named, is a refusal by
++# words on standard error (exit 2) naming the declaring files; the closure is not printed then. Only a clash the closure needs is refused.
++# WHEN A FILE IS TAKEN (26 December, the review): every root name it declares is checked first. A kernel name is refused by words (a kernel name is never taken
++# from the folder); a clash name is accepted only if the first line names that file, and two taken files never declare the same clash name (refused by words).
++# A NAME AFTER A DOT (26 December, opus): `pkg.Name\` is the member Name of the package pkg, which the case's packages bring; the folder takes nothing for it.
++# A name the case declares itself, as a field (`Name :@ (`, `Name :type`) or a root head, is not a use of another file (the field rule above).
+ # All text of the case is kept in one buffer (bytes_all); names and heads are offsets into it, so no array of pointers is used.
+ # The folder's files come first (sorted by strcmp), then the library's as ../name (sorted), as case_closure.py's dictionary order.
+ Case:
+     folder :@char
+     first :@char
+     library :@char
++    kernel :@char
+     return: int
+     closure:
+         one :size_t 1U
+@@ -53,7 +62,22 @@
+         stind :@size_t c.calloc(stcap 8U)
          stmod :@size_t c.calloc(stcap 8U)
          path :[8192]char
-         if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0
+-        if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0
++        # 26 December (opus): declcnt counts the folder's and the library's files that declare a word at the root (distinct files), kernword is 1 where a
++        # kernel file of the kernel folder declares it (the kernel has the name: no other file is taken for it); withbuf and wkey hold the first line's
++        # `with: FILE;` list (folder files), msgb is the words of a refusal
++        declast :@size_t c.calloc(wcap 8U)
++        declcnt :@size_t c.calloc(wcap 8U)
++        kernword :@size_t c.calloc(wcap 8U)
++        clashcnt :@size_t c.calloc(wcap 8U)
++        withbuf :@char c.malloc(4096U)
++        wkey :@size_t c.calloc(64U 8U)
++        msgb :@char c.malloc(8192U)
++        nwith :size_t zero
++        wbl :size_t zero
++        fkey :size_t maxfiles
++        kstart :size_t maxfiles
++        if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0 || declast = 0 || declcnt = 0 || kernword = 0 || clashcnt = 0 || withbuf = 0 || wkey = 0 || msgb = 0
 +            c.fprintf(c.stderr "case: no memory for the names, the text or the tables of the case\n")
              return: 2
          # the names: the folder's *.lm2 as they are, then the library's as ../name; each group is sorted by strcmp (insertion sort)
          nkeys :size_t zero
-@@ -269,6 +270,47 @@
+@@ -103,6 +127,27 @@
+                     sc := sc - one
+                 keyoff[sc] := holdb
+                 sb := sb + one
++        # the kernel folder's *.lm2 come last as kernel/name (26 December): they are never taken; they only declare the names the kernel has
++        kstart := nkeys
++        if: kernel[0] != '\0'
++            kdir :@ sys.platform\path\open_directory(kernel)
++            if: kdir != 0
++                km :@char sys.platform\directory_to_ref_char\next_name(kdir)
++                while: km != 0
++                    kl :size_t c.strlen(km)
++                    if: kl >= 4U && km[kl - 4U] = '.' && km[kl - 3U] = 'l' && km[kl - 2U] = 'm' && km[kl - 1U] = '2' && nkeys < maxfiles && kbl + kl + 8U < keycap
++                        c.snprintf(keys + kbl keycap - kbl "kernel/%s" km)
++                        keyoff[nkeys] := kbl
++                        kbl := kbl + kl + 8U
++                        nkeys := nkeys + one
++                    km := sys.platform\directory_to_ref_char\next_name(kdir)
++                sys.platform\directory\close(kdir)
++        fkey := maxfiles
++        fxk :size_t zero
++        while: fxk < nkeys
++            if: c.strcmp(keys + keyoff[fxk] first) = 0
++                fkey := fxk
++            fxk := fxk + one
+         if: nkeys = zero
+             c.printf("%s\n" first)
+             return: 0
+@@ -113,11 +158,65 @@
+             if: k < nfold
+                 c.snprintf(@path[0] 8192U "%s/%s" folder (keys + keyoff[k]))
+             else:
+-                c.snprintf(@path[0] 8192U "%s/%s" library (keys + keyoff[k] + 3U))
++                if: k < kstart
++                    c.snprintf(@path[0] 8192U "%s/%s" library (keys + keyoff[k] + 3U))
++                else:
++                    c.snprintf(@path[0] 8192U "%s/%s" kernel (keys + keyoff[k] + 7U))
+             rc :size_t zero
+             raw :@char sys.platform\path_out_count\read(@path[0] @rc)
+             if: raw = 0
+                 rc := zero
++            # the first line of the case's first file may name the files it takes for a clash: `# with: FILE;` (26 December, opus). Each FILE is a
++            # file of the folder; one that is not is a refusal by words. A name is written once.
++            if: k = fkey && raw != 0
++                wpx :size_t zero
++                while: wpx < rc && (raw[wpx] = ' ' || raw[wpx] = '\t')
++                    wpx := wpx + one
++                if: wpx < rc && raw[wpx] = '#'
++                    wpx := wpx + one
++                    while: wpx < rc && (raw[wpx] = ' ' || raw[wpx] = '\t')
++                        wpx := wpx + one
++                    if: wpx + 5U <= rc && c.memcmp(raw + wpx "with:" 5U) = 0
++                        wpx := wpx + 5U
++                        wendx :size_t wpx
++                        while: wendx < rc && raw[wendx] != '\n' && raw[wendx] != '\r'
++                            wendx := wendx + one
++                        while: wpx < wendx
++                            while: wpx < wendx && (raw[wpx] = ' ' || raw[wpx] = '\t' || raw[wpx] = ';')
++                                wpx := wpx + one
++                            if: wpx < wendx
++                                tsx :size_t wpx
++                                while: wpx < wendx && raw[wpx] != ';' && raw[wpx] != ' ' && raw[wpx] != '\t'
++                                    wpx := wpx + one
++                                tlx :size_t wpx - tsx
++                                if: wbl + tlx + one > 4096U
++                                    c.fprintf(c.stderr "case: the with: list of the first line is too long\n")
++                                    return: 2
++                                c.memcpy(withbuf + wbl raw + tsx tlx)
++                                withbuf[wbl + tlx] := '\0'
++                                wfx :size_t nkeys
++                                kfx :size_t zero
++                                while: kfx < kstart
++                                    if: wfx = nkeys && c.strcmp(keys + keyoff[kfx] withbuf + wbl) = 0
++                                        wfx := kfx
++                                    kfx := kfx + one
++                                if: wfx = nkeys
++                                    c.fprintf(c.stderr "case: the with: list of the first line names %s, which is not a file of the folder or the library\n" (withbuf + wbl))
++                                    return: 2
++                                dupx :size_t zero
++                                dix :size_t zero
++                                while: dix < nwith
++                                    if: wkey[dix] = wfx
++                                        dupx := one
++                                    dix := dix + one
++                                # a repeat is not stored, so it counts toward no limit: the count of names is checked for the stored ones only (26 December, review)
++                                if: dupx = zero
++                                    if: nwith >= 64U
++                                        c.fprintf(c.stderr "case: the with: list of the first line names more than 64 files\n")
++                                        return: 2
++                                    wkey[nwith] := wfx
++                                    nwith := nwith + one
++                                    wbl := wbl + tlx + one
+             if: alen + rc + two > codecap
+                 c.puts("case: the text is too large")
+                 return: 2
+@@ -259,6 +358,12 @@
+                             defw[ndefs] := w
+                             defown[ndefs] := k
+                             ndefs := ndefs + one
++                        if: k >= kstart
++                            kernword[w] := one
++                        else:
++                            if: declast[w] != k + one
++                                declast[w] := k + one
++                                declcnt[w] := declcnt[w] + one
+                         rword[nrec] := w
+                         rown[nrec] := one
+                         nrec := nrec + one
+@@ -269,6 +374,47 @@
                      stind[sp] := ind
                      stmod[sp] := mod
                      sp := sp + one
@@ -510,52 +748,203 @@
                  if: le2 >= fe
                      more2 := zero
                  else:
+@@ -296,6 +442,9 @@
+         while: r < rend[fk]
+             if: rown[r] = one
+                 seenw[rword[r]] := one
++                # the first file's clash names are counted too: a second taken file that declares one is refused (26 December, review)
++                if: declcnt[rword[r]] >= two
++                    clashcnt[rword[r]] := clashcnt[rword[r]] + one
+             r := r + one
+         cur :size_t zero
+         cs :size_t zero
+@@ -315,7 +464,7 @@
+             ce := cs + codelen[cur]
+             q := cs
+             while: q < ce
+-                if: ((bytes_all[q] >= 'A' && bytes_all[q] <= 'Z') || (bytes_all[q] >= 'a' && bytes_all[q] <= 'z') || bytes_all[q] = '_') && (q = cs || !((bytes_all[q - one] >= 'A' && bytes_all[q - one] <= 'Z') || (bytes_all[q - one] >= 'a' && bytes_all[q - one] <= 'z') || (bytes_all[q - one] >= '0' && bytes_all[q - one] <= '9') || bytes_all[q - one] = '_'))
++                if: ((bytes_all[q] >= 'A' && bytes_all[q] <= 'Z') || (bytes_all[q] >= 'a' && bytes_all[q] <= 'z') || bytes_all[q] = '_') && (q = cs || !((bytes_all[q - one] >= 'A' && bytes_all[q - one] <= 'Z') || (bytes_all[q - one] >= 'a' && bytes_all[q - one] <= 'z') || (bytes_all[q - one] >= '0' && bytes_all[q - one] <= '9') || bytes_all[q - one] = '_')) && (q = cs || bytes_all[q - one] != '.')
+                     e2 := q
+                     while: e2 < ce && ((bytes_all[e2] >= 'A' && bytes_all[e2] <= 'Z') || (bytes_all[e2] >= 'a' && bytes_all[e2] <= 'z') || (bytes_all[e2] >= '0' && bytes_all[e2] <= '9') || bytes_all[e2] = '_')
+                         e2 := e2 + one
+@@ -344,9 +493,71 @@
+             d := zero
+             while: d < ndefs
+                 dw :size_t defw[d]
+-                if: namest[dw] = cur + one && innerst[dw] != cur + one && seenw[dw] = zero
++                if: namest[dw] = cur + one && innerst[dw] != cur + one && seenw[dw] = zero && kernword[dw] = zero
+                     dk :size_t defown[d]
++                    if: declcnt[dw] >= two
++                        # a name two or more files of the folder declare at the root is not taken by name order (26 December, opus): the first line
++                        # of the case names the one it takes (`# with: FILE;`, FILE declares it); none or two is a refusal by words, and nothing is printed
++                        dk := maxfiles
++                        ncw :size_t zero
++                        wi :size_t zero
++                        while: wi < nwith
++                            wf :size_t wkey[wi]
++                            rr :size_t rbeg[wf]
++                            hitw :size_t zero
++                            while: rr < rend[wf]
++                                if: rword[rr] = dw && rown[rr] = one
++                                    hitw := one
++                                rr := rr + one
++                            if: hitw = one
++                                dk := wf
++                                ncw := ncw + one
++                            wi := wi + one
++                        if: ncw != one
++                            msgb[0] := '\0'
++                            mk :size_t zero
++                            while: mk < nkeys
++                                mr :size_t rbeg[mk]
++                                mh :size_t zero
++                                while: mr < rend[mk]
++                                    if: rword[mr] = dw && rown[mr] = one
++                                        mh := one
++                                    mr := mr + one
++                                if: mh = one && c.strlen(msgb) < 7000U
++                                    c.strcat(msgb keys + keyoff[mk])
++                                    c.strcat(msgb " ")
++                                mk := mk + one
++                            if: ncw = zero
++                                c.fprintf(c.stderr "case: the name %.*s is declared at the root by the files %s, and the first line of the case names none of them: write # with: FILE; there, FILE one of them\n" (cast: (int) wlen[dw]) (bytes_all + wpos[dw]) msgb)
++                            else:
++                                c.fprintf(c.stderr "case: the name %.*s is declared at the root by the files %s, and the first line of the case names more than one of them: name one\n" (cast: (int) wlen[dw]) (bytes_all + wpos[dw]) msgb)
++                            return: 2
+                     if: seen[dk] = zero
++                        # 26 December (review of the clash rule): before a file is taken, each root name it declares is checked. A kernel name is never
++                        # taken from the folder: a file that declares one is a refusal by words. A clash name is taken only from a file the first line names,
++                        # and two taken files never declare the same clash name. The first line's with-list is the one choice the case makes.
++                        named :size_t zero
++                        ni :size_t zero
++                        while: ni < nwith
++                            if: wkey[ni] = dk
++                                named := one
++                            ni := ni + one
++                        r := rbeg[dk]
++                        while: r < rend[dk]
++                            if: rown[r] = one
++                                tw :size_t rword[r]
++                                if: kernword[tw] = one
++                                    c.fprintf(c.stderr "case: the file %s declares the name %.*s at its root, and the kernel declares it too: a kernel name is never taken from the folder\n" (keys + keyoff[dk]) (cast: (int) wlen[tw]) (bytes_all + wpos[tw]))
++                                    return: 2
++                                if: declcnt[tw] >= two
++                                    if: named = zero
++                                        c.fprintf(c.stderr "case: the file %s declares the name %.*s at its root with other files, and the first line of the case does not name it: write # with: %s; there\n" (keys + keyoff[dk]) (cast: (int) wlen[tw]) (bytes_all + wpos[tw]) (keys + keyoff[dk]))
++                                        return: 2
++                                    clashcnt[tw] := clashcnt[tw] + one
++                                    if: clashcnt[tw] >= two
++                                        c.fprintf(c.stderr "case: two files the case takes declare the name %.*s at its root: the first line of the case names one of them only\n" (cast: (int) wlen[tw]) (bytes_all + wpos[tw]))
++                                        return: 2
++                            r := r + one
+                         seen[dk] := one
+                         outl[nout] := dk
+                         nout := nout + one
 --- a/tools/lm3/case/prepare.lm2
 +++ b/tools/lm3/case/prepare.lm2
-@@ -1,8 +1,9 @@
+@@ -1,15 +1,18 @@
  include: "<stdio.h>"
  include: "<stdlib.h>"
  include: "<string.h>"
 -# THE PREPARE PROGRAM (helper, 26 December 2026; the packages added by helper A, 26 December 2026): one start for the closure of a case, as
 -# tools/lmx_dev/case_closure.py gives it (module case.lm2), and for the package rows of the case (tools/lmx_dev/packages.sh, module Packages).
+-# Standard input, one word a line, in this order: 1. the folder of the case; 2. the first file's name; 3. the library's folder (or - for none);
+-# 4. the rows file, the path of <SOURCES>.packages (or - when the case has no packages); 5. the machine's row: linux, mac, win or default;
+-# 6. the folder of the C libraries, LMX_LIBRARIES (or - when unset); 7. N, the number of packages (0 when none); 8. then N pairs, each the
+-# package's folder (any path: the program takes it as cd folder && pwd gives it, Canon\canonical) and its name. The packages are written first, as prepare_case.sh writes them before its
+-# closure: a refusal stops the run with 2 and its words on standard error. Then the closure prints the names it takes, sorted, one a line, on
+-# standard output, and returns the module's code (0 on success). It lives here, not in kernel-3/tests, so prepare_case.sh makes it a program
+-# of its own (program:, not the kernel's code): its product is own, with no kernel_end in its lmx.c.
 +# THE PREPARE PROGRAM (helper, 26 December 2026; the packages added by helper A, 26 December 2026): one start for the closure of a case (module
 +# case.lm2; the former tools/lmx_dev/case_closure.py, retired 26 December 2026, and its kept list tools/lm3/case/CLOSURES-20261226.tsv), and for the
 +# package rows of the case (tools/lmx_dev/packages.sh, module Packages). Every refusal of the program is its own words on standard error.
- # Standard input, one word a line, in this order: 1. the folder of the case; 2. the first file's name; 3. the library's folder (or - for none);
- # 4. the rows file, the path of <SOURCES>.packages (or - when the case has no packages); 5. the machine's row: linux, mac, win or default;
- # 6. the folder of the C libraries, LMX_LIBRARIES (or - when unset); 7. N, the number of packages (0 when none); 8. then N pairs, each the
-@@ -19,6 +20,7 @@
++# Standard input, one LINE a field (26 December: a path may hold a space, so each line is read whole, up to its newline), in this order: 1. the folder
++# of the case; 2. the first file's name; 3. the library's folder (or - for none); 4. the rows file, the path of <SOURCES>.packages (or - when the case
++# has no packages); 5. the machine's row: linux, mac, win or default; 6. the folder of the C libraries, LMX_LIBRARIES (or - when unset); 7. the kernel's folder,
++# kernel-3/kernel (or - when none: a name the kernel declares at its root is never taken from the case's folder, 26 December); 8. N, the number of
++# packages (0 when none); 9. then N pairs, each the package's folder (any path: the program takes it as cd folder && pwd gives it,
++# Canon\canonical) and its name. The packages are written first, as prepare_case.sh writes them before its closure: a refusal stops the run with
++# 2 and its words on standard error. Then the closure prints the names it takes, sorted, one a line, on standard output, and returns the module's
++# code (0 on success). It lives here, not in kernel-3/tests, so prepare_case.sh makes it a program of its own (program:, not the kernel's code):
++# its product is own, with no kernel_end in its lmx.c.
+ Prepare:
+     return: int
+     run:
+@@ -18,16 +21,47 @@
+         folder :@char c.malloc(8193U)
          first :@char c.malloc(8193U)
          library :@char c.malloc(8193U)
-         if: c.scanf("%8192s" folder) != 1 || c.scanf("%8192s" first) != 1 || c.scanf("%8192s" library) != 1
-+            c.fprintf(c.stderr "prepare: the standard input is short: the folder, the first file and the library are three words\n")
+-        if: c.scanf("%8192s" folder) != 1 || c.scanf("%8192s" first) != 1 || c.scanf("%8192s" library) != 1
++        if: c.scanf("%8192[^\n]" folder) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the folder of the case is missing\n")
              return: 2
++        c.scanf("%*1[\n]")
++        if: c.scanf("%8192[^\n]" first) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the first file's name is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
++        if: c.scanf("%8192[^\n]" library) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the library's folder (or -) is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
          if: library[0] = '-' && library[1] = '\0'
              library[0] := '\0'
-@@ -27,6 +29,7 @@
+         rows :@char c.malloc(8193U)
+         machine :@char c.malloc(8193U)
          libdir :@char c.malloc(8193U)
++        kernelw :@char c.malloc(8193U)
          npword :@char c.malloc(8193U)
-         if: c.scanf("%8192s" rows) != 1 || c.scanf("%8192s" machine) != 1 || c.scanf("%8192s" libdir) != 1 || c.scanf("%8192s" npword) != 1
-+            c.fprintf(c.stderr "prepare: the standard input is short: the rows file, the machine, the C libraries and the count of packages are four words\n")
+-        if: c.scanf("%8192s" rows) != 1 || c.scanf("%8192s" machine) != 1 || c.scanf("%8192s" libdir) != 1 || c.scanf("%8192s" npword) != 1
++        if: c.scanf("%8192[^\n]" rows) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the rows file (or -) is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
++        if: c.scanf("%8192[^\n]" machine) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the machine's row is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
++        if: c.scanf("%8192[^\n]" libdir) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the C libraries' folder (or -) is missing\n")
              return: 2
++        c.scanf("%*1[\n]")
++        if: c.scanf("%8192[^\n]" kernelw) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the kernel's folder (or -) is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
++        if: kernelw[0] = '-' && kernelw[1] = '\0'
++            kernelw[0] := '\0'
++        if: c.scanf("%8192[^\n]" npword) != 1
++            c.fprintf(c.stderr "prepare: the standard input is short: the count of packages is missing\n")
++            return: 2
++        c.scanf("%*1[\n]")
          if: rows[0] = '-' && rows[1] = '\0'
              rows[0] := '\0'
-@@ -53,6 +56,7 @@
+         if: libdir[0] = '-' && libdir[1] = '\0'
+@@ -52,8 +86,14 @@
+         pkgname :@char c.malloc(8193U)
          pidx :size_t zero
          while: pidx < npn
-             if: c.scanf("%8192s" pkgdir) != 1 || c.scanf("%8192s" pkgname) != 1
-+                c.fprintf(c.stderr "prepare: the standard input is short: a package is two words, its folder and its name\n")
+-            if: c.scanf("%8192s" pkgdir) != 1 || c.scanf("%8192s" pkgname) != 1
++            if: c.scanf("%8192[^\n]" pkgdir) != 1
++                c.fprintf(c.stderr "prepare: the standard input is short: a package's folder is missing\n")
++                return: 2
++            c.scanf("%*1[\n]")
++            if: c.scanf("%8192[^\n]" pkgname) != 1
++                c.fprintf(c.stderr "prepare: the standard input is short: a package's name is missing\n")
                  return: 2
++            c.scanf("%*1[\n]")
              pkgcanon :@char Canon\canonical(pkgdir)
              if: pkgcanon = 0
-@@ -62,5 +66,8 @@
+                 c.fprintf(c.stderr "packages: no folder %s\n" pkgdir)
+@@ -62,5 +102,8 @@
              if: pkgres != 0
                  return: pkgres
              pidx := pidx + one
+-        result :int Case\closure(folder first library)
 +        # a kernel folder's case with packages has no closure: prepare_case.sh sends - for its first file, and only its rows are written
 +        if: first[0] = '-' && first[1] = '\0'
 +            return: 0
-         result :int Case\closure(folder first library)
++        result :int Case\closure(folder first library kernelw)
          return: result
 --- a/tools/lm3/case/packages_check.sh
 +++ b/tools/lm3/case/packages_check.sh
@@ -568,9 +957,161 @@
  # and its name; PCOUNT is their number
  make_pairs() {
      : > "$3"
+--- a/dev/k3-work/astra-web/books/check.py
++++ b/dev/k3-work/astra-web/books/check.py
+@@ -51,7 +51,8 @@
+ 
+ 
+ def prepare_packages(folder, packages):
+-    env = dict(os.environ, LMX_CASE_WAY='short', LMX_CASE_PACKAGES=packages)
++    # the preparation program of this check is built by the tool under check (prepare_program.sh, LMX_PREPARE_TOOL), not by the shared tool (26 December)
++    env = dict(os.environ, LMX_CASE_WAY='short', LMX_CASE_PACKAGES=packages, LMX_PREPARE_TOOL=str(TOOL))
+     env.setdefault('LMX_LIBRARIES', str(Path('third_party/lmx_c99_compact/vendor').resolve()))
+     # prepare_case.sh copies the package modules and resolves their C rows.
+     return sp.check_output([
+--- a/lmx-dev/kernel-3/tests/collision_assertions.lm2
++++ b/lmx-dev/kernel-3/tests/collision_assertions.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ CollisionAssertions:
+     return: int
+     run:
+--- a/lmx-dev/kernel-3/tests/const_table_call.lm2
++++ b/lmx-dev/kernel-3/tests/const_table_call.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # const_table_call.lm2 (mac-haiku, 23 December 2026): the case of the file-scope constant table with a function name in a row, called
+--- a/lmx-dev/kernel-3/tests/const_table_refused.lm2
++++ b/lmx-dev/kernel-3/tests/const_table_refused.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # const_table_refused.lm2 (mac-haiku, 23 December 2026): the case of the file-scope constant table with a cell that is something else,
+--- a/lmx-dev/kernel-3/tests/const_table_sum.lm2
++++ b/lmx-dev/kernel-3/tests/const_table_sum.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # const_table_sum.lm2 (mac-haiku, 23 December 2026): the case of the file-scope constant table, its own case as opus approved it: a table
+--- a/lmx-dev/kernel-3/tests/definition_collision_check.lm2
++++ b/lmx-dev/kernel-3/tests/definition_collision_check.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ # A generated L1 group and a user group can have exactly the same path.
+ # The unit must reject two definitions while allowing their prototypes.
+ # The group LmEntry_<cname> that the lowerer writes for a target stands against a door-declared C name of the same spelling too: L1 refuses it (the case entry).
+--- a/lmx-dev/kernel-3/tests/forms.lm2
++++ b/lmx-dev/kernel-3/tests/forms.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # The printers of P2 on the forms that P5 writes (design/stage-3-translator/P5-LOWERING.md, section 7, requests H1 to H6): each
+--- a/lmx-dev/kernel-3/tests/l1_emit_decl.lm2
++++ b/lmx-dev/kernel-3/tests/l1_emit_decl.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the phase P2 declaration writer (L1EmitDecl, kernel/l1_emit_decl.lm2) on exact expected texts: a struct
+--- a/lmx-dev/kernel-3/tests/l1_emit_expr.lm2
++++ b/lmx-dev/kernel-3/tests/l1_emit_expr.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the expression printer (L1EmitExpr, kernel/l1_emit_expr.lm2) on exact expected texts: the expressions whose text the
+--- a/lmx-dev/kernel-3/tests/l1_emit_fn.lm2
++++ b/lmx-dev/kernel-3/tests/l1_emit_fn.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the function emission (L1EmitFn, kernel/l1_emit_fn.lm2, P2-C-BODIES section 7n) on exact texts: the C name of a method
+--- a/lmx-dev/kernel-3/tests/l1_emit_header.lm2
++++ b/lmx-dev/kernel-3/tests/l1_emit_header.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the phase P2 header unit writer (L1EmitHeader, kernel/l1_emit_header.lm2). The parser header p0 is written in the new
+--- a/lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
++++ b/lmx-dev/kernel-3/tests/l1_emit_stmt.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: the lines of statements at the
+--- a/lmx-dev/kernel-3/tests/l1_graph.lm2
++++ b/lmx-dev/kernel-3/tests/l1_graph.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the phase P2 graph reader (L1Graph, kernel/l1_graph.lm2) on the clean graph of a small L1 text: the cells and
+--- a/lmx-dev/kernel-3/tests/l1_receivers.lm2
++++ b/lmx-dev/kernel-3/tests/l1_receivers.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ # Check of the receivers sys\c of phase C (L1Receivers, kernel/l1_receivers.lm2) on the facts of the C-interface units: the include
+ # items of CDoorRecords print their #include line; the foreign records of the layout registry print their headers once and the C99
+ # assertions of their foreign scalars; the wrong registries are refused with their rules and their nodes. Each failed check returns
+--- a/lmx-dev/kernel-3/tests/l1_state.lm2
++++ b/lmx-dev/kernel-3/tests/l1_state.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the phase P2 state (L1State, kernel/l1_state.lm2): the TYPE names of the kernel's closed table, the unknown
+--- a/lmx-dev/kernel-3/tests/l1_two_routes.lm2
++++ b/lmx-dev/kernel-3/tests/l1_two_routes.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # ONE L1 TEXT BY THE TWO ROUTES of its reading (the lead, 20 December; the switch of the reading of L1 to the one Reader,
+--- a/lmx-dev/kernel-3/tests/l1_unit.lm2
++++ b/lmx-dev/kernel-3/tests/l1_unit.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Check of the unit of phase P2 (L1Unit, kernel/l1_unit.lm2, P2-C-BODIES section 7p) on exact texts: the declarations, then the
+--- a/lmx-dev/kernel-3/tests/p0_right_tail.lm2
++++ b/lmx-dev/kernel-3/tests/p0_right_tail.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Source fixture for the editable right-tail graph of the Reader. This tests parsing and
+--- a/lmx-dev/kernel-3/tests/printer.lm2
++++ b/lmx-dev/kernel-3/tests/printer.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # sys\toLmx and the Reader agree: every source of the parser sets and of printer-sources.txt that the Reader reads gives a graph whose
+--- a/lmx-dev/kernel-3/tests/writer_marks.lm2
++++ b/lmx-dev/kernel-3/tests/writer_marks.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # Every record of the Reader's reference sets that holds a node of Mix (a mark, html/LMX_grammar.en.md 2.8), read, written by the Writer and read again,
+--- a/lmx-dev/kernel-3/tests/graph_tool.lm2
++++ b/lmx-dev/kernel-3/tests/graph_tool.lm2
+@@ -1,3 +1,4 @@
++# with: pair.lm2;
+ include: "<stddef.h>"
+ 
+ # coder: the proof of the tool of the author (kernel/graph_tool.lm2), in two builds, with what it costs. The first is GraphToolCheck\make: it
 --- /dev/null
 +++ b/tools/lmx_dev/prepare_program.sh
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,138 @@
 +#!/bin/sh
 +# tools/lmx_dev/prepare_program.sh (helper, 26 December 2026): the preparation program of the cases (tools/lm3/case/prepare.lm2 with its module
 +# case.lm2), built by a kernel tool and kept, so that the acceptance and prepare_case.sh take it by LMX_PREPARE and build it once.
@@ -595,6 +1136,19 @@
 +SEED=$REPO/build/seed/2/lmx
 +CACHE=${LMX_PREPARE_CACHE:-$HOME/.cache/lmx/prepare}
 +given=${1:-}
++# the compiler of the program's build: TinyCC, at the path this machine has for it (build.sh takes the same defaults; on macOS host.sh's LMX_TCC).
++# They are passed to the build, and they are in the key: the compiler is an input of the product (26 December)
++case $(uname -s) in
++    Darwin)
++        PROG_TCC=${TCC:-${LMX_TCC:-${HOME:-}/.local/opt/lmx-tcc-mac/bin/tcc}}
++        PROG_TCC_LIBDIR=${TCC_LIBDIR:-}
++        ;;
++    *)
++        PROG_TCC=${TCC:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc}
++        PROG_TCC_LIBDIR=${TCC_LIBDIR:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc}
++        ;;
++esac
++PROG_CC=tcc
 +
 +# sha256 of standard input, the first 16 hex digits: sha256sum, else shasum -a 256
 +sha_stdin() {
@@ -612,6 +1166,23 @@
 +    printf '%s' "$PATH" | tr ':' '\n' | grep -v 'lm3-build\.[^/]*/machine$' | paste -sd: -
 +}
 +
++# the C files the tool's lmx.build names as sources (its rows `<row>.sources=`, named from the folder of the C libraries, LMX_LIBRARIES, which build.sh
++# takes from third_party/lmx_c99_compact/vendor): the sha256 of each, so that a change of one of them is built again (26 December). A named file
++# that is not there is named in the key too, so the key then differs from every kept one.
++vendor_named() {
++    v_build=$1
++    [ -f "$v_build" ] || return 0
++    v_vendor=$REPO/third_party/lmx_c99_compact/vendor
++    tr -d '\r' < "$v_build" | sed -n 's/^[A-Za-z_0-9]*\.sources=//p' | tr ' ' '\n' | while read -r v_name; do
++        [ -n "$v_name" ] || continue
++        if [ -f "$v_vendor/$v_name" ]; then
++            sha16 "$v_vendor/$v_name"
++        else
++            echo "missing-source:$v_name"
++        fi
++    done
++}
++
 +# the key of one tool: the hashes of the tool and of the program's inputs, hashed once more; a missing input or an empty key is a refusal
 +key_of() {
 +    k_tool=$1
@@ -625,7 +1196,9 @@
 +                sha16 "$k_in"
 +            done
 +            [ ! -f "$(dirname "$k_tool")/lmx.build" ] || sha16 "$(dirname "$k_tool")/lmx.build"
-+            printf '%s\n' 'LM3_TARGET=linux CC=tcc LM3_ENTRY=Prepare\run'
++            vendor_named "$(dirname "$k_tool")/lmx.build"
++            [ ! -f "$PROG_TCC" ] || sha16 "$PROG_TCC"
++            printf 'LM3_TARGET=linux CC=%s TCC_LIBDIR=%s ENTRY=Prepare\\run uname=%s\n' "$PROG_CC" "$PROG_TCC_LIBDIR" "$(uname -s)"
 +        } | sha_stdin
 +    )
 +    [ -n "$k_key" ] || { echo "prepare_program: no sha256 tool (sha256sum or shasum -a 256) to key the program" >&2; return 2; }
@@ -650,7 +1223,8 @@
 +    t_build=$t_dir/build.$$
 +    mkdir -p "$t_build" || { echo "prepare_program: cannot make the build folder $t_build" >&2; return 2; }
 +    t_t0=$(date +%s)
-+    env LM3_TARGET=linux PATH="$(child_path)" LM3_SOURCES=$REPO LM3_REPO=$REPO LM3_PROGRAM=$CASE/prepare.lm2 LM3_ENTRY='Prepare\run' CC=tcc \
++    env LM3_TARGET=linux PATH="$(child_path)" LM3_SOURCES=$REPO LM3_REPO=$REPO LM3_PROGRAM=$CASE/prepare.lm2 LM3_ENTRY='Prepare\run' \
++        CC=$PROG_CC TCC=$PROG_TCC TCC_LIBDIR=$PROG_TCC_LIBDIR \
 +        sh "$BUILD" "$t_tool" "$t_build/prepare-program" > "$t_dir/build.log" 2>&1
 +    t_rc=$?
 +    if [ "$t_rc" = 0 ] && [ -x "$t_build/prepare-program" ] && [ -f "$t_build/prepare-program.lmx" ]; then
@@ -673,12 +1247,12 @@
 +if [ -n "$given" ] && try_tool "$given" "the given tool"; then exit 0; fi
 +if try_tool "$SHARED" "the shared tool $SHARED"; then exit 0; fi
 +if [ -x "$SEED" ] && try_tool "$SEED" "the seed tool build/seed/2/lmx"; then exit 0; fi
-+[ -x "$SEED" ] || echo "prepare_program: there is no build/seed/2/lmx (tools/build_from_seed.sh makes it on a clean clone)" >&2
++[ -x "$SEED" ] || echo "prepare_program: there is no build/seed/2/lmx: build the tool first: sh tools/build_from_seed.sh" >&2
 +echo "prepare_program: no tool built the preparation program (tried: ${given:-no given tool}, $SHARED, $SEED)" >&2
 +exit 2
 --- /dev/null
 +++ b/tools/lm3/case/judge_closures.sh
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,75 @@
 +#!/bin/sh
 +# tools/lm3/case/judge_closures.sh (helper, 26 December 2026): THE CLOSURE JUDGE, the kept list that replaces case_closure.py and its comparison. The
 +# closure of every case of kernel-3 is taken by the preparation program, one stream: every .lm2 file of lmx-dev/kernel-3/tests and of
@@ -697,6 +1271,8 @@
 +export LC_ALL
 +here=$(cd "$(dirname "$0")" && pwd) || exit 2
 +REPO=${LMX_REPO:-$(cd "$here/../../.." && pwd)} || exit 2
++# the kernel's folder: the names it has are never taken from the judged folder (26 December, the program's kernel word)
++judge_kernel=$(cd "$REPO/lmx-dev/kernel-3/kernel" && pwd) || exit 2
 +K3=$REPO/lmx-dev/kernel-3
 +KEPT=$here/CLOSURES-20261226.tsv
 +prog=
@@ -727,7 +1303,7 @@
 +        judge_file=$(basename "$judge_rel")
 +        count=$((count + 1))
 +        printf '== %s/%s\n' "$judge_top" "$judge_rel" >> "$out"
-+        printf '%s\n' "$judge_dir" "$judge_file" "-" "-" "linux" "-" "0" | "$prog" >> "$out" 2>&1
++        printf '%s\n' "$judge_dir" "$judge_file" "-" "-" "linux" "-" "$judge_kernel" "0" | "$prog" >> "$out" 2>&1
 +        rc=$?
 +        printf 'exit %s\n' "$rc" >> "$out"
 +        [ "$rc" = 0 ] || failed=$((failed + 1))
@@ -754,7 +1330,7 @@
 +exit 1
 --- /dev/null
 +++ b/tools/lm3/case/CLOSURES-20261226.tsv
-@@ -0,0 +1,4614 @@
+@@ -0,0 +1,7268 @@
 +== tests/absent_places.lm2
 +absent_places.lm2
 +exit 0
@@ -848,6 +1424,12 @@
 +== tests/admit_alias_shape.lm2
 +admit_alias_shape.lm2
 +exit 0
++== tests/admit_array_model.lm2
++admit_array_model.lm2
++exit 0
++== tests/admit_array_model_bare.lm2
++admit_array_model_bare.lm2
++exit 0
 +== tests/admit_bare_address.lm2
 +admit_bare_address.lm2
 +exit 0
@@ -890,6 +1472,15 @@
 +== tests/admit_untyped_address.lm2
 +admit_untyped_address.lm2
 +exit 0
++== tests/alias_path_root.lm2
++alias_path_root.lm2
++exit 0
++== tests/answer_add.lm2
++answer_add.lm2
++exit 0
++== tests/answer_step.lm2
++answer_step.lm2
++exit 0
 +== tests/array_assign.lm2
 +array_assign.lm2
 +exit 0
@@ -908,6 +1499,9 @@
 +== tests/array_computed.lm2
 +array_computed.lm2
 +exit 0
++== tests/array_copy_no_memory.lm2
++array_copy_no_memory.lm2
++exit 0
 +== tests/array_count_interpreter.lm2
 +array_count_interpreter.lm2
 +exit 0
@@ -925,6 +1519,12 @@
 +exit 0
 +== tests/array_flat_six.lm2
 +array_flat_six.lm2
++exit 0
++== tests/array_group_inputs.lm2
++array_group_inputs.lm2
++exit 0
++== tests/array_group_inputs_interpreted.lm2
++array_group_inputs_interpreted.lm2
 +exit 0
 +== tests/array_grown.lm2
 +array_grown.lm2
@@ -970,6 +1570,9 @@
 +exit 0
 +== tests/array_longlong_from_long.lm2
 +array_longlong_from_long.lm2
++exit 0
++== tests/array_of_array_pointers.lm2
++array_of_array_pointers.lm2
 +exit 0
 +== tests/array_of_model_pointers.lm2
 +array_of_model_pointers.lm2
@@ -1055,11 +1658,23 @@
 +== tests/arrays.lm2
 +arrays.lm2
 +exit 0
++== tests/at_actual_undeclared.lm2
++at_actual_undeclared.lm2
++exit 0
++== tests/at_declare_undeclared.lm2
++at_declare_undeclared.lm2
++exit 0
++== tests/at_declared_names.lm2
++at_declared_names.lm2
++exit 0
 +== tests/at_group_input.lm2
 +at_group_input.lm2
 +exit 0
 +== tests/at_limit_declared.lm2
 +at_limit_declared.lm2
++exit 0
++== tests/at_store_undeclared.lm2
++at_store_undeclared.lm2
 +exit 0
 +== tests/atoms_in_graph.lm2
 +atoms_in_graph.lm2
@@ -1302,6 +1917,12 @@
 +== tests/book_s2575_01b.lm2
 +book_s2575_01b.lm2
 +exit 0
++== tests/bool_from_unranked.lm2
++bool_from_unranked.lm2
++exit 0
++== tests/bool_result_interpreted.lm2
++bool_result_interpreted.lm2
++exit 0
 +== tests/branch_copy.lm2
 +branch_copy.lm2
 +exit 0
@@ -1337,6 +1958,36 @@
 +exit 0
 +== tests/c1f04_s2207_01a.lm2
 +c1f04_s2207_01a.lm2
++exit 0
++== tests/c225_merge_null_catch.lm2
++c225_merge_null_catch.lm2
++exit 0
++== tests/c225_n2_caller_catch.lm2
++c225_n2_caller_catch.lm2
++exit 0
++== tests/c225_s1834_02a_interp.lm2
++c225_s1834_02a_interp.lm2
++exit 0
++== tests/c225_s1834_02a_tr.lm2
++c225_s1834_02a_tr.lm2
++exit 0
++== tests/c225_s1852_01a.lm2
++c225_s1852_01a.lm2
++exit 0
++== tests/c225_s1852_01c.lm2
++c225_s1852_01c.lm2
++exit 0
++== tests/c225_t1_division.lm2
++c225_t1_division.lm2
++exit 0
++== tests/c225_t2_remainder.lm2
++c225_t2_remainder.lm2
++exit 0
++== tests/c225_t5_null_read.lm2
++c225_t5_null_read.lm2
++exit 0
++== tests/c225_t6_null_write.lm2
++c225_t6_null_write.lm2
 +exit 0
 +== tests/c4_unit_reader_refused.lm2
 +c4_unit_reader_refused.lm2
@@ -1506,6 +2157,9 @@
 +exit 0
 +== tests/char_array_text.lm2
 +char_array_text.lm2
++exit 0
++== tests/char_group_text.lm2
++char_group_text.lm2
 +exit 0
 +== tests/child.lm2
 +child.lm2
@@ -1909,6 +2563,9 @@
 +== tests/element_list.lm2
 +element_list.lm2
 +exit 0
++== tests/empty_value.lm2
++empty_value.lm2
++exit 0
 +== tests/end_without_value.lm2
 +end_without_value.lm2
 +exit 0
@@ -1926,6 +2583,9 @@
 +exit 0
 +== tests/enter_probe.lm2
 +enter_probe.lm2
++exit 0
++== tests/entered_helper.lm2
++entered_helper.lm2
 +exit 0
 +== tests/exchange.lm2
 +exchange.lm2
@@ -2064,6 +2724,12 @@
 +== tests/field_unwritten_reaches.lm2
 +field_unwritten_reaches.lm2
 +exit 0
++== tests/float_into_int.lm2
++float_into_int.lm2
++exit 0
++== tests/float_into_int_interpreted.lm2
++float_into_int_interpreted.lm2
++exit 0
 +== tests/float_midpoint.lm2
 +float_midpoint.lm2
 +exit 0
@@ -2145,6 +2811,12 @@
 +== tests/group_assign.lm2
 +group_assign.lm2
 +exit 0
++== tests/group_assign_copy.lm2
++group_assign_copy.lm2
++exit 0
++== tests/group_assign_unset.lm2
++group_assign_unset.lm2
++exit 0
 +== tests/group_elements.lm2
 +group_elements.lm2
 +exit 0
@@ -2172,6 +2844,9 @@
 +== tests/group_structure.lm2
 +group_structure.lm2
 +exit 0
++== tests/handed_if.lm2
++handed_if.lm2
++exit 0
 +== tests/held_bytes.lm2
 +held_bytes.lm2
 +exit 0
@@ -2180,6 +2855,12 @@
 +exit 0
 +== tests/holder_field.lm2
 +holder_field.lm2
++exit 0
++== tests/hostile_texts.lm2
++hostile_texts.lm2
++exit 0
++== tests/hostile_texts_mended.lm2
++hostile_texts_mended.lm2
 +exit 0
 +== tests/immutable_frame_copy.lm2
 +immutable_frame_copy.lm2
@@ -2266,7 +2947,6 @@
 +include_package_folder.lm2
 +exit 0
 +== tests/include_package_own.lm2
-+bare_other.lm2
 +include_package_own.lm2
 +exit 0
 +== tests/include_package_system.lm2
@@ -2320,8 +3000,20 @@
 +== tests/interpreter_ambiguous_input.lm2
 +interpreter_ambiguous_input.lm2
 +exit 0
++== tests/interpreter_array_forms.lm2
++interpreter_array_forms.lm2
++exit 0
++== tests/interpreter_array_group.lm2
++interpreter_array_group.lm2
++exit 0
 +== tests/interpreter_array_length.lm2
 +interpreter_array_length.lm2
++exit 0
++== tests/interpreter_array_model.lm2
++interpreter_array_model.lm2
++exit 0
++== tests/interpreter_array_of_array_pointers.lm2
++interpreter_array_of_array_pointers.lm2
 +exit 0
 +== tests/interpreter_array_places.lm2
 +interpreter_array_places.lm2
@@ -2398,11 +3090,20 @@
 +== tests/interpreter_element_type.lm2
 +interpreter_element_type.lm2
 +exit 0
++== tests/interpreter_empty_value.lm2
++interpreter_empty_value.lm2
++exit 0
++== tests/interpreter_entered_input.lm2
++interpreter_entered_input.lm2
++exit 0
 +== tests/interpreter_field_call.lm2
 +interpreter_field_call.lm2
 +exit 0
 +== tests/interpreter_field_signed.lm2
 +interpreter_field_signed.lm2
++exit 0
++== tests/interpreter_field_slot.lm2
++interpreter_field_slot.lm2
 +exit 0
 +== tests/interpreter_field_unwritten.lm2
 +interpreter_field_unwritten.lm2
@@ -2418,6 +3119,12 @@
 +exit 0
 +== tests/interpreter_front_observer.lm2
 +interpreter_front_observer.lm2
++exit 0
++== tests/interpreter_group_assign_copy.lm2
++interpreter_group_assign_copy.lm2
++exit 0
++== tests/interpreter_group_assign_unset.lm2
++interpreter_group_assign_unset.lm2
 +exit 0
 +== tests/interpreter_groups.lm2
 +interpreter_groups.lm2
@@ -2445,6 +3152,9 @@
 +exit 0
 +== tests/interpreter_label.lm2
 +interpreter_label.lm2
++exit 0
++== tests/interpreter_length_under_address.lm2
++interpreter_length_under_address.lm2
 +exit 0
 +== tests/interpreter_lent.lm2
 +interpreter_lent.lm2
@@ -2511,6 +3221,9 @@
 +exit 0
 +== tests/interpreter_reach.lm2
 +interpreter_reach.lm2
++exit 0
++== tests/interpreter_record_begin.lm2
++interpreter_record_begin.lm2
 +exit 0
 +== tests/interpreter_records.lm2
 +interpreter_records.lm2
@@ -2613,6 +3326,72 @@
 +exit 0
 +== tests/interpreter_zero.lm2
 +interpreter_zero.lm2
++exit 0
++== tests/item10_p10_in.lm2
++item10_p10_in.lm2
++exit 0
++== tests/item10_p10_tr.lm2
++item10_p10_tr.lm2
++exit 0
++== tests/item10_p11_in.lm2
++item10_p11_in.lm2
++exit 0
++== tests/item10_p11_tr.lm2
++item10_p11_tr.lm2
++exit 0
++== tests/item10_p1_in.lm2
++item10_p1_in.lm2
++exit 0
++== tests/item10_p1_tr.lm2
++item10_p1_tr.lm2
++exit 0
++== tests/item10_p2_in.lm2
++item10_p2_in.lm2
++exit 0
++== tests/item10_p2_tr.lm2
++item10_p2_tr.lm2
++exit 0
++== tests/item10_p3_in.lm2
++item10_p3_in.lm2
++exit 0
++== tests/item10_p3_tr.lm2
++item10_p3_tr.lm2
++exit 0
++== tests/item10_p4_in.lm2
++item10_p4_in.lm2
++exit 0
++== tests/item10_p4_tr.lm2
++item10_p4_tr.lm2
++exit 0
++== tests/item10_p5_in.lm2
++item10_p5_in.lm2
++exit 0
++== tests/item10_p5_tr.lm2
++item10_p5_tr.lm2
++exit 0
++== tests/item10_p6_in.lm2
++item10_p6_in.lm2
++exit 0
++== tests/item10_p6_tr.lm2
++item10_p6_tr.lm2
++exit 0
++== tests/item10_p7_in.lm2
++item10_p7_in.lm2
++exit 0
++== tests/item10_p7_tr.lm2
++item10_p7_tr.lm2
++exit 0
++== tests/item10_p8_in.lm2
++item10_p8_in.lm2
++exit 0
++== tests/item10_p8_tr.lm2
++item10_p8_tr.lm2
++exit 0
++== tests/item10_p9_in.lm2
++item10_p9_in.lm2
++exit 0
++== tests/item10_p9_tr.lm2
++item10_p9_tr.lm2
 +exit 0
 +== tests/iterate_book.lm2
 +iterate_book.lm2
@@ -2842,8 +3621,14 @@
 +== tests/left_out_unread.lm2
 +left_out_unread.lm2
 +exit 0
++== tests/length_lmx.lm2
++length_lmx.lm2
++exit 0
 +== tests/length_of_path.lm2
 +length_of_path.lm2
++exit 0
++== tests/length_under_address.lm2
++length_under_address.lm2
 +exit 0
 +== tests/letter_graph.lm2
 +letter_graph.lm2
@@ -2876,14 +3661,29 @@
 +== tests/lit_address_model.lm2
 +lit_address_model.lm2
 +exit 0
++== tests/lit_default_at.lm2
++lit_default_at.lm2
++exit 0
++== tests/lit_field_address.lm2
++lit_field_address.lm2
++exit 0
 +== tests/literal_typed.lm2
 +literal_typed.lm2
 +exit 0
 +== tests/lmx_field.lm2
 +lmx_field.lm2
 +exit 0
++== tests/lmx_number_declared.lm2
++lmx_number_declared.lm2
++exit 0
++== tests/lmx_number_stored.lm2
++lmx_number_stored.lm2
++exit 0
 +== tests/lmx_places.lm2
 +lmx_places.lm2
++exit 0
++== tests/lmx_structure_taken.lm2
++lmx_structure_taken.lm2
 +exit 0
 +== tests/local_array_init.lm2
 +local_array_init.lm2
@@ -2954,6 +3754,18 @@
 +== tests/merge_twice.lm2
 +merge_twice.lm2
 +exit 0
++== tests/method_ref_bare.lm2
++method_ref_bare.lm2
++exit 0
++== tests/method_ref_book.lm2
++method_ref_book.lm2
++exit 0
++== tests/method_ref_const.lm2
++method_ref_const.lm2
++exit 0
++== tests/method_ref_other.lm2
++method_ref_other.lm2
++exit 0
 +== tests/mf01.lm2
 +mf01.lm2
 +exit 0
@@ -3004,6 +3816,9 @@
 +exit 0
 +== tests/mf17.lm2
 +mf17.lm2
++exit 0
++== tests/minus_of_minus_interpreted.lm2
++minus_of_minus_interpreted.lm2
 +exit 0
 +== tests/model_input.lm2
 +model_input.lm2
@@ -3183,6 +3998,18 @@
 +== tests/p0_square_terminal.lm2
 +graph_dump.lm2
 +p0_square_terminal.lm2
++exit 0
++== tests/p12a_in.lm2
++p12a_in.lm2
++exit 0
++== tests/p12a_tr.lm2
++p12a_tr.lm2
++exit 0
++== tests/p12b_in.lm2
++p12b_in.lm2
++exit 0
++== tests/p12b_tr.lm2
++p12b_tr.lm2
 +exit 0
 +== tests/p6_address_dump.lm2
 +graph_dump.lm2
@@ -3429,6 +4256,18 @@
 +== tests/prototype_result.lm2
 +prototype_result.lm2
 +exit 0
++== tests/quoted_array.lm2
++quoted_array.lm2
++exit 0
++== tests/quoted_call.lm2
++quoted_call.lm2
++exit 0
++== tests/quoted_field.lm2
++quoted_field.lm2
++exit 0
++== tests/quoted_local.lm2
++quoted_local.lm2
++exit 0
 +== tests/r10_meter_200.lm2
 +r10_meter_200.lm2
 +exit 0
@@ -3452,6 +4291,12 @@
 +reader_check.lm2
 +test_file.lm2
 +exit 0
++== tests/reader_doors.lm2
++reader_doors.lm2
++exit 0
++== tests/reader_head_pointer_array.lm2
++reader_head_pointer_array.lm2
++exit 0
 +== tests/reader_heads_code.lm2
 +reader_heads_code.lm2
 +exit 0
@@ -3472,6 +4317,9 @@
 +exit 0
 +== tests/recipe.lm2
 +recipe.lm2
++exit 0
++== tests/record_begin.lm2
++record_begin.lm2
 +exit 0
 +== tests/record_under_import.lm2
 +record_under_import.lm2
@@ -3918,6 +4766,51 @@
 +== tests/shared_ref_5.lm2
 +shared_ref_5.lm2
 +exit 0
++== tests/sig_count_refused.lm2
++sig_count_refused.lm2
++exit 0
++== tests/sig_default_const.lm2
++sig_default_const.lm2
++exit 0
++== tests/sig_default_method.lm2
++sig_default_method.lm2
++exit 0
++== tests/sig_default_signature.lm2
++sig_default_signature.lm2
++exit 0
++== tests/sig_default_store.lm2
++sig_default_store.lm2
++exit 0
++== tests/sig_fewer_refused.lm2
++sig_fewer_refused.lm2
++exit 0
++== tests/sig_in_group.lm2
++sig_in_group.lm2
++exit 0
++== tests/sig_in_group_modified.lm2
++sig_in_group_modified.lm2
++exit 0
++== tests/sig_in_group_wrong.lm2
++sig_in_group_wrong.lm2
++exit 0
++== tests/sig_names_right.lm2
++sig_names_right.lm2
++exit 0
++== tests/sig_one_of_two.lm2
++sig_one_of_two.lm2
++exit 0
++== tests/sig_order_refused.lm2
++sig_order_refused.lm2
++exit 0
++== tests/sig_pointer_copy.lm2
++sig_pointer_copy.lm2
++exit 0
++== tests/sig_result_refused.lm2
++sig_result_refused.lm2
++exit 0
++== tests/sig_return_pointer.lm2
++sig_return_pointer.lm2
++exit 0
 +== tests/signature_aliases.lm2
 +signature_aliases.lm2
 +exit 0
@@ -4015,6 +4908,18 @@
 +sljit_addresses.lm2
 +sljit_emit.lm2
 +exit 0
++== tests/sljit_bool.lm2
++sljit_bool.lm2
++sljit_emit.lm2
++exit 0
++== tests/sljit_c_calls.lm2
++sljit_c_calls.lm2
++sljit_emit.lm2
++exit 0
++== tests/sljit_c_wrappers.lm2
++sljit_c_wrappers.lm2
++sljit_emit.lm2
++exit 0
 +== tests/sljit_calls.lm2
 +sljit_calls.lm2
 +sljit_emit.lm2
@@ -4034,6 +4939,10 @@
 +sljit_emit.lm2
 +sljit_int.lm2
 +exit 0
++== tests/sljit_loop_stop.lm2
++sljit_emit.lm2
++sljit_loop_stop.lm2
++exit 0
 +== tests/sljit_many.lm2
 +sljit_emit.lm2
 +sljit_many.lm2
@@ -4049,6 +4958,10 @@
 +== tests/sljit_number.lm2
 +sljit_emit.lm2
 +sljit_number.lm2
++exit 0
++== tests/sljit_places.lm2
++sljit_emit.lm2
++sljit_places.lm2
 +exit 0
 +== tests/sljit_pointers.lm2
 +sljit_emit.lm2
@@ -4117,6 +5030,12 @@
 +== tests/static_rules.lm2
 +static_rules.lm2
 +exit 0
++== tests/step_find.lm2
++step_find.lm2
++exit 0
++== tests/step_find_missing.lm2
++step_find_missing.lm2
++exit 0
 +== tests/step_names_modifier.lm2
 +step_names_modifier.lm2
 +exit 0
@@ -4143,6 +5062,18 @@
 +exit 0
 +== tests/sys_array_moved_storage.lm2
 +sys_array_moved_storage.lm2
++exit 0
++== tests/sys_fixed_capacity.lm2
++sys_fixed_capacity.lm2
++exit 0
++== tests/sys_fixed_dynamic.lm2
++sys_fixed_dynamic.lm2
++exit 0
++== tests/sys_fixed_reserve.lm2
++sys_fixed_reserve.lm2
++exit 0
++== tests/sys_fixed_resize.lm2
++sys_fixed_resize.lm2
 +exit 0
 +== tests/sys_name_cyrillic.lm2
 +sys_name_cyrillic.lm2
@@ -4327,8 +5258,15 @@
 +== tests/top_level_rows.lm2
 +top_level_rows.lm2
 +exit 0
++== tests/translate_answer.lm2
++translate_answer.lm2
++exit 0
 +== tests/translate_asked.lm2
 +translate_asked.lm2
++exit 0
++== tests/translate_bodies.lm2
++sljit_emit.lm2
++translate_bodies.lm2
 +exit 0
 +== tests/translate_not_ready.lm2
 +translate_not_ready.lm2
@@ -4343,6 +5281,9 @@
 +== tests/translate_said.lm2
 +sljit_emit.lm2
 +translate_said.lm2
++exit 0
++== tests/translate_same_path.lm2
++translate_same_path.lm2
 +exit 0
 +== tests/translate_spelled.lm2
 +translate_spelled.lm2
@@ -4673,6 +5614,9 @@
 +== tests/width_wide_33.lm2
 +width_wide_33.lm2
 +exit 0
++== tests/writer_heads.lm2
++writer_heads.lm2
++exit 0
 +== tests/writer_marks.lm2
 +graph_dump.lm2
 +list_rows.lm2
@@ -4681,6 +5625,30 @@
 +printer.lm2
 +test_file.lm2
 +writer_marks.lm2
++exit 0
++== tests/writer_reads_back.lm2
++writer_reads_back.lm2
++exit 0
++== tests/written_fraction.lm2
++written_fraction.lm2
++exit 0
++== tests/written_fraction_declared.lm2
++written_fraction_declared.lm2
++exit 0
++== tests/written_no_number.lm2
++written_no_number.lm2
++exit 0
++== tests/written_no_number_operand.lm2
++written_no_number_operand.lm2
++exit 0
++== tests/written_then_called.lm2
++written_then_called.lm2
++exit 0
++== tests/written_whole_numbers.lm2
++written_whole_numbers.lm2
++exit 0
++== tests/yield_frame.lm2
++yield_frame.lm2
 +exit 0
 +== tests/zero_first_declared.lm2
 +zero_first_declared.lm2
@@ -4696,6 +5664,30 @@
 +exit 0
 +== tests/zeroed_object.lm2
 +zeroed_object.lm2
++exit 0
++== programs/address_of_group_with_method.lm2
++address_of_group_with_method.lm2
++exit 0
++== programs/address_of_method_group.lm2
++address_of_method_group.lm2
++exit 0
++== programs/array_address_actual.lm2
++array_address_actual.lm2
++exit 0
++== programs/array_address_elements.lm2
++array_address_elements.lm2
++exit 0
++== programs/array_address_stored.lm2
++array_address_stored.lm2
++exit 0
++== programs/array_address_view.lm2
++array_address_view.lm2
++exit 0
++== programs/array_default_given.lm2
++array_default_given.lm2
++exit 0
++== programs/array_default_omitted.lm2
++array_default_omitted.lm2
 +exit 0
 +== programs/array_elements_actual.lm2
 +array_elements_actual.lm2
@@ -4721,11 +5713,68 @@
 +== programs/array_field_value.lm2
 +array_field_value.lm2
 +exit 0
++== programs/array_group_call.lm2
++array_group_call.lm2
++exit 0
++== programs/array_group_compared.lm2
++array_group_compared.lm2
++exit 0
++== programs/array_group_field.lm2
++array_group_field.lm2
++exit 0
++== programs/array_group_fixed.lm2
++array_group_fixed.lm2
++exit 0
++== programs/array_group_loop.lm2
++array_group_loop.lm2
++exit 0
++== programs/array_group_open.lm2
++array_group_open.lm2
++exit 0
++== programs/array_group_operation.lm2
++array_group_operation.lm2
++exit 0
++== programs/array_group_scalar.lm2
++array_group_scalar.lm2
++exit 0
++== programs/array_group_text.lm2
++array_group_text.lm2
++exit 0
++== programs/array_group_twice.lm2
++array_group_twice.lm2
++exit 0
++== programs/array_list_behind.lm2
++array_list_behind.lm2
++exit 0
++== programs/array_list_computed.lm2
++array_list_computed.lm2
++exit 0
++== programs/array_list_empty.lm2
++array_list_empty.lm2
++exit 0
++== programs/array_list_field.lm2
++array_list_field.lm2
++exit 0
++== programs/array_list_pointer.lm2
++array_list_pointer.lm2
++exit 0
++== programs/array_list_self.lm2
++array_list_self.lm2
++exit 0
++== programs/array_list_shape.lm2
++array_list_shape.lm2
++exit 0
 +== programs/array_local_assigned.lm2
 +array_local_assigned.lm2
 +exit 0
++== programs/array_place_compared.lm2
++array_place_compared.lm2
++exit 0
 +== programs/array_pointer.lm2
 +array_pointer.lm2
++exit 0
++== programs/array_pointer_compared.lm2
++array_pointer_compared.lm2
 +exit 0
 +== programs/array_pointer_copied.lm2
 +array_pointer_copied.lm2
@@ -4748,21 +5797,92 @@
 +== programs/array_text_field.lm2
 +array_text_field.lm2
 +exit 0
++== programs/assign_guarded.lm2
++assign_guarded.lm2
++exit 0
++== programs/assign_inside.lm2
++assign_inside.lm2
++exit 0
++== programs/assign_inside_no_local.lm2
++assign_inside_no_local.lm2
++exit 0
++== programs/assign_named_part.lm2
++assign_named_part.lm2
++exit 0
++== programs/assign_no_input.lm2
++assign_no_input.lm2
++exit 0
++== programs/assign_twice.lm2
++assign_twice.lm2
++exit 0
++== programs/assign_whole.lm2
++assign_whole.lm2
++exit 0
 +== programs/backup_busy.lm2
 +backup_busy.lm2
 +exit 0
++== programs/bare_beside_bare.lm2
++bare_beside_bare.lm2
++exit 0
++== programs/bare_beside_floating.lm2
++bare_beside_floating.lm2
++exit 0
++== programs/bare_beside_integer.lm2
++bare_beside_integer.lm2
++exit 0
++== programs/bare_beside_narrower.lm2
++bare_beside_narrower.lm2
++exit 0
++== programs/bare_beside_typed.lm2
++bare_beside_typed.lm2
++exit 0
++== programs/bare_beside_unsigned.lm2
++bare_beside_unsigned.lm2
++exit 0
++== programs/bare_beside_zero.lm2
++bare_beside_zero.lm2
++exit 0
 +== programs/bare_call.lm2
 +bare_call.lm2
++exit 0
++== programs/bare_input_positive.lm2
++bare_input_positive.lm2
 +exit 0
 +== programs/bare_path.lm2
 +bare_path.lm2
 +exit 0
 +== programs/bare_thread_path.lm2
 +bare_thread_path.lm2
-+dot_own_thread.lm2
 +exit 0
 +== programs/bare_type.lm2
 +bare_type.lm2
++exit 0
++== programs/bare_value_assigned.lm2
++bare_value_assigned.lm2
++exit 0
++== programs/bare_value_converted.lm2
++bare_value_converted.lm2
++exit 0
++== programs/bare_value_declared.lm2
++bare_value_declared.lm2
++exit 0
++== programs/bare_value_deep.lm2
++bare_value_deep.lm2
++exit 0
++== programs/bare_value_fraction.lm2
++bare_value_fraction.lm2
++exit 0
++== programs/bare_value_input.lm2
++bare_value_input.lm2
++exit 0
++== programs/bare_value_missing.lm2
++bare_value_missing.lm2
++exit 0
++== programs/bare_value_returned.lm2
++bare_value_returned.lm2
++exit 0
++== programs/bare_value_structure.lm2
++bare_value_structure.lm2
 +exit 0
 +== programs/big_numeral_without_place.lm2
 +big_numeral_without_place.lm2
@@ -4772,6 +5892,21 @@
 +exit 0
 +== programs/bigint_element_read.lm2
 +bigint_element_read.lm2
++exit 0
++== programs/block_computed_behind.lm2
++block_computed_behind.lm2
++exit 0
++== programs/block_computed_call.lm2
++block_computed_call.lm2
++exit 0
++== programs/block_computed_closed.lm2
++block_computed_closed.lm2
++exit 0
++== programs/block_computed_method.lm2
++block_computed_method.lm2
++exit 0
++== programs/block_computed_sum.lm2
++block_computed_sum.lm2
 +exit 0
 +== programs/book/e064.lm2
 +e064.lm2
@@ -5124,6 +6259,12 @@
 +== programs/book_sys98_countervalue.lm2
 +book_sys98_countervalue.lm2
 +exit 0
++== programs/broadcast_matrix.lm2
++broadcast_matrix.lm2
++exit 0
++== programs/broadcast_times.lm2
++broadcast_times.lm2
++exit 0
 +== programs/cname_block_hides.lm2
 +cname_block_hides.lm2
 +exit 0
@@ -5139,6 +6280,9 @@
 +== programs/cname_data_sibling.lm2
 +cname_data_sibling.lm2
 +exit 0
++== programs/cname_data_times.lm2
++cname_data_times.lm2
++exit 0
 +== programs/cname_hidden_owner.lm2
 +cname_hidden_owner.lm2
 +exit 0
@@ -5147,6 +6291,15 @@
 +exit 0
 +== programs/cname_loop_local.lm2
 +cname_loop_local.lm2
++exit 0
++== programs/cname_self_block.lm2
++cname_self_block.lm2
++exit 0
++== programs/cname_self_if.lm2
++cname_self_if.lm2
++exit 0
++== programs/cname_self_level.lm2
++cname_self_level.lm2
 +exit 0
 +== programs/const_read_int.lm2
 +const_read_int.lm2
@@ -5157,6 +6310,42 @@
 +== programs/const_read_pointer.lm2
 +const_read_pointer.lm2
 +exit 0
++== programs/copy_computed.lm2
++copy_computed.lm2
++exit 0
++== programs/copy_conditional.lm2
++copy_conditional.lm2
++exit 0
++== programs/copy_conditional_other.lm2
++copy_conditional_other.lm2
++exit 0
++== programs/copy_empty.lm2
++copy_empty.lm2
++exit 0
++== programs/copy_mid.lm2
++copy_mid.lm2
++exit 0
++== programs/copy_negative.lm2
++copy_negative.lm2
++exit 0
++== programs/copy_outside.lm2
++copy_outside.lm2
++exit 0
++== programs/copy_own.lm2
++copy_own.lm2
++exit 0
++== programs/copy_reverse.lm2
++copy_reverse.lm2
++exit 0
++== programs/copy_step.lm2
++copy_step.lm2
++exit 0
++== programs/copy_zero_step.lm2
++copy_zero_step.lm2
++exit 0
++== programs/counted_break.lm2
++counted_break.lm2
++exit 0
 +== programs/dot_os_member.lm2
 +dot_os_member.lm2
 +exit 0
@@ -5166,14 +6355,95 @@
 +== programs/dot_package.lm2
 +dot_package.lm2
 +exit 0
++== programs/empty_named_list.lm2
++empty_named_list.lm2
++exit 0
++== programs/empty_operator_list.lm2
++empty_operator_list.lm2
++exit 0
++== programs/entered_input_chain.lm2
++entered_input_chain.lm2
++exit 0
++== programs/entered_input_single.lm2
++entered_input_single.lm2
++exit 0
++== programs/entered_input_twice.lm2
++entered_input_twice.lm2
++exit 0
++== programs/entered_same_input.lm2
++entered_same_input.lm2
++exit 0
++== programs/field_path_null.lm2
++field_path_null.lm2
++exit 0
++== programs/field_read_group.lm2
++field_read_group.lm2
++exit 0
++== programs/field_read_kinds.lm2
++field_read_kinds.lm2
++exit 0
++== programs/field_read_loop.lm2
++field_read_loop.lm2
++exit 0
++== programs/field_read_null.lm2
++field_read_null.lm2
++exit 0
++== programs/field_read_path.lm2
++field_read_path.lm2
++exit 0
++== programs/field_slot_replaced.lm2
++field_slot_replaced.lm2
++exit 0
++== programs/field_store_null.lm2
++field_store_null.lm2
++exit 0
++== programs/fr_again.lm2
++fr_again.lm2
++exit 0
++== programs/fr_branch.lm2
++fr_branch.lm2
++exit 0
++== programs/fr_c.lm2
++fr_c.lm2
++exit 0
++== programs/fr_caller.lm2
++fr_caller.lm2
++exit 0
++== programs/fr_calls.lm2
++fr_calls.lm2
++exit 0
++== programs/fr_fresh.lm2
++fr_fresh.lm2
++exit 0
++== programs/fr_input.lm2
++fr_input.lm2
++exit 0
++== programs/fr_recursion.lm2
++fr_recursion.lm2
++exit 0
++== programs/fr_stored.lm2
++fr_stored.lm2
++exit 0
++== programs/fr_total.lm2
++fr_total.lm2
++exit 0
++== programs/fr_values.lm2
++fr_values.lm2
++exit 0
 +== programs/fromlmx_step_refused.lm2
 +fromlmx_step_refused.lm2
 +exit 0
 +== programs/fromlmx_typed.lm2
 +fromlmx_typed.lm2
 +exit 0
++== programs/group_value.lm2
++group_value.lm2
++exit 0
 +== programs/interpreted_priority.lm2
 +interpreted_priority.lm2
++exit 0
++== programs/interpreted_program_names.lm2
++interpreted_program_names.lm2
 +exit 0
 +== programs/interpreted_twice.lm2
 +interpreted_twice.lm2
@@ -5196,12 +6466,31 @@
 +== programs/interpreter_power.lm2
 +interpreter_power.lm2
 +exit 0
++== programs/kept_literal.lm2
++kept_literal.lm2
++exit 0
++== programs/kept_moved.lm2
++kept_moved.lm2
++exit 0
++== programs/kept_other.lm2
++kept_other.lm2
++exit 0
++== programs/kept_replaced.lm2
++kept_replaced.lm2
++exit 0
++== programs/kept_same.lm2
++kept_same.lm2
++exit 0
++== programs/kept_second.lm2
++kept_second.lm2
++exit 0
++== programs/kept_type.lm2
++kept_type.lm2
++exit 0
 +== programs/kw_bare.lm2
-+dot_own_thread.lm2
 +kw_bare.lm2
 +exit 0
 +== programs/kw_bare_compound.lm2
-+dot_own_thread.lm2
 +kw_bare_compound.lm2
 +exit 0
 +== programs/kw_dot.lm2
@@ -5210,8 +6499,71 @@
 +== programs/kw_dot_compound.lm2
 +kw_dot_compound.lm2
 +exit 0
++== programs/label_absent_refused.lm2
++label_absent_refused.lm2
++exit 0
++== programs/label_blocks.lm2
++label_blocks.lm2
++exit 0
++== programs/label_blocks_interpreted.lm2
++label_blocks_interpreted.lm2
++exit 0
++== programs/label_declared_refused.lm2
++label_declared_refused.lm2
++exit 0
++== programs/label_fields_refused.lm2
++label_fields_refused.lm2
++exit 0
++== programs/label_kind_refused.lm2
++label_kind_refused.lm2
++exit 0
++== programs/label_loops.lm2
++label_loops.lm2
++exit 0
++== programs/label_loops_interpreted.lm2
++label_loops_interpreted.lm2
++exit 0
++== programs/label_refused_interpreted.lm2
++label_refused_interpreted.lm2
++exit 0
++== programs/label_taken_refused.lm2
++label_taken_refused.lm2
++exit 0
++== programs/label_until.lm2
++label_until.lm2
++exit 0
++== programs/label_until_interpreted.lm2
++label_until_interpreted.lm2
++exit 0
 +== programs/layout_import.lm2
 +layout_import.lm2
++exit 0
++== programs/len_sys_name.lm2
++len_sys_name.lm2
++exit 0
++== programs/length_bare.lm2
++length_bare.lm2
++exit 0
++== programs/list_element_array.lm2
++list_element_array.lm2
++exit 0
++== programs/list_element_assigned.lm2
++list_element_assigned.lm2
++exit 0
++== programs/list_element_copy.lm2
++list_element_copy.lm2
++exit 0
++== programs/list_element_floats.lm2
++list_element_floats.lm2
++exit 0
++== programs/list_element_numbers.lm2
++list_element_numbers.lm2
++exit 0
++== programs/list_element_pointer.lm2
++list_element_pointer.lm2
++exit 0
++== programs/list_extra.lm2
++list_extra.lm2
 +exit 0
 +== programs/lit_address_root.lm2
 +lit_address_root.lm2
@@ -5219,11 +6571,104 @@
 +== programs/mcp_message.lm2
 +mcp_message.lm2
 +exit 0
++== programs/merge_copy_independent.lm2
++merge_copy_independent.lm2
++exit 0
++== programs/merge_copy_one_independent.lm2
++merge_copy_one_independent.lm2
++exit 0
++== programs/merge_copy_one_source.lm2
++merge_copy_one_source.lm2
++exit 0
++== programs/merge_last.lm2
++merge_last.lm2
++exit 0
++== programs/merge_one_map.lm2
++merge_one_map.lm2
++exit 0
++== programs/merge_other_type.lm2
++merge_other_type.lm2
++exit 0
++== programs/merge_pointer.lm2
++merge_pointer.lm2
++exit 0
++== programs/merge_retain_beside.lm2
++merge_retain_beside.lm2
++exit 0
++== programs/merge_retain_nested.lm2
++merge_retain_nested.lm2
++exit 0
++== programs/merge_retain_one_source.lm2
++merge_retain_one_source.lm2
++exit 0
++== programs/merge_same.lm2
++merge_same.lm2
++exit 0
++== programs/merge_three.lm2
++merge_three.lm2
++exit 0
++== programs/merge_to_model.lm2
++merge_to_model.lm2
++exit 0
++== programs/merge_two.lm2
++merge_two.lm2
++exit 0
++== programs/model_result_init.lm2
++model_result_init.lm2
++exit 0
++== programs/model_result_input.lm2
++model_result_input.lm2
++exit 0
++== programs/model_result_null.lm2
++model_result_null.lm2
++exit 0
 +== programs/own_thread.lm2
 +own_thread.lm2
 +exit 0
++== programs/path_field_and_method.lm2
++path_field_and_method.lm2
++exit 0
++== programs/path_read_address.lm2
++path_read_address.lm2
++exit 0
++== programs/path_read_kinds.lm2
++path_read_kinds.lm2
++exit 0
++== programs/path_read_loop.lm2
++path_read_loop.lm2
++exit 0
 +== programs/path_through_root.lm2
 +path_through_root.lm2
++exit 0
++== programs/plain_bare.lm2
++plain_bare.lm2
++exit 0
++== programs/plain_group.lm2
++plain_group.lm2
++exit 0
++== programs/platform/rows.lm2
++rows.lm2
++exit 0
++== programs/platform/rows_links.lm2
++rows_links.lm2
++exit 0
++== programs/platform/rows_repeat.lm2
++rows_repeat.lm2
++exit 0
++== programs/platform/rows_space.lm2
++rows_space.lm2
++exit 0
++== programs/pointer_index_array.lm2
++pointer_index_array.lm2
++exit 0
++== programs/pointer_index_field.lm2
++pointer_index_field.lm2
++exit 0
++== programs/pointer_index_value.lm2
++pointer_index_value.lm2
++exit 0
++== programs/process_outputs.lm2
++process_outputs.lm2
 +exit 0
 +== programs/refused_dot_package_method.lm2
 +refused_dot_package_method.lm2
@@ -5233,6 +6678,9 @@
 +exit 0
 +== programs/refused_return_type.lm2
 +refused_return_type.lm2
++exit 0
++== programs/restart_break_refused.lm2
++restart_break_refused.lm2
 +exit 0
 +== programs/restart_catch.lm2
 +restart_catch.lm2
@@ -5245,6 +6693,12 @@
 +exit 0
 +== programs/restart_nested_interpreted.lm2
 +restart_nested_interpreted.lm2
++exit 0
++== programs/restart_piece.lm2
++restart_piece.lm2
++exit 0
++== programs/restart_piece_interpreted.lm2
++restart_piece_interpreted.lm2
 +exit 0
 +== programs/restart_redo_loops.lm2
 +restart_redo_loops.lm2
@@ -5267,14 +6721,59 @@
 +== programs/restart_values_interpreted.lm2
 +restart_values_interpreted.lm2
 +exit 0
++== programs/return_group_refused.lm2
++return_group_refused.lm2
++exit 0
++== programs/ro_frame.lm2
++ro_frame.lm2
++exit 0
++== programs/ro_index_of_written.lm2
++ro_index_of_written.lm2
++exit 0
++== programs/ro_input.lm2
++ro_input.lm2
++exit 0
++== programs/ro_megabyte.lm2
++ro_megabyte.lm2
++exit 0
++== programs/ro_passed.lm2
++ro_passed.lm2
++exit 0
++== programs/ro_read.lm2
++ro_read.lm2
++exit 0
++== programs/ro_string.lm2
++ro_string.lm2
++exit 0
++== programs/ro_twice.lm2
++ro_twice.lm2
++exit 0
++== programs/ro_types.lm2
++ro_types.lm2
++exit 0
++== programs/ro_unwritten.lm2
++ro_unwritten.lm2
++exit 0
++== programs/ro_writes.lm2
++ro_writes.lm2
++exit 0
++== programs/ro_written.lm2
++ro_written.lm2
++exit 0
 +== programs/root_arrays.lm2
 +root_arrays.lm2
++exit 0
++== programs/root_bare.lm2
++root_bare.lm2
 +exit 0
 +== programs/root_book_e072.lm2
 +root_book_e072.lm2
 +exit 0
 +== programs/root_call.lm2
 +root_call.lm2
++exit 0
++== programs/root_caught.lm2
++root_caught.lm2
 +exit 0
 +== programs/root_each.lm2
 +root_each.lm2
@@ -5306,6 +6805,9 @@
 +== programs/root_once.lm2
 +root_once.lm2
 +exit 0
++== programs/root_passed.lm2
++root_passed.lm2
++exit 0
 +== programs/root_read.lm2
 +root_read.lm2
 +exit 0
@@ -5314,6 +6816,9 @@
 +exit 0
 +== programs/root_service.lm2
 +root_service.lm2
++exit 0
++== programs/root_shadow.lm2
++root_shadow.lm2
 +exit 0
 +== programs/root_slot.lm2
 +root_slot.lm2
@@ -5327,6 +6832,9 @@
 +== programs/root_turns.lm2
 +root_turns.lm2
 +exit 0
++== programs/root_uncaught.lm2
++root_uncaught.lm2
++exit 0
 +== programs/root_unresolved_dot.lm2
 +root_unresolved_dot.lm2
 +exit 0
@@ -5339,8 +6847,1550 @@
 +== programs/root_write.lm2
 +root_write.lm2
 +exit 0
++== programs/rules/g0030_01b.lm2
++g0030_01b.lm2
++exit 0
++== programs/rules/g0030_01b_interpreted.lm2
++g0030_01b_interpreted.lm2
++exit 0
++== programs/rules/g0128_01a.lm2
++g0128_01a.lm2
++exit 0
++== programs/rules/g0128_01a_interpreted.lm2
++g0128_01a_interpreted.lm2
++exit 0
++== programs/rules/g0130_01a.lm2
++g0130_01a.lm2
++exit 0
++== programs/rules/g0130_01a_interpreted.lm2
++g0130_01a_interpreted.lm2
++exit 0
++== programs/rules/g0146_01a.lm2
++g0146_01a.lm2
++exit 0
++== programs/rules/g0146_01a_interpreted.lm2
++g0146_01a_interpreted.lm2
++exit 0
++== programs/rules/g0152_01a.lm2
++g0152_01a.lm2
++exit 0
++== programs/rules/g0152_01a_interpreted.lm2
++g0152_01a_interpreted.lm2
++exit 0
++== programs/rules/g0156_01a.lm2
++g0156_01a.lm2
++exit 0
++== programs/rules/g0156_01a_interpreted.lm2
++g0156_01a_interpreted.lm2
++exit 0
++== programs/rules/g0186_01a.lm2
++g0186_01a.lm2
++exit 0
++== programs/rules/g0186_01a_interpreted.lm2
++g0186_01a_interpreted.lm2
++exit 0
++== programs/rules/g0200_01a.lm2
++g0200_01a.lm2
++exit 0
++== programs/rules/g0200_01a_interpreted.lm2
++g0200_01a_interpreted.lm2
++exit 0
++== programs/rules/g0201_01a.lm2
++g0201_01a.lm2
++exit 0
++== programs/rules/g0201_01a_interpreted.lm2
++g0201_01a_interpreted.lm2
++exit 0
++== programs/rules/g0219_01a.lm2
++g0219_01a.lm2
++exit 0
++== programs/rules/g0219_01a_interpreted.lm2
++g0219_01a_interpreted.lm2
++exit 0
++== programs/rules/g0225_01a.lm2
++g0225_01a.lm2
++exit 0
++== programs/rules/g0225_01a_interpreted.lm2
++g0225_01a_interpreted.lm2
++exit 0
++== programs/rules/g0236_01a.lm2
++g0236_01a.lm2
++exit 0
++== programs/rules/g0236_01a_interpreted.lm2
++g0236_01a_interpreted.lm2
++exit 0
++== programs/rules/g0240_01a.lm2
++g0240_01a.lm2
++exit 0
++== programs/rules/g0240_01a_interpreted.lm2
++g0240_01a_interpreted.lm2
++exit 0
++== programs/rules/g0273_01a.lm2
++g0273_01a.lm2
++exit 0
++== programs/rules/g0273_01a_interpreted.lm2
++g0273_01a_interpreted.lm2
++exit 0
++== programs/rules/g0299_01a.lm2
++g0299_01a.lm2
++exit 0
++== programs/rules/g0299_01a_interpreted.lm2
++g0299_01a_interpreted.lm2
++exit 0
++== programs/rules/g0408_01a.lm2
++g0408_01a.lm2
++exit 0
++== programs/rules/g0408_01a_interpreted.lm2
++g0408_01a_interpreted.lm2
++exit 0
++== programs/rules/g0414_01a.lm2
++g0414_01a.lm2
++exit 0
++== programs/rules/g0414_01a_interpreted.lm2
++g0414_01a_interpreted.lm2
++exit 0
++== programs/rules/g0436_01a.lm2
++g0436_01a.lm2
++exit 0
++== programs/rules/g0436_01a_interpreted.lm2
++g0436_01a_interpreted.lm2
++exit 0
++== programs/rules/g0459_01a.lm2
++g0459_01a.lm2
++exit 0
++== programs/rules/g0459_01a_interpreted.lm2
++g0459_01a_interpreted.lm2
++exit 0
++== programs/rules/g0464_01a.lm2
++g0464_01a.lm2
++exit 0
++== programs/rules/g0464_01a_interpreted.lm2
++g0464_01a_interpreted.lm2
++exit 0
++== programs/rules/g0503_01a.lm2
++g0503_01a.lm2
++exit 0
++== programs/rules/g0565_01a.lm2
++g0565_01a.lm2
++exit 0
++== programs/rules/g0565_01a_interpreted.lm2
++g0565_01a_interpreted.lm2
++exit 0
++== programs/rules/g0598_01a.lm2
++g0598_01a.lm2
++exit 0
++== programs/rules/g0598_01a_interpreted.lm2
++g0598_01a_interpreted.lm2
++exit 0
++== programs/rules/g0616_01a.lm2
++g0616_01a.lm2
++exit 0
++== programs/rules/g0616_01a_interpreted.lm2
++g0616_01a_interpreted.lm2
++exit 0
++== programs/rules/g0741_01c.lm2
++g0741_01c.lm2
++exit 0
++== programs/rules/g0741_01c_interpreted.lm2
++g0741_01c_interpreted.lm2
++exit 0
++== programs/rules/g0745_01a.lm2
++g0745_01a.lm2
++exit 0
++== programs/rules/g0745_01a_interpreted.lm2
++g0745_01a_interpreted.lm2
++exit 0
++== programs/rules/g0779_01a.lm2
++g0779_01a.lm2
++exit 0
++== programs/rules/g0779_01a_interpreted.lm2
++g0779_01a_interpreted.lm2
++exit 0
++== programs/rules/g0848_01a.lm2
++g0848_01a.lm2
++exit 0
++== programs/rules/g0848_01a_interpreted.lm2
++g0848_01a_interpreted.lm2
++exit 0
++== programs/rules/g0913_01a.lm2
++g0913_01a.lm2
++exit 0
++== programs/rules/g0913_01b.lm2
++g0913_01b.lm2
++exit 0
++== programs/rules/g0913_01b_interpreted.lm2
++g0913_01b_interpreted.lm2
++exit 0
++== programs/rules/g0945_01a.lm2
++g0945_01a.lm2
++exit 0
++== programs/rules/g0945_01a_interpreted.lm2
++g0945_01a_interpreted.lm2
++exit 0
++== programs/rules/g0960_01a.lm2
++g0960_01a.lm2
++exit 0
++== programs/rules/g0960_01a_interpreted.lm2
++g0960_01a_interpreted.lm2
++exit 0
++== programs/rules/g0969_01a.lm2
++g0969_01a.lm2
++exit 0
++== programs/rules/g0969_01a_interpreted.lm2
++g0969_01a_interpreted.lm2
++exit 0
++== programs/rules/g1115_01a.lm2
++g1115_01a.lm2
++exit 0
++== programs/rules/g1229_01a.lm2
++g1229_01a.lm2
++exit 0
++== programs/rules/g1229_01a_interpreted.lm2
++g1229_01a_interpreted.lm2
++exit 0
++== programs/rules/g1239_01a.lm2
++g1239_01a.lm2
++exit 0
++== programs/rules/g1239_01a_interpreted.lm2
++g1239_01a_interpreted.lm2
++exit 0
++== programs/rules/s0101_01a.lm2
++s0101_01a.lm2
++exit 0
++== programs/rules/s0101_01a_interpreted.lm2
++s0101_01a_interpreted.lm2
++exit 0
++== programs/rules/s0101_01b.lm2
++s0101_01b.lm2
++exit 0
++== programs/rules/s0101_01b_interpreted.lm2
++s0101_01b_interpreted.lm2
++exit 0
++== programs/rules/s0105_01a.lm2
++s0105_01a.lm2
++exit 0
++== programs/rules/s0105_01a_interpreted.lm2
++s0105_01a_interpreted.lm2
++exit 0
++== programs/rules/s0105_01b.lm2
++s0105_01b.lm2
++exit 0
++== programs/rules/s0105_01b_interpreted.lm2
++s0105_01b_interpreted.lm2
++exit 0
++== programs/rules/s0113_01a.lm2
++s0113_01a.lm2
++exit 0
++== programs/rules/s0113_01a_interpreted.lm2
++s0113_01a_interpreted.lm2
++exit 0
++== programs/rules/s0113_01b.lm2
++s0113_01b.lm2
++exit 0
++== programs/rules/s0113_01b_interpreted.lm2
++s0113_01b_interpreted.lm2
++exit 0
++== programs/rules/s0119_01a.lm2
++s0119_01a.lm2
++exit 0
++== programs/rules/s0119_01a_interpreted.lm2
++s0119_01a_interpreted.lm2
++exit 0
++== programs/rules/s0126_02a.lm2
++s0126_02a.lm2
++exit 0
++== programs/rules/s0126_02a_interpreted.lm2
++s0126_02a_interpreted.lm2
++exit 0
++== programs/rules/s0126_02b.lm2
++s0126_02b.lm2
++exit 0
++== programs/rules/s0126_02b_interpreted.lm2
++s0126_02b_interpreted.lm2
++exit 0
++== programs/rules/s0128_03a.lm2
++s0128_03a.lm2
++exit 0
++== programs/rules/s0128_03a_interpreted.lm2
++s0128_03a_interpreted.lm2
++exit 0
++== programs/rules/s0128_03b.lm2
++s0128_03b.lm2
++exit 0
++== programs/rules/s0128_03b_interpreted.lm2
++s0128_03b_interpreted.lm2
++exit 0
++== programs/rules/s0142_01a.lm2
++s0142_01a.lm2
++exit 0
++== programs/rules/s0142_01a_interpreted.lm2
++s0142_01a_interpreted.lm2
++exit 0
++== programs/rules/s0151_01a.lm2
++s0151_01a.lm2
++exit 0
++== programs/rules/s0151_01a_interpreted.lm2
++s0151_01a_interpreted.lm2
++exit 0
++== programs/rules/s0151_01b.lm2
++s0151_01b.lm2
++exit 0
++== programs/rules/s0173_01a.lm2
++s0173_01a.lm2
++exit 0
++== programs/rules/s0173_01a_interpreted.lm2
++s0173_01a_interpreted.lm2
++exit 0
++== programs/rules/s0184_01a.lm2
++s0184_01a.lm2
++exit 0
++== programs/rules/s0184_01a_interpreted.lm2
++s0184_01a_interpreted.lm2
++exit 0
++== programs/rules/s0184_01b.lm2
++s0184_01b.lm2
++exit 0
++== programs/rules/s0184_01b_interpreted.lm2
++s0184_01b_interpreted.lm2
++exit 0
++== programs/rules/s0184_02a.lm2
++s0184_02a.lm2
++exit 0
++== programs/rules/s0184_02a_interpreted.lm2
++s0184_02a_interpreted.lm2
++exit 0
++== programs/rules/s0186_01a.lm2
++s0186_01a.lm2
++exit 0
++== programs/rules/s0186_01a_interpreted.lm2
++s0186_01a_interpreted.lm2
++exit 0
++== programs/rules/s0186_01b.lm2
++s0186_01b.lm2
++exit 0
++== programs/rules/s0186_01b_interpreted.lm2
++s0186_01b_interpreted.lm2
++exit 0
++== programs/rules/s0186_02a.lm2
++s0186_02a.lm2
++exit 0
++== programs/rules/s0186_02a_interpreted.lm2
++s0186_02a_interpreted.lm2
++exit 0
++== programs/rules/s0186_02b.lm2
++s0186_02b.lm2
++exit 0
++== programs/rules/s0186_02b_interpreted.lm2
++s0186_02b_interpreted.lm2
++exit 0
++== programs/rules/s0191_01a.lm2
++s0191_01a.lm2
++exit 0
++== programs/rules/s0191_01a_interpreted.lm2
++s0191_01a_interpreted.lm2
++exit 0
++== programs/rules/s0191_01b.lm2
++s0191_01b.lm2
++exit 0
++== programs/rules/s0191_01b_interpreted.lm2
++s0191_01b_interpreted.lm2
++exit 0
++== programs/rules/s0193_01a.lm2
++s0193_01a.lm2
++exit 0
++== programs/rules/s0193_01a_interpreted.lm2
++s0193_01a_interpreted.lm2
++exit 0
++== programs/rules/s0193_01b.lm2
++s0193_01b.lm2
++exit 0
++== programs/rules/s0193_01b_interpreted.lm2
++s0193_01b_interpreted.lm2
++exit 0
++== programs/rules/s0195_01a.lm2
++s0195_01a.lm2
++exit 0
++== programs/rules/s0195_01a_interpreted.lm2
++s0195_01a_interpreted.lm2
++exit 0
++== programs/rules/s0195_01b.lm2
++s0195_01b.lm2
++exit 0
++== programs/rules/s0195_01b_interpreted.lm2
++s0195_01b_interpreted.lm2
++exit 0
++== programs/rules/s0197_01a.lm2
++s0197_01a.lm2
++exit 0
++== programs/rules/s0197_01a_interpreted.lm2
++s0197_01a_interpreted.lm2
++exit 0
++== programs/rules/s0197_01b.lm2
++s0197_01b.lm2
++exit 0
++== programs/rules/s0197_01b_interpreted.lm2
++s0197_01b_interpreted.lm2
++exit 0
++== programs/rules/s0207_02a.lm2
++s0207_02a.lm2
++exit 0
++== programs/rules/s0207_02a_interpreted.lm2
++s0207_02a_interpreted.lm2
++exit 0
++== programs/rules/s0209_01a.lm2
++s0209_01a.lm2
++exit 0
++== programs/rules/s0209_01a_interpreted.lm2
++s0209_01a_interpreted.lm2
++exit 0
++== programs/rules/s0209_02a.lm2
++s0209_02a.lm2
++exit 0
++== programs/rules/s0209_02a_interpreted.lm2
++s0209_02a_interpreted.lm2
++exit 0
++== programs/rules/s0209_02b.lm2
++s0209_02b.lm2
++exit 0
++== programs/rules/s0209_02b_interpreted.lm2
++s0209_02b_interpreted.lm2
++exit 0
++== programs/rules/s0215_01a.lm2
++s0215_01a.lm2
++exit 0
++== programs/rules/s0215_01a_interpreted.lm2
++s0215_01a_interpreted.lm2
++exit 0
++== programs/rules/s0215_01b.lm2
++s0215_01b.lm2
++exit 0
++== programs/rules/s0215_01b_interpreted.lm2
++s0215_01b_interpreted.lm2
++exit 0
++== programs/rules/s0219_01a.lm2
++s0219_01a.lm2
++exit 0
++== programs/rules/s0219_01a_interpreted.lm2
++s0219_01a_interpreted.lm2
++exit 0
++== programs/rules/s0227_01a.lm2
++s0227_01a.lm2
++exit 0
++== programs/rules/s0227_01a_interpreted.lm2
++s0227_01a_interpreted.lm2
++exit 0
++== programs/rules/s0227_01b.lm2
++s0227_01b.lm2
++exit 0
++== programs/rules/s0227_01b_interpreted.lm2
++s0227_01b_interpreted.lm2
++exit 0
++== programs/rules/s0227_02a.lm2
++s0227_02a.lm2
++exit 0
++== programs/rules/s0227_02a_interpreted.lm2
++s0227_02a_interpreted.lm2
++exit 0
++== programs/rules/s0227_02b.lm2
++s0227_02b.lm2
++exit 0
++== programs/rules/s0227_02b_interpreted.lm2
++s0227_02b_interpreted.lm2
++exit 0
++== programs/rules/s0227_03a.lm2
++s0227_03a.lm2
++exit 0
++== programs/rules/s0227_03a_interpreted.lm2
++s0227_03a_interpreted.lm2
++exit 0
++== programs/rules/s0239_01a.lm2
++s0239_01a.lm2
++exit 0
++== programs/rules/s0239_01a_interpreted.lm2
++s0239_01a_interpreted.lm2
++exit 0
++== programs/rules/s0239_01b.lm2
++s0239_01b.lm2
++exit 0
++== programs/rules/s0239_01b_interpreted.lm2
++s0239_01b_interpreted.lm2
++exit 0
++== programs/rules/s0239_02a.lm2
++s0239_02a.lm2
++exit 0
++== programs/rules/s0239_02a_interpreted.lm2
++s0239_02a_interpreted.lm2
++exit 0
++== programs/rules/s0239_02b.lm2
++s0239_02b.lm2
++exit 0
++== programs/rules/s0239_02b_interpreted.lm2
++s0239_02b_interpreted.lm2
++exit 0
++== programs/rules/s0245_01a.lm2
++s0245_01a.lm2
++exit 0
++== programs/rules/s0245_01a_interpreted.lm2
++s0245_01a_interpreted.lm2
++exit 0
++== programs/rules/s0247_03a.lm2
++s0247_03a.lm2
++exit 0
++== programs/rules/s0247_03a_interpreted.lm2
++s0247_03a_interpreted.lm2
++exit 0
++== programs/rules/s0247_03b.lm2
++s0247_03b.lm2
++exit 0
++== programs/rules/s0247_03b_interpreted.lm2
++s0247_03b_interpreted.lm2
++exit 0
++== programs/rules/s0256_02a.lm2
++s0256_02a.lm2
++exit 0
++== programs/rules/s0256_02a_interpreted.lm2
++s0256_02a_interpreted.lm2
++exit 0
++== programs/rules/s0265_01a.lm2
++s0265_01a.lm2
++exit 0
++== programs/rules/s0265_01a_interpreted.lm2
++s0265_01a_interpreted.lm2
++exit 0
++== programs/rules/s0275_03a.lm2
++s0275_03a.lm2
++exit 0
++== programs/rules/s0275_03a_interpreted.lm2
++s0275_03a_interpreted.lm2
++exit 0
++== programs/rules/s0293_01a.lm2
++s0293_01a.lm2
++exit 0
++== programs/rules/s0298_01a.lm2
++s0298_01a.lm2
++exit 0
++== programs/rules/s0298_01a_interpreted.lm2
++s0298_01a_interpreted.lm2
++exit 0
++== programs/rules/s0300_02b.lm2
++s0300_02b.lm2
++exit 0
++== programs/rules/s0300_02b_interpreted.lm2
++s0300_02b_interpreted.lm2
++exit 0
++== programs/rules/s0304_01a.lm2
++s0304_01a.lm2
++exit 0
++== programs/rules/s0304_01a_interpreted.lm2
++s0304_01a_interpreted.lm2
++exit 0
++== programs/rules/s0313_01a.lm2
++s0313_01a.lm2
++exit 0
++== programs/rules/s0313_01a_interpreted.lm2
++s0313_01a_interpreted.lm2
++exit 0
++== programs/rules/s0320_01a.lm2
++s0320_01a.lm2
++exit 0
++== programs/rules/s0320_01a_interpreted.lm2
++s0320_01a_interpreted.lm2
++exit 0
++== programs/rules/s0322_01a.lm2
++s0322_01a.lm2
++exit 0
++== programs/rules/s0322_01a_interpreted.lm2
++s0322_01a_interpreted.lm2
++exit 0
++== programs/rules/s0342_01a.lm2
++s0342_01a.lm2
++exit 0
++== programs/rules/s0342_01a_interpreted.lm2
++s0342_01a_interpreted.lm2
++exit 0
++== programs/rules/s0358_01a.lm2
++s0358_01a.lm2
++exit 0
++== programs/rules/s0358_01a_interpreted.lm2
++s0358_01a_interpreted.lm2
++exit 0
++== programs/rules/s0370_01b.lm2
++s0370_01b.lm2
++exit 0
++== programs/rules/s0402_01a.lm2
++s0402_01a.lm2
++exit 0
++== programs/rules/s0402_01a_interpreted.lm2
++s0402_01a_interpreted.lm2
++exit 0
++== programs/rules/s0407_01a.lm2
++s0407_01a.lm2
++exit 0
++== programs/rules/s0407_01a_interpreted.lm2
++s0407_01a_interpreted.lm2
++exit 0
++== programs/rules/s0432_01a.lm2
++s0432_01a.lm2
++exit 0
++== programs/rules/s0432_01a_interpreted.lm2
++s0432_01a_interpreted.lm2
++exit 0
++== programs/rules/s0478_01a.lm2
++s0478_01a.lm2
++exit 0
++== programs/rules/s0478_01a_interpreted.lm2
++s0478_01a_interpreted.lm2
++exit 0
++== programs/rules/s0493_01a.lm2
++s0493_01a.lm2
++exit 0
++== programs/rules/s0493_01a_interpreted.lm2
++s0493_01a_interpreted.lm2
++exit 0
++== programs/rules/s0506_01a.lm2
++s0506_01a.lm2
++exit 0
++== programs/rules/s0506_01a_interpreted.lm2
++s0506_01a_interpreted.lm2
++exit 0
++== programs/rules/s0566_01a.lm2
++s0566_01a.lm2
++exit 0
++== programs/rules/s0575_01a.lm2
++s0575_01a.lm2
++exit 0
++== programs/rules/s0575_01a_interpreted.lm2
++s0575_01a_interpreted.lm2
++exit 0
++== programs/rules/s0602_01a.lm2
++s0602_01a.lm2
++exit 0
++== programs/rules/s0602_01a_interpreted.lm2
++s0602_01a_interpreted.lm2
++exit 0
++== programs/rules/s0602_01b.lm2
++s0602_01b.lm2
++exit 0
++== programs/rules/s0680_01a.lm2
++s0680_01a.lm2
++exit 0
++== programs/rules/s0680_01a_interpreted.lm2
++s0680_01a_interpreted.lm2
++exit 0
++== programs/rules/s0704_01a.lm2
++s0704_01a.lm2
++exit 0
++== programs/rules/s0704_01a_interpreted.lm2
++s0704_01a_interpreted.lm2
++exit 0
++== programs/rules/s0732_01a.lm2
++s0732_01a.lm2
++exit 0
++== programs/rules/s0732_01a_interpreted.lm2
++s0732_01a_interpreted.lm2
++exit 0
++== programs/rules/s0900_01a.lm2
++s0900_01a.lm2
++exit 0
++== programs/rules/s0900_01a_interpreted.lm2
++s0900_01a_interpreted.lm2
++exit 0
++== programs/rules/s0902_01a.lm2
++s0902_01a.lm2
++exit 0
++== programs/rules/s0902_01a_interpreted.lm2
++s0902_01a_interpreted.lm2
++exit 0
++== programs/rules/s0904_01a.lm2
++s0904_01a.lm2
++exit 0
++== programs/rules/s0904_01a_interpreted.lm2
++s0904_01a_interpreted.lm2
++exit 0
++== programs/rules/s0904_01b.lm2
++s0904_01b.lm2
++exit 0
++== programs/rules/s0906_01a.lm2
++s0906_01a.lm2
++exit 0
++== programs/rules/s0906_01a_interpreted.lm2
++s0906_01a_interpreted.lm2
++exit 0
++== programs/rules/s0906_01b.lm2
++s0906_01b.lm2
++exit 0
++== programs/rules/s0906_01b_interpreted.lm2
++s0906_01b_interpreted.lm2
++exit 0
++== programs/rules/s0909_01a.lm2
++s0909_01a.lm2
++exit 0
++== programs/rules/s0909_01a_interpreted.lm2
++s0909_01a_interpreted.lm2
++exit 0
++== programs/rules/s0914_01a.lm2
++s0914_01a.lm2
++exit 0
++== programs/rules/s0914_01a_interpreted.lm2
++s0914_01a_interpreted.lm2
++exit 0
++== programs/rules/s0920_01a.lm2
++s0920_01a.lm2
++exit 0
++== programs/rules/s0920_01a_interpreted.lm2
++s0920_01a_interpreted.lm2
++exit 0
++== programs/rules/s0940_01a.lm2
++s0940_01a.lm2
++exit 0
++== programs/rules/s0940_01a_interpreted.lm2
++s0940_01a_interpreted.lm2
++exit 0
++== programs/rules/s0944_01a.lm2
++s0944_01a.lm2
++exit 0
++== programs/rules/s0944_01b.lm2
++s0944_01b.lm2
++exit 0
++== programs/rules/s0944_01c.lm2
++s0944_01c.lm2
++exit 0
++== programs/rules/s0981_01a.lm2
++s0981_01a.lm2
++exit 0
++== programs/rules/s0981_01a_interpreted.lm2
++s0981_01a_interpreted.lm2
++exit 0
++== programs/rules/s0981_01b.lm2
++s0981_01b.lm2
++exit 0
++== programs/rules/s0981_01b_interpreted.lm2
++s0981_01b_interpreted.lm2
++exit 0
++== programs/rules/s0981_02a.lm2
++s0981_02a.lm2
++exit 0
++== programs/rules/s0981_02a_interpreted.lm2
++s0981_02a_interpreted.lm2
++exit 0
++== programs/rules/s1008_01a.lm2
++s1008_01a.lm2
++exit 0
++== programs/rules/s1008_01a_interpreted.lm2
++s1008_01a_interpreted.lm2
++exit 0
++== programs/rules/s1016_01a.lm2
++s1016_01a.lm2
++exit 0
++== programs/rules/s1016_01a_interpreted.lm2
++s1016_01a_interpreted.lm2
++exit 0
++== programs/rules/s1041_01a.lm2
++s1041_01a.lm2
++exit 0
++== programs/rules/s1041_01a_interpreted.lm2
++s1041_01a_interpreted.lm2
++exit 0
++== programs/rules/s1050_01a.lm2
++s1050_01a.lm2
++exit 0
++== programs/rules/s1050_01a_interpreted.lm2
++s1050_01a_interpreted.lm2
++exit 0
++== programs/rules/s1084_01a.lm2
++s1084_01a.lm2
++exit 0
++== programs/rules/s1084_01a_interpreted.lm2
++s1084_01a_interpreted.lm2
++exit 0
++== programs/rules/s1128_01a.lm2
++s1128_01a.lm2
++exit 0
++== programs/rules/s1128_01a_interpreted.lm2
++s1128_01a_interpreted.lm2
++exit 0
++== programs/rules/s1134_01a.lm2
++s1134_01a.lm2
++exit 0
++== programs/rules/s1134_01a_interpreted.lm2
++s1134_01a_interpreted.lm2
++exit 0
++== programs/rules/s1184_01a.lm2
++s1184_01a.lm2
++exit 0
++== programs/rules/s1184_01a_interpreted.lm2
++s1184_01a_interpreted.lm2
++exit 0
++== programs/rules/s1184_01b.lm2
++s1184_01b.lm2
++exit 0
++== programs/rules/s1186_01a.lm2
++s1186_01a.lm2
++exit 0
++== programs/rules/s1186_01a_interpreted.lm2
++s1186_01a_interpreted.lm2
++exit 0
++== programs/rules/s1190_01a.lm2
++s1190_01a.lm2
++exit 0
++== programs/rules/s1190_01a_interpreted.lm2
++s1190_01a_interpreted.lm2
++exit 0
++== programs/rules/s1194_01a.lm2
++s1194_01a.lm2
++exit 0
++== programs/rules/s1194_01b.lm2
++s1194_01b.lm2
++exit 0
++== programs/rules/s1194_01c.lm2
++s1194_01c.lm2
++exit 0
++== programs/rules/s1207_01a.lm2
++s1207_01a.lm2
++exit 0
++== programs/rules/s1207_01a_interpreted.lm2
++s1207_01a_interpreted.lm2
++exit 0
++== programs/rules/s1210_01a.lm2
++s1210_01a.lm2
++exit 0
++== programs/rules/s1210_01a_interpreted.lm2
++s1210_01a_interpreted.lm2
++exit 0
++== programs/rules/s1212_01a.lm2
++s1212_01a.lm2
++exit 0
++== programs/rules/s1212_01a_interpreted.lm2
++s1212_01a_interpreted.lm2
++exit 0
++== programs/rules/s1228_01a.lm2
++s1228_01a.lm2
++exit 0
++== programs/rules/s1228_01a_interpreted.lm2
++s1228_01a_interpreted.lm2
++exit 0
++== programs/rules/s1230_01a.lm2
++s1230_01a.lm2
++exit 0
++== programs/rules/s1230_01a_interpreted.lm2
++s1230_01a_interpreted.lm2
++exit 0
++== programs/rules/s1230_01b.lm2
++s1230_01b.lm2
++exit 0
++== programs/rules/s1230_02b.lm2
++s1230_02b.lm2
++exit 0
++== programs/rules/s1230_02b_interpreted.lm2
++s1230_02b_interpreted.lm2
++exit 0
++== programs/rules/s1232_01a.lm2
++s1232_01a.lm2
++exit 0
++== programs/rules/s1232_01a_interpreted.lm2
++s1232_01a_interpreted.lm2
++exit 0
++== programs/rules/s1234_01a.lm2
++s1234_01a.lm2
++exit 0
++== programs/rules/s1234_01a_interpreted.lm2
++s1234_01a_interpreted.lm2
++exit 0
++== programs/rules/s1236_01a.lm2
++s1236_01a.lm2
++exit 0
++== programs/rules/s1236_01a_interpreted.lm2
++s1236_01a_interpreted.lm2
++exit 0
++== programs/rules/s1238_01a.lm2
++s1238_01a.lm2
++exit 0
++== programs/rules/s1238_01b.lm2
++s1238_01b.lm2
++exit 0
++== programs/rules/s1238_01b_interpreted.lm2
++s1238_01b_interpreted.lm2
++exit 0
++== programs/rules/s1240_01a.lm2
++s1240_01a.lm2
++exit 0
++== programs/rules/s1240_01a_interpreted.lm2
++s1240_01a_interpreted.lm2
++exit 0
++== programs/rules/s1240_01b.lm2
++s1240_01b.lm2
++exit 0
++== programs/rules/s1259_01a.lm2
++s1259_01a.lm2
++exit 0
++== programs/rules/s1316_01a.lm2
++s1316_01a.lm2
++exit 0
++== programs/rules/s1316_01a_interpreted.lm2
++s1316_01a_interpreted.lm2
++exit 0
++== programs/rules/s1338_01a.lm2
++s1338_01a.lm2
++exit 0
++== programs/rules/s1338_01a_interpreted.lm2
++s1338_01a_interpreted.lm2
++exit 0
++== programs/rules/s1348_01a.lm2
++s1348_01a.lm2
++exit 0
++== programs/rules/s1348_01a_interpreted.lm2
++s1348_01a_interpreted.lm2
++exit 0
++== programs/rules/s1348_01b.lm2
++s1348_01b.lm2
++exit 0
++== programs/rules/s1352_01a.lm2
++s1352_01a.lm2
++exit 0
++== programs/rules/s1352_01a_interpreted.lm2
++s1352_01a_interpreted.lm2
++exit 0
++== programs/rules/s1352_01b.lm2
++s1352_01b.lm2
++exit 0
++== programs/rules/s1352_01b_interpreted.lm2
++s1352_01b_interpreted.lm2
++exit 0
++== programs/rules/s1364_01a.lm2
++s1364_01a.lm2
++exit 0
++== programs/rules/s1364_01a_interpreted.lm2
++s1364_01a_interpreted.lm2
++exit 0
++== programs/rules/s1514_01a.lm2
++s1514_01a.lm2
++exit 0
++== programs/rules/s1514_01a_interpreted.lm2
++s1514_01a_interpreted.lm2
++exit 0
++== programs/rules/s1531_01a.lm2
++s1531_01a.lm2
++exit 0
++== programs/rules/s1598_01a.lm2
++s1598_01a.lm2
++exit 0
++== programs/rules/s1598_01a_interpreted.lm2
++s1598_01a_interpreted.lm2
++exit 0
++== programs/rules/s1608_01a.lm2
++s1608_01a.lm2
++exit 0
++== programs/rules/s1608_01a_interpreted.lm2
++s1608_01a_interpreted.lm2
++exit 0
++== programs/rules/s1653_01a.lm2
++s1653_01a.lm2
++exit 0
++== programs/rules/s1653_01b.lm2
++s1653_01b.lm2
++exit 0
++== programs/rules/s1653_01b_interpreted.lm2
++s1653_01b_interpreted.lm2
++exit 0
++== programs/rules/s1653_02a.lm2
++s1653_02a.lm2
++exit 0
++== programs/rules/s1653_02a_interpreted.lm2
++s1653_02a_interpreted.lm2
++exit 0
++== programs/rules/s1655_01a.lm2
++s1655_01a.lm2
++exit 0
++== programs/rules/s1655_01a_interpreted.lm2
++s1655_01a_interpreted.lm2
++exit 0
++== programs/rules/s1655_01b.lm2
++s1655_01b.lm2
++exit 0
++== programs/rules/s1690_01a.lm2
++s1690_01a.lm2
++exit 0
++== programs/rules/s1690_01a_interpreted.lm2
++s1690_01a_interpreted.lm2
++exit 0
++== programs/rules/s1690_01b.lm2
++s1690_01b.lm2
++exit 0
++== programs/rules/s1707_01a.lm2
++s1707_01a.lm2
++exit 0
++== programs/rules/s1707_01a_interpreted.lm2
++s1707_01a_interpreted.lm2
++exit 0
++== programs/rules/s1708_01a.lm2
++s1708_01a.lm2
++exit 0
++== programs/rules/s1708_01a_interpreted.lm2
++s1708_01a_interpreted.lm2
++exit 0
++== programs/rules/s1710_01a.lm2
++s1710_01a.lm2
++exit 0
++== programs/rules/s1710_01a_interpreted.lm2
++s1710_01a_interpreted.lm2
++exit 0
++== programs/rules/s1711_01a.lm2
++s1711_01a.lm2
++exit 0
++== programs/rules/s1711_01a_interpreted.lm2
++s1711_01a_interpreted.lm2
++exit 0
++== programs/rules/s1712_01a.lm2
++s1712_01a.lm2
++exit 0
++== programs/rules/s1712_01a_interpreted.lm2
++s1712_01a_interpreted.lm2
++exit 0
++== programs/rules/s1738_01a.lm2
++s1738_01a.lm2
++exit 0
++== programs/rules/s1738_01a_interpreted.lm2
++s1738_01a_interpreted.lm2
++exit 0
++== programs/rules/s1742_01a.lm2
++s1742_01a.lm2
++exit 0
++== programs/rules/s1742_01a_interpreted.lm2
++s1742_01a_interpreted.lm2
++exit 0
++== programs/rules/s1742_01b.lm2
++s1742_01b.lm2
++exit 0
++== programs/rules/s1742_01b_interpreted.lm2
++s1742_01b_interpreted.lm2
++exit 0
++== programs/rules/s1834_01a.lm2
++s1834_01a.lm2
++exit 0
++== programs/rules/s1834_01a_interpreted.lm2
++s1834_01a_interpreted.lm2
++exit 0
++== programs/rules/s1834_01b.lm2
++s1834_01b.lm2
++exit 0
++== programs/rules/s1840_01a.lm2
++s1840_01a.lm2
++exit 0
++== programs/rules/s1840_01a_interpreted.lm2
++s1840_01a_interpreted.lm2
++exit 0
++== programs/rules/s1843_01a.lm2
++s1843_01a.lm2
++exit 0
++== programs/rules/s1843_01a_interpreted.lm2
++s1843_01a_interpreted.lm2
++exit 0
++== programs/rules/s1847_01a.lm2
++s1847_01a.lm2
++exit 0
++== programs/rules/s1847_01a_interpreted.lm2
++s1847_01a_interpreted.lm2
++exit 0
++== programs/rules/s1863_01a.lm2
++s1863_01a.lm2
++exit 0
++== programs/rules/s1863_01a_interpreted.lm2
++s1863_01a_interpreted.lm2
++exit 0
++== programs/rules/s1940_01a.lm2
++s1940_01a.lm2
++exit 0
++== programs/rules/s1940_01a_interpreted.lm2
++s1940_01a_interpreted.lm2
++exit 0
++== programs/rules/s1942_01a.lm2
++s1942_01a.lm2
++exit 0
++== programs/rules/s1942_01a_interpreted.lm2
++s1942_01a_interpreted.lm2
++exit 0
++== programs/rules/s1950_01a.lm2
++s1950_01a.lm2
++exit 0
++== programs/rules/s1950_01a_interpreted.lm2
++s1950_01a_interpreted.lm2
++exit 0
++== programs/rules/s1952_01a.lm2
++s1952_01a.lm2
++exit 0
++== programs/rules/s1952_01a_interpreted.lm2
++s1952_01a_interpreted.lm2
++exit 0
++== programs/rules/s1962_01a.lm2
++s1962_01a.lm2
++exit 0
++== programs/rules/s1962_01a_interpreted.lm2
++s1962_01a_interpreted.lm2
++exit 0
++== programs/rules/s1962_01b.lm2
++s1962_01b.lm2
++exit 0
++== programs/rules/s1968_01a.lm2
++s1968_01a.lm2
++exit 0
++== programs/rules/s1968_01a_interpreted.lm2
++s1968_01a_interpreted.lm2
++exit 0
++== programs/rules/s1970_01a.lm2
++s1970_01a.lm2
++exit 0
++== programs/rules/s1970_01a_interpreted.lm2
++s1970_01a_interpreted.lm2
++exit 0
++== programs/rules/s1974_01a.lm2
++s1974_01a.lm2
++exit 0
++== programs/rules/s1974_01a_interpreted.lm2
++s1974_01a_interpreted.lm2
++exit 0
++== programs/rules/s1976_01a.lm2
++s1976_01a.lm2
++exit 0
++== programs/rules/s1976_01a_interpreted.lm2
++s1976_01a_interpreted.lm2
++exit 0
++== programs/rules/s1976_02b.lm2
++s1976_02b.lm2
++exit 0
++== programs/rules/s1976_02b_interpreted.lm2
++s1976_02b_interpreted.lm2
++exit 0
++== programs/rules/s1978_01a.lm2
++s1978_01a.lm2
++exit 0
++== programs/rules/s1978_01a_interpreted.lm2
++s1978_01a_interpreted.lm2
++exit 0
++== programs/rules/s1978_01b.lm2
++s1978_01b.lm2
++exit 0
++== programs/rules/s1978_03a.lm2
++s1978_03a.lm2
++exit 0
++== programs/rules/s1978_03a_interpreted.lm2
++s1978_03a_interpreted.lm2
++exit 0
++== programs/rules/s1983_01a.lm2
++s1983_01a.lm2
++exit 0
++== programs/rules/s1983_01a_interpreted.lm2
++s1983_01a_interpreted.lm2
++exit 0
++== programs/rules/s1983_01b.lm2
++s1983_01b.lm2
++exit 0
++== programs/rules/s1983_01b_interpreted.lm2
++s1983_01b_interpreted.lm2
++exit 0
++== programs/rules/s1990_01a.lm2
++s1990_01a.lm2
++exit 0
++== programs/rules/s1990_01a_interpreted.lm2
++s1990_01a_interpreted.lm2
++exit 0
++== programs/rules/s1990_01b.lm2
++s1990_01b.lm2
++exit 0
++== programs/rules/s1990_01b_interpreted.lm2
++s1990_01b_interpreted.lm2
++exit 0
++== programs/rules/s1994_01a.lm2
++s1994_01a.lm2
++exit 0
++== programs/rules/s1994_01a_interpreted.lm2
++s1994_01a_interpreted.lm2
++exit 0
++== programs/rules/s1994_01b.lm2
++s1994_01b.lm2
++exit 0
++== programs/rules/s1994_01b_interpreted.lm2
++s1994_01b_interpreted.lm2
++exit 0
++== programs/rules/s1994_02a.lm2
++s1994_02a.lm2
++exit 0
++== programs/rules/s1994_02a_interpreted.lm2
++s1994_02a_interpreted.lm2
++exit 0
++== programs/rules/s1996_02a.lm2
++s1996_02a.lm2
++exit 0
++== programs/rules/s1996_02a_interpreted.lm2
++s1996_02a_interpreted.lm2
++exit 0
++== programs/rules/s1996_03a.lm2
++s1996_03a.lm2
++exit 0
++== programs/rules/s1996_03a_interpreted.lm2
++s1996_03a_interpreted.lm2
++exit 0
++== programs/rules/s1998_02a.lm2
++s1998_02a.lm2
++exit 0
++== programs/rules/s1998_02a_interpreted.lm2
++s1998_02a_interpreted.lm2
++exit 0
++== programs/rules/s2000_02a.lm2
++s2000_02a.lm2
++exit 0
++== programs/rules/s2000_03a.lm2
++s2000_03a.lm2
++exit 0
++== programs/rules/s2000_03a_interpreted.lm2
++s2000_03a_interpreted.lm2
++exit 0
++== programs/rules/s2026_01a.lm2
++s2026_01a.lm2
++exit 0
++== programs/rules/s2026_01a_interpreted.lm2
++s2026_01a_interpreted.lm2
++exit 0
++== programs/rules/s2033_01b.lm2
++s2033_01b.lm2
++exit 0
++== programs/rules/s2033_01b_interpreted.lm2
++s2033_01b_interpreted.lm2
++exit 0
++== programs/rules/s2033_02a.lm2
++s2033_02a.lm2
++exit 0
++== programs/rules/s2035_01a.lm2
++s2035_01a.lm2
++exit 0
++== programs/rules/s2035_01a_interpreted.lm2
++s2035_01a_interpreted.lm2
++exit 0
++== programs/rules/s2037_01a.lm2
++s2037_01a.lm2
++exit 0
++== programs/rules/s2037_01a_interpreted.lm2
++s2037_01a_interpreted.lm2
++exit 0
++== programs/rules/s2037_01b.lm2
++s2037_01b.lm2
++exit 0
++== programs/rules/s2037_01b_interpreted.lm2
++s2037_01b_interpreted.lm2
++exit 0
++== programs/rules/s2066_01a.lm2
++s2066_01a.lm2
++exit 0
++== programs/rules/s2066_01a_interpreted.lm2
++s2066_01a_interpreted.lm2
++exit 0
++== programs/rules/s2066_01b.lm2
++s2066_01b.lm2
++exit 0
++== programs/rules/s2089_01a.lm2
++s2089_01a.lm2
++exit 0
++== programs/rules/s2089_01a_interpreted.lm2
++s2089_01a_interpreted.lm2
++exit 0
++== programs/rules/s2089_01b.lm2
++s2089_01b.lm2
++exit 0
++== programs/rules/s2089_01b_interpreted.lm2
++s2089_01b_interpreted.lm2
++exit 0
++== programs/rules/s2089_02a.lm2
++s2089_02a.lm2
++exit 0
++== programs/rules/s2089_02a_interpreted.lm2
++s2089_02a_interpreted.lm2
++exit 0
++== programs/rules/s2093_01a.lm2
++s2093_01a.lm2
++exit 0
++== programs/rules/s2093_01a_interpreted.lm2
++s2093_01a_interpreted.lm2
++exit 0
++== programs/rules/s2095_01a.lm2
++s2095_01a.lm2
++exit 0
++== programs/rules/s2095_01b.lm2
++s2095_01b.lm2
++exit 0
++== programs/rules/s2097_01a.lm2
++s2097_01a.lm2
++exit 0
++== programs/rules/s2097_01b.lm2
++s2097_01b.lm2
++exit 0
++== programs/rules/s2097_01b_interpreted.lm2
++s2097_01b_interpreted.lm2
++exit 0
++== programs/rules/s2097_01c.lm2
++s2097_01c.lm2
++exit 0
++== programs/rules/s2099_01a.lm2
++s2099_01a.lm2
++exit 0
++== programs/rules/s2099_01a_interpreted.lm2
++s2099_01a_interpreted.lm2
++exit 0
++== programs/rules/s2139_01a.lm2
++s2139_01a.lm2
++exit 0
++== programs/rules/s2139_01a_interpreted.lm2
++s2139_01a_interpreted.lm2
++exit 0
++== programs/rules/s2141_01a.lm2
++s2141_01a.lm2
++exit 0
++== programs/rules/s2141_01a_interpreted.lm2
++s2141_01a_interpreted.lm2
++exit 0
++== programs/rules/s2152_01a.lm2
++s2152_01a.lm2
++exit 0
++== programs/rules/s2152_01a_interpreted.lm2
++s2152_01a_interpreted.lm2
++exit 0
++== programs/rules/s2162_01a.lm2
++s2162_01a.lm2
++exit 0
++== programs/rules/s2162_01a_interpreted.lm2
++s2162_01a_interpreted.lm2
++exit 0
++== programs/rules/s2162_01b.lm2
++s2162_01b.lm2
++exit 0
++== programs/rules/s2168_01a.lm2
++s2168_01a.lm2
++exit 0
++== programs/rules/s2168_01b.lm2
++s2168_01b.lm2
++exit 0
++== programs/rules/s2171_01a.lm2
++s2171_01a.lm2
++exit 0
++== programs/rules/s2171_01a_interpreted.lm2
++s2171_01a_interpreted.lm2
++exit 0
++== programs/rules/s2183_01a.lm2
++s2183_01a.lm2
++exit 0
++== programs/rules/s2183_01a_interpreted.lm2
++s2183_01a_interpreted.lm2
++exit 0
++== programs/rules/s2204_01a.lm2
++s2204_01a.lm2
++exit 0
++== programs/rules/s2204_01a_interpreted.lm2
++s2204_01a_interpreted.lm2
++exit 0
++== programs/rules/s2235_01a.lm2
++s2235_01a.lm2
++exit 0
++== programs/rules/s2235_01a_interpreted.lm2
++s2235_01a_interpreted.lm2
++exit 0
++== programs/rules/s2271_01a.lm2
++s2271_01a.lm2
++exit 0
++== programs/rules/s2271_01a_interpreted.lm2
++s2271_01a_interpreted.lm2
++exit 0
++== programs/rules/s2275_01a.lm2
++s2275_01a.lm2
++exit 0
++== programs/rules/s2275_01a_interpreted.lm2
++s2275_01a_interpreted.lm2
++exit 0
++== programs/rules/s2279_01a.lm2
++s2279_01a.lm2
++exit 0
++== programs/rules/s2279_01a_interpreted.lm2
++s2279_01a_interpreted.lm2
++exit 0
++== programs/rules/s2279_02b.lm2
++s2279_02b.lm2
++exit 0
++== programs/rules/s2279_02b_interpreted.lm2
++s2279_02b_interpreted.lm2
++exit 0
++== programs/rules/s2339_01a.lm2
++s2339_01a.lm2
++exit 0
++== programs/rules/s2339_01a_interpreted.lm2
++s2339_01a_interpreted.lm2
++exit 0
++== programs/rules/s2339_01b.lm2
++s2339_01b.lm2
++exit 0
++== programs/rules/s2348_01a.lm2
++s2348_01a.lm2
++exit 0
++== programs/rules/s2348_01a_interpreted.lm2
++s2348_01a_interpreted.lm2
++exit 0
++== programs/rules/s2372_01a.lm2
++s2372_01a.lm2
++exit 0
++== programs/rules/s2372_01a_interpreted.lm2
++s2372_01a_interpreted.lm2
++exit 0
++== programs/rules/s2374_01a.lm2
++s2374_01a.lm2
++exit 0
++== programs/rules/s2374_01a_interpreted.lm2
++s2374_01a_interpreted.lm2
++exit 0
++== programs/rules/s2422_01a.lm2
++s2422_01a.lm2
++exit 0
++== programs/rules/s2422_01a_interpreted.lm2
++s2422_01a_interpreted.lm2
++exit 0
++== programs/rules/s2426_01b.lm2
++s2426_01b.lm2
++exit 0
++== programs/rules/s2426_01b_interpreted.lm2
++s2426_01b_interpreted.lm2
++exit 0
++== programs/rules/s2451_01a.lm2
++s2451_01a.lm2
++exit 0
++== programs/rules/s2451_01a_interpreted.lm2
++s2451_01a_interpreted.lm2
++exit 0
++== programs/rules/s2456_01a.lm2
++s2456_01a.lm2
++exit 0
++== programs/rules/s2456_01a_interpreted.lm2
++s2456_01a_interpreted.lm2
++exit 0
++== programs/rules/s2456_01b.lm2
++s2456_01b.lm2
++exit 0
++== programs/rules/s2458_01a.lm2
++s2458_01a.lm2
++exit 0
++== programs/rules/s2458_01a_interpreted.lm2
++s2458_01a_interpreted.lm2
++exit 0
++== programs/rules/s2472_01a.lm2
++s2472_01a.lm2
++exit 0
++== programs/rules/s2472_01a_interpreted.lm2
++s2472_01a_interpreted.lm2
++exit 0
++== programs/rules/s2479_01a.lm2
++s2479_01a.lm2
++exit 0
++== programs/rules/s2479_01a_interpreted.lm2
++s2479_01a_interpreted.lm2
++exit 0
++== programs/rules/s2481_01a.lm2
++s2481_01a.lm2
++exit 0
++== programs/rules/s2481_01a_interpreted.lm2
++s2481_01a_interpreted.lm2
++exit 0
++== programs/rules/s2484_01a.lm2
++s2484_01a.lm2
++exit 0
++== programs/rules/s2484_01a_interpreted.lm2
++s2484_01a_interpreted.lm2
++exit 0
++== programs/rules/s2484_01b.lm2
++s2484_01b.lm2
++exit 0
++== programs/rules/s2496_01a.lm2
++s2496_01a.lm2
++exit 0
++== programs/rules/s2496_01a_interpreted.lm2
++s2496_01a_interpreted.lm2
++exit 0
++== programs/rules/s2496_01c.lm2
++s2496_01c.lm2
++exit 0
++== programs/rules/s2989_01a.lm2
++s2989_01a.lm2
++exit 0
++== programs/rules/s2989_01a_interpreted.lm2
++s2989_01a_interpreted.lm2
++exit 0
++== programs/rules/s3016_01a.lm2
++s3016_01a.lm2
++exit 0
++== programs/rules/s3155_01a.lm2
++s3155_01a.lm2
++exit 0
++== programs/rules/s3159_01a.lm2
++s3159_01a.lm2
++exit 0
++== programs/rules/s3198_01b.lm2
++s3198_01b.lm2
++exit 0
++== programs/rules/s3208_01a.lm2
++s3208_01a.lm2
++exit 0
++== programs/rules/s3208_01b.lm2
++s3208_01b.lm2
++exit 0
++== programs/rules/s3210_01a.lm2
++s3210_01a.lm2
++exit 0
++== programs/rules/s3222_01a.lm2
++s3222_01a.lm2
++exit 0
++== programs/rules/s3672_01a.lm2
++s3672_01a.lm2
++exit 0
++== programs/rules/s3672_01a_interpreted.lm2
++s3672_01a_interpreted.lm2
++exit 0
++== programs/rules/s3672_01b.lm2
++s3672_01b.lm2
++exit 0
++== programs/rules/s3672_01b_interpreted.lm2
++s3672_01b_interpreted.lm2
++exit 0
++== programs/rules/s3755_01a.lm2
++s3755_01a.lm2
++exit 0
++== programs/rules/s3755_01a_interpreted.lm2
++s3755_01a_interpreted.lm2
++exit 0
++== programs/rules/s3785_01a.lm2
++s3785_01a.lm2
++exit 0
++== programs/rules/s3785_01a_interpreted.lm2
++s3785_01a_interpreted.lm2
++exit 0
++== programs/rules/s3863_01a.lm2
++s3863_01a.lm2
++exit 0
++== programs/rules/s3863_01b.lm2
++s3863_01b.lm2
++exit 0
++== programs/rules/s3863_01b_interpreted.lm2
++s3863_01b_interpreted.lm2
++exit 0
++== programs/rules/s3956_01a.lm2
++s3956_01a.lm2
++exit 0
++== programs/rules/s3956_01a_interpreted.lm2
++s3956_01a_interpreted.lm2
++exit 0
++== programs/rules/s4045_01a.lm2
++s4045_01a.lm2
++exit 0
 +== programs/running_continue.lm2
 +running_continue.lm2
++exit 0
++== programs/running_counted.lm2
++running_counted.lm2
++exit 0
++== programs/running_counted_nested.lm2
++running_counted_nested.lm2
 +exit 0
 +== programs/running_endless.lm2
 +running_endless.lm2
@@ -5350,6 +8400,72 @@
 +exit 0
 +== programs/running_operation.lm2
 +running_operation.lm2
++exit 0
++== programs/s0293_01a.lm2
++s0293_01a.lm2
++exit 0
++== programs/s0293_01b.lm2
++s0293_01b.lm2
++exit 0
++== programs/same_name.lm2
++same_name.lm2
++exit 0
++== programs/same_name_bare.lm2
++same_name_bare.lm2
++exit 0
++== programs/same_name_occurrence.lm2
++same_name_occurrence.lm2
++exit 0
++== programs/same_name_occurrence0.lm2
++same_name_occurrence0.lm2
++exit 0
++== programs/same_name_single.lm2
++same_name_single.lm2
++exit 0
++== programs/same_name_step.lm2
++same_name_step.lm2
++exit 0
++== programs/scalar_broadcast.lm2
++scalar_broadcast.lm2
++exit 0
++== programs/sibling_field_call.lm2
++sibling_field_call.lm2
++exit 0
++== programs/sibling_place.lm2
++sibling_place.lm2
++exit 0
++== programs/sibling_place_pointer.lm2
++sibling_place_pointer.lm2
++exit 0
++== programs/sibling_place_read.lm2
++sibling_place_read.lm2
++exit 0
++== programs/sibling_place_recursive.lm2
++sibling_place_recursive.lm2
++exit 0
++== programs/sig_array_argument_differs.lm2
++sig_array_argument_differs.lm2
++exit 0
++== programs/sig_array_assigned_differs.lm2
++sig_array_assigned_differs.lm2
++exit 0
++== programs/sig_array_pointer.lm2
++sig_array_pointer.lm2
++exit 0
++== programs/sig_array_pointer_differs.lm2
++sig_array_pointer_differs.lm2
++exit 0
++== programs/sig_array_value.lm2
++sig_array_value.lm2
++exit 0
++== programs/sig_array_value_differs.lm2
++sig_array_value_differs.lm2
++exit 0
++== programs/slice_declared.lm2
++slice_declared.lm2
++exit 0
++== programs/slice_row.lm2
++slice_row.lm2
 +exit 0
 +== programs/sqlite_examples.lm2
 +sqlite_examples.lm2
@@ -5363,11 +8479,125 @@
 +== programs/sqlite_two_threads.lm2
 +sqlite_two_threads.lm2
 +exit 0
++== programs/step_absent.lm2
++step_absent.lm2
++exit 0
++== programs/step_length.lm2
++step_length.lm2
++exit 0
++== programs/step_two.lm2
++step_two.lm2
++exit 0
++== programs/storage_longer_between.lm2
++storage_longer_between.lm2
++exit 0
++== programs/storage_name_given_another.lm2
++storage_name_given_another.lm2
++exit 0
++== programs/storage_nested.lm2
++storage_nested.lm2
++exit 0
++== programs/storage_no_turn_null.lm2
++storage_no_turn_null.lm2
++exit 0
++== programs/storage_resized_inside.lm2
++storage_resized_inside.lm2
++exit 0
++== programs/storage_two_names.lm2
++storage_two_names.lm2
++exit 0
++== programs/strings_after_zero.lm2
++strings_after_zero.lm2
++exit 0
++== programs/strings_input.lm2
++strings_input.lm2
++exit 0
++== programs/strings_input_name.lm2
++strings_input_name.lm2
++exit 0
++== programs/strings_input_sysname.lm2
++strings_input_sysname.lm2
++exit 0
++== programs/strings_length.lm2
++strings_length.lm2
++exit 0
++== programs/sys_name_byte.lm2
++sys_name_byte.lm2
++exit 0
++== programs/sys_name_variable_v3.lm2
++sys_name_variable_v3.lm2
++exit 0
++== programs/text_int.lm2
++text_int.lm2
++exit 0
++== programs/thread_bare.lm2
++thread_bare.lm2
++exit 0
 +== programs/thread_names.lm2
 +thread_names.lm2
 +exit 0
++== programs/throw_caught.lm2
++throw_caught.lm2
++exit 0
++== programs/throw_read.lm2
++throw_read.lm2
++exit 0
 +== programs/tolmx_text.lm2
 +tolmx_text.lm2
++exit 0
++== programs/two_axes_in_loop.lm2
++two_axes_in_loop.lm2
++exit 0
++== programs/undeclared_head_refused.lm2
++undeclared_head_refused.lm2
++exit 0
++== programs/until_declared_refused.lm2
++until_declared_refused.lm2
++exit 0
++== programs/yield_address_refused.lm2
++yield_address_refused.lm2
++exit 0
++== programs/yield_catch_refused.lm2
++yield_catch_refused.lm2
++exit 0
++== programs/yield_context_refused.lm2
++yield_context_refused.lm2
++exit 0
++== programs/yield_letters_interpreted.lm2
++yield_letters_interpreted.lm2
++exit 0
++== programs/yield_loop_refused.lm2
++yield_loop_refused.lm2
++exit 0
++== programs/yield_owner_refused.lm2
++yield_owner_refused.lm2
++exit 0
++== programs/yield_recursive.lm2
++yield_recursive.lm2
++exit 0
++== programs/yield_recursive_interpreted.lm2
++yield_recursive_interpreted.lm2
++exit 0
++== programs/yield_reference_refused.lm2
++yield_reference_refused.lm2
++exit 0
++== programs/yield_resumed.lm2
++yield_resumed.lm2
++exit 0
++== programs/yield_resumed_interpreted.lm2
++yield_resumed_interpreted.lm2
++exit 0
++== programs/yield_stop.lm2
++yield_stop.lm2
++exit 0
++== programs/yield_stop_interpreted.lm2
++yield_stop_interpreted.lm2
++exit 0
++== programs/yield_turns.lm2
++yield_turns.lm2
++exit 0
++== programs/yield_two_suspended.lm2
++yield_two_suspended.lm2
 +exit 0
 --- a/tools/lmx_dev/case_closure.py
 +++ /dev/null

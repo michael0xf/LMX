@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 include: "<string.h>"
 
-# cast_interpreted.lm2 (mac-numbers, 27 December): a library number cast to a C number is refused by the interpreter in the words of the translator; 0, or the number of the one that was not
+# cast_interpreted.lm2 (mac-numbers, 27 December): the same programs interpreted, refused in the words of the translator; 0, or the number of the one that was not
 CastInterpreted:
     import: @layout
     text_expected:
@@ -31,12 +31,26 @@ CastInterpreted:
             return: right
     return: int
     run:
-        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        return: (cast: (int) BgRec\\n)\n" "no row of the conversion table for these TYPEs: bigint") = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 1
-        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        p :@BgRec @BgRec\n        x :bigint p\\n\n        return: (cast: (int) x)\n" "no row of the conversion table for these TYPEs: bigint") = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 2
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) x)\n" "no row of the conversion table for these TYPEs: real") = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
             return: 3
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) x)\n" "no row of the conversion table for these TYPEs: decimal") = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 4
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
+            return: 5
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+            return: 6
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+            return: 7
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
+            return: 8
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+            return: 9
+        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        return: (cast: (int) BgRec\\n)\n" "does not convert a bigint, decimal or real") = 0
+            return: 10
+        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        p :@BgRec @BgRec\n        x :bigint p\\n\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+            return: 11
         return: 0

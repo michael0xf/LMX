@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# no row of the conversion table joins a library number and a C number: refused, not a cast of the address
+# `cast:` converts no `bigint`, `decimal` or `real` (they are no machine TYPE): refused, not a cast of the address
 BgRec:
     n :bigint 37
 

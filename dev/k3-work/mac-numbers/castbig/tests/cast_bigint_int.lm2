@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# `cast:` converts no `bigint`, `decimal` or `real` (they are no machine TYPE): refused, not a cast of the address
+CastBigintInt:
+    return: int
+    run:
+        x :bigint 37
+        return: (cast: (int) x)

@@ -19,7 +19,8 @@ if: m != 7 || n != 3
 return: 0'''.split("\n")
 
 group = ["PrintfForms:", "    check:", "        return: int", "        run:"] + ["            " + x for x in check]
-source = 'include: "<stdio.h>"\ninclude: "<stdlib.h>"\n' + "\n".join(group) + "\n"
+# the root code of the translated text runs the checks, so that the machine code really runs them
+source = 'include: "<stdio.h>"\ninclude: "<stdlib.h>"\n' + "\n".join(group) + "\nPrintfForms\\check\\run()\n"
 quoted = source.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 doors = '''    doors:

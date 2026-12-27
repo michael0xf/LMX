@@ -39,3 +39,14 @@
 - `arrayWrite` (82): signature, ->, curry, partial, uncurry, flip, compose, filter, memoize, fix, select, omit, reorder, project, groupBy, lazy, once, bracket, recover, adapter, permute, overload, predicate, guard, trace, contract, slice, reverse, concat, compress, … 52 more
 - `normalizeType` (10): ->, curry, partial, memoize, repeat, retryCall, predicate, satisfy, boundaryOf, allOf
 - `renameFields` (1): rename
+
+## fable_pc's answer, 27 December (it corrects the verdicts above; the record: dev/k3-actors/fable/FXKERNEL-CONTRACT-PARTIAL-20261225.md, last section)
+
+- `arrayRead`, `arrayWrite`: in the language. An index is one operation on the Array descriptor, so both bodies are written in LMX (two branches by `dense`); the kernel owes the index through a place whose Array is known only at run, on both roads (kernel 228, mac-opus). Probes: ../fxkernel-probes/.
+- `attempt`: in the language, book 7.2.2 `call(@A @C)` (`#structural-call`); the kernel knows no `call` on either road. I had missed it.
+- `callable`: no new form (15.2.4: an ordinary owner → DATA → CODE structure, `sys.fromLmx`, `sys.changeParent`, `copy`, `merge`); runs in an interpreted Thread.
+- `currentCall`, `frameSlot`, `prepare`, `enter`, `operandDepthContext`: views of the running frame; kernel bridge bodies over the interpreter's activation, no language form is due.
+- `attemptAccepted`: book 7.7, a declaration passed for later execution.
+- `releaseCall` and `renameFields` should leave the library (fable_pc's proposal, told to the author; the source is not changed yet).
+- `signature`, `signatureData`, `fieldNames`, `raise` by value, `arrayAdmit`, the canonical TYPE of `normalizeType`, part of `arrayInfo`: the kernel's.
+

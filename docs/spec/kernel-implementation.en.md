@@ -990,7 +990,8 @@ receive its result in the same way
 ([norm](../../html/LMX_semantics.en.md#source-entry-profiles)).
 
 A file path among the parameters is a text. In a file, such as a recipe, it is
-written `"src/app.lmx"`. On a command line it is written in three single quotes, and
+written `"src/app.lmx"`; `/` is right on Windows too, where the kernel opens files by
+such a path. On a command line it is written in three single quotes, and
 the whole argument in the double quotes of the shell: `tool "'''src/app.lmx'''"`.
 Git Bash, Windows PowerShell 5.1 and cmd all hand this form over unchanged.
 

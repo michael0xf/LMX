@@ -1,0 +1,15 @@
+case	test file	entry	expected exit	tool	program exit	words	verdict
+f5_s0115_02b_tr	f5_s0115_02b_tr.lm2	Probe\run	8	0	8		PASS
+f5_s0115_02b_in	f5_s0115_02b_in.lm2	F5Row1In\check	0	0	0		PASS
+f5_s2402_02a_tr	f5_s2402_02a_tr.lm2	Probe\run	77	0	77		PASS
+f5_s2402_02a_in	f5_s2402_02a_in.lm2	F5Row2In\check	0	0	0		PASS
+f5_s2402_02b_tr	f5_s2402_02b_tr.lm2	Probe\run	0	0	0		PASS
+f5_s2402_02b_in	f5_s2402_02b_in.lm2	F5Row3In\check	0	0	0		PASS
+f5_s0710_01a_tr	f5_s0710_01a_tr.lm2	Probe\run	19	15	none		FAIL
+f5_s0710_01a_in	f5_s0710_01a_in.lm2	F5Row4In\check	0	0	101	a statement of this form is not interpreted yet	FAIL
+f5_s1140_04a_tr	f5_s1140_04a_tr.lm2	Probe\run	1	15	none		FAIL
+f5_s1140_04a_in	f5_s1140_04a_in.lm2	F5Row5In\check	0	0	101	an operation of this sign is not interpreted yet	FAIL
+f5_s1140_05a_tr	f5_s1140_05a_tr.lm2	Probe\run	1	15	none		FAIL
+f5_s1140_05a_in	f5_s1140_05a_in.lm2	F5Row6In\check	0	0	101	an operation of this sign is not interpreted yet	FAIL
+f5_s1140_05b_tr	f5_s1140_05b_tr.lm2	Probe\run	0	15	none		FAIL
+f5_s1140_05b_in	f5_s1140_05b_in.lm2	F5Row7In\check	0	0	101	an operation of this sign is not interpreted yet	FAIL

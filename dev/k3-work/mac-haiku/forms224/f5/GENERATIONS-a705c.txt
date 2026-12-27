@@ -1,0 +1,12 @@
+clean a705e6c4e (no patch), the base of the operator-sign rows
+kernel=/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/a705c
+generation1=/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/base223/seedout/1/lmx
+product 1, by generation 1: translate exit 0
+product 1: built by /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/block-l2/cc_o1.sh exit 0
+product 2, by product 1: translate exit 0
+product 2: built by /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/block-l2/cc_o1.sh exit 0
+product 3, by product 2: translate exit 0
+product 1 differs from product 2: the change alters what the translator writes
+=== GENERATIONS EQUAL
+the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/a705c-gen/b/3/lmx (product 2)
+product build/mac-haiku/a705c-gen/b/3/lmx sha256 536bd177497f5336f0765630c5bf20912433b347f336726850cbe230630273ae

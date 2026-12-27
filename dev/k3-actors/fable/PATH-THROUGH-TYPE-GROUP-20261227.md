@@ -66,3 +66,62 @@ editions: `Plain\value`, `Structured\value`.
 No sentence is missing and the general rules give one answer, so there is no question. He is told the
 consequence: a group whose head is not one word has no step of its own name. A step that names such a level
 would be a new form of the grammar, and that is his.
+
+## Measured by Opus (27 December, the tool of 226, translation only; his measure, not mine)
+
+- `Box: @char: t "c" u "d"`, `Box[0]\t`: refused, 11 «a step through a bare `@` with no written value of a
+  known model: declare the place with its model, `p :@X`». `Box: int: x 10 y 20`, `Box[0]\y`: the same.
+- `Box: [2]int: v (4 5) w (6 7)`, `Box[0]\v[1]`: refused, 15 «An index of a member of a path is not written yet».
+
+So the refusal's words name the single declaration only (condition 5), and the road by index is fifth's next
+part: with a written index over a known Structure the model of the cell is known at translation. The page and
+the mended sentence of grammar 7.2.1 are on main (8b1d63f72). The count is with finder.
+
+## The author's libraries: the rule stands, and it is his own (27 December; D, mine; read, nothing run)
+
+Opus brought two places of `docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx` from finder's table and asked:
+(a) his text to mend, (b) a compound head is no step, or (c) inputs differ from DATA. **Ruled: (a).**
+
+**The two places are false hits.** finder tied the member's name to a group of another Structure.
+- :3423 `policy\boundValues[0]`: `policy` is what `FxSourcePolicy\make` returns, and that is
+  `out :@ (merge(@FxInputPolicy, ()))` (:402). `FxInputPolicy` (:369) declares `source :@ 0`, `positions :@ 0`,
+  `boundPositions :@ 0`, `boundValues :@ 0`, `pendingPositions :@ 0`, `sourcePolicy :int 0`, each singly.
+- :1622 `result\next`: `result :@ (merge(@FxBounce, ()))`, and `FxBounce` (:1599) declares `done :int 0`,
+  `value :@ 0`, `next :@ 0` singly. The group `@: items next` of :2349 belongs to `FxSeqBind`.
+
+The pair is the rule applied knowingly: the constructor groups its five inputs under one `@:` and reads them by
+bare names; the Structure whose instances are read by a path writes the same five names singly.
+
+**The sentence that decides** is the author's own, lmx-dev/redesign/astra/01-LMX-rules.ru.md, section 4:
+«Поле массива в графе называется соответственно `int` или `T`; пути к его элементам проходят через это поле:
+`S\int\a`» (:57) and «**Правило оформления примеров, уточнённое автором:** для публикуемого хранилища
+используются одиночные объявления, чтобы имя поля было доступно напрямую. В остальных случаях существующие
+группы из двух и более переменных сохраняются; объявление одной переменной переводится в одиночную форму:
+`int: a := 5` → `a :int 5`» (:63). So (b) is not it: a group gives its members no direct name, whatever its
+head. And (c) is not it: the line runs between published storage and the rest, not between inputs and DATA;
+inputs in a group are read in the frame by bare names (:59 «В кадре объявленные имена доступны по общим
+правилам связывания»).
+
+**Real places, which I found myself** (my script over the 131 files: 495 owners with a group in DATA, 752 with
+single declarations; no path `Owner\member` by the owner's own name steps over its group):
+- `RxPatternOwner` (:4746) and `RxCursorOwner` (:4770): `@: engine := 0, config := 0`, `@: engine := 0,
+  state := 0`; made by `merge` and then read and written as `owner\engine`, `owner\config`, `owner\state`
+  (:4753-4754, :4762-4763, :4774-4775, :4783-4784);
+- `FxArrayIndexDefaults` (:2084): `int: hasReduction := 0, hasStop := 0`, copied into the profiles and read as
+  `heldContext\hasReduction`, `heldContext\hasStop` (:2019, :2024);
+- the contexts read through `heldContext\…` (count, inputs, write, term, multiply, identity, start, stop …) are
+  not sorted by me; the same code stands in `src/regex/support.lmx` and `src/array_expression_ops.lmx`.
+These are published storage that the migration of 14 December left in groups. By :63 they are written singly
+(`engine :@ 0`, `config :@ 0`), as `FxInputPolicy` and `FxBounce` are in the same file. It changes no rule and
+no behaviour of today's kernel; the author is told, not asked.
+
+**Consequences for the work.**
+1. All three real places go through a bare `@` to a made Structure, so a refusal at translation never sees
+   them. The step by name found at run (plan item 37) gives the same answer as the static path: it looks among
+   the entries of the Structure, and a member of a group is not an entry. That is a part of its own, after the
+   static refusal, with rows on both roads; until it is built the difference is named.
+2. The library is mended before either refusal reaches a tree its programs are run by.
+3. finder's 33 «decided» were tied by the member's name; each is checked by the Structure the path reaches.
+   The trial build is the judge, for the 2343 undecided as well.
+4. Our own texts write a group of one as the single form (`@char: t` in our test becomes `t :@char`); a group
+   of one written by a user stays a level by the general rule.

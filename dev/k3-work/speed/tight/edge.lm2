@@ -1,0 +1,53 @@
+include: "<stdint.h>"
+
+Steps:
+    n :ulong
+    return: int
+    run:
+        k :int 0
+        x :ulong n
+        while: x > 1UL
+            if: x % 2UL = 0UL
+                x := x / 2UL
+            else:
+                x := 3UL * x + 1UL
+            k := k + 1
+        return: k
+
+Find:
+    limit :int
+    want :int
+    return: int
+    run:
+        i :int 0
+        s :int 0
+        while: i != limit
+            s := (s + i * 7) % 1009
+            if: s = want
+                return: i
+            i := i + 2
+        return: 0 - 1
+
+Main:
+    import: @layout
+    return: int
+    run:
+        c.printf("%d %d %d\n" Steps\run(1UL) Steps\run(27UL) Steps\run(97UL))
+        t :long 0L
+        q :ulong 1UL
+        while: q < 200000UL
+            t := t + cast: (long) Steps\run(q)
+            q := q + 1UL
+        c.printf("%ld\n" t)
+        c.printf("%d %d %d\n" Find\run(0, 5) Find\run(100, 7) Find\run(2000000, 1008))
+        a :int 0
+        b :int 100000
+        while: a < b && a != 7
+            a := a + 1
+        c.printf("%d\n" a)
+        d :int 0
+        while: d != 9999999
+            d := d + 1
+        c.printf("%d\n" d)
+        return: 0
+Main\run()

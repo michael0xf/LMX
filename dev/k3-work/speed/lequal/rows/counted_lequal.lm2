@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# counted loops with `<=` run in pieces: an empty loop, one turn, negatives, more turns than a piece holds, a bound at the TYPE's ceiling
+Sum:
+    lo :int
+    hi :int
+    return: long
+    run:
+        s :long 0L
+        i :int lo
+        while: i <= hi
+            s := s * 31L % 1000000007L + cast: (long) i
+            i := i + 1
+        return: s
+
+CountedLequal:
+    return: int
+    run:
+        if: Sum\run(5, 4) != 0L
+            return: 1
+        if: Sum\run(5, 5) != 5L
+            return: 2
+        if: Sum\run(0 - 7, 9) != 0L - 127422645L
+            return: 3
+        if: Sum\run(0, 908) != 573511163L
+            return: 4
+        if: Sum\run(0, 1817) != 332945532L
+            return: 5
+        if: Sum\run(0, 5000) != 861843792L
+            return: 6
+        # a bound one below the TYPE's ceiling: the loop ends by itself, the difference of its sides is never past the TYPE
+        u :size_t 0U - 6U
+        top :size_t 0U - 2U
+        n :int 0
+        while: u <= top
+            n := n + 1
+            u := u + 1U
+        if: n != 5
+            return: 7
+        return: 0
+end: CountedLequal

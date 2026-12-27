@@ -16,7 +16,7 @@ SatisfiesTestThrows:
             return: 1
     Use:
         op :@
-        test: op @(SatisfiesTestThrows\Checks\boom)
+        test: op @(Checks\boom)
     run:
         int: ok := 0, caught := 0
         ---

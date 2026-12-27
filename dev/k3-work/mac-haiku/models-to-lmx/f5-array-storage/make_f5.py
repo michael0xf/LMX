@@ -8,6 +8,7 @@
 # Writes programs/, twins/, EXPECTED.tsv, MANIFEST.tsv (all 48 tests with their disposition) and SKIP.txt. Run from the repository root:
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f5-array-storage/make_f5.py
 import pathlib
+from t469_cases import T469_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f5-array-storage')
 P, TW = M / 'programs', M / 'twins'
@@ -88,6 +89,7 @@ CASES = [
      '22',
      PROBE),
 ]
+CASES.extend(T469_CASES)
 
 INTERPRETER_ONLY = {'f5_06'}
 
@@ -134,7 +136,7 @@ DISPOSITION = [
     ('test_flat_multiline_data_has_no_structure_boundaries', 'host-only: multiline data (model)'),
     ('test_rank_three_complete_and_partial_structure_nesting', 'host-only: nested Structures of rank three (model)'),
     ('test_partial_subarrays_reject_incompatible_local_counts', 'program f5_05 (the same refusal)'),
-    ('test_explicit_groups_cannot_exceed_multidimensional_rank', 'program f5_07, f5_07a, f5_07b: ARRAY_STORAGE.en.md:679 gives the stream 1 2 3 4; the older Python test expects a refusal, and the contract is newer'),
+    ('test_explicit_groups_cannot_exceed_multidimensional_rank', 'superseded by ARRAY_STORAGE.en.md:679-683: programs f5_t469a (length 4) and f5_t469b (v[1][0] is 3); the refusal beside them is f5_t469c; f5_07, f5_07a and f5_07b are the rank-one clause'),
     ('test_explicit_link_value_copy_shares_existing_descriptor_and_parent', 'acceptance array_links_copy'),
     ('test_lmx_widens_to_raw_pointer_storage_without_replacing_slots', 'host-only: raw pointer storage (model slots)'),
     ('test_raw_pointer_array_does_not_assert_arena_provenance', 'host-only: arena provenance (model)'),

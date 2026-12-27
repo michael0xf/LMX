@@ -11,6 +11,9 @@ f5_07b	test_explicit_groups_cannot_exceed_multidimensional_rank (element)	ARRAY_
 f5_08	test_bad_flat_and_partial_coordinate_access	ARRAY_STORAGE.ru.md section 3, first row of the table: arr[k] is one linear index from 0 to length-1, also when rank>1; m[1] is the element 2	2	both roads
 f5_09	test_one_unknown_extent_is_derived_from_type_and_length	ARRAY_STORAGE.ru.md 1 and 4.3: [][3]int with two rows has the unknown extent 2 from the length; m[1][2] is 6	6	both roads
 f5_10	test_leaf_obtaining_is_once_in_source_context_and_order	the host test: each leaf of a written list is obtained once, in order: two calls of get() (each 1) give calls 2; 2 * 10 + 1 + 1 = 22	22	both roads
+f5_t469a	test_explicit_groups_cannot_exceed_multidimensional_rank (superseded: the element count)	ARRAY_STORAGE.en.md:679-680: at rank one the anonymous Structures of an initializer open into one stream in source order, and at a higher rank a list of child Structures supplies one axis; ARRAY_STORAGE.en.md:83: the same content "produce[s] the same length 6": length(v) is 4	4	both roads
+f5_t469b	test_explicit_groups_cannot_exceed_multidimensional_rank (superseded: the value at [1][0])	ARRAY_STORAGE.en.md:679-681: the stream is 1 2 3 4 in source order; the shape is 2 by 2 and the last coordinate varies fastest (ARRAY_STORAGE.en.md:20), so v[1][0] is the third value, 3	3	both roads
+f5_t469c	test_explicit_groups_cannot_exceed_multidimensional_rank (the real refusal beside it)	ARRAY_STORAGE.en.md:681-683: apply the remaining axis constraints within each child, and exact equality if all the extents are known: the child [1 2 3] has three values where the extent is two, so it is refused	refusal	both roads
 
 # all 48 host tests and their disposition
 -	test_array_declaration_without_initializer_has_an_instance_value	program f5_01		disposition
@@ -54,7 +57,7 @@ f5_10	test_leaf_obtaining_is_once_in_source_context_and_order	the host test: eac
 -	test_flat_multiline_data_has_no_structure_boundaries	host-only: multiline data (model)		disposition
 -	test_rank_three_complete_and_partial_structure_nesting	host-only: nested Structures of rank three (model)		disposition
 -	test_partial_subarrays_reject_incompatible_local_counts	program f5_05 (the same refusal)		disposition
--	test_explicit_groups_cannot_exceed_multidimensional_rank	program f5_07, f5_07a, f5_07b: ARRAY_STORAGE.en.md:679 gives the stream 1 2 3 4; the older Python test expects a refusal, and the contract is newer		disposition
+-	test_explicit_groups_cannot_exceed_multidimensional_rank	superseded by ARRAY_STORAGE.en.md:679-683: programs f5_t469a (length 4) and f5_t469b (v[1][0] is 3); the refusal beside them is f5_t469c; f5_07, f5_07a and f5_07b are the rank-one clause		disposition
 -	test_explicit_link_value_copy_shares_existing_descriptor_and_parent	acceptance array_links_copy		disposition
 -	test_lmx_widens_to_raw_pointer_storage_without_replacing_slots	host-only: raw pointer storage (model slots)		disposition
 -	test_raw_pointer_array_does_not_assert_arena_provenance	host-only: arena provenance (model)		disposition

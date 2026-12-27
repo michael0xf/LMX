@@ -103,6 +103,7 @@ OVR[('M1', 53)] = dict(cat='owed', programs='f1_07', reason=R53)
 OVR[('M2', 267)] = dict(cat='owed', reason=R267)
 OVR[('M3', 111)] = dict(cat='owed', programs='', reason=R111)
 OVR[('M5', 355)] = dict(cat='acceptance', acc='type_of_array', reason='same for the identity of the type: two []int of lengths 2 and 3 share one description (type_of_array.lm2, the row expected 0); the shapes (lines 358) are instance facts, not in this row')
+OVR[('M5', 469)] = dict(cat='program', programs='f5_t469a,f5_t469b', reason='superseded (opus, 27 Dec) by ARRAY_STORAGE.en.md:679-683: the nested groups are admitted, the stream is 1 2 3 4, length 4 and v[1][0] is 3 on both roads (f5_t469a, f5_t469b). The refusal beside it, [[1 2 3]] into [][2]int (f5_t469c), is refused by the interpreter with the shape diagnostic; the translator refuses it with the unequal-row words of the form (see M5 267)')
 
 KINDS = json.load(open(os.path.join(HERE, 'owed-kinds.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'owed-kinds.json')) else {}
 MODELS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']

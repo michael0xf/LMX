@@ -1,0 +1,13 @@
+# f1_nil_a; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (nil reading: no required on the omitted side)
+# contract: OPERATOR_DEPTH.en.md:30: "A declared but omitted side receives nil afresh and remains unsupplied for required." Left is not required, so the call is admitted; the value of nil for int is not stated in the contract, so the answer is recorded
+Nil:
+    left :int
+    right :int
+    required: right
+    return: int
+    apply:
+        return: left
+    return: int
+    run:
+        return: Nil\apply(right := 5)
+end: Nil

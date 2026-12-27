@@ -6,6 +6,7 @@
 # Writes programs/, twins/ (the program without its end: line), EXPECTED.tsv and MANIFEST.tsv. Run from the repository root:
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f1-operand-depth/make_f1.py
 import pathlib
+from nil_cases import NIL_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f1-operand-depth')
 P, TW = M / 'programs', M / 'twins'
@@ -77,6 +78,7 @@ CASES = [
      program('', COUNTER, '        c :int (0 && (5 .(Probe\\get())+ 6))\n        d :int (1 || (5 .(Probe\\get())+ 6))\n'
                           '        return: Probe\\calls * 100 + c * 10 + d\n')),
 ]
+CASES.extend(NIL_CASES)
 
 
 def main():

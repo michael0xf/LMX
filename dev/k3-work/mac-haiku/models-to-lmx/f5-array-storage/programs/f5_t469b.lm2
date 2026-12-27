@@ -1,0 +1,8 @@
+# f5_t469b; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank (superseded: the value at [1][0])
+# contract: ARRAY_STORAGE.en.md:679-681: the stream is 1 2 3 4 in source order; the shape is 2 by 2 and the last coordinate varies fastest (ARRAY_STORAGE.en.md:20), so v[1][0] is the third value, 3
+F5_T469B:
+    return: int
+    run:
+        v :[][2]int [[[1 2]] [[3 4]]]
+        return: v[1][0]
+end: F5_T469B

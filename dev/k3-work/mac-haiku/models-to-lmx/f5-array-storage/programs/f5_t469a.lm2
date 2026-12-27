@@ -1,0 +1,8 @@
+# f5_t469a; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank (superseded: the element count)
+# contract: ARRAY_STORAGE.en.md:679-680: at rank one the anonymous Structures of an initializer open into one stream in source order, and at a higher rank a list of child Structures supplies one axis; ARRAY_STORAGE.en.md:83: the same content "produce[s] the same length 6": length(v) is 4
+F5_T469A:
+    return: int
+    run:
+        v :[][2]int [[[1 2]] [[3 4]]]
+        return: length(v)
+end: F5_T469A

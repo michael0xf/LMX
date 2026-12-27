@@ -1,0 +1,12 @@
+# f1_nil_b; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (required omitted side)
+# contract: OPERATOR_DEPTH.en.md:30 (remains unsupplied for required) with ARRAY_STORAGE.en.md:21 ("an unfilled required place is an error"): left is required and omitted, so the call is refused
+Nil:
+    left :int
+    right :int
+    required: left
+    return: int
+    apply:
+        return: left
+    return: int
+    run:
+        return: Nil\apply(right := 5)

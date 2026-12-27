@@ -16,8 +16,8 @@
   "note": "named depth argument: a depth expression obtained once per demand (f1_06 demands it twice); no contract value in the inventory, nearest rule OPERATOR_DEPTH.en.md:32"
  },
  "M1:53": {
-  "kind": "program",
-  "note": "pending: three nil/ABSENT programs written by mac-haiku in the M1 folder (opus, 27 Dec); the kernel decides form or program"
+  "kind": "form",
+  "note": "form: a named argument does not supply an ordinary method input on kernel 227 (words: \"does not supply a required input\"), so the omitted-side programs f1_nil_a, f1_nil_b, f1_nil_c are refused on both roads before their answer; the value of nil is not observed"
  },
  "M1:60": {
   "kind": "form",
@@ -328,8 +328,8 @@
   "note": "Form: named depth modifier .(d) on a call with a required formal x; the required check must come before the depth is requested. Not written on 226; pending by fable_pc."
  },
  "M2:267": {
-  "kind": "program",
-  "note": "pending: the three nil/ABSENT programs are mac-haiku's (M1 folder); haiku does not touch 267"
+  "kind": "form",
+  "note": "form: a named argument does not supply an ordinary method input on kernel 227 (words: \"does not supply a required input\"), so the omitted-side programs f1_nil_a, f1_nil_b, f1_nil_c are refused on both roads before their answer; the value of nil is not observed (run in the M1 folder; haiku does not touch 267)"
  },
  "M2:278": {
   "kind": "draft:form",

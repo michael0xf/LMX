@@ -1,0 +1,7 @@
+# f5_t469c; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank (the real refusal beside it)
+# contract: ARRAY_STORAGE.en.md:681-683: apply the remaining axis constraints within each child, and exact equality if all the extents are known: the child [1 2 3] has three values where the extent is two, so it is refused
+F5_T469C:
+    return: int
+    run:
+        w :[][2]int [[1 2 3]]
+        return: w[0][0]

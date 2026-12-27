@@ -1109,6 +1109,22 @@
  include: "<stddef.h>"
  
  # coder: the proof of the tool of the author (kernel/graph_tool.lm2), in two builds, with what it costs. The first is GraphToolCheck\make: it
+--- a/lmx-dev/kernel-3/tests/sig_one_of_two.lm2
++++ b/lmx-dev/kernel-3/tests/sig_one_of_two.lm2
+@@ -1,5 +1,5 @@
+ One :: (count :int; return: int)
+-Pair:
++SigOneOfTwoPair:
+     n :int
+     m :int
+     return: int
+@@ -8,5 +8,5 @@
+ SigOneOfTwo:
+     return: int
+     run:
+-        chosen :@One @(Pair\add)
++        chosen :@One @(SigOneOfTwoPair\add)
+         return: chosen(3)
 --- /dev/null
 +++ b/tools/lmx_dev/prepare_program.sh
 @@ -0,0 +1,138 @@

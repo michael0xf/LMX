@@ -5,6 +5,9 @@
 #   TREE   a tree with lmx-dev, tools, third_party and html (the main checkout: only read)
 #   OUT    a folder under /tmp/k3-coder-… (the acceptance's rule for its out folder)
 #   names  the cases of the census's table (t_NAME); none: all of them (the 159 written from the sample.txt of this folder)
+# 27 December 2026: REFUSED on a tree whose acceptance unsets LMX_CASE_CLOSURE or lacks tools/lmx_dev/case_closure.py (the merge of 26 December, the
+# tree of 610f32d9d): the closure hook is not read there, so the classes would not be the census's. Until the harnesses get a closure of the program's kind,
+# the census runs only on a tree before that merge.
 # Steps: 1) a copy of TREE's lmx-dev, tools, third_party in OUT/tree, the t_*.lm2 of an earlier census removed from its tests, and TREE's html/*.md
 #        beside it (without them doc_examples answers 2);
 #        2) run_whole.py (this folder) writes the harness of every name of sample.txt that is a case of the table, and the table run_whole.tsv;
@@ -41,6 +44,13 @@ for d in lmx-dev tools third_party html; do
     [ -d "$TREE/$d" ] || { echo "census: no $TREE/$d" >&2; exit 2; }
 done
 [ -x "$TOOL" ] || { echo "census: no tool $TOOL" >&2; exit 2; }
+# the census's closure is the hook of LMX_CASE_CLOSURE (run_whole_closure.sh, which calls tools/lmx_dev/case_closure.py). After the merge of 26 December the
+# acceptance unsets LMX_CASE_CLOSURE for every preparation (one way) and case_closure.py is retired: on such a tree this census would measure the
+# program's own closure, not its own. It refuses before any copy is made (27 December, helper; sonnet's census-gate has the same hook).
+if grep -q 'env -u LMX_CASE_CLOSURE' "$TREE/tools/lmx_dev/acceptance_by_tool_wsl.sh" 2> /dev/null || [ ! -f "$TREE/tools/lmx_dev/case_closure.py" ]; then
+    echo "census: refused: the preparation of $TREE does not read LMX_CASE_CLOSURE (the acceptance unsets it; case_closure.py is retired), so this census would measure the program's own closure; no copy was made" >&2
+    exit 2
+fi
 T="$OUT/tree"
 rm -rf "$T" "$OUT/results"
 mkdir -p "$T/html" || exit 2

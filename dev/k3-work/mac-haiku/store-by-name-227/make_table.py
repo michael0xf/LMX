@@ -3,12 +3,14 @@
 # TSV per run; a later file wins for the same program), checks them against EXPECTED.tsv and writes ROWS-<label>.tsv and
 # TABLE-<label>.md here, with the verdicts by run_store.py's rules (the same function, copied).
 #   python3 -B dev/k3-work/mac-haiku/store-by-name-227/make_table.py LABEL RUN1.tsv [RUN2.tsv ...]
+# MT_FOLDER=<folder> selects another matrix folder (for example the step-by-name one, with its EXPECTED.tsv); the default is this one.
 import collections
+import os
 import pathlib
 import re
 import sys
 
-HERE = pathlib.Path('dev/k3-work/mac-haiku/store-by-name-227')
+HERE = pathlib.Path(os.environ.get('MT_FOLDER', 'dev/k3-work/mac-haiku/store-by-name-227'))
 EXP = {}
 for line in (HERE / 'EXPECTED.tsv').read_text(encoding='utf-8').split('\n')[1:]:
     if line:

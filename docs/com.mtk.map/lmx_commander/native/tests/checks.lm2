@@ -51,6 +51,8 @@ TerminalChecks:
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0
                 return: TerminalSample.start\run()
+            if: c.strcmp(name "scripts") = 0
+                return: ScriptCheck.start\run()
             if: c.strcmp(name "terminal_edges") = 0
                 return: TerminalEdgesCheck.start\run()
             if: c.strcmp(name "source_pty") = 0

@@ -26,7 +26,7 @@ for pkg in crypto install; do
 done
 sh "$here/embed.sh" "$out/install_list.h" "${INSTALL_LIST:-$here/modules.lmx}" "${INSTALL_PUB:-$here/modules.pub}"
 CC="$cc" TARGET="$target" sh "$here/https/build.sh" "$out/https"
-printf '%s\n' 'recipe:' '    packages: modules crypto install' '    product: "lmx.c"' '    checks:' > "$out/recipe.lm2"
+printf '%s\n' 'recipe:' '    start: full' '    packages: modules crypto install' '    product: "lmx.c"' '    checks:' > "$out/recipe.lm2"
 if [ "${3:-}" = test-host ]; then
     cp "$here/tests/embedded.lm2" "$out/src/modules/"
     printf '%s\n' 'Host.start\run()' >"$out/program.lm2"

@@ -521,6 +521,86 @@ NcWindow:
             State\shown := 0
             State\active := id
             return: 1
+    # Enter starts a local file. Mouse clicks and F3 keep their reader action.
+    # The pipe book drains stdout and stderr even while the panels are visible.
+    script:
+        p :@Page
+        name :@char
+        return: int
+        matches:
+            suffix :@char c.strrchr(name '.')
+            return: suffix != 0 && c.strcasecmp(suffix ".lmx") = 0 && NcScript.entry\enabled() != 0
+        run:
+            if: NcSessions\job\alive(0)
+                State\note := "A command is running   Ctrl+O Output   Ctrl+C Stop"
+                return: 1
+            while: name[0] = '.' && name[1] = '/'
+                name += 2
+            path :@char NcDirectory\child\join(p\folder name)
+            pinned :@CmdFiles.Path CmdFiles\frames\make()
+            regular :int 0
+            if: pinned != 0
+                if: NcDirectory\check\safe(path) && CmdFiles\resolve\pin(pinned 0 path) = 0
+                    regular := (CmdFiles\path\stat(pinned) = 1)
+                CmdFiles\frame\close(pinned)
+            if: regular = 0
+                State\note := "Select a regular .lmx file"
+                return: 1
+            if: NcSessions\script\start(NcDirectory\location\base(p\folder) path) < 0
+                State\note := "Cannot start LMX script"
+                return: 1
+            NcSessions\note\append("LMX   Ctrl+C Stop   Ctrl+O Panels")
+            NcSessions\note\append(path)
+            State\shown := 0
+            State\active := 0
+            return: 1
+        # Recognize one literal path, including selectedPath's quoted form.
+        # Preserve normal commands such as "cat file.lmx" and shell pipelines.
+        command:
+            if: NcScript.entry\enabled() = 0 || c.strlen(name) > 4096U
+                return: 0
+            name += c.strspn(name " \t")
+            explicitRun :int c.strncmp(name "--run " 6U) = 0
+            if: explicitRun
+                name += 6
+                name += c.strspn(name " \t")
+            storage :[4098]char
+            out :@char @storage[1]
+            i :int 0
+            quote :int 0
+            while: name[0] != 0
+                ch :char name[0]
+                name += 1
+                if: quote != 0
+                    if: ch = quote
+                        quote := 0
+                        continue
+                else:
+                    if: ch = 39 || ch = 34
+                        quote := ch
+                        continue
+                    if: ch = 92 && name[0] = 39
+                        name += 1
+                        ch := 39
+                    else:
+                        if: ch = ' ' || ch = 9
+                            name += c.strspn(name " \t")
+                            if: name[0] = 0
+                                break
+                            return: 0
+                        if: c.strchr(";&|<>$()*?[]!~\140" ch) != 0
+                            return: 0
+                if: c.nc_drives && ch = 92
+                    ch := '/'
+                out[i] := ch
+                i += 1
+            out[i] := 0
+            if: quote != 0 || script\matches(p out) = 0
+                return: 0
+            if: c.nc_drives && i >= 3 && out[1] = ':' && out[2] = '/'
+                storage[0] := '/'
+                out := @storage[0]
+            return: script\run(p out)
     # The number of bytes behind the caret survives a partial submission.
     # Move only over whole UTF-8 characters, including when deleting text.
     commandLine:
@@ -621,7 +701,7 @@ NcWindow:
                 if: c.strncmp(s "pty " 4U) = 0
                     spawned :int program\start(p s + 4U 1)
                 else:
-                    if: s[0] != 0
+                    if: s[0] != 0 && script\command(p s) = 0
                         launched :int program\start(p s 0)
             return: 1
         paint:
@@ -2567,6 +2647,8 @@ NcWindow:
                 c.snprintf(@buf[0] 512U "%d selected   Alt+M List" count)
             if: p\mode = 0 && p\menu = 0 && count = 0
                 c.snprintf(@buf[0] 512U " %d / %d  %s  Alt+B Bookmark  Alt+T" (p\focus + 1) p\count State\title)
+                if: selected && script\matches(p NcDirectory\row\name(p\folder p\focus)) && NcDirectory\info\folder(p\folder p\focus) = 0
+                    c.snprintf(@buf[0] 512U " %d / %d  Enter Run LMX   F3 View   F4 Edit" (p\focus + 1) p\count)
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
@@ -3267,6 +3349,10 @@ NcWindow:
                     return: terminals\show(p)
                 return: listing\close(p)
             if: k = 13
+                if: p\mode = 0 && p\menu = 0 && p\focus >= 0 && p\focus < p\count
+                    name :@char NcDirectory\row\name(p\folder p\focus)
+                    if: script\matches(p name) && NcDirectory\info\folder(p\folder p\focus) = 0
+                        return: script\run(p name)
                 return: entry\open(p)
             if: k = 1421
                 State\shown := 1
@@ -3374,7 +3460,7 @@ NcWindow:
             NcTree\Scratch\label := @label[0]
             NcTree\Scratch\peers := @peers[0]
             listening :int NcApi\tick\open()
-            network :int AppActions.loop\open()
+            network :int NcNetwork.loop\open()
             if: listening < 0 || network < 0
                 State\note := "Cannot open local API"
             dirty :int 1
@@ -3437,7 +3523,7 @@ NcWindow:
                         dirty := 1
                     else:
                         NcLive\tick\pump()
-                if: network > 0 && AppActions.loop\pump()
+                if: network > 0 && NcNetwork.loop\pump()
                     dirty := 1
                 if: k = 0 && NcApi\tick\pump()
                     dirty := 1
@@ -3465,7 +3551,7 @@ NcWindow:
             cleared :int CmdFiles\drive\clear()
             NcTree\panel\close()
             if: network > 0
-                mcp.agent\close()
+                NcNetwork.loop\close()
             endpoint :int NcApi\tick\close()
             NcFind\results\close()
             logRows :@@char Journal\rows
@@ -3482,6 +3568,9 @@ NcWindow:
     app:
         return: int
         run:
+            scriptStatus :int NcScript.entry\dispatch()
+            if: scriptStatus >= 0
+                return: scriptStatus
             # A module request needs neither a terminal nor the user's panels.
             if: install.entry\selected() = 1
                 return: install.entry\run()

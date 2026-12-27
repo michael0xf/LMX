@@ -205,6 +205,32 @@ done:
 }
 
 #ifndef NC_OWNER_TERMINAL
+/* As with a shell job, keep user input and the two output streams on pipes.
+   The script is one argument to this executable, never a cmd.exe command. */
+static int nc_win_script(const char *cwd, const char *path) {
+    WCHAR exe[4096], *file, *folder, *line;
+    DWORD n = GetModuleFileNameW(NULL, exe, 4096);
+    int slot, result = -1;
+    for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
+    if (slot > 17 || !n || n >= 4096 || !path || strchr(path, '"')) return -1;
+    file = nc_win_path(path);
+    folder = nc_win_path(cwd);
+    if (file && folder) {
+        line = malloc((n + wcslen(file) + 16) * sizeof(WCHAR));
+        if (line) {
+            wcscpy(line, L"\"");
+            wcscat(line, exe);
+            wcscat(line, L"\" --run \"");
+            wcscat(line, file + 4);
+            wcscat(line, L"\"");
+            result = nc_win_create(slot, exe, line, folder + 4, 0, 0, 0, 0);
+            free(line);
+        }
+    }
+    free(folder);
+    free(file);
+    return result;
+}
 static int nc_win_spawn(const char *cwd, const char *cmd, int tty, int rows, int cols) {
     WCHAR exe[MAX_PATH + 16], line[4160], *folder;
     UINT n = GetSystemDirectoryW(exe, MAX_PATH);

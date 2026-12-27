@@ -1,0 +1,108 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# R0 is the file itself. Continue the current process's graph with the script,
+# as Tool does for a program. Only these new cells are R0's instructions.
+# A panel always starts a separate Commander process for this purpose.
+NcScript:
+    import: @layout
+    source:
+        path :@char
+        arena :@KernelArena
+        return: int
+        execute:
+            count :size_t 0U
+            bytes :@char Platform\path_out_count\read(path @count)
+            if: bytes = 0
+                c.fprintf(c.stderr "%s: cannot read script\n" path)
+                return: 2
+            refusal :@P0Document 0
+            root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            first :size_t length(root)
+            settled :size_t 0U
+            failed :int Builder\arena_root_bytes_count_refusal\continued(arena root bytes count @refusal @settled)
+            Memory\address\free(bytes)
+            if: failed != 0
+                if: refusal != 0
+                    c.fprintf(c.stderr "%s:%llu:%llu: %s\n" path (cast: (ulonglong) refusal\line) (cast: (ulonglong) refusal\column) refusal\message)
+                    Document\document\close(refusal)
+                else:
+                    c.fprintf(c.stderr "%s: could not build the LMX graph\n" path)
+                return: 2
+            result :@StaticValue (cast: (@StaticValue) Arena\arena_count_alignment\allocate(arena sizeof(StaticValue) sys.alignof(StaticValue)))
+            if: result = 0
+                c.fprintf(c.stderr "%s: no memory for the result\n" path)
+                return: 2
+            rule :@char 0
+            # stdout may be a pipe. A running loop must not hide its output.
+            c.setbuf(c.stdout 0)
+            saved :size_t arena\system_end
+            arena\system_end := first
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena root root 0 result @rule)
+            arena\system_end := saved
+            if: flow = Interpreter\flows\ended
+                return: 0
+            if: flow != Interpreter\flows\returned
+                if: rule = 0
+                    rule := "could not run the script"
+                c.fprintf(c.stderr "%s: %s\n" path rule)
+                Memory\address\free(result\rule)
+                return: 1
+            status :int (cast: (int) (result\magnitude & 255ULL))
+            if: result\negative != 0
+                status := 0 - status
+            if: result\magnitude != 0ULL
+                if: result\negative != 0
+                    c.printf("-%llu\n" result\magnitude)
+                else:
+                    c.printf("%llu\n" result\magnitude)
+            return: status
+    entry:
+        return: int
+        enabled:
+            return: 1
+        # -1 means this invocation is for the interactive Commander.
+        dispatch:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch = 0
+                return: -1
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            args :@KernelLmx settings\mainArgs
+            if: args = 0 || length(args) < 2U
+                return: -1
+            words :@@ (cast: (@@) args\storage)
+            arg :@KernelLmx (cast: (@KernelLmx) words[1])
+            if: length(arg) = 5U && c.memcmp(arg\storage "--run" 5U) = 0
+                if: length(args) != 3U
+                    c.fputs("usage: lmx_commander --run FILE.lmx\n" c.stderr)
+                    return: 2
+                arg := (cast: (@KernelLmx) words[2])
+                if: length(arg) = 6U && c.memcmp(arg\storage "--help" 6U) = 0
+                    c.puts("lmx_commander --run FILE.lmx")
+                    return: 0
+            else:
+                text :@char (cast: (@char) arg\storage)
+                if: length(args) != 2U || length(arg) < 4U || c.memcmp(text + (length(arg) - 4U) ".lmx" 4U) != 0
+                    return: -1
+            path :@char (cast: (@char) Memory\count_size\allocate(length(arg) + 1U 1U))
+            if: path = 0
+                return: 2
+            c.memcpy(path arg\storage length(arg))
+            path[length(arg)] := 0
+            status :int source\execute(path Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+            Memory\address\free(path)
+            return: status & 255
+
+# Network MCP dispatches to methods in the full graph.
+NcNetwork:
+    loop:
+        return: int
+        open:
+            return: mcp.setting\open(c.getenv("LMX_COMMANDER_MCP_PORT"))
+        pump:
+            AppActions\changed := 0
+            mcp.agent\poll()
+            return: AppActions\changed
+        close:
+            return: mcp.agent\close()

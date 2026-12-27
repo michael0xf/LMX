@@ -30,3 +30,34 @@ TerminalSample:
             check.line\has(30 "> Привет")
             check.screen\step("\017" "заказ.lmx")
             return: check.terminal\close()
+
+# Each script starts a fresh Commander with the full graph. Allow a cold
+# start for that process, as for the parent, even on a busy test machine.
+ScriptCheck:
+    start:
+        return: int
+        run:
+            name :@char "Left/A test's $x.lmx"
+            if: Panels.test\prepare() = 0 || Panels.file\put(name "c.puts(\"result-one\")\n") = 0
+                return: 1
+            if: Panels.file\put("Left/bad.lmx" "# comment\nc.puts(\"oops\"\n") = 0 || Panels.file\put("Left/loop.lmx" "c.puts(\"loop-started\")\nwhile: 1 = 1\n    continue\n") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(160 24)
+            PseudoTerminal.timed\wait("" "A test's $x.lmx" 1 60000U)
+            check.screen\step("\033[B" "Enter Run LMX")
+            check.screen\step("\033OR" "View  /demo/Left/A test's $x.lmx")
+            check.line\has(0 "c.puts")
+            check.screen\step("\033" "Enter Run LMX")
+            PseudoTerminal.timed\wait("\r" "[exit 0]" 1 60000U)
+            check.line\has(0 "result-one\n[exit 0]")
+            PseudoTerminal.timed\wait("'A test'\\''s $x.lmx'\r" "result-one\n[exit 0]" 2 60000U)
+            PseudoTerminal.timed\wait("./bad.lmx\r" "[exit 2]" 1 60000U)
+            check.line\has(0 "/Left/bad.lmx:2:")
+            check.screen\step("echo bad.lmx\r" "\nbad.lmx\n[exit 0]")
+            PseudoTerminal.timed\wait("loop.lmx\r" "loop-started" 1 60000U)
+            check.screen\step("\017" "/demo/Right")
+            check.screen\step("\t\033b" "Bookmark saved")
+            check.screen\step("\017\003" "[exit 137]")
+            check.screen\step("echo resumed\r" "\nresumed\n[exit 0]")
+            check.screen\step("\017" "/demo/Left")
+            return: check.terminal\close()

@@ -58,9 +58,9 @@ case " $targets " in
         echo 'Set WINDOWS_CC to the Windows x64 cross compiler.' >&2; exit 2; } ;;
 esac
 . "$here/digest.sh"
-# 225 cannot ship an interpreter. Keep this visibly distinct from a release.
-export LMX_KIT_VERSION="$version-preview" HOSTCC="$hostcc"
-echo 'Preview build for Tool 225. No embedded script execution.' >&2
+# Published kits always carry the interpreter, including when the caller
+# normally builds the compact development version.
+export LMX_KIT_VERSION="$version" LMX_START=full HOSTCC="$hostcc"
 stage=$(mktemp -d "$parent/.commander.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM

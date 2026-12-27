@@ -1,0 +1,22 @@
+include: "<stdlib.h>"
+
+NcScript:
+    entry:
+        return: int
+        enabled:
+            return: 0
+        dispatch:
+            return: -1
+
+# Keep the local control pipe. Network MCP requires the full graph.
+NcNetwork:
+    loop:
+        return: int
+        open:
+            if: c.getenv("LMX_COMMANDER_MCP_PORT") != 0
+                return: -1
+            return: 0
+        pump:
+            return: 0
+        close:
+            return: 0

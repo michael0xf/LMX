@@ -23,7 +23,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir "$work/report"
 cd "$root"
-export HOSTCC=${HOSTCC:-${CC:-clang}} LMX_KIT_VERSION="$LMX_VERSION-preview"
+export HOSTCC=${HOSTCC:-${CC:-clang}} LMX_KIT_VERSION="$LMX_VERSION" LMX_START=full
 export TARGET=mac LMX_KIT_TARGET=mac LMX_KIT_CC="$HOSTCC" CC="$here/../release-cc.sh"
 unset LMX_KIT_NO_ATOMIC
 sh "$here/../build.sh" "$tool" "$work/kit"

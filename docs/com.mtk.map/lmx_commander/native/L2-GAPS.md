@@ -135,3 +135,18 @@ Sample:
 ```
 
 Проверено на ядре 216 вызовом Sample.start\run(). Код 15, «path_index_member sun_path[». В [api.lm2](api.lm2) передача всего поля addr\sun_path в c.strcpy проходит после проверки длины.
+
+## Координаты ошибки исполнения на ядре 226
+
+Сохраните пример в `zero.lmx` и выполните `lmx_commander --run zero.lmx`.
+
+```lmx
+Div:
+    n :int
+    return: int
+    run:
+        return: 5 / n
+Div\run(0)
+```
+
+Проверено на Linux. Код завершения 1, сообщение `zero.lmx: an operation with no value`. Нужна строка 5. При незакрытой скобке Reader возвращает строку и столбец в `P0Document`, и [Commander](script.lm2) печатает обе координаты. При делении на ноль [Interpreter](../../../../src/kernel/interpreter/interpreter.lm2) возвращает из `arena_group_method_arguments_result_rule_to_int\run` причину без адреса выражения или позиции. Для привязки нужен адрес исходной ячейки и её позиция в тексте либо сама позиция. Повторное исполнение для поиска места ошибки может повторить и действия программы.

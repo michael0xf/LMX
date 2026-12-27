@@ -5,9 +5,21 @@
 #include <sys/ioctl.h>
 #if defined(__APPLE__)
 #include <crt_externs.h>
+#include <limits.h>
+#include <mach-o/dyld.h>
+#include <stdlib.h>
 #define nc_environ (*_NSGetEnviron())
+/* Resolve before the child's chdir. The original argv[0] may be relative. */
+static char *nc_session_executable(void) {
+    static char absolute[PATH_MAX];
+    char name[PATH_MAX];
+    uint32_t size = sizeof(name);
+    if (_NSGetExecutablePath(name, &size)) return NULL;
+    return realpath(name, absolute);
+}
 #else
 #define nc_environ environ
+#define nc_session_executable() "/proc/self/exe"
 #endif
 typedef struct winsize NcTerminalSize;
 typedef struct sigaction NcSignalAction;

@@ -21,6 +21,13 @@ for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
+# The local compact comparison omits the interpreter and network MCP.
+start=${LMX_START:-full}
+case "$start" in
+    full) cp "$here/script.lm2" "$dir/src/modules/" ;;
+    compact) cp "$here/script_compact.lm2" "$dir/src/modules/script.lm2" ;;
+    *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
+esac
 for name in window directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
@@ -82,12 +89,12 @@ case $with_db in
     0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
     *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
 esac
-printf '%s\n' 'recipe:' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
+printf '%s\n' 'recipe:' "    start: $start" '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
 . "$root/tools/lmx_dev/target_row.sh"
 if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
-    ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+    export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 row=$(dirname "$tool")/lmx.build
 if [ "$target" = win ] && [ "$host" != win ]; then

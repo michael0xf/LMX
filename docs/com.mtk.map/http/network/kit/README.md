@@ -10,8 +10,10 @@
 Компиляторы Си и Python ставятся отдельно. Если есть компилятор Си,
 ультракомпактную сборку можно получить из полного инструментария на месте.
 
-Здесь на Tool 225 проверяется терминальная часть Commander. Архивы
-с суффиксом `preview` служат для проверки упаковки и обновления.
+Для сборки нужен Tool 226 или новее. В рецептах обеих программ указан
+режим `start: full`. В терминальном комплекте команда `./mix --run hello.lmx`
+[исполняет файл в Commander](../../../lmx_commander/native/README.md#запуск-файла-lmx).
+Достаточно распаковать архив и указать путь к своему файлу.
 
 [Что внутри и от чего зависит запуск](INVENTORY.md) · [Русская инструкция](../../../../../html/commander-download.ru.md) · [English instructions](../../../../../html/commander-download.en.md) · [Проверка обновления](upgrade/README.md)
 
@@ -21,17 +23,19 @@
 существующий каталог в доступной для записи папке. Сборка ничего не публикует.
 
 ```sh
-LMX_VERSION=225-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
+HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 ```
 
-* На Linux x86-64 нужны TinyCC (`tcc`, `x86_64-win32-tcc`) и Binutils
+* На Linux x86-64 нужны системный компилятор Си, TinyCC для Windows
+  (`x86_64-win32-tcc`) и Binutils
   (`readelf`, `objdump`). Получатся архивы для Linux x86-64 и Windows x64.
   Имена компиляторов можно задать в `HOSTCC` и `WINDOWS_CC`. Если
   [проба компоновки](portability/atomics.c) показывает, что компилятору
   нужна libatomic, путь к ней можно задать в `ATOMIC`.
 * На Mac нужны инструменты командной строки Xcode с Clang.
   Получится архив для процессора этого Mac. Для всех программ в комплекте
-  сборщик устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`.
+  сборщик устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
+  сам подключает системные CoreFoundation и SystemConfiguration к libcurl.
 * На машине сборки нужны также Info-ZIP (`zip`, `unzip`) и
   `sha256sum` или `shasum`. Как и для рабочей сборки, используйте путь
   к исходникам без пробелов. В распакованном комплекте программ для
@@ -43,7 +47,7 @@ LMX_VERSION=225-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$P
 Распакованным программам не требуются ни этот компилятор, ни установленная musl.
 
 ```sh
-LMX_VERSION=225-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
+HOSTCC=cc LMX_DB_CLIENTS=0 LMX_VERSION=226-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
 ```
 
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
@@ -52,9 +56,8 @@ LMX_VERSION=225-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/
 Commander выводит панели построчно, без цвета и перемещения курсора.
 
 Имя архива включает версию и платформу. Без `LMX_VERSION` сборка
-останавливается. Для повторной сборки укажите ту же версию. На Tool 225 получается
-предварительный комплект с пометкой `-preview`. Он открывает панели,
-терминалы и документы. Встроенного исполнения сценариев LMX в нём пока нет.
+останавливается. Для повторной сборки укажите ту же версию. Сборщик использует
+указанную версию без добавочных суффиксов.
 
 На Linux для сборки с `_GNU_SOURCE` [заголовок выпуска](linux-c99.h)
 сохраняет правила чтения чисел C99. На новых системах glibc иначе выбирает
@@ -78,7 +81,7 @@ sh docs/com.mtk.map/http/network/kit/glibc.sh "$KIT/mix" "$KIT/terminal/lmx_comm
 
 ```sh
 (cd out && sha256sum -c SHA256SUMS)    # на Mac — shasum -a 256 -c SHA256SUMS
-LMX_VERSION=225-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
+HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
 cmp out/SHA256SUMS again/SHA256SUMS
 for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; done
 ```
@@ -86,7 +89,8 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 После распаковки выполните `./mix check` или `.\mix.exe check` из папки
 программы. Для временных профилей нужен локальный адрес 127.0.0.1.
 Внешняя сеть не нужна. [Самопроверка](selfcheck/probe.lm2) запускает
-программы из комплекта, в том числе вызывает `mix install --help`.
+программы из комплекта, вызывает `mix install --help`, создаёт короткий
+файл LMX и сверяет вывод и код завершения `mix --run`.
 Отдельная проверка для разработчика
 `sh docs/com.mtk.map/http/network/kit/selfcheck/negative.sh "$TOOL" "$KIT"`
 на Unix убирает клиент и портит граф в частной копии распакованного
@@ -107,14 +111,34 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 `lmx.build`. Выходной каталог должен быть новым.
 
 ```sh
-sh kit/build.sh "$TOOL" "$HOME/LMX"
+CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 ```
 
 Эта команда собирает терминальный Commander, службу владельца, клиент Mix,
-знакомство и общую программу запуска. В Linux x86-64 и Windows x64
-(MSYS2) нужен TinyCC, на macOS используется Clang. Пример кросс-сборки
-из Linux для Windows x64 с отдельным компилятором для генератора на машине
-разработчика приведён ниже.
+знакомство и общую программу запуска. В Linux и macOS Commander по умолчанию
+включает [клиенты MySQL, PostgreSQL и MongoDB](../../../../../lmx-dev/libraries/db/clients/README.md).
+Для них нужны CMake от 3.26, GNU Make, Bison, Flex, M4, Perl, Python от 3.8,
+заголовки и статические библиотеки OpenSSL 3. В Ubuntu 22.04 версия CMake
+в стандартном репозитории ниже 3.26. Установите более новый CMake и
+проверьте `cmake --version`. На Mac при необходимости укажите каталог
+OpenSSL 3 в `OPENSSL_ROOT_DIR`.
+
+Полный Commander компонуйте системным компилятором, например GCC в Linux
+или Clang на Mac. В `kit/build.sh` его выбирает `CC`, в `kit/release.sh`
+для собственной платформы — `HOSTCC`. TinyCC 0.9.27 не поддерживает
+используемый в этих архивах способ обращения к данным потока в Linux
+(`Unknown relocation type for got: 19`). Для проверки без серверных
+клиентов укажите `LMX_DB_CLIENTS=0`. SQLite при этом остаётся доступной.
+
+```sh
+LMX_DB_CLIENTS=0 CC=tcc sh kit/build.sh "$TOOL" "$HOME/LMX-small"
+```
+
+В Windows x64 (MSYS2) серверные клиенты по умолчанию отключены. Если `CC`
+указывает на обёртку TinyCC, вызов `-ar rcs` из [сборщика HTTPS](../../../../../lmx-dev/libraries/install/https/win.sh)
+передавайте компилятору без дополнительных ключей. Так TinyCC упаковывает
+объектные файлы в библиотеку. Для кросс-сборки из Linux укажите отдельный
+компилятор для генератора на машине разработчика.
 
 ```sh
 TARGET=win CC=x86_64-win32-tcc HOSTCC=tcc sh kit/build.sh "$TOOL" "$HOME/LMX-win"
@@ -125,7 +149,7 @@ TARGET=win CC=x86_64-win32-tcc HOSTCC=tcc sh kit/build.sh "$TOOL" "$HOME/LMX-win
 Передайте каталог с этими тремя библиотеками последним аргументом.
 
 ```sh
-sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
+CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
 ```
 
 Передавайте пользователю всю выходную папку. Файлы программ и их графы

@@ -11,6 +11,9 @@ out=$(mktemp -d)
 run=
 trap 'rm -rf "$out"; if [ -n "$run" ]; then rm -rf "$run"; fi' EXIT
 trap 'exit 1' INT TERM HUP
+if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
+    export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+fi
 sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.start\run()' \
     "$here/checks.lm2" "$here/api.lm2" "$here/panels.lm2" "$here/screens.lm2" \
     "$here/collection.lm2" "$here/actions.lm2" "$here/recovery.lm2" \

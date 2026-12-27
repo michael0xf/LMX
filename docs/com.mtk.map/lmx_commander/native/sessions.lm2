@@ -89,6 +89,7 @@ NcSessions:
     child:
         cwd :@char
         cmd :@char
+        selfExe :@char
         tty :int
         output :@int
         input :@int
@@ -117,11 +118,14 @@ NcSessions:
             NcSessions\environment\filter(0 0)
             if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
                 return: -1
+            if: selfExe != 0
+                return: c.execl(selfExe selfExe "--run" cmd (cast: (@char) 0))
             return: c.execl("/bin/sh" "sh" "-c" cmd (cast: (@char) 0))
     spawn:
         record :@Job
         cwd :@char
         cmd :@char
+        selfExe :@char
         tty :int
         output :@int
         input :@int
@@ -150,7 +154,7 @@ NcSessions:
                 return: -1
             failed :char 1
             if: pid = 0
-                rc :int NcSessions\child\exec(cwd cmd tty output input ready)
+                rc :int NcSessions\child\exec(cwd cmd selfExe tty output input ready)
                 while: c.write(ready[1] @failed 1U) < 0 && c.errno = c.EINTR
                     continue
                 c._exit(127)
@@ -178,14 +182,20 @@ NcSessions:
         cwd :@char
         cmd :@char
         tty :int
+        script :int
         return: int
         connect:
+            selfExe :@char 0
+            if: script
+                selfExe := c.nc_session_executable()
+                if: selfExe = 0
+                    return: -1
             descriptors :[6]int
             i :int 0
             while: i < 6
                 descriptors[i] := -1
                 i += 1
-            rc :int NcSessions\spawn\connect(record cwd cmd tty @descriptors[0] @descriptors[2] @descriptors[4])
+            rc :int NcSessions\spawn\connect(record cwd cmd selfExe tty @descriptors[0] @descriptors[2] @descriptors[4])
             i := 0
             while: i < 6
                 if: descriptors[i] >= 0
@@ -393,6 +403,23 @@ NcSessions:
         cols :int
         return: int
         start:
+            return: NcSessions\begin\connect(cwd cmd pty rows cols 0)
+    # A script is a pipe job too, but its one path is always literal.
+    script:
+        cwd :@char
+        path :@char
+        return: int
+        start:
+            return: NcSessions\begin\connect(cwd path 0 1 1 1)
+    begin:
+        cwd :@char
+        cmd :@char
+        pty :int
+        rows :int
+        cols :int
+        script :int
+        return: int
+        connect:
             if: cwd = 0 || cmd = 0 || cmd[0] = 0 || c.strlen(cmd) > 4096U
                 return: -1
             if: pty = 0
@@ -420,7 +447,7 @@ NcSessions:
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)
-                if: NcSessions\start\connect(record cwd cmd pty) = 0
+                if: NcSessions\start\connect(record cwd cmd pty script) = 0
                     if: pty != 0
                         NcSessions\Book\serial += 1
                         record\id := NcSessions\Book\serial

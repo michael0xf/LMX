@@ -13,15 +13,20 @@
         cwd :@char
         cmd :@char
         tty :int
+        script :int
         return: int
         connect:
             if: tty && c.nc_conpty_available() = 0
                 return: -1
-            line :[4160]char
-            n :int c.snprintf(@line[0] 4160U "cmd.exe /d /s /c \"%s\"" cmd)
-            if: n <= 0 || n >= 4160
-                return: -1
-            slot :int c.nc_win_spawn(cwd @line[0] tty record\height record\width)
+            slot :int -1
+            if: script
+                slot := c.nc_win_script(cwd cmd)
+            else:
+                line :[4160]char
+                n :int c.snprintf(@line[0] 4160U "cmd.exe /d /s /c \"%s\"" cmd)
+                if: n <= 0 || n >= 4160
+                    return: -1
+                slot := c.nc_win_spawn(cwd @line[0] tty record\height record\width)
             if: slot <= 0
                 return: -1
             record\pid := slot

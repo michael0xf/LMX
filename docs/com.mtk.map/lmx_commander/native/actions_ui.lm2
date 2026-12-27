@@ -23,14 +23,6 @@ AppActions:
             McpActions.add\tool("mixRevoke" "NcShared.proposal.stage" "mixRevoke subject" "subject:i" 1)
             McpActions.add\tool("tree" "NcTree.agent.read" "tree" "" 0)
             McpActions.add\tool("proposeInsert" "NcTree.proposal.stage" "proposeInsert text" "text:s" 1)
-    loop:
-        return: int
-        open:
-            return: mcp.setting\open(c.getenv("LMX_COMMANDER_MCP_PORT"))
-        pump:
-            AppActions\changed := 0
-            mcp.agent\poll()
-            return: AppActions\changed
     action:
         name :@char
         args :@c.cJSON

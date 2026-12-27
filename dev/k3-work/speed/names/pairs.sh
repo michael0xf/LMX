@@ -10,6 +10,6 @@ mkdir -p $M/astra_mcp $M/commander
 (cd $R && STAGE=$M/astra_mcp sh tools/astra_mcp/native/build.sh $M/stand $M/b1 >/dev/null 2>&1); (cd $R && STAGE=$M/commander sh docs/com.mtk.map/lmx_commander/native/build.sh $M/stand/lmx $M/b2 >/dev/null 2>&1)
 uptime
 for n in astra_mcp commander; do [ -f $M/$n/ready ] || { echo "$n not staged"; continue; }
-  for r in 1 2 3; do for k in old new; do mkdir -p $M/o$k-$n; timeout 900 $P stat -x, -e task-clock,cycles:u,instructions:u,L1-dcache-load-misses:u -o $M/stat $M/$k/lmx $M/$n/recipe.lm2 $M/$n/src $M/$n/program.lm2 $M/o$k-$n >/dev/null 2>&1; printf '%s %s %s: ' $n $r $k; awk -F, '/^[0-9]/ {printf "%s=%s  ", $3, $1}' $M/stat; echo; done; done
+  for r in 1 2 3; do for k in old new; do mkdir -p $M/o$k-$n; timeout 900 $P stat -x, -e instructions:u,L1-dcache-load-misses:u -o $M/stat $M/$k/lmx $M/$n/recipe.lm2 $M/$n/src $M/$n/program.lm2 $M/o$k-$n >/dev/null 2>&1; printf '%s %s %s: ' $n $r $k; awk -F, '/^[0-9]/ {printf "%s=%s  ", $3, $1}' $M/stat; echo; done; done
 done
 uptime; rm -rf "${M:?}"

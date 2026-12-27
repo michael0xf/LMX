@@ -1,3 +1,6 @@
-# Share (b) (over (a) and helper's start/names.lm2 of 5ddf00471, merged on main): layout, arena, stub, collection, names.lm2 — the kernel's two name
-# tables are built once in the sealed chain; a later table holds the program's rows and asks the kernel's table under it (KernelNameIndex kernel_table).
-# names.lm2 here CONTAINS helper's share: merge after theirs. 3a on top: 400 letters 173 s -> 51 s (a) -> 21 s (a+b); 3a itself not shared.
+# Указатель имён корня вместо перебора (speed, 27 декабря): не нужен поверх 67ab0678d
+
+`apply.py` (поверх join225, вместо `../cost225/apply.py`): тело, спрошенное больше восьми раз за обход, получает указатель «адрес имени → слот».
+Поколения равны, C самоперевода тот же после второй строки. `translate_cost.sh` против t225d: commander 50,6 → 49,2 млрд (0,97), astra_mcp
+21,20 → 21,21 (1,00), самоперевод 129,0 → 129,0. Ровно то же, что дают запомненные ответы (67ab0678d): повторы перебора сняты уже ими,
+остальной прирост 225 не в `found`. Кода больше, выигрыша сверх нет.

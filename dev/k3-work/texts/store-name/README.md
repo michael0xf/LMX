@@ -17,3 +17,10 @@ Rows: `ACCEPTANCE-ROWS.tsv`, thirteen. The matrix of mac-haiku, 71 programs on b
 ## Known, not this part
 
 The interpreter refuses by words a store of an address by a path into a field that never had a value, `H: p :@`, `H\p := @a` (coder, 27 December): the record in the slot is that of an absent value and has no bytes; with `p :@ 0` it is right. Mine, a small one, after the paths with a call and an index (`../graph-field`).
+
+## Owed by the translator after 227
+
+By the matrix of mac-haiku (`dev/k3-work/mac-haiku/store-by-name-227`, 71 rows, no silent answer) the interpreter is right and the translator refuses by words:
+
+- `o\n += 1` and `++o\n` (W9a, W9b: 33 and 33), and a group, `(o\a o\b) := (1 2)` (W9c: 12). The book, 14.2: a compound operation takes the old value of the place and stores to the same place by the rules of `:=`, so a field found by name is no exception.
+- W4d and W8c (27 and 9).

@@ -1,0 +1,30 @@
+keys: 229; on both sides: 215
+only on 225: 1; only on 226: 13
+keys listed twice on 225: 0; on 226: 0
+translation differs: 11
+  defaults RxDefaults\defaults: 225 refused, 226 translated
+  derive RxDerive\derive: 225 refused, 226 translated
+  record FxRecordOperands\record: 225 refused, 226 translated
+  some FxSome\some: 225 refused, 226 translated
+  none FxNone\none: 225 refused, 226 translated
+  ok FxOk\ok: 225 refused, 226 translated
+  err FxErr\err: 225 refused, 226 translated
+  done FxDone\done: 225 refused, 226 translated
+  matchedSpan RxMatchedSpan\matchedSpan: 225 refused, 226 translated
+  orElse FxOrElse\orElse: 225 refused, 226 translated
+  flattenOption FxFlattenOption\flattenOption: 225 refused, 226 translated
+names with a difference: 11
+only on 225: `->` FxToTokens\`->`
+only on 226: -> FxToTokens\`->`
+only on 226: bind FxBindResult\bind
+only on 226: bind FxListBind\bind
+only on 226: range FxProfileRange\range
+only on 226: join FxTextJoin\join
+only on 226: cycle FxTextCycle\cycle
+only on 226: trim FxTextTrim\trim
+only on 226: trimStart FxTextTrim\trimStart
+only on 226: trimEnd FxTextTrim\trimEnd
+only on 226: padLeft FxTextPad\padLeft
+only on 226: padRight FxTextPad\padRight
+only on 226: format FxProfileFormat\format
+only on 226: parse FxProfileParse\parse

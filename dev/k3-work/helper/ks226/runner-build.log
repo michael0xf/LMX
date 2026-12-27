@@ -1,0 +1,8 @@
+== kernel, tools, vendor, crypto: folder /tmp/k3-tree-opus-j226 (tool /tmp/k3-opus-t226c/lmx); runner: the working tree (LM3_TREE=1); json: the working tree; target linux
+== prepare_case.sh, entry lm3\start\run, packages crypto json
+== tool, four arguments
+tool exit 0
+== flags (target_row.sh, packages.sh) and gcc -O1, without -Werror
+gcc exit 0
+BUILT: /tmp/k3-coder-ks226/lm3 (target linux; kernel source folder /tmp/k3-tree-opus-j226; runner the working tree (LM3_TREE=1); json the working tree)
+built from folder /tmp/k3-tree-opus-j226, kernel text sha256 8f5757354669ef13153334071b3a162d5782ac9b53a7dc0bc4a697966fb1fed5

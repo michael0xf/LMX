@@ -41,3 +41,15 @@ Ruling (`dev/k3-actors/fable/ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md`, last sect
 So the premise «an open input takes the actual's description» is true of the translator alone, and it is the thing to mend: the input's place keeps its own declared description and takes the actual's elements and count (`duplicate_source_to_ref_lmx\made` makes the record with `type_of(source)`). The two roads differ today.
 
 Owed by (b): `sys.descriptor(type(a))` is refused on the translator («the sys operations are not written in this slice», section 7l), so no program can read an axis yet; `sys.descriptor(a)` of the Array itself works.
+
+## What the caller sees (opus's question; probed on 225)
+
+An Array input holds a COPY, taken at the entry, not at the first resize: «An actual Array copy has separate backing» (:2141); «a later Array actual copies elements into that field's existing storage. A compatible pointer formal provides reference transport» (:3709). Method: `v[0] := 9`, then `sys.resize(v, 5)` and `v[1] := 7`; the caller has `a :[3]int [1 2 3]` (or `[]int`) and reads it after.
+
+| actual | translator: inside, caller | interpreter: inside, caller |
+| --- | --- | --- |
+| `[3]int`, write only | 3; `[1 2 3]` | 3; `[1 2 3]` |
+| `[]int`, write and resize | 5; `[1 2 3]`, length 3 | 5; `[1 2 3]`, length 3 |
+| `[3]int`, write and resize | the run ends (the actual's description) | 5; `[1 2 3]`, length 3 |
+
+So the caller is unchanged on both roads; only the input's description is wrong on the translator. The rows of the mend read the caller too.

@@ -1,0 +1,25 @@
+# two `catch: interpreter:` in one method (mac-sonnet): translated also by a tool that does not know its own kernel
+Probe:
+    Calls:
+        return: int
+        one:
+            return: 1
+        two:
+            return: 2
+    return: int
+    run:
+        x :int 0
+        ---
+            x := Probe\Calls\one()
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        ---
+            x := Probe\Calls\two()
+            catch:
+                interpreter:
+                    x := 8
+        ---
+        return: x
+end: Probe

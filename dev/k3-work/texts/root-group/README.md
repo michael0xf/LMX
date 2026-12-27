@@ -9,3 +9,7 @@ PROVEN over `../left-known` on the candidate of 227: generations equal, C 7b67ea
 ## Not this part
 
 The same one level deeper, `RtH:` `part :@ (` … `)`: `RtH\part` is refused by words («the field is a declaration that is not one record»), but `RtH\part\field` still gives C that does not compile. Such a field is not built as a record at all; at the least it owes the same words.
+
+## `apply_delta.py`, 27 December (opus: TinyCC and GCC 14 refuse three rows of four)
+
+The local of the root was declared by what stands in it, `KernelLmx * Rs`, and its address handed to a method that takes `void **`. With the delta it is declared by the TYPE written, `@`, as the method wants it. The four rows are right, and their C passes `clang -Werror=incompatible-pointer-types`; before the delta that check refused root_group_field.

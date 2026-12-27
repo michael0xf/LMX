@@ -1,0 +1,5 @@
+pointer_input_field_length	../programs/pointer_input_field_length.lm2	Ib1\run	7	a method that only a field names, its input is the address of an Array of pointers to a Structure: the C did not compile
+pointer_input_field	../programs/pointer_input_field.lm2	Ib2\run	7	the same, the input is not read
+pointer_input_called	../programs/pointer_input_called.lm2	Ia1\run	2	the same input at a plain call: it was refused
+pointer_input_numbers	../programs/pointer_input_numbers.lm2	Ia3\run	3	an Array of numbers, as before
+pointer_input_value	../programs/pointer_input_value.lm2	Ia4\run	2	the input is the Array itself, as before

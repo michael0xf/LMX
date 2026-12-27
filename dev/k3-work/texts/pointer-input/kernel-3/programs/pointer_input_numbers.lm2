@@ -1,0 +1,14 @@
+# an Array of numbers, as before
+IaM:
+    v :int 4
+IaG:
+    xs :@[]int
+    return: int
+    counts:
+        return: length(xs)
+Ia3:
+    return: int
+    run:
+        ys :[]int [1 2 3]
+        return: IaG\counts(@ys)
+end: Ia3

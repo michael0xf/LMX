@@ -1,0 +1,14 @@
+# the input is the Array itself, as before
+IaM:
+    v :int 4
+IaG:
+    xs :[]@IaM
+    return: int
+    counts:
+        return: length(xs)
+Ia4:
+    return: int
+    run:
+        ys :[]@IaM [@IaM @IaM]
+        return: IaG\counts(ys)
+end: Ia4

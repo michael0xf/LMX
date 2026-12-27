@@ -1,0 +1,15 @@
+# the same, the input is not read
+IaM:
+    v :int 4
+IaG:
+    xs :@[]@IaM
+    return: int
+    counts:
+        return: 1
+IaF:
+    f :@ @(IaG\counts)
+Ib2:
+    return: int
+    run:
+        return: 7
+end: Ib2

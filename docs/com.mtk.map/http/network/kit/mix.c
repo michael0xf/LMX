@@ -116,7 +116,7 @@ static void initialize(const char *path,const char *data) {
         n!=len || !FlushFileBuffers(h) || !CloseHandle(h)) stop("Cannot initialize private settings.");
 }
 static int launch(char **args) {
-    WCHAR command[8*MAX_PATH],exe[MAX_PATH],arg[MAX_PATH];
+    WCHAR command[32768],exe[MAX_PATH],arg[MAX_PATH];
     STARTUPINFOW startup={0};
     PROCESS_INFORMATION proc={0};
     startup.cb=sizeof startup;
@@ -124,9 +124,15 @@ static int launch(char **args) {
     command[0]=0;
     for (int i=0;args[i];++i) {
         wide(args[i],arg);
-        if (wcschr(arg,L'"') || wcslen(command)+wcslen(arg)+4>=8*MAX_PATH) stop("Invalid argument.");
+        /* A path ending in a backslash must not escape the closing quote.
+           Each final backslash has to be doubled in the Windows command line. */
+        size_t n=wcslen(arg),tail=0;
+        while (tail<n && arg[n-1-tail]==L'\\') ++tail;
+        if (wcschr(arg,L'"') || wcslen(command)+n+tail+4>sizeof command/sizeof command[0])
+            stop("Invalid argument.");
         if (i) wcscat(command,L" ");
-        wcscat(command,L"\""); wcscat(command,arg); wcscat(command,L"\"");
+        wcscat(command,L"\""); wcscat(command,arg);
+        wcscat(command,arg+n-tail); wcscat(command,L"\"");
     }
     if (!CreateProcessW(exe,command,NULL,NULL,FALSE,0,NULL,NULL,&startup,&proc))
         stop("Cannot start application. Check the kit and window DLLs.");
@@ -313,6 +319,7 @@ static void location(char *app) {
 #endif
 static int usage(void) {
     fputs("LMX Commander\n"
+          "    mix install --help             mix install list\n"
 #ifdef LMX_DISTRIBUTION
           "    mix                            mix check\n"
           "    mix --version                  See README.en.md or README.ru.md.\n"
@@ -330,6 +337,13 @@ static int usage(void) {
     return 2;
 }
 static int run(int argc,char **argv) {
+    if (argc>1 && !strcmp(argv[1],"install")) {
+        char app[CAP],exe[CAP];
+        location(app);
+        join(exe,app,"terminal" SEP "lmx_commander" EXE);
+        argv[0]=exe;
+        return launch(argv);
+    }
 #ifdef LMX_DISTRIBUTION
     if (argc==1 || (argc==2 && !strcmp(argv[1],"check"))) {
         char app[CAP];
@@ -427,8 +441,8 @@ static int run(int argc,char **argv) {
 #ifdef _WIN32
 int wmain(int argc,WCHAR **argv) {
     WSADATA data;
-    char converted[5][CAP],*args[6]={NULL};
-    if (argc>5 || WSAStartup(MAKEWORD(2,2),&data)) return usage();
+    char converted[32][CAP],*args[33]={NULL};
+    if (argc>32 || WSAStartup(MAKEWORD(2,2),&data)) return usage();
     for (int i=0;i<argc;++i) {
         args[i]=converted[i];
         utf8(argv[i],args[i]);

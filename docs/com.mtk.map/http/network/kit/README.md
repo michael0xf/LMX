@@ -2,17 +2,26 @@
 
 [Первые шаги](START.md) · [Клавиши Commander](../../../lmx_commander/native/MACHINES.md) · [Знакомство](../pair/README.md) · [Права гостя](../share/README.md)
 
-## Выпуск для пользователя
+## Проверка упаковки Commander
+
+Для каждой платформы предусмотрены [два варианта поставки](../../../../../docs/DECISIONS.md#published-compact-build-has-the-loader).
+Полный Commander включает все модули LMX. Встраиваемый LMX получает их
+по мере надобности. Обе программы содержат загрузчик со встроенным libcurl.
+Компиляторы Си и Python ставятся отдельно. Если есть компилятор Си,
+ультракомпактную сборку можно получить из полного инструментария на месте.
+
+Здесь на Tool 225 проверяется терминальная часть Commander. Архивы
+с суффиксом `preview` служат для проверки упаковки и обновления.
 
 [Что внутри и от чего зависит запуск](INVENTORY.md) · [Русская инструкция](../../../../../html/commander-download.ru.md) · [English instructions](../../../../../html/commander-download.en.md) · [Проверка обновления](upgrade/README.md)
 
 Из корня репозитория укажите в переменной `TOOL` путь к исполняемому
 файлу Tool для вашей машины. Рядом нужны его `lmx.c`, `lmx.build` и `lmx.lmx`.
-Для результата выберите ещё не существующий каталог в доступной для
-записи папке. Сборка ничего не публикует.
+Задайте версию выпуска в `LMX_VERSION`. Для результата выберите ещё не
+существующий каталог в доступной для записи папке. Сборка ничего не публикует.
 
 ```sh
-sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
+LMX_VERSION=225-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 ```
 
 * На Linux x86-64 нужны TinyCC (`tcc`, `x86_64-win32-tcc`) и Binutils
@@ -34,7 +43,7 @@ sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 Распакованным программам не требуются ни этот компилятор, ни установленная musl.
 
 ```sh
-RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
+LMX_VERSION=225-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
 ```
 
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
@@ -42,9 +51,8 @@ RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$
 нет SDL3, проигрывателя и библиотек шрифтов. При `TERM=dumb` в Unix
 Commander выводит панели построчно, без цвета и перемещения курсора.
 
-Имя архива включает версию и платформу. По умолчанию версия состоит
-из `g` и первых 12 знаков текущей ревизии Git. Её можно заменить
-переменной `LMX_VERSION`. Вне Git задайте её явно. На Tool 225 получается
+Имя архива включает версию и платформу. Без `LMX_VERSION` сборка
+останавливается. Для повторной сборки укажите ту же версию. На Tool 225 получается
 предварительный комплект с пометкой `-preview`. Он открывает панели,
 терминалы и документы. Встроенного исполнения сценариев LMX в нём пока нет.
 
@@ -70,7 +78,7 @@ sh docs/com.mtk.map/http/network/kit/glibc.sh "$KIT/mix" "$KIT/terminal/lmx_comm
 
 ```sh
 (cd out && sha256sum -c SHA256SUMS)    # на Mac — shasum -a 256 -c SHA256SUMS
-sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
+LMX_VERSION=225-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
 cmp out/SHA256SUMS again/SHA256SUMS
 for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; done
 ```
@@ -78,11 +86,19 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 После распаковки выполните `./mix check` или `.\mix.exe check` из папки
 программы. Для временных профилей нужен локальный адрес 127.0.0.1.
 Внешняя сеть не нужна. [Самопроверка](selfcheck/probe.lm2) запускает
-настоящие программы из комплекта. Отдельная проверка для разработчика
+программы из комплекта, в том числе вызывает `mix install --help`.
+Отдельная проверка для разработчика
 `sh docs/com.mtk.map/http/network/kit/selfcheck/negative.sh "$TOOL" "$KIT"`
 на Unix убирает клиент и портит граф в частной копии распакованного
 комплекта `KIT`. Если программа зависит от libatomic, в Linux проверяется
 и отказ при недоступной библиотеке. Во всех случаях проверяются код 2 и имя файла.
+
+Команда `mix install` передаёт запрос [загрузчику модулей](../../../../../lmx-dev/libraries/install/)
+в составе Commander. Панели при этом не открываются, профиль Mix не требуется.
+Вместе с программой собираются открытый ключ и подписанный начальный список.
+На машине без системного набора корней, в том числе на Windows, укажите
+`INSTALL_CA_FILE` при сборке, чтобы включить в программу доверенные
+сертификаты в формате PEM. Для работы из папки они не требуются.
 
 ## Сборка для разработчика
 

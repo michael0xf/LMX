@@ -57,12 +57,21 @@ lib=$root/lmx-dev/libraries
 app=$root/docs/com.mtk.map/http/app
 sh "$lib/mcp/actions/stage.sh" "$dir/src/modules"
 cp "$app/http.lm2" "$dir/src/modules/"
-for pkg in door mcp db; do
+for pkg in door mcp db crypto; do
     mkdir "$dir/src/$pkg"
     cp "$lib/$pkg/$pkg.lm2" "$dir/src/$pkg/"
 done
+mkdir "$dir/src/install"
+# Tool 225 records a secondary package include under a synthetic file name.
+# Stage a single package input so the catalogue can verify every source path.
+{
+    cat "$lib/install/transport.lm2"
+    sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
+} >"$dir/src/install/install.lm2"
+sh "$lib/install/embed.sh" "$dir/install_list.h"
+CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
 printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2"
-printf '%s\n' 'recipe:' '    packages: modules door mcp db' '    product: "lmx.c"' \
+printf '%s\n' 'recipe:' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
 . "$root/tools/lmx_dev/target_row.sh"
@@ -91,16 +100,21 @@ vendor=$root/third_party/lmx_c99_compact/vendor
 LMX_LIBRARIES=$vendor
 packages_machine() { printf '%s' "$target"; }
 packages_write "$app" http "$dir/rows" || exit 2
-packages_write "$lib/db" db "$dir/rows" || exit 2
+for pkg in db crypto install; do
+    packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
+done
 LMX_CSOURCES=
 packages_apply "$dir/rows"
 # Keep vendor warnings separate from the generated product's strict flags.
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 objects=
+i=0
 for source in $LMX_CSOURCES; do
-    obj=$dir/$(basename "$source" .c).o
-    ${CC:-tcc} $vf -c -o "$obj" "$source"
+    # Names such as utils.c need not be unique across packages.
+    i=$((i+1))
+    obj=$dir/$i.o
+    ${CC:-tcc} $vf -std=c99 -c -o "$obj" "$source"
     objects="$objects $obj"
 done
 vt=$vendor/libvterm
@@ -122,7 +136,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects "$vt/src/"*.c "$@" $LIBS
+    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects "$vt/src/"*.c "$@" $(cat "$dir/https/libs") $LIBS
 lmx_catalogue "$root" "$tool" "$dir/product"
 mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
 mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"

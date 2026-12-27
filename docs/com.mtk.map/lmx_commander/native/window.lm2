@@ -3418,6 +3418,9 @@ NcWindow:
     app:
         return: int
         run:
+            # A module request needs neither a terminal nor the user's panels.
+            if: install.entry\selected() = 1
+                return: install.entry\run()
             a :@KernelArena Arena\chunk_size\create(4096U)
             if: a = 0 || Types\arena_to_int\start(a) != 0
                 return: 1

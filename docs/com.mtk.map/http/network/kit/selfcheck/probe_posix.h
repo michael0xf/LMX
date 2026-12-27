@@ -60,7 +60,7 @@ static int sc_remove(void) {
     return !sc_tmp[0] || (!chdir("/") && sc_clear(sc_tmp));
 }
 
-/* The only arguments are a verb, a numeric loopback address and a port.
+/* A verb followed by --help or by a numeric loopback address and port.
    Pass an explicit environment, even for the first launcher process. */
 static int sc_spawn(int slot,int tty,const char *rel,const char *home,
                     const char *verb,const char *ip,const char *port,const char *key) {

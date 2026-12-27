@@ -90,6 +90,8 @@ KitProbe:
         return: int
         run:
             guard\verify(c.sc_prepare() "creating a private check directory")
+            guard\verify(c.sc_start(6 0 "mix" "Install" "install" "--help" 0 0) "starting the module loader")
+            guard\verify((c.sc_expect(6 "mix install list" 0) != 0 && c.sc_stop(6 0)) "reading the module loader's help")
             terminal\show()
             guard\verify((c.sc_start(4 0 "mix" "Local" "init" 0 0 0) && c.sc_stop(4 0)) "creating a local journal")
             pair\run()
@@ -108,6 +110,6 @@ KitProbe:
             if: c.sc_finish() = 0
                 c.fputs("Mix check failed: cannot clear the temporary check directory.\n" c.stderr)
                 return: 2
-            c.puts("OK: both panels, F5 copy, two local profiles, shared document, restart and edit.")
+            c.puts("OK: module loader help, both panels, F5 copy, two local profiles, shared document, restart and edit.")
             c.puts("Not tested: another machine, graphical display or sound.")
             return: 0

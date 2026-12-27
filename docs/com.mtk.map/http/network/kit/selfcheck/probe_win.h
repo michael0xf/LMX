@@ -90,7 +90,9 @@ static int sc_spawn(int slot,int tty,const char *rel,const char *home,
         wcscat(line,L" "); sc_ascii(line+wcslen(line),verb);
         if (ip) {
             wcscat(line,L" "); sc_ascii(line+wcslen(line),ip);
-            wcscat(line,L" "); sc_ascii(line+wcslen(line),port);
+            if (port) {
+                wcscat(line,L" "); sc_ascii(line+wcslen(line),port);
+            }
         }
     }
     wcscpy(profile,sc_tmp); wcscat(profile,L"\\");

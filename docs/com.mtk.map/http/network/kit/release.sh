@@ -2,8 +2,15 @@
 # Run on x86-64 Linux (Linux and Windows) or natively on a Mac.
 # The output directory is published locally only once every step succeeds.
 set -eu
-usage() { echo 'usage: sh kit/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
+export LC_ALL=C
+usage() { echo 'usage: LMX_VERSION=VERSION sh kit/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 [ "$#" = 2 ] || usage
+version=${LMX_VERSION:-}
+case "$version" in
+    '') echo 'Set LMX_VERSION explicitly before building a release.' >&2; exit 2 ;;
+    [!A-Za-z0-9]*|*[!A-Za-z0-9._-]*) echo 'Invalid LMX_VERSION.' >&2; exit 2 ;;
+esac
+[ "${#version}" -le 64 ] || usage
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../../.." && pwd -P)
 tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
@@ -12,7 +19,7 @@ tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
 [ ! -e "$2" ] && [ ! -L "$2" ] || { echo 'Use a new output directory.' >&2; exit 2; }
 parent=$(cd "$(dirname "$2")" && pwd -P)
 out=$parent/$(basename "$2")
-export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=946684800
+export TZ=UTC SOURCE_DATE_EPOCH=946684800
 unset ZIP ZIPOPT UNZIP UNZIPOPT ZIPINFO ZIPINFOOPT
 export COPYFILE_DISABLE=1
 umask 022
@@ -52,13 +59,6 @@ case " $targets " in
 esac
 . "$here/digest.sh"
 # 225 cannot ship an interpreter. Keep this visibly distinct from a release.
-version=${LMX_VERSION:-}
-if [ -z "$version" ]; then
-    revision=$(git rev-parse --verify HEAD) || { echo 'Set LMX_VERSION outside Git.' >&2; exit 2; }
-    version=$(printf 'g%.12s' "$revision")
-fi
-case "$version" in ''|[!A-Za-z0-9]*|*[!A-Za-z0-9._-]*) echo 'Invalid LMX_VERSION.' >&2; exit 2 ;; esac
-[ "${#version}" -le 64 ] || usage
 export LMX_KIT_VERSION="$version-preview" HOSTCC="$hostcc"
 echo 'Preview build for Tool 225. No embedded script execution.' >&2
 stage=$(mktemp -d "$parent/.commander.XXXXXXXX")

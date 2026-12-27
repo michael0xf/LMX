@@ -15,9 +15,10 @@ dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
 cd "$root/third_party/lmx_c99_compact/vendor"
-for name in libsodium llhttp dyad cjson miniz libvterm; do
+for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done
+cp curl/COPYING "$dest/curl.txt"
 cp decnumber/ICU-license.html "$dest/"
 cp sqlite3/PUBLIC_DOMAIN_NOTICE.txt "$dest/sqlite3.txt"
 # CC0 is shared with other vendors. Only the license text is needed here.
@@ -40,6 +41,11 @@ s=libsodium/src/libsodium
     notice "$s/crypto_pwhash/argon2/argon2.c" 'Argon2 source code package' 'creativecommons.org'
     notice "$s/crypto_pwhash/argon2/argon2-encoding.c" 'Example code for a decoder' 'Copyright.*Thomas Pornin'
     notice "$s/crypto_generichash/blake2b/ref/blake2b-ref.c" 'BLAKE2 reference source' 'creativecommons.org'
+    notice mbedtls/library/platform_util.c 'Copyright The Mbed TLS Contributors' 'SPDX-License-Identifier'
+    notice curl/lib/curlx/inet_ntop.c 'Copyright.*Internet Software Consortium' 'SPDX-License-Identifier: ISC'
+    notice curl/lib/curlx/inet_pton.c 'Copyright.*Internet Software Consortium' 'SPDX-License-Identifier: ISC'
+    notice curl/lib/md4.c 'written by Alexander Peslyak' 'ABSOLUTELY NO WARRANTY'
+    notice curl/lib/md5.c 'written by Alexander Peslyak' 'ABSOLUTELY NO WARRANTY'
     notice libvterm/src/unicode.c 'Markus Kuhn --' 'Latest version:'
     notice miniz/miniz_zip.c 'Copyright.*Martin Raiber' 'Copyright.*Martin Raiber'
     notice decnumber/decNumber.c 'Copyright.*IBM' 'ICU License'

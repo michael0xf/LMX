@@ -1,0 +1,11 @@
+# an address goes to no place of an int: the value is written `b[1]@`
+Body:
+    x :int 3
+    n :int 4
+EntryValuePlain:
+    return: int
+    run:
+        b :@Body @Body
+        x :int b[1]
+        return: x
+end: EntryValuePlain

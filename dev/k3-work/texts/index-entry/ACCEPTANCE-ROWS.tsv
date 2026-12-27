@@ -3,3 +3,5 @@ entry_path_bare	../programs/entry_path_bare.lm2	EntryPathBare\run	9	the same thr
 entry_path_scalar	../programs/entry_path_scalar.lm2	EntryPathScalar\run	refused:11 the entry that the index takes is a scalar	entry 0 is an int, which has no fields: refused at translation
 entry_path_scalar_run	../programs/entry_path_scalar_run.lm2	EntryPathScalarRun\run	abort	the same with a computed index: the words come at run
 entry_path_deep	../programs/entry_path_deep.lm2	EntryPathDeep\run	16	two steps beyond the entry, a comparison too
+entry_value_plain	../programs/entry_value_plain.lm2	EntryValuePlain\run	refused:11 the conversion table has no route	an address goes to no place of an int: the value is written `b[1]@`
+entry_value_at	../programs/entry_value_at.lm2	EntryValueAt\run	4	`b[1]@` is what the record holds

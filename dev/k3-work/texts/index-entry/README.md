@@ -13,4 +13,10 @@ For kernel 226, over my ten parts of 225. `LMX_semantics` 15.1.1; ruled by `fabl
 
 Not written: `length(p)` of a bare pointer in the interpreter, which is `fifth`'s; arithmetic of such a value with a literal.
 
+`p[i]` is an address in every position (`fable_pc`, 27 December, the same section): `x :int p[1]` is refused, there is no route from an address to an int; `(cast: (size_t) p[1])` is the machine cast of the address. `(cast: (int) p[1]@)` is 4 in the interpreter and refused by words in compiled code yet, with a field found by name under a cast: a part of its own.
+
+Changed: `pointer_index_value` (`ACCEPTANCE-CHANGED.tsv`), whose program asked for a piece of an address as an exit code; it compares two addresses now.
+
+Proved over the released 225 (677f60eed) with the three parts laid on it: `../found-arith/README.md`.
+
 Rows: `ACCEPTANCE-ROWS.tsv` here, and those of `../../mac-haiku/index-entry` on both roads.

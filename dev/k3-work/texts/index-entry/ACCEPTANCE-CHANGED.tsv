@@ -1,0 +1,1 @@
+pointer_index_value	../programs/pointer_index_value.lm2	PointerIndexValue\run	1	`b[1]` is an address everywhere: a cast makes a number of that address, the one of the record itself; what the record holds is `b[1]@`

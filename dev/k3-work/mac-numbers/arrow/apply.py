@@ -2,7 +2,7 @@
 # The type-token constructor `->` in an expression (opus and mac-opus; LMX_semantics :1057, :1150, :1778, :4067): `int -> (int int)` and `` `->`(tokens := (int int int)) ``
 # give a signature value, one for one sequence of TYPEs (the canonical names of the TYPEs, result last), interned on the Thread's arena; `=` compares it as any `lmx`.
 #   python3 -B apply.py TREE   (over release 224 or 225: walk, interpreter)
-import pathlib, shutil, sys
+import pathlib, re, shutil, sys
 
 here = pathlib.Path(__file__).resolve().parent
 tree = pathlib.Path(sys.argv[1])
@@ -168,15 +168,19 @@ edit("walk.lm2", [(
                 if: name != 0 && Operations\\list_name_to_ref_sign\\row(state\\ops name) = 0
                     return: call()
 ''', 1)])
-edit("walk.lm2", [(
-    '''                if: at = 28U
-                    return: "Names\\\\arena_structure_bytes_count"
-''', '''                if: at = 28U
-                    return: "Names\\\\arena_structure_bytes_count"
-                # the canonical name of a text, as the value of a signature written by `->` is made
-                if: at = 29U
-                    return: "Names\\\\arena_bytes_count"
-''', 1)])
+# the Names group that the value of a signature written by `->` is made by: listed after the last entry the list has, whatever its number (release 225 added three)
+p = K / "walk.lm2"
+t = p.read_bytes().decode("utf-8")
+ends = "\r\n" if "\r\n" in t else "\n"
+t = t.replace("\r\n", "\n")
+tail = "                return: 0\n        ---\n        # 1 where the module at the path word, or its group, is listed\n"
+assert t.count(tail) == 1
+head = t[:t.index(tail)]
+numbers = [int(n) for n in re.findall(r"                if: at = (\d+)U\n                    return: ", head[head.rindex("        size_t_to_ref_char_group:"):])]
+assert numbers == list(range(len(numbers))), numbers
+added_name = "                # the canonical name of a text, as the value of a signature written by `->` is made\n                if: at = %dU\n                    return: \"Names\\\\arena_bytes_count\"\n" % len(numbers)
+t = t.replace(tail, added_name + tail)
+p.write_bytes(t.replace("\n", ends).encode("utf-8"))
 
 # the interpreter gives the same value: the canonical text made by the translator's own reader of `->` (Walk state_arrow_to_int), interned on the arena
 edit("interpreter.lm2", [(

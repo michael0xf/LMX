@@ -1,0 +1,1 @@
+# sum: 0 entries, 0 bytes = 0.00 GiB; finished before 2026-12-27 08:00, not in use; WSL /tmp; source dev/k3-work/finder/DISK-20261227.tsv (06a85cada)

@@ -1,0 +1,6 @@
+# sum: 5 entries, 81,920 bytes = 0.00 GiB; finished before 2026-12-27 08:00, not in use; WSL /tmp; source dev/k3-work/finder/DISK-20261227.tsv (06a85cada)
+/tmp/k3-helper-lm3-218-20261225-218.driver.log
+/tmp/k3-helper-lm3-218-20261225-218.extra.log
+/tmp/k3-helper-lm3-218-20261225-218.trial-build.log
+/tmp/k3-helper-lm3-218-20261225-218.trial2-build.log
+/tmp/k3-helper-lm3-218-20261225-218.trial3-build.log

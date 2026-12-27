@@ -55,3 +55,13 @@ The limit of `opus` is 10 %, so the three parts go to 228. The clean 226 needs t
 `apply_delta_one_gate.py` is NOT to be merged: the record made in `reached` itself, 734 thousand million and a refusal of Mix, «a declaration spells a type word that is no system TYPE and no type of the unit», lm_shape_32. Why 38 methods still come back in its second pass is not known.
 
 For 228: do not begin again. Keep the place where the methods of the fields begin (the list, the sinks, the tables), and go back to that place alone; the 2526 methods before it are written once.
+
+## On 227 (7098bae00), 27 December, the evening
+
+Laid over `left-known`, `root-group`, `assembly-refusal`, `asked-by`. `apply_delta.py` and `apply_delta_one_gate.py` are not needed any more: `../asked-by` is what they looked for. The numbers of `size_t_to_ref_char_group` are 36 to 38 now (35 is of the number library), `called` stands where the base has it.
+
+Generations equal. The forms of Mix: 70.69 thousand million instructions, 68.88 without this part, +2.6 % (it was +78 % in the morning), exit 0.
+
+NOT READY: the C of the forms of Mix does not compile with it, «assignment to cast is illegal». 40 methods of fields are written for the first time, and one of them stores an address into a field found by name, `dictionary\constructor := factory`. That C is wrong in 226 and 227 as well (a program of seven lines shows it); it is the place of `../store-name`, which has to be laid and asked.
+
+The refusal `lm_shape_30`/`lm_shape_32` («a declaration spells a type word…») is NOT of this part, though I said so: the clean 227 gives it too by a tool of the first generation. The TYPE is `Calls_Host`.

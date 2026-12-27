@@ -183,3 +183,6 @@ Laid: apply_threadfree.py over 224 + apply_rootowner.py (ac5a67a1f): a worker's 
 
 ## 27 December, 01:12
 Over 225 (677f60eed): apply_rootowner.py + apply_threadfree.py, 245 of 245, generations equal, kernel C as the 225 tool writes it. Next: instruction table (scratch meas/run5.sh -> README.md); apply_threadpath.py (sys.thread(@G\Taker) bare path, pointer path refused; NOT finished: bare path still "The end of this path is not written yet"); then the step after a call.
+
+## 27 December, 05:17
+apply_ownwords.py (f8d304669, over join226 which holds rootowner): laid by opus into 226; probes done (scratch prg/ow_*.lm2). Left for 227: a path call's named argument `x\it(k := 1)` still takes the root place; the ring of two root lines (translate_own_initial). Pre-existing refusals: label named as a root place; `S: k 1` with copy(@S) inside a body.

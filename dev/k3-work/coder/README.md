@@ -1316,3 +1316,19 @@ WIP, not in main: `held-arrays/` — Array places in a group assignment (group_p
 Next: (1) re-apply held-arrays, prove, share; (2) sys.compile(@S) — dev/k3-actors/fable/SYS-COMPILE-ONE-STRUCTURE-20261223.md (proof: the kernel's C byte for byte); (3) the builder's record {TYPE, value} for pointer declarations (`model :@Model @Model`, the second half of the path-through-pointer); (4) rename.py (one_writer/) on Opus's word. `return:` of a group (block 99) waits for mac-opus's throws/catch.
 
 WSL: nothing of mine runs. Run folders: /tmp/k3-coder-b (last cases), /tmp/k3-coder-occ (last gate, /tmp/k3-coder-g15.out), /tmp/k3-coder-arr (arrays), daily cycle page /home/mtk/lmx-daily/20261223-122626/. Scripts are in the session scratchpad (b4.sh = tree + six cases; g1.sh = one translation; g4.sh = form gate).
+
+## The cost of the copy for a Thread (coder, 27 December 2026)
+
+Instructions by callgrind, products built by gcc -O1 -g, 20 Threads (`th_*`), or one worker and 50 letters each with an Array (`letters`). Kernel 225 (677f60eed) against the same with `apply_rootowner.py` and `apply_threadfree.py` as of fc2291e67. Inside `Thread made_to_ref_lmx of` (it holds the copy of the Structure for a new Thread):
+
+| program | 225 | with the two changes | difference |
+|---|---|---|---|
+| th_small0: a Structure with nothing to carry | 77,321,727 | 77,199,825 | -0.16% |
+| th_small: a small Structure | 77,390,537 | 77,653,595 | +0.34% |
+| th_big: a Structure of some 300 cells | 166,704,034 | 168,683,478 | +1.19% |
+| letters: the one Thread of it | 4,413,954 | 4,657,764 | +5.5% (+244k once) |
+
+- Letters: the copy of a letter is the same function in both builds (the same name, so the same body); its 50 calls count 4,700,760 against 4,705,720, about 99 instructions of difference a letter, which I have not explained.
+- The whole program is 8-11 thousand million instructions of start and scheduling in every row, and varies by more than the copy costs; it says nothing about this change.
+- `docs/com.mtk.map/http/orders` makes no Thread and posts no letter: the changed walk does not run there.
+- 9a5ee6e52 narrows the walk further (of a declaration only the value is read); not measured again.

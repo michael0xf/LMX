@@ -39,64 +39,57 @@ The result is `count: 1`. The call to `lmx_open(LMX_ABI_1)` creates context `c`.
 <a id="tables"></a>
 ## LMX tables
 
-In this observing log, `title` holds the heading and `table` holds the exposures. Each row records the target designation, telescope details and exposure time in seconds.
+This table comes from the harvest report in the [LMX grammar](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks).
 
 ```lmx
-logbook:
-    title: "Observations"
-    table:
-        columns: target telescope (int "seconds")
-        rows:
-            "M31" (id("T1") aperture(80))  60
-            "M42" (id("T2") aperture(120)) 30
-            "M31" (id("T1") aperture(80))  90
+table:
+    columns: (serial "id") region           crop    (real "tons") (decimal "moisture")
+    rows:
+             1             "north field"    wheat   12.50         0.14
+             2             "south field"    corn    8.75          0.19
+             3             "east ridge"     barley  10.00         0.16
+             4             "river lowland"  rice    21.30         0.22
 ```
 
-The `columns` field contains three column descriptors. Parentheses group the type and name in `(int "seconds")` into a single descriptor. In `rows`, the same syntax groups the telescope ID and aperture in millimeters into one cell. The nine cells form three rows of three. Extra spaces align the columns.
+`columns` contains five column descriptors. The group `(real "tons")` occupies one position. The `rows` field holds four rows of five cells each. Extra spaces align the columns. [LMX table profile](read.html?doc=semantics&lang=en#registries).
 
-[Table syntax in the LMX grammar](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks) · [Table profile](read.html?doc=semantics&lang=en#registries).
+### Reading a cell
 
-### Reading a field inside a cell
-
-Assume you have read the log into `doc`. The second cell in the second row has index `1 × 3 + 1 = 4` in the `rows` sequence. Read its `aperture` field just as you read `count`.
+After `lmx_read` parses this fragment, the `table` field is at the root of `doc`. With zero-based indexing, the `region` cell in the second row has index `1 × 5 + 1 = 6`.
 
 ```c
-book = lmx_get(doc, "logbook");
-if (!book) goto error;
-sheet = lmx_get(book, "table");
+sheet = lmx_get(doc, "table");
 if (!sheet) goto error;
 rows = lmx_get(sheet, "rows");
 if (!rows) goto error;
-scope = lmx_at(rows, 4);
-if (!scope) goto error;
-aperture = lmx_get(scope, "aperture");
-if (!aperture || lmx_as_long(aperture, &mm) != LMX_OK)
+region = lmx_at(rows, 6);
+if (!region || lmx_view(region, &p, &n) != LMX_OK)
     goto error;
 ```
 
-The value of `mm` is `120`. Call `lmx_write(doc)` to save the entire log, including its title and nested fields. Reading the saved document restores the cell structure.
+`p` points to the text `south field`, which is `n = 11` bytes long. Call `lmx_write(doc)` to retrieve the entire document in LMX format.
 
 ### Selecting rows and summing a column
 
-`lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total exposure time, pass the column name `seconds` in the options for `table.sum`.
+`lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total harvest, pass the column name `tons` in the options for `table.sum`.
 
 ```c
-static const char column[] = "column: \"seconds\"\n";
+static const char column[] = "column: \"tons\"\n";
 t = lmx_do(c, "table.open", sheet, NULL);
 if (!t) goto error;
 opt = lmx_read(c, column, sizeof column - 1);
 if (!opt) goto error;
 sum = lmx_do(c, "table.sum", t, opt);
-if (!sum || lmx_as_long(sum, &total) != LMX_OK)
+if (!sum || lmx_as_double(sum, &total) != LMX_OK)
     goto error;
 ```
 
-The three frames have a total exposure time of **180 s**. The exposures for `M31` total **150 s**.
+The `double` variable `total` now holds the total harvest of **52.55 tonnes**.
 
-- `table.find` searches the first column. For the key `"M31"` it returns row indices `0` and `2`. Pass these indices to `table.select` and apply `table.sum` to the selection.
-- `table.cell` returns `30` for row `1` and column `seconds`. For the same column, `table.column` returns all three values in their original order.
-- With `column: "seconds"`, `op: "ge"` and `value: 60`, `table.where` selects frames with exposures of at least one minute.
-- Sorting by `seconds` in ascending order with `table.order` returns the indices `1, 0, 2`. The log retains its original order.
+- `table.find` uses the first column, `id`, as the key. Key `2` matches row index `1`.
+- `table.cell` returns `8.75` for row `1` and column `tons`. `table.column` returns the entire column.
+- With `column: "tons"`, `op: "ge"` and `value: 10.00`, `table.where` selects rows `0, 2, 3`. Pass these indices to `table.select` and apply `table.sum` to the selection to obtain **43.80 tonnes**.
+- Sorting by `tons` in ascending order with `table.order` returns the indices `1, 2, 0, 3`. The original table retains its row order.
 
 [Tables and queries by example](read.html?doc=guide&lang=en#tables-and-registries) · [Indexed access](operators/seq.en.md#base-array-access) · [Arrays and lists](reading/arrays-lists.en.md#reading-content).
 
@@ -133,7 +126,7 @@ These operations run locally. A cell can itself hold a document. Its [cell addre
 - **Changes.** `data.diff` compares two revisions. `data.patch` checks the original values and applies the changes or reports the path to a conflict. `data.invert` builds the reverse patch.
 - **References.** `graph.walk` visits document nodes, and `graph.refs` finds all paths to a given node. [Copying and links](operators/graph.en.md#operator-copy).
 - **Text positions.** `text.lines` lists the offsets of line starts. `text.position` maps an offset to a line and column. [Text operations](operators/text.en.md).
-- **Tables.** `table.index` builds a key index. `table.join` joins the log to an object catalog, `table.group` groups frames by target and `table.transpose` swaps rows and columns.
+- **Tables.** `table.index` builds a key index. `table.join` joins the table to a field directory, `table.group` groups rows by crop and `table.transpose` swaps rows and columns.
 - **Reuse.** `plan.make` saves a sequence of operations and their options. `plan.run` applies the sequence to another document with the same field names.
 
 <a id="loader"></a>
@@ -155,7 +148,7 @@ The embeddable library, including the kernel and loader, takes up about **9 MB**
 
 ### Finding a function in the catalog
 
-The LMX kernel can sum exposure times on its own. If your application also needs to calculate an orbit, search for `orbit` to find the relevant methods.
+The LMX kernel handles table operations directly. To find an additional function such as a satellite orbit calculator, search for `orbit`.
 
 ```c
 query = lmx_text(c, "orbit", 5);

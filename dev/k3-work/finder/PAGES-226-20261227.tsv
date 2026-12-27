@@ -1,0 +1,21 @@
+page	line	sentence	item	source	should_say_or_why
+docs/com.mtk.map/src/KERNEL-STATUS.md	518	15 «An index of a member of a path is not written yet». Контроль проходит	1	status table (224)	p[i]\x beyond the entry: written in 226; re-measure this control
+docs/com.mtk.map/src/KERNEL-STATUS.md	164	Запись байта по указателю из поля State\line -> 15 · This kind of path step is not written yet. line	1	status table (224)	index through a pointer field: step written in 226; re-measure
+docs/com.mtk.map/src/KERNEL-STATUS.md	159	copy(()) -> 15 · A group that holds several values here is not written yet.	3	status table (224)	the group () is a value (item 3); re-measure
+docs/com.mtk.map/src/KERNEL-STATUS.md	513	3 | copy(()) | 15, вызов copy	3	status table (224)	same row as line 159 (item 3); re-measure
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	46	force: 15: A group that holds several values here is not written yet.	3	status table (224)	groups in parentheses as values (item 3); re-measure
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	162	union: 15: A group of several parts used where one operand is expected is not written yet.	3	status table (224)	group as one operand (item 3); re-measure
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	165	symmetricDifference: 15: A group of several parts used where one operand is expected is not written yet.	3	status table (224)	same as line 162 (item 3); re-measure
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	170	orElseGet: 15: A group that holds several values here is not written yet.	3	status table (224)	item 3; re-measure
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	171	orElseOption: 15: A group that holds several values here is not written yet.	3	status table (224)	item 3; re-measure
+docs/spec/implementation-notes.en.md	1520	path `owner\field:` -- is refused: answer 8 of the interpreter, a stop of R0 in a program	2	spec (implementation notes)	the root is an owner of its places: a method reads and writes them while the root's code runs; check whether the refusal on path owner\field: stays after 226
+docs/spec/L2_L3_CODING_INSTRUCTION.md	296	whose signature differs there, is not written yet.	6	spec	signature of an imported source is a TYPE; needs the two lines above to judge (check)
+docs/spec/EXPRESSION_ALGORITHM.md	287	p :@int; p := 16384 ... Голый @ принимает числовые адреса	6	spec	address with no Model refused where a @Model place takes it; the page says bare @ takes numeric addresses (check the rest of the line)
+docs/spec/CORE.md	619	A specified `test` executes after interface checking and supplies the analytical part of typing.	4	spec	satisfies runs the test: of its Consumer at the call (item 4); the page places test after interface checking and caches the result: check
+tools/lm3/README.md	112	| Cast to a C type | `a cast to this TYPE is not interpreted yet` |	7	tool readme	a cast to a C TYPE written in a call of C: stale if 226 writes it
+tools/lm3/README.md	111	| Bare return | `a return: of this form is not interpreted yet` |	7	tool readme	check: whether this is the return: a@ form of an Array from a pointer; probably not
+tools/lm3/README.md	34	the packages' rows (`prepare_case.sh` writes them)	8	tool readme	the old preparation script is removed: name the prepare program instead
+tools/lm3/README.md	54	`tools/lmx_dev/prepare_case.sh` gives them, and the shell scripts stay as they are until kernel 223	8	tool readme	file gone in 226; the shell scripts are no longer the way
+tools/lm3/README.md	57	`tools/lm3/case/closure_row.sh PROVIDER` runs four cases ...	8	tool readme	file removed by the merge patch
+tools/lm3/README.md	58	exit code with `tools/lmx_dev/case_closure.py` for the same arguments	8	tool readme	file removed by the merge patch
+docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md	10	1: a length of what is no Array and no pointer to a Structure is not interpreted yet	0	status table (224)	not one of the eight: length of a pointer to a Structure; mention for opus

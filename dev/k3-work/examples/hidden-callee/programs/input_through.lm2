@@ -1,0 +1,21 @@
+Dom:
+    a :int 1
+const: unbounded :@ @Dom
+second :int 2
+Reader:
+    m :@
+    return: int
+    read:
+        x :@ unbounded
+        return: second
+Make:
+    source :@
+    return: int
+    make:
+        return: Reader\read(source)
+View:
+    prepare :@ @(Make\make)
+Probe:
+    return: int
+    run:
+        return: 1

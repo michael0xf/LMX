@@ -1,0 +1,15 @@
+Dom:
+    a :int 1
+const: unbounded :@ @Dom
+second :int 2
+Make:
+    source :@
+    return: int
+    make:
+        x :@ unbounded
+        return: second
+p :@ @(Make\make)
+Probe:
+    return: int
+    run:
+        return: 1

@@ -1,0 +1,4 @@
+root_worker_read	../programs/root_worker_read.lm2	Probe\run	0	a worker reads a root place from the graph
+root_worker_write	../programs/root_worker_write.lm2	Probe\run	0	the write stays in the letter of a worker
+root_worker_array	../programs/root_worker_array.lm2	Probe\run	0	a worker reads a root Array
+root_worker_independent	../programs/root_worker_independent.lm2	Probe\run	0	independent cuts the name in a worker

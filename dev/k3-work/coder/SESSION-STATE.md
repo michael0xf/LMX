@@ -177,3 +177,6 @@ Laid for 225: 10b6d0f56 (apply_modelrefuse.py). Now: apply_rootowner.py over 224
 
 ## 26 December, 21:57
 Laid for 226: ac5a67a1f (apply_rootowner.py over a705e6c4e; root owner, Arrays, computed declarations; 193/193 rows with a root place; interpreter both roads). Opus and fable_pc: a method writes the root's place while root code runs (17.2, 17.3.4). A letter to a worker whose method reads a root place is not made on plain 224 either ("a name that no place of the method has is not interpreted yet"): told opus. Kernel 224 = /home/mtk/k3-tool. Next by opus' earlier word: step after a call or a group `a\f(3)\g(7)`, `(copy(S))\x`; six book programs s1406/s1414/s1419.
+
+## 26 December, 23:05
+Laid: apply_threadfree.py over 224 + apply_rootowner.py (ac5a67a1f): a worker's copy takes the cells above S that S's methods read by a free name; 235 of 235 (rows with sys.thread and rows with a place of the root). Letters to the own Thread stood already (58f051093). Page ROOT-OWNER.md. Next by opus' earlier word: step after a call or a group `a\f(3)\g(7)`, `(copy(S))\x`; six book programs s1406/s1414/s1419.

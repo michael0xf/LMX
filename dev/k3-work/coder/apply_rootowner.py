@@ -176,7 +176,7 @@ edit('walk.lm2',[
 '''),
     # a method that takes a place of the root is not one to refer to as if it took none
     ('''                while: owner_above != 0 && owner_above\\parent != 0 && hidden_places = 0
-''','''                while: owner_above != 0 && (owner_above\\parent != 0 || (owner_above = state\\code_root && Walk\\state_node_root_to_int\\kernel_cell(state named_method) = 0 && Walk\\state_root_place_to_size_t\\next(state 0U) != (cast: (size_t) -1))) && hidden_places = 0
+''','''                while: owner_above != 0 && (owner_above\\parent != 0 || (owner_above = state\\code_root && Walk\\state_node_root_to_int\\kernel_cell(state named_method) = 0 && Walk\\state_holder_to_int\\holds_own_code(state named_method) != 0 && Walk\\state_root_place_to_size_t\\next(state 0U) != (cast: (size_t) -1))) && hidden_places = 0
 '''),
     ('''                    while: hidden_places = 0
                         state\\want_name := 0

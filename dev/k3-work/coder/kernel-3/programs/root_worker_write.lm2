@@ -1,0 +1,52 @@
+# root_worker_write.lm2 (coder, 26 December 2026): what a letter writes in a root place stays in its call; the next letter reads the graph (5)
+k :int 5
+Seen:
+    a :int 0
+    b :int 0
+    first:
+        value :int
+        accept:
+            Seen\a := value
+    second:
+        value :int
+        accept:
+            Seen\b := value
+Taker:
+    put:
+        x :int
+        return: int
+        it:
+            k := 10
+            return: x + k
+    peek:
+        x :int
+        return: int
+        it:
+            return: x + k
+Probe:
+    turns :int 0
+    return: int
+    run:
+        Probe\turns := Probe\turns + 1
+        if: Probe\turns > 400
+            return: 9
+        if: Probe\turns = 1
+            worker :@ sys.thread(@Taker)
+            post:
+                ask:
+                    worker\put\it(100)
+                answer:
+                    Seen\first\accept
+            post:
+                ask:
+                    worker\peek\it(200)
+                answer:
+                    Seen\second\accept
+        if: Seen\a = 0 || Seen\b = 0
+            sys.endturn()
+        if: Seen\a != 110
+            return: 2
+        if: Seen\b != 205
+            return: 3
+        return: 0
+k := 9

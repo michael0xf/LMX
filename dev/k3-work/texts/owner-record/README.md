@@ -69,3 +69,5 @@ The refusal `lm_shape_30`/`lm_shape_32` («a declaration spells a type word…»
 ## Ready for 228, 27 December, the evening
 
 Over 227 with left-known, root-group and its delta, assembly-refusal, asked-by, need-shadow, and with store-name, pointer-input, alias-typedef after it: generations equal, C 400cd676d8c97400, 21 rows of 21, the forms of Mix 70.47 thousand million instructions (68.7 by the clean 227), their C compiles and the run answers 0. It needs store-name and pointer-input: without them the C of the forms of Mix does not compile.
+
+THE NEIGHBOURS of the whole stack, 27 December, 18:04: 408 rows of the table by the names field, address, callback, call, store, bare, hidden, alias, catch, owner, formal, root, walk_check and check_*: 401 right. The seven: `refused_callback_hidden` has its new words (ACCEPTANCE-CHANGED.tsv); `bare_deref_result` answers 3, which is what 227 expects; `kw_bare`, `kw_bare_compound`, `bare_thread_path`, `include_bare`, `include_alias` cannot be asked by the runner of this folder (its preparation of the root is old) and are red with the clean kernel too.

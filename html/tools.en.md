@@ -1,29 +1,25 @@
 # LMX Tools
 
 <a id="tools"></a>
-Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and press **Alt+Y** or click **Tools** on the top row. Move the cursor to the program name and press **Enter**. To open a second program in the other panel, press **Tab** and choose **Tools** again.
-
-| Tools → Applications | Example |
-| --- | --- |
-| [LMX Paint](read.html?doc=paint&lang=en) | Change a single pixel under the magnifying glass. The other panel shows the icon at its actual size. |
-| [Database navigator](read.html?doc=db-navigator&lang=en) | Compare an order in a MySQL table with a delivery note in a MongoDB collection. |
-| [SSH terminal](read.html?doc=ssh&lang=en) | Run a full-screen editor on another computer. |
-| [LMX IDE](read.html?doc=ide&lang=en) | Turn the mouse wheel over the value of a variable to change it while the program is running. |
-| [LMX Math](read.html?doc=math&lang=en) | Choose the sunflower from the demonstrations menu and change the angle between successive seeds. |
-| [Agent chat](read.html?doc=chat&lang=en) | Mark several files, press **Alt+A** and ask how much space the copy will take. |
+Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and press **Alt+Y** or click **Tools** on the top row. Choose a program and press **Enter**. To open a second program alongside it, press **Tab** to switch panels and **Alt+Y** to open the menu again.
 
 [Applications](#applications) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes](#processes)
 
+<a id="applications"></a>
+## Applications in the full edition
+
+- [LMX Paint](read.html?doc=paint&lang=en) lets you [resize an image](read.html?doc=paint&lang=en#size), [resize the canvas](read.html?doc=paint&lang=en#canvas) and [edit individual pixels under a magnifier](read.html?doc=paint&lang=en#lens). The other panel shows each change at actual size.
+- [Database navigator](read.html?doc=db-navigator&lang=en) opens two databases side by side. Compare an order in a MySQL table with a delivery note in a MongoDB collection.
+- [SSH terminal](read.html?doc=ssh&lang=en) lets you run commands and use a full-screen editor on another computer.
+- [LMX IDE](read.html?doc=ide&lang=en) displays a running program’s code and the values of its variables. Turn the mouse wheel over a value to change it.
+- [LMX Math](read.html?doc=math&lang=en) draws graphs and pictures. Choose the sunflower from the demonstrations menu and watch the pattern change as you adjust the angle between successive seeds.
+- [Agent chat](read.html?doc=chat&lang=en) opens beside the current panel when you press **Alt+A**. Mark some files and ask how much space a copy will take.
+
 [![Tools is open on the left. The LMX directory remains visible on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
-<a id="applications"></a>
-## Applications
+Open **Tools → Applications**. Built-in programs come first, followed by application shortcuts from your computer. To find a program, type part of its name in the search box.
 
-In the [terminal list](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/applications.txt), the name of a Linux launcher is followed by its icon name in brackets. **Enter** displays the launcher details without executing its `Exec` field.
-
-Built-in applications come first, followed by shortcuts from the computer. Each entry has an icon and a name. Press **Enter** on a built-in program to open it in the same panel. On a system shortcut, **Enter** displays the application details.
-
-The illustration shows Linux application icons below the built-in programs. To find an application in a long list, type part of its name in the search box.
+Press **Enter** on a built-in program to open it in the same panel. On a Linux shortcut, **Enter** displays the application details. In the [terminal list](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/applications.txt), the icon name appears in brackets.
 
 [![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
 
@@ -41,19 +37,15 @@ Choose **Continue with result** to use the total in the next calculation. To cor
 <a id="player"></a>
 ## MP3 player
 
-In the terminal, open the directory of recordings, press **Alt+Y** and choose **MP3-плеер**. Select a track and press **Enter**. The playback controls appear at the bottom of the [panel](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/player.txt). Press **Space** to pause or **Ctrl+X** to stop.
+To play audio, use the graphical edition of Commander. Press **Alt+Y** and choose **MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order, skipping subfolders. To start elsewhere, select a track and press **Enter**.
 
-```text
-= 2.mp3                 [*----------] 0:00/0:06
-```
-
-In the graphical window, choose **Tools → MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order. It skips subdirectories. To start at a different track, move the cursor to it and press **Enter**.
-
-One control line above the list shows the filename, position slider, elapsed time and total duration. In the illustration, 12 seconds of a 30-second track have elapsed.
+The playback controls show the filename, elapsed time and total duration. In the illustration, the player is 12 seconds into a 30-second track.
 
 [![MP3 playback on the right. A single line shows the filename, slider and time 0:12 / 0:30.](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)
 
-**Space** pauses and resumes playback. Drag the slider to a position or use **←** and **→** to move one second at a time. The comma and period keys select the previous and next tracks. Press **Tab** to work in the other panel while playback continues.
+Press **Space** to pause or resume playback and **Ctrl+X** to stop. Drag the slider to a new position or press **←** or **→** to move one second at a time. Press **Tab** to work in the other panel while the track plays.
+
+To find a similar passage in another recording, mark an excerpt on the timeline and press **Alt+A**. In [agent chat](read.html?doc=chat&lang=en#player), ask to hear the two excerpts back to back.
 
 <a id="notes"></a>
 ## Notepad

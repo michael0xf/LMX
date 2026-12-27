@@ -235,7 +235,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
 
 <a id="tools"></a>
-The [LMX Tools](read.html?doc=tools&lang=en) menu (**Alt+Y**) has six entries — [Applications](read.html?doc=tools&lang=en#applications), [Calculator](read.html?doc=tools&lang=en#calculator), [MP3 player](read.html?doc=tools&lang=en#player), [Notepad](read.html?doc=tools&lang=en#notes), [ZIP archives](read.html?doc=tools&lang=en#archives) and [Processes](read.html?doc=tools&lang=en#processes). The application list includes [LMX Paint](read.html?doc=paint&lang=en), [Database navigator](read.html?doc=db-navigator&lang=en), [SSH terminal](read.html?doc=ssh&lang=en), [LMX IDE](read.html?doc=ide&lang=en), [LMX Math](read.html?doc=math&lang=en) and [Agent chat](read.html?doc=chat&lang=en).
+[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=tools&lang=en#calculator) · [MP3 player](read.html?doc=tools&lang=en#player) · [Notepad](read.html?doc=tools&lang=en#notes) · [ZIP archives](read.html?doc=tools&lang=en#archives) · [Processes](read.html?doc=tools&lang=en#processes). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [Agent chat](read.html?doc=chat&lang=en).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation

@@ -235,7 +235,7 @@ A17
 Для сортировки по имени выберите **Сортировка** в меню соответствующей панели. Первые две строки останутся на месте. Пункт **Исходный порядок** отменяет сортировку.
 
 <a id="tools"></a>
-В меню [LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) шесть пунктов — [Приложения](read.html?doc=tools&lang=ru#applications), [Калькулятор](read.html?doc=tools&lang=ru#calculator), [MP3-плеер](read.html?doc=tools&lang=ru#player), [Блокнот](read.html?doc=tools&lang=ru#notes), [Архивы ZIP](read.html?doc=tools&lang=ru#archives) и [Процессы](read.html?doc=tools&lang=ru#processes). В списке приложений вы найдёте [LMX Paint](read.html?doc=paint&lang=ru), [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru), [Терминал SSH](read.html?doc=ssh&lang=ru), [LMX IDE](read.html?doc=ide&lang=ru), [LMX Math](read.html?doc=math&lang=ru) и [Чат с агентом](read.html?doc=chat&lang=ru).
+[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=tools&lang=ru#calculator) · [MP3-плеер](read.html?doc=tools&lang=ru#player) · [Блокнот](read.html?doc=tools&lang=ru#notes) · [Архивы ZIP](read.html?doc=tools&lang=ru#archives) · [Процессы](read.html?doc=tools&lang=ru#processes). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [Чат с агентом](read.html?doc=chat&lang=ru).
 
 <a id="portrait"></a>
 ## Вертикальное расположение панелей

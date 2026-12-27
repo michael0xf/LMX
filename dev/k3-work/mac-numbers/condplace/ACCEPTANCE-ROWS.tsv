@@ -1,0 +1,15 @@
+condp_dec_1	condp_dec_1.lm2	CondPDec1\run	1	packages: number; a decimal takes the taken branch as each branch alone
+condp_dec_0	condp_dec_0.lm2	CondPDec0\run	1	packages: number; a decimal takes the taken branch as each branch alone
+condp_dec_lit	condp_dec_lit.lm2	CondPDecLit\run	1	packages: number; the written branch alone into decimal
+condp_dec_n	condp_dec_n.lm2	CondPDecN\run	1	packages: number; the int branch alone into decimal
+condp_big_1	condp_big_1.lm2	CondPBig1\run	1	packages: number; a bigint takes the taken branch as each branch alone
+condp_big_0	condp_big_0.lm2	CondPBig0\run	1	packages: number; a bigint takes the taken branch as each branch alone
+condp_big_lit	condp_big_lit.lm2	CondPBigLit\run	1	packages: number; the written branch alone into bigint
+condp_big_n	condp_big_n.lm2	CondPBigN\run	1	packages: number; the int branch alone into bigint
+condp_assign	condp_assign.lm2	CondPAssign\run	1	packages: number; the same at an assignment
+condp_sum_place	condp_sum_place.lm2	CondPSumPlace\run	1	packages: number; no place: the common TYPE of the table of pairs, the int branch converted
+condp_sum_lit	condp_sum_lit.lm2	CondPSumLit\run	1	packages: number; a written branch beside a decimal one is read as decimal
+condp_int	condp_int.lm2	CondPInt\run	5	packages: number; machine TYPEs as C99
+condp_double	condp_double.lm2	CondPDouble\run	3	packages: number; machine TYPEs as C99
+condp_double_branch	condp_double_branch.lm2	CondPDoubleBranch\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	packages: number; refused as the double branch alone
+condp_real_int	condp_real_int.lm2	CondPRealInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	packages: number; refused as the int branch alone into real

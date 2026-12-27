@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+CondPInt:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        x :int flag ? 5 : n
+        return: x

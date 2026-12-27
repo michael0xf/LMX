@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+CondPDecLit:
+    return: int
+    run:
+        value :decimal 1.5
+        x :decimal 1.5
+        return: (cast: (int) (value = x))

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+CondPDec1:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        value :decimal flag ? 1.5 : n
+        x :decimal 1.5
+        return: (cast: (int) (value = x))

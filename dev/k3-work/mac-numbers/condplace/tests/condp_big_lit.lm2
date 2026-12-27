@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+CondPBigLit:
+    return: int
+    run:
+        value :bigint 5
+        x :bigint 5
+        return: (cast: (int) (value = x))

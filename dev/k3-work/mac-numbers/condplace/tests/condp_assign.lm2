@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+CondPAssign:
+    return: int
+    run:
+        n :int 3
+        flag :int 0
+        value :decimal 0
+        value := flag ? 1.5 : n
+        x :decimal 3
+        return: (cast: (int) (value = x))

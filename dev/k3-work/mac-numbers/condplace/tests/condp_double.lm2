@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+CondPDouble:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        x :double flag ? 1.5 : n
+        return: (cast: (int) (x * 2.0))

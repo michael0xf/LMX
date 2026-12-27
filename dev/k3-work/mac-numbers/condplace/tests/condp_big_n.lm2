@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+CondPBigN:
+    return: int
+    run:
+        n :int 3
+        value :bigint n
+        x :bigint 3
+        return: (cast: (int) (value = x))

@@ -18,8 +18,8 @@ typedef struct {
     LmxChange destination, removal;
     LmxRow selected[PAGE_ROWS], mapped[PAGE_ROWS];
     LmxRow recipients[PAGE_ROWS], separate[PAGE_ROWS];
-    LmxEdit *edits;
-    int edit_count;
+    LmxEdit *edits, *source_edits;
+    int edit_count, source_count;
     int action, count, column, dest_column, targets;
     int src_columns[PAGE_ROWS], dst_columns[PAGE_ROWS];
     LmxCell value, values[PAGE_ROWS], empty[PAGE_ROWS];

@@ -27,7 +27,7 @@ typedef struct {
     int display_only; /* Includes a representation that cannot be round-tripped. */
     void *bson; /* Owned raw BSON for a MongoDB document, otherwise NULL. */
     int bson_bytes;
-    int cell_insert; /* One named cell, insert only, no aliases or overwrite. */
+    int cell_insert; /* Only selected fields, insert only, no aliases or overwrite. */
     /* Explicit destination marks. Each row is checked and written once. */
     LmxEdit *edits;
     int edit_count;

@@ -52,7 +52,7 @@ The result panel shows the first 64 rows. Refine the query to see other rows. Re
 
 Open orders on the left and stock on the right. There is one cursor. **Tab** switches panels and restores your last position. Only your explicit marks remain visible on the other panel. Its saved position has no effect on the write.
 
-**F5** copies and **F6** moves. Both keys work on entire rows in the grid. To transfer just a value, use the arrow keys to reach its cell, press **Enter**, then **F5** or **F6**. Press **Esc** to return to the grid.
+**F5** copies and **F6** moves. Both keys work on entire rows in the grid unless you mark individual source cells. To transfer just a value, use the arrow keys to reach its cell, press **Enter**, then **F5** or **F6**. Press **Esc** to return to the grid.
 
 ### Where the value goes
 
@@ -66,11 +66,21 @@ Prepare the destination panel first. Suppose the order stores the number of book
 
 **Enter** followed by **Insert** returns to the grid and places a star beside the value. Repeat the sequence to unmark that cell. To unmark a row, press **Insert** again in the grid. If you mark both rows and individual cells at the destination, Commander asks you to keep just one kind of mark.
 
-Press **Tab** to return to orders. You can send one value to every marked location. To transfer several values from one column, mark the source rows with **Insert**, open a cell in that column and press **F5** or **F6**. The number of marked destinations must then equal the number of values. The order is top to bottom and left to right within each row. With no destination marks, each value creates a separate row. A cell move with **F6** leaves the source rows in place and sets the source cells to `NULL`. The move is refused if the column cannot accept it.
+Press **Tab** to return to orders. Open a cell with **Enter** and press **F5** or **F6** to send its value to all marked locations. To send several values from one column, mark the source rows with **Insert** first. The number of marked destinations must then match the number of values. The order is top to bottom and left to right within each row.
+
+### Picking several fields from an order
+
+Suppose you need the title and quantity of the first book and just the title of the second. On the orders panel, press **Enter**, then **Insert** on `item` and `qty` in the first row and on `item` in the second. Press **F5** directly in the grid. You can move the cursor after placing the last mark without changing the selection.
+
+With no destination marks, Commander inserts two rows. The first supplies `item` and `qty`, the second only `item`. The database supplies omitted values. If you mark two existing destination rows, Commander matches the selected fields by exact name and pairs the rows from top to bottom. The second row keeps its previous quantity. You can also send fields from a single source row to several marked rows.
+
+**Mark individual cells on only one side.** If both panels have individual cell marks, Commander stops before writing, even if the counts match. Unmark the cells on one side. To choose existing destination rows, press **Insert** directly in the grid. A panel cannot supply both row and cell marks in the same transfer.
+
+**F6** moves the selected fields. It sets only those source cells to `NULL` and keeps the rows and their other values. The move is refused if a source column cannot accept `NULL`.
 
 ### Working with rows
 
-In the grid, **Insert** marks rows on the current page. With no source marks, the row under the cursor is used. Marks on the other panel do not change what **F5** and **F6** do in the grid. Columns match by name and may appear in a different order. If the entire primary key matches, Commander asks before overwriting the record. Additional fields at the destination keep their values. A row move with **F6** removes the source records after the destination write succeeds.
+In the grid, **Insert** marks rows on the current page. With no source marks, the row under the cursor is used. If you mark individual source cells, only those cells are transferred. Marks on the other panel do not change what **F5** and **F6** do in the grid. Columns match by name and may appear in a different order. If the entire primary key matches, Commander asks before overwriting the record. Additional fields at the destination keep their values. A row move with **F6** removes the source records after the destination write succeeds.
 
 **F4** opens the cell editor. **Ctrl+U** clears the text, **Ctrl+N** toggles `NULL` and **Enter** previews the change. **F8** or **Delete** removes rows. Updates and deletions need an unambiguous record identity. Primary keys are protected from edits. **Y** confirms the operation. **N** or **Esc** cancels it.
 

@@ -347,7 +347,7 @@ static int locate(Batch *b, const LmxRow *r, int *exists)
     return 1;
 }
 
-static int write_row(Batch *b, const LmxRow *r, int alone)
+static int write_bound_row(Batch *b, const LmxRow *r, int alone)
 {
     LmxPlan *p = b->plan;
     sqlite3_stmt *s;
@@ -399,6 +399,36 @@ static int write_row(Batch *b, const LmxRow *r, int alone)
     if (sqlite3_changes64(p->db) != 1 || sqlite3_total_changes64(p->db) - before != 1)
         return refuse(b, "The operation would also affect other rows.");
     return 1;
+}
+
+static int same_columns(const LmxRow *a, const LmxRow *b)
+{
+    if (a->cols != b->cols) return 0;
+    for (int i = 0; i < a->cols; i++)
+        if (strcmp(a->names[i], b->names[i])) return 0;
+    return 1;
+}
+
+static int write_row(Batch *b, const LmxRow *r, int alone)
+{
+    if (!r->cell_insert || same_columns(b->plan->rows, r))
+        return write_bound_row(b, r, alone);
+
+    /* A selection can omit different fields in different records. Use
+       that record's INSERT list and defaults in the same transaction.
+       Never bind an omitted field as NULL or permit a key overwrite. */
+    LmxPlan one = *b->plan;
+    one.rows = r;
+    one.count = 1;
+    Batch part = {&one, b->error, b->capacity, 0, b->apply, NULL, NULL, NULL, NULL};
+    part.kind = calloc((size_t)r->cols, 1);
+    if (!part.kind) return refuse(b, "Out of memory.");
+    int ok = statements(&part) && write_bound_row(&part, r, 1);
+    sqlite3_finalize(part.lookup);
+    sqlite3_finalize(part.insert);
+    sqlite3_finalize(part.change);
+    free(part.kind);
+    return ok;
 }
 
 /* If the first overwrite releases a UNIQUE value belonging to a different
@@ -543,11 +573,17 @@ static int prepare(sqlite3 *db, const char *table, int action, const LmxRow *row
     for (n = 0; n < count; ++n) {
         if (action == LMX_ROWS_EDIT && !valid(&value[n])) return refuse(&b, "Invalid cell value.");
         if (rows[n].display_only) return refuse(&b, "This row is for display only.");
-        if (!rows[n].names || !rows[n].cells || rows[n].cols != rows->cols)
+        const LmxRow *r = rows + n;
+        if (!r->names || !r->cells || r->cols <= 0 ||
+            r->cols > sqlite3_limit(db, SQLITE_LIMIT_COLUMN, -1) ||
+            r->cell_insert != rows->cell_insert ||
+            (r->cell_insert && (action != LMX_ROWS_COPY || r->bson || r->edit_count)))
             return refuse(&b, "Selection contains incompatible rows.");
-        for (i = 0; i < rows->cols; ++i)
-            if (!rows[n].names[i] || strcmp(rows[n].names[i], rows->names[i]) ||
-                !valid(&rows[n].cells[i])) return refuse(&b, "Inconsistent column or value.");
+        for (i = 0; i < r->cols; ++i)
+            if (!r->names[i] || !valid(&r->cells[i]))
+                return refuse(&b, "Inconsistent column or value.");
+        if (!r->cell_insert && !same_columns(rows, r))
+            return refuse(&b, "Selection contains incompatible rows.");
     }
     p = calloc(1, sizeof *p);
     if (!p) return refuse(&b, "Out of memory.");

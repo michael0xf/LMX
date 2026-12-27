@@ -242,9 +242,11 @@ NcDatabase:
                 hint := "Enter Open   F2 Path / URL   Ins Add profile   F4 Edit   F8 Forget"
             if: c.lmnav_level(db) = 2
                 hint := "Ins Mark   Enter Cell   F4 Edit   F5 Copy rows   F6 Move rows   F8 Delete   F9 Query   ^F Filter   ^S Sort   ^L Clear"
+                if: c.lmnav_marked_cells(db)
+                    hint := "Enter, Ins Toggle cell   F5 Copy marked cells   F6 Move marked cells   F9 Query"
                 if: mode = 4
                     hint := "Ins Mark cell   F5 Copy cell   F6 Move cell   Ctrl+C Copy text   Up/Down View   Esc Back"
-                    if: c.lmnav_marked(db)
+                    if: c.lmnav_marked(db) || c.lmnav_marked_cells(db)
                         hint := "Ins Mark cell   F5 Copy marked cells   F6 Move marked cells   Ctrl+C Copy text   Esc Back"
             if: State\note != 0
                 hint := State\note
@@ -442,8 +444,8 @@ NcDatabase:
                     Book\copied := copied
                     State\note := "Copied value. Ctrl+V in an edit or filter"
                 return: 1
-            # Only Enter on the source selects a cell. Marks on the
-            # opposite panel never turn a row operation into a cell edit.
+            # Enter opens a cell. Explicit marks on this side also select
+            # cell transfers. The opposite panel never chooses the mode.
             if: level = 2 && (k = 1005 || k = 1006 || (p\dbMode != 4 && (k = 1008 || k = 1110)))
                 op :int 2
                 if: k = 1005 || k = 1006

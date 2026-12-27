@@ -184,6 +184,52 @@ DbPanels:
             record\expect("Right/right.db" "SELECT count(*)=1 FROM target WHERE id=2 AND label='чай' AND note='green' AND qty=5")
             record\expect("Left/left.db" "SELECT count(*)=1 FROM source WHERE id=3 AND note IS NULL")
             return: check.terminal\close()
+    sourceCells:
+        return: int
+        run:
+            if: fixture\start("source-cells") = 0
+                return: 1
+            panels\pair()
+            # Select label + qty in row 1 and only label in row 2.
+            # Mark in reverse order and leave focus on an unrelated row.
+            check.screen\step("\033[B\033[C\r\033[2~\033[A\033[C\r\033[2~\033[D\r\033[2~\033[F" "3 cells")
+            # An equal number of explicit destinations still has no mapping.
+            check.screen\step("\t\r\033[2~\033[C\033[C\r\033[2~\033[C\033[C\r\033[2~\t\033[15~" "one side only")
+            check.screen\step("\033[17~" "one side only")
+            panels\untouched()
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 FROM source")
+            # Clear the destination marks, then create two new rows, not
+            # three. The second row never receives qty from its source.
+            check.screen\step("\t\r\033[2~\033[D\033[D\r\033[2~\033[D\033[D\r\033[2~\t\033[15~" "3 marked cells -> 2 new row")
+            check.screen\step("n" "Cancelled")
+            panels\untouched()
+            check.screen\step("\033[15~" "3 marked cells -> 2 new row")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=3 AND sum(id=3 AND label='green' AND qty=0 AND payload IS NULL)=1 AND sum(id=4 AND label='blue' AND qty IS NULL AND policy='new')=1 FROM target")
+            # Two marked rows accept exactly their named fields. Leave
+            # focus on a different column and transfer only the marks.
+            check.screen\step("\t\033[H\033[2~\033[2~\t\033[H\033[C\r\033[2~\033[C\r\033[2~\033[B\033[D\r\033[2~\033[C" "3 cells")
+            check.screen\step("\033[17~" "3 marked cells from 2 row")
+            check.screen\step("y" "Moved")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(id=1 AND qty IS NULL AND payload IS NULL AND note='')=1 AND sum(id=2 AND qty IS NULL AND payload=x'')=1 AND sum(id=3 AND qty=3)=1 FROM source")
+            record\expect("Right/right.db" "SELECT count(*)=3 AND sum(id=2 AND label='old' AND qty=0 AND payload=x'00ff' AND note='before')=1 AND sum(id=3 AND label='green' AND qty=17 AND payload IS NULL)=1 AND sum(id=4 AND label='blue' AND qty IS NULL)=1 FROM target")
+            return: check.terminal\close()
+    sourceRefusal:
+        return: int
+        run:
+            if: fixture\start("source-refusal") = 0
+                return: 1
+            Panels.expect\that(sql\run("Right/right.db" "ALTER TABLE wrong ADD COLUMN checkQty INT CHECK(qty IS NULL OR qty<10)") "Cannot prepare constraint" "wrong")
+            panels\pair()
+            check.screen\step("\t\177" "wrong")
+            check.screen\step("\033[F\r" "(empty)")
+            # First row would pass. The second violates the CHECK.
+            check.screen\step("\t\033[C\033[C\r\033[2~\033[B\r\033[2~\033[17~" "CHECK")
+            record\expect("Right/right.db" "SELECT count(*)=0 FROM wrong")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 FROM source")
+            check.screen\step("\033[2~\033[15~" "either source rows")
+            record\expect("Right/right.db" "SELECT count(*)=0 FROM wrong")
+            return: check.terminal\close()
     names:
         return: int
         run:
@@ -413,6 +459,8 @@ DbPanels:
             if: moveRows\run() || cells\run() || names\run()
                 return: 1
             if: newRows\run() || explicitCells\run()
+                return: 1
+            if: sourceCells\run() || sourceRefusal\run()
                 return: 1
             if: navigation\run() || query\scratch()
                 return: 1

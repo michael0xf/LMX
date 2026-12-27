@@ -158,92 +158,163 @@ static int current(LmxTransfer *t)
     return 1;
 }
 
+static int source_field(const LmxTransfer *t, int row, int i)
+{
+    return t->source_count ? t->selected[row].edits[i].column : t->src_columns[row];
+}
+
+static int source_width(const LmxTransfer *t, int row)
+{
+    return t->source_count ? t->selected[row].edit_count : 1;
+}
+
+/* Preserve the fields selected in each original row. Omitted fields
+   are left to the database. A cell transfer never maps id to _id. */
+static int new_rows(LmxTransfer *t)
+{
+    for (int i = 0; i < t->count; i++) {
+        const LmxRow *src = t->selected + i;
+        LmxRow *dst = t->mapped + i;
+        dst->cell_insert = 1;
+        dst->cols = source_width(t, i);
+        dst->names = calloc((size_t)dst->cols, sizeof *dst->names);
+        dst->cells = calloc((size_t)dst->cols, sizeof *dst->cells);
+        if (!dst->names || !dst->cells) return refuse(t, "Out of memory");
+        for (int j = 0; j < dst->cols; j++) {
+            int col = source_field(t, i, j);
+            if (mongo(t->to) && !mongo(t->from) && strpbrk(src->names[col], ".[]"))
+                return refuse(t, "Ambiguous MongoDB field path");
+            dst->names[j] = src->names[col];
+            dst->cells[j] = src->cells[col];
+        }
+    }
+    return 1;
+}
+
+/* Only one side has individual marks. Named fields travel together
+   to each marked row. Explicit destinations take the open source column. */
+static int cell_changes(LmxTransfer *t, const int *extra)
+{
+    if (!t->edit_count) {
+        size_t slots = 0;
+        for (int i = 0; i < t->targets; ++i) {
+            size_t width = (size_t)source_width(t, t->count == 1 ? 0 : i) + extra[i];
+            if ((size_t)-1 - slots < width) return refuse(t, "Too many marked cells");
+            slots += width;
+        }
+        t->edits = calloc(slots, sizeof *t->edits);
+        if (!t->edits) return refuse(t, "Out of memory");
+    }
+    LmxEdit *next = t->edits;
+    int index = 0;
+    for (int i = 0; i < t->targets; i++) {
+        LmxRow *dest = t->recipients + i;
+        int row = t->count == 1 ? 0 : i;
+        if (!t->edit_count) {
+            dest->edit_count = source_width(t, row);
+            dest->edits = next;
+            next += (size_t)dest->edit_count + extra[i];
+        }
+        for (int j = 0; j < dest->edit_count; ++j) {
+            int from = t->edit_count && t->count > 1 ? index++ : row;
+            const LmxRow *src = t->selected + from;
+            int at = source_field(t, from, j);
+            LmxEdit *e = dest->edits + j;
+            if (!t->edit_count) {
+                const char *name = src->names[at];
+                e->column = -1;
+                for (int k = 0; k < dest->cols; ++k) {
+                    if (strcmp(name, dest->names[k])) continue;
+                    if (e->column >= 0) return refuse(t, "Duplicate destination field");
+                    e->column = k;
+                }
+                if (e->column < 0 || dest->cells[e->column].representation)
+                    return refuse(t, "Missing or non-editable field of the same name");
+            }
+            e->value = src->cells[at];
+            if (dest->cells[e->column].type != SQLITE_NULL) t->conflicts++;
+        }
+        t->values[i] = dest->edits[0].value;
+        t->dst_columns[i] = dest->edits[0].column;
+    }
+    t->dest_column = t->dst_columns[0];
+    return 1;
+}
+
 static int review(LmxTransfer *t)
 {
     LmxPage *s = t->from, *d = t->to;
     int op = t->action, count = t->count, col = t->column;
     int moving = op == LMX_ROWS_MOVE || op == LMX_CELL_MOVE;
     const LmxRow *rows = t->selected;
+    int shared[PAGE_ROWS] = {0}, extra[PAGE_ROWS] = {0};
     if (!current(t)) return 0;
     if (s->session.base && d->session.base)
         t->same_file = same_file(s->session.base, d->session.base);
+    int same_table = t->same_file && !strcmp(s->q.path[0], d->q.path[0]);
     if (op == LMX_ROWS_COPY || op == LMX_ROWS_MOVE) {
-        if (t->same_file && !strcmp(s->q.path[0], d->q.path[0]))
+        if (same_table)
             return refuse(t, "Source and destination are the same table");
         rows = project(t);
         if (!rows) return 0;
         op = LMX_ROWS_COPY;
     } else if (op == LMX_CELL_COPY || op == LMX_CELL_MOVE) {
         for (int i = 0; i < t->count; i++) {
-            const LmxCell *v = &rows[i].cells[t->src_columns[i]];
-            if (v->representation == LMX_DISPLAY)
-                return refuse(t, "Cannot transfer this native cell type losslessly");
-            if (v->representation == LMX_OID_HEX && !mongo(d)) t->oid = 1;
-            if (moving && v->type == SQLITE_NULL) return refuse(t, "Source contains NULL");
+            for (int j = 0; j < source_width(t, i); j++) {
+                const LmxCell *v = &rows[i].cells[source_field(t, i, j)];
+                if (v->representation == LMX_DISPLAY)
+                    return refuse(t, "Cannot transfer this native cell type losslessly");
+                if (v->representation == LMX_OID_HEX && !mongo(d)) t->oid = 1;
+                if (moving && v->type == SQLITE_NULL) return refuse(t, "Source contains NULL");
+            }
         }
-        /* A one-column insert borrows the actual field, never the
-           rendered text, other source columns or a whole BSON document.
-           Do not project id/_id aliases for individual cells. */
-        count = t->targets ? t->targets : t->count;
-        int index = 0;
-        for (int i = 0; i < count; ++i) {
-            LmxRow *dest = t->recipients + i;
-            if (dest->edit_count) {
-                for (int j = 0; j < dest->edit_count; ++j, ++index) {
-                    int source = t->count == 1 ? 0 : index;
-                    LmxEdit *e = &dest->edits[j];
-                    e->value = rows[source].cells[t->src_columns[source]];
-                    if (dest->cells[e->column].type != SQLITE_NULL) t->conflicts++;
+        if (t->targets) {
+            if (same_table && s->key) {
+                for (int i = 0; i < t->count; ++i) {
+                    for (int j = 0; j < t->targets; ++j) {
+                        if (!lmdb_same_key(rows + i, t->recipients + j, s->key)) continue;
+                        if (shared[i] || extra[j]) return refuse(t, "Ambiguous shared record");
+                        shared[i] = j + 1;
+                        extra[j] = source_width(t, i);
+                    }
                 }
-                t->values[i] = dest->edits[0].value;
-                continue;
             }
-            int source = t->count == 1 ? 0 : i;
-            int at = t->src_columns[source];
-            const LmxRow *r = &rows[source];
-            if (t->targets) {
-                t->values[i] = r->cells[at];
-                if (t->recipients[i].cells[t->dst_columns[i]].type != SQLITE_NULL)
-                    t->conflicts++;
-            } else {
-                if (mongo(d) && !mongo(s) && strpbrk(r->names[at], ".[]"))
-                    return refuse(t, "Ambiguous MongoDB field path");
-                LmxRow *one = &t->recipients[i];
-                one->cols = 1;
-                one->names = &r->names[at];
-                one->cells = &r->cells[at];
-                one->cell_insert = 1;
-            }
+            if (!cell_changes(t, extra)) return 0;
+            count = t->targets;
+            rows = t->recipients;
+            op = LMX_ROWS_EDIT;
+            col = t->dest_column;
+        } else {
+            if (!new_rows(t)) return 0;
+            rows = t->mapped;
+            op = LMX_ROWS_COPY;
         }
-        op = t->targets ? LMX_ROWS_EDIT : LMX_ROWS_COPY;
-        rows = t->recipients;
-        col = t->dest_column;
     }
     /* Both panels can show the same SQLite row. If a move writes a
        different column of it, assign NULL in that same UPDATE. A second
        UPDATE would invalidate our own before-image. */
     const LmxRow *remove = t->selected;
     int remaining = t->count;
-    if (t->targets && t->same_file && !strcmp(s->q.path[0], d->q.path[0]) && s->key) {
+    if (t->targets && same_table && s->key) {
         remaining = 0;
         remove = t->separate;
         for (int i = 0; i < t->count; ++i) {
             const LmxRow *src = t->selected + i;
-            int j;
-            for (j = 0; j < t->targets; ++j) {
-                LmxRow *r = t->recipients + j;
-                if (!lmdb_same_key(src, r, s->key)) continue;
-                int at = field(r, src->names[t->src_columns[i]]);
-                if (at < 0 || !r->edit_count || lmx_row_edit(r, at))
+            if (!shared[i]) {
+                t->separate[remaining++] = *src;
+                continue;
+            }
+            LmxRow *r = t->recipients + shared[i] - 1;
+            for (int k = 0; k < source_width(t, i); ++k) {
+                int at = field(r, src->names[source_field(t, i, k)]);
+                if (at < 0 || lmx_row_edit(r, at))
                     return refuse(t, "Source and destination cells overlap");
                 if (moving) {
                     LmxEdit *clear = &r->edits[r->edit_count++];
                     clear->column = at;
                     clear->value.type = SQLITE_NULL;
                 }
-                break;
             }
-            if (j == t->targets) t->separate[remaining++] = *src;
         }
     }
     if (moving && remaining) {
@@ -327,6 +398,7 @@ void lmdb_dispose_transfer(LmxTransfer *t)
         free(t->mapped[i].names);
         free(t->mapped[i].cells);
     }
+    free(t->source_edits);
     free(t->edits);
     free(t);
 }

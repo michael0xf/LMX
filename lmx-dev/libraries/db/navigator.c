@@ -399,6 +399,8 @@ int lmnav_mark(void *handle, int row, int toggle)
     return n->marks[row];
 }
 
+int lmnav_marked_cells(void *handle) { return ((Nav *)handle)->cell_count; }
+
 int lmnav_mark_cell(void *handle, int row, int col, int toggle)
 {
     Nav *n = handle;
@@ -594,7 +596,17 @@ static int describe_write(Nav *n)
     const char *alias = t->alias ? t->alias : "";
     const char *oid = t->oid ? " ObjectId -> hex" : "";
     int len;
-    if (t->edit_count) {
+    if (t->source_count) {
+        const char *clear = move ? ", clear marked cells to NULL" : "";
+        if (t->targets)
+            len = snprintf(n->question, sizeof n->question,
+                           "%s %d marked cells from %d row(s) -> %d %s row(s) by name, overwrite %d%s%s?",
+                           how, t->source_count, t->count, t->targets, table, t->conflicts, clear, oid);
+        else
+            len = snprintf(n->question, sizeof n->question,
+                           "%s %d marked cells -> %d new row(s) in %s / %s%s%s?",
+                           how, t->source_count, t->count, base, table, clear, oid);
+    } else if (t->edit_count) {
         len = snprintf(n->question, sizeof n->question,
                        "%s %d cell(s) %s -> %d marked cell(s) in %s.%s, overwrite %d%s%s?",
                        how, t->count, t->selected->names[t->column], t->edit_count, table, t->marked_column,
@@ -673,10 +685,56 @@ static int run_write(Nav *n, int async)
     return finish_write(n);
 }
 
+/* Marks are sorted by visible row and column. Store the row snapshot
+   once, even when several cells in that row are selected. Only one
+   panel can supply individual marks in a transfer. */
+static int collect_cells(Nav *panel, LmxTransfer *t, int source)
+{
+    int count = panel->cell_count;
+    int *total = source ? &t->count : &t->targets;
+    int *columns = source ? t->src_columns : t->dst_columns;
+    LmxRow *rows = source ? t->selected : t->recipients;
+    /* A destination may need one extra slot per row when moving a
+       different column within that very record. */
+    LmxEdit *edits = calloc((size_t)count + (source ? 0 : PAGE_ROWS), sizeof *edits);
+    if (!edits) return 0;
+    if (source) {
+        t->source_edits = edits;
+        t->source_count = count;
+    } else {
+        t->edits = edits;
+        t->edit_count = count;
+    }
+    for (int i = 0; i < count; i++) {
+        Mark m = panel->cells[i];
+        int at = column_index(panel, m.row, m.col);
+        if (at < 0 || (!source && panel->page->rows[m.row].cells[at].representation))
+            return 0;
+        if (!i || panel->cells[i - 1].row != m.row) {
+            int index = (*total)++;
+            columns[index] = at;
+            rows[index] = panel->page->rows[m.row];
+            rows[index].edits = edits + i + (source ? 0 : index);
+            rows[index].edit_count = 0;
+        }
+        LmxRow *r = &rows[*total - 1];
+        LmxEdit *e = r->edits + r->edit_count++;
+        e->column = at;
+        e->value.type = SQLITE_NULL; /* Source clear for F6. */
+        if (!i) t->marked_column = r->names[at];
+        else if (strcmp(t->marked_column, r->names[at])) t->marked_column = "(multiple columns)";
+    }
+    return 1;
+}
+
 static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int async)
 {
     Nav *target = op == LMX_ROWS_EDIT || op == LMX_ROWS_DELETE ? n : peer;
     n->cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
+    /* Enter + Insert returns to the grid. Explicit source marks still
+       select a cell transfer, even if the cursor has since moved. */
+    if (n->cell_count && op == LMX_ROWS_COPY) op = LMX_CELL_COPY;
+    if (n->cell_count && op == LMX_ROWS_MOVE) op = LMX_CELL_MOVE;
     LmxPage *s = n->page, *d;
     if (s && s->command) return error(n, "Query result is read-only");
     if (n->plan || n->next || n->owner || !s || !s->table || row < 0 || row >= lmnav_count(n))
@@ -686,79 +744,51 @@ static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int
         return error(n, "Open a table or collection in the destination");
     int src = column_index(n, row, col);
     int cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
+    if (cell && n->cell_count && target->cell_count)
+        return error(n, "Mark individual cells on one side only");
+    if (cell && n->cell_count && lmnav_marked(n))
+        return error(n, "Choose either source rows or individual cells");
+    if (cell && target->cell_count && lmnav_marked(target))
+        return error(n, "Choose either destination rows or individual cells");
     if (src < 0 && op == LMX_ROWS_EDIT) return error(n, "Missing source field");
     LmxTransfer *t = calloc(1, sizeof *t);
     if (!t) return error(n, "Out of memory");
     t->from = s;
     t->to = d;
     t->action = op;
-    int marked = op != LMX_ROWS_EDIT && lmnav_marked(n);
-    for (int i = 0; i < lmnav_count(n); ++i) {
-        if (marked ? !n->marks[i] : i != row) continue;
-        int field = column_index(n, i, col);
-        if (cell && field < 0) { free(t); return error(n, "Missing source field"); }
-        t->src_columns[t->count] = field;
-        t->selected[t->count++] = s->rows[i];
+    if (cell && n->cell_count) {
+        if (!collect_cells(n, t, 1)) {
+            lmdb_dispose_transfer(t);
+            return error(n, "Cannot read marked source cells");
+        }
+    } else {
+        int marked = op != LMX_ROWS_EDIT && lmnav_marked(n);
+        for (int i = 0; i < lmnav_count(n); ++i) {
+            if (marked ? !n->marks[i] : i != row) continue;
+            int field = column_index(n, i, col);
+            if (cell && field < 0) { free(t); return error(n, "Missing source field"); }
+            t->src_columns[t->count] = field;
+            t->selected[t->count++] = s->rows[i];
+        }
     }
     t->column = t->src_columns[0];
     if (cell && target->cell_count) {
-        if (lmnav_marked(target)) {
-            free(t);
-            return error(n, "Choose either destination rows or individual cells");
-        }
         if (t->count > 1 && t->count != target->cell_count) {
             free(t);
             return error(n, "Mark one source or the same number of cells on each side");
         }
-        t->edit_count = target->cell_count;
-        /* Leave one slot per record for clearing a different source
-           column in this same record during a local move. */
-        t->edits = calloc((size_t)t->edit_count + PAGE_ROWS, sizeof *t->edits);
-        if (!t->edits) { free(t); return error(n, "Out of memory"); }
-        for (int i = 0; i < t->edit_count; i++) {
-            Mark m = target->cells[i];
-            int at = column_index(target, m.row, m.col);
-            if (at < 0 || d->rows[m.row].cells[at].representation) {
-                lmdb_dispose_transfer(t);
-                return error(n, "Missing or non-editable destination cell");
-            }
-            if (!i || target->cells[i - 1].row != m.row) {
-                t->dst_columns[t->targets] = at;
-                LmxRow *r = &t->recipients[t->targets++];
-                *r = d->rows[m.row];
-                r->edits = t->edits + i + (t->targets - 1);
-                r->edit_count = 0;
-            }
-            LmxRow *r = &t->recipients[t->targets - 1];
-            r->edits[r->edit_count++].column = at;
-            if (!i) t->marked_column = r->names[at];
-            else if (strcmp(t->marked_column, r->names[at])) t->marked_column = "(multiple columns)";
+        if (!collect_cells(target, t, 0)) {
+            lmdb_dispose_transfer(t);
+            return error(n, "Missing or non-editable destination cell");
         }
         t->dest_column = t->dst_columns[0];
     } else if (cell) {
-        /* Only marks select existing rows. With none, the driver
-           must insert a new row for each selected source cell. */
-        const char *name = t->selected->names[t->column];
-        for (int i = 0; i < lmnav_count(target); ++i) {
-            if (!target->marks[i]) continue;
-            int field = -1;
-            for (int j = 0; j < d->rows[i].cols; ++j) {
-                if (strcmp(name, d->rows[i].names[j])) continue;
-                if (field >= 0) { free(t); return error(n, "Duplicate destination field"); }
-                field = j;
-            }
-            if (field < 0 || d->rows[i].cells[field].representation) {
-                free(t);
-                return error(n, "Missing or non-editable field of the same name");
-            }
-            t->dst_columns[t->targets] = field;
-            t->recipients[t->targets++] = d->rows[i];
-        }
+        for (int i = 0; i < lmnav_count(target); ++i)
+            if (target->marks[i]) t->recipients[t->targets++] = d->rows[i];
         if (t->targets && t->count > 1 && t->count != t->targets) {
-            free(t);
+            lmdb_dispose_transfer(t);
             return error(n, "Mark one source or the same number of rows on each side");
         }
-        t->dest_column = t->dst_columns[0];
     }
     if (op == LMX_ROWS_EDIT) {
         LmxCell *old = &s->rows[row].cells[src];

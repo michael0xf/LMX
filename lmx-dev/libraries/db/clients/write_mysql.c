@@ -282,11 +282,13 @@ static int mapping(Batch *b, int index)
     const LmxRow *r = w->rows + index;
     Item *item = b->items + index;
     int edits = 0;
-    if (r->cell_insert && (w->action != LMX_ROWS_COPY || r->cols != 1 || r->bson))
-        return refuse(b, "Inserting a cell requires one field with its exact name.");
+    /* Each projected row has its own list of marked fields. Never
+     * substitute aliases or pad a missing field with another row's NULL. */
+    if (r->cell_insert && (w->action != LMX_ROWS_COPY || r->bson))
+        return refuse(b, "Insert only the selected MySQL fields with their exact names.");
     if (r->edit_count && (!r->edits || r->edit_count < 0 || r->edit_count > r->cols))
         return refuse(b, "Invalid MySQL cell selection.");
-    if (r->display_only || !r->cols || r->cols > b->cols)
+    if (r->display_only || r->cols < 1 || r->cols > b->cols)
         return refuse(b, "Need an exact set of portable MySQL fields.");
     if (!(item->source = malloc((size_t)b->cols * sizeof *item->source)))
         return refuse(b, "Out of memory.");
@@ -360,7 +362,7 @@ static int lookup(Batch *b, int index, int after)
         return lmx_write_snapshot(w, NULL, 0);
     }
     if (!after && r->cell_insert)
-        return finish(b, refuse(b, "MySQL key already exists. Inserting a cell cannot overwrite a row."));
+        return finish(b, refuse(b, "MySQL key already exists. Selected cells cannot overwrite a row."));
     if (!after && !snapshot(b)) return finish(b, 0);
     LmxRow actual = {0};
     int ok = lmx_write_read_sql(b->db, &actual) && actual.cols == b->cols;

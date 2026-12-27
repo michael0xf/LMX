@@ -27,6 +27,7 @@ int lmnav_focus(void *handle);
 void lmnav_position(void *handle, int row);
 int lmnav_mark(void *handle, int row, int toggle);
 int lmnav_marked(void *handle);
+int lmnav_marked_cells(void *handle);
 int lmnav_mark_cell(void *handle, int row, int col, int toggle);
 char *lmnav_title(void *handle);
 char *lmnav_status(void *handle);

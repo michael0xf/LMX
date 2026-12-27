@@ -17,7 +17,8 @@ typedef struct {
     PGresult *schema;
     char *table;
     int *field;              /* Source position -> index of pg_attribute row. */
-    int keys;                /* Zero when all key fields are omitted. */
+    int primary;             /* Number of columns in the table's primary key. */
+    int keys;                /* Key columns present in the current input row. */
     unsigned char *exists;
 } PgWrite;
 
@@ -82,17 +83,26 @@ static int describe(PgWrite *p)
         const char *name = PQgetvalue(s, j, NAME);
         if (!strcmp(name, "_id")) underscore = 1;
         if (flag(p, j, KEY)) {
-            ++p->keys;
+            ++p->primary;
             if (!strcmp(name, "id")) id_key = 1;
         }
     }
-    if (!lmx_write_sql_names(w, p->keys == 1 && id_key, underscore)) return 0;
-    const LmxRow *src = w->rows;
-    if (src->cols <= 0 || src->cols > PQntuples(s))
-        return lmx_write_error(w, "Column names must match exactly.");
-    p->field = malloc((size_t)src->cols * sizeof *p->field);
+    if (!w->rows->cell_insert && !lmx_write_sql_names(w, p->primary == 1 && id_key, underscore))
+        return 0;
+    p->field = malloc((size_t)PQntuples(s) * sizeof *p->field);
     p->exists = calloc((size_t)w->count, sizeof *p->exists);
     if (!p->field || !p->exists) return lmx_write_error(w, "Not enough memory.");
+    return 1;
+}
+
+/* Whole rows share one layout. A selection of cells can supply a different
+ * set of named columns for each INSERT, leaving other columns to defaults. */
+static int map_fields(PgWrite *p, const LmxRow *src)
+{
+    LmxWrite *w = p->w;
+    PGresult *s = p->schema;
+    if (src->cols <= 0 || src->cols > PQntuples(s))
+        return lmx_write_error(w, "Column names must match exactly.");
     int found = 0;
     for (int i = 0; i < src->cols; ++i) {
         int j;
@@ -107,7 +117,7 @@ static int describe(PgWrite *p)
         if (w->action == LMX_ROWS_COPY && flag(p, j, GENERATED))
             return lmx_write_error(w, "Cannot copy into a generated column.");
     }
-    if (found && found != p->keys)
+    if (found && found != p->primary)
         return lmx_write_error(w, "Incomplete PostgreSQL primary key.");
     if (w->action != LMX_ROWS_COPY && (!found || src->cols != PQntuples(s)))
         return lmx_write_error(w, "Edit and delete require the full row and primary key.");
@@ -191,7 +201,13 @@ static int duplicate(PgWrite *p, const LmxRow *row)
         for (i = 0; i < row->cols; ++i) if (flag(p, p->field[i], KEY)) {
             Oid type = type_id(p, p->field[i]);
             Parameter a, b;
-            if (!encode(&a, type, row->cells + i) || !encode(&b, type, prior->cells + i) ||
+            int j = i;
+            if (row->cell_insert) {
+                for (j = 0; j < prior->cols; ++j)
+                    if (!strcmp(prior->names[j], row->names[i])) break;
+                if (j == prior->cols) break;
+            }
+            if (!encode(&a, type, row->cells + i) || !encode(&b, type, prior->cells + j) ||
                 !a.data || !b.data || a.size != b.size || memcmp(a.data, b.data, (size_t)a.size)) break;
         }
         if (i == row->cols) return 1;
@@ -281,8 +297,10 @@ static int review(PgWrite *p, int index)
 {
     LmxWrite *w = p->w;
     const LmxRow *row = &w->rows[index];
-    if (row->display_only || row->cols != w->rows->cols)
-        return lmx_write_error(w, "Need rows with the same fields and portable values.");
+    if (row->display_only || row->cell_insert != w->rows->cell_insert ||
+        (row->cell_insert ? w->action != LMX_ROWS_COPY : row->cols != w->rows->cols))
+        return lmx_write_error(w, "Need portable values and a consistent selection.");
+    if ((!index || row->cell_insert) && !map_fields(p, row)) return 0;
     int edits = 0;
     if (w->action == LMX_ROWS_EDIT && row->edit_count &&
         (!row->edits || row->edit_count < 0 || row->edit_count > row->cols))
@@ -296,7 +314,7 @@ static int review(PgWrite *p, int index)
                 return lmx_write_error(w, "Primary keys and generated columns are read-only.");
             ++edits;
         }
-        if (strcmp(row->names[i], w->rows->names[i]) ||
+        if ((!row->cell_insert && strcmp(row->names[i], w->rows->names[i])) ||
             !encode(&v, type_id(p, j), replacement ? replacement : row->cells + i))
             return lmx_write_error(w, "PostgreSQL would convert a field or lose precision.");
         if (flag(p, j, KEY) && !v.data) return lmx_write_error(w, "NULL primary key.");
@@ -360,6 +378,7 @@ static int review(PgWrite *p, int index)
 static int modify(PgWrite *p, int index)
 {
     const LmxRow *row = p->w->rows + index;
+    if (row->cell_insert && !map_fields(p, row)) return 0;
     int op = !p->exists[index] ? ADD : p->w->action == LMX_ROWS_DELETE ? REMOVE : CHANGE;
     PGresult *res = execute(p, row, op);
     if (!res) return 0;

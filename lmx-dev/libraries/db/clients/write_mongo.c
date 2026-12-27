@@ -1,5 +1,5 @@
-/* MongoDB destination for the Commander row operations. Keep MongoDB values
- * in BSON. A page's rendered JSON and dotted labels are never write input. */
+/* MongoDB destination for Commander. Whole documents use their original
+ * BSON. Selected cells use typed values and checked paths, never rendered JSON. */
 #include <limits.h>
 #include <math.h>
 #include <stdlib.h>
@@ -126,37 +126,67 @@ static int append_cell(bson_t *out, const char *key, const LmxCell *v, bson_type
     }
 }
 
-/* A cell copied without marked destinations creates exactly its own
- * field. Recover an unambiguous MongoDB path, never invent missing array
- * elements. In the absence of _id, insert_one generates an ObjectId. */
-static int new_field(bson_t *doc, const char *path, const LmxCell *value, int array, int depth)
+/* Group selected paths by the next field, e.g. lines[0].sku and
+ * lines[0].qty belong in one array element. Work on column indices so
+ * the original row and values stay intact. Require every array index
+ * from zero, and reject collisions between leaves, objects and arrays. */
+static int new_fields(bson_t *doc, const LmxRow *row, int *cols, int count,
+                      size_t offset, int array, int depth)
 {
-    if (!path || !*path || depth > 100) return 0;
-    size_t len = strcspn(path, ".[]");
-    if (array ? strncmp(path, "[0]", 3) != 0 : !len) return 0;
-    const char *tail = path + (array ? 3 : len);
-    char *name = bson_strndup(array ? "0" : path, array ? 1 : len);
-    int ok = field_name(name);
-    if (ok && !*tail) {
-        ok = append_cell(doc, name, value, BSON_TYPE_EOD);
-    } else if (ok) {
-        bson_t child = BSON_INITIALIZER;
-        int next_array = *tail == '[';
-        ok = (next_array || *tail == '.') && (depth || strcmp(name, "_id")) &&
-             new_field(&child, next_array ? tail : tail + 1, value, next_array, depth + 1) &&
-             (next_array ? BSON_APPEND_ARRAY(doc, name, &child) : BSON_APPEND_DOCUMENT(doc, name, &child));
-        bson_destroy(&child);
+    if (depth > 100) return 0;
+    int index = 0;
+    while (count) {
+        char buf[16];
+        const char *head = array ? sqlite3_snprintf(sizeof buf, buf, "[%d]", index++) :
+                                   row->names[cols[0]] + offset;
+        size_t len = array ? strlen(head) : strcspn(head, ".[]");
+        if (!len) return 0;
+        int used = 0;
+        char kind = 0;
+        for (int i = 0; i < count; ++i) {
+            const char *path = row->names[cols[i]] + offset;
+            if (strncmp(path, head, len)) continue;
+            char next = path[len];
+            if (next && next != '.' && next != '[') continue;
+            if (used && kind != next) return 0;
+            kind = next;
+            int col = cols[i];
+            if (i > used) memmove(cols + used + 1, cols + used, (size_t)(i - used) * sizeof *cols);
+            cols[used++] = col;
+        }
+        if (!used) return 0;
+        char *name = bson_strndup(head + array, len - 2 * array);
+        int ok = field_name(name);
+        if (ok && !kind) {
+            ok = used == 1 && append_cell(doc, name, &row->cells[cols[0]], BSON_TYPE_EOD);
+        } else if (ok) {
+            bson_t child = BSON_INITIALIZER;
+            ok = (depth || strcmp(name, "_id")) &&
+                 new_fields(&child, row, cols, used, offset + len + (kind == '.'),
+                            kind == '[', depth + 1) &&
+                 (kind == '[' ? BSON_APPEND_ARRAY(doc, name, &child) : BSON_APPEND_DOCUMENT(doc, name, &child));
+            bson_destroy(&child);
+        }
+        bson_free(name);
+        if (!ok) return 0;
+        cols += used;
+        count -= used;
     }
-    bson_free(name);
-    return ok;
+    return 1;
 }
 
 static bson_t *document(const LmxRow *row)
 {
     if (row->cell_insert) {
-        if (row->bson || row->display_only || row->cols != 1 || !row->names || !row->cells) return NULL;
+        if (row->bson || row->display_only || row->cols <= 0 || !row->names || !row->cells) return NULL;
+        for (int i = 0; i < row->cols; ++i) if (!row->names[i]) return NULL;
+        int *cols = calloc((size_t)row->cols, sizeof *cols);
+        if (!cols) return NULL;
+        for (int i = 0; i < row->cols; ++i) cols[i] = i;
         bson_t *doc = bson_new();
-        if (new_field(doc, row->names[0], row->cells, 0, 0)) return doc;
+        int ok = new_fields(doc, row, cols, row->cols, 0, 0, 0);
+        free(cols);
+        if (ok) return doc; /* insert_one generates an ObjectId if _id was not selected. */
         bson_destroy(doc);
         return NULL;
     }
@@ -381,7 +411,7 @@ static int prepare(mongoc_collection_t *collection, const bson_t *find, Change *
     const LmxRow *row = w->rows + n;
     ch->source = document(row);
     if (row->cell_insert && (!ch->source || w->action != LMX_ROWS_COPY))
-        return lmx_write_error(w, "Cannot create just this MongoDB field without inventing other values.");
+        return lmx_write_error(w, "Cannot create exactly the selected MongoDB fields. Check paths, array indices and types.");
     int found = ch->source ? lookup(collection, find, ch, row->bson != NULL) : 0;
     if (found < 0) return lmx_write_error(w, "Cannot rule out an ObjectId matching the SQL text key.");
     if (!found)

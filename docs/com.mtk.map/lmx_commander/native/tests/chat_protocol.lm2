@@ -121,7 +121,7 @@ ChatHistory:
             check.screen\step("\033[6~" "Ответ два")
             check.screen\step("\033OS" "F4 Attach")
             check.screen\step("\033[5~\033OSдальше" "? дальше")
-            check.screen\step("\033OQ\033[B\r" "? черновик")
+            check.screen\step("\033OQ\033[B\033[B\r" "? черновик")
             check.line\lacks(0 "F4 Detach")
             check.screen\step("\033OQ" "Новый разговор")
             check.screen\step("\033" "? черновик")
@@ -141,5 +141,65 @@ ChatHistory:
             check.screen\step("\033a" "Обрыв")
             check.line\has(0 "3/3")
             Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Question retried automatically" "chat")
+            c.close(listener)
+            return: check.terminal\close()
+
+# Reopening exactly the same path on the same side must still produce a
+# distinct document. The chat header is a UI label, never agent input.
+ChatBindingCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "private-body") = 0
+                return: 1
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            if: listener < 0
+                return: 1
+            url :[128]char
+            c.snprintf(@url[0] 128U "LMX_CHAT_URL=http://127.0.0.1:%d/chat" port)
+            extra :[2]@char
+            extra[0] := @url[0]
+            extra[1] := "LMX_CHAT_MODEL=local"
+            if: Panels.variables\start(@extra[0] 2) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033[B\033OR" "View  ")
+            check.screen\step("\033a\033OQ" "Связать с документом")
+            check.screen\step("\033[B\r" "Связан · Left.txt")
+            check.screen\step("\025\033OR" "Связан · Left.txt")
+            check.line\lacks(0 "private-body")
+            check.screen\step("\t\033OS" "Edit  ")
+            check.line\has(0 "Связан · Left.txt")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Binding sent a request" "chat")
+            check.screen\step("\tHello\r" "Esc Stop")
+            fd :int ChatStream.server\receive(listener "{\"model\":\"local\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}")
+            Panels.expect\that(fd >= 0 "Document name, data or id leaked into request" "chat")
+            ChatProtocol.answer\finish(fd "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"choices\":[{\"message\":{\"content\":\"Answer\"}}]}")
+            check.screen\step("" "Answer")
+            check.screen\step("draft\033OQ" "Снять привязку")
+            check.screen\step("\rsecond" "? second")
+            check.line\lacks(0 "Связан")
+            check.screen\step("\033" "/demo/Left")
+            check.screen\step("\033a" "? draft")
+            check.line\has(0 "Связан · Left.txt")
+            check.line\has(0 "Answer")
+            check.screen\step("\t\033" "Документ закрыт")
+            check.line\has(0 "? draft")
+            check.line\has(0 "Answer")
+            check.screen\step("\033" "/demo/Left")
+            check.screen\step("\t\033OR" "View  ")
+            check.screen\step("\033a" "Документ закрыт")
+            check.line\lacks(0 "Связан")
+            check.line\has(0 "? draft")
+            check.screen\step("\033OQ\033[B\r" "1/1 · local")
+            check.line\lacks(0 "Документ закрыт")
+            check.screen\step("\033OQ\033[B\r" "Связан · Left.txt")
+            check.line\has(0 "Answer")
+            check.screen\step("\t\033" "Документ закрыт")
+            check.screen\step("\033OQ\033[B\r" "1/1 · local")
+            check.screen\step("\033OQ\033[B\r" "Откройте документ")
+            check.screen\step("\033" "? draft")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Reopening sent a request" "chat")
             c.close(listener)
             return: check.terminal\close()

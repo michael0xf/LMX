@@ -65,6 +65,7 @@ NcWindow:
         selected :int 0
         top :int 0
         attach :int -1
+        document :size_t 0U
     Journal:
         rows :@@char 0
         commands :int 0
@@ -2611,15 +2612,45 @@ NcWindow:
             return: nameSearch\close()
     # The overlay never takes ownership of the directory, editor or provider.
     # A request keeps its original page id even when Ctrl+U swaps the pages.
-    # Conversations belong to a page, not its current position. Index zero
-    # in the picker starts a fresh dialog. The rest are newest first.
+    # This association is local to the UI. Only a live instance of the
+    # same reader can match. A path, page address or side is not an id.
+    chatBinding:
+        p :@Page
+        return: int
+        ready:
+            return: State\reader != 0 && State\reader != p && CmdText\State\source != 0 && CmdText\State\generation != 0U
+        linked:
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
+            return: chatBinding\ready(p) && dialog\document = CmdText\State\generation
+        toggle:
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
+            if: dialog\document != 0U
+                dialog\document := 0U
+                return: 1
+            if: chatBinding\ready(p) = 0
+                State\note := "Откройте документ в соседней панели"
+                return: 0
+            dialog\document := CmdText\State\generation
+            return: 1
+        resume:
+            if: chatBinding\ready(p) = 0 || chatBinding\linked(p)
+                return: 0
+            dialog :@Conversation (cast: (@Conversation) p\chatFirst)
+            while: dialog != 0
+                if: dialog\document = CmdText\State\generation
+                    p\chatCurrent := dialog
+                    return: 1
+                dialog := (cast: (@Conversation) dialog\older)
+            return: 0
+    # Rows zero and one are the new-conversation and binding commands.
+    # The remaining rows belong to this page, newest first.
     chatList:
         p :@Page
         index :int
         return: @Conversation
         at:
             dialog :@Conversation (cast: (@Conversation) p\chatFirst)
-            while: dialog != 0 && index > 1
+            while: dialog != 0 && index > 2
                 dialog := (cast: (@Conversation) dialog\older)
                 index -= 1
             return: dialog
@@ -2650,13 +2681,19 @@ NcWindow:
             row :int 0
             dialog :@Conversation chatList\at(p top)
             label :[512]char
-            while: row < height && top + row <= p\chatCount
+            while: row < height && top + row <= p\chatCount + 1
                 color :int 40
                 if: top + row = p\chatChoice
                     color := 41
                 if: top + row = 0
                     NcConsole\line\put(p\y + row + 1 p\x p\w color "Новый разговор")
-                else:
+                if: top + row = 1
+                    current :@Conversation (cast: (@Conversation) p\chatCurrent)
+                    actionName :@char "Связать с документом"
+                    if: current\document != 0U
+                        actionName := "Снять привязку"
+                    NcConsole\line\put(p\y + row + 1 p\x p\w color actionName)
+                if: top + row > 1
                     title :@char dialog\draft
                     if: dialog\count > 0
                         messages :@@char dialog\messages
@@ -2682,6 +2719,8 @@ NcWindow:
             if: p\chatCurrent = 0 && conversation\create(p) = 0
                 State\note := "Cannot open chat"
                 return: 1
+            if: source != 0 && source = State\reader
+                chatBinding\resume(p)
             p\chatFrom := source
             p\chatFull := State\full
             p\chat := 1
@@ -2787,15 +2826,24 @@ NcWindow:
             if: source != 0
                 subject := NcDirectory\location\base(source\folder)
                 if: source = State\reader
-                    subject := State\filename
-                leaf :@char c.strrchr(subject '/')
-                if: leaf != 0 && leaf[1] != 0
-                    subject := leaf + 1
+                    subject := c.nm_display(State\filename)
+            binding :@char ""
+            if: dialog\document != 0U
+                subject := "Документ закрыт"
+                if: chatBinding\linked(p)
+                    binding := "Связан · "
+                    subject := c.nm_display(State\filename)
+            leaf :@char c.strrchr(subject '/')
+            if: leaf != 0 && leaf[1] != 0
+                subject := leaf + 1
             header :[512]char
             position :int dialog\selected
             if: dialog\count > 0
                 position += 1
-            c.snprintf(@header[0] 512U "Чат #%d · %d/%d · %s · %s" dialog\number position dialog\count NcAgent\view\profile(id) subject)
+            if: dialog\document = 0U
+                c.snprintf(@header[0] 512U "Чат #%d · %d/%d · %s · %s" dialog\number position dialog\count NcAgent\view\profile(id) subject)
+            else:
+                c.snprintf(@header[0] 512U "Чат #%d · %s%s · %d/%d · %s" dialog\number binding subject position dialog\count NcAgent\view\profile(id))
             NcConsole\line\put(p\y p\x p\w selected @header[0])
             row :int p\y + 1
             bottom :int p\y + p\h - 2
@@ -2871,18 +2919,20 @@ NcWindow:
                 return: 1
             if: k = 1101 && p\chatChoice > 0
                 p\chatChoice -= 1
-            if: k = 1102 && p\chatChoice < p\chatCount
+            if: k = 1102 && p\chatChoice < p\chatCount + 1
                 p\chatChoice += 1
             if: k = 1105
                 p\chatChoice := 0
             if: k = 1106
-                p\chatChoice := p\chatCount
+                p\chatChoice := p\chatCount + 1
             if: k = 13
                 if: p\chatChoice = 0
                     if: conversation\create(p) = 0
                         State\note := "Cannot open chat"
                         return: 1
-                else:
+                if: p\chatChoice = 1 && chatBinding\toggle(p) = 0
+                    return: 1
+                if: p\chatChoice > 1
                     p\chatCurrent := chatList\at(p p\chatChoice)
                 p\chatChoice := -1
             return: 1

@@ -8,6 +8,7 @@ include: "<wctype.h>"
 CmdText:
     import: @layout
     State:
+        generation :size_t 0U
         source :@ 0
         alternate :@ 0
         pending :@ 0
@@ -462,6 +463,9 @@ CmdText:
                 if: rc >= 0
                     CmdText\State\failed := c.ENOMEM
                 return: -1
+            # One identity per open, including a reopen of the same path.
+            # Saving, changing focus and switching to edit mode keep it.
+            CmdText\State\generation += 1U
             CmdText\State\editable := editable
             table :@longlong CmdText\State\starts
             table[0] := 0

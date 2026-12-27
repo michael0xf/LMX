@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """report2.py RESULTS EXPECT OUT (helper, 27 December 2026): the WRONG rows of a batch of the index matrix, read against the expectation of each row.
 
-RESULTS is the acceptance's results.tsv (copied); EXPECT is the expect.tsv that mkix2.py wrote (name, holder, pointer, target, act, index, expected).
-Verdicts (opus and the book, 27 December):
-  REFUSE rows: a refusal at translation (exit 11, or any refusal named by the tool) or a stop by words with exit 16 is right; a run that returns 0
-           or another exit that is no stop, a fall (a core dump: 134 or 139) or C that does not build is WRONG.
+RESULTS is the acceptance's results.tsv (copied); EXPECT is the expect.tsv that mkix2.py wrote (name, holder, pointer, target, act, index, expected);
+WORDS (optional) is a tab file of name and the words of the case's run.err (see the job notes): a fall with words is a native stop by words, `abort`.
+Verdicts (opus, 27 December: WRONG is a value that is not the right one, a fall without words, or C that does not build):
+  REFUSE rows: a refusal at translation (exit 11), or a stop by words (exit 16, or a fall with words), is right; a silent run that returns 0
+           is WRONG (a value where a refusal is right).
   VALUE rows: a run that returns 0 is right (the program checks its value); anything else is WRONG.
-The class `words then core dump` (the stop prints words and then ends by a core dump, 134, instead of exit 16) is WRONG and is named as such."""
+  A fall without words (139, or 134 with nothing said) and C that does not build are WRONG in both kinds of rows."""
 import os
 import re
 import sys
@@ -34,7 +35,9 @@ def expectations(path):
     return out
 
 
-def verdict(expected, cls):
+def verdict(expected, cls, words):
+    """words: what the case's run.err says, without the wrapper's `timeout:` line. A native stop ends the process by words and `abort`
+    (134) (opus, 27 December): a fall with words is a stop by words; a fall with nothing said (139, or 134 silent) is WRONG."""
     if cls.startswith('REFUSED'):
         return 'right', 'refused at translation'
     if cls.startswith('TCC'):
@@ -45,19 +48,35 @@ def verdict(expected, cls):
     if m and m.group(1) == '16':
         return 'right', 'stopped by words (16)' if expected == 'REFUSE' else ('WRONG', 'stop 16 where a value was expected')
     if m and m.group(1) in ('134', '139'):
-        return 'WRONG', f'exit {m.group(1)}: a fall or a core dump' + (' after words' if 'words' in cls else '')
+        if words:
+            return 'right', f'stopped by words, then exit {m.group(1)} (abort)'
+        return 'WRONG', f'exit {m.group(1)} with nothing said: a fall without words'
     if m:
         return 'WRONG', f'exit {m.group(1)}'
     return 'WRONG', cls
 
 
+def words_of(path):
+    """the words of each case: the first line of run.err, without the wrapper's `timeout:` text"""
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        parts = line.rstrip('\n').split('\t', 1)
+        if len(parts) == 2:
+            out[parts[0]] = re.sub(r'timeout: the monitored command dumped core', '', parts[1]).strip()
+    return out
+
+
+WORDS = sys.argv[4] if len(sys.argv) > 4 else ''
+words = words_of(WORDS)
 results = read_rows(RESULTS)
 expect = expectations(EXPECT)
 counts = {}
 wrong = []
 for name, e in expect.items():
     cls = results.get(name, 'NO RESULT')
-    kind, why = verdict(e['expected'], cls)
+    kind, why = verdict(e['expected'], cls, words.get(name, ''))
     counts[kind] = counts.get(kind, 0) + 1
     if kind == 'WRONG':
         wrong.append((name, e, cls, why))

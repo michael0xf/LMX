@@ -1,0 +1,12 @@
+ix_bare_int6_beyond_last	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_beyond_length	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_beyond_minus1	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_beyond_zero	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_address_last	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_address_length	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_address_minus1	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_address_zero	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_text_last	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_text_length	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_text_minus1	an index through a pointer that holds no Structure and no Array of addresses is not written yet
+ix_bare_int6_write_text_zero	an index through a pointer that holds no Structure and no Array of addresses is not written yet

@@ -1,0 +1,19 @@
+EkSet:
+    target :@
+    given :@
+    return: int
+    at:
+        target[0] := given
+        return: 0
+    none:
+        target[0] := 0
+        return: 0
+EkRec:
+    n :int 5
+Ek2:
+    return: int
+    run:
+        x :int 4
+        EkSet\at(@(EkRec\n) @x)
+        return: 0
+end: Ek2

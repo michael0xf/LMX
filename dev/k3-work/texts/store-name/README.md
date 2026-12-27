@@ -13,3 +13,7 @@ For kernel 227, over `../bare-local`. The rule of `fable_pc`: WALK-NOTES-2026122
 - `immutable`: the Structure the field was found in is asked, with those above it, once for each Structure a store meets. The first form wrote there in silence (mac-haiku). `const` on the path does not forbid (LMX_semantics :2453).
 
 Rows: `ACCEPTANCE-ROWS.tsv`, thirteen. The matrix of mac-haiku, 71 programs on both roads: `dev/k3-work/mac-haiku/store-by-name-227`.
+
+## Known, not this part
+
+The interpreter refuses by words a store of an address by a path into a field that never had a value, `H: p :@`, `H\p := @a` (coder, 27 December): the record in the slot is that of an absent value and has no bytes; with `p :@ 0` it is right. Mine, a small one, after the paths with a call and an index (`../graph-field`).

@@ -1,0 +1,4 @@
+FileProbe:
+    return: int
+    run:
+        return: FileCheck\look\run('''C:\Nyasha_Planet\LMX\dev\k3-work\helper\file-check\a.txt''' 6U 97)

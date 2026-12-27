@@ -1,0 +1,4 @@
+FileProbe:
+    return: int
+    run:
+        return: FileCheck\run()

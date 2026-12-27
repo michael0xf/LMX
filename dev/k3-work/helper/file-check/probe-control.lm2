@@ -1,0 +1,4 @@
+FileProbe:
+    return: int
+    run:
+        return: FileCheck\look\run("nope.txt" 1U 0) + 2 * FileCheck\look\run("sub/a.txt" 99U 114)

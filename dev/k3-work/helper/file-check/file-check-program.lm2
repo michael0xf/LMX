@@ -1,0 +1,20 @@
+FileCheck:
+    look:
+        path :@char
+        size :size_t
+        first :int
+        return: int
+        run:
+            n :size_t 0U
+            t :@char Platform\path_out_count\read(path @n)
+            return: (cast: (int) (t != 0 && n = size && (cast: (int) t[0]) = first))
+    return: int
+    run:
+        f :@ Platform\path_mode\open("sub/b.txt" "wb")
+        wrote :size_t 0U
+        if: f != 0
+            msg :@char "written\n"
+            wrote := Platform\stream_bytes_count\write(f (cast: (@) msg) 8U)
+            Platform\stream\close(f)
+        b :int FileCheck\look\run("sub/b.txt" 8U 119)
+        return: FileCheck\look\run("C:/Nyasha_Planet/LMX/dev/k3-work/helper/file-check/a.txt" 6U 97) + 2 * FileCheck\look\run("sub/a.txt" 9U 114) + 4 * (cast: (int) (wrote = 8U)) * b + 8 * FileCheck\look\run("C:\\Nyasha_Planet\\LMX\\dev\\k3-work\\helper\\file-check\\a.txt" 6U 97) + 16 * FileCheck\look\run("C:/Nyasha_Planet/LMX/dev/k3-work/helper/file-check/my file.txt" 6U 115) + 32 * FileCheck\look\run("C:/Nyasha_Planet/LMX/dev/k3-work/helper/file-check/файл.txt" 3U 114)

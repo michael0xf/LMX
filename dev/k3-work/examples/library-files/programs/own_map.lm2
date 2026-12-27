@@ -1,0 +1,10 @@
+# the program has its own `map` and misspells another call: the refusal is of the program's name, the library is not read for `map`
+Own:
+    return: int
+    map:
+        return: 3
+Probe:
+    return: int
+    run:
+        x :int Own\map()
+        return: x + hasNone()

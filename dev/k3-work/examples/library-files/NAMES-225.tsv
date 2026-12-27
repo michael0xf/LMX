@@ -1,0 +1,217 @@
+name	path	files	tool	words
+types	RxTypes\types	1	0	C
+names	RxNames\names	25	11	the name is not declared FxKernel | in lmx_library\RxNames\names
+signature	RxSignature\signature	25	11	the name is not declared FxKernel | in lmx_library\RxSignature\signature
+`->`	FxToTokens\`->`	25	11	`->` takes its inputs on the left and in one group on the right, the last TYPE the result (LMX_semantics :1778) 1 | in Probe\run
+curry	FxLambda\lambda	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+apply	FxApply\apply	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+partial	FxPartial\partial	24	11	the name is not declared FxKernel | in lmx_library\FxPartial\partial
+uncurry	FxUncurry\uncurry	24	11	the name is not declared FxKernel | in lmx_library\FxUncurry\uncurry
+flip	FxFlip\flip	24	11	the name is not declared FxKernel | in lmx_library\FxFlip\flip
+compose	FxCompose\compose	24	11	the name is not declared FxKernel | in lmx_library\FxCompose\compose
+identity	FxIdentity\identity	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+map	FxMap\map	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+filter	FxFilter\filter	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+foldl	FxFold\fold	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zip	FxZip\zip	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zipWith	FxZipWith\zipWith	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+scanl	FxScan\scan	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+bind	FxBind\bind	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+traverse	FxTraverse\traverse	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+memoize	FxMemo\memo	24	11	the name is not declared FxKernel | in lmx_library\FxMemo\memo
+fix	FxFix\fix	24	11	the name is not declared FxKernel | in lmx_library\FxFix\fix
+select	RxSelect\select	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSelection\copySelected
+omit	RxOmit\omit	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+rename	RxRename\rename	25	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in Probe\run
+reorder	RxReorder\reorder	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+project	RxProject\project	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSelection\copySelected
+defaults	RxDefaults\defaults	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+diff	RxDiff\diff	24	15	copy of an empty group in code RxSlotPatch | in lmx_library\RxDiff\diff
+patch	RxPatch\patch	24	15	an Array actual that is no named Array source | in Probe\run
+bindFields	RxBindFields\bindFields	24	11	a failure of the method called is neither caught nor declared in the throws of the caller ReceiverParent | in Probe\run
+derive	RxDerive\derive	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+transpose	FxTranspose\transpose	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+groupBy	FxGroupBy\groupBy	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lazy	FxLazy\lazy	25	11	the name is not declared FxKernel | in lmx_library\FxLazy\lazy
+force	FxForce\force	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+once	FxOnce\once	25	11	the name is not declared FxKernel | in lmx_library\FxOnce\once
+repeat	FxRepeat\repeat	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+runUntil	FxUntil\runUntil	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+retryCall	FxRetry\retryCall	25	11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+bracket	FxAround\around	25	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+recover	FxRecover\recover	25	11	the name is not declared FxKernel | in lmx_library\FxRecover\recover
+adapter	FxAdapter\adapter	24	11	the name is not declared FxKernel | in lmx_library\FxAdapter\adapter
+permute	FxPermute\permute	24	11	the name is not declared FxKernel | in lmx_library\FxPermute\permute
+overload	FxOverload\overload	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+predicate	FxPredicate\predicate	24	11	the name is not declared FxKernel | in lmx_library\FxPredicate\predicate
+guard	FxGuard\guard	24	11	the name is not declared FxKernel | in lmx_library\FxContract\contract
+trace	FxTrace\trace	25	11	the name is not declared FxKernel | in lmx_library\FxTrace\trace
+contract	FxContract\contract	24	11	the name is not declared FxKernel | in lmx_library\FxContract\contract
+composeData	RxComposeData\composeData	24	11	a failure of the method called is neither caught nor declared in the throws of the caller ReceiverParent | in Probe\run
+record	FxRecordOperands\record	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+some	FxSome\some	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+none	FxNone\none	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+ok	FxOk\ok	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+err	FxErr\err	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+list	FxList\list	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+done	FxDone\done	24	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+more	FxMore\more	24	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in Probe\run
+trampoline	FxTrampoline\trampoline	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+range	FxSeqRange\range	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+slice	FxSeqSlice\slice	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+reverse	FxSeqReverse\reverse	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqReverse\reverse
+concat	FxSeqConcat\concat	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+compress	FxSeqCompress\compress	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+any	FxSeqAny\any	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+all	FxSeqAll\all	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+index	FxSeqIndex\index	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+count	FxSeqCount\count	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+replaceRange	FxSeqReplaceRange\replaceRange	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+splice	FxSeqSplice\splice	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+append	FxSeqAppend\append	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+insert	FxSeqInsert\insert	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+deleteAt	FxSeqDeleteAt\deleteAt	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+literal	RxLiteral\literal	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxLiteral\literal
+oneOf	RxMembers\oneOf	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxClassMake\make
+noneOf	RxMembers\noneOf	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxClassMake\make
+within	RxWithin\within	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxWithin\within
+satisfy	RxSatisfy\satisfy	24	15	a call through a field of a method that takes a place of an owner above it satisfy | in Probe\run
+boundaryOf	RxBoundaryOf\boundaryOf	24	15	a call through a field of a method that takes a place of an owner above it boundaryOf | in Probe\run
+sameAs	RxSameAs\sameAs	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxSameAs\sameAs
+then	RxSequence\then	25	11	the name is not declared emptyPattern | in lmx_library\RxSequence\then
+choice	RxChoice\choice	25	11	the name is not declared neverPattern | in lmx_library\RxChoice\choice
+repeated	RxRepeated\repeated	25	11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atomic	RxAtomic\atomic	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+capture	RxCapture\capture	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+ahead	RxAhead\ahead	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+notAhead	RxNotAhead\notAhead	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+behind	RxBehind\behind	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+notBehind	RxNotBehind\notBehind	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+utf8Text	RxUtf8Text\utf8Text	24	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+byteText	RxByteText\byteText	24	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+matchAt	RxMatchAt\matchAt	25	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+wholeMatch	RxWholeMatch\wholeMatch	25	11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+find	RxFind\find	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` finished | in lmx_library\RxFindNext\step
+eachMatch	RxEachMatch\eachMatch	25	11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+contains	RxContains\contains	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxContains\contains
+hasPrefix	RxHasPrefix\hasPrefix	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxHasPrefix\hasPrefix
+hasSuffix	RxHasSuffix\hasSuffix	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxHasSuffix\hasSuffix
+matches	RxMatches\matches	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxMatches\matches
+matchedSpan	RxMatchedSpan\matchedSpan	25	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+matchedValue	RxMatchedValue\matchedValue	25	15	a call through a field of a method that takes a place of an owner above it matchedValue | in Probe\run
+captureSpans	RxCaptureSpans\captureSpans	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` name | in lmx_library\RxCaptureSpans\captureSpans
+lastCapture	RxLastCapture\lastCapture	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxLastCapture\lastCapture
+captureValue	RxCaptureValue\captureValue	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxCaptureValue\captureValue
+captureValues	RxCaptureValues\captureValues	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prepared | in lmx_library\RxCaptureValues\captureValues
+replaceFirst	RxReplaceFirst\replaceFirst	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxReplaceFirst\replaceFirst
+replace	RxReplace\replace	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` finished | in lmx_library\RxFindNext\step
+split	RxSplit\split	25	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxSplit\split
+times	RxRepeatOperands\times	26	11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atLeast	RxRepeatOperands\atLeast	26	11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atMost	RxRepeatOperands\atMost	26	11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+optional	RxOptionalOperand\optional	26	11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+findFirst	FxFindFirst\findFirst	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+allOf	FxAllOf\allOf	24	11	the name is not declared FxKernel | in lmx_library\FxAllOf\allOf
+equalFields	FxEqualFields\equalFields	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+retryPost	FxRetryPost\retryPost	24	15	a call through a field of a method that takes a place of an owner above it retryPost | in Probe\run
+between	FxBetween\between	25	11	a failure of the method called is neither caught nor declared in the throws of the caller RangeArity | in Probe\run
+iterateUntilStop	FxIterateUntilStop\iterateUntilStop	25	11	the name is not declared FxKernel | in lmx_library\FxIterateUntilStop\iterateUntilStop
+sort	FxSort\sort	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSort\sort
+unique	FxUnique\unique	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+take	FxStdCut\take	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+drop	FxStdCut\drop	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+splitAt	FxStdCut\splitAt	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+takeWhile	FxStdPrefix\takeWhile	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+dropWhile	FxStdPrefix\dropWhile	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+span	FxStdPrefix\span	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+partition	FxStdPartition\partition	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqPush\append
+enumerate	FxStdEnumerate\enumerate	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+windows	FxStdWindows\windows	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+chunks	FxStdChunks\chunks	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+intersperse	FxStdIntersperse\intersperse	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxStdIntersperse\intersperse
+join	FxStdJoin\join	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+unzip	FxStdUnzip\unzip	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+foldr	FxStdRightFold\foldr	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqReverse\reverse
+scanr	FxStdRightFold\scanr	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqReverse\reverse
+filterMap	FxStdMaybeMap\filterMap	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapWhile	FxStdMaybeMap\mapWhile	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+findMap	FxStdMaybeMap\findMap	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumL	FxStdMapAccum\mapAccumL	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumR	FxStdMapAccum\mapAccumR	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+groupAdjacent	FxStdGroupAdjacent\groupAdjacent	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+replicate	FxStdReplicate\replicate	24	15	a call through a field of a method that takes a place of an owner above it replicate | in Probe\run
+cycle	FxStdCycle\cycle	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+starmap	FxStdStarMap\starmap	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zipLongest	FxStdZipLongest\zipLongest	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+collect	FxStdCollect\collect	24	15	a call through a field of a method that takes a place of an owner above it collect | in Probe\run
+includes	FxStdMembership\includes	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+adjoin	FxStdAdjoin\adjoin	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+union	FxStdSets\union	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+intersection	FxStdSets\intersection	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+difference	FxStdSets\difference	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+symmetricDifference	FxStdSets\symmetricDifference	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+isSubset	FxStdSubset\isSubset	24	15	a call through a field of a method that takes a place of an owner above it isSubset | in Probe\run
+mapOption	FxMapOption\mapOption	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+filterOption	FxFilterOption\filterOption	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\FxFilterOption\filterOption
+orElse	FxOrElse\orElse	26	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+orElseGet	FxOrElseGet\orElseGet	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+orElseOption	FxOrElseOption\orElseOption	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+foldOption	FxFoldOption\foldOption	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+flattenOption	FxFlattenOption\flattenOption	26	11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+mapResult	FxMapResult\mapResult	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+mapErr	FxMapErr\mapErr	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+orElseResult	FxOrElseResult\orElseResult	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+foldResult	FxFoldResult\foldResult	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+attempt	FxAttemptResult\attempt	26	11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+tap	FxTap\tap	26	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+findField	FxFindField\findField	26	11	the name is not declared FxKernel | in lmx_library\RxNames\names
+hasField	FxHasField\hasField	26	11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxHasField\hasField
+getField	FxGetField\getField	26	11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxGetField\getField
+assoc	FxAssoc\assoc	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+pairlis	FxPairlis\pairlis	24	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+getProperty	FxGetProperty\getProperty	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+setProperty	FxSetProperty\setProperty	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+removeProperty	FxRemoveProperty\removeProperty	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+getProperties	FxGetProperties\getProperties	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+asOperand	FxAsOperand\asOperand	24	11	the conversion table has no route from the TYPE of the actual to the TYPE of the input template | in Probe\run
+mismatch	FxMismatch\mismatch	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+searchSequence	FxSearchSequence\searchSequence	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+substitute	FxSubstitute\substitute	24	11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+indexOf	FxIndexOf\indexOf	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lastIndexOf	FxLastIndexOf\lastIndexOf	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+compare	FxCompare\compare	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` elementType | in lmx_library\FxCompare\compare
+trim	FxTrim\trim	24	11	return: value in a method whose group describes no result return | in lmx_library\FxTrim\trim
+trimStart	FxTrimStart\trim	24	11	return: value in a method whose group describes no result return | in lmx_library\FxTrimStart\trim
+trimEnd	FxTrimEnd\trim	24	11	return: value in a method whose group describes no result return | in lmx_library\FxTrimEnd\trim
+padLeft	FxPadLeft\pad	24	11	return: value in a method whose group describes no result return | in lmx_library\FxPadLeft\pad
+padRight	FxPadRight\pad	24	11	return: value in a method whose group describes no result return | in lmx_library\FxPadRight\pad
+translate	FxTranslate\translate	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+format	FxFormat\format	24	11	the library of this method is not among the components of the build (packages: number): number.bigint 0 | in Probe\run
+parse	FxParse\parse	24	11	the library of this method is not among the components of the build (packages: number): number.bigint result | in lmx_library\FxParse\parse
+removePrefix	FxRemovePrefix\remove	24	11	return: value in a method whose group describes no result return | in lmx_library\FxRemovePrefix\remove
+removeSuffix	FxRemoveSuffix\remove	24	11	return: value in a method whose group describes no result return | in lmx_library\FxRemoveSuffix\remove
+sum	FxSum\sum	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+product	FxProduct\product	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+minimum	FxMinimum\minimum	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+maximum	FxMaximum\maximum	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMin	FxArgMin\argMin	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMax	FxArgMax\argMax	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+extrema	FxExtrema\extrema	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+min	FxMin\min	25	15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+max	FxMax\max	25	15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+minMax	FxMinMax\minMax	25	15	an operation whose operands only a conversion joins < | in lmx_library\FxMinMax\minMax
+clamp	FxClamp\clamp	25	11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+sign	FxSign\sign	25	15	an operation whose operands only a conversion joins - | in lmx_library\FxSign\sign
+gcd	FxGcd\gcd	25	11	the library of this method is not among the components of the build (packages: number): number.bigint < | in lmx_library\FxGcd\gcd
+lcm	FxLcm\lcm	25	11	the library of this method is not among the components of the build (packages: number): number.bigint = | in lmx_library\FxLcm\lcm
+divMod	FxDivMod\divMod	25	11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+type	FxValueType\type	25	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) | in the root of the file: the code of the root, R0
+arrayView	RxArrayView\arrayView	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+element	RxElement\element	24	15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxElement\element
+equals	FxEquals\equals	24	11	the name is not declared FxKernel | in lmx_library\FxValueSame\test
+pipe	FxPipe\pipe	24	11	a named block that has no value stands where a value is due FxSeqRead | in lmx_library\FxPipe\pipe
+retry	FxRetryValue\retry	24	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+fill	FxArrayFill\fill	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lowerBound	FxLowerBound\lowerBound	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+last	FxSeqLast\last	25	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapMany	FxMapMany\mapMany	24	11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get

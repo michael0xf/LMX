@@ -1,0 +1,9 @@
+# the program's own name goes first: its method `names` is called, not the library's: 3
+Own:
+    return: int
+    names:
+        return: 3
+Probe:
+    return: int
+    run:
+        return: Own\names()

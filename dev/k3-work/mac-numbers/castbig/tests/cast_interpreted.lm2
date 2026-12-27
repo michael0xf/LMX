@@ -60,24 +60,24 @@ CastInterpreted:
             return: 1
         if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :bigint 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 2
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" 1ULL) = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        return: (cast: (int) ((cast: (@void) x) != 0))\n" 1ULL) = 0
             return: 3
         if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 4
         if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 5
-        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) ((cast: (@void) x) != 0))\n" "does not convert a bigint, decimal or real") = 0
             return: 6
         if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 7
         if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 8
-        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) ((cast: (@void) x) != 0))\n" "does not convert a bigint, decimal or real") = 0
             return: 9
         if: CastInterpreted\text_refused\refused("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        return: (cast: (int) BgRec\\n)\n" "does not convert a bigint, decimal or real") = 0
             return: 10
         if: CastInterpreted\text_refused\refused("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        p :@BgRec @BgRec\n        x :bigint p\\n\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 11
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        y :bigint (cast: (bigint) p)\n        return: (cast: (int) (y = 37))\n" 1ULL) = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        y :bigint (cast: (bigint) ((cast: (@void) x)))\n        return: (cast: (int) (y = 37))\n" 1ULL) = 0
             return: 12
         return: 0

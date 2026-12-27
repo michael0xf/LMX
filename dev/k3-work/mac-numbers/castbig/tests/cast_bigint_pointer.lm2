@@ -5,5 +5,4 @@ CastBigintPointer:
     return: int
     run:
         x :bigint 37
-        p :@void (cast: (@void) x)
-        return: (cast: (int) (p != 0))
+        return: (cast: (int) ((cast: (@void) x) != 0))

@@ -5,6 +5,5 @@ CastBigintAddress:
     return: int
     run:
         x :bigint 37
-        p :@void (cast: (@void) x)
-        y :bigint (cast: (bigint) p)
+        y :bigint (cast: (bigint) ((cast: (@void) x)))
         return: (cast: (int) (y = 37))

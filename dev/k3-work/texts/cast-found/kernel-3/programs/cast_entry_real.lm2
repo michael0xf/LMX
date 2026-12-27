@@ -1,0 +1,11 @@
+# the entry is a double: read as one, then cut as C does
+Body:
+    x :int 3
+    n :int 4
+    d :double 3.75
+CastEntryReal:
+    return: int
+    run:
+        b :@ @Body
+        return: (cast: (int) b[2]@)
+end: CastEntryReal

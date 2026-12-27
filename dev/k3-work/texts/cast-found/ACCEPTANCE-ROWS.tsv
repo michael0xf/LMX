@@ -1,0 +1,11 @@
+cast_entry	../programs/cast_entry.lm2	CastEntry\run	4	a cast of what an entry holds: `b[1]@` is 4
+cast_entry_real	../programs/cast_entry_real.lm2	CastEntryReal\run	3	the entry is a double: read as one, then cut as C does
+cast_named	../programs/cast_named.lm2	CastNamed\run	7	a field found by name while the program runs
+cast_named_long	../programs/cast_named_long.lm2	CastNamedLong\run	5	the low bits stay, as in C: 4294967301 is 5
+cast_named_real	../programs/cast_named_real.lm2	CastNamedReal\run	3	a double field: -3.9 is -3
+cast_named_up	../programs/cast_named_up.lm2	CastNamedUp\run	7	an int field made a double, in a wider expression: 7 / 2.0 * 2
+cast_named_bool	../programs/cast_named_bool.lm2	CastNamedBool\run	10	a bool is 1 where the value is not 0
+cast_named_beside	../programs/cast_named_beside.lm2	CastNamedBeside\run	6	the cast names its result, so arithmetic goes on: the way out where the field is no int
+cast_named_grouped	../programs/cast_named_grouped.lm2	CastNamedGrouped\run	7	brackets about the field change nothing
+cast_named_loop	../programs/cast_named_loop.lm2	CastNamedLoop\run	35	the same read many times, the TYPE of the field kept
+cast_named_sum	../programs/cast_named_sum.lm2	CastNamedSum\run	refused:15 nothing states the TYPE	what stands under a cast as an operation is named by nothing: refused by words

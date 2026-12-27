@@ -4,12 +4,12 @@ Out:
 Ask:
     sel :int
     take:
-        text :[]char "Row:\n    b :long 2147483648L\n    c :ulong 4294967301UL\n    d :long 9L\n    e :long -2147483649L\n"
+        text :[]char "LongSpellRow:\n    b :long 2147483648L\n    c :ulong 4294967301UL\n    d :long 9L\n    e :long -2147483649L\n"
         doc :@ sys.fromLmx(text)
-        x :long doc\Row\b
-        y :ulong doc\Row\c
-        z :long doc\Row\d
-        v :long doc\Row\e
+        x :long doc\LongSpellRow\b
+        y :ulong doc\LongSpellRow\c
+        z :long doc\LongSpellRow\d
+        v :long doc\LongSpellRow\e
         Out\r := (cast: (int) (x = 2147483648L && y = 4294967301UL && z = 9L && v = -2147483649L))
         Out\done := 1
 Main:

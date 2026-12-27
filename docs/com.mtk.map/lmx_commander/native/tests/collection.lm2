@@ -26,7 +26,7 @@ CollectionCheck:
             check.screen\step("\r" "again")
             check.screen\step("\033[B\033[2~" "*again")
             check.screen\step("\033[H\r" "keep")
-            check.screen\step("\r" "single")
+            check.screen\step("\033[H\r" "single")
             check.screen\step("\033[F\033[2~" "3 selected")
             check.screen\step("\t\033[B\033[2~" "*other")
             check.screen\step("\025" "*other")

@@ -31,6 +31,19 @@ TrailCheck:
             after :[32769]char
             ScreenRows.prefix\read(4 24 @before[0])
             check.screen\step("\r" "old.txt")
+            # The directory moves one row while we are inside it. Up by
+            # either key must select the child by name, preserving Forward.
+            if: c.mkdir("Left/before" 448) != 0
+                return: 1
+            check.screen\step("\177" "24 / 26")
+            check.line\has(3 " > dir21")
+            PseudoTerminal.style\has("\033[90;44mdir21")
+            check.screen\step("\r" "old.txt")
+            if: c.rmdir("Left/before") != 0
+                return: 1
+            check.screen\step("\033[H\r" "23 / 25")
+            check.line\has(3 " > dir21")
+            check.screen\step("\006" "old.txt")
             check.screen\step("\t\033y" "Калькулятор")
             check.screen\step("\t\002" "23 / 25")
             check.line\has(3 " > dir21")

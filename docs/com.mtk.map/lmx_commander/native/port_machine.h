@@ -86,7 +86,7 @@ static NmDir *nm_new(const char *route,const char *label,const char *folder,int 
     if (!d->list) { free(d); return NULL; }
     d->places=places;
     strcpy(d->route,route); strcpy(d->label,label); strcpy(d->folder,folder);
-    if (places) strcpy(d->title,"Places");
+    if (places) strcpy(d->title,"Places   Roots");
     else snprintf(d->title,sizeof d->title,"%s:/%s",label,folder);
     return d;
 }
@@ -99,26 +99,38 @@ static int nm_place(NmDir *d,const char *label,const char *route) {
     }
     return 1;
 }
-static NmDir *nm_places(cJSON *reply) {
+#include "port_roots.h"
+
+/* Never copy local paths from an fsPlaces reply. Cache only the fields
+ * used to address peers, keeping the existing owner/peer order. */
+static int nm_peers(cJSON *reply) {
     NmDir *d=nm_new("","local","",1);
-    if (!d) return NULL;
-#ifdef _WIN32
-    DWORD drives=GetLogicalDrives();
-    for (int i=0;i<26;i++) if (drives&(1UL<<i)) {
-        char name[]="A:",root[]="/A:/";
-        name[0]=root[1]=(char)('A'+i);
-        cJSON *row=cJSON_CreateObject();
-        if (!row || !cJSON_AddStringToObject(row,"name",name) ||
-            !cJSON_AddStringToObject(row,"local",root) || !cJSON_AddItemToArray(d->list,row))
-            cJSON_Delete(row);
-    }
-#endif
+    if (!d) return 0;
     if (nm_ok(reply)) {
         nm_place(d,nm_string(reply,"owner"),"");
         cJSON *v,*a=cJSON_GetObjectItemCaseSensitive(reply,"machines");
         cJSON_ArrayForEach(v,a) {
             char *s=cJSON_GetStringValue(v);
             if (nm_peer(s)) nm_place(d,s,s);
+        }
+    }
+    cJSON_Delete(nr_peers);
+    nr_peers=d->list;
+    free(d);
+    return 1;
+}
+static NmDir *nm_places(void) {
+    NmDir *d=nm_new("","local","",1);
+    if (!d) return NULL;
+    cJSON *sources[]={nr_local,nr_peers},*v;
+    for (int i=0;i<2;i++) {
+        cJSON_ArrayForEach(v,sources[i]) {
+            cJSON *copy=cJSON_Duplicate(v,1);
+            if (!copy || !cJSON_AddItemToArray(d->list,copy)) {
+                cJSON_Delete(copy);
+                nm_drop(d);
+                return NULL;
+            }
         }
     }
     return d;
@@ -141,6 +153,43 @@ static int nm_page(NmDir *d,cJSON *reply,int offset) {
 }
 static cJSON *nm_item(NmDir *d,int i) {
     return d && i>0 ? cJSON_GetArrayItem(d->list,i-1):NULL;
+}
+/* Rows move when a device appears or disappears. Match by local path or
+ * remote route, never by display label or by a stale row number. */
+static int nm_selection(NmDir *d,NmDir *old,int focus,const char *back) {
+    const char *local=back,*route=NULL;
+    if (!back && old) {
+        if (old->places) {
+            cJSON *r=nm_item(old,focus);
+            local=nm_string(r,"local");
+            route=nm_string(r,"route");
+        } else route=old->route;
+    }
+    if (!local && !route) return 0;
+    int i=0;
+    cJSON *row;
+    cJSON_ArrayForEach(row,d->list) {
+        ++i;
+        const char *s=nm_string(row,local?"local":"route");
+        if (s && (local?nr_equal(local,s):!strcmp(route,s))) return i;
+    }
+    return 0;
+}
+/* A remote parent is identified by both route and path. A refresh or
+ * a different machine with the same leaf name is not an upward step. */
+static int nm_child_cursor(NmDir *parent,NmDir *from) {
+    if (!from || from->places || strcmp(from->route,parent->route)) return 0;
+    const char *leaf=strrchr(from->folder,'/');
+    size_t len=leaf?(size_t)(leaf-from->folder):0;
+    if (strlen(parent->folder)!=len || strncmp(from->folder,parent->folder,len)) return 0;
+    leaf=leaf?leaf+1:from->folder;
+    int index=0;
+    cJSON *row;
+    cJSON_ArrayForEach(row,parent->list) {
+        ++index;
+        if (!strcmp(nm_string(row,"name"),leaf)) return index;
+    }
+    return 0;
 }
 static int nm_folder(NmDir *d,int i) {
     return i==0 || cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(nm_item(d,i),"dir"));

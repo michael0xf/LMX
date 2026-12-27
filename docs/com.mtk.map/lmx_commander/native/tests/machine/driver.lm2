@@ -5,6 +5,8 @@ MachineChecks:
         run:
             if: c.strcmp(name "machine") = 0
                 return: MachineFile.start\run()
+            if: c.strcmp(name "roots") = 0
+                return: MachineRoots.start\run()
             if: c.strcmp(name "changed") = 0
                 return: MachineChanged.start\run()
             if: c.strcmp(name "retry") = 0

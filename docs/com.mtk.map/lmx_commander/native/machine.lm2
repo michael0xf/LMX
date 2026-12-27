@@ -92,7 +92,7 @@ NcMachine:
                         return: NcWindow.shift\move(peer k - 1196)
                     if: peer\mode = 0 && peer\menu = 0
                         if: k = 8
-                            return: NcWindow.directory\change(peer NcDirectory.child\join(peer\folder ".."))
+                            return: NcWindow.parent\up(peer)
                         if: k = 13 && peer\focus >= 0 && NcDirectory.info\folder(peer\folder peer\focus)
                             return: NcWindow.entry\open(peer)
                         if: k = 18
@@ -190,19 +190,74 @@ NcMachine:
             p\caption := d\title
             p\count := 1 + c.cJSON_GetArraySize(d\list)
             return: 1
-    places:
-        p :@Page
+    Roots:
+        due :uint64_t 0U
+        changed :int 0
+    ---
+    scan:
         return: int
-        show:
+        start:
+            return: c.nr_start(NcPins.Store\paths NcPins.Store\count)
+        machines:
+            if: c.getenv("LMX_TREE_CLIENT") = 0
+                return: 1
             reply :@c.cJSON wire\call(query\make("" "fsPlaces"))
             if: State\interrupted
                 c.cJSON_Delete(reply)
                 return: 0
-            d :@c.NmDir c.nm_places(reply)
+            cached :int c.nm_peers(reply)
             if: c.nm_ok(reply) = 0
                 State\note := "No paired machine   Check connection"
             c.cJSON_Delete(reply)
-            return: view\show(p d 11)
+            Roots\changed := 1
+            return: cached
+        tick:
+            now :uint64_t sys.platform\uint64_t\read()
+            left :@Page NcWindow.side\get(0)
+            right :@Page NcWindow.side\get(1)
+            if: now >= Roots\due
+                initial :int Roots\due = 0U
+                Roots\due := now + 60000U
+                scan\start()
+                if: initial = 0 && (left\mode = 11 || right\mode = 11) && State\phase = 0 && State\reader = 0 && State\inputMode = 0 && State\popup = 0 && State\shown && NcShared\State\phase = 0 && State\interrupted = 0
+                    scan\machines()
+            if: c.nr_collect(NcPins.Store\paths NcPins.Store\count)
+                Roots\changed := 1
+            if: Roots\changed = 0
+                return: 0
+            Roots\changed := 0
+            if: left\mode = 11
+                rootsView\open(left 0)
+            if: right\mode = 11
+                rootsView\open(right 0)
+            return: left\mode = 11 || right\mode = 11
+    rootsView:
+        p :@Page
+        back :@char
+        return: int
+        open:
+            d :@c.NmDir c.nm_places()
+            if: d = 0
+                return: 0
+            old :@c.NmDir 0
+            top :int 0
+            if: p\mode = 11 || p\mode = 12
+                old := (cast: (@c.NmDir) p\machine)
+                if: p\mode = 11
+                    top := p\top
+            focus :int c.nm_selection(d old p\focus back)
+            view\show(p d 11)
+            p\focus := focus
+            p\top := top
+            return: NcWindow.shift\move(p 9)
+    places:
+        p :@Page
+        return: int
+        show:
+            scan\start()
+            if: scan\machines() = 0
+                return: 0
+            return: rootsView\open(p 0)
     folder:
         p :@Page
         route :@char
@@ -243,7 +298,10 @@ NcMachine:
                 c.nm_drop(d)
                 State\note := "Invalid directory listing"
                 return: 0
-            return: view\show(p d 12)
+            child :int c.nm_child_cursor(d pane\current(p))
+            view\show(p d 12)
+            p\focus := child
+            return: NcWindow.shift\move(p 9)
     panel:
         p :@Page
         return: int
@@ -255,7 +313,11 @@ NcMachine:
                 row :@c.cJSON c.nm_item(d p\focus)
                 local :@char c.nm_string(row "local")
                 if: local != 0
-                    return: NcWindow\directory\change(p local)
+                    if: NcWindow\directory\change(p local) = 0
+                        return: 1
+                    c.free(p\rootPath)
+                    p\rootPath := c.strdup(NcDirectory.location\base(p\folder))
+                    return: 1
                 return: folder\show(p c.nm_string(row "route") c.nm_string(row "name") "")
             if: p\focus = 0 && c.strlen(d\folder) = 0U
                 return: places\show(p)

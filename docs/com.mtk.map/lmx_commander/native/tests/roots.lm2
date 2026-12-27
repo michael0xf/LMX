@@ -1,0 +1,100 @@
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+
+# Panels gives the child a private HOME, displayed as /demo, and no Tree client.
+RootsCheck:
+    start:
+        return: int
+        run:
+            return: scenario\run(0)
+    # Run the real one-minute timer separately with tests/pty.sh TOOL COMMANDER roots_refresh.
+    refresh:
+        return: int
+        run:
+            return: scenario\run(1)
+    # Locate the visible entry on the left independently of local sort order.
+    entry:
+        name :@char
+        choose:
+            line :[32769]char
+            keys :[128]char
+            c.strcpy(@keys[0] "\033[H")
+            row :int 4
+            while: row < 39 && check.terminal\failed() = 0
+                ScreenRows.prefix\read(row 89 @line[0])
+                if: c.strstr(@line[0] name) != 0
+                    check.screen\step(@keys[0] name)
+                    return
+                c.strcat(@keys[0] "\033[B")
+                row += 1
+            PseudoTerminal.failure\report("Missing entry on the left" name)
+    navigation:
+        visit:
+            # The filesystem root has the same parent as a selected shortcut.
+            check.screen\step("\r" "/etc")
+            check.screen\step("\033[H\r" "/demo/Documents")
+            ScreenRows.line\starts(39 " 1 / ")
+            check.screen\step("\r" "/etc")
+            check.screen\step("\177" "/demo/Documents")
+            ScreenRows.line\starts(39 " 1 / ")
+            check.screen\step("\033[B\r" "at-home.txt")
+            entry\choose("/Left")
+            check.screen\step("\r" "in-left.txt")
+            check.screen\step("\177" "at-home.txt")
+            check.line\lacks(3 "Places")
+            check.screen\step("\177" "/demo/Documents")
+            ScreenRows.line\starts(39 " 2 / ")
+            check.screen\step("\r" "at-home.txt")
+            check.screen\step("\033[H\r" "/demo/Documents")
+            ScreenRows.line\starts(39 " 2 / ")
+            check.screen\step("\r" "at-home.txt")
+            # Both panels enter the same place. Backspace after Tab affects only the left.
+            check.screen\step("\033[1;3Q" "/demo/Documents")
+            check.line\has(3 "Places")
+            Panels.expect\that((ScreenRows.portion\has(3 89 "Places") = 0) "Alt+F2 replaced the left panel" "Places")
+            PseudoTerminal.repeated\wait("\033[B\r" "at-home.txt" 2)
+            check.screen\step("\t\177" "/demo/Documents")
+            ScreenRows.line\starts(3 "Places")
+            Panels.expect\that((check.occurrences\count(0 "at-home.txt") = 1) "Expected HOME on the other side" "at-home.txt")
+    scenario:
+        timer :int
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || c.mkdir("Documents" 448) != 0
+                return: 1
+            if: Panels.file\put("at-home.txt" "") = 0 || Panels.file\put("Left/in-left.txt" "") = 0 || Panels.file\put("Right/in-right.txt" "") = 0 || Panels.file\put("Documents/in-documents.txt" "") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 40)
+            check.screen\step("" "in-left.txt")
+            check.screen\step("\033b" "Bookmark saved")
+            earliest :size_t Clock\size_t\now() + 50000U
+            check.screen\step("\033[1;3P" "/demo/Documents")
+            ScreenRows.content\both(3 "Places" "Roots")
+            ScreenRows.line\starts(4 "  1 Local /")
+            ScreenRows.line\starts(5 "  2 /demo ")
+            ScreenRows.content\both(0 "/demo/Left" "in-right.txt")
+            if: timer = 0
+                navigation\visit()
+            # Inserting Desktop moves Documents down. Enter must follow the same path.
+            entry\choose("/demo/Documents")
+            check.line\lacks(0 "/demo/Desktop")
+            if: c.mkdir("Desktop" 448) != 0
+                PseudoTerminal.failure\report("Cannot create directory" "Desktop")
+            if: timer
+                PseudoTerminal.timed\wait("" "/demo/Desktop" 1 75000U)
+                Panels.expect\that(Clock\deadline_now_to_int\passed(earliest Clock\size_t\now()) "Unexpected rescan before the minute tick" "Desktop")
+            else:
+                check.screen\step("\022" "/demo/Desktop")
+            ScreenRows.order\check(40 "/demo/Desktop" "/demo/Documents" 0)
+            check.screen\step("\r" "in-documents.txt")
+            check.screen\step("\177" "/demo/Desktop")
+            # Wait for a new entry, so a stale frame cannot satisfy the absence check.
+            if: c.rmdir("Desktop") != 0 || c.mkdir("Music" 448) != 0
+                return: 1
+            check.screen\step("\022" "/demo/Music")
+            check.line\lacks(0 "/demo/Desktop")
+            check.screen\step("\r" "in-documents.txt")
+            return: check.terminal\close()

@@ -23,7 +23,7 @@ sh "$lib/check/pty/build.sh" "$tool" "$out/driver" 'MachineChecks.start\run()' \
     "$lib/check/pty/loopback.lm2" "$lib/process/live/live.lm2" \
     docs/com.mtk.map/http/network/checks/session.lm2 "$here/panels.lm2" "$here/machine/"*.lm2
 export CHECK_EXE="$tree" CHECK_CLIENT="$client" CHECK_COMMANDER="$commander"
-[ "$#" -gt 0 ] || set -- machine changed retry restart group group_restart terminal wait wait_copy
+[ "$#" -gt 0 ] || set -- machine roots changed retry restart group group_restart terminal wait wait_copy
 for name in "$@"; do
     run=$(mktemp -d /tmp/lmx.XXXXXXXX)
     CHECK_WORK=$(cd "$run" && pwd -P) CHECK_CASE="$name" "$out/driver/product/lmx"

@@ -19,11 +19,13 @@ cd "$here/../../../.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' INT TERM HUP
+${CC:-cc} -D_GNU_SOURCE -std=c99 "$here/tests/roots_posix.c" -o "$work/roots-posix"
+"$work/roots-posix"
 sh "$here/build.sh" "$tool" "$work/normal"
 LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
 CHECK_SILENT="$work/silent/lmx_commander" CHECK_FRAMES="${1:-}" \
     sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \
-    screens collection actions recovery viewer trail nested notes records archive names long_prompt \
+    screens collection actions recovery viewer trail roots nested notes records archive names long_prompt \
     terminal terminals terminal_edges source_pty api editor find theme apps
 for test in paths window source operations marks text sessions tools; do
     echo "L2 $test"

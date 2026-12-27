@@ -185,6 +185,18 @@ NcDirectory:
             if: item = 0
                 return: ""
             return: item\d_name
+    rowByName:
+        handle :@
+        name :@char
+        return: int
+        find:
+            n :int NcDirectory\count\size(handle)
+            i :int 0
+            while: i < n
+                if: c.strcmp(NcDirectory\row\name(handle i) name) = 0
+                    return: i
+                i += 1
+            return: 0
     info:
         handle :@
         index :int

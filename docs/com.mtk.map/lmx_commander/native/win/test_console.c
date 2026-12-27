@@ -186,8 +186,10 @@ int main(void) {
     CloseHandle(proc.hThread);
     if (!query(proc.hProcess,"\n\n","status: \"ok\"","operation: \"status\"")) rc=6;
     else if (!key(input,VK_F1,LEFT_ALT_PRESSED) ||
+             !screen(proc.hProcess,"Places") || !key(input,VK_RETURN,0) ||
              !query(proc.hProcess,status,"side: \"left\"","left: \"/\"")) rc=7;
     else if (!key(input,VK_F2,LEFT_ALT_PRESSED) ||
+             !screen(proc.hProcess,"Places") || !key(input,VK_RETURN,0) ||
              !query(proc.hProcess,status,"side: \"right\"","right: \"/\"")) rc=8;
     else rc=suite(proc.hProcess,input,origin,copy,created);
     if (!rc && getenv("LMX_COMMANDER_TEST_MIX")) rc=mix(proc.hProcess,input);

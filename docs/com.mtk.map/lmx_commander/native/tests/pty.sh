@@ -14,7 +14,7 @@ trap 'exit 1' INT TERM HUP
 sh lmx-dev/libraries/check/pty/build.sh "$tool" "$out/driver" 'TerminalChecks.start\run()' \
     "$here/checks.lm2" "$here/api.lm2" "$here/panels.lm2" "$here/screens.lm2" \
     "$here/collection.lm2" "$here/actions.lm2" "$here/recovery.lm2" \
-    "$here/viewer.lm2" "$here/trail.lm2" "$here/nested.lm2" \
+    "$here/viewer.lm2" "$here/trail.lm2" "$here/roots.lm2" "$here/nested.lm2" \
     "$here/notes.lm2" "$here/records.lm2" "$here/archive.lm2" \
     "$here/names.lm2" "$here/long_prompt.lm2" \
     "$here/terminals.lm2" "$here/editor.lm2" "$here/find.lm2" "$here/theme.lm2" "$here/apps.lm2" \

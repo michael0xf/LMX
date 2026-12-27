@@ -33,6 +33,10 @@ TerminalChecks:
                 return: RecoveryCheck.start\run()
             if: c.strcmp(name "trail") = 0
                 return: TrailCheck.start\run()
+            if: c.strcmp(name "roots") = 0
+                return: RootsCheck.start\run()
+            if: c.strcmp(name "roots_refresh") = 0
+                return: RootsCheck.refresh\run()
             if: c.strcmp(name "archive") = 0
                 return: ArchiveCheck.start\run()
             if: c.strcmp(name "terminals") = 0

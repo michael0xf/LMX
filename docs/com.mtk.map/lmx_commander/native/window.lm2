@@ -9,6 +9,7 @@ NcWindow:
         sample :@ 0
         resumeNotes :int 0
         machine :@ 0
+        rootPath :@char 0
         resumeMachine :int 0
         localFocus :int 0
         localTop :int 0
@@ -176,6 +177,13 @@ NcWindow:
         key :@char
         return: int
         visit:
+            return: trailStep\record(p key 0)
+    trailStep:
+        p :@Page
+        key :@char
+        up :int
+        return: int
+        record:
             if: State\restoring || p\folder = 0 || key = 0 || p = State\overlay
                 return: 1
             keys :@@char p\trailKeys
@@ -184,14 +192,21 @@ NcWindow:
             next :int 0
             if: at >= 0 && c.strcmp(keys[at] key) = 0
                 return: 1
-            if: at + 1 < p\trailCount && c.strcmp(keys[at + 1] key) = 0
+            # Going up retraces the edge without losing its forward branch.
+            if: up && at > 0 && c.strcmp(keys[at - 1] key) = 0
+                p\trailAt := at - 1
+                # Keep the child at its old screen row after a re-sort.
+                slotAt :int (at - 1) * 2
+                p\top := p\focus - (positions[slotAt] - positions[slotAt + 1])
+                return: 1
+            if: up = 0 && at + 1 < p\trailCount && c.strcmp(keys[at + 1] key) = 0
                 next := 1
             chosen :int MixaViewer\trail\choose(at p\trailCount 0 next 1)
             if: chosen >= 0
                 p\trailAt := chosen
                 return: 1
             slot :int 0 - chosen - 1
-            if: slot >= p\trailRoom
+            if: slot >= p\trailRoom || (up && p\trailCount >= p\trailRoom)
                 if: p\trailRoom > 100000000
                     return: 0
                 room :int p\trailRoom * 2 + 16
@@ -207,9 +222,20 @@ NcWindow:
             owned :@char c.strdup(key)
             if: owned = 0
                 return: 0
-            while: p\trailCount > slot
-                p\trailCount -= 1
-                c.free(keys[p\trailCount])
+            if: up && at >= 0
+                # A pane may have started in a subdirectory. Insert its
+                # unseen parent just before it, keeping the whole suffix.
+                slot := at
+                j :int p\trailCount
+                while: j > slot
+                    keys[j] := keys[j - 1]
+                    positions[j * 2] := positions[j * 2 - 2]
+                    positions[j * 2 + 1] := positions[j * 2 - 1]
+                    j -= 1
+            else:
+                while: p\trailCount > slot
+                    p\trailCount -= 1
+                    c.free(keys[p\trailCount])
             keys[slot] := owned
             p\trailCount += 1
             p\trailAt := slot
@@ -404,11 +430,30 @@ NcWindow:
                 x += cells
                 i += 1
             return: 1
+    parent:
+        p :@Page
+        return: int
+        up:
+            path :@char NcDirectory\location\base(p\folder)
+            if: c.nr_boundary(path p\rootPath)
+                if: State\waitSince = 0U
+                    NcMachine.scan\start()
+                    if: NcMachine.scan\machines() = 0
+                        return: 1
+                return: NcMachine.rootsView\open(p path)
+            return: navigation\open(p NcDirectory\child\join(p\folder "..") 1)
     directory:
         p :@Page
         path :@char
         return: int
         change:
+            return: navigation\open(p path 0)
+    navigation:
+        p :@Page
+        path :@char
+        up :int
+        return: int
+        open:
             d :@ NcDirectory\path\open(path)
             if: d = 0
                 State\note := "Cannot open directory"
@@ -416,12 +461,24 @@ NcWindow:
             if: p\mode != 0
                 provider\close(p)
                 p\mode := 0
+            # Look up the child by name in the fresh directory. The sort
+            # order may have changed while we were away.
+            child :int 0
+            if: up
+                leaf :@char c.strrchr(NcDirectory\location\base(p\folder) '/')
+                if: leaf != 0
+                    child := NcDirectory\rowByName\find(d leaf + 1)
+            p\rootPath := c.nr_keep(p\rootPath NcDirectory\location\base(d))
             NcDirectory\handle\close(p\folder)
             p\folder := d
             p\menu := 0
             p\count := NcDirectory\count\size(d)
             shift\move(p 10)
-            trail\visit(p NcDirectory\location\base(d))
+            if: up
+                p\focus := child
+            trailStep\record(p NcDirectory\location\base(d) up)
+            if: up
+                shift\move(p 9)
             return: 1
     shift:
         p :@Page
@@ -641,12 +698,14 @@ NcWindow:
             if: State\reader != 0
                 path := State\filename
             if: NcPins\bookmark\add(path)
+                NcMachine.scan\start()
                 State\note := "Bookmark saved   Alt+T Terminals"
             else:
                 State\note := "Cannot save bookmark"
             return: 1
         remove:
             if: NcPins\key\remove(p\choice)
+                NcMachine.scan\start()
                 p\choice := 0
                 return: terminals\sync(p)
             return: 1
@@ -2493,7 +2552,7 @@ NcWindow:
             if: p\mode = 8
                 c.snprintf(@buf[0] 512U "ZIP   %d entries   List only   Esc Back" p\count)
             if: p\mode = 11
-                c.strcpy(@buf[0] "Enter Open   Ctrl+R Refresh   Esc Back")
+                c.snprintf(@buf[0] 512U " %d / %d  Enter Open   Ctrl+R Refresh   Esc Back" (p\focus + 1) p\count)
             if: p\mode = 12
                 marked :int CmdMarks.list\count(NcBatch.marks\book(p))
                 if: marked
@@ -2980,6 +3039,8 @@ NcWindow:
                 row :@KernelLmx rows\at(p\menu at)
                 return: action\choose(p literal\read(row "key"))
             if: NcDirectory\info\folder(p\folder p\focus)
+                if: c.strcmp(NcDirectory\row\name(p\folder p\focus) "..") = 0
+                    return: parent\up(p)
                 return: directory\change(p NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus)))
             if: p\mode = 0 && p\focus < p\count
                 return: action\choose(p "F3")
@@ -3127,12 +3188,8 @@ NcWindow:
                 targetPane :@Page side\get(k - 1501)
                 if: targetPane\mode = 13 || c.strlen(State\line) != 0U
                     return: 1
-                if: c.getenv("LMX_TREE_CLIENT") != 0
-                    State\side := k - 1501
-                    return: NcMachine.places\show(targetPane)
-                if: c.nc_drives
-                    State\side := k - 1501
-                    return: directory\change(targetPane "/")
+                State\side := k - 1501
+                return: NcMachine.places\show(targetPane)
             if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0
@@ -3217,6 +3274,8 @@ NcWindow:
             if: k >= 1001 && k <= 1010
                 row :@KernelLmx rows\at(State\bottom (k - 1001))
                 return: action\choose(p literal\read(row "key"))
+            if: k = 8 && State\shown && p\mode = 0 && p\menu = 0 && State\inputMode = 0 && c.strlen(State\line) = 0U
+                return: parent\up(p)
             if: k = 8 || k = 2000
                 return: commandLine\edit(k)
             return: 1
@@ -3351,6 +3410,8 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
+                if: NcMachine.scan\tick()
+                    dirty := 1
                 if: NcMachine.wait\finish()
                     dirty := 1
                 if: NcEmbed\owner\pump(left\sample)
@@ -3395,6 +3456,9 @@ NcWindow:
             c.nm_release()
             first :@Page side\get(0)
             second :@Page side\get(1)
+            c.nr_close()
+            c.free(first\rootPath)
+            c.free(second\rootPath)
             c.nm_drop((cast: (@c.NmDir) first\machine))
             c.nm_drop((cast: (@c.NmDir) second\machine))
             CmdMarks\drive\release()

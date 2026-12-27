@@ -1,0 +1,28 @@
+include: "<sys/stat.h>"
+
+MachineRoots:
+    start:
+        return: int
+        run:
+            if: MachineConsole.session\prepare() = 0
+                return: 1
+            if: c.mkdir("share/other" 448) != 0 || c.mkdir("share/group" 448) != 0 || c.mkdir("share/group/nested" 448) != 0
+                return: 1
+            if: Panels.file\put("share/group/nested/inner-file.txt" "") = 0 || Panels.file\put("share/group/middle-file.txt" "") = 0 || Panels.file\put("share/outer-file.txt" "") = 0
+                return: 1
+            if: MachineConsole.session\browse() = 0
+                return: 1
+            MachineConsole.select\press("group" 1 0 0 "\r" "middle-file.txt")
+            MachineConsole.select\press("nested" 1 0 0 "\r" "inner-file.txt")
+            MachineConsole.press\wait("\177" "middle-file.txt")
+            MachineConsole.press\wait("\r" "inner-file.txt")
+            MachineConsole.press\wait("\033[H\r" "middle-file.txt")
+            MachineConsole.press\wait("\r" "inner-file.txt")
+            MachineConsole.press\wait("\177" "middle-file.txt")
+            MachineConsole.press\wait("\177" "outer-file.txt")
+            MachineConsole.press\wait("\r" "middle-file.txt")
+            MachineConsole.press\wait("\033[H\r" "outer-file.txt")
+            MachineConsole.press\wait("\177" "Places")
+            check.line\has(3 "Roots")
+            MachineConsole.press\wait("\r" "outer-file.txt")
+            return: 0

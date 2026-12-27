@@ -28,7 +28,7 @@ def declarations():
     """Keep original top-level declarations, in the existing assembly order."""
     groups = {}
     paths = [name for name in PARTS if name.startswith('src/')]
-    if set(paths) != {str(file.relative_to(ROOT)) for file in (ROOT / 'src').rglob('*.lmx')}:
+    if set(paths) != {file.relative_to(ROOT).as_posix() for file in (ROOT / 'src').rglob('*.lmx')}:
         raise ValueError('assembly list differs from src')
     for name in paths:
         source = (ROOT / name).read_text(encoding='utf-8')
@@ -150,6 +150,11 @@ def main():
     cli.add_argument('--timeout', type=int, default=20)
     cli.add_argument('--match', default='.', help='regular expression on the public name')
     cli.add_argument('--body-only', action='store_true', help='omit other top-level declarations')
+    cli.add_argument('--page', type=Path, help='write the Markdown page from these rows (the page is written anew each time)')
+    cli.add_argument('--kernel', default='', help='the number of the kernel the rows were probed on, e.g. 224')
+    cli.add_argument('--date', default='', help='the date of the run, e.g. 2026-12-26')
+    cli.add_argument('--tool-id', default='', help='the identity of the Tool that was probed (a commit and the sha of its binary)')
+    cli.add_argument('--runner-id', default='', help='the identity of the LM3 runner that was probed')
     args = cli.parse_args()
     tool, runner = args.tool.resolve(), args.runner.resolve()
     groups, dependencies = declarations()
@@ -170,12 +175,42 @@ def main():
         return name, variant['family'], path, variant['source'], size, actuals, *result
 
     writer = csv.writer(sys.stdout, dialect='excel-tab', lineterminator='\n')
+    rows = []
     writer.writerow(['name', 'family', 'path', 'source', 'groups', 'actuals', 'tool_status',
                      'first_tool_result', 'interpreter_status', 'interpreter_result'])
     with ThreadPoolExecutor(args.jobs) as pool:
         for row in pool.map(check, candidates):
             writer.writerow(row)
             sys.stdout.flush()
+            rows.append(row)
+    if args.page:
+        write_page(args.page, rows, args.kernel, args.date, args.tool_id, args.runner_id)
+
+
+def write_page(path, rows, kernel, date, tool_id, runner_id):
+    """Write the page from the rows of one run: the figures, then the table. Prose stays out of it."""
+    names = {row[0] for row in rows}
+    tool_c = sum(1 for row in rows if row[6] == '0' and row[7] == 'C')
+    tool_refused = sum(1 for row in rows if row[6] != '0')
+    lm3_ok = sum(1 for row in rows if row[8] == '0')
+    lines = [
+        f'# Библиотека операций на ядре {kernel}' if kernel else '# Библиотека операций',
+        '',
+        f'Сгенерировано `tools/kernel_status.py` {date}. Ядро {kernel}. Tool: {tool_id}. LM3 runner: {runner_id}.',
+        'Файл пишет сам скрипт: `kernel_status.py TOOL RUNNER --page KERNEL-STATUS.md --kernel N --date D`.',
+        '',
+        f'Имён: {len(names)}; вариантов: {len(rows)}. Tool дал C для {tool_c}, отказ или ошибка для {tool_refused}. LM3 ответил для {lm3_ok}.',
+        '',
+        '| имя | семейство | путь | Tool | LM3 |',
+        '|---|---|---|---|---|',
+    ]
+    for row in rows:
+        name, family, api = row[0], row[1], row[2]
+        tool_cell = row[7] if row[6] == '0' else f'{row[6]}: {row[7]}'
+        lm3_cell = row[9] if row[8] == '0' else f'{row[8]}: {row[9]}'
+        cells = [name, family, api, tool_cell[:120], lm3_cell[:120]]
+        lines.append('| ' + ' | '.join(c.replace('|', '\\|') for c in cells) + ' |')
+    Path(path).write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

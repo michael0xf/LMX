@@ -30,4 +30,8 @@ For example, in a folder of drawings it helps to see the price of each part alon
 10. [Agent chat](read.html?doc=chat&lang=en) — ask about the document, selection or recording in the current pane.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+13. <a id="downloads"></a>**Download LMX 226** (ZIP) · [Signatures and checksums](verify-downloads.en.md)
+    - Commander, window and terminal — [Linux x86-64 · 12.86 MB](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip)
+    - Commander, terminal — [Windows x64 · 7.89 MB](downloads/226/LMX-Commander-226-windows-x64.zip) · [Linux x86-64 · 8.29 MB](downloads/226/LMX-Commander-226-linux-x86_64.zip) · [Linux ARM64 · 10.18 MB](downloads/226/LMX-Commander-226-linux-arm64.zip)
+    - MP3 player — [Windows x64 · 0.85 MB](downloads/226/LMX-Player-226-windows-x64.zip) · [Linux x86-64 · 0.91 MB](downloads/226/LMX-Player-226-linux-x86_64.zip)
+14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

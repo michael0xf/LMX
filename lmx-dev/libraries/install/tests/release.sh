@@ -28,7 +28,8 @@ update=$version.1
 second="LMX-Player-$update-$platform"
 cp "$3" "$work/$second"
 (cd "$work"; echo test >revision.txt; zip -q -X "$second" revision.txt)
-LMX_SERIAL=${LMX_SERIAL:-2} LMX_TEST_RELEASE=1 \
+next=$(awk '$1=="serial:" {print $2+1; exit}' "$pkg/modules.lmx")
+LMX_SERIAL=${LMX_SERIAL:-$next} LMX_TEST_RELEASE=1 \
     sh "$pkg/prepare.sh" "$work/media" "$2" "$3" "$work/$second"
 cp "$work/media/modules.unsigned" "$work/body"
 if [ "${LMX_CHECK_HTTPS:-0}" = 1 ]; then

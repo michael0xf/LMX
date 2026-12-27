@@ -101,3 +101,11 @@ The compact embeddable LMX kernel takes up about **9 MB**. The full build, inclu
 Both editions include the third-party libraries they need. You can run either edition without installing additional dependencies.
 
 Use `nographics` to build a terminal-only version of LMX. It runs on a server without a graphical desktop.
+
+## Download the compact LMX 226 kernel
+
+- Embedded kernel with the module loader API — [Windows x64 · 2.54 MB](downloads/226/LMX-Embedded-226-windows-x64.zip) · [Linux x86-64 · 2.39 MB](downloads/226/LMX-Embedded-226-linux-x86_64.zip)
+- Module loader — [Windows x64 · 1.40 MB](downloads/226/LMX-Loader-226-windows-x64.zip) · [Linux x86-64 · 1.50 MB](downloads/226/LMX-Loader-226-linux-x86_64.zip)
+- LMX Tool translator — [Windows x64 · 3.51 MB](downloads/226/LMX-Tool-226-windows-x64.zip) · [Linux x86-64 · 3.59 MB](downloads/226/LMX-Tool-226-linux-x86_64.zip)
+
+[Signatures and checksums](verify-downloads.en.md) · ZIP

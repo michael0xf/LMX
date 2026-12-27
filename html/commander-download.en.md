@@ -4,9 +4,11 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 
 ## Download and start
 
-1. Choose the ZIP for your system on the [releases page](https://github.com/michael0xf/LMX/releases). The name starts with `LMX-Commander-`, followed by the version and platform. If the archive is missing, that build has not been published yet.
+1. Choose a ZIP for your platform from the [download list](https://michael0xf.github.io/LMX/?lang=en#downloads). The windowed edition also supports terminal mode.
 2. Extract the **entire** `LMX-Commander` folder to the location where you keep applications. Keep all files and subfolders together.
 3. In a terminal, change to the extracted folder. Run the check first, then start Commander.
+
+Use **F9 → Options → О программе / About** or the command `mix about` for the full MIT license, author, email and website.
 
 | System | Filename ending | Check | Start |
 | --- | --- | --- | --- |

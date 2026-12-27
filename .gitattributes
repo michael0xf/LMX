@@ -23,6 +23,7 @@ dev/k3-frames/sonnet/census-1216-2a3ed814b.txt -text
 *.jar -text
 *.xlsx -text
 *.zip -text
+html/downloads/**/*.sig binary
 *.gz -text
 # Bundled reading fonts are byte-pinned binary inputs, including on Windows.
 docs/core_catalog/tools/reading_art_fonts/Nunito-Black.ttf -text

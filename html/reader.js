@@ -76,7 +76,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v64</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v65</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -931,7 +931,15 @@
     if (markdown) {
       await Promise.all([loadSourceLinks(), loadMarkdownDetails()]);
       section.innerHTML = md.render(text);
-      for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
+      const downloads = new URL("downloads/", htmlDir);
+      for (const link of section.querySelectorAll("a[href]")) {
+        const href = link.getAttribute("href");
+        const url = new URL(href, source);
+        if (url.href.startsWith(downloads.href)) {
+          link.href = url.href;
+          link.download = "";
+        } else link.href = linkUrl(href, source);
+      }
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
         if (key === "commander" || key === "tools") image.classList.add("commander-figure");

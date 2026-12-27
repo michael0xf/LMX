@@ -46,16 +46,28 @@ mkdir -p "$out/lmx" "$out/apps"
 cd "$root"
 # Both services receive exactly the same files. GitHub release assets have
 # flat names. Offline paths keep the three groups in separate directories.
+# The site publishes app ZIPs directly in html/downloads/VERSION.
+case ${LMX_SITE_APPS:-0} in
+    0) site_only=0 ;;
+    1) site_only=1; [ "$#" -gt 0 ] || fail 'Supply the application ZIPs.' ;;
+    *) fail 'Expected LMX_SITE_APPS=0 or 1.' ;;
+esac
 tag=lmx-$version
 primary=https://github.com/michael0xf/LMX/releases/download/$tag
 mirror=https://gitlab.com/michael0xf/lmx/-/releases/$tag/downloads
+if [ "$site_only" = 1 ]; then
+    primary=https://michael0xf.github.io/LMX/html/downloads/$version
+    mirror=https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/$version
+fi
 printf 'catalogue:\n    format: 1\n    serial: %s\n    date: "%s"\n' "$serial" "$day" >"$body"
 # Preserve external tools, their vendor URLs and hashes verbatim. No tool
 # is an implicit requirement of an LMX module or application.
-awk '/^    module:$/ {if (tool) printf "%s",row; row=""; tool=0}
+awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; tool=0}
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
+    site && /^        name: "toy"$/ {tool=1}
     END {if(tool) printf "%s",row}' "$here/modules.lmx" >>"$body"
+if [ "$site_only" = 0 ]; then
 cmake -S third_party/lmx_c99_compact/portable -B "$work/portable" \
     -DLMX_ARCHIVES_ONLY=ON -DLMX_NO_GRAPHICS=OFF -DLMX_NO_AUDIO=OFF
 packs=$work/portable/packages
@@ -69,6 +81,7 @@ awk -v p="$primary" -v m="$mirror" '
 dep() {
     awk -F '\t' -v name="$1" '$1==name {print name "@" $2; found=1} END {exit !found}' "$out/sizes.tsv"
 }
+fi
 # name version kind platform needs relative-archive entry license
 row() {
     asset=${6##*/}
@@ -127,6 +140,7 @@ source_zip() (
     cd "$root"
     rm -rf "$tree"
 )
+if [ "$site_only" = 0 ]; then
 # Explicit package dependencies are install-time names, never shell commands.
 # sljit.defines selects kernel build flags and is distinct from the C99 source.
 for dir in "$lib"/*; do
@@ -146,7 +160,11 @@ for dir in "$lib"/*; do
         sljit) name=lmx-sljit; entry=$dir/sljit.defines ;;
         wwm) needs="door@$version,$(dep cjson),$(dep dyad),$(dep llhttp)" ;;
     esac
-    source_zip "$name" "$entry" "$needs" "$dir/"
+    if [ "$name" = install ]; then
+        source_zip "$name" "$entry" "$needs" "$dir/" tools/lmx_dev/about.sh tools/lmx_dev/tool_main.c
+    else
+        source_zip "$name" "$entry" "$needs" "$dir/"
+    fi
 done
 source_zip mix "$net/program.lm2" "wwm@$version,crypto@$version" \
     docs/com.mtk.map/http/app/ docs/com.mtk.map/http/shared/ docs/com.mtk.map/http/address.lm2 \
@@ -156,11 +174,12 @@ source_zip commander-src "$cmd/native/window.lm2" \
     "$cmd/" "$net/kit/" ":(exclude)$cmd/native/gui/" ":(exclude)$cmd/native/player/"
 source_zip commander-window-src "$cmd/native/gui/device.lm2" "commander-src@$version,$(dep miniaudio)" "$cmd/native/gui/"
 source_zip player-src "$cmd/native/player/player.lm2" "$(dep miniaudio),$(dep decnumber)" \
-    "$cmd/native/player/" "$cmd/playlist.lm2" "$cmd/native/console.lm2" "$cmd/native/tools_ui.lm2" \
+    tools/lmx_dev/about.sh "$cmd/native/player/" "$cmd/playlist.lm2" "$cmd/native/console.lm2" "$cmd/native/tools_ui.lm2" \
     "$cmd/native/audio/" ":(glob)$cmd/native/*.h" "$cmd/native/build_options.sh" "$cmd/native/win/" "$cmd/native/mac/"
 source_zip mcp-server "$net/mcp/program.lm2" "mix@$version,mcp@$version,db@$version" "$net/mcp/"
 source_zip runtime-server docs/runtime_server/native/program.lm2 "commander-src@$version,mcp@$version" \
     docs/runtime_server/native/ docs/runtime_server/src/text_api.lmx
+fi
 # Binaries are opt-in inputs. Do not claim that a particular OS or a
 # version is available just because the source for it is present.
 for file do

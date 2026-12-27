@@ -129,7 +129,7 @@ static int sc_stop(int slot,int cancel) {
     pid_t pid=sc_procs[slot].pid,done;
     if (!pid) return cancel;
     do {
-        if (cancel || sc_tick()-start>15000) kill(pid,SIGKILL);
+        if (cancel || sc_tick()-start>SC_WAIT_MS) kill(pid,SIGKILL);
         done=waitpid(pid,&status,WNOHANG);
         if (done<0 && errno==EINTR) done=0;
         if (!done) poll(NULL,0,10);

@@ -15,6 +15,10 @@ kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
+if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
+    musl_notice=${MUSL_COPYRIGHT:-"$root/docs/com.mtk.map/http/network/kit/portability/musl-COPYRIGHT.txt"}
+    cp "$musl_notice" "$dest/musl.txt"
+fi
 cd "$root/third_party/lmx_c99_compact/vendor"
 for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib; do
     cp "$name/LICENSE" "$dest/$name.txt"

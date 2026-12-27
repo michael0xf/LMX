@@ -32,6 +32,11 @@ KitFailures:
             graph :@char "../Kit with spaces/terminal/lmx_commander.lmx"
             if: c.rename(client "../removed") != 0 || output\mentions("client/lmx") = 0 || c.rename("../removed" client) != 0
                 return: 1
+            if: c.getenv("CHECK_WINDOW") != 0
+                gui :@char "../Kit with spaces/window/lmx_commander"
+                if: c.rename(gui "../removed") != 0 || output\mentions("window/lmx_commander") = 0 || c.rename("../removed" gui) != 0
+                    return: 1
+                c.puts("PASS missing graphical Commander diagnosed before start")
             if: c.getenv("CHECK_ATOMIC") != 0
                 # Stand in for an unavailable runtime only in this private test.
                 # No writes to /usr or the supplied installation.

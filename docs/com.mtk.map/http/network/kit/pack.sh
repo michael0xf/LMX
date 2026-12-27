@@ -28,13 +28,6 @@ application "$src/pair" mix-pair pair
 application "$src/net/tree/product" lmx tree
 application "$src/net/client" lmx client
 application "$src/terminal" lmx_commander terminal
-if [ -n "${LMX_KIT_VERSION:-}" ]; then
-    application "$src/check" lmx check
-    sh "$here/finish.sh" "$tmp" "$src/net/client"
-    mv "$tmp"/* "$out/"
-    echo "Ready: $out/mix$suffix"
-    exit 0
-fi
 if [ "${LMX_NO_GRAPHICS:-0}" != 1 ] && [ -d "$src/window" ]; then
     if [ "${LMX_NO_AUDIO:-0}" = 1 ] && ! window_without_audio "$src/window"; then
         echo 'Rebuild the window with noaudio before repacking it.' >&2
@@ -42,6 +35,13 @@ if [ "${LMX_NO_GRAPHICS:-0}" != 1 ] && [ -d "$src/window" ]; then
     fi
     application "$src/window" lmx_commander window
     sh "$here/runtime.sh" "$src/window" "$tmp/window"
+fi
+if [ -n "${LMX_KIT_VERSION:-}" ]; then
+    application "$src/check" lmx check
+    sh "$here/finish.sh" "$tmp" "$src/net/client"
+    mv "$tmp"/* "$out/"
+    echo "Ready: $out/mix$suffix"
+    exit 0
 fi
 sh "$here/licenses.sh" "$tmp" "$TARGET"
 # Keep end-user links valid in an extracted, offline kit. Test instructions

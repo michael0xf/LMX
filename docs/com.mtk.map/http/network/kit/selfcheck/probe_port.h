@@ -3,6 +3,18 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+/* Both a first line and a normal exit can require a complete kernel
+   startup. In particular, mix init starts two processes sequentially. */
+#if defined(__aarch64__) || defined(_M_ARM64)
+#define SC_WAIT_MS 120000u
+#else
+#define SC_WAIT_MS 60000u
+#endif
+#ifdef SC_NO_AUDIO
+#define SC_PLAYER_HINT "Audio playback requires"
+#else
+#define SC_PLAYER_HINT "Install player:"
+#endif
 #ifdef _WIN32
 #define SC_PLAIN 0
 #include "probe_win.h"
@@ -22,7 +34,7 @@ static int sc_start(int slot,int tty,const char *rel,const char *home,
 }
 static char *sc_expect(int slot,const char *needle,int line) {
     unsigned start=sc_tick();
-    while (sc_tick()-start<30000u) {
+    while (sc_tick()-start<SC_WAIT_MS) {
         char *hit=strstr(sc_data[slot],needle);
         if (hit && (!line || strchr(hit,'\n'))) return hit;
         int remaining=(int)(sizeof sc_data[slot]-1-sc_used[slot]);

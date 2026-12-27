@@ -15,7 +15,8 @@ sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" 'KitFailures.start\ru
 cp -R "$kit" "$work/Kit with spaces"
 mkdir "$work/empty"
 cd "$work/empty"
-unset CHECK_ATOMIC
+unset CHECK_ATOMIC CHECK_WINDOW
+if [ -d "$kit/window" ]; then export CHECK_WINDOW=1; fi
 if [ "$(uname -s)" = Linux ]; then
     needed=$(readelf -Wd "$kit/client/lmx")
     case "$needed" in *"[libatomic.so.1]"*) export CHECK_ATOMIC=1 ;; esac

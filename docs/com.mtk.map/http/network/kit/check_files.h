@@ -50,14 +50,23 @@ static void verify_files(const char *dir) {
     dlclose(atomic);
 #endif
 }
-static int run_local(const char *app,int checking) {
+static int run_local(const char *app,const char *action) {
     char path[CAP];
-    if (checking) {
+    if (action && !strcmp(action,"check")) {
         verify_files(app);
         set("LMX_CHECK_KIT",app);
+#ifdef KIT_WINDOW
+        set("LMX_CHECK_WINDOW","1");
+#else
+        set("LMX_CHECK_WINDOW",NULL);
+#endif
         join(path,app,"check" SEP "lmx" EXE);
         puts("OK: program files, graphs and libraries");
         fflush(stdout);
+#ifdef KIT_WINDOW
+    } else if (!action || !strcmp(action,"window")) {
+        join(path,app,"window" SEP "lmx_commander" EXE);
+#endif
     } else {
         join(path,app,"terminal" SEP "lmx_commander" EXE);
     }

@@ -155,7 +155,7 @@ static int sc_stop(int slot,int cancel) {
     if (!nc_processes[slot].process) return cancel;
     if (!cancel) {
         char discard[4096];
-        while (sc_tick()-start<15000) {
+        while (sc_tick()-start<SC_WAIT_MS) {
             nc_win_read(slot,discard,sizeof discard);
             int status=nc_win_wait(slot,0);
             if (status>=0) return status==0;

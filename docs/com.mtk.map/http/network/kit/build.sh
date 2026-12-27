@@ -40,7 +40,6 @@ if [ "$#" = 3 ]; then
     NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
 fi
 if [ -n "${LMX_KIT_VERSION:-}" ]; then
-    [ "$#" = 2 ] || { echo 'Release kits use the terminal edition.' >&2; exit 2; }
     sh "$here/selfcheck/build.sh" "$tool" "$work/check"
 fi
 sh "$here/pack.sh" -- "$2" "$work"

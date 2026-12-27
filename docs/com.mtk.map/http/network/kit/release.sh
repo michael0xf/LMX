@@ -26,6 +26,8 @@ export COPYFILE_DISABLE=1
 umask 022
 cd "$root"
 case "$(uname -s):$(uname -m)" in
+    Linux:aarch64)
+        targets=arm64; hostcc=${HOSTCC:-${CC:-cc}}; ARM64_CC=${ARM64_CC:-musl-gcc} ;;
     Linux:x86_64)
         targets="linux win"; MUSL_CC=${MUSL_CC:-musl-gcc}; hostcc=${HOSTCC:-${CC:-tcc}}
         if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
@@ -34,16 +36,36 @@ case "$(uname -s):$(uname -m)" in
     Darwin:arm64|Darwin:x86_64)
         export MACOSX_DEPLOYMENT_TARGET=11.0
         targets=mac; hostcc=${HOSTCC:-${CC:-clang}} ;;
-    *) echo 'Build on x86-64 Linux or macOS.' >&2; exit 2 ;;
+    *) echo 'Build on x86-64 or ARM64 Linux or macOS.' >&2; exit 2 ;;
 esac
 if [ -n "${RELEASE_TARGET:-}" ]; then
     case "$targets:$RELEASE_TARGET" in
-        "linux win:linux"|"linux win:win"|"linux win:static"|mac:mac) targets=$RELEASE_TARGET ;;
+        "linux win:linux"|"linux win:win"|"linux win:static"|"linux win:arm64"|arm64:arm64|mac:mac) targets=$RELEASE_TARGET ;;
         *) echo 'Unavailable target on this host.' >&2; exit 2 ;;
     esac
 fi
+case ${LMX_KIT_WINDOW:-0} in
+    0) ;;
+    1)
+        if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then
+            LMX_KIT_WINDOW=0
+        else
+            case $targets in
+                linux|mac) ;;
+                win) [ -n "${SDL_RUNTIME:-}" ] || { echo 'Set SDL_RUNTIME to the Windows runtime.' >&2; exit 2; } ;;
+                *) echo 'Select one desktop RELEASE_TARGET for LMX_KIT_WINDOW=1.' >&2; exit 2 ;;
+            esac
+        fi ;;
+    *) echo 'LMX_KIT_WINDOW must be 0 or 1.' >&2; exit 2 ;;
+esac
+if [ "$targets" = arm64 ]; then
+    ARM64_CC=${ARM64_CC:-aarch64-linux-musl-gcc}
+    command -v "$ARM64_CC" >/dev/null || { echo 'Set ARM64_CC to an ARM64 Linux musl compiler.' >&2; exit 2; }
+    [ "${LMX_DB_CLIENTS:-0}" = 0 ] || { echo 'The ARM64 musl kit includes SQLite only.' >&2; exit 2; }
+    export LMX_DB_CLIENTS=0
+fi
 case " $targets " in
-    *" linux "*|*" static "*) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
+    *" linux "*|*" static "*|*" arm64 "*) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
 esac
 if [ "$targets" = static ]; then
     command -v "$MUSL_CC" >/dev/null || { echo 'Install musl-gcc or set MUSL_CC.' >&2; exit 2; }
@@ -69,7 +91,9 @@ mkdir "$stage/out"
 sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do
     platform=$target
+    policy=$target
     case "$target" in
+        arm64) system=linux-arm64; cc=$ARM64_CC; suffix=; platform=linux; policy=static ;;
         static) system=linux-musl-x86_64; cc=$MUSL_CC; suffix=; platform=linux ;;
         linux) system=linux-x86_64; cc=$hostcc; suffix= ;;
         win) system=windows-x64; cc=${WINDOWS_CC:-x86_64-win32-tcc}; suffix=.exe ;;
@@ -78,10 +102,12 @@ for target in $targets; do
     unset LMX_KIT_NO_ATOMIC
     if [ "$platform" = linux ]; then
         set --
-        if [ "$target" = static ]; then set -- -static; fi
-        if "$cc" "$@" -std=c99 "$here/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
+        if [ "$policy" = static ]; then set -- -static; fi
+        probe=atomics
+        if [ "$target" = arm64 ]; then probe=arm64; fi
+        if "$cc" "$@" -std=c99 "$here/portability/$probe.c" -o "$stage/link" 2>"$stage/link.log"; then
             export LMX_KIT_NO_ATOMIC=1
-        elif [ "$target" = static ]; then
+        elif [ "$policy" = static ]; then
             cat "$stage/link.log" >&2
             echo "The static compiler must provide the atomic operations." >&2
             exit 2
@@ -89,19 +115,42 @@ for target in $targets; do
             echo "Using libatomic for $cc" >&2
         fi
     fi
-    name="LMX-Commander-$LMX_KIT_VERSION-$system.zip"
+    edition=LMX-Commander
+    if [ "${LMX_KIT_WINDOW:-0}" = 1 ]; then edition=LMX-Commander-Window; fi
+    name="$edition-$LMX_KIT_VERSION-$system.zip"
     echo "Building $name"
     mkdir "$stage/$target"
     dir=$stage/$target/LMX-Commander
-    LMX_KIT_CC="$cc" LMX_KIT_TARGET="$target" TARGET="$platform" CC="$here/release-cc.sh" \
-        sh "$here/build.sh" "$tool" "$dir"
-    sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$target" "$dir"
+    set -- "$tool" "$dir"
+    if [ "${LMX_KIT_WINDOW:-0}" = 1 ]; then
+        if [ "$target" = win ]; then
+            set -- "$@" "$SDL_RUNTIME"
+        else
+            TOOL="$tool" CC="$hostcc" sh "$here/window.sh" --runtime "$stage/runtime"
+            set -- "$@" "$stage/runtime"
+        fi
+    fi
+    LMX_KIT_CC="$cc" LMX_KIT_TARGET="$policy" TARGET="$platform" CC="$here/release-cc.sh" \
+        sh "$here/build.sh" -- "$@"
+    sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$policy" "$dir"
     (
         cd "$stage/$target"
         find LMX-Commander -type d -exec chmod 755 {} +
         find LMX-Commander -type f -exec chmod 644 {} +
         set -- "$dir/mix$suffix" "$dir/terminal/lmx_commander$suffix" "$dir/tree/lmx$suffix" \
             "$dir/client/lmx$suffix" "$dir/pair/mix-pair$suffix" "$dir/check/lmx$suffix"
+        if [ "$target" = arm64 ]; then
+            for file do
+                readelf -h "$file" | grep -Eq 'Machine:[[:space:]]+AArch64$' ||
+                    { echo "Expected AArch64 ELF: $file" >&2; exit 2; }
+            done
+        fi
+        if [ -d "$dir/window" ]; then
+            set -- "$@" "$dir/window/lmx_commander$suffix"
+            if [ "$target" = linux ]; then
+                set -- "$@" "$dir/window/libSDL3.so.0" "$dir/window/libncfont.so" "$dir/window/libnc_image.so"
+            fi
+        fi
         chmod 755 "$@"
         if [ "$target" = linux ]; then sh "$here/glibc.sh" "$@"; fi
         find LMX-Commander -exec touch -t 200001010000.00 {} +

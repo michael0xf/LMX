@@ -1,5 +1,5 @@
 #!/bin/sh
-# Complete the terminal distribution. KIT is an isolated staging directory.
+# Complete the terminal or desktop distribution. KIT is an isolated staging directory.
 set -eu
 [ "$#" = 2 ] || exit 2
 kit=$1
@@ -31,7 +31,12 @@ trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT TERM HUP
 (
     cd "$kit"
-    find check pair client terminal tree -type f >"$tmp/files"
+    set -- check pair client terminal tree
+    if [ -d window ]; then
+        set -- "$@" window
+        echo '#define KIT_WINDOW 1'
+    fi
+    find "$@" -type f >"$tmp/files"
     LC_ALL=C sort "$tmp/files" >"$tmp/ordered"
     printf '#define KIT_VERSION "%s"\n' "$LMX_KIT_VERSION"
     echo 'static const struct kit_file kit_files[] = {'

@@ -327,7 +327,10 @@ static int usage(void) {
 #endif
           "    mix init                      mix documents IP [PORT]\n"
           "    mix host-panel IP [PORT]       mix panel IP [PORT]\n"
-#ifndef LMX_DISTRIBUTION
+#ifdef KIT_WINDOW
+          "    mix window                    mix terminal\n"
+#endif
+#if !defined(LMX_DISTRIBUTION) || defined(KIT_WINDOW)
           "    mix host-window IP [PORT]      mix window IP [PORT]\n"
 #endif
           "    mix offer-agent IP [PAIR_PORT] mix join-agent IP [PAIR_PORT]\n"
@@ -346,18 +349,24 @@ static int run(int argc,char **argv) {
         return launch(argv);
     }
 #ifdef LMX_DISTRIBUTION
-    if (argc==1 || (argc==2 && !strcmp(argv[1],"check"))) {
+    if (argc==1 || (argc==2 && !strcmp(argv[1],"check"))
+#ifdef KIT_WINDOW
+        || (argc==2 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"terminal")))
+#endif
+    ) {
         char app[CAP];
         location(app);
-        return run_local(app,argc==2);
+        return run_local(app,argc==1?NULL:argv[1]);
     }
     if (argc==2 && !strcmp(argv[1],"--version")) {
         puts("LMX Commander " KIT_VERSION);
         return 0;
     }
     if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
+#ifndef KIT_WINDOW
     if (argc>1 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"host-window")))
         stop("Terminal edition. Use panel or host-panel.");
+#endif
 #else
     if (argc==2 && !strcmp(argv[1],"check"))
         stop("This build has no check directory. Use the release kit to run mix check.");

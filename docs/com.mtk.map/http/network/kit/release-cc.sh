@@ -18,5 +18,12 @@ if [ "$(pwd -P)" = "$root" ]; then
     done
 fi
 if [ "$LMX_KIT_TARGET" = linux ]; then set -- -include "$here/linux-c99.h" "$@"; fi
-if [ "$LMX_KIT_TARGET" = static ]; then set -- -static "$@"; fi
+if [ "$LMX_KIT_TARGET" = static ]; then
+    # Built-in runtime objects can carry source and SDK paths even with -g0.
+    # Strip the final ELF during the link, before hashing its bytes.
+    for arg do
+        if [ "$arg" = -c ]; then exec "$LMX_KIT_CC" -static "$@"; fi
+    done
+    set -- -static -s "$@"
+fi
 exec "$LMX_KIT_CC" "$@"

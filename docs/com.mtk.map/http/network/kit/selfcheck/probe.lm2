@@ -35,7 +35,7 @@ KitProbe:
             terminal\plain()
             if: c.SC_PLAIN
                 guard\verify((c.sc_send(3 "\033y") && c.sc_expect(3 "MP3" 0) != 0) "opening the tools menu")
-                guard\verify((c.sc_send(3 "\033[B\033[B\r") && c.sc_expect(3 "Audio playback requires" 0) != 0) "reporting unavailable playback")
+                guard\verify((c.sc_send(3 "\033[B\033[B\r") && c.sc_expect(3 c.SC_PLAYER_HINT 0) != 0) "reporting unavailable playback")
                 terminal\plain()
             guard\verify(c.sc_stop(3 1) "closing Commander")
     pair:
@@ -92,6 +92,10 @@ KitProbe:
             guard\verify(c.sc_prepare() "creating a private check directory")
             guard\verify(c.sc_start(6 0 "mix" "Install" "install" "--help" 0 0) "starting the module loader")
             guard\verify((c.sc_expect(6 "mix install list" 0) != 0 && c.sc_stop(6 0)) "reading the module loader's help")
+            if: c.getenv("LMX_CHECK_WINDOW") != 0
+                guard\verify(c.sc_start(6 0 "window/lmx_commander" "Window" "install" "--help" 0 0) "starting the graphical Commander")
+                guard\verify((c.sc_expect(6 "mix install list" 0) != 0 && c.sc_stop(6 0)) "loading the graphical runtime without a display")
+                c.puts("OK: graphical Commander and its runtime libraries")
             script :@char "c.puts(\"LMX script executed\")\n"
             guard\verify(check.file\write("hello.lmx" script c.strlen(script)) "writing a local LMX script")
             guard\verify(c.sc_start(6 0 "mix" "Script" "--run" "hello.lmx" 0 0) "running a script with the bundled Commander")

@@ -64,8 +64,79 @@ HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "
 HOSTCC=cc LMX_DB_CLIENTS=0 LMX_VERSION=226-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
 ```
 
+### Linux ARM64
+
+На Linux x86-64 задайте в `ARM64_CC` путь к компилятору для little-endian AArch64
+с musl. На самой ARM64 по умолчанию выбирается `musl-gcc`. `HOSTCC` собирает
+локальную проверку, `ARM64_CC` — программы для целевой системы. Если компилятор
+требует нескольких слов, укажите путь к обёртке, передающей все аргументы.
+
+```sh
+K=docs/com.mtk.map/http/network/kit
+HOSTCC=cc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=226 \
+    sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
+```
+
+Подходит, например, обёртка над `zig cc` с такой командой в файле.
+
+```sh
+#!/bin/sh
+exec zig cc -target aarch64-linux-musl -O1 -g0 "$@"
+```
+
+Для статических архивов ARM64 и x86-64 сборщик копирует в `licenses/musl.txt`
+[уведомления musl](portability/musl-COPYRIGHT.txt) из [исходников в Zig 0.14.1](https://github.com/ziglang/zig/blob/0.14.1/lib/libc/musl/COPYRIGHT).
+Если в вашем SDK файл отличается, укажите его путь в `MUSL_COPYRIGHT`.
+
+В ZIP `LMX-Commander-226-linux-arm64.zip` входят шесть статических программ
+и SQLite. Клиенты серверных БД в эту сборку не входят. До сборки проверяется
+[целевая архитектура](portability/arm64.c), после неё — заголовки всех шести ELF
+и отсутствие внешних импортов. Для списка модулей это `linux-arm64-musl`.
+Распакуйте ZIP на ARM64 и выполните `./mix check`. Для проверки на другой
+архитектуре Linux служит [самопроверка через QEMU](selfcheck/arm64.sh).
+
+```sh
+QEMU_AARCH64=qemu-aarch64 sh "$K/selfcheck/arm64.sh" "$KIT"
+```
+
+Здесь `KIT` указывает на распакованный каталог `LMX-Commander`. Если ядро
+не умеет передавать дочерние процессы эмулятору через binfmt, программа
+сначала сверяет файлы комплекта обычной командой `mix check`. После сообщения
+о невозможности запустить дочерний процесс сценарий вызывает ту же проверку
+LMX через QEMU. Для дочерних программ он подставляет пути к эмулятору во
+временной папке. Распакованный комплект остаётся без изменений.
+
+### Оконный выпуск
+
+Для окна задайте `LMX_KIT_WINDOW=1` и одну цель из `linux`, `mac`, `win`.
+На Linux и Mac сборщик [готовит библиотеки окна](window.sh) или берёт
+готовый комплект из `SDL_RUNTIME`. Для кросс-сборки Windows укажите в
+`SDL_RUNTIME` папку с `SDL3.dll`, `ncfont.dll`, `nc_image.dll` для x64.
+[Требования к окну и шрифтам](WINDOW.md) относятся только к этому варианту.
+
+```sh
+K=docs/com.mtk.map/http/network/kit
+HOSTCC=cc LMX_KIT_WINDOW=1 RELEASE_TARGET=linux LMX_VERSION=226 LMX_DB_CLIENTS=0 \
+    sh "$K/release.sh" "$TOOL" "$PWD/window-out"
+```
+
+Имя архива — `LMX-Commander-Window-226-linux-x86_64.zip`. Внутри есть и
+терминальная версия. `./mix` и `./mix window` открывают локальное окно,
+`./mix terminal` — терминал. Для работы вдвоём служат `./mix host-window IP`
+и `./mix window IP`. Проверка `./mix check` сверяет SHA-256 программы окна,
+её графа и трёх библиотек. Она запускает встроенный загрузчик оконного
+Commander без открытия окна. Проверку вывода на рабочий стол выполняют
+отдельно, например в Linux командой
+`sh "$K/check_window.sh" "$TOOL" "$KIT/window" --open`.
+
+Ключ `noaudio` убирает воспроизведение звука. Ключ `nographics` имеет
+приоритет над `LMX_KIT_WINDOW` и исключает всю папку `window` вместе с её
+библиотеками, в этом случае имя архива снова начинается с `LMX-Commander-226-`.
+
+### Что проверяет сборщик
+
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
-в режиме C99 и проверяет импорты всех шести программ. В терминальном архиве
+в режиме C99 и проверяет импорты всех шести программ терминального комплекта. В терминальном архиве
 нет SDL3, проигрывателя и библиотек шрифтов. При `TERM=dumb` в Unix
 Commander выводит панели построчно, без цвета и перемещения курсора.
 
@@ -115,7 +186,8 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 Отдельная проверка для разработчика
 `sh docs/com.mtk.map/http/network/kit/selfcheck/negative.sh "$TOOL" "$KIT"`
 на Unix убирает клиент и портит граф в частной копии распакованного
-комплекта `KIT`. Если программа зависит от libatomic, в Linux проверяется
+комплекта `KIT`. В оконном варианте она проверяет и отсутствие исполняемого
+файла окна. Если программа зависит от libatomic, в Linux проверяется
 и отказ при недоступной библиотеке. Во всех случаях проверяются код 2 и имя файла.
 
 Команда `mix install` передаёт запрос [загрузчику модулей](../../../../../lmx-dev/libraries/install/)

@@ -6,7 +6,7 @@ root=$(cd "$here/../../../../.." && pwd -P)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT TERM HUP
-unset LMX_OPENSSL_NOTICE LMX_ZSTD_NOTICE
+unset LMX_OPENSSL_NOTICE LMX_ZSTD_NOTICE LMX_KIT_TARGET MUSL_COPYRIGHT
 mkdir -p "$tmp/old/terminal" "$tmp/new/terminal" "$tmp/mac/window" "$tmp/bad/terminal"
 printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 
@@ -14,6 +14,10 @@ printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
 LMX_DB_CLIENTS=1 sh "$here/licenses.sh" "$tmp/old" linux
 test ! -e "$tmp/old/licenses/DB-NOTICES.txt"
+test ! -e "$tmp/old/licenses/musl.txt"
+mkdir "$tmp/static"
+LMX_KIT_TARGET=static sh "$here/licenses.sh" "$tmp/static" linux
+cmp "$here/portability/musl-COPYRIGHT.txt" "$tmp/static/licenses/musl.txt"
 grep -Fq '"Trilogy ' "$root/lmx-dev/libraries/db/clients/clients.c"
 grep -Fq 'c-ares SRV/TXT lookup' "$root/third_party/lmx_c99_compact/extensions/databases/cmake/mongoc_cares.h"
 printf '\000Trilogy sample\000c-ares SRV/TXT lookup\000' > "$tmp/new/terminal/lmx_commander"

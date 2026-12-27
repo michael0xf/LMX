@@ -1,6 +1,6 @@
-# LMX Commander for the terminal
+# LMX Commander in a terminal or window
 
-Open two folders side by side, copy a file or invite someone to work on a document with you. All you need to start is a terminal. No compiler, Python, Node.js or browser is required.
+Open two folders side by side, copy a file or invite someone to work on a document with you. Commander runs LMX files without an external compiler, Python, Node.js or a browser. You can install a C compiler or Python separately for your own projects.
 
 ## Download and start
 
@@ -11,11 +11,14 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 | System | Filename ending | Check | Start |
 | --- | --- | --- | --- |
 | Linux, 64-bit Intel or AMD | `linux-x86_64.zip` | `./mix check` | `./mix` |
+| Linux ARM64 | `linux-arm64.zip` | `./mix check` | `./mix` |
 | Windows x64, PowerShell | `windows-x64.zip` | `.\mix.exe check` | `.\mix.exe` |
 | Mac with Apple silicon | `macos-arm64.zip` | `./mix check` | `./mix` |
 | Mac with an Intel processor | `macos-x86_64.zip` | `./mix check` | `./mix` |
 
-Use `linux-x86_64.zip` with glibc 2.35 or later. For systems without glibc, choose `linux-musl-x86_64.zip`, which includes its own C runtime. On a basic terminal (`TERM=dumb`), Commander prints panels line by line. No graphical desktop, window fonts or sound card are required.
+**The terminal edition** works without a desktop, window fonts or a sound card. On a basic terminal (`TERM=dumb`), Commander prints panels line by line. On Intel or AMD Linux systems, `linux-x86_64.zip` requires glibc 2.35 or later. The terminal archives `linux-musl-x86_64.zip` and `linux-arm64.zip` include their own C runtime.
+
+**The window edition** comes in an archive named `LMX-Commander-Window-…`. It includes the terminal edition as well. Run `./mix` to open a window or `./mix terminal` to use the same panels in a terminal. On Windows, use `.\mix.exe` or `.\mix.exe terminal`. The self-check loads the graphical libraries without opening a window. To check the display, open the window on your desktop.
 
 **On a Mac** you need macOS 11.0 or later. The programs in the kit have no Apple Developer ID signature. If macOS cannot verify the developer on first launch, check the program name and the archive checksum against the release page. If you trust the source, go to System Settings → Privacy & Security and click [Open Anyway](https://support.apple.com/guide/mac-help/mh40616/mac) for that program. In [macOS 11 and 12](https://support.apple.com/guide/mac-help/mh40616/11.0/mac/11.0), look under System Preferences → Security & Privacy → General. Run `./mix check` again.
 

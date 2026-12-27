@@ -262,3 +262,6 @@ bare() share: a17ac11a8, 13/13 with the three others. All four 228 shares delive
 
 ## 27 December, 16:43
 Fifth share, piece for mac: apply_rowcall.py (calls.lm2: Calls\arena_formals_count_actuals_codes_to_int\placed, arena_type_answered_value_to_int\read; interpreter by_row and loaded call them). Building with the four others over j227c, interpreter_/array_/post_/letter rows (scratch g229gen.sh, /tmp/k3-coder-229). After green: share, send mac the hash. Then: places by name from DATA (filled 0/1/2), then the translator's call(code)/code() of a bare pointer (haiku writes rows in dev/k3-work/haiku/bare-pointer).
+
+## 27 December, 17:17
+8bcec1506: apply_post.py rewrites translate_answer (old refusal gone); apply_rowcall.py shared pieces, 284/284. Told opus and mac. Next: `filled` (places of a group by name from DATA: given actuals by name/position converted to the input's TYPE; a left-out computed input refused; `context:` refused; `required:` checked), then the translator's code()/call(code) of a bare pointer with haiku's programs (10d06e8d0, dev/k3-work/haiku/bare-pointer); check reach before/after.

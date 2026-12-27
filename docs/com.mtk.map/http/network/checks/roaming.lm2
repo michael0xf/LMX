@@ -1,0 +1,67 @@
+include: "<check_pty.h>"
+
+Roaming:
+    owner:
+        host :@char
+        port :int
+        return: int
+        start:
+            env :@c.cJSON c.cJSON_CreateObject()
+            if: MachineSession.path\add(env "LMX_TREE_JOURNAL_DATA" "data") = 0 || MachineSession.path\add(env "LMX_TREE_JOURNAL_KEYS" "journal") = 0 || MachineSession.path\add(env "LMX_TREE_CHANNEL" "root") = 0
+                return: 0
+            exe :@char c.getenv("CHECK_EXE")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "desk")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_ROLES" "ow---")
+            if: port = 0
+                c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "journal-init")
+                if: check.program\start(0 exe env) = 0 || check.child\finish(0) = 0
+                    return: 0
+                c.cJSON_DeleteItemFromObjectCaseSensitive(env "LMX_TREE_MODE")
+            else:
+                number :[16]char
+                c.snprintf(@number[0] 16U "%d" port)
+                c.cJSON_AddStringToObject(env "LMX_WWM_PORT" @number[0])
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_BIND" host)
+            ok :int check.program\start(0 exe env)
+            c.cJSON_Delete(env)
+            if: ok = 0
+                return: 0
+            return: check.child\port(0)
+    start:
+        return: int
+        addresses:
+            hints :c.CheckHost sys.c\zero(c.CheckHost)
+            hints\ai_socktype := c.SOCK_STREAM
+            head :@c.CheckHost 0
+            if: c.getaddrinfo("localhost" "0" @hints @head) != 0
+                return: 0
+            item :@c.CheckHost head
+            int: v4 := 0, v6 := 0
+            while: item != 0
+                v4 := v4 || item\ai_family = c.AF_INET
+                v6 := v6 || item\ai_family = c.AF_INET6
+                item := item\ai_next
+            c.freeaddrinfo(head)
+            return: v4 && v6
+        run:
+            if: start\addresses() = 0
+                c.fputs("localhost must resolve to both IPv4 and IPv6\n" c.stderr)
+                return: 0
+            if: c.mkdir("data" 448) != 0 || c.mkdir("journal" 448) != 0
+                return: 0
+            port :int owner\start("127.0.0.1" 0)
+            if: port <= 0 || Routes.panel\start(5 "alice" "localhost" port) = 0 || Routes.batch\run(2 60000) = 0 || check.child\kill(0) = 0
+                return: 0
+            until :uint64_t sys.platform\uint64_t\read() + 60000U
+            if: Routes.batch\run(1 60000) = 0
+                return: 0
+            c.puts("IPv4 owner offline, waiting one minute")
+            c.fflush(c.stdout)
+            now :uint64_t sys.platform\uint64_t\read()
+            while: now < until
+                c.poll(0 0U (cast: (int) (until - now)))
+                now := sys.platform\uint64_t\read()
+            # Same panel, cursor, operation id and bytes throughout.
+            return: Routes.batch\run(1 60000) && owner\start("::1" port) = port && Routes.batch\run(3 60000)

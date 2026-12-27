@@ -1,0 +1,73 @@
+# Local plaintext service must be explicit and confined to 127.0.0.1.
+RoutedTree:
+    refusal:
+        sample :int
+        return: int
+        check:
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "local")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" "xxxxxxxxxxxxxxxxxxxxxxxx")
+            if: sample > 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            if: sample > 0 && sample < 4
+                names :[]@char ["127.0.0.2" "::1" "localhost"]
+                c.cJSON_AddStringToObject(env "LMX_WWM_BIND" names[sample - 1])
+            if: sample = 4
+                c.cJSON_AddStringToObject(env "LMX_WWM_LINKS" "other=127.0.0.2:12345/xxxxxxxxxxxxxxxxxxxxxxxx")
+            ok :int check.refusal\silent(0 c.getenv("CHECK_EXE") env 2)
+            c.cJSON_Delete(env)
+            return: ok
+    mode:
+        dual :int
+        return: int
+        run:
+            i :int 0
+            while: i < 5
+                if: refusal\check(i) = 0
+                    c.fprintf(c.stderr "Expected local startup refusal %d\n" i)
+                    return: 0
+                i += 1
+            if: Routes.identities\prepare(0) = 0
+                return: 0
+            ip :@char "127.0.0.1"
+            desk :@char "127.0.0.2"
+            orders :@char "127.0.0.3"
+            stock :@char "127.0.0.4"
+            os :c.CheckUname sys.c\zero(c.CheckUname)
+            if: c.uname(@os) != 0
+                return: 0
+            if: c.strcmp(os\sysname "Linux") != 0
+                desk := ip
+                orders := ip
+                stock := ip
+            if: dual
+                ip := "::1"
+                desk := ip
+                orders := "127.0.0.1"
+            d :int Routes.node\start(1 "desk" desk "ofwwr" 0 0)
+            o :int Routes.node\start(2 "orders" orders "ofwwr" 0 0)
+            s :int Routes.node\start(3 "stock" stock "ofwwr" 0 0)
+            if: d <= 0 || o <= 0 || s <= 0
+                return: 0
+            if: dual
+                desk := "[::1]"
+                orders := "localhost"
+            links :[256]char
+            c.snprintf(@links[0] 256U "desk=%s:%d,orders=%s:%d,stock=%s:%d" desk d orders o stock s)
+            # The child agent needs the root's address before it starts.
+            port :int 0
+            reservation :int Loopback.bind\open(ip @port)
+            if: reservation < 0 || c.close(reservation) != 0 || port <= 0 || Routes.node\start(0 "root" ip "owwww" @links[0] port) != port
+                return: 0
+            users :[]@char ["root" "alice" "bob" "reader" "rogue"]
+            i := 0
+            while: i < 5
+                if: Routes.panel\start(4 + i users[i] ip port) = 0
+                    return: 0
+                i += 1
+            if: Routes.batch\run(30 60000) = 0
+                return: 0
+            # Misdirected peer in Alice's fixture. Verify the failed write
+            # and check the document again through an independent reader.
+            return: c.unlink("alice/to-desk.pub") = 0 && Routes.pin\set("alice" "to-desk" "stock") && Routes.batch\run(2 60000)

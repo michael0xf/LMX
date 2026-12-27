@@ -1,0 +1,7 @@
+["alice",{"id":"first","op":"open"},{"ok":true,"revision":0,"cells":[],"cursor":"c1","position":0,"bias":"right","owner":"desk"}]
+["alice",{"id":"edit","op":"edit","cursor":"c1","baseRevision":0,"cells":["one"],"remove":0},{"ok":true,"revision":1,"cells":["one"],"cursor":"c1","position":1,"bias":"right","owner":"desk"}]
+["alice",{"id":"edit","op":"edit","cursor":"c1","baseRevision":0,"cells":["one"],"remove":0},{"ok":false,"error":"outcomeUnknown","revision":0}]
+["alice",{"id":"edit","op":"edit","cursor":"c1","baseRevision":0,"cells":["one"],"remove":0},{"ok":false,"error":"outcomeUnknown","revision":0}]
+["alice",{"id":"edit","op":"edit","cursor":"c1","baseRevision":0,"cells":["one"],"remove":0},{"ok":true,"revision":1,"cells":["one"],"cursor":"c1","position":1,"bias":"right","owner":"desk"}]
+["alice",{"id":"edit","op":"edit","cursor":"c1","baseRevision":0,"cells":["two"],"remove":0},{"ok":false,"error":"idConflict","revision":0}]
+["alice",{"id":"view","op":"snapshot","cursor":"c1"},{"ok":true,"revision":1,"cells":["one"],"cursor":"c1","position":1,"bias":"right","owner":"desk","path":""}]

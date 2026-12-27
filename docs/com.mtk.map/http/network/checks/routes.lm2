@@ -1,0 +1,177 @@
+include: "<check_pty.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# The root on slot 0 also exposes its child agent. Slots 1..3 are owners,
+# 4..8 are user panels. Keys stay inside a fresh, private working tree.
+Routes:
+    import: @layout
+    State:
+        line :int 0
+    ---
+    pin:
+        who :@char
+        key :@char
+        peer :@char
+        return: int
+        set:
+            source :[64]char
+            target :[64]char
+            c.snprintf(@source[0] 64U "%s/public" peer)
+            c.snprintf(@target[0] 64U "%s/%s.pub" who key)
+            return: MachineSession.pin\copy(@source[0] @target[0])
+    identities:
+        slow :int
+        return: int
+        prepare:
+            users :[]@char ["root" "alice" "bob" "reader" "rogue"]
+            branches :[]@char ["desk" "orders" "stock"]
+            clients :int 5
+            owners :int 3
+            if: slow
+                clients := 3
+                owners := 2
+                branches[1] := "slow"
+            # MachineSession already exchanged the root and Alice pins.
+            i :int 2
+            while: i < clients
+                number :[8]char
+                c.snprintf(@number[0] 8U "%d" i + 1)
+                if: MachineSession.identity\make(users[i]) = 0 || pin\set(users[i] "1" "root") = 0 || pin\set("root" @number[0] users[i]) = 0
+                    return: 0
+                i += 1
+            i := 0
+            while: i < owners
+                name :@char branches[i]
+                to :[32]char
+                c.snprintf(@to[0] 32U "to-%s" name)
+                if: MachineSession.identity\make(name) = 0 || pin\set(name "1" name) = 0
+                    return: 0
+                j :int 0
+                while: j < clients
+                    if: pin\set(users[j] @to[0] name) = 0
+                        return: 0
+                    if: j < 4 && (slow = 0 || i = 0)
+                        slot :[8]char
+                        c.snprintf(@slot[0] 8U "%d" j + 2)
+                        if: pin\set(name @slot[0] users[j]) = 0
+                            return: 0
+                    j += 1
+                i += 1
+            return: 1
+    child:
+        slot :int
+        name :@char
+        exe :@char
+        env :@c.cJSON
+        return: int
+        start:
+            ok :int MachineSession.path\add(env "LMX_TREE_CHANNEL" name) && c.chdir(name) = 0
+            if: ok
+                ok := check.program\start(slot exe env)
+                ok := c.chdir("..") = 0 && ok
+            c.cJSON_Delete(env)
+            return: ok
+    panel:
+        slot :int
+        name :@char
+        host :@char
+        port :int
+        return: int
+        start:
+            number :[16]char
+            c.snprintf(@number[0] 16U "%d" port)
+            env :@c.cJSON c.cJSON_CreateObject()
+            mode :@char "panel"
+            if: slot = 4
+                mode := "admin"
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" mode)
+            if: host != 0
+                c.cJSON_AddStringToObject(env "LMX_TREE_IP" host)
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @number[0])
+            return: port > 0 && child\start(slot name c.getenv("CHECK_CLIENT") env)
+    node:
+        slot :int
+        name :@char
+        ip :@char
+        roles :@char
+        links :@char
+        port :int
+        return: int
+        start:
+            exe :@char c.getenv("CHECK_EXE")
+            if: slot = 2
+                exe := c.getenv("CHECK_ORDERS")
+            if: slot = 3
+                exe := c.getenv("CHECK_STOCK")
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" name)
+            c.cJSON_AddStringToObject(env "LMX_WWM_BIND" ip)
+            c.cJSON_AddStringToObject(env "LMX_TREE_ROLES" roles)
+            if: links != 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_LINKS" links)
+            if: port > 0
+                number :[16]char
+                c.snprintf(@number[0] 16U "%d" port)
+                c.cJSON_AddStringToObject(env "LMX_WWM_PORT" @number[0])
+                c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @number[0])
+                c.cJSON_AddStringToObject(env "LMX_TREE_IP" ip)
+                c.cJSON_AddStringToObject(env "LMX_TREE_AGENT" c.getenv("CHECK_CLIENT"))
+                if: MachineSession.path\add(env "LMX_TREE_AGENT_CHANNEL" "reader") = 0
+                    return: 0
+            if: child\start(slot name exe env) = 0
+                return: 0
+            return: check.child\port(slot)
+    # Each row specifies a complete request and response including failures.
+    batch:
+        count :int
+        ms :int
+        return: int
+        run:
+            names :[]@char ["root" "alice" "bob" "reader" "rogue" "agent"]
+            while: count > 0
+                State\line += 1
+                row :@c.cJSON CheckLocal.table\read("")
+                who :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+                request :@c.cJSON c.cJSON_GetArrayItem(row 1)
+                want :@c.cJSON c.cJSON_GetArrayItem(row 2)
+                if: who = 0 || c.cJSON_GetArraySize(row) != 3 || c.cJSON_IsObject(request) = 0
+                    return: 0
+                i :int 0
+                while: i < 6 && c.strcmp(who names[i]) != 0
+                    i += 1
+                if: i = 6
+                    return: 0
+                slot :int i + 4
+                if: i = 5
+                    slot := 0
+                reply :@c.cJSON check.dialog\json(slot request ms)
+                ok :int check.answer\same(who State\line want reply)
+                c.cJSON_Delete(reply)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    return: 0
+                count -= 1
+            return: 1
+    start:
+        return: int
+        run:
+            kind :@char c.getenv("CHECK_CASE")
+            if: kind = 0 || MachineSession.start\prepare() = 0 || c.chdir("identities") != 0
+                check.children\stop()
+                return: 1
+            good :int 0
+            if: c.strcmp(kind "roaming") = 0
+                good := Roaming.start\run()
+            if: c.strcmp(kind "slow") = 0
+                good := SlowBranch.start\run()
+            if: c.strcmp(kind "relay") = 0 || c.strcmp(kind "dual") = 0
+                good := RoutedTree.mode\run(c.strcmp(kind "dual") = 0)
+            check.children\stop()
+            if: good = 0 || c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin)
+                c.fprintf(c.stderr "Failed %s near line %d\n" kind State\line)
+                return: 1
+            c.printf("PASS %s (%d rows)\n" kind State\line)
+            return: 0

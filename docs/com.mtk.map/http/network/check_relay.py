@@ -1,22 +1,21 @@
-"""End-to-end H/A/Q/R through a root with relay-only keys at each destination."""
+"""Windows WWM and DPAPI. For POSIX use checks/routes.sh."""
 import argparse
 from contextlib import ExitStack
 from pathlib import Path
 import shutil
 import socket
 import subprocess as sp
-import sys
 from tempfile import TemporaryDirectory
 
 import json
-from check import Secure
 from test_keys import BRANCHES, USERS, WINDOWS, client_exe, line, make_keys, system_env
 
 
 def run(build, tmp, dual=False):
-    exe = build / ('tree/product/lmx.exe' if WINDOWS else 'tree/product/lmx')
+    if not WINDOWS:
+        raise SystemExit('For POSIX use checks/routes.sh TOOL TREE relay (or dual)')
+    exe = build / 'tree/product/lmx.exe'
     client = client_exe(exe)
-    service = build if WINDOWS else build / 'business'
     system = system_env()
     # Plain WWM must be explicit and confined to exactly 127.0.0.1.
     for settings in [{}, dict(LMX_WWM_LOCAL='1', LMX_WWM_BIND='127.0.0.2'),
@@ -32,19 +31,21 @@ def run(build, tmp, dual=False):
     with ExitStack() as stack:
         def start(path, who, **config):
             proc = sp.Popen([path], cwd=keys[who], env=dict(system, **config), stdin=sp.PIPE, stdout=sp.PIPE)
-            stack.callback(Secure.stop, proc)
+            stack.enter_context(proc)
+            stack.callback(proc.wait, timeout=10)
+            stack.callback(proc.kill)
             return proc
 
         def node(name, ip, roles, **options):
-            path = exe if name in ('desk', 'root') else service/name/('product/lmx.exe' if WINDOWS else 'product/lmx')
+            path = exe if name in ('desk', 'root') else build/name/'product/lmx.exe'
             proc = start(path, name, LMX_TREE_MODE='node', LMX_WWM_TREE='1',
                          LMX_TREE_CHANNEL=str(keys[name]), LMX_WWM_SERVICE=name,
                          LMX_TREE_ROLES=roles, LMX_WWM_BIND=ip, **options)
             return proc, int(line(proc))
 
         links = []
-        for number, name in enumerate(branches, 2):
-            ip = '127.0.0.' + str(number) if sys.platform.startswith('linux') else '127.0.0.1'
+        for name in branches:
+            ip = '127.0.0.1'
             if dual and name in ('desk', 'orders'):
                 ip = '::1' if name == 'desk' else '127.0.0.1'
             _, port = node(name, ip, 'ofwwr')
@@ -113,11 +114,8 @@ def run(build, tmp, dual=False):
             view = call('reader', 'view'+str(index), 'snapshot', path=str(index))
             assert len(view['cells']) == 1 and 'A4' in view['cells'][0]
         # A detached or misdirected neighbour must never fall back to a bearer.
-        if WINDOWS:
-            # Cross-slot DPAPI blobs must be refused locally.
-            shutil.copyfile(keys['alice']/'to-stock.pub', keys['alice']/'to-desk.pub')
-        else:
-            shutil.copyfile(keys['stock']/'public', keys['alice']/'to-desk.pub')
+        # Cross-slot DPAPI blobs must be refused locally.
+        shutil.copyfile(keys['alice']/'to-stock.pub', keys['alice']/'to-desk.pub')
         assert not call('alice', 'wrongOwner', 'edit', cursor=a, baseRevision=3,
                         remove=0, cells=['untrusted'], ok=False)['ok']
         assert call('reader', 'unchanged', 'snapshot', cursor=r)['cells'] == ['alpha', 'beta', 'gamma']

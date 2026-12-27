@@ -2,22 +2,44 @@ include: "<check_pty.h>"
 include: "<fcntl.h>"
 include: "<unistd.h>"
 
-# Real ephemeral port on IPv4 loopback. Keep the listener in the driver,
+# Real ephemeral port on loopback. Keep the listener in the driver,
 # including when the tested application spawns further processes.
 Loopback:
     listener:
         port :@int
         return: int
         open:
-            fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
-            if: fd < 0
-                return: -1
+            return: bind\open("127.0.0.1" port)
+    # Only accept loopback addresses. No interface wildcard or DNS lookup.
+    bind:
+        ip :@char
+        port :@int
+        return: int
+        open:
             local :c.CheckIPv4 sys.c\zero(c.CheckIPv4)
-            local\sin_family := c.AF_INET
+            ipv6 :c.CheckIPv6 sys.c\zero(c.CheckIPv6)
+            family :int c.AF_INET
             addr :@c.CheckAddress (cast: (@c.CheckAddress) @local)
             size :c.socklen_t sizeof(local)
-            if: c.inet_pton(c.AF_INET "127.0.0.1" @(local\sin_addr)) = 1 && c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) = 0 && c.bind(fd addr size) = 0 && c.listen(fd 4) = 0 && c.getsockname(fd addr @size) = 0
-                port[0] := c.ntohs(local\sin_port)
+            local\sin_family := c.AF_INET
+            if: c.strcmp(ip "::1") = 0
+                family := c.AF_INET6
+                addr := (cast: (@c.CheckAddress) @ipv6)
+                size := sizeof(ipv6)
+                ipv6\sin6_family := c.AF_INET6
+                if: c.inet_pton(family ip @(ipv6\sin6_addr)) != 1
+                    return: -1
+            else:
+                if: c.strncmp(ip "127." 4U) != 0 || c.inet_pton(family ip @(local\sin_addr)) != 1
+                    return: -1
+            fd :int c.socket(family c.SOCK_STREAM 0)
+            if: fd < 0
+                return: -1
+            if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) = 0 && c.bind(fd addr size) = 0 && c.listen(fd 4) = 0 && c.getsockname(fd addr @size) = 0
+                if: family = c.AF_INET6
+                    port[0] := c.ntohs(ipv6\sin6_port)
+                else:
+                    port[0] := c.ntohs(local\sin_port)
                 return: fd
             c.close(fd)
             return: -1

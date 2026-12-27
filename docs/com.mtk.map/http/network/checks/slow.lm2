@@ -1,0 +1,105 @@
+include: "<check_pty.h>"
+include: "<string.h>"
+
+# A local neighbour accepts a single encrypted hello and remains silent.
+# Start the latency measurement after the entire request, never on accept.
+SlowBranch:
+    hello:
+        fd :int
+        return: int
+        read:
+            data :[4097]char
+            body :@char 0
+            used :int 0
+            deadline :uint64_t sys.platform\uint64_t\read() + 5000U
+            while: used < 4096 && ProcessLive.endpoint\ready(fd 0 deadline)
+                n :int (cast: (int) c.read(fd (@data[0] + used) (cast: (size_t) (4096 - used))))
+                if: n <= 0
+                    return: 0
+                used += n
+                data[used] := 0
+                if: body = 0
+                    body := c.strstr(@data[0] "\r\n\r\n")
+                    if: body = 0
+                        continue
+                    size :@char c.strcasestr(@data[0] "\r\nContent-Length:")
+                    end :@char 0
+                    if: c.strncmp(@data[0] "POST /wwm HTTP/1.1\r\n" 20U) != 0 || size = 0 || size >= body || c.strtol((size + 17) @end 10) != 56 || c.strncmp(end "\r\n" 2U) != 0
+                        return: 0
+                    body := body + 4
+                if: (@data[0] + used) >= (body + 56)
+                    return: (@data[0] + used) = (body + 56) && body[0] = 'H' && c.strspn(body "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") = 56U
+            return: 0
+    # Poll the pending client and the accepted socket together to catch
+    # either an early error or a neighbour silently closed too soon.
+    wait:
+        fd :int
+        want :@c.cJSON
+        return: int
+        run:
+            begin :uint64_t sys.platform\uint64_t\read()
+            if: c.cJSON_IsNull(want)
+                byteRead :[1]char
+                return: check.child\kill(5) && Routes.batch\run(1 2000) && Loopback.socket\ready(fd 10000) = 1 && c.read(fd @byteRead[0] 1U) = 0
+            line :int Routes\State\line
+            if: Routes.batch\run(2 2000) = 0
+                return: 0
+            latency :int (cast: (int) (sys.platform\uint64_t\read() - begin))
+            output :int ProcessLive\Slots\output[5]
+            if: fd >= c.FD_SETSIZE || output < 0 || output >= c.FD_SETSIZE || latency >= 2000
+                return: 0
+            pending :c.fd_set sys.c\zero(c.fd_set)
+            c.FD_SET(output @pending)
+            c.FD_SET(fd @pending)
+            span :c.timespec sys.c\zero(c.timespec)
+            span\tv_sec := (3000 - latency) / 1000
+            span\tv_nsec := ((3000 - latency) % 1000) * 1000000
+            if: c.pselect(c.FD_SETSIZE @pending 0 0 @span 0) != 0
+                c.fprintf(c.stderr "Desk latency %d ms or early reply from the stalled branch\n" latency)
+                return: 0
+            answer :@char check.read\line(5 7000)
+            delay :int (cast: (int) (sys.platform\uint64_t\read() - begin))
+            if: answer = 0
+                return: 0
+            got :@c.cJSON c.cJSON_ParseWithOpts(answer 0 1)
+            ok :int check.answer\same("alice" line want got)
+            c.cJSON_Delete(got)
+            c.printf("Desk edit and read %d ms, stalled branch %d ms\n" latency delay)
+            return: ok && delay >= 3000 && delay < 10000
+    stall:
+        listener :int
+        return: int
+        once:
+            Routes\State\line += 1
+            row :@c.cJSON CheckLocal.table\read("")
+            who :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+            msg :@char c.cJSON_PrintUnformatted(c.cJSON_GetArrayItem(row 1))
+            sent :int who != 0 && c.strcmp(who "alice") = 0 && c.cJSON_GetArraySize(row) = 3 && check.send\line(5 msg)
+            c.cJSON_free(msg)
+            if: sent = 0 || Loopback.socket\ready(listener 10000) != 1
+                return: 0
+            fd :int c.accept(listener 0 0)
+            if: fd < 0
+                return: 0
+            ok :int hello\read(fd) && wait\run(fd c.cJSON_GetArrayItem(row 2))
+            c.close(fd)
+            c.cJSON_Delete(row)
+            return: ok
+    start:
+        return: int
+        run:
+            if: Routes.identities\prepare(1) = 0
+                return: 0
+            desk :int Routes.node\start(1 "desk" "127.0.0.2" "ofww-" 0 0)
+            slow :int 0
+            listener :int Loopback.bind\open("127.0.0.3" @slow)
+            if: listener < 0 || desk <= 0
+                return: 0
+            links :[256]char
+            c.snprintf(@links[0] 256U "desk=127.0.0.2:%d,slow=127.0.0.3:%d" desk slow)
+            port :int Routes.node\start(0 "root" "127.0.0.1" "oww--" @links[0] 0)
+            ok :int port > 0 && Routes.panel\start(4 "root" 0 port) && Routes.batch\run(2 30000)
+            ok := ok && Routes.panel\start(5 "alice" 0 port) && Routes.panel\start(6 "bob" 0 port) && Routes.batch\run(2 30000)
+            ok := ok && stall\once(listener) && stall\once(listener) && Routes.batch\run(1 2000)
+            c.close(listener)
+            return: ok

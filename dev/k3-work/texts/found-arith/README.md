@@ -7,3 +7,5 @@ For kernel 226, over `../copy-path`; `names.lm2`, `walk.lm2`. The rule is of `fa
 - The nearer one wins: in `x :long (item\n + 1) * k` with `k :int` it is `k` that states the TYPE.
 - The TYPE does not go through a comparison, a logical operation, a call or an index. Where nothing states one, the refusal at translation stands.
 - A found value that is the whole expression, or stands directly beside a typed operand, is read as before: by the table, or where it widens without loss.
+
+Proved over `../copy-path` on both: generations equal; the C of the kernel before each part is the same but for its signature line; cost 1.01 and 1.00 against `../aim-callable`; copy-path 57 rows of 57; found-arith 118 of 120, the two being changed expectations (`ACCEPTANCE-CHANGED.tsv` here, and `field_unwritten_called` in `../bare-value`). The interpreter gives the same for the seven programs that compiled code computes; for the two that compiled code fails by words (`found_wider_place`, `found_mixed`) it gives a value, 8 and 16.

@@ -1,0 +1,4 @@
+lifted_lazy	lifted_lazy.lm2	LiftedLazy\run	0	a failing call in a lazy side or in the condition of a loop: in its own branch, at the head of the body
+leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	0	the covered call in the condition of a loop is written now: the refusal of this row turns into its answer
+throws_while_lifted	throws_while_lifted.lm2	ThrowsWhileLifted\run	103	was refused_throws_while of refused_rows_f: a failing call in the condition of a loop
+throws_unsure_lifted	throws_unsure_lifted.lm2	ThrowsUnsureLifted\run	0	was refused_throws_unsure of refused_rows_f: a failing call on the right of || is not run when the left says so

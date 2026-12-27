@@ -1,0 +1,86 @@
+include: "<stddef.h>"
+
+# THE SECOND SLICE of lifting a call that can fail (opus, 27 December): the lazy sides of `&&`, `||`, `? :` and the condition of a `while`; `continue`
+# comes to the condition again, `redo` does not. 0 where all is so
+LiftedLazy:
+    return: int
+    Held:
+        k :int 1
+        seen :int 0
+    Calls:
+        return: int
+        f:
+            throws: Halt
+            LiftedLazy\Held\seen := LiftedLazy\Held\seen + 1
+            if: LiftedLazy\Held\k > 0
+                return: 2
+            throw: Halt()
+    run:
+        int: a := 3, x := 0, n := 0, m := 0, s := 0, caught := 0
+        ---
+            x := a > 5 && Calls\f() > 0
+            if: x != 0 || Held\seen != 0
+                return: 1
+            x := a > 0 && Calls\f() > 0
+            if: x != 1 || Held\seen != 1
+                return: 2
+            x := a > 0 || Calls\f() > 0
+            if: x != 1 || Held\seen != 1
+                return: 3
+            x := a > 5 || Calls\f() > 0
+            if: x != 1 || Held\seen != 2
+                return: 4
+            x := a > 5 ? Calls\f() : 7
+            if: x != 7 || Held\seen != 2
+                return: 5
+            x := 10 * (a > 0 ? Calls\f() + 1 : 0)
+            if: x != 30 || Held\seen != 3
+                return: 6
+            x := a > 0 && (Calls\f() > 0 || Calls\f() > 5)
+            if: x != 1 || Held\seen != 4
+                return: 7
+            x := a > 0 && Calls\f() > 0 && Calls\f() > 1
+            if: x != 1 || Held\seen != 6
+                return: 8
+            Held\seen := 0
+            while: n + Calls\f() < 7
+                n := n + 1
+                if: n = 2
+                    continue
+                m := m + 1
+            if: n != 5 || m != 4 || Held\seen != 6
+                return: 9
+            Held\seen := 0
+            n := 0
+            while: n + Calls\f() < 7
+                n := n + 1
+                if: n = 2 && s = 0
+                    s := 1
+                    redo
+            if: n != 5 || Held\seen != 5
+                return: 10
+            n := 0
+            while: n + Calls\f() < 7
+                n := n + 1
+                if: n = 3
+                    break
+            if: n != 3
+                return: 11
+            catch:
+                Halt:
+                    return: 12
+        ---
+        n := 0
+        ---
+            while: n + Calls\f() < 7
+                n := n + 1
+                if: n = 3
+                    Held\k := 0
+            catch:
+                Halt:
+                    caught := 1
+        ---
+        if: caught != 1 || n != 3
+            return: 13
+        return: 0
+end: LiftedLazy

@@ -1,0 +1,11 @@
+[
+  ["GET",  "/lmx/mix/%2Fcell", 405, "", "Content-Type: application/lmx\r\n", null, ["Allow: POST"]],
+  ["POST", "/lmx/mix/%2Fcell", 415, "", "Content-Type: text/plain\r\n", null, []],
+  ["POST", "/lmx/mix/%2Fcell", 413, "", "Content-Type: application/lmx\r\n", [16385,120], []],
+  ["POST", "/lmx/mix//cell", 404, "", "Content-Type: application/lmx\r\n", null, []],
+  ["POST", "/lmx/mix/%2Fcell?a", 400, "", "Content-Type: application/lmx\r\n", null, []],
+  ["POST", "/lmx/mix/%2Fcell", 400, "", "Content-Type: application/lmx\r\n", ["%2Fcell", "%2fcell"], []],
+  ["POST", "/lmx/mix/%2Fcell", 400, "", "Content-Type: application/lmx\r\n", ["003\\.017", "3..17"], []],
+  ["POST", "/lmx/mix/%2Fcell", 400, "", "Content-Type: application/lmx\r\n", ["    to:", "    id: \"again\"\n    to:"], []],
+  ["POST", "/lmx/mix/%2Fcell", 202, "", "Content-Type: application/lmx\r\n", null, []]
+]

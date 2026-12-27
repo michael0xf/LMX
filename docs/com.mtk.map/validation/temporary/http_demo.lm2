@@ -1,0 +1,182 @@
+# A separate owner process with a fixed, launcher-supplied return address.
+Demo:
+    owner:
+        address :@char
+        return: int
+        books:
+            # Two bindings. Keep the longest *canonical* covering prefix.
+            candidates :[]char "3 3.17"
+            more :@char @candidates[0]
+            best :int -1
+            winner :int 0
+            while: more != 0
+                prefix :@char c.strsep(@more " ")
+                cmd :[8210]char
+                c.snprintf(@cmd[0] 8210U "1 %s %s" prefix address)
+                if: check.send\line(0 @cmd[0]) = 0
+                    HostInput.problem\fail("Owner input")
+                pair :@char check.read\line(0 10000)
+                if: pair = 0
+                    HostInput.problem\fail("Owner output")
+                key :@char c.strsep(@pair " ")
+                path :@char c.strsep(@pair " ")
+                covers :@char c.strsep(@pair " ")
+                if: pair = 0 || c.strcmp(key prefix) || c.strcmp(path address)
+                    HostInput.problem\fail("Owner bindings")
+                n :int (cast: (int) c.strlen(key))
+                if: c.atoi(covers) && n > best
+                    best := n
+                    winner := c.strcmp(key "3.17") = 0
+            return: winner
+    service:
+        port :int
+        return: int
+        run:
+            local :int 0
+            listener :int Loopback.listener\open(@local)
+            if: listener < 0
+                return: 1
+            c.printf("%d\n" local)
+            c.fflush(c.stdout)
+            i :int 0
+            while: i < 9
+                if: DemoHttp.endpoint\receive(listener 0) = 0
+                    return: 1
+                i += 1
+                if: DemoHttp\Inbox\msg != 0
+                    break
+            c.close(listener)
+            raw :@char DemoHttp\Inbox\bytes
+            if: raw = 0 || check.file\write("inbox" raw c.strlen(raw)) = 0
+                return: 1
+            c.puts("queued")
+            c.fflush(c.stdout)
+            turn :[16]char
+            if: Loopback.socket\ready(0 12000) <= 0 || c.fgets(@turn[0] 16 c.stdin) = 0 || c.strcmp(@turn[0] "turn\n")
+                return: 1
+            msg :@c.cJSON DemoHttp\Inbox\msg
+            address :@char DemoReader.address\canonical(msg)
+            if: address = 0
+                return: 1
+            status :int DemoReader.admission\run(9 owner\books(address) c.strcmp(address "3.17.4.0.2") = 0 0 0 7)
+            result :[8500]char
+            if: status = 0
+                if: c.strcmp(address "3.17.4.0.2") != 0
+                    return: 1
+                c.snprintf(@result[0] 8500U "result:\n            path: \"%s\"\n            revision: \"7\"\n            text: \"Микс\"" address)
+            else:
+                why :@char "denied"
+                if: status = 2
+                    why := "missing"
+                c.snprintf(@result[0] 8500U "failure:\n            path: \"%s\"\n            reason: \"%s\"" address why)
+            response :[25100]char
+            c.snprintf(@response[0] 25100U "message:\n    id: \"out-42\"\n    to:\n        route: \"/reply\"\n    correlation: \"%s\"\n    expression:\n        %s\n" DemoReader.text\get(msg "id") @result[0])
+            row :@c.cJSON c.cJSON_Parse("[\"POST\",\"/lmx/reply\",202,\"\",\"Content-Type: application/lmx\\r\\n\",null,[]]")
+            c.cJSON_ReplaceItemInArray(row 5 c.cJSON_CreateString(@response[0]))
+            if: HttpAppProbe.exchange\run(port row) = 0
+                return: 1
+            c.puts("accepted")
+            c.fflush(c.stdout)
+            return: 0
+    requests:
+        port :int
+        raw :@char
+        return: int
+        verify:
+            rows :@c.cJSON HostInput.document\load("http_demo.json" 0)
+            if: c.cJSON_GetArraySize(rows) != 9
+                return: 0
+            row :@c.cJSON rows\child
+            i :int 0
+            while: row != 0
+                i += 1
+                body :@c.cJSON c.cJSON_GetArrayItem(row 5)
+                if: c.cJSON_IsNull(body)
+                    c.cJSON_ReplaceItemInArray(row 5 c.cJSON_CreateString(raw))
+                else:
+                    if: c.cJSON_IsString(body\child)
+                        value :@char HostRewrite.rule\apply(c.strdup(raw) body\child\valuestring body\child\next\valuestring)
+                        c.cJSON_ReplaceItemInArray(row 5 c.cJSON_CreateString(value))
+                        c.free(value)
+                if: HttpAppProbe.exchange\run(port row) = 0
+                    c.fprintf(c.stderr "Request %d: %s %s expected %d\n" i row\child\valuestring row\child\next\valuestring row\child\next\next\valueint)
+                    return: 0
+                row := row\next
+            c.cJSON_Delete(rows)
+            return: 1
+    event:
+        expected :@char
+        return: int
+        is:
+            line :@char check.read\line(1 8000)
+            return: line != 0 && c.strcmp(line expected) = 0
+    exchange:
+        missing :int
+        return: int
+        run:
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            raw :@char HostInput.file\read("request.lmx")
+            expected :@char "reply.lmx"
+            if: missing
+                expected := "failure.lmx"
+                raw := HostRewrite.rule\apply(raw "read-42" "read-43")
+                raw := HostRewrite.rule\apply(raw "\\.0002\"" ".0009\"")
+            msg :@c.cJSON DemoReader.graph\decode(raw)
+            id :@char c.strdup(HostInput.string\get(msg "id"))
+            number :[16]char
+            c.snprintf(@number[0] 16U "%d" port)
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "DEMO_RETURN" @number[0])
+            c.cJSON_AddStringToObject(env "CHECK_ENGINE" c.getenv("CHECK_ENGINE"))
+            if: listener < 0 || check.program\start(1 c.getenv("CHECK_EXE") env) = 0 || requests\verify(check.child\port(1) raw) = 0
+                return: 1
+            # No reverse connection until after the empty 202, a byte-for-byte
+            # comparison of the queue and the explicit owner turn.
+            if: event\is("queued") = 0 || c.strcmp(raw HostInput.file\read("inbox")) || Loopback.socket\ready(listener 0) != 0 || check.send\line(1 "turn") = 0
+                return: 1
+            if: DemoHttp.endpoint\receive(listener id) = 0 || event\is("accepted") = 0 || check.child\finish(1) = 0 || Loopback.socket\ready(listener 0) != 0
+                return: 1
+            c.close(listener)
+            if: DemoHttp\Inbox\bytes = 0 || c.strcmp(DemoHttp\Inbox\bytes HostInput.file\read(expected))
+                c.fprintf(c.stderr "Unexpected reply, expected %s\n" expected)
+                return: 1
+            expr :@c.cJSON HostInput.field\get(DemoHttp\Inbox\msg "expression")
+            if: missing
+                failure :@c.cJSON HostInput.field\get(expr "failure")
+                if: c.cJSON_GetArraySize(failure) != 2 || c.strcmp(HostInput.string\get(failure "path") "3.17.4.0.9") || c.strcmp(HostInput.string\get(failure "reason") "missing")
+                    return: 1
+            result :@char c.cJSON_PrintUnformatted(expr)
+            result := HostRewrite.rule\apply(result "\"" "'")
+            result := HostRewrite.rule\apply(result "([:,])" "$1 ")
+            c.printf("202, then %s %s\n" id result)
+            c.free(result)
+            c.cJSON_Delete(env)
+            c.free(raw)
+            c.free(id)
+            c.free(DemoHttp\Inbox\bytes)
+            DemoHttp\Inbox\bytes := 0
+            DemoHttp\Inbox\msg := 0
+            return: 0
+    start:
+        return: int
+        run:
+            back :@char c.getenv("DEMO_RETURN")
+            missing :int 0
+            while: missing < 2
+                env :@c.cJSON c.cJSON_CreateObject()
+                if: check.program\start(0 c.getenv("CHECK_ENGINE") env) = 0
+                    return: 1
+                c.cJSON_Delete(env)
+                code :int 0
+                if: back != 0
+                    code := service\run(c.atoi(back))
+                else:
+                    code := exchange\run(missing)
+                if: code != 0 || check.child\finish(0) = 0
+                    check.children\stop()
+                    return: 1
+                if: back != 0
+                    break
+                missing += 1
+            return: 0

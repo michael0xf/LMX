@@ -1,0 +1,139 @@
+# Project the native Reader's preorder rows onto the small envelope schema.
+# No expression evaluation, references, duplicate names or escaped literals.
+DemoReader:
+    import: @layout
+    State:
+        root :@c.cJSON 0
+        depth :int 0
+        id :[7]int
+        item :[7]@
+    ---
+    member:
+        row :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(row key)
+    text:
+        row :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            return: c.cJSON_GetStringValue(member\get(row key))
+    route:
+        row :@c.cJSON
+        key :@char
+        path :@char
+        return: int
+        is:
+            field :@c.cJSON member\get(row key)
+            value :@char text\get(field "route")
+            return: value != 0 && c.cJSON_GetArraySize(field) = 1 && c.strcmp(value path) = 0
+    node:
+        s :@char
+        return: int
+        add:
+            part :[9]@char
+            i :int 0
+            while: i < 9
+                if: s = 0
+                    return: 0
+                part[i] := c.strsep(@s "\t")
+                i += 1
+            if: s != 0 || c.strcmp(part[5] "0") != 0
+                return: 0
+            parent :int c.atoi(part[1])
+            d :int State\depth
+            while: d > 0 && State\id[d] != parent
+                if: c.cJSON_IsObject(State\item[d]) && c.cJSON_GetArraySize(State\item[d]) = 0
+                    return: 0
+                d -= 1
+            obj :@c.cJSON State\item[d]
+            if: State\id[d] != parent || c.cJSON_IsObject(obj) = 0 || c.cJSON_GetArraySize(obj) != c.atoi(part[2])
+                return: 0
+            name :@char part[6]
+            if: c.strcmp(part[3] "frame") = 0
+                if: d >= 6 || name[0] = 0 || member\get(obj name) != 0
+                    return: 0
+                d += 1
+                State\item[d] := c.cJSON_AddObjectToObject(obj name)
+                State\id[d] := c.atoi(part[0])
+            else:
+                literal :@char part[8]
+                n :size_t c.strlen(literal)
+                if: c.strcmp(part[3] "literal") != 0 || d = 0 || obj\child != 0 || n < 2U || literal[0] != '"' || literal[n - 1U] != '"'
+                    return: 0
+                literal[n - 1U] := 0
+                i := 1
+                while: literal[i] != 0
+                    if: literal[i] = '"' || literal[i] = '\\' || (literal[i] & 255) < 32
+                        return: 0
+                    i += 1
+                obj\type := c.cJSON_String
+                obj\valuestring := c.strdup(literal + 1)
+            State\depth := d
+            return: 1
+    graph:
+        raw :@char
+        return: @c.cJSON
+        decode:
+            c.cJSON_Delete(State\root)
+            State\root := c.cJSON_CreateObject()
+            State\depth := 0
+            State\item[0] := State\root
+            if: check.file\write("wire.lmx" raw c.strlen(raw)) = 0 || check.send\line(0 "10 wire.lmx") = 0
+                HostInput.problem\fail("Reader input")
+            ok :int 1
+            files :int 0
+            while: 1
+                line :@char check.read\line(0 10000)
+                if: line = 0
+                    HostInput.problem\fail("Reader output")
+                if: c.strcmp(line ".") = 0
+                    break
+                if: c.strncmp(line "S\t1\t" 4U) = 0
+                    continue
+                if: c.strcmp(line "F 1 0") = 0
+                    files += 1
+                    continue
+                ok := ok && files = 1 && c.strncmp(line "N\t1\t" 4U) = 0 && node\add(line + 4)
+            msg :@c.cJSON member\get(State\root "message")
+            if: ok && files = 1 && c.cJSON_GetArraySize(State\root) = 1 && c.cJSON_IsObject(msg) && c.cJSON_IsString(State\item[State\depth])
+                return: msg
+            return: 0
+    address:
+        msg :@c.cJSON
+        return: @char
+        canonical:
+            expr :@c.cJSON member\get(msg "expression")
+            body :@c.cJSON member\get(expr "snapshot")
+            raw :@char text\get(body "path")
+            if: c.cJSON_GetArraySize(msg) != 4 || route\is(msg "replyTo" "/reply") = 0 || c.cJSON_GetArraySize(expr) != 1 || c.cJSON_GetArraySize(body) != 1 || raw = 0 || raw[0] = 0 || c.strlen(raw) > 8192U || c.strspn(raw "0123456789.") != c.strlen(raw)
+                return: 0
+            q :[16390]char
+            c.snprintf(@q[0] 16390U "1 %s %s" raw raw)
+            if: check.send\line(0 @q[0]) = 0
+                HostInput.problem\fail("Address input")
+            pair :@char check.read\line(0 10000)
+            if: pair = 0
+                HostInput.problem\fail("Address output")
+            if: c.strcmp(pair "invalid") = 0 || c.strchr(pair ' ') = 0
+                return: 0
+            return: c.strndup(pair c.strcspn(pair " "))
+    admission:
+        cmd :int
+        x :int
+        y :int
+        z :int
+        w :int
+        k :int
+        return: int
+        run:
+            q :[128]char
+            c.snprintf(@q[0] 128U "%d %d %d %d %d %d" cmd x y z w k)
+            if: check.send\line(0 @q[0]) = 0
+                HostInput.problem\fail("Admission input")
+            reply :@char check.read\line(0 10000)
+            if: reply = 0 || reply[0] = 0 || c.strspn(reply "0123456789") != c.strlen(reply)
+                HostInput.problem\fail("Admission output")
+            return: c.atoi(reply)

@@ -1,0 +1,109 @@
+# The probes themselves use HttpAppProbe's request and response assertions.
+# Only the finite, local receiving end is implemented here.
+DemoHttp:
+    import: @layout
+    Inbox:
+        bytes :@char 0
+        msg :@c.cJSON 0
+    ---
+    header:
+        raw :@char
+        request :int
+        length :@int
+        return: int
+        check:
+            method :@char c.strsep(@raw " ")
+            path :@char c.strsep(@raw " ")
+            if: path = 0 || raw = 0
+                return: 400
+            c.strsep(@raw "\r\n")
+            int: lengths := 0, types := 0, media := 0, transfer := 0, sizeStatus := -1
+            while: raw != 0
+                line :@char c.strsep(@raw "\r\n")
+                if: c.strncasecmp(line "Transfer-Encoding:" 18U) = 0
+                    transfer := 1
+                if: c.strncasecmp(line "Content-Type:" 13U) = 0
+                    types += 1
+                    media := c.strcmp(line + 13 + c.strspn(line + 13 " \t") "application/lmx") = 0
+                if: c.strncasecmp(line "Content-Length:" 15U) = 0
+                    lengths += 1
+                    value :@char line + 15 + c.strspn(line + 15 " \t")
+                    if: value[0] != 0 && c.strspn(value "0123456789") = c.strlen(value)
+                        value := value + c.strspn(value "0")
+                        length[0] := 16385
+                        if: c.strlen(value) < 6U
+                            length[0] := c.atoi(value)
+                        sizeStatus := length[0] > 16384
+            code :int DemoReader.admission\run(7 c.strcmp(method "POST") = 0 lengths transfer types = 1 && media sizeStatus)
+            if: code != 0
+                return: code
+            route :@char "/lmx/reply"
+            if: request
+                route := "/lmx/mix/%2Fcell"
+            return: DemoReader.admission\run(8 path[0] = '/' && c.strpbrk(path "?#") = 0 c.strcmp(path route) = 0 1 1 1)
+    delivery:
+        fd :int
+        pending :@char
+        return: int
+        receive:
+            raw :[32769]char
+            used :int 0
+            length :int 0
+            body :@char 0
+            while: used < 32768
+                if: Loopback.socket\ready(fd 12000) <= 0
+                    return: 400
+                n :int (cast: (int) c.read(fd @raw[used] 32768 - used))
+                if: n <= 0
+                    return: 400
+                used += n
+                raw[used] := 0
+                if: body = 0
+                    body := c.strstr(@raw[0] "\r\n\r\n")
+                    if: body = 0
+                        continue
+                    body[0] := 0
+                    code :int header\check(@raw[0] pending = 0 @length)
+                    if: code != 202
+                        return: code
+                    body := body + 4
+                if: @raw[used] - body < length
+                    continue
+                if: @raw[used] - body != length || c.strlen(body) != length
+                    return: 400
+                msg :@c.cJSON DemoReader.graph\decode(body)
+                id :@char DemoReader.text\get(msg "id")
+                if: id = 0 || id[0] = 0
+                    return: 400
+                if: pending = 0
+                    address :@char DemoReader.address\canonical(msg)
+                    if: address = 0 || DemoReader.route\is(msg "to" "/mix/%2Fcell") = 0
+                        return: 400
+                    c.free(address)
+                else:
+                    related :@char DemoReader.text\get(msg "correlation")
+                    if: related = 0 || c.strcmp(related pending) != 0 || DemoReader.route\is(msg "to" "/reply") = 0
+                        return: 400
+                Inbox\bytes := c.strdup(body)
+                Inbox\msg := msg
+                return: 202
+            return: 400
+    endpoint:
+        listener :int
+        pending :@char
+        return: int
+        receive:
+            if: Loopback.socket\ready(listener 12000) <= 0
+                return: 0
+            fd :int c.accept(listener 0 0)
+            if: fd < 0
+                return: 0
+            code :int delivery\receive(fd pending)
+            allow :@char ""
+            if: code = 405
+                allow := "Allow: POST\r\n"
+            response :[256]char
+            n :int c.snprintf(@response[0] 256U "HTTP/1.1 %d \r\n%sContent-Length: 0\r\nConnection: close\r\n\r\n" code allow)
+            ok :int c.send(fd @response[0] n c.MSG_NOSIGNAL) = n
+            c.close(fd)
+            return: ok

@@ -1,0 +1,13 @@
+Probe:
+    check:
+        p :@
+        return: int
+        run:
+            n :int 9
+            p[-1] := @n
+            return: 0
+    return: int
+    run:
+        n :int 9
+        values :[3]@ [@n @n @n]
+        return: Probe\check\run(@values)

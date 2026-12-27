@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        values :[4]double [1.5 2.5 3.5 4.5]
+        n :int 9
+        p :lmx @values
+        p[3] := @n
+        return: 0

@@ -1,0 +1,11 @@
+Probe:
+    check:
+        p :lmx
+        return: int
+        run:
+            n :int 9
+            p[0] := @n
+            return: 0
+    return: int
+    run:
+        return: Probe\check\run(0)

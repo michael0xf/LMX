@@ -1,0 +1,14 @@
+min_f01_lmx_double_over_ints	min_f01_lmx_double_over_ints.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f02_lmx_int_into_entry	min_f02_lmx_int_into_entry.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f03_lmx_address_over_doubles	min_f03_lmx_address_over_doubles.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f04_lmx_text_over_chars_minus1	min_f04_lmx_text_over_chars_minus1.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f05_lmx_int_over_grid_last	min_f05_lmx_int_over_grid_last.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f06_at_input_text_over_links	min_f06_at_input_text_over_links.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f07_lmx_text_over_ints_minus1	min_f07_lmx_text_over_ints_minus1.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f08_lmx_int_over_links	min_f08_lmx_int_over_links.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f09_lmx_address_over_grid	min_f09_lmx_address_over_grid.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f10_atmodel_input_text_into_model	min_f10_atmodel_input_text_into_model.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f11_at_input_beyond_scalar	min_f11_at_input_beyond_scalar.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_f12_lmx_input_null_address	min_f12_lmx_input_null_address.lm2	Probe\run	0	minimal reproduction; expected REFUSE
+min_g_local_addrs_write_text_zero	min_g_local_addrs_write_text_zero.lm2	Probe\run	0	generated row mx_local_at_addrs_write_text_zero (expected REFUSE)
+min_g_input_addrs_write_address_minus1	min_g_input_addrs_write_address_minus1.lm2	Probe\run	0	generated row mx_input_at_addrs_write_address_minus1 (expected REFUSE)

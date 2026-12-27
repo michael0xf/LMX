@@ -1,0 +1,91 @@
+# prepare: program fbb0ca102e48008f (prepare program fbb0ca102e48008f kept (key 7e0908c562e8ac9a, built by the given tool); table 0 s)
+mx_field_atModel_Nested_beyond_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_Plain_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_atModel_addrs_write_text_zero	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [
+mx_field_atModel_chars_write_address_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_doubles_write_double_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_grid_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_ints_write_int_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_links_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_atModel_null_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_atModel_scalar_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_field_at_Nested_write_text_last	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_Plain_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_addrs_write_double_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_chars_write_int_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_doubles_write_int_minus1	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_grid_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_ints_beyond_length	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_links_write_address_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_null_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_at_scalar_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_Nested_beyond_last	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_Plain_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_addrs_write_text_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_chars_write_address_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_doubles_write_double_minus1	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_grid_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_ints_write_int_length	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_links_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_null_read_zero	REFUSED the tool's exit 15: This kind of path step is not written yet. p
+mx_field_lmx_scalar_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place Holder\p
+mx_input_atModel_Nested_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_input_atModel_Plain_write_text_zero	PASS
+mx_input_atModel_addrs_write_double_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_atModel_chars_beyond_zero	REFUSED the tool's exit 11: the entry that the index takes is a scalar: it has no fields 0
+mx_input_atModel_doubles_write_int_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_atModel_grid_write_text_zero	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_input_atModel_ints_write_address_length	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_input_atModel_links_write_double_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_atModel_null_write_text_zero	FAIL exit 134, expected 0
+mx_input_atModel_scalar_write_address_zero	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_input_at_Nested_read_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_input_at_Plain_write_int_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_at_addrs_write_address_minus1	TCC /tmp/k3-coder-mx2/out/mx_input_at_addrs_write_address_minus1/product/lmx.c:165613: error: 'n' undeclared
+mx_input_at_chars_write_double_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_at_doubles_read_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_input_at_grid_write_double_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_at_ints_beyond_zero	FAIL exit 134, expected 0
+mx_input_at_links_write_text_zero	PASS
+mx_input_at_null_write_double_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_input_at_scalar_beyond_last	FAIL exit 139, expected 0
+mx_input_lmx_Nested_write_address_last	PASS
+mx_input_lmx_Plain_write_double_zero	TCC /tmp/k3-coder-mx2/out/mx_input_lmx_Plain_write_double_zero/product/lmx.c:165594: error: cannot convert 'long double' to 'void *'
+mx_input_lmx_addrs_beyond_zero	REFUSED the tool's exit 11: a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` a
+mx_input_lmx_chars_read_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_input_lmx_doubles_beyond_zero	REFUSED the tool's exit 11: a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` a
+mx_input_lmx_grid_write_address_zero	PASS
+mx_input_lmx_ints_write_text_minus1	PASS
+mx_input_lmx_links_write_int_zero	PASS
+mx_input_lmx_null_write_address_zero	FAIL exit 139, expected 0
+mx_input_lmx_scalar_write_int_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the actual to the TYPE of the input p
+mx_local_atModel_Nested_write_double_length	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_Plain_write_address_minus1	FAIL exit 134, expected 0
+mx_local_atModel_addrs_write_int_length	REFUSED the tool's exit 15: A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [
+mx_local_atModel_chars_beyond_last	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_doubles_write_text_last	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_grid_beyond_zero	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_ints_read_zero	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_links_write_address_length	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_atModel_null_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_atModel_scalar_write_text_length	REFUSED the tool's exit 15: a pointer place takes a target of its Model's own layout: this one is not told to be one p
+mx_local_at_Nested_beyond_last	FAIL exit 134, expected 0
+mx_local_at_Plain_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_at_addrs_write_text_zero	TCC /tmp/k3-coder-mx2/out/mx_local_at_addrs_write_text_zero/product/lmx.c:165611: error: 'n' undeclared
+mx_local_at_chars_write_address_zero	FAIL exit 134, expected 0
+mx_local_at_doubles_write_double_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_local_at_grid_read_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_at_ints_write_int_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+mx_local_at_links_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_at_null_beyond_zero	FAIL exit 134, expected 0
+mx_local_at_scalar_read_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_lmx_Nested_write_int_zero	PASS
+mx_local_lmx_Plain_beyond_length	REFUSED the tool's exit 11: a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` a
+mx_local_lmx_addrs_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+mx_local_lmx_chars_write_text_minus1	PASS
+mx_local_lmx_doubles_write_address_last	PASS
+mx_local_lmx_grid_write_int_last	PASS
+mx_local_lmx_ints_write_double_last	TCC /tmp/k3-coder-mx2/out/mx_local_lmx_ints_write_double_last/product/lmx.c:165604: error: cannot convert 'long double' to 'void *'
+mx_local_lmx_links_beyond_minus1	REFUSED the tool's exit 11: a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` a
+mx_local_lmx_null_write_int_minus1	REFUSED the tool's exit 11: a type has no C header spelling
+mx_local_lmx_scalar_write_double_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE p

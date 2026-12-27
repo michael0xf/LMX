@@ -1,0 +1,13 @@
+min_f02_lmx_int_into_entry	
+min_f03_lmx_address_over_doubles	
+min_f04_lmx_text_over_chars_minus1	
+min_f05_lmx_int_over_grid_last	
+min_f06_at_input_text_over_links	
+min_f07_lmx_text_over_ints_minus1	
+min_f08_lmx_int_over_links	
+min_f09_lmx_address_over_grid	
+min_f10_atmodel_input_text_into_model	
+min_f11_at_input_beyond_scalar	
+min_f12_lmx_input_null_address	
+min_g_input_addrs_write_address_minus1	an index beyond the length of the Structure that the pointer holds
+min_g_local_addrs_write_text_zero	

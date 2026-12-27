@@ -1,0 +1,15 @@
+# prepare: program fbb0ca102e48008f (prepare program fbb0ca102e48008f kept (key 7e0908c562e8ac9a, built by the given tool); table 1 s)
+min_f01_lmx_double_over_ints	TCC /tmp/k3-coder-min/out/min_f01_lmx_double_over_ints/product/lmx.c:165600: error: cannot convert 'long double' to 'void *'
+min_f02_lmx_int_into_entry	PASS
+min_f03_lmx_address_over_doubles	PASS
+min_f04_lmx_text_over_chars_minus1	PASS
+min_f05_lmx_int_over_grid_last	PASS
+min_f06_at_input_text_over_links	PASS
+min_f07_lmx_text_over_ints_minus1	PASS
+min_f08_lmx_int_over_links	PASS
+min_f09_lmx_address_over_grid	PASS
+min_f10_atmodel_input_text_into_model	PASS
+min_f11_at_input_beyond_scalar	FAIL exit 139, expected 0
+min_f12_lmx_input_null_address	FAIL exit 139, expected 0
+min_g_input_addrs_write_address_minus1	FAIL exit 134, expected 0
+min_g_local_addrs_write_text_zero	PASS

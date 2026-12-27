@@ -1,0 +1,11 @@
+Probe:
+    check:
+        p :@
+        return: int
+        run:
+            p[0] := "xy"
+            return: 0
+    return: int
+    run:
+        values :[3]lmx [0 0 0]
+        return: Probe\check\run(@values)

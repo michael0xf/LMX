@@ -1,0 +1,14 @@
+Probe:
+    Model:
+        a :int 1
+        b :int 2
+        c :int 3
+    check:
+        p :@Model
+        return: int
+        run:
+            p[0] := "xy"
+            return: 0
+    return: int
+    run:
+        return: Probe\check\run(@Model)

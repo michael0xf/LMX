@@ -1,0 +1,11 @@
+Probe:
+    check:
+        p :@
+        return: int
+        run:
+            got :int p[0]\a
+            return: 0
+    return: int
+    run:
+        n :int 9
+        return: Probe\check\run(@n)

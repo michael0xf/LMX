@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        values :[4]char "abcd"
+        p :lmx @values
+        p[-1] := "xy"
+        return: 0

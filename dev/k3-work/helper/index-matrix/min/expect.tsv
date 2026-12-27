@@ -1,0 +1,15 @@
+name	holder	pointer	target	act	index	expected
+min_f01_lmx_double_over_ints	-	-	-	-	-	REFUSE
+min_f02_lmx_int_into_entry	-	-	-	-	-	REFUSE
+min_f03_lmx_address_over_doubles	-	-	-	-	-	REFUSE
+min_f04_lmx_text_over_chars_minus1	-	-	-	-	-	REFUSE
+min_f05_lmx_int_over_grid_last	-	-	-	-	-	REFUSE
+min_f06_at_input_text_over_links	-	-	-	-	-	REFUSE
+min_f07_lmx_text_over_ints_minus1	-	-	-	-	-	REFUSE
+min_f08_lmx_int_over_links	-	-	-	-	-	REFUSE
+min_f09_lmx_address_over_grid	-	-	-	-	-	REFUSE
+min_f10_atmodel_input_text_into_model	-	-	-	-	-	REFUSE
+min_f11_at_input_beyond_scalar	-	-	-	-	-	REFUSE
+min_f12_lmx_input_null_address	-	-	-	-	-	REFUSE
+min_g_local_addrs_write_text_zero	-	-	-	-	-	REFUSE
+min_g_input_addrs_write_address_minus1	-	-	-	-	-	REFUSE

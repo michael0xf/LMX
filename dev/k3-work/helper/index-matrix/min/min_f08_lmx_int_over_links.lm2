@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        values :[3]lmx [0 0 0]
+        p :lmx @values
+        p[0] := 7
+        return: 0

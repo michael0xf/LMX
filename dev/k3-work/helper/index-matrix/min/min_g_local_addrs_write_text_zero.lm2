@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        n :int 9
+        values :[3]@ [@n @n @n]
+        p :@ @values
+        p[0] := "xy"
+        return: 0

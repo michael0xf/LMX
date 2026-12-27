@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        values :[2][3]int [[1 2 3] [4 5 6]]
+        n :int 9
+        p :lmx @values
+        p[0] := @n
+        return: 0

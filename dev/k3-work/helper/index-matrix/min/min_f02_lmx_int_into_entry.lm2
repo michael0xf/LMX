@@ -1,0 +1,10 @@
+Probe:
+    Nested:
+        head :int 4
+        Inner:
+            x :int 5
+    return: int
+    run:
+        p :lmx @Nested
+        p[0] := 7
+        return: 0

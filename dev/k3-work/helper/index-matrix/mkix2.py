@@ -114,20 +114,20 @@ def program(p, t, a, index, holder_only=False):
         lines.append('            ' + act_text(a, index, 'p', t))
         lines.append('            return: 0')
         lines += ['    return: int', '    run:']
+        lines.append('        n :int 9')
         for d in target_decl(t):
             lines.append('        ' + d)
-        lines.append('        n :int 9')
-        arg = {'null': '0'}.get(t, target_init(t)) if t not in ('Plain', 'Nested') else target_init(t)
+        arg ={'null': '0'}.get(t, target_init(t)) if t not in ('Plain', 'Nested') else target_init(t)
         lines.append(f'        return: Probe\\check\\run({arg})')
         return '\n'.join(lines) + '\n'
     if holder == 'field':
         lines += ['    Holder:', f'        p :{ptr} 0', '    return: int', '    run:']
     else:
         lines += ['    return: int', '    run:']
+    lines.append('        n :int 9')
     for d in target_decl(t):
         lines.append('        ' + d)
-    lines.append('        n :int 9')
-    expr = 'Holder\\p' if holder == 'field' else 'p'
+    expr ='Holder\\p' if holder == 'field' else 'p'
     if holder == 'field':
         lines.append(f'        Holder\\p := {target_init(t)}')
     else:

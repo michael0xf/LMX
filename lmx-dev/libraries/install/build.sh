@@ -43,6 +43,7 @@ esac
 case "$start" in full|compact) ;; *) exit 2 ;; esac
 printf '%s\n' 'recipe:' "    start: $start" '    packages: modules crypto install' '    product: "lmx.c"' '    checks:' > "$out/recipe.lm2"
 if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
+    sh tools/lmx_dev/about.sh "$out/lmx_about.h"
     cat "$here/compact/start.lm2" >>"$out/src/install/install.lm2"
     if [ "$mode" = sdk ]; then
         cat "$here/compact/sdk.lm2" >>"$out/src/install/install.lm2"

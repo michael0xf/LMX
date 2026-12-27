@@ -1,6 +1,7 @@
 include: "<port_batch.h>"
 include: "<port_linux.h>"
 include: "<port_directory.h>"
+include: "<lmx_about.h>"
 
 NcWindow:
     import: @layout
@@ -2992,10 +2993,13 @@ NcWindow:
                     if: c.strcmp(key "POINTER") = 0
                         NcConsole\Screen\large := 1 - NcConsole\Screen\large
                     else:
-                        if: c.strcmp(key "RESET") != 0
-                            return: 0
-                        NcConsole\Screen\light := 0
-                        NcConsole\Screen\large := 0
+                        if: c.strcmp(key "ABOUT") = 0
+                            count := 0
+                        else:
+                            if: c.strcmp(key "RESET") != 0
+                                return: 0
+                            NcConsole\Screen\light := 0
+                            NcConsole\Screen\large := 0
             q :@Page (cast: (@Page) State\overlay)
             q\caption := key
             q\count := count
@@ -3015,8 +3019,6 @@ NcWindow:
         key :@char
         return: @char
         text:
-            if: c.strcmp(key "ABOUT") = 0
-                return: "LMX Commander   Документ Mix с двумя панелями и терминалом   F1 Справка"
             if: c.strcmp(key "PROTECTED") = 0
                 return: "Выберите поле у владельца документа Mix. Ключи остаются у владельца."
             if: c.strcmp(key "GRANTS") = 0
@@ -3050,10 +3052,91 @@ NcWindow:
             if: c.strcmp(key "CANCEL") = 0
                 return: "Нет активного процесса для остановки."
             return: 0
+    # Wrap the embedded LICENSE at spaces or at whole glyphs for a long
+    # address. Keep blank lines. The original byte string stays read-only.
+    licenseRows:
+        p :@Page
+        text :@char
+        draw :int
+        return: int
+        layout:
+            row :int 0
+            while: text[0] != 0
+                end :@char c.strchr(text '\n')
+                if: end != 0
+                    end[0] := 0
+                while: 1
+                    part :@char text
+                    width :int NcConsole\span\cells(@text part p\w 0)
+                    if: text[0] != 0
+                        cut :@char text
+                        while: cut != part && cut[0] != 32
+                            cut := cut - 1
+                        if: cut != part
+                            text := cut
+                    if: draw && row >= p\top && row < p\top + p\h - 2
+                        saved :char text[0]
+                        text[0] := 0
+                        NcConsole\line\put(p\y + 1 + row - p\top p\x p\w 40 part)
+                        text[0] := saved
+                    row += 1
+                    while: text[0] = 32
+                        text := text + 1
+                    if: text[0] = 0
+                        break
+                if: end = 0
+                    break
+                end[0] := 10
+                text := end + 1
+            return: row
+    about:
+        p :@Page
+        return: int
+        paint:
+            NcConsole\line\put(p\y p\x p\w 1 "LMX Commander · About")
+            text :@char c.strdup(c.lmx_about)
+            if: text = 0
+                NcConsole\line\put(p\y + 1 p\x p\w 5 "Out of memory    Esc")
+                return: 1
+            p\count := licenseRows\layout(p text 0)
+            if: p\top > p\count - p\h + 2
+                p\top := p\count - p\h + 2
+            if: p\top < 0
+                p\top := 0
+            licenseRows\layout(p text 1)
+            c.free(text)
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Esc Back   PgUp/PgDn   Home/End   ↑/↓ Scroll")
+            return: 1
+    aboutKey:
+        p :@Page
+        key :int
+        return: int
+        scroll:
+            if: key = 1101
+                p\top -= 1
+            if: key = 1102
+                p\top += 1
+            if: key = 1103 || key = 1104
+                height :int p\h - 2
+                code :int 1
+                if: key = 1104
+                    code := 4
+                p\top := MixaViewer\scroll\shift(p\count height p\top code)
+            if: key = 1105
+                p\top := 0
+            if: key = 1106
+                p\top := p\count
+            if: key = 1203
+                p\top -= 3
+            if: key = 1204
+                p\top += 3
+            return: 1
     appearance:
         p :@Page
         return: int
         paint:
+            if: c.strcmp(p\caption "ABOUT") = 0
+                return: about\paint(p)
             isFont :int c.strcmp(p\caption "FONT") = 0
             title :@char "Оформление"
             if: isFont
@@ -3141,6 +3224,8 @@ NcWindow:
             if: k = 27
                 State\popup := 0
                 return: 1
+            if: State\popup = 2 && c.strcmp(p\caption "ABOUT") = 0 && ((k >= 1101 && k <= 1106) || k = 1203 || k = 1204)
+                return: aboutKey\scroll(p k)
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
             if: k = 1203 || k = 1204
@@ -3771,6 +3856,15 @@ NcWindow:
     app:
         return: int
         run:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch != 0
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+                args :@KernelLmx settings\mainArgs
+                if: args != 0 && length(args) = 2U
+                    words :@@ (cast: (@@) args\storage)
+                    word :@KernelLmx (cast: (@KernelLmx) words[1])
+                    if: length(word) = 5U && c.memcmp(word\storage "about" 5U) = 0
+                        return: (c.fputs(c.lmx_about c.stdout) < 0)
             scriptStatus :int NcScript.entry\dispatch()
             if: scriptStatus >= 0
                 return: scriptStatus

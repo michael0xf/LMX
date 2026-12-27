@@ -27,8 +27,9 @@ case "$TARGET" in
 esac
 lmx_target "$row" "${ATOMIC:-}"
 if [ "$TARGET" = mac ]; then CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE"; fi
-"$CC" $CFLAGS -std=c99 "$tool.c" -o "$dest/lmx$suffix" $LIBS
 for ext in lmx build c; do cp "$tool.$ext" "$dest/lmx.$ext"; done
+sh tools/lmx_dev/about.sh "$work/lmx_about.h"
+"$CC" $CFLAGS -std=c99 -I"$work" -I"$dest" tools/lmx_dev/tool_main.c -o "$dest/lmx$suffix" $LIBS
 
 LMX_LIBRARIES=$PWD/third_party/lmx_c99_compact/vendor
 packages_machine() { printf '%s' "$TARGET"; }

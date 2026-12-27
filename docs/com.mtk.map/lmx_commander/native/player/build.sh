@@ -28,6 +28,7 @@ cp "$player/player.lm2" "$native/../playlist.lm2" "$native/console.lm2" "$module
 # Keep the shared file checks, sorting and status line. No calculator.
 sed -e '/^include: "<decNumber.h>"$/d' -e '/^include: "<decContext.h>"$/d' \
     -e '/^    calc:$/,/^    ---$/d' "$native/tools_ui.lm2" > "$modules/tools_ui.lm2"
+sh "$root/tools/lmx_dev/about.sh" "$stage/lmx_about.h"
 cp "$root/LICENSE" "$stage/out/licenses/LMX.txt"
 set --
 if [ "$target" = mac ]; then set -- -D_DARWIN_C_SOURCE -I"$native/mac"; fi

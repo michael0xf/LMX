@@ -1,10 +1,16 @@
 
+include: "<lmx_about.h>"
+
 # Appended only to the install module of the two standalone products.
 # Read exactly the bytes that a normal install would accept. No cache,
 # networking or profile is involved in the built-in check.
 standalone:
     import: @layout
     return: int
+    about:
+        if: c.fputs(c.lmx_about c.stdout) < 0 || c.fflush(c.stdout) != 0
+            return: 1
+        return: 0
     verify:
         if: crypto.sodium\start\init() < 0
             return: 2
@@ -23,6 +29,8 @@ standalone:
         if: args != 0 && length(args) = 2U
             words :@@ (cast: (@@) args\storage)
             flag :@KernelLmx (cast: (@KernelLmx) words[1])
+            if: length(flag) = 5U && c.memcmp(flag\storage "about" 5U) = 0
+                return: standalone\about()
             if: length(flag) = 5U && c.memcmp(flag\storage "check" 5U) = 0
                 return: standalone\verify()
         return: entry\run()

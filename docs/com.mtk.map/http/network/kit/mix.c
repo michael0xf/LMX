@@ -319,6 +319,7 @@ static void location(char *app) {
 #endif
 static int usage(void) {
     fputs("LMX Commander\n"
+          "    mix about\n"
           "    mix --run FILE.lmx\n"
           "    mix install --help             mix install list\n"
 #ifdef LMX_DISTRIBUTION
@@ -341,7 +342,8 @@ static int usage(void) {
     return 2;
 }
 static int run(int argc,char **argv) {
-    if (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run"))) {
+    if ((argc==2 && !strcmp(argv[1],"about")) ||
+        (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run")))) {
         char app[CAP],exe[CAP];
         location(app);
         join(exe,app,"terminal" SEP "lmx_commander" EXE);

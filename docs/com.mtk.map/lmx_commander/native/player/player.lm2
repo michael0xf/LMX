@@ -1,3 +1,4 @@
+include: "<lmx_about.h>"
 include: "<stdio.h>"
 include: "<string.h>"
 
@@ -147,12 +148,16 @@ LmxPlayer:
             plain :int 0
             if: length(args) > 1U
                 flag :@KernelLmx (cast: (@KernelLmx) words[1])
+                if: length(args) = 2U && length(flag) = 5U && c.memcmp(flag\storage "about" 5U) = 0
+                    if: c.fputs(c.lmx_about c.stdout) < 0
+                        return: 2
+                    return: 0
                 if: length(flag) = 7U && c.memcmp(flag\storage "--check" 7U) = 0
                     if: length(args) != 2U || MixaPlaylist\select\next(2 0 1 0 0) != 1 || MixaPlaylist\position\step(1000 9000 1) != 2000
                         return: 2
                     return: LmxPlayerTest\check\run()
                 if: length(flag) = 6U && c.memcmp(flag\storage "--help" 6U) = 0
-                    c.puts("lmx_player [--list] [DIRECTORY] | --check")
+                    c.puts("lmx_player [--list] [DIRECTORY] | --check | about")
                     return: 0
                 if: length(flag) = 6U && c.memcmp(flag\storage "--list" 6U) = 0
                     plain := 1

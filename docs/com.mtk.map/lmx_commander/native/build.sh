@@ -63,6 +63,7 @@ for name in layout menus example; do
     od -An -v -tu1 "$docs/$name.lmx" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
     echo '0};'
 done >"$dir/assets.h"
+sh "$root/tools/lmx_dev/about.sh" "$dir/lmx_about.h"
 lib=$root/lmx-dev/libraries
 app=$root/docs/com.mtk.map/http/app
 sh "$lib/mcp/actions/stage.sh" "$dir/src/modules"

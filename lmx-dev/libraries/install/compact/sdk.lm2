@@ -6,4 +6,8 @@ hostRequest:
     serve:
         if: c.li_arg(0) = 0
             return: standalone\verify()
+        if: c.strcmp(c.li_arg(0) "about") = 0
+            if: c.li_arg(1) != 0 || c.li_arg(2) != 0 || c.li_arg(3) != 0
+                return: 2
+            return: standalone\about()
         return: api\apply(c.li_arg(0) c.li_arg(1) c.li_arg(2) c.li_arg(3) c.li_online() c.li_consent())

@@ -61,6 +61,8 @@ zip -Tq "$stage/$name"
 if [ "$target" = "$host" ]; then
     unzip -q "$stage/$name" -d "$stage/check"
     "$stage/check/$exe" --check
+    "$stage/check/$exe" about > "$stage/notice"
+    cmp "$stage/notice" "$root/LICENSE"
 fi
 hash=$(digest "$stage/$name")
 [ "${#hash}" = 64 ] || exit 2

@@ -95,15 +95,19 @@ same() {
     fi
 }
 
+# Keep the translator, its source and all fixed-point comparisons unchanged.
+# Only the two host executables also accept a solitary "about".
+host=$(cd "$(dirname "$0")/lmx_dev" && pwd -P) || exit 2
+sh "$host/about.sh" "$OUT/lmx_about.h" || exit 2
 lmx_target "$SEED/lmx.build" "$ATOMIC"
-step "the seed's C compiled" $CC $CFLAGS -o "$OUT/1/lmx" "$SEED/lmx.c" $LIBS
+step "the seed's C compiled" $CC $CFLAGS -I"$OUT" -I"$SEED" -o "$OUT/1/lmx" "$host/tool_main.c" $LIBS
 cp "$SEED/lmx.lmx" "$OUT/1/lmx.lmx" || exit 2
 # the C too: its first line says how many items of the root are the kernel's, by which the tool names itself as the writer of the C it makes
 cp "$SEED/lmx.c" "$OUT/1/lmx.c" || exit 2
 step "the seed's tool on the sources" "$OUT/1/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/2"
 same "$OUT/2"
 lmx_target "$OUT/2/lmx.build" "$ATOMIC"
-step "that product compiled" $CC $CFLAGS -o "$OUT/2/lmx" "$OUT/2/lmx.c" $LIBS
+step "that product compiled" $CC $CFLAGS -I"$OUT" -I"$OUT/2" -o "$OUT/2/lmx" "$host/tool_main.c" $LIBS
 step "that product's tool on the sources" "$OUT/2/lmx" "$RECIPE" "$FOLDER" "$PROGRAM" "$OUT/3"
 same "$OUT/3"
 echo "SEED REPRODUCES ITSELF"

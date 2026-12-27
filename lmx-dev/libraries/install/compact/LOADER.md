@@ -1,5 +1,7 @@
 # LMX Loader
 
+Run `./lmx-loader about` to print the complete MIT license, including the author, contact address and website.
+
 The executable includes its startup graph, HTTPS transport, catalogue and verification key. Keep the notices when redistributing it.
 
 Run `./lmx-loader check` to verify the embedded list offline.

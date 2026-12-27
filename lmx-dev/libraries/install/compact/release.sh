@@ -155,10 +155,23 @@ if [ "$host" = "$TARGET" ]; then
     (
         cd "$stage/home"
         export HOME="$stage/home" PATH=''
+        "$loader/lmx-loader$suffix" about > "$stage/loader-about"
+        "$sdk/check$suffix" about > "$stage/sdk-about"
+        "$sdktool/lmx$suffix" about > "$stage/tool-about"
         "$loader/lmx-loader$suffix" check
         "$sdk/check$suffix"
         "$sdktool/check$suffix"
     )
+    for entry in loader sdk tool; do
+        if [ "$TARGET" = win ]; then
+            # The Windows C runtime can write CRLF on stdout.
+            tr -d '\r' < "$stage/$entry-about" > "$stage/text"
+            tr -d '\r' < LICENSE > "$stage/license"
+            cmp "$stage/license" "$stage/text"
+        else
+            cmp LICENSE "$stage/$entry-about"
+        fi
+    done
 else
     echo "Cross-built $system. Run lmx-loader check and both check programs on the target."
 fi

@@ -1,0 +1,566 @@
+{
+ "M1:18": {
+  "kind": "form",
+  "note": "named depth argument: the `.(d)` modifier that becomes `depth := d` (OPERATOR_DEPTH.en.md:16); program f1_01 is `1 .(-1)+ 2`; the expectation is pending by fable_pc, so this is a form, not an author question"
+ },
+ "M1:30": {
+  "kind": "form",
+  "note": "named depth argument: explicit `.(0)` and `.(2)` on scalars (f1_03 `1 .(0)+ 2`, f1_04 `1 .(2)+ 2`); both expectations are pending by fable_pc"
+ },
+ "M1:34": {
+  "kind": "form",
+  "note": "named depth argument: a depth expression `.(Probe\\get())` that must be obtained once; f1_05 counts the calls; expectation pending by fable_pc"
+ },
+ "M1:44": {
+  "kind": "form",
+  "note": "named depth argument: a depth expression obtained once per demand (f1_06 demands it twice); no contract value in the inventory, nearest rule OPERATOR_DEPTH.en.md:32"
+ },
+ "M1:53": {
+  "kind": "program",
+  "note": "pending: three nil/ABSENT programs written by mac-haiku in the M1 folder (opus, 27 Dec); the kernel decides form or program"
+ },
+ "M1:60": {
+  "kind": "form",
+  "note": "named depth argument: the admission diagnostic for remaining Array inputs needs a `.(d)` depth that the kernel does not write on 226; no program yet. The reason's host-only question does not block the kind"
+ },
+ "M1:68": {
+  "kind": "form",
+  "note": "named depth argument with invalid depth values: negative `.(-1)`, non-int `.(1.5)`, empty `.()`, group `.((1 2))` (programs f1_08a to f1_08d); refused as not written, not by the admission rule"
+ },
+ "M1:73": {
+  "kind": "form",
+  "note": "named depth argument with a dynamic depth from a call (`.(Probe\\nextDepth())`, value -1); the program has no throw, so the throw rule at OPERATOR_DEPTH.en.md:121 is not tested"
+ },
+ "M1:83": {
+  "kind": "form",
+  "note": "named depth argument in the unselected arm of `?:` (`5 .(get())+ 6`); both roads refuse because this depth form is not written"
+ },
+ "M1:95": {
+  "kind": "form",
+  "note": "named depth argument in the selected arm of `?:` (`1 ? (5 .(get())+ 6) : 42`); the MANIFEST cites 005 for this arm, but 005 has the depth in the unselected arm, so that citation is wrong; expectation pending by fable_pc, not an author question"
+ },
+ "M1:105": {
+  "kind": "form",
+  "note": "translator refuses the depth form in the right operand of &&; the interpreter answers 1 (expected 1); a row owed on one road alone is a form"
+ },
+ "M6:27": {
+  "kind": "form",
+  "note": "whole-array operator: componentwise a * b on two whole Arrays; both roads refuse in words (acceptance array_group_operation, acceptance_cases.tsv:1912)"
+ },
+ "M6:30": {
+  "kind": "form",
+  "note": "whole-array operator: matrix product [*] (section 4.1); not written on 226, both roads refuse in words"
+ },
+ "M6:33": {
+  "kind": "form",
+  "note": "depth form .(0)* (depth 0, the maximum), pending by fable_pc; both roads refuse in words, so no program can be run as a value"
+ },
+ "M6:37": {
+  "kind": "form",
+  "note": "depth form .(1)[*] (depth 1 with the whole-array [*]), pending by fable_pc; the MANIFEST mapping of f6_04 to this test is wrong, no program of its own"
+ },
+ "M6:40": {
+  "kind": "form",
+  "note": "depth form: absent depth against explicit zero, pending by fable_pc"
+ },
+ "M6:45": {
+  "kind": "form",
+  "note": "depth form .(1)* over selected Array cells, pending by fable_pc; both roads refuse in words"
+ },
+ "M6:49": {
+  "kind": "form",
+  "note": "depth form .(3)* (depth above the rank of the operands), pending by fable_pc; both roads refuse in words"
+ },
+ "M6:53": {
+  "kind": "form",
+  "note": "depth form: depth counts the outer logical axes on a rank-3 cube, pending by fable_pc"
+ },
+ "M6:64": {
+  "kind": "form",
+  "note": "depth form: depth 8 on scalar operands (no synthetic axes), pending by fable_pc"
+ },
+ "M6:67": {
+  "kind": "form",
+  "note": "depth form: depth expression evaluated once in the original context, pending by fable_pc"
+ },
+ "M6:78": {
+  "kind": "form",
+  "note": "depth form: a malformed depth is a diagnostic, not a numeric coercion; pending by fable_pc"
+ },
+ "M6:82": {
+  "kind": "form",
+  "note": "depth form: frame match with a held actual $x, pending by fable_pc"
+ },
+ "M6:91": {
+  "kind": "form",
+  "note": "depth form: a zero-length frame does not probe a cell, pending by fable_pc"
+ },
+ "M6:108": {
+  "kind": "form",
+  "note": "indexed form [op: ()] (outer and axis-free addition) and whole-array +; not written on 226"
+ },
+ "M6:114": {
+  "kind": "form",
+  "note": "reduction: binary fold with a separately chosen reducer (min-plus and max-plus)"
+ },
+ "M6:121": {
+  "kind": "form",
+  "note": "reduction: no reduced axes, with the default reducer, identity and finish"
+ },
+ "M6:131": {
+  "kind": "form",
+  "note": "indexed binary with a chosen reducer (boolean and GF(2) products)"
+ },
+ "M6:139": {
+  "kind": "form",
+  "note": "indexed form: shared axes (i=j) and output permutation (->)"
+ },
+ "M6:146": {
+  "kind": "form",
+  "note": "indexed form: composite axis i*j of an indexed product"
+ },
+ "M6:150": {
+  "kind": "form",
+  "note": "indexed form: axis rules (each input axis in one link, each output position once)"
+ },
+ "M6:156": {
+  "kind": "form",
+  "note": "reduction: sum, product and trace as indexed reductions ([+: 1:], [*: 1:], [+: 0:1])"
+ },
+ "M6:163": {
+  "kind": "form",
+  "note": "reduction: fold order of the reduction axes (strict indexed profile)"
+ },
+ "M6:168": {
+  "kind": "form",
+  "note": "reduction: min over typed records, the first selected record kept"
+ },
+ "M6:173": {
+  "kind": "form",
+  "note": "reduction: seed, identity and finish"
+ },
+ "M6:180": {
+  "kind": "form",
+  "note": "reduction: mutable accumulator, independent for each result"
+ },
+ "M6:188": {
+  "kind": "form",
+  "note": "whole-array [*]: empty contraction (typed zero, empty free axis)"
+ },
+ "M6:197": {
+  "kind": "form",
+  "note": "whole-array [*]: batch product with exact batch axes"
+ },
+ "M6:202": {
+  "kind": "form",
+  "note": "slice write form: broadcast .: (the exact-shape assignment is ordinary; the broadcast half is refused on 226)"
+ },
+ "M6:211": {
+  "kind": "form",
+  "note": "slice write form: depth in slice assignment .(N).: (pending by fable_pc), and slice forms not written on 226"
+ },
+ "M6:223": {
+  "kind": "form",
+  "note": "slice write form: the broadcast .: 1-to-0 rule (contract line 218); f3_15b covers only the length-1 repeat"
+ },
+ "M6:228": {
+  "kind": "form",
+  "note": "slice write form: depth in slice assignment .(N).: with the snapshot of all frames before writes, pending by fable_pc"
+ },
+ "M6:234": {
+  "kind": "program",
+  "note": "rule: an assignment into an existing Array copies and keeps the destination's identity, parent and TypeRef; the source stays its own instance (ARRAY_STORAGE.en.md:346-347). Target program: an alias of the destination sees the new elements, and a later write to the source does not reach the destinati"
+ },
+ "M6:248": {
+  "kind": "program",
+  "note": "rule: the capacity query of a dynamic Array with no reserve entry returns its length (ARRAY_STORAGE.en.md:237-239). Target program: an equal-length dynamic Array of two elements with no reserve entry; sys.capacity gives 2. The fixed refusals are already covered by sys_fixed_capacity, sys_fixed_reser"
+ },
+ "M6:259": {
+  "kind": "program",
+  "note": "rule: RHS values and all assignment admissions are settled before the write (ARRAY_EXPRESSIONS.ru.md:201; element admission at ARRAY_STORAGE.en.md:346). Target program: a multi-element assignment whose later element the destination refuses in words, with the earlier elements left unwritten. The test"
+ },
+ "M6:264": {
+  "kind": "form",
+  "note": "slice write form: repeated destination addresses (they need an explicitly supported deterministic scatter or reduce)"
+ },
+ "M6:269": {
+  "kind": "form",
+  "note": "whole-array operator: transpose; the read-only View rule has no row of its own"
+ },
+ "M6:275": {
+  "kind": "form",
+  "note": "fuse: minimal fuse (scalar and Map to Map, with a fresh final result)"
+ },
+ "M6:284": {
+  "kind": "form",
+  "note": "fuse: failure-order certificate refusal"
+ },
+ "M6:288": {
+  "kind": "form",
+  "note": "fuse: refusals for contraction and remaining array cells (the depth 1 and 3 half is pending by fable_pc)"
+ },
+ "M6:295": {
+  "kind": "form",
+  "note": "fuse with a lazy explicit depth (fuse not written; depth form pending by fable_pc)"
+ },
+ "M6:302": {
+  "kind": "form",
+  "note": "fuse: intermediate numeric boundary preserved"
+ },
+ "M6:308": {
+  "kind": "form",
+  "note": "fuse: a failed right-hand side leaves the outside destination unchanged"
+ },
+ "M3:22": {
+  "kind": "form",
+  "note": "form: slice index form (element read of a slice, such as nums[::2]). Both roads refuse by words; no program can answer until the form is written on 226."
+ },
+ "M3:53": {
+  "kind": "form",
+  "note": "form: slice index form with an omitted stop and a negative step (nums[::-1], nums[:-1:-1], nums[100:-100:-2]). Both roads refuse by words."
+ },
+ "M3:59": {
+  "kind": "form",
+  "note": "mixed: f3_10, f3_13a/b, f3_16a/b are interpreter-only (SKIP.txt); f3_16c is refused in words on both roads"
+ },
+ "M3:78": {
+  "kind": "interpreter",
+  "note": "interpreter road only: SKIP.txt lists f3_11, so the compiled road is not run. The interpreter's ok rests on an unhandled failure, not on the invalid-index rule (TERNARY_AND_SLICES.en.md:138) that the test checks."
+ },
+ "M3:85": {
+  "kind": "form",
+  "note": "form: canonical operator call `?:`(0, a, b), the exact-name call of the conditional (the same gap as `+`(1, 2) in f4_12, which the same catalogue refuses). Also owed by the interpreter: f3_03 answers 42 where the translator refuses (silent divergence, interpreter 229). The dispositions cite docs/spe"
+ },
+ "M3:100": {
+  "kind": "program",
+  "note": "program: write a new program for the failure part (test lines 107-109: the selected arm raises ChosenFailure and the caller must catch or declare it), next to f3_08a-c. Rule: html/LMX_semantics.en.md:1795. Catch is already written (f3_03b answers 42 on both roads), and no author question blocks it."
+ },
+ "M3:111": {
+  "kind": "form",
+  "note": "form: slice index form with bound effects (a start expression that appends to the source, then the length is read). No program here. The order assert (line 125) stays host-only and is not an author question, because both editions say the order is not defined. The contract column's paraphrase 'order "
+ },
+ "M3:127": {
+  "kind": "form",
+  "note": "form: slice write statement form (`nums[1:3] .: [9]`, `nums[1:3] .: 8`), the `:=` slice write `nums[1:3] := src` of f3_15a, and the slice index form of the reversed target in f3_05. The empty-target no-read rule (test lines 140-143) and the length-after-append rule (lines 145-147) are LMX rules too,"
+ },
+ "M3:149": {
+  "kind": "form",
+  "note": "form: slice index or strict-call form with bound expressions (a failing bound stops the later bound effects; storage is not captured before them). Both roads refuse slice index forms by words (f3_01a-e, f3_02a-c, f3_09a-b). MANIFEST row 38 is disputed per the reason; this is not an author question."
+ },
+ "M3:159": {
+  "kind": "form",
+  "note": "form: slice write form (a store into a slice whose right-hand side has effects). Slice writes are not written on 226; f3_15b and f3_15c are refused by words with the statement form. MANIFEST row 39 is disputed per the reason; this is not an author question."
+ },
+ "M3:169": {
+  "kind": "form",
+  "note": "form: slice index form whose bound holds a conditional (`nums[flag ? 1 : 2:6:2]`), the colon split of TERNARY_AND_SLICES.ru.md:26-42. Refused by words on both roads."
+ },
+ "M3:83": {
+  "kind": "form",
+  "note": "form: named depth argument `.(n)+` (depth form) in an unselected arm. No program in M3; the same test is M1's f1_10. Its expectation is 42 (README:64, from example 005), not 'PENDING by fable_pc' as this reason says."
+ },
+ "M3:95": {
+  "kind": "form",
+  "note": "form: named depth argument `.(n)+` in the selected arm, pending by fable_pc (the design of the form is fable_pc's). It is M1's f1_11, whose expectation is not fixed (EXPECTED.tsv: record)."
+ },
+ "M2:89": {
+  "kind": "draft:form",
+  "note": "Form: named depth modifier .(2) on the binary operator + (a .(2)+ b). Not written on 226; both roads refuse in words; expectation pending by fable_pc."
+ },
+ "M2:97": {
+  "kind": "draft:form",
+  "note": "Form: named depth argument, explicit zero .(0), which is the contrast needed to show that an absent depth is not zero. f2_08 answers only the absent default (5 on both roads); the contrast waits for the depth form pending by fable_pc."
+ },
+ "M2:103": {
+  "kind": "draft:form",
+  "note": "Form: named depth argument given by an expression (a call inside the depth modifier), which must run once. Not written on 226; both roads refuse in words; pending by fable_pc."
+ },
+ "M2:118": {
+  "kind": "draft:form",
+  "note": "Form: explicit named depth expression with a dynamic context (the test's n + 9), obtained once in its source context. No program and no MANIFEST row; waits for fable_pc."
+ },
+ "M2:134": {
+  "kind": "draft:form",
+  "note": "Form: depth modifier on an attached update, .(3)++x. Not written on 226; both roads refuse in words; pending by fable_pc."
+ },
+ "M2:141": {
+  "kind": "draft:form",
+  "note": "Form: negative named depth in a prefix update, .(-1)++x. The depth form is not written on 226, so both roads refuse for that reason and not for the diagnostic the contract names; the target outcome is the translator diagnostic of cases.json negative_depth."
+ },
+ "M2:149": {
+  "kind": "draft:form",
+  "note": "Form: named depth 1 on the assignment := (an explicit depth on :=). The group assignment part is answered by f2_13 on both roads; the depth part is pending by fable_pc."
+ },
+ "M2:156": {
+  "kind": "draft:form",
+  "note": "Form: explicit depth expression .(depth) whose formal belongs to a nested user function. The contract is an LMX owner rule, so the row is not host-only; it waits for fable_pc."
+ },
+ "M2:167": {
+  "kind": "draft:program",
+  "note": "Rule: OPERATION_FORMS.md:289 (the update variant does not depend on the operand name). Target program: the three names f2_05 does not run (x, var, and the exact name written with backticks, `@name`) as prefix updates shaped like f2_05, each with update result 8. No program of mine refuses them and n"
+ },
+ "M2:188": {
+  "kind": "draft:form",
+  "note": "Form: Decimal. decimal is a library TYPE of the number package (decimal_signs), not a kernel type on 226; no acceptance row or program runs the update step or the admission of a decimal place. f2_16 is a double stand-in and does not show type retention."
+ },
+ "M2:194": {
+  "kind": "draft:form",
+  "note": "Form: canonical operator call ++var(counter) with a named actual. Not written on 226; both roads refuse in words (f2_06, class c)."
+ },
+ "M2:220": {
+  "kind": "draft:form",
+  "note": "Form: canonical operator call of ++var with zero or two actuals (the test's arity case). The wrong-arity spelling needs the canonical call form, which both roads refuse (f2_06). No program is written."
+ },
+ "M2:227": {
+  "kind": "draft:form",
+  "note": "Form: a non-int profile whose step can fail (decimal, or a user profile); the step of a profile is the selected profile's step. The interpreter and L3 do not check integer overflow, so an int step does not fail there, and decimal is not a kernel type on 226, so no program can produce the failing ste"
+ },
+ "M2:238": {
+  "kind": "draft:form",
+  "note": "Form: an update into a destination whose admission refuses the stepped value, that is a non-int destination such as decimal. An int update result has the place's own type and integer overflow is not checked (LMX_semantics.en.md:1430), so no int update fails admission; the update into such a destinat"
+ },
+ "M2:249": {
+  "kind": "draft:interpreter",
+  "note": "Interpreter road only. The compiled road is not run: an out-of-range program runs only on the interpreter (README rule), and the compiled L2 row leaves indexes to C behaviour. The interpreter refusal is the only answer for this row."
+ },
+ "M2:260": {
+  "kind": "draft:form",
+  "note": "Form: named depth modifier .(d) on a call with a required formal x; the required check must come before the depth is requested. Not written on 226; pending by fable_pc."
+ },
+ "M2:267": {
+  "kind": "program",
+  "note": "pending: the three nil/ABSENT programs are mac-haiku's (M1 folder); haiku does not touch 267"
+ },
+ "M2:278": {
+  "kind": "draft:form",
+  "note": "Form: named depth modifier .(d) given together with a positional supply of a formal named depth (duplicate supply). The duplicate check runs before effects, and the depth form is not written on 226. Open reading: the reason notes that html/LMX_semantics.en.md:1226 gives unknown names as its example "
+ },
+ "M2:299": {
+  "kind": "draft:form",
+  "note": "Form: canonical operator call `++var`(x), the receiver form of ++x. Not written on 226; both roads refuse in words (f2_06). postfix_update covers the update but not the single resolver."
+ },
+ "M2:313": {
+  "kind": "draft:interpreter",
+  "note": "Interpreter road: it refuses in words (not interpreted yet) while the translator answers with the declaration diagnostic. The owed part is the interpreter's answer for an undeclared name. OPERATION_FORMS.md:274 is a lookup line and does not state the declaration rule; CORE.md:673 gives the rule."
+ },
+ "M2:133": {
+  "kind": "draft:form",
+  "note": "Form: named depth 3 (the optional last named depth) on the operation scaled, in a direct call and in a grouped use. The direct call is also a canonical-name call, the same class as f4_12 in model 4 (refused on both roads)."
+ },
+ "M2:185": {
+  "kind": "draft:form",
+  "note": "Form: required named depth together with an explicit zero depth (the depth modifier with 0; test lines 204-206 use DecoratedOperation probe 0). Not written on 226; pending by fable_pc."
+ },
+ "M4:76": {
+  "kind": "draft:form",
+  "note": "Form: the suffix side of a user operator (a registered template that keeps nil on the absent side). The kernel does not read that nil on 226 (walk.lm2:7104). Not the built-in x++ on a PLACE, which acceptance postfix_update covers."
+ },
+ "M4:88": {
+  "kind": "draft:interpreter",
+  "note": "Road: interpreter. The translator refuses a missing right operand (acceptance refused_no_right). The interpreter refuses f4_08 in words ('not interpreted yet'), and the owed items ('neg' alone, '++' with 1, test line 89) need that road. No program for them exists yet."
+ },
+ "M4:133": {
+  "kind": "draft:form",
+  "note": "Form: the canonical operator call `+`(a, b), the direct call by exact name. Both roads refuse; the same gap shows in f2_06 (`++var`)."
+ },
+ "M4:165": {
+  "kind": "draft:form",
+  "note": "Form: the omitted declared side of a user operator (Binding `need`, sides x and y) that CODE requires. Its nil reading is not written on 226 (walk.lm2:7104), so no program can show the case there yet. The reason cites OPERATION_FORMS.md:191, but the test is about operator sides."
+ },
+ "M4:185": {
+  "kind": "draft:form",
+  "note": "Form: the named depth argument (depth := n and .(n)) that the method requires, in both spellings, with an explicit zero. The design is pending by fable_pc."
+ },
+ "M4:221": {
+  "kind": "draft:program",
+  "note": "Target: linear(2 ** 3 ** 2) = 64, the shape at test line 223, ((2 ** 3) ** 2). f4_13 already gives 9 for line 222, so the reason's 'linear(1 + 2 * 3) is not a program yet' is stale for that case. Not blocked."
+ },
+ "M4:237": {
+  "kind": "draft:form",
+  "note": "Form: user operators registered in sys.operators with their own level. Remark for the lead: OPERATOR_DEPTH.ru.md:28 gives custom operations the highest priority, while the test's level 120 sits below '**' (131). Not a blocking author question."
+ },
+ "M4:253": {
+  "kind": "draft:form",
+  "note": "Form: fuse, the standard receiver over one RAW Expression (TENSOR_EXPRESSIONS.md 7.40 makes its minimal contract mandatory). The 226 copy has no fuse. The value 50 is already covered by f4_07."
+ },
+ "M4:375": {
+  "kind": "draft:program",
+  "note": "Target: a conditional whose unselected arm is a call with a visible effect, counted, so that calls == [] holds. The skip rule already answers 42 on both roads (f3_03b), so the new part is the obtain count."
+ },
+ "M4:397": {
+  "kind": "draft:form",
+  "note": "Form: the explicit depth expression, obtained once on demand (the depth form). Pending by fable_pc."
+ },
+ "M4:404": {
+  "kind": "draft:form",
+  "note": "Form: the explicit depth in a demanded transport that keeps one group and obtains depth once. Pending by fable_pc."
+ },
+ "M4:423": {
+  "kind": "draft:interpreter",
+  "note": "Road: interpreter. E34 `1 + v := 2 + 3` (NORMATIVE_TARGET, NOT_RUN) is the same write to a non-place that f4_14 refuses in words on the interpreter. No E34 program exists yet."
+ },
+ "M4:431": {
+  "kind": "draft:interpreter",
+  "note": "Road: interpreter. The translator refuses with the contract's place diagnostic; the interpreter refuses in words, so it does not give the contract's answer for this case."
+ },
+ "M4:451": {
+  "kind": "draft:interpreter",
+  "note": "Road: interpreter. The translator answers 5 (ok); the interpreter refuses in words, 'an assignment of this form is not interpreted yet'."
+ },
+ "M4:470": {
+  "kind": "draft:program",
+  "note": "Target: a group assignment whose count (or the admission of one RHS value) fails, refused before the first store with the destinations unchanged. No program refuses it in words, and the reason says only that the LMX visibility is a judgment, so it is not blocked."
+ },
+ "M5:22": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:5 (the declaration invents no empty array) and :225 (dynamic when an axis is unspecified). Target: new program that declares v :[]int with no initializer, reads length 0, checks that a second declaration is a separate value, and grows it with sys.resize."
+ },
+ "M5:32": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:138 (var :[2][5]int has storage of ten elements, is fixed, has no capacity; no zero fill is promised). Target: new program var :[2][5]int with all ten elements written and one read back; the zero-fill part stays model-only. Mapping error to fix: dispositions names f5_02 for"
+ },
+ "M5:43": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:224 and :645-647 (an explicit [2][0][3]int keeps its empty shape and an instance descriptor; no capacity). Target: new program z :[2][0][3]int with length 0 and rank 3; sys.resize refused in words as sys_array_fixed (acceptance_cases.tsv:1245) does."
+ },
+ "M5:104": {
+  "kind": "program",
+  "note": "rule: LMX_semantics.en.md:1983 (any assignment obtains its right side once; the order of destination and right side is undefined, so the program counts calls only, as the test does). This answers the disposition's 'no pointer right-side line located'. Target: new program: a pointer place assigned fr"
+ },
+ "M5:115": {
+  "kind": "program",
+  "note": "rule: LMX_semantics.en.md:1988 (a number is checked as an address candidate for the receiving pointer type; a refused candidate leaves the target unchanged). Target: new program: take the address of a variable, turn it into a number, assign it back to a pointer place (accepted); assign a candidate o"
+ },
+ "M5:139": {
+  "kind": "program",
+  "note": "rule: LMX_semantics.en.md:1950 (a single @ is a void pointer) and :1988 (a number is checked as an address candidate). Target: new program: a @ place assigned a positive number, then 0 (null), read back. Open point, not blocking: the test also admits -8; the cited lines do not say whether a negative"
+ },
+ "M5:150": {
+  "kind": "program",
+  "note": "rule: LMX_semantics.en.md:1987 (a pointer place stores the admitted address); ARRAY_STORAGE.ru.md section 1 declares a depth-2 place ptr_to_ptr :@(2)int. Target: new program: a :@(2)int place assigned a depth-1 pointer value (refused in words, target unchanged) and a numeric address candidate (store"
+ },
+ "M5:166": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (an lmx value points to the existing structure; it is not a copy of its header). Target: new program: a pointer place of the Structure's TYPE takes link.address() (accepted); a link value assigned to the same pointer place (refused in words). That refusal is not in "
+ },
+ "M5:180": {
+  "kind": "program",
+  "note": "rule: LMX_semantics.en.md:2279 and :1987 (the address of a pointer place is a pointer one level deeper). Target: new program: q :@(2)int taking `@p` for a pointer p, read through to the target. Citation fix: the array_pointer header cites :1920, a blank line."
+ },
+ "M5:188": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (the lmx slot contract). Target: new program: a pointer place assigned from a link writes the structure's existing slots, and the name still reaches the same slot. rule_s2451_01a covers only the held-address change."
+ },
+ "M5:214": {
+  "kind": "interpreter",
+  "note": "flat offset past the end: the compiled road writes past the Array; program to be written with a SKIP entry (mac-haiku)"
+ },
+ "M5:221": {
+  "kind": "interpreter",
+  "note": "flat -1 and 8 refusals: the compiled road writes past the Array; partial coordinate programs to be written (mac-haiku)"
+ },
+ "M5:232": {
+  "kind": "form",
+  "note": "form: slice index form arr[start:stop:step] (SliceSpec(1, 7, 2)); both roads refuse slices in words on 226 and 227 (README File 3; slices-227-m.tsv). The rest of the test waits for the form."
+ },
+ "M5:241": {
+  "kind": "form",
+  "note": "form: slice index form with a negative step (SliceSpec(step=-1) over a zero-extent Array). The probe scalar_offset(source, (0,)), past the end of length 0, is an interpreter-only check (README Narrowing). The zero-extent rank part is a program."
+ },
+ "M5:249": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:589-596 (';' ends an anonymous Structure; the two forms are equal). The disposition's 'no row covers it' is wrong for the fixed [3][2]int case, which rule_g0960_01a already checks. Target: new program with the dynamic [][]int: `[1 2; 3 4; 5 6]` and `[[1 2] [3 4] [5 6]]` equ"
+ },
+ "M5:259": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:592-600 (the ';' form and the nested form are equal; flat storage 1,2,3,1,2,4,1,2,3 for a=1, b=2, c=3, d=4). Target: the same new program as M5:249, with the test rows 1 2 3 / 1 2 4 / 1 2 3 and the flat storage checked by index."
+ },
+ "M5:267": {
+  "kind": "form",
+  "note": "form: the row-count diagnostic of a typed initializer with unequal rows (m :[2][3]int [[1 2 3] [4 5]]), raised before any leaf is obtained. The translator's words name 'an extent before a TYPE', but f5_08 shows that declaration is accepted with equal rows, so the refusal comes from the unequal rows;"
+ },
+ "M5:289": {
+  "kind": "form",
+  "note": "form: a call among the elements of a written list given to an Array input (`Sums\\total([Made\\g() 2])`), refused:15 on 226 by the acceptance row."
+ },
+ "M5:303": {
+  "kind": "form",
+  "note": "form: the named depth argument (`depth := val` in the book; the Python test writes depth=3), pending by fable_pc, together with the canonical operator call apply('+', ...), which the kernel does not write on 226 (f4_12 is refused on both roads). Not a program until fable_pc writes the form."
+ },
+ "M5:313": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:674-675 and :691-692 (a ready Array keeps its reference identity and is not turned into a stream). Target: new program: an outer []@[]int whose element is the address of a ready Array; a write through the Array shows through the element; the outer length 1 is not flattened."
+ },
+ "M5:327": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:651-656 (the two DATA source forms are equal and correct; three ordinary anonymous fields of lengths 3, 3 and 4). Target: new program with `Struct:` DATA groups of values in both source forms, each group's length read separately. No acceptance row covers DATA groups; if the"
+ },
+ "M5:343": {
+  "kind": "interpreter",
+  "note": "road: interpreter only. The compiled road is not run because the extra element would be written past the row; the interpreter refuses in words and matches. ARRAY_STORAGE.ru.md:617-625 calls the example erroneous: a diagnostic, not a catchable exception."
+ },
+ "M5:355": {
+  "kind": "acceptance",
+  "note": "covered by acceptance row type_of_array: two []int of lengths 2 and 3 share one description (type_of_array.lm2)"
+ },
+ "M5:362": {
+  "kind": "form",
+  "note": "form: the named depth argument (`depth := val`, LMX_semantics.en.md:646; the Python test writes depth=1) with the canonical operator call apply('+', ...), which f4_12 shows is refused on both roads; pending by fable_pc. The shape-None assertion is model-only."
+ },
+ "M5:370": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:696-698 (one remaining size is derived by exact division; a flat remainder is checked at any depth). Target: new program `m :[][3]int [1 2 3 4 5 6]` (flat stream, no rows): length 6, shape (2, 3), m[1][2] = 6."
+ },
+ "M5:384": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:230-231 (the reserve value does not create a new TypeRef). Target: new program: two []int of length 2, sys.reserve(8) on one; their types are equal (as type_of_array checks), and sys.capacity gives 8 and 2."
+ },
+ "M5:394": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:788-790 (resize keeps the instance and TypeRef; length and storage change). Target: new program `a :[][2]int [1 2]`: sys.reserve(6), sys.resize(4) with the new values kept, sys.capacity 6, and a resize to 5 refused in words (the test's ShapeDiagnostic)."
+ },
+ "M5:405": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:699-700 (a written zero size needs zero elements; other unknown axes stay unknown). Target: new program `z :[][3]int []`: length 0 and shape (0, 3), with the written 3 kept."
+ },
+ "M5:421": {
+  "kind": "form",
+  "note": "form: unequal rows of a typed initializer at rank two (the row-count diagnostic, as M5:267); the rank-one stream is already shown. Source conflict to note: dispositions lists f5_05 for this test, MANIFEST.tsv says host-only, and README File 5 names f5_05 only for tests 267 and 458."
+ },
+ "M5:435": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:688-689 (explicit structural boundaries are checked even when the total count fits). Target: new program: `[][5]int` with four rows of three, and `[][2]int` with two rows of four; both refused in words with no leaf effect. Caveat: f5_05 (M5:267) shows the translator's words"
+ },
+ "M5:441": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:104-106 (a line break does not set an axis or row boundary). Target: new program: `[][3]int` from twelve values written over several physical lines gives shape (4, 3); the axes (None, 5) are refused."
+ },
+ "M5:449": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:624-625 and :681-689 (the rank-two rule applies to the next axes above rank two). Target: new program with the rank-three initializer `[][2][2]int` given as complete nested groups, flat groups and mixed groups. The single-element nested form is written (rule_s0126_02b); no "
+ },
+ "M5:458": {
+  "kind": "form",
+  "note": "form: unequal local counts of adjacent Structures in a typed rank-three initializer (the row-count diagnostic of M5:267). f5_05 is the program README File 5 names for this test ('test_partial_subarrays...'), and its translator refusal is the same unequal-rows refusal."
+ },
+ "M5:475": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:804-805 (an explicitly copied lmx value keeps the same descriptor and parent). Target: new program: an lmx copy of a link to a Structure; a field written through the Structure is read through the copy."
+ },
+ "M5:488": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:439-440 (lmx widens to []@ under the ordinary admission). Target: new program: a link of a Structure given to a []@ place keeps the structure's slots; the reverse (an implicit lmx from []@) is refused in words, as the test's TypeError requires."
+ },
+ "M5:508": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (the lmx slot contract). Target: new program: a slot of a Structure replaced through a []@ view keeps its name, which still reaches the slot. The new record's parent is probably model-only unless LMX exposes parents."
+ },
+ "M5:522": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:806-807 (a field copy moves the stored record addresses into the destination slots, without copying records or changing their parent). Target: new program: copy a Structure's []@ field to another; change a record through the copy and read it through the original."
+ },
+ "M5:538": {
+  "kind": "program",
+  "note": "rule: ARRAY_STORAGE.ru.md:429-432 (an Array stores its declared elements directly; []lmx stores checked pointers). Target: new program: a []int of [3 5 8] holds the three values with no records; a []lmx of two links to one Structure gives the same target for both elements."
+ }
+}

@@ -5,7 +5,7 @@
 # Rules: acceptance only when every cited row is judged "same"; a partial row makes the test
 # owed (partial); program only when my program answers the LMX-visible behaviour on both roads;
 # host-only only when no LMX-visible rule is cited; owed otherwise.
-import csv, os, re, collections
+import csv, json, os, re, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIRST = os.path.join(HERE, 'dispositions-first-pass.tsv')
@@ -102,7 +102,9 @@ OVR[('M2', 278)] = dict(cat='owed', programs='', reason=R278)
 OVR[('M1', 53)] = dict(cat='owed', programs='f1_07', reason=R53)
 OVR[('M2', 267)] = dict(cat='owed', reason=R267)
 OVR[('M3', 111)] = dict(cat='owed', programs='', reason=R111)
+OVR[('M5', 355)] = dict(cat='acceptance', acc='type_of_array', reason='same for the identity of the type: two []int of lengths 2 and 3 share one description (type_of_array.lm2, the row expected 0); the shapes (lines 358) are instance facts, not in this row')
 
+KINDS = json.load(open(os.path.join(HERE, 'owed-kinds.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'owed-kinds.json')) else {}
 MODELS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']
 rows = []
 with open(FIRST, encoding='utf-8') as f:
@@ -138,10 +140,11 @@ for r in rows:
 
 with open(OUT, 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n')
-    w.writerow(['model', 'file', 'line', 'test', 'category', 'programs', 'acceptance', 'contract', 'reason', 'first_pass'])
+    w.writerow(['model', 'file', 'line', 'test', 'category', 'programs', 'acceptance', 'contract', 'reason', 'first_pass', 'owed_kind', 'owed_note'])
     for r in rows:
+        k = KINDS.get(f"{r['model']}:{r['line']}", {}) if r['cat'] == 'owed' else {}
         w.writerow([r['model'], r['file'], r['line'], r['test'], r['cat'], ','.join(r['programs']),
-                    ','.join(r['acc']), r['contract'], r['reason'], r['first']])
+                    ','.join(r['acc']), r['contract'], r['reason'], r['first'], k.get('kind', ''), k.get('note', '')])
 
 summary = []
 summary.append('| Model | Tests in all | Acceptance row (name) | Program (ids) | Host only | Owed (of which partial) |')
@@ -156,6 +159,13 @@ for m in MODELS:
     summary.append(f"| {m} | {len(rs)} | {len([r for r in rs if r['cat']=='acceptance'])}: {', '.join(acc) or '-'} | "
                    f"{len([r for r in rs if r['cat']=='program'])}: {', '.join(prog) or '-'} | {len(host)} | "
                    f"{len(owed)} ({len(part)}) |")
+summary.append('')
+summary.append('| Model | owed: program | owed: form | owed: interpreter | owed: draft or pending |')
+summary.append('|---|---:|---:|---:|---:|')
+for m in MODELS:
+    ks = [KINDS.get(f"{r['model']}:{r['line']}", {}).get('kind', '') for r in rows if r['model'] == m and r['cat'] == 'owed']
+    p, fo, it = ks.count('program'), ks.count('form'), ks.count('interpreter')
+    summary.append(f'| {m} | {p} | {fo} | {it} | {len(ks) - p - fo - it} |')
 with open(SUMMARY, 'w', encoding='utf-8') as f:
     f.write('\n'.join(summary) + '\n')
 print('\n'.join(summary))

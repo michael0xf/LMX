@@ -36,6 +36,12 @@
     language: ["html/read.html", "html/language", "The LMX language", "Язык LMX"],
     agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
     microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
+    "paint": ["html/read.html", "html/paint", "LMX Paint", "LMX Paint"],
+    "db-navigator": ["html/read.html", "html/db-navigator", "Database navigator", "Навигатор по базам данных"],
+    "ssh": ["html/read.html", "html/ssh", "SSH terminal", "Терминал SSH"],
+    "ide": ["html/read.html", "html/ide", "LMX IDE", "LMX IDE"],
+    "math": ["html/read.html", "html/math", "LMX Math", "LMX Math"],
+    "chat": ["html/read.html", "html/chat", "Agent chat", "Чат с агентом"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
     examples: ["html/examples.html", "html/examples", "Source code examples", "Примеры исходного кода"],
     operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
@@ -68,7 +74,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v60</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v61</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -164,7 +170,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=60", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=61", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -360,7 +366,7 @@
     // README files. Keep the explicit old html-relative routes working too.
     const pinned = address.searchParams.has("ref");
     const explicit = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc);
-    const legacyName = /^(index|introduction|catalog|language|agents|microservice|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacyName = /^(index|introduction|catalog|language|agents|microservice|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     const url = new URL(doc, explicit || !pinned && (doc.startsWith("operators/") || legacyName) ? htmlDir : site);
     if (!pinned && url.href.startsWith(htmlDir.href)) {
       const retired = /^(?:catalog|introduction)\.(en|ru)\.md$/.exec(url.pathname.slice(htmlDir.pathname.length));
@@ -442,6 +448,30 @@
     "microservice": [
       "Build an HTTP service for orders in LMX and store the orders in SQLite.",
       "Как создать на LMX HTTP-сервис для приёма заказов и хранить заказы в SQLite."
+    ],
+    "paint": [
+      "LMX Paint — edit a picture at actual size and under a magnifying glass.",
+      "LMX Paint — работа над рисунком в натуральную величину и под лупой."
+    ],
+    "db-navigator": [
+      "Database navigator — compare a MySQL table with a MongoDB collection side by side.",
+      "Навигатор по базам данных — как сопоставить, например, таблицу MySQL и коллекцию MongoDB."
+    ],
+    "ssh": [
+      "SSH terminal — use a remote shell and full-screen programs.",
+      "Терминал SSH — командная строка и полноэкранные программы другой машины."
+    ],
+    "ide": [
+      "LMX IDE — inspect a running program and change the values of its variables.",
+      "LMX IDE — текст программы и значения её переменных во время исполнения."
+    ],
+    "math": [
+      "LMX Math — from a parabola to the Lorenz attractor. Change the parameters or the program itself.",
+      "LMX Math — от параболы до аттрактора Лоренца. В каждом примере можно изменить и параметры, и саму программу."
+    ],
+    "chat": [
+      "Agent chat — ask about the document, selection or recording in the current pane.",
+      "Чат с агентом — как задать вопрос о том, что сейчас на панели."
     ],
     "language": [
       "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",

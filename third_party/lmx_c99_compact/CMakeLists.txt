@@ -60,6 +60,8 @@ set(LMX_WITH_ARCHIVES ON) # Build additional archive and binary serialization li
 set(LMX_WITH_XLSXIO ON) # Build XLSX read/write with the bundled Expat and MiniZip
 set(LMX_WITH_DATABASES ON) # Build hiredis and the documented no-TLS MongoDB client profile
 set(LMX_WITH_POSTGRESQL ON) # Build libpq: static POSIX or bundled Windows DLL
+set(LMX_WITH_MYSQL AUTO CACHE STRING "Trilogy MySQL client: AUTO, ON (required), or OFF")
+set_property(CACHE LMX_WITH_MYSQL PROPERTY STRINGS AUTO ON OFF)
 set(LMX_WITH_EXTRAS ON) # Build supplemental dialogs, path, math, QR and small regex libraries
 set(LMX_WITH_SQLITE_VEC ON) # Build the verified static sqlite-vec extension
 set(LMX_WITH_GEOSPATIAL ON) # Build the verified C99 geospatial libraries
@@ -197,6 +199,10 @@ endif()
 if(LMX_WITH_POSTGRESQL)
     add_subdirectory(extensions/postgresql)
     target_link_libraries(lmx_c99_all INTERFACE LMX::pq)
+endif()
+add_subdirectory(extensions/mysql)
+if(TARGET LMX::mysql)
+    target_link_libraries(lmx_c99_all INTERFACE LMX::mysql)
 endif()
 if(LMX_WITH_EXTRAS)
     add_subdirectory(extensions/extras)

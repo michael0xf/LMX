@@ -168,3 +168,105 @@ sqlite:
         # its characters, a copy that stays; an empty text where the column holds nothing
         column:
             return: db.sqlite\text_to_ref_char\kept((cast: (@char) c.sqlite3_column_text((cast: (@c.sqlite3_stmt) statement) column)))
+
+# Server clients. The native clients are included by the linker when used.
+# Connections and cursors belong to the Thread that opened them.
+mysql:
+    import: @layout
+    include: "<lmx_clients.h>"
+    info:
+        return: @char
+        version:
+            return: (cast: (@char) c.lmx_mysql_version())
+    server:
+        const: host :@char
+        port :int
+        const: database :@char
+        const: user :@char
+        const: password :@char
+        const: ca :@char
+        return: @
+        open:
+            return: c.lmx_mysql_open(host port database user password ca)
+postgresql:
+    import: @layout
+    include: "<lmx_clients.h>"
+    info:
+        return: @char
+        version:
+            return: (cast: (@char) c.lmx_postgresql_version())
+    server:
+        const: conninfo :@char
+        return: @
+        open:
+            return: c.lmx_postgresql_open(conninfo)
+mongodb:
+    import: @layout
+    include: "<lmx_clients.h>"
+    info:
+        return: @char
+        version:
+            return: (cast: (@char) c.lmx_mongodb_version())
+    server:
+        const: uri :@char
+        return: @
+        open:
+            return: c.lmx_mongodb_open(uri)
+    documents:
+        handle :@
+        const: database :@char
+        const: collection :@char
+        const: filter :@char
+        limit :int
+        return: int
+        find:
+            return: c.lmx_db_find(handle database collection filter limit)
+client:
+    import: @layout
+    include: "<lmx_clients.h>"
+    state:
+        handle :@
+        return: int
+        ready:
+            return: c.lmx_db_ready(handle)
+        next:
+            return: c.lmx_db_next(handle)
+        columns:
+            return: c.lmx_db_columns(handle)
+    sql:
+        handle :@
+        const: sql :@char
+        return: int
+        query:
+            return: c.lmx_db_query(handle sql)
+    column:
+        handle :@
+        column :int
+        return: int
+        isNull:
+            return: c.lmx_db_null(handle column)
+    # The driver owns the source bytes until the cursor moves.
+    copy:
+        const: data :@char
+        return: @char
+        kept:
+            if: data = 0
+                return: 0
+            return: db.sqlite\text_to_ref_char\kept(data)
+    value:
+        handle :@
+        column :int
+        return: @char
+        name:
+            return: db.client\copy\kept((cast: (@char) c.lmx_db_name(handle column)))
+        text:
+            return: db.client\copy\kept((cast: (@char) c.lmx_db_text(handle column)))
+    message:
+        handle :@
+        return: @char
+        error:
+            return: db.client\copy\kept((cast: (@char) c.lmx_db_error(handle)))
+    release:
+        handle :@
+        close:
+            c.lmx_db_close(handle)

@@ -231,7 +231,7 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     exit 0
 fi
 own_row "$folder/product"
-packages_apply "$folder/sources.packages"
+packages_apply "$folder/sources.packages" "$folder/product/lmx.c" || { result "FAIL package build"; exit 0; }
 ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/compile.out" 2>&1 )
 built=$?
 # cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
@@ -277,7 +277,7 @@ case "$expected" in
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
         own_row "$folder/second/product"
-packages_apply "$folder/second/sources.packages"
+packages_apply "$folder/second/sources.packages" "$folder/second/product/lmx.c" || { result "FAIL package build"; exit 0; }
         ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
         ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
         ran=$?

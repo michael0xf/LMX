@@ -1,6 +1,6 @@
 # Документные базы данных
 
-Документные базы данных — библиотеки libbson, MongoDB C Driver и utf8proc.
+Клиент [`db.mongodb`](db-mongodb.ru.md) находит [документы по условию](db-mongodb.ru.md#example) и передаёт их программе через [методы db.client](db-client.ru.md#methods). Для работы с коллекциями и полями доступны MongoDB C Driver и [libbson](document-bson.ru.md).
 
 [Все группы операторов](../operators.ru.md)
 

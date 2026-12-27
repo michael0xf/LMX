@@ -322,6 +322,8 @@
 
 `db` · Именованных операций: 45.
 
+[Клиенты баз данных LMX](operators/db-client.ru.md) · [MySQL](operators/db-mysql.ru.md) · [PostgreSQL](operators/db-postgresql.ru.md) · [MongoDB](operators/db-mongodb.ru.md)
+
 После поиска по ключу проверьте, что вернуло хранилище. Пустое значение и отсутствие записи можно различить [по ответу](reading/key-value.ru.md#reading-example-key-value-reply).
 
 ### [Документные базы данных](operators/db-document.ru.md)

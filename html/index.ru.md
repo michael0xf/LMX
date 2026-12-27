@@ -22,6 +22,12 @@
 2. [LMX Commander](read.html?doc=commander&lang=ru) — двухпанельный файловый менеджер, рабочая область которого сама является документом LMX.
 3. [API для агентов](read.html?doc=agents&lang=ru) — как подключить агента к приложению и поручить ему изменение.
 4. [Создание микросервиса](read.html?doc=microservice&lang=ru) — от структуры заказа до работающего HTTP-сервиса с базой данных.
-5. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
-6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-7. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
+5. [LMX Paint](read.html?doc=paint&lang=ru) — работа над рисунком в натуральную величину и под лупой.
+6. [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) — как сопоставить, например, таблицу MySQL и коллекцию MongoDB.
+7. [Терминал SSH](read.html?doc=ssh&lang=ru) — командная строка и полноэкранные программы другой машины.
+8. [LMX IDE](read.html?doc=ide&lang=ru) — текст программы и значения её переменных во время исполнения.
+9. [LMX Math](read.html?doc=math&lang=ru) — от параболы до аттрактора Лоренца. В каждом примере можно изменить и параметры, и саму программу.
+10. [Чат с агентом](read.html?doc=chat&lang=ru) — как задать вопрос о том, что сейчас на панели.
+11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
+12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
+13. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

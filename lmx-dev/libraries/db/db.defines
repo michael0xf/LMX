@@ -2,3 +2,4 @@
 # It was the -I of every case until packages.sh took over (read by packages.sh: the rows of default for every machine; the include folder
 # is from the folder of the libraries).
 default.include=sqlite3
+default.include=./clients

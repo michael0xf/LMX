@@ -121,6 +121,66 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=microservice&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=db-navigator&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=ssh&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=ide&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=math&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=chat&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Farchive.en.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Farchive.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Farchive.ru.md&amp;lang=ru" />
@@ -691,6 +751,16 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb.ru.md&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-client.ru.md&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-document.en.md&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-document.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-document.ru.md&amp;lang=ru" />
@@ -779,6 +849,36 @@
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-flash.ru.md&amp;lang=ru</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-flash.en.md&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-flash.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mongodb.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-mysql.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.en.md&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.ru.md&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.ru.md&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.en.md&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-postgresql.ru.md&amp;lang=ru" />
   </url>
   <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=operators%2Fdb-redis.en.md&amp;lang=en</loc>

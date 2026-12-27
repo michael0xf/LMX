@@ -28,7 +28,7 @@ class SitemapTests(unittest.TestCase):
         for lang in ("en", "ru"):
             for book in ("semantics", "grammar", "semantics_guide"):
                 self.put(f"docs/spec/LMX_{book}.{lang}.md", "# Book\n")
-            for page in ("language", "commander", "agents", "microservice"):
+            for page in site.PROJECT_PAGES:
                 self.put(f"html/{page}.{lang}.md", f"# {page}\n")
             self.put(f"html/operators/math-sqrt.{lang}.md", "# Operator\n")
         for path in (self.help_file, "docs/core_catalog/bindings/help/demo.ru.md",
@@ -51,10 +51,11 @@ class SitemapTests(unittest.TestCase):
         self.assertNotIn(b"catalog.html", content)
         self.assertEqual(len(locations), len(set(locations)))
         self.assertNotIn(b"introduction.html", content)
-        self.assertEqual(len(tree), 30)
-        self.assertEqual(len(docs), 20)
+        self.assertEqual(len(tree), 42)
+        self.assertEqual(len(docs), 32)
         for lang in ("en", "ru"):
-            for page in ("language", "commander", "agents", "microservice"):
+            for page in ("language", "commander", "agents", "microservice",
+                         "paint", "db-navigator", "ssh", "ide", "math", "chat"):
                 self.assertIn(f"https://example.test/LMX/html/read.html?doc={page}&lang={lang}", locations)
                 self.assertIn(f"html/{page}.{lang}.md", docs)
         for node in tree:

@@ -46,6 +46,12 @@ set(_pq_stage "${CMAKE_CURRENT_BINARY_DIR}/stage")
 set(_pq_archive "${_pq_stage}/lib/liblmx_pq.a")
 set(_pq_platform_configure_args)
 set(_pq_platform_build_args)
+if(LMX_DB_OPENSSL)
+  find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
+  get_filename_component(_pq_ssl_libdir "${OPENSSL_SSL_LIBRARY}" DIRECTORY)
+  list(APPEND _pq_platform_configure_args
+       --openssl-include "${OPENSSL_INCLUDE_DIR}" --openssl-libdir "${_pq_ssl_libdir}")
+endif()
 if(WIN32)
   execute_process(COMMAND "${CMAKE_C_COMPILER}" -dumpmachine
     OUTPUT_VARIABLE _pq_host OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -136,6 +142,9 @@ set_target_properties(lmx_pq PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_pq_stage}/include;${_pq_stage}/include/postgresql"
   INTERFACE_COMPILE_FEATURES c_std_99)
 add_dependencies(lmx_pq lmx_pq_build)
+if(LMX_DB_OPENSSL)
+  target_link_libraries(lmx_pq INTERFACE OpenSSL::SSL OpenSSL::Crypto)
+endif()
 add_library(LMX::pq ALIAS lmx_pq)
 add_library(LMX::libpq ALIAS lmx_pq)
 if(WIN32)

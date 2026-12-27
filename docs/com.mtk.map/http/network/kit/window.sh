@@ -74,7 +74,9 @@ if [ "$mode" != runtime ]; then
     # Generate the same notices as a kit built with its window from the
     # outset. Keep the terminal's notices in place when adding the window.
     sh "$here/licenses.sh" "$stage" "$TARGET"
-    for name in SDL3.txt HIDAPI.txt yuv2rgb.txt stb.txt libwebp.txt libwebp-PATENTS.txt miniaudio.txt NOTICES.txt; do
+    set -- SDL3.txt HIDAPI.txt yuv2rgb.txt stb.txt libwebp.txt libwebp-PATENTS.txt miniaudio.txt NOTICES.txt
+    if [ -f "$stage/licenses/DB-NOTICES.txt" ]; then set -- "$@" DB-NOTICES.txt; fi
+    for name do
         label=$name
         if [ "$name" = NOTICES.txt ]; then label=window-NOTICES.txt; fi
         if [ -e "$kit/licenses/$label" ]; then

@@ -1,6 +1,11 @@
 # SQL databases
 
-SQL databases — the Apache APR-util, libpq and SQLite libraries.
+Choose a client for your server. The [db.client methods](db-client.en.md#methods) read results from both systems in the same way. SQLite opens a database directly in a file.
+
+| Server | LMX package | Library | Example |
+| --- | --- | --- | --- |
+| MySQL | [`db.mysql`](db-mysql.en.md) | [Trilogy](db-mysql.en.md#trilogy) | [Find an order](db-mysql.en.md#example) |
+| PostgreSQL | [`db.postgresql`](db-postgresql.en.md) | [libpq](db-postgresql.en.md#libpq) | [Check for SQL NULL](db-postgresql.en.md#example) |
 
 [All operator groups](../operators.en.md)
 

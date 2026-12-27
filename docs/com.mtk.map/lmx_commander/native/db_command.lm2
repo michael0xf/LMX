@@ -1,0 +1,16 @@
+include: "<string.h>"
+NcDbCommand:
+    import: @layout
+    app:
+        return: int
+        run:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch != 0
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+                args :@KernelLmx settings\mainArgs
+                if: args != 0 && length(args) = 2U
+                    words :@@ (cast: (@@) args\storage)
+                    flag :@KernelLmx (cast: (@KernelLmx) words[1])
+                    if: length(flag) = 12U && c.memcmp(flag\storage "--db-clients" 12U) = 0
+                        return: DbClientCheck.offline\run()
+            return: NcWindow.app\run()

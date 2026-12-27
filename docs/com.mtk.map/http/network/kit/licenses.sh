@@ -52,6 +52,49 @@ s=libsodium/src/libsodium
     notice decnumber/decNumber.h 'Copyright.*IBM' 'ICU License'
 } > "$dest/NOTICES.txt"
 
+# pack.sh may be repacking someone else's build. Read the linked client's
+# version string, which survives strip, instead of guessing from the host.
+db_notice() {
+    [ -f "$2" ] && [ -s "$2" ] || { echo "Missing or empty $1 notice: $2" >&2; exit 1; }
+    printf '\n%s\n\n' "$1"
+    cat "$2"
+}
+db_licenses() {
+    set --
+    for app in "$kit/terminal/lmx_commander" "$kit/window/lmx_commander"; do
+        if [ -f "$app" ]; then set -- "$@" "$app"; fi
+    done
+    [ "$#" -gt 0 ] || return 0
+    grep -aFq 'Trilogy ' "$@" || { [ "$?" = 1 ] && return 0; exit 1; }
+
+    ssl=/usr/share/doc/libssl-dev/copyright
+    zstd=/usr/share/doc/libzstd-dev/copyright
+    if [ "$target" = mac ]; then
+        case $(uname -m) in arm64) prefix=/opt/homebrew ;; *) prefix=/usr/local ;; esac
+        opt=${HOMEBREW_PREFIX:-$prefix}/opt
+        ssl=${OPENSSL_ROOT_DIR:-$opt/openssl@3}/LICENSE.txt
+        zstd=$opt/zstd/LICENSE
+    fi
+    {
+        db_notice 'MySQL (Trilogy)' trilogy/LICENSE
+        db_notice 'PostgreSQL (libpq)' postgresql/COPYRIGHT
+        db_notice 'libpq support libraries' postgresql/THIRD_PARTY_NOTICES.txt
+        notice mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c 'Copyright.*MongoDB, Inc' '^ [*]/'
+        db_notice 'MongoDB C Driver and OpenSSL 3 - Apache License 2.0' mongo_c_driver/COPYING
+        db_notice 'MongoDB C Driver' mongo_c_driver/THIRD_PARTY_NOTICES
+        db_notice 'libmongoc' mongo_c_driver/src/libmongoc/THIRD_PARTY_NOTICES
+        db_notice 'libbson (including jsonsl)' mongo_c_driver/src/libbson/THIRD_PARTY_NOTICES
+        db_notice 'utf8proc and Unicode data' mongo_c_driver/src/utf8proc-2.11.3/LICENSE.md
+        db_notice 'OpenSSL 3' "${LMX_OPENSSL_NOTICE:-$ssl}"
+        # OpenSSL may be built without compression. Test for the
+        # zstd error table, not MongoDB's "zstd not compiled in".
+        if [ -n "${LMX_ZSTD_NOTICE:-}" ] || grep -aFq 'Unknown frame descriptor' "$@"; then
+            db_notice 'Zstandard' "${LMX_ZSTD_NOTICE:-$zstd}"
+        fi
+    } > "$dest/DB-NOTICES.txt"
+}
+if [ "$target" != win ]; then db_licenses; fi
+
 # Optional developer kits can carry an SDL window alongside the terminal.
 if [ -d "$kit/window" ]; then
     # The header being compiled is newer than the separate miniaudio LICENSE.

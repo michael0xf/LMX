@@ -1,6 +1,8 @@
 # Хранилища данных
 
-Хранилища данных — библиотека Apache APR-util.
+Через [общий интерфейс LMX](db-client.ru.md) можно прочитать строку из MySQL или PostgreSQL и получить документ MongoDB. Для доступа к хранилищам по ключу служат методы Apache APR-util.
+
+[MySQL](db-mysql.ru.md) · [PostgreSQL](db-postgresql.ru.md) · [MongoDB](db-mongodb.ru.md)
 
 [Все группы операторов](../operators.ru.md)
 

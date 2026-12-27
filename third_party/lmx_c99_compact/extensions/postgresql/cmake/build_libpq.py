@@ -139,8 +139,12 @@ def configure(args):
             [args.shell, (source / "config/config.guess").as_posix()],
             cwd=build, env=env, text=True).strip()
         command += ["--build=" + build_triplet, "--host=" + args.host]
-    # Omitting --with-ssl selects upstream's no-SSL default. --with-ssl=no is
-    # invalid in PostgreSQL 18, so do not pass a fictitious backend argument.
+    # Preserve the offline collection profile. The server-client package
+    # explicitly requests the same OpenSSL installation as MongoDB and MySQL.
+    if args.openssl_include:
+        command.append("--with-ssl=openssl")
+        env["CPPFLAGS"] = "-I" + args.openssl_include
+        env["LDFLAGS"] = "-L" + args.openssl_libdir
     with (build / "lmx-configure.log").open("w") as log:
         run_logged(command, build, log, env)
     settings = (build / "src/Makefile.global").read_text()
@@ -151,7 +155,7 @@ def configure(args):
         raise SystemExit("Unexpected newer C language mode")
     (build / "lmx-configure.json").write_text(json.dumps({
         "compiler": args.cc, "cflags": cflags, "configure": command,
-        "with_ssl": "no", "server_binaries": False,
+        "with_ssl": "openssl" if args.openssl_include else "no", "server_binaries": False,
         "host_triplet": args.host,
     }, indent=2) + "\n")
 
@@ -317,6 +321,8 @@ def main():
     parser.add_argument("--windows-dll", type=Path,
                         help="Stage upstream DLL here; --archive becomes its import library")
     parser.add_argument("--shell", default="sh")
+    parser.add_argument("--openssl-include")
+    parser.add_argument("--openssl-libdir")
     parser.add_argument("--ar", default="ar")
     parser.add_argument("--ranlib", default="ranlib")
     parser.add_argument("--nm", default="nm")

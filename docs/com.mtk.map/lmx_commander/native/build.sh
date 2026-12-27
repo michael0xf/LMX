@@ -70,7 +70,18 @@ mkdir "$dir/src/install"
 } >"$dir/src/install/install.lm2"
 sh "$lib/install/embed.sh" "$dir/install_list.h"
 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
-printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2"
+case $target in
+    linux|mac) with_db=${LMX_DB_CLIENTS:-1} ;;
+    *) with_db=${LMX_DB_CLIENTS:-0} ;;
+esac
+case $with_db in
+    1)
+        [ "$target" != win ] || { echo "Trilogy requires POSIX sockets" >&2; exit 2; }
+        cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
+        printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2" ;;
+    0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
+    *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
+esac
 printf '%s\n' 'recipe:' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
@@ -104,7 +115,7 @@ for pkg in db crypto install; do
     packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
 done
 LMX_CSOURCES=
-packages_apply "$dir/rows"
+packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
 # Keep vendor warnings separate from the generated product's strict flags.
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done

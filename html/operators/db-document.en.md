@@ -1,6 +1,6 @@
 # Document databases
 
-Document databases — the libbson, MongoDB C Driver and utf8proc libraries.
+The [`db.mongodb` client](db-mongodb.en.md) finds [documents matching a filter](db-mongodb.en.md#example) and returns them through [db.client methods](db-client.en.md#methods). Use MongoDB C Driver and [libbson](document-bson.en.md) to work with collections and individual fields.
 
 [All operator groups](../operators.en.md)
 

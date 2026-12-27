@@ -322,6 +322,8 @@ An [archive](reading/archives.en.md#reading-content) stores file names and conte
 
 `db` · Named operations: 45.
 
+[LMX database clients](operators/db-client.en.md) · [MySQL](operators/db-mysql.en.md) · [PostgreSQL](operators/db-postgresql.en.md) · [MongoDB](operators/db-mongodb.en.md)
+
 Inspect the [reply to a key lookup](reading/key-value.en.md#reading-example-key-value-reply) to distinguish an empty value from a missing entry.
 
 ### [Document databases](operators/db-document.en.md)

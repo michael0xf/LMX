@@ -78,7 +78,7 @@ awk -F "$TAB" -v OFS="$TAB" -v from="$LMX_LIBRARIES/dyad/src/dyad.c" -v to="$DYA
     { print }
     END { if (n != 1) exit 3 }' "$OUT/rows" > "$OUT/rows.prepared" && mv "$OUT/rows.prepared" "$OUT/rows" ||
     { echo "the http rows do not name the vendored dyad.c exactly once: nothing is built" >&2; exit 2; }
-packages_apply "$OUT/rows"
+packages_apply "$OUT/rows" "$OUT/product/lmx.c" || exit 2
 EXE=
 case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac
 # the C of the libraries stands as it came, so its warnings stay warnings: -Werror is of the C that LMX writes. TinyCC on Linux warns of llhttp_finish, which ends in abort()

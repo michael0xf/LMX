@@ -183,8 +183,9 @@ sh "$S/tests/stock.sh" "$D/stock"
 | Задача | Средства ядра LMX |
 |---|---|
 | Хранить все заказы в одном файле без отдельного сервера | [SQLite](operators/db-sql.ru.md) и пакет [`db.sqlite`](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/db/db.lm2) |
-| Вести заказы в общей базе PostgreSQL | [libpq](operators/db-sql--connection.ru.md), клиент PostgreSQL |
-| Хранить карточки товаров с разным набором полей | [MongoDB C Driver и libbson](operators/db-document.ru.md) для работы с документами MongoDB |
+| Проверить количество книг в заказе MySQL | [`db.mysql` и Trilogy](operators/db-mysql.ru.md#example) |
+| Вести заказы в общей базе PostgreSQL | [`db.postgresql` и libpq](operators/db-postgresql.ru.md) |
+| Хранить карточки товаров с разным набором полей в MongoDB | [`db.mongodb`, libmongoc и libbson](operators/db-mongodb.ru.md) |
 | Держать в кеше остатки по коду товара | [hiredis](operators/db-redis.ru.md), клиент Redis |
 | Искать похожие товары по векторам признаков | [sqlite-vec](operators/db-sql-vector.ru.md), расширение SQLite |
 | Записывать показания складского датчика во флеш-память | [FlashDB](operators/db-flash.ru.md) |

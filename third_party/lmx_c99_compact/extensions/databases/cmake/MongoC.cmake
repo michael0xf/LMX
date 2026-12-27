@@ -1,4 +1,4 @@
-# MongoDB C Driver plaintext profile, original sources kept immutable.
+# The offline collection and the server-client package share the same source view.
 include_guard(GLOBAL)
 get_filename_component(_lmx_db_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 get_filename_component(_lmx_db_bundle "${_lmx_db_root}/../.." ABSOLUTE)
@@ -27,7 +27,13 @@ function(_lmx_mongo_static)
         set(${_off} OFF CACHE BOOL "LMX embedding profile" FORCE)
     endforeach()
     set(BUILD_TESTING OFF)
-    foreach(_feature IN ITEMS ENABLE_SSL ENABLE_SASL ENABLE_SNAPPY
+    if(LMX_DB_OPENSSL)
+        find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
+        set(ENABLE_SSL OPENSSL CACHE STRING "Server clients with TLS and SCRAM" FORCE)
+    else()
+        set(ENABLE_SSL OFF CACHE STRING "Offline collection" FORCE)
+    endif()
+    foreach(_feature IN ITEMS ENABLE_SASL ENABLE_SNAPPY
             ENABLE_CLIENT_SIDE_ENCRYPTION ENABLE_MONGODB_AWS_AUTH)
         set(${_feature} OFF CACHE STRING "LMX no additional external dependency" FORCE)
     endforeach()
@@ -123,4 +129,4 @@ if(UNIX)
 endif()
 add_library(LMX::bson ALIAS bson_static)
 add_library(LMX::mongoc ALIAS mongoc_static)
-message(STATUS "LMX MongoDB C Driver 2.5.9: plaintext, no SCRAM/TLS/SASL/AWS/in-use encryption; shared zlib/zstd")
+message(STATUS "LMX MongoDB C Driver 2.5.9: ENABLE_SSL=${ENABLE_SSL}, SASL/AWS/in-use encryption disabled")

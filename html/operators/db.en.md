@@ -1,6 +1,8 @@
 # Data stores
 
-Data stores — the Apache APR-util library.
+Use the [common LMX interface](db-client.en.md) to read a row from MySQL or PostgreSQL and retrieve a document from MongoDB. Apache APR-util provides access to key-value stores.
+
+[MySQL](db-mysql.en.md) · [PostgreSQL](db-postgresql.en.md) · [MongoDB](db-mongodb.en.md)
 
 [All operator groups](../operators.en.md)
 

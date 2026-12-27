@@ -1,6 +1,6 @@
 # Документы BSON
 
-Документы BSON — библиотека libbson.
+Библиотека libbson обрабатывает двоичные документы BSON. [Клиент MongoDB](db-mongodb.ru.md#example) возвращает их в виде Extended JSON.
 
 [Все группы операторов](../operators.ru.md)
 

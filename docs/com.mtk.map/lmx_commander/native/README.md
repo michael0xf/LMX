@@ -4,7 +4,7 @@
 
 ## Сборка в Linux x86-64
 
-Выполните команды из корня репозитория. Для первого шага нужны [seed и TinyCC](../../../../seed/README.md). Для повторной сборки программы используйте тот же Tool.
+Выполните команды из корня репозитория. Для первого шага нужны [seed и TinyCC](../../../../seed/README.md). Для повторной сборки программы используйте тот же Tool. Для [клиентов MySQL, PostgreSQL и MongoDB](../../../../lmx-dev/libraries/db/clients/README.md) нужны CMake от 3.26, GCC или Clang, GNU Make, Python 3, Bison, Flex, M4 и статический SDK OpenSSL 3.
 
 ```sh
 D=$(mktemp -d)
@@ -12,6 +12,7 @@ N=docs/com.mtk.map/lmx_commander/native
 sh tools/build_from_seed.sh seed/linux src "$D/kernel"
 TOOL="$D/kernel/2/lmx"
 sh "$N/build.sh" "$TOOL" "$D/bin"
+"$D/bin/lmx_commander" --db-clients
 LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" "$D/bin/lmx_commander"
 ```
 

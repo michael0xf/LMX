@@ -113,7 +113,8 @@ def html_document_names(directory):
     return frozenset(p.name for p in directory.iterdir() if p.is_file()) if directory.is_dir() else frozenset()
 
 
-PROJECT_PAGES = ("language", "commander", "agents", "microservice")
+PROJECT_PAGES = ("language", "commander", "agents", "microservice",
+                 "paint", "db-navigator", "ssh", "ide", "math", "chat")
 
 
 def reader_document(doc, base, lang="en"):

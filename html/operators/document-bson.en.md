@@ -1,6 +1,6 @@
 # BSON documents
 
-BSON documents — the libbson library.
+The libbson library handles binary BSON documents. The [MongoDB client](db-mongodb.en.md#example) returns them as Extended JSON.
 
 [All operator groups](../operators.en.md)
 

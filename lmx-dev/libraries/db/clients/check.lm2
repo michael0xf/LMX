@@ -1,0 +1,44 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+DbClientCheck:
+    import: @layout
+    import: @db.mysql
+    import: @db.mongodb
+    import: @db.postgresql
+    import: @db.client
+    offline:
+        return: int
+        run:
+            c.printf("MySQL %s, PostgreSQL %s, MongoDB %s\n" db.mysql\info\version() db.postgresql\info\version() db.mongodb\info\version())
+            # No service is contacted, no defaults or secrets from the environment.
+            if: db.mysql\server\open("localhost" 65536 "demo" "demo" "" "") != 0
+                return: 1
+            pg :@ db.postgresql\server\open("invalid_lmx_option=1")
+            if: pg = 0 || db.client\state\ready(pg) != 0
+                return: 2
+            why :@char db.client\message\error(pg)
+            db.client\release\close(pg)
+            if: why = 0 || c.strlen(why) = 0U
+                return: 3
+            conn :@ db.mongodb\server\open("mongodb://127.0.0.1:27017/?tls=true&serverSelectionTimeoutMS=200")
+            if: conn = 0 || db.client\state\ready(conn) != 1
+                return: 4
+            if: db.client\sql\query(conn "select 1") != -1
+                return: 5
+            if: db.mongodb\documents\find(conn "test" "orders" "{" 2) != -1
+                return: 6
+            if: db.mongodb\documents\find(conn "test" "orders" "{}" 0) != -1
+                return: 7
+            if: db.mongodb\documents\find(conn "test" "orders" "{}" 5) != 0
+                return: 8
+            if: db.client\state\columns(conn) != 1 || c.strcmp(db.client\value\name(conn 0) "document") != 0
+                return: 9
+            if: db.client\column\isNull(conn 0) != -1 || db.client\value\text(conn 0) != 0
+                return: 10
+            if: db.mongodb\documents\find(conn "test" "orders" "{}" 5) != -1
+                return: 11
+            db.client\release\close(conn)
+            if: db.client\state\next(0) != -1
+                return: 12
+            return: 0

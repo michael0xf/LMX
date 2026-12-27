@@ -2,12 +2,12 @@
 
 [English](README.md) · Редакция от **30 ноября 2026 года**
 
-Этот README рассчитан на размещение в корне `lmx_c99_compact`, рядом с [CMakeLists.txt](CMakeLists.txt). Коллекция содержит компоненты, перечисленные в **SOURCES.json**; все группы библиотек включены по умолчанию. Она предоставляет исходники, CMake-targets, адаптеры, примеры и тесты для подключения к LMX или другому приложению. Компилятор LMX, его FFI и графический Manager сюда не входят.
+В [SOURCES.json](SOURCES.json) перечислены компоненты базовой коллекции. Дополнительно в сборку входит [клиент MySQL](#mysql-trilogy) для POSIX. Здесь находятся исходники, цели CMake, адаптеры, примеры и тесты.
 
 
 ## Обновление: полная коллекция и каталог LMX
 
-В текущей коллекции **181 компонент**, включая NNabla C Runtime 1.38.0. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает прежнюю общую сборку **180 компонентов** и **138/138 успешных проверок**. Текущее дерево после очистки прошло [свежую сборку без графики и 147/147 CTest](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json). Графический профиль по умолчанию и [sanitizer-проверка NNabla](extensions/nnabla_c_runtime/VERIFICATION.json) имеют отдельные границы проверки.
+В базовой описи **181 компонент**, включая NNabla C Runtime 1.38.0. Основная опись API, общих типов и предлагаемых пакетов LMX находится в [docs/core_catalog](../../docs/core_catalog/README.ru.md). [Проверка от 26 ноября](../../docs/c99_archive/VERIFICATION_2026-11-26.json) подтверждает прежнюю общую сборку **180 компонентов** и **138/138 успешных проверок**. Редакция от 30 ноября прошла [свежую сборку без графики и 147/147 CTest](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json). Графический профиль по умолчанию и [sanitizer-проверка NNabla](extensions/nnabla_c_runtime/VERIFICATION.json) имеют отдельные границы проверки.
 
 | Добавленная группа | Состав | Targets |
 |---|---|---|
@@ -73,6 +73,7 @@
 | Архивы и двоичные форматы | kuba zip, Zstandard, C-декодеры LZMA SDK, CMP, MPack, nanopb runtime | `LMX::archives`; [правила](extensions/archives/CMakeLists.txt) |
 | XLSX | xlsxio, Expat, классический MiniZip из zlib | `LMX::xlsxio`; [правила](extensions/xlsxio/CMakeLists.txt) |
 | Внешние БД | hiredis, libbson/libmongoc, libpq 18.7 | `LMX::databases`, `LMX::pq`; [драйверы](extensions/databases/CMakeLists.txt), [PostgreSQL](extensions/postgresql/CMakeLists.txt) |
+| MySQL | [Trilogy](vendor/trilogy/UPSTREAM.md) | `LMX::mysql`, `LMX::trilogy` · [сборка](extensions/mysql/CMakeLists.txt) |
 | Векторный поиск | sqlite-vec для включённой SQLite | `LMX::sqlite_vec`; [правила](extensions/sqlite_vec/CMakeLists.txt) |
 | Дополнительные утилиты | tinyfiledialogs, whereami, cglm, quirc, QR-Code-generator, tiny-regex-c | `LMX::extras`; [правила](extensions/extras/CMakeLists.txt) |
 | Геодезия и пространственные индексы | GeographicLib-C geodesic, H3, tidwall rtree, Shapelib, minmea | `LMX::geospatial`; [правила](extensions/geospatial/CMakeLists.txt) |
@@ -113,7 +114,7 @@
 - Для **libpq из исходников** нужны Bison, Flex, Perl, GNU m4 и `nm`; исходной Windows-ветви также нужен `windres`. Совместимая готовая Windows x64/MSVCRT DLL выбирается до поиска PostgreSQL-specific host tools. Готовый `configure` сохранён; Autoconf/Automake повторно запускать не требуется.
 - При `LMX_HEADLESS=OFF` (по умолчанию) графике нужен SDK выбранного backend: OpenGL, OpenGL ES 3 или Vulkan. `LMX_HEADLESS=ON` исключает нативные графические backends и поиск их SDK. В проверенном Linux-варианте используется системный `OpenGL::OpenGL`; Android GLES3 использует NDK `GLESv3` и `log`.
 
-Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, OpenSSL или отдельно установленная mbedTLS. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
+Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, отдельно установленная mbedTLS. Для Trilogy нужен OpenSSL 3. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
 
 На Windows предусмотрен **MinGW-w64/MSYS2 с pthreads**; native MSVC не проверен и не заявлен. Наличие сохранённой OS-ветви исходников не означает, что вся коллекция уже собрана и выполнена на этой ОС.
 
@@ -128,7 +129,7 @@ cmake --build build --parallel 4
 
 Если Ninja не установлен, вместо `-G Ninja` можно указать `-G "Unix Makefiles"` в подходящей POSIX/MSYS2-среде. Для смены toolchain или generator используйте новый build-каталог.
 
-Все `LMX_WITH_*` в [корневом CMakeLists.txt](CMakeLists.txt) заданы обычными `set(... ON)`. Это фиксированный принятый состав: `-DLMX_WITH_...=OFF` не является способом отключить группу. Поддержанный вариант без графики выбирается через `LMX_HEADLESS=ON`; прочие изменения состава требуют учёта зависимостей.
+В [корневом CMakeLists.txt](CMakeLists.txt) переменные `LMX_WITH_*`, кроме `LMX_WITH_MYSQL`, заданы обычными `set(... ON)`. Для этих групп ключ `-DLMX_WITH_...=OFF` не меняет состав. Для сборки без графики используйте `LMX_HEADLESS=ON`.
 
 Корневой проект собирает библиотеки. Старые `BUILD_TESTING` и `LMX_BUILD_EXAMPLES` внутри него установлены в `OFF`, поскольку прежние полные fixtures в компактную поставку не входят. Новые отобранные программы и тесты имеют отдельные входы CMake, описанные ниже. `CMakePresets.json` в этом архиве нет: используйте явные команды, а не прежний `posix-release` preset.
 
@@ -141,8 +142,7 @@ cmake --build build-headless --parallel 2
 ctest --test-dir build-headless --output-on-failure
 ```
 
-`LMX_HEADLESS` — настоящая cache-опция, в отличие от фиксированных переменных
-состава `LMX_WITH_*`. Она исключает renderer Sokol и его backend aliases,
+Опция `LMX_HEADLESS` исключает renderer Sokol и его backend aliases,
 отключает SDL video, render, GPU, camera, dialog и tray. Target `LMX::sokol`
 в этом режиме не создаётся. `LMX::graphics` сохраняет CPU-кодеки, растеризацию
 и построение команд Nuklear/microui; SDL сохраняет аудио, события, потоки
@@ -231,11 +231,25 @@ lmx_copy_runtime(my_app)
 
 ### Сеть и БД
 
+<a id="mysql-trilogy"></a>
+
+**MySQL.** В общей сборке `LMX_WITH_MYSQL=AUTO` добавляет статический клиент [Trilogy](vendor/trilogy/UPSTREAM.md) к `LMX::all` на настольных POSIX-системах с OpenSSL 3 (SSL и Crypto). Задайте `-DLMX_WITH_MYSQL=ON`, если отсутствие клиента должно остановить сборку. Значение `OFF` исключает клиент. При отдельной сборке клиента требуется OpenSSL 3. Для статической компоновки с ним задайте `-DOPENSSL_USE_STATIC_LIBS=ON` в новом каталоге сборки.
+
+Подключите `LMX::mysql` или `LMX::trilogy`. В C99 перед `<trilogy.h>` включите `<stdlib.h>` и `<string.h>`. Для [проверки](extensions/mysql/tests/offline.c) клиент отправляет команду `COM_QUERY` и читает столбец, значение, пустую строку и SQL NULL через буфер в памяти. Сервер и учётная запись для неё не нужны.
+
+```sh
+cmake -S extensions/mysql -B build-mysql -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-mysql
+ctest --test-dir build-mysql --output-on-failure -R mysql_trilogy
+```
+
 curl и libssh2 используют общую конфигурацию mbedTLS/mbedcrypto. SCP/SFTP в curl подключены через libssh2. Согласованные параметры находятся в [настройках curl](cmake/CURL_ZLIB.cmake), [настройках TLS](cmake/MbedTLS.cmake) и [группе systems](extensions/systems/CMakeLists.txt).
 
 `LMX::llhttp` / `LMX::http_parser` предоставляют потоковый HTTP-парсер. Сокеты, TLS transport, соединения, маршрутизацию и время жизни HTTP-сервера организует приложение. llhttp не содержит готового сервера; исходящие HTTPS-запросы выполняет curl.
 
-Наличие общей mbedTLS не включает TLS автоматически во всех драйверах БД. В этой поставке hiredis собрана без OpenSSL-адаптера; libpq — без TLS, но с SCRAM-SHA-256; libmongoc — без TLS и crypto-backend для SCRAM, без SASL/Kerberos/AWS/CSE. Состав задают [правила БД](extensions/databases/CMakeLists.txt) и [правила libpq](extensions/postgresql/CMakeLists.txt). Проверки URI/протоколов без сервера не являются проверкой подключения к реальной БД.
+Наличие общей mbedTLS не включает TLS автоматически во всех драйверах БД. В автономной сборке коллекции hiredis собрана без OpenSSL-адаптера; libpq — без TLS, но с SCRAM-SHA-256; libmongoc — без TLS и crypto-backend для SCRAM, без SASL/Kerberos/AWS/CSE. Состав задают [правила БД](extensions/databases/CMakeLists.txt) и [правила libpq](extensions/postgresql/CMakeLists.txt). Проверки URI/протоколов без сервера не являются проверкой подключения к реальной БД.
+
+В [сборке серверных клиентов LMX](../../lmx-dev/libraries/db/clients/README.md) Commander подключает Trilogy, libpq и libmongoc статически. Для всех трёх включена поддержка TLS через OpenSSL 3. Этот профиль также включает SCRAM в libmongoc.
 
 ### Графика, аудио и видео
 

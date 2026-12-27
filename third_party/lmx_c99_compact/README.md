@@ -2,12 +2,12 @@
 
 [Русский](README_RU.md) · Edition of **30 November 2026**
 
-This README is intended for the root of `lmx_c99_compact`, next to [CMakeLists.txt](CMakeLists.txt). The collection contains the component entries listed in **SOURCES.json**, with every library group enabled by default. It provides sources, CMake targets, adapters, examples, and tests for use with LMX or another application. The LMX compiler, its FFI, and its graphical Manager are not included.
+[SOURCES.json](SOURCES.json) lists the base collection. The build also includes a [MySQL client](#mysql-trilogy) for POSIX. This directory contains sources, CMake targets, adapters, examples and tests.
 
 
 ## Update: complete collection and LMX catalogue
 
-The current collection has **181 components**, including NNabla C Runtime 1.38.0. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the previous **180-component** build and **138/138 passing checks**. The current source tree has passed a fresh [headless build with 147/147 CTest checks](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json) after pruning. The default graphics-enabled profile and [NNabla sanitizer verification](extensions/nnabla_c_runtime/VERIFICATION.json) keep their separate scopes.
+The base inventory has **181 components**, including NNabla C Runtime 1.38.0. The primary API inventory and proposed LMX packages are in [docs/core_catalog](../../docs/core_catalog/README.ru.md). The [26 November verification](../../docs/c99_archive/VERIFICATION_2026-11-26.json) records the previous **180-component** build and **138/138 passing checks**. The 30 November revision passed a fresh [headless build with 147/147 CTest checks](../../docs/c99_archive/VERIFICATION_HEADLESS_2026-11-30.json) after pruning. The default graphics-enabled profile and [NNabla sanitizer verification](extensions/nnabla_c_runtime/VERIFICATION.json) keep their separate scopes.
 
 | Added group | Contents | Targets |
 |---|---|---|
@@ -73,6 +73,7 @@ Sources were selected file by file from the full collection, then checked throug
 | Archives and binary formats | kuba zip, Zstandard, LZMA SDK C decoders, CMP, MPack, nanopb runtime | `LMX::archives`; [rules](extensions/archives/CMakeLists.txt) |
 | XLSX | xlsxio, Expat, classic MiniZip from zlib | `LMX::xlsxio`; [rules](extensions/xlsxio/CMakeLists.txt) |
 | External databases | hiredis, libbson/libmongoc, libpq 18.7 | `LMX::databases`, `LMX::pq`; [drivers](extensions/databases/CMakeLists.txt), [PostgreSQL](extensions/postgresql/CMakeLists.txt) |
+| MySQL | [Trilogy](vendor/trilogy/UPSTREAM.md) | `LMX::mysql`, `LMX::trilogy` · [build](extensions/mysql/CMakeLists.txt) |
 | Vector search | sqlite-vec for the included SQLite | `LMX::sqlite_vec`; [rules](extensions/sqlite_vec/CMakeLists.txt) |
 | Additional utilities | tinyfiledialogs, whereami, cglm, quirc, QR-Code-generator, tiny-regex-c | `LMX::extras`; [rules](extensions/extras/CMakeLists.txt) |
 | Geodesy and spatial indexes | GeographicLib-C geodesic, H3, tidwall rtree, Shapelib, minmea | `LMX::geospatial`; [rules](extensions/geospatial/CMakeLists.txt) |
@@ -108,7 +109,7 @@ Exact profiles and metadata are local to the extension directories.
 - **Building libpq from source** requires Bison, Flex, Perl, GNU m4, and `nm`; the Windows source branch also needs `windres`. A compatible prebuilt Windows x64/MSVCRT DLL is selected before PostgreSQL-specific host tools are searched for. The generated `configure` is retained; Autoconf/Automake do not need to be rerun.
 - With `LMX_HEADLESS=OFF` (the default), graphics needs the SDK for the selected backend: OpenGL, OpenGL ES 3, or Vulkan. `LMX_HEADLESS=ON` excludes the native graphics backends and their SDK lookup. The validated Linux configuration uses the system `OpenGL::OpenGL`; Android GLES3 uses NDK `GLESv3` and `log`.
 
-No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, OpenSSL, or a separately installed mbedTLS. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
+No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, or a separately installed mbedTLS. Trilogy requires OpenSSL 3. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
 
 Windows support is based on **MinGW-w64/MSYS2 with pthreads**; native MSVC is neither validated nor claimed. Retaining an OS-specific source branch does not mean the whole collection has been built and run on that OS.
 
@@ -123,7 +124,7 @@ cmake --build build --parallel 4
 
 If Ninja is not installed, replace `-G Ninja` with `-G "Unix Makefiles"` in a suitable POSIX/MSYS2 environment. Use a new build directory when changing the toolchain or generator.
 
-All `LMX_WITH_*` variables in the [root CMakeLists.txt](CMakeLists.txt) are ordinary `set(... ON)` assignments. This is a fixed set of accepted components: `-DLMX_WITH_...=OFF` does not disable a group. The supported graphics-free variant is selected with `LMX_HEADLESS=ON`; other composition changes must take dependencies into account.
+The [top-level CMakeLists.txt](CMakeLists.txt) sets `LMX_WITH_*` variables other than `LMX_WITH_MYSQL` with ordinary `set(... ON)` assignments. For those groups `-DLMX_WITH_...=OFF` has no effect. Use `LMX_HEADLESS=ON` for the graphics-free build.
 
 The root project builds libraries. Its historical `BUILD_TESTING` and `LMX_BUILD_EXAMPLES` settings are `OFF`, because the former full fixtures are not included in the compact distribution. The newly selected programs and checks have separate CMake entry points, described below. This archive has no `CMakePresets.json`: use explicit commands rather than the former `posix-release` preset.
 
@@ -136,8 +137,7 @@ cmake --build build-headless --parallel 2
 ctest --test-dir build-headless --output-on-failure
 ```
 
-`LMX_HEADLESS` is a real cache option, unlike the fixed `LMX_WITH_*` composition
-variables. It omits the Sokol renderer and backend aliases, and disables SDL
+`LMX_HEADLESS` omits the Sokol renderer and backend aliases, and disables SDL
 video, rendering, GPU, camera, dialog and tray services. `LMX::sokol` is not
 created in this mode. `LMX::graphics` keeps CPU codecs/rasterization and
 Nuklear/microui command construction; SDL keeps audio, events, threads and CPU
@@ -227,11 +227,25 @@ The two DLLs total **726 381 bytes**. Application code and additional dependenci
 
 ### Networking and databases
 
+<a id="mysql-trilogy"></a>
+
+**MySQL.** In the complete build `LMX_WITH_MYSQL=AUTO` adds the static [Trilogy](vendor/trilogy/UPSTREAM.md) client to `LMX::all` on desktop POSIX targets with OpenSSL 3 (SSL and Crypto). Select `-DLMX_WITH_MYSQL=ON` to require the client, or `OFF` to omit it. Building the client separately requires OpenSSL 3. Use `-DOPENSSL_USE_STATIC_LIBS=ON` in a fresh build directory to link it statically.
+
+Link either `LMX::mysql` or `LMX::trilogy`. For C99 include `<stdlib.h>` and `<string.h>` before `<trilogy.h>`. The [offline check](extensions/mysql/tests/offline.c) sends `COM_QUERY` and reads a column, a value, an empty string and SQL NULL through an in-memory transport. It requires no server or account.
+
+```sh
+cmake -S extensions/mysql -B build-mysql -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-mysql
+ctest --test-dir build-mysql --output-on-failure -R mysql_trilogy
+```
+
 curl and libssh2 share the mbedTLS/mbedcrypto configuration. curl provides SCP/SFTP through libssh2. The coordinated settings are in the [curl rules](cmake/CURL_ZLIB.cmake), [TLS rules](cmake/MbedTLS.cmake), and [systems group](extensions/systems/CMakeLists.txt).
 
 `LMX::llhttp` / `LMX::http_parser` provide a streaming HTTP parser. The application manages sockets, TLS transport, connections, routing, and the HTTP server lifecycle. llhttp does not include a complete server; curl handles outgoing HTTPS requests.
 
-A shared mbedTLS does not automatically enable TLS in every database driver. In this distribution, hiredis is built without its OpenSSL adapter; libpq has no TLS but supports SCRAM-SHA-256; libmongoc has neither TLS nor a crypto backend for SCRAM, and no SASL/Kerberos/AWS/CSE. The [database rules](extensions/databases/CMakeLists.txt) and [libpq rules](extensions/postgresql/CMakeLists.txt) define these choices. URI/protocol checks without a server do not validate a connection to a real database.
+A shared mbedTLS does not automatically enable TLS in every database driver. In the standalone collection, hiredis is built without its OpenSSL adapter; libpq has no TLS but supports SCRAM-SHA-256; libmongoc has neither TLS nor a crypto backend for SCRAM, and no SASL/Kerberos/AWS/CSE. The [database rules](extensions/databases/CMakeLists.txt) and [libpq rules](extensions/postgresql/CMakeLists.txt) define these choices. URI/protocol checks without a server do not validate a connection to a real database.
+
+The [LMX server client build](../../lmx-dev/libraries/db/clients/README.md) links Trilogy, libpq and libmongoc statically into Commander. All three clients support TLS through OpenSSL 3 in this profile. It also enables SCRAM in libmongoc.
 
 ### Graphics, audio, and video
 

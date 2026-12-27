@@ -183,8 +183,9 @@ The full LMX kernel includes [database drivers and storage libraries](operators/
 | Task | Included in the full LMX kernel |
 |---|---|
 | Keep all orders in a single file without a database server | [SQLite](operators/db-sql.en.md) and the [`db.sqlite` package](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/db/db.lm2) |
-| Keep orders in a shared PostgreSQL database | [libpq](operators/db-sql--connection.en.md), the PostgreSQL client |
-| Store product descriptions with different sets of fields | [MongoDB C Driver and libbson](operators/db-document.en.md) for MongoDB documents |
+| Check the number of books in a MySQL order | [`db.mysql` and Trilogy](operators/db-mysql.en.md#example) |
+| Keep orders in a shared PostgreSQL database | [`db.postgresql` and libpq](operators/db-postgresql.en.md) |
+| Store product records with different sets of fields in MongoDB | [`db.mongodb`, libmongoc and libbson](operators/db-mongodb.en.md) |
 | Cache stock levels by product code | [hiredis](operators/db-redis.en.md), a Redis client |
 | Find similar products by comparing feature vectors | [sqlite-vec](operators/db-sql-vector.en.md), a SQLite extension |
 | Record warehouse sensor readings in flash memory | [FlashDB](operators/db-flash.en.md) |

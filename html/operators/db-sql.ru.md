@@ -1,6 +1,11 @@
 # Базы данных SQL
 
-Базы данных SQL — библиотеки Apache APR-util, libpq и SQLite.
+Для работы с сервером выберите клиент. [Методы db.client](db-client.ru.md#methods) одинаково читают результаты обеих систем. Базу SQLite можно открыть прямо в файле.
+
+| Сервер | Пакет LMX | Библиотека | Пример |
+| --- | --- | --- | --- |
+| MySQL | [`db.mysql`](db-mysql.ru.md) | [Trilogy](db-mysql.ru.md#trilogy) | [Найти заказ](db-mysql.ru.md#example) |
+| PostgreSQL | [`db.postgresql`](db-postgresql.ru.md) | [libpq](db-postgresql.ru.md#libpq) | [Проверить SQL NULL](db-postgresql.ru.md#example) |
 
 [Все группы операторов](../operators.ru.md)
 

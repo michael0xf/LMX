@@ -29,7 +29,7 @@
 #     defines<TAB>switches    include<TAB>folder    source<TAB>file
 #     folder<TAB>the package's own folder, once, before the libraries row of a library that has its .def beside the package
 #     libraries<TAB>name
-# packages_apply <rows file>  adds those rows to CFLAGS, LIBS and LMX_CSOURCES (the rows of an empty or missing file add nothing).
+# packages_apply <rows file> [generated C]  adds those rows to CFLAGS, LIBS and LMX_CSOURCES (the rows of an empty or missing file add nothing).
 
 TAB=$(printf '\t')
 
@@ -114,14 +114,22 @@ packages_write() (
 # the rows of a case's packages, added to the flags of its compile (after lmx_target: the rows of the product's lmx.build come first)
 packages_apply() {
     [ -f "$1" ] || return 0
+    pa_db=
     while IFS="$TAB" read -r pa_kind pa_value; do
         case $pa_kind in
             defines) CFLAGS="$CFLAGS $pa_value" ;;
-            include) CFLAGS="$CFLAGS -I$pa_value" ;;
+            include)
+                CFLAGS="$CFLAGS -I$pa_value"
+                if [ -f "$pa_value/lmx_clients.h" ]; then pa_db=$pa_value; fi ;;
             folder) LIBS="$LIBS -L$pa_value" ;;
             libraries) LIBS="$LIBS -l$pa_value" ;;
             source) LMX_CSOURCES="$LMX_CSOURCES $pa_value" ;;
         esac
     done < "$1"
+    # Applications which only use db.sqlite have no server client dependencies.
+    if [ -n "$pa_db" ] && [ -n "${2:-}" ] && grep -Eq '^#include [<"]lmx_clients[.]h[>"]' "$2"; then
+        pa_libs=$(sh "$pa_db/build.sh") || return 2
+        LIBS="$pa_libs $LIBS"
+    fi
     export CFLAGS LIBS LMX_CSOURCES
 }

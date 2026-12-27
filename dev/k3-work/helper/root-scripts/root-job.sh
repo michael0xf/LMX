@@ -20,4 +20,4 @@ python3 -B "$ROWS/add_cases.py" "$T" || exit 2
 python3 -B "$ROOTS/make_rows.py" "$T" || exit 2
 echo "candidate interpreter sha256: $(sha256sum "$T/lmx-dev/kernel-3/kernel/interpreter.lm2" | cut -c1-64)"
 rm -rf /tmp/k3-coder-fast-$NAME
-LMX_CASE_WAY=short bash "$T/tools/lmx_dev/fast_check_wsl.sh" "$NAME" "$T" - cond_untaken_taken cond_untaken_other interpreter_check r_if_c r_after_c r_if_body r_two_three r_assign_last root_call_control root_cond_stmt root_cfile probe_local_cfile
+LMX_CASE_WAY=short bash "$T/tools/lmx_dev/fast_check_wsl.sh" "$NAME" "$T" - cond_untaken_taken cond_untaken_other interpreter_check r_if_c r_after_c r_if_body r_if_sum_body r_two_three r_assign_last root_call_control root_cond_stmt root_cfile probe_local_cfile

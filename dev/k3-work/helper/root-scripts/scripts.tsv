@@ -1,7 +1,8 @@
 name	file	entry	exit	interp	note
-r_if_c	r_if_c.lm2	-	0	value:0	lead: a call in a root condition gives no exit value; the body is c.puts (LMX_semantics 17.1, root-exit-value)
-r_after_c	r_after_c.lm2	-	0	value:0	the last root statement is a C call: no exit value (compiled 0)
+r_if_sum_body	r_if_sum_body.lm2	-	0	value:0	lead, opus: if: Sum\run(100) = 5050 with a call in the body: the value of that call is forgotten after the if:, exit 0
 r_if_body	r_if_body.lm2	-	0	value:0	the call is in the body of an if: forgotten, exit 0
+r_if_c	r_if_c.lm2	-	0	-	compiled row: no root code (228 recipe); interpreter: c.puts refused by words, which must stay (a C call is not interpreted yet)
+r_after_c	r_after_c.lm2	-	0	-	last root statement is a C call: compiled 0; interpreter refuses c.puts by words (right as it is)
 r_two_three	r_two_three.lm2	-	3	value:3	the last root statement is a call: its value
 r_assign_last	r_assign_last.lm2	-	0	value:0	the last root statement is an assignment: no value, exit 0
 root_call_control	root_call_control.lm2	-	7	value:7	control: a call that is a statement of the root gives its value

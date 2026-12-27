@@ -916,7 +916,7 @@ refused_block_path	refused_block_path.lm2	RefusedBlockPath\run	refused:15 a name
 callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
 callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	own: (a row already in the table: this note) a foreign thread calls the handler: words
 callback_plain	callback_plain.lm2	CallbackPlain\run	7	a method that reads no graph is given by its own address, on any thread
-refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C	the same refusal, its words name the reason now
+refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 A reference to a method that is hidden here is not written yet. order	the inputs of the method that calls C are handed by no address
 block_e115	../programs/book/e115.lm2	E115\run	0	the author's block, example 117 (LMX_semantics.en.md:2958)
 package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	a package is written with the dot, so no input, field or local of its name can hide it (the author, 25 December)
 nil_zero	nil_zero.lm2	NilZero\run	0	a side written as 0 is not nil
@@ -1164,8 +1164,8 @@ copy_write	copy_write.lm2	Probe\run	6	a write through a copy reaches the shared 
 merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); green with and without apply221
 interpreter_compose	interpreter_compose.lm2	InterpreterCompose\run	0	five of the programs interpreted; merge of a Structure with `:@ @X` fields is not (a raw graph holds no record there)
 bare_step	bare_step.lm2	Probe\run	4	a step through `:@` goes by the written value
-bare_none	bare_none.lm2	Probe\run	abort	a step through a place that holds 0: a null pointer by words, at run; refused at translation before
-bare_other	bare_other.lm2	Probe\run	2	another model stored: the field is found in it, as the interpreter answers; 1 before, the assumption withdrawn by fable_pc
+bare_none	bare_none.lm2	Probe\run	refused:11 a step through a bare `@` with no written value of a known model	`p :@` with no value
+bare_other	bare_other.lm2	Probe\run	1	another model stored: native reads by the written one
 copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
 member_bare	member_bare.lm2	Probe\run	21	a path through a member `:@ @X` by the written value's model
 bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
@@ -1482,7 +1482,7 @@ entered_input_single	../programs/entered_input_single.lm2	EnteredInputSingle\run
 entered_input_chain	../programs/entered_input_chain.lm2	EnteredInputChain\run	101	through two such methods: 50, then 51
 entered_input_twice	../programs/entered_input_twice.lm2	EnteredInputTwice\run	95	two calls from outside do not share: 50 and 45
 interpreter_entered_input	interpreter_entered_input.lm2	InterpreterEnteredInput\run	0	the same four, in the interpreter
-entered_helper	entered_helper.lm2	EnteredHelper\run	12	an owner calls a stranger, which calls a method of the owner: the active place is found in the record (refused by words before)
+entered_helper	entered_helper.lm2	EnteredHelper\run	refused:15 a call from outside a group whose place is needed, from a method that the group itself can have called	a helper of another group between the owner and its method: 46 for 12 till then, in silence
 array_list_field	../programs/array_list_field.lm2	ArrayListField\run	74	`S\xs := [4 5 6 7]`: the elements and the length; the fields beside it stay
 array_list_behind	../programs/array_list_behind.lm2	ArrayListBehind\run	94	the same through a pointer, into `[]int` and into `[3]int`
 array_list_empty	../programs/array_list_empty.lm2	ArrayListEmpty\run	40	`S\xs := []`: no elements are left
@@ -2611,60 +2611,6 @@ bare_array_declared	../programs/bare_array_declared.lm2	Probe\run	3	bare-array: 
 bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run (needs the hash of 12:00)
 import_named_method	../programs/import_named_method.lm2	ImportNamed\run	refused:15 A call of a callable reached by a step is not written yet in this position	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)
 import_named_method_interpreted	../programs/import_named_method_interpreted.lm2	-	5	the same on the interpreter
-record_twice	../programs/record_twice.lm2	RecordTwice\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
-record_stored	../programs/record_stored.lm2	RecordStored\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
-record_array	../programs/record_array.lm2	RecordArray\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
-record_pointer	../programs/record_pointer.lm2	RecordPointer\run	34	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
-record_shared	../programs/record_shared.lm2	RecordShared\run	50	a call inside the activation of an owner shares its places (LMX_semantics 17.2): the same method again adds to the same base. Due 50
-record_inputs	../programs/record_inputs.lm2	RecordInputs\run	17	the inputs are new at every activation of the method: a method inside reads those of the innermost one, and after its return those of the outer one. Due 17
-record_own	../programs/record_own.lm2	RecordOwn\run	55	the method of the owner itself is active and does not read the place: 45, then 50. Due 55
-record_own_reads	../programs/record_own_reads.lm2	RecordOwnReads\run	57	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
-record_turn	../programs/record_turn.lm2	RecordTurn\run	40	sys.endturn leaves an activation of the owner: the next turn finds no record and takes the place from the graph. Due 40
-record_thrown	../programs/record_thrown.lm2	RecordThrown\run	40	a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40
-record_address	../programs/record_address.lm2	RecordAddress\run	55	the owner gives the address of its method to a stranger, who calls it twice: 45, then 50
-entry_own_through	../programs/entry_own_through.lm2	EntryOwnThrough\run	67	a method receives the address of a method that takes a place of an outer level, and calls it while the owner is active: 6, then 7
-record_compiled_owner	record_compiled_owner.lm2	RecordCompiledOwner\run	7	the interpreter inside a compiled owner says that it does not reach its place, and takes no copy (40 before)
-record_both	../programs/record_both.lm2	RecordBoth\run	12	the active method holds an input of its own that a stranger asks for, and takes a place of the level above: 6, then 7, and 41. Due 12
-record_both_inside	../programs/record_both_inside.lm2	RecordBothInside\run	12	the same, called by a method that stands in the owner of the level above and hands its place on. Due 12
-record_failing	../programs/record_failing.lm2	RecordFailing\run	52	the method that a stranger calls back can fail, and hands a value with the failure: it writes the place of the active owner first, the owner catches, and reads what was written. Due 45 + 7 = 52
-guarded_place	../programs/guarded_place.lm2	GuardedPlace\run	42	a call under `catch: interpreter` of a method that takes a place of the level above
-record_local	../programs/record_local.lm2	RecordLocal\run	58	the active method has a local of the name of the place: the local is its own, and the place that it holds for another is the owner's. Due (50 - 45) * 10 + 45 - 40 + 3 = 58
-record_local_single	../programs/record_local_single.lm2	RecordLocalSingle\run	58	the active method has a local of the name of the place: the local is its own, and the place that it holds for another is the owner's. Due (50 - 45) * 10 + 45 - 40 + 3 = 58
-local_alone	../programs/local_alone.lm2	LocalAlone\run	3	a local that bears the name of the owner's place, declared in a group of its TYPE: it is the method's own
-local_after	../programs/local_after.lm2	LocalAfter\run	43	the owner's place is read before the local of its name is declared: 40 and 3
-bare_local_call_compare	../programs/bare_local_call_compare.lm2	Lo1\run	4	a local that a call filled, `outcome\ok != 0`
-bare_local_call_read	../programs/bare_local_call_read.lm2	Lo2\run	7	its value into a declared place
-bare_local_zero_then_call	../programs/bare_local_zero_then_call.lm2	Lo3\run	4	`outcome :@ 0`, assigned after
-bare_local_link_handed	../programs/bare_local_link_handed.lm2	Lo4\run	1	`outcome\value`, a field that is a pointer, handed to a call
-bare_local_link_returned	../programs/bare_local_link_returned.lm2	Lo5\run	1	the same returned
-bare_local_no_value	../programs/bare_local_no_value.lm2	Lo6\run	4	a local with no first value, as before
-bare_local_link_kept	../programs/bare_local_link_kept.lm2	Bk5\run	5	the pointer taken into a local, then a step through it
-bare_local_link_through	../programs/bare_local_link_through.lm2	Bk6\run	5	a step through a field that is a pointer, `outcome\value\n`
-bare_local_link_compared	../programs/bare_local_link_compared.lm2	Bk7\run	2	the pointer against 0
-bare_local_no_structure	../programs/bare_local_no_structure.lm2	Ns1\run	abort	the address of a scalar: stops by words
-bare_local_null	../programs/bare_local_null.lm2	Ns3\run	abort	a null pointer: stops by words
-bare_local_other_model	../programs/bare_local_other_model.lm2	Probe\run	35	the place takes the address of another Structure: the field is found in it
-bare_local_other_model_link	../programs/bare_local_other_model_link.lm2	Probe\run	35	the same through a field that is a pointer
-bare_local_same_model	../programs/bare_local_same_model.lm2	Un1\run	33	0 and the same model again: the direct step stays
-bare_local_input_other	../programs/bare_local_input_other.lm2	Un2\run	5	an input with a written default, given another Structure
-bare_local_input_default	../programs/bare_local_input_default.lm2	Un3\run	3	the same input left out: the default
-bare_local_address_out	../programs/bare_local_address_out.lm2	Un4\run	5	the address of the place goes out and is written there
-bare_local_cycle	../programs/bare_local_cycle.lm2	Un5\run	16	one read in a cycle meets two Structures by turns
-bare_local_by_another	../programs/bare_local_by_another.lm2	Un6\run	5	the value comes from another bare place
-bare_local_two_names	../programs/bare_local_two_names.lm2	Fc1\run	2	`h = k`, both bare places: a comparison and no path
-store_name_int	../programs/store_name_int.lm2	StInt\run	97	an int into an int; the neighbours stay
-store_name_double	../programs/store_name_double.lm2	StDouble\run	18	an int into a field that is a double: 9.0 and not the bytes of 9
-store_name_from_double	../programs/store_name_from_double.lm2	StFromDouble\run	abort	a double into an int: the table has no route, a loss is written by `cast:`
-store_name_char	../programs/store_name_char.lm2	StChar\run	66	an int into a char
-store_name_address	../programs/store_name_address.lm2	StAddress\run	8	an address into a bare field
-store_name_null	../programs/store_name_null.lm2	StNull\run	1	a written 0 into a field of an address
-store_name_typed	../programs/store_name_typed.lm2	StTyped\run	8	the address of an int into `:@int`
-store_name_through	../programs/store_name_through.lm2	StThrough\run	9	through a field that is a pointer
-store_name_no_route	../programs/store_name_no_route.lm2	StNoRoute\run	abort	an address into an int: words
-store_name_no_field	../programs/store_name_no_field.lm2	StNoField\run	abort	no field of the name: words
-store_name_cycle	../programs/store_name_cycle.lm2	StCycle\run	78	one store in a cycle meets two Structures by turns
-store_name_immutable	../programs/store_name_immutable.lm2	Probe\run	abort	a field under `immutable`: words, nothing is written
-store_name_group	../programs/store_name_group.lm2	Probe\run	refused:15 a field found by name among the places of a group assignment	the group form is not written
 bare_deref_result	../programs/bare_deref_result.lm2	-	126	bare-deref: the interpreter road says by words that the value behind a bare `@` cannot be told (before: signal 11)
 finally_refused_loop	finally_refused_loop.lm2	FinallyRefusedLoop\run	refused:11 a stop in a method with `finally:` is not written yet	a loop inside a scope
 finally_refused_called_loop	finally_refused_called_loop.lm2	FinallyRefusedCalledLoop\run	refused:11 a stop in a method with `finally:` is not written yet	a loop in a method called from a scope, through a call

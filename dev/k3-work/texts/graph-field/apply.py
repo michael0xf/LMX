@@ -104,6 +104,9 @@ ed('walk.lm2',
                     kept_found :@KernelLmx state\\found
                     kept_form :@char state\\form
                     kept_rule :@char state\\rule
+                    # the entry stands before the question: a path of two words, or one that begins with `\\`, opens none itself, and its walk asks this very question. The answer there is 0, and it is
+                    # the right one: a bare field on the way needs three words, and the walk of such a path has opened its entry before it asks
+                    opened()
                     cell :@ (cast: (@) node)
                     Walk\\state_slot_out_to_int\\type(state (cast: (@@) @cell) shown)
                     state\\top := state\\top - 1U

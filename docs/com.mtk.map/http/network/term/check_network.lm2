@@ -1,0 +1,134 @@
+include: "<poll.h>"
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+TermCheck:
+    import: @layout
+    State:
+        ids :[4]@char
+        count :int 0
+        serial :int 0
+    ---
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    # Assign each new opaque session a number in order of first appearance.
+    instance:
+        obj :@c.cJSON
+        return: int
+        expand:
+            id :@c.cJSON field\get(obj "instance")
+            if: id = 0
+                return: 1
+            if: c.cJSON_IsNumber(id) = 0 || id\valueint < 1 || id\valueint > State\count
+                return: 0
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(obj "instance" c.cJSON_CreateString(State\ids[id\valueint - 1]))
+        record:
+            value :@char c.cJSON_GetStringValue(field\get(obj "instance"))
+            if: value = 0
+                return: 1
+            i :int 0
+            while: i < State\count && c.strcmp(State\ids[i] value) != 0
+                i += 1
+            if: i = State\count
+                if: i >= 4 || c.strlen(value) != 32U || c.strspn(value "0123456789abcdef") != 32U
+                    return: 0
+                State\ids[i] := c.strdup(value)
+                State\count += 1
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(obj "instance" c.cJSON_CreateNumber(i + 1))
+    step:
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            msg :@c.cJSON c.cJSON_GetArrayItem(row 0)
+            want :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            info :@c.cJSON c.cJSON_GetArrayItem(row 2)
+            policy :@char c.cJSON_GetStringValue(field\get(info "policy"))
+            if: policy != 0 && (check.file\write("rights.next" policy c.strlen(policy)) = 0 || c.rename("rights.next" "rights.lmx") != 0)
+                return: 0
+            if: c.cJSON_IsTrue(field\get(info "reconnect"))
+                State\serial := 0
+                if: MachineSession.start\reconnect() = 0
+                    return: 0
+            if: c.cJSON_IsTrue(field\get(info "link")) && c.link("share/cat" "share-tools/cat") != 0
+                return: 0
+            if: c.cJSON_IsTrue(field\get(info "unlink")) && c.unlink("share/cat") != 0
+                return: 0
+            if: msg = 0 || want = 0 || instance\expand(msg) = 0
+                return: 0
+            c.cJSON_AddStringToObject(msg "machine" "")
+            read :@char c.cJSON_GetStringValue(field\get(info "read"))
+            offset :int 0
+            attempt :int 0
+            while: attempt < 50
+                label :[24]char
+                State\serial += 1
+                c.snprintf(@label[0] 24U "q%d" State\serial)
+                c.cJSON_DeleteItemFromObjectCaseSensitive(msg "id")
+                c.cJSON_AddStringToObject(msg "id" @label[0])
+                reply :@c.cJSON check.dialog\json(1 msg 60000)
+                valid :int instance\record(reply)
+                # PTY output can arrive in any number of chunks. The read row
+                # checks offsets and both echoes, independent of packet splits.
+                if: read != 0
+                    part :@char c.cJSON_GetStringValue(field\get(reply "data"))
+                    next :@c.cJSON field\get(reply "next")
+                    valid := valid && part != 0 && c.cJSON_IsNumber(next) && c.strlen(part) % 2U = 0U && c.strncmp(read part c.strlen(part)) = 0
+                    if: valid
+                        read := read + c.strlen(part)
+                        offset += (cast: (int) (c.strlen(part) / 2U))
+                        valid := next\valueint = offset
+                if: field\get(want "instance") != 0 && field\get(want "data") = 0
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "data")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "next")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(reply "more")
+                ok :int check.answer\same("terminal" line want reply) && valid
+                c.cJSON_Delete(reply)
+                if: ok = 0 || read = 0 || read[0] = 0
+                    return: ok
+                c.cJSON_SetNumberValue(field\get(msg "offset") offset)
+                c.cJSON_SetNumberValue(field\get(want "offset") offset)
+                c.poll(0 0U 10)
+                attempt += 1
+            return: 0
+    start:
+        return: int
+        suite:
+            if: MachineSession.start\prepare() = 0 || c.rename("shared-cat" "share/cat") != 0 || c.symlink("share/cat" "alias") != 0 || c.symlink("share" "linked") != 0
+                return: 1
+            root :@char c.getenv("CHECK_WORK")
+            if: MachineSession.node\start(0 c.getenv("CHECK_CAT")) <= 0 || MachineSession.start\panel() = 0
+                return: 1
+            header :@c.cJSON CheckLocal.table\read(root)
+            count :@c.cJSON field\get(header "requests")
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint <= 0
+                return: 1
+            n :int count\valueint
+            c.cJSON_Delete(header)
+            i :int 0
+            while: i < n
+                row :@c.cJSON CheckLocal.table\read(root)
+                ok :int step\run(row i + 2)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Terminal check stopped at line %d\n" i + 2)
+                    return: 1
+                i += 1
+            if: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin) || check.child\finish(1) = 0
+                return: 1
+            c.printf("PASS %d terminal requests\n" n)
+            return: 0
+        run:
+            rc :int start\suite()
+            check.children\stop()
+            while: State\count > 0
+                State\count -= 1
+                c.free(State\ids[State\count])
+            return: rc

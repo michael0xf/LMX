@@ -1,0 +1,12 @@
+{"requests":11}
+[{"op":"termOpen","name":"editor","rows":24,"cols":80},{"ok":false,"error":"Starting programs not allowed","revision":0},{"policy":"message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"see read write\"\n"}]
+[{"op":"termOpen","name":"editor","rows":24,"cols":80},{"ok":true,"instance":1,"alive":true,"offset":0,"data":"","next":0,"input":0,"gap":false,"more":false},{"policy":"message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"launch\"\n"}]
+[{"op":"termPoll","name":"editor","instance":1,"rows":27,"cols":93,"offset":0,"input":0,"data":"7374696c6c20686572650d"},{"ok":true,"instance":1,"alive":true,"offset":0,"input":11,"gap":false}]
+[{"op":"termOpen","name":"editor","offset":0},{"ok":true,"instance":1,"alive":true,"offset":0,"input":11,"gap":false},{"reconnect":true}]
+[{"op":"termPoll","name":"editor","instance":1,"rows":27,"cols":93,"offset":0,"input":0,"data":"7374696c6c20686572650d"},{"ok":true,"instance":1,"alive":true,"offset":0,"input":11,"gap":false}]
+[{"op":"termPoll","offset":0,"name":"editor","instance":1},{"ok":true,"instance":1,"alive":true,"offset":0,"input":11,"gap":false},{"read":"7374696c6c20686572650d0a7374696c6c20686572650d0a"}]
+[{"op":"termPoll","offset":24,"name":"editor","instance":1},{"ok":false,"error":"Starting programs not allowed","revision":0},{"policy":"message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"see\"\n"}]
+[{"op":"termOpen","name":"editor","instance":1},{"ok":false,"error":"Terminal no longer available. Open it by name"},{"policy":"message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"launch\"\n"}]
+[{"op":"termOpen","name":"editor","rows":24,"cols":80},{"ok":true,"instance":2,"alive":true,"offset":0,"data":"","next":0,"input":0,"gap":false,"more":false}]
+[{"op":"termClose","name":"editor","instance":1},{"ok":false,"error":"Terminal no longer available. Open it by name"}]
+[{"op":"termClose","name":"editor","instance":2},{"ok":true}]

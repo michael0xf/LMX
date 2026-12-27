@@ -376,3 +376,42 @@ explicit store or as a value computed at run. A numeral in an expression stays i
 it. Compiled code may keep a numeral's cell once made. Text out of a cell is the package's. A program that names
 `real` without the package gets the ordinary refusal of a name not found. A general reader with the format as data
 (53/11, 64/15, 113/15) only as a replacement of the `double` reader, if a measure asks.
+
+## `cast:` and the TYPEs C does not have (27 December; asked by mac-numbers; D, mine; nothing run)
+
+His facts are of the released 225: `(cast: (int) x)` of a `bigint`, `decimal` or `real` casts the ADDRESS of the
+value in compiled code (a silent wrong number, or C that does not compile), and the interpreter answers 0. He
+mends it with a refusal on both roads (`castbig/apply.py`). Read: `docs/spec/L2_spec_en.md:942`;
+`html/LMX_semantics.en.md` :195, :227, :247, :879; this page; my note on the low bits (21 December).
+
+**`cast:` does not convert them, and stays what it is.** L2 specification :942: «`cast: (T) value` is a machine
+cast, not a checked L3 conversion or proof of range, alignment, or lifetime». `bigint`, `decimal` and `real` are
+«types that C does not have» (:879), so there is no machine cast of them. The refusal on both roads is right.
+- **It is keyed on the TYPE, not on the table.** The refusal says «no row of the conversion table». On the day
+  the library authors the row `decimal → int`, a cast that asks the table passes again and casts the address
+  again. The condition is «not a machine TYPE», and the words say so and name the way: a place of the receiving
+  TYPE.
+
+**The conversion itself is the table's, at a receiving place.** :247: «To convert a primitive, a method uses a
+permitted route from its actor's conversion table. Without such a route, the conversion is rejected»; the author,
+26 December: the table is the actor's and may change. A declaration, an assignment, an argument or a result of the
+receiving TYPE asks the route; the library authors the rows with their converters. His three proposals are the
+contract of those rows:
+1. Into an integer TYPE.
+   - `decimal`, `real`: a row exists only as an explicit rule of the numeric profile (:227: «Converting
+     `1.5 → i32`, or accepting an in-range loss of precision, requires an explicit numeric-profile rule»). Its
+     rounding is toward zero, as C99 6.3.1.4 does for floating. A value that does not fit, or is no number, is
+     refused by the converter with words («A converter that the program supplies can check the range and
+     refuse»); never a wrapped value. Accepted as he wrote it.
+   - `bigint`: NOT refused when it does not fit. :227: «The built-in conversion between integer types keeps the low
+     bits of the value and does not fail, as on the JVM»; `bigint` is an integer TYPE (:195), and the JVM's own big
+     integer gives its low-order bits. So the row keeps the low bits. A program that wants the range checked
+     supplies its converter, by the same sentence.
+2. Into `double` and `float`: rounded by the receiving TYPE, to nearest with ties to even, as this page says of
+   `real` and `decimal`. Beyond the range it is the TYPE's own infinity, which IEEE gives and which is a value of
+   the TYPE; it is not a failure. A value that is no number stays one where the TYPE has it.
+3. From an integer to `bigint`: exact. To `decimal`: exact while it fits 34 digits, else rounded by the receiving
+   TYPE (half even), as above. From `double`: by the table's row at a place, as every other; nothing is by `cast:`.
+
+The common TYPE of a pair is another table and is not touched: `decimal` with `double` has no row there, and the
+program writes the conversion — by a place of the TYPE it chooses.

@@ -10,3 +10,5 @@ root_write	../programs/root_write.lm2	RootWrite\run	0	a method writes a root pla
 root_once	../programs/root_once.lm2	RootOnce\run	0	a write through an address of a root place is seen by the next method
 root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` writes the cell; a bare `k` keeps the root place
 root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5
+root_letter_read	../programs/root_letter_read.lm2	Probe\run	0	a letter finds no frame of the root
+root_letter_write	../programs/root_letter_write.lm2	Probe\run	0	the write stays in the letter

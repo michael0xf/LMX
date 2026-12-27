@@ -135,3 +135,5 @@ interpreter_root_owner	interpreter_root_owner.lm2	InterpreterRootOwner\run	0	int
 root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array
 root_owner_computed	../programs/root_owner_computed.lm2	Probe\run	0	a value computed at a root declaration
 root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5
+root_letter_read	../programs/root_letter_read.lm2	Probe\run	0	a letter finds no frame of the root
+root_letter_write	../programs/root_letter_write.lm2	Probe\run	0	the write stays in the letter

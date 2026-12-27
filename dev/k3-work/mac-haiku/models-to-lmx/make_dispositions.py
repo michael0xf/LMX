@@ -89,6 +89,20 @@ HOST_TO_OWED = {
 for key, cite in HOST_TO_OWED.items():
     OVR[key] = dict(cat='owed', reason='LMX-visible rule cited (' + cite + '); no program or row covers it')
 
+# second pass: mac-finder's four asserts (Workflow wuf4x5nvk) and opus's rule on the order of the slice bounds
+R469 = "host-only, pending the author: the test asserts ShapeDiagnostic for ints(nested, axes=(None, 2)) on three group levels at rank two (lines 470-472; rank 2 is the default of the helper ints, line 17). ARRAY_STORAGE.en.md:682-686 reads both ways (a flat remainder at any depth; explicit boundaries are checked) and no sentence states the refusal. The model refuses at array_storage_reference.py:280-281, a rule the spec does not state. Author ruling needed: does a group inside the last axis break an explicit boundary?"
+R253 = "partial: value 50 on both roads from f4_07 (10 * (2 + 3), EXPRESSION_ALGORITHM.md:125; the same tree as the test). The fuse assertion (tensor.fuse == 50, line 270) is owed: fuse is not written on 226 (FUSION.ru.md:5 and TENSOR_EXPRESSIONS.md 7.40 make it a standard receiver). The tree shape (line 266) has no LMX form and stays host-only."
+R278 = "owed (form: the named depth argument given twice). Duplicate supply is an error (L1_spec_en.md:200); the general rules refuse checks before the arguments are evaluated (html/LMX_semantics.en.md:1226; CORE.md:675), and a duplicate check never evaluates the depth expression. The named depth form is not written on 226. If the author reads 1226 as limited to unknown names, this becomes host-only."
+R53 = "owed (form: depth forms, pending by fable_pc). The test pins ABSENT for the omitted side at the transport layer (prepareInvocation; ABSENT at line 56, right at 57, depth at 58). OPERATION_FORMS.md:253 gives the omitted side nil; the reference docstring says the adapter passes None (operation_call_reference.py:85). Author ruling needed: nil or ABSENT."
+R267 = "owed (blocked: the author's ruling on nil or ABSENT for the omitted side: OPERATION_FORMS.md:253 says nil, and invoke_method counts any non-ABSENT value as supplied, operation_call_reference.py:92). The test checks host CallFrame values."
+R111 = "split: the order assert (line 125, calls == ['source', 'start', 'step']) is host-only, because the contract defines no order (TERNARY_AND_SLICES.en.md:61). The length read after the bound effects (lines 123-124) is owed: the slice index forms are not written on 226 (throws list)."
+OVR[('M5', 469)] = dict(cat='host-only', reason=R469)
+OVR[('M4', 253)] = dict(cat='owed', programs='f4_07', reason=R253)
+OVR[('M2', 278)] = dict(cat='owed', programs='', reason=R278)
+OVR[('M1', 53)] = dict(cat='owed', programs='f1_07', reason=R53)
+OVR[('M2', 267)] = dict(cat='owed', reason=R267)
+OVR[('M3', 111)] = dict(cat='owed', programs='', reason=R111)
+
 MODELS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']
 rows = []
 with open(FIRST, encoding='utf-8') as f:

@@ -303,15 +303,17 @@ Opus asked for one table per model: the tests in all, the ones covered by an acc
 | Model | Tests in all | Acceptance row (name) | Program (ids) | Host only | Owed (of which partial) |
 |---|---:|---|---|---:|---:|
 | M1 | 12 | 0: - | 1: f1_02 | 0 | 11 (0) |
-| M2 | 31 | 0: - | 6: f2_01, f2_02, f2_03, f2_04, f2_07, f2_12 | 4 | 21 (2) |
+| M2 | 31 | 0: - | 6: f2_01, f2_02, f2_03, f2_04, f2_07, f2_12 | 3 | 22 (2) |
 | M3 | 15 | 0: - | 0: - | 2 | 13 (1) |
-| M4 | 38 | 2: group_assign, refused_no_left | 4: f4_01, f4_03, f4_05, f4_09, f4_16 | 18 | 14 (3) |
+| M4 | 38 | 2: group_assign, refused_no_left | 4: f4_01, f4_03, f4_05, f4_09, f4_16 | 17 | 15 (4) |
 | M5 | 48 | 5: array_count_interpreter, array_pointer, array_three_axes, rule_s1990_01a | 2: f5_03, f5_10 | 3 | 38 (7) |
 | M6 | 45 | 0: - | 0: - | 3 | 42 (0) |
 
 **Rules applied.** An acceptance row counts only when every row cited for the test is judged "same". A program counts only when it gives the answer on both roads (a value or an expected refusal that both roads give). A test is host-only only when it cites no LMX rule. Everything else is owed, and partial coverage is owed and marked "partial" in the reason.
 
-**Corrections to the first pass (52 rows).** Five acceptance rows became programs (M2 69, 72, 75, 78 on f2_01–f2_04; M4 213 on f4_01 and f4_03). Six acceptance rows became owed, because the row is only partial (M4 88 and 221; M5 214, 355, 394, 405). Twelve programs became owed: refused in words on a road (M2 313 on f2_15; M4 431 on f4_14; M5 267, 421, 458 on f5_05) or partial (M2 97 and 167; M3 100; M4 76; M5 22, 32, 370). Twenty-nine host-only tests became owed, because the test cites an LMX rule (M2 220, 227, 238, 267; M4 165, 375, 423, 470; 21 in M5). The list is in `dispositions.tsv` (column `first_pass`). Thirteen owed tests are partial: M2 2, M3 1, M4 3, M5 7.
+**Corrections to the first pass (52 rows).** Five acceptance rows became programs (M2 69, 72, 75, 78 on f2_01–f2_04; M4 213 on f4_01 and f4_03). Six acceptance rows became owed, because the row is only partial (M4 88 and 221; M5 214, 355, 394, 405). Twelve programs became owed: refused in words on a road (M2 313 on f2_15; M4 431 on f4_14; M5 267, 421, 458 on f5_05) or partial (M2 97 and 167; M3 100; M4 76; M5 22, 32, 370). Thirty-one host-only tests became owed, because the test cites an LMX rule (M2 220, 227, 238, 267, 278; M4 165, 253, 375, 423, 470; 21 in M5). The list is in `dispositions.tsv` (column `first_pass`). Fourteen owed tests are partial: M2 2, M3 1, M4 4, M5 7.
+
+**Second pass (after mac-finder's asserts and opus's order rule).** Test 469 (M5) stays host-only, pending the author: the contract does not state the refusal, and ARRAY_STORAGE.en.md:682–686 reads both ways. Test 253 (M4) is owed for fuse only: the value 50 is covered by f4_07 on both roads. Test 278 (M2) is owed as a form, a repeated named depth argument. Tests 53 (M1) and 267 (M2) wait for the author's ruling on nil or ABSENT for the omitted side. Test 111 (M3) is split: the order assert (line 125) is host-only, because the contract defines no order; the length read after the bound effects is owed.
 
 **Open for the lead.**
 - f5_07, f5_07a and f5_07b give 1, 4 and 3 on both roads (ARRAY_STORAGE.en.md:679–680; the Russian text says the same at 681–682). They are cases of the rank-one clause, not Python tests.

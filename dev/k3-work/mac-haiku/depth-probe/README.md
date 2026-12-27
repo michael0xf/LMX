@@ -1,5 +1,8 @@
 # Depth-call probes for examples (27 December 2026)
 
+> **Superseded (27 December).** The inputs of these pairs sit inside the method bodies (`f:` then `x :int`), so a call with an argument is refused for the probe and for the twin alike. examples rewrote the pairs with the inputs as group fields before `return:`, as in `operator_depth/003`: see `dev/k3-work/examples/depth-call/probes`. The files here are kept as the first pass.
+
+
 Requested by examples (`dev/k3-work/examples/depth-call`). Each probe writes the call with a depth prefix; its twin writes the same call as the named argument `depth := 2`. Nothing is run here, as asked. The twin is the oracle: the two answers must match. No value is asserted in the files.
 
 | pair | what it checks | probe call line | twin call line |

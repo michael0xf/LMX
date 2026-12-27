@@ -1,0 +1,70 @@
+#!/bin/sh
+# census.sh TOOL TREE OUT [names…] [--write-last]   (WSL; helper, 27 December 2026: sonnet's task, the census of sys.translate in one command, run by
+# opus before each release)
+#   TOOL   the lmx binary (e.g. /home/mtk/k3-tool/lmx)
+#   TREE   a tree with lmx-dev, tools, third_party and html (the main checkout: only read)
+#   OUT    a folder under /tmp/k3-coder-… (the acceptance's rule for its out folder)
+#   names  the cases of the census's table (t_NAME); none: all of them (the 159 written from the sample.txt of this folder)
+# Steps: 1) a copy of TREE's lmx-dev, tools, third_party in OUT/tree, the t_*.lm2 of an earlier census removed from its tests, and TREE's html/*.md
+#        beside it (without them doc_examples answers 2);
+#        2) run_whole.py (this folder) writes the harness of every name of sample.txt that is a case of the table, and the table run_whole.tsv;
+#        3) the acceptance by the tool over that table (or the given names), with the closure hook of run_whole (LMX_CASE_CLOSURE);
+#        4) sum.py's outcomes (dev/k3-work/cloud-opus/census/sum.py, a copy here), and OUT/table.tsv: name, class, refusal form;
+#        5) census_table.py compares with last.tsv (this folder): the changed classes, the new and the missing names; exit 1 if a case is WRONG or
+#           fewer cases are right. --write-last rewrites last.tsv from this table.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd) || exit 2
+TOOL=${1:?census: TOOL}
+TREE=${2:?census: TREE}
+OUT=${3:?census: OUT}
+shift 3
+WRITE_LAST=0
+NAMES=""
+for a in "$@"; do
+    case "$a" in
+        --write-last) WRITE_LAST=1 ;;
+        *) NAMES="$NAMES $a" ;;
+    esac
+done
+case "$OUT" in
+    /tmp/k3-coder-*) ;;
+    *) echo "census: OUT must be under /tmp/k3-coder-* (the acceptance's rule)" >&2; exit 2 ;;
+esac
+for d in lmx-dev tools third_party html; do
+    [ -d "$TREE/$d" ] || { echo "census: no $TREE/$d" >&2; exit 2; }
+done
+[ -x "$TOOL" ] || { echo "census: no tool $TOOL" >&2; exit 2; }
+T="$OUT/tree"
+rm -rf "$T" "$OUT/results"
+mkdir -p "$T/html" || exit 2
+
+echo "=== 1) copy of the tree: lmx-dev, tools, third_party; html/*.md"
+for d in lmx-dev tools third_party; do
+    cp -r "$TREE/$d" "$T/" || { echo "census: the copy of $d failed" >&2; exit 2; }
+done
+rm -f "$T"/lmx-dev/kernel-3/tests/t_*.lm2
+cp "$TREE"/html/*.md "$T/html/" || { echo "census: no html/*.md in $TREE" >&2; exit 2; }
+
+echo "=== 2) the harnesses of the sample ($(wc -l < "$HERE/sample.txt") names)"
+python3 -B "$HERE/run_whole.py" "$T" /tmp/k3-sonnet-census-corpus "$HERE/sample.txt" || { echo "census: run_whole.py failed" >&2; exit 2; }
+if [ -z "$NAMES" ]; then
+    NAMES=$(grep -v '^#' "$T/run_whole.tsv" | cut -f1 | tr '\n' ' ')
+fi
+echo "cases to run: $(echo $NAMES | wc -w)"
+
+echo "=== 3) the acceptance by the tool: $TOOL"
+export LMX_CASE_CLOSURE="$T/run_whole_closure.sh"
+cd "$T" || exit 2
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 7200 bash tools/lmx_dev/acceptance_by_tool_wsl.sh "$T" "$TOOL" "$OUT/results" --jobs 3 --table "$T/run_whole.tsv" $NAMES > "$OUT/acceptance.log" 2>&1
+echo "acceptance exit $? (its log: $OUT/acceptance.log)"
+
+echo "=== 4) outcomes (sum.py) and the table"
+python3 -B "$HERE/sum.py" "$OUT/results"
+if [ "$WRITE_LAST" = 1 ]; then
+    python3 -B "$HERE/census_table.py" "$OUT/results" "$OUT/table.tsv" "$HERE/last.tsv" --write-last
+else
+    python3 -B "$HERE/census_table.py" "$OUT/results" "$OUT/table.tsv" "$HERE/last.tsv"
+fi
+rc=$?
+echo "=== census exit $rc"
+exit $rc

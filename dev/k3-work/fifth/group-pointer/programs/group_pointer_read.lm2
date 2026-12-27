@@ -1,0 +1,11 @@
+# `p\int\b` behind a pointer: read, store, address
+GroupReadBox:
+    int: a := 5, b := 7
+GroupRead:
+    return: int
+    run:
+        p :@GroupReadBox @GroupReadBox
+        p\int\b := 9
+        q :@int @(p\int\a)
+        q@ := 3
+        return: p\int\a * 10 + p\int\b

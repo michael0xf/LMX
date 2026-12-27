@@ -1,0 +1,12 @@
+# `p\b` of a block that is not the first cell
+BlockPointerField:
+    import: @layout
+    Box:
+        z :int 3
+        int: a := 5, b := 7, c := 1
+    return: int
+    run:
+        p :@Box @Box
+        p\int\b := 9
+        return: p\int\a * 10 + p\int\b + Box\int\b + p\int\c
+end: BlockPointerField

@@ -1,0 +1,8 @@
+# behind a pointer too a member of a group is reached through the word
+GroupPointerBox:
+    int: a := 5, b := 7
+GroupPointer:
+    return: int
+    run:
+        p :@GroupPointerBox @GroupPointerBox
+        return: p\b

@@ -1,0 +1,4 @@
+group_pointer_refused	../programs/group_pointer_refused.lm2	GroupPointer\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write int\b	behind a pointer too
+group_pointer_letter	../programs/group_pointer_letter.lm2	-	126	the interpreter refuses it behind a pointer too
+group_pointer_read	../programs/group_pointer_read.lm2	GroupRead\run	39	p\int\b read, stored and addressed
+group_computed_worded	../programs/group_computed_worded.lm2	GroupComputedWorded\run	refused:15	a computed member behind a pointer, by the word

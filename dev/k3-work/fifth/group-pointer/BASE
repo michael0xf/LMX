@@ -1,0 +1,1 @@
+227 (7098bae00; the kernel of j227c): apply_group_pointer.py over kernel/walk.lm2, interpreter.lm2; tests/ and programs/ rewritten over it; more-rows.tsv new rows, changed-rows.tsv rows that change. A longer chain `b\next\int\a` is not written yet: the old reading of `b\next\next\a` stays.

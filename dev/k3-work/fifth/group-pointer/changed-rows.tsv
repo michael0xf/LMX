@@ -1,0 +1,1 @@
+block_computed_behind	../programs/block_computed_behind.lm2	BlockComputedBehind\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write int\x	behind a pointer the word is asked first

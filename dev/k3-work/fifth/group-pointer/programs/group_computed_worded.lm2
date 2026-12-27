@@ -1,0 +1,13 @@
+# a computed member of a group behind a pointer, with the word: refused as computed
+FW:
+    return: int
+    g:
+        return: 3
+SW:
+    int: x := FW\g(), y := 20
+GroupComputedWorded:
+    return: int
+    run:
+        q :@SW @SW
+        return: q\int\x
+end: GroupComputedWorded

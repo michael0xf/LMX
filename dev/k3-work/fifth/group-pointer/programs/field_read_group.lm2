@@ -1,0 +1,15 @@
+# a member of a group behind a pointer is stored into the graph: 12 + 12
+Body:
+    x :double 1.5
+    n :int 4
+    int: a := 5, b := 7
+    s :@char "ab"
+    next :@Body 0
+FieldReadGroup:
+    import: @layout
+    return: int
+    run:
+        b :@Body @Body
+        b\int\b := b\int\b + b\int\a
+        return: b\int\b + Body\int\b
+end: FieldReadGroup

@@ -23,6 +23,8 @@ edit('layout.lm2',[(r"""            catching :@@, raised :@int
 """,r"""            guard_callee :@KernelLmx, fault_guarded :int
             # the records of the entry being written: their lines, and 1 while the hidden places of an entry are written
             record_lines :@LowerText, record_making :int
+            # the methods whose address the program takes, read once (Walk state_node_to_int_referred)
+            referred :@@, referred_count :size_t, referred_room :size_t, referred_built :int
 """)])
 edit('message.lm2',[(r"""                    thread\catching := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
 """,r"""                    thread\catching := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
@@ -99,7 +101,90 @@ edit('unit.lm2',[(r"""                # what is refused before the body stops it
                 outcome :int arrayed
 """)])
 edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
-""",r"""        state_owner_place_to_int_doubtful:
+""",r"""        # THE METHODS WHOSE ADDRESS THE PROGRAM TAKES, `@m`, `@(G\m)`: what the names under each `@` lead to from where it stands, read once over the text of the program. A variable of the name of a method
+        # that is seen from there is taken for it: an owner so told of a call that never comes links a record in vain, no more
+        state_node_to_int_referred:
+            state :@WalkState
+            node :@KernelLmx
+            return: int
+            read:
+                state\referred_built := 1
+                root :@KernelLmx state\code_root
+                if: root = 0
+                    return: 0
+                while: root\parent != 0
+                    root := root\parent
+                items :@@ (cast: (@@) root\storage)
+                at :size_t state\kept_items
+                while: at < length(root)
+                    if: Walk\state_slot_to_int_referred\named(state items + at) != 0
+                        return: 2
+                    at := at + 1U
+                return: 0
+            # 1 where a method of the group node is such a one
+            within:
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    one :size_t 0U
+                    while: one < state\referred_count
+                        if: state\referred[one] = cells[at]
+                            return: 1
+                        one := one + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        state_slot_to_int_referred:
+            state :@WalkState
+            slot :@@
+            return: int
+            # what stands in the cell, frames, groups, brackets and declarations, is gone through; 0, or 2 where memory is short
+            named:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration
+                    return: 0
+                if: slot@ = 0 || Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\storage)
+                sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: field = Printer\field\frame && sign != 0 && length(holder) = 1U && Printer\arena_name_word\equals(arena sign "@") != 0
+                    aimed :@@ Walk\state_grouped_to_ref_ref\left(state cells)
+                    last :@KernelLmx 0
+                    if: Printer\arena_place\field(arena aimed) = Printer\field\atom && Names\arena_slot\lookup(arena aimed) != 0
+                        last := Builder\arena_level_name_to_ref_lmx\upward(arena holder\parent Names\arena_slot\lookup(arena aimed))
+                    if: Printer\arena_place\field(arena aimed) = Printer\field\frame && Names\arena_slot\lookup(arena aimed) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena aimed) "\\") != 0
+                        steps :@KernelLmx (cast: (@KernelLmx) aimed@)
+                        step_cells :@@ (cast: (@@) steps\storage)
+                        if: length(steps) != 0U && Printer\arena_place\field(arena step_cells) = Printer\field\atom && Names\arena_slot\lookup(arena step_cells) != 0
+                            last := Builder\arena_level_name_to_ref_lmx\upward(arena holder\parent Names\arena_slot\lookup(arena step_cells))
+                        step :size_t 1U
+                        while: last != 0 && step < length(steps)
+                            step_name :@KernelLmx Names\arena_slot\lookup(arena step_cells + step)
+                            if: step_name = 0 || Printer\arena_place\field(arena step_cells + step) != Printer\field\atom
+                                last := 0
+                            else:
+                                last := Interpreter\structure_name_to_ref_lmx\field(arena last step_name)
+                            step := step + 1U
+                    if: last != 0
+                        if: state\referred_count >= state\referred_room
+                            room :size_t state\referred_room * 2U + 64U
+                            wide :@ Walk\address_size_to_ref\wider((cast: (@) state\referred) state\referred_count * sizeof(@) room * sizeof(@))
+                            if: wide = 0
+                                return: 2
+                            state\referred := (cast: (@@) wide)
+                            state\referred_room := room
+                        state\referred[state\referred_count] := (cast: (@) last)
+                        state\referred_count := state\referred_count + 1U
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Walk\state_slot_to_int_referred\named(state cells + at) != 0
+                        return: 2
+                    at := at + 1U
+                return: 0
+        ---
+        state_owner_place_to_int_doubtful:
             state :@WalkState
             owner :@KernelLmx
             place :@KernelLmx
@@ -218,6 +303,17 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                                 kept_front := kept_front + 1U
                             each := each + 1U
                         state\ctx_count := until_takers
+                    # a method whose address the program takes is called from wherever that address comes to
+                    if: state\referred_built = 0 && Walk\state_node_to_int_referred\read(state) != 0
+                        return: 1
+                    addressed :size_t kept_front
+                    while: addressed < until_takers
+                        if: Walk\state_node_to_int_referred\within(state (cast: (@KernelLmx) state\ctx_groups[addressed])) != 0
+                            swapped :@ state\ctx_groups[addressed]
+                            state\ctx_groups[addressed] := state\ctx_groups[kept_front]
+                            state\ctx_groups[kept_front] := swapped
+                            kept_front := kept_front + 1U
+                        addressed := addressed + 1U
                 state\ctx_count := kept_front
                 return: (cast: (int) (Walk\state_node_kind_mark_to_int_active\keep(state owner 5U own) != 0))
             # 1 where the node `place` is the owner or stands in it, at any depth
@@ -520,6 +616,36 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 else:
                     pathed := named_path()
                 state\guard_callee := 0
+"""),
+(r"""                        if: Walk\state_owner_to_int_hidden\taken(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0
+                            hidden_places := 1
+                            hidden_name := state\want_name
+""",r"""                        if: Walk\state_owner_to_int_hidden\taken(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0
+                            hidden_places := 1
+                            # a method that holds the place for another alone needs none of its own: its entry makes it
+                            if: Walk\state_owner_to_int\needed(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0
+                                hidden_name := state\want_name
+                            if: owner_above = state\code_root
+                                hidden_root := 1
+"""),
+(r"""                general :int Walk\state_entry_to_int\shaped(state named_method)
+                if: contextual != 0
+                    hidden_places := 1
+                    general := 0
+""",r"""                general :int Walk\state_entry_to_int\shaped(state named_method)
+                if: contextual != 0
+                    hidden_places := 1
+                    general := 0
+                # the entry of any signature finds the active places of an owner in its record, or makes them; a place of the root is in no record
+                if: contextual = 0 && hidden_places != 0 && hidden_root = 0
+                    general := 1
+"""),
+(r"""                hidden_places :int 0
+""",r"""                hidden_places :int 0
+                hidden_root :int 0
+"""),
+(r"""                    while: hidden_places = 0
+""",r"""                    while: hidden_name = 0 || (owner_above = state\code_root && hidden_root = 0)
 """)])
 edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)
@@ -546,6 +672,8 @@ edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                         if: aside_shared < 0
                             return: Interpreter\flows\memory
                         if: aside_shared = 0
+                            if: Interpreter\state_slot_to_int_owner\compiled(state aside_slot) != 0
+                                return: Interpreter\state_rule_to_int\refuse(state "the place of an owner that runs as compiled code is not reached by the interpreter yet")
                             aside_own :@byte 0
                             if: Interpreter\state_type_to_ref_lmx\element(state aside_type) = 0
                                 aside_own := Records\arena_description_source\write(arena aside_type (cast: (@) aside_held))
@@ -569,4 +697,30 @@ edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
 (r"""                    (turn\catching)@ := guarding
 """,r"""                    (turn\catching)@ := guarding
                     (turn\owners)@ := owning
+"""),
+(r"""                            own :@byte 0
+""",r"""                            if: Interpreter\state_slot_to_int_owner\compiled(state slot) != 0
+                                return: Interpreter\state_rule_to_int\refuse(state "the place of an owner that runs as compiled code is not reached by the interpreter yet")
+                            own :@byte 0
+"""),
+(r"""        state_slot_label_to_int:
+""",r"""        state_slot_to_int_owner:
+            state :@InterpreterState
+            slot :@@
+            return: int
+            # 1 where the Structure that holds the declaration at slot is an owner active in compiled code: its places are variables of C, and a copy taken from the graph would be another value
+            compiled:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields = 0
+                    return: 0
+                at :@OwnerPlace (cast: (@OwnerPlace) (fields\owners)@)
+                while: at != 0
+                    owner :@KernelLmx (cast: (@KernelLmx) at\owner)
+                    cells :@@ (cast: (@@) owner\storage)
+                    if: slot >= cells && slot < cells + length(owner)
+                        return: 1
+                    at := (cast: (@OwnerPlace) at\before)
+                return: 0
+        ---
+        state_slot_label_to_int:
 """)])

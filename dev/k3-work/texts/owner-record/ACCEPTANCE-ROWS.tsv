@@ -8,3 +8,6 @@ record_own	../programs/record_own.lm2	RecordOwn\run	55	the method of the owner i
 record_own_reads	../programs/record_own_reads.lm2	RecordOwnReads\run	57	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
 record_turn	../programs/record_turn.lm2	RecordTurn\run	40	sys.endturn leaves an activation of the owner: the next turn finds no record and takes the place from the graph. Due 40
 record_thrown	../programs/record_thrown.lm2	RecordThrown\run	refused:15 a method called back from outside its owner that can fail	a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40
+record_address	../programs/record_address.lm2	RecordAddress\run	55	the owner gives the address of its method to a stranger, who calls it twice: 45, then 50
+entry_own_through	../programs/entry_own_through.lm2	EntryOwnThrough\run	67	a method receives the address of a method that takes a place of an outer level, and calls it while the owner is active: 6, then 7
+record_compiled_owner	record_compiled_owner.lm2	RecordCompiledOwner\run	7	the interpreter inside a compiled owner says that it does not reach its place, and takes no copy (40 before)

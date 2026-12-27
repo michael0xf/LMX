@@ -1,0 +1,5 @@
+root_shadow_input	../programs/root_shadow_input.lm2	Probe\run	0	a method of the root takes the working place of the root's name, not the caller's own of that name
+root_shadow_local	../programs/root_shadow_local.lm2	Probe\run	0	the same where the caller's own is a local
+root_shadow_interp	root_shadow_interp.lm2	RootShadowInterp\run	0	both by the interpreter
+root_shadow_chain	../programs/root_shadow_chain.lm2	Probe\run	0	the same through a method of the root that calls another
+independent_bare_interp	independent_bare_interp.lm2	IndependentBareInterp\run	0	a bare call out of an independent block is refused, interpreter road

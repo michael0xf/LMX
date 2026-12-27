@@ -1,0 +1,4 @@
+bare_record_result	../programs/bare_record_result.lm2	Probe\run	0	call(code) of a bare pointer, a result and no inputs
+bare_record_inputs	../programs/bare_record_inputs.lm2	Probe\run	0	call(code) of a bare pointer, ready inputs of the DATA
+bare_record_code	../programs/bare_record_code.lm2	Probe\run	0	the same by code()
+bare_record_no_row	../programs/bare_record_no_row.lm2	Probe\run	11	call(code) of a record with no machine code: words, no jump

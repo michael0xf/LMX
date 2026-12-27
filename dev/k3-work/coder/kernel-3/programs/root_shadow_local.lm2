@@ -1,0 +1,20 @@
+# the same, the caller's own k is a local of its body: 29, not 25
+seen :int 0
+k :int 5
+ShowK:
+    \seen := k
+RkB:
+    return: int
+    go:
+        k :int 2
+        ShowK()
+        return: k
+Rk7:
+    return: int
+    run:
+        k := 9
+        return: RkB\go() * 10 + \seen
+Probe:
+    return: int
+    run:
+        return: Rk7\run() - 29

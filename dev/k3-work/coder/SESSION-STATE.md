@@ -271,3 +271,42 @@ Asked opus: runtime conversion of a given value to the input's TYPE exists only 
 
 ## 27 December, 17:20
 opus: A1 now for compiled call(code)/code() (same TYPE or pointer to Structure as `modeled`, else words «the conversion table has no route … at a call by a record» with both TYPEs). Letters (mac's): same TYPE by the pieces without interpreter; other TYPE: translator converts at the actual as a direct call, else keep the interpreter; never a refusal in place of an answer (told mac). A2 for 229, its own share, rows of all numbers: conversions into a module without state (a conversion is a route of the actor's table: one place everybody asks).
+
+## 27 December, 17:24
+A1 first slice: apply_bare.py (return: call(code)/code() of a bare `@` in a method with result int; calls.lm2 code_word_result_to_int: row by NativeRows coded, ready DATA inputs passed, computed/modifier blocks/hidden/throws refused in words). Rows bare-rows.tsv. Building over j227c with all shares (scratch g377.sh, /tmp/k3-coder-bare).
+
+## 27 December, about 17:40
+Ahead of A1 (opus): apply_rootshadow.py over join228 (mac-opus found rootcall answers 75 for 79 where the caller has a name of its own). Translator: a root method is its own reader in state_owner_to_int_hidden\passed. Interpreter: a root method's left-out input takes the place of the SAME declaration up the callers, not the caller's name. Rows rootshadow-rows.tsv; build scratch g378.sh, /tmp/k3-coder-shadow. After green: share, hash to opus and mac-opus. Then A1 (apply_bare.py, stopped build g377.sh).
+
+## 27 December, 17:40
+opus (fable section 69, 6c43b0729): call(code) takes the method's record; address->record in one small method Calls\arena_held_to_ref_lmx\record (leaves at 229 S2) - done in apply_bare.py, row bare_record_no_row (11). apply_bare/rootshadow anchors apply over join228. Order: rootshadow (building) then A1 over join228 (not j227c: join228 holds the other shares; apply only rootshadow + bare).
+
+## 27 December, 17:43
+rootshadow over join228: product by the new translator does not build (lmx.c:15832: Calls_Body typedef gets KernelLmx* for `arena`, should be KernelArena*). Control without my delta running (scratch g386.sh, /tmp/k3-coder-ctl) to tell join228 from my change.
+
+## 27 December, 17:50
+Control: join228 alone fails the same way (Calls_Body gets KernelLmx* for arena) - told opus. rootshadow now verified over j227c + my shares + texts/need-shadow (scratch g390.sh, /tmp/k3-coder-shadow2). After green: share, hash to opus and mac-opus, note that join228 itself did not build.
+
+## 27 December, 18:16
+Cause of the 75: the path function found the call node itself (same name as what it calls) as the called thing; and a root method's direct calls were never read (called() reads the methods a group holds). Both mended in apply_rootshadow.py, third row root_shadow_chain. Building over join228 (opus: t228g equal, release waits for rootshadow), /tmp/k3-coder-shadow3, scratch g397.sh. After green: share, hash to opus and mac-opus.
+
+## 27 December, 18:24
+The first mend (skip the call node everywhere) made the kernel refuse (more hidden places through bare calls of kernel methods: Collection reach, exit 15). Narrowed: only a bare call whose method stands at the ROOT is followed. Rebuilding over join228 (/tmp/k3-coder-shadow3). Note for opus: bare calls of non-root methods are still not followed by passed() (pre-existing, not touched).
+
+## 27 December, 18:36
+Still 75: Unit\state_slot_to_int\method needs the real cell (the name is the cell's), a fake slot answers 0 for all. Mended in apply_rootshadow.py (find met's cell in its parent). Rebuilding (g397.sh).
+
+## 27 December, 18:46
+finder asks to delete old runs (dev/k3-work/finder/OLD-RUNS-coder.txt, 465 paths, 51 GiB). Selected by prefix: folders of other agents are among them. Later: delete only what my own records show I created; told finder.
+
+## 27 December, 18:59
+Third place: a root method's DATA (k) is a by-value input; the call site inside go saw RkB's own k and read the graph although go holds lm_k. apply_rootshadow.py now passes lm_<name>[0] for a root method's input when the caller takes it as a hidden formal. Rebuilding (g397.sh, /tmp/k3-coder-shadow3). Then: share, hash to opus and mac-opus, cleanup request of finder (only my own paths), then A1.
+
+## 27 December, 19:15
+input and local rows pass. chain: the path search wanted a method() root body; a body of only a call is none. Reworked: a bare name is found from the method's group upward (as the call finds it), then the root's body of that name. interpreter_check FAIL in this build is join228's own (changed 18:58, the exit value of the root). Rebuilding (g397.sh). Removed 19 own old runs on finder's request (2.4 GiB).
+
+## 27 December, 19:50
+chain: needed() = 0 - the need table resolved a bare call to the statement itself. Mended (a body of the name at the root: it is a call of it). opus: the search into the root stops at `independent` (translator: pre-check, rootcall's lookup loop, the table) - added, rows independent_bare_call (tree) and independent_bare_interp. Rebuilding (g397.sh).
+
+## 27 December, 19:51
+mac closed 227, writes the incoming letter call on placed/read. Gave mac the contract of filled(arena group actuals places words): places = DATA record cells with names in order (length(group)+1), words out, 0/1/2; a left-out input takes the DATA record; computed left out, other TYPE, context: refused; required: by the caller. Promised ~21:00-21:30, after rootshadow and A1.

@@ -1,0 +1,22 @@
+# the same through a method of the root that calls another one: 79
+seen :int 0
+k :int 5
+ShowK:
+    \seen := k
+Show2:
+    ShowK()
+RkB:
+    k :int
+    return: int
+    go:
+        Show2()
+        return: k
+Rk7:
+    return: int
+    run:
+        k := 9
+        return: RkB\go(7) * 10 + \seen
+Probe:
+    return: int
+    run:
+        return: Rk7\run() - 79

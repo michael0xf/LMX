@@ -43,6 +43,10 @@ for f in sorted(glob.glob(os.path.join(out, '*', 'result.tsv'))):
     form = ''
     if result == 'PASS':
         klass = 'right'
+    elif result.startswith('PREPARE'):
+        # the preparation refused the case by itself: its words are the result. Never among wrong, never among no code (opus, 27 December)
+        klass = 'not prepared'
+        form = result[len('PREPARE'):].strip()[:130]
     elif 'exit 124' in result:
         klass = 'over the limit'
     elif 'SLJIT-OTHER' in run:

@@ -1,0 +1,2 @@
+decimal_round	decimal_round.lm2	DecimalRound\run	0	packages: number; quantize and round of a decimal by each rounding
+decimal_round_interpreted	decimal_round_interpreted.lm2	-	0	packages: number; the same interpreted

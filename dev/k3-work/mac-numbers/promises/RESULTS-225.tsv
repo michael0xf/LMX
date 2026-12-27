@@ -3,5 +3,6 @@ rank	cases	sentence	what fails on released 225 (677f60eed), both roads unless to
 2	P02 P02b	B03 (:205, the table chooses a TYPE that holds an unsuffixed number; bigint is a candidate)	a literal past 2^64 with no TYPE written is refused: write it into a bigint place
 3	P17	B09 (:2466, fractional exponents follow the numeric contract)	decimal ** 0.5 refused: a power of a decimal with a fractional exponent is not written
 4	P20 P21	B07 (:896), S07	real and decimal have no context methods (precision, rounding, traps, exponent limits, quantize): library work, no program
+-	P20 P21	decided (opus, 27 December)	`real` and the context object are "the fixed profile" (binary128 / decimal128, half even, no traps); `decimal` has `quantize` and `round` by a named mode (mac-numbers/context, for 227)
 -	P01 P03-P12 P15 P16 P18 P19 P22-P35	hold, or refused as the book asks (P23, P25, P26, P28, P29, P31, P32: no common TYPE / no route)	P05 and P30 (real signs) hold now; the interpreter's words for number.power and number.bigint of 25 December are right now
 -	note	p05i p14bi p15i p18i use c.fprintf to record a value, which the interpreter does not call from a letter	a limit of my probe programs, not a promise

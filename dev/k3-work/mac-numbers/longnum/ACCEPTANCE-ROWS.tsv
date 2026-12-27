@@ -1,0 +1,2 @@
+long_numeral_decimal	long_numeral_decimal.lm2	LongNumeral\run	0	packages: number; a long fraction beside a decimal is read from its text
+long_numeral_decimal_interpreted	long_numeral_decimal_interpreted.lm2	-	0	packages: number; the same interpreted

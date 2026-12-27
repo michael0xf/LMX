@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# a counted loop (it runs in pieces) is left once the Thread is asked to stop: nothing after it is reached, and the program answers 0
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
+        sys.memory\flag_value\store(fields\running 0)
+        return: 0
+RunningCounted:
+    import: @layout
+    return: int
+    run:
+        n :size_t 0U
+        sum :size_t 0U
+        Stopper\ask()
+        while: n < 4000000000U
+            sum := sum + n
+            n := n + 1U
+        c.exit(5)
+        return: 6
+end: RunningCounted

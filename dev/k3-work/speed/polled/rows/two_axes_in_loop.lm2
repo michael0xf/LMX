@@ -1,0 +1,37 @@
+include: "<stddef.h>"
+
+# m[i][j] written and read in counted loops, one of them over an Array assigned whole inside it: the address of the elements is read anew where it may move
+TwoAxesInLoop:
+    return: int
+    run:
+        m :[30][40]int
+        other :[30][40]int
+        i :size_t 0U
+        while: i < 30U
+            j :size_t 0U
+            while: j < 40U
+                m[i][j] := cast: (int) (i + j)
+                other[i][j] := cast: (int) (i * j)
+                j := j + 1U
+            i := i + 1U
+        sum :int 0
+        i := 0U
+        while: i < 30U
+            j :size_t 0U
+            while: j < 40U
+                sum := sum + m[i][j]
+                j := j + 1U
+            i := i + 1U
+        if: sum != 40800
+            return: 1
+        a :int 0
+        k :size_t 0U
+        while: k < 5U
+            a := a + m[3][4]
+            m := other
+            a := a + m[3][4]
+            k := k + 1U
+        if: a != 7 + 12 * 9
+            return: 2
+        return: 0
+end: TwoAxesInLoop

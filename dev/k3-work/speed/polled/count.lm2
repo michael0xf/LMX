@@ -1,0 +1,45 @@
+include: "<stdio.h>"
+
+Sum:
+    n :size_t
+    return: long
+    run:
+        a :[5000]int
+        s :long 0L
+        i :size_t 0U
+        while: i < 5000U
+            a[i] := cast: (int) i
+            i := i + 1U
+        k :size_t 0U
+        r :int 0
+        while: r < 3
+            k := 0U
+            while: k < n
+                s := s + cast: (long) a[k]
+                k += 1U
+            r := r + 1
+        j :int 0
+        while: j < 0
+            s := s + 1L
+            j := j + 1
+        m :int 0
+        while: m < 100
+            if: m > 50
+                s := s + 2L
+            else:
+                s := s + 1L
+            m := m + 1
+        t :size_t 0U
+        while: t < 100U
+            if: t = 7U
+                break
+            t := t + 1U
+        return: s + cast: (long) (i + t + k) + cast: (long) m
+
+Main:
+    import: @layout
+    return: int
+    run:
+        c.printf("%ld %ld\n" Sum\run(5000U) Sum\run(0U))
+        return: 0
+Main\run()

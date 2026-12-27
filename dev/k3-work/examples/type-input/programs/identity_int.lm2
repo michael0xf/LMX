@@ -1,0 +1,11 @@
+# the same with the TYPE int and its value: 5
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    of:
+        return: arg
+Probe:
+    return: int
+    run:
+        return: Identity\of(int 5)

@@ -1,0 +1,12 @@
+# the default input read straight; 1
+F:
+    @:
+        predicates
+        contract := 0
+    return: int
+    f:
+        return: (cast: (int) (contract = 0))
+Probe:
+    return: int
+    run:
+        return: F\f(0)

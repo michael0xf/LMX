@@ -1,0 +1,9 @@
+Identity:
+    T :lmx
+    return: T
+    of:
+        return: 5
+Probe:
+    return: int
+    run:
+        return: Identity\of(@int)

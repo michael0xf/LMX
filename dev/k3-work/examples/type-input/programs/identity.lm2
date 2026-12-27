@@ -1,0 +1,11 @@
+# FxIdentity: a TYPE input, an input of that TYPE, a result of that TYPE; 5
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    of:
+        return: arg
+Probe:
+    return: int
+    run:
+        return: Identity\of(@int 5)

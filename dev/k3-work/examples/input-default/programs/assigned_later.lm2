@@ -1,0 +1,17 @@
+# the default input copied, then given another value under an `if:`, as FxAllOf does; 2
+F:
+    @:
+        predicates
+        contract := 0
+    return: int
+    f:
+        @:
+            selected := contract
+        if: selected = 0
+            selected := F\predicates
+        return: (cast: (int) (selected != 0)) + 1
+Probe:
+    return: int
+    run:
+        x :int 5
+        return: F\f(@x)

@@ -1,0 +1,14 @@
+# FxAllOf's form: inputs in `@:`, `contract := 0` with a default, read in an `@:` group of the body; 1
+F:
+    @:
+        predicates
+        contract := 0
+    return: int
+    f:
+        @:
+            selected := contract
+        return: (cast: (int) (selected = 0))
+Probe:
+    return: int
+    run:
+        return: F\f(0)

@@ -1,0 +1,1 @@
+227 (7098bae00): apply_launch_text.py (kernel/layout.lm2, stub.lm2: text, parameters or refused beside mainArgs and environment) and apply_escape.py (kernel/reader.lm2: an escape C99 does not define is refused); tests/launch_text.lm2 with tests/launch_text/ (39 texts: the 34 of launch-text-227, a split line, four escapes) and the row launch-rows.tsv.

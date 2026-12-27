@@ -1,0 +1,168 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# THE PARAMETERS OF A COMMAND LINE ARE LMX (dev/k3-actors/fable/LAUNCH-AND-EXIT-ARE-MESSAGES-20261227.md, slices 1 and 2). The cases are the lines of
+# tests/launch_text/cases.txt. NAME.lmx is the one word the start is given (`join...`: its words are given apart, split at blanks), NAME.expect what the kernel
+# makes of it: the graph of the text as sys.toLmx writes it, or `refused LINE COLUMN WORDS`. 0 where every case is so; else the number that are not, each printed
+LaunchText:
+    import: @layout
+    file:
+        path :@char
+        out_count :@size_t
+        return: @char
+        read:
+            stream :@ Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 0
+            buffer :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            if: buffer = 0
+                Platform\stream\close(stream)
+                return: 0
+            bytes :size_t 0U
+            while: bytes < 65535U
+                got :size_t Platform\stream_bytes_count\read(stream buffer + bytes 65535U - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+            Platform\stream\close(stream)
+            out_count@ := bytes
+            return: buffer
+    folder:
+        name :@char
+        ending :@char
+        out_count :@size_t
+        return: @char
+        read:
+            root :@char c.getenv("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 0
+            path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            if: path = 0
+                return: 0
+            c.snprintf(path 4096U "%s/lmx-dev/kernel-3/tests/launch_text/%s%s" root name ending)
+            made :@char LaunchText\file\read(path out_count)
+            Memory\address\free(path)
+            return: made
+    one:
+        arena :@KernelArena
+        arguments :@KernelLmx
+        at :size_t
+        bytes :@char
+        count :size_t
+        return: int
+        word:
+            made :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes count)
+            if: made = 0
+                return: 1
+            slots :@@ (cast: (@@) arguments\storage)
+            slots[at] := made
+            return: 0
+    case_of:
+        name :@char
+        return: int
+        judged:
+            count :size_t 0U
+            text :@char LaunchText\folder\read(name ".lmx" @count)
+            expected_count :size_t 0U
+            expected :@char LaunchText\folder\read(name ".expect" @expected_count)
+            if: text = 0
+                return: 3
+            # the line break a file ends with is no part of the word
+            while: count > 0U && (text[count - 1U] = '\n' || text[count - 1U] = '\r')
+                count := count - 1U
+            text[count] := 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
+            if: record = 0
+                return: 4
+            words_count :size_t 1U
+            joined :int (cast: (int) (c.strncmp(name "join" 4U) = 0))
+            scan :size_t 0U
+            if: joined != 0
+                words_count := 2U
+                while: scan < count
+                    if: text[scan] = ' '
+                        words_count := words_count + 1U
+                    scan := scan + 1U
+            else:
+                if: count != 0U
+                    words_count := 2U
+            arguments :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena record words_count)
+            if: arguments = 0
+                return: 4
+            if: LaunchText\one\word(arena arguments 0U "program" 7U) != 0
+                return: 4
+            at :size_t 1U
+            start :size_t 0U
+            while: at < words_count
+                stop :size_t count
+                if: joined != 0
+                    stop := start
+                    while: stop < count && text[stop] != ' '
+                        stop := stop + 1U
+                if: LaunchText\one\word(arena arguments at text + start stop - start) != 0
+                    return: 4
+                start := stop + 1U
+                at := at + 1U
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            settings\mainArgs := arguments
+            if: Stub\arena_record_to_int\parameters(arena record) != 0
+                return: 5
+            made :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            if: made = 0
+                return: 4
+            made_count :size_t 0U
+            if: settings\refused != 0
+                fields :@ExecutorRefusedFields (cast: (@ExecutorRefusedFields) (settings\refused)\storage)
+                words :@KernelLmx fields\words
+                c.snprintf(made 65536U "refused %d %d %.*s" (fields\line)@ (fields\column)@ (cast: (int) length(words)) (cast: (@char) words\storage))
+                made_count := c.strlen(made)
+            else:
+                if: settings\parameters = 0
+                    return: 6
+                written :@KernelLmx sys.toLmx(arena settings\parameters)
+                if: written = 0
+                    return: 7
+                c.memcpy(made written\storage length(written))
+                made_count := length(written)
+            while: made_count > 0U && made[made_count - 1U] = '\n'
+                made_count := made_count - 1U
+            made[made_count] := 0
+            if: expected = 0
+                c.printf("== %s: no expectation, made:\n%s\n" name made)
+                return: 8
+            while: expected_count > 0U && (expected[expected_count - 1U] = '\n' || expected[expected_count - 1U] = '\r')
+                expected_count := expected_count - 1U
+            expected[expected_count] := 0
+            if: made_count != expected_count || c.memcmp(made expected made_count) != 0
+                c.printf("== %s: made:\n%s\n" name made)
+                return: 1
+            return: 0
+    main:
+        return: int
+        run:
+            list_count :size_t 0U
+            list :@char LaunchText\folder\read("cases" ".txt" @list_count)
+            if: list = 0 || list_count = 0U
+                return: 2
+            failures :int 0
+            seen :int 0
+            at :size_t 0U
+            line_at :size_t 0U
+            while: at <= list_count
+                if: at = list_count || list[at] = '\n' || list[at] = '\r'
+                    if: at > line_at
+                        list[at] := 0
+                        seen := seen + 1
+                        if: LaunchText\case_of\judged(list + line_at) != 0
+                            failures := failures + 1
+                    line_at := at + 1U
+                at := at + 1U
+            c.printf("%d cases, %d not as expected\n" seen failures)
+            c.fflush(c.NULL)
+            if: seen = 0
+                return: 2
+            return: failures
+    ---
+LaunchText\main\run()

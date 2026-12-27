@@ -1,0 +1,17 @@
+# `p@` of a bare `@` as an actual of a []char input; 3
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Count:
+    x :[]char
+    return: int
+    of:
+        return: (cast: (int) length(x))
+Probe:
+    return: int
+    run:
+        t :[]char "abc"
+        p :@ Std\pick(t)
+        return: Count\of(p@)

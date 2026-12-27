@@ -1,0 +1,10 @@
+F:
+    a :int
+    return: int
+    f:
+        return: a + 1
+Probe:
+    return: int
+    run:
+        h :lmx @(F\f)
+        return: h(3)

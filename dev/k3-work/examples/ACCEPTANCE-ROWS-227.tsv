@@ -1,0 +1,13 @@
+# examples' rows for 227 (opus, 27 December). Programs: rows-227/programs/. library and library-files have no row: each needs the library's folder beside the sources as the package `lmx_library`,
+# which the table's runner does not lay; their programs and runs are library-files/programs/ (checked by examples over 226).
+writer_view_box	../programs/writer_view_box.lm2	Probe\run	1	writer-view: the same answer on 226, only the cost (on 225 the whole kernel was walked: «the graph has no text to compare»)
+hidden_callee_places	../programs/hidden_callee_places.lm2	Probe\run	1	hidden-callee
+empty_shape_local	../programs/empty_shape_local.lm2	Probe\run	refused:15 an operation whose operands only a conversion joins	empty-shape
+empty_shape_input	../programs/empty_shape_input.lm2	Probe\run	refused:15 an operation whose operands only a conversion joins	empty-shape
+type_input_identity	../programs/type_input_identity.lm2	Probe\run	5	type-input
+type_input_written	../programs/type_input_written.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	type-input
+bare_array_result	../programs/bare_array_result.lm2	Probe\run	3	bare-array: a result
+bare_array_declared	../programs/bare_array_declared.lm2	Probe\run	3	bare-array: a declaration
+bare_array_argument	../programs/bare_array_argument.lm2	Probe\run	3	bare-array: an actual
+bare_array_other_element	../programs/bare_array_other_element.lm2	Probe\run	abort	bare-array: another element TYPE stops by words at run
+bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run

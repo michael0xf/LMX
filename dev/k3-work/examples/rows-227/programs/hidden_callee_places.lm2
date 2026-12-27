@@ -1,0 +1,125 @@
+# hidden-callee (examples): an entry of a method named by a field, its hidden places; the text of the library that crashed the translator, reduced
+FxThrows:
+    call:
+        FxCallFailure
+        FxKernelFailure
+        FxTypeToken
+    fixture:
+        FxArity
+        FxIndex
+        FxKernelFailure
+        FxRecordArity
+        FxTypeToken
+    kernel:
+        FxKernelFailure
+        FxTypeToken
+    mutation:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceElement
+        SequenceSize
+    predicate:
+        FxCallFailure
+        FxKernelFailure
+        FxPredicate
+        FxTypeToken
+        ReceiverIndex
+    recordcall:
+        FxCallFailure
+        FxKernelFailure
+        FxRecordArity
+        FxTypeToken
+    reorder:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        ReceiverPermutation
+        SequenceSize
+    selection:
+        FxIndex
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceSize
+    sequence:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceSize
+    pattern:
+        FxArity
+        FxCallFailure
+        FxIndex
+        FxKernelFailure
+        FxPredicate
+        FxRecordArity
+        FxShape
+        FxTypeToken
+        ReceiverIndex
+        SequenceElement
+        SequenceSize
+        PatternArgument
+        PatternEncoding
+        PatternPosition
+FxCompositionState:
+    outer :@ 0
+    inner :@ 0
+ArrayView:
+    items :@ 0
+    prepare :@ @(RxArrayPrepare\make)
+RxArrayProfile:
+RxSourceMake:
+    @: view units
+    domain :@RxSourceDomain
+    profile :@
+    return: @
+    make:
+        source :@ (merge(@RxPreparedSource, ()))
+        source\view := view
+        source\units := units
+        source\domain := domain
+        source\profile := profile
+        return: source
+RxArrayDomain:
+    literalUnits :@ @(RxArrayLiteralUnits\make)
+    rangeUnit :@ @(RxArrayRangeUnit\get)
+    slice :@ @(RxArraySourceSlice\copyValue)
+RxTextDomain:
+    literalUnits :@ @(RxTextLiteralUnits\make)
+    rangeUnit :@ @(RxTextRangeUnit\get)
+    slice :@ @(RxTextSourceSlice\copyValue)
+RxArrayPrepare:
+    source :@ArrayView
+    return: @
+    make:
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(source\items)
+        return: RxSourceMake\make(
+            source,
+            source\items,
+            @RxArrayDomain,
+            @RxArrayProfile
+        )
+RxUnbounded:
+    const: upperBoundAbsent :int 1
+const: extendFirst :int 0
+const: stopFirst :int 1
+const: unbounded :@ @RxUnbounded
+RxCaptureEntry:
+    previous :@ 0
+    name :[]char ""
+    begin :int 0
+    end :int 0
+FxSeqInfo:
+    source :@
+    return: @
+    get:
+        throws: copy(@(FxThrows\kernel))
+        return: FxKernel\arrayInfo(source := source)
+
+Probe:
+    return: int
+    run:
+        m :@ @(RxArrayPrepare\make)
+        return: (cast: (int) (m != 0))

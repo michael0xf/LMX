@@ -210,3 +210,6 @@ Array without `@` count: kernel, Commander, network, business, app check, orders
 
 ## 27 December, 11:22
 Count done: 3 of 2513 rows (admit_array_model_bare words, group_pointer_takes_array and losses_return_local_array writings), all in my share; `@x` into `@KernelLmx` and `return: @buf` of a local Array written. 46/46 over d52cb02c7. Now over C:/Nyasha_Planet/worktrees/join227 (scratch j227gen.sh); hash to opus by 12:30. Then call (apply_call.py, ready over d52cb02c7: call_interp PASS) and post in sys.translate for 228.
+
+## 27 December, 11:38
+227 shares sent: 2be3a4b94. 228: apply_call.py (call on the interpreter, proven over d52cb02c7) is beside them; next compiled `call` (a known target = ordinary call, a ready vector through Calls\row_thunks...\call), lexical-parent calls (finder GROUPS-228.md section 14), post in sys.translate (keep the answer node's address in the kept ask: walk.lm2 ~36801 refusal, exchange.lm2 post_names_actuals).

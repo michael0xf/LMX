@@ -265,3 +265,6 @@ Fifth share, piece for mac: apply_rowcall.py (calls.lm2: Calls\arena_formals_cou
 
 ## 27 December, 17:17
 8bcec1506: apply_post.py rewrites translate_answer (old refusal gone); apply_rowcall.py shared pieces, 284/284. Told opus and mac. Next: `filled` (places of a group by name from DATA: given actuals by name/position converted to the input's TYPE; a left-out computed input refused; `context:` refused; `required:` checked), then the translator's code()/call(code) of a bare pointer with haiku's programs (10d06e8d0, dev/k3-work/haiku/bare-pointer); check reach before/after.
+
+## 27 December, 17:19
+Asked opus: runtime conversion of a given value to the input's TYPE exists only in the interpreter (state-bound): A1 exact TYPE only, refused otherwise (advised), or A2 move conversions out. Waiting. call(code) without actuals needs no conversion but needs the call's result TYPE from its context at translation.

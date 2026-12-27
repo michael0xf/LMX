@@ -1,0 +1,12 @@
+# a bare call of a name that stands outside only: the words of the block, not of a form not written
+indBareGive:
+    return: int
+    return: 5
+independent: IndBarePart:
+    return: int
+    read:
+        return: indBareGive()
+IndBare:
+    return: int
+    run:
+        return: IndBarePart\read()

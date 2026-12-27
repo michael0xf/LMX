@@ -1,0 +1,14 @@
+# a method that stands outside, called by its path from inside the block: the same words
+IndCallTools:
+    int: a := 1, b := 2
+    return: int
+    sum:
+        return: a + b
+independent: IndCallPart:
+    return: int
+    read:
+        return: IndCallTools\sum(5)
+IndCall:
+    return: int
+    run:
+        return: IndCallPart\read()

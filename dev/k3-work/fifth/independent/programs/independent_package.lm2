@@ -1,0 +1,11 @@
+# a package's names do not come by the parent: its import works inside the block
+independent: IndPackPart:
+    import: Platform.*
+    return: int
+    read:
+        text_code\line("independent package" 7)
+        return: 3
+IndPack:
+    return: int
+    run:
+        return: IndPackPart\read()

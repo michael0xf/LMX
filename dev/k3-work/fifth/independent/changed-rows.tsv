@@ -1,0 +1,2 @@
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 the source of this import is nowhere	an import written below has not acted: its names do not supply a source above it
+import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 the source of this import is nowhere	the two sources of one line are read before the import acts

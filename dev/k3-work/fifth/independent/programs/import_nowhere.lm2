@@ -1,0 +1,10 @@
+# an import whose source is nowhere was passed over in silence: words
+ImportNowherePart:
+    import: @ImportNowhereNothing
+    return: int
+    read:
+        return: 3
+ImportNowhere:
+    return: int
+    run:
+        return: ImportNowherePart\read()

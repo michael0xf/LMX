@@ -1,0 +1,8 @@
+independent_type	../programs/independent_type.lm2	IndType\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a TYPE of the outer surroundings is refused
+independent_type_interpreted	../programs/independent_type_interpreted.lm2	-	126	the interpreter refuses it too
+independent_call	../programs/independent_call.lm2	IndCall\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a call by path of an outer method
+independent_bare_call	../programs/independent_bare_call.lm2	IndBare\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	a bare call of an outer name
+independent_import_outer	../programs/independent_import_outer.lm2	IndOuter\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	an import of an outer Structure inside the block
+independent_package	../programs/independent_package.lm2	IndPack\run	3	an import of a package inside the block works
+import_nowhere	../programs/import_nowhere.lm2	ImportNowhere\run	refused:15 the source of this import is nowhere	an import of a name that is nowhere
+import_bare_word	../programs/import_bare_word.lm2	ImportBare\run	refused:15 an import takes an address	a word without @ after import: the two writings are named

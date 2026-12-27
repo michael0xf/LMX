@@ -1,0 +1,12 @@
+# an import of an outer Structure reaches it by the parent link only: refused at the import line
+IndOuterShell:
+    int: x := 4
+independent: IndOuterPart:
+    import: @IndOuterShell
+    return: int
+    read:
+        return: 3
+IndOuter:
+    return: int
+    run:
+        return: IndOuterPart\read()

@@ -1,0 +1,34 @@
+# the same on the interpreter: the call is not made, so the driver ends with its own 126
+IndTypeLetterModel:
+    n :int 5
+independent: IndTypeLetterPart:
+    return: int
+    read:
+        p :@IndTypeLetterModel
+        return: 3
+IndTypeLetter:
+    return: int
+    run:
+        return: IndTypeLetterPart\read()
+IndTypeDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            IndTypeDriver\result := value
+    ---
+    return: int
+    start:
+        IndTypeDriver\turns += 1
+        if: IndTypeDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\IndTypeLetter\run()
+                answer:
+                    IndTypeDriver\receive\put
+        if: IndTypeDriver\turns < 20 && IndTypeDriver\result = 126
+            sys.endturn()
+        return: IndTypeDriver\result
+IndTypeDriver\start()

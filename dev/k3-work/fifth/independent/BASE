@@ -1,1 +1,1 @@
-base: 677f60eed (225). apply_independent.py over kernel/walk.lm2, builder.lm2, interpreter.lm2. Rows: ACCEPTANCE-ROWS.tsv, programs/.
+base: d52cb02c7 (226). apply_independent.py over kernel/walk.lm2, builder.lm2, interpreter.lm2, unit.lm2, admission.lm2 (also the words of `import:`). Rows: ACCEPTANCE-ROWS.tsv (4), more-rows.tsv (8), changed-rows.tsv (import_at_below, import_at_beside replace their rows); programs/. Checked over d52cb02c7: generations equal, 73 of 73 rows (these and the import/include/package families).

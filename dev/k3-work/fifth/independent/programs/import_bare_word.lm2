@@ -1,0 +1,12 @@
+# a word without `@` after `import:` was passed over in silence: words that name the two writings
+ImportBareLib:
+    const: limit :int 10
+ImportBarePart:
+    import: ImportBareLib
+    return: int
+    read:
+        return: 3
+ImportBare:
+    return: int
+    run:
+        return: ImportBarePart\read()

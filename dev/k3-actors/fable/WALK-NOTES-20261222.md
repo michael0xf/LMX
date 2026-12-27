@@ -2980,3 +2980,34 @@ after it. 010 as written: `SequenceStep` leaves `run`.
 **Seen, not ruled.** The failure of an index out of range has two names in the texts: `interpreter` (:2137) and
 `ReceiverIndex` (:2015, guide :1293). For the queue of the documents.
 **Not asked of the author.** I told him of point 5 as a thing he might turn; he is told it is withdrawn.
+
+**Section 71, point 4 AMENDED (27 Dec, late; Opus with mac-finder's count and mac-opus's proposal; D, mine; read, nothing
+run).** I wrote the mend into the strict method: `FxSeqSlice\slice` gains `SequenceStep`. mac-finder counted
+(dev/k3-work/mac-finder/slice-step-20261227.md, 1e7723e3b): 72 methods reach it, itself or through others, and 65 would
+then have to declare or catch a failure the strict slice cannot give («Strict `slice(source begin end)` … step `1`»,
+TERNARY :198). I had not counted the callers. **The strict method keeps its list; the PUBLIC name aims at a face whose
+list is the union.** mac-opus's text:
+`FxSeqSlicePublic: source :@ / int: begin end / return: @ / slice: throws: copy(@(FxSeqSlice\slice\throws)) SequenceStep / return: FxSeqSlice\slice(source begin end)`.
+- It is OPERATION_FORMS 4.1 word for word: «Клиент с уже определённой ветвью использует её адрес, например
+  `FxListBind\bind\throws`; общий клиент описывает конечное объединение реально достижимых ветвей». The library's inner
+  callers are clients of a determined branch; the public name is the general client.
+- Opus's doubt, that the face declares an exit its body cannot give yet. The exit is real for the OPERATION: the
+  profile `slice(source spec)` is reached today by the suffix and executed by the language's own code, which gives
+  `SequenceStep` (TERNARY :52, :169); `slice\throws` is the operation's list, and the examples copy it for the suffix.
+  What is not yet true is only that this profile cannot be CALLED by the name: a debt of the library's text, said in a
+  comment at the face. A `throws` list is what a caller is held to, an upper bound (TERNARY :10: «covers both branches
+  because the choice may be unknown in advance»), and callers by name written today stay right when the profile comes.
+- NOT an input `step :int 1` on the face. The contract knows two profiles: the strict one, whose step is 1, and
+  `slice(source spec)` with a Structure of independently present start, stop and step (§5). A step on the strict profile
+  is a third profile that no sentence gives; and to make the exit real it would need the strided selection as well,
+  which is the second profile half written under another shape.
+- The end state, not designed here: the profile `slice(source spec)` as a member of the family `slice` beside `default`
+  (as `range` has `default` and `profile` in public_families.lmx), with its own exact list; the face's hand-written
+  `SequenceStep` then becomes a `copy` of that branch's list.
+- One target for the name wherever it is published: public.lmx :65, :284; public_families.lmx :313; public_operands.lmx
+  :61 (OPERATION_FORMS 7.3: the call and the operand application use one definition); and the inventories that name the
+  api (catalog.json, operation_definitions.json, the tests' json). If it is the smaller change, the published
+  `FxSeqSlice\slice` may itself become the face and the strict body take the new name, with only the direct inner call
+  sites moved: the same contract; the keeper chooses.
+- Seen, not ruled: `range` has two branches and its bare name aims at the `default` one, so `range\throws` reads one
+  branch. The same shape as here.

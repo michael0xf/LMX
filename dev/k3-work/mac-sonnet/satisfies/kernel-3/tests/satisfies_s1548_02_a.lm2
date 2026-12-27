@@ -1,0 +1,15 @@
+# satisfies test satisfies_s1548_02_a: the book program s1548/02a (dev/k3-work/astra-web/books/s1548/02a.lm2) with its root named after the test; run returns the answer as it is (mac-haiku, 26 December 2026).
+Sample:
+    n :int 8
+Checks:
+    item :@
+    return: int
+    accept:
+        return: item\n > 0
+Use:
+    op :@
+    test: op @(Checks\accept)
+Satisfies_s1548_02_a:
+    return: int
+    run:
+        return: satisfies(@Sample, @Sample, @Use)

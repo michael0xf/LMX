@@ -1,0 +1,5 @@
+catch:
+    NotChosen:
+        hit :int 1
+---
+Probe\run()

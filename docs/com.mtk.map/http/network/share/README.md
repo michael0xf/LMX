@@ -85,5 +85,5 @@ message:
 
 ```sh
 sh share/check_files.sh
-python3 -B check_transfer_restart.py /путь/к/tree/product/lmx
+(cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /путь/к/tree/product/lmx transfer_restart)
 ```

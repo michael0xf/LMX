@@ -103,6 +103,13 @@ MachineSession:
         program :@char
         return: int
         start:
+            return: launch\run(port program 0)
+    launch:
+        port :int
+        program :@char
+        exclusive :int
+        return: int
+        run:
             exe :@char c.getenv("CHECK_EXE")
             number :[16]char
             env :@c.cJSON c.cJSON_CreateObject()
@@ -115,7 +122,22 @@ MachineSession:
                 c.cJSON_AddStringToObject(env "LMX_WWM_PORT" @number[0])
             if: program != 0
                 c.cJSON_AddStringToObject(env "LMX_SHARE_PROGRAM" program)
-            ok :int path\add(env "LMX_TREE_CHANNEL" "identities/root") && path\add(env "LMX_SHARE_ROOT" "share") && path\add(env "LMX_SHARE_POLICY" "rights.lmx") && check.program\start(0 exe env)
+            if: c.getenv("CHECK_UPLOAD_VAULT") != 0
+                if: path\add(env "LMX_TREE_JOURNAL_KEYS" "vault") = 0 || path\add(env "LMX_TREE_JOURNAL_DATA" "history") = 0
+                    return: 0
+                if: c.access("vault" c.F_OK) != 0
+                    if: c.mkdir("vault" 448) != 0 || c.mkdir("history" 448) != 0
+                        return: 0
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(env "LMX_TREE_MODE" c.cJSON_CreateString("journal-init"))
+                    if: check.program\start(2 exe env) = 0 || check.child\finish(2) = 0
+                        return: 0
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(env "LMX_TREE_MODE" c.cJSON_CreateString("node"))
+            ok :int path\add(env "LMX_TREE_CHANNEL" "identities/root") && path\add(env "LMX_SHARE_ROOT" "share") && path\add(env "LMX_SHARE_POLICY" "rights.lmx")
+            if: exclusive
+                ok := ok && check.refusal\silent(3 exe env 6)
+                c.cJSON_Delete(env)
+                return: ok
+            ok := ok && check.program\start(0 exe env)
             c.cJSON_Delete(env)
             if: ok = 0
                 return: 0

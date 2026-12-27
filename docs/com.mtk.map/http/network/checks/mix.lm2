@@ -1,3 +1,5 @@
+include: "<sys/wait.h>"
+include: "<errno.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
@@ -445,6 +447,47 @@ MixTest:
                         return: 0
                 return: good
             return: 0
+    # Both writers see the same base. Run the requests in separate processes
+    # and compare the complete reply for whichever cursor won the edit.
+    concurrent:
+        spec :@c.cJSON
+        number :int
+        return: int
+        run:
+            rows :@c.cJSON MixSession.field\get(spec "race")
+            conflict :@c.cJSON MixSession.field\get(spec "conflict")
+            if: c.cJSON_GetArraySize(rows) != 2 || c.cJSON_IsObject(conflict) = 0
+                return: 0
+            one :@c.cJSON c.cJSON_GetArrayItem(rows 0)
+            two :@c.cJSON c.cJSON_GetArrayItem(rows 1)
+            pid :int c.fork()
+            if: pid < 0
+                return: 0
+            row :@c.cJSON one
+            if: pid = 0
+                row := two
+            actor :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+            msg :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            id :@char MixSession.string\get(msg "id")
+            reply :@c.cJSON MixSession.invoke\exchange(actor msg id)
+            expected :@c.cJSON conflict
+            win :int c.cJSON_IsTrue(MixSession.field\get(reply "ok"))
+            if: win
+                expected := c.cJSON_GetArrayItem(row 2)
+            match :int check.answer\same(id number expected reply)
+            c.cJSON_Delete(reply)
+            if: pid = 0
+                if: match = 0
+                    c._exit(2)
+                c._exit(win)
+            status :int 0
+            while: c.waitpid(pid @status 0) < 0
+                if: c.errno != c.EINTR
+                    return: 0
+            if: match && c.WIFEXITED(status) && c.WEXITSTATUS(status) = 1 - win
+                return: 1
+            c.fprintf(c.stderr "Expected one committed edit and one conflict at line %d.\n" number)
+            return: 0
     # Execute all steps for a given cursor before advancing to the next one.
     group:
         spec :@c.cJSON
@@ -617,7 +660,10 @@ MixTest:
                     return: 1
                 rc :int 1
                 if: c.cJSON_IsObject(row)
-                    rc := group\run(row i + 2)
+                    if: MixSession.field\get(row "race") != 0
+                        rc := concurrent\run(row i + 2)
+                    else:
+                        rc := group\run(row i + 2)
                 else:
                     if: edits = 0
                         rc := step\run(row 0 i + 2)

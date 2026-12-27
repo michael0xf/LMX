@@ -1,0 +1,11 @@
+{"panel":true,"requests":10}
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":16384,"offset":0,"final":false},{"ok":true,"next":16384,"done":false},{"policy":"see read write","missing":"share/box/data.bin","exclusive":true}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":16384,"offset":0,"final":false},{"ok":true,"next":16384,"done":false},{"stop":"tail","missing":"share/box/data.bin"}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":"aa","offset":0,"final":false},{"ok":false,"error":"Wrong transfer offset"}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":16384,"offset":16384,"final":false},{"ok":true,"next":32768,"done":false}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":10496,"offset":32768,"final":true},{"ok":false,"error":"Writing files not allowed","revision":0},{"stop":"restart","policy":"see read","missing":"share/box/data.bin"}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":10496,"offset":32768,"final":true},{"ok":true,"next":43264,"done":true,"version":"save"},{"policy":"see read write","complete":true}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"test01","hex":10496,"offset":32768,"final":true},{"ok":true,"next":43264,"done":true,"version":"match"},{"stop":"restart","complete":true}]
+[{"op":"fsWrite","path":"box/data.bin","transfer":"edit","hex":16384,"offset":0,"final":false,"version":"match"},{"ok":true,"next":16384,"done":false}]
+[{"op":"fsWrite","path":"box/still","transfer":"fresh","hex":16384,"offset":0,"final":false},{"ok":true,"next":16384,"done":false},{"stop":"stale"}]
+[{"op":"fsWrite","path":"box/still","transfer":"fresh","hex":16384,"offset":16384,"final":false},{"ok":false,"error":"Wrong transfer offset"},{"stop":"replace","keep":true}]

@@ -2,6 +2,7 @@ include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<unistd.h>"
+include: "<glob.h>"
 include: "<cJSON.h>"
 
 # Each panel speaks one line of JSON at a time, using its own request sequence.
@@ -9,6 +10,8 @@ MachineCheck:
     import: @layout
     State:
         serial :int 0
+        partial :[512]char
+        payload :[43264]char
         version :[33]char
     ---
     field:
@@ -81,6 +84,62 @@ MachineCheck:
             ok :int version\expand(want reply) && version\expand(entry 0) && check.answer\same(name line want reply)
             c.cJSON_Delete(reply)
             return: ok
+    upload:
+        return: int
+        locked:
+            pattern :@char "identities/root/uploads/*.save"
+            if: c.getenv("CHECK_UPLOAD_VAULT") != 0
+                pattern := "vault/uploads/*.save"
+            files :c.glob_t sys.c\zero(c.glob_t)
+            ok :int c.glob(pattern 0 0 @files) = 0 && files\gl_pathc > 0U
+            c.globfree(@files)
+            return: ok && MachineSession.launch\run(0 0 1)
+    # Stop between blocks. The unrelated file and a new file at the old
+    # name must never be mistaken for a previously accepted transfer.
+    recovery:
+        mode :@char
+        return: int
+        run:
+            if: check.child\finish(1) = 0 || check.child\kill(0) = 0
+                return: 0
+            State\serial := 0
+            dest :@char "share/box/data.bin"
+            stranger :@char "share/box/.lmx-part-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+            part :@char @(State\partial[0])
+            data :@char @(State\payload[0])
+            tail :int c.strcmp(mode "tail") = 0
+            stale :int c.strcmp(mode "stale") = 0
+            replace :int c.strcmp(mode "replace") = 0
+            if: tail || stale || replace
+                files :c.glob_t sys.c\zero(c.glob_t)
+                if: c.glob("share/box/.lmx-part-*" 0 0 @files) != 0
+                    return: 0
+                n :int 0
+                i :int 0
+                while: i < files\gl_pathc
+                    file :@char files\gl_pathv[i]
+                    if: c.strcmp(file stranger) != 0 && c.strlen(file) < 512U
+                        c.strcpy(part file)
+                        n += 1
+                    i += 1
+                c.globfree(@files)
+                if: n != 1 || check.file\same(part data 16384U) = 0
+                    return: 0
+            if: tail
+                out :@c.FILE c.fopen(part "ab")
+                if: out = 0 || c.fputs("unconfirmed tail" out) < 0 || c.fclose(out) != 0 || check.file\write(stranger "not ours" 8U) = 0
+                    return: 0
+            if: stale && check.file\write(dest "other edit" 10U) = 0
+                return: 0
+            if: replace && (c.rename(part "aside") != 0 || check.file\write(part data 16384U) = 0)
+                return: 0
+            if: MachineSession.node\start(0 0) <= 0 || MachineSession.start\panel() = 0
+                return: 0
+            if: tail
+                return: check.file\same(part data 16384U) && c.access(dest c.F_OK) != 0
+            if: stale
+                return: c.access(part c.F_OK) != 0 && check.file\same(dest "other edit" 10U)
+            return: 1
     step:
         row :@c.cJSON
         line :int
@@ -89,6 +148,9 @@ MachineCheck:
             info :@c.cJSON c.cJSON_GetArrayItem(row 2)
             rights :@c.cJSON field\get(info "policy")
             if: rights != 0 && MachineSession.policy\set(c.cJSON_GetStringValue(rights)) = 0
+                return: 0
+            stop :@char c.cJSON_GetStringValue(field\get(info "stop"))
+            if: stop != 0 && recovery\run(stop) = 0
                 return: 0
             if: c.cJSON_IsTrue(field\get(info "reconnect"))
                 State\serial := 0
@@ -99,6 +161,12 @@ MachineCheck:
                 return: 0
             if: exchange\run(c.cJSON_GetArrayItem(row 0) c.cJSON_GetArrayItem(row 1) line) = 0
                 return: 0
+            if: c.cJSON_IsTrue(field\get(info "exclusive")) && upload\locked() = 0
+                return: 0
+            if: c.cJSON_IsTrue(field\get(info "complete"))
+                return: c.access(@(State\partial[0]) c.F_OK) != 0 && check.file\same("share/box/data.bin" @(State\payload[0]) 43264U)
+            if: c.cJSON_IsTrue(field\get(info "keep"))
+                return: check.file\same(@(State\partial[0]) @(State\payload[0]) 16384U) && check.file\same("share/box/.lmx-part-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" "not ours" 8U)
             if: c.cJSON_IsTrue(field\get(info "empty"))
                 args :@c.cJSON c.cJSON_Parse("[\"ls\",\"-A\",\"share\"]")
                 listing :@char check.command\run(args 0 4000U 0)
@@ -127,6 +195,13 @@ MachineCheck:
             if: MachineSession.start\open() = 0
                 return: 1
             i :int 0
+            if: c.getenv("CHECK_UPLOAD_RESTART") != 0
+                if: c.mkdir("share/box" 448) != 0
+                    return: 1
+                while: i < 43264
+                    State\payload[i] := i & 255
+                    i += 1
+                i := 0
             while: i < count
                 if: c.fgets(@buf[0] 4097 c.stdin) = 0
                     return: 1

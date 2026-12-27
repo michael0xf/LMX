@@ -170,7 +170,7 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 
 [Два редактора](checks/text_pages.jsonl) открывают соседние [страницы LMX](../../../../lmx-dev/libraries/wwm/README.md#страницы-стандартного-текста-lmx), меняют их по курсорам и продолжают работу после перезапуска владельца. В том же дереве остаётся обычный документ. Сценарий выполняется с повтором журнала и с загрузкой контрольной точки.
 
-[Смена границ](check_reflow.py) проверяет сохранность курсоров при делении и объединении страниц и замену выделения через перевод строки. [Два экземпляра Commander](../../lmx_commander/native/tests/live/check_editor.jsonl) открывают текст через корень на соседней службе, правят его в двух терминалах и сравнивают редакции после конфликта. [Клавиши редактора](../../lmx_commander/native/TREE.md#совместная-правка-текста).
+[Смена границ](checks/reflow.jsonl) проверяет сохранность курсоров при делении и объединении страниц и замену выделения через перевод строки. [Два экземпляра Commander](../../lmx_commander/native/tests/live/check_editor.jsonl) открывают текст через корень на соседней службе, правят его в двух терминалах и сравнивают редакции после конфликта. [Клавиши редактора](../../lmx_commander/native/TREE.md#совместная-правка-текста).
 
 [Проверка стандартного интервала](checks/compact.jsonl) создаёт 255 записей,
 перезапускает владельца и проверяет переход на 256-й записи. Чтобы создать исходный
@@ -179,9 +179,8 @@ cc -std=c99 -D_GNU_SOURCE -I lmx-dev/libraries/wwm "$N/test_peer_addresses.c" -o
 все 256 мест, сохраняет позиции после двух перезапусков и проверяет,
 что новый курсор не получает прежнего идентификатора.
 
-    python3 -B check_reflow.py /path/to/tree/product/lmx
     sh ../../lmx_commander/native/tests/live.sh "$TOOL" /path/to/commander/lmx_commander /path/to/tree/product/lmx check_editor
-    (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx text_pages)
+    (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx text_pages reflow)
     (cd ../../../.. && sh docs/com.mtk.map/http/network/checks/run.sh "$TOOL" "$(mktemp -d)/check" /path/to/tree/product/lmx compact cursors restart restart_compact)
 
 ### Если запись оборвалась или хранилище повреждено

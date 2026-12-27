@@ -55,7 +55,7 @@ NamesCheck:
             check.line\has(0 "1.2  Лес")
             check.line\has(0 "2.2  Лес-03.txt")
             check.screen\step("\033[F\r\033y" "Калькулятор")
-            check.screen\step("\007кальк\t\r" "2 / 6")
+            check.screen\step("\007кальк\t\r" "2 / 7")
             check.line\lacks(0 "Enter Calculate")
             check.line\has(0 "Калькулятор")
             check.screen\step("\033" "Лес-03")

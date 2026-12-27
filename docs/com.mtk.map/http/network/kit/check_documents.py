@@ -15,12 +15,23 @@ IP = kit['IP']
 EXE = '.exe'
 
 
+def mcp_adapter(folder):
+    # As in check.sh, release kits carry a native self-check instead of Python.
+    if (folder/'check'/('lmx' + EXE)).is_file():
+        folder = Path(__file__).resolve().parents[1]
+    adapter = folder/'mcp/agent.py'
+    for path in (adapter, adapter.with_name('tools.jsonl')):
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    return adapter
+
+
 @contextmanager
-def client(folder, port, keys, mcp=False):
+def client(folder, port, keys, adapter=None):
     program = folder / 'client' / ('lmx' + EXE)
     env = dict(system_env(), LMX_TREE_IP=IP, LMX_TREE_PORT=str(port))
-    if mcp:
-        args = [sys.executable, '-I', '-B', folder/'mcp/agent.py', program]
+    if adapter is not None:
+        args = [sys.executable, '-I', '-B', adapter, program]
         env.update(LMX_TREE_AGENT_CHANNEL=str(keys))
     else:
         args = [program]
@@ -42,7 +53,7 @@ def client(folder, port, keys, mcp=False):
 
         def request(op, denied=False, **options):
             nonlocal seq
-            if mcp:
+            if adapter is not None:
                 result = rpc('tools/call', dict(name=op, arguments=options))
                 assert result['isError'] is denied, result
                 answer = result['structuredContent']
@@ -55,7 +66,7 @@ def client(folder, port, keys, mcp=False):
                 assert answer['error'] == 'denied', (op, answer)
             return answer
         try:
-            if mcp:
+            if adapter is not None:
                 hello = rpc('initialize', dict(protocolVersion='2025-11-25',
                             capabilities={}, clientInfo=dict(name='kit-check', version='1')))
                 assert 'tools' in hello['capabilities']
@@ -71,6 +82,7 @@ def client(folder, port, keys, mcp=False):
 
 def verify(folder, work):
     app = folder / ('mix' + EXE)
+    adapter = mcp_adapter(folder)
     owner, guest, agent = (work/name for name in ('first editor', 'second editor', 'agent'))
     settings = dict(system_env(), LMX_KIT_HOME=str(owner), LMX_WWM_ROLES='agent=edit',
                     LMX_TREE_ROLES='owwww', LMX_SHARE_ROOT=str(work))
@@ -85,8 +97,8 @@ def verify(folder, work):
     with kit['serve'](app, work, None, settings) as port, \
             client(folder, port, owner/'owner') as host, \
             client(folder, port, guest/'guest') as panel, \
-            client(folder, port, agent/'agent', mcp=True) as bot, \
-            client(folder, port, agent/'agent2', mcp=True) as other:
+            client(folder, port, agent/'agent', adapter=adapter) as bot, \
+            client(folder, port, agent/'agent2', adapter=adapter) as other:
         panel('open', path=path, denied=True)
         panel('fsPlaces', machine='', denied=True)
         panel('create', title='Hidden', profile='text', text='x', denied=True)

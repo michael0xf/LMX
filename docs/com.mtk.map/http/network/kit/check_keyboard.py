@@ -5,7 +5,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from check_documents import EXE, IP, client, kit
+from check_documents import EXE, IP, client, kit, mcp_adapter
 from test_keys import system_env
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'lmx_commander/native/tests'))
@@ -17,6 +17,7 @@ from live import F7, F9
 
 def check(folder, base, stack):
     app = folder / ('mix' + EXE)
+    adapter = mcp_adapter(folder)
     owner, peer, bot = (base/name for name in ('owner', 'peer', 'bot'))
     env = dict(system_env(), LMX_KIT_HOME=str(owner))
     subprocess.run([app, 'init'], env=env, check=True, timeout=45)
@@ -57,7 +58,7 @@ def check(folder, base, stack):
         visible(first, 'Document participants', 'agent2', absent=('Waiting for owner',))
         press(first, ESC, 'F7 New')
     press(first, F4, 'Edit Mix 0', 'a :int 1')
-    suggest, write = (stack.enter_context(client(folder, port, bot/name, mcp=True))
+    suggest, write = (stack.enter_context(client(folder, port, bot/name, adapter=adapter))
                       for name in ('agent', 'agent2'))
     change = dict(requestId='x', path='0', baseRevision=1, beginByte=7, endByte=8, text='5')
     suggest('propose', **change)

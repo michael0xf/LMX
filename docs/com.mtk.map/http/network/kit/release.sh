@@ -157,6 +157,7 @@ CHECK_ARM64
     if [ "$target" = arm64-gnu ]; then inspect=arm64-gnu; fi
     sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$inspect" "$dir"
     if [ "$LMX_DB_CLIENTS" = 1 ]; then sh "$here/check-db.sh" "$dir"; fi
+    if [ "$target" != win ] && [ "$target" != arm64 ]; then sh "$here/check-scripts.sh" "$dir"; fi
     (
         cd "$stage/$target"
         find LMX-Commander -type d -exec chmod 755 {} +

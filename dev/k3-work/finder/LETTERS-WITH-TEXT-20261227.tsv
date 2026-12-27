@@ -1,0 +1,765 @@
+# LETTERS WITH TEXT OR OUTSIDE TARGETS, 226 commit 677f60eed (finder, 27 December 2026). Read from git objects, no checkout.
+# Letter forms in the sources: post: with ask: and answer: blocks (sys.ask / sys.post / sys.answer do not occur in this commit: 0 hits).
+# Group acceptance = the 2357 rows of tools/lmx_dev/acceptance_cases.tsv at 677f60eed (the rows named ../programs and ../../libraries resolved from lmx-dev/kernel-3/tests).
+# Group docs+libraries = every .lm2/.lmx under docs/com.mtk.map and lmx-dev/libraries (397 files).
+# Verdicts: natively answerable = target is a method of this file whose root is declared here (actuals may be data or code); refused later = target through a pointer to a kernel type, a kernel path, or a method name that exists nowhere here; undecided = target root or method lies in another file (not resolved by this scan); whole = the file asks for the kernel graph (sys.fromLmx / sys.toLmx / GraphTransfer / graph_tool / sys.translate / sys.interpret / sys.descriptor / sys.graph token), not touched.
+# Text at run: none found. Actuals: none = no argument; data = literal or name; code = a name of a structure with methods here; data+code = mixed. Not checked: a call chained in a call inside an actual.
+group	path	cases_or_name	entry	line	slot	post_line	call	target	target_kind	actuals	asks_graph	verdict
+acceptance	lmx-dev/kernel-3/tests/post_form.lm2	post_form	PostForm\run	28	ask	26	worker\add\to(by * 2 + 1)	worker\add\to	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_form.lm2	post_form	PostForm\run	30	answer	26	PostTake\accept	PostTake\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_form.lm2	post_form	PostForm\run	31	answer	26	PostTake\accept(by)	PostTake\accept	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_form.lm2	post_form	PostForm\run	32	answer	26	PostTick\once	PostTick\once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_form.lm2	post_form	PostForm\run	39	ask	37	worker\clear\run()	worker\clear\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/two_threads.lm2	two_threads	TwoThreads\turn	35	ask	33	worker\add\to(6)	worker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/two_threads.lm2	two_threads	TwoThreads\turn	37	answer	33	TwoShown\take\accept	TwoShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/two_threads.lm2	two_threads	TwoThreads\turn	40	ask	38	worker\add\to(6)	worker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/two_threads.lm2	two_threads	TwoThreads\turn	42	answer	38	TwoShown\take\accept	TwoShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_refused.lm2	post_refused	PostRefused\run	21	ask	19	worker\add\to(6)	worker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_refused.lm2	post_refused	PostRefused\run	23	answer	19	RefusedShown\take\nobody	RefusedShown\take\nobody	method not in this file	none		undecided (target in another file)
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	37	ask	35	worker\make\up(plus := 1, by := six)	worker\make\up	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	39	answer	35	NamedShown\take\accept	NamedShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	42	ask	40	worker\make\up(six, times := 3)	worker\make\up	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	44	answer	40	NamedShown\take\accept	NamedShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	47	ask	45	worker\make\up(times := 4, plus := six - 3, by := 5)	worker\make\up	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	49	answer	45	NamedShown\take\accept	NamedShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	52	ask	50	worker\make\up(by := 7)	worker\make\up	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	54	answer	50	NamedShown\take\accept(extra := 5, weight := 10)	NamedShown\take\accept	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	57	ask	55	worker\make\up(by := 7, nobody := 1)	worker\make\up	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_named.lm2	post_named	PostNamed\turn	59	answer	55	NamedShown\take\accept	NamedShown\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	44	ask	42	"worker\first\of(""abc"", 10)"	worker\first\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	46	answer	42	ValueSeen\take\accept	ValueSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	49	ask	47	"worker\first\of(more := 20, name := """")"	worker\first\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	51	answer	47	ValueSeen\take\accept	ValueSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	54	ask	52	worker\same\as(worker, worker)	worker\same\as	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	56	answer	52	ValueSeen\take\accept	ValueSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_values.lm2	post_values	PostValues\turn	59	ask	57	"worker\first\nobody(""xyz"", worker)"	worker\first\nobody	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	44	ask	42	worker\first\of(@v, 10)	worker\first\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	46	answer	42	AddressSeen\take\accept	AddressSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	49	ask	47	"worker\first\of(more := 20, name := """")"	worker\first\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	51	answer	47	AddressSeen\take\accept	AddressSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	54	ask	52	worker\same\as(worker, worker)	worker\same\as	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	56	answer	52	AddressSeen\take\accept	AddressSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_address_refused.lm2	post_address_refused	PostAddress\turn	59	ask	57	"worker\first\nobody(""xyz"", worker)"	worker\first\nobody	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	49	ask	47	worker\add\to(x)	worker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	51	answer	47	LostSeen\take\accept	LostSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	57	ask	55	worker\add\nobody(x, x + 3)	worker\add\nobody	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	59	answer	55	LostSeen\take\accept	LostSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	69	ask	67	worker\clear\run()	worker\clear\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_undelivered.lm2	post_undelivered	PostUndelivered\turn	80	ask	78	stranger\add\to(x + 1, 8)	stranger\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_result.lm2	post_result	PostResult\turn	39	ask	37	worker\give\it()	worker\give\it	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_result.lm2	post_result	PostResult\turn	41	answer	37	ResultSeen\take\accept	ResultSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_result.lm2	post_result	PostResult\turn	44	ask	42	worker\addr\of()	worker\addr\of	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_result.lm2	post_result	PostResult\turn	46	answer	42	ResultSeen\take\accept	ResultSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	65	ask	63	worker\risky\take(20)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	67	answer	63	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	74	ask	72	worker\risky\take(5)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	76	answer	72	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	83	ask	81	worker\risky\take(1)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	85	answer	81	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	91	ask	89	worker\broken\read(9)	worker\broken\read	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	93	answer	89	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	99	ask	97	worker\count\of()	worker\count\of	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	101	answer	97	CatchSeen\late\accept	CatchSeen\late\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	105	ask	103	other\broken\read(9)	other\broken\read	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	107	answer	103	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	110	ask	108	other\count\of()	other\count\of	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch.lm2	post_catch	PostCatch\turn	112	answer	108	CatchSeen\take\accept	CatchSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_graphs.lm2	post_graphs	PostGraphs\turn	41	ask	39	worker\array\it(xs, 4)	worker\array\it	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_graphs.lm2	post_graphs	PostGraphs\turn	43	answer	39	GraphicSeen\take\accept	GraphicSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_graphs.lm2	post_graphs	PostGraphs\turn	47	ask	45	worker\pair\it(@GraphicPair, 21)	worker\pair\it	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_graphs.lm2	post_graphs	PostGraphs\turn	49	answer	45	GraphicSeen\take\accept	GraphicSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	73	ask	71	first\slow\sleep(1, 5)	first\slow\sleep	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	75	answer	71	TimeSeen\fast\accept	TimeSeen\fast\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	84	ask	82	second\slow\sleep(40000, 7)	second\slow\sleep	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	86	answer	82	TimeSeen\slow\accept	TimeSeen\slow\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	99	ask	97	second\slow\sleep(1, 0)	second\slow\sleep	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	101	answer	97	TimeSeen\fast\accept	TimeSeen\fast\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	111	ask	109	third\broken\read(1)	third\broken\read	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_timeout.lm2	post_timeout	PostTimeout\turn	113	answer	109	TimeSeen\fast\accept	TimeSeen\fast\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	40	ask	38	worker\risky\take(20)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	42	answer	38	ThrowSeen\take\accept	ThrowSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	52	ask	50	worker\risky\take(3)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	54	answer	50	ThrowSeen\take\accept	ThrowSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	63	ask	61	worker\risky\take(5)	worker\risky\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_catch_values.lm2	post_catch_values	PostCatchValues\turn	65	answer	61	ThrowSeen\take\accept	ThrowSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/model_input.lm2	model_input	ModelGo\turn	41	ask	39	worker\pair\it(@ModelPair)	worker\pair\it	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/model_input.lm2	model_input	ModelGo\turn	43	answer	39	ModelSeen\take\accept	ModelSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/model_input.lm2	model_input	ModelGo\turn	46	ask	44	worker\pair\it(@ModelOther)	worker\pair\it	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/model_input.lm2	model_input	ModelGo\turn	48	answer	44	ModelSeen\take\accept	ModelSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_actual_fails.lm2	post_actual_fails	PostActualFails\turn	73	ask	71	worker\add\to(1, 2)	worker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_actual_fails.lm2	post_actual_fails	PostActualFails\turn	74	ask	71	worker\add\to(FailSource\value(first), 2)	worker\add\to	program method	data+code		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_actual_fails.lm2	post_actual_fails	PostActualFails\turn	76	answer	71	FailSeen\take\accept(FailSource\value(second))	FailSeen\take\accept	program method	code		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	23	ask	20	"who\AskedMaker\add\to(1, 0, ""a"")"	who\AskedMaker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	24	ask	20	"who\AskedMaker\add\to(AskerWorker\source\value(9), 0, ""a"")"	who\AskedMaker\add\to	program method	data+code		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	26	answer	20	AskerWorker\take\accept	AskerWorker\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	33	ask	31	"who\AskedMaker\add\to(y, name := ""ab"", by := 100)"	who\AskedMaker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	35	answer	31	AskerWorker\take\accept	AskerWorker\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	42	ask	40	"who\AskedMaker\add\to(50, 0, ""a"")"	who\AskedMaker\add\to	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	44	answer	40	AskerWorker\take\accept	AskerWorker\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	51	ask	49	who\AskedMaker\nothing\there(1)	who\AskedMaker\nothing\there	method not in this file	data		undecided (target in another file)
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	57	ask	55	who\AskedMaker\slow\given(20)	who\AskedMaker\slow\given	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	59	answer	55	AskerWorker\take\accept	AskerWorker\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	115	ask	113	worker\begin\ask(Thread\ref_lmx\current(), 4)	worker\begin\ask	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	122	ask	120	asked\total\of()	asked\total\of	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_interpreted.lm2	post_interpreted	PostInterpreted\turn	124	answer	120	AskedSeen\take\accept	AskedSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_open_wait.lm2	post_open_wait	PostOpenWait\turn	29	ask	27	worker\slow\sleep(2000000000)	worker\slow\sleep	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_open_wait.lm2	post_open_wait	PostOpenWait\turn	31	answer	27	OpenSeen\take\accept	OpenSeen\take\accept	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	18	ask	16	who\SeveralMaker\number\twice(5)	who\SeveralMaker\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	20	ask	16	who\SeveralMaker\number\twice(6)	who\SeveralMaker\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	21	ask	16	who\SeveralMaker\number\twice(40)	who\SeveralMaker\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	22	ask	16	who\SeveralMaker\number\nothing(7)	who\SeveralMaker\number\nothing	method not in this file	data		undecided (target in another file)
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	24	answer	16	SeveralWorker\take\sum	SeveralWorker\take\sum	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	25	answer	16	SeveralWorker\count\one(100000)	SeveralWorker\count\one	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	88	ask	86	first\number\twice(1)	first\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	89	ask	86	second\number\twice(2)	second\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	90	ask	86	first\number\twice(30)	first\number\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	91	ask	86	second\number\nothing(4)	second\number\nothing	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	93	answer	86	SeveralSeen\take\sum	SeveralSeen\take\sum	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	94	answer	86	SeveralSeen\count\one(100000)	SeveralSeen\count\one	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	105	ask	103	first\asks\go(Thread\ref_lmx\current())	first\asks\go	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	113	ask	111	asked\said\total()	asked\said\total	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_several.lm2	post_several	PostSeveral\turn	115	answer	111	SeveralSeen\hear\total	SeveralSeen\hear\total	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	51	ask	49	camera\pixel\get(1)	camera\pixel\get	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	52	ask	49	camera\pixel\get(2)	camera\pixel\get	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	53	ask	49	camera\pixel\get(3)	camera\pixel\get	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	55	answer	49	NineSeen\show\one	NineSeen\show\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	56	answer	49	NineSeen\show\two	NineSeen\show\two	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	57	answer	49	NineSeen\show\three	NineSeen\show\three	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	65	ask	63	asked\said\executed()	asked\said\executed	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_nine.lm2	post_nine	PostNine\turn	67	answer	63	NineSeen\hear\executed	NineSeen\hear\executed	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	24	ask	22	one\count\on(5)	one\count\on	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	25	ask	22	one\count\on(6)	one\count\on	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	26	ask	22	two\count\on(100)	two\count\on	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	28	answer	22	MadeWorker\take\came	MadeWorker\take\came	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	38	ask	36	up\MadeSeen\tell\all(MadeWorker\sum)	up\MadeSeen\tell\all	program method	code		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_made_inside.lm2	post_made_inside	PostMadeInside\turn	57	ask	55	worker\begin\now(Thread\ref_lmx\current())	worker\begin\now	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_main.lm2	post_main	PostMain\turn	51	ask	49	asked\ask\state()	asked\ask\state	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_main.lm2	post_main	PostMain\turn	53	answer	49	MainSeen\take\state	MainSeen\take\state	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_main_fails.lm2	post_main_fails	PostMainFails\turn	56	ask	54	asked\ask\state()	asked\ask\state	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_main_fails.lm2	post_main_fails	PostMainFails\turn	58	answer	54	MainSeen\take\state	MainSeen\take\state	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/door_turns.lm2	door_turns	DoorTurns\turn	21	ask	19	me\DoorTurns\ask\of(100)	me\DoorTurns\ask\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_bare_number.lm2	post_bare_number	PostBareNumber\turn	34	ask	32	me\BareSeen\double_input\take(0.1)	me\BareSeen\double_input\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_bare_number.lm2	post_bare_number	PostBareNumber\turn	35	ask	32	me\BareSeen\longlong_input\take(5000000000)	me\BareSeen\longlong_input\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_bare_number.lm2	post_bare_number	PostBareNumber\turn	36	ask	32	me\BareSeen\int_input\take(-7)	me\BareSeen\int_input\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_native.lm2	post_ends_native	PostEndsNative\turn	36	ask	34	me\EndsSeen\ends\at_once()	me\EndsSeen\ends\at_once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_native.lm2	post_ends_native	PostEndsNative\turn	38	answer	34	EndsSeen\mine\note	EndsSeen\mine\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_native.lm2	post_ends_native	PostEndsNative\turn	41	ask	39	asked\ends\at_once()	asked\ends\at_once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_native.lm2	post_ends_native	PostEndsNative\turn	43	answer	39	EndsSeen\other\note	EndsSeen\other\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_turn.lm2	post_ends_turn	PostEndsTurn\turn	36	ask	34	me\EndsSeen\ends\at_once()	me\EndsSeen\ends\at_once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_turn.lm2	post_ends_turn	PostEndsTurn\turn	38	answer	34	EndsSeen\mine\note	EndsSeen\mine\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_turn.lm2	post_ends_turn	PostEndsTurn\turn	41	ask	39	asked\ends\at_once()	asked\ends\at_once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_ends_turn.lm2	post_ends_turn	PostEndsTurn\turn	43	answer	39	EndsSeen\other\note	EndsSeen\other\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	56	ask	54	me\Money\add\take(0.2)	me\Money\add\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	57	ask	54	me\Money\add\take(0.3)	me\Money\add\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	58	ask	54	me\Money\check\tenths()	me\Money\check\tenths	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	61	ask	59	me\Money\half\of(0.5)	me\Money\half\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	63	answer	59	Money\got\put	Money\got\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	66	ask	64	other\of\made(0.5)	other\of\made	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	interpreter_decimal	-	68	answer	64	Money\got\twice	Money\got\twice	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	interpreter_decimal_refused	-	36	ask	34	me\Wrong\one\double()	me\Wrong\one\double	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	interpreter_decimal_refused	-	37	ask	34	me\Wrong\one\into_int()	me\Wrong\one\into_int	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	interpreter_decimal_refused	-	38	ask	34	me\Wrong\one\truth()	me\Wrong\one\truth	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	interpreter_decimal_refused	-	39	ask	34	me\Wrong\one\rest()	me\Wrong\one\rest	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	interpreter_decimal_refused	-	40	ask	34	me\Wrong\one\right()	me\Wrong\one\right	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_no_package.lm2	interpreter_decimal_no_package	-	20	ask	18	me\Bare\one\sum()	me\Bare\one\sum	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_decimal_no_package.lm2	interpreter_decimal_no_package	-	21	ask	18	me\Bare\one\after()	me\Bare\one\after	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	52	ask	50	asked\ends\at_once()	asked\ends\at_once	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	54	answer	50	Heard\a\note	Heard\a\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	57	ask	55	asked\bumps\one()	asked\bumps\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	59	answer	55	Heard\b\note	Heard\b\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	62	ask	60	asked\through\two()	asked\through\two	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/post_native_made.lm2	post_native_made	PostNativeMade\turn	64	answer	60	Heard\c\note	Heard\c\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	sqlite_two_threads	-	60	ask	58	"asked\add\of(""two_threads.db"" i)"	asked\add\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	sqlite_two_threads	-	62	answer	58	Shop\done\one	Shop\done\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	62	ask	60	me\Count\add\take(123456789012345678901234567890)	me\Count\add\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	63	ask	60	me\Count\add\take(123456789012345678901234567891)	me\Count\add\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	64	ask	60	me\Count\check\large()	me\Count\check\large	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	70	ask	68	me\Count\edges\take(least greatest)	me\Count\edges\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	73	ask	71	me\Count\double\of(12345678901234567890123456789)	me\Count\double\of	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	75	answer	71	Count\got\put	Count\got\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	78	ask	76	other\of\made(1000000000000000)	other\of\made	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	interpreter_bigint	-	80	answer	76	Count\got\twice	Count\got\twice	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_inside.lm2	copy_path_inside	PostCopyInside\turn	32	ask	30	asked\write\one()	asked\write\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_inside.lm2	copy_path_inside	PostCopyInside\turn	34	answer	30	Heard\a\note	Heard\a\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_outside.lm2	copy_path_outside	PostCopyOutside\turn	33	ask	31	asked\read\one()	asked\read\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_outside.lm2	copy_path_outside	PostCopyOutside\turn	35	answer	31	Heard\a\note	Heard\a\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_block.lm2	copy_path_block	PostCopyBlock\turn	37	ask	35	asked\write\one()	asked\write\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_block.lm2	copy_path_block	PostCopyBlock\turn	39	answer	35	Heard\a\note	Heard\a\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_stored.lm2	copy_path_stored	PostCopyStored\turn	36	ask	34	asked\write\one()	asked\write\one	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/copy_path_stored.lm2	copy_path_stored	PostCopyStored\turn	38	answer	34	Heard\a\note	Heard\a\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_number_steps.lm2	interpreter_number_steps	-	71	ask	69	me\Steps\wholes\take(1)	me\Steps\wholes\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_number_steps.lm2	interpreter_number_steps	-	72	ask	69	me\Steps\decimals\take(1)	me\Steps\decimals\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_number_steps.lm2	interpreter_number_steps	-	73	ask	69	me\Steps\places\take(1)	me\Steps\places\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/bigint_element_interpreted.lm2	bigint_element_interpreted	-	22	ask	20	me\Held\look\take(1)	me\Held\look\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreter_power.lm2	interpreter_power	-	36	ask	34	me\Power\of\take(1)	me\Power\of\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/package_deep_row.lm2	package_deep_row	PackageDeepRow\turn	19	ask	17	me\deeppack\M\turn\apply(41)	me\deeppack\M\turn\apply	kernel path (pointer to a kernel type)	data		refused later
+acceptance	lmx-dev/kernel-3/tests/package_deep_row.lm2	package_deep_row	PackageDeepRow\turn	21	answer	17	Heard\answer\note	Heard\answer\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_redo_loops_interpreted.lm2	restart_redo_loops_interpreted	-	69	ask	67	me\RestartRedoLoops\run()	me\RestartRedoLoops\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_redo_loops_interpreted.lm2	restart_redo_loops_interpreted	-	71	answer	67	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_nested_interpreted.lm2	restart_nested_interpreted	-	88	ask	86	me\RestartNested\run()	me\RestartNested\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_nested_interpreted.lm2	restart_nested_interpreted	-	90	answer	86	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_values_interpreted.lm2	restart_values_interpreted	-	61	ask	59	me\RestartValues\run()	me\RestartValues\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_values_interpreted.lm2	restart_values_interpreted	-	63	answer	59	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_catch_interpreted.lm2	restart_catch_interpreted	-	52	ask	50	me\RestartCatch\run()	me\RestartCatch\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_catch_interpreted.lm2	restart_catch_interpreted	-	54	answer	50	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_refused_interpreted.lm2	restart_refused_interpreted	-	37	ask	35	me\RestartStray\one\redone()	me\RestartStray\one\redone	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_refused_interpreted.lm2	restart_refused_interpreted	-	38	ask	35	me\RestartStray\one\retried()	me\RestartStray\one\retried	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_refused_interpreted.lm2	restart_refused_interpreted	-	39	ask	35	me\RestartStray\one\right()	me\RestartStray\one\right	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_twice.lm2	interpreted_twice	BookDriver\start	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_twice.lm2	interpreted_twice	BookDriver\start	30	answer	26	BookDriver\receive\put	BookDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_priority.lm2	interpreted_priority	BookDriver\start	23	ask	21	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_priority.lm2	interpreted_priority	BookDriver\start	25	answer	21	BookDriver\receive\put	BookDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/thread_of_read_graph.lm2	thread_of_read_graph	ReadThread\turn	32	ask	30	asked\one\add(6)	asked\one\add	method not in this file	data	sys.fromLmx	whole
+acceptance	lmx-dev/kernel-3/tests/thread_of_read_graph.lm2	thread_of_read_graph	ReadThread\turn	34	answer	30	ReadThread\seen\note	ReadThread\seen\note	program method	none	sys.fromLmx	whole
+acceptance	lmx-dev/kernel-3/programs/label_loops_interpreted.lm2	label_loops_interpreted	-	119	ask	117	me\LabelLoops\run()	me\LabelLoops\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_loops_interpreted.lm2	label_loops_interpreted	-	121	answer	117	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_blocks_interpreted.lm2	label_blocks_interpreted	-	75	ask	73	me\LabelBlocks\run()	me\LabelBlocks\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_blocks_interpreted.lm2	label_blocks_interpreted	-	77	answer	73	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_until_interpreted.lm2	label_until_interpreted	-	81	ask	79	me\LabelUntil\run()	me\LabelUntil\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_until_interpreted.lm2	label_until_interpreted	-	83	answer	79	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	label_refused_interpreted	-	58	ask	56	me\LabelStray\one\kind()	me\LabelStray\one\kind	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	label_refused_interpreted	-	59	ask	56	me\LabelStray\one\absent()	me\LabelStray\one\absent	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	label_refused_interpreted	-	60	ask	56	me\LabelStray\one\leaving()	me\LabelStray\one\leaving	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	label_refused_interpreted	-	61	ask	56	me\LabelStray\one\taken()	me\LabelStray\one\taken	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	label_refused_interpreted	-	62	ask	56	me\LabelStray\one\right()	me\LabelStray\one\right	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_piece_interpreted.lm2	restart_piece_interpreted	-	43	ask	41	me\RestartPiece\run()	me\RestartPiece\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/restart_piece_interpreted.lm2	restart_piece_interpreted	-	45	answer	41	RestartDriver\receive\put	RestartDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0101_01a_interpreted.lm2	rule_s0101_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0101_01a_interpreted.lm2	rule_s0101_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0101_01b_interpreted.lm2	rule_s0101_01b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0101_01b_interpreted.lm2	rule_s0101_01b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0105_01b_interpreted.lm2	rule_s0105_01b_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0105_01b_interpreted.lm2	rule_s0105_01b_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0105_01a_interpreted.lm2	rule_s0105_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0105_01a_interpreted.lm2	rule_s0105_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0142_01a_interpreted.lm2	rule_s0142_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0142_01a_interpreted.lm2	rule_s0142_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0113_01a_interpreted.lm2	rule_s0113_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0113_01a_interpreted.lm2	rule_s0113_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0113_01b_interpreted.lm2	rule_s0113_01b_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0113_01b_interpreted.lm2	rule_s0113_01b_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0119_01a_interpreted.lm2	rule_s0119_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0119_01a_interpreted.lm2	rule_s0119_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0126_02a_interpreted.lm2	rule_s0126_02a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0126_02a_interpreted.lm2	rule_s0126_02a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0126_02b_interpreted.lm2	rule_s0126_02b_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0126_02b_interpreted.lm2	rule_s0126_02b_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0128_03a_interpreted.lm2	rule_s0128_03a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0128_03a_interpreted.lm2	rule_s0128_03a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0128_03b_interpreted.lm2	rule_s0128_03b_interpreted	-	48	ask	46	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0128_03b_interpreted.lm2	rule_s0128_03b_interpreted	-	50	answer	46	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0151_01a_interpreted.lm2	rule_s0151_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0151_01a_interpreted.lm2	rule_s0151_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0173_01a_interpreted.lm2	rule_s0173_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0173_01a_interpreted.lm2	rule_s0173_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_01a_interpreted.lm2	rule_s0184_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_01a_interpreted.lm2	rule_s0184_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_01b_interpreted.lm2	rule_s0184_01b_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_01b_interpreted.lm2	rule_s0184_01b_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_02a_interpreted.lm2	rule_s0184_02a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0184_02a_interpreted.lm2	rule_s0184_02a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_01a_interpreted.lm2	rule_s0186_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_01a_interpreted.lm2	rule_s0186_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_01b_interpreted.lm2	rule_s0186_01b_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_01b_interpreted.lm2	rule_s0186_01b_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_02a_interpreted.lm2	rule_s0186_02a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_02a_interpreted.lm2	rule_s0186_02a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_02b_interpreted.lm2	rule_s0186_02b_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0186_02b_interpreted.lm2	rule_s0186_02b_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0191_01a_interpreted.lm2	rule_s0191_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0191_01a_interpreted.lm2	rule_s0191_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0191_01b_interpreted.lm2	rule_s0191_01b_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0191_01b_interpreted.lm2	rule_s0191_01b_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0193_01a_interpreted.lm2	rule_s0193_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0193_01a_interpreted.lm2	rule_s0193_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0193_01b_interpreted.lm2	rule_s0193_01b_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0193_01b_interpreted.lm2	rule_s0193_01b_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0195_01a_interpreted.lm2	rule_s0195_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0195_01a_interpreted.lm2	rule_s0195_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0195_01b_interpreted.lm2	rule_s0195_01b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0195_01b_interpreted.lm2	rule_s0195_01b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0197_01a_interpreted.lm2	rule_s0197_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0197_01a_interpreted.lm2	rule_s0197_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0197_01b_interpreted.lm2	rule_s0197_01b_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0197_01b_interpreted.lm2	rule_s0197_01b_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0207_02a_interpreted.lm2	rule_s0207_02a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0207_02a_interpreted.lm2	rule_s0207_02a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_01a_interpreted.lm2	rule_s0209_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_01a_interpreted.lm2	rule_s0209_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_02a_interpreted.lm2	rule_s0209_02a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_02a_interpreted.lm2	rule_s0209_02a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_02b_interpreted.lm2	rule_s0209_02b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0209_02b_interpreted.lm2	rule_s0209_02b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0215_01a_interpreted.lm2	rule_s0215_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0215_01a_interpreted.lm2	rule_s0215_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0215_01b_interpreted.lm2	rule_s0215_01b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0215_01b_interpreted.lm2	rule_s0215_01b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0219_01a_interpreted.lm2	rule_s0219_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0219_01a_interpreted.lm2	rule_s0219_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_01a_interpreted.lm2	rule_s0227_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_01a_interpreted.lm2	rule_s0227_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_01b_interpreted.lm2	rule_s0227_01b_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_01b_interpreted.lm2	rule_s0227_01b_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_02a_interpreted.lm2	rule_s0227_02a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_02a_interpreted.lm2	rule_s0227_02a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_02b_interpreted.lm2	rule_s0227_02b_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_02b_interpreted.lm2	rule_s0227_02b_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_03a_interpreted.lm2	rule_s0227_03a_interpreted	-	25	ask	23	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0227_03a_interpreted.lm2	rule_s0227_03a_interpreted	-	27	answer	23	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_01a_interpreted.lm2	rule_s0239_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_01a_interpreted.lm2	rule_s0239_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_01b_interpreted.lm2	rule_s0239_01b_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_01b_interpreted.lm2	rule_s0239_01b_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_02a_interpreted.lm2	rule_s0239_02a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_02a_interpreted.lm2	rule_s0239_02a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_02b_interpreted.lm2	rule_s0239_02b_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0239_02b_interpreted.lm2	rule_s0239_02b_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0245_01a_interpreted.lm2	rule_s0245_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0245_01a_interpreted.lm2	rule_s0245_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0247_03a_interpreted.lm2	rule_s0247_03a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0247_03a_interpreted.lm2	rule_s0247_03a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0247_03b_interpreted.lm2	rule_s0247_03b_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0247_03b_interpreted.lm2	rule_s0247_03b_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1940_01a_interpreted.lm2	rule_s1940_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1940_01a_interpreted.lm2	rule_s1940_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1942_01a_interpreted.lm2	rule_s1942_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1942_01a_interpreted.lm2	rule_s1942_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1950_01a_interpreted.lm2	rule_s1950_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1950_01a_interpreted.lm2	rule_s1950_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1952_01a_interpreted.lm2	rule_s1952_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1952_01a_interpreted.lm2	rule_s1952_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1962_01a_interpreted.lm2	rule_s1962_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1962_01a_interpreted.lm2	rule_s1962_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1968_01a_interpreted.lm2	rule_s1968_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1968_01a_interpreted.lm2	rule_s1968_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1970_01a_interpreted.lm2	rule_s1970_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1970_01a_interpreted.lm2	rule_s1970_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1974_01a_interpreted.lm2	rule_s1974_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1974_01a_interpreted.lm2	rule_s1974_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1976_01a_interpreted.lm2	rule_s1976_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1976_01a_interpreted.lm2	rule_s1976_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1976_02b_interpreted.lm2	rule_s1976_02b_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1976_02b_interpreted.lm2	rule_s1976_02b_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1978_03a_interpreted.lm2	rule_s1978_03a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1978_03a_interpreted.lm2	rule_s1978_03a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1978_01a_interpreted.lm2	rule_s1978_01a_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1978_01a_interpreted.lm2	rule_s1978_01a_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1983_01b_interpreted.lm2	rule_s1983_01b_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1983_01b_interpreted.lm2	rule_s1983_01b_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1990_01a_interpreted.lm2	rule_s1990_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1990_01a_interpreted.lm2	rule_s1990_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1990_01b_interpreted.lm2	rule_s1990_01b_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1990_01b_interpreted.lm2	rule_s1990_01b_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_01b_interpreted.lm2	rule_s1994_01b_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_01b_interpreted.lm2	rule_s1994_01b_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_01a_interpreted.lm2	rule_s1994_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_01a_interpreted.lm2	rule_s1994_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_02a_interpreted.lm2	rule_s1994_02a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1994_02a_interpreted.lm2	rule_s1994_02a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1996_02a_interpreted.lm2	rule_s1996_02a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1996_02a_interpreted.lm2	rule_s1996_02a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1996_03a_interpreted.lm2	rule_s1996_03a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1996_03a_interpreted.lm2	rule_s1996_03a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1998_02a_interpreted.lm2	rule_s1998_02a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1998_02a_interpreted.lm2	rule_s1998_02a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2000_03a_interpreted.lm2	rule_s2000_03a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2000_03a_interpreted.lm2	rule_s2000_03a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2026_01a_interpreted.lm2	rule_s2026_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2026_01a_interpreted.lm2	rule_s2026_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2033_01b_interpreted.lm2	rule_s2033_01b_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2033_01b_interpreted.lm2	rule_s2033_01b_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2035_01a_interpreted.lm2	rule_s2035_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2035_01a_interpreted.lm2	rule_s2035_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2037_01a_interpreted.lm2	rule_s2037_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2037_01a_interpreted.lm2	rule_s2037_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2037_01b_interpreted.lm2	rule_s2037_01b_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2037_01b_interpreted.lm2	rule_s2037_01b_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0256_02a_interpreted.lm2	rule_s0256_02a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0256_02a_interpreted.lm2	rule_s0256_02a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0265_01a_interpreted.lm2	rule_s0265_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0265_01a_interpreted.lm2	rule_s0265_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0275_03a_interpreted.lm2	rule_s0275_03a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0275_03a_interpreted.lm2	rule_s0275_03a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0298_01a_interpreted.lm2	rule_s0298_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0298_01a_interpreted.lm2	rule_s0298_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0300_02b_interpreted.lm2	rule_s0300_02b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0300_02b_interpreted.lm2	rule_s0300_02b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0304_01a_interpreted.lm2	rule_s0304_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0304_01a_interpreted.lm2	rule_s0304_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0313_01a_interpreted.lm2	rule_s0313_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0313_01a_interpreted.lm2	rule_s0313_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0320_01a_interpreted.lm2	rule_s0320_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0320_01a_interpreted.lm2	rule_s0320_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0322_01a_interpreted.lm2	rule_s0322_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0322_01a_interpreted.lm2	rule_s0322_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0342_01a_interpreted.lm2	rule_s0342_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0342_01a_interpreted.lm2	rule_s0342_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0358_01a_interpreted.lm2	rule_s0358_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0358_01a_interpreted.lm2	rule_s0358_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0402_01a_interpreted.lm2	rule_s0402_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0402_01a_interpreted.lm2	rule_s0402_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0407_01a_interpreted.lm2	rule_s0407_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0407_01a_interpreted.lm2	rule_s0407_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0432_01a_interpreted.lm2	rule_s0432_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0432_01a_interpreted.lm2	rule_s0432_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0478_01a_interpreted.lm2	rule_s0478_01a_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0478_01a_interpreted.lm2	rule_s0478_01a_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0493_01a_interpreted.lm2	rule_s0493_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0493_01a_interpreted.lm2	rule_s0493_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0506_01a_interpreted.lm2	rule_s0506_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0506_01a_interpreted.lm2	rule_s0506_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0575_01a_interpreted.lm2	rule_s0575_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0575_01a_interpreted.lm2	rule_s0575_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0602_01a_interpreted.lm2	rule_s0602_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0602_01a_interpreted.lm2	rule_s0602_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0680_01a_interpreted.lm2	rule_s0680_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0680_01a_interpreted.lm2	rule_s0680_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0704_01a_interpreted.lm2	rule_s0704_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0704_01a_interpreted.lm2	rule_s0704_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0900_01a_interpreted.lm2	rule_s0900_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0900_01a_interpreted.lm2	rule_s0900_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0902_01a_interpreted.lm2	rule_s0902_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0902_01a_interpreted.lm2	rule_s0902_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0906_01a_interpreted.lm2	rule_s0906_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0906_01a_interpreted.lm2	rule_s0906_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0909_01a_interpreted.lm2	rule_s0909_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0909_01a_interpreted.lm2	rule_s0909_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0914_01a_interpreted.lm2	rule_s0914_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0914_01a_interpreted.lm2	rule_s0914_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0920_01a_interpreted.lm2	rule_s0920_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0920_01a_interpreted.lm2	rule_s0920_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0940_01a_interpreted.lm2	rule_s0940_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0940_01a_interpreted.lm2	rule_s0940_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_02a_interpreted.lm2	rule_s0981_02a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_02a_interpreted.lm2	rule_s0981_02a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_01a_interpreted.lm2	rule_s0981_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_01a_interpreted.lm2	rule_s0981_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_01b_interpreted.lm2	rule_s0981_01b_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0981_01b_interpreted.lm2	rule_s0981_01b_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1008_01a_interpreted.lm2	rule_s1008_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1008_01a_interpreted.lm2	rule_s1008_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1016_01a_interpreted.lm2	rule_s1016_01a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1016_01a_interpreted.lm2	rule_s1016_01a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1212_01a_interpreted.lm2	rule_s1212_01a_interpreted	-	42	ask	40	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1212_01a_interpreted.lm2	rule_s1212_01a_interpreted	-	44	answer	40	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1041_01a_interpreted.lm2	rule_s1041_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1041_01a_interpreted.lm2	rule_s1041_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1050_01a_interpreted.lm2	rule_s1050_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1050_01a_interpreted.lm2	rule_s1050_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1084_01a_interpreted.lm2	rule_s1084_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1084_01a_interpreted.lm2	rule_s1084_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1134_01a_interpreted.lm2	rule_s1134_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1134_01a_interpreted.lm2	rule_s1134_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1128_01a_interpreted.lm2	rule_s1128_01a_interpreted	-	46	ask	44	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1128_01a_interpreted.lm2	rule_s1128_01a_interpreted	-	48	answer	44	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1184_01a_interpreted.lm2	rule_s1184_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1184_01a_interpreted.lm2	rule_s1184_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1186_01a_interpreted.lm2	rule_s1186_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1186_01a_interpreted.lm2	rule_s1186_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1190_01a_interpreted.lm2	rule_s1190_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1190_01a_interpreted.lm2	rule_s1190_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1207_01a_interpreted.lm2	rule_s1207_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1207_01a_interpreted.lm2	rule_s1207_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1210_01a_interpreted.lm2	rule_s1210_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1210_01a_interpreted.lm2	rule_s1210_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1228_01a_interpreted.lm2	rule_s1228_01a_interpreted	-	45	ask	43	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1228_01a_interpreted.lm2	rule_s1228_01a_interpreted	-	47	answer	43	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1230_01a_interpreted.lm2	rule_s1230_01a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1230_01a_interpreted.lm2	rule_s1230_01a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1232_01a_interpreted.lm2	rule_s1232_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1232_01a_interpreted.lm2	rule_s1232_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1234_01a_interpreted.lm2	rule_s1234_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1234_01a_interpreted.lm2	rule_s1234_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1236_01a_interpreted.lm2	rule_s1236_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1236_01a_interpreted.lm2	rule_s1236_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1238_01b_interpreted.lm2	rule_s1238_01b_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1238_01b_interpreted.lm2	rule_s1238_01b_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1240_01a_interpreted.lm2	rule_s1240_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1240_01a_interpreted.lm2	rule_s1240_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1316_01a_interpreted.lm2	rule_s1316_01a_interpreted	-	43	ask	41	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1316_01a_interpreted.lm2	rule_s1316_01a_interpreted	-	45	answer	41	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1230_02b_interpreted.lm2	rule_s1230_02b_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1230_02b_interpreted.lm2	rule_s1230_02b_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1338_01a_interpreted.lm2	rule_s1338_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1338_01a_interpreted.lm2	rule_s1338_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1348_01a_interpreted.lm2	rule_s1348_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1348_01a_interpreted.lm2	rule_s1348_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1352_01a_interpreted.lm2	rule_s1352_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1352_01a_interpreted.lm2	rule_s1352_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1352_01b_interpreted.lm2	rule_s1352_01b_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1352_01b_interpreted.lm2	rule_s1352_01b_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1364_01a_interpreted.lm2	rule_s1364_01a_interpreted	-	47	ask	45	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1364_01a_interpreted.lm2	rule_s1364_01a_interpreted	-	49	answer	45	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1514_01a_interpreted.lm2	rule_s1514_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1514_01a_interpreted.lm2	rule_s1514_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1653_01b_interpreted.lm2	rule_s1653_01b_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1653_01b_interpreted.lm2	rule_s1653_01b_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1598_01a_interpreted.lm2	rule_s1598_01a_interpreted	-	43	ask	41	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1598_01a_interpreted.lm2	rule_s1598_01a_interpreted	-	45	answer	41	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1608_01a_interpreted.lm2	rule_s1608_01a_interpreted	-	47	ask	45	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1608_01a_interpreted.lm2	rule_s1608_01a_interpreted	-	49	answer	45	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1655_01a_interpreted.lm2	rule_s1655_01a_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1655_01a_interpreted.lm2	rule_s1655_01a_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1690_01a_interpreted.lm2	rule_s1690_01a_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1690_01a_interpreted.lm2	rule_s1690_01a_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1983_01a_interpreted.lm2	rule_s1983_01a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1983_01a_interpreted.lm2	rule_s1983_01a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2066_01a_interpreted.lm2	rule_s2066_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2066_01a_interpreted.lm2	rule_s2066_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2183_01a_interpreted.lm2	rule_s2183_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2183_01a_interpreted.lm2	rule_s2183_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_01a_interpreted.lm2	rule_s2089_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_01a_interpreted.lm2	rule_s2089_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_01b_interpreted.lm2	rule_s2089_01b_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_01b_interpreted.lm2	rule_s2089_01b_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_02a_interpreted.lm2	rule_s2089_02a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2089_02a_interpreted.lm2	rule_s2089_02a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2093_01a_interpreted.lm2	rule_s2093_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2093_01a_interpreted.lm2	rule_s2093_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2097_01b_interpreted.lm2	rule_s2097_01b_interpreted	-	27	ask	25	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2097_01b_interpreted.lm2	rule_s2097_01b_interpreted	-	29	answer	25	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2099_01a_interpreted.lm2	rule_s2099_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2099_01a_interpreted.lm2	rule_s2099_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2152_01a_interpreted.lm2	rule_s2152_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2152_01a_interpreted.lm2	rule_s2152_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2139_01a_interpreted.lm2	rule_s2139_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2139_01a_interpreted.lm2	rule_s2139_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2141_01a_interpreted.lm2	rule_s2141_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2141_01a_interpreted.lm2	rule_s2141_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2162_01a_interpreted.lm2	rule_s2162_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2162_01a_interpreted.lm2	rule_s2162_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2204_01a_interpreted.lm2	rule_s2204_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2204_01a_interpreted.lm2	rule_s2204_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2235_01a_interpreted.lm2	rule_s2235_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2235_01a_interpreted.lm2	rule_s2235_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0030_01b_interpreted.lm2	rule_g0030_01b_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0030_01b_interpreted.lm2	rule_g0030_01b_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0128_01a_interpreted.lm2	rule_g0128_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0128_01a_interpreted.lm2	rule_g0128_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0130_01a_interpreted.lm2	rule_g0130_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0130_01a_interpreted.lm2	rule_g0130_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0146_01a_interpreted.lm2	rule_g0146_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0146_01a_interpreted.lm2	rule_g0146_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0152_01a_interpreted.lm2	rule_g0152_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0152_01a_interpreted.lm2	rule_g0152_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0156_01a_interpreted.lm2	rule_g0156_01a_interpreted	-	24	ask	22	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0156_01a_interpreted.lm2	rule_g0156_01a_interpreted	-	26	answer	22	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0186_01a_interpreted.lm2	rule_g0186_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0186_01a_interpreted.lm2	rule_g0186_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0200_01a_interpreted.lm2	rule_g0200_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0200_01a_interpreted.lm2	rule_g0200_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0201_01a_interpreted.lm2	rule_g0201_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0201_01a_interpreted.lm2	rule_g0201_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0219_01a_interpreted.lm2	rule_g0219_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0219_01a_interpreted.lm2	rule_g0219_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0225_01a_interpreted.lm2	rule_g0225_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0225_01a_interpreted.lm2	rule_g0225_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0236_01a_interpreted.lm2	rule_g0236_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0236_01a_interpreted.lm2	rule_g0236_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0240_01a_interpreted.lm2	rule_g0240_01a_interpreted	-	24	ask	22	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0240_01a_interpreted.lm2	rule_g0240_01a_interpreted	-	26	answer	22	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0273_01a_interpreted.lm2	rule_g0273_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0273_01a_interpreted.lm2	rule_g0273_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0299_01a_interpreted.lm2	rule_g0299_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0299_01a_interpreted.lm2	rule_g0299_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0408_01a_interpreted.lm2	rule_g0408_01a_interpreted	-	37	ask	35	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0408_01a_interpreted.lm2	rule_g0408_01a_interpreted	-	39	answer	35	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0414_01a_interpreted.lm2	rule_g0414_01a_interpreted	-	43	ask	41	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0414_01a_interpreted.lm2	rule_g0414_01a_interpreted	-	45	answer	41	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0436_01a_interpreted.lm2	rule_g0436_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0436_01a_interpreted.lm2	rule_g0436_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0459_01a_interpreted.lm2	rule_g0459_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0459_01a_interpreted.lm2	rule_g0459_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0464_01a_interpreted.lm2	rule_g0464_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0464_01a_interpreted.lm2	rule_g0464_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0565_01a_interpreted.lm2	rule_g0565_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0565_01a_interpreted.lm2	rule_g0565_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0598_01a_interpreted.lm2	rule_g0598_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0598_01a_interpreted.lm2	rule_g0598_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0616_01a_interpreted.lm2	rule_g0616_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0616_01a_interpreted.lm2	rule_g0616_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0741_01c_interpreted.lm2	rule_g0741_01c_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0741_01c_interpreted.lm2	rule_g0741_01c_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0745_01a_interpreted.lm2	rule_g0745_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0745_01a_interpreted.lm2	rule_g0745_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0779_01a_interpreted.lm2	rule_g0779_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0779_01a_interpreted.lm2	rule_g0779_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0848_01a_interpreted.lm2	rule_g0848_01a_interpreted	-	26	ask	24	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0848_01a_interpreted.lm2	rule_g0848_01a_interpreted	-	28	answer	24	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0913_01b_interpreted.lm2	rule_g0913_01b_interpreted	-	24	ask	22	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0913_01b_interpreted.lm2	rule_g0913_01b_interpreted	-	26	answer	22	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0945_01a_interpreted.lm2	rule_g0945_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0945_01a_interpreted.lm2	rule_g0945_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0960_01a_interpreted.lm2	rule_g0960_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0960_01a_interpreted.lm2	rule_g0960_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0969_01a_interpreted.lm2	rule_g0969_01a_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g0969_01a_interpreted.lm2	rule_g0969_01a_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2484_01a_interpreted.lm2	rule_s2484_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2484_01a_interpreted.lm2	rule_s2484_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g1229_01a_interpreted.lm2	rule_g1229_01a_interpreted	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g1229_01a_interpreted.lm2	rule_g1229_01a_interpreted	-	37	answer	33	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g1239_01a_interpreted.lm2	rule_g1239_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/g1239_01a_interpreted.lm2	rule_g1239_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0906_01b_interpreted.lm2	rule_s0906_01b_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0906_01b_interpreted.lm2	rule_s0906_01b_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1653_02a_interpreted.lm2	rule_s1653_02a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1653_02a_interpreted.lm2	rule_s1653_02a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1707_01a_interpreted.lm2	rule_s1707_01a_interpreted	-	45	ask	43	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1707_01a_interpreted.lm2	rule_s1707_01a_interpreted	-	47	answer	43	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1708_01a_interpreted.lm2	rule_s1708_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1708_01a_interpreted.lm2	rule_s1708_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1710_01a_interpreted.lm2	rule_s1710_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1710_01a_interpreted.lm2	rule_s1710_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1711_01a_interpreted.lm2	rule_s1711_01a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1711_01a_interpreted.lm2	rule_s1711_01a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1712_01a_interpreted.lm2	rule_s1712_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1712_01a_interpreted.lm2	rule_s1712_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1738_01a_interpreted.lm2	rule_s1738_01a_interpreted	-	49	ask	47	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1738_01a_interpreted.lm2	rule_s1738_01a_interpreted	-	51	answer	47	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1742_01a_interpreted.lm2	rule_s1742_01a_interpreted	-	44	ask	42	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1742_01a_interpreted.lm2	rule_s1742_01a_interpreted	-	46	answer	42	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1742_01b_interpreted.lm2	rule_s1742_01b_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1742_01b_interpreted.lm2	rule_s1742_01b_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1834_01a_interpreted.lm2	rule_s1834_01a_interpreted	-	53	ask	51	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1834_01a_interpreted.lm2	rule_s1834_01a_interpreted	-	55	answer	51	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1840_01a_interpreted.lm2	rule_s1840_01a_interpreted	-	54	ask	52	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1840_01a_interpreted.lm2	rule_s1840_01a_interpreted	-	56	answer	52	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1843_01a_interpreted.lm2	rule_s1843_01a_interpreted	-	42	ask	40	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1843_01a_interpreted.lm2	rule_s1843_01a_interpreted	-	44	answer	40	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1847_01a_interpreted.lm2	rule_s1847_01a_interpreted	-	46	ask	44	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1847_01a_interpreted.lm2	rule_s1847_01a_interpreted	-	48	answer	44	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1863_01a_interpreted.lm2	rule_s1863_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s1863_01a_interpreted.lm2	rule_s1863_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2348_01a_interpreted.lm2	rule_s2348_01a_interpreted	-	41	ask	39	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2348_01a_interpreted.lm2	rule_s2348_01a_interpreted	-	43	answer	39	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2271_01a_interpreted.lm2	rule_s2271_01a_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2271_01a_interpreted.lm2	rule_s2271_01a_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2275_01a_interpreted.lm2	rule_s2275_01a_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2275_01a_interpreted.lm2	rule_s2275_01a_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2279_01a_interpreted.lm2	rule_s2279_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2279_01a_interpreted.lm2	rule_s2279_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2374_01a_interpreted.lm2	rule_s2374_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2374_01a_interpreted.lm2	rule_s2374_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2372_01a_interpreted.lm2	rule_s2372_01a_interpreted	-	33	ask	31	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2372_01a_interpreted.lm2	rule_s2372_01a_interpreted	-	35	answer	31	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2422_01a_interpreted.lm2	rule_s2422_01a_interpreted	-	42	ask	40	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2422_01a_interpreted.lm2	rule_s2422_01a_interpreted	-	44	answer	40	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2426_01b_interpreted.lm2	rule_s2426_01b_interpreted	-	28	ask	26	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2426_01b_interpreted.lm2	rule_s2426_01b_interpreted	-	30	answer	26	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2279_02b_interpreted.lm2	rule_s2279_02b_interpreted	-	29	ask	27	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2279_02b_interpreted.lm2	rule_s2279_02b_interpreted	-	31	answer	27	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2458_01a_interpreted.lm2	rule_s2458_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2458_01a_interpreted.lm2	rule_s2458_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2451_01a_interpreted.lm2	rule_s2451_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2451_01a_interpreted.lm2	rule_s2451_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2456_01a_interpreted.lm2	rule_s2456_01a_interpreted	-	32	ask	30	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2456_01a_interpreted.lm2	rule_s2456_01a_interpreted	-	34	answer	30	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2472_01a_interpreted.lm2	rule_s2472_01a_interpreted	-	50	ask	48	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2472_01a_interpreted.lm2	rule_s2472_01a_interpreted	-	52	answer	48	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2479_01a_interpreted.lm2	rule_s2479_01a_interpreted	-	50	ask	48	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2479_01a_interpreted.lm2	rule_s2479_01a_interpreted	-	52	answer	48	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2481_01a_interpreted.lm2	rule_s2481_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2481_01a_interpreted.lm2	rule_s2481_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2496_01a_interpreted.lm2	rule_s2496_01a_interpreted	-	36	ask	34	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2496_01a_interpreted.lm2	rule_s2496_01a_interpreted	-	38	answer	34	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2989_01a_interpreted.lm2	rule_s2989_01a_interpreted	-	40	ask	38	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2989_01a_interpreted.lm2	rule_s2989_01a_interpreted	-	42	answer	38	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3159_01a.lm2	rule_s3159_01a	Probe\run	18	ask	16	me\Mark\hit(1)	me\Mark\hit	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3159_01a.lm2	rule_s3159_01a	Probe\run	21	ask	19	me\Mark\hit(2)	me\Mark\hit	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3159_01a.lm2	rule_s3159_01a	Probe\run	24	ask	22	me\Mark\hit(3)	me\Mark\hit	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3155_01a.lm2	rule_s3155_01a	Probe\run	17	ask	15	me\Acc\add(2)	me\Acc\add	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3155_01a.lm2	rule_s3155_01a	Probe\run	20	ask	18	me\Acc\add(5)	me\Acc\add	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3198_01b.lm2	rule_s3198_01b	Probe\run	21	ask	19	me\Calc\seven()	me\Calc\seven	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3198_01b.lm2	rule_s3198_01b	Probe\run	23	answer	19	Take\add	Take\add	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01a.lm2	rule_s3208_01a	Probe\run	30	ask	28	me\Calc\twice(21)	me\Calc\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01a.lm2	rule_s3208_01a	Probe\run	32	answer	28	Take\first	Take\first	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01a.lm2	rule_s3208_01a	Probe\run	33	answer	28	Take\second	Take\second	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01a.lm2	rule_s3208_01a	Probe\run	34	answer	28	Take\third	Take\third	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01b.lm2	rule_s3208_01b	Probe\run	27	ask	25	me\Calc\twice(21)	me\Calc\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01b.lm2	rule_s3208_01b	Probe\run	28	ask	25	me\Calc\twice(5)	me\Calc\twice	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01b.lm2	rule_s3208_01b	Probe\run	30	answer	25	Take\first	Take\first	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3208_01b.lm2	rule_s3208_01b	Probe\run	31	answer	25	Take\second	Take\second	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3210_01a.lm2	rule_s3210_01a	Probe\run	22	ask	20	me\Proc\bump(3)	me\Proc\bump	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3210_01a.lm2	rule_s3210_01a	Probe\run	24	answer	20	Take\note	Take\note	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3222_01a.lm2	rule_s3222_01a	Probe\run	26	ask	24	me\Calc\check(-4)	me\Calc\check	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3222_01a.lm2	rule_s3222_01a	Probe\run	28	answer	24	Take\put	Take\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3672_01a_interpreted.lm2	rule_s3672_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3672_01a_interpreted.lm2	rule_s3672_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3672_01b_interpreted.lm2	rule_s3672_01b_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3672_01b_interpreted.lm2	rule_s3672_01b_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3755_01a_interpreted.lm2	rule_s3755_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3755_01a_interpreted.lm2	rule_s3755_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3785_01a_interpreted.lm2	rule_s3785_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3785_01a_interpreted.lm2	rule_s3785_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3863_01b_interpreted.lm2	rule_s3863_01b_interpreted	-	31	ask	29	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3863_01b_interpreted.lm2	rule_s3863_01b_interpreted	-	33	answer	29	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3956_01a_interpreted.lm2	rule_s3956_01a_interpreted	-	38	ask	36	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s3956_01a_interpreted.lm2	rule_s3956_01a_interpreted	-	40	answer	36	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0732_01a_interpreted.lm2	rule_s0732_01a_interpreted	-	30	ask	28	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0732_01a_interpreted.lm2	rule_s0732_01a_interpreted	-	32	answer	28	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0904_01a_interpreted.lm2	rule_s0904_01a_interpreted	-	43	ask	41	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s0904_01a_interpreted.lm2	rule_s0904_01a_interpreted	-	45	answer	41	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2171_01a_interpreted.lm2	rule_s2171_01a_interpreted	-	34	ask	32	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2171_01a_interpreted.lm2	rule_s2171_01a_interpreted	-	36	answer	32	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2339_01a_interpreted.lm2	rule_s2339_01a_interpreted	-	39	ask	37	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/rules/s2339_01a_interpreted.lm2	rule_s2339_01a_interpreted	-	41	answer	37	RuleDriver\receive\put	RuleDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/bool_result_interpreted.lm2	bool_result_interpreted	-	26	ask	24	me\Ask\take(1)	me\Ask\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/minus_of_minus_interpreted.lm2	minus_of_minus_interpreted	-	23	ask	21	me\Ask\take(1)	me\Ask\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/tests/answer_add.lm2	answer_add	Probe\run	21	ask	19	me\Calc\seven()	me\Calc\seven	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/answer_add.lm2	answer_add	Probe\run	23	answer	19	Take\add	Take\add	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/answer_step.lm2	answer_step	Probe\run	21	ask	19	me\Calc\seven()	me\Calc\seven	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/answer_step.lm2	answer_step	Probe\run	23	answer	19	Take\add	Take\add	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/array_group_inputs_interpreted.lm2	array_group_inputs_interpreted	-	26	ask	24	me\Ask\take(1)	me\Ask\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_resumed_interpreted.lm2	yield_resumed_interpreted	-	68	ask	66	me\YieldResumed\run()	me\YieldResumed\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_resumed_interpreted.lm2	yield_resumed_interpreted	-	70	answer	66	YieldDriver\receive\put	YieldDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_recursive_interpreted.lm2	yield_recursive_interpreted	-	39	ask	37	me\YieldRecursive\run()	me\YieldRecursive\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_recursive_interpreted.lm2	yield_recursive_interpreted	-	41	answer	37	YieldDriver\receive\put	YieldDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	87	ask	85	me\YieldSums\next(3)	me\YieldSums\next	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	89	answer	85	YieldLetters\receive\put	YieldLetters\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	93	ask	91	me\YieldStray\one\looping()	me\YieldStray\one\looping	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	94	ask	91	me\YieldStray\one\addressed()	me\YieldStray\one\addressed	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	95	ask	91	me\YieldStray\one\listed()	me\YieldStray\one\listed	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	96	ask	91	me\YieldStray\one\caught()	me\YieldStray\one\caught	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	97	ask	91	me\YieldStray\one\owned()	me\YieldStray\one\owned	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	98	ask	91	me\YieldStray\one\contexted()	me\YieldStray\one\contexted	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	99	ask	91	me\YieldAgain\next(1)	me\YieldAgain\next	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	yield_letters_interpreted	-	100	ask	91	me\YieldStray\one\right()	me\YieldStray\one\right	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_stop_interpreted.lm2	yield_stop_interpreted	-	51	ask	49	me\YieldStop\run()	me\YieldStop\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/yield_stop_interpreted.lm2	yield_stop_interpreted	-	53	answer	49	YieldDriver\receive\put	YieldDriver\receive\put	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/tests/float_into_int_interpreted.lm2	float_into_int_interpreted	-	20	ask	18	me\Ask\take(1)	me\Ask\take	program method	data		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_program_names.lm2	interpreted_program_names	-	35	ask	33	me\Probe\run()	me\Probe\run	program method	none		natively answerable
+acceptance	lmx-dev/kernel-3/programs/interpreted_program_names.lm2	interpreted_program_names	-	37	answer	33	BookDriver\receive\put	BookDriver\receive\put	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/examples/message_case.lmx	message_case.lmx		15	ask	13	owner\apply(request := request)	owner\apply	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/examples/message_case.lmx	message_case.lmx		17	answer	13	accepted	accepted	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/examples/message_case.lmx	message_case.lmx		27	ask	25	owner\snapshot()	owner\snapshot	method not in this file	none		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/examples/message_case.lmx	message_case.lmx		29	answer	25	snapshotReceived	snapshotReceived	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		33	ask	31	owner\field(admission := delivery\admission, request := delivery\fieldRequest)	owner\field	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		35	answer	31	received	received	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		43	ask	41	owner\snapshot()	owner\snapshot	method not in this file	none		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		45	answer	41	received	received	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		49	ask	47	owner\apply(request := delivery\edit)	owner\apply	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		51	answer	47	received	received	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		61	ask	59	outbound\result(route := delivery\replyRoute, correlation := delivery\id, path := delivery\path, body := text)	outbound\result	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		69	ask	67	outbound\failure(route := delivery\replyRoute, correlation := delivery\id, path := delivery\path, reason := reason)	outbound\failure	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/owner.lmx	owner.lmx		90	ask	88	target\complete(payload := payload)	target\complete	method not in this file	data		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/http/shared/secure/guard.lm2	guard.lm2		331	ask	329	me\MixGuard\turn\apply(n)	me\MixGuard\turn\apply	program method	data		natively answerable
+docs+libraries	docs/com.mtk.map/http/shared/secure/guard.lm2	guard.lm2		333	answer	329	MixGuard\answer\accepted	MixGuard\answer\accepted	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/http/transport.lmx	transport.lmx		114	ask	112	exchange\start()	exchange\start	method not in this file	none		undecided (target in another file)
+docs+libraries	docs/com.mtk.map/lmx_commander/controls.lmx	controls.lmx		83	ask	81	owner\press(target := target, key := key)	owner\press	program method	data		natively answerable
+docs+libraries	docs/com.mtk.map/p0/example.lmx	example.lmx		105	ask	103	parserOwner\Changed\changed(documentId := change\documentId, revision := change\revision)	parserOwner\Changed\changed	program method	data		natively answerable
+docs+libraries	docs/com.mtk.map/p0/example.lmx	example.lmx		107	answer	103	parserOwner\Result\accept	parserOwner\Result\accept	program method	none		natively answerable
+docs+libraries	docs/com.mtk.map/src/concurrency.lmx	concurrency.lmx		91	ask	89	subscriber\target\changed(text := text)	subscriber\target\changed	program method	data	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/concurrency.lmx	concurrency.lmx		93	answer	89	owner\acknowledge	owner\acknowledge	program method	none	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/transfer.lmx	transfer.lmx		42	ask	40	source\readSnapshot(path := path, requestId := pending\id)	source\readSnapshot	program method	data	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/transfer.lmx	transfer.lmx		44	answer	40	owner\loaded	owner\loaded	method not in this file	none	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/transfer.lmx	transfer.lmx		49	ask	47	source\exportTag(tagId := sourceTagId, requestId := pending\id)	source\exportTag	method not in this file	data	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/transfer.lmx	transfer.lmx		51	answer	47	owner\loaded	owner\loaded	method not in this file	none	sys.fromLmx	whole
+docs+libraries	docs/com.mtk.map/src/transfer.lmx	transfer.lmx		94	ask	92	pending\listener\complete(text := sys.toLmx(receipt))	pending\listener\complete	method not in this file	data	sys.fromLmx	whole
+docs+libraries	lmx-dev/libraries/mcp/actions/actions.lm2	actions.lm2		212	ask	210	me\McpDelivery\turn\run(ticket)	me\McpDelivery\turn\run	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/mcp/actions/actions.lm2	actions.lm2		214	answer	210	McpTurn\receive\take(ticket)	McpTurn\receive\take	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/mcp/agent/owner.lm2	owner.lm2		206	ask	204	target\action\apply(x)	target\action\apply	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/mcp/agent/owner.lm2	owner.lm2		208	answer	204	AgentOwner\receive\take(ticket)	AgentOwner\receive\take	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/mcp/agent/owner.lm2	owner.lm2		212	ask	210	me\AgentDispatch\turn\run(ticket)	me\AgentDispatch\turn\run	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/mcp/agent/owner.lm2	owner.lm2		214	answer	210	AgentOwner\receive\take(ticket)	AgentOwner\receive\take	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/wwm/wwm.lm2	wwm.lm2		69	ask	67	me\wwm\MapDocumentMessage\turn\apply(n)	me\wwm\MapDocumentMessage\turn\apply	program method	data		natively answerable
+docs+libraries	lmx-dev/libraries/wwm/wwm.lm2	wwm.lm2		71	answer	67	wwm\MapDocumentMessage\answer\accepted	wwm\MapDocumentMessage\answer\accepted	target root not in this file	none		undecided (target in another file)
